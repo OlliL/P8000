@@ -30,7 +30,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 150 | [The libraries and objects of /lib and /usr/lib](150-libraries.md) | done |
 | 155 | [The compiler sources under src/cmd/cc, the shared parts in mip](155-compiler-tree.md) | done (Claude's decisions for review) |
 | 160 | [The programs of bin, usr/bin, etc, usr/lib](160-programs.md) | active |
-| 161 | [The programs of bin: phase A only (unattended run)](161-bin-phase-a.md) | active |
+| 161 | [The programs of bin: phase A only (unattended run)](161-bin-phase-a.md) | done |
 | 162 | [Devices in the emulator: one architecture for /dev (kernel memory, swap, disks, terminals)](162-kernel-memory-model.md) | concept |
 | 165 | [The switch matrix for every compiler version](165-switch-matrix-all-versions.md) | planned |
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | open |

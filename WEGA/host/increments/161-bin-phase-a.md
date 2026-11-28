@@ -2,7 +2,8 @@
 
 ## Status
 
-active (owner's go 2026-11-23)
+done 2026-11-28: every program of bin is byte-identical except bin/as (PLZ, increment 170); checkall ALL OK on e8176428
+(with the corpora of link, unlink, chroot, clri, devnm, dcheck); src/COVERAGE.md: bin 110 of 111 exact.
 
 ## Goal
 
