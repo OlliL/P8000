@@ -289,6 +289,7 @@ kernel (`src/uts/sys`, `src/uts/dev`, `src/uts/conf/conf.c`), one file per subje
 | `machine.c` | layer 5: the kernel state, the machine image (crash dump format), the kernel MMU table and the translation of kernel addresses | (the kernel's memory) |
 | `run.c` | layer 6: the run directory (`Z8K_MACHINE`), its files, locks, mapping | |
 | `wega.h` | what the files share: the guest state, argument access, the error numbers | param.h, user.h |
+| `host.c`, `host.h` | the differences of the hosts (Linux, macOS) in one place | |
 | `dev.h` | the driver interface | conf.h |
 
 The driver interface (`dev.h`), as the kernel's: per driver `open(dev, flag)`, `close(dev, flag)`, `read(dev, uio)`,
@@ -296,13 +297,24 @@ The driver interface (`dev.h`), as the kernel's: per driver `open(dev, flag)`, `
 block device; `uio` carries the offset, the count and the guest buffer as u.u_offset, u.u_count, u.u_base do. A driver
 reaches its backend and the machine only through `backend.c` and `machine.c`; it never sees host paths.
 
+**Linux and macOS** (owner 2026-11-28): every file compiles on both; only macOS cannot be run here, so it is kept
+by rules, not by tests: POSIX and C99 only, no Linux-only interface without an `#ifdef __APPLE__` branch beside it
+(what wega.c does today: the stat time names, SIGEMT and no real-time signals, F_GETPATH instead of /proc/self/fd,
+the shutdown wakeup of the stream models); the host differences stay in one file (`host.c`, `host.h`: stat, paths
+of open files, signals, mapping, locks) so that no other file needs an `#ifdef`; mmap with MAP_SHARED and fcntl locks
+(both on macOS) for the run state, no Linux-only flag (MAP_POPULATE, O_TMPFILE, memfd_create, /proc); `-Wall` with no
+warning on gcc and clang (clang is the macOS compiler; `make CC=clang` here checks that part).
+
 The host tools (`host/tools/mkmachine.py`, the layout table) and the runner (`host/recon/corpusrun.py`,
 `casefile.py`: the `machine:` lines and templates) stay Python, outside the emulator.
 
 ## Steps
 
-Each step ends with checkall ALL OK. A step that changes the emulator keeps every existing corpus identical (the
-regression), and adds the cases it makes possible (the progress), so the corpora grow with the steps.
+Each step ends with checkall ALL OK (owner 2026-11-28: after every step) and a build with clang without warnings.
+A step that changes the emulator keeps every existing corpus identical (the regression). The new cases of the corpora
+are written in the step that makes them possible, not before and not collected at the end: steps 0, 0a and 1 change
+no corpus (regression only), from step 2 on each step adds its cases (listed with the step), so the corpora grow
+with the steps.
 
 0a. **Split the emulator (no new behaviour).** wega.c into the files of the table above; the devices of today behind
    the driver interface as they are. Test: `host/z8k-emu/selftest.sh` and checkall identical (every corpus).
