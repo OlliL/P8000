@@ -2,7 +2,8 @@
 
 ## Status
 
-concept (owner 2026-11-28: concept only, nothing is built until the owner approves the concept). Planned 2026-11-24 as
+active (owner's go 2026-11-28). Done: step 0a (cd4a059a: wega.c split; e9af2fec: the Plexus a.out support removed,
+dead for WEGA), step 0 (the measurements below). Next: step 1. Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
 
@@ -310,6 +311,32 @@ those by the rules above and the owner's macOS build).
 The host tools (`host/tools/mkmachine.py`, the layout table) and the runner (`host/recon/corpusrun.py`,
 `casefile.py`: the `machine:` lines and templates) stay Python, outside the emulator.
 
+## Measurements of step 0 (2026-11-28)
+
+The originals under today's emulator with the image models of today (`device: kmem image:km.img`, mem, swap, md2,
+the images of `host/tools/mkproc.py` and `wegafs.py format`), the system calls traced (`Z8K_SC_TRACE`):
+
+| Program | What it does (in order) | Runs today |
+|---|---|---|
+| df | nlist of /wega (open, the header 0x18, the symbols in reads of 0x578); open /dev/kmem, lseek 0x01000032 (`_Nmount`), read 2; open /etc/mnttab, read `_Nmount` * 70 bytes (struct mnttab: mt_dev[32], mt_filsys[32], mt_ro_flg, mt_time); per entry open /dev/NAME, stat (a block device?), sync, lseek 512, read 442 (struct filsys), then the free list: lseek block * 512, read 202 (struct fblk) per block | yes: `(/dev/md2): 381 blocks 126 i-nodes` on a formatted image |
+| ps -ef | nlist; open /dev/kmem, /dev/mem; lseek 0x01000034 read 2 (`_Nproc`), 0x010005c0 read 4 (`_swplo`), 0x0300df58 (`_proc`); a scan of /dev (getdev: each entry stat, the character devices); per proc entry read 36; for a process in core lseek p_addr << 8 in /dev/mem, read 0x572 (struct user), the arguments from the last 512-byte block of its image | yes (as killall uses it) |
+| pstat -p | nlist (10 symbols); /dev/kmem: `_Nproc`, `_proc` | yes: the two processes of the image |
+| pstat -i, -x, -f, -t | the same, then `_Ninode`/`_Ntext`/`_Nfile`/`_nsiochan` | stops: "cannot determine size of inode table" (and text, file): the counts are 0 in the image; only data missing |
+| adb -k /wega | nlist; opens /dev/kmem and /dev/mem for reading and writing (mode 2); `_Nproc/d`, `_proc/8x` read through kmem | yes: values of the image |
+| adb -k /wega FILE | the second argument is a crash dump: reads 40 bytes of registers first, the kernel addresses through the dump's MMU table | not measured further |
+
+The symbols of /wega (nm of the shipped kernel): segment 1: `_Nfile` 0x0100002e, `_Ninode` 0x01000030, `_Nmount`
+0x01000032, `_Nproc` 0x01000034, `_Ntext` 0x01000036, `_swplo` 0x010005c0, `_nsiochan` 0x01001e60, `_inode`
+0x01002326, `_mount` 0x01006336, `_coremap` 0x01006470, `_swapmap` 0x01006538, `_callout` 0x0100662a, `_sio`
+0x0100688a; segment 3: `_file` 0x0300d882, `_proc` 0x0300df58, `_text` 0x0300e930, `_time` 0x0300fe2e, `_lbolt`
+0x0300fe28, `_maxmem` 0x0300fe40, `_sysinfo` 0x0300fece; segment 0x3e: `_u` 0x3e00f600 (absolute). The counts (`_N...`)
+are initialized data of /wega: the builder can take their values (and all initialized data of the kernel) from the
+data segment of the name list's file, a quiet system's defaults without inventing them.
+
+What this means for the plan: the readers run today on images; what they lack is data (the builder, step 5) and
+cases. What the architecture adds beyond that: one consistent machine (kmem, mem, swap, a dump, st_dev from one
+state), the kernel's errors (ENXIO), writes, /dev never the host's, the live process table, the templates.
+
 ## Steps
 
 Each step ends with checkall ALL OK (owner 2026-11-28: after every step) and a build without warnings.
@@ -318,8 +345,10 @@ are written in the step that makes them possible, not before and not collected a
 no corpus (regression only), from step 2 on each step adds its cases (listed with the step), so the corpora grow
 with the steps.
 
-0a. **Split the emulator (no new behaviour).** wega.c into the files of the table above; the devices of today behind
-   the driver interface as they are. Test: `host/z8k-emu/selftest.sh` and checkall identical (every corpus).
+0a. **Split the emulator (no new behaviour).** wega.c into the files of the table above (done 2026-11-28; the driver
+   interface comes with step 2; the `__APPLE__` branches still in dev.c, fs.c and sys.c move to host.c when those
+   parts are rebuilt in steps 1 to 3; proc.c reads /proc for the other emulators of a session, without it on macOS
+   it finds none). Test: `host/z8k-emu/selftest.sh` and checkall identical (every corpus).
 0. **Measure (no code).** For every witness of the first table: the system calls on the original (`Z8K_SC_TRACE`, with
    today's image models): which symbols, offsets, sizes, in which order; what each one does on ENXIO or a short
    read. The struct layouts (proc, user, inode, text, file, mount, sio/tty) with sccvk from the headers. The partition
