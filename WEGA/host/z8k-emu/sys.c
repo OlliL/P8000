@@ -1,13 +1,11 @@
-/* sys.c - the system call entry: guest memory access, arguments, results, the table of the calls (WEGA and Plexus) (split from wega.c, increment 162 step 0a) */
+/* sys.c - the system call entry: guest memory access, arguments, results, the table of the calls (split from wega.c, increment 162 step 0a) */
 #include "wega.h"
 
 static uint8_t *dblk(Z8K *c, unsigned seg);
-static uint16_t rdw_pl(Z8K *c, Ad a);
 static uint32_t a_long(Args *a);
 static int sc_long(Z8K *c, uint32_t v);
 static int sc_res(Z8K *c, long v);
 static int sys_call_impl(Z8K *c, unsigned n);
-static int sys_call_plexus(Z8K *c, unsigned n);
 
 /* ---------------------------------------------------------------- memory */
 
@@ -40,8 +38,6 @@ int gstr(Z8K *c, Ad a, char *buf, size_t max)
 	buf[i < max ? i : max - 1] = 0;
 	return i;
 }
-
-static uint16_t rdw_pl(Z8K *c, Ad a) { uint8_t b[2]; gread(c, a, b, 2); return (b[0] << 8) | b[1]; }
 
 /* ---------------------------------------------------------------- syscalls */
 
@@ -544,54 +540,6 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	}
 }
 
-/* -------------------------------------------------------------------- main */
-
-/*
- * Plexus (SysIII for Z8002) system call ABI, see lib/libc/z8000/sys of the
- * Plexus sources: numbers as in syscall.h; `sc INDIR; .word blk` runs the call
- * `sc N` stored at blk with its arguments as the words following it; some calls
- * take their first argument in r0 (and dup a second one in r1); results come
- * back in r0/r1, carry set and errno in r0 on error.
- */
-static int sys_call_plexus(Z8K *c, unsigned n)
-{
-	uint16_t save[8], arg[8];
-	int i, k = 0, rc;
-	Ad blk;
-	memcpy(save, c->r, sizeof save);
-	blk.seg = 0; blk.off = c->pc;
-	if (n == 0) {			/* indirect: next word is the block address */
-		{ uint8_t *im = z8k_block(c, 0, 0); blk.off = (im[c->pc] << 8) | im[(uint16_t)(c->pc + 1)]; }
-		c->pc += 2;
-		n = rdw_pl(c, blk) & 0xFF;
-		blk.off += 2;
-	} else {
-		blk.off = 0;
-	}
-	switch (n) {
-	case 1: case 3: case 4: case 6: case 19: case 23: case 27: case 28:
-	case 34: case 37: case 46: case 60: case 62:
-		arg[k++] = save[0]; break;
-	case 41: arg[k++] = save[0]; arg[k++] = save[1]; break;
-	}
-	if (blk.off)
-		for (; k < 8; k++) { arg[k] = rdw_pl(c, blk); blk.off += 2; }
-	for (; k < 8; k++) arg[k] = 0;
-	if (n == 62) {			/* ugrow: stack grows by itself here */
-		c->r[0] = 0; c->fl &= ~F_C; return 0;
-	}
-	for (i = 0; i < 6; i++) c->r[i] = arg[i];
-	rc = sys_call_impl(c, n);
-	{
-		uint16_t r4 = c->r[4], r5 = c->r[5];
-		int err = (c->fl & F_C) != 0;
-		memcpy(c->r, save, sizeof save);
-		c->r[0] = r4;
-		if (!err) c->r[1] = r5;
-	}
-	return rc;
-}
-
 /* optional system call trace: Z8K_SC_TRACE=1 */
 int sys_call(Z8K *c, unsigned n)
 {
@@ -606,7 +554,7 @@ int sys_call(Z8K *c, unsigned n)
 	}
 	if (tr) fprintf(tf, "sc %u r0-3=%04x %04x %04x %04x", n, c->r[0], c->r[1], c->r[2], c->r[3]);
 	if (tr) fflush(tf);
-	rc = plexus ? sys_call_plexus(c, n) : sys_call_impl(c, n);
+	rc = sys_call_impl(c, n);
 	if (tr) fprintf(tf, " -> r4=%04x r5=%04x%s\n", c->r[4], c->r[5], (c->fl & F_C) ? " ERR" : "");
 	if (tr) fflush(tf);
 	return rc;

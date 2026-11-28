@@ -45,7 +45,7 @@ typedef struct { uint8_t seg; uint16_t off; } Ad;
 
 typedef struct { Z8K *c; int i; } Args;
 typedef struct {
-	int magic, segmented, sep, flags, nseg, plexus, overlay;
+	int magic, segmented, sep, flags, nseg, overlay;
 	uint32_t entry, bss;
 	struct { int no, coff, doff, boff, code, data, bssz, atr; } sg[128];
 	uint8_t *file; long size;
@@ -84,7 +84,6 @@ typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; c
 
 extern char **envv;
 extern int nenv;
-extern int plexus;
 extern uint8_t  segused[128];
 extern uint32_t segsz[128];
 extern int mainseg;

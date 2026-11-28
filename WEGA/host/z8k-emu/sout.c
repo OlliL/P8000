@@ -8,7 +8,6 @@ static char **gvec(Z8K *c, Ad base, int *count);
 
 char **envv;			/* guest default environment */
 int nenv;
-int plexus;			/* current program uses the Plexus system call ABI */
 uint8_t  segused[128];		/* segment exists (program image or mkseg) */
 uint32_t segsz[128];		/* current size in bytes of each program segment (segmented mode) */
 int mainseg;			/* the segment break() reports (last non-stack data segment) */
@@ -16,10 +15,8 @@ unsigned brkend;			/* nonsegmented: the end of the data set by break() */
 
 /* ------------------------------------------------------------- s.out load */
 
-
 static uint16_t be16(const uint8_t *p) { return (p[0] << 8) | p[1]; }
 uint32_t be32(const uint8_t *p) { return ((uint32_t)be16(p) << 16) | be16(p + 2); }
-
 
 int exec_open(const char *host, Exec *x)
 {
@@ -31,23 +28,9 @@ int exec_open(const char *host, Exec *x)
 	if ((long)fread(x->file, 1, n, f) != n) { fclose(f); free(x->file); return EIO; }
 	fclose(f);
 	x->size = n;
-	x->plexus = 0; x->overlay = 0;
-	if (n < 16) { free(x->file); return ENOEXEC; }
-	x->magic = be16(x->file);
-	if (x->magic >= 0x107 && x->magic <= 0x109) {
-		/* Plexus/PDP-11 style a.out: magic, text, data, bss, syms, entry, -, flag.
-		   0407 combined I&D, 0410/0411 separate I&D (non-segmented only) */
-		x->segmented = 0; x->sep = x->magic != 0x107; x->plexus = 1;
-		x->bss = be16(x->file + 6); x->entry = be16(x->file + 10); x->flags = 0;
-		x->nseg = 1;
-		x->sg[0].no = 0; x->sg[0].coff = 0; x->sg[0].doff = 0; x->sg[0].boff = 0;
-		x->sg[0].code = be16(x->file + 2); x->sg[0].data = be16(x->file + 4);
-		x->sg[0].bssz = be16(x->file + 6); x->sg[0].atr = 7;
-		x->textoff = 16;
-		if (16 + x->sg[0].code + x->sg[0].data > n) { free(x->file); return ENOEXEC; }
-		return 0;
-	}
+	x->overlay = 0;
 	if (n < 24) { free(x->file); return ENOEXEC; }
+	x->magic = be16(x->file);
 	switch (x->magic) {
 	case 0xE607: x->segmented = 1; x->sep = 0; break;
 	case 0xE611: x->segmented = 1; x->sep = 1; break;
@@ -89,7 +72,6 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 	long toff, doff;
 	int i, stkseg = (x->flags & 0x20) ? 0x7F : 0x3F;	/* SF_7FSTK selects segment 0x7F, else the stack is in segment 0x3F */
 	clear_mem(c);
-	plexus = x->plexus;
 	memset(segsz, 0, sizeof segsz);
 	memset(segused, 0, sizeof segused);
 	memset(c->r, 0, sizeof c->r);
@@ -110,13 +92,7 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 		if (x->sg[i].doff) dataoff = x->sg[i].doff * 256;
 		else if (c->sepid) dataoff = 0;
 		else dataoff = x->sg[i].coff * 256 + x->sg[i].code;
-		if (x->plexus && c->sepid && x->magic == 0x108) {
-			/* 0410: data addresses start at the text size and wrap around 64K in D space */
-			uint32_t t = x->sg[i].code, n1 = x->sg[i].data;
-			if (t + n1 > 0x10000) { memcpy(dm + t, x->file + doff, 0x10000 - t); memcpy(dm, x->file + doff + (0x10000 - t), t + n1 - 0x10000); }
-			else memcpy(dm + t, x->file + doff, n1);
-			dataoff = t & 0xFFFF;
-		} else if (x->sg[i].data) memcpy(dm + dataoff, x->file + doff, x->sg[i].data);
+		if (x->sg[i].data) memcpy(dm + dataoff, x->file + doff, x->sg[i].data);
 		doff += x->sg[i].data;
 		(void)SG_CODE; (void)SG_DATA; (void)SG_BSS;
 		if (x->sg[i].atr & SG_STACK) stkseg = no;
@@ -173,7 +149,6 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 	else { c->pcseg = 0; c->pc = x->entry & 0xFFFF; }
 	c->halted = 0;
 }
-
 
 /* Fetch string number n of a guest pointer array (argv/envp); returns NULL at the terminator. */
 static char *gptr_str(Z8K *c, Ad base, int n)

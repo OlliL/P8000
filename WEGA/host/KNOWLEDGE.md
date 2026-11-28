@@ -1814,9 +1814,6 @@ What the data showed:
   `%U + %U + %U = ` and `%U = 0x%lx`), then the old libc (fread at 0x224, fwrite
   at 0x2a0, ...). Reconstructed in `src/cmd/size.c`; the own code is identical,
   see "size and strip".
-- z8k-emu now also runs Plexus a.out (0407/0410/0411) with the Plexus system
-  call ABI (`sc INDIR; .word blk`, first argument in r0 for some calls). In 0410
-  files data addresses start at the text size and wrap around 64K.
 
 ## libc check against the original library
 
