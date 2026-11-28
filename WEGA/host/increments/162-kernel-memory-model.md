@@ -36,7 +36,7 @@ Witnesses for the other parts of the architecture (from the corpora and incremen
 |---|---|---|
 | file systems on devices (st_dev) | devnm (`md2 /` of its man page), df (st_dev of an argument) | the files lie on the host's devices: no st_dev ever names a device of /dev |
 | /dev without the host | devnm, every program that scans /dev | without Z8K_DEVTAB the guest sees the host's /dev |
-| terminals besides the console | write (`no-permission`: a terminal without model gives ENXIO), remote (`/dev/tty0`), wall, login, getty | only the console has a model |
+| terminals besides the console (after 175, see Scope) | write (`no-permission`: a terminal without model gives ENXIO), remote (`/dev/tty0`), wall, login, getty | only the console has a model |
 | the console as a terminal on stdin | rm ("the emulator has no terminal", written before the console model) | the console model exists; the corpus was not revisited (175) |
 | floppies, the 8-bit part | tar, cpio, fsc, fc, copydisk, the ud programs | models exist (image, proc); stay as they are, moved into the architecture |
 
@@ -120,15 +120,30 @@ driver instance and backend.
   limit, attributes);
 - the kernel's tables at the addresses of the symbols of its name list (`/wega` of the root, or the kernel a case
   names): proc, user blocks, inode, text, file, mount, sio, the counts (`_Nproc`, `_Nmount`, ...), `_swplo`, the clock;
-- the mount table of the run: which device each file system of the guest lies on: the root on md2, the guest /tmp
-  (md3 or the root, to be decided), every mount of a case on its device. st_dev of every stat comes from it; mount and
-  umount change it, and the kernel's mount table in memory with it;
+- the mount table of the run: which device each file system of the guest lies on. The default machine mounts as
+  WEGA does (the names of its /dev: root md2 on /, usr md0 on /usr, tmp md3 on /tmp); a case may mount more or other
+  devices. st_dev of every stat comes from it; mount and umount change it, and the kernel's mount table in memory
+  with it. The bytes of a device and the tree of its directory are independent (owner 2026-11-28: probably not
+  needed): the tree of /, /usr, /tmp is the host directory as today, a read of /dev/md2 reads the device's backend (a
+  case gives an image, else the device is empty); only a mount of an image takes the tree from its bytes (as today);
 - the swap area: the partition md1, where a swapped process's image lies at (p_addr + swplo) << 9;
 - the processes of the model: entries of the process table that are no guest processes; a signal to one of them is
   recorded (today `Z8K_KILLLOG`).
 
-The emulator's own guest processes are not entered into the model (their numbers are host numbers, a case could not
-describe them): open question 2.
+**The process table shows what WEGA would show** (owner 2026-11-28): the guest processes of the run (the shell of a
+step, the program it started, its children: `/bin/cc` and its passes while they run) and the processes of the
+description (system processes, other users). For this the emulator keeps the table itself (layer 6): an entry per
+guest process at fork and exec (pid, ppid, uid, gid, process group, terminal, state, the command and its arguments,
+start time, times), removed at exit or left as a zombie until wait. So that the output is the same on every run and
+on both sides of a corpus, the numbers and times are the emulator's, not the host's:
+
+- pids: given by the emulator per run (the next free number after those of the description), not the host pid;
+  getpid, the process table, kill, wait and every message with a pid use them (today getpid gives host pids: the salt
+  of passwd, the temporary names of many programs change with it, both sides alike);
+- times: the clock of the case (`Z8K_TIME`) for the start; user and system time counted by the emulator
+  (instructions, system calls), not the host's clock;
+- the user block of a guest process (its u_comm, u_ttyd, the arguments at the top of its stack) is made from the
+  emulator's state when a reader of /dev/mem asks for it (a view, not a copy kept in step).
 
 **[6] Run state.** Everything that layers 1 to 5 change and that the next process of the run must see is kept in the
 run directory (one per corpus step sequence): the machine memory (a file, mapped), the mount table, terminal
@@ -158,7 +173,8 @@ From `src/uts/dev/mem.c` and `conf/mch.s` (fpbyte, fkbyte, spbyte, skbyte):
 
 ### The machine description of a case and its builder
 
-A text file of the case (or lines `machine:` of the case file), for example:
+In the case file of `tests.txt` (owner 2026-11-28: everything of a case in one place), lines `machine:`; for
+example (the words of each line as in the description language):
 
 ```
 kernel /wega                                  # the name list the programs read (default: /wega of the root)
@@ -209,7 +225,7 @@ regression), and adds the cases it makes possible (the progress), so the corpora
    The existing models become drivers or backends without change of behaviour. Test: regression; new cases: mknod of a
    device in a case directory and its use (mknod corpus), chmod/chown of a /dev entry; devnm cases with `device:`
    lines dropped.
-3. **Storage drivers and the mount table.** md with partitions (and swap), fd, rd on storage backends; st_dev from the
+3. **Storage drivers and the mount table.** md with partitions (and swap), fd on storage backends; st_dev from the
    mount table (root md2), mount and umount updating it. Test: devnm with its real output (`md2 /`, a mounted image),
    df's arguments by st_dev, clri and dcheck on md partitions; fsck, icheck, ncheck, mount, umount where they wait.
 4. **Machine memory and mm.** The machine image (crash dump format) as backend of mem and kmem with the ENXIO rules,
@@ -220,22 +236,37 @@ regression), and adds the cases it makes possible (the progress), so the corpora
    Test: ps and killall identical with descriptions; new: df on mounted file systems with free lists (good, `bad free
    count`, `bad free block` below `s_isize` and at `s_fsize`, `read error`), pstat `-i -x -p -ap -t -f -u` live and on
    a dump.
-6. **adb -k.** Live kernel and crash dump with registers, `$` commands on kernel data, `-w` writes into the machine
+6. **The live process table.** The emulator's pids and times, the table kept by the emulator (fork, exec, exit, wait),
+   the user blocks as views; the processes of the description beside them. Test: every corpus identical except the
+   outputs with pids (both sides change alike; recorded per corpus); new: ps without a description lists the step's
+   own processes (`ps -ef` in a shell step: sh and ps), killall on a machine with guest processes.
+7. **adb -k.** Live kernel and crash dump with registers, `$` commands on kernel data, `-w` writes into the machine
    image. Test: the adb corpus gets its `-k` part.
-7. **Terminals.** sio with several terminal backends and sy (/dev/tty), the operator per terminal. Test: write and wall
-   to another user's terminal, remote on tty0, rm with a terminal on stdin (175), login and getty as far as 175 allows.
-8. **The rest of the switch.** lp as a sink, mt by mknod (tar, cpio, dump, restor on a tape), cpu2 and usr ENXIO.
-   Test: the cases that these allow; quot, timex, kdb when they are reconstructed.
-9. **Done.** `host/z8k-emu/README.md` describes the architecture (not the history); 175 updated; every witness
+8. **Done.** `host/z8k-emu/README.md` describes the architecture (not the history); 175 updated; every witness
    corpus complete or with a recorded reason.
 
-## Open questions for the owner
+## Scope: which devices belong here (owner 2026-11-28)
 
-1. The form of the machine description: its own text format (as above) or lines of the case file only.
-2. The emulator's own guest processes in the kernel's process table (ps would list itself and its shell) or only
-   the processes of the description (reproducible, as today).
-3. The guest /tmp: its own device (md3, as WEGA mounts /tmp) or part of the root.
-4. Steps 7 and 8 here or in increment 175.
+This increment builds the architecture (layers 1 to 6) and in it the devices the emulator supports today (md through
+image models, fd, ud, the console, null) and the kernel memory (mem, kmem, swap). Devices that are new to the
+emulator come after increment 175, built in this architecture: further terminals (sio tty0, tty2..tty7 with their
+own backends, sy /dev/tty), lp, mt, rd, cpu2 and usr1..6 as models. Their witnesses (write, wall, remote, login,
+getty, rm on a terminal; tar, cpio, dump, restor on a tape) wait there.
+
+## Decisions and open points
+
+1. Machine description: in `tests.txt`, lines `machine:` of the case (owner 2026-11-28). Templates only if the lines
+   repeat too much: measured 2026-11-28, the corpora with devices repeat one to three lines in nearly every case
+   (pburn: `device: ud` in 32 of 32 cases, `device: eprom ...` in 21; putud: `ud` 21 of 21, `drive0` 19; getud: 17,
+   16; copydisk: 10; ps: the dump in 12 of 18). Proposal, open: a named block in `tests.txt` (`== machine NAME` with
+   its `machine:` lines) and a case line `machine: NAME`; the first block of a file is the default of its cases (the
+   mechanism of `casefile.generate`'s prefix, which restor uses already).
+2. The process table: what WEGA would show, the guest processes and those of the description (owner 2026-11-28);
+   the emulator's own pids and times (above). Open: the owner confirms the emulator pids (every corpus with a pid in
+   its output changes on both sides alike).
+3. /tmp, /usr and / are mounted file systems of the default machine like any other; the bytes of their devices need
+   not show their trees (owner 2026-11-28).
+4. New devices after 175, see Scope (owner 2026-11-28).
 
 ## Done when
 

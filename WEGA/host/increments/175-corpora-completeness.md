@@ -69,6 +69,15 @@ from the kernel; measured with the originals under z8k-emu (Z8K_UID, Z8K_DEVTAB)
 
 Possible today, added 2026-11-28: clri and dcheck on a device file (`device: rmd2 image:z.img`, cases `device`).
 
+### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
+
+Devices that the emulator does not support today are built after 175, as drivers of the architecture of
+`162-kernel-memory-model.md` (layers 1 to 6): further terminals (sio tty0, tty2..tty7 with their own backends, sy
+/dev/tty), lp, mt, rd, cpu2 and usr1..6. Witnesses: write and wall to another user's terminal (write `no-permission`:
+ENXIO without a model), remote on /dev/tty0, login and getty beyond the console, rm with a terminal on stdin (its
+corpus says "the emulator has no terminal", written before the console model: to check here first), tar, cpio,
+dump, restor on a tape (mt is not in the installation's /dev: by mknod).
+
 ## Done when
 
 - Every corpus has the cases its man page and source call for, or a recorded reason why not (in its `findings.json`).
