@@ -268,9 +268,9 @@ regression), and adds the cases it makes possible (the progress), so the corpora
    Test: ps and killall identical with descriptions; new: df on mounted file systems with free lists (good, `bad free
    count`, `bad free block` below `s_isize` and at `s_fsize`, `read error`), pstat `-i -x -p -ap -t -f -u` live and on
    a dump.
-6. **The live process table.** The emulator's pids and times, the table kept by the emulator (fork, exec, exit, wait),
-   the user blocks as views; the processes of the description beside them. Test: every corpus identical except the
-   outputs with pids (both sides change alike; recorded per corpus); new: ps without a description lists the step's
+6. **The live process table.** The table kept by the emulator (fork, exec, exit, wait) with the pids the guest sees
+   today, the times of the emulator, the user blocks as views; the processes of the description beside them. Test:
+   every corpus identical; new: ps without a description lists the step's
    own processes (`ps -ef` in a shell step: sh and ps), killall on a machine with guest processes.
 7. **adb -k.** Live kernel and crash dump with registers, `$` commands on kernel data, `-w` writes into the machine
    image. Test: the adb corpus gets its `-k` part.
@@ -293,8 +293,7 @@ getty, rm on a terminal; tar, cpio, dump, restor on a tape) wait there.
    16; copydisk: 10; ps: the dump in 12 of 18). Proposal, open: a named block in `tests.txt` (see "Templates" under the machine description)
    and a case line `machine: NAME`.
 2. The process table: what WEGA would show, the guest processes and those of the description (owner 2026-11-28);
-   the emulator's own pids and times (above). Open: the owner confirms the emulator pids (every corpus with a pid in
-   its output changes on both sides alike).
+   the pids as today (the cut host pid, `Z8K_PIDDIR` where the output shows them).
 3. /tmp, /usr and / are mounted file systems of the default machine like any other; the bytes of their devices need
    not show their trees (owner 2026-11-28).
 4. New devices after 175, see Scope (owner 2026-11-28).
