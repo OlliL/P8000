@@ -1,6 +1,6 @@
 # The cases of the corpus of rmdir (compare/rmdir/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: man = /usr/man/man1/rm.1 (rmdir is described there), src = src/cmd/rmdir.c. The emulator removes a
-# directory when its name is unlinked and takes the unlink of DIR/. and DIR/.. as done (host/z8k-emu/wega.c): rmdir runs
+# directory when its name is unlinked and takes the unlink of DIR/. and DIR/.. as done (host/z8k-emu/sys.c): rmdir runs
 # as on WEGA, where it is set-uid root.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

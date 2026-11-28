@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tmpclash.py LOG: clashes of guest temporary files in a Z8K_TMPLOG of z8k-emu (host/z8k-emu/wega.c, tmplog).
+"""tmpclash.py LOG: clashes of guest temporary files in a Z8K_TMPLOG of z8k-emu (host/z8k-emu/sys.c, tmplog).
 
 Every process belongs to the tree of the guest process it was forked from (lines "fork child PID"); a tree starts with a
 "start" line. A clash: a file below /tmp is created (creat) by one tree while another tree has it created and not yet

@@ -171,7 +171,7 @@ corpus runner makes it a symbolic link to the disk in the drive, which the opera
 
 ## Signals
 
-The model of the kernel (`src/uts/sys/sig.c` psig, `sys4.c` ssig, `machdep.c` sendsig and sysiret), in `wega.c`:
+The model of the kernel (`src/uts/sys/sig.c` psig, `sys4.c` ssig, `machdep.c` sendsig and sysiret), in `sig.c`:
 
 - `signal(sig, f)` (sc 48; segmented: `f` is a long, segment word and offset) stores the handler; 0 is the default, an
   odd value ignore; what was pending of that signal is dropped. The host disposition follows: default and ignore are
@@ -192,7 +192,7 @@ The model of the kernel (`src/uts/sys/sig.c` psig, `sys4.c` ssig, `machdep.c` se
 ## Users
 
 With `Z8K_UID=UID` (and `Z8K_GID`, `Z8K_OWNERS=FILE`) the guest runs as that WEGA user (0: root) whatever the host user
-is; without it the guest sees the host's ids and the host decides (as before). The model (`wega.c` um_*), from the
+is; without it the guest sees the host's ids and the host decides (as before). The model (`user.c` um_*), from the
 kernel (`src/uts/sys/fio.c` access, owner, suser; `sys4.c` getuid, setuid, getgid, setgid, chmod, chown, utime,
 saccess; a new name needs write permission on its directory; mknod and the unlink or link of a directory only for the
 super-user):
@@ -216,9 +216,12 @@ super-user):
   shifts/rotates, C/V after `div`, DA/H except after byte add/sub).
 - Whether `fpe.s` in the tree is the code of the shipped kernel is not
   checked.
-- Files: sources (`z8k.c` CPU core, `wega.c` loader and system calls,
-  `epu.c` EPU trap, `fpe_gen.c` generated from `fpe.s` by `fpe2c.py`,
-  `z8k.h`, `z8k_int.h` helpers shared by the CPU core and `epu.c`).
+- Files: sources (`z8k.c` CPU core, `epu.c` EPU trap, `fpe_gen.c` generated from `fpe.s` by `fpe2c.py`,
+  `z8k.h`, `z8k_int.h` helpers shared by the CPU core and `epu.c`; the WEGA side one file per subject:
+  `main.c` the start, `sys.c` the system call entry and table, `sout.c` loader and exec, `fs.c` paths,
+  directories, stat, `mount.c` mounts, `sig.c` signals, `proc.c` process numbers, `dev.c` the guest /dev and
+  its models, `user.c` the user model, `host.c` and `host.h` the differences of Linux and macOS, `wega.h` what
+  they share).
 
 The i-node numbers of the guest are 16 bits: a hash of the host's number (not its low bits: ext4 puts the directories of a tree into
 groups of 8192 i-nodes, and two of them often agreed in the low 16 bits; rmdir then took the directory for the current one).

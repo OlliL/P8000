@@ -148,7 +148,7 @@ LATER = {
     'fs': 'a file system of its own (mount, a block device with a WEGA file system)',
 }
 
-# the signals of WEGA (System III) by name, and the host's number of each (z8k-emu wega.c sig_host)
+# the signals of WEGA (System III) by name, and the host's number of each (z8k-emu sig.c sig_host)
 WSIG = ['HUP', 'INT', 'QUIT', 'ILL', 'TRAP', 'IOT', 'EMT', 'FPE', 'KILL', 'BUS', 'SEGV', 'SYS', 'PIPE', 'ALRM', 'TERM',
         'USR1', 'USR2', 'CLD', 'PWR']
 

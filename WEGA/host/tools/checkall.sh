@@ -163,7 +163,7 @@ rm -rf $T/guesttmp
 mkdir -p $T/guesttmp
 Z8K_TMPDIR=$T/guesttmp
 export Z8K_TMPDIR
-# every z8k-emu of this run logs its pids and its files below the guest /tmp (wega.c tmplog), for tmpclash.py in finish
+# every z8k-emu of this run logs its pids and its files below the guest /tmp (sys.c tmplog), for tmpclash.py in finish
 rm -f $T/tmplog.log $T/tmpclash.txt
 Z8K_TMPLOG=$T/tmplog.log
 export Z8K_TMPLOG

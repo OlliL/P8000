@@ -855,7 +855,7 @@ written in C. Details and limits: `z8k-emu/README.md`.
 - Shims for what BSD lacks (`host/tools/shim/`: timeout, touch -d, stat, wc, od; PATH only on macOS); `sed` has no newline in the
   replacement text and no `-i` without a suffix (Makefiles of ps, pstat use awk), `cmp -n` reports EOF at the exact length.
 - XNU: `shutdown(SHUT_WR)` on a socketpair does not always wake a reader that already blocks on the other end (lost wakeup, seen
-  as hanging doscat, dosformat, getud). `devproc_end` in `z8k-emu/wega.c` closes the end after 300 ms without EOF and waits for the
+  as hanging doscat, dosformat, getud). `devproc_end` in `z8k-emu/dev.c` closes the end after 300 ms without EOF and waits for the
   model (`LOCAL_PEERPID`); the model child closes all inherited descriptors; `ud8.py` takes EPIPE as EOF.
 - `long double` is 64 bit: `host/cc/cparse/local1.c` uses a software extended format (see the quirks table, `wega_atof`).
 - Binaries must be the same on every build, the cache key of a corpus holds the hash of the candidate: `host/cas` links with
@@ -1352,7 +1352,7 @@ means it does something fixed instead (only possible where the original's result
   occasional "cannot open" of an object in the parallel builds (2026-11-10, `make oldroot`, `ld: match3.o: cannot open`
   after a compile of match3.c without a message, no clash in /tmp). Also: a pid above 32767 was negative for the guest
   (`cc.-8.s`; `fork() < 0` would read as a failure), and kill passed the cut value to the host (another host process
-  with that pid could get the signal). Now (`wega.c` gpid, hostpid): the guest pid is `(hostpid - 1) % 32767 + 1`
+  with that pid could get the signal). Now (`proc.c` gpid, hostpid): the guest pid is `(hostpid - 1) % 32767 + 1`
   (1 .. 32767, pids up to 32767 unchanged) for getpid, the result of fork, of wait and the parent pid of a child; kill
   maps it back to the host pid of the process itself, a child, the parent or another z8k-emu of the same session
   (`/proc`: candidates g + k*32767). Processes alive at the same time have near pids, so the mapping gives them
