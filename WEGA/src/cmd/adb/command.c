@@ -56,8 +56,8 @@ CHAR		defcom;
 	     FI
 	FI
 
-	REP
 	symtype = ESYM;
+	REP
 	IF adrflg=expr(0)
 	THEN	dot=expv;
 		ditto=dot;

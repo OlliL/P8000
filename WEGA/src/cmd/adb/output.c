@@ -5,7 +5,7 @@ static char sccsid[] = "@[$]output.c\t3.2  08/25/83 09:48:56 - 87wega3.2";
 
 
 
-char	*_fegcvt();
+char	*fegcvt();
 
 union lw {
 	long	l;
@@ -211,10 +211,7 @@ int nreg;
 			val.w[0] = 0;
 			if (++nreg == 5)
 				ap = stkap;
-		conv_int:
-			str = buf;
-			len = _acnvt(str, base, val.l);
-			break;
+			goto conv_int;
 		case 'O':
 			base = 8;
 		lng:
@@ -251,6 +248,10 @@ int nreg;
 				ap = stkap;
 			str = buf;
 			len = _date(str, val.l);
+			break;
+		conv_int:
+			str = buf;
+			len = _acnvt(str, base, val.l);
 			break;
 		case 's':
 			fill = ' ';
@@ -293,7 +294,7 @@ int nreg;
 				}
 			} else
 				sap = 0;
-			str = _fegcvt(*(double *)ap, prec, buf, c);
+			str = fegcvt(*(double *)ap, prec, buf, c);
 			if (sap)
 				ap = sap;
 			else

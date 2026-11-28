@@ -55,7 +55,7 @@
    "orig": "0x04fe",
    "size_orig": 1800,
    "status": "exact",
-   "note": "WEGA: > into a register writes the user block through ptrace/sptrace (uaddr from u_state, pc as segment and offset); ?* and /* checked against the symbol type (symtype); w/W write the long as two words."
+   "note": "WEGA: > into a register writes the user block through ptrace/sptrace (uaddr from u_state, pc as segment and offset); ?* and /* checked against the symbol type (symtype); w/W write the long as two words. symtype = ESYM stands before REP (the loop goes back behind it)."
   },
   "expr": {
    "file": "expr.c",
@@ -310,8 +310,8 @@
    "file": "output.c",
    "orig": "0x2b30",
    "size_orig": 984,
-   "status": "open",
-   "note": "WEGA: the _doprnt of the oldlibc (ls, csh) with the floats (fpap, _fegcvt), %Y (_date), %T %t %M %m (tabs, adb's own), through printc2(c, sp) for printf and sprintf. Open: str = buf takes r3 in the shipped cc, r2 in the original (host/OLDCC_LOG.md 2026-11-28)."
+   "status": "exact",
+   "note": "WEGA: the _doprnt of the oldlibc (ls, csh) with the floats (fpap, fegcvt: the C name, not _fegcvt), %Y (_date), %T %t %M %m (tabs, adb's own), through printc2(c, sp) for printf and sprintf. conv_int stands as its own block behind the break of %Y (uns and d jump to it), popt moves it behind uns; at conv_int in the order of codgen, r2 (the switch temporary until the first call) is free (host/OLDCC_LOG.md 2026-11-28)."
   },
   "atoip": {
    "file": "output.c",

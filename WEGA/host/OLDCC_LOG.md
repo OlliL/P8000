@@ -2576,3 +2576,13 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
   the switch dispatch (`ld r2,r13`, c) stays to conv_int. Not it: `str = &buf[0]`, a cast, `str = (str = buf, str)`,
   the comma statement, `switch (conv)` and three more spellings of the switch value. Next: print rsuse at the
   statement (scratch codgen) to see what holds r2; look at (2) and (3).
+- adb byte-identical (stripped, cmp 0 bytes). (2) the libc target: the original calls `fegcvt` (C name, `_fegcvt`
+  in the object), ours called `_fegcvt` (`__fegcvt`); the same arguments. (3) command: the loop of `REP ... PER
+  rdc()==';' DONE` goes back behind `symtype = ESYM`, so that statement stands before `REP`. (1) doprnt: correction of
+  the entry above: `nparm` of the function head is 0 for every function of `cc -O` (it is written by gopt, which runs
+  only for `-O1` and higher), so labels do free registers (`rsfreeall(1)`), but not an RKTEMP: the switch temporary
+  (`ld r2,r13` before the jump to the dispatch) stays RKTEMP in r2 through the switch body until the first call
+  (measured with rsuse printed at every statement of a scratch codgen). In the original, conv_int is a block of its
+  own behind `break` of the %Y case (after `_align` and `_date`, r2 is free there); `uns` and `d` end with
+  `goto conv_int`, and popt's codemove puts the block behind uns. Not it: conv_int behind case 'd' (as in the
+  oldlibc doprnt 0_4.c: r2, but popt leaves the block there).

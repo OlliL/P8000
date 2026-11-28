@@ -993,7 +993,7 @@ their marks in the older columns are from comparisons with the shipped compiler.
 | ed | ed.c (putline: the while loop of System III, D20 rule of 2026-11-28) | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
 | sh | macro.c (getch), cmd.c (inout): the System III forms by the D20 rule of 2026-11-28 | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
 | sh | name.c (assign: OLD_D3B, 2026-11-28) | v1 |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| adb | findfn.c, sym.c, format.c, output.c, print.c, runpcs.c (stfind, findsym: a register of a compare; frsize: the frame word of a return value; exform: a call through a temporary in itol; _doprnt: lda register; getreg: popt reload; runpcs: a block behind an unconditional jump) | cc |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
+| adb | findfn.c, sym.c, format.c, output.c, print.c, runpcs.c, command.c (all exact 2026-11-28 by source forms: the grouping of conditions in stfind, findsym, getreg; frsize, exform, runpcs; _doprnt: conv_int as a block behind a break, moved by popt) | cc |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
 | pstat | pstat.c | vk (no -O) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | gld | gld.c (lld.c of contrib/lcc taken back) | shipped scc (no -O) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | more | more.c, regex.c (all exact; re_exec: braslist[i & 0177777] against the x - x of codgen) | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

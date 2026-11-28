@@ -93,7 +93,7 @@ The list, in this order (smallest first; the size of the original in bytes). Tic
 - [x] gpasswd (15362)
 - [x] make (39048) -- byte-identical (ced632f8, ccvm since 602346b6): System III make with the WEGA changes, libc.a; corpus 45 cases
 - [x] csh (45728) -- byte-identical (2026-11-26, phase B): Plexus csh with the WEGA changes, ccv1, libc-v9; Dword (Berkeley form since the popt D20 rule of 2026-11-28), execute, donice, main by source forms (popt trace; main and execute with gotos: odd forms, compare/csh/findings.json); corpus 27 of 27; out of OPEN of checkall
-- [ ] adb (46996) -- done but 7 functions (2026-11-26): the ZEUS 3.2 adb, written from the binary on Plexus' z8000 adb; shipped cc, libu8000, kva/kpa of ps, libc.a; 88 of 95 functions exact, 7 open (codegen and popt forms, phase B); data and bss in place; built, installed, corpus 15 of 15; in OPEN of checkall Phase B (2026-11-28): frsize (the jr target) and exform (the long case) by source forms nearer, both still open (frame word; a temporary of get); stfind, getreg without a form (OLDCC_LOG 2026-11-28).
+- [x] adb (46996) -- byte-identical (2026-11-28): the ZEUS 3.2 adb, written from the binary on Plexus' z8000 adb; shipped cc, libu8000, kva/kpa of ps, libc.a; all functions exact by source forms (compare/adb/findings.json, OLDCC_LOG 2026-11-28); corpus 15 of 15; out of OPEN of checkall.
 - [x] fsc (2078; segmented E611) -- byte-identical (2026-11-26): src/cmd/fse/fsc.c, shipped scc -O -s -i
 - [x] fc (3074; segmented E607) -- byte-identical (2026-11-26): src/cmd/fse/fc.c, shipped scc -O, not stripped (cc.341.o patched in)
 - [x] pstat (15638; segmented E607) -- byte-identical (2026-11-26): no source, rebuilt from the binary on V7's pstat.c, sccvk without -O, kva.c/kpa.c of ps
