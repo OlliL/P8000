@@ -1,58 +1,245 @@
-# 162 Kernel memory in the emulator: /dev/kmem, /dev/mem, /dev/swap for the corpora
+# 162 Devices in the emulator: one architecture for /dev (kernel memory, swap, disks, terminals, ...)
 
 ## Status
 
-planned (owner 2026-11-24); not started.
+concept (owner 2026-11-28: concept only, nothing is built until the owner approves the concept). Planned 2026-11-24 as
+"kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
+per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
 
 ## Goal
 
-The programs that read the kernel's memory can be tested by their corpora on more than their start: today every such
-step ends with "/dev/kmem: Cannot open" (df: `compare/df`, all cases but the options). The emulator gets a device model
-for the kernel memory that serves, at the addresses of the kernel's symbols, data a case describes. So df can be run on a
-mount table and a file system with a broken free list (`alloc`: a block under `s_isize` and one at or over `s_fsize`, the
-two halves of its test, in the build of the originals and in the shipped one), and ps, pstat ... on a process table.
+The guest sees one consistent WEGA machine: its /dev as the installation makes it, its devices with the semantics of
+the WEGA drivers (`src/uts/dev`, the switch tables of `src/uts/conf/conf.c`), and one kernel state from which
+/dev/kmem, /dev/mem, /dev/swap, the crash dumps and the device numbers of the files are all derived. A corpus describes
+the machine of a case in readable form (processes, mounts, disks, terminals), not in hand-made binary files. Then the
+corpora of the programs that read the kernel or drive a device can be complete.
 
-## Who reads the kernel (the WEGA root, scanned 2026-11-24)
+## Witnesses: the programs waiting for it
 
-| File | /dev/kmem | /dev/mem | /dev/swap | nlist of /wega |
+Scan of the WEGA root (strings `/dev/kmem`, `/dev/mem`, `/dev/swap`, `/wega`; 2026-11-28) and of the corpora (remarks on
+the emulator; 2026-11-28). The notes of increment 161 name only ps; the list below is complete for the strings above.
+
+| Program | Reconstructed | Reads | Corpus today | What is missing |
 |---|---|---|---|---|
-| bin/df | x | | | x |
-| bin/ps | x | x | x | x |
-| bin/pstat | x | x | | x |
-| bin/adb | x | x | | x |
-| usr/bin/quot | x | | | x |
-| usr/bin/timex | x | | | x |
-| etc/kdb | x | | | x |
-| etc/killall | | | | x |
-| etc/sysgen | | | | x |
+| bin/df | exact | `_Nmount` in /dev/kmem; `/etc/mnttab`; the block device of each mounted file system (super block, free list) | 7 cases: options and start only | the free counts on real file systems, `bad free count`, `bad free block` (both halves of the test), `read error`, `cannot open`/`cannot stat` of a device, a device that is not a block device |
+| bin/ps | exact | `_proc`, `_swplo`, `_Nproc` (kmem); user blocks (mem at p_addr<<8, swap at (p_addr+swplo)<<9); the terminals (a scan of /dev: character devices, st_rdev) | 18 cases: live only "ps: no mem"; the listings through `-k` (a crash dump of `compare/ps/mkdump.py`) | live listings on /dev/kmem, /dev/mem, /dev/swap (a swapped process with its user block); live and `-k` on the same machine |
+| bin/pstat | exact | `_inode _Ninode _text _Ntext _proc _Nproc _sio _nsiochan _file _Nfile` (kmem, or a core file through kva.c); `-u ADDR`: a user block in /dev/mem | 5 cases (usage, errors, `-p`, `-ap` on the dump of ps) | `-i`, `-x`, `-t`, `-f`, `-u`, the live kernel |
+| bin/adb | exact | `-k`: the kernel through /wega and /dev/kmem, /dev/mem above 64K, or a crash dump with its registers; writes with `-w` | 15 cases, no `-k` | `-k` live and on a dump, `$` commands on kernel data, writes (`-w`); running a process (ptrace) is increment 175 |
+| etc/killall | exact (script) | through `/bin/ps -ef` | 9 cases on the images of `host/tools/mkproc.py` | nothing new; it must stay identical when the models change |
+| usr/bin/quot | todo | /dev/kmem, /wega | none | its cases when it is reconstructed |
+| usr/bin/timex | sys3 | /dev/kmem, /wega | none | its cases when it is reconstructed |
+| etc/kdb | todo | /dev/kmem, /wega (reads and writes) | none | its cases when it is reconstructed |
 
-Each of them gets corpus cases once the model is there (step 4); which tables each one reads is found from its source or
-its code then (df: `Nmount`, the mount table; ps: proc, user areas through /dev/mem and /dev/swap; pstat: inode, text,
-proc, file tables; quot: none beyond the name list? to be read).
+Witnesses for the other parts of the architecture (from the corpora and increment 175):
 
-## Done when
+| Part | Witness | Today |
+|---|---|---|
+| file systems on devices (st_dev) | devnm (`md2 /` of its man page), df (st_dev of an argument) | the files lie on the host's devices: no st_dev ever names a device of /dev |
+| /dev without the host | devnm, every program that scans /dev | without Z8K_DEVTAB the guest sees the host's /dev |
+| terminals besides the console | write (`no-permission`: a terminal without model gives ENXIO), remote (`/dev/tty0`), wall, login, getty | only the console has a model |
+| the console as a terminal on stdin | rm ("the emulator has no terminal", written before the console model) | the console model exists; the corpus was not revisited (175) |
+| floppies, the 8-bit part | tar, cpio, fsc, fc, copydisk, the ud programs | models exist (image, proc); stay as they are, moved into the architecture |
 
-- `Z8K_DEVTAB` has a model for kernel memory (name and form to be fixed in step 1) and `host/z8k-emu/README.md` describes it.
-- A case can set kernel data by a readable description (symbol, type or bytes, value), not by hand-made binary files;
-  the bytes are made by a host script at the start of the case.
-- df has cases on a mount table and file system images: the free counts, the bad free block (both halves), the
-  options with real data; they pass against the original, the build and the shipped build in checkall.
-- The other programs of the table have their cases or a recorded reason why not yet.
+## Architecture
 
-## Read first
+### Principles
 
-- `host/z8k-emu/README.md` (`Z8K_DEVTAB`, the models image, host, proc, console; "Users").
-- `host/recon/corpusrun.py` (the case fields `device:`, `host:`), `compare/df`, `compare/fse` (a device model in use).
-- The kernel headers of WEGA: `src/head/sys` (mount, proc, user, inode, filsys), `src/uts`; the name list of `/wega`.
+1. **The kernel is the specification.** Every device behaves as its WEGA driver does: the switch tables of
+   `conf.c` (majors), the drivers of `src/uts/dev` (minors, errors, ioctls), `src/uts/sys` (open, read, write, lseek,
+   stat on special files). Where the emulator cannot measure the real machine, the kernel source decides; a difference
+   is a recorded limit, not a silent simplification.
+2. **A device is its number, not its name.** A special file is a name for (type, major, minor). Every open of a
+   special file, wherever it lies (/dev, a directory of a case after mknod, a mounted file system), goes through the
+   switch table by its number. Names, modes and owners belong to the file system, not to the device.
+3. **One machine per run.** All processes of a run see the same machine: the same devices, the same kernel state, the
+   same terminal settings, the same mounts. State that one process changes (a terminal mode, a write to /dev/kmem, a
+   mount) is seen by the next.
+4. **One source of truth for the kernel state.** /dev/kmem, /dev/mem, /dev/swap, a crash dump and the device number of a
+   file are views of one kernel state; they cannot contradict each other.
+5. **Readable descriptions, generated bytes.** A case describes its machine in text; a host tool makes the bytes from
+   the kernel's own layouts (measured with the kernel's compiler) and the name list of the kernel the program reads.
+6. **Never the host.** No guest path reaches a host device; /dev is always WEGA's.
+
+### Layers
+
+```
+ guest system call (open, read, write, lseek, ioctl, stat, mknod, close)
+        |
+ [1] namespace     special files in the guest file system: /dev of the machine, mknod elsewhere -> (type, major, minor)
+        |
+ [2] device switch bdevsw / cdevsw as conf.c: major -> driver; nodev majors: ENXIO
+        |
+ [3] drivers       md, fd, ud, mt, cpu2, rd, mm, sy, sio, lp, usr1..6: open/close/read/write/ioctl, strategy for blocks
+        |
+ [4] backends      storage, stream, terminal, sink, machine memory
+        |
+ [5] machine       the kernel state: physical memory, kernel MMU table, kernel tables, mount table, swap area
+        |
+ [6] run state     shared by all processes of a run: per object a file of the run directory, with locks
+```
+
+**[1] Namespace.** The machine's /dev is a directory of the guest file system made from the installation's table
+(`devtab.wega`, the /dev section of the installation floppy): name, type, mode, owner, group, major, minor, links. It is
+an ordinary directory for the guest: ls, stat, find, chmod, chown, link, unlink, mknod work on it as on WEGA (mknod for
+root only). A special file made by mknod anywhere else is the same device. stat of a special file gives its st_rdev;
+st_dev of every file is the device of the file system it lies on (layer 5, mount table).
+
+**[2] Device switch.** Two tables indexed by major, copied from `conf.c`: block md 0, fd 1, mt 3, cpu2 4, rd 5,
+usr1..6 10..15; character md 0, fd 1, ud 2, mt 3, cpu2 4, rd 5, mm 6, sy 7, sio 8, lp 9, u1..u6 10..15. A major without
+a driver answers ENXIO as nodev. The raw (character) and the block device of a disk are two entries over the same
+driver instance and backend.
+
+**[3] Drivers.** One emulator driver per WEGA driver, written from its source:
+
+| Driver | Majors | Minors | Semantics to carry over |
+|---|---|---|---|
+| md | b0, c0 | partition (devtab: md0 usr, swap 1, md2 root, md3 tmp, md4 z) | partitions of one disk backend: offset and size per minor, EOF and errors at the partition end, block and raw access |
+| fd | b1, c1 | drive (minor & 3) and format (the other bits) | geometry per format, `SHOWFD` (the blocks of the format), the drive's disk changing during a case (operator) |
+| ud | c2 | 0 | the 8-bit part as a stream to its model program, exclusive open |
+| mt | b3, c3 | (from mt.c, step 0) | records and file marks as mt.c has them (not in the installation's /dev: reachable by mknod only) |
+| cpu2, usr1..6, u1..u6 | 4, 10..15 | | ENXIO (no hardware) unless a case configures a model |
+| rd | b5, c5 | | the RAM disk of the kernel: storage in the machine's physical memory |
+| mm | c6 | 0 mem, 1 kmem, 2 null | see "Kernel memory" below |
+| sy | c7 | 0 | /dev/tty: the controlling terminal of the process (the error without one from sys.c, step 0) |
+| sio | c8 | tty0, console (1), tty2..tty7 | terminals with the line discipline and the termio/sgtty state of `tty.c`; each one a terminal backend |
+| lp | c9 | 3, 67 (raw) | output only: a sink the case reads afterwards |
+
+**[4] Backends.** What a driver instance talks to, chosen by the machine description of a case:
+
+- *storage*: a byte array with a size: an image file of the case (read-write or write-protected), sparse, or a part of
+  the machine's memory (rd);
+- *stream*: an external model program (the 8-bit part today, `models/ud8.py`);
+- *terminal*: a scripted terminal (the step's input and output, an operator that types at a text, signals from the
+  keyboard: INT, QUIT); several terminals per run, each with its own state;
+- *sink*: output collected into a file of the case (lp, a terminal nobody reads);
+- *machine memory*: the physical memory of layer 5.
+
+**[5] Machine.** The kernel state as programs can observe it:
+
+- the physical memory (size of the installed RAM; contents sparse) and the kernel's MMU table (segment -> base,
+  limit, attributes);
+- the kernel's tables at the addresses of the symbols of its name list (`/wega` of the root, or the kernel a case
+  names): proc, user blocks, inode, text, file, mount, sio, the counts (`_Nproc`, `_Nmount`, ...), `_swplo`, the clock;
+- the mount table of the run: which device each file system of the guest lies on: the root on md2, the guest /tmp
+  (md3 or the root, to be decided), every mount of a case on its device. st_dev of every stat comes from it; mount and
+  umount change it, and the kernel's mount table in memory with it;
+- the swap area: the partition md1, where a swapped process's image lies at (p_addr + swplo) << 9;
+- the processes of the model: entries of the process table that are no guest processes; a signal to one of them is
+  recorded (today `Z8K_KILLLOG`).
+
+The emulator's own guest processes are not entered into the model (their numbers are host numbers, a case could not
+describe them): open question 2.
+
+**[6] Run state.** Everything that layers 1 to 5 change and that the next process of the run must see is kept in the
+run directory (one per corpus step sequence): the machine memory (a file, mapped), the mount table, terminal
+settings, open counts of exclusive devices, the owners of files, the recorded signals. Access under file locks.
+This replaces the separate variables of today (`Z8K_DEVTAB`, `Z8K_MOUNTS`, `Z8K_CONSOLE_STATE`, `Z8K_OWNERS`,
+`Z8K_KILLLOG`) by one: `Z8K_MACHINE=DIR` (the run directory with its machine description).
+
+### Kernel memory: /dev/mem, /dev/kmem, /dev/swap
+
+From `src/uts/dev/mem.c` and `conf/mch.s` (fpbyte, fkbyte, spbyte, skbyte):
+
+| Device | Offset | Read | Write | Error |
+|---|---|---|---|---|
+| /dev/mem (6/0) | a physical address (24 bits) | the byte of the physical memory | the byte is written | ENXIO behind the installed memory (the bus error caught by `_nofault`) |
+| /dev/kmem (6/1) | a kernel address, segmented as the name list gives it (segment << 24 \| offset, e.g. `_proc` 0x0300df58) | the byte at the physical address the kernel's MMU table gives | the same | ENXIO for a segment that is not mapped or an offset behind its limit |
+| /dev/null (6/2) | | EOF | taken, nothing kept | |
+| /dev/swap (b0/1) | a byte offset in the swap partition | md driver on the disk backend | md driver | md driver (end of the partition) |
+
+- The kernel reads byte by byte (`passc`) and stops at the first fault with ENXIO: a read that crosses into an
+  unmapped area fails as a whole (rdwr returns -1 when u_error is set; to be measured on the source of rdwr).
+- kmem and mem show the same bytes: a user block in core is at p_addr << 8 in /dev/mem and, where the kernel maps it,
+  in /dev/kmem.
+- **The machine image** is one file: the format of a WEGA crash dump as kva.c and kpa.c read it (the MMU table in the
+  first 1024 bytes, the descriptors at 256; the physical memory from 1024). The same file is the backend of /dev/mem and
+  /dev/kmem and the `kcore` argument of `ps -k`, `pstat`, `adb -k`: live and post-mortem views of one machine.
+- Writes (adb -w, kdb) change the machine image of the run; the case compares it afterwards like every other file.
+
+### The machine description of a case and its builder
+
+A text file of the case (or lines `machine:` of the case file), for example:
+
+```
+kernel /wega                                  # the name list the programs read (default: /wega of the root)
+memory 1M                                     # installed RAM
+mount md2 /            md3 /tmp               # the root and the other file systems (device, directory)
+disk md2 image:root.img   md1 image:swap.img  # backends of partitions not given: empty
+terminal console  tty3 user=bob               # terminals with a backend
+proc 0 ppid=0 uid=0 cmd=swapper state=S
+proc 1 ppid=0 uid=0 cmd=init state=S args=/etc/init
+proc 30 ppid=1 uid=100 tty=console cmd=-sh state=S start=599990000
+proc 50 ppid=30 uid=100 tty=tty3 cmd=cat state=S swapped
+inode md2 2 mode=040755 nlink=12 count=3
+file inode=md2:2 flag=read count=1
+text inode=md2:417 count=2
+set _Nmount 8
+raw _sio+16 00 01                             # escape hatch: bytes at a symbol
+```
+
+The builder (`host/tools/mkmachine.py`, one tool for all corpora) makes from it: the machine image (crash dump format:
+MMU table as the shipped kernel sets it up, the tables at the symbol addresses of the name list, pointers between the
+entries resolved: a file entry points to its inode entry, a proc to its text, a process in core to its user block),
+the swap image, the run directory. It takes the layouts of the structures from a table generated once from the kernel
+headers (`src/head/sys`) with the kernel's compiler (sccvk), never written by hand, and the symbol addresses from the
+name list. Values a case leaves out get the defaults of a quiet system (documented in the tool). It replaces
+`host/tools/mkproc.py` and `compare/ps/mkdump.py`.
+
+### What it changes in the corpus runner
+
+The case fields `device:`, `terminal:` and the host lines of mkproc become the machine description; corpusrun.py
+writes the run directory, calls the builder, sets `Z8K_MACHINE`. Every case runs on a machine (the default machine:
+WEGA's /dev, the root on md2, the console, an empty process table with the system processes), so no case sees the
+host's /dev.
 
 ## Steps
 
-1. How the programs address the kernel memory: which symbols (from `nlist("/wega")`), which offsets they `lseek` to on
-   `/dev/kmem` and `/dev/mem` (segmented addresses of the Z8001 kernel or offsets), what they read there and in what size.
-   Measured with `Z8K_SC_TRACE` on the originals (df first). Fixes the model.
-2. The model in the emulator: reads at an address are served from an image of the kernel memory that the case gives
-   (sparse: unset bytes read as 0, or as an error, to be decided by step 1); writes refused (no program of the table
-   writes, to be checked: adb, kdb can).
-3. The description of a case and its host script: kernel symbols from the name list of the `/wega` the program reads,
-   values by type from the headers (a mount entry, a proc entry), the result the image file of the model.
-4. df: the cases above; then ps, pstat, quot, timex, killall, kdb, adb as far as a corpus makes sense; sysgen separately.
+Each step ends with checkall ALL OK. A step that changes the emulator keeps every existing corpus identical (the
+regression), and adds the cases it makes possible (the progress), so the corpora grow with the steps.
+
+0. **Measure (no code).** For every witness of the first table: the system calls on the original (`Z8K_SC_TRACE`, with
+   today's image models): which symbols, offsets, sizes, in which order; what each one does on ENXIO or a short
+   read. The struct layouts (proc, user, inode, text, file, mount, sio/tty) with sccvk from the headers. The partition
+   table of md (offsets and sizes of md0..md4) from md.c. Result: tables in this file. Test: none.
+1. **Run state and machine description.** The run directory, `Z8K_MACHINE`, the description with only what exists
+   today (devices with models, console, mounts, owners); corpusrun.py writes it; the old variables go. Test: all
+   corpora identical (regression only).
+2. **Namespace and device switch.** /dev as a directory of the machine (stat, ls, chmod, chown, link, unlink, mknod),
+   dispatch by (type, major, minor) for every special file, nodev majors ENXIO, the default machine for every case.
+   The existing models become drivers or backends without change of behaviour. Test: regression; new cases: mknod of a
+   device in a case directory and its use (mknod corpus), chmod/chown of a /dev entry; devnm cases with `device:`
+   lines dropped.
+3. **Storage drivers and the mount table.** md with partitions (and swap), fd, rd on storage backends; st_dev from the
+   mount table (root md2), mount and umount updating it. Test: devnm with its real output (`md2 /`, a mounted image),
+   df's arguments by st_dev, clri and dcheck on md partitions; fsck, icheck, ncheck, mount, umount where they wait.
+4. **Machine memory and mm.** The machine image (crash dump format) as backend of mem and kmem with the ENXIO rules,
+   null, writes. ps and killall moved from the three images to one machine image. Test: ps and killall identical;
+   new: ps live listings on the same machine as its `-k` cases, a kernel address behind a limit (the message of ps
+   and pstat), df on its `_Nmount` from the machine.
+5. **The builder.** mkmachine.py with the generated layout table; mkproc.py and mkdump.py replaced by descriptions.
+   Test: ps and killall identical with descriptions; new: df on mounted file systems with free lists (good, `bad free
+   count`, `bad free block` below `s_isize` and at `s_fsize`, `read error`), pstat `-i -x -p -ap -t -f -u` live and on
+   a dump.
+6. **adb -k.** Live kernel and crash dump with registers, `$` commands on kernel data, `-w` writes into the machine
+   image. Test: the adb corpus gets its `-k` part.
+7. **Terminals.** sio with several terminal backends and sy (/dev/tty), the operator per terminal. Test: write and wall
+   to another user's terminal, remote on tty0, rm with a terminal on stdin (175), login and getty as far as 175 allows.
+8. **The rest of the switch.** lp as a sink, mt by mknod (tar, cpio, dump, restor on a tape), cpu2 and usr ENXIO.
+   Test: the cases that these allow; quot, timex, kdb when they are reconstructed.
+9. **Done.** `host/z8k-emu/README.md` describes the architecture (not the history); 175 updated; every witness
+   corpus complete or with a recorded reason.
+
+## Open questions for the owner
+
+1. The form of the machine description: its own text format (as above) or lines of the case file only.
+2. The emulator's own guest processes in the kernel's process table (ps would list itself and its shell) or only
+   the processes of the description (reproducible, as today).
+3. The guest /tmp: its own device (md3, as WEGA mounts /tmp) or part of the root.
+4. Steps 7 and 8 here or in increment 175.
+
+## Done when
+
+- The architecture of this file is built; `host/z8k-emu/README.md` describes it.
+- The corpora of df, ps, pstat, adb, devnm have the cases listed above and pass against the originals in checkall; ps
+  and killall run on machine descriptions.
+- quot, timex, kdb: their cases follow with their reconstruction (noted in 160).
