@@ -156,12 +156,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 5:		/* open */
 		p = a_ptr(&a); i = a_int(&a);
 		gstr(c, p, gp, sizeof gp);
-		if ((k = devlookup(gp)) != -2) {	/* the guest /dev */
-			if (k == -1) return sc_err(c, ENOENT);
-			k = devopen(k, i);
-			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
-		}
 		hp = hostpath(gp, hb, sizeof hb);
+		if ((k = dev_open_file(hp, i)) != -2)	/* a special file: its device through the switch */
+			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		if (i & 0400) {		/* FCREAT, FEXCL, FTRUNC of the kernel's open (sys2.c copen); the mode is the third argument */
 			int cm = a_int(&a);
 			k = open(hp, open_acc(i) | O_CREAT | ((i & 02000) ? O_EXCL : 0) | ((i & 01000) ? O_TRUNC : 0), cm & 0777);
@@ -174,12 +171,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 8:		/* creat */
 		p = a_ptr(&a); i = a_int(&a);
 		gstr(c, p, gp, sizeof gp);
-		if ((k = devlookup(gp)) != -2) {	/* a device is opened for writing; no new name in /dev */
-			if (k == -1) return sc_err(c, EACCES);
-			k = devopen(k, 1);
-			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
-		}
 		hp = hostpath(gp, hb, sizeof hb);
+		if ((k = dev_open_file(hp, 1)) != -2)	/* a special file: its device opened for writing */
+			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		k = open(hp, O_WRONLY | O_CREAT | O_TRUNC, i & 07777);
 		tmplog("creat %s -> %d", gp, k < 0 ? -errno : k);
 		return sc_res(c, k);
@@ -278,15 +272,17 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 13: {	/* time; "time SECONDS" of the machine fixes it (reproducible builds: ver.c is made by chkout from $D$) */
 		long ft;
 		return sc_long(c, run_time(&ft) ? ft : (long)time(NULL)); }
-	case 14:	/* mknod (mkdir uses this for directories) */
+	case 14:	/* mknod (mkdir uses this for directories); a device: a special file (dev.c), the number j = major << 8 | minor */
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a); gstr(c, p, gp, sizeof gp);
 		hp = hostpath(gp, hb, sizeof hb);
-		return sc_res(c, (i & S_IFMT) == S_IFDIR
-			? mkdir(hp, i & 07777)
-			: mknod(hp, i, j));
-	case 15:	/* chmod (of a device of the guest /dev: taken as done) */
+		if ((i & S_IFMT) == S_IFDIR) return sc_res(c, mkdir(hp, i & 07777));
+		if ((i & S_IFMT) == S_IFBLK || (i & S_IFMT) == S_IFCHR) {
+			k = spec_put(hp, (i & S_IFMT) == S_IFBLK ? 'b' : 'c', (j >> 8) & 255, j & 255, i & 07777);
+			return k < 0 ? sc_err(c, -k) : sc_ok(c, 0);
+		}
+		return sc_res(c, mknod(hp, i, j));
+	case 15:	/* chmod */
 		p = a_ptr(&a); i = a_int(&a); gstr(c, p, gp, sizeof gp);
-		if (devlookup(gp) >= 0) return sc_ok(c, 0);
 		return sc_res(c, chmod(hostpath(gp, hb, sizeof hb), i & 07777));
 	case 16:	/* chown: ignored */
 		return sc_ok(c, 0);
@@ -311,18 +307,15 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 18:	/* stat */
 		{ struct stat st; p = a_ptr(&a); p2 = a_ptr(&a);
 		  gstr(c, p, gp, sizeof gp);
-		  if ((k = devlookup(gp)) != -2) {
-			if (k == -1) return sc_err(c, ENOENT);
-			dev_stat(k, &st); put_stat(c, p2, &st); return sc_ok(c, 0);
-		  }
 		  hp = hostpath(gp, hb, sizeof hb);
 		  if (stat(hp, &st) < 0) return sc_err(c, errno);
 		  if (S_ISDIR(st.st_mode)) st.st_size = dirlen(hp);
 		  rootfix(hp, &st);
+		  spec_stat(hp, &st);
 		  put_stat(c, p2, &st); return sc_ok(c, 0); }
 	case 28:	/* fstat */
 		{ struct stat st; i = a_int(&a); p = a_ptr(&a);
-		  if ((k = devfd(i)) >= 0) { dev_stat(k, &st); put_stat(c, p, &st); return sc_ok(c, 0); }
+		  if (dev_fstat(i, &st)) { put_stat(c, p, &st); return sc_ok(c, 0); }
 		  if (fstat(i, &st) < 0) return sc_err(c, errno);
 		  if (S_ISDIR(st.st_mode) && (d = dirof(i)) != NULL) st.st_size = d->len;
 		  rootfix(fdpath(i, hb, sizeof hb), &st);
@@ -368,8 +361,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		p = a_ptr(&a); p2 = a_ptr(&a); gstr(c, p, gp, sizeof gp); gstr(c, p2, gp2, sizeof gp2);
 		mnt_load();
 		if (!*mntf) return sc_err(c, EBUSY);
-		if ((k = devlookup(gp)) < 0) return sc_err(c, ENOENT);
-		if (devent[k].type != 'b') return sc_err(c, ENOTBLK);
+		if ((k = dev_of_path(gp)) < 0) return sc_err(c, -k);	/* getmdev: a block special file */
 		if (strncmp(devent[k].model, "image:", 6)) return sc_err(c, ENXIO);
 		hp = hostpath(gp2, hb, sizeof hb);
 		if (stat(hp, &st) < 0) return sc_err(c, errno);
@@ -409,8 +401,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		int w;
 		p = a_ptr(&a); gstr(c, p, gp, sizeof gp);
 		mnt_load();
-		if ((k = devlookup(gp)) < 0) return sc_err(c, ENOENT);
-		if (devent[k].type != 'b') return sc_err(c, ENOTBLK);
+		if ((k = dev_of_path(gp)) < 0) return sc_err(c, -k);
 		for (i = 0; i < nmnt && mnts[i].ent != k; i++) ;
 		if (i == nmnt) return sc_err(c, EINVAL);
 		if ((pid = fork()) == 0) {
@@ -435,11 +426,14 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		return sc_res(c, utime(hostpath(gp, hb, sizeof hb), &ub)); }
 	case 33:	/* access */
 		p = a_ptr(&a); i = a_int(&a); gstr(c, p, gp, sizeof gp);
-		if ((k = devlookup(gp)) != -2) {	/* the permission of "others" (the guest is not the owner of /dev) */
-			if (k == -1) return sc_err(c, ENOENT);
-			return ((i & 7) & ~(devent[k].mode & 7)) ? sc_err(c, EACCES) : sc_ok(c, 0);
+		hp = hostpath(gp, hb, sizeof hb);
+		{	/* a special file: the permission of "others" (without the user model the guest is not the owner of a device) */
+			struct stat st;
+			Spec sp;
+			if (stat(hp, &st) == 0 && spec_get(hp, &st, &sp))
+				return ((i & 7) & ~(st.st_mode & 7)) ? sc_err(c, EACCES) : sc_ok(c, 0);
 		}
-		return sc_res(c, access(hostpath(gp, hb, sizeof hb), i & 7));
+		return sc_res(c, access(hp, i & 7));
 	case 34: return sc_ok(c, 0);
 	case 36: sync(); return sc_ok(c, 0);
 	case 37: {	/* kill: the guest pid back to the host pid */
@@ -469,14 +463,14 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			int src = i & 0x3F, con = devfd(src) >= 0 && !devof[src] && devfd(src) == console_ent();
 			devclose(j);
 			k = dup2(src, j);
-			if (k >= 0 && devof[src]) devof[k] = devof[src];	/* a copy: only the opener ends a proc model */
-			else if (k > 2 && k < 256 && con) devof[k] = console_ent() + 1;	/* a copy of fd 0, 1, 2 as the console */
+			if (k >= 0 && devof[src]) dev_dup(src, k);	/* a copy: only the opener ends a proc model */
+			else if (k > 2 && k < 256 && con) dev_setcon(k);	/* a copy of fd 0, 1, 2 as the console */
 			if (k >= 0 && k <= 2) stdcon[k] = con || (devof[src] && console_on() && devof[src] - 1 == console_ent());
 			return sc_res(c, k);
 		}
 		k = dup(i);
-		if (k >= 0 && k < 256 && i >= 0 && i < 256 && devof[i]) devof[k] = devof[i];
-		else if (k > 2 && k < 256 && i >= 0 && i <= 2 && devfd(i) >= 0 && devfd(i) == console_ent()) devof[k] = console_ent() + 1;
+		if (k >= 0 && k < 256 && i >= 0 && i < 256 && devof[i]) dev_dup(i, k);
+		else if (k > 2 && k < 256 && i >= 0 && i <= 2 && devfd(i) >= 0 && devfd(i) == console_ent()) dev_setcon(k);
 		else if (k >= 0 && k <= 2) stdcon[k] = 0;
 		return sc_res(c, k);
 	case 42: {	/* pipe */

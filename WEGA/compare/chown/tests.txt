@@ -109,3 +109,23 @@ data
 user: 0 0
 step: chown 5 t.in
 step: chown 6 t.in
+
+# ---- special files (increment 162 step 2) -------------------------------------------------------------------------
+
+== special-file
+# a special file made by /etc/mknod: chown changes its owner as for any file
+-- case
+user: 0 0
+step: /etc/mknod d b 0 2
+host: touch -d @500000000 d
+step: chown 5 d
+step: /bin/ls -ln d
+expect: output contains ' 5 '
+
+== dev-root
+# as root: an entry of the machine's /dev
+-- case
+user: 0 0
+step: chown 7 /dev/null
+step: /bin/ls -ln /dev/null
+expect: output contains ' 7 '

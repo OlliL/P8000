@@ -3,7 +3,11 @@
 ## Status
 
 active (owner's go 2026-11-28). Done: step 0a (cd4a059a: wega.c split; e9af2fec: the Plexus a.out support removed,
-dead for WEGA), step 0 (the measurements below). Next: step 1. Planned 2026-11-24 as
+dead for WEGA), step 0 (the measurements below), step 1 (e23715bb: the run directory `Z8K_MACHINE`, run.c),
+step 2 (the special files, devfs, the switch bdevsw/cdevsw, the drivers drv_*.c, backend.c; new cases of ls, chmod,
+chown; devnm without `device:` lines; the machine's /dev lists in the order of the table, as ttyname finds the console
+before its link tty1). Next: steps 3 and 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
+writes the run directory from the fields user:, time:, device:, terminal:). Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
 
@@ -351,7 +355,11 @@ state), the kernel's errors (ENXIO), writes, /dev never the host's, the live pro
 
 ## Steps
 
-Each step ends with checkall ALL OK (owner 2026-11-28: after every step) and a build without warnings.
+Each step ends with checkall ALL OK (owner 2026-11-28: after every step) and a build without warnings (gcc and clang).
+Exception: steps 3 and 4 share one checkall at the end of step 4 (owner 2026-11-28; a cold checkall takes long, the two
+steps touch different drivers and backends, a failing corpus names its step); while working on them, the corpora of
+their witnesses alone (`host/tools/corpus.sh PROG`) and the emulator tests (`host/z8k-emu/tests/run.sh`) after each
+part. Steps 3 and 4 are still committed separately.
 A step that changes the emulator keeps every existing corpus identical (the regression). The new cases of the corpora
 are written in the step that makes them possible, not before and not collected at the end: steps 0, 0a and 1 change
 no corpus (regression only), from step 2 on each step adds its cases (listed with the step), so the corpora grow

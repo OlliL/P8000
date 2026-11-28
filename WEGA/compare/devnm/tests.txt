@@ -1,6 +1,6 @@
 # The cases of the corpus of devnm (compare/devnm/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: man = src/man/manM/devnm.M, src = src/cmd/devnm.c.
-# Every case has the guest /dev of WEGA (z8k-emu Z8K_DEVTAB: device: of a case): without it /dev would be the host's.
+# Every case runs on WEGA's /dev (the machine of the run, increment 162 step 2).
 # The files of the emulator lie on the host's devices: their st_dev is never the st_rdev of a block device of the
 # table (md0 0/0, md2 0/2, fd... 1/32 and on; the entries of /dev have st_dev 0x0101), so no name is printed under it (increment 175).
 
@@ -10,8 +10,6 @@
 # man: devnm / prints the block device of the file system / ("md2 /" on the machine); src: a name only for a block
 # device whose st_rdev is the st_dev of the argument
 -- case
-device: md2 image:z.img
-host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: devnm /
 expect: exit 0
 
@@ -19,16 +17,12 @@ expect: exit 0
 # man: [names]: every argument in its order
 -- a
 -- case
-device: md2 image:z.img
-host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: devnm / /usr /tmp a .
 expect: exit 0
 
 == device-file
 # src: a device file as argument: its st_dev is that of /dev
 -- case
-device: md2 image:z.img
-host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: devnm /dev/md2 /dev/rmd2 /dev/null
 expect: exit 0
 
@@ -37,8 +31,6 @@ expect: exit 0
 == none
 # src: no argument: nothing, exit 0
 -- case
-device: md2 image:z.img
-host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: devnm
 expect: exit 0
 expect: output is ''
@@ -46,8 +38,6 @@ expect: output is ''
 == missing
 # src: an argument that stat cannot find is passed over without a message
 -- case
-device: md2 image:z.img
-host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: devnm nothere / alsonot
 expect: exit 0
 expect: output is ''
@@ -55,7 +45,5 @@ expect: output is ''
 == relative
 # src: devnm changes to /dev first (chdir): a relative argument is looked up there
 -- case
-device: md2 image:z.img
-host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: devnm md2 rmd2 tty
 expect: exit 0

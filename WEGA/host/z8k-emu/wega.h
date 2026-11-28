@@ -155,18 +155,21 @@ void kidadd(pid_t pid);
 void kiddel(pid_t pid);
 pid_t hostpid(int g);
 int devtab_active(void);
-int devlookup(const char *g0);
 int console_on(void);
 int console_ent(void);
-void dev_stat(int e, struct stat *st);
 int devfd(int fd);
+int dev_fstat(int fd, struct stat *st);
 int conhost(int fd, int wr);
+void dev_dup(int from, int to);
+void dev_setcon(int fd);
+int dev_of_path(const char *gp);
 void devclose(int fd);
 int open_acc(int i);
-int devopen(int e, int mode);
-int devdir(const char *path);
 int devioctl(Z8K *c, int fd, unsigned cmd, Ad p);
+void backend_dup(int from, int to);
 const char *fdpath(int fd, char *buf, size_t n);
+void host_stream_end(int fd);
+int owners_find(const struct stat *st, int *uid, int *gid);
 void um_start(void);
 void um_setown(const struct stat *st, int u, int g);
 void um_exec(const char *hp);
@@ -180,5 +183,7 @@ int run_console(void);
 int run_console_keep(void);
 int run_pids(void);
 const char *run_devtab(char *buf, size_t n);
+
+#include "dev.h"
 
 #endif

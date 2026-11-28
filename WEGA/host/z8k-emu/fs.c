@@ -194,8 +194,14 @@ const char *hostpath(const char *g, char *buf, size_t n)
 		const char *mp = mnt_path(g, buf, n);
 		if (mp) return mp;
 	}
-	if (!strncmp(g, "/dev/", 5) && !(devtab_active() && (!g[5] || !strcmp(g + 5, "."))))
-		return g;	/* the host /dev, unless the guest /dev is a table (then /dev itself is ROOT/dev, listed from it) */
+	if (!strncmp(g, "/dev", 4) && (g[4] == 0 || g[4] == '/')) {	/* the machine's /dev (devfs), else the host's */
+		const char *df = devfs_dir();
+		if (df) {
+			snprintf(buf, n, "%s%s", df, g + 4);
+			return buf;
+		}
+		if (g[4] == '/') return g;
+	}
 	if (!strncmp(g, "/tmp", 4) && (g[4] == 0 || g[4] == '/')) {
 		if (*guesttmp()) {
 			snprintf(buf, n, "%s%s", guesttmp(), g + 4);
@@ -272,7 +278,6 @@ long dirlen(const char *path)
 	long n = 2;
 	const char *ov = getenv("Z8K_OVERLAY");
 	size_t ol = ov ? strlen(ov) : 0;
-	if (devdir(path)) return (2 + ndevname) * 16L;
 	if (!(dp = opendir(path))) return 0;
 	while ((de = readdir(dp)) != NULL && nn < 2048) {
 		if (!strcmp(de->d_name, ".") || !strcmp(de->d_name, "..") || !strncmp(de->d_name, ".wh.", 4) || !strcmp(de->d_name, ".wegafs-manifest.tsv")) continue;
@@ -304,6 +309,53 @@ long dirlen(const char *path)
 	return n * 16;
 }
 
+/* path (a real path) is the machine's /dev */
+static int is_devfs(const char *rp)
+{
+	char rd[PATH_MAX];
+	return devfs_dir() && realpath(devfs_dir(), rd) && !strcmp(rp, rd);
+}
+
+/* the host directory path is the guest's / (ROOT, or the directory of / in the layer) */
+static int is_groot(const char *path)
+{
+	char rp[PATH_MAX], ro[PATH_MAX];
+	const char *ov = getenv("Z8K_OVERLAY");
+	if (!realpath(path, rp)) return 0;
+	if (!strcmp(rp, realroot())) return 1;
+	return ov && *ov && realpath(ov, ro) && !strcmp(rp, ro);
+}
+
+typedef struct { char name[64]; ino_t ino; int rank; } DevfsEnt;
+
+static int devfs_cmp(const void *a, const void *b)
+{
+	const DevfsEnt *x = a, *y = b;
+	return x->rank - y->rank;
+}
+
+/* the entries of the machine's /dev in the order of WEGA's /dev (devfs_rank); readdir of the host has its own order */
+static int devfs_entries(DIR *dp, DevfsEnt **out)
+{
+	struct dirent *de;
+	DevfsEnt *v = NULL, *nv;
+	int n = 0, extra = 0;
+	while ((de = readdir(dp)) != NULL) {
+		int r;
+		if (!strcmp(de->d_name, ".") || !strcmp(de->d_name, "..")) continue;
+		if (!(nv = realloc(v, (n + 1) * sizeof *v))) break;
+		v = nv;
+		snprintf(v[n].name, sizeof v[n].name, "%.63s", de->d_name);
+		v[n].ino = de->d_ino;
+		r = devfs_rank(de->d_name);
+		v[n].rank = r >= 0 ? r : NDEV + extra++;
+		n++;
+	}
+	if (n > 1) qsort(v, n, sizeof *v, devfs_cmp);
+	*out = v;
+	return n;
+}
+
 void dirload(int fd, const char *path)
 {
 	struct stat st, st2;
@@ -312,39 +364,15 @@ void dirload(int fd, const char *path)
 	Dir *d;
 	const char *name, *dd;
 	char sub[PATH_MAX], ddb[PATH_MAX], rp[PATH_MAX];
-	int k;
+	int k, ndv = -1, idv = 0;
+	DevfsEnt *dv = NULL;
 
 	if (fstat(fd, &st) < 0 || !S_ISDIR(st.st_mode) || !(dp = opendir(path)))
 		return;
+	if (realpath(path, rp) && is_devfs(rp)) ndv = devfs_entries(dp, &dv);
 	if (!(d = calloc(1, sizeof *d))) {
 		closedir(dp);
-		return;
-	}
-	if (devdir(path)) {	/* the guest /dev from the table */
-		int n;
-		for (k = 0; k < 2 + ndevname; k++) {
-			unsigned ino;
-			if (k < 2) {
-				snprintf(sub, sizeof sub, "%s/%s", path, k ? ".." : ".");
-				if (stat(sub, &st) < 0) continue;
-				ino = ino16(st.st_ino);
-				name = k ? ".." : ".";
-			} else {
-				ino = devent[devname[k - 2].ent].ino;
-				name = devname[k - 2].name;
-			}
-			if (!(d->buf = realloc(d->buf, d->len + 16))) break;
-			memset(d->buf + d->len, 0, 16);
-			d->buf[d->len] = ino >> 8;
-			d->buf[d->len + 1] = ino;
-			n = strlen(name);
-			memcpy(d->buf + d->len + 2, name, n < 14 ? n : 14);
-			d->len += 16;
-		}
-		closedir(dp);
-		d->fd = fd;
-		d->next = dirs;
-		dirs = d;
+		free(dv);
 		return;
 	}
 	for (k = 0; ; k++) {
@@ -353,12 +381,19 @@ void dirload(int fd, const char *path)
 			snprintf(sub, sizeof sub, "%s/%s", path, name);
 			if (k && (dd = dotdot(sub, ddb, sizeof ddb)) != NULL && sub[0] != '/') ;	/* relative: the guest's .. */
 			else dd = sub;
-			if (k && realpath(path, rp) && ((*realtmp() && !strcmp(rp, realtmp())) || !strcmp(rp, realroot())))
-				dd = realroot();	/* the parent of the guest /tmp and of / is / */
+			if (k && realpath(path, rp) && ((*realtmp() && !strcmp(rp, realtmp())) || !strcmp(rp, realroot()) || is_devfs(rp)))
+				dd = realroot();	/* the parent of the guest /tmp, of the machine's /dev and of / is / */
 			if (stat(dd, &st) < 0) continue;
 		} else {
-			if (!(de = readdir(dp))) break;
-			name = de->d_name;
+			if (ndv >= 0) {	/* the machine's /dev: in the order of the table */
+				if (idv >= ndv) break;
+				name = dv[idv].name;
+				st.st_ino = dv[idv++].ino;
+			} else {
+				if (!(de = readdir(dp))) break;
+				name = de->d_name;
+				st.st_ino = de->d_ino;
+			}
 			if (!strcmp(name, ".") || !strcmp(name, "..")) continue;
 			if (!strncmp(name, ".wh.", 4)) continue;	/* a whiteout of the layer (layer_whiteout) */
 			/* the host's manifest of the tree is no file of the guest: its name is longer than 14, pwd cannot stat it */
@@ -367,7 +402,6 @@ void dirload(int fd, const char *path)
 				snprintf(sub, sizeof sub, "%s/%s", path, name);
 				if (!strcmp(sub, rootlogf)) continue;
 			}
-			st.st_ino = de->d_ino;
 #ifdef __APPLE__
 			/* a firmlink (/private, /Users) lists the inode of the entry, stat gives the one of its target: pwd of the guest
 			   compares them */
@@ -377,6 +411,8 @@ void dirload(int fd, const char *path)
 			if (*realtmp() && !strcmp(name, "tmp") && realpath(path, rp) && !strcmp(rp, realroot()) &&
 			    stat(realtmp(), &st2) == 0)
 				st.st_ino = st2.st_ino;	/* / lists tmp with the inode of the guest /tmp */
+			if (!strcmp(name, "dev") && is_groot(path) && devfs_dir() && stat(devfs_dir(), &st2) == 0)
+				st.st_ino = st2.st_ino;	/* and dev with the inode of the machine's /dev */
 		}
 		if (!(d->buf = realloc(d->buf, d->len + 16)))
 			break;
@@ -387,6 +423,7 @@ void dirload(int fd, const char *path)
 		d->len += 16;
 	}
 	closedir(dp);
+	free(dv);
 	{	/* a directory of the Z8K_OVERLAY layer that is in ROOT too lists both: the names of ROOT it does not hold are added */
 		const char *ov = getenv("Z8K_OVERLAY");
 		size_t ol = ov ? strlen(ov) : 0;
@@ -409,8 +446,14 @@ void dirload(int fd, const char *path)
 						if (!strncmp((char *)d->buf + i + 2, name, 14) && strlen(name) <= 14) { have = 1; break; }
 					if (have || !(d->buf = realloc(d->buf, d->len + 16))) continue;
 					memset(d->buf + d->len, 0, 16);
-					d->buf[d->len] = ino16(de->d_ino) >> 8;
-					d->buf[d->len + 1] = ino16(de->d_ino);
+					{
+						ino_t in = de->d_ino;
+						struct stat sd;
+						if (!strcmp(name, "dev") && is_groot(path) && devfs_dir() && stat(devfs_dir(), &sd) == 0)
+							in = sd.st_ino;	/* the machine's /dev, as above */
+						d->buf[d->len] = ino16(in) >> 8;
+						d->buf[d->len + 1] = ino16(in);
+					}
 					memcpy(d->buf + d->len + 2, name, strnlen(name, 14));
 					d->len += 16;
 				}

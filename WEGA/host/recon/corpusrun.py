@@ -673,8 +673,8 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
                 f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
     if case.get('time'):	# the clock of the guest: file times and dates do not change between runs
         mach.append('time %s' % case['time'])
+    write_devtab(case, rd, os.path.join(md, 'dev'))	# every case on WEGA's /dev (the default machine), never the host's
     if case.get('devices') or case.get('terminal'):
-        write_devtab(case, rd, os.path.join(md, 'dev'))
         if case.get('terminal') == 'console':
             mach.append('console keep' if getattr(cfg, 'CONSOLE_KEEP', False) else 'console')	# keep: one console for the case
     if getattr(cfg, 'PIDS', False):	# the process numbers of a step the same in every run (made new per step below)

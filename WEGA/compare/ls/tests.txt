@@ -203,3 +203,40 @@ d unreadable
 step: ls -z
 -- expect
 usage: ls [-1ACDFRacdfgilmnqrstux] [files]
+
+# ---- special files (increment 162 step 2: the machine's /dev, special files in any directory) -----------------------
+
+== dev-entries
+# man: -l: for a special file the major and minor number instead of the size, the type b or c first; the machine's /dev
+# is WEGA's (devtab.wega): console c 8 1, null c 6 2, md2 b 0 2 with its second name root
+-- case
+step: ls -l /dev/console /dev/null /dev/md2 /dev/root
+expect: output contains '8,  1'
+expect: output contains '6,  2'
+expect: output contains '0,  2'
+
+== dev-list
+# src pdirectory: /dev read as a directory, the names sorted
+-- case
+step: ls /dev
+expect: output contains 'console'
+expect: output contains 'rmd2'
+
+== mknod-special
+# a special file made by /etc/mknod (as root; mknod.c: mode 020666 less the umask 022) in the case directory: c, 6, 2
+-- case
+user: 0 0
+step: /etc/mknod d c 6 2
+host: touch -d @500000000 d
+step: ls -l d
+expect: output contains 'crw-r--r--'
+expect: output contains '6,  2'
+
+== mknod-block
+-- case
+user: 0 0
+step: /etc/mknod b b 0 4
+host: touch -d @500000000 b
+step: ls -l b
+expect: output contains 'brw-r--r--'
+expect: output contains '0,  4'

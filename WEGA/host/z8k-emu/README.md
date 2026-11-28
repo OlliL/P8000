@@ -35,7 +35,7 @@ part of this repository; see `../KNOWLEDGE.md`, section "Inputs".
 | `Z8K_TMPDIR=DIR` (host environment) | the guest `/tmp` is DIR instead of `ROOT/tmp` (checkall gives each run its own, so that parallel runs do not share it) |
 | `Z8K_ROOTLOG=FILE` (host environment) | every guest path looked up below ROOT (not `/tmp`, `/dev`) is appended to FILE, one per line (a relative FILE is taken from the starting directory; opened per line, so the guest never sees its descriptor): the files of the tree a run depends on, measured by the corpus runner |
 | `Z8K_MACHINE=DIR` (host environment) | the machine of the run (increment 162, `run.c`): the directory that every process of a run shares. `DIR/machine` describes it, one line each: `user UID GID` (the user model, see "Users"), `time SECONDS` (the system call `time` returns it: reproducible `$D$` of `chkout`; the guest zone is EST), `console` (the minimal terminal), `console keep` (its settings in `DIR/console`), `pids` (the process numbers in `DIR/pids`). The other files are the state of the run: `dev` the guest /dev, `mounts` the mounted file systems, `owners` the owners of the files, `kill.log` the signals to the model's processes. Without it: the host's clock and /dev, no user model, no console. |
-| the file `dev` of the machine | the guest `/dev` is this table: the guest `/dev` is the table FILE (increment 117): `devtab.wega` (WEGA's /dev from the installation, names, types, majors, minors) and lines `model NAME KIND[:ARG] [excl] [console]`; a directory read of `/dev` lists the table, `stat`/`fstat` give type and numbers, `open` goes to the model: `image:FILE` (a floppy image), `host:PATH` (a host file such as /dev/null), `proc:CMD` (a byte stream to a model program: write sends, read waits for one byte and returns what is there, as the ud driver; close ends the stream and waits for the model), `console` (an open of it reads the host fd 0 and writes the host fd 1, as a terminal does on one descriptor: fse opens `/dev/tty` O_RDWR); `excl` allows one open at a time, `console` only with the console as controlling terminal (udopen); no model: ENXIO; a name not in the table: ENOENT. Without it `/dev/...` is the host's. |
+| the file `dev` of the machine | the guest's devices (increment 162, see "Devices"): the table of `devtab.wega` (WEGA's /dev from the installation: names, types, modes, owners, majors, minors) and lines `model NAME KIND[:ARG] [excl] [console]` that give a device its model: `image:FILE`, `host:PATH`, `proc:CMD`, `console`. Without it the guest sees the host's /dev (outside the corpora: builds, the emulator's tests). |
 | `console` of the machine | the minimal terminal: fds 0, 1, 2 are `/dev/console` (with the file dev): `isatty`, `ttyname` and the tty ioctls (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA...) work and keep their settings; the bytes are still the step's stdin and output. A descriptor 0, 1, 2 that the guest closes or replaces is no console any more (csh does that); a dup of it is the console. Default settings are the model's (B9600, erase #, kill @, ECHO |
 | `console keep` of the machine | the settings of the console (sgtty, tchars, termio) are kept in the file console of the machine, read before every get ioctl and written after every set: every process of the run (a fork is a host fork) and every later run with the same FILE sees them (corpusrun.py: `CONSOLE_KEEP` of a corpus). Without it the settings belong to one process. |
 | `-e NAME=VALUE` | add a variable to the guest environment (default: `PATH=/bin:/usr/bin`, `HOME=/`) |
@@ -161,6 +161,24 @@ super-user in this kernel: /etc/mount is set-user-id root). The block device mus
 file system: mount unpacks it (`host/tools/wegafs.py extract`, `Z8K_WEGAFS` its path) into mounts.ENTRY of the machine, and the guest
 paths below the directory are those below it; with a user model the owners come from the file system. Read only: what is
 written there is lost at umount, the image does not change. Not modelled: ".." above the mounted directory.
+
+## Devices (increment 162)
+
+The kernel's structure (`src/uts/conf/conf.c`, `src/uts/dev`), in the files of the emulator (`dev.h`):
+
+- A special file is a host file of exactly 32 bytes, one record `#z8k-emu special file c 006 001` and a newline (type
+  `b` or `c`, major and minor in three digits). Any other file is a plain file. stat gives the guest S_IFBLK or
+  S_IFCHR, st_rdev from the record, size 0, the mode bits of the host file, the owner of the owners of the machine;
+  open goes through the switch, never to the record. So mknod makes one in any directory (the super-user only with
+  the user model), and link, rename, unlink, chmod, chown and the directory read are those of every file (`dev.c`).
+- The machine's /dev is the directory `devfs` of the run directory: the first process of a run makes it from the
+  table `dev` (one special file per name, a link per further name, the modes and owners of the table, the times 0),
+  under a lock on the description; the guest path `/dev` is mapped to it. Its entries have st_dev 0x0101; `/` lists
+  `dev` with its inode, and its `..` is `/`.
+- The switch (`devsw.c`): bdevsw and cdevsw by major as conf.c. Drivers: md (0), fd (1, SHOWFD), ud (2), mm (6), sy
+  (7), sio (8: the console, its tty ioctls), lp (9) (`drv_*.c`); the majors of conf.c the emulator has no driver for
+  (mt, cpu2, rd, usr1..6) give ENXIO, as a nodev major. A special file whose numbers are no device of the table: ENXIO.
+- The drivers open the model of their device (`backend.c`); reads and writes go to the host fd the open gave.
 
 ## Floppies
 
