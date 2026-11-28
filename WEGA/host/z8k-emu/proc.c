@@ -14,10 +14,14 @@ static int gpid_host(pid_t pid) { return pid <= 0 ? (int)pid : (int)((pid - 1) %
  */
 const char *piddir(void)
 {
-	static const char *d;
-	static int done;
-	if (!done) { done = 1; d = getenv("Z8K_PIDDIR"); if (d && !*d) d = NULL; }
-	return d;
+	static char d[PATH_MAX];
+	static int done, on;
+	if (!done) {	/* the machine of the run: "pids"; DIR/pids may be a link to the directory of a step: taken as it is now */
+		char l[1100];
+		done = 1;
+		on = run_pids() && run_file("pids", l, sizeof l) && realpath(l, d) != NULL;
+	}
+	return on ? d : NULL;
 }
 
 int my_g, fork_k;	/* the guest number of this process (0: not known yet) and how many times it has forked */

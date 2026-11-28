@@ -35,7 +35,8 @@ static pid_t devpid[256];		/* per fd: the process that opened the proc model (on
 
 static void devtab_load(void)
 {
-	const char *f = getenv("Z8K_DEVTAB");
+	char fb[1100];
+	const char *f = run_devtab(fb, sizeof fb);	/* the /dev of the machine of the run (run.c): its file dev */
 	FILE *fp;
 	char line[800], t[16], n[64], m[600];
 	unsigned mo, u, g, ma, mi;
@@ -116,7 +117,7 @@ int devlookup(const char *g0)
 int console_on(void)
 {
 	static int on = -1;
-	if (on < 0) { const char *s = getenv("Z8K_CONSOLE"); on = s && *s == '1'; }
+	if (on < 0) on = run_console();
 	return on;
 }
 
@@ -302,9 +303,10 @@ static uint8_t con_termio[18] = { 0x05, 0x26, 0x00, 0x05, 0x00, 0xbd, 0x00, 0x3b
 static const char *con_statefile(void)
 {
 	static int done;
-	static const char *f;
-	if (!done) { done = 1; f = getenv("Z8K_CONSOLE_STATE"); if (f && !*f) f = NULL; }
-	return f;
+	static char f[1100];
+	static int on;
+	if (!done) { done = 1; on = run_console_keep() && run_file("console", f, sizeof f); }	/* "console keep" */
+	return on ? f : NULL;
 }
 
 static void con_load(void)

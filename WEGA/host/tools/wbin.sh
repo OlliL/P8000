@@ -7,7 +7,9 @@ for t in cc scc cas as ld sld gld ar yacc chkout; do
 	case $t in yacc) g=/usr/bin/$t ;; *) g=/bin/$t ;; esac
 	case $t in
 	# chkout writes the time of the checkout into ver.c ($D$): the kernel's date as in the shipped wega, 10.03.1989 09:57:01 (guest zone EST)
-	chkout) printf '#!/bin/sh\nZ8K_TIME=605545021 exec %s -r %s %s "$@"\n' $emu $wega $g > $d/$t ;;
+	# (the clock of a machine of its own: z8k-emu Z8K_MACHINE, a description with "time"; nothing is written there)
+	chkout) mkdir -p $d/chkout.machine && echo 'time 605545021' > $d/chkout.machine/machine
+		printf '#!/bin/sh\nZ8K_MACHINE=%s/chkout.machine exec %s -r %s %s "$@"\n' `cd $d && pwd` $emu $wega $g > $d/$t ;;
 	*) printf '#!/bin/sh\nexec %s -r %s %s "$@"\n' $emu $wega $g > $d/$t ;;
 	esac
 	chmod +x $d/$t

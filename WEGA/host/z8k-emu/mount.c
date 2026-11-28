@@ -17,11 +17,7 @@ void mnt_load(void)
 	struct stat st;
 	FILE *f;
 	if (!*mntf) {
-		const char *e = getenv("Z8K_MOUNTS");
-		char cwd[1024];
-		if (!e || !*e) return;
-		if (e[0] == '/' || !getcwd(cwd, sizeof cwd)) snprintf(mntf, sizeof mntf, "%s", e);
-		else snprintf(mntf, sizeof mntf, "%s/%s", cwd, e);
+		if (!run_file("mounts", mntf, sizeof mntf)) { mntf[0] = 0; return; }	/* the file mounts of the machine of the run */
 	}
 	if (stat(mntf, &st) < 0) { nmnt = 0; memset(&last, 0, sizeof last); return; }
 	if (st.st_mtim.tv_sec == last.st_mtim.tv_sec && st.st_mtim.tv_nsec == last.st_mtim.tv_nsec &&

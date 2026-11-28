@@ -25,13 +25,13 @@ the hand-written cases compare/NAME/cases/CASE/ (a file `case`, the starting fil
                       set; each line its own shell)
 The whole run has umask 022 (main: the starting files written here, every step and host line), whatever the umask of
 the caller: the modes of the files are not in the keys of the store.
-  terminal: console   the minimal terminal (z8k-emu Z8K_CONSOLE): stdin/out of the steps are the console for isatty,
+  terminal: console   the minimal terminal (z8k-emu: the machine's console): stdin/out of the steps are the console for isatty,
                       ttyname, the tty ioctls; /dev/console and /dev/tty are it. Its settings belong to one process (a fork
                       is a host fork); with CONSOLE_KEEP = True in corpus.py they belong to the case: every process and
-                      step of it sees what one of them set (z8k-emu Z8K_CONSOLE_STATE, a file beside the case directory)
-  device: driveN FILE | ud | NAME KIND:ARG [excl] [console]   the guest /dev (z8k-emu Z8K_DEVTAB; write_devtab below):
+                      step of it sees what one of them set (z8k-emu: "console keep", the file console of the machine)
+  device: driveN FILE | ud | NAME KIND:ARG [excl] [console]   the guest /dev (z8k-emu: the file dev of the machine; write_devtab below):
                       a floppy image of the case directory as drive N, the 8-bit part behind /dev/ud, any device model
-  time: SECONDS       the clock of the guest stands at SECONDS since 1970 (z8k-emu Z8K_TIME): times written to files or
+  time: SECONDS       the clock of the guest stands at SECONDS since 1970 (z8k-emu: "time" of the machine): times written to files or
                       printed do not change between the runs
   signal: SIG after SECONDS | signal: SIG at 'TEXT'
                       (after a step) the signal SIG (a WEGA name: INT QUIT ... USR1, or a number) to the process group
@@ -48,7 +48,7 @@ the caller: the modes of the files are not in the keys of the store.
                       puts the disk FILE into drive N (the disk stays in it for the next steps),
                       types TEXT (\n a newline) on the standard input; the stdin of the step stays open until the
                       last action (then a signal: comes, if any)
-  user: UID GID       the steps run as the WEGA user UID, group GID (z8k-emu Z8K_UID: the kernel's permission rules,
+  user: UID GID       the steps run as the WEGA user UID, group GID (z8k-emu: "user" of the machine: the kernel's permission rules,
                       root is 0; the owners of the files: those of the case belong to UID, GID, those of ROOT to root;
                       host/z8k-emu/README.md, "Users"); the candidate belongs to root as the original in the tree; a
                       native candidate (host) does not run the case
@@ -497,8 +497,8 @@ def script_shell(prog, rd, overlay):
     return None
 
 
-def write_devtab(case, rd):
-    """the guest /dev of a run (z8k-emu Z8K_DEVTAB): WEGA's /dev (devtab.wega) and the models the case names:
+def write_devtab(case, rd, p):
+    """the guest /dev of a run (z8k-emu: the file dev of the machine, written to p): WEGA's /dev (devtab.wega) and the models the case names:
     device: driveN FILE [ro]   every floppy device of drive N (fd(4): minor & 3) reads and writes the image FILE; ro: the
                           disk is write protected for the 8-bit part (FORMAT, COPYDISK, W: error C3)
     device: ud            /dev/ud is the 8-bit part (models/ud8.py) with the drives of the case; what the 8-bit part
@@ -555,7 +555,6 @@ def write_devtab(case, rd):
             if kind == 'image':
                 arg = os.path.join(rd, arg)
             lines.append('model %s %s:%s %s' % (ws[0], kind, arg, ' '.join(ws[2:])))
-    p = rd + '.devtab'
     with open(p, 'w') as f:
         f.write(tab + '\n'.join(lines) + '\n')
     return p
@@ -649,50 +648,48 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         dest = os.path.join(overlay, f)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         shutil.copy2(os.path.join(RUNROOT, f), dest)
-    for old in glob.glob(rd + '.mounts*'):	# the file systems mounted by a run before (z8k-emu Z8K_MOUNTS)
-        if os.path.isdir(old):
-            subprocess.run(['chmod', '-R', 'u+rwx', old], stderr=subprocess.DEVNULL)
-            shutil.rmtree(old, ignore_errors=True)
-        else:
-            os.remove(old)
+    # the machine of the run (z8k-emu Z8K_MACHINE, host/z8k-emu/run.c): a directory of its own per run, the description in
+    # its file machine, the state the processes of the run share (dev, mounts, owners, console, kill.log, pids)
+    md = rd + '.machine'
+    if os.path.isdir(md):
+        subprocess.run(['chmod', '-R', 'u+rwx', md], stderr=subprocess.DEVNULL)	# the trees a mount unpacked
+        shutil.rmtree(md, ignore_errors=True)
+    os.makedirs(md)
+    mach = []
     env = dict(os.environ)
+    env['Z8K_MACHINE'] = md
     env['Z8K_OVERLAY'] = overlay
-    env['Z8K_MOUNTS'] = rd + '.mounts'
     env['Z8K_WEGAFS'] = os.path.join(REPO, 'host', 'tools', 'wegafs.py')
-    env['Z8K_KILLLOG'] = rd + '.kill.log'	# the signals to the numbers of a process table model (z8k-emu); the host: lines read it
+    env['Z8K_KILLLOG'] = os.path.join(md, 'kill.log')	# for the host: lines: the signals to the numbers of a process table model
+    env['Z8K_MOUNTS'] = os.path.join(md, 'mounts')	# for the host: lines: the table of the mounts, the trees beside it (mounts.N)
     env['Z8K_ROOTLOG'] = rd + '.rootlog'	# beside the case directory: a program that reads its directory must not see it
-    if case.get('user'):	# the user model of the emulator: the ids, the owners of the files (a table beside the case)
-        env['Z8K_UID'], env['Z8K_GID'] = str(case['user'][0]), str(case['user'][1])
-        env['Z8K_OWNERS'] = rd + '.owners'
-        if os.path.exists(env['Z8K_OWNERS']):
-            os.remove(env['Z8K_OWNERS'])
+    if case.get('user'):	# the user model of the emulator: the ids, the owners of the files (the file owners of the machine)
+        mach.append('user %d %d' % (case['user'][0], case['user'][1]))
         if side != 'orig':	# the candidate belongs to root as the original in the tree does, with the original's
             cand = os.path.join(progdir, cfg.PROG)	# mode (its set-user-id bit: mv, rmdir; the build does not set it)
             os.chmod(cand, os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)
             st = os.stat(cand)
-            with open(env['Z8K_OWNERS'], 'a') as f:
+            with open(os.path.join(md, 'owners'), 'a') as f:
                 f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
-    if case.get('time'):	# the clock of the guest (z8k-emu Z8K_TIME): file times and dates do not change between runs
-        env['Z8K_TIME'] = case['time']
+    if case.get('time'):	# the clock of the guest: file times and dates do not change between runs
+        mach.append('time %s' % case['time'])
     if case.get('devices') or case.get('terminal'):
-        env['Z8K_DEVTAB'] = write_devtab(case, rd)
+        write_devtab(case, rd, os.path.join(md, 'dev'))
         if case.get('terminal') == 'console':
-            env['Z8K_CONSOLE'] = '1'
-            if getattr(cfg, 'CONSOLE_KEEP', False):	# one console for the whole case: what a step sets, a later one sees
-                env['Z8K_CONSOLE_STATE'] = rd + '.console'
+            mach.append('console keep' if getattr(cfg, 'CONSOLE_KEEP', False) else 'console')	# keep: one console for the case
+    if getattr(cfg, 'PIDS', False):	# the process numbers of a step the same in every run (made new per step below)
+        mach.append('pids')
+    with open(os.path.join(md, 'machine'), 'w') as f:
+        f.write(''.join(l + '\n' for l in mach))
     if getattr(cfg, 'IN_TMP', False):	# the case directory is /tmp/NAME of the guest (pwd works: z8k-emu, Z8K_TMPDIR)
         env['Z8K_TMPDIR'] = os.path.dirname(rd)
-    else:	# the guest /tmp of this run only: the process numbers are the same in every run (Z8K_PIDDIR), so the temporary names
+    else:	# the guest /tmp of this run only: the process numbers are the same in every run (pids), so the temporary names
         td = rd + '.gtmp'	# of the programs (cc.100.s) would be the same in parallel runs that share a /tmp
         shutil.rmtree(td, ignore_errors=True)
         os.makedirs(td)
         env['Z8K_TMPDIR'] = td
     if os.path.exists(rd + '.rootlog'):
         os.remove(rd + '.rootlog')
-    if os.path.exists(rd + '.console'):	# CONSOLE_KEEP: each run starts with the console as the model has it
-        os.remove(rd + '.console')
-    if os.path.exists(rd + '.kill.log'):
-        os.remove(rd + '.kill.log')
     env.pop('TZ', None)
     env['LC_ALL'] = 'C'
     genv = dict(case['env'])
@@ -742,11 +739,12 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             else:
                 args += ['-r', RUNROOT, '-0', argv[0], prog] + argv[1:]	# argv[0] the word, as the shell gives it
             e = dict(env)
-            if getattr(cfg, 'PIDS', False):	# PIDS = True: the guest's process numbers of a step are the same in every run (z8k-emu Z8K_PIDDIR:
-                pd = '%s.pids%d' % (rd, i)	# 100, then by the tree of forks). Only for the corpora that need it (passwd's salt, the model of
-                shutil.rmtree(pd, ignore_errors=True)	# the process table): the names of temporary files (/tmp/cc.100.s) are then the same
-                os.makedirs(pd)	# in every run, too, and runs that share a /tmp (IN_TMP) clash
-                e['Z8K_PIDDIR'] = pd
+            if getattr(cfg, 'PIDS', False):	# PIDS = True: the guest's process numbers of a step are the same in every run (the
+                pd = os.path.join(md, 'pids.%d' % i)	# machine's pids: 100, then by the tree of forks), a directory per step: the link pids
+                os.makedirs(pd)	# points to it (a process of an earlier step still running keeps the directory it began with: run.c). Only for the
+                ln = os.path.join(md, 'pids.link')	# corpora that need it (passwd's salt, the model of the process table): the names of
+                os.symlink(os.path.basename(pd), ln)	# temporary files (/tmp/cc.100.s) are then the same in every run, and runs that share
+                os.replace(ln, os.path.join(md, 'pids'))	# a /tmp (IN_TMP) clash
         args = ['sh', '-c', 'umask 022; exec "$@"', 'sh'] + args	# every step with umask 022 (the modes of new files)
         fin = open(os.path.join(rd, st['stdin']), 'rb') if st['stdin'] else None
         try:

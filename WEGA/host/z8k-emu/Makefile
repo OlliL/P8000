@@ -5,8 +5,8 @@ CFLAGS ?= -O2 -Wall
 all: z8k-emu
 
 # the WEGA side, one file per subject (increment 162): main, the system call entry, s.out, the file system, mounts,
-# signals, processes, devices, users, the host differences
-WEGA_SRC = main.c sys.c sout.c fs.c mount.c sig.c proc.c dev.c user.c host.c
+# signals, processes, devices, users, the machine of a run, the host differences
+WEGA_SRC = main.c sys.c sout.c fs.c mount.c sig.c proc.c dev.c user.c run.c host.c
 
 z8k-emu: z8k.c epu.c fpe_gen.c $(WEGA_SRC) z8k.h z8k_int.h wega.h host.h
 	$(CC) $(CFLAGS) -o $@ z8k.c epu.c $(WEGA_SRC)

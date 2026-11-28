@@ -172,4 +172,13 @@ void um_setown(const struct stat *st, int u, int g);
 void um_exec(const char *hp);
 int um_call(Z8K *c, unsigned n);
 
+/* run.c: the machine of the run (Z8K_MACHINE) */
+const char *run_file(const char *name, char *buf, size_t n);
+int run_user(int *uid, int *gid);
+int run_time(long *secs);
+int run_console(void);
+int run_console_keep(void);
+int run_pids(void);
+const char *run_devtab(char *buf, size_t n);
+
 #endif

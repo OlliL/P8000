@@ -1,4 +1,4 @@
-/* Z8K_PIDDIR (tests/pidfork.env): the process numbers of the guest are the same in every run: 100 for the first process, for a
+/* pids of the machine (tests/pidfork.machine, z8k-emu Z8K_MACHINE): the process numbers of the guest are the same in every run: 100 for the first process, for a
    child a number made of its parent's number and the count of the parent's forks (the numbers 7051 and 7209 of the .out), wait gives the number of the child, getppid that of the parent, kill reaches a child by its number */
 #include <stdio.h>
 #include <signal.h>

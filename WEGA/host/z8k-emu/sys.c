@@ -275,9 +275,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			else if (gcwd[0]) { snprintf(abs, sizeof abs, "%s/%s", gcwd, gp); gcwd_normalize(gcwd, sizeof gcwd, abs); }
 		}
 		return sc_res(c, r); }
-	case 13: {	/* time; Z8K_TIME=seconds fixes it (reproducible builds: ver.c is made by chkout from $D$) */
-		const char *ft = getenv("Z8K_TIME");
-		return sc_long(c, ft ? strtol(ft, NULL, 0) : (long)time(NULL)); }
+	case 13: {	/* time; "time SECONDS" of the machine fixes it (reproducible builds: ver.c is made by chkout from $D$) */
+		long ft;
+		return sc_long(c, run_time(&ft) ? ft : (long)time(NULL)); }
 	case 14:	/* mknod (mkdir uses this for directories) */
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a); gstr(c, p, gp, sizeof gp);
 		hp = hostpath(gp, hb, sizeof hb);
@@ -446,9 +446,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		pid_t hp;
 		i = a_int(&a); j = a_int(&a);
 		if ((hp = hostpid((int16_t)i)) == -1) {
-			/* Z8K_KILLLOG=FILE: the processes of the process table model (the kmem image of ps) are no host processes: a signal to a
-			   number that no guest process has is written to FILE ("PID SIG") and granted; kill with the signal 0 only asks */
-			const char *kl = getenv("Z8K_KILLLOG");
+			/* the processes of the process table model (the kmem image of ps) are no host processes: a signal to a number that
+			   no guest process has is written to the file kill.log of the machine ("PID SIG") and granted; the signal 0 only asks */
+			char klb[1100];
+			const char *kl = run_file("kill.log", klb, sizeof klb);
 			if (kl && *kl && (int16_t)i > 0 && j >= 0 && j < 20) {
 				if (j) {
 					int fd = open(kl, O_WRONLY | O_CREAT | O_APPEND, 0600);

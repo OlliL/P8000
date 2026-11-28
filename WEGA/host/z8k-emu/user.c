@@ -24,16 +24,12 @@ static char um_ownf[1100];
 
 void um_start(void)
 {
-	const char *u = getenv("Z8K_UID"), *g = getenv("Z8K_GID"), *o = getenv("Z8K_OWNERS");
-	char cwd[1024];
-	if (!u || !*u) return;
+	int u, g;
+	if (!run_user(&u, &g)) return;	/* the machine of the run (run.c): "user UID GID", the owners in its file owners */
 	um_on = 1;
-	um_ruid = um_euid = um_fuid = atoi(u);
-	um_rgid = um_egid = um_fgid = g ? atoi(g) : 0;
-	if (o && *o) {
-		if (o[0] == '/' || !getcwd(cwd, sizeof cwd)) snprintf(um_ownf, sizeof um_ownf, "%s", o);
-		else snprintf(um_ownf, sizeof um_ownf, "%s/%s", cwd, o);
-	}
+	um_ruid = um_euid = um_fuid = u;
+	um_rgid = um_egid = um_fgid = g;
+	if (!run_file("owners", um_ownf, sizeof um_ownf)) um_ownf[0] = 0;
 }
 
 static int um_inroot(const char *hp)	/* below ROOT and not in the guest /tmp */

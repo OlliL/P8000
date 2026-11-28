@@ -34,10 +34,10 @@ part of this repository; see `../KNOWLEDGE.md`, section "Inputs".
 | `-v` | report lazily allocated memory segments |
 | `Z8K_TMPDIR=DIR` (host environment) | the guest `/tmp` is DIR instead of `ROOT/tmp` (checkall gives each run its own, so that parallel runs do not share it) |
 | `Z8K_ROOTLOG=FILE` (host environment) | every guest path looked up below ROOT (not `/tmp`, `/dev`) is appended to FILE, one per line (a relative FILE is taken from the starting directory; opened per line, so the guest never sees its descriptor): the files of the tree a run depends on, measured by the corpus runner |
-| `Z8K_DEVTAB=FILE` (host environment) | the guest `/dev` is the table FILE (increment 117): `devtab.wega` (WEGA's /dev from the installation, names, types, majors, minors) and lines `model NAME KIND[:ARG] [excl] [console]`; a directory read of `/dev` lists the table, `stat`/`fstat` give type and numbers, `open` goes to the model: `image:FILE` (a floppy image), `host:PATH` (a host file such as /dev/null), `proc:CMD` (a byte stream to a model program: write sends, read waits for one byte and returns what is there, as the ud driver; close ends the stream and waits for the model), `console` (an open of it reads the host fd 0 and writes the host fd 1, as a terminal does on one descriptor: fse opens `/dev/tty` O_RDWR); `excl` allows one open at a time, `console` only with the console as controlling terminal (udopen); no model: ENXIO; a name not in the table: ENOENT. Without it `/dev/...` is the host's. |
-| `Z8K_CONSOLE=1` (host environment) | the minimal terminal: fds 0, 1, 2 are `/dev/console` (with `Z8K_DEVTAB`): `isatty`, `ttyname` and the tty ioctls (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA...) work and keep their settings; the bytes are still the step's stdin and output. A descriptor 0, 1, 2 that the guest closes or replaces is no console any more (csh does that); a dup of it is the console. Default settings are the model's (B9600, erase #, kill @, ECHO|CRMOD; not measured). |
-| `Z8K_CONSOLE_STATE=FILE` (host environment) | with `Z8K_CONSOLE`: the settings of the console (sgtty, tchars, termio) are kept in FILE, read before every get ioctl and written after every set: every process of the run (a fork is a host fork) and every later run with the same FILE sees them (corpusrun.py: `CONSOLE_KEEP` of a corpus). Without it the settings belong to one process. |
-| `Z8K_TIME=SECONDS` (host environment) | the system call `time` returns this value (reproducible `$D$` of `chkout`; the guest zone is EST) |
+| `Z8K_MACHINE=DIR` (host environment) | the machine of the run (increment 162, `run.c`): the directory that every process of a run shares. `DIR/machine` describes it, one line each: `user UID GID` (the user model, see "Users"), `time SECONDS` (the system call `time` returns it: reproducible `$D$` of `chkout`; the guest zone is EST), `console` (the minimal terminal), `console keep` (its settings in `DIR/console`), `pids` (the process numbers in `DIR/pids`). The other files are the state of the run: `dev` the guest /dev, `mounts` the mounted file systems, `owners` the owners of the files, `kill.log` the signals to the model's processes. Without it: the host's clock and /dev, no user model, no console. |
+| the file `dev` of the machine | the guest `/dev` is this table: the guest `/dev` is the table FILE (increment 117): `devtab.wega` (WEGA's /dev from the installation, names, types, majors, minors) and lines `model NAME KIND[:ARG] [excl] [console]`; a directory read of `/dev` lists the table, `stat`/`fstat` give type and numbers, `open` goes to the model: `image:FILE` (a floppy image), `host:PATH` (a host file such as /dev/null), `proc:CMD` (a byte stream to a model program: write sends, read waits for one byte and returns what is there, as the ud driver; close ends the stream and waits for the model), `console` (an open of it reads the host fd 0 and writes the host fd 1, as a terminal does on one descriptor: fse opens `/dev/tty` O_RDWR); `excl` allows one open at a time, `console` only with the console as controlling terminal (udopen); no model: ENXIO; a name not in the table: ENOENT. Without it `/dev/...` is the host's. |
+| `console` of the machine | the minimal terminal: fds 0, 1, 2 are `/dev/console` (with the file dev): `isatty`, `ttyname` and the tty ioctls (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA...) work and keep their settings; the bytes are still the step's stdin and output. A descriptor 0, 1, 2 that the guest closes or replaces is no console any more (csh does that); a dup of it is the console. Default settings are the model's (B9600, erase #, kill @, ECHO |
+| `console keep` of the machine | the settings of the console (sgtty, tchars, termio) are kept in the file console of the machine, read before every get ioctl and written after every set: every process of the run (a fork is a host fork) and every later run with the same FILE sees them (corpusrun.py: `CONSOLE_KEEP` of a corpus). Without it the settings belong to one process. |
 | `-e NAME=VALUE` | add a variable to the guest environment (default: `PATH=/bin:/usr/bin`, `HOME=/`) |
 | `-0 ARGV0` | the guest gets ARGV0 as `argv[0]` instead of the path of the program (as a shell gives the name typed; mv, cp, ln choose their work by it) |
 
@@ -154,12 +154,12 @@ the tree (a candidate of `INSTALLED`), what a case writes there (`/etc/mnttab` o
 
 ## Mounted file systems
 
-With `Z8K_MOUNTS=FILE` (the table, shared by the processes of a run) mount and umount (sc 21, 22) follow the kernel
+With the file `mounts` of the machine (the table, shared by the processes of a run) mount and umount (sc 21, 22) follow the kernel
 (`src/uts/sys/sys3.c` smount, sumount, getmdev: ENOTBLK for a device that is not a block device, ENXIO without a
 model, EBUSY for a device or directory mounted already, EINVAL for umount of a device not mounted; no check for the
 super-user in this kernel: /etc/mount is set-user-id root). The block device must have an `image:` model with a WEGA
-file system: mount unpacks it (`host/tools/wegafs.py extract`, `Z8K_WEGAFS` its path) into FILE.ENTRY, and the guest
-paths below the directory are those below it; with `Z8K_UID` the owners come from the file system. Read only: what is
+file system: mount unpacks it (`host/tools/wegafs.py extract`, `Z8K_WEGAFS` its path) into mounts.ENTRY of the machine, and the guest
+paths below the directory are those below it; with a user model the owners come from the file system. Read only: what is
 written there is lost at umount, the image does not change. Not modelled: ".." above the mounted directory.
 
 ## Floppies
@@ -191,15 +191,15 @@ The model of the kernel (`src/uts/sys/sig.c` psig, `sys4.c` ssig, `machdep.c` se
 
 ## Users
 
-With `Z8K_UID=UID` (and `Z8K_GID`, `Z8K_OWNERS=FILE`) the guest runs as that WEGA user (0: root) whatever the host user
+With `user UID GID` in the machine (`Z8K_MACHINE`) the guest runs as that WEGA user (0: root) whatever the host user
 is; without it the guest sees the host's ids and the host decides (as before). The model (`user.c` um_*), from the
 kernel (`src/uts/sys/fio.c` access, owner, suser; `sys4.c` getuid, setuid, getgid, setgid, chmod, chown, utime,
 saccess; a new name needs write permission on its directory; mknod and the unlink or link of a directory only for the
 super-user):
 
-- The owners: a table host (device, inode) -> uid, gid in `Z8K_OWNERS` (appended to by every process of the run);
+- The owners: a table host (device, inode) -> uid, gid in the file `owners` of the machine (appended to by every process of the run);
   creat and mknod enter the effective ids, chown the new ones. A file without an entry belongs to root (0, 0) below
-  ROOT outside the guest /tmp, to `Z8K_UID`, `Z8K_GID` elsewhere (a model choice: the owners of the original tree are
+  ROOT outside the guest /tmp, to the user of the machine elsewhere (a model choice: the owners of the original tree are
   not known to the emulator). stat and fstat show these owners.
 - The permissions: open, creat, access (with the real ids), unlink, link, mknod, chmod, chown, chdir, utime are decided
   by the kernel's rules on the owners of the model and the host mode. The host operation runs as the host user, who
@@ -228,13 +228,13 @@ groups of 8192 i-nodes, and two of them often agreed in the low 16 bits; rmdir t
 
 ## Process numbers, the process table, locks (increment 120)
 
-- `Z8K_PIDDIR=DIR` (the runner gives every step of a corpus with `PIDS = True` a new directory): the guest's process numbers are the same in every run. The first
+- `pids` in the machine, the directory `pids` of the machine (the runner makes it new for every step of a corpus with `PIDS = True`): the guest's process numbers are the same in every run. The first
   process is 100, the number of a child is made of its parent's number and the count of the parent's forks (not of a counter that all
-  processes share: which process forks first is a matter of timing), a number in use is passed over. `DIR/hPID` holds the number of a
-  host process, `DIR/gNUM` the host pid of a number (kill); `DIR/log` lists forks and execs (to see why numbers differ). Without the
-  variable the numbers are the host pids as before. passwd makes its salt of the process number: adduser needs this. getpid also gives
+  processes share: which process forks first is a matter of timing), a number in use is passed over. `pids/hPID` holds the number of a
+  host process, `pids/gNUM` the host pid of a number (kill); `pids/log` lists forks and execs (to see why numbers differ). Without `pids`
+  the numbers are the host pids as before. passwd makes its salt of the process number: adduser needs this. getpid also gives
   the parent's number in r5 (getppid of the libc); test `tests/pidfork.c`.
-- `Z8K_KILLLOG=FILE`: a kill to a number that no guest process has (a process of the model of the process table) is appended to FILE as
+- the file `kill.log` of the machine: a kill to a number that no guest process has (a process of the model of the process table) is appended to it as
   "PID SIGNAL" and granted (signal 0 only asks); without it ESRCH as before.
 - The process table: `/bin/ps` reads `_Nproc`, `_proc`, `_swplo` of `/wega` (0x01000034, 0x0300df58, 0x010005c0) in /dev/kmem, and for a
   process in core the user structure (1394 bytes) in /dev/mem at p_addr * 256. `host/tools/mkproc.py` makes the three images (`device:
