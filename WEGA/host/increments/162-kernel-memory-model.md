@@ -79,7 +79,19 @@ Witnesses for the other parts of the architecture (from the corpora and incremen
  [6] run state     shared by all processes of a run: per object a file of the run directory, with locks
 ```
 
-**[1] Namespace.** The machine's /dev is a directory of the guest file system made from the installation's table
+**[1] Namespace.** A special file is a host file of exactly 32 bytes that carries its device itself (owner 2026-11-28),
+one record of fixed width, no padding: `#z8k-emu special file c 006 001` and a newline (the type `b` or `c`, major
+and minor in three decimal digits, 0..255). Only a file of exactly 32 bytes with exactly this form is a special file;
+any other is a plain file. stat reads a file only when its size is 32 (the size comes with every stat, so plain files
+cost nothing), and gives the guest S_IFBLK or S_IFCHR, st_rdev from the record, st_size 0; the mode bits are the host
+file's, the owner that of the user model (`owners`), as for every file. open of such a file goes through the switch by
+its type and major, never reads the record as data. So link, rename, unlink, chmod, chown, the directory read and
+mknod work on special files as on any file, in every directory, without a table beside them that could disagree (a
+host i-node used again inherits nothing). The machine's /dev is the directory `devfs` of the run directory, made by
+the first process of a run (under a lock on DIR/machine) from the table of the description (devtab.wega and the
+model lines): one such file per name, a link per further name (md2 and root); the guest path /dev is mapped to it.
+
+The machine's /dev is a directory of the guest file system made from the installation's table
 (`devtab.wega`, the /dev section of the installation floppy): name, type, mode, owner, group, major, minor, links. It is
 an ordinary directory for the guest: ls, stat, find, chmod, chown, link, unlink, mknod work on it as on WEGA (mknod for
 root only). A special file made by mknod anywhere else is the same device. stat of a special file gives its st_rdev;
