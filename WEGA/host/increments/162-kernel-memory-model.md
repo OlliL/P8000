@@ -135,11 +135,13 @@ step, the program it started, its children: `/bin/cc` and its passes while they 
 description (system processes, other users). For this the emulator keeps the table itself (layer 6): an entry per
 guest process at fork and exec (pid, ppid, uid, gid, process group, terminal, state, the command and its arguments,
 start time, times), removed at exit or left as a zombie until wait. So that the output is the same on every run and
-on both sides of a corpus, the numbers and times are the emulator's, not the host's:
+on both sides of a corpus, the numbers and times must not depend on the host:
 
-- pids: given by the emulator per run (the next free number after those of the description), not the host pid;
-  getpid, the process table, kill, wait and every message with a pid use them (today getpid gives host pids: the salt
-  of passwd, the temporary names of many programs change with it, both sides alike);
+- pids: as today (increment 120, `host/z8k-emu/README.md` "Process numbers"): the host pid cut to the range of the
+  WEGA kernel, `(hostpid - 1) % 29999 + 1`; for a case whose output shows pids (a live `ps`) the numbers of
+  `Z8K_PIDDIR` (the same in every run: the first process 100, a child's number from its parent's number and the
+  count of its forks), which the runner gives every step of a corpus with `PIDS = True`. Nothing new; the process
+  table takes the number the guest sees;
 - times: the clock of the case (`Z8K_TIME`) for the start; user and system time counted by the emulator
   (instructions, system calls), not the host's clock;
 - the user block of a guest process (its u_comm, u_ttyd, the arguments at the top of its stack) is made from the
@@ -201,6 +203,36 @@ headers (`src/head/sys`) with the kernel's compiler (sccvk), never written by ha
 name list. Values a case leaves out get the defaults of a quiet system (documented in the tool). It replaces
 `host/tools/mkproc.py` and `compare/ps/mkdump.py`.
 
+#### Templates (proposal, decision 1)
+
+A corpus whose cases share their machine writes it once in `tests.txt` as a block of its own and names it; a case
+takes it by name and may add lines (an added line of the same kind and object replaces the template's):
+
+```
+== machine dump
+-- case
+machine: kernel /wega
+machine: proc 0 ppid=0 uid=0 cmd=swapper state=S
+machine: proc 30 ppid=1 uid=100 tty=console cmd=-sh state=S
+machine: disk swap image:swap.img
+
+== e
+# src main, prcom: -e: every process
+-- case
+machine: dump
+step: ps -e
+
+== swapped
+-- case
+machine: dump
+machine: proc 50 ppid=30 uid=100 tty=tty3 cmd=cat state=S swapped
+step: ps -l
+```
+
+The block `== machine NAME` is no case (casefile.py skips it as a case and keeps its lines); `machine: NAME` with a
+single word is the template, `machine: KIND ...` a line of the description. The first template of a file is the
+default of every case of the file that names none (pburn: `device: ud` once instead of 32 times).
+
 ### What it changes in the corpus runner
 
 The case fields `device:`, `terminal:` and the host lines of mkproc become the machine description; corpusrun.py
@@ -258,9 +290,8 @@ getty, rm on a terminal; tar, cpio, dump, restor on a tape) wait there.
 1. Machine description: in `tests.txt`, lines `machine:` of the case (owner 2026-11-28). Templates only if the lines
    repeat too much: measured 2026-11-28, the corpora with devices repeat one to three lines in nearly every case
    (pburn: `device: ud` in 32 of 32 cases, `device: eprom ...` in 21; putud: `ud` 21 of 21, `drive0` 19; getud: 17,
-   16; copydisk: 10; ps: the dump in 12 of 18). Proposal, open: a named block in `tests.txt` (`== machine NAME` with
-   its `machine:` lines) and a case line `machine: NAME`; the first block of a file is the default of its cases (the
-   mechanism of `casefile.generate`'s prefix, which restor uses already).
+   16; copydisk: 10; ps: the dump in 12 of 18). Proposal, open: a named block in `tests.txt` (see "Templates" under the machine description)
+   and a case line `machine: NAME`.
 2. The process table: what WEGA would show, the guest processes and those of the description (owner 2026-11-28);
    the emulator's own pids and times (above). Open: the owner confirms the emulator pids (every corpus with a pid in
    its output changes on both sides alike).
