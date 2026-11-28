@@ -2,39 +2,40 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "ccv1",
  "binary": "/etc/devnm",
+ "libc": "src/lib/libc-v4.a",
  "functions": {
-  "f0000": {
-   "file": "",
+  "start": {
+   "file": "crt0.s",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
   "f0010": {
-   "file": "",
+   "file": "crt0.s",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
   "f0018": {
-   "file": "",
+   "file": "crt0.s",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "devnm.c",
    "orig": "0x0042",
    "size_orig": 232,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
-    "0x0000"
+    "start"
    ]
   }
  }

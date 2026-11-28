@@ -2,6 +2,7 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "ccv0",
  "binary": "/etc/dcheck",
+ "libc": "src/lib/libc-v1.a",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -12,7 +13,7 @@
    "callers": []
   },
   "f0010": {
-   "file": "",
+   "file": "crt0.s",
    "orig": "0x0010",
    "size_orig": 8,
    "status": "crt0",
@@ -20,7 +21,7 @@
    "callers": []
   },
   "f0018": {
-   "file": "",
+   "file": "crt0.s",
    "orig": "0x0018",
    "size_orig": 42,
    "status": "crt0",
@@ -35,7 +36,8 @@
    "kind": "proven",
    "callers": [
     "start"
-   ]
+   ],
+   "note": "The globals after itab in the order nfiles, fi, ilist, nerror, ino, headpr, iaddr, ecount (V7: iaddr, ilist, fi, ino, ecount, headpr, nfiles, nerror): the order of the bss of the original."
   },
   "check": {
    "file": "dcheck.c",

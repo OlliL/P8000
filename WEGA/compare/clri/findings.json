@@ -2,6 +2,7 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "ccv0",
  "binary": "/etc/clri",
+ "libc": "src/lib/libc-v1.a",
  "functions": {
   "start": {
    "file": "crt0.s",
