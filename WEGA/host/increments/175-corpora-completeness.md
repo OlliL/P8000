@@ -53,6 +53,22 @@ argv, `-`, NUL, blanks, long name, end of input; all on `terminal: console`). Th
 When these are there: the cases of a successful login (shell and environment, utmp and wtmp records, the subsystem
 root, the expired password, motd and mail, the timeout) go into `compare/login/tests.txt`.
 
+### chroot, link, unlink, devnm, clri, dcheck (entered 2026-11-28)
+
+The corpora of 2026-11-28 (`compare/{chroot,link,unlink,devnm,clri,dcheck}`) are cut short where the emulator differs
+from the kernel; measured with the originals under z8k-emu (Z8K_UID, Z8K_DEVTAB):
+
+| Feature | Emulator today (measured 2026-11-28) | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| chroot (sc 61) | EPERM for every user, also root | chroot: cases `root`, `args` end with "r: Not owner"; the paths behind a successful chroot (chdir to the new root, "Can't chdir to new root", execv of the command, "CMD: not found" through /dev/tty) have no case; login (above: subsystem root) | the same feature as for login: a new guest root below ROOT for the process and its children; EPERM for a user that is not root |
+| link of a directory by root (sys2.c link: the super-user may) | the host cannot link a directory: it is renamed (the support of mv), the old name is gone (`/etc/link d d2`: only d2 is left) | link: no case for a directory as root (only `dir-not-root`, exit 2) | a second name of a directory as the kernel makes it (link count +1, both names), or a recorded limit with the case marked |
+| unlink of a directory by root (sys2.c unlink: the super-user may; the name goes, the directory and what is in it stay without a name) | an empty directory is removed (host rmdir); a directory with entries stays, the call answers 0 (`/etc/unlink d2`: d2 and d2/f still there) | unlink: no case for a directory as root (only `dir-not-root`) | the name removed also from a directory with entries (the content unreachable as on WEGA), or a recorded limit |
+| the files of the guest on a WEGA device | the files of ROOT and of the case lie on the host's devices: st_dev is the host's (16 bits of it); the block devices of the devtab have st_rdev 0/0 (md0), 0/2 (md2), 1/32 and on (floppies); the entries of /dev have st_dev 0x0101; no st_dev of a file is ever the st_rdev of a block device | devnm: every case prints nothing; the man page's example (`devnm /` gives "md2 /") and the output line `NAME ARG` have no case | a st_dev for the guest's files from a mount table of the run (ROOT on md2 = 0x0002, the guest /tmp on md3 or the same, an image mounted by a case on its device) |
+| a guest /dev that is not WEGA's without devtab | without Z8K_DEVTAB, /dev is the host's /dev (its names, devices, numbers): devnm would print host names | devnm: every case has a `device:` line only to get the devtab | the devtab as the default of every corpus run, or devnm's corpus keeps the line (as now) |
+| devnm's error paths | not reachable: /dev always opens; a stat of a name of the devtab never fails | devnm: "Cannot open /dev" (exit 1), "/dev stat error" (exit 1) have no case | a run without /dev (or a devtab entry whose stat fails), if wanted |
+
+Possible today, added 2026-11-28: clri and dcheck on a device file (`device: rmd2 image:z.img`, cases `device`).
+
 ## Done when
 
 - Every corpus has the cases its man page and source call for, or a recorded reason why not (in its `findings.json`).

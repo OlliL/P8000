@@ -1,7 +1,7 @@
 # The cases of the corpus of chroot (compare/chroot/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: man = src/man/manM/chroot.M, src = src/cmd/chroot.c.
 # The emulator refuses the system call chroot (61) for every user (EPERM, host/z8k-emu/wega.c): the paths behind a
-# successful chroot (chdir to the new root, execv of the command, "not found") are not reached under it.
+# successful chroot (chdir to the new root, execv of the command, "not found") are not reached under it (increment 175).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

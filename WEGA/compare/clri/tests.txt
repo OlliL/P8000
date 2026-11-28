@@ -137,3 +137,15 @@ expect: output is 'clearing 3\n'
 host: dd if=/dev/zero of=z.img bs=512 count=4 2>/dev/null
 step: clri z.img 1 16
 expect: exit 0
+
+== device
+# man: the file system as a device file: /dev/rmd2 (the raw device, devtab of WEGA) with the image as its model
+-- f
+data
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a f 644 3 3 500000000
+device: rmd2 image:z.img
+step: clri /dev/rmd2 3
+expect: exit 0
+expect: output is 'clearing 3\n'

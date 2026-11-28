@@ -205,3 +205,15 @@ step: dcheck z.img
 host: chmod 644 z.img
 expect: exit 0
 expect: output is 'z.img:\n'
+
+== device
+# man: the raw device is the fast way: /dev/rmd2 (devtab of WEGA) with the image as its model, after a clri of /a
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000
+device: rmd2 image:z.img
+step: /etc/clri /dev/rmd2 3
+step: dcheck /dev/rmd2
+expect: exit 0
+expect: output contains '3	1	0'
