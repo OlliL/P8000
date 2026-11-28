@@ -2,7 +2,7 @@
 # comes from: man = src/man/manM/devnm.M, src = src/cmd/devnm.c.
 # Every case has the guest /dev of WEGA (z8k-emu Z8K_DEVTAB: device: of a case): without it /dev would be the host's.
 # The files of the emulator lie on the host's devices: their st_dev is never the st_rdev of a block device of the
-# table (md0 0/0, md2 0/2, fd... 1/32 and on; the entries of /dev have st_dev 0x0101), so no name is printed under it.
+# table (md0 0/0, md2 0/2, fd... 1/32 and on; the entries of /dev have st_dev 0x0101), so no name is printed under it (increment 175).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
