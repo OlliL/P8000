@@ -303,8 +303,9 @@ by rules, not by tests: POSIX and C99 only, no Linux-only interface without an `
 the shutdown wakeup of the stream models); the host differences stay in one file (`host.c`, `host.h`: stat, paths
 of open files, signals, mapping, locks) so that no other file needs an `#ifdef`; mmap with MAP_SHARED and fcntl locks
 (both on macOS) for the run state, no Linux-only flag (MAP_POPULATE, O_TMPFILE, memfd_create, /proc); `-Wall` with no
-warning on gcc and clang (clang is the macOS compiler; it is not installed on the Linux machine of the work
-(2026-11-28): the owner's macOS build is the check, or clang is installed here first).
+warning on gcc and clang (clang is the macOS compiler; clang 18 is installed on the Linux machine since 2026-11-28: `make CC=clang
+CFLAGS="-O2 -Wall"`, 0 warnings on the emulator of that day; it checks clang's warnings, not the macOS headers:
+those by the rules above and the owner's macOS build).
 
 The host tools (`host/tools/mkmachine.py`, the layout table) and the runner (`host/recon/corpusrun.py`,
 `casefile.py`: the `machine:` lines and templates) stay Python, outside the emulator.
