@@ -116,6 +116,8 @@ od
 nl
 nice
 mkdir
+dcheck
+clri
 mail
 lorder
 kill
@@ -163,3 +165,7 @@ false
 echo2
 dog
 df
+devnm
+chroot
+link
+unlink

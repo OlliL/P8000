@@ -1,0 +1,55 @@
+# The cases of the corpus of chroot (compare/chroot/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/chroot.M, src = src/cmd/chroot.c.
+# The emulator refuses the system call chroot (61) for every user (EPERM, host/z8k-emu/wega.c): the paths behind a
+# successful chroot (chdir to the new root, execv of the command, "not found") are not reached under it.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== root
+# man: chroot newroot command: the command runs with newroot as its root; only the super-user may: here the call is
+# refused, perror of newroot on stderr, exit 1
+-- r/bin/x
+-- case
+user: 0 0
+step: chroot r /bin/x
+expect: exit 1
+expect: output contains 'r: '
+
+== not-root
+# man: only the super-user: another user gets the message of perror (Not owner), exit 1
+-- r/bin/x
+-- case
+user: 100 10
+step: chroot r /bin/x
+expect: exit 1
+expect: output contains 'r: '
+
+== args
+# src: the arguments behind the command are passed on (argv[argc] = 0); the call fails first
+-- case
+user: 0 0
+step: chroot / /bin/echo a b c
+expect: exit 1
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== usage-none
+# src: fewer than 2 arguments: "usage: chroot rootdir command arg ..." on stdout, exit 1
+-- case
+step: chroot
+expect: exit 1
+expect: output is 'usage: chroot rootdir command arg ...\n'
+
+== usage-one
+-- case
+step: chroot /
+expect: exit 1
+expect: output is 'usage: chroot rootdir command arg ...\n'
+
+== missing-root
+# src: perror(argv[1]) when chroot fails (a new root that does not exist)
+-- case
+user: 0 0
+step: chroot nothere /bin/x
+expect: exit 1
+expect: output contains 'nothere: '

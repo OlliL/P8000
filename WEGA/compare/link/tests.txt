@@ -1,0 +1,106 @@
+# The cases of the corpus of link (compare/link/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/link.M, src = src/cmd/link.c.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== file
+# man: link file1 file2 runs the system call link without any check: file2 is a second name of file1
+-- a
+hello
+-- case
+step: link a b
+expect: exit 0
+expect: file b contains 'hello'
+
+== into-directory
+# man: the new name may lie in another directory of the same file system
+-- a
+x
+-- d/keep
+-- case
+step: link a d/a2
+expect: exit 0
+expect: file d/a2 contains 'x'
+
+== root
+# man: only the super-user should use it (the program itself does not check)
+-- a
+r
+-- case
+user: 0 0
+step: link a b
+expect: exit 0
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== usage-none
+# src: argc != 3: "Usage: /etc/link from to" on stderr, exit 1
+-- case
+step: link
+expect: exit 1
+expect: output contains 'Usage: /etc/link from to'
+
+== usage-one
+-- a
+-- case
+step: link a
+expect: exit 1
+
+== usage-three
+-- a
+-- case
+step: link a b c
+expect: exit 1
+expect: missing b
+
+== exists
+# src: link fails (the new name exists): exit 2, no message
+-- a
+one
+-- b
+two
+-- case
+step: link a b
+expect: exit 2
+expect: file b contains 'two'
+
+== missing
+# src: the old name does not exist: exit 2
+-- case
+step: link nothere b
+expect: exit 2
+expect: missing b
+
+== no-directory
+# src: the directory of the new name does not exist: exit 2
+-- a
+-- case
+step: link a nodir/b
+expect: exit 2
+
+== same-name
+-- a
+-- case
+step: link a a
+expect: exit 2
+
+== dir-not-root
+# src: a directory as file1: only the super-user may link it (link(2)): exit 2 for another user
+-- d/f
+-- case
+user: 100 10
+step: link d d2
+expect: exit 2
+expect: missing d2
+
+== no-write
+# src: no write permission on the directory of the new name: exit 2
+-- a
+-- ro/keep
+-- case
+host: chmod 555 ro
+user: 100 10
+step: link a ro/b
+host: chmod 755 ro
+expect: exit 2
+expect: missing ro/b

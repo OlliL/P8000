@@ -1,0 +1,207 @@
+# The cases of the corpus of dcheck (compare/dcheck/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/dcheck.M, src = src/cmd/dcheck.c. The file systems are images made by
+# host/tools/wegafs.py (format: as /etc/mkfs, 32 i-nodes in 100 blocks; put, mkdir: i-node 3 and on in their order);
+# fs.py changes an i-node or a directory entry of an image (a damage that dcheck is to find).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== empty
+# man: dcheck filesystem reads the directories and compares the link count of every i-node with its entries: an
+# empty file system is consistent: only the name (src: "NAME:")
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: dcheck z.img
+expect: exit 0
+expect: output is 'z.img:\n'
+
+== tree
+# man: files and directories with their entries: consistent
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W mkdir z.img /d 755 0 0 500000000; python3 $W put z.img /d/b f 644 0 0 500000000; python3 $W mkdir z.img /d/e 755 0 0 500000000
+step: dcheck z.img
+expect: exit 0
+expect: output is 'z.img:\n'
+
+== several
+# man: [filesystem]: every argument in its order
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W format y.img 200 500000000
+step: dcheck z.img y.img z.img
+expect: exit 0
+expect: output is 'z.img:\ny.img:\nz.img:\n'
+
+== link-count-high
+# man: an i-node whose link count is not the number of its entries: "ino entries linkcnt" under a header line
+-- f
+data
+-- fs.py
+import sys
+img, ino, off, val = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+with open(img, 'r+b') as f:
+    f.seek(1024 + (ino - 1) * 64 + off)
+    f.write(val.to_bytes(2, 'big'))
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W put z.img /b f 644 0 0 500000000
+host: python3 fs.py z.img 3 2 5
+step: dcheck z.img
+expect: exit 0
+expect: output contains '     entries  link cnt'
+
+== link-count-low
+# man: the critical case: more entries than the link count (here 0: a file with an entry and no link)
+-- f
+data
+-- fs.py
+import sys
+img, ino, off, val = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+with open(img, 'r+b') as f:
+    f.seek(1024 + (ino - 1) * 64 + off)
+    f.write(val.to_bytes(2, 'big'))
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W put z.img /b f 644 0 0 500000000
+host: python3 fs.py z.img 4 2 0
+step: dcheck z.img
+expect: exit 0
+
+== cleared
+# man: after clri the entry points to a cleared i-node: entries 1, link count 0
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W mkdir z.img /d 755 0 0 500000000
+step: /etc/clri z.img 3 4
+step: dcheck z.img
+expect: exit 0
+
+== unreferenced
+# man: an allocated i-node without an entry (both values count: link count 1, entries 0)
+-- f
+data
+-- fs.py
+import sys
+img, ino, off, val = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+with open(img, 'r+b') as f:
+    f.seek(1024 + (ino - 1) * 64 + off)
+    f.write(val.to_bytes(2, 'big'))
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000
+host: python3 fs.py z.img 9 0 33188; python3 fs.py z.img 9 2 1
+step: dcheck z.img
+expect: exit 0
+
+== option-i
+# man: -i numbers: an entry of one of these i-nodes is printed with the i-node of its directory and its name; src:
+# "N arg; DIR/NAME", the exit status counts them
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W mkdir z.img /d 755 0 0 500000000; python3 $W put z.img /d/b f 644 0 0 500000000
+step: dcheck -i 3 5 z.img
+expect: exit 2
+expect: output contains 'arg; 2/a'
+
+== option-i-dir
+# src: the entries . and .. of a directory name it too
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W mkdir z.img /d 755 0 0 500000000
+step: dcheck -i 2 z.img
+expect: output contains 'arg; 2/.'
+
+== option-i-empty
+# src: -i takes the numbers up to the first that atol makes 0: the name of the file system ends the list
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: dcheck -i z.img
+expect: exit 0
+expect: output is 'z.img:\n'
+
+== option-i-max
+# src: at most NB (10) numbers; the eleventh is the next argument (a file name: cannot open)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: dcheck -i 1 2 3 4 5 6 7 8 9 10 11 z.img
+expect: output contains 'cannot open 11'
+
+== many-entries
+# src: a directory of more than one block (32 entries per block): the blocks through bmap
+-- f
+x
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 200 500000000; for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40; do python3 $W put z.img /f$n f 644 0 0 500000000; done
+step: dcheck z.img
+expect: exit 0
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== none
+# src: no argument: nothing (the standard set of the man page is not in the program), exit 0
+-- case
+step: dcheck
+expect: exit 0
+expect: output is ''
+
+== cannot-open
+# src: "cannot open NAME", the exit status counts it
+-- case
+step: dcheck nothere
+expect: exit 1
+expect: output is 'cannot open nothere\n'
+
+== bad-flag
+# src: "Bad flag X", counted; then the flag itself is taken as the file system (cannot open, counted too)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: dcheck -x z.img
+expect: exit 2
+expect: output contains 'Bad flag x'
+
+== bad-entry
+# src: an entry with an i-number above the i-list or 1: "N bad; DIR/NAME", counted
+-- f
+data
+-- bad.py
+import sys
+img = sys.argv[1]
+with open(img, 'r+b') as f:
+    f.seek(1024 + 64 + 12)
+    a = f.read(3)
+    blk = int.from_bytes(a, 'big')
+    f.seek(blk * 512)
+    d = bytearray(f.read(512))
+    for i in range(0, 512, 16):
+        if d[i + 2:i + 16].rstrip(b'\0') in (b'a', b'b'):
+            d[i:i + 2] = (60000 if d[i + 2] == ord('a') else 1).to_bytes(2, 'big')
+    f.seek(blk * 512)
+    f.write(d)
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W put z.img /b f 644 0 0 500000000
+host: python3 bad.py z.img
+step: dcheck z.img
+expect: exit 2
+expect: output contains 'bad; 2/a'
+
+== short-image
+# src: a block behind the end of the file: "read error N" (%D), the block is taken as zeros
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; dd if=z.img of=s.img bs=512 count=3 2>/dev/null
+step: dcheck s.img
+expect: output contains 'read error'
+
+== not-a-file-system
+# src: a file of zeros: s_isize 0 makes nfiles (0-2)*8, unsigned: "Only doing 40000 files"
+-- case
+host: dd if=/dev/zero of=z.img bs=512 count=8 2>/dev/null
+step: dcheck z.img
+expect: output contains 'Only doing 40000 files'
+
+== set-user-id
+# /etc/dcheck is set-user-id root (mode 4750): another user reads a file system without read permission too
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; chmod 200 z.img
+user: 100 10
+step: dcheck z.img
+host: chmod 644 z.img
+expect: exit 0
+expect: output is 'z.img:\n'

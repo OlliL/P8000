@@ -1,0 +1,88 @@
+# The cases of the corpus of unlink (compare/unlink/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/link.M (link and unlink), src = src/cmd/unlink.c.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== file
+# man: unlink file runs the system call unlink without any check: the name goes
+-- a
+hello
+-- case
+step: unlink a
+expect: exit 0
+expect: missing a
+
+== second-name
+# man: one name of a file with two goes, the other stays
+-- a
+x
+-- case
+step: /etc/link a b
+step: unlink a
+expect: exit 0
+expect: missing a
+expect: file b contains 'x'
+
+== in-directory
+-- d/f
+y
+-- d/g
+z
+-- case
+step: unlink d/f
+expect: exit 0
+expect: missing d/f
+expect: file d/g contains 'z'
+
+== root
+# man: only the super-user should use it (the program itself does not check)
+-- a
+-- case
+user: 0 0
+step: unlink a
+expect: exit 0
+expect: missing a
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== usage-none
+# src: argc != 2: "Usage: /etc/unlink name" on stderr, exit 1
+-- case
+step: unlink
+expect: exit 1
+expect: output contains 'Usage: /etc/unlink name'
+
+== usage-two
+-- a
+-- b
+-- case
+step: unlink a b
+expect: exit 1
+expect: file a contains ''
+
+== missing
+# src: the result of unlink is not looked at: exit 0 also when the name does not exist
+-- case
+step: unlink nothere
+expect: exit 0
+
+== no-write
+# src: no write permission on the directory: the name stays, exit 0
+-- ro/f
+k
+-- case
+host: chmod 555 ro
+user: 100 10
+step: unlink ro/f
+host: chmod 755 ro
+expect: exit 0
+expect: file ro/f contains 'k'
+
+== dir-not-root
+# src: a directory: only the super-user may unlink it (unlink(2)); another user: it stays, exit 0
+-- d/f
+-- case
+user: 100 10
+step: unlink d
+expect: exit 0
+expect: file d/f contains ''

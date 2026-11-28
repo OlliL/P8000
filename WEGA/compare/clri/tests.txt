@@ -1,0 +1,139 @@
+# The cases of the corpus of clri (compare/clri/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/clri.M, src = src/cmd/clri.c. The file systems are images made by host/tools/wegafs.py
+# (format: as /etc/mkfs; put, mkdir: files and directories): i-node 2 the root, 3 and on the files in their order.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== clear
+# man: clri filesystem i-number writes zeros on the i-node of that decimal number; "clearing N" per i-node (src)
+-- f
+data
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a f 644 3 3 500000000
+step: clri z.img 3
+expect: exit 0
+expect: output is 'clearing 3\n'
+
+== clear-several
+# man: several i-numbers; the second block of the i-list (8 i-nodes of 64 bytes per block: i-node 9 and on)
+-- f
+data
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: for n in 1 2 3 4 5 6 7 8 9; do python3 $WEGA_HOST/tools/wegafs.py put z.img /f$n f 644 3 3 500000000; done
+step: clri z.img 3 11 10
+expect: exit 0
+expect: output is 'clearing 3\nclearing 11\nclearing 10\n'
+
+== clear-root
+# man: any i-node, also the root directory (2) and the unused i-node 1
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img 2 1
+expect: exit 0
+
+== clear-free
+# man: an i-node that is free already: zeros again
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img 7
+expect: exit 0
+
+== root-user
+# man: read and write permission on the file system are needed: the super-user
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+user: 0 0
+step: clri z.img 3
+expect: exit 0
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== usage-none
+# src: fewer than 2 arguments: "usage: clri filsys inumber ..." on stdout, exit 4
+-- case
+step: clri
+expect: exit 4
+expect: output is 'usage: clri filsys inumber ...\n'
+
+== usage-one
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img
+expect: exit 4
+
+== cannot-open
+# src: open for reading and writing fails: "cannot open NAME", exit 4
+-- case
+step: clri nothere 3
+expect: exit 4
+expect: output is 'cannot open nothere\n'
+
+== set-user-id
+# /etc/clri is set-user-id root (mode 4750): another user opens a file system without write permission too
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; chmod 444 z.img
+user: 100 10
+step: clri z.img 3
+host: chmod 644 z.img
+expect: exit 0
+expect: output is 'clearing 3\n'
+
+== not-number
+# src: an argument with a character other than 0-9: "X: is not a number", status 1; nothing is cleared (the first
+# loop checks all arguments, the second clears only when status is 0)
+-- f
+data
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a f 644 3 3 500000000
+step: clri z.img 3 x 12a -1
+expect: exit 1
+expect: output is 'x: is not a number\n12a: is not a number\n-1: is not a number\n'
+
+== empty-arg
+# src: an empty argument is a number for isnumber (no character), atoi gives 0: "is zero"
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img ''
+expect: exit 1
+expect: output is ': is zero\n'
+
+== zero
+# src: the i-number 0: "0: is zero", status 1
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img 0 3
+expect: exit 1
+expect: output is '0: is zero\n'
+
+== read-error
+# src: an i-number behind the end of the image: "N: read error", status 1
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img 3 5000
+expect: exit 1
+expect: output is '5000: read error\n'
+
+== large
+# src: n is unsigned: 65535 lies in block 8193 of the i-list; an image of fewer blocks: read error
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img 65535 65536
+expect: exit 1
+
+== leading-zero
+# src: atoi: 003 is i-node 3, the message keeps the number (%u)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: clri z.img 003
+expect: exit 0
+expect: output is 'clearing 3\n'
+
+== plain-file
+# src: any file of at least the block of the i-node: a plain file of zeros
+-- case
+host: dd if=/dev/zero of=z.img bs=512 count=4 2>/dev/null
+step: clri z.img 1 16
+expect: exit 0
