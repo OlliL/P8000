@@ -206,10 +206,10 @@ name list. Values a case leaves out get the defaults of a quiet system (document
 #### Templates (proposal, decision 1)
 
 A corpus whose cases share their machine writes it once in `tests.txt` as a block of its own and names it; a case
-takes it by name and may add lines (an added line of the same kind and object replaces the template's):
+takes it with the kind `use` and may add lines (an added line of the same kind and object replaces the template's):
 
 ```
-== machine dump
+== machine dump default
 -- case
 machine: kernel /wega
 machine: proc 0 ppid=0 uid=0 cmd=swapper state=S
@@ -217,21 +217,31 @@ machine: proc 30 ppid=1 uid=100 tty=console cmd=-sh state=S
 machine: disk swap image:swap.img
 
 == e
-# src main, prcom: -e: every process
+# src main, prcom: -e: every process (the default template: no machine line needed)
 -- case
-machine: dump
 step: ps -e
 
 == swapped
 -- case
-machine: dump
+machine: use dump
 machine: proc 50 ppid=30 uid=100 tty=tty3 cmd=cat state=S swapped
 step: ps -l
+
+== bare
+# the default machine of the runner only
+-- case
+machine: use none
+step: ps -e
 ```
 
-The block `== machine NAME` is no case (casefile.py skips it as a case and keeps its lines); `machine: NAME` with a
-single word is the template, `machine: KIND ...` a line of the description. The first template of a file is the
-default of every case of the file that names none (pburn: `device: ud` once instead of 32 times).
+- Every `machine:` line has the same form: a kind, then its arguments. `use NAME` is a kind like `proc` or `disk`, so
+  the name of a template can never be taken for one (a template may be called `proc`).
+- `== machine NAME` is no case (casefile.py keeps its lines and does not run it); with `default` behind the name it
+  is the template of every case of the file that has no `use` line. At most one default per file; without one a case
+  without `use` runs on the default machine of the runner. The default is written at the template, so a template
+  added later does not change the other cases.
+- `use none`: the default machine of the runner, also in a file with a default template.
+- One `use` per case (a template does not take another one: no chains).
 
 ### What it changes in the corpus runner
 
@@ -291,7 +301,7 @@ getty, rm on a terminal; tar, cpio, dump, restor on a tape) wait there.
    repeat too much: measured 2026-11-28, the corpora with devices repeat one to three lines in nearly every case
    (pburn: `device: ud` in 32 of 32 cases, `device: eprom ...` in 21; putud: `ud` 21 of 21, `drive0` 19; getud: 17,
    16; copydisk: 10; ps: the dump in 12 of 18). Proposal, open: a named block in `tests.txt` (see "Templates" under the machine description)
-   and a case line `machine: NAME`.
+   and a case line `machine: use NAME` (owner 2026-11-28: a keyword, not a bare name).
 2. The process table: what WEGA would show, the guest processes and those of the description (owner 2026-11-28);
    the pids as today (the cut host pid, `Z8K_PIDDIR` where the output shows them).
 3. /tmp, /usr and / are mounted file systems of the default machine like any other; the bytes of their devices need
