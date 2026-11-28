@@ -242,6 +242,20 @@ step: ps -e
   added later does not change the other cases.
 - `use none`: the default machine of the runner, also in a file with a default template.
 - One `use` per case (a template does not take another one: no chains).
+- The lines of a case are added to those of its template; a line of the same kind with the same key replaces the
+  template's whole line (the case wins); `drop KIND KEY` removes one (`drop proc 50`). The keys:
+
+  | Kind | Key | |
+  |---|---|---|
+  | kernel, memory | (one per machine) | replaced |
+  | proc | pid | the whole process replaced |
+  | disk | device (md2, swap) | the backend replaced |
+  | mount | directory | the device replaced |
+  | terminal | name (console, tty3) | replaced |
+  | set | symbol | the value replaced |
+  | raw | symbol+offset | the bytes from there replaced |
+  | inode | device:number | replaced |
+  | file, text | (none) | always added |
 
 ### What it changes in the corpus runner
 
