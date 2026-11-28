@@ -264,11 +264,48 @@ writes the run directory, calls the builder, sets `Z8K_MACHINE`. Every case runs
 WEGA's /dev, the root on md2, the console, an empty process table with the system processes), so no case sees the
 host's /dev.
 
+### Where it lives in the emulator: the source files
+
+Today `host/z8k-emu/wega.c` holds the whole WEGA side in one file (2495 lines, 93 KB on 2026-11-28: loader, path
+mapping, mounts, signals, system calls, devices, users, main); the devices alone are about 700 lines of it. The
+architecture is not added to it: the emulator is split first, along the layers above and the structure of the
+kernel (`src/uts/sys`, `src/uts/dev`, `src/uts/conf/conf.c`), one file per subject:
+
+| File | Content | Kernel counterpart |
+|---|---|---|
+| `z8k.c`, `epu.c`, `fpe_gen.c` | the CPU, the EPU, the floating point (unchanged) | |
+| `main.c` | arguments, environment, the start of a guest program | |
+| `sout.c` | loading s.out (the formats E7xx, E6xx), exec | sys1.c exec |
+| `sys.c` | the system call entry: the table of calls (number -> function), argument fetch, sc_ok/sc_err | trap.c, sysent.c |
+| `proc.c` | fork, exit, wait, the process numbers (cut host pid, Z8K_PIDDIR), the live process table (step 6) | sys1.c, slp.c |
+| `sig.c` | signals, alarm, pause, kill (also to the processes of the description) | sig.c |
+| `fs.c` | path mapping (ROOT, the layer, the guest /tmp), directories as WEGA images, stat (st_dev from the mount table) | fio.c, nami.c, sys2.c, sys3.c |
+| `mount.c` | mount, umount, the mount table of the run | sys3.c smount |
+| `user.c` | uid and gid, permissions, owners | fio.c access, sys4.c |
+| `dev.c` | layer 1 and 2: the namespace of special files, the switch tables, open/close/read/write/ioctl of a special file by (type, major, minor) | conf.c, bio.c, chardev.c, blockdev.c |
+| `devsw.c` | the switch tables themselves, as conf.c (one line per major) | conf.c |
+| `drv_md.c`, `drv_fd.c`, `drv_ud.c`, `drv_mm.c`, `drv_sio.c` | one driver each (layer 3); later ones after 175 (`drv_lp.c`, `drv_mt.c`, ...) | md.c, fd.c, ud.c, mem.c, siok.c and tty.c |
+| `backend.c` | layer 4: storage (image files, sparse), stream (model programs), terminal, sink | |
+| `machine.c` | layer 5: the kernel state, the machine image (crash dump format), the kernel MMU table and the translation of kernel addresses | (the kernel's memory) |
+| `run.c` | layer 6: the run directory (`Z8K_MACHINE`), its files, locks, mapping | |
+| `wega.h` | what the files share: the guest state, argument access, the error numbers | param.h, user.h |
+| `dev.h` | the driver interface | conf.h |
+
+The driver interface (`dev.h`), as the kernel's: per driver `open(dev, flag)`, `close(dev, flag)`, `read(dev, uio)`,
+`write(dev, uio)`, `ioctl(dev, cmd, arg, flag)` for a character device and `strategy(dev, blkno, buf, count, rw)` for a
+block device; `uio` carries the offset, the count and the guest buffer as u.u_offset, u.u_count, u.u_base do. A driver
+reaches its backend and the machine only through `backend.c` and `machine.c`; it never sees host paths.
+
+The host tools (`host/tools/mkmachine.py`, the layout table) and the runner (`host/recon/corpusrun.py`,
+`casefile.py`: the `machine:` lines and templates) stay Python, outside the emulator.
+
 ## Steps
 
 Each step ends with checkall ALL OK. A step that changes the emulator keeps every existing corpus identical (the
 regression), and adds the cases it makes possible (the progress), so the corpora grow with the steps.
 
+0a. **Split the emulator (no new behaviour).** wega.c into the files of the table above; the devices of today behind
+   the driver interface as they are. Test: `host/z8k-emu/selftest.sh` and checkall identical (every corpus).
 0. **Measure (no code).** For every witness of the first table: the system calls on the original (`Z8K_SC_TRACE`, with
    today's image models): which symbols, offsets, sizes, in which order; what each one does on ENXIO or a short
    read. The struct layouts (proc, user, inode, text, file, mount, sio/tty) with sccvk from the headers. The partition
