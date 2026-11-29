@@ -26,14 +26,15 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 
 ## Known
 
-- The rule (exact on 200 random names and on dcheck): see asorder.py. The assembler of the C compilers had the EPU
-  names in its table (cpp: 47 of 57 commons in place with them, 32 without).
+- The rule (exact on 200 random names, on dcheck and on cpp): see asorder.py. The assembler of the C compilers had the
+  EPU names in its table, and the names of the old compilers are cut to 8 characters (cpp: all 57 commons with both;
+  `_bufstack` whole puts the ten from it on behind it; without the EPU names 42). /bin/as keeps long names whole
+  (probe.sh, 12 characters): where they were cut is not known.
 - dcheck: the V7 order gives the bss of /etc/dcheck exactly.
 
 ## Steps
 
-1. cpp: why 10 of the 57 commons are not in place (the symbols of the original module: labels, strings, the order of
-   first appearance in its .s; or another order of the WEGA cpp.c: Plexus, old cpp sources).
+1. cpp: done (2026-11-29): the names cut to 8 characters; the System III order gives all 57.
 2. codgen: the commons as PCC has them (mfile2/common in the header of every module); the model over the modules in
    link order (ld: first mention in link order).
 3. The switch in the old cas (src/cmd/cas, the build of old/cas; host/cas/casold), with plzsym.c as the base.
@@ -48,3 +49,4 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 ## Log
 
 - 2026-11-29: the rule of as found (differential trace of /bin/as, the code read), model and draft written; paused.
+- 2026-11-29: step 1: cpp exact with the names cut to 8 characters.

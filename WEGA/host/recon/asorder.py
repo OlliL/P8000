@@ -2,11 +2,12 @@
 """asorder.py - the order in which the PLZ assembler /bin/as writes the symbols of a module (a model, 2026-11-29).
 
 Usage:
-  asorder.py [-n] [--as FILE] FILE.s [NAME ...]   the symbols of FILE.s (names with _, the labels L.. and ~L..) in the
-                                                  order of first appearance, entered into the table of as; prints the
-                                                  table order (only the NAMEs when given). -n: without the EPU names
-                                                  (as without -f); the default has them (the assembler of the C
-                                                  compilers knew the EPU mnemonics).
+  asorder.py [-n] [-l] [--as FILE] FILE.s [NAME ...]   the symbols of FILE.s (names with _, the labels L.. and ~L..) in
+                                                  the order of first appearance, cut to 8 characters, entered into the
+                                                  table of as; prints the table order (only the NAMEs when given, cut
+                                                  too). -n: without the EPU names (as without -f); the default has them
+                                                  (the assembler of the C compilers knew the EPU mnemonics). -l: the
+                                                  names not cut (as /bin/as itself does).
   The measurements and the probe script (the real /bin/as under the emulator): asorder.d/README.md.
 
 The symbol table of as (read from /bin/as, pass 1; the code of the hash at 0x532c, the lookup at 0x5644, the step at
@@ -21,7 +22,10 @@ The symbol table of as (read from /bin/as, pass 1; the code of the hash at 0x532
 - the object lists the symbols in slot order (0 .. 2038).
 Measured: 200 random names through /bin/as (without -f): the order of the model exactly; dcheck (07/82, v0): the ten
 commons of the V7 source in V7 declaration order give the bss order of /etc/dcheck exactly; cpp (v0p): 47 of 57 commons
-in place with the System III declaration order and the EPU names (32 without) - open (OLDCC_LOG.md, 2026-11-29).
+in place with the System III declaration order and the EPU names (32 without), all 57 when the names are cut to 8
+characters (_bufstack is the only longer one; the 10 commons from it on followed it). /bin/as itself keeps a name of 12
+characters whole (probe.sh): the names of the old compilers were cut before, where is not known (OLDCC_LOG.md,
+2026-11-29).
 """
 import os
 import re
@@ -92,10 +96,11 @@ def order(perm, names):
     return [n for n in build(perm, names) if n in s]
 
 
-def symbols(text):
+def symbols(text, cut=8):
+    """the symbols in the order of first appearance; cut: the significant characters (None: all)"""
     out = []
     for m in re.finditer(r'\b_[A-Za-z_0-9]+|~?L\d+', text):
-        w = m.group(0)
+        w = m.group(0)[:cut] if cut else m.group(0)
         if w not in out:
             out.append(w)
     return out
@@ -103,17 +108,20 @@ def symbols(text):
 
 def main():
     a = sys.argv[1:]
-    epu, path = True, DEFAULT_AS
-    if a[:1] == ['-n']:
-        epu = False
+    epu, path, cut = True, DEFAULT_AS, 8
+    while a[:1] in (['-n'], ['-l']):
+        if a[0] == '-n':
+            epu = False
+        else:
+            cut = None
         a = a[1:]
     if a[:1] == ['--as']:
         path, a = a[1], a[2:]
     if not a:
         sys.exit(__doc__)
-    names = symbols(open(a[0]).read())
+    names = symbols(open(a[0]).read(), cut)
     o = order(permanent(path, epu), names)
-    want = set(a[1:])
+    want = set(n[:cut] if cut else n for n in a[1:])
     print(' '.join(n for n in o if not want or n in want))
 
 

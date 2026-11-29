@@ -2853,3 +2853,8 @@ their own" keeps OLD_D64 and OLD_DNR. Removed, as they stood:
   written in this order), then dcheck.c with the V7 order, cpp.c, codgen without bss3.c, all byte-identical; matrix and
   checkall. (4) which compilers had this assembler: v0, v0a, v0p (cas through /lib/old/cas), vc (sccvc builds /bin/cas
   with the old cas: check its bss too).
+- Step 1 (2026-11-29): the ten commons of cpp were one: `_bufstack`, the only name longer than 8 characters, stood at
+  slot 1376 (hash 1282) behind the ten; cut to `_bufstac` (hash 1081) it takes its place: all 57 commons in the order of
+  /lib/cpp (with the EPU names; 42 without). dcheck stays exact (no long name). /bin/as itself keeps a name of 12
+  characters whole (probe.sh): the names of the old compilers were cut to 8 before or in their assembler (not known
+  where). asorder.py cuts by default (-l: whole).
