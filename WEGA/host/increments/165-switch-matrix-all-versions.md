@@ -2,7 +2,7 @@
 
 ## Status
 
-active (owner's go 2026-11-29). Planned 2026-11-24. Step 1 built (2026-11-29, `host/recon/matrixfind.py`, the build log
+done (2026-11-29; owner's go 2026-11-29, planned 2026-11-24). Step 1 built (2026-11-29, `host/recon/matrixfind.py`, the build log
 `host/tools/wlog.py`); its report checked by hand against `OLDCC.md` and the two tables of today (below, "Step 1: what
 the discovery found"); Step 2 built (2026-11-29, `host/recon/matrixstage.py`): the baseline through the store and the runner is the build,
 byte for byte (below, "Step 2: the store and the runner"). Steps 3 and 4 built (2026-11-29, `host/recon/matrixrun.py`,
