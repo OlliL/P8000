@@ -409,8 +409,20 @@ with the steps.
    own processes (`ps -ef` in a shell step: sh and ps), killall on a machine with guest processes.
 7. **adb -k.** Live kernel and crash dump with registers, `$` commands on kernel data, `-w` writes into the machine
    image. Test: the adb corpus gets its `-k` part.
-8. **Done.** `host/z8k-emu/README.md` describes the architecture (not the history); 175 updated; every witness
-   corpus complete or with a recorded reason.
+8. **Done.** Two documents of the emulator, both of the current state only (the history stays in the increments, as
+   OLDCC.md and OLDCC_LOG.md; owner 2026-11-29):
+   - `host/z8k-emu/README.md`: the user's guide (the call, the options, the machine description, examples);
+   - `host/z8k-emu/ARCHITECTURE.md`: the architecture in a lean arc42 frame: goals, constraints and strategy on one
+     page (an oracle: byte identity with WEGA, deterministic, POSIX/C99, macOS); context (corpusrun, checkall, the WEGA
+     tree, the model programs, the host); building blocks (the layers and their files, each with its kernel source);
+     runtime (the open of a special file through the switch, a fork with the lock alive, a corpus case from tests.txt
+     to the comparison); crosscutting concepts (determinism: pids, clock, the order of /dev, no host device; the path
+     mapping: ROOT, the layer, the guest /tmp; the user model; signals; portability); decisions (one record each:
+     reason, alternatives, consequences: special files of one 32-byte record, the run directory, no compatibility
+     logic for old syntax, the line discipline in 175, ...); risks and debt (what is missing, with 175); a glossary
+     (machine, run directory, model, backend, devfs, layer, template). Deployment and quality scenarios short or left
+     out; pictures as text (ASCII).
+   175 updated; every witness corpus complete or with a recorded reason.
 
 ## Scope: which devices belong here (owner 2026-11-28)
 
