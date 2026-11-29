@@ -6,17 +6,17 @@ active (owner's go 2026-11-28). Done: step 0a (cd4a059a: wega.c split; e9af2fec:
 dead for WEGA), step 0 (the measurements below), step 1 (e23715bb: the run directory `Z8K_MACHINE`, run.c),
 step 2 (the special files, devfs, the switch bdevsw/cdevsw, the drivers drv_*.c, backend.c; new cases of ls, chmod,
 chown; devnm without `device:` lines; the machine's /dev lists in the order of the table, as ttyname finds the console
-before its link tty1). Step 3 in the working tree (2026-11-29, checked with step 4): st_dev from the mounts of the machine (`mount`
+before its link tty1). Step 3 (2925b67c, 2026-11-29): st_dev from the mounts of the machine (`mount`
 lines, WEGA's md2 /, md0 /usr, md3 /tmp, the guest's mounts; ROOT/tmp stats as the guest /tmp: pwd of tar), md with
 the partitions of md_sizes (one backend for block and raw name, an empty partition a sparse file of the run, EIO
 behind the end), a device of mknod's numbers outside the table goes to its major's driver; new cases of devnm
 (below-mounts, mounted; the real output), dcheck (block-and-raw, empty-partition, no-partition), clri (block-device,
-no-partition). Step 4 in the working tree (2026-11-29): the memory of the machine (`memory FILE`, `device: memory
+no-partition). Step 4 (cd8299e4; checkall of steps 3 and 4 ALL OK 2026-11-29): the memory of the machine (`memory FILE`, `device: memory
 FILE`: the crash dump format, host/tools/machimg.py) is the backend of /dev/mem and /dev/kmem (drv_mm.c: the MMU
 table, ENXIO byte by byte as mem.c); mkproc.py and mkkmem.py write one machine image (killall, whodo, mandbmgr),
 mkdump.py also the swap partition (--swap) and a short segment 3 (--limit3); new cases: ps live-e, live-efl (live
 and -k on one machine), live-noswap, live-limit; pstat live-proc, live-limit; df live-plain, live-f, live-t,
-live-arg. The MMU rules of /dev/kmem from the U8010 data sheet (tmp/cpu_docs/U8010-MMU.txt, OCR 2026-11-29); kva.c of ps differs at a limit (quirk). Next: checkall of steps 3 and 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
+live-arg. The MMU rules of /dev/kmem from the U8010 data sheet (tmp/cpu_docs/U8010-MMU.txt, OCR 2026-11-29); kva.c of ps differs at a limit (quirk; 471c6b75, in the next checkall). Next: step 5. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
 writes the run directory from the fields user:, time:, device:, terminal:). Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
