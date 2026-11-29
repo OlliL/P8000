@@ -71,9 +71,14 @@ static void run_load(void)
 		else if (!strcmp(k, "console") && n == 1) r_console = 1;
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "keep")) { r_console = 1; r_keep = 1; }
 		else if (!strcmp(k, "pids") && n == 1) r_pids = 1;
-		else if (!strcmp(k, "memory") && n == 2) {
-			if (a[0] == '/') snprintf(r_memory, sizeof r_memory, "%s", a);
-			else snprintf(r_memory, sizeof r_memory, "%.1000s/%.190s", rdir, a);
+		else if (!strcmp(k, "memory") && n >= 2) {	/* the rest of the line: a path may hold blanks */
+			char *q, *t;
+			int off = 0;
+			sscanf(line, "%*s %n", &off);
+			q = line + off;
+			for (t = q + strlen(q); t > q && (t[-1] == '\n' || t[-1] == ' ' || t[-1] == '\t'); ) *--t = 0;
+			if (q[0] == '/') snprintf(r_memory, sizeof r_memory, "%.1199s", q);
+			else snprintf(r_memory, sizeof r_memory, "%.1000s/%.190s", rdir, q);
 		}
 		else if (!strcmp(k, "device") && n == 3 && r_ndev < NRDEV) {	/* device NAME BACKEND...: the rest of the line */
 			char *q, *t;
