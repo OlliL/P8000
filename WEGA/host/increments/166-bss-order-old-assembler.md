@@ -37,7 +37,10 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 ## Steps
 
 1. cpp: done (2026-11-29): the names cut to 8 characters; the System III order gives all 57.
-2. codgen: measured 2026-11-29: its bss is not the PLZ order (42 increasing runs, 15 modules); nor cparse, popt.
+2. codgen: measured 2026-11-29: its bss is not the PLZ order (42 increasing runs, 15 modules); nor cparse, popt. The PCC
+   layout does not give it either: the model of ld (first mention in link order) gives bss3.c exactly (98 of 98); without
+   bss3.c 29 of 98 in order; PCC (Plexus pcc.d) defines only 21 of the 98, the other 77 are of the Zilog code generator;
+   the externs of mfile3 have another order (5 of 42). bss3.c stays (owner 2026-11-29), with this note in its head.
 3. Done: `-H` of the old cas (src/cmd/cas, host/cas/casold), `-:a-H` through ccv0/ccv0p, `PLZ` in the Makefiles.
 4. The sources in the natural form, one program at a time, each byte-identical; then the list of all bss arrangements of
    the programs of the old compilers (grep "in the order of the original", bss*.c) worked off.
@@ -57,3 +60,4 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 - 2026-11-29: pwd, tail, file, find (System III), mkstr, whereis (BSD), bc (System III bc.y without its block) in their
   historical order with -H, chmod, clri, sum with -H (their order is the historical one): each byte-identical alone.
 - 2026-11-29: dc parked as increment 172 (owner).
+- 2026-11-29: codgen: bss3.c stays (no historical layout gives the order; owner).

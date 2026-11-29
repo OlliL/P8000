@@ -1,5 +1,9 @@
 /*
  * bss3.c - the common data, in the order of the original: linked first, it gives their order (no code, no data).
+ * The order is that of the original's own file or header, which is not known: the commons are allocated at their first
+ * mention in link order (codgen is not of the PLZ order, host/OLDCC.md D17); PCC defines only 21 of the 98 (reader.c,
+ * allo.c, match.c, common), the other 77 are of the Zilog code generator, and no placement of the definitions in the
+ * modules gives the order (measured 2026-11-29, increment 166).
  */
 #include "mfile3"
 
