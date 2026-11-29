@@ -88,7 +88,7 @@ shipped:
 /lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a:
 
 subdirs:
-	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) ; done
+	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
 
 getud: getud.c
 	$(CC) -o $@ getud.c
@@ -686,7 +686,7 @@ install: $(PROGS) $(FILES) $(SIMPLE)
 	rm -f $(PREFIX)/etc/umfs $(PREFIX)/etc/mlf
 	ln $(PREFIX)/etc/mfs $(PREFIX)/etc/umfs
 	ln $(PREFIX)/etc/makelost+found $(PREFIX)/etc/mlf
-	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)) ; done
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)) || exit 1 ; done
 
 clean:
 	rm -f $(PROGS) $(FILES) $(CLEANFILES) $(SIMPLE) regcmppw.o

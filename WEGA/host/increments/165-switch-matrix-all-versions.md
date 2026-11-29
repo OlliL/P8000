@@ -241,3 +241,7 @@ The first run 1:46 min on all cores, a second one 16 s (every stage from the sto
 - 2026-11-29: step 1, the discovery (`host/recon/matrixfind.py`, `host/tools/wlog.py`, `host/tools/wbin.sh`: WBIN_LOG).
 - 2026-11-29: step 2, the store and the stage runner (`host/recon/matrixstage.py`; `wbin.sh`: sh through wlog.py).
 - 2026-11-29: steps 3 and 4 (`host/recon/matrixrun.py`, the tables of 16 versions; switchmatrix.py, goptmodel.py and the two old tables gone).
+- 2026-11-29: the switches without a witness removed, four moved (owner; 64e659eb, proven by checkall -b); `OLD_D2TC`
+  back: without it gopt does not compile, which the matrix had counted as no witness and checkall did not see (the loops
+  of src/cmd/Makefile went on behind a failed directory). The matrix counts such a module as a witness now ("e").
+

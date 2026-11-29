@@ -86,7 +86,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1 (01/83 .. 07/83)
 
-- Switches: `OLD_D1`, `OLD_D12` and `OLD_D8L` (cparse), `OLD_D25` (scparse), `OLD_D3`, `OLD_D61`, `OLD_D62` and `OLD_D63` (codgen, scodgen), `OLD_D53` and `OLD_D3B` (codgen), `OLD_D24`
+- Switches: `OLD_D1`, `OLD_D12` and `OLD_D8L` (cparse), `OLD_D25` (scparse), `OLD_D3`, `OLD_D61` and `OLD_D62` (codgen, scodgen), `OLD_D53` and `OLD_D3B` (codgen), `OLD_D24`
   (scodgen), `OLD_D2CW` (scodgen), `OLD_D20` and `OLD_D52` (popt).
 - `OLD_D24` and `OLD_D25` (a long cast to a pointer is masked through a copy) are in the segmented v1 since slibPW (07/83):
   xalloc (`(char *)((long)np + usize)`, `(char *)Lastbrk`), regcmp (`sp = (char *)*adx++` through a `long *`), regex.
@@ -109,14 +109,15 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1c (02/83, libcisam)
 
-- v1 with a code generator of its own: the v1 switches plus `OLD_D3W` (at the end of a whole condition of `&&`, `||`, `!`
-  and behind a `?:` condition the idle word registers go back, pairs stay), `OLD_D2PW` (a register copy wanted in a busy
-  register goes to the other half of its pair), `OLD_D3Q` (behind the condition of a `?:` whose arm increments a pointer
-  the busy pairs are free: the old scodgen stores through the overwritten address pair), `OLD_D3H` (a register given out
-  inside a condition that holds the frame home of a parameter goes back at its end), `OLD_D2CT` (a copy takes over a
-  register given out in the last condition; segmented the address pair is taken as it is). Drivers `ccv1c`, `sccv1c`:
-  `/lib/v1/cparse`, `/lib/v1c/codgen`, `/lib/v1/popt` (segmented the s-passes).
-- Byte-identical: `/usr/lib/libcisam.a`, `slibcisam.a` (Library.SC 02/11/83), the only witness of all five switches;
+- v1 with a code generator of its own: of the v1 codgen switches `OLD_D3` and `OLD_D62`, and `OLD_D63` (D63), `OLD_D3H` (a
+  register given out inside a condition that holds the frame home of a parameter goes back at its end), `OLD_D2CT` (a copy
+  takes over a register given out in the last condition; segmented the address pair is taken as it is); the nonsegmented
+  codgen also `OLD_D3W` (at the end of a whole condition of `&&`, `||`, `!` and behind a `?:` condition the idle word
+  registers go back, pairs stay) and `OLD_D2PW` (a register copy wanted in a busy register goes to the other half of its
+  pair), the segmented scodgen also `OLD_D3Q` (behind the condition of a `?:` whose arm increments a pointer the busy pairs
+  are free: the old scodgen stores through the overwritten address pair). Drivers `ccv1c`, `sccv1c`: `/lib/v1/cparse`,
+  `/lib/v1c/codgen`, `/lib/v1/popt` (segmented the s-passes).
+- Byte-identical: `/usr/lib/libcisam.a`, `slibcisam.a` (Library.SC 02/11/83), the only witness of these switches;
   `OLD_D3W` and the others under v1 change cp, ln, mv, rm, ld, strip, libl, libPW. Witnesses, counter-witnesses and what
   was tried: `compare/libcisam/COMPILER.md`.
 
@@ -136,21 +137,21 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### The time line v1r, v1q, v1
 
-One switch apart each. v1r: no temporary for a return, `?:` through a temporary. v1q: with that return temporary. v1: `?:` without a temporary (changed after 01/05/83, by 01/24/83). The place of v1q between them is a guess: only libc modules witness it, of unknown build time. Not checked: whether v1r needs the cparse of v1 (`OLD_D1`).
+One switch apart each. v1r: no temporary for a return, `?:` through a temporary. v1q: with that return temporary. v1: `?:` without a temporary (changed after 01/05/83, by 01/24/83). The place of v1q between them is a guess: only libc modules witness it, of unknown build time. v1r needs the cparse of v1 (`OLD_D1`: 28 functions of its modules, `OLDCC_SWITCHES_ccv1r.md`); its codgen has no `OLD_D3` (no module of v1r needs it).
 
 ### v1r (01/83)
 
-- v1q with `OLD_D1R` (no temporary for the value of a return) and `OLD_D67`. Driver `ccv1r`, its own codgen, its own popt (`/lib/v1r/popt`: without the switches of
+- v1q with `OLD_D1R` (no temporary for the value of a return) and `OLD_D67`, without `OLD_D3` (no module of v1r needs it). Driver `ccv1r`, its own codgen, its own popt (`/lib/v1r/popt`: without the switches of
   v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/write`, `/bin/rmdir`, with `libc-isstore.a`; `/bin/od` (`hd`), `/bin/dd`.
 
 ### v0 (1982)
 
 - Programs: those of 1982 (sources 07/82 .., crt0 3.1 up to 11/82). Marks: tight frames (no unused frame word, no return
   temporary, leaf functions without a frame) and packed strings.
-- Switches: `OLD_D12`, `OLD_D4R`, `OLD_D6T`, `OLD_D6C`, `OLD_D6D`, `OLD_D22`, `OLD_D19P`, `OLD_D19K`, `OLD_D8L` (cparse); `OLD_D2R`, `OLD_D18`, `OLD_D1R`, `OLD_D2W`, `OLD_D10`,
+- Switches: `OLD_D12`, `OLD_D4R`, `OLD_D6T`, `OLD_D6C`, `OLD_D6D`, `OLD_D19P`, `OLD_D19K`, `OLD_D8L` (cparse); `OLD_D2R`, `OLD_D18`, `OLD_D1R`, `OLD_D2W`, `OLD_D10`,
   `OLD_D3P`, `OLD_D4O`, `OLD_D2C`, `OLD_D2F`, `OLD_D2L`, `OLD_D2LP`, `OLD_D2N`, `OLD_D6T`, `OLD_D2T`, `OLD_D6R`, `OLD_D3K`, `OLD_D2V`, `OLD_D2M`, `OLD_D2MO`,
-  `OLD_D2P`, `OLD_D2U`, `OLD_D2G`, `OLD_D5S`, `OLD_D5T`, `OLD_D22`, `OLD_D5A`, `OLD_D2W6`, `OLD_D2Q`, `OLD_D2QI`, `OLD_D3K2`, `OLD_D3J` (codgen); none in popt. Not `OLD_D1`,
-  not `OLD_D3`. cas: the old one (D17).
+  `OLD_D2P`, `OLD_D2G`, `OLD_D5S`, `OLD_D5T`, `OLD_D2Q`, `OLD_D2QI`, `OLD_D3K2`, `OLD_D3J` (codgen: the block `OLD_V0` of `oldcc.h`, which v0a, v0p and vc
+  take too); none in popt. Not `OLD_D1`, not `OLD_D3`, not `OLD_D22`. cas: the old one (D17).
 - Byte-identical modules of libc-v1.a from C: getpwuid 0_2, getpwent 0_2, fdopen 0_2, isatty 0_1, stty 0_1, ftell 0_1, readsym 0_1, system 0_1, swap 0_2, printf 0_3, fseek 0_2.
 - Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 139 of 153 functions equal, 188 differing lines.
 - Byte-identical: `/bin/dc`, `/usr/bin/ranlib`, `/bin/sum`, `/bin/mkdir` (the address form of `OLD_D5S`), `/bin/bc` (yacc output of bc.y), `/bin/chkout` (07/23/82; its witness of `OLD_D2LP` and `OLD_D19K`).
@@ -160,7 +161,7 @@ One switch apart each. v1r: no temporary for a return, `?:` through a temporary.
 
 ### v0a (10/82, ex)
 
-- v0 with `OLD_D3AW`, `OLD_D3AC`, `OLD_D2NS`, `OLD_D65`, `OLD_D66` and `OLD_D18A` (codgen); cparse and popt those of v0 (`ccv0a`, `/lib/v0a/codgen`). The own code of ex (crt0 3.1
+- v0 with `OLD_D3AW`, `OLD_D3AC`, `OLD_D2NS`, `OLD_D65`, `OLD_D66`, `OLD_D18A` and `OLD_D5A` (codgen); cparse and popt those of v0 (`ccv0a`, `/lib/v0a/codgen`). The own code of ex (crt0 3.1
   10/28/82) follows it, the libraries linked into ex (libc-v1.a, libtermlib-v1.a) follow v0: isatty, stty, gtty in /bin/ex
   are exact with v0 and differ with `OLD_D3AW`.
 - Measured 2026-11-23 (`OLDCC_PARAMREGS.md`): ex 323 -> 339 of 391 functions exact, none lost; 340 with `OLD_D3AC`. The programs of 07/82
@@ -178,7 +179,7 @@ One switch apart each. v1r: no temporary for a return, `?:` through a temporary.
 - v0 with the differences that only the passes show. It built cparse, scparse, codgen, scodgen, popt, spopt and cpp: all
   seven are byte-identical, all their functions strictly exact.
 - Switches: those of v0 (without `OLD_D2QI`, `OLD_D3K2`) and `OLD_D3KC`, `OLD_D3J`, `OLD_D2PO`, `OLD_D2X`, `OLD_D3AW`, `OLD_D12K`, `OLD_D5G`, `OLD_D2A`, `OLD_D2O`, `OLD_D2QO`, `OLD_D2MO`,
-  `OLD_D2PT`, `OLD_D16A`, `OLD_D6S`, `OLD_D3L`, `OLD_D23` (codgen). popt needs no switch.
+  `OLD_D2PT`, `OLD_D16A`, `OLD_D6S`, `OLD_D23`, `OLD_D22`, `OLD_D2U`, `OLD_D2W6`, `OLD_D5A` (codgen); cparse the one of v0 without `OLD_D19K`, `OLD_D19P`, with `OLD_D22`. popt needs no switch.
 - The corpus of cparse and scparse holds only with the ccv0p build: the heap contents of the .S file follow the data layout of the pass.
 
 ### vk: the compiler of the kernel objects
@@ -340,7 +341,7 @@ Free registers and pairs:
   vc has `OLD_D2PO` too. Witness in cas: stenter (`p2->s_12 = blklevel` behind `... = (char *)p2 - (char *)STAB`: r3 still holds
   the constant 0x30, r2 is free, the address takes rr2 and the value r0); witness of the limit: symtype of cas (r3 holds the
   parameter `n`, the address goes to rr0).
-- v0 `OLD_D2W6`: when a pair is asked for and rr2 and rr0 are taken, rr6 comes before rr4 (refid, argalloc); only the pair
+- v0p `OLD_D2W6`: when a pair is asked for and rr2 and rr0 are taken, rr6 comes before rr4 (refid, argalloc); only the pair
   request, not the free list.
 - v0p `OLD_D2PT`: OLD_D2P also takes the idle registers of a TEMP (conval).
 
@@ -367,7 +368,7 @@ Where a value goes:
   `matw = affdim / 16 + 1`: `ld r3,r2; exts rr2; div rr2`), not a computed value (codgen tagfind `(lo + hi) / 2`). `OLD_D2MO`: for an odd left register the pair below it when the even half is
   free or idle (dclstruct, dc `mult rr2,%5F24`), not for a register that holds a parameter (it is copied first: gopt
   canshare, setedges, testbit; the v0 bench gains 131 > 132 functions, 221 > 212 lines).
-- v0 `OLD_D2U` (rallo): the right operand of a long multiplication wants no register (upoff).
+- v0p `OLD_D2U` (rallo): the right operand of a long multiplication wants no register (upoff).
 - v0 `OLD_D6R` (gswitch): the count register of cpir is in neither half of rr0.
 - v0p `OLD_D2A` (match): the value of an assignment wanted in a register for a test (cookie INTAREG) is copied into a new pair
   that keeps the name; not for an inner assignment of a chain, not when the value goes to a register wanted for it. A long
@@ -469,7 +470,6 @@ leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (c
   `natural(loc)` is `ld r7,r6`. Not in the condition of a `?:`; its arms do not take a parameter from the wanted register (regof).
   An idle parameter in the register the argument is wanted in that the argument does not use goes back to the free list
   (gopt setposition: X in rr2, the second argument wanted in r3: the index is computed in rr2, `ld r3,r2; mult rr2`).
-- v0p `OLD_D3L`: a word cast of a global long is not taken from the register that holds the long (freeparm).
 
 Popt, not a difference of the compiler: `rmove` replaces the load of the slot stored last, so `fprintf(..., l)` behind
 `l = lab = getlab()` takes r2 (prtdcon); where comjump merged two arms first, rmove no longer knows the slot and the load stays.
@@ -478,7 +478,8 @@ Open: ld chk_ranlib (`q = p` loads p from the frame, `p + n` uses r7 right after
 followed by `ld r7,S0`.
 
 - vc `OLD_D2TC` (rbusy): a free word register is taken instead of stopping with "not found on rslist" (the reclaim of
-  `opnd.w4 = p->in.sname - symtab` in gopt operand asks for r1, the low half of a result pair already given back). One witness.
+  `opnd.w4 = p->in.sname - symtab` in gopt operand asks for r1, the low half of a result pair already given back). Without
+  it the vc scodgen stops on gopt quads2.c (compiler error); one witness.
 
 ### D4 Spill of arguments
 
@@ -501,7 +502,7 @@ All in codgen, fixfld, mapregs, rallo.
 - v0 `OLD_D5S`: an element of a local array with a variable index is (index + offset) + fp, the frame pointer added last (`add
   r2,#%0006; add r2,r15; ld r2,@r2`); not for a constant index.
 - v0 (with `OLD_D5S`, not v0p): an element of a member array is base + (index + offset) (`s->name[i]`: `ld r2,i; inc r2,#6; ld r3,s; add r3,r2`); of a global array of structures (index*size + member + index) + address (`tab[t].n[i]`). ranlib.
-- v0 `OLD_D5A`: the address of such an element whose value goes to a given register gets no register preference (dclargs).
+- v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register gets no register preference (dclargs).
 - v0p `OLD_D5G`: an element of a global array of arrays is `(index + index) + address`, the address added last (newsect). Segmented
   (vc): the address first, the index behind it (`_a(r3)`); a constant second index is folded into the address (`lctab[i][1]` as
   `_lctab+4(r3)`; cas ohdrinit, symadjust, also `buf[1]` of a local array as a frame operand: escape).
@@ -649,7 +650,7 @@ src/cmd/ex/shrink.sh made them.
 The old cc evaluates the left operand of `+`, `==`, `>` first when both are calls; the shipped cc the right one. Our sources of cparse
 write these operands in the order that gives the bytes (`argregs`, `rmconv`, `clocal`).
 
-- v0, v0p cparse `OLD_D19P` (clocal, local1.c): a chain on a pointer, `(ptr ± a) ± b`, becomes `ptr ± (a ± b)`: the integer terms
+- v0 cparse `OLD_D19P` (clocal, local1.c; v0a takes this cparse): a chain on a pointer, `(ptr ± a) ± b`, becomes `ptr ± (a ± b)`: the integer terms
   are combined first and the pointer is added last (ex vrep `cursor + cnt - 1`: `ld r2,cnt; dec r2,#1; add r2,cursor`;
   vishft and viin `tp + j * WCOLS - shft`; vzop `p - i - 1` as `p - (i + 1)`; save, vremote, vup with array addresses).
   ex 342 -> 348, bench 137 -> 139; the v0 programs of the tree and the v0p models unchanged. No pcc of the unix
@@ -686,7 +687,7 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 
 ### D22 Doubles in rq4
 
-v0 `OLD_D22` (cparse getpreg, argregs; codgen argscan, argplace, regargs, gencall, match): a double argument goes by its size, into rq4 (r4..r7)
+v0p, vc `OLD_D22` (cparse getpreg, argregs; codgen argscan, argplace, regargs, gencall, match): a double argument goes by its size, into rq4 (r4..r7)
 when it is the first one; the next word argument then takes r3. A double parameter arrives in rq4 and is stored with the word parameters; a
 double result comes back in rq4. The shipped compiler uses the EPU registers (f3 down). A floating compare with memory has no rounding `fld dbl`
 of the left operand. The shipped atof of /lib/cparse returns in rq4 as well.
@@ -863,12 +864,12 @@ float compare with memory of libm.a and slibm.a (asin, fmod, hypot, tanh, pow, j
 Neither switch changes a program of v1 that was byte-identical before (checkall).
 ### D63 A float widened to double stays a conversion
 
-v1 `OLD_D63` (codgen, scodgen; reader3.c optpre: hidden from rmconv). The shipped codgen drops a conversion float to double over an operand
+v1c `OLD_D63` (codgen, scodgen; reader3.c optpre: hidden from rmconv). The shipped codgen drops a conversion float to double over an operand
 (`SCONV` double of a float), so `f1 < f2` of two floats compares `flds f0,f1; fcpxs f0,f2` (rule 052, register against
 memory). The v1 codgen keeps the conversion: both operands have the float need 1, each is loaded into a register
 (`flds f0,f1; flds f1,f2`) and rule 051 compares the registers (`fcpx f0,f1`). A double operand has no conversion and still
-goes against memory. Witness: itcompare of libcisam.a (FLOATTYPE, `if (f1 < f2) ... else if (f1 > f2)`). One witness.
-Changes no program of v1 that was byte-identical before (checkall).
+goes against memory. Witness: itcompare of libcisam.a and slibcisam.a (FLOATTYPE, `if (f1 < f2) ... else if (f1 > f2)`). One
+witness.
 
 ## 4 Objects and their differences
 
@@ -1001,7 +1002,7 @@ their marks in the older columns are from comparisons with the shipped compiler.
 Not in the columns: `OLD_D61` (D61) and `OLD_D62` (D62) of v1: every C member of `/lib/libm.a` and `/lib/slibm.a` (asin, atan, exp,
 fmod, gamma, hypot, j0, j1, jn, log, pow, sin, sinh, tan, tanh; D61 only where a float expression is deep enough). `OLD_D52`
 of v1: allprint of `/lib/libl.a` and `/lib/slibl.a`; its limit "A more than one instruction": regex of `/usr/lib/libPW.a` and
-`slibPW.a` (`__cclass`). The D20 rows of libPW: the limit of `OLD_D20` (a block label named by more than 3 jumps moves). `OLD_D2CW` (D2) of v1: move of `/usr/lib/slibPW.a`. `OLD_D63` (D63) of v1: item of `/usr/lib/libcisam.a` and `slibcisam.a` (built by v1c).
+`slibPW.a` (`__cclass`). The D20 rows of libPW: the limit of `OLD_D20` (a block label named by more than 3 jumps moves). `OLD_D2CW` (D2) of v1: move of `/usr/lib/slibPW.a`. `OLD_D63` (D63) of v1c: item of `/usr/lib/libcisam.a` and `slibcisam.a`.
 
 ## 5 Open questions
 
@@ -1014,11 +1015,11 @@ of v1: allprint of `/lib/libl.a` and `/lib/slibl.a`; its limit "A more than one 
 - The rule of the spill of arguments (D4).
 - The classes of cas and ranlib were read by masked or pattern comparison; they are weak until those programs are checked strictly.
 - Switches with one witness (a function and its segmented copy; they are not independent witnesses). State per switch:
-  - Owner's exception: `OLD_D12K` (buildtree), `OLD_D3L` (freeparm, special) (`OLDCC_LOG.md`); the address form of `OLD_D5S` (mkdir, 2026-11-23).
+  - Owner's exception: `OLD_D12K` (buildtree) (`OLDCC_LOG.md`); the address form of `OLD_D5S` (mkdir, 2026-11-23).
   - Owner's exception for cas (vc): `OLD_D2S` (symtype). `OLD_D2PO` in vc (stenter): one witness in cas, the switch is v0p's. `OLD_D45` (popt, stabout), `OLD_D20S` (popt, exprreloc), `OLD_D49` (popt, yylex), `OLD_D50` and `OLD_D51` (popt, jpr): one witness each, provisional until /bin/cas is byte-identical and every switch of vc with one or two witnesses is checked against source forms again.
   - Owner's exception for vl (provisional until each is checked against source forms): `OLD_D53` (nlist), `OLD_D57` (swap
     of libc, the entry store only).
   - No source form found (`OLDCC_LOG.md`; the compiler without the switch is built by `oldvar.sh`): `OLD_D23` (`usable`),
     `OLD_D3KC` (`regforsym`), `OLD_D16A` (`genswitch`), `OLD_D6S` (`falloc`).
   - Open, not tried (no idea of a source form, register choice or local arrays): `OLD_D2MO` (`dclstruct`), `OLD_D5A` (`dclargs`), `OLD_D5T` (`procopt`).
-  - Not measurable alone (no build or no model without them): `OLD_D3K`, `OLD_D22`, `OLD_D6T`. Neutral in v0p, kept for v0: `OLD_D18`, cparse `OLD_D12`. `OLD_D6D` has several functions now and is no one-witness switch.
+  - Not measurable alone (no build without them): `OLD_D3K` (v0, v0a, v0p, vc), `OLD_D2V` (v0, v0a, vc: needs `OLD_D2R`). Neutral in v0p, kept for v0: `OLD_D18`, cparse `OLD_D12`. `OLD_D6D` has several functions now and is no one-witness switch.

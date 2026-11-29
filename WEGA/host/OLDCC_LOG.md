@@ -2602,3 +2602,37 @@ OLD_D52 OLD_D61 OLD_D63 OLD_D8L; ccv1q: OLD_D12 OLD_D20 OLD_D52; ccv1r: OLD_D3; 
 OLD_D24 OLD_D25 OLD_D2CW OLD_D2PW OLD_D3W OLD_D52 OLD_D61 OLD_D63; sccvc: OLD_D12K OLD_D16A OLD_D23 OLD_D2G OLD_D2MO
 OLD_D2X OLD_D3L OLD_D5A OLD_D5S OLD_D5T OLD_DNR; sccvl: OLD_D57.
 
+
+## 2026-11-29 switches without a witness removed, four moved (commit 64e659eb)
+
+From the switch matrix (`host/OLDCC_SWITCHES.md`): every switch taken out alone that changed no module of any version
+whose pass build has it; all of them together taken out and proven by `checkall -b` (the install tree byte-identical,
+the vc model of cas strictly equal). The first try also took out `OLD_D63` of v1c and sccv1c: libcisam.a and
+slibcisam.a (item.o) failed; the matrix had not compared the words of the EPU instructions (`fcpfx` against `fcpxs`),
+fixed in d66ecfa5; with it `OLD_D63` has its witness in v1c (itcompare) and stayed.
+
+Removed in 64e659eb (the definition; the code too where no build defines the switch any more):
+- cparse `OLD_D22` of v0 (and v0a, the same cparse), cparse `OLD_D19P` of v0p;
+- codgen `OLD_D3` of v1r; `OLD_D63` of v1 and sccv1 (it stays in v1c, sccv1c); `OLD_D3Q` and `OLD_D61` of v1c;
+  `OLD_D24`, `OLD_D2CW`, `OLD_D2PW`, `OLD_D3W`, `OLD_D61` of sccv1c;
+- `OLD_D3L` (oldcc.h, block of v0p; code in match3.c) and `OLD_D2TC` (oldcc.h, block of vc; code in allo3.c): gone. What
+  OLDCC.md said of them:
+  - "v0p `OLD_D3L`: a word cast of a global long is not taken from the register that holds the long (freeparm)." It was
+    under the owner's exceptions for one-witness switches ("`OLD_D3L` (freeparm, special)"). Measured 2026-11-29: no module of v0p or vc changes without it.
+  - "vc `OLD_D2TC` (rbusy): a free word register is taken instead of stopping with "not found on rslist" (the reclaim of
+    `opnd.w4 = p->in.sname - symtab` in gopt operand asks for r1, the low half of a result pair already given back). One
+    witness." Measured 2026-11-29: gopt and cas unchanged without it (the vc model of cas strictly equal, /lib/gopt exact).
+Moved in 64e659eb (oldcc.h): `OLD_D22`, `OLD_D2U`, `OLD_D2W6` from the block of `OLD_V0` (v0, v0a, v0p, vc) to `OLD_V0P`
+(v0p, vc); `OLD_D5A` to `OLD_V0A` and `OLD_V0P`. No witness in v0 (and v0a) for any of them; OLDCC.md called them v0
+switches.
+Kept: `OLD_DNR` of vc (its purpose is room in the vc scodgen, under 64 KiB: no effect on the code by design; the matrix
+link does not check the size). In OLDCC.md the v1 `OLD_D63` (itcompare of libcisam) is a v1c switch now, and "Not checked:
+whether v1r needs the cparse of v1" is answered (it does: `OLD_D1`, 28 functions).
+
+Follow-up (2026-11-29): `OLD_D2TC` is back (with its code). Without it the vc scodgen stops on gopt quads2.c:379
+("rbusy: register to be made busy not found on rslist"): /lib/gopt was not built, and checkall -b said ALL OK all the
+same. Two faults: the matrix counted a module that does not compile without the switch as no witness (it counts now,
+"e" in the tables), and the loops of `src/cmd/Makefile` (`all`, `install`) went on behind a directory that failed, so
+make install left /lib/gopt out without an error and the comparison of the install tree only looks at the files that
+are there (the loops stop now: `|| exit 1`). The vc entry of 64e659eb for `OLD_D2TC` above is void.
+
