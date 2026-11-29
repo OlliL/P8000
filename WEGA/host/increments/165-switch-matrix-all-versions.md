@@ -156,7 +156,7 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 
 `python3 host/recon/matrixstage.py check --log DIR`: every module of the log compiled again stage by stage, every other
 call of the log (ar, ld, sld, gld, sldo, cas, as, strip, the scripts run by `sh`) run again on the rebuilt inputs; each
-output against the build. Result: all equal (881 modules of the old compilers, 996 of cc and scc; 204 ld, 8 sld, 128
+output against the build. Result: all equal (883 modules of the old compilers, 996 of cc and scc, each with the driver links; 204 ld, 8 sld, 128
 strip ...); archives equal in their members (ar keeps the date of a member: a replay gives its inputs one fixed date).
 The first run 1:46 min on all cores, a second one 16 s (every stage from the store).
 
