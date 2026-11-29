@@ -169,9 +169,13 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 
 ## Open questions
 
-1. Do we need to distinguish the passes for Table B as well? There are switches which act in more than one pass (v1r: `OLD_D1R` in cparse and codgen, `OLD_D67` in codgen and popt), so a witness can be lost in
-   one pass and gained in another. The table could have a column "pass" for each row, or the witness could be listed twice
-   (once per pass). The first is more compact, the second is more explicit.
+1. Do we need to distinguish the passes for Table B as well? Measured by the discovery (2026-11-29): a switch acts in
+   more than one pass build of a version only in v0, v0a, v0p and vc: `OLD_D22` and `OLD_D6T` (cparse and codgen),
+   in vc also `OLD_D13` (cparse, codgen, popt, cas). (The example of v1r was wrong: there `OLD_D1R` and `OLD_D67` act
+   in codgen only; the popt of v1r has no switch.) Proposal (Claude, open): no pass column in table B; the variant takes
+   the switch out of every pass where it acts at once (one mechanism: the double in rq4 of `OLD_D22` must agree between
+   cparse and codgen; taken out of one pass only it is a compiler that never existed), so a witness belongs to the
+   switch; table A names the passes. A variant per pass only if the owner wants it.
 
 ## Log
 
