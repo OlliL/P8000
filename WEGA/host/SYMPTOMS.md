@@ -18,6 +18,11 @@ notes (2026-11-29) were set by patterns over the note texts: a note under a wron
 The source forms found in `OLDCC_LOG.md` and `KNOWLEDGE.md` up to 2026-11-29 are taken into the entries (named by
 program and function).
 
+When no entry fits, in this order: the compiler or the stdio.h of the wrong time (S-COMP-VERSION: the neighbour version
+before anything else); wrong types, parameter order and declaration order, which most register differences are (S-REG-ARGS,
+S-REG-VARS, S-REG-SCRATCH); the statement forms (S-EXPR-ORDER, S-IF-LAYOUT, S-SWITCH); the frame (S-FRAME-SIZE,
+S-FRAME-ORDER); plain forms first, odd forms last (S-ODD-FORM).
+
 Areas: [compiler](#compiler) · [frame](#frame) · [registers](#registers) · [expressions](#expressions) ·
 [control flow](#control-flow) · [data](#data) · [library and link](#library-and-link) · [the original itself](#the-original-itself)
 
@@ -328,6 +333,8 @@ Remedy:
      8)`; the offset of a field is `(char *)&h.f - (char *)&h` (sld patch_hdr).
   11. `return *(*(int **)(q + 6))++;` keeps the old value in a local; `if (--*(int *)(q + 4) < 0)` is the pre-decrement
      test (sld get).
+  12. `x = a + b; x /= 8;` against `x = (a + b) / 8` (codgen efcode: `sz = parmax + maxoff; sz /= 8;` gives the sum in
+     rr2 and the move to rr6, as PCC writes `spoff /= SZCHAR`).
 Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas itabp, cas exprval, cas symadjust, cas
   jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen endline, ex getone, gopt almap, gopt dfs, gopt
   initlive, gopt killdefs, gopt initreach, gopt clearflags, gopt srchdflist, gopt deltmplpdefs, scodgen argplace,

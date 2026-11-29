@@ -64,32 +64,22 @@ of a pass (KDBG, poptrace) is phase B (owner 2026-11-23).
    start-up file from `crt0.list`, linked with LIBC (`E="z8k-emu -r $OLDROOT"; $E /bin/ccv1 -O -I../head/oldv7 -c x.c`; the old
    compilers need `make -C host oldroot` once; the emulator sees only paths below its root and the working directory). Then
    `host/tools/bincmp.py ORIG NEW -v` (NEW stripped when ORIG is), in this order; each one moves the rest:
-   - Data size, then data bytes: strings stand in the order of the statements of each function; equal strings are not merged.
-   - Bss: commons are allocated in the order of first mention in link order. Reorder the declarations; array sizes are address distances (`-v` shows new -> original).
-   - Code: the blocks of `bincmp.py`, per block at most 6 attempts with the forms below. Then record it in `findings.json` (per function a `note`, only for an open difference, an odd form, a guessed name, dead code) and go on. `odis.py NAME` shows the original of a function of findings.json, `odis.py LO HI` any range.
+   - Data size, then data bytes (`SYMPTOMS.md`, S-DATA-STRINGS).
+   - Bss (S-DATA-BSS; `-v` shows new -> original).
+   - Code: the blocks of `bincmp.py`, per block at most 6 attempts with the forms of `SYMPTOMS.md` (below). Then record it in `findings.json` (per function a `note`, only for an open difference, an odd form, a guessed name, dead code) and go on. `odis.py NAME` shows the original of a function of findings.json, `odis.py LO HI` any range.
    The Makefile rules: an `install` target that strips when the original is stripped; `make install` of `src/cmd` must reach it (one file: SIMPLE rules as `ranlib`, `pr`; a directory: SUBDIRS, `shipped`). A file not yet identical goes to `OPEN` of `host/tools/checkall.sh`.
 3. **No source.** One C file per module, K&R, a draft per function from `odis.py`, compared by `fncheck.py DRAFT LO HI` (compiled with progcfg CC under `WEGA_ROOT`; for an old compiler: `CC = '/bin/ccv1'` and `WEGA_ROOT=$OLDROOT`). Names from messages, system calls, strings. The source carries no status; findings go to `findings.json` only.
 4. **Corpus**. The bytes do not prove a draft while it is open. The original and ours run under the emulator on the same cases; outputs, messages, exit codes and the files left behind are compared: `compare/NAME/corpus.py` and `compare/NAME/cases/` or the blocks of `compare/NAME/tests.txt` (`host/recon/casefile.py`; dc, rm, mv, tar, sum are patterns: every case with an expectation from the man page or the source) (the case format: head comment of `host/recon/corpusrun.py`; `--show` runs the original alone; the C sources as inputs: `host/recon/corpusc.py`; design: `host/increments/110-corpus-architecture.md`), run by `host/tools/corpus.sh NAME` (`CORPUS_BIN_WEGA=FILE`: a build outside the tree). Run it after each batch; `checkall` runs it on a build by the shipped cc.
 5. **Handoff or done.** `IDENTICAL`: the install target lets `checkall` compare it. When `checkall` is ALL OK: the functions of `findings.json` get their names (`f<entry>` -> the name: `nm -n` of the unstripped build, or `rename.py` where the sources must change too; the start-up code has status `crt0`) and status `exact`; `findings.py NAME` writes `FINDINGS.md`, which lists only the open and masked functions and the exact ones with a note (odd forms, guessed names, dead code, a kept bug); `findings.json` keeps every function. Then `src/COVERAGE.md` again: `WEGA=<WEGA_ROOT> CHECK_NAME=cov sh host/tools/checkall.sh -b` (build and install only, the install tree stays in /tmp/wega_check.cov/install), `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`. Report. Otherwise a section "Current work" in `HANDOFF_wega_disasm.md`, as short as possible: compiler, the output of `bincmp.py`, per open function what was tried (the functions themselves: `findings.json`). Commit.
 
-### Forms that often decide (in this order)
+### Forms that often decide
 
 Every difference: first `host/SYMPTOMS.md` (`grep -i WORD`, `python3 host/tools/symptoms.py find WORD ...`): what is
-seen, why, and the forms that fixed it before, with the functions where they did. A solved difference adds to its entry
-and its findings.json note names it (`"symptoms": ["S-..."]`, then `symptoms.py write`). The first rules:
-
-- The compiler or the stdio.h of the wrong time. Try the neighbour version before anything else.
-- Wrong types, wrong parameter order, wrong declaration order: most "register differences" are these. Register variables go from r14 (scc r13) downwards in declaration order; a pointer in scc takes a pair. A parameter not spilled is `register`. `ldm` counts the registers.
-- Statement forms: `x = a + b; x /= 8;` against `x = (a + b) / 8`; `if`/`else` against `?:`; `return` against an else chain; `switch` with the real case values, also explicit cases that do what the default does (a jump table shows them); case order is code order.
-- The frame (segmented scodgen; `KNOWLEDGE.md`, "codgen fidelity"): the locals lie in the order of their declaration behind the
-  saved parameters, then the locals of inner blocks, then the temporaries. A frame of the original that is larger means an
-  unused local (or a register variable that is an auto there), a smaller one a local too many or one variable used for two
-  purposes; a mapping that only mirrors when two declarations are swapped is a chain or statement order (`q = last = x`
-  against `last = q = x`, or two statements). A program of vm (ccvm, crt0 11/16/83 or 11/18/83): unused frame words of
-  register locals come from the compiler; a wrong count of them is fixed by the symbol entries in front, not by a spare
-  local (`OLDCC.md`, vm).
-- Plain forms first. `goto`, unused labels and spare locals only when nothing plain fits; mark them in `findings.json` as odd forms.
-- `call` where `calr` reaches: the callee is in another file, or the old cas decided it long (`OLDCC.md`, D17). A backward `call` in reach always means another file.
+seen, why, and the forms that fixed it before, with the functions where they did; the order in which to try the entries
+when no symptom fits is at its head. A solved difference adds to its entry and its findings.json note names it
+(`"symptoms": ["S-..."]`, then `symptoms.py write`). Symptoms and forms are described there only. The rule here: plain
+forms first; `goto`, unused labels and spare locals only when nothing plain fits, marked in `findings.json` as odd forms
+(S-ODD-FORM).
 
 ## Libraries (increment 150)
 
