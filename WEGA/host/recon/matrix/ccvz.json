@@ -1,0 +1,26 @@
+{
+ "commit": "5df8ff94",
+ "defined_not_used": [],
+ "modules": {
+  "src/cmd/remote/local": {
+   "OLD_D12B": {
+    "(data)": 515,
+    "_argcat": 5
+   }
+  }
+ },
+ "switches": {
+  "OLD_D12B": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegvz"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  }
+ },
+ "version": "ccvz"
+}

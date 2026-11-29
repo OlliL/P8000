@@ -158,10 +158,11 @@ def units(b, install):
             src = b.source(q, hi, j)
             if src is None:
                 continue
-            # a call that takes objects in: a link, ar, a script that makes an archive (mklib.sh: it copies each member
-            # under another name first, so the member's own call is known by the script's arguments only)
+            # a call that takes objects in: a link, ar, a script that makes an archive of its object arguments (mklib.sh:
+            # it copies each member under another name first, so the member's own call is known by the script's
+            # arguments only)
             takes = r['tool'] in ('ld', 'sld', 'gld', 'sldo', 'ar') or j in b.links or \
-                (r['tool'] == 'sh' and any(x.endswith('.a') for x in r['out']))
+                (r['tool'] == 'sh' and r['out'] and any(x.endswith('.o') for x in r['in']))   # mklib.sh, mkar.sh (LIB1)
             if q.endswith('.o') and takes:
                 v = version_of(b, *src)
                 if v:
@@ -176,6 +177,19 @@ def units(b, install):
             if h in b.prod:
                 r, p = b.prod[h]
                 walk(r['i'], p)
+                continue
+            if open(q, 'rb').read(2) == b'\xff\x65':
+                # an archive whose headers were set after ar (the dates of the original): its members, each by the
+                # call that wrote its contents
+                import war
+                for m in war.members(open(q, 'rb').read()):
+                    hm = ms.sha_bytes(m['body'])
+                    if hm in b.prod:
+                        r, p = b.prod[hm]
+                        v = version_of(b, r['i'], p)
+                        if v:
+                            out[(r['i'], p)] = (os.path.relpath(p, tree), v)
+                        walk(r['i'], p)
                 continue
             # patched after the build (local, getud: the scratch name of the original): the one call of a compiler or
             # linker that wrote a file of its name (matrixfind.py: "by name")
@@ -223,10 +237,11 @@ def globalize(store, h):
     return g
 
 
-def measure_object(store, root, cas, asm):
-    """the object of the measurement: the assembler source asm with global labels, assembled by cas (guest path)"""
+def measure_object(store, root, cas, asm, passes):
+    """the object of the measurement: the assembler source asm with global labels, assembled by cas (guest path; the
+    cas of the variant when passes has one: a switch of the old cas acts behind the .s)"""
     g = globalize(store, asm)
-    rc, after, err = ms.run(store, root, cas, ['-u', '-o', '/tmp/m.o', '/tmp/m.s'], {'m.s': g}, {})
+    rc, after, err = ms.run(store, root, cas, ['-u', '-o', '/tmp/m.o', '/tmp/m.s'], {'m.s': g}, passes)
     return after.get('m.o') if rc == 0 else None
 
 
@@ -394,19 +409,20 @@ def run(argv):
                 res[k[0]] = {}
                 continue
             try:
+                ob = ov = None
                 base, new = unit_asm(b, h, passes)
-                if new is not None and new != base:
-                    cas = V[v]['stages']['cas']
+                cas = V[v]['stages']['cas']
+                if new is not None and (new != base or cas in passes):
                     root = ms.tool_root(v, b.oldroot)
-                    ob, ov = measure_object(store, root, cas, base), measure_object(store, root, cas, new)
+                    ob, ov = measure_object(store, root, cas, base, {}), measure_object(store, root, cas, new, passes)
                     if ob is None or ov is None:
                         new = None
             except Exception as x:          # one module, not the run
                 print('error %s %s: %r' % (name, k[0], x), flush=True)
-                base, new = None, None
+                new = None
             if new is None:
                 res[k[0]] = {'(error)': 0}
-            elif new == base:
+            elif ob is None or ob == ov:      # the same cas input and cas, or the same object
                 res[k[0]] = {}
             else:
                 res[k[0]] = compare(store, ob, ov)

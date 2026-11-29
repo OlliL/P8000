@@ -1,0 +1,138 @@
+{
+ "commit": "5df8ff94",
+ "defined_not_used": [],
+ "modules": {
+  "src/cmd/ar.o": {
+   "OLD_D1S": {
+    "_longt": 4,
+    "_notfound": 4,
+    "_rcmd": 14
+   }
+  },
+  "src/cmd/cmp.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/cpio.o": {
+   "OLD_D1S": {
+    "_gmatch": 4,
+    "_missdir": 4
+   }
+  },
+  "src/cmd/diff.o": {
+   "OLD_D1S": {
+    "_equiv": 2,
+    "_main": 6,
+    "_prepare": 4,
+    "_stone": 27
+   }
+  },
+  "src/cmd/du.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/egrep.o": {
+   "OLD_D1S": {
+    "_add": 4,
+    "_notin": 2,
+    "_yyparse": 4
+   }
+  },
+  "src/cmd/grep.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/mail.o": {
+   "OLD_D1S": {
+    "_isfrom": 2,
+    "_system": 6
+   }
+  },
+  "src/cmd/make/doname.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/make/dosys.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/make/dyndep.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/make/files.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/make/gram.o": {
+   "OLD_D1S": {
+    "_yyparse": 4
+   }
+  },
+  "src/cmd/make/main.o": {
+   "OLD_D1S": {
+    "_getmflgs": 9
+   }
+  },
+  "src/cmd/make/misc.o": {
+   "OLD_D1S": {
+    "_addstars": 2,
+    "_appendq": 4,
+    "_colontrans": 26,
+    "_eqsign": 4,
+    "_is_sccs": 2,
+    "_mkqlist": 4,
+    "_readenv": 11,
+    "_setenv": 27,
+    "_setvar": 4,
+    "_sindex": 5,
+    "_straightrans": 11,
+    "_trychk": 2
+   }
+  },
+  "src/cmd/make/prtmem.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/make/wegarules.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/nl.o": {
+   "OLD_D1S": {
+    "_main": 71
+   }
+  },
+  "src/cmd/nm.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/pr.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/remote/getfile.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/remote/putfile.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/remote/remote.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/sh/service.o": {
+   "OLD_D1S": {
+    "_await": 10,
+    "_gsort": 6,
+    "_mactrim": 4,
+    "_scan": 4
+   }
+  },
+  "src/cmd/who.o": {
+   "OLD_D1S": {}
+  }
+ },
+ "switches": {
+  "OLD_D1S": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegvm"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  }
+ },
+ "version": "ccvm"
+}

@@ -2586,3 +2586,19 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
   own behind `break` of the %Y case (after `_align` and `_date`, r2 is free there); `uns` and `d` end with
   `goto conv_int`, and popt's codemove puts the block behind uns. Not it: conv_int behind case 'd' (as in the
   oldlibc doprnt 0_4.c: r2, but popt leaves the block there).
+
+## 2026-11-29 the switch matrix of every version (increment 165)
+
+`host/recon/matrixrun.py` measured every switch of every version on every module of it (`host/OLDCC_SWITCHES_<VERSION>.md`,
+the method in increment 165). Measured: `OLD_D2V` does not build alone in v0, v0a, vc (ld: it needs `OLD_D2R`);
+`OLD_D3K` does not build alone in v0, v0a, v0p, vc (reader3.c: `d3jdead undefined`). `OLD_D2QI` is not defined in v0p and
+vc, `OLD_D3KC` not in vc (oldcc.h: `#ifndef OLD_V0P`, `#ifndef OLD_VC`): the old tables had rows for them. In vc,
+`OLD_D18` and `OLD_D6R` are defined but tested in no branch vc compiles. `OLD_D3L` changes no module of v0p; `OLD_D2N`
+of v0p no longer changes codgen ffld, mapsym, mkhash, readnums, cparse fltlab (the old table, e5487b63, had them).
+Without a witness in its version (table A: lost and data 0; the switches stay, the owner decides): ccv0: OLD_D13
+OLD_D19P OLD_D22 OLD_D2U OLD_D2W6 OLD_D5A; ccv0a: OLD_D12 OLD_D13 OLD_D19K OLD_D22 OLD_D2G OLD_D2LP OLD_D2N OLD_D2P
+OLD_D2Q OLD_D2QI OLD_D2U OLD_D2W6 OLD_D5T; ccv0p: OLD_D13 OLD_D19P OLD_D2LP OLD_D3L; ccv1: OLD_D63; ccv1c: OLD_D3Q
+OLD_D52 OLD_D61 OLD_D63 OLD_D8L; ccv1q: OLD_D12 OLD_D20 OLD_D52; ccv1r: OLD_D3; ccvl: OLD_D24; sccv1: OLD_D63; sccv1c:
+OLD_D24 OLD_D25 OLD_D2CW OLD_D2PW OLD_D3W OLD_D52 OLD_D61 OLD_D63; sccvc: OLD_D12K OLD_D16A OLD_D23 OLD_D2G OLD_D2MO
+OLD_D2X OLD_D3L OLD_D5A OLD_D5S OLD_D5T OLD_DNR; sccvl: OLD_D57.
+

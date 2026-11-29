@@ -5,7 +5,10 @@
 active (owner's go 2026-11-29). Planned 2026-11-24. Step 1 built (2026-11-29, `host/recon/matrixfind.py`, the build log
 `host/tools/wlog.py`); its report checked by hand against `OLDCC.md` and the two tables of today (below, "Step 1: what
 the discovery found"); Step 2 built (2026-11-29, `host/recon/matrixstage.py`): the baseline through the store and the runner is the build,
-byte for byte (below, "Step 2: the store and the runner").
+byte for byte (below, "Step 2: the store and the runner"). Steps 3 and 4 built (2026-11-29, `host/recon/matrixrun.py`,
+`oldcc.sh matrix log|VERSION|check`): the tables `host/OLDCC_SWITCHES_<VERSION>.md` of all 16 versions with switches
+replace `OLDCC_SWITCHES.md` and `OLDCC_SWITCHES_VC.md` (below, "Steps 3 and 4"). Done when: holds. Open for the owner:
+the witnesses written in `OLDCC.md` against the new tables (they differ from the old ones, see there).
 
 ## Goal
 
@@ -179,6 +182,33 @@ The first run 1:46 min on all cores, a second one 16 s (every stage from the sto
 - Smoke test: /bin/dd rebuilt with another codgen under the guest path `/lib/v1r/codgen`: another program; the second
   time from the store (0.01 s).
 
+## Steps 3 and 4: the variants, the workers, the tables (2026-11-29)
+
+- The variants: for each version its switches (not the selectors, not the derived `OLD_D2QF`, not the "defined, not
+  used"); a switch that acts in several pass builds of a version is taken out of all of them (owner). A -D switch: the
+  compile calls of its pass build without that -D; a switch of `oldcc.h`: the compile calls in a copy of the files the
+  pass build reads (`WEGA/.matrix/tree/KEY`), the header there without the line of the #define. The pass binary of the
+  variant comes out of the build graph like any file. 254 variants (one per switch and set of pass builds), 7 do not
+  build alone: `OLD_D2V` (v0, v0a, vc: ld fails, it needs `OLD_D2R`), `OLD_D3K` (v0, v0a, v0p, vc: reader3.c
+  `d3jdead undefined`).
+- The modules of a version: the objects a link, ar or an archive script (mklib.sh, mkar.sh of LIB1, LIB2) takes in,
+  made by a compile call of that version, reached from an installed file (a patched program by its name, an archive
+  with the dates of the original by its members); a driver that compiles and links gives its own object. 833 modules.
+  Not measured, as they reach no installed file: the cas model of checkall (sccvc), libc members no installed program
+  links (ccv1r: 7).
+- The comparison (owner 2026-11-29): each module's cas input assembled once more with every function label global, so
+  the static functions (codgen delay1) have a symbol; a word with a relocation into the module shows its kind only, a
+  word with an external relocation its name, a relative jump or call to another function that function and the offset
+  in it (moved data and moved functions are no change of the code); the data of a module are the row "(data)". Lines:
+  the instructions (data: words) that differ. Checked: every module whose cas input changes under `OLD_D2N` (v0p) is a
+  witness; `OLD_D3L` changes no cas input of v0p at all (no witness).
+- The graph finds the call of an input by its path (the regallo3.o of v1r and v1l are byte-equal: by contents alone
+  the variant of v1r went to the call of v1l); a replay keeps its outputs relative to its directory (crt0.o of dc and bc).
+- Against the old tables (v0p): 30 switches equal, the others differ: the old matrix compared linked programs without
+  masking (a cparse switch that moves data lost every function of the program: `OLD_D6D` 320 then, 4 now), named static
+  functions through findings.json, and was measured at e5487b63 (`OLD_D3L`, `OLD_D2N`: functions that no longer change).
+- The run: 16 versions in 734 s the first time (all cores), 47 s from the store; `matrix check` clean.
+
 ## Decisions
 
 - Claude 2026-11-29 (confirmed by the owner 2026-11-29): the programs and modules of a version come from a logged build (`wlog.py`, the sha1
@@ -210,3 +240,4 @@ The first run 1:46 min on all cores, a second one 16 s (every stage from the sto
 
 - 2026-11-29: step 1, the discovery (`host/recon/matrixfind.py`, `host/tools/wlog.py`, `host/tools/wbin.sh`: WBIN_LOG).
 - 2026-11-29: step 2, the store and the stage runner (`host/recon/matrixstage.py`; `wbin.sh`: sh through wlog.py).
+- 2026-11-29: steps 3 and 4 (`host/recon/matrixrun.py`, the tables of 16 versions; switchmatrix.py, goptmodel.py and the two old tables gone).

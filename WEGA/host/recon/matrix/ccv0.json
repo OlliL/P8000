@@ -1,0 +1,3736 @@
+{
+ "commit": "5df8ff94",
+ "defined_not_used": [],
+ "modules": {
+  "src/cmd/bc/bc.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 2317
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_bundle": 1,
+    "_conout": 1,
+    "_cpeek": 3,
+    "_main": 7,
+    "_output": 1,
+    "_pp": 1,
+    "_routput": 6,
+    "_tp": 1,
+    "_xbundle": 6,
+    "_yyerror": 2,
+    "_yyinit": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_bundle": 3,
+    "_cpeek": 2,
+    "_geta": 2,
+    "_getch": 2,
+    "_getf": 2,
+    "_xbundle": 2,
+    "_yylex": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_output": 1
+   },
+   "OLD_D2F": {
+    "_geta": 2,
+    "_getf": 2,
+    "_xbundle": 3,
+    "_yyerror": 2
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_yyinit": 3,
+    "_yyparse": 97
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_geta": 6,
+    "_getch": 9,
+    "_getf": 6,
+    "_main": 16,
+    "_routput": 5,
+    "_yyinit": 4,
+    "_yyparse": 58
+   },
+   "OLD_D2T": {
+    "_yylex": 4
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_xbundle": 2
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_yyerror": 1
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {
+    "(data)": 1910,
+    "_yylex": 26
+   },
+   "OLD_D6R": {
+    "_yylex": 4
+   },
+   "OLD_D6T": {
+    "(data)": 16,
+    "_yylex": 27
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/cat.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 64
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 35
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_main": 28
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 46
+   },
+   "OLD_D2T": {
+    "_main": 26
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {
+    "(data)": 82,
+    "_main": 89
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/chmod.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 73
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 8,
+    "_newmode": 13,
+    "_who": 8
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_abs": 2,
+    "_newmode": 4,
+    "_what": 8,
+    "_where": 2,
+    "_who": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_newmode": 12,
+    "_what": 12,
+    "_where": 39,
+    "_who": 5
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_abs": 4,
+    "_what": 14,
+    "_where": 21,
+    "_who": 4
+   },
+   "OLD_D2T": {
+    "_newmode": 12,
+    "_what": 12,
+    "_where": 39,
+    "_who": 7
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_where": 2
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {
+    "(data)": 84,
+    "_newmode": 16,
+    "_what": 11,
+    "_where": 56
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_who": 2
+   },
+   "OLD_D6T": {
+    "_who": 8
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/clri.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {
+    "_main": 12
+   },
+   "OLD_D12": {
+    "(data)": 23
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_isnumber": 5,
+    "_main": 14
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_isnumber": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_isnumber": 6,
+    "_main": 28
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_main": 18
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {
+    "_main": 7
+   },
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/dc/dc1.o": {
+   "OLD_CAS": {
+    "_commnds": 79
+   },
+   "OLD_D10": {
+    "_div": 81
+   },
+   "OLD_D12": {
+    "(data)": 439
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_div": 100,
+    "_exp": 17,
+    "_init": 15,
+    "_main": 1,
+    "_pushp": 3,
+    "_removr": 21,
+    "_sqrt": 27
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_div": 4,
+    "_dscale": 4,
+    "_exp": 4,
+    "_pop": 6,
+    "_readin": 4,
+    "_removr": 4,
+    "_sqrt": 28
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_main": 2,
+    "_removr": 25,
+    "_sqrt": 77
+   },
+   "OLD_D2F": {
+    "_commnds": 166,
+    "_div": 102,
+    "_exp": 21,
+    "_pushp": 2,
+    "_readin": 2,
+    "_sqrt": 65
+   },
+   "OLD_D2G": {
+    "_commnds": 79
+   },
+   "OLD_D2L": {
+    "_commnds": 234,
+    "_div": 6,
+    "_init": 21
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {
+    "_commnds": 121,
+    "_div": 71
+   },
+   "OLD_D2MO": {
+    "_commnds": 117
+   },
+   "OLD_D2N": {
+    "_commnds": 246,
+    "_div": 100,
+    "_exp": 3,
+    "_init": 22,
+    "_readin": 21,
+    "_removr": 17
+   },
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_commnds": 350,
+    "_div": 185,
+    "_dscale": 16,
+    "_exp": 40,
+    "_init": 49,
+    "_onintr": 4,
+    "_pop": 2,
+    "_readin": 23,
+    "_removr": 47,
+    "_sqrt": 97
+   },
+   "OLD_D2T": {
+    "_commnds": 81,
+    "_init": 19
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_commnds": 253,
+    "_div": 24,
+    "_exp": 2,
+    "_readin": 3,
+    "_removr": 9,
+    "_sqrt": 14
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_removr": 21,
+    "_sqrt": 33
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_commnds": 2
+   },
+   "OLD_D6T": {
+    "_commnds": 220
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/dc/dc2.o": {
+   "OLD_CAS": {
+    "_add": 48,
+    "_bigot": 45,
+    "_binop": 6,
+    "_copy": 7,
+    "_getdec": 15,
+    "_hexot": 12,
+    "_load": 9,
+    "_oneot": 6,
+    "_print": 26
+   },
+   "OLD_D10": {
+    "_log2": 4
+   },
+   "OLD_D12": {
+    "(data)": 231
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_add": 46,
+    "_add0": 13,
+    "_bigot": 34,
+    "_binop": 9,
+    "_chsign": 22,
+    "_cond": 19,
+    "_copy": 6,
+    "_garbage": 12,
+    "_getdec": 15,
+    "_hexot": 13,
+    "_log2": 6,
+    "_more": 4,
+    "_morehd": 6,
+    "_mult": 41,
+    "_nalloc": 5,
+    "_oneot": 5,
+    "_print": 46,
+    "_putwd": 2,
+    "_redef": 4,
+    "_release": 2,
+    "_removc": 13,
+    "_salloc": 4,
+    "_salterwd": 3,
+    "_scale": 3,
+    "_scalint": 1,
+    "_seekc": 6,
+    "_tenot": 35,
+    "_unreadc": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_add": 4,
+    "_add0": 4,
+    "_command": 4,
+    "_cond": 4,
+    "_copy": 4,
+    "_eqk": 4,
+    "_garbage": 3,
+    "_getdec": 4,
+    "_getwd": 7,
+    "_load": 8,
+    "_log2": 4,
+    "_lookwd": 4,
+    "_morehd": 4,
+    "_mult": 4,
+    "_nalloc": 4,
+    "_readc": 18,
+    "_removc": 4,
+    "_salloc": 4,
+    "_scale": 4,
+    "_scalint": 4,
+    "_subt": 7
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_add": 54,
+    "_add0": 5,
+    "_chsign": 24,
+    "_copy": 10,
+    "_getdec": 26,
+    "_hexot": 18,
+    "_more": 5,
+    "_mult": 46,
+    "_oneot": 6,
+    "_print": 48,
+    "_putwd": 2,
+    "_redef": 4,
+    "_removc": 15,
+    "_salloc": 4,
+    "_salterwd": 4,
+    "_scale": 4,
+    "_seekc": 7,
+    "_tenot": 37,
+    "_unreadc": 2
+   },
+   "OLD_D2F": {
+    "_binop": 9,
+    "_chsign": 4,
+    "_getdec": 2,
+    "_getwd": 2,
+    "_load": 3,
+    "_lookwd": 2,
+    "_more": 19,
+    "_mult": 37,
+    "_oneot": 2,
+    "_print": 8,
+    "_redef": 6,
+    "_scalint": 8,
+    "_seekc": 8,
+    "_subt": 3,
+    "_unreadc": 3
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_add0": 16,
+    "_binop": 14,
+    "_command": 17,
+    "_copy": 6,
+    "_garbage": 8,
+    "_hexot": 2,
+    "_print": 3,
+    "_salloc": 3
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {
+    "_bigot": 63,
+    "_chsign": 4,
+    "_garbage": 13,
+    "_hexot": 16,
+    "_oneot": 11,
+    "_print": 46,
+    "_readc": 6,
+    "_subt": 4
+   },
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_add": 94,
+    "_add0": 23,
+    "_bigot": 101,
+    "_chsign": 63,
+    "_cond": 10,
+    "_copy": 12,
+    "_eqk": 6,
+    "_garbage": 16,
+    "_getdec": 30,
+    "_getwd": 3,
+    "_hexot": 51,
+    "_load": 10,
+    "_lookwd": 3,
+    "_more": 34,
+    "_mult": 88,
+    "_oneot": 14,
+    "_ospace": 2,
+    "_print": 98,
+    "_readc": 40,
+    "_redef": 12,
+    "_removc": 27,
+    "_salterwd": 10,
+    "_scalint": 3,
+    "_sdump": 12,
+    "_seekc": 24,
+    "_subt": 7,
+    "_tenot": 74,
+    "_unreadc": 3
+   },
+   "OLD_D2T": {
+    "_binop": 14
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_add": 53,
+    "_add0": 6,
+    "_bigot": 6,
+    "_chsign": 12,
+    "_garbage": 2,
+    "_getdec": 2,
+    "_hexot": 2,
+    "_log2": 2,
+    "_more": 4,
+    "_mult": 4,
+    "_oneot": 3,
+    "_print": 20,
+    "_release": 3,
+    "_removc": 2,
+    "_salterwd": 2,
+    "_scalint": 4,
+    "_seekc": 4,
+    "_subt": 6,
+    "_tenot": 2
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_chsign": 22,
+    "_copy": 6,
+    "_getdec": 15,
+    "_hexot": 14,
+    "_mult": 44,
+    "_nalloc": 5,
+    "_print": 46,
+    "_removc": 13,
+    "_salloc": 4,
+    "_salterwd": 3,
+    "_scalint": 1,
+    "_sdump": 3,
+    "_tenot": 35
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_nalloc": 4,
+    "_release": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {
+    "(data)": 229,
+    "_binop": 18,
+    "_command": 22,
+    "_load": 9
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/dcheck.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {
+    "_bread": 4
+   },
+   "OLD_D12": {
+    "(data)": 88
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_bmap": 5,
+    "_bread": 3,
+    "_check": 14,
+    "_main": 8,
+    "_pass2": 10
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_bmap": 2,
+    "_main": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_check": 14
+   },
+   "OLD_D2F": {
+    "_bmap": 3
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_main": 11
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {
+    "_bmap": 4
+   },
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_bmap": 4,
+    "_main": 14,
+    "_pass1": 2,
+    "_pass2": 11
+   },
+   "OLD_D2T": {
+    "_main": 11
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_pass1": 25,
+    "_pass2": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {
+    "_bmap": 6,
+    "_pass1": 4
+   },
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/echo.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 26
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_main": 21
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 30
+   },
+   "OLD_D2T": {
+    "_main": 31
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_main": 2
+   },
+   "OLD_D6T": {
+    "_main": 21
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/echo2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 12
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 11
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/env.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_addname": 7,
+    "_main": 11,
+    "_print": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_nvmatch": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 7,
+    "_nvmatch": 9,
+    "_print": 3
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {
+    "_main": 2,
+    "_nvmatch": 2
+   },
+   "OLD_D4R": {
+    "_addname": 4,
+    "_main": 8,
+    "_nvmatch": 2
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/file.o": {
+   "OLD_CAS": {
+    "_ccom": 13,
+    "_type": 75
+   },
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 687
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_english": 14,
+    "_lookup": 17,
+    "_main": 12,
+    "_type": 94
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_ascom": 10,
+    "_ccom": 15,
+    "_english": 2,
+    "_lookup": 2,
+    "_plzcom": 2,
+    "_refill": 5,
+    "_skipw": 10,
+    "_type": 67
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_type": 94
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_english": 28,
+    "_type": 98
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_lookup": 17,
+    "_main": 24,
+    "_plzcom": 18,
+    "_type": 13
+   },
+   "OLD_D2T": {
+    "_english": 28,
+    "_type": 100
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_lookup": 13
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {
+    "_english": 25
+   },
+   "OLD_D5T": {},
+   "OLD_D6C": {
+    "(data)": 591,
+    "_type": 110
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_english": 2,
+    "_type": 2
+   },
+   "OLD_D6T": {
+    "_english": 11,
+    "_type": 91
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/gets.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 3
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/kill.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 49
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 21
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_main": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 26
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/link.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 6
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/mkdir.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 45
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 6,
+    "_mkdir": 12
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 6
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {
+    "_mkdir": 13
+   },
+   "OLD_D5T": {
+    "_mkdir": 10
+   },
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/mkstr.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {
+    "_hashit": 14
+   },
+   "OLD_D12": {
+    "(data)": 32
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_fgetNUL": 12,
+    "_hashit": 15,
+    "_main": 11,
+    "_match": 11,
+    "_process": 16
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_fgetNUL": 4,
+    "_match": 4,
+    "_octdigit": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {
+    "_match": 2
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_copystr": 77
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_copystr": 39,
+    "_fgetNUL": 18,
+    "_main": 23,
+    "_match": 17,
+    "_process": 20
+   },
+   "OLD_D2T": {
+    "_copystr": 77
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_hashit": 6,
+    "_match": 4
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_copystr": 2
+   },
+   "OLD_D6T": {
+    "_copystr": 17
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/nohup.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 70
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 7
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 4
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/printenv.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 13,
+    "_prefix": 7
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_prefix": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 13,
+    "_prefix": 4
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/pwd.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 61
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_cat": 10
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/ranlib.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 71
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_fixdate": 3,
+    "_main": 18,
+    "_nextel": 4,
+    "_stash": 7
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_fnew": 2,
+    "_nextel": 4,
+    "_trim": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_fixdate": 3,
+    "_nextel": 4
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_main": 18
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {
+    "_main": 18
+   },
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 31,
+    "_stash": 4,
+    "_trim": 8
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_fnew": 14,
+    "_stash": 12
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_trim": 2
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {
+    "_stash": 7
+   },
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/sccs/chkout-common.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 129
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_apply": 13,
+    "_basename": 4,
+    "_copytext": 3,
+    "_freevers": 3,
+    "_getat": 1,
+    "_nextcmd": 13,
+    "_notplain": 4,
+    "_readchk": 12,
+    "_setnames": 9
+   },
+   "OLD_D19K": {
+    "_setnames": 2
+   },
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_basename": 2,
+    "_notplain": 2,
+    "_readchk": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_apply": 13,
+    "_getat": 1,
+    "_nextcmd": 19,
+    "_notplain": 4
+   },
+   "OLD_D2F": {
+    "_readchk": 2
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_apply": 18,
+    "_keyword": 14,
+    "_nextcmd": 14,
+    "_readchk": 14
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {
+    "_readchk": 3
+   },
+   "OLD_D2Q": {
+    "_getat": 2,
+    "_readchk": 13
+   },
+   "OLD_D2QI": {
+    "_getat": 2
+   },
+   "OLD_D2R": {
+    "_apply": 23,
+    "_getat": 2,
+    "_keyword": 32,
+    "_nextcmd": 27,
+    "_readchk": 13
+   },
+   "OLD_D2T": {
+    "_apply": 18,
+    "_keyword": 16,
+    "_readchk": 16
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_getat": 4,
+    "_nextcmd": 6,
+    "_readchk": 18
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_apply": 13
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {
+    "(data)": 120,
+    "_apply": 7
+   },
+   "OLD_D6D": {
+    "(data)": 125,
+    "_readchk": 16
+   },
+   "OLD_D6R": {
+    "_keyword": 2,
+    "_readchk": 2
+   },
+   "OLD_D6T": {
+    "_keyword": 16,
+    "_readchk": 14
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/sccs/chkout.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 163
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_doit": 21,
+    "_getvers": 8,
+    "_history": 12,
+    "_main": 16,
+    "_putline": 6,
+    "_summary": 7
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_doit": 21,
+    "_putline": 13
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_history": 12,
+    "_main": 20
+   },
+   "OLD_D2LP": {
+    "_wfprintf": 8
+   },
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_doit": 22,
+    "_getvers": 12,
+    "_history": 11,
+    "_main": 21,
+    "_putline": 17,
+    "_summary": 7,
+    "_wfprintf": 4
+   },
+   "OLD_D2T": {
+    "_history": 10,
+    "_main": 22
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {
+    "_putline": 8
+   },
+   "OLD_D3K2": {
+    "_putline": 6
+   },
+   "OLD_D3P": {
+    "_putline": 4
+   },
+   "OLD_D4O": {
+    "_putline": 7
+   },
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {
+    "(data)": 172,
+    "_history": 10,
+    "_main": 17
+   },
+   "OLD_D6R": {
+    "_history": 2,
+    "_main": 2
+   },
+   "OLD_D6T": {
+    "_history": 8,
+    "_main": 16
+   },
+   "OLD_D8L": {}
+  },
+  "src/cmd/sleep.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 18
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 6
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 4
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/sum.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 14
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 21
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 45
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_main": 3
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/tail.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {
+    "_main": 53
+   },
+   "OLD_D12": {
+    "(data)": 46
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_fexit": 5,
+    "_main": 64
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_main": 59
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {
+    "_main": 66
+   },
+   "OLD_D2P": {
+    "_main": 3
+   },
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 76
+   },
+   "OLD_D2T": {
+    "_main": 59
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_main": 20
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {
+    "_main": 61
+   }
+  },
+  "src/cmd/unlink.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 2
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_main": 2
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/whereis.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 243
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_find": 3,
+    "_findin": 7,
+    "_findv": 3,
+    "_getlist": 5,
+    "_lookbin": 3,
+    "_lookman": 3,
+    "_looksrc": 3,
+    "_lookup": 28,
+    "_main": 14
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_itsit": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_findin": 7,
+    "_getlist": 9
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_main": 7
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_find": 3,
+    "_findv": 3,
+    "_getlist": 7,
+    "_itsit": 32,
+    "_main": 18
+   },
+   "OLD_D2T": {
+    "_main": 9
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {
+    "_itsit": 2
+   },
+   "OLD_D4R": {
+    "_itsit": 2,
+    "_lookup": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_main": 2
+   },
+   "OLD_D6T": {
+    "_main": 7
+   },
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/abs/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_abs": 2
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_abs": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {
+    "_abs": 3
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/atol/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {},
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_atol": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_atol": 8
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {
+    "_atol": 8
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_atol": 9
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_atol": 18
+   },
+   "OLD_D6T": {
+    "_atol": 8
+   },
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/calloc/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_calloc": 5,
+    "_cfree": 1
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_calloc": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_cfree": 1
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/execvp/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 26
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_execat": 10,
+    "_execvp": 16
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_execat": 2,
+    "_execvp": 4,
+    "_whichshell": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {
+    "_execvp": 2
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_execvp": 3
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {
+    "_execat": 2
+   },
+   "OLD_D4R": {
+    "_execat": 2,
+    "_whichshell": 6
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {
+    "_execvp": 13
+   },
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_execvp": 2
+   },
+   "OLD_D6T": {
+    "_execvp": 13
+   },
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/fdopen/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_fdopen": 9
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_fdopen": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_fdopen": 14
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {
+    "_fdopen": 14
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_fdopen": 7
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {
+    "(data)": 6,
+    "_fdopen": 14
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/fseek/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_fseek": 18
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_fseek": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_fseek": 13
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {
+    "_fseek": 5
+   },
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_fseek": 31
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/ftell/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_ftell": 11
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_ftell": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_ftell": 57
+   },
+   "OLD_D2F": {
+    "_ftell": 55
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_ftell": 44
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_ftell": 9
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/getenv/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_getenv": 5
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_getenv": 4,
+    "_nvmatch": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_getenv": 4,
+    "_nvmatch": 9
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {
+    "_nvmatch": 2
+   },
+   "OLD_D4R": {
+    "_getenv": 4,
+    "_nvmatch": 2
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/getpwent/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_getpwent": 10,
+    "_pwskip": 9
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_getpwent": 4,
+    "_pwskip": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_pwskip": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/getpwuid/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_getpwuid": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_getpwuid": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_getpwuid": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/gets/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_gets": 9
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_gets": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_gets": 11
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/index/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_index": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_index": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_index": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/isatty/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_isatty": 3
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_isatty": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_isatty": 3
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/l3/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_l3tol": 3,
+    "_ltol3": 3
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_l3tol": 3,
+    "_ltol3": 3
+   },
+   "OLD_D4O": {
+    "_l3tol": 2,
+    "_ltol3": 2
+   },
+   "OLD_D4R": {
+    "_l3tol": 3,
+    "_ltol3": 3
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/perror/0_3.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 2
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_perror": 8
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_perror": 2
+   },
+   "OLD_D2F": {
+    "_perror": 8
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/printf/0_3.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_fprintf": 3,
+    "_printf": 3,
+    "_sprintf": 3
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_fprintf": 3,
+    "_printf": 3,
+    "_sprintf": 3
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_fprintf": 4
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/putchar/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_putchar": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_putchar": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/readsym/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_readsym": 6
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_readsym": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_readsym": 6
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_readsym": 11
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_readsym": 5
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/rew/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_rewind": 3
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_rewind": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/sleep/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_sleep": 8
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/strchr/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_strchr": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_strchr": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_strchr": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/stty/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_gtty": 1,
+    "_stty": 1
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_gtty": 2,
+    "_stty": 2
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_gtty": 1,
+    "_stty": 1
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/swap/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_longswap": 3,
+    "_swap": 1,
+    "_swapsegt": 5
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_swap": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {
+    "_swap": 4
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_swap": 6
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_longswap": 3
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/system/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 13
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "__system": 7,
+    "_csystem": 1,
+    "_system": 1
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "__system": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {
+    "_csystem": 1,
+    "_system": 1
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/toupper/0_1.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_tolower": 4,
+    "_toupper": 4
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_tolower": 4,
+    "_toupper": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_tolower": 4,
+    "_toupper": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldtermlib/termcap.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 69
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_tdecode": 13,
+    "_tgetent": 22,
+    "_tgetflag": 9,
+    "_tgetnum": 11,
+    "_tgetstr": 8,
+    "_tnamatch": 17,
+    "_tskip": 6
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_tdecode": 2,
+    "_tgetent": 4,
+    "_tgetflag": 4,
+    "_tgetnum": 4,
+    "_tgetstr": 4,
+    "_tnamatch": 2,
+    "_tnchktc": 4,
+    "_tskip": 4
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {
+    "_tdecode": 2
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_tdecode": 71
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_tdecode": 62,
+    "_tgetent": 4,
+    "_tgetflag": 13,
+    "_tgetnum": 16,
+    "_tgetstr": 10
+   },
+   "OLD_D2T": {
+    "_tdecode": 71
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_tdecode": 4,
+    "_tskip": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {
+    "_tgetent": 2
+   },
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldtermlib/tgoto.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 20
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_tgoto": 27
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_tgoto": 30
+   },
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_tgoto": 61
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_tgoto": 40
+   },
+   "OLD_D2T": {
+    "_tgoto": 63
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_tgoto": 4
+   },
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_tgoto": 2
+   },
+   "OLD_D6T": {
+    "_tgoto": 26
+   },
+   "OLD_D8L": {}
+  },
+  "src/lib/oldtermlib/tputs.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_tputs": 16
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {},
+   "OLD_D22": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {
+    "_tputs": 5
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_tputs": 23
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_tputs": 6
+   },
+   "OLD_D5A": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  }
+ },
+ "switches": {
+  "OLD_CAS": {
+   "builds": [
+    "src/cmd/cas/old"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "ed5565f7ed47b5a5a8959b0d5804d3dd5ef3c5f4"
+  },
+  "OLD_D10": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:77"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D12": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  },
+  "OLD_D13": {
+   "builds": [
+    "src/cmd/cas/old"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "ed5565f7ed47b5a5a8959b0d5804d3dd5ef3c5f4"
+  },
+  "OLD_D18": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:74"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D19K": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  },
+  "OLD_D19P": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  },
+  "OLD_D1R": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:75"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D22": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0",
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:104",
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "6516a154b606eaa2c7a0c5aa9d25e4a21fbb1a75"
+  },
+  "OLD_D2C": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:80"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2F": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:81"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2G": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:95"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2L": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:85"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2LP": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:83"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2M": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:92"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2MO": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:72"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2N": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:86"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2P": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:93"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2Q": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:100"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2QI": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:102"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2R": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:73"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2T": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:88"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2U": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:94"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2V": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": "src/cmd/cc/codgen/build/nonsegv0: ld -X -e start -i -o codgen ../../crt0.o bss3.o reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o tabl in /tmp/wega_check.mx/tree/WEGA/src/cmd/cc/codgen/build/nonsegv0 failed",
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:91"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2W": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:76"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D2W6": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:98"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D3J": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:110"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D3K": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": "src/cmd/cc/codgen/build/nonsegv0: /home/olivleh1/git/P8000/WEGA/.matrix/tree/f38b8944988f868f9491ed8868242dbaf1e1b6d2/src/cmd/cc/codgen/build/nonsegv0/../../reader3.c: cparse: 1 \"../../reader3.c\":243: d3jdead undefined",
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:90"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D3K2": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:109"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D3P": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:78"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D4O": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:79"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D4R": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  },
+  "OLD_D5A": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:99"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D5S": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:96"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D5T": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:97"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D6C": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  },
+  "OLD_D6D": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  },
+  "OLD_D6R": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:89"
+   ],
+   "same_binary": false,
+   "sources": "8a278d846b1dfd22e55d2d32ee00ed1d176814df"
+  },
+  "OLD_D6T": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv0",
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:87",
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "6516a154b606eaa2c7a0c5aa9d25e4a21fbb1a75"
+  },
+  "OLD_D8L": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  }
+ },
+ "version": "ccv0"
+}

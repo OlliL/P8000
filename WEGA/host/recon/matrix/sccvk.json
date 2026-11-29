@@ -1,0 +1,168 @@
+{
+ "commit": "5df8ff94",
+ "defined_not_used": [],
+ "modules": {
+  "src/cmd/ps/kpa.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/cmd/ps/kva.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/cmd/pstat/kpa.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/cmd/pstat/kva.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/cmd/pstat/pstat.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/dev/tt0.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {
+    "_ttxput": 3
+   }
+  },
+  "src/uts/dev/tty.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {
+    "_ttiocom": 69
+   },
+   "OLD_D3": {}
+  },
+  "src/uts/sys/debug.o": {
+   "OLD_D24": {
+    "_debug": 41
+   },
+   "OLD_D25": {
+    "_debug": 41
+   },
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/lock.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {
+    "_unlk": 31
+   }
+  },
+  "src/uts/sys/sig.o": {
+   "OLD_D24": {
+    "_ptrace": 8
+   },
+   "OLD_D25": {
+    "_ptrace": 8
+   },
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/sys1.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {
+    "_exece": 8,
+    "_getxfile": 45
+   }
+  },
+  "src/uts/sys/sys2.o": {
+   "OLD_D24": {
+    "_link": 11,
+    "_rdwr": 20
+   },
+   "OLD_D25": {
+    "_link": 11,
+    "_rdwr": 20
+   },
+   "OLD_D29": {},
+   "OLD_D3": {
+    "_rdwr": 8
+   }
+  },
+  "src/uts/sys/sys3.o": {
+   "OLD_D24": {
+    "_smount": 15
+   },
+   "OLD_D25": {
+    "_smount": 15
+   },
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/ureg.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {
+    "_segureg": 7
+   }
+  }
+ },
+ "switches": {
+  "OLD_D24": {
+   "builds": [
+    "src/cmd/cc/codgen/build/segvk"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:17"
+   ],
+   "same_binary": false,
+   "sources": "e59a623a88bea9d4959509664c0d8fd18ecd1515"
+  },
+  "OLD_D25": {
+   "builds": [
+    "src/cmd/cc/cparse/build/segvk"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+  },
+  "OLD_D29": {
+   "builds": [
+    "src/cmd/cc/popt/build/segvk"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "ecdfbc1ca76c11bc96870cdeca52104afb6c2d1c"
+  },
+  "OLD_D3": {
+   "builds": [
+    "src/cmd/cc/codgen/build/segvk"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:16"
+   ],
+   "same_binary": false,
+   "sources": "e59a623a88bea9d4959509664c0d8fd18ecd1515"
+  }
+ },
+ "version": "sccvk"
+}
