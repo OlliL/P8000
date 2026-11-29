@@ -162,6 +162,10 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 - Open, for step 2: a switch defined in `oldcc.h` is taken out by an `#undef` after the include; a switch derived from
   it (`OLD_D2QF` from `OLD_D2Q`) then stays defined. Proposal: the variant reads `oldcc.h` without the `#define` of that
   switch (a copy of the header in the work directory of the variant, not the tree), so the derived ones follow.
+  A switch given by -D in the rule of the pass build (cparse, popt, the codgen of v1 ...) is taken out of that compile
+  line; what is derived from it follows by itself.
+- Owner 2026-11-29: cc and scc (the shipped drivers) are not measured: their pass builds have no switch. They stay in
+  the discovery, so that `matrix check` notices a switch that comes to them.
 
 ## Open questions
 
