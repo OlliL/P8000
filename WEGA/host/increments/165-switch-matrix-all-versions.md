@@ -4,7 +4,8 @@
 
 active (owner's go 2026-11-29). Planned 2026-11-24. Step 1 built (2026-11-29, `host/recon/matrixfind.py`, the build log
 `host/tools/wlog.py`); its report checked by hand against `OLDCC.md` and the two tables of today (below, "Step 1: what
-the discovery found"); open: the decisions marked "to confirm" before step 2.
+the discovery found"); Step 2 built (2026-11-29, `host/recon/matrixstage.py`): the baseline through the store and the runner is the build,
+byte for byte (below, "Step 2: the store and the runner").
 
 ## Goal
 
@@ -151,6 +152,33 @@ change" by hand or by a guess; a key either matches bytes or it does not.
   ccv0p 69, ccv1 212, ccv1c 14, ccv1l 6, ccv1q 7, ccv1r 16, ccvl 102, ccvm 25, ccvz 1, scc 95, sccv1 82, sccv1c 14,
   sccvc 58, sccvk 12, sccvl 103.
 
+## Step 2: the store and the runner (2026-11-29)
+
+`python3 host/recon/matrixstage.py check --log DIR`: every module of the log compiled again stage by stage, every other
+call of the log (ar, ld, sld, gld, sldo, cas, as, strip, the scripts run by `sh`) run again on the rebuilt inputs; each
+output against the build. Result: all equal (881 modules of the old compilers, 996 of cc and scc; 204 ld, 8 sld, 128
+strip ...); archives equal in their members (ar keeps the date of a member: a replay gives its inputs one fixed date).
+The first run 1:46 min on all cores, a second one 16 s (every stage from the store).
+
+- A module: one compile call of the log. Its commands are those the driver prints with `-:z` (cc.c `zflag`: every line
+  of callsys) for its options on an empty file of the same name; the scratch name `/tmp/cc.PID` is `/tmp/cc.1` in every
+  run (the objects do not depend on it: all modules equal).
+- A stage runs under the emulator in a private /tmp (`Z8K_OVERLAY`); a variant's pass lies in the overlay under its
+  guest path. Key: sha1 of the binary that runs, its args, stdin and stdout names, every file of its /tmp. cpp runs in
+  the directory of the module; its key is the source and the options, its entry the sha1 of every header its # lines
+  name, taken only while they are the same. A source the build removed (x.c of ex) is put back from the store for the
+  run (one at a time per path).
+- The other calls run in a scratch tree of the shape of their directory; their inputs from the rebuilt files, their key
+  the tool, args and inputs. A call whose inputs are those of the build is not run (its output stays): a program whose
+  modules equal the baseline's is not linked again. A driver that compiles and links (`ccvz -o local local.c`): its
+  object stage by stage, then its ld line; ld writes the name of the scratch object into the symbols, so it gets the
+  name of the build (`/tmp/cc.PID.o`, read off the program).
+- The build log has the scripts a Makefile runs with `sh` (`wbin.sh`: an `sh` that goes through wlog.py; make's own
+  shell is /bin/sh): `shrink.sh` of ex runs again on the .s of a variant. Three scripts read a file their arguments do
+  not name (`macrunch` of `cmd/text/macros.d`: NAME.src): they are text, no variant changes their arguments.
+- Smoke test: /bin/dd rebuilt with another codgen under the guest path `/lib/v1r/codgen`: another program; the second
+  time from the store (0.01 s).
+
 ## Decisions
 
 - Claude 2026-11-29 (confirmed by the owner 2026-11-29): the programs and modules of a version come from a logged build (`wlog.py`, the sha1
@@ -181,3 +209,4 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 ## Log
 
 - 2026-11-29: step 1, the discovery (`host/recon/matrixfind.py`, `host/tools/wlog.py`, `host/tools/wbin.sh`: WBIN_LOG).
+- 2026-11-29: step 2, the store and the stage runner (`host/recon/matrixstage.py`; `wbin.sh`: sh through wlog.py).

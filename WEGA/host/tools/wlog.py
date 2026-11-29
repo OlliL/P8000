@@ -63,7 +63,7 @@ def outputs(name, args, cwd):
     if '-c' in args or '-S' in args:
         ext = '.s' if '-S' in args else '.o'
         return [os.path.join(cwd, os.path.splitext(os.path.basename(a))[0] + ext) for a in srcs]
-    if name in ('ar', 'strip'):
+    if name in ('ar', 'strip', 'sh'):       # they change their arguments
         return []
     return [os.path.join(cwd, 'a.out')]
 

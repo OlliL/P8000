@@ -6,4 +6,5 @@
 **/*.o
 **/a.out
 /WEGA/.corpus/
+/WEGA/.matrix/
 .DS_Store
