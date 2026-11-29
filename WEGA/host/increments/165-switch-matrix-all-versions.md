@@ -176,6 +176,7 @@ change" by hand or by a guess; a key either matches bytes or it does not.
    the switch out of every pass where it acts at once (one mechanism: the double in rq4 of `OLD_D22` must agree between
    cparse and codgen; taken out of one pass only it is a compiler that never existed), so a witness belongs to the
    switch; table A names the passes. A variant per pass only if the owner wants it.
+   Owner 2026-11-29: agreed, no pass column.
 
 ## Log
 
