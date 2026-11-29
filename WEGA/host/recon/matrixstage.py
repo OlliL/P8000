@@ -130,6 +130,7 @@ def run(store, root, prog, args, tmp, passes, stdin=None, stdout=None, cwd=None,
     with tempfile.TemporaryDirectory(prefix='mxs.') as ov:
         t = os.path.join(ov, 'tmp')
         os.mkdir(t)
+        os.makedirs(os.path.join(ov, 'usr', 'tmp'))      # the guest's /usr/tmp of its own too (wrun: lint1)
         for name, h in tmp.items():
             shutil.copyfile(store.blob(h), os.path.join(t, name))
         for g, hp in passes.items():
@@ -192,8 +193,9 @@ def commands(store, root, driver, args, src):
         open(sp, 'w').close()
         t = os.path.join(d, '.tmp')
         os.mkdir(t)
+        os.makedirs(os.path.join(d, 'ov', 'usr', 'tmp'))
         r = subprocess.run(['timeout', '120', EMU, '-r', root, driver, '-:z'] + args, cwd=w,
-                           env=dict(os.environ, Z8K_TMPDIR=t), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           env=dict(os.environ, Z8K_TMPDIR=t, Z8K_OVERLAY=os.path.join(d, 'ov')), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                            universal_newlines=True)
     lines = [l for l in r.stderr.splitlines() if l.startswith('/')]
     base = None
@@ -239,15 +241,16 @@ def run_cpp(store, root, prog, args, out, cwd, src, srcsha, passes, binsha={}):
     os.makedirs(os.path.dirname(lk), exist_ok=True)
     lf = open(lk, 'w')
     fcntl.flock(lf, fcntl.LOCK_EX)
-    if not os.path.isfile(sp) or sha_file(sp) != srcsha:
-        made = sp
-        if os.path.exists(sp):
-            raise SystemExit('%s: differs from the logged source and is no scratch file' % sp)
-        shutil.copyfile(store.blob(srcsha), sp)
     try:
+        if not os.path.isfile(sp) or sha_file(sp) != srcsha:
+            if os.path.exists(sp):
+                return -1, {}, '%s: differs from the source of the log and is no scratch file' % sp
+            made = sp
+            shutil.copyfile(store.blob(srcsha), sp)
         with tempfile.TemporaryDirectory(prefix='mxc.') as ov:
             t = os.path.join(ov, 'tmp')
             os.mkdir(t)
+            os.makedirs(os.path.join(ov, 'usr', 'tmp'))  # the guest's /usr/tmp of its own too
             for g, hp in passes.items():
                 q = os.path.join(ov, g.lstrip('/'))
                 os.makedirs(os.path.dirname(q), exist_ok=True)
@@ -377,10 +380,11 @@ def replay(store, r, inputs, oldroot, binsha={}, tmp={}):
         bs = binsha.get(b) or sha_file(b)
         binsha[b] = bs
         cmd = ['timeout', str(TIMEOUT), EMU, '-r', root, g]
-    key = key_of({'replay': bs, 'tool': tool, 'args': r['args'], 'in': rels, 'out': outs, 'tmp': tmp})
+    key = key_of({'replay': bs, 'tool': tool, 'args': r['args'], 'in': rels, 'out': outs, 'tmp': tmp, 'v': 2})
     hit = store.get(key)
-    if hit is not None:
-        return hit['out']
+    if hit is not None:                      # the outputs relative to the directory of the call
+        return None if hit['out'] is None else {os.path.normpath(os.path.join(r['cwd'], q)): h
+                                                for q, h in hit['out'].items()}
     up = max([len([x for x in os.path.normpath(q).split('/') if x == '..']) for q in list(rels) + outs] + [0])
     with tempfile.TemporaryDirectory(prefix='mxr.') as d:
         w = os.path.join(d, *(['w'] * (up + 1)))
@@ -398,7 +402,9 @@ def replay(store, r, inputs, oldroot, binsha={}, tmp={}):
         for name, h in tmp.items():          # files in the guest's /tmp
             shutil.copyfile(store.blob(h), os.path.join(t, name))
         # a script finds the tools of WEGA under their names (wbin.sh, without the log)
-        env = dict(os.environ, Z8K_TMPDIR=t, PATH=wbin(store, oldroot) + ':' + os.environ.get('PATH', ''))
+        os.makedirs(os.path.join(d, 'ov', 'usr', 'tmp'))     # the guest's /usr/tmp of its own too
+        env = dict(os.environ, Z8K_TMPDIR=t, Z8K_OVERLAY=os.path.join(d, 'ov'),
+                   PATH=wbin(store, oldroot) + ':' + os.environ.get('PATH', ''))
         env.pop('WBIN_LOG', None)
         rc = subprocess.run(cmd + r['args'], cwd=w, env=env, stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL).returncode
@@ -406,10 +412,10 @@ def replay(store, r, inputs, oldroot, binsha={}, tmp={}):
         for q in outs:
             dst = os.path.normpath(os.path.join(w, q))
             if os.path.isfile(dst):
-                res[os.path.normpath(os.path.join(r['cwd'], q))] = store.put(dst)
+                res[q] = store.put(dst)
     val = res if rc == r['rc'] and len(res) == len(outs) else None
     store.set(key, {'out': val})
-    return val
+    return None if val is None else {os.path.normpath(os.path.join(r['cwd'], q)): h for q, h in val.items()}
 
 
 class Build:
@@ -418,6 +424,7 @@ class Build:
 
     def __init__(self, log, store, oldroot):
         self.store, self.oldroot = store, oldroot
+        self.err = threading.local()          # the last error of the calling thread (last_error)
         wbin(store, oldroot)
         self.recs = [json.loads(l) for l in open(log)]
         self.prod, self.writes, self.mods = {}, {}, {}
@@ -430,48 +437,96 @@ class Build:
             self.mods[m['rec']] = m
         self.links = {m['rec']: m for m in driver_links(self.recs)}
 
-    def made(self, p, h, i):
-        """h, or what the last call before i wrote to p when no call wrote h (a file changed outside the log)"""
+    def producer(self, q, h, i):
+        """the call that wrote the input (path q, sha1 h) of call i: the last call before i that wrote q (when a tool
+        outside the log changed q after it, still that call), else any call that wrote h; None for a source"""
+        for j, hh in reversed(self.writes.get(q, [])):
+            if j < i:
+                return j
         if h in self.prod:
-            return h
-        w = [x for x in self.writes.get(p, []) if x[0] < i]
-        return w[-1][1] if w else h
+            return self.prod[h][0]['i']
+        return None
 
-    def rebuild(self, h, passes, memo, force=False):
-        """the sha1 of the file that is h in the build, made again with the passes {guest path: host file}; a call whose
-        inputs are those of the build gives what it gave then (force: it runs again, to check the replay)"""
-        if h in memo:
-            return memo[h]
+    def source(self, q, h, i):
+        """(call, its output path) that the input (q, h) of call i comes from, or None for a source: the output is q,
+        or a file of another name with the same contents (mv cnvt.o 0_3.o by the Makefile)"""
+        j = self.producer(q, h, i)
+        if j is None:
+            return None
+        o = self.recs[j]['out']
+        op = q if q in o else next((x for x, y in o.items() if y == h), None)
+        return (j, op) if op else None
+
+    def rebuild(self, h, passes, memo, force=False, edit=None):
+        """the sha1 of the file that is h in the build (the output of the call that wrote it), made again with the
+        passes {guest path: host file}; a call whose inputs are those of the build gives what it gave then (force: it
+        runs again, to check the replay)"""
         if h not in self.prod:
-            memo[h] = h
             return h
         r, p = self.prod[h]
+        return self.node(r['i'], p, passes, memo, force, edit)
+
+    def node(self, j, p, passes, memo, force=False, edit=None):
+        """the output p of call j, made again (see rebuild); memo: per variant, by call and path"""
+        if (j, p) in memo:
+            return memo[(j, p)]
+        r = self.recs[j]
+        h = r['out'][p]
+        res = self._node(r, p, h, passes, memo, force, edit)
+        memo[(j, p)] = res
+        return res
+
+    def _node(self, r, p, h, passes, memo, force, edit):
         if r['i'] in self.mods:
             m = self.mods[r['i']]
-            _, obj, err = compile_module(self.store, tool_root(r['tool'], self.oldroot), m, passes)
-            memo[h] = obj
+            m2 = edit(m) if edit else m
+            if m2 is m and not passes and not force:
+                return h                        # a module as it was built
+            _, obj, err = compile_module(self.store, tool_root(r['tool'], self.oldroot), m2, passes)
+            if obj is None:
+                self.last_error = '%s/%s: %s' % (m2['cwd'], m2['src'], err)
             return obj
-        ins = {}
+        ins, same = {}, True
         for q, hi in r['in'].items():
-            n = self.rebuild(self.made(q, hi, r['i']), passes, memo, force)
-            if n is None:
-                memo[h] = None
-                return None
+            src = self.source(q, hi, r['i'])
+            if src is None:
+                n = hi
+            else:
+                j, op = src
+                was = self.recs[j]['out'][op]
+                n = self.node(j, op, passes, memo, force, edit)
+                if n is None:
+                    return None
+                if n != was:
+                    if was != hi:               # a tool outside the log changed q between: it cannot run again
+                        self.last_error = '%s: changed outside the log before %s' % (q, r['tool'])
+                        return None
+                    same = False
+                else:
+                    n = hi
             ins[q] = n
         if r['i'] in self.links:
-            memo[h] = self.driver_link(r, p, ins, passes)
-            return memo[h]
-        if ins == r['in'] and not force:
-            memo[h] = h                     # nothing changed below: the call as it was
-            return h
+            return self.driver_link(r, p, ins, passes, edit)
+        if same and not force:
+            return h                            # nothing changed below: the call as it was
         out = replay(self.store, r, ins, self.oldroot)
-        memo[h] = out.get(p) if out else None
-        return memo[h]
+        if not out:
+            self.last_error = '%s %s in %s failed' % (r['tool'], ' '.join(r['args'])[:120], r['cwd'])
+        return out.get(p) if out else None
 
-    def driver_link(self, r, p, ins, passes):
+    @property
+    def last_error(self):
+        return getattr(self.err, 'text', None)
+
+    @last_error.setter
+    def last_error(self, v):
+        self.err.text = v
+
+    def driver_link(self, r, p, ins, passes, edit=None):
         """a driver that compiles and links: its object stage by stage, then its ld line as a call of its own (the object
         under the name cc.1.o in the directory of the call, the other files as the driver got them)"""
         m = self.links[r['i']]
+        m = edit(m) if edit else m
         root = tool_root(r['tool'], self.oldroot)
         link = []
         _, obj, err = compile_module(self.store, root, m, passes, link=link)
