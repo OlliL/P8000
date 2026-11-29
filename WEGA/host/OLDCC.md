@@ -3,7 +3,7 @@
 What is known now about the C compiler revisions that built the WEGA binaries: the versions we rebuild, how they differ
 from the shipped compiler, and which object shows which difference. This file holds current facts only. How they were
 found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which function needs which switch is in
-`OLDCC_SWITCHES.md` (generated); the evidence per function is in the findings.json of each program
+`OLDCC_SWITCHES_<VERSION>.md`, one per version (generated: `host/recon/oldcc.sh matrix`); the evidence per function is in the findings.json of each program
 (`compare/*/findings.json`). The rules for this work are in `HOWTO_reconstruct.md`, "Evidence rules".
 
 ## State
@@ -267,8 +267,8 @@ all together), with these differences:
   cas: memreg of z22.c takes the offset of `|_stkseg+~L1+4|(fp)` behind `~L1`; the shipped one reads `+~L1` as 0, so every
   store to a frame slot clears every register known to hold a frame slot; /lib/gopt domspace keeps b in r3) (v0p has no switch in popt).
 
-Which switch has which witness in cas and gopt: `OLDCC_SWITCHES_VC.md` (all blocks of v0p are measured there on both
-programs; a switch without a witness is in vc because it is in v0p). `sccvc` is the compiler of `src/cmd/cas/Makefile` (`old/cas` stays with scc;
+Which switch has which witness in cas and gopt: `OLDCC_SWITCHES_sccvc.md` (every switch of the vc pass builds, measured
+on every module of sccvc; a switch without a witness is in vc because it is in v0p). `sccvc` is the compiler of `src/cmd/cas/Makefile` (`old/cas` stays with scc;
 sccvc passes `-DSCCVC` to cpp, for the one form of cas the shipped scc cannot compile: `TABADDR` in cas.h):
 `src/cmd/cc/build/segvc`, `/lib/vc/scparse`, `/lib/vc/scodgen`, `/lib/vc/spopt`, `/lib/old/cas`; linked with
 `src/lib/slibc-v11.a`. The real build (`make` in `src/cmd/cas`, stripped) is byte-identical with `/bin/cas`; the state

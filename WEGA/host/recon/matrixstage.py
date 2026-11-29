@@ -287,7 +287,7 @@ def tmpname(p):
     return p[len('/tmp/'):] if p.startswith('/tmp/') else None
 
 
-def compile_module(store, root, mod, passes, binsha={}, link=None):
+def compile_module(store, root, mod, passes, binsha={}, link=None, asm=None):
     """run the commands of module mod ({'driver', 'args', 'cwd', 'src', 'srcsha', 'obj'}) stage by stage; the stages
     [(program, sha1 of what it wrote)] and the sha1 of the object (or of the .s with -S); passes: the variant"""
     cmds = commands(store, root, mod['driver'], mod['args'], mod['src'])
@@ -320,6 +320,8 @@ def compile_module(store, root, mod, passes, binsha={}, link=None):
             if rc != 0 or not src:
                 return stages, None, 'cpp: %d %s' % (rc, err.strip()[:200])
             continue
+        if asm is not None and base in ('cas', 'as'):   # the input of the assembler, for the measurement
+            asm.extend(tmp[tmpname(a)] for a in args if tmpname(a) in tmp and a.endswith('.s'))
         # cas -u -o x.o /tmp/cc.1.s: the object goes to the /tmp too
         oarg = None
         if '-o' in args:

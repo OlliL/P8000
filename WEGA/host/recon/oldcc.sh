@@ -10,9 +10,11 @@
 #   oldcc.sh bench                       the bench of v0 (System III programs of 1982, ccv0)
 #   oldcc.sh lines [PROG]                the differing functions of the last model run and the sum of their lines
 #   oldcc.sh findings [PROG]             findings.json (status from the last model) and FINDINGS.md of PROG
-#   oldcc.sh matrix [-j N] [SWITCH ...]  each switch of v0p taken out alone, N at a time, all programs measured: host/OLDCC_SWITCHES.md
-#   oldcc.sh matrix check                no measurement: switches and programs of the sources against that table
-#   MATRIX_VER=vc oldcc.sh matrix ...     the same for the switches of sccvc (OLD_VC, the segvc rules), measured on cas: host/OLDCC_SWITCHES_VC.md
+#   oldcc.sh matrix log                  the build the matrix measures: checkall.sh -b with the build log of wlog.py, in MATRIX_LOG
+#                                        (default /tmp/wega_matrix_log; checkall's directory /tmp/wega_check.mx stays)
+#   oldcc.sh matrix [-j N] [VERSION ...] each switch of each version (ccv1r, sccvc ...; default all) taken out alone, every module
+#                                        of the version measured: host/OLDCC_SWITCHES_VERSION.md (host/recon/matrixrun.py)
+#   oldcc.sh matrix check                no measurement: versions, switches and modules of the sources against those tables
 #
 # Environment (defaults as in host/recon/progcfg.py): WEGA_ROOT (the WEGA 3.1 tree), OLDROOT (the tree with
 # bin/ccv0, ccv0p and lib/v0, lib/v0p; made by `make -C host oldroot`), RECON_TMP (scratch), SYS3SRC (usr/src/cmd of
@@ -68,17 +70,32 @@ findings)
 	;;
 matrix)
 	shift
-	if [ "$1" = check ]; then
-		exec python3 $REPO/host/recon/switchmatrix.py check
-	fi
-	exec python3 $REPO/host/recon/switchmatrix.py run "$@"
+	MATRIX_LOG=${MATRIX_LOG:-/tmp/wega_matrix_log}
+	case "$1" in
+	log)
+		rm -rf $MATRIX_LOG && mkdir -p $MATRIX_LOG || exit 1
+		WEGA=$WEGA_ROOT CHECK_NAME=mx WBIN_LOG=$MATRIX_LOG/build.log WBIN_STORE=$MATRIX_LOG/store \
+			sh $REPO/host/tools/checkall.sh -b > $MATRIX_LOG/checkall.out 2>&1 || { tail -3 $MATRIX_LOG/checkall.out; exit 1; }
+		ln -sfn /tmp/wega_check.mx/install $MATRIX_LOG/install
+		tail -1 $MATRIX_LOG/checkall.out
+		;;
+	check)
+		if [ -f $MATRIX_LOG/build.log ]; then
+			exec python3 $REPO/host/recon/matrixrun.py check --log $MATRIX_LOG
+		fi
+		exec python3 $REPO/host/recon/matrixrun.py check
+		;;
+	*)
+		exec python3 $REPO/host/recon/matrixrun.py run --log $MATRIX_LOG "$@"
+		;;
+	esac
 	;;
 bench)
 	cd $REPO && SYS3SRC=$SYS3SRC WEGA=$WEGA_ROOT OLDROOT=$OLDROOT timeout 1500 \
 		python3 host/recon/witness.py -t v0 -c "-r $OLDROOT /bin/ccv0" 2>&1 | tail -1
 	;;
 *)
-	sed -n '2,22p' $0
+	sed -n '2,24p' $0
 	exit 1
 	;;
 esac

@@ -22,7 +22,7 @@ popt/       the peephole optimizer (/lib/popt, /lib/spopt): z20.c ... z23.c
   comm1.c and comm2.c of System III include common: `#include "../mip/common.2.5"`; the pass headers include
   `../z8000/macdefs` and `../mip/manifest`. Relative paths, not -I: two more -I options overflow the command buffer
   of the shipped cc in the vc builds (host/KNOWLEDGE.md, quirks of /bin/cc). Tools that copy a pass (d12model,
-  switchmatrix, oldvar.sh) copy mip/ and z8000/ too.
+  matrixrun, oldvar.sh) copy mip/ and z8000/ too.
 - A pass has one header, as in System III: mfile1 (cparse), mfile2.h (gopt, the name of the original), mfile3 (codgen); it includes macdefs, manifest
   and holds what the modules of the pass share. A module declares what only it uses (in codgen: the symbol table of
   cparse v0p, which builds the shipped codgen, has no room for all declarations in local3.c); functions that return

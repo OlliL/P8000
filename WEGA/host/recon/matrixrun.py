@@ -2,11 +2,14 @@
 """matrixrun.py - the switch matrix of every compiler version (increment 165, steps 3 and 4).
 
 Usage:
+  matrixrun.py check [--log DIR]
+        no measurement: the versions, their switches (and with --log the modules) found now against the tables; a row
+        whose pass builds read other sources than at its measurement is reported too
   matrixrun.py run --log DIR [-j N] [VERSION ...]
         each switch of each version taken out alone and every module of that version made again with that pass
         (host/recon/matrixstage.py: through the store); per switch and module the functions that are no longer those
         of the build; writes host/recon/matrix/VERSION.json. VERSION: the name of a driver (ccv1r, sccvc ...), default
-        every version that has a switch.
+        every version that has a switch. Writes host/OLDCC_SWITCHES_VERSION.md from it.
 
 What is measured, from host/recon/matrixfind.py (nothing by hand): the versions, the pass builds each one runs, their
 switches and where each acts. A switch acts in one or more pass builds of a version; the variant takes it out of all of
@@ -31,8 +34,10 @@ import concurrent.futures
 import difflib
 import json
 import os
+import re
 import shutil
 import sys
+import tempfile
 import threading
 import time
 
@@ -171,6 +176,13 @@ def units(b, install):
             if h in b.prod:
                 r, p = b.prod[h]
                 walk(r['i'], p)
+                continue
+            # patched after the build (local, getud: the scratch name of the original): the one call of a compiler or
+            # linker that wrote a file of its name (matrixfind.py: "by name")
+            c = {(r['i'], x) for r in b.recs for x in r['out'] if os.path.basename(x) == f and
+                 (ms.COMPILERS.match(r['tool']) or r['tool'] in ('cc', 'scc', 'ld', 'sld', 'gld', 'sldo'))}
+            if len(c) == 1:
+                walk(*c.pop())
     return out
 
 
@@ -190,66 +202,114 @@ def version_of(b, j, p, depth=0):
     return None
 
 
-# ---------------------------------------------------------------- comparison of two objects
+# ---------------------------------------------------------------- comparison of two modules
+
+def globalize(store, h):
+    """the assembler source h with every label of a name global (_delay1: -> _delay1::): the object of it has a symbol
+    for every function, the static ones too (owner 2026-11-29); only for the measurement"""
+    key = ms.key_of({'globalize': h})
+    hit = store.get(key)
+    if hit is not None:
+        return hit['out']
+    text = open(store.blob(h), 'rb').read()
+    out = re.sub(rb'(?m)^(_\w+):(?!:)', rb'\1::', text)
+    with tempfile.NamedTemporaryFile(delete=False) as f:
+        f.write(out)
+    try:
+        g = store.put(f.name)
+    finally:
+        os.remove(f.name)
+    store.set(key, {'out': g})
+    return g
+
+
+def measure_object(store, root, cas, asm):
+    """the object of the measurement: the assembler source asm with global labels, assembled by cas (guest path)"""
+    g = globalize(store, asm)
+    rc, after, err = ms.run(store, root, cas, ['-u', '-o', '/tmp/m.o', '/tmp/m.s'], {'m.s': g}, {})
+    return after.get('m.o') if rc == 0 else None
+
 
 def functions(data):
-    """[(name, text of the disassembly lines, bytes, relocations)] of each function of an object, and the data unit"""
+    """{name: lines} of each function of an object, and '(data)': its words. Normal form (owner 2026-11-29: moved data
+    and moved functions are no change of the code): a word with a relocation to the module itself (text, data, bss)
+    shows its kind only, a word with an external relocation its name; a relative jump or call to another function
+    shows that function and the offset in it"""
     o = SOut(data)
     seg = (o.magic >> 8) == 0xE6
     syms = sorted({(y['value'], y['name']) for y in o.symbols if y['type'] & 0x1F == 2})
-    out = []
+    out = {}
     for i, kind, off, size in o.section_ranges():
-        body = o.image[off:off + size]
+        body = bytearray(o.image[off:off + size])
         rel = o.reloc[off:off + size]
+        note = {}
+        for k in range(0, size - 1, 2):
+            rw = (rel[k] << 8) | rel[k + 1] if k + 1 < len(rel) else 0
+            if rw and not rw & 8:
+                note[k] = 'r%x' % rw
+                body[k] = body[k + 1] = 0
+            elif rw:
+                y = o.symidx.get(rw >> 4)
+                note[k] = 'x%x:%s' % (rw & 0xF, y['name'] if y else rw >> 4)
         if kind == 'data':
-            out.append(('(data)', None, body, rel))
+            out['(data)'] = tuple((note.get(k), body[k], body[k + 1] if k + 1 < size else None)
+                                  for k in range(0, size, 2))
             continue
-        starts = [(v, n) for v, n in syms if 0 <= v < size] or [(0, '(text)')]
-        if starts[0][0] != 0:
+        starts = [(v, n) for v, n in syms if 0 <= v < size]
+        if not starts or starts[0][0] != 0:
             starts.insert(0, (0, '(text)'))
-        for k, (v, n) in enumerate(starts):
-            e = starts[k + 1][0] if k + 1 < len(starts) else size
-            out.append((n, (body, v, e, seg), body[v:e], rel[v:e]))
+        bounds = [(v, starts[k + 1][0] if k + 1 < len(starts) else size, n) for k, (v, n) in enumerate(starts)]
+        for v, e, n in bounds:
+            out[n] = tuple(lines(bytes(body), v, e, seg, note, bounds))
     return out
 
 
-def disasm(spec):
-    body, lo, hi, seg = spec
+def lines(body, lo, hi, seg, note, bounds):
+    """the normal form of the instructions of body[lo:hi] (see functions())"""
     buf = z8k.Buf(body, 0)
-    pc, lines = lo, []
+    pc, out = lo, []
     while pc < hi:
         i = z8k.decode(buf, pc, seg)
         if not i or i.end > hi:
-            lines.append('.word %04x' % buf.w(pc) if pc + 2 <= len(body) else '.byte')
+            out.append('.word %04x %s' % (buf.w(pc), note.get(pc, '')) if pc + 2 <= len(body) else '.byte')
             pc += 2
             continue
-        lines.append(z8k.text(i))
+        ops = []
+        for op in i.ops:
+            if op.kind == 'rel' and lo <= op.a < hi:
+                ops.append('.+%d' % (op.a - lo))      # inside the function: from its start
+            elif op.kind == 'rel':
+                f = next(((v, n) for v, e, n in bounds if v <= op.a < e), None)
+                ops.append('%s+%d' % (f[1], op.a - f[0]) if f else '?')
+            else:
+                t = z8k.op_text(op, i)
+                if t:
+                    ops.append(t)
+        x = [note[k] for k in range(i.pc, i.end, 2) if k in note]
+        out.append(i.mn + ('\t' + ','.join(ops) if ops else '') + (' ' + ' '.join(x) if x else ''))
         pc = i.end
-    return lines
+    return out
 
 
 def compare(store, base, var):
-    """{function: lines} of the functions of the object var that differ from base (a function missing on one side:
-    all its lines); cached in the store by the two sha1"""
-    key = ms.key_of({'compare': base, 'with': var})
+    """{function: lines} of the functions of the measurement object var that differ from base in their normal form
+    (a function on one side only: all its lines; the data: its differing words); cached by the two sha1"""
+    key = ms.key_of({'compare': base, 'with': var, 'v': 4})
     hit = store.get(key)
     if hit is not None:
         return hit['diff']
-    fa = {n: x for n, *x in functions(open(store.blob(base), 'rb').read())}
-    fb = {n: x for n, *x in functions(open(store.blob(var), 'rb').read())}
+    fa = functions(open(store.blob(base), 'rb').read())
+    fb = functions(open(store.blob(var), 'rb').read())
     diff = {}
     for n in sorted(set(fa) | set(fb)):
-        a, b = fa.get(n), fb.get(n)
-        if a and b and a[1] == b[1] and a[2] == b[2]:
+        a, b = fa.get(n, ()), fb.get(n, ())
+        if a == b:
             continue
-        if n == '(data)' or not a or not b:
-            spec = (a or b)[0]
-            diff[n] = len(disasm(spec)) if spec else max(len((a or b)[1]), 1) // 2
+        if n == '(data)':
+            diff[n] = sum(1 for x, y in zip(a, b) if x != y) + abs(len(a) - len(b))
             continue
-        la, lb = disasm(a[0]), disasm(b[0])
-        sm = difflib.SequenceMatcher(None, la, lb, autojunk=False)
-        k = sum(max(i2 - i1, j2 - j1) for t, i1, i2, j1, j2 in sm.get_opcodes() if t != 'equal')
-        diff[n] = k or 1                  # the same instructions, other relocations or bytes: one line
+        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        diff[n] = sum(max(i2 - i1, j2 - j1) for t, i1, i2, j1, j2 in sm.get_opcodes() if t != 'equal')
     store.set(key, {'diff': diff})
     return diff
 
@@ -334,7 +394,13 @@ def run(argv):
                 res[k[0]] = {}
                 continue
             try:
-                base, new = unit_objects(b, h, passes)
+                base, new = unit_asm(b, h, passes)
+                if new is not None and new != base:
+                    cas = V[v]['stages']['cas']
+                    root = ms.tool_root(v, b.oldroot)
+                    ob, ov = measure_object(store, root, cas, base), measure_object(store, root, cas, new)
+                    if ob is None or ov is None:
+                        new = None
             except Exception as x:          # one module, not the run
                 print('error %s %s: %r' % (name, k[0], x), flush=True)
                 base, new = None, None
@@ -343,13 +409,14 @@ def run(argv):
             elif new == base:
                 res[k[0]] = {}
             else:
-                res[k[0]] = compare(store, base, new)
+                res[k[0]] = compare(store, ob, ov)
         return h, name, v, res
     out = {v: {'version': v, 'switches': {}, 'modules': {}} for v in vers}
     for (sw, bl), (passes, err, vs) in variants.items():
         for v in vs:
             out[v]['switches'][sw] = {'builds': [B[x]['dir'] for x in bl], 'from': [B[x]['switches'][sw]['from'] for x in bl],
-                                      'error': err, 'same_binary': passes == {} and not err}
+                                      'error': err, 'same_binary': passes == {} and not err,
+                                      'sources': sources_key(B, bl)}
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
         for h, name, v, res in ex.map(measure, sorted(work.items(), key=lambda x: -size(x[0]))):
             out[v]['modules'][name] = res
@@ -360,6 +427,7 @@ def run(argv):
         d['defined_not_used'] = sorted(unused_of(V[v], B))
         with open(os.path.join(OUTDIR, v + '.json'), 'w') as f:
             json.dump(d, f, indent=1, sort_keys=True)
+        write_table(d)
         lost = {}
         for mname, res in d['modules'].items():
             for sw, fns in res.items():
@@ -370,16 +438,126 @@ def run(argv):
     print('%.0f s' % (time.time() - t0))
 
 
-def unit_objects(b, u, passes):
-    """the object of a module in the build and with the passes of a variant (sha1, sha1 or None)"""
+def unit_asm(b, u, passes):
+    """the assembler source of a module (the input of its cas), in the build and with the passes of a variant"""
     if u[0] == 'link':                        # a driver that compiles and links: its own object
         m = b.links[u[1]]
         root = ms.tool_root(m['version'], b.oldroot)
-        base = ms.compile_module(b.store, root, m, {}, link=[])[1]
-        new = ms.compile_module(b.store, root, m, passes, link=[])[1]
-        return base, new
-    j, p = u
-    return b.recs[j]['out'][p], b.node(j, p, passes, {})
+        x, y = [], []
+        ms.compile_module(b.store, root, m, {}, link=[], asm=x)
+        ms.compile_module(b.store, root, m, passes, link=[], asm=y)
+        return (x or [None])[0], (y or [None])[0]
+    return asm_of(b, u[0], u[1], {}, {}), asm_of(b, u[0], u[1], passes, {})
+
+
+def asm_of(b, j, p, passes, memo):
+    """the cas input behind the output p of call j: a module's from its stages, else the .s the call assembled (ex:
+    ccv0a -c x.s, the x.s of shrink.sh) made again"""
+    r = b.recs[j]
+    if j in b.mods:
+        x = []
+        ms.compile_module(b.store, ms.tool_root(r['tool'], b.oldroot), b.mods[j], passes, asm=x)
+        return x[0] if x else None
+    for q, hi in r['in'].items():
+        if q.endswith('.s'):
+            src = b.source(q, hi, j)
+            return hi if src is None else b.node(src[0], src[1], passes, memo)
+    return None
+
+
+def sources_key(B, bl):
+    """the key of the sources of the pass builds bl (every file of the git tree they read): a row is stale when it moves"""
+    return ms.key_of({f: ms.sha_file(os.path.join(REPO, f)) for k in sorted(bl) for f in B[k]['files'] + B[k]['sources']
+                      if not f.startswith('..')})
+
+
+def table_path(v):
+    return os.path.join(REPO, 'host', 'OLDCC_SWITCHES_%s.md' % v)
+
+
+def write_table(d):
+    """host/OLDCC_SWITCHES_VERSION.md from the data of a run"""
+    v = d['version']
+    wit = {}
+    for m, res in d['modules'].items():
+        for sw, fns in res.items():
+            for fn, n in fns.items():
+                wit.setdefault(sw, []).append((m, fn, n))
+    L = ['# The switches of %s and the functions that need them' % v, '',
+         'Generated by `host/recon/matrixrun.py run` (increment 165), do not edit. What a switch does: `OLDCC.md`.', '',
+         'Each switch of the pass builds of %s taken out alone (out of every pass build where it acts), every module of the '
+         'version made again with that pass and compared with the build function by function. Every module is exact '
+         '(checkall), so the build is the original: a function is "lost" when it differs without the switch; nothing can be '
+         'gained. The comparison is on the code: a word that points into the module itself shows its kind only, a jump or '
+         'call to another function its name (moved data or functions are no change); the data of a module are the row '
+         '"(data)". Lines: the instructions (data: words) that differ.' % v, '',
+         'Measured at commit %s on %d modules (table C).' % (d['commit'], len(d['modules'])), '',
+         '## A: the switches', '', '| Switch | Pass builds | Lost functions | Data | Lines | Note |', '|---|---|---|---|---|---|']
+    for sw in sorted(d['switches']):
+        x = d['switches'][sw]
+        w = wit.get(sw, [])
+        fn = [y for y in w if y[1] not in ('(data)', '(error)')]
+        dat = [y for y in w if y[1] == '(data)']
+        err = [y for y in w if y[1] == '(error)']
+        note = ('does not build alone: ' + x['error'].split(': ', 1)[-1][:120].replace('|', '/')) if x['error'] else \
+            ('the pass binary is the same without it' if x['same_binary'] else ('error in %d modules' % len(err) if err else ''))
+        L.append('| %s | %s | %s | %s | %d | %s |' % (sw, ' '.join(b.split('/')[3] + ':' + b.split('/')[-1] for b in x['builds']),
+                                                     len(fn) if not x['error'] else '-', len(dat) if not x['error'] else '-',
+                                                     sum(y[2] for y in fn + dat), note))
+    if d.get('defined_not_used'):
+        L += ['', 'Defined, not used (no branch the pass builds compile tests them): %s.' % ', '.join(d['defined_not_used'])]
+    L += ['', '## B: the witnesses', '', '| Switch | Module | Function | Lines |', '|---|---|---|---|']
+    for sw in sorted(wit):
+        for m, fn, n in sorted(wit[sw]):
+            if fn != '(error)':
+                L.append('| %s | %s | %s | %d |' % (sw, m, fn.lstrip('_') if fn.startswith('_') else fn, n))
+    L += ['', '## C: the modules of %s' % v, '', ', '.join('`%s`' % m for m in sorted(d['modules'])), '']
+    with open(table_path(v), 'w') as f:
+        f.write('\n'.join(L))
+
+
+def check(argv):
+    """no measurement: the versions, switches and modules found now against the data of the last run"""
+    log = argv[argv.index('--log') + 1] if '--log' in argv else None
+    data = matrixfind.find()
+    B, V = data['builds'], data['versions']
+    bad = []
+    vers = sorted(v for v in V if switches_of(V[v], B))
+    for f in sorted(os.listdir(OUTDIR)) if os.path.isdir(OUTDIR) else []:
+        if f.endswith('.json') and f[:-5] not in vers:
+            bad.append('%s: no longer a version with switches' % f[:-5])
+    us = None
+    if log:
+        store = ms.Store(more=[os.path.join(log, 'store')])
+        install = os.path.realpath(os.path.join(log, 'install'))
+        b = ms.Build(os.path.join(log, 'build.log'), store, os.path.join(os.path.dirname(install), 'oldroot'))
+        us = units(b, install)
+    for v in vers:
+        p = os.path.join(OUTDIR, v + '.json')
+        if not os.path.exists(p):
+            bad.append('%s: not measured' % v)
+            continue
+        d = json.load(open(p))
+        now = switches_of(V[v], B)
+        for sw in sorted(set(now) - set(d['switches'])):
+            bad.append('%s %s: new switch, not in the table' % (v, sw))
+        for sw in sorted(set(d['switches']) - set(now)):
+            bad.append('%s %s: in the table, no longer a switch' % (v, sw))
+        for sw in sorted(set(now) & set(d['switches'])):
+            if d['switches'][sw].get('sources') != sources_key(B, now[sw]):
+                bad.append('%s %s: the sources of its pass builds changed since %s' % (v, sw, d['commit']))
+        if not os.path.exists(table_path(v)):
+            bad.append('%s: %s missing' % (v, os.path.basename(table_path(v))))
+        if us is not None:
+            mods = {n for n, x in us.values() if x == v}
+            for m in sorted(mods - set(d['modules'])):
+                bad.append('%s: module %s not in the table' % (v, m))
+            for m in sorted(set(d['modules']) - mods):
+                bad.append('%s: module %s of the table no longer built' % (v, m))
+    for x in bad:
+        print(x)
+    print('matrix check: %s' % ('%d differences' % len(bad) if bad else 'the tables are those of the sources'))
+    return 1 if bad else 0
 
 
 def switches_of(ver, B):
@@ -415,6 +593,8 @@ def unused_of(ver, B):
 def main():
     if sys.argv[1:2] == ['run']:
         return run(sys.argv[2:])
+    if sys.argv[1:2] == ['check']:
+        sys.exit(check(sys.argv[2:]))
     sys.exit(__doc__)
 
 

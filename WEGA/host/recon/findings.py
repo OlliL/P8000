@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """findings.py PROG: brings compare/PROG/findings.json up to the current model and writes FINDINGS.md from it.
 
-The status is measured only for the programs with a model of the old compiler v0p (switchmatrix.py PROGS; oldcc.sh model
+The status is measured only for the programs with a model of the old compiler v0p (MODELS; oldcc.sh model
 PROG first); for the others the json is taken as it is (byte-identical programs: every function exact). The status comes from strictcmp and is never
 edited by hand: exact (strictcmp -c finds no difference), masked (strictly equal, but call against calr differs: the old cas,
 OLDCC.md D17), open (strictly different; lines = differing lines). Written by hand: only note, for an open difference, an odd
-source form, a guessed name, dead code. Which function needs which switch: host/OLDCC_SWITCHES.md.
+source form, a guessed name, dead code. Which function needs which switch: host/OLDCC_SWITCHES_<VERSION>.md.
 A program with "comparison" in its json (cas) is measured the same way, by the model in RECON_TMP (d12model.py).
 """
 import json
@@ -13,6 +13,8 @@ import os
 import subprocess
 import sys
 
+# the programs with a model of the old compiler v0p (oldcc.sh model PROG)
+MODELS = ['cparse', 'popt', 'codgen', 'spopt', 'scparse', 'scodgen', 'cpp']
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 
@@ -37,8 +39,7 @@ def main():
     tools = os.path.join(REPO, 'compare', prog)
     path = os.path.join(tools, 'findings.json')
     d = json.load(open(path))
-    import switchmatrix
-    if prog not in switchmatrix.PROGS and 'comparison' not in d:	# no model: the program is byte-identical (checkall), only FINDINGS.md is written
+    if prog not in MODELS and 'comparison' not in d:	# no model: the program is byte-identical (checkall), only FINDINGS.md is written
         write_md(d, os.path.join(tools, 'FINDINGS.md'), prog)
         return
     strict = measure(tools, [])
@@ -75,7 +76,7 @@ def write_md(d, path, prog):
             len(st('exact')), len(st('masked')), len(st('open'))))
         if 'measured_at' in d:
             o.write('exact: no difference in `strictcmp -c`, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` '
-                    'D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES.md`.\n\n')
+                    'D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES_<VERSION>.md`.\n\n')
         else:
             o.write('exact: the program is byte-identical with the original (`host/tools/checkall.sh`).\n\n')
         for s, title in (('open', 'Open'), ('masked', 'Masked')):

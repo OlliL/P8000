@@ -132,9 +132,8 @@ For what is left: finding the source form of a hard function, and changing the c
   and compare strictly (`host/tools/bincmp.py`; segmented: `recon/framemap.py`, the frame offsets new -> orig per function).
 - The checks of each compiler change, before its commit (from the gopt reconstruction, 2026-11-21/22): (1) the models:
   `oldcc.sh build codgen v0`, `v0a` and `v0p` (remove the installed file first; v0a: then ex, 339 of 391 functions exact), then `oldcc.sh model P` for cparse scparse codgen
-  scodgen popt spopt cpp, all strictly equal, and `oldcc.sh bench`; (2) `recon/oldcc.sh matrix check` and
-  `MATRIX_VER=vc ... matrix check`, a changed codgen switch measured with `MATRIX_VER=vc oldcc.sh matrix OLD_X` (the matrix
-  knows codgen switches; a popt switch is checked on cas by checkall); (3) the program itself (`fnc.py -a` over its files);
+  scodgen popt spopt cpp, all strictly equal, and `oldcc.sh bench`; (2) `recon/oldcc.sh matrix log`, then
+  `oldcc.sh matrix VERSION` for each version the change touches and `oldcc.sh matrix check`; (3) the program itself (`fnc.py -a` over its files);
   (4) checkall with umask 002 on the change (`R=$(git stash create); make -C host checkall ... NAME=x PATCH=$R`), ALL OK.
   The shipped codgen, scodgen, popt stay byte-identical: change them only inside `#ifdef OLD_*`; a cosmetic change of the
   passes (names, macros) is compared against a fixed good commit, every variant and `/lib` (a baseline rebuilt on the way
@@ -159,7 +158,7 @@ For what is left: finding the source form of a hard function, and changing the c
 - The test bench (`recon/witness.py`, the System III sources of `tmp/sys3`) is read only by comparison with and without a switch: WEGA changed many System III sources.
 - A switch name has at most 8 characters: the cpp of the old compilers reads no more (`OLD_D2POV` was `OLD_D2PO`; the matrix then shows no witness for either).
 - After a switch (new or changed), before its commit: the v0/v0p models (`oldcc.sh build codgen v0|v0p`, then `oldcc.sh model P`
-  for cparse scparse codgen scodgen popt spopt cpp: strictly equal) and `oldcc.sh bench` (not worse); `oldcc.sh matrix SWITCH`
-  (all switches when a program joins) and `oldcc.sh matrix check`; the whole program at work (fnc.py -a, no regression);
+  for cparse scparse codgen scodgen popt spopt cpp: strictly equal) and `oldcc.sh bench` (not worse); `oldcc.sh matrix log` and
+  `oldcc.sh matrix VERSION` (every version whose pass builds the switch is in) and `oldcc.sh matrix check`; the whole program at work (fnc.py -a, no regression);
   `make -C host checkall` (umask 002: the emulator tests expect it); `OLDCC.md` updated. A vc switch also: the text of the vc
-  scodgen stays below 64 KiB (`OLDCC.md`, vc). `OLDCC_SWITCHES.md` is generated. The switches of sccvc (`OLD_VC`, the `segvc` rules; /bin/cas and /lib/gopt are built with it) the same way with `MATRIX_VER=vc oldcc.sh matrix [SWITCH ...]` and `MATRIX_VER=vc oldcc.sh matrix check`: `OLDCC_SWITCHES_VC.md`, measured on the model of cas and on gopt (`recon/goptmodel.py`: the whole program built and compared per function), with the data bytes (a switch that only changes data, as `popt:OLD_D13`) and, for a switch without a lost function, the functions whose lines change.
+  scodgen stays below 64 KiB (`OLDCC.md`, vc). `OLDCC_SWITCHES_<VERSION>.md` are generated (`host/recon/matrixrun.py`, increment 165): one per compiler version, every switch of its pass builds taken out alone and every module of the version (programs and library members, as the build log of `oldcc.sh matrix log` shows them) compared with the build function by function; the data of a module are a row of their own. Rerun them (`oldcc.sh matrix VERSION`) after every change of a pass or a switch and when a program or module of a version is added; `oldcc.sh matrix check` reports what is out of date.
