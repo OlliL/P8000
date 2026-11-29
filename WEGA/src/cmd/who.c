@@ -30,7 +30,14 @@ char **argv;
 		if(argv[1][0] == '-') {
 			if(argv[1][1] == 'g') {
 				id = getgid();
+#ifdef SHIPPED
+				{	/* a group not in /etc/group: the original reads its name through the null pointer (KNOWLEDGE.md, quirks) */
+					struct group *gr = getgrgid(id);
+					name = gr ? gr->gr_name : "";
+				}
+#else
 				name = getgrgid(id)->gr_name;
+#endif
 				printf("group: %s\n", name);
 				exit(0);
 			} else {

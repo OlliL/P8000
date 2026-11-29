@@ -543,6 +543,8 @@ host: cmp big big.orig && echo same
 expect: output contains 'insert next disk : '
 expect: output contains 'allocated space on  2 disks'
 expect: output contains 'same'
+# the last block of big on the second disk (250000 - 359 * 512 bytes, the rest of its block): see fixed() of corpus.py
+fixed: file d2 zero 66192 66560
 
 == disks-capacity
 # src (inBL, dflag): the capacity the driver gives, by the format of the device (fd.c fdblocks)

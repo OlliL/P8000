@@ -567,7 +567,14 @@ yyinit(argc,argv) int argc; char *argv[];{
 	sargc= -- argc;
 	if(sargc == 0)in=stdin;
 	else if((in = fopen(sargv[1],"r")) == NULL)
+#ifdef SHIPPED
+	{	/* the original reads on from the null stream (KNOWLEDGE.md, quirks): the end, with the status it gave */
 		yyerror("cannot open input file");
+		exit(1);
+	}
+#else
+		yyerror("cannot open input file");
+#endif
 	ifile = 1;
 	ln = 0;
 	ss = sargv[1];

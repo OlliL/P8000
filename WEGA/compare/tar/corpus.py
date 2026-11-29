@@ -21,3 +21,29 @@ TOUCH = "host: find . -exec touch -h -d '1988-03-04 05:06:07 UTC' {} +"
 
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'tar tf t.in', prefix=[TOUCH])
+
+
+def fixed(name, data):
+    """an archive as the tar of the shipped build writes it (-DSHIPPED, putfile): the rest of the last block of a file is
+    zero, where the original writes what its buffer held before (KNOWLEDGE.md, "Quirks fixed in the shipped build"). The
+    archive is walked by its headers (a header that does not check is the end); a link has no data."""
+    out = bytearray(data)
+    p = 0
+    while p + 512 <= len(out):
+        h = bytes(out[p:p + 512])
+        try:
+            sum_ = int(h[148:156].strip(b' \0') or b'-1', 8)
+            size = int(h[124:136].strip(b' \0') or b'0', 8)
+        except ValueError:
+            break
+        if sum_ != sum(h[:148]) + 8 * 32 + sum(h[156:]):
+            break
+        p += 512
+        if h[156:157] == b'1':
+            continue
+        end = p + (size + 511) // 512 * 512
+        if end > len(out):	# the file goes on on the next disk
+            break
+        out[p + size:end] = bytes(end - p - size)
+        p = end
+    return bytes(out)

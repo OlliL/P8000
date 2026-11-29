@@ -10,7 +10,7 @@ etc/mnttab), INSTALLED (the candidate lies at its place in the tree, ORIG and
 the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
 is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
 directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd), host_setup(),
-generate(), normalize(), after_step()) and
+generate(), normalize(), after_step(), fixed()) and
 the hand-written cases compare/NAME/cases/CASE/ (a file `case`, the starting files in `in/`). The case file (one field per line,
 # a comment line):
   step: WORDS         a run of a WEGA program under the emulator; first word PROG (or a name of ALIASES of the corpus, e.g.
@@ -67,6 +67,12 @@ the caller: the modes of the files are not in the keys of the store.
   variant: N=V ...    the case runs once per variant line with that environment (default: once, none)
   expect: exit N | output contains TEXT | output is TEXT (the whole output of the last step, \n a newline) | file PATH contains TEXT (escapes as there) | file PATH same-as in/FILE|PATH | missing PATH
                       checked on the original's run
+  fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO
+                      a quirk of the original that the sources fix under -DSHIPPED (KNOWLEDGE.md, "Quirks fixed in the
+                      shipped build"): the candidates are compared with the original's result in which OLD is replaced by NEW
+                      (in the output of the steps, or in the file PATH afterwards; escapes as in output is), or the bytes
+                      FROM .. TO-1 of the file are 0; the same for every case: fixed(name, data) of corpus.py (a file
+                      afterwards as the fixed program writes it)
 Compared: per step its output (stdout, then stderr apart; after_step(argv, rc, out, err, dir) of the corpus may cut what the
 original leaves undefined) and exit status, afterwards every entry of the directory: type, mode, size,
 checksum, link count (not owner and times).
@@ -244,7 +250,7 @@ def wega_signal(h):
 
 def parse_case(text, where):
     """{'env': {..}, 'steps': [{'kind': 'step'|'host', 'argv'|'line', 'stdin', 'env'}], 'variants': [{..}], 'expect': [..]}"""
-    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': []}
+    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': [], 'fixed': []}
     for n, line in enumerate(text.split('\n'), 1):
         line = line.rstrip()
         if not line.strip() or line.lstrip().startswith('#'):
@@ -306,6 +312,12 @@ def parse_case(text, where):
             c['variants'].append({'env': dict(w.split('=', 1) for w in env), 'words': [w for w in ws if w not in env]})
         elif k == 'expect':
             c['expect'].append(shlex.split(v))
+        elif k == 'fixed':
+            ws = shlex.split(v)
+            if not (ws[:1] == ['output'] and len(ws) == 3 or ws[:1] == ['file'] and len(ws) == 4 and ws[2] != 'zero' or
+                    ws[:1] == ['file'] and len(ws) == 5 and ws[2] == 'zero' and ws[3].isdigit() and ws[4].isdigit()):
+                raise CaseError("%s:%d: fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO" % (where, n))
+            c['fixed'].append(ws)
         elif k == 'machine':
             ws = shlex.split(v)
             err = machine_check(ws)
@@ -925,6 +937,55 @@ def check_expect(case, res, rd):
     return bad
 
 
+def _esc(t):
+    return t.encode('latin-1').decode('unicode_escape')
+
+
+def fixed_result(cfg, case, res, rd):
+    """the original's result as the program with its quirks fixed (-DSHIPPED) gives it: the fixed: lines of the case and
+    fixed() of corpus.py; (result or None, [the fixed: lines that change nothing])"""
+    hook = getattr(cfg, 'fixed', None)
+    if not case['fixed'] and not hook:
+        return None, []
+    stale = []
+    steps = list(res['steps'])
+    for f in case['fixed']:
+        if f[0] == 'output':
+            old, new = _esc(f[1]), _esc(f[2])
+            if not any(old in s for s in steps):
+                stale.append(' '.join(f))
+            steps = [s.replace(old, new) for s in steps]
+    files = {}
+    for f in case['fixed']:
+        if f[0] != 'file':
+            continue
+        p = os.path.join(rd, f[1])
+        data = open(p, 'rb').read() if os.path.isfile(p) else None
+        if f[2] == 'zero':
+            a, b = int(f[3]), int(f[4])
+            op = (lambda d, a=a, b=b: d[:a] + bytes(len(d[a:b])) + d[b:])
+            if data is None or len(data) < b or not any(data[a:b]):
+                stale.append(' '.join(f))
+        else:
+            old, new = _esc(f[2]).encode('latin-1'), _esc(f[3]).encode('latin-1')
+            op = (lambda d, old=old, new=new: d.replace(old, new))
+            if data is None or old not in data:
+                stale.append(' '.join(f))
+        files.setdefault(f[1], []).append(op)
+    norm = getattr(cfg, 'normalize', None)
+
+    def fix(rel, data):
+        if norm:
+            data = norm(rel, data)
+        if hook:
+            data = hook(rel, data)
+        for op in files.get(rel, []):
+            data = op(data)
+        return data
+    r = {'steps': steps, 'tree': listing(rd, fix)}
+    return (r if r != {'steps': res['steps'], 'tree': res['tree']} else None), stale
+
+
 def explain(r1, r2, n=12):
     import difflib
     out = []
@@ -1225,6 +1286,14 @@ def main():
             print('    files afterwards:\n      ' + (r['tree'].replace('\n', '\n      ') or '(none)'))
             bad = check_expect(case, r, rdir)
             print('    expectations: ' + ('FAILED: ' + '; '.join(bad) if bad else 'all hold (%d)' % len(case['expect'])))
+            fx, stale = fixed_result(cfg, case, r, rdir)
+            if fx:	# what the candidates are compared with
+                print('    with the quirks fixed:')
+                for st in fx['steps']:
+                    print('    ' + st.rstrip('\n').replace('\n', '\n    '))
+                print('    files afterwards, fixed:\n      ' + (fx['tree'].replace('\n', '\n      ') or '(none)'))
+            if stale:
+                print('    fixed: FAILED: ' + '; '.join(stale))
             shutil.rmtree(rdir, ignore_errors=True)
         return 0
     t0 = time.monotonic()
@@ -1232,6 +1301,7 @@ def main():
     bad = []
     skipped = []
     native_na = {}	# per candidate: the cases with user: (not for a native program)
+    fixed_cases = []	# the cases compared with the original's result with its quirks fixed (fixed:, fixed())
 
     def one(job):
         cname, getin, case, vi, var, okey = job
@@ -1260,9 +1330,16 @@ def main():
                     shutil.rmtree(rd('orig2'), ignore_errors=True)
                     r1 = ra
                     r1['expect'] = check_expect(case, ra, rd('orig'))
+                    fx, stale = fixed_result(cfg, case, ra, rd('orig'))
+                    if fx:
+                        r1['fixed'] = fx
+                    if stale:	# a fixed: line that finds nothing of the original's result to fix
+                        r1['expect'] = r1['expect'] + ['fixed: %s not in the result' % s for s in stale]
                     store_write('orig', okey, r1)
         if r1.get('expect'):
             msgs.append('EXPECT failed on the original: ' + '; '.join(r1['expect']))
+        if r1.get('fixed'):
+            fixed_cases.append(label)
         res = {}
         for c, path in cands.items():
             if c == 'host' and mline(case, 'user') is not None:	# a native program runs as the host user: user: is the emulator's
@@ -1278,7 +1355,7 @@ def main():
             if indir is None:
                 return label, None, {}
             r2 = run_case(cfg, indir, case, var, c, path, rd(c))
-            r1c = {'steps': r1['steps'], 'tree': r1['tree']}
+            r1c = r1.get('fixed') or {'steps': r1['steps'], 'tree': r1['tree']}
             if r1c == {'steps': r2['steps'], 'tree': r2['tree']}:
                 store_write('ok', ckey, {'deps': r2['deps']})
                 res[c] = not msgs
@@ -1309,9 +1386,10 @@ def main():
                 print('DIFF %s: %s' % (label, '\n    '.join(msgs)), flush=True)
     for c in cands:
         na = native_na.get(c, 0)
-        print('%s [%s]: %d of %d inputs identical (%d sources skipped%s)' % (
+        print('%s [%s]: %d of %d inputs identical (%d sources skipped%s%s)' % (
             cfg.NAME, c, same[c], len(jobs) - len(skipped) - na, len(skipped),
-            ', %d with user: not for a native program' % na if na else ''), flush=True)
+            ', %d with user: not for a native program' % na if na else '',
+            ', %d against the original with its quirks fixed' % len(fixed_cases) if fixed_cases else ''), flush=True)
     print('TIME %-8s wall %7.1f   %d cases' % (cfg.NAME, time.monotonic() - t0, len(jobs)))
     return 1 if bad or any(same[c] != len(jobs) - len(skipped) - native_na.get(c, 0) for c in cands) else 0
 

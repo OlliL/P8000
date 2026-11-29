@@ -29,11 +29,13 @@ host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su - bin -c 'echo $HOME $PATH $TERM'
 
 == root-dash-noterm
-# quirk: without TERM getenv gives a null pointer; strcat copies what stands at address 0 (the text of crt0)
+# quirk: without TERM getenv gives a null pointer; strcat copies what stands at address 0 (the text of crt0); fixed
+# under -DSHIPPED: TERM= stays empty
 -- case
 machine: user 0 0
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su - adm -c 'echo $TERM'
+fixed: output 'h\013......1981 87wega3.2.' ''
 
 == unknown
 # src: "Unknown id: %s"

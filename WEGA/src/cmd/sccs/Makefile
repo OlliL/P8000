@@ -13,6 +13,8 @@ CCV1 = ccv1
 CAS = cas
 LD = ld
 CFLAGS = -O -I../../head/oldv7
+# the flags of chkin.c besides -O (it has the headers of /usr/include; make shipped: -DSHIPPED)
+NOOPT =
 PREFIX = /
 STRIP = strip
 LIBC_V1 = ../../lib/libc-v1.a
@@ -64,7 +66,7 @@ crt0-chkin.o: crt0-chkin.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkin.s; fi
 
 chkin.o: chkin.c chkout.h
-	$(CC) -O -c chkin.c
+	$(CC) -O $(NOOPT) -c chkin.c
 
 chkin-common.o: common.c chkout.h
 	cp common.c chkin-common.c ; $(CC) -O -c chkin-common.c ; rm -f chkin-common.c

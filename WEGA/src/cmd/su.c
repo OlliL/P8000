@@ -88,6 +88,10 @@ ok:
 		if (uid == 0)
 			envinit[1] = supath;
 		else	envinit[1] = path;
+#ifdef SHIPPED
+		/* without TERM the original copies from the null pointer, the text at address 0 (KNOWLEDGE.md, quirks) */
+		if (getenv("TERM") != NULL)
+#endif
 		strcat(term, getenv("TERM"));
 		envinit[2] = term;
 		environ = envinit;
