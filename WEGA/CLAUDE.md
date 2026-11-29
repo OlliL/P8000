@@ -76,7 +76,7 @@ macOS: `host/tools/checkall.sh` makes and mounts a case-sensitive, noatime APFS 
                                                   # corpora did not use goes (host/tools/corpus_prune.py)
     make -C WEGA/host checkall-nocache WEGA=<WEGA_ROOT>   # the same, the corpora without their store (WEGA/.corpus)
     host/tools/corpus.sh [--wega|--host] [PROG ...]   # the corpus of a program (compare/PROG/corpus.py, host/recon/corpusrun.py): the original against every candidate
-    host/tools/coverage.py                            # src/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, sys3, todo), compiler, libc (needs the install tree of checkall.sh -b)
+    host/tools/coverage.py                            # src/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, source, sys3, todo; checkall fails when an exact or partial file is not installed), compiler, libc (needs the install tree of checkall.sh -b)
 
 ## Compile with the original tools (z8k-emu)
 

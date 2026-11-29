@@ -5,7 +5,8 @@
 # proves the repository alone is enough and leaves the working tree alone:
 #   1. make in src: the old compilers with the shipped tools, the libraries, the old compilers again, cmd/, uts/;
 #   2. make install PREFIX=CHECK_TMP/install: every file there against the file of the same name in WEGA with cmp (the
-#      Makefiles strip as the originals are stripped); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
+#      Makefiles strip as the originals are stripped); every file src/COVERAGE.md has as exact or partial must be there
+#      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
 #   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
 #      results are kept in the store WEGA/.corpus of the working tree, by keys of their contents), every candidate: the WEGA program
 #      built by make shipped (the shipped cc, scc and libc; the byte-identical builds are proven by 2) and the host build;
@@ -218,6 +219,13 @@ for f in `cd $I && find . -type f | sed 's|^\./||' | sort`; do
 	if cmp -s $I/$f $WEGA/$f; then same=`expr $same + 1`; else result "$f" fail "python3 host/tools/bincmp.py $WEGA/$f $I/$f"; fi
 done
 result 'install root' ok "$same files identical with WEGA ($I)"
+# what must be there: every file src/COVERAGE.md has as exact or partial (a directory that failed in make install leaves
+# its files out without an error of make); a file it does not list yet is no error (coverage.py takes it in after the run)
+if python3 $HERE/covcheck.py $T/tree/WEGA/src/COVERAGE.md $I > $T/covcheck.txt; then
+	result 'expected files' ok "`tail -1 $T/covcheck.txt | sed 's/^covcheck: //'`"
+else
+	result 'expected files' fail "`grep '^missing' $T/covcheck.txt | head -5 | tr '\n' ' '`(all: $T/covcheck.txt)"
+fi
 # the directories: the same names with the same modes (the guest's /tmp below tmp is not part of it)
 (cd $WEGA && dirmodes -mindepth 1 -type d ! -path './tmp/*' | sort -k2) > $T/dirs.wega
 (cd $I && dirmodes -mindepth 1 -type d | sort -k2) > $T/dirs.install
