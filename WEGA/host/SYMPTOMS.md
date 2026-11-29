@@ -15,6 +15,7 @@ entry; its findings.json note names the entry: `"symptoms": ["S-..."]`. The line
 (`python3 host/tools/symptoms.py write`: every function whose note names the entry), do not edit it by hand.
 `symptoms.py check` reports a note that names an unknown entry and an entry without an example. The first names of the
 notes (2026-11-29) were set by patterns over the note texts: a note under a wrong entry is corrected when it is met.
+The source forms found in `OLDCC_LOG.md` up to 2026-11-29 are taken into the entries (named by program and function).
 
 Areas: [compiler](#compiler) · [frame](#frame) · [registers](#registers) · [expressions](#expressions) ·
 [control flow](#control-flow) · [data](#data) · [library and link](#library-and-link) · [the original itself](#the-original-itself)
@@ -23,8 +24,8 @@ Areas: [compiler](#compiler) · [frame](#frame) · [registers](#registers) · [e
 ## The compiler
 
 ### S-COMP-VERSION  many functions differ in the same way
-Keywords: compiler, version, ccv0, ccv1, wrong compiler, neighbour version, stdio.h, oldv7, dating, crt0, packed strings,
-  tight frame, loose frame, every function, all functions, D1, D12
+Keywords: compiler, version, ccv0, ccv1, wrong compiler, neighbour version, stdio.h, oldv7, dating, crt0,
+  packed strings, tight frame, loose frame, every function, all functions, D1, D12
 Seen: differences in nearly every function of a program, of the same kinds (frame size, return temporary, string order).
 Cause: the compiler or the stdio.h of another time (`OLDCC.md`, section 2, "Dating"; `OLDCC_DATES.md`).
 Remedy:
@@ -59,8 +60,9 @@ Examples (99, generated): cas iputexpr, cas opmatch, cas yylex, cas main, cas es
 ## Frame
 
 ### S-FRAME-SIZE  the frame of the original is larger (or smaller)
-Keywords: frame, frame size, dec r15, sub r15, unused local, spare, unused word, frame word, frame bytes, ldm, saved
-  registers, register variable unused, D1, D1S, sfldc, symbol entries
+Keywords: frame, frame size, dec r15, sub r15, unused local, spare, unused word, frame word, frame bytes, ldm,
+  saved registers, register variable unused, D1, D1S, sfldc, symbol entries, spare words, int unused, int spare, dummy,
+  block local, nested call
 Seen: `dec r15,#n` differs; the offsets of the locals are shifted by a constant; the original saves a register it never uses.
 Cause: the original declares a local (or a register variable) that nothing uses; or the compiler gives frame words of its own
   (vm: the stale sfldc of OLD_D1S; v1: OLD_D1 gives a register variable a frame place at its declaration).
@@ -71,6 +73,11 @@ Remedy:
   3. vm (ccvm, crt0 11/16/83 or 11/18/83): the count of symbol entries in front of the function, not a spare
      (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`).
   4. A frame smaller than ours: one local too many, or one variable used for two purposes in the original.
+  5. Frame words that are no variables: a block local shares the word of a temporary outside its block (codgen cbranch
+     `int t`), a nested call as an argument takes a temporary (codgen expand `rfind(.., rclass(..))`), a return
+     temporary (S-FRAME-TEMP); count these before adding a spare.
+  6. Two compilers that agree on an extra word (ld and sld index16) point to an unused local of the common source
+     (guess); spare words that match the number of register locals point to D1 (v1) or D1S (vm; sld, kernel lock.c).
 Examples (72, generated): adb chkget, adb printregs, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen
   readsyms, codgen eread, codgen cbgen, cparse defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode,
   cparse ncopy, cparse tyreduce, cparse lookup, csh echo, date main, gopt eread, gopt talloc, gopt wrtree, gopt
@@ -84,7 +91,7 @@ Examples (72, generated): adb chkget, adb printregs, cas asmrel, chkout putline,
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
-  chain, q = last = x, framemap
+  chain, q = last = x, framemap, case block, behind the autos
 Seen: the same frame size, the locals permuted; a mapping that mirrors when two declarations are swapped.
 Cause: the frame layout (`KNOWLEDGE.md`, "codgen fidelity": arguments area, saved register parameters, locals in declaration
   order, locals of inner blocks, temporaries, saved registers).
@@ -92,19 +99,31 @@ Remedy:
   1. The declaration order (x declared in front of c ...); `host/recon/framemap.py` gives new -> orig per function.
   2. A local into an inner block (sibling blocks share places) or out of it.
   3. A chain or statement order: `q = last = x` against `last = q = x`, or two statements.
+  4. A local declared in a case block shares its place with the temporaries of codgen (cparse falloc `s`, clocal `long
+     val`); a local of an inner block lies behind all autos, where a temporary would be (adb exform `THEN POS t; t =
+     get(..);`).
+  5. The temporaries start behind the declarations of the last block: `case QUEST: { int a1, a2, a3; ... }` (cparse
+     buildtree, an odd form).
 Examples (17, generated): chkin header, csh main, date main, gopt main, gopt asgop2, gopt operand, gopt eread, gopt
   addblk, gopt clearflags, gopt betainit, gopt orderbl, gopt chkcalls, gopt setedges, gopt savecolors, gopt nodeno, ps
   przom, time main
 
 ### S-FRAME-TEMP  a value goes through a temporary of the frame (or not)
-Keywords: temporary, return temporary, return value, frame temporary, nested call, call value, ld r2 from frame, D1R, D53,
-  D14L, D14T, return(f()), slookup
+Keywords: temporary, return temporary, return value, frame temporary, nested call, call value, ld r2 from frame, D1R,
+  D53, D14L, D14T, return(f()), slookup, return(e), return temporary per block, lookup, dead store, per statement
 Seen: the original stores a value into a frame slot and loads it again (or keeps it in r2 where we store it).
 Cause: return temporaries (OLD_D1R, OLD_D53), the value of `&&`/`||` (OLD_D14L), the temporaries of call arguments (OLD_D14T).
 Remedy:
   1. `return (f(x));` against `f(x); return;` or a variable: the form decides the temporary (adb frsize, slookup).
   2. A nested call as argument against a variable first (kpseek, setnames).
   3. The compiler of the time (v1r: no return temporary; v1q: with it).
+  4. A frame of exactly the autos rules out a `return (e)` in that block: the shipped codgen takes a return temporary
+     behind the autos of the block for every return with a value (adb frsize: `frsize(&b); return;`).
+  5. `return (lookup());` through a function that returns the value itself: the spare word of the frame was its return
+     temporary (ld and sld slookup, pslookup).
+  6. `p = f(p); p = g(p);` takes no temporary (popt drops the store into the overwritten register), `g(f(p))` takes one
+     (codgen order, expand); the temporaries of an expression are reset only per statement (gopt initopts).
+  7. Dead code that popt deleted leaves its store: `i = 0;` behind the last return, `if (0) a = 0;` (S-REG-RELOAD).
 Examples (11, generated): adb frsize, cparse buildtree, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp
   regcmp, scparse buildtree, sld slookup, sld pslookup, spopt toofar
 
@@ -121,7 +140,7 @@ Examples (3, generated): ex listchar, ex normchar, ex vgotab
 
 ### S-REG-VARS  the register variables are other registers
 Keywords: register variable, r14, r13, r12, rr12, declaration order, register parameter, ldm, saved registers, procopt,
-  leaf, scratch pair, rename
+  leaf, scratch pair, rename, saves r14, no home, procopt rename, ld r1,r7, unused register
 Seen: r14 where we have r13; another `ldm` set; a parameter kept in its register in the original, spilled by ours.
 Cause: register variables go from r14 (scc: r13) down in the order of declaration, a pointer of scc takes a pair, a
   `register` parameter comes first; popt `procopt` renames the registers of leaf functions.
@@ -130,6 +149,12 @@ Remedy:
   2. A parameter that is not spilled is `register`; a copy `ldl rr12,rr6` of a spilled parameter is a local
      `register char *p; p = a;`.
   3. An incremented register is the pointer, not a counter.
+  4. `ld r1,r7`, `ld r3,r6` in a leaf function: a register variable that procopt renamed; the source has `register`
+     there, also unused (codgen ncopy, chk, init; cparse argdebug `register a;`).
+  5. The original saves r14 and gives a parameter no home: a `register` parameter (cparse fhashv, vfdzero, defalign);
+     it uses r7 and saves nothing: not `register` (cparse cisreg).
+  6. A list walked through a register copy declared first, `for (j = 0, p = q; ...)` with q a plain parameter: the
+     prologue stores all parameters by ldm and procopt renames p (cas opmatch).
 Examples (11, generated): cas opmatch, cas putrow, cas pstlook, cas ohdrinit, codgen tsuffix, gopt initopts, gopt
   prgraph, popt regof, ps kvtop, scodgen tsuffix, spopt regof
 
@@ -142,7 +167,7 @@ Examples (5, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checka
 
 ### S-REG-SCRATCH  the same code with another scratch register (r2 against r3, rr2 against rr4)
 Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
-  weight, D2, parentheses, grouping, &&, ||, nested if
+  weight, D2, parentheses, grouping, &&, ||, nested if, comma, switch value, RKTEMP, r2 busy, stored last
 Seen: one instruction or a few take another register; the rest is equal.
 Cause: the register choice of codgen (`OLDCC.md`, D2) and what codgen still knows of a register at that point.
 Remedy, in this order:
@@ -151,6 +176,14 @@ Remedy, in this order:
      nested `if` where `&&` gives the registers back (lay_out, chk_ranlib).
   3. The statement form: a copy into a variable, the call as argument, the value kept in x first (p2tag).
   4. The switches of the version (D2: OLD_D2*): `OLDCC_SWITCHES_<VERSION>.md`.
+  5. A copy by the comma: `x = (t = expr, t);` gives `ld r2,r0` (gopt setsymtable), `prev = t = bucket[i]` none; `l =
+     lab = getlab()` and then `fprintf(..., l)`: rmove takes r2 for the slot stored last (cparse prtdcon).
+  6. The switch value stays busy in r2 across the arms: `switch (lock) { case 0: ...; case ISLOCK: break; default: ...
+     }` in place of nested ifs (libcisam isread); the switch temporary (`ld r2,r13` before the dispatch) stays until the
+     first call, so a block reached by goto from the cases and placed behind the `break` of another case gets other
+     registers (doprnt conv_int).
+  7. `... ANDF (off-(base=...) < ... ANDF off >= base)` keeps off in its pair (adb stfind, findsym); `if ((a || b) &&
+     c) ... else if` (perror 0_2).
 Examples (36, generated): adb stfind, adb getreg, adb findsym, cas opmatch, cas symtype, cas asmword, chkin readchk,
   chkin apply, chkout wfprintf, chkout readchk, chkout getat, codgen sortsyms, codgen mapnm, gopt asgfold, gopt clrmat,
   gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt
@@ -159,7 +192,8 @@ Examples (36, generated): adb stfind, adb getreg, adb findsym, cas opmatch, cas 
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
 Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, goto label,
-  forgets, if (0), dead code, D3, D3J, D3K, D3B, knowledge, known in register
+  forgets, if (0), dead code, D3, D3J, D3K, D3B, knowledge, known in register, loop label, type of the use, cast,
+  regforsym, (unsigned)
 Seen: the original reloads a parameter or a variable from its frame home (`ld r2,%0000(r15)`) where ours uses the
   register, or the other way round.
 Cause: what codgen knows of a register at a statement: at a label no jump names the old compiler forgets the parameters
@@ -169,6 +203,13 @@ Remedy:
   2. Dead code that keeps a parameter in the frame: `if (0) a = 0;` at the start (mkleaf, deledge, qmkstore).
   3. A block reached by goto: `if (0) { L: ... }` (the code behind a label is entered without the knowledge).
   4. `(p = expr)->field = 0;` reloads p behind it (mkhash, mkdomtree).
+  5. A goto label clears what codgen knows, a loop label does not (sld main, read_symbols, scan_options).
+  6. A use with another type than the name is reloaded (regforsym misses it): `q = (char *)p` with q a `char *` (ld
+     chk_ranlib), `(unsigned char *)dictp` (libcisam open), `long *l; p = (int *)l` (longswap); kept in its register:
+     `sr[0].sr_seg` in place of `sr->sr_seg` (slibc segmon); v1 wants the very type: `unsigned num; int size;` (calloc
+     0_2).
+  7. vc: a cast of an int parameter loads it from its home: `switch ((unsigned)n)`, `a[(unsigned)sub]` (cas error,
+     optim).
 Examples (52, generated): adb stfind, adb exform, adb findsym, chkout main, codgen readmems, codgen notoff, codgen
   freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, cpp slookup, cpp subst, dd main,
   gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash, gopt mkleaf, gopt aliasm, gopt testbit, gopt
@@ -181,8 +222,8 @@ Examples (52, generated): adb stfind, adb exform, adb findsym, chkout main, codg
 ## Expressions
 
 ### S-EXPR-FOLD  a constant folded by us and computed by the original (or the other way round)
-Keywords: fold, folded, constant, sizeof, x - x, zero, + 0, add r2,#0, negate, subl, cast, pointer cast, (char *),
-  ldk, constant switch, optim, D23, D65
+Keywords: fold, folded, constant, sizeof, x - x, zero, + 0, add r2,#0, negate, subl, cast, pointer cast, (char *), ldk,
+  constant switch, optim, D23, D65, ?:, then arm, ldk r2,#0, && value
 Seen: the original computes at run time what ours has as a constant (`subl rr4,rr4; subl rr4,#20`), or keeps `add r2,#0`.
 Cause: cparse folds a cast of an integer constant to a pointer only in optim (`OLDCC.md`, v1, folding); codgen optim
   drops x - x and a zero addend (or not: OLD_D23, OLD_D65).
@@ -191,33 +232,44 @@ Remedy:
   2. `(rv >> 8) - 1 + 1` keeps the zero addend (usable, OLD_D23).
   3. `braslist[i & 0177777]` keeps the difference of two arrays (more re_exec); a constant switch
      `switch (sizeof(x))` keeps the load of its value (cas igetaddr, putrow).
+  4. `t == STRTY ? (int)dimtab[s+1] : 0` (the conversion in the then arm; cparse instk); if/else in place of `?:` for
+     constants written to the frame (`ld 8(r15),#1`, `clr`; codgen); `return (a && b)` gives the `ldk r2,#0` of the
+     value (cparse treeeq).
 Examples (16, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse defid, cparse
   optim, ex dosub, gopt vnumber, login utscan, more re_exec, ps prcom, scodgen usable, scodgen optim, scparse defid,
   scparse optim
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
-Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign,
-  rl2, ldb, (unsigned char), &= 0377, -=, int arithmetic, D8
+Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
+  ldb, (unsigned char), &= 0377, -=, int arithmetic, D8, tcc, extsb r2, (char)(a == b), daddr_t, (long) cast
 Seen: `ldb`/`extsb` where ours has `ld`; an arithmetic shift for a logical one; a byte subtraction.
 Cause: the types of the source (`OLDCC.md`, D8).
 Remedy:
   1. The type: `unsigned` parameter (putbits), `unsigned` char (asmimm), `register unsigned i`.
   2. `code = code - 0x3C` (int) against `code -= 0x3C` (byte) (asmfield); `(unsigned char)5` as argument (opsub).
   3. `c1 &= 0377` on a char loads and stores it back (bcmp); a char compared with 0x80 is a byte compare with -128 (file).
+  4. `(char)(a == b)` gives `tcc; extsb r2` in front of a word store (tail, ctime tzset); `(char)n + '0'` narrows
+     before the add (popt findbyte).
+  5. A compare signed in the original where the type is unsigned: `(long)` casts (df alloc against `daddr_t`).
 Examples (17, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
   asmimm, cas putbits, df alloc, file english, gopt aliasm, more checkf, more readch, od cput, ps within, sld setupout
 
 ### S-EXPR-BIT  `bit` against `and; test`, and other test forms
-Keywords: bit, and, test, tcc, testl, comparison, != 0, == 0, mask, flag test, cp, compare as statement
+Keywords: bit, and, test, tcc, testl, comparison, != 0, == 0, mask, flag test, cp, compare as statement, testb, addl,
+  !*b++
 Seen: `bit rN,#k` where the original has `and; test` (or the other way round), or a `tcc`.
 Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `bit` (chk_ranlib); `(x >> 2 & 1) == 0`
   (mapregs); `ferror(fp) != 0` gives the tcc of the original; `if (s == 0) ;` for a lone `cp` without jump (symreg).
+  Also: `if (!*b++)` gives `testb @r2`, `*b++ == 0` gives `ldb; testb` (popt equstr); no `!= 0` behind an `addl` (the
+  flags are used directly, the comparison writes `testl`; codgen); `(x & m) != 0` (ranlib); `if (x) ; else {...}`
+  (libcisam isexit).
 Examples (7, generated): chkin copyfile, chkout wfprintf, codgen mapregs, codgen symreg, gopt sameopnd, scodgen mapregs,
   scodgen symreg
 
 ### S-EXPR-ORDER  the operands, the address arithmetic or the stores in another order
-Keywords: operand order, order of evaluation, commutative, address arithmetic, index, base, (char *)TAB + offset, one
-  expression, chain, a = b = c, two statements, store order, D19, D19P, D19K, D5
+Keywords: operand order, order of evaluation, commutative, address arithmetic, index, base, (char *)TAB + offset,
+  one expression, chain, a = b = c, two statements, store order, D19, D19P, D19K, D5, assignment in an argument,
+  increment, postfix, max, min, .extern, first use
 Seen: the same instructions with the operands swapped; the index added before the base; two stores in another order.
 Cause: the order of the operands in the source (`OLDCC.md`, D19), the address forms of codgen (D5).
 Remedy:
@@ -225,6 +277,18 @@ Remedy:
   2. The address as one expression `(char *)TAB + offset` (cas stalloc ...); `*(int *)((char *)tab + (j * 10 + 8))`
      (gopt initlive); `(tab + g * 5)[k]` for a row with a variable index.
   3. A chain `x = y = z` against two statements (deltmplpdefs, fixtemp, newnode).
+  4. The store order is the source order: `p->type` before `p->rval` (cparse conval), `r = t = talloc()`; the chains
+     `p->left = l = l->left` against `l = p->left = l->left` (cparse clocal, all 8 combinations measured).
+  5. An assignment inside an argument is evaluated first: `sectfull(DATA, size = X)`, `block(SCONV, q = p->left, ...)`,
+     `ncopy(t = talloc(), ...)` (cparse).
+  6. Increments: the right one of a statement first (`taglist[ntaglist++] = ...dimtab[i++]`); `++cnt[x]` against
+     `cnt[x]++` (the postfix form computes the address twice); `for (i = 0; c > 1; ++i) c >>= 1`; `n += 1; n &= ~1`
+     (inc, res); `} while ((i = i + 1) <= *nsegs);` (load, add, store).
+  7. `max`/`min` as macros in PCC's argument order (the harder side first gives the turned compare; codgen sucomp); the
+     mask as a statement of its own (`wx &= 0x7fffffff;`, adb exform); `if ((i = a - b) < c)` against two statements
+     (libcisam itpress); a comma inside a switch or if expression (cparse yylex).
+  8. The `.extern` list of the original object names the externals in the order of their first use: the order of the
+     statements (libcisam isaddindex).
 Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas itabp, cas exprval, cas symadjust, cas
   jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen endline, ex getone, gopt almap, gopt dfs, gopt
   initlive, gopt killdefs, gopt initreach, gopt clearflags, gopt srchdflist, gopt deltmplpdefs, scodgen argplace,
@@ -232,12 +296,16 @@ Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
-  falls off the end, stack arguments, printf, five arguments
+  falls off the end, stack arguments, printf, five arguments, nested call, assignment in an argument, widened result
 Seen: an extra copy before a call, two calls where the original has one, a value left in r2.
 Remedy:
   1. The call as argument instead of a variable (setnames); `flag ? "a" : "b"` as argument gives one call (tcreat).
   2. The copy of the parameter as argument: `r = p; ... getfile(r)` (load1arg).
   3. No `return` at the end leaves r2 as it is (put_pad, sgetnode, domloops).
+  4. An assignment inside an argument (S-EXPR-ORDER); a nested call as argument takes a temporary, a variable in
+     between does not (codgen expand `p = argprep(p, c); p = canon(p);`); `defalign(talign(..))` without a local the
+     original does not store (cparse beginit, endinit); `(long)(unsigned)(idx = f(..)) == 0` widens the result from r2
+     into rr0 (cas yylex).
 Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops, gopt markall, more printf
 
 <a id="control-flow"></a>
@@ -245,7 +313,8 @@ Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops
 
 ### S-POPT-MOVE  popt moves a block (or keeps it) other than the original
 Keywords: popt, codemove, block, moved, moved up, moved down, behind, in front of, exit, ret, return, tail, common tail,
-  jpr, jump to the next label, goto, label, comjump, xjump, tend, D20, D45, D49, D50, D51, D52
+  jpr, jump to the next label, goto, label, comjump, xjump, tend, D20, D45, D49, D50, D51, D52, merge, loop inversion,
+  raw code, every popt, return (v), workaround
 Seen: the same instructions in another order; a block (often a `return`) stands behind the exit in one and in front of
   it in the other; an error block in a gap behind a `break`.
 Cause: codemove of popt moves a block behind a jump to the site of a jump to it (`OLDCC.md`, D20; the old popt: OLD_D20,
@@ -256,6 +325,19 @@ Remedy, in this order:
   2. A block reached by goto: `if (0) { L: ... }` behind the code it belongs in front of (gopt checkops, clropt, aliasm).
   3. The goto skeleton of the original's physical order (codgen match, getreg, regjam).
   4. The combinations by script, not by hand (codgen sucomp); the version's popt switches.
+  5. Whether a label has a jump in front of it decides between xjump (merge) and codemove (move): the common tail
+     inside the last case, the other cases `goto` it (codgen getreg, regjam); the then part jumps into the call of the
+     else part when the label behind the else part holds no jump, behind `break` or `goto` the jump is followed first:
+     `x += n; return;` in place of `break` (cparse cinit); a case falls into the next in place of a `goto` (popt rmove).
+  6. `if (a || b) goto x;` directly in front of a label that the code at x names goes to the loop inversion branch of
+     codemove (z21.c, within 24 nodes); a label inside the block without a goto from there: `else if (...) { zapright:
+     ... return; }` (optim).
+  7. Cases that end with `return (v)` in place of `break` (cas symreloc: else the return block behind the switch is
+     moved); `default: error(...); break;` as the first case (cas exprtype, evalint).
+  8. Method: the raw codgen output (`-S` without -O) through every popt (v0, v0p, shipped, v1 with and without its
+     switches): the popt that gives the layout names the pass (od putn, dd match). An odd form found against a popt rule
+     can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
+     was narrowed (`OLDCC_LOG.md`, 2026-11-28).
 Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`).
 Examples (38, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
   nextcmd, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match, codgen optim, cparse defid,
@@ -265,7 +347,7 @@ Examples (38, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas 
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
 Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test,
-  continue, back jump, D7, D49, D50
+  continue, back jump, D7, D49, D50, for (;;), while (c) continue, goto done, break label, rotated, without -O
 Seen: `jr test; body; test: ...; jr cc,body` against `jr ncc,end; body; jr top`.
 Cause: the loop layout of the compiler and the loop inversion of popt (`OLDCC.md`, D7, D49, D50).
 Remedy:
@@ -273,6 +355,15 @@ Remedy:
   2. `while (p = p->back) { if (c) continue; break; }`: the continue keeps the back jump (popt xjump, backjmp).
   3. `for (;;)` with the break on top is turned by the compiler; a `top:` label with `goto end` keeps the order.
   4. for against while: another target for continue (rsmerge).
+  5. `for (; c; )` against `while (c)` (the entry jump, the test behind the body; codgen mainp2); `while (c) continue;`
+     against `while (c) ;` (two jumps in front of the label); `i = 0; goto t; n: i++; t: if (...) goto n;` (libcisam
+     itpress).
+  6. `for (p = list; ; p = p->next) { if (p == 0) goto done; ... } done:`: the break label is named by no jump (cas
+     jpr).
+  7. A loop that goes back behind a statement: that statement stands in front of the loop head (adb command); `for
+     (;;)` with the end test as its first statement and a copy in each arm (doscopy dosout); `for (;;) { while (c) {...}
+     if (!flag) break; ... }` for a goto skeleton (sld main).
+  8. With -O the loops with the test at the head (while, for, goto) are turned; without -O the head stays on top.
 Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
   codgen optim, cparse defid, cparse optim, csh main, csh donice, dd match, gopt chkcalls, ld copy, ld put_sym, ld
   unpack_run, ld cp8c, ld read_entry_hdr, ld load2arg, ld finishout, ld load2, ld main, local main, make lookarch, popt
@@ -281,13 +372,19 @@ Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
-  holes, range check, constant switch, fall through, D6, D29
+  holes, range check, constant switch, fall through, D6, D29, default first, bodies in front of the dispatch
 Seen: a jump table where the original compares one by one (or cpir), the bodies in another order, an extra range check.
 Cause: the switch forms of codgen (`OLDCC.md`, D6, D29).
 Remedy:
   1. The real case values (`switch (ep[4])` with 0x20.. instead of `switch (ep[4] - 0x20)`); case order is code order.
   2. Explicit empty cases for the holes of a table, default only for values out of range (nxwork).
   3. Cases jumping by goto to bodies behind the switch (sld endload, argscan); a case falls through (opact).
+  4. The case order of the source decides the code (cparse clocal, usesreg; popt dest: 30 orders measured; codgen
+     tshape); default first (codgen expand) or `default: error(...); break;` first (cas exprtype).
+  5. Cases that fall through give the jump table where separate arms make popt move a block: `case 10: w12 = swap(w12);
+     case 9: case 11: flag++; break;` (ld load2td).
+  6. The bodies in front of the dispatch, reached by `goto sw` (cparse argregs, odd form); the switch head behind the
+     bodies (codgen mapregs).
 Examples (92, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputexpr, cas putins, cas
   putrow, cas yylex, cas symreloc, cas setsym, cas exprreloc, cas p2tag, cas seekout, cas igetexpr, cas sgetnode, cas
   jpr, cas jpput, chkin apply, chkout apply, clist main, codgen mainp2, codgen cbranch, codgen oreg2, codgen upput,
@@ -302,7 +399,8 @@ Examples (92, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas ig
   ins_block, spopt dest, spopt movedat, uusend main, uusend makedir
 
 ### S-IF-LAYOUT  the arms of an if/else stand in another order
-Keywords: if, else, then part, else part, arm, block order, else if, chain, return, nested, condition, negated, D15
+Keywords: if, else, then part, else part, arm, block order, else if, chain, return, nested, condition, negated, D15,
+  ELIF, written out, bad:, error branch
 Seen: the then and the else part swapped in the code, or a block in front of a test.
 Cause: the block layout of if/else (`OLDCC.md`, D15) and what popt does with it.
 Remedy:
@@ -310,17 +408,24 @@ Remedy:
      (oalloc).
   2. else chain against returns (sucomp); if/else if/else against goto (regargs, allocreg).
   3. An ELIF of its own so that popt merges its tail (adb runpcs).
+  4. The case written out in place of an inner test: `IF a THEN .. ELIF b THEN .. ELSE .. FI` (adb runpcs: comjump
+     merges the tails); `if (A) { zapleft: ... } if (B) goto zapleft;` (optim); `bad:` inside the error branch (libcisam
+     btdelitem).
 Examples (29, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, codgen oreg2,
   codgen rddata, codgen regargs, codgen shtemp, codgen conput, codgen sucomp, codgen allocreg, cparse oalloc, csh
   execute, gopt map, gopt prmat, gopt checkops, gopt vnumber, scodgen oreg2, scodgen rddata, scodgen regargs, scodgen
   shtemp, scodgen conput, scodgen sucomp, scodgen allocreg, scparse oalloc, sh assign, sld ins_block
 
 ### S-TAIL  a common tail is shared (or kept twice)
-Keywords: tail merging, common tail, shared tail, merged, copy, which copy stays, comjump, xjump, rmove, D11
+Keywords: tail merging, common tail, shared tail, merged, copy, which copy stays, comjump, xjump, rmove, D11,
+  return (p), goto ret, cross-jump
 Seen: one copy of a tail where ours has two, or the other copy stays.
 Cause: tail merging of popt: which copy stays depends on iterate, comjump, rmove (`OLDCC.md`, D11, D20).
 Remedy: the number of jumps behind a statement decides (sucomp); `m->reg = n->reg = x` merges behind the first load
   (newnode); the combinations by script.
+  Also: `p = l; return (p);` and `p = f(..); return (p);` in the arms cross-jump to the common return (cparse clocal);
+  `goto ret` into the last case without a default (codgen rsfreeall); `for (;;)` with a copy in each arm: comjump keeps
+  the earlier copy (doscopy dosout).
 Examples (14, generated): adb runpcs, cas setsym, codgen tsuffix, codgen sucomp, codgen argscan, codgen newnode, gopt
   operand, gopt bsize, gopt settmptable, gopt vnumber, scodgen tsuffix, scodgen sucomp, scodgen argscan, scodgen newnode
 
@@ -363,12 +468,13 @@ Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, 
 
 ### S-LIB-MEMBER  a libc function differs, or the library code is at other addresses
 Keywords: libc, library, member, libc-vN, oldlibc, whichlibc, libcplace, printf, doprnt, _doprnt, link order, gap,
-  common pulls member, crt0
+  common pulls member, crt0, call target, C name, fegcvt
 Seen: the own code exact, the library part not; a member missing or one too many.
 Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `src/lib/oldlibc`); ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
 Remedy: `host/tools/whichlibc.py`, `host/recon/libcplace.py PROG`; the printf/_doprnt of the program's own time (ls, csh,
   adb have their own).
+  Also: A call target differs: the C name of the callee (`fegcvt` against `_fegcvt`, adb doprnt).
 Examples (12, generated): adb printf, adb doprnt, adb acnvt, ex printf, ex _align, gopt f4_0000, gopt nullfn, mkstr
   f0000, mkstr f0010, mkstr f0018, mkstr f0042, sh e3
 
