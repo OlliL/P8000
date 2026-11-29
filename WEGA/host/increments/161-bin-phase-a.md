@@ -37,7 +37,7 @@ what stays open is recorded in the program's `findings.json`. Part of 160; a bat
 6. **Commits.** Per program (or a few together) after `checkall` ALL OK; no push. A change that breaks checkall and cannot be
    fixed in the time limit is reverted; the finding goes to `findings.json`.
 7. **Documents.** `findings.json` per program (the setup format: `functions` with name, file, orig, size_orig, status, note);
-   the quirks table of KNOWLEDGE.md and the table "Objects and their differences" of OLDCC.md kept current; this file ticked.
+   the quirks table of KNOWLEDGE.md kept current, `host/recon/oldcc.sh matrix check` run after a compiler change; this file ticked.
 8. **Processes.** timeout on every z8k-emu run; long runs in the background; no leftovers (`ps`).
 9. **No questions.** What would need the owner goes to "Decisions" below as an open question; the run goes on with the next program.
 

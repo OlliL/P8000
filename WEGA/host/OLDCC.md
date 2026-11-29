@@ -1,7 +1,7 @@
 # The old C compilers of WEGA
 
 What is known now about the C compiler revisions that built the WEGA binaries: the versions we rebuild, how they differ
-from the shipped compiler, and which object shows which difference. This file holds current facts only. How they were
+from the shipped compiler, and what each switch of the tree does (section 3). This file holds current facts only. How they were
 found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which function needs which switch is in
 `OLDCC_SWITCHES_<VERSION>.md`, one per version, and in `OLDCC_SWITCHES.md` every switch against every version (generated: `host/recon/oldcc.sh matrix`); the evidence per function is in the findings.json of each program
 (`compare/*/findings.json`). The rules for this work are in `HOWTO_reconstruct.md`, "Evidence rules".
@@ -86,14 +86,9 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1 (01/83 .. 07/83)
 
-- Switches: `OLD_D1`, `OLD_D12` and `OLD_D8L` (cparse), `OLD_D25` (scparse), `OLD_D3`, `OLD_D61` and `OLD_D62` (codgen, scodgen), `OLD_D53` and `OLD_D3B` (codgen), `OLD_D24`
-  (scodgen), `OLD_D2CW` (scodgen), `OLD_D20` and `OLD_D52` (popt).
+- Switches: `OLDCC_SWITCHES_ccv1.md`, `OLDCC_SWITCHES_sccv1.md` (what each does: section 3).
 - `OLD_D24` and `OLD_D25` (a long cast to a pointer is masked through a copy) are in the segmented v1 since slibPW (07/83):
   xalloc (`(char *)((long)np + usize)`, `(char *)Lastbrk`), regcmp (`sp = (char *)*adx++` through a `long *`), regex.
-- `OLD_D2CW` (scodgen, allo3.c allocreg, segmented v1): the copy of a word of a register variable pair (`(int)x` of a
-  pointer in rr12: `ld r2,r13`) holds no name, so the next value takes r2 again (slibPW move: `ldb rl2,@rr12`). The
-  narrow form of v0's `OLD_D2C` copy rule: for every register copy it costs slibPW regex, xalloc, xlink, xwrite (copies of
-  parameters, of an int register variable). One witness (move), limits from the measurements.
 - Byte-identical: `/bin/size`, `/usr/bin/strip`, `/bin/mv` (also cp, ln), `/bin/rm`, `/lib/libm.a`, `/lib/slibm.a` (Library.SC 01/83),
   `/usr/lib/libPW.a`, `/usr/lib/slibPW.a` (Library.SC 07/22/83), `/usr/lib/libscreen.a`, `slibscreen.a` (01/30/83),
   `/usr/lib/libu8000.a`, `slibu8000.a` (01/29/83, without -O).
@@ -109,16 +104,11 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1c (02/83, libcisam)
 
-- v1 with a code generator of its own: of the v1 codgen switches `OLD_D3` and `OLD_D62`, and `OLD_D63` (D63), `OLD_D3H` (a
-  register given out inside a condition that holds the frame home of a parameter goes back at its end), `OLD_D2CT` (a copy
-  takes over a register given out in the last condition; segmented the address pair is taken as it is); the nonsegmented
-  codgen also `OLD_D3W` (at the end of a whole condition of `&&`, `||`, `!` and behind a `?:` condition the idle word
-  registers go back, pairs stay) and `OLD_D2PW` (a register copy wanted in a busy register goes to the other half of its
-  pair), the segmented scodgen also `OLD_D3Q` (behind the condition of a `?:` whose arm increments a pointer the busy pairs
-  are free: the old scodgen stores through the overwritten address pair). Drivers `ccv1c`, `sccv1c`: `/lib/v1/cparse`,
-  `/lib/v1c/codgen`, `/lib/v1/popt` (segmented the s-passes).
-- Byte-identical: `/usr/lib/libcisam.a`, `slibcisam.a` (Library.SC 02/11/83), the only witness of these switches;
-  `OLD_D3W` and the others under v1 change cp, ln, mv, rm, ld, strip, libl, libPW. Witnesses, counter-witnesses and what
+- v1 with a code generator of its own (`OLDCC_SWITCHES_ccv1c.md`, `OLDCC_SWITCHES_sccv1c.md`; section 3, D63 and
+  "Switches without a class of their own"). Drivers `ccv1c`, `sccv1c`: `/lib/v1/cparse`, `/lib/v1c/codgen`, `/lib/v1/popt`
+  (segmented the s-passes).
+- Byte-identical: `/usr/lib/libcisam.a`, `slibcisam.a` (Library.SC 02/11/83); its switches
+  under v1 change cp, ln, mv, rm, ld, strip, libl, libPW. Witnesses, counter-witnesses and what
   was tried: `compare/libcisam/COMPILER.md`.
 
 ### v1q (before v1)
@@ -148,10 +138,8 @@ One switch apart each. v1r: no temporary for a return, `?:` through a temporary.
 
 - Programs: those of 1982 (sources 07/82 .., crt0 3.1 up to 11/82). Marks: tight frames (no unused frame word, no return
   temporary, leaf functions without a frame) and packed strings.
-- Switches: `OLD_D12`, `OLD_D4R`, `OLD_D6T`, `OLD_D6C`, `OLD_D6D`, `OLD_D19P`, `OLD_D19K`, `OLD_D8L` (cparse); `OLD_D2R`, `OLD_D18`, `OLD_D1R`, `OLD_D2W`, `OLD_D10`,
-  `OLD_D3P`, `OLD_D4O`, `OLD_D2C`, `OLD_D2F`, `OLD_D2L`, `OLD_D2LP`, `OLD_D2N`, `OLD_D6T`, `OLD_D2T`, `OLD_D6R`, `OLD_D3K`, `OLD_D2V`, `OLD_D2M`, `OLD_D2MO`,
-  `OLD_D2P`, `OLD_D2G`, `OLD_D5S`, `OLD_D5T`, `OLD_D2Q`, `OLD_D2QI`, `OLD_D3K2`, `OLD_D3J` (codgen: the block `OLD_V0` of `oldcc.h`, which v0a, v0p and vc
-  take too); none in popt. Not `OLD_D1`, not `OLD_D3`, not `OLD_D22`. cas: the old one (D17).
+- Switches: `OLDCC_SWITCHES_ccv0.md` (codgen: the block `OLD_V0` of `oldcc.h`, which v0a, v0p and vc take too; none
+  in popt). Not `OLD_D1`, not `OLD_D3`. cas: the old one (D17).
 - Byte-identical modules of libc-v1.a from C: getpwuid 0_2, getpwent 0_2, fdopen 0_2, isatty 0_1, stty 0_1, ftell 0_1, readsym 0_1, system 0_1, swap 0_2, printf 0_3, fseek 0_2.
 - Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 139 of 153 functions equal, 188 differing lines.
 - Byte-identical: `/bin/dc`, `/usr/bin/ranlib`, `/bin/sum`, `/bin/mkdir` (the address form of `OLD_D5S`), `/bin/bc` (yacc output of bc.y), `/bin/chkout` (07/23/82; its witness of `OLD_D2LP` and `OLD_D19K`).
@@ -161,7 +149,7 @@ One switch apart each. v1r: no temporary for a return, `?:` through a temporary.
 
 ### v0a (10/82, ex)
 
-- v0 with `OLD_D3AW`, `OLD_D3AC`, `OLD_D2NS`, `OLD_D65`, `OLD_D66`, `OLD_D18A` and `OLD_D5A` (codgen); cparse and popt those of v0 (`ccv0a`, `/lib/v0a/codgen`). The own code of ex (crt0 3.1
+- v0 with the block `OLD_V0A` of `oldcc.h` (codgen, `OLDCC_SWITCHES_ccv0a.md`); cparse and popt those of v0 (`ccv0a`, `/lib/v0a/codgen`). The own code of ex (crt0 3.1
   10/28/82) follows it, the libraries linked into ex (libc-v1.a, libtermlib-v1.a) follow v0: isatty, stty, gtty in /bin/ex
   are exact with v0 and differ with `OLD_D3AW`.
 - Measured 2026-11-23 (`OLDCC_PARAMREGS.md`): ex 323 -> 339 of 391 functions exact, none lost; 340 with `OLD_D3AC`. The programs of 07/82
@@ -178,8 +166,8 @@ One switch apart each. v1r: no temporary for a return, `?:` through a temporary.
 
 - v0 with the differences that only the passes show. It built cparse, scparse, codgen, scodgen, popt, spopt and cpp: all
   seven are byte-identical, all their functions strictly exact.
-- Switches: those of v0 (without `OLD_D2QI`, `OLD_D3K2`) and `OLD_D3KC`, `OLD_D3J`, `OLD_D2PO`, `OLD_D2X`, `OLD_D3AW`, `OLD_D12K`, `OLD_D5G`, `OLD_D2A`, `OLD_D2O`, `OLD_D2QO`, `OLD_D2MO`,
-  `OLD_D2PT`, `OLD_D16A`, `OLD_D6S`, `OLD_D23`, `OLD_D22`, `OLD_D2U`, `OLD_D2W6`, `OLD_D5A` (codgen); cparse the one of v0 without `OLD_D19K`, `OLD_D19P`, with `OLD_D22`. popt needs no switch.
+- Switches: `OLDCC_SWITCHES_ccv0p.md` (codgen: the block `OLD_V0P` of `oldcc.h` on top of `OLD_V0`, without the v0-only
+  block). popt needs no switch.
 - The corpus of cparse and scparse holds only with the ccv0p build: the heap contents of the .S file follow the data layout of the pass.
 
 ### vk: the compiler of the kernel objects
@@ -189,7 +177,7 @@ The objects of `/wega` (`usr/sys/sys/LIB1`, `usr/sys/dev/LIB2`) were made by an 
 `/lib/vk/spopt` (`src/cmd/cc/popt/build/segvk`: the shipped spopt with `OLD_D29`). No source form gives them; sccv1 (v1 scparse and spopt) is further away. Witnesses (identical):
 ureg, sys1, tt0 (D3), sig, sys2, sys3, debug (D24, D25), lock (D3), tty (D29). Also kva.c and kpa.c of /bin/ps (08/25/83, the crash dump modules; ps.c itself by the shipped scc), and pstat.c of /bin/pstat (11/18/83, without -O; its kva.c and kpa.c with -O as in ps). The `make install` of `src/uts` is identical in all 31 files, `wega` and `LIB2` included.
 
-- Switches: `OLD_D3`, `OLD_D24` (codgen), `OLD_D25` (cparse), `OLD_D29` (popt); section 3.
+- Switches: `OLDCC_SWITCHES_sccvk.md`; section 3.
 
 ### vl: the compiler of libc.a and slibc.a
 
@@ -252,8 +240,7 @@ all together), with these differences:
   taken as it is, as in v0), with `OLD_D13` (bit 31 of addresses), `OLD_D6J` (the dense jump table, segmented), `OLD_D24`
   (the mask of a long cast to a pointer, as vk), `OLD_D2S` (symtype), and for gopt (neutral on cas)
   `OLD_D2FA`, `OLD_D2XP`, `OLD_D2TC` (section 3, D2..D4),
-  `OLD_D14T` (section 3, D4) and `OLD_DNR`: the register records of gopt (F R S T, only with -O3 and -O5, which no build of
-  the tree uses) are not read, their code (fcmd, rcmd, scmd, tcmd, memname, findtemp) is left out for room. The text of the
+  `OLD_D14T` (section 3, D4) and `OLD_DNR` (section 3, "Switches without a class of their own"). The text of the
   vc scodgen is near the 64 KiB of a nonsegmented program; /bin/ld does not report an overflow (sg_code wraps, the program
   runs into zeros), the codgen Makefile stops then. Measured as the tree links it: `LIBC="../../../../lib/oldlibc/printf/s1p.o
   ../../../../lib/oldlibc/doprnt/s1d.o ../../../../lib/oldlibc/doprnt/s1f.o /lib/libc.a"` (the three objects from a checkall
@@ -261,15 +248,12 @@ all together), with these differences:
   (helpers, merged tests, `goto blk`); a segmented port of the codgen does not work (the NODE union of mfile3 assumes 16-bit
   pointers);
 - scparse (the segvc rule): the switches of v0p (`OLD_D12 OLD_D4R OLD_D6T OLD_D6C OLD_D22 OLD_D6D`) with `OLD_D13`,
-  `OLD_D25` and `OLD_D12R` (gopt, neutral on cas: the static area of a function that returns a structure is zeros in the data,
-  written at the start of the next function (or at the end of the file), behind the function and its switch tables, not in
-  the bss: /lib/gopt constfold, 7:5904). `OLD_D12` gives the data layout of /bin/cas in the real build (strings at the end of a file's data, unpadded);
+  `OLD_D25` and `OLD_D12R` (gopt, neutral on cas; section 3). `OLD_D12` gives the data layout of /bin/cas in the real build (strings at the end of a file's data, unpadded);
 - spopt: the shipped one with `OLD_D13`, `OLD_D45`, `OLD_D20S`, `OLD_D49`, `OLD_D50`, `OLD_D51` and `OLD_D64` (gopt, neutral on
-  cas: memreg of z22.c takes the offset of `|_stkseg+~L1+4|(fp)` behind `~L1`; the shipped one reads `+~L1` as 0, so every
-  store to a frame slot clears every register known to hold a frame slot; /lib/gopt domspace keeps b in r3) (v0p has no switch in popt).
+  cas; section 3) (v0p has no switch in popt).
 
 Which switch has which witness in cas and gopt: `OLDCC_SWITCHES_sccvc.md` (every switch of the vc pass builds, measured
-on every module of sccvc; a switch without a witness is in vc because it is in v0p). `sccvc` is the compiler of `src/cmd/cas/Makefile` (`old/cas` stays with scc;
+on every module of sccvc). `sccvc` is the compiler of `src/cmd/cas/Makefile` (`old/cas` stays with scc;
 sccvc passes `-DSCCVC` to cpp, for the one form of cas the shipped scc cannot compile: `TABADDR` in cas.h):
 `src/cmd/cc/build/segvc`, `/lib/vc/scparse`, `/lib/vc/scodgen`, `/lib/vc/spopt`, `/lib/old/cas`; linked with
 `src/lib/slibc-v11.a`. The real build (`make` in `src/cmd/cas`, stripped) is byte-identical with `/bin/cas`; the state
@@ -390,7 +374,7 @@ leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (c
 - vc `OLD_D2S` (allo3.c): a word in an odd register widened to long (SCONV) takes the lighter (rweight) of the pair getreg
   gives and its own pair, when its even half is free or idle: cas symtype (`unsigned n; ip->s_2 = n;`: r3 into rr2,
   `ldk r2,#0`); locadv (r7: getreg gives rr2, lighter than rr6, r7 keeps the parameter); asmins (r1: rr2 before rr0); not
-  a byte (opshort: a new pair). Not in v0p (cparse and scparse lose genswitch and refid). One witness that needs it.
+  a byte (opshort: a new pair). Not in v0p (cparse and scparse lose genswitch and refid).
 - v1 `OLD_D3` (cbranch): at the join label of `&&` and `||` the shipped codgen gives the idle registers back, the old one keeps
   them with their contents. ld init_entry, dseek.
 - v1 `OLD_D3B` (codgen only, not scodgen; reader3.c, the default case of cbranch, 2026-11-28): when the whole condition of a
@@ -399,7 +383,7 @@ leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (c
   register it came in go back behind the test (rsreturn; not the parameter's own register, not r8 and up, not a codgen
   temporary). The then part then takes the parameter from its own register again. Witness: sh assign (System III source
   unchanged, `IF n->namflg&N_RDONLY THEN failed(n->namid,wtfailed)`): the original `ld r2,r7; bit 10(r2),#15; ...;
-  ld r2,r7; ld r7,4(r2)`, without the switch `ld r7,r2; ld r3,4(r7); ld r7,r3`. One witness, the mechanism of the old
+  ld r2,r7; ld r7,4(r2)`, without the switch `ld r7,r2; ld r3,4(r7); ld r7,r3`. The mechanism of the old
   codgen is not known; the two limits come from counter-witnesses, original sources that the first forms broke: csh
   backeval (`int quoted = (literal || (cp[0] & QUOTE)) ? QUOTE : 0;`: `&` inside `||` and `?:`) and oldlibc nlist readby
   (df; `if(sym->sn_name[0] & 128)`: a char, `ldb; extsb; bit r2,#7`: the then part keeps the copy). Measured: the codgen
@@ -423,7 +407,7 @@ leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (c
 - v0 (not v0p, `OLD_D3KC` sets the v0p side): a parameter wanted in its own register (also as the address of a load into it) is taken as it is, no copy (`ld r7,4(r7)`,
   `isatty`: no `ld r2,r7`); otherwise it is copied first (`ld r2,r7; ld r13,2(r2)`); a name in a scratch register is taken only when no lighter one is free (`ld r2,r3; ld r13,2(r2)`, dc 3 places); `&&` and `||` keep long parameters too (fseek); an idle pair
   that holds a parameter is not taken for a new pair; a parameter whose address is taken is forgotten, so it gets its home (swap); a parameter a statement assigns to is forgotten at the start of the statement (scalint `p = removc(p,n)`); behind a conditional jump the idle registers go back, the known parameters stay.
-- v0p `OLD_D3KC`, one witness: `regforsym` (`if (s == fpsym1 || s == fpsym2) return symreg(s, off, type);`): the original reloads the long parameter `off` from its frame home behind the `||` (`ldl rr4,0(r15)`), without the switch it is taken from rr2. No source form reloads it (`OLDCC_LOG.md`).
+- v0p `OLD_D3KC`: `regforsym` (`if (s == fpsym1 || s == fpsym2) return symreg(s, off, type);`): the original reloads the long parameter `off` from its frame home behind the `||` (`ldl rr4,0(r15)`), without the switch it is taken from rr2. No source form reloads it (`OLDCC_LOG.md`).
 - v0, v0a (not v0p) `OLD_D3K2` (d3klabel, cbranch): at a label and behind `&&` and `||` only the first two parameters (in
   the order of the declaration) stay known in their registers, the others are forgotten; at a label behind a jump the
   parameters known at the jumps to it come back (`OLD_D3J`, in v0 for this). Witnesses: ex vreplace (`newcnt < 0` from the
@@ -479,7 +463,7 @@ followed by `ld r7,S0`.
 
 - vc `OLD_D2TC` (rbusy): a free word register is taken instead of stopping with "not found on rslist" (the reclaim of
   `opnd.w4 = p->in.sname - symtab` in gopt operand asks for r1, the low half of a result pair already given back). Without
-  it the vc scodgen stops on gopt quads2.c (compiler error); one witness.
+  it the vc scodgen stops on gopt quads2.c (compiler error).
 
 ### D4 Spill of arguments
 
@@ -490,7 +474,7 @@ followed by `ld r7,S0`.
 - vc `OLD_D14T` (local3.c gencall): when the result of a call goes to a temporary of the frame (it is an argument itself,
   cookie INTEMP), the temporaries that hold its arguments are free again once these are placed, and the result takes the
   first of them. Witness: gopt initopts `fopen(strcat(strcpy(buf, argv[i]), ".S"), "r")` (the results of strcpy and strcat in
-  one temporary); a call whose result is not wanted in a temporary keeps them (gopt main, eread). One witness.
+  one temporary); a call whose result is not wanted in a temporary keeps them (gopt main, eread).
 - Open: the rule of the spill itself (libc swap: the home of `x`, whose address is taken, written as `0(r15)`, of `l` as `@r15`;
   sld: a long parameter cast to a pointer read from its spill slot).
 
@@ -510,11 +494,11 @@ All in codgen, fixfld, mapregs, rallo.
   local array of structures is `(index + offset + member) + fp`; as an address wanted in a given register it gets no preference
   (popt procopt; mkdir: the address of the address form of OLD_D5S computed in r2, then `ld r7,r2`).
 - v0 `OLD_D5S`, its address form (mapregs, 2026-11-23): the address of a local array plus a variable, `pname+slash`, is `(slash +
-  offset) + fp`, the frame pointer added last (`lda r2,%0002(r13); add r2,r15`; mkdir `strcpy(pname+slash, ".")`). One witness for
-  this form (owner's exception 2026-11-23, section 5).
+  offset) + fp`, the frame pointer added last (`lda r2,%0002(r13); add r2,r15`; mkdir `strcpy(pname+slash, ".")`). The owner's exception for
+  this form (2026-11-23, section 5).
 - v0 `OLD_D5S`, an array that is a member of a local structure (2026-11-24): the offset is still `PLUS(ICON frame, ICON member)`
   in fixfld (not folded), and the element is `(index + frame + member) + fp` as well (`add r2,#%0004; add r2,r15`; ex getone
-  `G.argv[G.argc0 - 1]`, v0: `lda r3,4(r15); add r3,r2`). One witness.
+  `G.argv[G.argc0 - 1]`, v0: `lda r3,4(r15); add r3,r2`).
 
 ### D6 switch
 
@@ -577,9 +561,9 @@ Not reproduced in v1: ld load1 (the store behind a dead `ldl rr4,rr2` shared wit
   behind them as one pool, aligned only at its start and end, equal strings not merged. The shipped one writes the strings of a
   function in front of it, each padded to an even address.
 - vz `OLD_D12B` (cparse, sym1.c nidcl, d12bss): an uninitialised static goes into the .bss (`.bss`, the name, `.=.+n`, `.data`)
-  instead of zeros in the data; a char, an array of chars and a float (not an array of floats) have `.even` on both sides (measured on the ZEUS cparse). One witness: local.
+  instead of zeros in the data; a char, an array of chars and a float (not an array of floats) have `.even` on both sides (measured on the ZEUS cparse). Witness: local.
 - v0p `OLD_D12K` (codgen, reader3.c: d12kdata instead of rddata, a walk behind eread): a double constant goes into the data at its statement, not with the .D data at the head of
-  the function (buildtree). One witness.
+  the function (buildtree).
 
 ### D13 Pointer constants (old scc)
 
@@ -614,7 +598,7 @@ v0p `OLD_D16A` (codgen, match): `++n` of a frame slot whose value may go to a te
 is `ld A1,n; inc A1,#1; ld n,A1`, not `inc n,#1` (genswitch `p[++n]`); with the value wanted in a register for an address or stored
 it stays in memory. `--` of a frame slot stays in memory under a compare (popt codemove, cpp dodef). "Only `++`" and "not an operand
 of a compare" fit all programs equally; a `++` of a frame slot under a compare or a `--` with this cookie outside one would separate
-them. One witness (`genswitch` of cparse, `range = p[++n].sval-p[2].sval;`). No source form replaces the switch (`OLDCC_LOG.md`).
+them. Witness: `genswitch` of cparse (`range = p[++n].sval-p[2].sval;`). No source form replaces the switch (`OLDCC_LOG.md`).
 
 ### D17 Jump and call form: the old cas
 
@@ -624,7 +608,7 @@ to a label not defined yet becomes long there. Built with `-DOLD_CAS` (`host/cas
 - At an opening `{` with 176 undecided entries or more (`OLD_ENTBLK`; dc: the `{` of getwd has exactly 176, so its call of putwd stays long). The label of the
   function in front of the `{` is known then.
 - When an entry would be made behind 255 entries (`OLD_ENTMAX`): functions too long for the first rule, yylex, rmove.
-- A forward jump does not count a jpr that stands at its label (`>`, the shipped cas has `>=`): acon. One witness.
+- A forward jump does not count a jpr that stands at its label (`>`, the shipped cas has `>=`): acon.
 
 Why these limits is not known. Also dc of 07/82 follows the rule: from the System III source, split in front of add0 as WEGA has dc1.c
 and dc2.c, all forms right. The manual (ZEUS Languages Programming Tools 3.2 and Band B, 3.4.5) names two
@@ -679,7 +663,7 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 - vc `OLD_D20S` (popt): the same, but only for a straight block (no conditional jump in front of that `jpr`) whose label no other
   jump names. Witness: exprreloc of cas (the outer `default: return (0L);`, `subl rr2,rr2` in front of the exit, stays behind the
   dispatch codemove has moved; both dispatches jump to it). Without the limits exprval loses (its `return (v)`, refc 7, and the
-  inner default are moved in the original); symtype and jdist need the limit to straight blocks. One witness, provisional.
+  inner default are moved in the original); symtype and jdist need the limit to straight blocks. Provisional (section 5).
 - How popt places a block, and so what the source must look like: `codemove` moves a block behind a jump to the site of a jump to it. What
   decides is whether the node in front of a target is a jump: `if (c) goto L; L:` leaves `jpr L2; L:` and codemove takes the block,
   `if (!c) { L: ... }` does not. `xjump` in iterate looks one hop along a chain of jumps, and `comjump` runs before `rmove`: how many jumps
@@ -698,7 +682,7 @@ v0a `OLD_D65` (codgen, optpre/optpost of reader3.c, not in mip): the optim of co
 the MINUS case), and treeeq compares an ICON by lval and rval, not by its name; so `&a - &b` of two different globals at
 offset 0 is 0 in v0, v0p, v1 and the shipped codgen (wrong code; KNOWLEDGE.md quirks). The compiler of ex computes it
 (`ld r2,#_linebuf; sub r2,#_genbuf; add r2,r13`). optpre gives the right NAME rval 1 in front of optim (the ICON it
-becomes is then no copy of the left one), optpost gives it 0 again. One witness: ex dosub (`loc2 = sp + (linebuf - genbuf)`).
+becomes is then no copy of the left one), optpost gives it 0 again. Witness: ex dosub (`loc2 = sp + (linebuf - genbuf)`).
 
 ### D66 The base register of a structure copy
 
@@ -714,8 +698,8 @@ v1r `OLD_D67` (codgen getreg, the switches of build/nonsegv1r in the Makefile): 
 word of r4 ... r7 that holds no name goes back to the free list when the other word of its pair is free, so the pair forms
 again and the word request splits the first free pair. od cput: `c &= 0377` loads the parameter from its frame home into r2;
 without the rule r6 is taken, the free half beside the idle r7 (the register of c at the entry). Not for r0 ... r3: an idle r2
-beside a free r3 stays (od main, line, putx, putn take r3, as the original). One witness; write, rmdir and the 17 libc modules
-of ccv1r unchanged.
+beside a free r3 stays (od main, line, putx, putn take r3, as the original). Unchanged by it: write, rmdir and the 17 libc modules
+of ccv1r.
 
 v1l `OLD_D67S` (lcl3.c gswitch, with OLD_D67): the register of the switch value, when it is still in the use list at the dispatch
 behind the bodies, is taken there (busy), so OLD_D67 does not give it back with its free mate (lex space: the table address in
@@ -725,7 +709,7 @@ the free r7, `cpir r6,@r7,r2`); when the bodies have given it back (usescape: th
 ### D23 Zero addend
 
 v0p `OLD_D23` (codgen, optim, mapregs): the optim of codgen does not take a zero addend away, so `(rv >> 8) - 1 + 1`, which cparse folds to
-`x + 0` in its last step, stays `add r2,#0` (scodgen usable); a member at offset 0 and an index 0 add nothing at once. One witness (`usable`, `allo3.c`). No source form replaces the switch: every zero addend that cparse leaves, in whatever form written, is taken away by the optim of codgen (`OLDCC_LOG.md`); the zero in the original comes from the older codgen, which has no such rule.
+`x + 0` in its last step, stays `add r2,#0` (scodgen usable); a member at offset 0 and an index 0 add nothing at once. Witness: `usable` (`allo3.c`). No source form replaces the switch: every zero addend that cparse leaves, in whatever form written, is taken away by the optim of codgen (`OLDCC_LOG.md`); the zero in the original comes from the older codgen, which has no such rule.
 
 ### D24, D25 Mask of a segmented address
 
@@ -746,7 +730,7 @@ vk `OLD_D29` (popt z21.c, `d29switch`, on the raw nodes of a function before the
 
     Lt: rl r,#2; ldl rr,t(r); jp @rr; bodies; Lb: code at Lo; Lk: block; jp Y; Lh: ld r,x; cp r,#n; cjp ule,Lt; Ldf: default; jp Lb
 
-Only the layout changes, what runs is the same. From this the shipped optimizer makes `TCXONC` in `ttiocom` of `tty.o`: the dispatch in two parts (`rl; ldl; jp @rr` in front of the bodies, `ld; cp; jr ule; jp default` behind `TCSBRK`) and the common tail behind the last body. The tail comes from `xjump`, which needs the label the bodies jump to right behind the last body and no `jp` right behind that label. One witness (`tty`, the source is the plain `switch` of System III); the evidence rule of two functions is not met. The raw code of the old compiler is not known, this is the layout that gives the bytes (owner decision). `/lib/vk/spopt` is the shipped spopt with this switch; the other objects of vk stay identical.
+Only the layout changes, what runs is the same. From this the shipped optimizer makes `TCXONC` in `ttiocom` of `tty.o`: the dispatch in two parts (`rl; ldl; jp @rr` in front of the bodies, `ld; cp; jr ule; jp default` behind `TCSBRK`) and the common tail behind the last body. The tail comes from `xjump`, which needs the label the bodies jump to right behind the last body and no `jp` right behind that label. Witness: `tty` (the source is the plain `switch` of System III). The raw code of the old compiler is not known, this is the layout that gives the bytes (owner decision). `/lib/vk/spopt` is the shipped spopt with this switch; the other objects of vk stay identical.
 
 ### D45 A conditional jump over a jump, and codemove
 
@@ -756,7 +740,7 @@ jump, is straight (no label, no conditional jump, at least one instruction), end
 behind another jump, and that jump does not go to the exit code (an L1xxxx label). codemove then puts the block behind the
 conditional jump. Witness: stabout of cas (`if (*p == 0) break; p++;`
 in the name loop, the block at the `break` is the head of `switch (tag)`: the second half of the dispatch and the check behind the
-switch land behind the entry jump of the loop). One witness, the owner's exception; without the limits other functions of cas
+switch land behind the entry jump of the loop). The owner's exception (section 5); without the limits other functions of cas
 change (`OLDCC_LOG.md`). The exit limit: jpr of cas (the type test of case 0x19, `cp 1; jr ne plain` in
 the original, where plain ends in the jump to the exit).
 
@@ -768,7 +752,7 @@ follows, label L1xxxx). The loop inversion of codemove asks whether the label be
 jump in the loop names; such a kept label (the break label of a `switch` whose cases all end in a jump) stands in
 between and the inversion is not made. Witness: yylex of cas (the done switch behind `tok = 3`: the `goto done` of the
 default of `switch (c)` at the end of the `%` block is not taken as the back jump of a loop over done and the character
-tests). One witness, provisional. Labels made unnamed by refcount itself (a jump moved to the last label of a run) go as
+tests). Provisional (section 5). Labels made unnamed by refcount itself (a jump moved to the last label of a run) go as
 before: with them kept, genb, genw and 14 more lose their `for` inversion.
 
 
@@ -784,7 +768,7 @@ code). Witness: jpr of cas. The loop head `T: test; load; jpr E` jumps over the 
 default (plain) to the dispatch E, which falls into case 0x56 (F) and the dispatch of the second switch; the scan reaches
 `cp 7; jeq G` as node 22 (straight through A and plain it is about node 35) and the inversion at the back jump of the
 step gives `init; jr T; A; plain; C'; step; T; E; F (.. cp 7; jne C'); G; H`. Alone the switch changes no other function
-of cas. One witness. Not when only one instruction stands between the loop head and that jump (gopt tprint: `ld r2,t; jr` to the call
+of cas. Not when only one instruction stands between the loop head and that jump (gopt tprint: `ld r2,t; jr` to the call
 of the FTN arm; with it the block that keeps the call moves away from behind its test; cas jpr has more).
 
 ### D51 Block moves that codemove leaves out in front of a loop inversion
@@ -798,7 +782,7 @@ of cas, one move each: (a) the first dispatch E to the switch head in the loop h
 lone jump of `case 0x56: break`, (c) the step block to the `continue` of case 0x36. With these three left in place, E is
 turned where it stands (`cp 0x56; jne plain`, F behind it) and D50 finds the stretch. Each part is needed; without the limits other functions change: (a) without the window stops the dispatch of
 `switch (res)` in jpr itself, (c) without the one instruction changes p2loop and eight more modules, (c) with any loop
-head in the window changes yyparse. Every other module of cas is byte-identical with and without the switch. One witness. (d): not a block that ends in such a pair when more than one jump names its label (a loop test at the
+head in the window changes yyparse. Every other module of cas is byte-identical with and without the switch. (d): not a block that ends in such a pair when more than one jump names its label (a loop test at the
 bottom, entered by a jump and named by the step: gopt chklpdefs; cas unchanged). (e): not to a jump that ends a
 straight block whose label stands behind a conditional jump, when a later jump to the same label ends a block behind an
 unconditional jump (that one takes the block: gopt almap, the done block behind neg, not behind zero; checkops needs the
@@ -818,7 +802,7 @@ behind another jump to T, Y is straight code, T runs straight to `ret`. Witness:
 test, the `_flsbuf` arm falls into the exit). Without the limits the rule changes other objects of v1 (the plain form 63
 of 142 translations of libc, oldlibc, ld and cmd sources by ccv1; with all limits one, strncmp of the shipped libc,
 which v1 does not build). Another limit: A is more than one instruction (regex of libPW, `return(!af)`: A `ldk r2,#1` and Y `ldk r2,#0` stay;
-strncmp of the shipped libc, A `sub r2,r2`, falls out too). One witness (one source, two objects).
+strncmp of the shipped libc, A `sub r2,r2`, falls out too).
 
 
 ### D53 No temporary for a return value in a function with a large frame
@@ -837,7 +821,7 @@ the store of that parameter in the entry code is written with its offset also at
 codgen writes `@r15` there as for every other parameter (a narrower form of `OLD_D18` of v0, which writes every offset 0
 so). Visible only nonsegmented (the segmented store always names `|_stkseg+...|`). Witness: swap of libc.a (`swap(x)`
 takes the bytes of `&x`). No form of the body of swap gives it without the switch (the entry code prints `@fp` for the
-first parameter whatever the body: `t + maxoff` is 0 there). One witness.
+first parameter whatever the body: `t + maxoff` is 0 there).
 
 ### Register allocation of the old scc
 
@@ -868,145 +852,48 @@ v1c `OLD_D63` (codgen, scodgen; reader3.c optpre: hidden from rmconv). The shipp
 (`SCONV` double of a float), so `f1 < f2` of two floats compares `flds f0,f1; fcpxs f0,f2` (rule 052, register against
 memory). The v1 codgen keeps the conversion: both operands have the float need 1, each is loaded into a register
 (`flds f0,f1; flds f1,f2`) and rule 051 compares the registers (`fcpx f0,f1`). A double operand has no conversion and still
-goes against memory. Witness: itcompare of libcisam.a and slibcisam.a (FLOATTYPE, `if (f1 < f2) ... else if (f1 > f2)`). One
-witness.
+goes against memory. Witness: itcompare of libcisam.a and slibcisam.a (FLOATTYPE, `if (f1 < f2) ... else if (f1 > f2)`).
+
+### Switches without a class of their own
+
+- v1 `OLD_D2CW` (scodgen, allo3.c allocreg, segmented v1): the copy of a word of a register variable pair (`(int)x` of a
+  pointer in rr12: `ld r2,r13`) holds no name, so the next value takes r2 again (slibPW move: `ldb rl2,@rr12`). The
+  narrow form of v0's `OLD_D2C` copy rule: for every register copy it costs slibPW regex, xalloc, xlink, xwrite (copies of
+  parameters, of an int register variable); the limits come from these measurements.
+- v1c `OLD_D3H` (codgen, scodgen; allo3.c, reader3.c): a register given out inside a condition that holds the frame home of
+  a parameter goes back at its end.
+- v1c `OLD_D2CT` (codgen, scodgen; allo3.c): a copy takes over a register given out in the last condition; segmented the
+  address pair is taken as it is.
+- v1c `OLD_D3W` (codgen; reader3.c): at the end of a whole condition of `&&`, `||`, `!` and behind a `?:` condition the
+  idle word registers go back, pairs stay.
+- v1c `OLD_D2PW` (codgen; allo3.c): a register copy wanted in a busy register goes to the other half of its pair.
+- v1c `OLD_D3Q` (scodgen; reader3.c): behind the condition of a `?:` whose arm increments a pointer the busy pairs are free:
+  the old scodgen stores through the overwritten address pair.
+- The v1c switches are measured on libcisam.a and slibcisam.a; under v1 they change cp, ln, mv, rm, ld, strip, libl,
+  libPW. Witnesses, counter-witnesses and what was tried: `compare/libcisam/COMPILER.md`.
+- `OLD_D2QF` (codgen, allo3.c `d2qfree`: the word register r is busy once and its partner r + 1 is free): no switch of a
+  version, `oldcc.h` defines it with `OLD_D2Q` or `OLD_D2M`, which share the helper.
+- vc `OLD_D12R` (scparse; scan1.c, code1.c): the static area of a function that returns a structure is zeros in the data,
+  written at the start of the next function (or at the end of the file), behind the function and its switch tables, not in
+  the bss (/lib/gopt constfold, 7:5904). Neutral on cas.
+- vc `OLD_D64` (spopt, z22.c memreg): the offset of `|_stkseg+~L1+4|(fp)` is taken behind `~L1`; the shipped spopt reads
+  `+~L1` as 0, so every store to a frame slot clears every register known to hold a frame slot (/lib/gopt domspace keeps b
+  in r3). Neutral on cas.
+- vc `OLD_DNR` (scodgen; regs3.c, reader3.c): the register records of gopt (F R S T, only with -O3 and -O5, which no build
+  of the tree uses) are not read, their code (fcmd, rcmd, scmd, tcmd, memname, findtemp) is left out for room: the text of
+  the vc scodgen is near 64 KiB (section 2, the old scc of cas). It has no witness and needs none: it changes no output of
+  the tree.
 
 ## 4 Objects and their differences
 
-`x` = the difference was seen in this object; `?` = the construct is in the source but the difference was not separated; empty = not seen (no proof
-that it is absent). The old libc members inside size, strip, ranlib, cas are listed with D14 only. cparse, codgen, popt, cpp were built exactly by v0p;
-their marks in the older columns are from comparisons with the shipped compiler. Column "Ver.": the compiler version (section 2).
-
-| Binary | Object | Ver. | D1 frame | D2 scratch regs | D3 reloads | D4 arg spill | D5 const index | D6 switch | D7 loops | D8 bytes | D9 >>8 | D10 long shift | D11 tail merge | D12 data order | D13 pointer const | D14 varargs, post-incr | D15 if/else layout | D16 frame operand | D17 call form | D18 0(r15) | D19 operand order | D20 code motion | D22 double rq4 | D23 zero addend | D24 mask | D25 mask | D29 switch | D65 address difference | D66 structure copy base | D67 idle parameter word |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| cas | ifile.c | old scc | x | x | x |  |  | x |  | x | x | x |  | x | x |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| cas | instr.c | old scc | x | x |  |  |  | x | ? |  |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | scanner.c | old scc | x | x | x |  |  | x | ? |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| cas | main.c | old scc |  | x |  |  |  | x | ? |  |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | nodes.c | old scc | x | x |  |  | x | x | ? |  |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | parser.y (parser.c) | old scc | x | x | x |  | x | x | ? |  |  | x |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | expr.c | old scc | x | x | x |  |  | x |  |  |  | x |  | x | x |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| cas | p2loop.c | old scc |  | x | x |  |  | x |  | x |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | ofile.c | old scc |  | x | x |  |  | x |  | x |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | gen.c | old scc |  | x | x |  |  | x |  | x |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | assemble.c | old scc |  | x | x |  |  | x |  |  |  | x |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | getops.c | old scc |  | x | x | x |  | x |  |  |  |  | x | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | error.c | old scc |  |  | x |  |  | x |  |  |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | listing.c | old scc |  |  | x |  |  |  | x | x |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | optim.c | old scc |  |  | x | x |  | x | x |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | jpr2.c | old scc |  |  | x |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | jpr.c | old scc |  |  | x | x |  | x | x | x |  |  |  | x |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| cas | locntr.c | old scc | x | x | x | x |  | x |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | ssymtab.c | old scc |  |  |  |  |  | x |  |  |  |  | x | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | symbols.c | old scc | x | x |  |  |  | x |  | x |  | x | x | x | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | pst.c | old scc | x | x |  |  |  |  | ? | x |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | subr.c | old scc |  |  |  |  |  |  | ? |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ranlib | ranlib.c | v0 | x | x |  | x |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| sum | sum.c | v0 |  | x |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |
-| strip | strip.c | v1 | x |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| size | size.c | v1 |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| libc.a | malloc.o (gen/malloc.c) | vl |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| libc.a | nlist.o (gen/nlist.c) | vl | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| libc.a | length.o (gen/length.c) | open | x |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| libc.a | swap.o (gen/swap.c) | vl |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| size | libc: printf.o (printf, fprintf, sprintf) | old libc |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| size | libc: rdwr.o (fread, fwrite) | old libc |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| size | libc: doprnt.o (_doprnt) | old libc |  |  |  |  |  |  |  |  |  |  |  |  |  | ? |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| strip | libc: printf.o (printf, fprintf, sprintf) | old libc |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cas | libc: printf.o (printf, fprintf, sprintf) | old libc |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| codgen, scodgen | all modules | v0p | x | x | x | x |  | x | x | x |  | x | x |  |  |  | x | x | x |  |  |  |  | x |  |  |  |  |  |  |
-| popt | z21.c (main..backjmp) | v0p |  |  | x | x |  | x |  | x |  |  |  | x |  |  |  |  | x | x |  | x |  |  |  |  |  |  |  |  |
-| popt | z22.c (rmove..natural) | v0p |  | x | x | x | x | x |  |  |  |  |  | x |  |  |  | x | x | x |  | x |  |  |  |  |  |  |  |  |
-| popt | z23.c (procopt..markregs) | v0p |  | x |  | x | x |  |  |  |  |  |  | x |  |  |  |  | x | x |  |  |  |  |  |  |  |  |  |  |
-| ld | ld.c (load1, place_sec, init_entry, load2td, dseek, ranlib_scan) | v1 | x | x | x |  |  |  |  |  |  |  | x | x |  |  | x |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| ld | symbols.c (chk_ranlib, ensure_buf) | v1 |  |  | x |  |  |  |  |  |  |  | x | x |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| ld | copyname.c | v1 |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ld | printname.c | v1 |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| mv, rm, rmdir, write | mv.c, rm.c, rmdir.c, write.c | v1 | x |  |  | x |  |  |  |  |  |  |  | x |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |
-| cparse | cgram1.y | v0p | x | x | ? |  |  | x |  |  |  |  |  | x |  |  |  | ? | x | ? |  |  |  |  |  |  |  |  |  |  |
-| cparse | xdefs1.c | v0p | x | x |  |  |  |  |  |  |  |  |  | x |  |  |  |  | x | ? |  |  |  |  |  |  |  |  |  |  |
-| cparse | scan1.c | v0p | x | x | ? |  |  | x |  |  |  | x |  | x |  |  |  |  | x | ? |  |  |  |  |  |  |  |  |  |  |
-| cparse | pftn1.c | v0p | x | x | ? |  | ? | x |  |  |  | x |  | x |  |  |  |  | x | ? |  |  |  |  |  |  |  |  |  |  |
-| cparse | trees1.c | v0p | x | x | ? |  |  | x |  |  |  |  |  | x |  |  |  |  | x | ? | x |  | x |  |  |  |  |  |  |  |
-| cparse | optim1.c, optim | v0p | x | x | ? |  |  | x |  |  |  |  |  | x |  |  |  |  | x | ? | x |  |  |  |  |  |  |  |  |  |
-| cparse | code1.c | v0p | x | x | ? | ? |  | x |  |  |  | x |  | x |  |  |  |  | x | ? |  |  | x |  |  |  |  |  |  |  |
-| cparse | local1.c | v0p | x | x | ? |  |  | x |  |  |  |  | ? | x |  |  |  |  | x | ? | x |  | x |  |  |  |  |  |  |  |
-| cparse | comm1.c, common | v0p | x | x | ? |  |  |  |  |  |  |  |  | x |  |  |  |  | x | ? |  |  |  |  |  |  |  |  |  |  |
-| cparse | vinit1.c | v0p | x | x | ? |  |  | x |  |  |  | x |  | x |  |  |  |  | x | ? |  |  | x |  |  |  |  |  |  |  |
-| cparse | sym1.c | v0p | x | x | ? |  | ? |  |  |  |  |  |  | x |  |  |  |  | x | ? |  |  |  |  |  |  |  |  |  |  |
-| cpp | cpp.c, cpy.y, yylex.c | v0p |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |
-| clist | clist.c | v0p | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| mkdir | mkdir.c | v0 |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ex | ex 2.13 (own code) | v0a |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |  |  |  | x | x |  |
-| mkstr | mkstr.c, libc calloc | v0 |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| chkout | chkout.c, common.c (07/23/82) | v0 |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |
-| make | main.c, misc.c, files.c (11/18/83) | vm | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| diff | diff.c (11/18/83) | vm | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| mail | mail.c (11/16/83) | vm | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| nl | nl.c (11/18/83) | vm | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ar | ar.c (11/18/83) | vm | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| cpio | cpio.c (11/18/83) | vm | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| kernel | sig.c | vk |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| kernel | sys2.c | vk |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| kernel | sys3.c | vk |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| kernel | debug.c | vk |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| kernel | sys1.c | vk |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| kernel | ureg.c | vk |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| kernel | tt0.c | vk |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| kernel | lock.c | vk |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| kernel | tty.c | vk |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |
-| libm.a, slibm.a | asin.o (asin.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | atan.o (atan.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | fmod.o (fmod.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | gamma.o (gamma.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | hypot.o (hypot.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | jn.o (jn.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | j0.o (j0.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | j1.o (j1.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | pow.o (pow.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | log.o (log.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | sin.o (sin.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | tan.o (tan.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | tanh.o (tanh.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | sinh.o (sinh.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| libm.a, slibm.a | exp.o (exp.c) | open (v1) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |
-| slibPW.a | xalloc.c | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| slibPW.a | regcmp.c | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  | x | x |  |  |  |  |
-| slibPW.a | regex.c | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x | x |  |  |  |  |
-| libPW.a, slibPW.a | xmsg.c | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| libPW.a | regcmp.c | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| slibPW.a | move.c | v1 |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | comm2.c (common 2.4) | sccvc (measured) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | debug2.c (prquad: D3JB) | sccvc (measured) |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | dom2.c, flow2.c, lpinv2.c (linkp, dominators, eval, compress, joinblk, srchdflist: D2N for a pair) | sccvc (measured) |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | lpind2.c (chkfamindvar: D2R gives the half D2V refuses back) | sccvc (measured) |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | alias2.c (affsize: D2M divides a named word in the pair of its even register) | sccvc (measured) |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | init2.c (initopts: D14T, the temporaries of call arguments free again) | sccvc (measured) |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | lpind2.c (mkconstopnd: D2P merges parameter words only when no pair is free, segmented) | sccvc (measured) |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | alias2.c (setposition: D3AW gives an idle parameter in the argument register back) | sccvc (measured) |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | wrtil2.c (mkleaf: dead code) | sccvc (measured) |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gopt | lpinv2.c (qmkstore: dead code) | sccvc (measured) |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| od | od.c (cput) | v1r |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |
-| lex | lmain.c, sub1.c, sub2.c, parser.y (get1core, digit, alpha, siconv, cclinter, usescape, munput, mn2, yyparse, packtrans, ...) | v1l |  | x | x |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  | x |  |  |  |  |  |  |  | x |
-| regcmp | libPW regcmp.c (regcmp) | v1l |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| local | local.c (argcat: its static buf and nargv) | vz |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| csh | sh.c, sh.dol.c, sh.sem.c, sh.wait.c (all exact 2026-11-26 by source forms: main, execute, donice with gotos; Dword in the Berkeley form since the D20 rule of 2026-11-28) | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| ed | ed.c (putline: the while loop of System III, D20 rule of 2026-11-28) | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| sh | macro.c (getch), cmd.c (inout): the System III forms by the D20 rule of 2026-11-28 | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| sh | name.c (assign: OLD_D3B, 2026-11-28) | v1 |  |  | x |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| adb | findfn.c, sym.c, format.c, output.c, print.c, runpcs.c, command.c (all exact 2026-11-28 by source forms: the grouping of conditions in stfind, findsym, getreg; frsize, exform, runpcs; _doprnt: conv_int as a block behind a break, moved by popt) | cc |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |
-| pstat | pstat.c | vk (no -O) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| gld | gld.c (lld.c of contrib/lcc taken back) | shipped scc (no -O) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| more | more.c, regex.c (all exact; re_exec: braslist[i & 0177777] against the x - x of codgen) | v1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-
-Not in the columns: `OLD_D61` (D61) and `OLD_D62` (D62) of v1: every C member of `/lib/libm.a` and `/lib/slibm.a` (asin, atan, exp,
-fmod, gamma, hypot, j0, j1, jn, log, pow, sin, sinh, tan, tanh; D61 only where a float expression is deep enough). `OLD_D52`
-of v1: allprint of `/lib/libl.a` and `/lib/slibl.a`; its limit "A more than one instruction": regex of `/usr/lib/libPW.a` and
-`slibPW.a` (`__cclass`). The D20 rows of libPW: the limit of `OLD_D20` (a block label named by more than 3 jumps moves). `OLD_D2CW` (D2) of v1: move of `/usr/lib/slibPW.a`. `OLD_D63` (D63) of v1c: item of `/usr/lib/libcisam.a` and `slibcisam.a`.
+Which switch acts on which function of which module: the generated tables, one per version (`OLDCC_SWITCHES_<VERSION>.md`)
+and every switch against every version (`OLDCC_SWITCHES.md`; `host/recon/oldcc.sh matrix`). What a difference looks like in
+a comparison and which source forms fixed it, with the functions where they did: `SYMPTOMS.md`. The table of this section
+kept by hand until 2026-11-29 is in `OLDCC_LOG.md` (2026-11-29, "the table of objects and differences").
 
 ## 5 Open questions
 
-- v1: ld place_sec and chk_ranlib (D2, D3), load2td (code motion), load1 (no return temporary, the dead `ldl rr4,rr2`); one witness each.
+- v1: ld place_sec and chk_ranlib (D2, D3), load2td (code motion), load1 (no return temporary, the dead `ldl rr4,rr2`).
 - v0: the open forms of its bench (section 2).
 - Whether the programs of v1 had the old cas. The dates known: `optim.c` of the shipped cas 05/02/83, `ssymtab.c` 05/06/83, ld built 07/26/83.
 - Why the old cas optimizes at 176 to 179 entries, and why at a `{`.
@@ -1014,12 +901,15 @@ of v1: allprint of `/lib/libl.a` and `/lib/slibl.a`; its limit "A more than one 
 - The times of D3 and D20 (no mark read from a binary yet).
 - The rule of the spill of arguments (D4).
 - The classes of cas and ranlib were read by masked or pattern comparison; they are weak until those programs are checked strictly.
-- Switches with one witness (a function and its segmented copy; they are not independent witnesses). State per switch:
+- Switches that stand on few functions (a function and its segmented copy are not independent witnesses; the counts:
+  `OLDCC_SWITCHES.md`). Decisions:
   - Owner's exception: `OLD_D12K` (buildtree) (`OLDCC_LOG.md`); the address form of `OLD_D5S` (mkdir, 2026-11-23).
-  - Owner's exception for cas (vc): `OLD_D2S` (symtype). `OLD_D2PO` in vc (stenter): one witness in cas, the switch is v0p's. `OLD_D45` (popt, stabout), `OLD_D20S` (popt, exprreloc), `OLD_D49` (popt, yylex), `OLD_D50` and `OLD_D51` (popt, jpr): one witness each, provisional until /bin/cas is byte-identical and every switch of vc with one or two witnesses is checked against source forms again.
+  - Owner's exception for cas (vc): `OLD_D2S` (symtype). `OLD_D2PO` in vc (stenter) is the switch of v0p. `OLD_D45` (popt,
+    stabout), `OLD_D20S` (popt, exprreloc), `OLD_D49` (popt, yylex), `OLD_D50` and `OLD_D51` (popt, jpr): provisional until
+    every switch of vc that stands on few functions is checked against source forms again.
   - Owner's exception for vl (provisional until each is checked against source forms): `OLD_D53` (nlist), `OLD_D57` (swap
     of libc, the entry store only).
   - No source form found (`OLDCC_LOG.md`; the compiler without the switch is built by `oldvar.sh`): `OLD_D23` (`usable`),
     `OLD_D3KC` (`regforsym`), `OLD_D16A` (`genswitch`), `OLD_D6S` (`falloc`).
   - Open, not tried (no idea of a source form, register choice or local arrays): `OLD_D2MO` (`dclstruct`), `OLD_D5A` (`dclargs`), `OLD_D5T` (`procopt`).
-  - Not measurable alone (no build without them): `OLD_D3K` (v0, v0a, v0p, vc), `OLD_D2V` (v0, v0a, vc: needs `OLD_D2R`). Neutral in v0p, kept for v0: `OLD_D18`, cparse `OLD_D12`. `OLD_D6D` has several functions now and is no one-witness switch.
+  - Not measurable alone (no build without them): `OLD_D3K` (v0, v0a, v0p, vc), `OLD_D2V` (v0, v0a, vc: needs `OLD_D2R`). `OLD_D18` and cparse `OLD_D12` act in v0p too (`OLDCC_SWITCHES.md`).
