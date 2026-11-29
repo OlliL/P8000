@@ -153,12 +153,12 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 
 ## Decisions
 
-- Claude 2026-11-29 (to confirm): the programs and modules of a version come from a logged build (`wlog.py`, the sha1
+- Claude 2026-11-29 (confirmed by the owner 2026-11-29): the programs and modules of a version come from a logged build (`wlog.py`, the sha1
   of every input and output), not from reading the Makefiles as `coverage.py` does: the Makefiles hide what the shell
   does (ex: mkstr, xstr, shrink.sh, mv; the libraries through `mklib.sh`; fse); the log gives each module with its
   exact command, which step 2 reruns with the pass of a variant.
-- Claude 2026-11-29 (to confirm): the version selectors (`OLD_V*`) and the derived `OLD_D2QF` are not measured alone.
-- Claude 2026-11-29 (to confirm): the switches of the old cas are measured like those of the passes (the cas stage).
+- Claude 2026-11-29 (confirmed by the owner 2026-11-29): the version selectors (`OLD_V*`) and the derived `OLD_D2QF` are not measured alone.
+- Claude 2026-11-29 (confirmed by the owner 2026-11-29): the switches of the old cas are measured like those of the passes (the cas stage).
 - Open, for step 2: a switch defined in `oldcc.h` is taken out by an `#undef` after the include; a switch derived from
   it (`OLD_D2QF` from `OLD_D2Q`) then stays defined. Proposal: the variant reads `oldcc.h` without the `#define` of that
   switch (a copy of the header in the work directory of the variant, not the tree), so the derived ones follow.
