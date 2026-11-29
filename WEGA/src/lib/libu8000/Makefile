@@ -12,21 +12,25 @@ CC = ccv1
 SCC = sccv1
 CAS = cas
 PREFIX = /
-CFLAGS =
+CFLAGS = $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
 OBJS = disasm.o
 
 all: build/nonseg/libu8000.a build/seg/slibu8000.a
 
 build/nonseg/libu8000.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libu8000.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libu8000.a
 
 build/seg/slibu8000.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibu8000.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibu8000.a
 
 install: all
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
-	cp build/nonseg/libu8000.a $(PREFIX)/usr/lib/libu8000.a
-	cp build/seg/slibu8000.a $(PREFIX)/usr/lib/slibu8000.a
+	cp build/$(BUILDDIR)nonseg/libu8000.a $(PREFIX)/usr/lib/libu8000.a
+	cp build/$(BUILDDIR)seg/slibu8000.a $(PREFIX)/usr/lib/slibu8000.a
 
 clean:
 	cd build/nonseg ; rm -f libu8000.a  arhdr.o $(OBJS) Library.SC
@@ -39,12 +43,12 @@ clean:
 libu8000.a: $(OBJS) ../../arhdr_libu8000.s ../../mkar.sh ../../Library_libu8000.SC
 	cp ../../Library_libu8000.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libu8000.s
-	sh ../../mkar.sh libu8000.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) libu8000.a arhdr.o $(OBJS) Library.SC
 
 slibu8000.a: $(OBJS) ../../arhdr_slibu8000.s ../../mkar.sh ../../Library_slibu8000.SC
 	cp ../../Library_slibu8000.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibu8000.s
-	sh ../../mkar.sh slibu8000.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) slibu8000.a arhdr.o $(OBJS) Library.SC
 
 ###################
 # obj targets

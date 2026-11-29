@@ -11,21 +11,25 @@ CC = ccv1
 SCC = sccv1
 CAS = cas
 PREFIX = /
-CFLAGS = -O -DCM_N -DCM_GT -DCM_B -DCM_D
+CFLAGS = -O -DCM_N -DCM_GT -DCM_B -DCM_D $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
 OBJS = termcap.o tgoto.o tputs.o
 
 all: build/nonseg/libtermlib.a build/seg/slibtermlib.a
 
 build/nonseg/libtermlib.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libtermlib.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libtermlib.a
 
 build/seg/slibtermlib.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibtermlib.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibtermlib.a
 
 install: all
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
-	cp build/nonseg/libtermlib.a $(PREFIX)/usr/lib/libtermlib.a
-	cp build/seg/slibtermlib.a $(PREFIX)/usr/lib/slibtermlib.a
+	cp build/$(BUILDDIR)nonseg/libtermlib.a $(PREFIX)/usr/lib/libtermlib.a
+	cp build/$(BUILDDIR)seg/slibtermlib.a $(PREFIX)/usr/lib/slibtermlib.a
 
 clean:
 	cd build/nonseg ; rm -f libtermlib.a  arhdr.o $(OBJS) Library.SC
@@ -38,12 +42,12 @@ clean:
 libtermlib.a: $(OBJS) ../../arhdr_libtermlib.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libtermlib.s
-	sh ../../mkar.sh libtermlib.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) libtermlib.a arhdr.o $(OBJS) Library.SC
 
 slibtermlib.a: $(OBJS) ../../arhdr_slibtermlib.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibtermlib.s
-	sh ../../mkar.sh slibtermlib.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) slibtermlib.a arhdr.o $(OBJS) Library.SC
 
 ###################
 # obj targets

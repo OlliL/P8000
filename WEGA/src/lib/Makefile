@@ -13,6 +13,10 @@ SCC = sccv1
 AS = as
 PREFIX = /
 CFLAGS =
+BUILDDIR =
+SHIP =
+# the stdio.h of the time for doprnt.c (empty in make shipped)
+OLDH = -I../../../head/oldv7
 NOBJS = cnvt.o doprnt.o mcrt0.o
 SOBJS = cnvt.o doprnt.o smcrt0.o
 
@@ -34,12 +38,12 @@ all: objs
 	cd oldslibc ; $(MAKE)
 
 install: objs
-	cp build/nonseg/cnvt.o $(PREFIX)/lib/cnvt.o
-	cp build/nonseg/doprnt.o $(PREFIX)/lib/doprnt.o
-	cp build/nonseg/mcrt0.o $(PREFIX)/lib/mcrt0.o
-	cp build/seg/cnvt.o $(PREFIX)/lib/scnvt.o
-	cp build/seg/doprnt.o $(PREFIX)/lib/sdoprnt.o
-	cp build/seg/smcrt0.o $(PREFIX)/lib/smcrt0.o
+	cp build/$(BUILDDIR)nonseg/cnvt.o $(PREFIX)/lib/cnvt.o
+	cp build/$(BUILDDIR)nonseg/doprnt.o $(PREFIX)/lib/doprnt.o
+	cp build/$(BUILDDIR)nonseg/mcrt0.o $(PREFIX)/lib/mcrt0.o
+	cp build/$(BUILDDIR)seg/cnvt.o $(PREFIX)/lib/scnvt.o
+	cp build/$(BUILDDIR)seg/doprnt.o $(PREFIX)/lib/sdoprnt.o
+	cp build/$(BUILDDIR)seg/smcrt0.o $(PREFIX)/lib/smcrt0.o
 	cd libc ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libl ; $(MAKE) install PREFIX=$(PREFIX)
 	cd liby ; $(MAKE) install PREFIX=$(PREFIX)
@@ -74,10 +78,30 @@ clean:
 objs: nonseg seg
 
 nonseg: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile $(NOBJS)
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CFLAGS="$(CFLAGS) $(SHIP)" -f ../../Makefile $(NOBJS)
 
 seg: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS=-DSEG -f ../../Makefile $(SOBJS)
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="-DSEG $(SHIP)" -f ../../Makefile $(SOBJS)
+
+# shipped: every library and loose object of /lib by the shipped cc, scc, as, cas and ar, with -DSHIPPED (the bugs of the
+# original fixed: libc doprnt), the headers of /usr/include (OLDH empty), archives by ar (shipar.sh, not mkar.sh: the
+# members change size), in build/shipped-* of each library; `make shipinstall PREFIX=dir` installs them as make install
+# does (checkall puts them over the guest's root for make shipped of ../cmd). The old libraries (oldlibc ...) are not made.
+SHIPVARS = CC=cc SCC=scc BUILDDIR=shipped- SHIP=-DSHIPPED MKAR="sh ../../../shipar.sh" OLDH=
+SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libu8000
+
+shipped: FORCE
+	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) objs
+	for d in $(SHIPLIBS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) all) || exit 1 ; done
+
+shipinstall: shipped
+	cp build/shipped-nonseg/cnvt.o $(PREFIX)/lib/cnvt.o
+	cp build/shipped-nonseg/doprnt.o $(PREFIX)/lib/doprnt.o
+	cp build/shipped-nonseg/mcrt0.o $(PREFIX)/lib/mcrt0.o
+	cp build/shipped-seg/cnvt.o $(PREFIX)/lib/scnvt.o
+	cp build/shipped-seg/doprnt.o $(PREFIX)/lib/sdoprnt.o
+	cp build/shipped-seg/smcrt0.o $(PREFIX)/lib/smcrt0.o
+	for d in $(SHIPLIBS) ; do (cd $$d ; $(MAKE) $(SHIPVARS) install PREFIX=$(PREFIX)) || exit 1 ; done
 
 ###################
 # obj targets
@@ -87,7 +111,7 @@ cnvt.o: ../../cnvt.c
 	$(CC) $(CFLAGS) -c ../../cnvt.c
 
 doprnt.o: ../../doprnt.c
-	$(CC) $(CFLAGS) -I../../../head/oldv7 -c ../../doprnt.c
+	$(CC) $(CFLAGS) $(OLDH) -c ../../doprnt.c
 
 mcrt0.o: ../../mcrt0.s
 	$(AS) -o mcrt0.o ../../mcrt0.s

@@ -13,6 +13,9 @@ CFLAGS = -O -I../../../head/oldv7
 PREFIX = /
 STRIP = strip
 CRT = ../../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 LIBC = ../../../lib/libc-v2.a
 COBJS = cpp.o cpy.o
 
@@ -37,7 +40,7 @@ crt0.s: $(CRT)/mkcrt0.sh $(CRT)/crt0.s.in $(CRT)/crt0.list
 	sh $(CRT)/mkcrt0.sh cpp > $@
 
 crt0.o: crt0.s
-	$(CAS) -u -o $@ crt0.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 install: cpp
 	cp cpp $(PREFIX)/lib/cpp

@@ -16,6 +16,9 @@ PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
 CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 RULES = wegarules
 
 OBJECTS = main.o doname.o misc.o files.o $(RULES).o dosys.o gram.o dyndep.o prtmem.o
@@ -29,7 +32,7 @@ crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh make > $@
 
 crt0.o: crt0.s
-	$(CAS) -u -o $@ crt0.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 gram.c: gram.y
 	$(YACC) gram.y ; mv y.tab.c gram.c

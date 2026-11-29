@@ -12,7 +12,12 @@ CC = cc
 SCC = scc
 CAS = cas
 PREFIX = /
-CFLAGS = -I../../../../head
+CFLAGS = $(OLDH) $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar), OLDH empty (/usr/include)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
+OLDH = -I../../../../head
 OBJS = box.o clear.o clrtobot.o delch.o deleteln.o endwin.o initscr.o cr_tty.o delwin.o insch.o insertln.o longname.o \
 	mvprintw.o mvscanw.o mvwin.o newwin.o overlay.o overwrite.o printw.o addstr.o scanw.o getstr.o getch.o addch.o \
 	clrtoeol.o move.o standout.o unctrl.o refresh.o cr_put.o erase.o scroll.o curses.o touchwin.o
@@ -20,15 +25,15 @@ OBJS = box.o clear.o clrtobot.o delch.o deleteln.o endwin.o initscr.o cr_tty.o d
 all: build/nonseg/libcurses.a build/seg/slibcurses.a
 
 build/nonseg/libcurses.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcurses.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcurses.a
 
 build/seg/slibcurses.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcurses.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcurses.a
 
 install: all
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
-	cp build/nonseg/libcurses.a $(PREFIX)/usr/lib/libcurses.a
-	cp build/seg/slibcurses.a $(PREFIX)/usr/lib/slibcurses.a
+	cp build/$(BUILDDIR)nonseg/libcurses.a $(PREFIX)/usr/lib/libcurses.a
+	cp build/$(BUILDDIR)seg/slibcurses.a $(PREFIX)/usr/lib/slibcurses.a
 
 clean:
 	cd build/nonseg ; rm -f libcurses.a  arhdr.o $(OBJS)
@@ -40,11 +45,11 @@ clean:
 
 libcurses.a: $(OBJS) ../../arhdr_libcurses.s ../../mkar.sh
 	$(CAS) -u -o arhdr.o ../../arhdr_libcurses.s
-	sh ../../mkar.sh libcurses.a arhdr.o $(OBJS)
+	$(MKAR) libcurses.a arhdr.o $(OBJS)
 
 slibcurses.a: $(OBJS) ../../arhdr_slibcurses.s ../../mkar.sh
 	$(CAS) -u -o arhdr.o ../../arhdr_slibcurses.s
-	sh ../../mkar.sh slibcurses.a arhdr.o $(OBJS)
+	$(MKAR) slibcurses.a arhdr.o $(OBJS)
 
 ###################
 # obj targets

@@ -12,21 +12,25 @@ CC = ccv1c
 SCC = sccv1c
 CAS = cas
 PREFIX = /
-CFLAGS = -O -I../..
+CFLAGS = -O -I../.. $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
 OBJS = build.o open.o read.o audit.o btree.o node.o item.o key.o lock.o supp.o buf.o util.o isdef.o isperror.o
 
 all: build/nonseg/libcisam.a build/seg/slibcisam.a
 
 build/nonseg/libcisam.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcisam.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcisam.a
 
 build/seg/slibcisam.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
 
 install: all
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
-	cp build/nonseg/libcisam.a $(PREFIX)/usr/lib/libcisam.a
-	cp build/seg/slibcisam.a $(PREFIX)/usr/lib/slibcisam.a
+	cp build/$(BUILDDIR)nonseg/libcisam.a $(PREFIX)/usr/lib/libcisam.a
+	cp build/$(BUILDDIR)seg/slibcisam.a $(PREFIX)/usr/lib/slibcisam.a
 
 clean:
 	cd build/nonseg ; rm -f libcisam.a  arhdr.o $(OBJS) Library.SC
@@ -39,12 +43,12 @@ clean:
 libcisam.a: $(OBJS) ../../arhdr_libcisam.s ../../mkar.sh ../../Library_libcisam.SC
 	cp ../../Library_libcisam.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libcisam.s
-	sh ../../mkar.sh libcisam.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) libcisam.a arhdr.o $(OBJS) Library.SC
 
 slibcisam.a: $(OBJS) ../../arhdr_slibcisam.s ../../mkar.sh ../../Library_slibcisam.SC
 	cp ../../Library_slibcisam.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibcisam.s
-	sh ../../mkar.sh slibcisam.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) slibcisam.a arhdr.o $(OBJS) Library.SC
 
 ###################
 # obj targets

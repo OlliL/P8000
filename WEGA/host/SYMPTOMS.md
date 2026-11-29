@@ -134,7 +134,7 @@ Examples (17, generated): chkin header, csh main, date main, gopt main, gopt asg
 ### S-FRAME-TEMP  a value goes through a temporary of the frame (or not)
 Keywords: temporary, return temporary, return value, frame temporary, nested call, call value, ld r2 from frame, D1R,
   D53, D14L, D14T, return(f()), slookup, return(e), return temporary per block, lookup, dead store, per statement,
-  f(g()), return(yyparse()), single statement
+  f(g()), return(yyparse()), single statement, tcc form, tccscan, v1l
 Seen: the original stores a value into a frame slot and loads it again (or keeps it in r2 where we store it).
 Cause: return temporaries (OLD_D1R, OLD_D53), the value of `&&`/`||` (OLD_D14L), the temporaries of call arguments (OLD_D14T).
 Remedy:
@@ -151,6 +151,9 @@ Remedy:
   8. `f(g())` keeps the result of g in a frame temporary, and the temporaries of nested calls get their slots in a
      fixed order (cat, savestr: single statements); `return(yyparse());` reserves the 2-byte return slot, `yyparse();`
      none (liby main).
+  9. The value of `&&`/`||` stored by `tcc` into a frame temporary and tested from there (`test @fp; jpr ne`; lex: 36
+     places): the compiler v1l (`OLD_D14L`, `OLDCC.md`, v1l). `host/recon/tccscan.py` finds the binaries with this form:
+     acctcom, shut, error, units, not built yet (units getflt alone with ccv1l -S has the form of the original: a hint).
 Examples (11, generated): adb frsize, cparse buildtree, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp
   regcmp, scparse buildtree, sld slookup, sld pslookup, spopt toofar
 

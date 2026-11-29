@@ -17,6 +17,9 @@ STRIP = strip
 LIBC = /lib/libc.a
 LIBU = ../../lib/libu8000/build/nonseg/libu8000.a
 CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 
 OBJECTS = access.o command.o expr.o findfn.o format.o init.o input.o main.o message.o opset.o output.o pcs.o \
 	print.o runpcs.o setup.o sym.o version.o fpcvt.o
@@ -30,7 +33,7 @@ crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh adb > $@
 
 crt0.o: crt0.s
-	$(CAS) -u -o $@ crt0.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 fpcvt.o: fpcvt.s
 	$(CAS) -u -o $@ fpcvt.s

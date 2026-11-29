@@ -18,6 +18,9 @@ STRIP = strip
 LIBC = -lc
 LIBC_V14 = ../../lib/libc-v14.a
 CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 
 PROGS = remote putfile getfile local
 
@@ -42,7 +45,7 @@ crt0-remote.s crt0-putfile.s crt0-getfile.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $
 	sh $(CRT)/mkcrt0.sh `basename $@ .s | sed 's/^crt0-//'` > $@
 
 crt0-remote.o crt0-putfile.o crt0-getfile.o: crt0-remote.s crt0-putfile.s crt0-getfile.s
-	$(CAS) -u -o $@ `basename $@ .o`.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `basename $@ .o`.s; fi
 
 # local: built in one step by cc (/lib/crt0.o) and not stripped by the original: its symbol table names the object by the
 # scratch file of cc, cc.3998.o (the PID), patched in as for putud (../Makefile). ccvz (the statics of argcat in the .bss) and

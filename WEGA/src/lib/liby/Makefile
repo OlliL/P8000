@@ -12,21 +12,25 @@ CC = ccv1
 SCC = sccv1
 CAS = cas
 PREFIX = /
-CFLAGS = -O
+CFLAGS = -O $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
 LOBJS = main.o yyerror.o
 SOBJS = main.s.o yyerror.s.o
 
 all: build/nonseg/liby.a build/seg/sliby.a
 
 build/nonseg/liby.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile liby.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile liby.a
 
 build/seg/sliby.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile sliby.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile sliby.a
 
 install: all
-	cp build/nonseg/liby.a $(PREFIX)/lib/liby.a
-	cp build/seg/sliby.a $(PREFIX)/lib/sliby.a
+	cp build/$(BUILDDIR)nonseg/liby.a $(PREFIX)/lib/liby.a
+	cp build/$(BUILDDIR)seg/sliby.a $(PREFIX)/lib/sliby.a
 
 clean:
 	-cd build/nonseg ; rm -f liby.a  arhdr.o $(LOBJS) Library.SC
@@ -39,12 +43,12 @@ clean:
 liby.a: $(LOBJS) ../../arhdr_liby.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_liby.s
-	sh ../../mkar.sh liby.a arhdr.o $(LOBJS) Library.SC
+	$(MKAR) liby.a arhdr.o $(LOBJS) Library.SC
 
 sliby.a: $(SOBJS) ../../arhdr_sliby.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_sliby.s
-	sh ../../mkar.sh sliby.a arhdr.o $(SOBJS) Library.SC
+	$(MKAR) sliby.a arhdr.o $(SOBJS) Library.SC
 
 ###################
 # obj targets

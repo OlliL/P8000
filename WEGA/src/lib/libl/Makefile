@@ -12,7 +12,12 @@ CC = ccv1
 SCC = sccv1
 CAS = cas
 PREFIX = /
-CFLAGS = -O
+CFLAGS = -O $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar), OLDH empty (/usr/include)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
+OLDH = -I../../../../head/oldcptr
 ALLOBJS = main.o reject.o yyless.o yywrap.o
 LOBJS = allprint.o $(ALLOBJS)
 SOBJS = allprint.s.o $(ALLOBJS)
@@ -20,14 +25,14 @@ SOBJS = allprint.s.o $(ALLOBJS)
 all: build/nonseg/libl.a build/seg/slibl.a
 
 build/nonseg/libl.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libl.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libl.a
 
 build/seg/slibl.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibl.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibl.a
 
 install: all
-	cp build/nonseg/libl.a $(PREFIX)/lib/libl.a
-	cp build/seg/slibl.a $(PREFIX)/lib/slibl.a
+	cp build/$(BUILDDIR)nonseg/libl.a $(PREFIX)/lib/libl.a
+	cp build/$(BUILDDIR)seg/slibl.a $(PREFIX)/lib/slibl.a
 	-mkdir $(PREFIX)/usr/lib $(PREFIX)/usr/lib/lex
 	cp ncform $(PREFIX)/usr/lib/lex/ncform
 
@@ -42,21 +47,21 @@ clean:
 libl.a: $(LOBJS) ../../arhdr_libl.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libl.s
-	sh ../../mkar.sh libl.a arhdr.o $(LOBJS) Library.SC
+	$(MKAR) libl.a arhdr.o $(LOBJS) Library.SC
 
 slibl.a: $(SOBJS) ../../arhdr_slibl.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibl.s
-	sh ../../mkar.sh slibl.a arhdr.o $(SOBJS) Library.SC
+	$(MKAR) slibl.a arhdr.o $(SOBJS) Library.SC
 
 ###################
 # obj targets
 ###################
 
 allprint.o: ../../allprint.c ../../../../head/oldcptr/stdio.h
-	$(CC) $(CFLAGS) -I../../../../head/oldcptr -c ../../allprint.c
+	$(CC) $(CFLAGS) $(OLDH) -c ../../allprint.c
 allprint.s.o: ../../allprint.c ../../../../head/oldcptr/stdio.h
-	$(CC) $(CFLAGS) -I../../../../head/oldcptr -c ../../allprint.c
+	$(CC) $(CFLAGS) $(OLDH) -c ../../allprint.c
 	mv allprint.o allprint.s.o
 main.o: ../../main.c
 	$(CC) $(CFLAGS) -c ../../main.c

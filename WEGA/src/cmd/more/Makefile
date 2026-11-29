@@ -17,6 +17,9 @@ PREFIX = /
 LIBC = ../../lib/libc-v6.a
 TERMLIB = ../../lib/libtermlib/build/nonseg/libtermlib.a
 CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 
 all: more
 
@@ -27,7 +30,7 @@ crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh more > $@
 
 crt0.o: crt0.s
-	$(CAS) -u -o $@ crt0.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 more.o: more.c whoami.h
 	$(CC) $(CFLAGS) -c more.c

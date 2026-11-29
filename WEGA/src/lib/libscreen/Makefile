@@ -12,21 +12,26 @@ CC = ccv1
 SCC = sccv1
 CAS = cas
 PREFIX = /
-CFLAGS = -O -I../../../../head/oldv7
+CFLAGS = -O $(OLDH) $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar), OLDH empty (/usr/include)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
+OLDH = -I../../../../head/oldv7
 OBJS = io.o mesg.o mvcursor.o scrn.o
 
 all: build/nonseg/libscreen.a build/seg/slibscreen.a
 
 build/nonseg/libscreen.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libscreen.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libscreen.a
 
 build/seg/slibscreen.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibscreen.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibscreen.a
 
 install: all
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
-	cp build/nonseg/libscreen.a $(PREFIX)/usr/lib/libscreen.a
-	cp build/seg/slibscreen.a $(PREFIX)/usr/lib/slibscreen.a
+	cp build/$(BUILDDIR)nonseg/libscreen.a $(PREFIX)/usr/lib/libscreen.a
+	cp build/$(BUILDDIR)seg/slibscreen.a $(PREFIX)/usr/lib/slibscreen.a
 
 clean:
 	cd build/nonseg ; rm -f libscreen.a  arhdr.o $(OBJS) Library.SC
@@ -39,12 +44,12 @@ clean:
 libscreen.a: $(OBJS) ../../arhdr_libscreen.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libscreen.s
-	sh ../../mkar.sh libscreen.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) libscreen.a arhdr.o $(OBJS) Library.SC
 
 slibscreen.a: $(OBJS) ../../arhdr_slibscreen.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibscreen.s
-	sh ../../mkar.sh slibscreen.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) slibscreen.a arhdr.o $(OBJS) Library.SC
 
 ###################
 # obj targets

@@ -6,12 +6,19 @@
 #
 #   make        build/nonseg/libc.a, crt0.o; build/seg/slibc.a, scrt0.o (and the members, used by ../oldlibc)
 #   make install PREFIX=dir   dir/lib/libc.a, crt0.o, slibc.a, scrt0.o
+#   make shipped: ../Makefile (BUILDDIR=shipped-, CC=cc, SCC=scc, SHIP=-DSHIPPED (bugs of the original fixed), MKAR: ar,
+#   OLDH empty): build/shipped-nonseg, build/shipped-seg
 #   make clean
 
 CC = ccvl
 SCC = sccvl
 CAS = cas
 AS = as
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
+# the stdio.h of the time for printf.c
+OLDH = -I../../../../head/oldv7
 PREFIX = /
 
 ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a
@@ -19,18 +26,18 @@ ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a
 all: $(ALL_TARGETS)
 
 build/nonseg/libc.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg CC="$(CC)" CFLAGS="-O" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
 build/seg/slibc.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
 
 install: $(ALL_TARGETS)
-	cp build/nonseg/libc.a $(PREFIX)/lib/libc.a
-	cp build/nonseg/crt0.o $(PREFIX)/lib/crt0.o
-	cp build/seg/slibc.a $(PREFIX)/lib/slibc.a
-	cp build/seg/scrt0.o $(PREFIX)/lib/scrt0.o
+	cp build/$(BUILDDIR)nonseg/libc.a $(PREFIX)/lib/libc.a
+	cp build/$(BUILDDIR)nonseg/crt0.o $(PREFIX)/lib/crt0.o
+	cp build/$(BUILDDIR)seg/slibc.a $(PREFIX)/lib/slibc.a
+	cp build/$(BUILDDIR)seg/scrt0.o $(PREFIX)/lib/scrt0.o
 
 clean:
-	for d in build/nonseg build/seg ; do rm -f $$d/*.o $$d/*.a $$d/Library.SC ; done
+	for d in build/nonseg build/seg build/shipped-nonseg build/shipped-seg ; do rm -f $$d/*.o $$d/*.a $$d/Library.SC ; done
 
 FORCE:
 
@@ -69,11 +76,11 @@ SLIBC_MEMBERS =arhdr.o getgrgid.o getopt.o segmon.o ctermid.o cuserid.o getgrnam
 ##################
 libc.a: $(LIBC_MEMBERS) Library.SC ../../mkar.sh
 	rm -f libc.a
-	sh ../../mkar.sh libc.a $(LIBC_MEMBERS) Library.SC
+	$(MKAR) libc.a $(LIBC_MEMBERS) Library.SC
 
 slibc.a: $(SLIBC_MEMBERS) Library.SC ../../mkar.sh
 	rm -f slibc.a
-	sh ../../mkar.sh slibc.a $(SLIBC_MEMBERS) Library.SC
+	$(MKAR) slibc.a $(SLIBC_MEMBERS) Library.SC
 
 Library.SC: ../../$(V)/Library.SC
 	cp ../../$(V)/Library.SC Library.SC
@@ -319,7 +326,7 @@ popen.o: ../../common/stdio/popen.c
 pow10.o: ../../$(V)/gen/pow10.s
 	$(AS) -f -o pow10.o ../../$(V)/gen/pow10.s
 printf.o: ../../common/stdio/printf.c
-	$(CC) $(CFLAGS) -I../../../../head/oldv7 -c ../../common/stdio/printf.c
+	$(CC) $(CFLAGS) $(OLDH) -c ../../common/stdio/printf.c
 profil.o: ../../$(V)/sys/profil.s
 	$(AS) -o profil.o ../../$(V)/sys/profil.s
 ptrace.o: ../../$(V)/sys/ptrace.s

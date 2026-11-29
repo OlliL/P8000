@@ -264,20 +264,29 @@ corpus() {
 		else result "corpus $nm [$cand]" fail "see $2"; fi
 	done < $T/corpus_lines
 }
-# the shipped build (make shipped in src/cmd): every command built from the same sources by the shipped cc (scc) and the shipped
-# libc, with -DSHIPPED; a byte-identical binary cannot show anything in a corpus, this build tests the sources.
+# the shipped build (make shipped in src/cmd): every command built from the same sources by the shipped cc (scc) and the
+# libraries of src/lib built the same way (make shipinstall), with -DSHIPPED; a byte-identical binary cannot show anything in
+# a corpus, this build tests the sources.
 # The host programs (compare/NAME/corpus.py, CANDIDATES) are built beside them by the compiler of the host.
 copytree $T/shipped
-cp $T/tree/WEGA/src/lib/*.a $T/shipped/WEGA/src/lib/
 stamp '3 copy of the files of git (shipped)'
 C=$T/shipped/WEGA/src/cmd
 : > $T/shipped.log
 build() {	# build LABEL DIR make-arguments: the program of the shipped build, with its time
 	l=$1; d=$2; shift 2
-	(PATH=$T/bin:$PATH; export PATH; cd $d && make "$@" MAKEARGS="$J") >> $T/shipped.log 2>&1
+	if (PATH=$T/bin:$PATH; export PATH; cd $d && make "$@" MAKEARGS="$J") >> $T/shipped.log 2>&1; then :; else
+		result "shipped build: $l" fail "see $T/shipped.log"
+	fi
 	stamp "3 shipped build: $l"
 }
+# the libraries of the shipped build: every library of src/lib by the shipped cc, scc and ar with -DSHIPPED (the bugs of
+# the original fixed), installed into a layer over the guest's root (Z8K_OVERLAY: /lib and /usr/lib are those; usr/tmp of
+# the layer takes what lint1 leaves there)
+rm -rf $T/shiplayer && mkdir -p $T/shiplayer/lib $T/shiplayer/usr/lib $T/shiplayer/usr/tmp
+build 'lib (make shipinstall)' $T/shipped/WEGA/src/lib shipinstall PREFIX=$T/shiplayer
+Z8K_OVERLAY=$T/shiplayer; export Z8K_OVERLAY
 build 'cmd (make shipped)' $C shipped
+unset Z8K_OVERLAY
 : > $T/hostbuild.log
 for p in cpp ar binutils cc popt codgen gopt cparse cas ld; do
 	make -C $T/shipped/WEGA/host $p >> $T/hostbuild.log 2>&1

@@ -13,6 +13,8 @@
 # the compiler nearest to /bin/cas (sccvc, host/OLDCC.md); old/cas, built before sccvc exists, by the shipped scc
 SCC = sccvc
 SCCFLAGS = -O -I../../../head/oldv7
+# the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)
+NOOPT = -I../../../head/oldv7
 YACC = yacc
 SLD = sld
 SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
@@ -70,10 +72,10 @@ parser.c: ../parser.y
 scanner.o: y.tab.h
 
 parser.o: parser.c
-	$(SCC) $(ASMDEFS) -c -I../ -I../../../head/oldv7 parser.c
+	$(SCC) $(ASMDEFS) -c -I../ $(NOOPT) parser.c
 # without -O, as in /bin/cas; ASMDEFS: the switch of old/cas (also in parser.c and p2loop.c)
 assemble.o: ../assemble.c
-	$(SCC) $(ASMDEFS) -c -I../../../head/oldv7 ../assemble.c
+	$(SCC) $(ASMDEFS) -c $(NOOPT) ../assemble.c
 
 stable.o: ../stable.c
 	$(SCC) $(SCCFLAGS) -c ../stable.c

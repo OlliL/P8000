@@ -19,6 +19,9 @@ LIBC_V1 = ../../lib/libc-v1.a
 LIBC_V4 = ../../lib/libc-v4.a
 LIBC_V12 = ../../lib/libc-v12.a
 CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 SUBDIRS = help.d
 
 all: chkwhat chkout chkin
@@ -31,7 +34,7 @@ crt0-chkwhat.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh chkwhat > $@
 
 crt0-chkwhat.o: crt0-chkwhat.s
-	$(CAS) -u -o $@ crt0-chkwhat.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkwhat.s; fi
 
 chkwhat.o: chkwhat.c
 	$(CCV1) $(CFLAGS) -c chkwhat.c
@@ -43,7 +46,7 @@ crt0-chkout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh chkout > $@
 
 crt0-chkout.o: crt0-chkout.s
-	$(CAS) -u -o $@ crt0-chkout.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkout.s; fi
 
 chkout.o: chkout.c chkout.h
 	$(CCV0) $(CFLAGS) -c chkout.c
@@ -58,7 +61,7 @@ crt0-chkin.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh chkin > $@
 
 crt0-chkin.o: crt0-chkin.s
-	$(CAS) -u -o $@ crt0-chkin.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkin.s; fi
 
 chkin.o: chkin.c chkout.h
 	$(CC) -O -c chkin.c

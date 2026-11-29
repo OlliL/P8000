@@ -17,6 +17,9 @@ PREFIX = /
 STRIP = strip
 LIBC = ../../lib/libc/build/seg/slibc.a
 CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
+# the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 
 all: ps
 
@@ -27,7 +30,7 @@ scrt0.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ps | sed -e 's/^	ldl	<<0>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
 
 scrt0.o: scrt0.s
-	$(CAS) -u -o $@ scrt0.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 ps.o: ps.c
 	$(SCC) $(CFLAGS) -c ps.c

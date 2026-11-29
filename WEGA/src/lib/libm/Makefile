@@ -14,20 +14,24 @@ SCC = sccv1
 CAS = cas
 AS = as
 PREFIX = /
-CFLAGS = -O
+CFLAGS = -O $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
 COBJS = asin.o atan.o fmod.o gamma.o hypot.o jn.o j0.o j1.o pow.o log.o sin.o tan.o tanh.o sinh.o exp.o
 
 all: build/nonseg/libm.a build/seg/slibm.a
 
 build/nonseg/libm.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) FPUTIL=fputil.s -f ../../Makefile libm.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) FPUTIL=fputil.s -f ../../Makefile libm.a
 
 build/seg/slibm.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) FPUTIL=sfputil.s -f ../../Makefile slibm.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) FPUTIL=sfputil.s -f ../../Makefile slibm.a
 
 install: all
-	cp build/nonseg/libm.a $(PREFIX)/lib/libm.a
-	cp build/seg/slibm.a $(PREFIX)/lib/slibm.a
+	cp build/$(BUILDDIR)nonseg/libm.a $(PREFIX)/lib/libm.a
+	cp build/$(BUILDDIR)seg/slibm.a $(PREFIX)/lib/slibm.a
 
 clean:
 	cd build/nonseg ; rm -f libm.a  arhdr.o $(COBJS) fputil.o Library.SC
@@ -40,12 +44,12 @@ clean:
 libm.a: $(COBJS) fputil.o ../../arhdr_libm.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libm.s
-	sh ../../mkar.sh libm.a arhdr.o $(COBJS) fputil.o Library.SC
+	$(MKAR) libm.a arhdr.o $(COBJS) fputil.o Library.SC
 
 slibm.a: $(COBJS) fputil.o ../../arhdr_slibm.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibm.s
-	sh ../../mkar.sh slibm.a arhdr.o $(COBJS) fputil.o Library.SC
+	$(MKAR) slibm.a arhdr.o $(COBJS) fputil.o Library.SC
 
 ###################
 # obj targets

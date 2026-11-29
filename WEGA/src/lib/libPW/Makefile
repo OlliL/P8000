@@ -12,7 +12,11 @@ CC = ccv1
 SCC = sccv1
 CAS = cas
 PREFIX = /
-CFLAGS = -O
+CFLAGS = -O $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
 OBJS = anystr.o bal.o curdir.o fdfopen.o giveup.o imatch.o index.o lockit.o logname.o move.o patoi.o patol.o \
 	regcmp.o regex.o rename.o repeat.o repl.o satoi.o setsig.o sname.o strend.o substr.o trnslat.o userdir.o \
 	username.o verify.o any.o xcreat.o xlink.o xopen.o xpipe.o xunlink.o xwrite.o xmsg.o cat.o dname.o xalloc.o \
@@ -21,15 +25,15 @@ OBJS = anystr.o bal.o curdir.o fdfopen.o giveup.o imatch.o index.o lockit.o logn
 all: build/nonseg/libPW.a build/seg/slibPW.a
 
 build/nonseg/libPW.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libPW.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libPW.a
 
 build/seg/slibPW.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibPW.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibPW.a
 
 install: all
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
-	cp build/nonseg/libPW.a $(PREFIX)/usr/lib/libPW.a
-	cp build/seg/slibPW.a $(PREFIX)/usr/lib/slibPW.a
+	cp build/$(BUILDDIR)nonseg/libPW.a $(PREFIX)/usr/lib/libPW.a
+	cp build/$(BUILDDIR)seg/slibPW.a $(PREFIX)/usr/lib/slibPW.a
 
 clean:
 	cd build/nonseg ; rm -f libPW.a  arhdr.o $(OBJS) Library.SC
@@ -42,12 +46,12 @@ clean:
 libPW.a: $(OBJS) ../../arhdr_libPW.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libPW.s
-	sh ../../mkar.sh libPW.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) libPW.a arhdr.o $(OBJS) Library.SC
 
 slibPW.a: $(OBJS) ../../arhdr_slibPW.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibPW.s
-	sh ../../mkar.sh slibPW.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) slibPW.a arhdr.o $(OBJS) Library.SC
 
 ###################
 # obj targets

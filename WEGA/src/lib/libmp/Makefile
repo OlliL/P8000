@@ -11,21 +11,26 @@ CC = ccv1
 SCC = sccv1
 CAS = cas
 PREFIX = /
-CFLAGS = -O -I../../../../head/oldv7
+CFLAGS = -O $(OLDH) $(SHIP)
+# make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar), OLDH empty (/usr/include)
+BUILDDIR =
+SHIP =
+MKAR = sh ../../mkar.sh
+OLDH = -I../../../../head/oldv7
 OBJS = pow.o gcd.o msqrt.o mdiv.o mout.o mult.o madd.o util.o
 
 all: build/nonseg/libmp.a build/seg/slibmp.a
 
 build/nonseg/libmp.a: FORCE
-	cd build/nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libmp.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libmp.a
 
 build/seg/slibmp.a: FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibmp.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibmp.a
 
 install: all
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
-	cp build/nonseg/libmp.a $(PREFIX)/usr/lib/libmp.a
-	cp build/seg/slibmp.a $(PREFIX)/usr/lib/slibmp.a
+	cp build/$(BUILDDIR)nonseg/libmp.a $(PREFIX)/usr/lib/libmp.a
+	cp build/$(BUILDDIR)seg/slibmp.a $(PREFIX)/usr/lib/slibmp.a
 
 clean:
 	cd build/nonseg ; rm -f libmp.a  arhdr.o $(OBJS) Library.SC
@@ -38,12 +43,12 @@ clean:
 libmp.a: $(OBJS) ../../arhdr_libmp.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_libmp.s
-	sh ../../mkar.sh libmp.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) libmp.a arhdr.o $(OBJS) Library.SC
 
 slibmp.a: $(OBJS) ../../arhdr_slibmp.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
 	$(CAS) -u -o arhdr.o ../../arhdr_slibmp.s
-	sh ../../mkar.sh slibmp.a arhdr.o $(OBJS) Library.SC
+	$(MKAR) slibmp.a arhdr.o $(OBJS) Library.SC
 
 ###################
 # obj targets

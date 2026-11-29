@@ -4,6 +4,12 @@
 the time of the old programs; `make install PREFIX=dir` installs the shipped ones. Each Makefile names the members in the order of the original archive
 (`arhdr*.s`: the member headers of the original, `mkar.sh` joins them).
 
+`make shipped` builds every library and loose object of `/lib` again from the same sources by the shipped cc, scc, as, cas and
+ar with `-DSHIPPED` (the bugs of the original fixed: libc `doprnt`, KNOWLEDGE.md quirks), the headers of `/usr/include`, the
+archives by `ar` (`shipar.sh`; not `mkar.sh`, the members change size), in `build/shipped-*` of each library; `make shipinstall
+PREFIX=dir` installs them as `make install` does. These are the libraries of `make shipped` in `../cmd` (checkall puts them over
+the guest's root with Z8K_OVERLAY). The libraries of the old programs (oldlibc, oldtermlib, oldslibc) are not made there.
+
 | Directory | Builds | Compiler | Notes |
 |---|---|---|---|
 | `libc` | `/lib/libc.a`, `/lib/crt0.o` (`build/nonseg`); `/lib/slibc.a`, `/lib/scrt0.o` (`build/seg`) | ccvl, sccvl (vl, `host/OLDCC.md`) | one tree: `common/` both, `nonseg/` only libc.a, `seg/` only slibc.a (C with `#ifdef SEG`; PLZ/ASM and cas sources); `host/KNOWLEDGE.md`, "libc.a and slibc.a: one tree" |
