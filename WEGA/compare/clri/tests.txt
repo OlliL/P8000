@@ -149,3 +149,24 @@ device: rmd2 image:z.img
 step: clri /dev/rmd2 3
 expect: exit 0
 expect: output is 'clearing 3\n'
+
+== block-device
+# man: the file system on the block device /dev/md3 (the image given to the raw name rmd3: one partition)
+-- f
+data
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a f 644 3 3 500000000
+device: rmd3 image:z.img
+step: clri /dev/md3 3
+expect: exit 0
+expect: output is 'clearing 3\n'
+
+== no-partition
+# src: md5 has no blocks (md_sizes of conf/wpar.c): the read of the i-node's block fails (mdstrat: EIO)
+-- case
+user: 0 0
+step: /etc/mknod m5 c 0 5
+step: clri m5 3
+expect: exit 1
+expect: output is '3: read error\n'

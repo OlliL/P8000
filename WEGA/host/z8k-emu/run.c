@@ -6,6 +6,10 @@
  *   console          fds 0, 1, 2 are the console of the minimal terminal (dev.c)
  *   console keep     the settings of the console belong to the run: DIR/console holds them for every process
  *   pids             the process numbers are the same in every run: DIR/pids (proc.c; the runner makes it new per step)
+ *   mount DEV DIR    the file system of the block device DEV (a name of the machine's /dev) is mounted on the guest
+ *                    directory DIR when the machine starts (the device of every file below DIR, st_dev); without a mount
+ *                    line the mounts of WEGA (/etc/rc, the names of its /dev): md2 /, md0 /usr, md3 /tmp. The tree of
+ *                    such a directory is the host's (ROOT, the guest /tmp), not the bytes of the device.
  * The other files of DIR are the state of the run:
  *   dev              the guest /dev (the table of devtab.wega and the model lines; without it /dev is the host's)
  *   mounts, mounts.N the file systems mounted by the guest (mount.c)
@@ -13,6 +17,9 @@
  *   console          the console settings (with "console keep")
  *   kill.log         the signals to numbers that no guest process has (the processes of a process table model)
  *   pids/            the process numbers (with "pids"; may be a link to a directory per step, resolved at the start)
+ *   alive            every process of the run holds a shared lock (flock) on it for its life time and has written its host
+ *                    pid to it: the runner waits for the exclusive lock (the processes a program left running in the
+ *                    background, uucp's uucico) before it reads the result; a fork inherits the lock
  * Without Z8K_MACHINE: no user model, the host's clock, no console, the host's /dev, nothing kept between processes. */
 #include "wega.h"
 
@@ -20,6 +27,8 @@ static int loaded, have;
 static char rdir[1100];
 static int r_user, r_uid, r_gid, r_time, r_console, r_keep, r_pids;
 static long r_secs;
+static int r_nmount;
+static char r_mdev[8][64], r_mdir[8][64];
 
 static void run_load(void)
 {
@@ -50,12 +59,46 @@ static void run_load(void)
 		else if (!strcmp(k, "console") && n == 1) r_console = 1;
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "keep")) { r_console = 1; r_keep = 1; }
 		else if (!strcmp(k, "pids") && n == 1) r_pids = 1;
+		else if (!strcmp(k, "mount") && n == 3 && r_nmount < 8 && a[0] != '/' && b[0] == '/') {
+			snprintf(r_mdev[r_nmount], sizeof r_mdev[0], "%s", a);
+			snprintf(r_mdir[r_nmount++], sizeof r_mdir[0], "%s", b);
+		}
 		else {
 			fprintf(stderr, "z8k: %s: unknown line: %s", f, line);
 			exit(126);
 		}
 	}
 	fclose(fp);
+}
+
+/* the process is part of the run: the shared lock on DIR/alive (a descriptor above the guest's: 500 and up, not
+   inherited by a host program the emulator starts), its pid appended */
+static int alive_fd = -1;
+
+/* the pid of this process to DIR/alive (the runner kills what is still running when its time is up) */
+void run_alive_pid(void)
+{
+	char b[32];
+	int n;
+	if (alive_fd < 0) return;
+	n = snprintf(b, sizeof b, "%ld\n", (long)getpid());
+	if (write(alive_fd, b, n) != n) { /* only for the runner's last resort */ }
+}
+
+void run_alive(void)
+{
+	char f[1200];
+	int fd, hi;
+	run_load();
+	if (!have) return;
+	snprintf(f, sizeof f, "%s/alive", rdir);
+	if ((fd = open(f, O_WRONLY | O_CREAT | O_APPEND, 0644)) < 0) return;
+	hi = fcntl(fd, F_DUPFD_CLOEXEC, 500);
+	close(fd);
+	if (hi < 0) return;
+	if (flock(hi, LOCK_SH) < 0) { close(hi); return; }
+	alive_fd = hi;
+	run_alive_pid();
 }
 
 /* DIR/name of the run (NULL without a run directory) */
@@ -81,6 +124,23 @@ int run_time(long *secs)
 	run_load();
 	if (!r_time) return 0;
 	*secs = r_secs;
+	return 1;
+}
+
+/* the i-th file system mounted when the machine starts: its device (a name of /dev) and directory; 0 behind the last */
+int run_mount(int i, const char **dev, const char **dir)
+{
+	static const char *const wdev[] = { "md2", "md0", "md3" }, *const wdir[] = { "/", "/usr", "/tmp" };
+	run_load();
+	if (!r_nmount) {	/* the mounts of WEGA */
+		if (i < 0 || i >= 3) return 0;
+		*dev = wdev[i];
+		*dir = wdir[i];
+		return 1;
+	}
+	if (i < 0 || i >= r_nmount) return 0;
+	*dev = r_mdev[i];
+	*dir = r_mdir[i];
 	return 1;
 }
 

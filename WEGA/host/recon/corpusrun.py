@@ -280,9 +280,68 @@ def case_hash(d):
 
 # ---- running ------------------------------------------------------------------------------------------------------------
 
-# copying a program and starting a process exclude each other (ETXTBSY: a fork of another thread holds the write descriptor
-# of a copy until its exec)
-SPAWN = threading.Lock()
+# copying a file and starting a process exclude each other (ETXTBSY: a fork of another thread holds the write descriptor
+# of a copy until its exec, and the exec of that copy fails). Every process start of this python process (subprocess.Popen,
+# also through subprocess.run and in the modules of the corpora: corpusc.py) and every file copy (shutil.copyfile, also
+# through shutil.copy, copy2, copytree) takes the lock: no place can forget it. Popen returns after the exec of the child.
+SPAWN = threading.RLock()
+
+
+class _SpawnPopen(subprocess.Popen):
+    def __init__(self, *a, **k):
+        with SPAWN:
+            super().__init__(*a, **k)
+
+
+subprocess.Popen = _SpawnPopen
+_copyfile = shutil.copyfile
+
+
+def _spawn_copyfile(*a, **k):
+    with SPAWN:
+        return _copyfile(*a, **k)
+
+
+shutil.copyfile = _spawn_copyfile
+
+
+def wait_run(md, secs=20):
+    """until every emulator process of the run has ended (z8k-emu run.c: each holds a shared lock on MD/alive, a fork
+    inherits it): a program that left a process in the background (uucp's uucico) is part of the result. After secs the
+    processes still there are killed and named: a case that leaves a process running is wrong, not flaky."""
+    f = os.path.join(md, 'alive')
+    if not os.path.exists(f):
+        return None
+    end = time.time() + secs
+    with open(f, 'rb') as fp:
+        while True:
+            try:
+                fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return None
+            except OSError:
+                if time.time() >= end:
+                    break
+                time.sleep(0.05)
+        left = []
+        for w in open(f).read().split():
+            try:
+                os.kill(int(w), 0)
+            except (OSError, ValueError):
+                continue
+            left.append(int(w))
+        for pid in left:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+        end = time.time() + 5
+        while time.time() < end:
+            try:
+                fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError:
+                time.sleep(0.05)
+    return 'processes left running after the last step: %d (killed after %d s)' % (len(left), secs)
 
 
 def group_waiting(pgid):
@@ -766,6 +825,9 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             res['steps'].append('step %d %s: exit=undefined\n%s' % (i, argv[0], text))
         else:
             res['steps'].append('step %d %s: exit=%d\n%s' % (i, argv[0], rc, text))
+    left = wait_run(md)
+    if left:
+        res['steps'].append(left)
     if os.path.exists(rd + '.udcon'):	# what the 8-bit part printed on its console
         res['steps'].append('8-bit console:\n' + open(rd + '.udcon', encoding='latin-1').read())
         os.remove(rd + '.udcon')

@@ -466,23 +466,25 @@ void dirload(int fd, const char *path)
 	dirs = d;
 }
 
-/* the layer of "/" is the same directory as ROOT for the guest: "." and ".." of / are one (pwd compares them) */
+/* the stat of a file as the guest sees it: st_dev the device of its file system (mnt_dev: the mount table of the machine;
+   a host device never shows); the layer of "/" is the same directory as ROOT for the guest: "." and ".." of / are one
+   (pwd compares them) */
 void rootfix(const char *hp, struct stat *st)
 {
 	const char *ov = getenv("Z8K_OVERLAY");
 	char rov[PATH_MAX];
 	struct stat rs;
 	int i;
-	if (!hp) return;
-	/* the guest /tmp (Z8K_TMPDIR) is a directory of ROOT for the guest, so on the same device as ROOT whatever the host says (pwd of
-	   a working directory below it compares the device of "." and "..": equal, it takes the name of the entry with the same
-	   inode, as it can only for a name of 14 characters; different, it stats every name, and the long ones are cut) */
-	if (*guesttmp() && realpath(hp, rov)) {
-		size_t tl = strlen(realtmp());
-		if (!strncmp(rov, realtmp(), tl) && (!rov[tl] || rov[tl] == '/') && stat(realroot(), &rs) == 0)
-			st->st_dev = rs.st_dev;
+	if (hp && *guesttmp() && realpath(hp, rov)) {	/* ROOT/tmp is the guest /tmp (a relative "tmp" in /: pwd stats the
+							   names of / when /tmp is on another device than /) */
+		char rt[PATH_MAX + 8];
+		snprintf(rt, sizeof rt, "%s/tmp", realroot());
+		if (!strcmp(rov, rt) && stat(realtmp(), &rs) == 0) {
+			*st = rs;
+			hp = realtmp();
+		}
 	}
-	if (!ov || !*ov) return;
+	if (!hp || !ov || !*ov) goto dev;
 	for (i = 0; i < 2; i++) {	/* the name as given, and the real one (F_GETPATH) */
 		const char *o = ov;
 		size_t ol;
@@ -490,11 +492,12 @@ void rootfix(const char *hp, struct stat *st)
 		ol = strlen(o);
 		if (!strncmp(hp, o, ol) && (!hp[ol] || !strcmp(hp + ol, "/") || !strcmp(hp + ol, "/.")) &&
 		    stat(realroot(), &rs) == 0) {
-			st->st_dev = rs.st_dev;
 			st->st_ino = rs.st_ino;
-			return;
+			break;
 		}
 	}
+dev:
+	st->st_dev = mnt_dev(hp);	/* the device of the file system it lies on (the mount table of the machine) */
 }
 
 void put_stat(Z8K *c, Ad a, const struct stat *st)

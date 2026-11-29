@@ -12,6 +12,7 @@ ORIG = 'etc/devnm'
 PROG = 'devnm'
 CANDIDATES = {'wega': 'src/cmd/devnm'}
 TIMEOUT = 120
+ROOT_COPY = ['etc/mnttab']	# the case mounted writes it (/etc/mount, /etc/umount)
 
 
 def generate(g):

@@ -163,8 +163,8 @@ int um_call(Z8K *c, unsigned n)
 		hp = hostpath(gp, hb, sizeof hb);
 		if (stat(hp, &st) < 0) return sc_err(c, errno);
 		um_owner(hp, &st);
+		spec_stat(hp, &st);	/* before rootfix: the owners are found by the host's st_dev */
 		rootfix(hp, &st);
-		spec_stat(hp, &st);
 		if (S_ISDIR(st.st_mode)) st.st_size = dirlen(hp);
 		put_stat(c, p2, &st);
 		return sc_ok(c, 0);

@@ -72,5 +72,5 @@ static int sio_ioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p)
 	return -EINVAL;
 }
 
-const Driver drv_sio = { "sio", backend_open, backend_close, sio_ioctl };
-const Driver drv_sy = { "sy", backend_open, backend_close, drv_noioctl };
+const Driver drv_sio = { "sio", backend_open, backend_close, sio_ioctl, NULL };
+const Driver drv_sy = { "sy", backend_open, backend_close, drv_noioctl, NULL };

@@ -6,7 +6,12 @@ active (owner's go 2026-11-28). Done: step 0a (cd4a059a: wega.c split; e9af2fec:
 dead for WEGA), step 0 (the measurements below), step 1 (e23715bb: the run directory `Z8K_MACHINE`, run.c),
 step 2 (the special files, devfs, the switch bdevsw/cdevsw, the drivers drv_*.c, backend.c; new cases of ls, chmod,
 chown; devnm without `device:` lines; the machine's /dev lists in the order of the table, as ttyname finds the console
-before its link tty1). Next: steps 3 and 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
+before its link tty1). Step 3 in the working tree (2026-11-29, checked with step 4): st_dev from the mounts of the machine (`mount`
+lines, WEGA's md2 /, md0 /usr, md3 /tmp, the guest's mounts; ROOT/tmp stats as the guest /tmp: pwd of tar), md with
+the partitions of md_sizes (one backend for block and raw name, an empty partition a sparse file of the run, EIO
+behind the end), a device of mknod's numbers outside the table goes to its major's driver; new cases of devnm
+(below-mounts, mounted; the real output), dcheck (block-and-raw, empty-partition, no-partition), clri (block-device,
+no-partition). Next: step 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
 writes the run directory from the fields user:, time:, device:, terminal:). Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
@@ -383,7 +388,8 @@ with the steps.
    lines dropped.
 3. **Storage drivers and the mount table.** md with partitions (and swap), fd on storage backends; st_dev from the
    mount table (root md2), mount and umount updating it. Test: devnm with its real output (`md2 /`, a mounted image),
-   df's arguments by st_dev, clri and dcheck on md partitions; fsck, icheck, ncheck, mount, umount where they wait.
+   clri and dcheck on md partitions; fsck, icheck, ncheck, mount, umount where they wait. (df does not use st_dev: it
+   compares its arguments with the names of /etc/mnttab, src/cmd/df.c; its cases need /dev/kmem, step 4.)
 4. **Machine memory and mm.** The machine image (crash dump format) as backend of mem and kmem with the ENXIO rules,
    null, writes. ps and killall moved from the three images to one machine image. Test: ps and killall identical;
    new: ps live listings on the same machine as its `-k` cases, a kernel address behind a limit (the message of ps

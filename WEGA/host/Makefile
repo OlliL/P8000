@@ -54,6 +54,10 @@ checkall:
 checkall-nocache:
 	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" CORPUS_NOCACHE=1 sh tools/checkall.sh
 
+# the host builds with the sanitizers of clang on their corpora (tools/sanitize.sh; PROGS=...: only these corpora)
+sanitize:
+	WEGA=$(WEGAABS) OLDROOT=$(OLDROOTABS) sh tools/sanitize.sh $(PROGS)
+
 wbin:
 	sh tools/oldroot.sh $(WEGAABS) $(OLDROOTABS)
 	sh tools/wbin.sh $(WBIN) $(WEGAABS) $(OLDROOTABS) $(EMU)
@@ -75,4 +79,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: all checkall checkall-nocache wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp
+.PHONY: all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp

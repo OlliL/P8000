@@ -1,8 +1,8 @@
 # The cases of the corpus of devnm (compare/devnm/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: man = src/man/manM/devnm.M, src = src/cmd/devnm.c.
-# Every case runs on WEGA's /dev (the machine of the run, increment 162 step 2).
-# The files of the emulator lie on the host's devices: their st_dev is never the st_rdev of a block device of the
-# table (md0 0/0, md2 0/2, fd... 1/32 and on; the entries of /dev have st_dev 0x0101), so no name is printed under it (increment 175).
+# Every case runs on WEGA's /dev (the machine of the run, increment 162 step 2) and its mounts (step 3): / on md2, /usr
+# on md0, /tmp on md3, what a case mounts on its device; the files of a case's directory and /dev lie on the root (md2).
+# devnm prints every name of /dev with that st_rdev: md2 and its link root.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
@@ -12,6 +12,7 @@
 -- case
 step: devnm /
 expect: exit 0
+expect: output is 'md2 /\nroot /\n'
 
 == several
 # man: [names]: every argument in its order
@@ -19,6 +20,8 @@ expect: exit 0
 -- case
 step: devnm / /usr /tmp a .
 expect: exit 0
+expect: output contains 'md0 /usr'
+expect: output contains 'md3 /tmp'
 
 == device-file
 # src: a device file as argument: its st_dev is that of /dev
@@ -40,7 +43,28 @@ expect: output is ''
 -- case
 step: devnm nothere / alsonot
 expect: exit 0
-expect: output is ''
+expect: output is 'md2 /\nroot /\n'
+
+== below-mounts
+# man: the file system a name is on: a file below /usr is on md0, below /tmp on md3
+-- case
+step: devnm /usr/bin /usr/lib/.. /tmp/. /bin
+expect: exit 0
+expect: output is 'md0 /usr/bin\nusr /usr/bin\nmd0 /usr/lib/..\nusr /usr/lib/..\nmd3 /tmp/.\ntmp /tmp/.\nmd2 /bin\nroot /bin\n'
+
+== mounted
+# man: a mounted file system: /z after /etc/mount /dev/z /z is on md4 (z), its files too; after umount the root again
+-- case
+user: 0 0
+time: 600000000
+device: z image:z.img
+host: printf 'in z\n' > m1 && python3 $WEGA_HOST/tools/wegafs.py format z.img 400 600000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /zfile m1 644 3 3 600000000 && rm m1
+step: /etc/mount /dev/z /z
+step: devnm /z /z/zfile
+step: /etc/umount /dev/z
+step: devnm /z
+expect: output contains 'md4 /z/zfile'
+expect: output contains 'md2 /z'
 
 == relative
 # src: devnm changes to /dev first (chdir): a relative argument is looked up there

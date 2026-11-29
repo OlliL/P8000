@@ -2579,7 +2579,7 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "the body under `if (!(symtab[t].sflags & 1)) { .. } return 1;`; the op of the local tq stored as `((char *)&tq)[4] = 0x2f` (a guess: the original may have had another type for tq); `tq.a.w4 = (t = betatbl[..].x1, t)` (the comma: the copy ld r2,r0); an unused pointer before t (frame)"
+   "note": "the body under `if (!(symtab[t].sflags & 1)) { .. } return 1;`; the op of the local tq stored as `((char *)&tq)[4] = 0x2f` (a guess: the original may have had another type for tq); `tq.a.w4 = (t = betatbl[..].x1, t)` (the comma: the copy ld r2,r0); an unused pointer before t (frame); a temporary of beta (OABTEMP) sets only b2 and w4 of tq.a, the rest is what the frame holds: almap (via insrtlive, checkalias) reads tq.a.w0 (ISPTR) uninitialized (MemorySanitizer on the host build, 2026-11-29); the host build (host/cc/gopt) clears tq, the source of the shipped build keeps it"
   },
   "setsym": {
    "orig": "4:d0be",

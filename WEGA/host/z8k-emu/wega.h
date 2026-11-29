@@ -76,7 +76,6 @@ typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; c
 #define GPIDMAX	29999
 #define NKIDS 64
 #define NDEV 160
-#define DEVDEV 0x0101			/* st_dev of the guest /dev */
 #define UM_RETRY(on, bits, expr) ({ long _r = (expr); \
 	if (_r < 0 && errno == EACCES) { struct stat _s; \
 		if (stat(on, &_s) == 0 && chmod(on, (_s.st_mode | (bits)) & 07777) == 0) { \
@@ -182,6 +181,11 @@ int run_time(long *secs);
 int run_console(void);
 int run_console_keep(void);
 int run_pids(void);
+void run_alive(void);
+int run_mount(int i, const char **dev, const char **dir);
+unsigned mnt_dev(const char *hp);
+int dev_named(const char *name);
+void run_alive_pid(void);
 const char *run_devtab(char *buf, size_t n);
 
 #include "dev.h"

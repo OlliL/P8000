@@ -72,6 +72,21 @@ int devtab_active(void)
 	return devtab_on;
 }
 
+/* a device of numbers the table does not have (a special file made by mknod): the switch takes it by its major, as the
+   kernel does, without a model and without a name of /dev */
+int dev_add(char type, unsigned major, unsigned minor)
+{
+	DevEnt *d;
+	devtab_load();
+	if (ndevent >= NDEV) return -1;
+	d = &devent[ndevent];
+	memset(d, 0, sizeof *d);
+	d->type = type;
+	d->major = major;
+	d->minor = minor;
+	return ndevent++;
+}
+
 int dev_find(char type, unsigned major, unsigned minor)
 {
 	int i;
@@ -116,19 +131,6 @@ int spec_put(const char *hp, char type, unsigned major, unsigned minor, unsigned
 	return 0;
 }
 
-static int in_devfs(const char *hp)
-{
-	const char *d = devfs_dir();
-	size_t n;
-	char rp[PATH_MAX], rd[PATH_MAX];
-	if (!d) return 0;
-	n = strlen(d);
-	if (!strncmp(hp, d, n) && hp[n] == '/') return 1;
-	if (!realpath(hp, rp) || !realpath(d, rd)) return 0;
-	n = strlen(rd);
-	return !strncmp(rp, rd, n) && rp[n] == '/';
-}
-
 int spec_stat(const char *hp, struct stat *st)
 {
 	Spec s;
@@ -139,7 +141,7 @@ int spec_stat(const char *hp, struct stat *st)
 	st->st_size = 0;
 	st->st_ctime = st->st_mtime;	/* the times are those the file was given (devfs: 0); the host's change time is not the guest's */
 	if (owners_find(st, &u, &g)) { st->st_uid = u; st->st_gid = g; }
-	if (in_devfs(hp)) st->st_dev = DEVDEV;	/* the entries of the machine's /dev */
+	st->st_dev = mnt_dev(hp);	/* the device of the file system it lies on (the machine's /dev: the root's) */
 	return 1;
 }
 
@@ -227,6 +229,15 @@ int console_on(void)
 	return on;
 }
 
+int dev_named(const char *name)	/* the device of a name of the machine's /dev, -1 */
+{
+	int i;
+	devtab_load();
+	for (i = 0; i < ndevname; i++)
+		if (!strcmp(devname[i].name, name)) return devname[i].ent;
+	return -1;
+}
+
 int console_ent(void)
 {
 	int i;
@@ -299,6 +310,14 @@ static const Driver *dev_driver(int e)
 	return devent[e].major < 16 ? sw[devent[e].major] : NULL;
 }
 
+int dev_rw(int fd, int wr, uint8_t *buf, int n)
+{
+	const Driver *dv;
+	int e = fd >= 0 && fd < 256 && devof[fd] ? devof[fd] - 1 : -1;
+	if (e < 0 || !(dv = dev_driver(e)) || !dv->rw) return -2;
+	return dv->rw(e, fd, wr, buf, n);
+}
+
 int dev_open_file(const char *hp, int mode)
 {
 	struct stat st;
@@ -306,7 +325,8 @@ int dev_open_file(const char *hp, int mode)
 	Spec s;
 	int e, fd;
 	if (stat(hp, &st) < 0 || !spec_get(hp, &st, &s)) return -2;
-	if ((e = dev_find(s.type, s.major, s.minor)) < 0 || !(dv = dev_driver(e))) return -ENXIO;
+	if ((e = dev_find(s.type, s.major, s.minor)) < 0) e = dev_add(s.type, s.major, s.minor);
+	if (e < 0 || !(dv = dev_driver(e))) return -ENXIO;
 	if ((fd = dv->open(e, mode)) < 0) return fd;
 	if (fd < 256) {
 		devof[fd] = e + 1;

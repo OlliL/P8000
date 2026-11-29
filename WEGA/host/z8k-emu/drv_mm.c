@@ -2,4 +2,4 @@
  * is the image (or host file) of its model (increment 162 step 4: the machine's memory). */
 #include "wega.h"
 
-const Driver drv_mm = { "mm", backend_open, backend_close, drv_noioctl };
+const Driver drv_mm = { "mm", backend_open, backend_close, drv_noioctl, NULL };

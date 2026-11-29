@@ -14,4 +14,4 @@ static int fd_ioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p)	/* fdioctl: SHOWF
 	return 0;
 }
 
-const Driver drv_fd = { "fd", backend_open, backend_close, fd_ioctl };
+const Driver drv_fd = { "fd", backend_open, backend_close, fd_ioctl, NULL };

@@ -125,6 +125,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (pid < 0) return sc_err(c, errno);
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
+			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */
 			for (i = 1; i < 20; i++) sig_pend[i] = 0;
 			sig_any = 0;
 			memset(kids, 0, sizeof kids);
@@ -142,8 +143,11 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (k < 0) k = 0;
 			memcpy(buf, d->buf + d->pos, k);
 			d->pos += k;
-		} else
-			k = read(conhost(i, 0), buf, j);
+		} else {
+			k = dev_rw(i, 0, buf, j);	/* a device whose driver reads itself (md) */
+			if (k == -2) k = read(conhost(i, 0), buf, j);
+			else if (k < 0) { errno = -k; k = -1; }
+		}
 		if (k < 0) return sc_err(c, errno);
 		gwrite(c, p, buf, k);
 		return sc_ok(c, k);
@@ -151,7 +155,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
 		if (j > (int)sizeof buf) j = sizeof buf;
 		gread(c, p, buf, j);
-		k = write(conhost(i, 1), buf, j);
+		k = dev_rw(i, 1, buf, j);
+		if (k == -2) k = write(conhost(i, 1), buf, j);
+		else if (k < 0) { errno = -k; k = -1; }
 		return sc_res(c, k);
 	case 5:		/* open */
 		p = a_ptr(&a); i = a_int(&a);
@@ -310,8 +316,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		  hp = hostpath(gp, hb, sizeof hb);
 		  if (stat(hp, &st) < 0) return sc_err(c, errno);
 		  if (S_ISDIR(st.st_mode)) st.st_size = dirlen(hp);
+		  spec_stat(hp, &st);	/* before rootfix: the owners are found by the host's st_dev */
 		  rootfix(hp, &st);
-		  spec_stat(hp, &st);
 		  put_stat(c, p2, &st); return sc_ok(c, 0); }
 	case 28:	/* fstat */
 		{ struct stat st; i = a_int(&a); p = a_ptr(&a);

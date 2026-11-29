@@ -53,6 +53,7 @@ int main(int argc, char **argv)
 	c->syscall = sys_call;
 	c->trap = sig_trap;
 	sig_start();
+	run_alive();
 	um_start();
 	{
 		char cwd[1024];

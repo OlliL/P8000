@@ -142,6 +142,8 @@ int setsymtable(struct quad *q, int which)
 	struct quad tq;
 	int cnt;
 
+	memset(&tq, 0, sizeof tq);	/* host: 0 (the original: what the frame holds; a temporary of beta sets only b2 and w4 of
+					   the operand, almap reads w0: on the host the frame differs from run to run) */
 	tq.a.b2 = OANAME;
 	switch (which) {
 	case 1:

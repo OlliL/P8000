@@ -34,7 +34,7 @@ part of this repository; see `../KNOWLEDGE.md`, section "Inputs".
 | `-v` | report lazily allocated memory segments |
 | `Z8K_TMPDIR=DIR` (host environment) | the guest `/tmp` is DIR instead of `ROOT/tmp` (checkall gives each run its own, so that parallel runs do not share it) |
 | `Z8K_ROOTLOG=FILE` (host environment) | every guest path looked up below ROOT (not `/tmp`, `/dev`) is appended to FILE, one per line (a relative FILE is taken from the starting directory; opened per line, so the guest never sees its descriptor): the files of the tree a run depends on, measured by the corpus runner |
-| `Z8K_MACHINE=DIR` (host environment) | the machine of the run (increment 162, `run.c`): the directory that every process of a run shares. `DIR/machine` describes it, one line each: `user UID GID` (the user model, see "Users"), `time SECONDS` (the system call `time` returns it: reproducible `$D$` of `chkout`; the guest zone is EST), `console` (the minimal terminal), `console keep` (its settings in `DIR/console`), `pids` (the process numbers in `DIR/pids`). The other files are the state of the run: `dev` the guest /dev, `mounts` the mounted file systems, `owners` the owners of the files, `kill.log` the signals to the model's processes. Without it: the host's clock and /dev, no user model, no console. |
+| `Z8K_MACHINE=DIR` (host environment) | the machine of the run (increment 162, `run.c`): the directory that every process of a run shares. `DIR/machine` describes it, one line each: `user UID GID` (the user model, see "Users"), `time SECONDS` (the system call `time` returns it: reproducible `$D$` of `chkout`; the guest zone is EST), `console` (the minimal terminal), `console keep` (its settings in `DIR/console`), `pids` (the process numbers in `DIR/pids`), `mount DEV DIR` (a file system mounted when the machine starts: the device of the files below DIR; without one WEGA's md2 /, md0 /usr, md3 /tmp). The other files are the state of the run: `dev` the guest /dev, `mounts` the mounted file systems, `owners` the owners of the files, `kill.log` the signals to the model's processes, `alive` the processes of the run (each holds a shared lock on it and has written its host pid there; a fork inherits the lock: the runner takes the exclusive lock and so waits for what a program left running in the background). Without it: the host's clock and /dev, no user model, no console. |
 | the file `dev` of the machine | the guest's devices (increment 162, see "Devices"): the table of `devtab.wega` (WEGA's /dev from the installation: names, types, modes, owners, majors, minors) and lines `model NAME KIND[:ARG] [excl] [console]` that give a device its model: `image:FILE`, `host:PATH`, `proc:CMD`, `console`. Without it the guest sees the host's /dev (outside the corpora: builds, the emulator's tests). |
 | `console` of the machine | the minimal terminal: fds 0, 1, 2 are `/dev/console` (with the file dev): `isatty`, `ttyname` and the tty ioctls (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA...) work and keep their settings; the bytes are still the step's stdin and output. A descriptor 0, 1, 2 that the guest closes or replaces is no console any more (csh does that); a dup of it is the console. Default settings are the model's (B9600, erase #, kill @, ECHO |
 | `console keep` of the machine | the settings of the console (sgtty, tchars, termio) are kept in the file console of the machine, read before every get ioctl and written after every set: every process of the run (a fork is a host fork) and every later run with the same FILE sees them (corpusrun.py: `CONSOLE_KEEP` of a corpus). Without it the settings belong to one process. |
@@ -173,12 +173,22 @@ The kernel's structure (`src/uts/conf/conf.c`, `src/uts/dev`), in the files of t
   the user model), and link, rename, unlink, chmod, chown and the directory read are those of every file (`dev.c`).
 - The machine's /dev is the directory `devfs` of the run directory: the first process of a run makes it from the
   table `dev` (one special file per name, a link per further name, the modes and owners of the table, the times 0),
-  under a lock on the description; the guest path `/dev` is mapped to it. Its entries have st_dev 0x0101; `/` lists
-  `dev` with its inode, and its `..` is `/`.
+  under a lock on the description; the guest path `/dev` is mapped to it, listed in the order of the table (ttyname
+  finds `console` before its link `tty1`); `/` lists `dev` with its inode, and its `..` is `/`.
+- st_dev of every file is the device of the file system it lies on (`mount.c` mnt_dev): the mounts of the machine
+  (WEGA's: md2 on /, md0 on /usr, md3 on /tmp; `mount DEV DIR` lines of the description), then what the guest has
+  mounted; the longest mounted directory that holds the file wins. /dev and the files outside ROOT (the case's
+  directory) are on the root device. The tree of a mounted directory is the host's, not the bytes of its device.
 - The switch (`devsw.c`): bdevsw and cdevsw by major as conf.c. Drivers: md (0), fd (1, SHOWFD), ud (2), mm (6), sy
   (7), sio (8: the console, its tty ioctls), lp (9) (`drv_*.c`); the majors of conf.c the emulator has no driver for
-  (mt, cpu2, rd, usr1..6) give ENXIO, as a nodev major. A special file whose numbers are no device of the table: ENXIO.
-- The drivers open the model of their device (`backend.c`); reads and writes go to the host fd the open gave.
+  (mt, cpu2, rd, usr1..6) give ENXIO, as a nodev major. A special file whose numbers are no device of the table (mknod)
+  goes to the driver of its major as well, a device without a model.
+- The drivers open the model of their device (`backend.c`); reads and writes go to the host fd the open gave, or to
+  the driver's `rw`.
+- md (`drv_md.c`): the partition by the minor, its size from md_sizes (`src/uts/conf/wpar.c`: md0 13000, md1 3000, md2
+  7000, md3 4000, md4 60732 blocks, md5..md9 0); block and raw name of a partition are one (the model of either); a
+  partition without a model is the sparse file `disk.mdN` of the run directory; an image smaller than its partition
+  reads zeros behind its end; a request with a block behind the end of the partition fails as a whole with EIO (mdstrat).
 
 ## Floppies
 
