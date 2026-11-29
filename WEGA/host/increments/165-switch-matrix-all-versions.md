@@ -2,7 +2,7 @@
 
 ## Status
 
-planned (owner 2026-11-24); not started.
+active (owner's go 2026-11-29). Planned 2026-11-24.
 
 ## Goal
 
