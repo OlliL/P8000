@@ -2,7 +2,7 @@
 the messages of WEGA (printf on the standard output) and the WEGA sccsid, ccv1, libc-v6.a), on the cases of
 compare/chgrp/tests.txt (host/recon/casefile.py): numbers and names of /etc/group of the root, the messages of the source.
 Without machine: user the guest has the ids of the host user; the cases with machine: user run with the
-owner model of z8k-emu (Z8K_UID), where "Not owner" and a missing file give the perror of the source."""
+owner model of z8k-emu (machine: user), where "Not owner" and a missing file give the perror of the source."""
 import os
 import sys
 

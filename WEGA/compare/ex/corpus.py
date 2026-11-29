@@ -4,7 +4,7 @@ edits of WEGA, ccv0a, the old cas, shrink.sh, libc-v11.a, libtermlib-v1.a), on t
 t.in; vi and view with the minimal terminal (machine: console, TERM=P8 of /etc/termcap), the keys typed by the operator.
 EXINIT sets directory=. so that the temporary file lies in the case directory, not in the /tmp of the tree. A non-terminal
 stdin ends the commands at the first error (exit 0): one case per error. Not in the corpus: ex in line mode on the console
-with typed keys (the step gives no output and runs into the timeout; by hand with Z8K_CONSOLE it works: not looked at),
+with typed keys (the step gives no output and runs into the timeout; by hand with the console of the machine it works: not looked at),
 the recovery (expreserve, exrecover are not built), the confirmation of s///c (reads the terminal).
 The candidate of checkall is the build by the shipped cc (make shipped: cc, /lib/libc.a, /usr/lib/libtermlib.a, the shipped
 cas); with -DSHIPPED dosub computes sp - genbuf + linebuf, which that cc does not fold to 0."""

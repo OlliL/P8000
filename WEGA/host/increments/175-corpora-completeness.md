@@ -67,14 +67,13 @@ from the kernel; measured with the originals under z8k-emu (Z8K_UID, Z8K_DEVTAB)
 | a guest /dev that is not WEGA's without devtab | done by 162 step 2: every case runs on WEGA's /dev (devfs of the machine) | devnm: the `device:` lines are gone | — |
 | devnm's error paths | not reachable: /dev always opens; a stat of a name of the devtab never fails | devnm: "Cannot open /dev" (exit 1), "/dev stat error" (exit 1) have no case | a run without /dev (or a devtab entry whose stat fails), if wanted |
 
-Possible today, added 2026-11-28: clri and dcheck on a device file (`device: rmd2 image:z.img`, cases `device`).
+Possible today, added 2026-11-28: clri and dcheck on a device file (`machine: device rmd2 image:z.img`, cases `device`).
 
 ### The line discipline of the console (entered 2026-11-29, owner)
 
 The console model keeps every setting (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA/TCSETAW; with `console keep` for the
 whole run): a program that sets a mode reads it back, also in a later step (measured 2026-11-29: `stty raw`, then `stty`
-prints the raw modes). The settings do not act on the bytes (`host/z8k-emu/README.md`: "the bytes are still the step's
-stdin and output"): no echo, no erase and kill, no line assembly (ICANON) or its absence (RAW, CBREAK: a read returns what
+prints the raw modes). The settings do not act on the bytes (`host/z8k-emu/README.md`, "Console": "the bytes are the step's stdin and output"): no echo, no erase and kill, no line assembly (ICANON) or its absence (RAW, CBREAK: a read returns what
 the file has, not one character), no ICRNL, ONLCR, tab expansion, no speed. stty itself is complete (it sets and prints);
 the witnesses are the programs whose input or output depends on the modes they set (from their sources: the mode calls):
 

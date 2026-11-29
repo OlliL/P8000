@@ -116,3 +116,12 @@ step: df
 expect: exit 0
 expect: output contains 'read error 65000'
 expect: output contains 'count = -1; errno = 5'
+
+== not-block
+# src printit: an entry of /etc/mnttab whose device is no block device (the raw rmd4): stat succeeds, the type is
+# S_IFCHR: "df: cannot stat /dev/rmd4" (the same message as a failed stat, bad_dev); the next entry still counted
+-- case
+machine: kernel /wega
+host: mkdir -p $Z8K_OVERLAY/etc && python3 -c "import struct,sys; e=lambda d,f: d.encode().ljust(32,b'\0')+f.encode().ljust(32,b'\0')+struct.pack('>hi',0,500000000); open(sys.argv[1],'wb').write(e('rmd4','/z')+e('tmp','/tmp'))" $Z8K_OVERLAY/etc/mnttab
+step: df
+expect: output contains 'df: cannot stat /dev/rmd4'

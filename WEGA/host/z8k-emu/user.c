@@ -1,4 +1,4 @@
-/* user.c - the user model: uid and gid, permissions, owners (Z8K_UID) (split from wega.c, increment 162 step 0a) */
+/* user.c - the user model: uid and gid, permissions, owners ("user UID GID" of the machine) */
 #include "wega.h"
 
 static int um_inroot(const char *hp);
@@ -10,15 +10,15 @@ static int um_isowner(const char *hp, struct stat *st);
 int um_on, um_ruid, um_euid, um_rgid, um_egid, um_fuid, um_fgid;	/* the user model (see um_start) */
 
 /* ---------------------------------------------------------------- users
- * The model of the kernel's users (Z8K_UID set; without it the guest sees the host's ids and the host decides): the
+ * The model of the kernel's users ("user UID GID" of the machine; without it the guest sees the host's ids and the host decides): the
  * real and effective ids of the guest (sys4.c getuid, setuid, getgid, setgid), the owner of every file as the guest
  * sees it, and the permissions decided as the kernel does (fio.c access, owner, suser; sys4.c chmod, chown, utime;
  * namei: a new name needs write permission on its directory; mknod only for the super-user). The host operation runs
  * with the rights of the host user, who owns every file of the case and of ROOT: where the host mode is in the way of
  * what the guest may do (root writes a file of mode 444), the emulator gives the host user the right for the moment.
- * The owners: a table of host (device, inode) -> uid, gid in the file Z8K_OWNERS (shared by the processes of a run,
+ * The owners: a table of host (device, inode) -> uid, gid in the file owners of the machine (shared by the processes of a run,
  * appended to); a file without an entry belongs to root (0, 0) below ROOT outside the guest /tmp (a model choice: the
- * owners of the original tree are not in it), to the user of the case (Z8K_UID, Z8K_GID) elsewhere. setuid and setgid
+ * owners of the original tree are not in it), to the user of the machine elsewhere. setuid and setgid
  * of a program take effect at exec. Not modelled: the search permission of the directories of a path. */
 static char um_ownf[1100];
 

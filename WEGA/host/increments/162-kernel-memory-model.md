@@ -47,11 +47,11 @@ the emulator; 2026-11-28). The notes of increment 161 name only ps; the list bel
 
 | Program | Reconstructed | Reads | Corpus today | What is missing |
 |---|---|---|---|---|
-| bin/df | exact | `_Nmount` in /dev/kmem; `/etc/mnttab`; the block device of each mounted file system (super block, free list) | 7 cases: options and start only | the free counts on real file systems, `bad free count`, `bad free block` (both halves of the test), `read error`, `cannot open`/`cannot stat` of a device, a device that is not a block device |
-| bin/ps | exact | `_proc`, `_swplo`, `_Nproc` (kmem); user blocks (mem at p_addr<<8, swap at (p_addr+swplo)<<9); the terminals (a scan of /dev: character devices, st_rdev) | 18 cases: live only "ps: no mem"; the listings through `-k` (a crash dump of `compare/ps/mkdump.py`) | live listings on /dev/kmem, /dev/mem, /dev/swap (a swapped process with its user block); live and `-k` on the same machine |
-| bin/pstat | exact | `_inode _Ninode _text _Ntext _proc _Nproc _sio _nsiochan _file _Nfile` (kmem, or a core file through kva.c); `-u ADDR`: a user block in /dev/mem | 5 cases (usage, errors, `-p`, `-ap` on the dump of ps) | `-i`, `-x`, `-t`, `-f`, `-u`, the live kernel |
-| bin/adb | exact | `-k`: the kernel through /wega and /dev/kmem, /dev/mem above 64K, or a crash dump with its registers; writes with `-w` | 15 cases, no `-k` | `-k` live and on a dump, `$` commands on kernel data, writes (`-w`); running a process (ptrace) is increment 175 |
-| etc/killall | exact (script) | through `/bin/ps -ef` | 9 cases on the images of `host/tools/mkproc.py` | nothing new; it must stay identical when the models change |
+| bin/df | exact | `_Nmount` in /dev/kmem; `/etc/mnttab`; the block device of each mounted file system (super block, free list) | done (steps 4, 5): live-plain, -f, -t, arg; free-good, free-count, free-low, free-end, read-error, not-block | — |
+| bin/ps | exact | `_proc`, `_swplo`, `_Nproc` (kmem); user blocks (mem at p_addr<<8, swap at (p_addr+swplo)<<9); the terminals (a scan of /dev: character devices, st_rdev) | done (steps 4 to 6): the listings live and `-k` on one machine (the template dump), a swapped process, a limit, the live process table (live-own, live-shell, live-beside) | — |
+| bin/pstat | exact | `_inode _Ninode _text _Ntext _proc _Nproc _sio _nsiochan _file _Nfile` (kmem, or a core file through kva.c); `-u ADDR`: a user block in /dev/mem | done (steps 4, 5): -p, -ap live and on the dump, -i, -x, -t, -f, -u, all | — |
+| bin/adb | exact | `-k`: the kernel through /wega and /dev/kmem, /dev/mem above 64K, or a crash dump with its registers; writes with `-w` | done (step 7): k-live, k-dump, k-write | running a process (ptrace): increment 175 |
+| etc/killall | exact (script) | through `/bin/ps -ef` | done: on descriptions (step 5), live-run with the live process table (step 6) | — |
 | usr/bin/quot | todo | /dev/kmem, /wega | none | its cases when it is reconstructed |
 | usr/bin/timex | sys3 | /dev/kmem, /wega | none | its cases when it is reconstructed |
 | etc/kdb | todo | /dev/kmem, /wega (reads and writes) | none | its cases when it is reconstructed |
@@ -467,7 +467,7 @@ Owner 2026-11-29 (steps 5 to 7 in one go):
 
 ## Done when
 
-- The architecture of this file is built; `host/z8k-emu/README.md` describes it.
+- The architecture of this file is built; `host/z8k-emu/README.md` (the user's guide) and `ARCHITECTURE.md` describe it.
 - The corpora of df, ps, pstat, adb, devnm have the cases listed above and pass against the originals in checkall; ps
   and killall run on machine descriptions.
 - quot, timex, kdb: their cases follow with their reconstruction (noted in 160).

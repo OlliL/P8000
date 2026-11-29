@@ -2,7 +2,7 @@
 # at 600000000 and the console as terminal (the user me at the console, bob at tty3, amy at tty4: utmp in the layer). The original ps -ef
 # reads the process table of the case (machine: proc lines, host/tools/mkmachine.py; a login shell leads its group); a kill to
 # one of those numbers is written to the log of the emulator ($Z8K_KILLLOG: "PID SIGNAL") and granted: the case reads what killall
-# killed. The script's own shell has the number 100 (z8k-emu Z8K_PIDDIR). Where an expectation comes from: src = src/cmd/killall.sh
+# killed. The script's own shell has the number 100 (machine: pids). Where an expectation comes from: src = src/cmd/killall.sh
 # (a sh script): the first group of the processes of ps -ef without the header line, init, the ones on the own terminal, the script
 # itself, /etc/rc, ps and sed; the second group: cron, update and dqueuer.
 

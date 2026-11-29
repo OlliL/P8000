@@ -670,7 +670,7 @@ Der Emulator (`host/z8k-emu/`, Einzelheiten in seiner `README.md`) führt ein WE
 aus:
 
 **Er bietet:** Argumente, Umgebung, Dateien unterhalb des WEGA-Baums und des Arbeitsverzeichnisses,
-`fork`/`exec`/`wait`, Pipes, Verzeichnisse im WEGA-Format, auf Wunsch eine feste Uhrzeit (`Z8K_TIME`), das `/tmp` des
+`fork`/`exec`/`wait`, Pipes, Verzeichnisse im WEGA-Format, auf Wunsch eine feste Uhrzeit (`machine: time`), das `/tmp` des
 Gasts als eigenes Verzeichnis und einige für Korpora gebaute Modelle: einen Link auf ein Verzeichnis (`mv dir1 dir2`),
 das `/tmp` des Gasts als eingehängtes Dateisystem, damit `/bin/pwd` funktioniert (`IN_TMP`), WEGAs `/dev` mit
 Disketten-Images und dem 8-Bit-Teil hinter `/dev/ud` (`machine: drive`, `ud`) und eine minimale Konsole (`machine: console`).

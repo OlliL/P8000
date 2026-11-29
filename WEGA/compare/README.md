@@ -652,7 +652,7 @@ number with two decimal points (`1.2.3`); the case `two-points` expects exactly 
 The emulator (`host/z8k-emu/`, details in its `README.md`) runs a WEGA program as an ordinary Linux user:
 
 **It provides:** arguments, environment, files below the WEGA tree and the working directory, `fork`/`exec`/`wait`,
-pipes, directories in the WEGA format, a fixed time on request (`Z8K_TIME`), the guest `/tmp` as its own directory,
+pipes, directories in the WEGA format, a fixed time on request (`machine: time`), the guest `/tmp` as its own directory,
 and some models built for corpora: a link to a directory (`mv dir1 dir2`), the guest `/tmp` as a mount so that
 `/bin/pwd` works (`IN_TMP`), WEGA's `/dev` with floppy images and the 8-bit part behind `/dev/ud` (`machine: drive`, `ud`), and a
 minimal console (`machine: console`).

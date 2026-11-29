@@ -74,7 +74,7 @@ data
 step: chown '' t.in
 
 == user-own
-# as user 100 (the emulator models the owners, z8k-emu Z8K_UID): a file of its own
+# as user 100 (the emulator models the owners, machine: user): a file of its own
 data
 -- case
 machine: user 100 100

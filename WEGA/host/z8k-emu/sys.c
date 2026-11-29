@@ -530,7 +530,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		sig_pend[sig] = 0;
 		sig_disp(sig, h);
 		return c->segmode ? sc_ok2(c, old >> 16, old & 0xFFFF) : sc_ok(c, old & 0xFFFF); }
-	case 54: {	/* ioctl: the tty ioctls of the console (Z8K_CONSOLE), else ENOTTY */
+	case 54: {	/* ioctl: through the device's driver (the console's tty ioctls, SHOWFD of fd), else ENOTTY */
 		int fd = a_int(&a); unsigned cmd = (uint16_t)a_int(&a);
 		p = a_ptr(&a);
 		k = devioctl(c, fd, cmd, p);

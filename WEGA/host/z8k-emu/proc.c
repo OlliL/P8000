@@ -7,10 +7,11 @@ static void pid_file(const char *f, const char *b, int n);
 static int gpid_host(pid_t pid) { return pid <= 0 ? (int)pid : (int)((pid - 1) % GPIDMAX) + 1; }
 
 /*
- * Z8K_PIDDIR=DIR: numbers of the guest's own, the same in every run (the corpus runner gives each step a new, empty directory): the
- * first process the guest asks about gets 100, each fork the next number (taken by the parent before the fork, so that the order of
- * the numbers is the order of the forks). DIR/next is the counter (locked), DIR/hPID holds the guest number of a host process,
- * DIR/gNUM the host pid of a guest number (kill). passwd makes its salt of the pid: without this adduser could not be compared.
+ * "pids" of the machine, the directory pids of the run (the corpus runner gives each step a new, empty one): numbers of the
+ * guest's own, the same in every run: the first process of a step is 100, a child's number is made of its parent's number and
+ * the count of the parent's forks (pid_child; not a counter all processes share: which one forks first is the host's timing), a
+ * number in use is passed over. hPID holds the guest number of a host process, gNUM the host pid of a guest number (kill), log
+ * the forks and execs. passwd makes its salt of the pid: without this adduser could not be compared.
  */
 const char *piddir(void)
 {
@@ -105,7 +106,7 @@ void kiddel(pid_t pid) { for (int i = 0; i < NKIDS; i++) if (kids[i] == pid) kid
 pid_t hostpid(int g)
 {
 	if (g <= 0) return g;	/* a process group, all processes */
-	if (piddir()) {		/* the numbers of Z8K_PIDDIR: the host pid of the guest number, when it still lives */
+	if (piddir()) {		/* the numbers of pids: the host pid of the guest number, when it still lives */
 		char f[1100], b[16];
 		int fd;
 		ssize_t n;

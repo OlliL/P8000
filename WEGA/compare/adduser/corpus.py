@@ -2,7 +2,7 @@
 (INSTALLED), on the cases of compare/adduser/tests.txt. /etc/passwd, /etc/group and /etc/whois are copies of the tree's files in the layer
 (ROOT_COPY), the home directories and the mail files are made in the layer (usr/...); the console is the terminal (passwd asks twice for
 the password on it): the answers of the operator, the password at the end, are the standard input. The process numbers of the guest are
-fixed (Z8K_PIDDIR), since passwd makes its salt of the process number and the time (machine: time is fixed)."""
+fixed (machine: pids), since passwd makes its salt of the process number and the time (machine: time is fixed)."""
 import os
 import sys
 
