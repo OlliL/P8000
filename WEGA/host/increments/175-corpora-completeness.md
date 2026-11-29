@@ -91,7 +91,8 @@ the witnesses are the programs whose input or output depends on the modes they s
 
 Needed: a line discipline in the console driver (`drv_sio.c`, as `src/uts/dev/tty.c` of the kernel: canonical input with
 erase and kill, echo, the output modes, RAW and CBREAK reads) on a console backend that has a typist (the operator of a
-case types at a text, increment 162 "terminal" backend), so that what a program reads depends on the modes it set.
+case types at a text, increment 162 "terminal" backend), so that what a program reads depends on the modes it set. Built
+after this increment, together with the further terminals ("New devices" below; owner 2026-11-29).
 
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 

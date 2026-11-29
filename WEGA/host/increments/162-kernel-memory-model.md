@@ -128,7 +128,7 @@ driver instance and backend.
 | rd | b5, c5 | | the RAM disk of the kernel: storage in the machine's physical memory |
 | mm | c6 | 0 mem, 1 kmem, 2 null | see "Kernel memory" below |
 | sy | c7 | 0 | /dev/tty: the controlling terminal of the process (the error without one from sys.c, step 0) |
-| sio | c8 | tty0, console (1), tty2..tty7 | terminals with the line discipline and the termio/sgtty state of `tty.c`; each one a terminal backend |
+| sio | c8 | tty0, console (1), tty2..tty7 | terminals with the line discipline and the termio/sgtty state of `tty.c`; each one a terminal backend (in this increment: the console's state and ioctls; the line discipline after 175, see Scope) |
 | lp | c9 | 3, 67 (raw) | output only: a sink the case reads afterwards |
 
 **[4] Backends.** What a driver instance talks to, chosen by the machine description of a case:
@@ -419,6 +419,10 @@ image models, fd, ud, the console, null) and the kernel memory (mem, kmem, swap)
 emulator come after increment 175, built in this architecture: further terminals (sio tty0, tty2..tty7 with their
 own backends, sy /dev/tty), lp, mt, rd, cpu2 and usr1..6 as models. Their witnesses (write, wall, remote, login,
 getty, rm on a terminal; tar, cpio, dump, restor on a tape) wait there.
+The line discipline of tty.c (echo, erase and kill, canonical input, RAW and CBREAK, the output modes) and the terminal
+backend with a typist come after 175 too, for every sio terminal including the console (owner 2026-11-29): in this
+increment the console keeps its settings and answers the tty ioctls, the bytes are the step's input and output
+(175, "The line discipline of the console": the witnesses).
 
 ## Decisions and open points
 
