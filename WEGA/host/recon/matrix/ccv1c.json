@@ -1,5 +1,5 @@
 {
- "commit": "d7558199",
+ "commit": "8a8cabc5",
  "defined_not_used": [],
  "modules": {
   "src/lib/libcisam/build/nonseg/audit.o": {
@@ -137,7 +137,7 @@
   },
   "src/lib/libcisam/build/nonseg/item.o": {
    "OLD_D1": {
-    "_itcompare": 51,
+    "_itcompare": 52,
     "_itmake": 6,
     "_itpack": 12,
     "_itpress": 4,
@@ -161,7 +161,9 @@
    "OLD_D62": {
     "_itcompare": 2
    },
-   "OLD_D63": {},
+   "OLD_D63": {
+    "_itcompare": 4
+   },
    "OLD_D8L": {}
   },
   "src/lib/libcisam/build/nonseg/key.o": {

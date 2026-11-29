@@ -1,5 +1,5 @@
 {
- "commit": "d7558199",
+ "commit": "8a8cabc5",
  "defined_not_used": [
   "OLD_D18",
   "OLD_D6R"
@@ -3233,7 +3233,7 @@
    "OLD_D1R": {},
    "OLD_D20S": {},
    "OLD_D22": {
-    "_propnd": 18
+    "_propnd": 19
    },
    "OLD_D23": {},
    "OLD_D24": {},
@@ -3530,7 +3530,7 @@
    "OLD_D2G": {},
    "OLD_D2L": {
     "_clear": 4,
-    "_constfold": 37,
+    "_constfold": 38,
     "_exprenter": 5,
     "_exprfind": 8,
     "_vnumber": 1
@@ -3611,7 +3611,7 @@
     "_canopt": 8,
     "_checkuse": 37,
     "_clear": 69,
-    "_constfold": 116,
+    "_constfold": 117,
     "_ebbcall": 30,
     "_ebbclean": 7,
     "_ebbfix": 48,
@@ -4646,7 +4646,7 @@
    },
    "OLD_D20S": {},
    "OLD_D22": {
-    "_dconstlook": 6
+    "_dconstlook": 10
    },
    "OLD_D23": {},
    "OLD_D24": {
@@ -4731,7 +4731,7 @@
     "_bcon": 3,
     "_cmwalk": 47,
     "_constlook": 7,
-    "_dconstlook": 9,
+    "_dconstlook": 10,
     "_delquad": 8,
     "_delrun": 7,
     "_denorm": 13,

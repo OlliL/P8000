@@ -1,5 +1,5 @@
 {
- "commit": "d7558199",
+ "commit": "8a8cabc5",
  "defined_not_used": [],
  "modules": {
   "src/lib/libcisam/build/seg/audit.o": {
@@ -176,7 +176,9 @@
    "OLD_D62": {
     "_itcompare": 2
    },
-   "OLD_D63": {}
+   "OLD_D63": {
+    "_itcompare": 4
+   }
   },
   "src/lib/libcisam/build/seg/key.o": {
    "OLD_D1": {

@@ -291,6 +291,8 @@ def lines(body, lo, hi, seg, note, bounds):
             pc += 2
             continue
         ops = []
+        if i.mn == 'epu':                     # a floating point instruction: its words are the instruction
+            ops.append(' '.join('%04x' % w for w in i.words))
         for op in i.ops:
             if op.kind == 'rel' and lo <= op.a < hi:
                 ops.append('.+%d' % (op.a - lo))      # inside the function: from its start
@@ -310,7 +312,7 @@ def lines(body, lo, hi, seg, note, bounds):
 def compare(store, base, var):
     """{function: lines} of the functions of the measurement object var that differ from base in their normal form
     (a function on one side only: all its lines; the data: its differing words); cached by the two sha1"""
-    key = ms.key_of({'compare': base, 'with': var, 'v': 4})
+    key = ms.key_of({'compare': base, 'with': var, 'v': 5})
     hit = store.get(key)
     if hit is not None:
         return hit['diff']

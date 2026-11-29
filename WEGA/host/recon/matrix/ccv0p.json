@@ -1,5 +1,5 @@
 {
- "commit": "d7558199",
+ "commit": "8a8cabc5",
  "defined_not_used": [],
  "modules": {
   "src/cmd/cc/codgen/build/nonseg/allo3.o": {
@@ -3693,7 +3693,7 @@
     "_sectfull": 2
    },
    "OLD_D22": {
-    "_fltlab": 12
+    "_fltlab": 16
    },
    "OLD_D23": {},
    "OLD_D2A": {},
@@ -3965,7 +3965,7 @@
     "_offcon": 4
    },
    "OLD_D22": {
-    "_fincode": 3,
+    "_fincode": 5,
     "_isitfloat": 1
    },
    "OLD_D23": {},
@@ -4907,7 +4907,7 @@
     "_getstr": 4
    },
    "OLD_D22": {
-    "_doinit": 7
+    "_doinit": 8
    },
    "OLD_D23": {},
    "OLD_D2A": {
@@ -5201,7 +5201,7 @@
     "_sectfull": 2
    },
    "OLD_D22": {
-    "_fltlab": 12
+    "_fltlab": 16
    },
    "OLD_D23": {},
    "OLD_D2A": {},
@@ -5473,7 +5473,7 @@
     "_offcon": 4
    },
    "OLD_D22": {
-    "_fincode": 3,
+    "_fincode": 5,
     "_isitfloat": 1
    },
    "OLD_D23": {},
@@ -6416,7 +6416,7 @@
     "_getstr": 4
    },
    "OLD_D22": {
-    "_doinit": 7
+    "_doinit": 8
    },
    "OLD_D23": {},
    "OLD_D2A": {
