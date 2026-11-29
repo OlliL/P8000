@@ -45,12 +45,6 @@ rbusy(reg, type, sym, lv)
 				goto found;
 			}
 	}
-#ifdef OLD_D2TC
-	/* vc: a free word register (the low half of a result pair already given back: reclaim of gopt operand,
-	   p->in.sname - symtab) is taken */
-	if (cls == RCWORD && reg >= 0 && reg < R8 && getreg(RCWORD, reg, RJAM, sym) == reg)
-		return;
-#endif
 	cerror("rbusy: register to be made busy not found on rslist");
 found:
 	n->busy++;

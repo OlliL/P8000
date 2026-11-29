@@ -248,12 +248,6 @@ match(p, cookie)
 #endif
 		goto cont;
 	case UTYPE:
-#ifdef OLD_D3L
-		/* v0: a word cast of a global long is not taken from the register that holds the long */
-		if (p->in.op == SCONV && p->in.left->in.op == NAME && (p->in.left->in.type == LONG || p->in.left->in.type == ULONG) && p->in.type != LONG && p->in.type != ULONG &&
-		    p->in.left->in.sname->sclass != PARAM && p->in.left->in.sname->sclass != AUTO && p->in.left->in.sname->sclass != REGISTER)
-			goto cont;
-#endif
 		if (p->in.left->in.op == NAME)
 			goto fxl;
 		if (p->in.left->in.op == SCONV && p->in.left->in.left->in.op == NAME)

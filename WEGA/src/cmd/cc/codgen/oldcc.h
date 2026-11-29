@@ -30,7 +30,6 @@
 #define OLD_D2XP	/* OLD_D2X not into the pair of a parameter (allo3.c; gopt nodeno) */
 #define OLD_DNR		/* the register records of gopt (F R S T: -O3, -O5) are not read, their code is left out (room: the text is near 64 KiB) */
 #define OLD_D14T	/* the temporaries of the arguments of a call are free again behind them (local3.c gencall; gopt initopts) */
-#define OLD_D2TC	/* rbusy takes a free word register instead of stopping (reclaim of gopt operand: p->in.sname - symtab) */
 #endif
 
 #ifdef OLD_V0A
@@ -43,6 +42,7 @@
 #define OLD_D65		/* the difference of two address constants of different names is not folded to 0 (optpre) */
 #define OLD_D66		/* the base copied from r0 for a structure copy: the even half of the pair a pair request would take (zzzcode ZS, getreg) */
 #define OLD_D18A	/* OLD_D18 not for the stores of the parameters at offset 0: @fp (regargs; ex) */
+#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
 #endif
 
 #ifdef OLD_V0P
@@ -64,7 +64,10 @@
 #define OLD_D16A	/* ++ of a frame slot by a constant, value to a temporary: load, increment, store (match) */
 #define OLD_D6S		/* an assignment of a register to itself prints nothing (match) */
 #define OLD_D12K	/* a double constant goes into the data at its statement (rddata, d12kout) */
-#define OLD_D3L		/* a word cast of a global long is not taken from the register that holds the long */
+#define OLD_D22		/* a double argument, parameter and result in rq4 (r4..r7); a floating compare without rounding */
+#define OLD_D2U		/* the right operand of a long multiplication wants no register (rallo) */
+#define OLD_D2W6	/* a pair asked for when rr2 and rr0 are taken: rr6 before rr4 (getreg) */
+#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
 #endif
 
 #ifdef OLD_V0
@@ -91,17 +94,13 @@
 #define OLD_D2V		/* OLD_D2R only when no lighter register is free (the address register competes by weight) */
 #define OLD_D2M		/* a word multiplied through a pair: the pair of its even register (allocreg) */
 #define OLD_D2P		/* OLD_D2L for pairs: an idle pair (rr0, rr2) that holds a name is free when it weighs less */
-#define OLD_D2U		/* the right operand of a long multiplication wants no register (rallo) */
 #define OLD_D2G		/* OLD_D2L: an idle word of the same weight as the free one wins */
 #define OLD_D5S		/* an element of a local array: (index + offset) + fp, the frame pointer added last (fixfld); so the address array + variable (mapregs) */
 #define OLD_D5T		/* a member of an element of a local array: its offset beside that of the array (mapregs, rallo) */
-#define OLD_D2W6	/* a pair asked for when rr2 and rr0 are taken: rr6 before rr4 (getreg) */
-#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
 #define OLD_D2Q		/* a long loaded through a pointer into the pair of its even address register, also when wanted (v0: chkout, libc ctime of 07/82) */
 #ifndef OLD_V0P
 #define OLD_D2QI	/* OLD_D2Q also when the odd partner is idle (given back; chkout getat) */
 #endif
-#define OLD_D22		/* a double argument, parameter and result in rq4 (r4..r7); a floating compare without rounding */
 #endif
 
 #if defined(OLD_V0) && !defined(OLD_V0P)
