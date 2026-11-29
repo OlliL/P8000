@@ -82,7 +82,7 @@ shipped:
 		adb) X="LIBU=/usr/lib/libu8000.a" ;; \
 		*) X="" ;; \
 		esac ; \
-		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all '$(SHIPCC)' $$X) ; \
+		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all '$(SHIPCC)' $$X) || exit 1 ; \
 	done
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a:
