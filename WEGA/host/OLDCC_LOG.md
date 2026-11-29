@@ -2800,3 +2800,20 @@ Each point as it stood, and where it went:
 - "Switches that stand on few functions, decisions": each state moved to the description of its switch in section 3
   (owner's exception, provisional, no source form found, no source form tried yet). "Not measurable alone" (OLD_D3K,
   OLD_D2V) and "act in v0p too" (OLD_D18, cparse OLD_D12) are in the generated table (`x`, the counts).
+
+## 2026-11-29 OLDCC.md section 3 in the order of the classes
+
+The classes stand in the order of their numbers (D65, D66, D67 had stood between D22 and D23). The switches of D3 (what codgen
+knows of a register) had stood inside "D2 Scratch registers": now a class D3 of their own, with the v1c switches OLD_D3H,
+OLD_D3W, OLD_D3Q; OLD_D2CW, OLD_D2CT, OLD_D2PW, OLD_D2QF went to D2 and OLD_D12R to D12, so "Switches without a class of
+their own" keeps OLD_D64 and OLD_DNR. Removed, as they stood:
+- "Register allocation of the old scc" (no switch, the general rule; it is in SYMPTOMS.md S-REG-VARS and KNOWLEDGE.md "codgen
+  fidelity"): "The register variables are assigned in declaration order from r13 downwards; an int or char takes one
+  register, a pointer or long the highest free aligned pair; a `register` parameter comes first. A leaf function puts them
+  into scratch registers. (Nonsegmented cc: from r14 downwards.)"
+- D2 "Open: ld place_sec (`r8 = (secorg[j] - q->tsize) & 0xff00`: a new register for the `and`), chk_ranlib; register
+  variables of leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (cas)." and "Open: ld chk_ranlib
+  (`q = p` loads p from the frame ...); cas: `ld S0,r7` followed by `ld r7,S0`.": void, ld, sld and cas are byte-identical.
+- D2 "Popt, not a difference of the compiler: `rmove` replaces the load of the slot stored last, so `fprintf(..., l)` behind
+  `l = lab = getlab()` takes r2 (prtdcon); where comjump merged two arms first, rmove no longer knows the slot and the load
+  stays.": a symptom, in SYMPTOMS.md S-REG-SCRATCH.

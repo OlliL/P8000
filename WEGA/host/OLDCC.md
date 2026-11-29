@@ -102,8 +102,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1c (02/83, libcisam)
 
-- v1 with a code generator of its own (`OLDCC_SWITCHES_ccv1c.md`, `OLDCC_SWITCHES_sccv1c.md`; section 3, D63 and
-  "Switches without a class of their own"). Drivers `ccv1c`, `sccv1c`: `/lib/v1/cparse`, `/lib/v1c/codgen`, `/lib/v1/popt`
+- v1 with a code generator of its own (`OLDCC_SWITCHES_ccv1c.md`, `OLDCC_SWITCHES_sccv1c.md`; section 3, D2, D3
+  and D63). Drivers `ccv1c`, `sccv1c`: `/lib/v1/cparse`, `/lib/v1c/codgen`, `/lib/v1/popt`
   (segmented the s-passes).
 - Byte-identical: `/usr/lib/libcisam.a`, `slibcisam.a` (Library.SC 02/11/83); its switches
   under v1 change cp, ln, mv, rm, ld, strip, libl, libPW. Witnesses, counter-witnesses and what
@@ -362,14 +362,49 @@ Where a value goes:
   or the index is the low half of a product in that pair (gopt prcgraph).
 - v0p `OLD_D2X` (allocreg): a long result of a binary operator goes into the pair of its left operand first (defalign); not
   for shifts, whose count register would get the operand's pair.
-
-Open: ld place_sec (`r8 = (secorg[j] - q->tsize) & 0xff00`: a new register for the `and`), chk_ranlib; register variables of
-leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (cas).
-
 - vc `OLD_D2S` (allo3.c): a word in an odd register widened to long (SCONV) takes the lighter (rweight) of the pair getreg
   gives and its own pair, when its even half is free or idle: cas symtype (`unsigned n; ip->s_2 = n;`: r3 into rr2,
   `ldk r2,#0`); locadv (r7: getreg gives rr2, lighter than rr6, r7 keeps the parameter); asmins (r1: rr2 before rr0); not
   a byte (opshort: a new pair). Not in v0p (cparse and scparse lose genswitch and refid). The owner's exception for cas, provisional until every switch of vc that stands on few functions is checked against source forms again.
+- vc `OLD_D2FA` (regs3.c fixname, reader3.c): an assignment to an automatic variable names its register with the frame
+  place (rnassign: ~L1+off), but a later NAME of the variable is looked up by its symbol (regforsym), so sccvc never finds
+  it and loads it again (into rr0, the lighter idle pair: `inc r1,#12; ldl rr2,rr0`). The original finds a pointer or long
+  (pair) there (`ldl rr2,rr0; inc r3,#12`, `ldl rr0,rr2(#6)`), except (1) when a register is wanted for it (an argument:
+  loaded from the frame; betainit, rmrestorequad), (2) when the statement assigns to the variable (`q = q->next` reloads q;
+  initlive), (3) in a condition with || at the top (killdefs: not found, the name stays; linkreachdefs with && at the top finds it),
+  (4) for an operand of a binary operator (linkreachdefs `p != q` compares q from memory; only a name matched alone, LTYPE in
+  match, is looked up). Words are not looked up (findend
+  copies the word from its register). A parameter is found the same way (its frame name: fpsym2 for a parameter with sflags bit 3), but only in a pair named by
+  the assignment of a computed value (flag 0x0400; tmpsearch `p = p->next`), not after loading it (delquad) or after the
+  copy of a variable (delrun `q = r`). A store to a frame place clears that frame name in every register before the
+  new one is named (match3.c before allo; without it a stale name gave wrong code: `p = p->r; p->op = ...` read the old p). Source forms tried without it: clearblocks 10, solvereach 11, pralvars 9, none.
+  /lib/gopt clearblocks, marklpblocks, pralvars, solvelive, solvereach, liveonexit.
+  Neutral on cas.
+- vc `OLD_D2XP` (allo3.c, changes OLD_D2X, which has no witness in cas): a long (pair) result of a binary operator does not
+  go into the pair of its left operand when that is the register of a parameter (nodeno `c = q + 6`: `ldl rr2,rr6;
+  inc r3,#6`, sccvc `ldl rr6,rr6; inc r7,#6` destroyed q). /lib/gopt nodeno, fndparm; checkops 21 -> 15, qmkstore 19 -> 14.
+  Neutral on cas.
+- v0a `OLD_D2NS` (rnassign): a word stored to a global is not remembered in its register (the stores' counterpart of
+  `OLD_D2N`): ex vopen `WTOP = p; WLINES = WBOT - WTOP + 1` (`sub r2,_WTOP`), YANKreg, YANKline; ex 352 -> 355. With
+  v0 the bench gets 3 lines worse in pack packfile (a pair rr0 for rr2, the same wrong choice the function already has
+  elsewhere), the tree units unchanged: so v0a only. Kept named but not found by symreg instead: ex -28 (refuted).
+- vc `OLD_D2TC` (rbusy): a free word register is taken instead of stopping with "not found on rslist" (the reclaim of
+  `opnd.w4 = p->in.sname - symtab` in gopt operand asks for r1, the low half of a result pair already given back). Without
+  it the vc scodgen stops on gopt quads2.c (compiler error).
+- v1 `OLD_D2CW` (scodgen, allo3.c allocreg, segmented v1): the copy of a word of a register variable pair (`(int)x` of a
+  pointer in rr12: `ld r2,r13`) holds no name, so the next value takes r2 again (slibPW move: `ldb rl2,@rr12`). The
+  narrow form of v0's `OLD_D2C` copy rule: for every register copy it costs slibPW regex, xalloc, xlink, xwrite (copies of
+  parameters, of an int register variable); the limits come from these measurements.
+- v1c `OLD_D2CT` (codgen, scodgen; allo3.c): a copy takes over a register given out in the last condition; segmented the
+  address pair is taken as it is.
+- v1c `OLD_D2PW` (codgen; allo3.c): a register copy wanted in a busy register goes to the other half of its pair.
+- `OLD_D2QF` (codgen, allo3.c `d2qfree`: the word register r is busy once and its partner r + 1 is free): no switch of a
+  version, `oldcc.h` defines it with `OLD_D2Q` or `OLD_D2M`, which share the helper.
+
+### D3 What codgen knows of a register: reloads
+
+All in codgen.
+
 - v1 `OLD_D3` (cbranch): at the join label of `&&` and `||` the shipped codgen gives the idle registers back, the old one keeps
   them with their contents. ld init_entry, dseek.
 - v1 `OLD_D3B` (codgen only, not scodgen; reader3.c, the default case of cbranch, 2026-11-28): when the whole condition of a
@@ -417,28 +452,6 @@ leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (c
   those only a long parameter still gets its home in the frame (notoff), not a pointer (a pair in segmented code: vc gopt
   canopt, denorm, islive, the frame slot of the pointer is reserved, rr6 is not stored). At a label no jump has named (a loop head) all jump
   records are forgotten. With two jumps (buildtree, an `&&`) the original reloads.
-- vc `OLD_D2FA` (regs3.c fixname, reader3.c): an assignment to an automatic variable names its register with the frame
-  place (rnassign: ~L1+off), but a later NAME of the variable is looked up by its symbol (regforsym), so sccvc never finds
-  it and loads it again (into rr0, the lighter idle pair: `inc r1,#12; ldl rr2,rr0`). The original finds a pointer or long
-  (pair) there (`ldl rr2,rr0; inc r3,#12`, `ldl rr0,rr2(#6)`), except (1) when a register is wanted for it (an argument:
-  loaded from the frame; betainit, rmrestorequad), (2) when the statement assigns to the variable (`q = q->next` reloads q;
-  initlive), (3) in a condition with || at the top (killdefs: not found, the name stays; linkreachdefs with && at the top finds it),
-  (4) for an operand of a binary operator (linkreachdefs `p != q` compares q from memory; only a name matched alone, LTYPE in
-  match, is looked up). Words are not looked up (findend
-  copies the word from its register). A parameter is found the same way (its frame name: fpsym2 for a parameter with sflags bit 3), but only in a pair named by
-  the assignment of a computed value (flag 0x0400; tmpsearch `p = p->next`), not after loading it (delquad) or after the
-  copy of a variable (delrun `q = r`). A store to a frame place clears that frame name in every register before the
-  new one is named (match3.c before allo; without it a stale name gave wrong code: `p = p->r; p->op = ...` read the old p). Source forms tried without it: clearblocks 10, solvereach 11, pralvars 9, none.
-  /lib/gopt clearblocks, marklpblocks, pralvars, solvelive, solvereach, liveonexit.
-  Neutral on cas.
-- vc `OLD_D2XP` (allo3.c, changes OLD_D2X, which has no witness in cas): a long (pair) result of a binary operator does not
-  go into the pair of its left operand when that is the register of a parameter (nodeno `c = q + 6`: `ldl rr2,rr6;
-  inc r3,#6`, sccvc `ldl rr6,rr6; inc r7,#6` destroyed q). /lib/gopt nodeno, fndparm; checkops 21 -> 15, qmkstore 19 -> 14.
-  Neutral on cas.
-- v0a `OLD_D2NS` (rnassign): a word stored to a global is not remembered in its register (the stores' counterpart of
-  `OLD_D2N`): ex vopen `WTOP = p; WLINES = WBOT - WTOP + 1` (`sub r2,_WTOP`), YANKreg, YANKline; ex 352 -> 355. With
-  v0 the bench gets 3 lines worse in pack packfile (a pair rr0 for rr2, the same wrong choice the function already has
-  elsewhere), the tree units unchanged: so v0a only. Kept named but not found by symreg instead: ex -28 (refuted).
 - v0a `OLD_D3AC` (delay): an int parameter converted to a char (a cast, or the right side of a char
   assignment) is forgotten in its register, so its low byte is read from its frame home (ex tailspec `foocmd[0] = c`:
   `ldb rl2,1(r15)`). Witness: ex tailspec only. With v0 the programs of the tree (162 functions), the bench and xstr
@@ -449,16 +462,14 @@ leaf functions in scratch registers (sld); rr0 where the shipped cc takes rr4 (c
   `natural(loc)` is `ld r7,r6`. Not in the condition of a `?:`; its arms do not take a parameter from the wanted register (regof).
   An idle parameter in the register the argument is wanted in that the argument does not use goes back to the free list
   (gopt setposition: X in rr2, the second argument wanted in r3: the index is computed in rr2, `ld r3,r2; mult rr2`).
-
-Popt, not a difference of the compiler: `rmove` replaces the load of the slot stored last, so `fprintf(..., l)` behind
-`l = lab = getlab()` takes r2 (prtdcon); where comjump merged two arms first, rmove no longer knows the slot and the load stays.
-
-Open: ld chk_ranlib (`q = p` loads p from the frame, `p + n` uses r7 right after: guess, a parameter of another type, see longswap in OLDCC_LOG.md); cas: `ld S0,r7`
-followed by `ld r7,S0`.
-
-- vc `OLD_D2TC` (rbusy): a free word register is taken instead of stopping with "not found on rslist" (the reclaim of
-  `opnd.w4 = p->in.sname - symtab` in gopt operand asks for r1, the low half of a result pair already given back). Without
-  it the vc scodgen stops on gopt quads2.c (compiler error).
+- v1c `OLD_D3H` (codgen, scodgen; allo3.c, reader3.c): a register given out inside a condition that holds the frame home of
+  a parameter goes back at its end.
+- v1c `OLD_D3W` (codgen; reader3.c): at the end of a whole condition of `&&`, `||`, `!` and behind a `?:` condition the
+  idle word registers go back, pairs stay.
+- v1c `OLD_D3Q` (scodgen; reader3.c): behind the condition of a `?:` whose arm increments a pointer the busy pairs are free:
+  the old scodgen stores through the overwritten address pair.
+- The v1c switches are measured on libcisam.a and slibcisam.a; under v1 they change cp, ln, mv, rm, ld, strip, libl,
+  libPW. Witnesses, counter-witnesses and what was tried: `compare/libcisam/COMPILER.md`.
 
 ### D4 Spill of arguments
 
@@ -560,6 +571,9 @@ Not reproduced in v1: ld load1 (the store behind a dead `ldl rr4,rr2` shared wit
   instead of zeros in the data; a char, an array of chars and a float (not an array of floats) have `.even` on both sides (measured on the ZEUS cparse). Witness: local.
 - v0p `OLD_D12K` (codgen, reader3.c: d12kdata instead of rddata, a walk behind eread): a double constant goes into the data at its statement, not with the .D data at the head of
   the function (buildtree). The owner's exception (`OLDCC_LOG.md`).
+- vc `OLD_D12R` (scparse; scan1.c, code1.c): the static area of a function that returns a structure is zeros in the data,
+  written at the start of the next function (or at the end of the file), behind the function and its switch tables, not in
+  the bss (/lib/gopt constfold, 7:5904). Neutral on cas.
 
 ### D13 Pointer constants (old scc)
 
@@ -672,36 +686,6 @@ when it is the first one; the next word argument then takes r3. A double paramet
 double result comes back in rq4. The shipped compiler uses the EPU registers (f3 down). A floating compare with memory has no rounding `fld dbl`
 of the left operand. The shipped atof of /lib/cparse returns in rq4 as well.
 
-### D65 The difference of two address constants
-
-v0a `OLD_D65` (codgen, optpre/optpost of reader3.c, not in mip): the optim of codgen takes `x - x` for 0 (the WEGA rule of
-the MINUS case), and treeeq compares an ICON by lval and rval, not by its name; so `&a - &b` of two different globals at
-offset 0 is 0 in v0, v0p, v1 and the shipped codgen (wrong code; KNOWLEDGE.md quirks). The compiler of ex computes it
-(`ld r2,#_linebuf; sub r2,#_genbuf; add r2,r13`). optpre gives the right NAME rval 1 in front of optim (the ICON it
-becomes is then no copy of the left one), optpost gives it 0 again. Witness: ex dosub (`loc2 = sp + (linebuf - genbuf)`).
-
-### D66 The base register of a structure copy
-
-v0a `OLD_D66` (codgen, zzzcode ZS of local3.c, getreg): a structure copy of more than 4 bytes (ldir) whose destination address
-is in r0 copies it to another word register (r0 is no base, notoff). v0 takes it as any word (getreg, OLD_D2F: r1 first);
-the compiler of ex takes the even half of the pair a pair request would take (OLD_D2W6: rr6 before rr4), not a free word:
-setty `ld r4,r0` (r1, r6 and rr4 free), gTTY `ld r6,r0` (r1, rr4, rr6 free). Two witnesses, both in ex_put.c
-(`nttyc = ottyc`); ccv1 and the shipped cc do not load the destination into r0. ex 361 -> 363 of 394, none lost.
-
-### D67 An idle parameter word goes back before a word is taken
-
-v1r `OLD_D67` (codgen getreg, the switches of build/nonsegv1r in the Makefile): before any word register is taken, an idle
-word of r4 ... r7 that holds no name goes back to the free list when the other word of its pair is free, so the pair forms
-again and the word request splits the first free pair. od cput: `c &= 0377` loads the parameter from its frame home into r2;
-without the rule r6 is taken, the free half beside the idle r7 (the register of c at the entry). Not for r0 ... r3: an idle r2
-beside a free r3 stays (od main, line, putx, putn take r3, as the original). Unchanged by it: write, rmdir and the 17 libc modules
-of ccv1r.
-
-v1l `OLD_D67S` (lcl3.c gswitch, with OLD_D67): the register of the switch value, when it is still in the use list at the dispatch
-behind the bodies, is taken there (busy), so OLD_D67 does not give it back with its free mate (lex space: the table address in
-the free r7, `cpir r6,@r7,r2`); when the bodies have given it back (usescape: the `||` and the temporaries), the dispatch takes rr2
-(`cpir r6,@r2,r3`). In the bodies OLD_D67 gives the idle TEMP back (usescape `c -= '0'` in r2, not r7). OLD_D2T without its getreg.
-
 ### D23 Zero addend
 
 v0p `OLD_D23` (codgen, optim, mapregs): the optim of codgen does not take a zero addend away, so `(rv >> 8) - 1 + 1`, which cparse folds to
@@ -751,7 +735,6 @@ default of `switch (c)` at the end of the `%` block is not taken as the back jum
 tests). The owner's exception for cas, provisional (as `OLD_D2S`). Labels made unnamed by refcount itself (a jump moved to the last label of a run) go as
 before: with them kept, genb, genw and 14 more lose their `for` inversion.
 
-
 ### D50 The loop inversion goes on at the target of a jump
 
 vc `OLD_D50` (popt z21.c, codemove, loop inversion). At a jump back to a label that is fallen into, the shipped popt
@@ -785,7 +768,6 @@ unconditional jump (that one takes the block: gopt almap, the done block behind 
 straight block), the block does not end in a jump back in front of it, and at least three jumps name its label (cas
 iputexpr, sputexpr: the merged tail of a switch, named by two jumps, stays at the first one). The owner's exception for cas, provisional (as `OLD_D2S`).
 
-
 ### D52 A conditional expression in front of the function exit
 
 v1 `OLD_D52` (popt z21.c, codemove; popt and spopt of v1, not of v1r: od putn needs the move it leaves out). For `c ? a : b` as the last code in front of the function exit
@@ -799,7 +781,6 @@ test, the `_flsbuf` arm falls into the exit). Without the limits the rule change
 of 142 translations of libc, oldlibc, ld and cmd sources by ccv1; with all limits one, strncmp of the shipped libc,
 which v1 does not build). Another limit: A is more than one instruction (regex of libPW, `return(!af)`: A `ldk r2,#1` and Y `ldk r2,#0` stay;
 strncmp of the shipped libc, A `sub r2,r2`, falls out too).
-
 
 ### D53 No temporary for a return value in a function with a large frame
 
@@ -821,12 +802,6 @@ takes the bytes of `&x`). No form of the body of swap gives it without the switc
 first parameter whatever the body: `t + maxoff` is 0 there). The owner's exception for vl, provisional until it is checked
 against source forms.
 
-### Register allocation of the old scc
-
-The register variables are assigned in declaration order from r13 downwards; an int or char takes one register, a pointer or long the highest
-free aligned pair; a `register` parameter comes first. A leaf function puts them into scratch registers. (Nonsegmented cc: from r14 downwards.)
-
-
 ### D61 The float need of a binary node
 
 v1 `OLD_D61` (codgen, scodgen; order3.c sucomp). The last case of sucomp takes the float need `fsu` of a binary node by
@@ -844,6 +819,7 @@ shipped rule rounds the register first (`fld dbl, f2,f2` before `fcpd f2,mem`), 
 float compare with memory of libm.a and slibm.a (asin, fmod, hypot, tanh, pow, jn and the rest).
 
 Neither switch changes a program of v1 that was byte-identical before (checkall).
+
 ### D63 A float widened to double stays a conversion
 
 v1c `OLD_D63` (codgen, scodgen; reader3.c optpre: hidden from rmconv). The shipped codgen drops a conversion float to double over an operand
@@ -852,28 +828,38 @@ memory). The v1 codgen keeps the conversion: both operands have the float need 1
 (`flds f0,f1; flds f1,f2`) and rule 051 compares the registers (`fcpx f0,f1`). A double operand has no conversion and still
 goes against memory. Witness: itcompare of libcisam.a and slibcisam.a (FLOATTYPE, `if (f1 < f2) ... else if (f1 > f2)`).
 
+### D65 The difference of two address constants
+
+v0a `OLD_D65` (codgen, optpre/optpost of reader3.c, not in mip): the optim of codgen takes `x - x` for 0 (the WEGA rule of
+the MINUS case), and treeeq compares an ICON by lval and rval, not by its name; so `&a - &b` of two different globals at
+offset 0 is 0 in v0, v0p, v1 and the shipped codgen (wrong code; KNOWLEDGE.md quirks). The compiler of ex computes it
+(`ld r2,#_linebuf; sub r2,#_genbuf; add r2,r13`). optpre gives the right NAME rval 1 in front of optim (the ICON it
+becomes is then no copy of the left one), optpost gives it 0 again. Witness: ex dosub (`loc2 = sp + (linebuf - genbuf)`).
+
+### D66 The base register of a structure copy
+
+v0a `OLD_D66` (codgen, zzzcode ZS of local3.c, getreg): a structure copy of more than 4 bytes (ldir) whose destination address
+is in r0 copies it to another word register (r0 is no base, notoff). v0 takes it as any word (getreg, OLD_D2F: r1 first);
+the compiler of ex takes the even half of the pair a pair request would take (OLD_D2W6: rr6 before rr4), not a free word:
+setty `ld r4,r0` (r1, r6 and rr4 free), gTTY `ld r6,r0` (r1, rr4, rr6 free). Two witnesses, both in ex_put.c
+(`nttyc = ottyc`); ccv1 and the shipped cc do not load the destination into r0. ex 361 -> 363 of 394, none lost.
+
+### D67 An idle parameter word goes back before a word is taken
+
+v1r `OLD_D67` (codgen getreg, the switches of build/nonsegv1r in the Makefile): before any word register is taken, an idle
+word of r4 ... r7 that holds no name goes back to the free list when the other word of its pair is free, so the pair forms
+again and the word request splits the first free pair. od cput: `c &= 0377` loads the parameter from its frame home into r2;
+without the rule r6 is taken, the free half beside the idle r7 (the register of c at the entry). Not for r0 ... r3: an idle r2
+beside a free r3 stays (od main, line, putx, putn take r3, as the original). Unchanged by it: write, rmdir and the 17 libc modules
+of ccv1r.
+
+v1l `OLD_D67S` (lcl3.c gswitch, with OLD_D67): the register of the switch value, when it is still in the use list at the dispatch
+behind the bodies, is taken there (busy), so OLD_D67 does not give it back with its free mate (lex space: the table address in
+the free r7, `cpir r6,@r7,r2`); when the bodies have given it back (usescape: the `||` and the temporaries), the dispatch takes rr2
+(`cpir r6,@r2,r3`). In the bodies OLD_D67 gives the idle TEMP back (usescape `c -= '0'` in r2, not r7). OLD_D2T without its getreg.
+
 ### Switches without a class of their own
 
-- v1 `OLD_D2CW` (scodgen, allo3.c allocreg, segmented v1): the copy of a word of a register variable pair (`(int)x` of a
-  pointer in rr12: `ld r2,r13`) holds no name, so the next value takes r2 again (slibPW move: `ldb rl2,@rr12`). The
-  narrow form of v0's `OLD_D2C` copy rule: for every register copy it costs slibPW regex, xalloc, xlink, xwrite (copies of
-  parameters, of an int register variable); the limits come from these measurements.
-- v1c `OLD_D3H` (codgen, scodgen; allo3.c, reader3.c): a register given out inside a condition that holds the frame home of
-  a parameter goes back at its end.
-- v1c `OLD_D2CT` (codgen, scodgen; allo3.c): a copy takes over a register given out in the last condition; segmented the
-  address pair is taken as it is.
-- v1c `OLD_D3W` (codgen; reader3.c): at the end of a whole condition of `&&`, `||`, `!` and behind a `?:` condition the
-  idle word registers go back, pairs stay.
-- v1c `OLD_D2PW` (codgen; allo3.c): a register copy wanted in a busy register goes to the other half of its pair.
-- v1c `OLD_D3Q` (scodgen; reader3.c): behind the condition of a `?:` whose arm increments a pointer the busy pairs are free:
-  the old scodgen stores through the overwritten address pair.
-- The v1c switches are measured on libcisam.a and slibcisam.a; under v1 they change cp, ln, mv, rm, ld, strip, libl,
-  libPW. Witnesses, counter-witnesses and what was tried: `compare/libcisam/COMPILER.md`.
-- `OLD_D2QF` (codgen, allo3.c `d2qfree`: the word register r is busy once and its partner r + 1 is free): no switch of a
-  version, `oldcc.h` defines it with `OLD_D2Q` or `OLD_D2M`, which share the helper.
-- vc `OLD_D12R` (scparse; scan1.c, code1.c): the static area of a function that returns a structure is zeros in the data,
-  written at the start of the next function (or at the end of the file), behind the function and its switch tables, not in
-  the bss (/lib/gopt constfold, 7:5904). Neutral on cas.
 - vc `OLD_D64` (spopt, z22.c memreg): the offset of `|_stkseg+~L1+4|(fp)` is taken behind `~L1`; the shipped spopt reads
   `+~L1` as 0, so every store to a frame slot clears every register known to hold a frame slot (/lib/gopt domspace keeps b
   in r3). Neutral on cas.
