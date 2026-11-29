@@ -2775,3 +2775,28 @@ Not in the columns: `OLD_D61` (D61) and `OLD_D62` (D62) of v1: every C member of
 fmod, gamma, hypot, j0, j1, jn, log, pow, sin, sinh, tan, tanh; D61 only where a float expression is deep enough). `OLD_D52`
 of v1: allprint of `/lib/libl.a` and `/lib/slibl.a`; its limit "A more than one instruction": regex of `/usr/lib/libPW.a` and
 `slibPW.a` (`__cclass`). The D20 rows of libPW: the limit of `OLD_D20` (a block label named by more than 3 jumps moves). `OLD_D2CW` (D2) of v1: move of `/usr/lib/slibPW.a`. `OLD_D63` (D63) of v1c: item of `/usr/lib/libcisam.a` and `slibcisam.a`.
+
+## 2026-11-29 OLDCC.md section 5 (open questions) answered and removed
+
+Each point as it stood, and where it went:
+- "v1: ld place_sec and chk_ranlib (D2, D3), load2td (code motion), load1": answered, /bin/ld is byte-identical with ccv1
+  (all functions exact; chk_ranlib by an odd form, compare/ld/findings.json). The lines of section 2 "ld: 55 of 59 ..." and
+  "the libc part not linked yet: write; rmdir main differs by D4 and D18" were stale too (write, rmdir byte-identical
+  with v1r) and are gone.
+- "v0: the open forms of its bench": no longer a question. The bench is System III source that WEGA changed; every
+  program of v0 in the tree is byte-identical (dc, ranlib, sum, mkdir, bc, chkout and the libc-v1 modules).
+- "Whether the programs of v1 had the old cas": answered: the programs of v1 are byte-identical with the shipped
+  `/bin/cas` (ld, sh, csh, mv, rm, size, strip and others).
+- "Why the old cas optimizes at 176 to 179 entries, and why at a `{`": the rule is measured and built (`OLD_CAS`, D17);
+  why the old cas had these limits cannot be read from any binary or document we have. Stated in D17, not a question.
+- "The compiler of 08/22/83 .. 09/01/83 (sh: slots with the shipped D12)": answered for sh: service.c (08/22/83) is
+  built by vm (ccvm), the rest of sh by v1 (src/cmd/sh/Makefile); the Dating table names it. kdb and fsdb are not built.
+- "The times of D3 and D20 (no mark read from a binary yet)": no longer needed. A version is chosen by measuring the
+  version of the date and its neighbours (SYMPTOMS.md, S-COMP-VERSION); what is known: OLD_D20 is in the popt of v1, not of
+  v1r (od, dd), OLD_D3 in the codgen of v1, v1c, v1q, v1l and vk.
+- "The rule of the spill of arguments (D4)": the two cases named are explained: libc swap `0(r15)` is OLD_D57, the
+  spill-slot read of sld is the type rule of regforsym (S-REG-RELOAD). Written into D4.
+- "The classes of cas and ranlib were read by masked or pattern comparison": void, both are byte-identical.
+- "Switches that stand on few functions, decisions": each state moved to the description of its switch in section 3
+  (owner's exception, provisional, no source form found, no source form tried yet). "Not measurable alone" (OLD_D3K,
+  OLD_D2V) and "act in v0p too" (OLD_D18, cparse OLD_D12) are in the generated table (`x`, the counts).

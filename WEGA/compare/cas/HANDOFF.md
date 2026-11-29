@@ -249,4 +249,4 @@ checkall and the vc matrix.
   `for (p = list; p; p = p->n_next)` has 12 lines under D50/D51: the classic inversion at the step label (back jump of
   case 0x19, next label the code behind the loop) must not be made; `goto done` with D49 prevents it now. Two limits of
   the inversion tried, both change other modules (OLDCC_LOG 2026-11-14).
-- D45, D20S, D49, D50, D51 have one witness each; the owner's rule for such switches (OLDCC.md, section 5) stands.
+- D45, D20S, D49, D50, D51 have one witness each; the owner's rule for such switches (OLDCC.md, section 3, at each switch) stands.

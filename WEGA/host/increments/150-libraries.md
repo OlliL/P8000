@@ -25,7 +25,7 @@ libraries of the old programs from C where a compiler gives them.
 - Open in `/lib` (2026-11-15): `mcrt0.o`, `smcrt0.o`, `scnvt.o`, `sdoprnt.o`, `slibm.a` and others (COVERAGE); `/usr/lib`:
   e.g. `slibmp.a`.
 - oldlibc: 13 `.s` (90 of 103 modules from C); oldslibc: 18 `.s` (1 of 19 from C), never tried from C.
-- vl keeps two switches with one witness (`OLD_D53`, `OLD_D57`, owner's exception, `host/OLDCC.md` section 5).
+- vl keeps two switches with one witness (`OLD_D53`, `OLD_D57`, owner's exception, `host/OLDCC.md` section 3, D53 and D57).
 
 ## Steps
 

@@ -24,7 +24,7 @@ libc.a, crt0.o, slibc.a, scrt0.o, libl.a, slibl.a, ncform, liby.a, sliby.a: ever
 ## Open
 
 The plan: `host/increments/` (150 the other libraries and objects). vl keeps two switches with one witness
-(`OLD_D53`, `OLD_D57`; owner's exception, `host/OLDCC.md` section 5).
+(`OLD_D53`, `OLD_D57`; owner's exception, `host/OLDCC.md` section 3, D53 and D57).
 
 ## Measuring a member
 
