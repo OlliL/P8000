@@ -100,7 +100,7 @@ subr.o: ../subr.c
 	$(SCC) $(SCCFLAGS) -c ../subr.c
 symbols.o: ../symbols.c
 	$(SCC) $(SCCFLAGS) -c ../symbols.c
-ssymtab.o: ../ssymtab.c
+ssymtab.o: ../ssymtab.c ../plzperm.h
 	$(SCC) $(SCCFLAGS) -c ../ssymtab.c
 table1.o: ../table1.c
 	$(SCC) $(SCCFLAGS) -c ../table1.c

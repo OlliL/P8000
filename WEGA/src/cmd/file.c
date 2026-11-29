@@ -18,7 +18,9 @@ static char sccsid[] = "@[$]file.c\t1.2  07/24/82 00:15:39 - 87wega3.2";
 
 #define	BUFSZ	1024
 
+int in;
 int i  = 0;
+char buf[BUFSZ];
 char *fort[] = {
 	"function","subroutine","common","dimension","block","integer",
 	"real","data","double",0};
@@ -46,8 +48,6 @@ char *z8name = "Z8";
 char *z80name = "Z80";
 char *nstrip = ",not stripped";
 int	ifile;
-char buf[BUFSZ];
-int in;
 
 main(argc, argv)
 char **argv;

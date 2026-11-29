@@ -2858,3 +2858,24 @@ their own" keeps OLD_D64 and OLD_DNR. Removed, as they stood:
   /lib/cpp (with the EPU names; 42 without). dcheck stays exact (no long name). /bin/as itself keeps a name of 12
   characters whole (probe.sh): the names of the old compilers were cut to 8 before or in their assembler (not known
   where). asorder.py cuts by default (-l: whole).
+
+## 2026-11-29 the PLZ order is per program: -H of the old cas
+
+- With the PLZ order always on in the old cas (checkall): 957 of 973 identical; cas, chkout, dc, ex (edit, vi, view),
+  clist, codgen, scodgen, cparse, scparse, gopt, popt, spopt, ranlib differ in bss addresses only. whereis differed
+  until the names compare exactly (`_bflag` in data, `_Bflag` in bss share the first slot).
+- ranlib, chkout (v0), clist (v0p): the bss of the original is the order of the declarations; no order of a source gives
+  increasing PLZ slots (single modules, chkout both module splits). Built with the shipped /bin/cas they are identical
+  (the jump rules of the old cas do not show); clist also with v0; ranlib and chkout only with v0 (v0p: 5 and 11 blocks);
+  cpp and find only with v0p (v0: 3 blocks, the reloads `ld r7,0(r15)`).
+- The passes: the original order of codgen (98 commons) has 42 increasing runs of PLZ slots with 15 modules, cparse about
+  30 with about 10, popt about 15 with 4: not the PLZ order in any layout of the declarations.
+- The crt0 text tells nothing: in zeus321_root dcheck, whereis, pwd, chkout, dc, bc, mkstr are the same programs with
+  `COPR. 1981 ZILOG INC.`; WEGA patched it to `......1981 87wega3.2.` or `COPR. 1981 87wega3.2.`. ranlib of ZEUS is
+  another version (1.1 05/22/84), clist the same bytes.
+- dc with the System III dc.h: one common off (`_dummy` at slot 500 before `_symlst`; the original needs 500 taken and
+  594 free); the 22 directives of /bin/cas (its keyword table: 403 words, the others are those of as) do not take 500.
+- So: `-H` of the old cas (owner 2026-11-29: no options per compiler version), set per program by `PLZ = -:a-H`; dcheck.c
+  (V7 order) and cpp.c (System III positions of every common) byte-identical with it; a full table (old_max.s of
+  casold: 1828 labels) writes the names without a slot behind (guess).
+

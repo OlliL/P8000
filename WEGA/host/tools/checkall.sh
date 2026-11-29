@@ -287,6 +287,8 @@ build 'lib (make shipinstall)' $T/shipped/WEGA/src/lib shipinstall PREFIX=$T/shi
 Z8K_OVERLAY=$T/shiplayer; export Z8K_OVERLAY
 build 'cmd (make shipped)' $C shipped
 unset Z8K_OVERLAY
+# the option of the old cas for the PLZ order (-:a-H of ccv0/ccv0p, src/cmd/Makefile PLZ) has no place in the shipped build
+if grep -q -e '-:a-H' -e ' -H ' $T/shipped.log; then result 'shipped build: no -H' fail "see $T/shipped.log"; fi
 : > $T/hostbuild.log
 for p in cpp ar binutils cc popt codgen gopt cparse cas ld; do
 	make -C $T/shipped/WEGA/host $p >> $T/hostbuild.log 2>&1

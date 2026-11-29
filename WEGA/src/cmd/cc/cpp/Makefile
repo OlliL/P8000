@@ -10,6 +10,9 @@ CAS = cas
 LD = ld
 YACC = yacc
 CFLAGS = -O -I../../../head/oldv7
+# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17): the commons of cpp.c stand as in
+# System III; make shipped: empty
+PLZ = -:a-H
 PREFIX = /
 STRIP = strip
 CRT = ../../../lib/libc/nonseg/crt
@@ -25,7 +28,7 @@ cpp: crt0.o $(COBJS) $(LIBC)
 	$(LD) -e start crt0.o $(COBJS) $(LIBC) -o $@
 
 cpp.o: cpp.c
-	$(CC) $(CFLAGS) -c cpp.c
+	$(CC) $(PLZ) $(CFLAGS) -c cpp.c
 
 cpy.o: cpy.c yylex.c
 	$(CC) $(CFLAGS) -c cpy.c

@@ -118,6 +118,117 @@ blkslot(void)
 }
 
 /* enter a name that is not in the table yet; returns the index of the new entry */
+#ifdef OLD_CAS
+/*
+ * The symbol table of the assembler of the old compilers (../OLDCC.md D17; src/cmd/cas/ssymtab.c): the object lists the
+ * symbols in the order of the slots of the hash table of the PLZ assembler /bin/as (../recon/asorder.py): 2039 slots,
+ * the hash of the length byte and the characters, open addressing with the step 47, the permanent names of as first. A
+ * name of a module counts with its first 8 characters (a permanent one whole).
+ */
+#include "../../src/cmd/cas/plzperm.h"
+#define PLZN	2039
+#define PLZSTEP	47
+
+int plzslot[PLZN];		/* the entry in a slot + 1; a permanent name: -1 */
+int plzidx[PLZN];		/* the symbol table index of an entry */
+int plzdup[PLZN];		/* the next entry of the same slot + 1 */
+int nplz;			/* entries */
+extern int hflag;
+char plzover[PLZN];		/* an entry without a slot */
+static int plzon;
+
+static int
+plzlen(const char *s, int perm)
+{
+	int n;
+
+	for (n = 0; (perm || n < 8) && s[n]; n++)
+		;
+	return (n);
+}
+
+static int
+plzhash(const char *s, int perm)
+{
+	unsigned h, k, c;
+	int n, low;
+
+	n = plzlen(s, perm);
+	k = ((n & 0x5f) - 0xda) & 0xff;
+	h = k;
+	for (low = 0; n > 0; n--, s++) {
+		c = ((*s & 0x5f) - 0xda) & 0xff;
+		k = low ? (k & 0xff00) | c : (k & 0x00ff) | (c << 8);
+		low = !low;
+		h = (h + k) & 0xffff;
+	}
+	return (h % PLZN);
+}
+
+static int
+plzeq(const char *a, int pa, const char *b, int pb)
+{
+	int n;
+
+	n = plzlen(a, pa);
+	if (n != plzlen(b, pb))
+		return (0);
+	for (; n > 0; n--, a++, b++)
+		if (pa && pb ? (*a & 0x5f) != (*b & 0x5f) : *a != *b)	/* the names of a module: exact (_bflag, _Bflag) */
+			return (0);
+	return (1);
+}
+
+/* the slot of name: the one that holds it, or the free one it goes into; a name of the module that is a permanent one
+   gets a slot of its own (it is written) */
+static int
+plzlook(const char *name, int perm)
+{
+	int i, n, e;
+
+	i = plzhash(name, perm);
+	for (n = 0; (e = plzslot[i]) != 0; n++) {
+		if (n == PLZN)
+			return (-1);	/* the table is full */
+		if (e < 0 ? perm && plzeq(plzperm[-e - 1], 1, name, perm) : plzeq(symname(stabp(plzidx[e - 1])), 0, name, perm))
+			break;
+		i = (i + PLZSTEP) % PLZN;
+	}
+	return (i);
+}
+
+/* a new symbol: its entry, in the slot of its name */
+static void
+plzadd(int idx, const char *name)
+{
+	int i, e;
+
+	if (!plzon) {
+		plzon = 1;
+		for (e = 0; plzperm[e]; e++) {
+			i = plzlook(plzperm[e], 1);
+			if (i >= 0 && plzslot[i] == 0)
+				plzslot[i] = -e - 1;
+		}
+	}
+	if (nplz >= PLZN)
+		error(4, "symbol table full\n");
+	plzidx[nplz] = idx;
+	i = plzlook(name, 0);
+	if (i < 0)	/* no slot left (more names than as could hold: old_max.s of the casold corpus; what the old assembler did
+			   then is not known): written behind the others, in the order of entry */
+		plzover[nplz] = 1;
+	else if (plzslot[i] == 0)
+		plzslot[i] = nplz + 1;
+	else if ((e = plzslot[i]) > 0) {	/* the name again (another block): behind the others */
+		while (plzdup[e - 1])
+			e = plzdup[e - 1];
+		plzdup[e - 1] = nplz + 1;
+	}
+	nplz++;
+}
+#endif
+
 int
 stenter(const char *name, int mode)
 {
@@ -133,6 +244,10 @@ stenter(const char *name, int mode)
 			p->s_7 = 0;
 			p->s_8 = 0;
 			hashtab[h] = stidx(p);
+#ifdef OLD_CAS
+			if (hflag)
+				plzadd(hashtab[h], name);
+#endif
 			return (hashtab[h]);
 		}
 		p2 = stalloc(16);
@@ -150,6 +265,10 @@ stenter(const char *name, int mode)
 			p2->s_12 = blklevel;
 		}
 		hashtab[h] = stidx(p2);
+#ifdef OLD_CAS
+		if (hflag)
+			plzadd(hashtab[h], name);
+#endif
 		return (hashtab[h]);
 	}
 	p = stalloc(10);

@@ -276,12 +276,24 @@ stabout(int tag)
 }
 
 /* the symbol file of pass 1 into the symbol table of the object file */
+#ifdef OLD_CAS
+/* the symbols are written in the order of the slots of the PLZ table (ssymtab.c, plzadd): kept here by their entry */
+extern int plzslot[], plzidx[], plzdup[], nplz;
+extern char plzover[];
+static int32_t plzval[2039];
+static int plzsect[2039];
+static char plzhas[2039];
+#endif
+
 void
 osymout(void)
 {
 	int idx, n, tag, flags, t, sect;
 	int32_t v;
 	struct sym *sp, *ip;
+#ifdef OLD_CAS
+	int e, sl;
+#endif
 
 	if (fseek(sfile, 0L, SEEK_SET) == -1) {
 		perror(sfname);
@@ -317,6 +329,16 @@ osymout(void)
 			else
 				v = ip->s_2;
 			sect = (uint16_t)ip->s_0 >> 8;
+#ifdef OLD_CAS
+			for (e = 0; e < nplz && plzidx[e] != idx; e++)
+				;
+			if (e < nplz) {	/* written below, in the order of the slots */
+				plzval[e] = v;
+				plzsect[e] = sect;
+				plzhas[e] = 1;
+				break;
+			}
+#endif
 			t = symtype(flags, ip, n);
 			sp = stabp(idx);
 			n += nlwrite(v, t, sect, symname(sp));
@@ -327,6 +349,25 @@ osymout(void)
 			break;
 		}
 	}
+#ifdef OLD_CAS
+	for (sl = 0; sl < 2039; sl++)
+		for (e = plzslot[sl]; e > 0; e = plzdup[e - 1])
+			if (plzhas[e - 1]) {
+				sp = stabp(plzidx[e - 1]);
+				ip = itabp(sp->s_8);
+				t = symtype(sp->s_7, ip, n);
+				sp = stabp(plzidx[e - 1]);
+				n += nlwrite(plzval[e - 1], t, plzsect[e - 1], symname(sp));
+			}
+	for (e = 0; e < nplz; e++)
+		if (plzover[e] && plzhas[e]) {
+			sp = stabp(plzidx[e]);
+			ip = itabp(sp->s_8);
+			t = symtype(sp->s_7, ip, n);
+			sp = stabp(plzidx[e]);
+			n += nlwrite(plzval[e], t, plzsect[e], symname(sp));
+		}
+#endif
 	hdr.s_syms = n * NLISTSZ;
 }
 

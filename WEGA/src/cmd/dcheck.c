@@ -17,15 +17,20 @@ static char sccsid[] = "@[$]dcheck.c\t1.1  07/23/82 20:07:23 - 87wega3.2";
 
 struct	filsys	sblock;
 struct	dinode	itab[INOPB*NI];
-unsigned	nfiles;
-int	fi;
-ino_t	ilist[NB];
-int	nerror;
-ino_t	ino;
-int	headpr;
 daddr_t	iaddr[NADDR];
-char	*ecount;
+#ifdef SHIPPED
+ino_t	ilist[NB+1];	/* -i with NB numbers ends the list behind the array (KNOWLEDGE.md, quirks) */
+#else
+ino_t	ilist[NB];
+#endif
 
+int	fi;
+ino_t	ino;
+char	*ecount;
+int	headpr;
+unsigned	nfiles;
+
+int	nerror;
 daddr_t	bmap();
 long	atol();
 char	*malloc();

@@ -15,7 +15,8 @@ The symbol table of as (read from /bin/as, pass 1; the code of the hash at 0x532
 - hash: the name with its length byte in front (count = (length & 0x7f) + 1 bytes, the length byte included); each byte b
   gives c = ((b & 0x5f) - 0xda) & 0xff (letters folded to upper case); c goes alternately into the low and the high byte of
   a word k (the low byte first), and after each byte h += k (16 bits); the slot is h % 2039;
-- collisions: open addressing, the next slot is (slot + 47) % 2039;
+- collisions: open addressing, the next slot is (slot + 47) % 2039; the names compare exactly (the hash folds the case:
+  _bflag and _Bflag of whereis share the first slot, the second goes on; measured on the bss of /bin/whereis);
 - the table starts with the permanent names of the data of as (records of 7 bytes of attributes, then the length byte,
   the name in upper case and a pad byte that makes the record even, from 0x413 of the data; 441 names, ARRAY .. PROJ),
   entered in their order; without -f the EPU ranges are left out (EPU_RANGES);
@@ -84,7 +85,7 @@ def build(perm, names):
     tab = [None] * N
     for n in list(perm) + list(names):
         i = ashash(n)
-        while tab[i] is not None and tab[i].upper() != n.upper():
+        while tab[i] is not None and tab[i] != n:	# exact (_bflag and _Bflag of whereis are two)
             i = (i + STEP) % N
         if tab[i] is None:
             tab[i] = n

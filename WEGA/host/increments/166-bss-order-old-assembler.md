@@ -14,9 +14,11 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 
 ## Done when
 
-- The old cas writes the symbol table in the order of as (a switch of the old cas, measured: OLDCC.md section 3).
-- dcheck.c, cpp.c and codgen (and every other program of v0, v0a, v0p, vc that has a bss arrangement) in the natural
-  form; no bss*.c; byte-identical (checkall ALL OK); `oldcc.sh matrix` run; SYMPTOMS.md S-DATA-BSS updated.
+- The old cas writes the symbol table in the order of as with `-H` (per program, `PLZ` of the Makefiles; OLDCC.md D17). Done 2026-11-29.
+- The programs whose original bss is the PLZ order in their historical form: dcheck, cpp, pwd, tail, file, find, mkstr,
+  whereis, bc, chmod, clri, sum (done); dc is increment 172; byte-identical (checkall ALL OK); SYMPTOMS.md S-DATA-BSS updated. The programs
+  with the order of their declarations (ranlib, chkout, clist, cparse, codgen, popt, measured) keep their sources; bss3.c
+  stays (not the PLZ order in any layout).
 
 ## Read first
 
@@ -35,9 +37,8 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 ## Steps
 
 1. cpp: done (2026-11-29): the names cut to 8 characters; the System III order gives all 57.
-2. codgen: the commons as PCC has them (mfile2/common in the header of every module); the model over the modules in
-   link order (ld: first mention in link order).
-3. The switch in the old cas (src/cmd/cas, the build of old/cas; host/cas/casold), with plzsym.c as the base.
+2. codgen: measured 2026-11-29: its bss is not the PLZ order (42 increasing runs, 15 modules); nor cparse, popt.
+3. Done: `-H` of the old cas (src/cmd/cas, host/cas/casold), `-:a-H` through ccv0/ccv0p, `PLZ` in the Makefiles.
 4. The sources in the natural form, one program at a time, each byte-identical; then the list of all bss arrangements of
    the programs of the old compilers (grep "in the order of the original", bss*.c) worked off.
 5. Matrix, checkall, the documents (OLDCC.md section 3, SYMPTOMS.md, KNOWLEDGE.md).
@@ -45,8 +46,14 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 ## Decisions
 
 - Owner 2026-11-29: solve the bss order now; the PCC commons as PCC had them, the bss*.c files go.
+- Owner 2026-11-29: no PLZ options per compiler version; an option of the old cas set per program; never in make shipped
+  (checkall fails on -H in the shipped build); the quality of the sources first.
 
 ## Log
 
 - 2026-11-29: the rule of as found (differential trace of /bin/as, the code read), model and draft written; paused.
 - 2026-11-29: step 1: cpp exact with the names cut to 8 characters.
+- 2026-11-29: the PLZ order per program (OLDCC_LOG.md); -H; dcheck.c in the V7 order, cpp.c with the System III positions.
+- 2026-11-29: pwd, tail, file, find (System III), mkstr, whereis (BSD), bc (System III bc.y without its block) in their
+  historical order with -H, chmod, clri, sum with -H (their order is the historical one): each byte-identical alone.
+- 2026-11-29: dc parked as increment 172 (owner).

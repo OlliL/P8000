@@ -1,7 +1,6 @@
 static char *sccsid = "@[$]whereis.c\t1.2  07/24/82 03:51:12 - 87wega3.2";
 /*
- * whereis of 2.9BSD (whereis.c 4.1 Berkeley 10/1/80) as WEGA changed it: the directories of WEGA, itsit without the s. files,
- * the globals in the order of the original (bss).
+ * whereis of 2.9BSD (whereis.c 4.1 Berkeley 10/1/80) as WEGA changed it: the directories of WEGA, itsit without the s. files.
  */
 
 #include <sys/types.h>
@@ -41,13 +40,13 @@ static char *srcdirs[]  = {
 char	sflag = 1;
 char	bflag = 1;
 char	mflag = 1;
-int	Mcnt;
-int	Scnt;
-int	Bcnt;
-char	uflag;
-char	**Bflag;
-char	**Mflag;
 char	**Sflag;
+int	Scnt;
+char	**Bflag;
+int	Bcnt;
+char	**Mflag;
+int	Mcnt;
+char	uflag;
 /*
  * whereis name
  * look for source, documentation and binaries
@@ -133,8 +132,8 @@ zerof()
 	if (sflag && bflag && mflag)
 		sflag = bflag = mflag = 0;
 }
-int	print;
 int	count;
+int	print;
 
 
 lookup(cp)

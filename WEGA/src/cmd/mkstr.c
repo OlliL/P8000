@@ -34,13 +34,10 @@ static char sccsid[] = "@[$]mkstr.c\t1.1  11/01/82 08:23:06 - 87wega3.2";
  */
 
 
-/* the globals in the order of the bss of the original */
-char	*np;
-FILE	*mesgread;
-char	name[100];
+FILE	*mesgread, *mesgwrite;
 char	*progname;
-FILE	*mesgwrite;
 char	usagestr[] =	"usage: %s [ - ] mesgfile prefix file ...\n";
+char	name[100], *np;
 
 main(argc, argv)
 	int argc;

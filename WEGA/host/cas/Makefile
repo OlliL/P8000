@@ -33,13 +33,15 @@ cas: $(OBJS)
 %.c: %.y
 
 # casold: the early jump optimization of the old cas (../OLDCC.md, D17)
-OLDOBJS = $(filter-out jpr.o ssymtab.o optim.o assemble.o p2loop.o parser.o,$(OBJS)) jpr_old.o ssymtab_old.o optim_old.o assemble_old.o p2loop_old.o parser_old.o
+OLDOBJS = $(filter-out main.o jpr.o ssymtab.o optim.o assemble.o p2loop.o parser.o ofile.o,$(OBJS)) main_old.o jpr_old.o ssymtab_old.o optim_old.o assemble_old.o p2loop_old.o parser_old.o ofile_old.o
 
 casold: $(OLDOBJS)
 	$(HOSTCC) $(CFLAGS) $(LDFLAGS) -o $@ $(OLDOBJS)
 
 %_old.o: %.c cas.h
 	$(HOSTCC) $(CFLAGS) -DOLD_CAS -DOLD_D13 -c -o $@ $<
+
+ssymtab_old.o: ../../src/cmd/cas/plzperm.h
 
 parser:
 	WEGA=$(abspath $(WEGA)) EMU=$(EMU) sh mkparser.sh

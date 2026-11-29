@@ -18,6 +18,10 @@ static char sccsid[] = "@[$]cpp.c\t1.5  12/10/82 10:36:07 Copr.1981 87wega3.2.";
 #define BUFSIZ 512
 #endif
 
+char *pbeg,*pbuf,*pend;
+char *outp,*inp;
+char *newp;
+char cinit;
 
 /* some code depends on whether characters are sign or zero extended */
 /*	#if '\377' < 0		not used here, old cpp doesn't understand */
@@ -32,6 +36,8 @@ static char sccsid[] = "@[$]cpp.c\t1.5  12/10/82 10:36:07 Copr.1981 87wega3.2.";
 # else
 #define ALFSIZ 256	/* alphabet size */
 # endif
+char macbit[ALFSIZ+11];
+char toktyp[ALFSIZ];
 #define BLANK 1
 #define IDENT 2
 #define NUMBR 3
@@ -78,6 +84,9 @@ char t21[ALFSIZ],t22[ALFSIZ],t23[ALFSIZ+8];
 #define CB 8
 #define QB 16
 #define WB 32
+char fastab[ALFSIZ];
+char slotab[ALFSIZ];
+char *ptrtab;
 #define isslo (ptrtab==(slotab+COFF))
 #define isid(a)  ((fastab+COFF)[a]&IB)
 #define isspc(a) (ptrtab[a]&SB)
@@ -89,9 +98,10 @@ char t21[ALFSIZ],t22[ALFSIZ],t23[ALFSIZ+8];
 #define eob(a) ((a)>=pend)
 #define bob(a) (pbeg>=(a))
 
+char buffer[8+BUFSIZ+BUFSIZ+8];
 
 # define SBSIZE 16000
-extern char sbf[];
+char	sbf[SBSIZE];
 char	*savch	= sbf;
 
 # define DROP 0376 /* special character not legal ASCII or EBCDIC */
@@ -103,29 +113,49 @@ char	*savch	= sbf;
 
 static char warnc = WARN;
 
+int mactop,fretop;
+char *instack[MAXFRE],*bufstack[MAXFRE],*endbuf[MAXFRE];
 
+int plvl;	/* parenthesis level during scan for macro actuals */
+int maclin;	/* line number of macro call requiring actuals */
+char *macfil;	/* file name of macro call requiring actuals */
+char *macnam;	/* name of macro requiring actuals */
+int maclvl;	/* # calls since last decrease in nesting level */
+char *macforw;	/* pointer which must be exceeded to decrease nesting level */
+int macdam;	/* offset to macforw due to buffer shifting */
 
 #if tgp
 int tgpscan;	/* flag for dump(); */
 #endif
 
+STATIC	int	inctop[MAXINC];
+STATIC	char	*fnames[MAXINC];
+STATIC	char	*dirnams[MAXINC];	/* actual directory of #include files */
+STATIC	int	fins[MAXINC];
+STATIC	int	lineno[MAXINC];
 
+STATIC	char	*dirs[10];	/* -I and <> directories */
 char *strdex(), *copy(), *subst(), *trmdir();
 struct symtab *stsym();
 STATIC	int	fin	= STDIN;
 STATIC	FILE	*fout	= stdout;
 STATIC	int	nd	= 1;
+STATIC	int	pflag;	/* don't put out lines "# 12 foo.c" */
+STATIC	int	passcom;	/* don't delete comments */
+STATIC	int rflag;	/* allow macro recursion */
+STATIC	int	ifno;
 STATIC	int	sayflag	= 0;	/* WEGA: an escaped newline in a quotation: sayline at the next line */
 STATIC	int	bflag	= 0;	/* WEGA: the lines in the form of LINE */
 # define NPREDEF 20
-extern char *prespc[];
+STATIC	char *prespc[NPREDEF];
 STATIC	char **predef = prespc;
-extern char *punspc[];
+STATIC	char *punspc[NPREDEF];
 STATIC	char **prund = punspc;
+STATIC	int	exfail;
 struct symtab {
 	char	*name;
 	char	*value;
-} *lookup(), *slookup();
+} *lastsym, *lookup(), *slookup();
 
 # if gcos
 #include <unixio.h>
@@ -144,57 +174,24 @@ static jmp_buf env;
 # endif
 
 
-/* the common data, in the order of the original */
-struct symtab *defloc, *eifloc;
-int passcom;	/* don't delete comments */
-struct symtab *varloc;
-char *prespc[NPREDEF];
-char *newp, *pbuf;
-struct symtab stab[symsiz];
-char *outp;
-char *endbuf[MAXFRE];
-int exfail;
-int maclvl;	/* # calls since last decrease in nesting level */
-char cinit;
-char *pbeg;
-char toktyp[ALFSIZ];
-int ifno;
-struct symtab *ifdloc;
-char *dirnams[MAXINC];	/* actual directory of #include files */
-struct symtab *incloc, *ifnloc, *uflloc;
-int macdam;	/* offset to macforw due to buffer shifting */
-int plvl;	/* parenthesis level during scan for macro actuals */
-struct symtab *lneloc;
-int maclin;	/* line number of macro call requiring actuals */
-char buffer[8+BUFSIZ+BUFSIZ+8];
-int rflag;	/* allow macro recursion */
-int fins[MAXINC];
-int pflag;	/* don't put out lines "# 12 foo.c" */
-int trulvl;
-char _sobuf[BUFSIZ];
-char *dirs[10];	/* -I and <> directories */
-char *macforw;	/* pointer which must be exceeded to decrease nesting level */
-char *fnames[MAXINC];
-char *bufstack[MAXFRE], *instack[MAXFRE];
-char *pend;
-struct symtab *ysysloc;
-char *inp;
-char sbf[SBSIZE];
-char macbit[ALFSIZ+11];
-char *macfil;	/* file name of macro call requiring actuals */
-int mactop;
-char slotab[ALFSIZ];
-char *ptrtab;
-char *macnam;	/* name of macro requiring actuals */
-struct symtab *udfloc, *elsloc, *ulnloc;
-char *punspc[NPREDEF];
-int lineno[MAXINC];
-struct symtab *lastsym;
-char fastab[ALFSIZ];
-int inctop[MAXINC];
-int fretop;
-struct symtab *ifloc;
-int flslvl;
+STATIC	struct symtab stab[symsiz];
+
+STATIC	struct symtab *defloc;
+STATIC	struct symtab *udfloc;
+STATIC	struct symtab *incloc;
+STATIC	struct symtab *ifloc;
+STATIC	struct symtab *elsloc;
+STATIC	struct symtab *eifloc;
+STATIC	struct symtab *ifdloc;
+STATIC	struct symtab *ifnloc;
+STATIC	struct symtab *ysysloc;
+STATIC	struct symtab *varloc;
+STATIC	struct symtab *lneloc;
+STATIC	struct symtab *ulnloc;
+STATIC	struct symtab *uflloc;
+STATIC	int	trulvl;
+STATIC	int	flslvl;
+char	_sobuf[BUFSIZ];	/* WEGA: the buffer of stdout (setbuf in main) */
 
 sayline() {
 	if (pflag==0)

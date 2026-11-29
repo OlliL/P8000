@@ -21,11 +21,11 @@ static char sccsid[] = "@[$]tail.c\t2.1  07/28/82 14:42:27 - 87wega3.2";
 
 #define	LBIN	4097
 
+struct	stat	statb;
+char	bin[LBIN];
 int	errno;
 int	follow;
 int	piped;
-char	bin[LBIN];
-struct	stat	statb;
 
 main(argc,argv)
 char **argv;

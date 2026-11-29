@@ -627,6 +627,30 @@ built. The shipped cas and the ZEUS cas do not have them.
 
 ex (10/82, v0a) follows the rule too: with the old cas all 394 functions of /bin/ex are exact (with the shipped cas 24 differ by call/calr and jp/jr only).
 
+The symbol order (`-H` of the old cas; ccv0 and ccv0p pass it with `-:a-H`, the Makefiles with `PLZ`, empty in `make
+shipped`): the object lists its symbols in the order of the slots of the hash table of the PLZ assembler /bin/as (2039
+slots, the hash of the length byte and the characters folded to upper case, open addressing with the step 47, the 441
+permanent names of as entered first; host/recon/asorder.py), and ld allocates the commons in that order. A name of a module
+counts with its first 8 characters and compares exactly (`_bflag`, `_Bflag`). With it the commons stand as in the
+historical source: dcheck, tail, pwd, file, sum, chmod, clri (V7/System III), cpp, find, bc (System III), mkstr, whereis
+(BSD). The original programs of v0 and v0p show both orders: ranlib, chkout
+(v0) and clist, cparse, codgen, popt (v0p) keep the order of their declarations (more increasing runs of slots than
+modules), so `-H` is set per program and is not a property of a compiler version. The original had no such option; which
+tool it was is not known.
+
+The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
+
+| Group | Programs | Evidence |
+|---|---|---|
+| PLZ, proven | dcheck, cpp, pwd, tail, file, find, mkstr, whereis, bc | the historical order byte-identical only with `-H` |
+| PLZ, fits | chmod, clri, sum | the order is the historical one: identical with and without `-H` |
+| not PLZ, proven | ranlib, chkout, clist, codgen/scodgen, cparse/scparse, popt/spopt | more increasing runs of slots than modules (cparse, popt: counted without collisions) |
+| not decidable | cat, echo, echo2, env, gets, kill, link, mkdir, nohup, printenv, sleep, unlink | fewer than two commons of their own |
+| open | dc | increment 172 |
+
+Open (increment 172): dc with the System III dc.h needs slot 500 taken when `_dummy` is entered (no
+name of dc, of cas or of as takes it).
+
 A `call` also comes from a callee in another module, because `calr` cannot leave a module. So sputc and aobeg of cparse are a module of
 their own (sym2.c, the name is a guess), and hash, upoff, oalloc belong to sym1.c.
 

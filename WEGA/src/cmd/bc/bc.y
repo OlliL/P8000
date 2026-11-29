@@ -1,20 +1,5 @@
 %{
 static char sccsid[] = "@[$]bc.y\t1.2 07/26/82 17:03:37 - 87wega3.2";
-/* the common data, in the order of the original (bss) */
-int *post;
-int ifile;
-int yyval;
-int yyv[150];
-char cary[1000];
-char string[1000];
-int *pre;
-char *ss;
-int sargc;
-char **sargv;
-int yylval;
-int b_space[3000];
-int ln;
-int in;
 	int *getout();
 %}
 %right '='

@@ -11,6 +11,8 @@ CAS = cas
 LD = ld
 YACC = yacc
 CFLAGS = -O -I../../head/oldv7
+# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
+PLZ = -:a-H
 PREFIX = /
 STRIP = strip
 LIBC = ../../lib/libc-v1.a
@@ -34,7 +36,7 @@ bc.c: bc.y
 	$(YACC) bc.y ; mv y.tab.c bc.c
 
 bc.o: bc.c
-	$(CC) $(CFLAGS) -c bc.c
+	$(CC) $(PLZ) $(CFLAGS) -c bc.c
 
 install: bc
 	mkdir -p $(PREFIX)/bin $(PREFIX)/usr/lib

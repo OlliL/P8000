@@ -35,6 +35,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 165 | [The switch matrix for every compiler version](165-switch-matrix-all-versions.md) | done |
 | 166 | [The bss order of the old compilers: the symbol order of their assembler](166-bss-order-old-assembler.md) | active |
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | open |
+| 172 | [dc: the PLZ order and the name on slot 500](172-dc-plz-order.md) | planned (after 170 and 160) |
 | 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | planned |
 | 180 | [Whole system: self-hosted build, boot in MAME](180-whole-system.md) | open |
 | 190 | [Release: installation floppy images](190-release-floppies.md) | open |

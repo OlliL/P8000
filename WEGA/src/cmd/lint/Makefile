@@ -15,6 +15,8 @@
 
 PREFIX = /
 HEAD = ../../head
+# the headers of the .ln files: the layouts of include/ (made from ../../head); make shipped: empty, the headers of /usr/include
+LINTINC = -I../include
 LIBS = llib-lc llib-lc.ln llib-lm llib-port llib-port.ln
 B2 = grp.h nlist.h pwd.h sgtty.h s.out.h stdio.h sys/lockblk.h sys/stat.h time.h
 NBJ = sys/timeb.h sys/utsname.h
@@ -31,14 +33,14 @@ headers: $(HEAD)/stdio.h
 llib-lc.ln: llib-lc headers
 	mkdir -p ln
 	( echo '/* 2.2. */' ; echo '	/*LINTLIBRARY*/' ; sed '1d' llib-lc ) > ln/llib-lc
-	cd ln ; $(RUN) /lib/cpp -C -I../include llib-lc | $(RUN) /usr/lib/lint1 -vx -H../hlint > ../llib-lc.ln
+	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) llib-lc | $(RUN) /usr/lib/lint1 -vx -H../hlint > ../llib-lc.ln
 	rm -f hlint
 
 # after llib-lc.ln: both rules use and remove the file hlint of lint1 (in parallel one removes it while the other reads it)
 llib-port.ln: llib-port headers llib-lc.ln
 	mkdir -p ln
 	cp llib-port ln/llib-port
-	cd ln ; $(RUN) /lib/cpp -C -I../include llib-port | $(RUN) /usr/lib/lint1 -vxp -H../hlint > ../llib-port.ln
+	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) llib-port | $(RUN) /usr/lib/lint1 -vxp -H../hlint > ../llib-port.ln
 	rm -f hlint
 
 install: all

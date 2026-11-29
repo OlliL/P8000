@@ -17,6 +17,10 @@ SCRT0 = ../lib/libc/build/seg/scrt0.o
 CC  = cc
 CCV0 = ccv0
 CCV0P = ccv0p
+# PLZ: the symbols of the object in the order of the table of the PLZ assembler (the old cas -H, through -:a of the
+# driver; host/OLDCC.md D17): the programs whose original bss has that order, with their historical sources. Empty in
+# make shipped (the shipped cas has no -H).
+PLZ = -:a-H
 CCV1 = ccv1
 CCV1R = ccv1r
 CCV1L = ccv1l
@@ -67,10 +71,11 @@ all: $(PROGS) $(FILES) $(SIMPLE) subdirs
 # original fixed, -DSHIPPED; checkall puts them over /lib with Z8K_OVERLAY). Without -DSHIPPED the bytes of the originals
 # are rebuilt. The files of /lib are not made here: empty rules below.
 SHIPFLAGS = -O -DSHIPPED
+# LINTINC: the lint libraries from the headers of /usr/include.
 # SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
 # line, so every sub-make has it)
 SHIP =
-SHIPCC = OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBPW=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
+SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBPW=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
 
 shipped:
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(PROGS) $(FILES) $(SIMPLE) $(SHIPCC) LIBC=/lib/libc.a
@@ -247,7 +252,7 @@ cmp: crt0-cmp.o cmp.o
 	$(LD) -e start -o $@ crt0-cmp.o cmp.o -lc
 
 chmod.o: chmod.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c chmod.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c chmod.c
 chmod: crt0-chmod.o chmod.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-chmod.o chmod.o $(LIBC_V1)
 
@@ -262,13 +267,13 @@ chown: crt0-chown.o chown.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-chown.o chown.o $(LIBC_V6)
 
 pwd.o: pwd.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c pwd.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c pwd.c
 pwd: crt0-pwd.o pwd.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-pwd.o pwd.o $(LIBC_V1)
 
 # file: file.c of System III rewritten by WEGA (file.c 1.2 07/24/82: Z8000, PLZ, s.out); ccv0, libc-v1
 file.o: file.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c file.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c file.c
 file: crt0-file.o file.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-file.o file.o $(LIBC_V1)
 
@@ -283,7 +288,7 @@ sleep: crt0-sleep.o sleep.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-sleep.o sleep.o $(LIBC_V1)
 
 tail.o: tail.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c tail.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c tail.c
 tail: crt0-tail.o tail.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-tail.o tail.o $(LIBC_V1)
 
@@ -313,12 +318,12 @@ devnm: crt0-devnm.o devnm.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-devnm.o devnm.o $(LIBC_V4)
 
 dcheck.o: dcheck.c
-	$(CCV0) $(CFLAGS) -c dcheck.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c dcheck.c
 dcheck: crt0-dcheck.o dcheck.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-dcheck.o dcheck.o $(LIBC_V1)
 
 clri.o: clri.c
-	$(CCV0) $(CFLAGS) -c clri.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c clri.c
 clri: crt0-clri.o clri.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-clri.o clri.o $(LIBC_V1)
 
@@ -419,7 +424,7 @@ printenv: crt0-printenv.o printenv.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-printenv.o printenv.o $(LIBC_V1)
 # whereis: 2.9BSD whereis.c as WEGA changed it, ccv0, libc-v1.a
 whereis.o: whereis.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c whereis.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c whereis.c
 whereis: crt0-whereis.o whereis.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-whereis.o whereis.o $(LIBC_V1)
 # dog: written from /bin/dog (WEGA, no source), ccv1, libc-v6.a
@@ -538,12 +543,12 @@ mkdir: crt0-mkdir.o mkdir.o $(LIBC_V1)
 
 # find: the stdio.h of the tree (getc with --_cnt < 0 first), not oldv7
 find.o: find.c
-	$(CCV0P) $(CFLAGS) -c find.c
+	$(CCV0P) $(PLZ) $(CFLAGS) -c find.c
 find: crt0-find.o find.o $(LIBC_V7)
 	$(LD) -e start -o $@ crt0-find.o find.o $(LIBC_V7)
 
 mkstr.o: mkstr.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c mkstr.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c mkstr.c
 mkstr: crt0-mkstr.o mkstr.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-mkstr.o mkstr.o $(LIBC_V11)
 
@@ -558,7 +563,7 @@ ranlib: crt0-ranlib.o ranlib.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-ranlib.o ranlib.o $(LIBC_V1)
 
 sum.o: sum.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c sum.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c sum.c
 sum: crt0-sum.o sum.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-sum.o sum.o $(LIBC_V1)
 

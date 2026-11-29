@@ -9,7 +9,7 @@
 
 static char sccsid[] = "@[$]pwd.c\t1.3  07/24/82 02:46:34 - 87wega3.2";
 
-struct	stat	d;
+struct	stat	d, dd;
 struct	direct	dir;
 
 char	dot[]	 = ".";
@@ -18,7 +18,6 @@ char	name[512];
 
 int	file;
 int	off = -1;
-struct	stat	dd;	/* behind the others: the order of the bss of the original */
 
 main()
 {

@@ -123,6 +123,10 @@ expect: output is 'z.img:\n'
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: dcheck -i 1 2 3 4 5 6 7 8 9 10 11 z.img
 expect: output contains 'cannot open 11'
+# quirk: ilist[NB] = 0 behind the array, and the scan of ilist reads on behind it (the bss of the original: nerror):
+# every entry 2 is reported more than once; fixed under -DSHIPPED (ilist[NB+1])
+fixed: output 'exit=6' 'exit=3'
+fixed: output '    2 arg; 2/.\n    2 arg; 2/.\n    2 arg; 2/.\n    2 arg; 2/..\n    2 arg; 2/..\n' '    2 arg; 2/.\n    2 arg; 2/..\n'
 
 == many-entries
 # src: a directory of more than one block (32 entries per block): the blocks through bmap
