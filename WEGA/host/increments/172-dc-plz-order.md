@@ -1,4 +1,4 @@
-# 172 dc: the PLZ order and the name on slot 500
+# 172 dc and ex: the PLZ order and the names the table lacks
 
 ## Status
 
@@ -7,13 +7,16 @@ PLZ/SYS included, 170)
 
 ## Goal
 
-/bin/dc from the System III sources (dc.c split into dc1.c and dc2.c as WEGA has them, dc.h as System III) with the old cas
-`-H`, byte-identical; or the proof that dc keeps the order of its declarations.
+/bin/dc from the System III sources (dc.c split into dc1.c and dc2.c as WEGA has them, dc.h as System III) and /bin/ex
+(edit, vi, view) without exbss.c (the BSD headers define the variables) with the old cas `-H`, byte-identical; or the
+proof that one of them keeps the order of its declarations.
 
 ## Done when
 
 - dc.h as in System III (no WEGA arrangement of the commons), `$(PLZ)` in dc/Makefile, /bin/dc byte-identical (checkall);
   or the measurement that excludes the PLZ order, recorded in OLDCC_LOG.md, and dc.h stays as it is.
+- ex: exbss.c gone, `-H` in the rules of ex/Makefile (the CCV0A lines), /bin/ex and its links byte-identical; or the
+  measurement that excludes it, and exbss.c stays.
 
 ## Read first
 
@@ -29,16 +32,22 @@ PLZ/SYS included, 170)
   keyword table has 403 words, the others are those of as), entered before or after the names of as. The only label that
   hashes to 500 directly is `L97`; the labels come behind the `.comm` lines in the .s of ccv0.
 - An extra permanent name on 500 keeps dcheck and cpp exact (model).
+- ex (v0a, 280 commons in exbss.c, 26 modules; measured 2026-11-29 with the .s of every module after mkstr, xstr and
+  shrink.sh, without exbss.c): the model of the order of the declarations gives 44 of 280 in order (16 in place), the
+  PLZ model 250 of 280 (186 in place). The rest are single names at another slot, as `_dummy` of dc: `_ruptible` (model
+  293) lies between `_io` (192) and `_SO` (212) in the original, `_firstln` (612), `_TI` (717), `_initev`, `_AL`, `_UL`,
+  `_Command` and others; about 30 places of the table that the original had taken or free otherwise. The data for
+  step 1, together with dc. A guess to check first: the strings of xstr and the labels differ from the original.
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.
 
 ## Steps
 
 1. When 170 and 160 are done: the conditions of every program with the PLZ order (slots that must be taken or free, as
-   for dc) over all of them; a name of the table takes its slot in every module.
+   for dc and the about 30 places of ex) over all of them; a name of the table takes its slot in every module.
 2. Candidates for slot 500: the names of the PLZ assembler and of plzcg/plzsys (their tables), symbols the compiler of
    1982 wrote and ccv0 does not (labels, strings, names of the functions declared in dc.h).
-3. Then dc.h as in System III with -H, or the old order kept with the reason.
+3. Then dc.h as in System III with -H and ex without exbss.c with -H, or the old order kept with the reason.
 
 ## Decisions
 
@@ -47,3 +56,4 @@ PLZ/SYS included, 170)
 ## Log
 
 - 2026-11-29: created from 166.
+- 2026-11-29: ex added (owner): found with exbss.c while 166 unified the bss lists, PLZ model 250 of 280.

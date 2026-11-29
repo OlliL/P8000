@@ -40,7 +40,7 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 2. codgen: measured 2026-11-29: its bss is not the PLZ order (42 increasing runs, 15 modules); nor cparse, popt. The PCC
    layout does not give it either: the model of ld (first mention in link order) gives bss3.c exactly (98 of 98); without
    bss3.c 29 of 98 in order; PCC (Plexus pcc.d) defines only 21 of the 98, the other 77 are of the Zilog code generator;
-   the externs of mfile3 have another order (5 of 42). bss3.c stays (owner 2026-11-29), with this note in its head.
+   the externs of mfile3 have another order (5 of 42). The list moved to the end of mfile3 (owner 2026-11-29: one way for the passes, as mfile1, z2.h), with this note.
    cparse: the list in mfile1 (73 globals, first in cgram1) stays: with the definitions in their modules (xdefs1, scan1,
    code1, ... as PCC) the model gives 34 of 73 in order. popt: the list in z2.h stays (a program of Zilog, no historical
    source). Measured 2026-11-29.
@@ -63,4 +63,5 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 - 2026-11-29: pwd, tail, file, find (System III), mkstr, whereis (BSD), bc (System III bc.y without its block) in their
   historical order with -H, chmod, clri, sum with -H (their order is the historical one): each byte-identical alone.
 - 2026-11-29: dc parked as increment 172 (owner).
-- 2026-11-29: codgen: bss3.c stays (no historical layout gives the order; owner).
+- 2026-11-29: codgen: no historical layout gives the order; the list as in cparse and popt at the end of mfile3, bss3.c
+  gone (owner: one way for the passes); ex (exbss.c) found PLZ, to increment 172.

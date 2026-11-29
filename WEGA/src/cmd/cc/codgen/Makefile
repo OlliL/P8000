@@ -19,8 +19,8 @@ CRT = ../../../lib/libc/nonseg/crt
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
 
-NONSEG_OBJS = bss3.o reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
-SEG_OBJS = bss3.o reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
+NONSEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
+SEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 ALL_TARGETS = build/nonseg/codgen build/seg/scodgen
 OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1q/codgen build/nonsegv1r/codgen build/nonsegv1l/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen
 
@@ -124,8 +124,6 @@ scodgen: $(SEG_OBJS) ../../crt0.o
 
 $(NONSEG_OBJS) $(SEG_OBJS): ../../mfile3 ../../../mip/manifest ../../../mip/rdr.h ../../../z8000/macdefs ../../../z8000/mac2defs
 
-bss3.o: ../../bss3.c
-	$(CC) $(CFLAGS) -c ../../bss3.c
 reader3.o: ../../reader3.c
 	$(CC) $(CFLAGS) -c ../../reader3.c
 rdr3.o: ../../rdr3.c ../../../mip/rdr.2.5

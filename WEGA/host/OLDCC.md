@@ -646,7 +646,7 @@ The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 | PLZ, fits | chmod, clri, sum | the order is the historical one: identical with and without `-H` |
 | not PLZ, proven | ranlib, chkout, clist, codgen/scodgen, cparse/scparse, popt/spopt | more increasing runs of slots than modules (cparse, popt: counted without collisions) |
 | not decidable | cat, echo, echo2, env, gets, kill, link, mkdir, nohup, printenv, sleep, unlink | fewer than two commons of their own |
-| open | dc | increment 172 |
+| open | dc (v0), ex (v0a: PLZ model 250 of 280, exbss.c) | increment 172 |
 
 Open (increment 172): dc with the System III dc.h needs slot 500 taken when `_dummy` is entered (no
 name of dc, of cas or of as takes it).
