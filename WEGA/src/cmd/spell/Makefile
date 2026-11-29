@@ -20,7 +20,7 @@ PREFIX = /
 all: hlista hlistb hstop
 
 spellin: spellin.c spell.h
-	$(CC) -O -o spellin spellin.c
+	$(CC) -O $(SHIP) -o spellin spellin.c
 
 hlist: spellin list
 	$(RUN) ./spellin < list > hlist

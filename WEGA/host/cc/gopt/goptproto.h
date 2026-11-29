@@ -322,8 +322,8 @@ void cleartrees(void);
 void wrline(NODE *p);
 void asgfold(NODE **pp);
 void prtcounts(void);
-void fwalk(union ndu *p, void (*f)(), int down);
-void walkf(union ndu *p, void (*f)());
+void fwalk(union ndu *p, void (*f)(union ndu *, int, int *, int *), int down);
+void walkf(union ndu *p, void (*f)(union ndu *));
 char *tabbase(int a);
 /* common.2.4 */
 void tfree1(NODE *p);

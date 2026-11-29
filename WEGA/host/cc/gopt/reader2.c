@@ -20,7 +20,13 @@ extern int aborted;
 extern long baseoff;
 extern int dope[];
 
-void dotree(), dotree2(), cutree(), passes(), abortpass(), prtbl();
+static void cutree(NODE *p), passes(void), abortpass(void), prtbl(void);
+/* host: mapnm as a function of fwalk (the original passes mapnm itself) */
+static void mapnm4(NODE *p, int down, int *down1, int *down2)
+{
+	(void)down; (void)down1; (void)down2;
+	mapnm(p);
+}
 
 int main(int argc, char **argv)
 {
@@ -190,7 +196,7 @@ void dotree(NODE *p)
 	if (p->in.op == PROC) {
 		if (eflag)
 			fwalk(p, pr, 0);
-		fwalk(p, mapnm, 0);	/* the original passes no down: mapnm() does not use it */
+		fwalk(p, mapnm4, 0);	/* the original passes mapnm and no down: mapnm() does not use it */
 		if (eflag)
 			fwalk(p, pr, 0);
 		curproc = p;
@@ -212,7 +218,7 @@ void dotree2(NODE *p)
 	ntmp = 0;
 	if (eflag)
 		fwalk(p, pr, 0);
-	fwalk(p, mapnm, 0);	/* the original passes no down: mapnm() does not use it */
+	fwalk(p, mapnm4, 0);	/* the original passes mapnm and no down: mapnm() does not use it */
 	cutree(p);
 	genquads(p);
 	p->in.op = FREE;

@@ -17,9 +17,6 @@ extern int invagain, invfound;
 extern struct dl *invdefs;
 extern struct pr *edges;
 extern struct dl *freend;
-/* forward declarations (the functions are in the order of the original) */
-int inbl();
-
 /* the loop number of every block is cleared (name from the debug output) */
 void clearblocks(void)
 {
@@ -583,7 +580,7 @@ int notlive(struct quad *q, unsigned *vec)
 	} else
 		cerror("notlive(): illegal rslt opnd");
 	if (pdebug > 3)
-		printf("notlive() = %s\n", (!tstlbit(vec, k) != 0) ? "TRUE" : "FALSE");
+		printf("notlive() = %s\n", (!(tstlbit(vec, k) != 0)) ? "TRUE" : "FALSE");
 	return !tstlbit(vec, k);
 }
 

@@ -67,7 +67,10 @@ all: $(PROGS) $(FILES) $(SIMPLE) subdirs
 # original fixed, -DSHIPPED; checkall puts them over /lib with Z8K_OVERLAY). Without -DSHIPPED the bytes of the originals
 # are rebuilt. The files of /lib are not made here: empty rules below.
 SHIPFLAGS = -O -DSHIPPED
-SHIPCC = OLDV7= NOOPT=-DSHIPPED CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBPW=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
+# SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
+# line, so every sub-make has it)
+SHIP =
+SHIPCC = OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBPW=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
 
 shipped:
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(PROGS) $(FILES) $(SIMPLE) $(SHIPCC) LIBC=/lib/libc.a
@@ -96,7 +99,7 @@ subdirs:
 	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
 
 getud: getud.c
-	$(CC) -o $@ getud.c
+	$(CC) $(SHIP) -o $@ getud.c
 	@echo "Patching getud with scratchfilename used in original cc (contains PID)"
 	@dd if=getud of=getud1 bs=1 count=6975 >/dev/null 2>&1
 	@/bin/echo -n '524.o' >>getud1
@@ -106,7 +109,7 @@ getud: getud.c
 	@rm getud2
 
 putud: putud.c
-	$(CC) -o $@ putud.c
+	$(CC) $(SHIP) -o $@ putud.c
 	@echo "Patching putud with scratchfilename used in original cc (contains PID)"
 	@dd if=putud of=putud1 bs=1 count=6885 >/dev/null 2>&1
 	@/bin/echo -n '330.o' >>putud1
@@ -118,7 +121,7 @@ putud: putud.c
 # bcmp: a WEGA program (no System III source), separate I and D (-i), not stripped: the name of its object in the symbol table
 # is the scratch file of the original cc, cc.211.o (the PID)
 bcmp: bcmp.c
-	$(CC) -i -O -o $@ bcmp.c
+	$(CC) -i -O $(SHIP) -o $@ bcmp.c
 	@echo "Patching bcmp with scratchfilename used in original cc (contains PID)"
 	@dd if=bcmp of=bcmp1 bs=1 count=6965 >/dev/null 2>&1
 	@/bin/echo -n '211.o' >>bcmp1
@@ -130,7 +133,7 @@ bcmp: bcmp.c
 # bd: a WEGA program (no System III source), not stripped: the name of its object in the symbol table is the scratch file of
 # the original cc, cc.818.o (the PID)
 bd: bd.c
-	$(CC) -O -o $@ bd.c
+	$(CC) -O $(SHIP) -o $@ bd.c
 	@echo "Patching bd with scratchfilename used in original cc (contains PID)"
 	@dd if=bd of=bd1 bs=1 count=6539 >/dev/null 2>&1
 	@/bin/echo -n '818.o' >>bd1
@@ -169,7 +172,7 @@ gld: gld.o $(SCRT0) $(SLIBC)
 	$(SLD) -z -e start -o $@ $(SCRT0) gld.o $(SLIBC)
 
 gld.o: gld.c
-	$(SCC) -c gld.c
+	$(SCC) $(SHIP) -c gld.c
 
 # ccvm (CCVM): the cparse of the programs of 11/18/83 (OLD_D1S, host/OLDCC.md vm): ar, cmp, cpio, diff, du, grep,
 # mail, nl, pr, who (and make and remote in their directories)

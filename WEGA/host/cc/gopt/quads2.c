@@ -5,6 +5,12 @@
 static char sccsid[] __attribute__((unused)) = "@[$]quads2.c\t1.8  03/04/83 16:00:29 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 static void asgsimp(NODE *p);
+/* host: asgsimp as a function of fwalk (the original passes asgsimp itself) */
+static void asgsimp4(NODE *p, int down, int *down1, int *down2)
+{
+	(void)down; (void)down1; (void)down2;
+	asgsimp(p);
+}
 static void asgop2(NODE *p);
 static void fold2(NODE *p);
 static void fold1(NODE *p);
@@ -14,21 +20,11 @@ int ntl = 0, ctmpoff = 0, nctmp = 0, nctmpuses = 0, nest = 0;
 extern char *symtab0;
 extern struct ctmp ctmp[];
 
-static void fold1(), fold2(), asgop2(), asgsimp();
-struct qa *operand();
-int tlookup(), constlook(), fconstlook();
+static void fold2(NODE *p), asgop2(NODE *p);
 
 extern struct { int p0; int p2; int x4; int p6, p8; } *betatbl;
-void normop(), denorm();
 extern int tmpno;
-NODE *mknode();
 extern int qop[], nest;
-static void fold1(), fold2(), asgop2();
-/* forward declarations (the functions are in the order of the original) */
-void cmwalk();
-int newtmpno();
-struct quad * labquad();
-struct quad * jmpquad();
 
 /*
  * the quads of a tree (names guessed, written from /lib/gopt): the operands of the node become operand structures p1, p2, p3
@@ -273,7 +269,7 @@ static void asgop2(NODE *p)
 		p->in.op = ASSIGN;
 		t->in.op = t->in.op - 1;
 		t->in.left = tcopy(p->in.left);
-		fwalk(t->in.left, asgsimp, 0);	/* the original passes no down: asgsimp() does not use it */
+		fwalk(t->in.left, asgsimp4, 0);	/* the original passes asgsimp and no down: asgsimp() does not use it */
 		p->in.right = t;
 		fold2(p);
 	}

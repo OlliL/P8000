@@ -112,7 +112,7 @@ void tfree1(NODE *p)
 	else p->in.op = FREE;
 	}
 
-void fwalk( NODE *t, void (*f)(), int down )	/* (host gopt: f unprototyped) */
+void fwalk( NODE *t, void (*f)(NODE *, int, int *, int *), int down )
 {
 
 	int down1, down2;
@@ -138,7 +138,7 @@ void fwalk( NODE *t, void (*f)(), int down )	/* (host gopt: f unprototyped) */
 		}
 	}
 
-void walkf( NODE *t, void (*f)() )
+void walkf( NODE *t, void (*f)(NODE *) )
 {
 	int opty;
 

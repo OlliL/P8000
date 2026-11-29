@@ -13,7 +13,7 @@ OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o
 all: pburn
 
 .c.o:
-	$(CC) -c $<
+	$(CC) $(SHIP) -c $<
 
 pb.buf.c.o: pb.buf.c
 pb.c.o: pb.c

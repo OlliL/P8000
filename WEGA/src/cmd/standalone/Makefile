@@ -69,21 +69,21 @@ sa.install: sa.install.o libb.a
 
 ft41.o: sa.format.c
 	cp sa.format.c ft41.c
-	$(CC) -c -o ft41.o ft41.c
+	$(CC) $(SHIP) -c -o ft41.o ft41.c
 
 sa.format: ft41.o wdc.o libb.a
 	$(LD) -o $@ ft41.o wdc.o libb.a
 
 vf41.o: sa.verify.c
 	cp sa.verify.c vf41.c
-	$(CC) -c -o vf41.o vf41.c
+	$(CC) $(SHIP) -c -o vf41.o vf41.c
 
 sa.verify: vf41.o wdc.o libb.a
 	$(LD) -o $@ vf41.o wdc.o libb.a
 
 sd41.o: sa.shipdisk.c
 	cp sa.shipdisk.c sd41.c
-	$(CC) -c -o sd41.o sd41.c
+	$(CC) $(SHIP) -c -o sd41.o sd41.c
 
 sa.shipdisk: sd41.o wdc.o libb.a
 	$(LD) -o $@ sd41.o wdc.o libb.a

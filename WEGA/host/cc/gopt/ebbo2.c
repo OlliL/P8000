@@ -15,11 +15,6 @@ extern struct bt *betatbl;
 /* an entry of the value table (name guessed): 16 bytes */
 extern unsigned curblk;
 
-/* forward declarations (the functions are in the order of the original) */
-void ebbinit();
-struct vn * vnfind();
-void updateopnd();
-
 /* every extended basic block of the quads is optimized (name guessed) */
 void ebbopt(void)
 {

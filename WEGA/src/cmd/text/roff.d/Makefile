@@ -12,7 +12,7 @@ all: suftab
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done
 
 suftab: suftabmake.c suftab.c
-	$(CC) -o suftabmake suftabmake.c
+	$(CC) $(SHIP) -o suftabmake suftabmake.c
 	$(RUN) ./suftabmake
 	rm -f suftabmake
 

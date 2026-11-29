@@ -19,10 +19,10 @@ OBJS = fsetty.o fseglob.o fsedmp.o fsetxt0.o fsetxt1.o fsetxt2.o fsemain.o
 all: fse fsc fc
 
 fsc: fsc.c fseerror.h system
-	$(CC) -O -s -i -o fsc fsc.c
+	$(CC) -O $(SHIP) -s -i -o fsc fsc.c
 
 fc: fc.c fseerror.h system
-	$(CC) -O -o fc fc.c
+	$(CC) -O $(SHIP) -o fc fc.c
 	@echo "Patching fc with scratchfilename used in original scc (contains PID)"
 	@dd if=fc of=fc1 bs=1 count=1921 >/dev/null 2>&1
 	@/bin/echo -n '341.o' >>fc1
@@ -35,7 +35,7 @@ fsen: $(OBJS)
 	$(CC) -s -o fsen $(OBJS) /usr/lib/slibtermlib.a
 
 fsepar: fsepar.c fsetab.h
-	$(CC) -O -s -i -o fsepar fsepar.c /usr/lib/slibtermlib.a
+	$(CC) -O $(SHIP) -s -i -o fsepar fsepar.c /usr/lib/slibtermlib.a
 
 fse: fsen fsepar
 	cp fsen fse

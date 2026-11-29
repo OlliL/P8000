@@ -13,14 +13,11 @@ static NODE *pend = 0;
 static int flab = 9000;
 static int tmpoff = 0;
 
-static int treeeq();
-static void wrtree();
+static int treeeq(NODE *p, NODE *q);
+static void wrtree(NODE *p);
 
 extern int qdop[];
 extern struct edge *edges;
-/* forward declarations (the functions are in the order of the original) */
-int tlfind();
-void wrline();
 
 /* the quads are written as trees in the intermediate language (names guessed, written from /lib/gopt) */
 void writeil(void)

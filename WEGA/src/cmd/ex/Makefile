@@ -38,11 +38,11 @@ HFILES = ex.h ex_argv.h ex_re.h ex_temp.h ex_tty.h ex_tune.h ex_vars.h ex_vis.h
 all: ex ex$(VERSION)strings
 
 mkstr: ../mkstr.c
-	$(CC) -O -o mkstr ../mkstr.c
+	$(CC) -O $(SHIP) -o mkstr ../mkstr.c
 
 # xstr 11/01/82 by v0a (host/OLDCC.md: hashit, found exact only with it); its libc is still open
 xstr: ../xstr.c
-	$(CCV0A) -O -o xstr ../xstr.c
+	$(CCV0A) -O $(SHIP) -o xstr ../xstr.c
 
 ex$(VERSION)strings: mkstr $(CFILES)
 	rm -f ex$(VERSION)strings
@@ -61,7 +61,7 @@ objs: mkstr xstr ex$(VERSION)strings shrink.sh $(CFILES) $(HFILES)
 		rm -f x$$f.c x.c x.s ; \
 	done
 	$(RUN) ./xstr
-	$(CCV0A) -S xs.c
+	$(CCV0A) $(SHIP) -S xs.c
 	$(CCV0A) -c xs.s && mv xs.o strings.o
 	rm -f xs.c xs.s
 	touch objs
@@ -73,7 +73,7 @@ crt0-ex.o: crt0-ex.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0A) -c crt0-ex.s; fi
 
 exbss.o: exbss.c
-	$(CCV0A) -c exbss.c
+	$(CCV0A) $(SHIP) -c exbss.c
 
 ex: objs crt0-ex.o exbss.o $(TERMLIB) $(LIBC_V11)
 	$(LD) -i -e start -o $@ crt0-ex.o exbss.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \

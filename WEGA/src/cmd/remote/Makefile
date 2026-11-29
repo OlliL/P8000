@@ -52,7 +52,7 @@ crt0-remote.o crt0-putfile.o crt0-getfile.o: crt0-remote.s crt0-putfile.s crt0-g
 # libc-v14 (the libc of 1984: _NFILE 40, data, filbuf, doscan, printf, doprnt, malloc); ld then warns about the members of
 # /lib/libc.a that cc adds behind it (symbol redefined): libc-v14 has already given all of them
 local: local.c
-	$(CCVZ) -O -o $@ local.c $(LIBC_V14)
+	$(CCVZ) -O $(SHIP) -o $@ local.c $(LIBC_V14)
 	@echo "Patching local with scratchfilename used in original cc (contains PID)"
 	@dd if=local of=local1 bs=1 count=9007 >/dev/null 2>&1
 	@/bin/echo -n '3998.' >>local1

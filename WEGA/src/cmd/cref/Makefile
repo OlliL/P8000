@@ -11,9 +11,9 @@ PREFIX = /
 all: ctab cign eign
 
 mtab: mtab.c econs.h
-	$(CC) mtab.c -o mtab
+	$(CC) $(SHIP) mtab.c -o mtab
 mign: mign.c mcons.h
-	$(CC) mign.c -o mign
+	$(CC) $(SHIP) mign.c -o mign
 
 ctab: mtab ctable
 	$(RUN) ./mtab ctable ctab
