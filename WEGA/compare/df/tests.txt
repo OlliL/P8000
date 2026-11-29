@@ -29,15 +29,14 @@ step: df /dev/fd0
 step: df t.in
 
 # ---- the live kernel: the memory of the machine (increment 162 step 4) --------------------------------------------
-# df reads _Nmount from /dev/kmem (the dump of compare/ps/mkdump.py as the memory of the machine: 8), then /etc/mnttab of
+# df reads _Nmount from /dev/kmem (the memory of the machine, machine: kernel: 20 as /wega has it), then /etc/mnttab of
 # the tree and the super block of every device listed there (the partitions of the machine: empty, zeros).
 
 == live-plain
 # src printit: the partitions are empty (zeros): s_nfree 0, "bad free count"; the floppy fd1 of /etc/mnttab has no disk:
 # "df: cannot open /dev/fd1"
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: memory core
+machine: kernel /wega
 step: df
 expect: exit 0
 expect: output contains 'bad free count, b=1'
@@ -45,22 +44,75 @@ expect: output contains 'df: cannot open /dev/fd1'
 
 == live-f
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: memory core
+machine: kernel /wega
 step: df -f
 
 == live-t
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: memory core
+machine: kernel /wega
 step: df -t
 
 == live-arg
 # src: an argument that is a device of /etc/mnttab: only that one; another one (a file of the case) after the table
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
+machine: kernel /wega
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
-device: memory core
-device: z image:z.img
+machine: device z image:z.img
 step: df /dev/z t.in
 expect: output contains '/z      (/dev/z    ):'
+
+# ---- the free lists of mounted file systems (increment 162 step 5): /dev/z (md4) an image of the case, 400 blocks made
+# by wegafs.py format (as WEGA's mkfs: 32 blocks in the super block, s_free[0] the block of the next 50), its super block
+# changed by wegafs.py super
+
+== free-good
+# src printit, alloc: the free list walked to its end (a block number 0): the free blocks and s_tinode; -t the total
+# blocks and the blocks of the i-list (s_fsize, s_isize)
+-- case
+machine: kernel /wega
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000
+machine: device z image:z.img
+step: df /dev/z
+step: df -t /dev/z
+step: df -f /dev/z
+expect: output contains '(     400 total blocks,   18 for i-nodes)'
+
+== free-count
+# src alloc: s_nfree outside 1 .. NICFREE (50): "bad free count, b=" blkno, the last block of the list read (here
+# none yet: its initial value 1; the free blocks 0)
+-- case
+machine: kernel /wega
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000 && python3 $WEGA_HOST/tools/wegafs.py super z.img s_nfree=60
+machine: device z image:z.img
+step: df /dev/z
+expect: output contains 'bad free count, b=1'
+
+== free-low
+# src alloc: a free block below s_isize (in the i-list): "bad free block (5)", the count up to there
+-- case
+machine: kernel /wega
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000 && python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.31=5
+machine: device z image:z.img
+step: df /dev/z
+expect: output contains 'bad free block (5)'
+
+== free-end
+# src alloc: a free block at s_fsize (behind the file system): "bad free block (400)"
+-- case
+machine: kernel /wega
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000 && python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.31=400
+machine: device z image:z.img
+step: df -f /dev/z
+expect: output contains 'bad free block (400)'
+
+== read-error
+# src bread: the block of the next 50 free blocks (s_free[0]) behind the end of the partition md4 (60732 blocks; s_fsize
+# made larger): the read fails (md: EIO), "read error 65000", "count = -1; errno = 5", exit 0 (the rest of the table not)
+-- case
+machine: kernel /wega
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000 && python3 $WEGA_HOST/tools/wegafs.py super z.img s_fsize=70000 s_free.0=65000
+machine: device z image:z.img
+step: df
+expect: exit 0
+expect: output contains 'read error 65000'
+expect: output contains 'count = -1; errno = 5'

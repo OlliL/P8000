@@ -2,16 +2,20 @@
 # expectation comes from: man = /usr/man/man1/copydisk.1, src = src/cmd/copydisk/1.5/copydisk.c, k = UDOS/WEGA/K.BLK.S
 # (request C).
 
+== machine base default
+# the machine of every case of this file
+-- case
+machine: console
+machine: ud
+
 == default
 # man: copydisk copies the floppy in drive 0 (/dev/rfd0) onto the one in drive 1 (/dev/rfd1); k: the destination is
 # formatted track by track, the source track read, written and read back; src: a bell, exit status 0
 -- y
 y
 -- case
-terminal: console
-device: drive0 d0
-device: drive1 d1
-device: ud
+machine: drive 0 d0
+machine: drive 1 d1
 host: python3 -c "open('d0','wb').write(bytes(i * 7 % 256 for i in range(737280))); open('d1','wb').write(b'old')"
 step: copydisk
 stdin: y
@@ -25,10 +29,8 @@ expect: exit 0
 -- y
 y
 -- case
-terminal: console
-device: drive0 d0
-device: drive1 d1
-device: ud
+machine: drive 0 d0
+machine: drive 1 d1
 host: python3 $WEGA_HOST/tools/udosfs.py format d0 && printf 'x\r' > t && python3 $WEGA_HOST/tools/udosfs.py put d0 TEXT A 100 t && python3 -c "open('d1','wb').write(b'')"
 step: copydisk /dev/rfd096ds16 /dev/rfd196ds16
 stdin: y
@@ -38,8 +40,6 @@ expect: output contains 'TEXT                             A0'
 == same-drive
 # src: source and destination in the same drive
 -- case
-terminal: console
-device: ud
 step: copydisk /dev/rfd0 /dev/rfd096ds16
 expect: output contains 'source and destination is the same drive'
 expect: exit 1
@@ -47,8 +47,6 @@ expect: exit 1
 == other-format
 # src: source and destination of different formats
 -- case
-terminal: console
-device: ud
 step: copydisk /dev/rfd0 /dev/rfd196ds16
 expect: output contains 'source and destination have not the same floppy format'
 
@@ -57,9 +55,7 @@ expect: output contains 'source and destination have not the same floppy format'
 -- y
 y
 -- case
-terminal: console
-device: drive1 d1
-device: ud
+machine: drive 1 d1
 host: python3 -c "open('d1','wb').write(b'x')"
 step: copydisk
 stdin: y
@@ -71,10 +67,8 @@ expect: exit 2
 -- y
 y
 -- case
-terminal: console
-device: drive0 d0
-device: drive1 d1
-device: ud
+machine: drive 0 d0
+machine: drive 1 d1
 host: python3 -c "open('d0','wb').write(b'short'); open('d1','wb').write(b'x')"
 step: copydisk
 stdin: y
@@ -85,9 +79,7 @@ expect: output contains 'ERROR c4 - source disk read error'
 -- y
 y
 -- case
-terminal: console
-device: drive0 d0
-device: ud
+machine: drive 0 d0
 host: python3 -c "open('d0','wb').write(b'\xe5' * 737280)"
 step: copydisk
 stdin: y
@@ -98,10 +90,8 @@ expect: output contains 'ERROR c2 - destination drive not ready'
 -- y
 y
 -- case
-terminal: console
-device: drive0 d0
-device: drive1 d1 ro
-device: ud
+machine: drive 0 d0
+machine: drive 1 d1 ro
 host: python3 -c "open('d0','wb').write(b'\xe5' * 737280); open('d1','wb').write(b'x')"
 step: copydisk
 stdin: y
@@ -110,8 +100,6 @@ expect: output contains 'ERROR c3 - destination disk is write protected'
 == usage
 # src: one argument, or more than two
 -- case
-terminal: console
-device: ud
 step: copydisk /dev/rfd0
 step: copydisk a b c
 step: copydisk /dev/rfd9 /dev/rfd1
@@ -123,10 +111,8 @@ expect: output contains 'unable to open /dev/rfd9'
 -- n
 n
 -- case
-terminal: console
-device: drive0 d0
-device: drive1 d1
-device: ud
+machine: drive 0 d0
+machine: drive 1 d1
 host: python3 -c "open('d0','wb').write(b'\xe5' * 737280); open('d1','wb').write(b'x')"
 step: copydisk
 stdin: n

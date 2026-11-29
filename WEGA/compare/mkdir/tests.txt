@@ -55,15 +55,15 @@ step: /bin/mkdir
 == root
 # as root
 -- case
-user: 0 0
-time: 600000000
+machine: user 0 0
+machine: time 600000000
 step: /bin/mkdir d
 
 == user
 # as a user: the directory belongs to the user
 -- case
-user: 100 100
-time: 600000000
+machine: user 100 100
+machine: time 600000000
 step: /bin/mkdir d
 
 == user-no-write
@@ -71,14 +71,14 @@ step: /bin/mkdir d
 -- case
 host: mkdir ro
 host: chmod 555 ro
-user: 100 100
+machine: user 100 100
 step: /bin/mkdir ro/d
 
 == absolute-tmp
 # a path in the guest /tmp (the layer)
 -- case
-user: 0 0
-time: 600000000
+machine: user 0 0
+machine: time 600000000
 step: /bin/mkdir /tmp/newdir
 
 == slash-only

@@ -12,10 +12,9 @@ NAME = 'uucp'
 ORIG = 'bin/uucp'
 PROG = 'uucp'
 CANDIDATES = {'wega': 'src/cmd/uucp/uucp'}
-PIDS = True
 ROOT_COPY = ['usr/spool/uucp/remotelines', 'usr/lib/uucp/L.sys', 'usr/lib/uucp/USERFILE']	# the lock and log files of uucp go to the layer
 TIMEOUT = 60
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uucp')
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uucp', prefix=['machine: pids'])

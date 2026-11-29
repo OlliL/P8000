@@ -9,6 +9,8 @@
                                      make (device files) are listed in DIR.owners: uid gid mode path
   wegafs.py scrub IMAGE              zero the bytes of the super block behind the structure (s_mach and on): what a program leaves there
                                      is leftover memory (restor: digits of its process number), not part of the file system
+  wegafs.py super IMAGE NAME=VALUE ...  fields of the super block changed (a damaged file system for a case): s_isize,
+                                     s_fsize, s_nfree, s_free.N (the N-th entry), s_ninode, s_tfree, s_tinode
   wegafs.py format IMAGE BLOCKS [TIME]   an empty file system of BLOCKS blocks, byte for byte as WEGA's /etc/mkfs
                                      IMAGE BLOCKS makes it (format_fs; TIME the clock, seconds since 1970)
   wegafs.py put IMAGE PATH FILE [MODE [UID GID [TIME]]]   a file into the file system (made or replaced; MODE octal,
@@ -433,6 +435,22 @@ def main():
         else:
             disk.make(sys.argv[3], IFDIR | mode, uid, gid, t)
         disk.save()
+        return 0
+    if sys.argv[1] == 'super':
+        fields = {'s_isize': (0, 2), 's_fsize': (2, 4), 's_nfree': (6, 2), 's_ninode': (208, 2), 's_tfree': (SB_TFREE, 4),
+                  's_tinode': (SB_TINODE, 2)}
+        d = bytearray(open(sys.argv[2], 'rb').read())
+        for a in sys.argv[3:]:
+            k, _, v = a.partition('=')
+            if k.startswith('s_free.') and 0 <= int(k[7:]) < 50:
+                o, n = 8 + 4 * int(k[7:]), 4
+            elif k in fields:
+                o, n = fields[k]
+            else:
+                print('wegafs: super: no field %s' % k)
+                return 2
+            put_be(d, 512 + o, n, int(v, 0))
+        open(sys.argv[2], 'wb').write(d)
         return 0
     if sys.argv[1] == 'scrub':
         d = bytearray(open(sys.argv[2], 'rb').read())

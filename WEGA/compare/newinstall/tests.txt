@@ -118,7 +118,7 @@ expect: output contains 'man/man0/INTRO.0'
 == user
 # src: /etc/new.install has the mode 700: a user cannot run it (csh: Permission denied)
 -- case
-user: 100 10
+machine: user 100 10
 step: /etc/new.install
 expect: exit 1
 expect: output is '-- stderr\n/etc/new.install: Permission denied\n'

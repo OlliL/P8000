@@ -55,9 +55,9 @@ expect: output is 'md0 /usr/bin\nusr /usr/bin\nmd0 /usr/lib/..\nusr /usr/lib/..\
 == mounted
 # man: a mounted file system: /z after /etc/mount /dev/z /z is on md4 (z), its files too; after umount the root again
 -- case
-user: 0 0
-time: 600000000
-device: z image:z.img
+machine: user 0 0
+machine: time 600000000
+machine: device z image:z.img
 host: printf 'in z\n' > m1 && python3 $WEGA_HOST/tools/wegafs.py format z.img 400 600000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /zfile m1 644 3 3 600000000 && rm m1
 step: /etc/mount /dev/z /z
 step: devnm /z /z/zfile

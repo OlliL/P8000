@@ -4,10 +4,14 @@
 # getchar gives EOF and login exits 0. The output compared is the standard output, then "-- stderr" and the standard error
 # (getpass writes Password: and a newline there). The prompt is the node name of uname (WEGA) and " login: ".
 
+== machine base default
+# the machine of every case of this file
+-- case
+machine: console
+
 == unknown
 # src: a name without an entry gets nouser (password "nope"), so any password is wrong
 -- case
-terminal: console
 step: login
 stdin: t.in
 expect: exit 0
@@ -19,7 +23,6 @@ secret
 == wrongpw
 # src: daemon has the password x in /etc/passwd, which no crypt gives
 -- case
-terminal: console
 step: login
 stdin: t.in
 expect: exit 0
@@ -31,7 +34,6 @@ x
 == eof
 # src: EOF at the prompt: exit(0)
 -- case
-terminal: console
 step: login
 stdin: t.in
 expect: exit 0
@@ -41,7 +43,6 @@ expect: output is 'WEGA login: '
 == empty
 # src: an empty line leaves ut_name empty: the prompt again (three empty lines, made by host: a file of the case cannot hold only newlines; four prompts)
 -- case
-terminal: console
 host: printf '\n\n\n' > t.in
 step: login
 stdin: t.in
@@ -51,7 +52,6 @@ expect: output is 'WEGA login: WEGA login: WEGA login: WEGA login: '
 == argv
 # src: argv[1] is the name, no prompt for it; then the prompt again after the wrong password
 -- case
-terminal: console
 step: login daemon
 stdin: t.in
 expect: exit 0
@@ -62,7 +62,6 @@ x
 == argvdash
 # src: a - in front of argv[1] sets quiet and is dropped
 -- case
-terminal: console
 step: login -daemon
 stdin: t.in
 expect: exit 0
@@ -73,7 +72,6 @@ x
 == dash
 # src: a typed - in front of the name sets quiet and is dropped
 -- case
-terminal: console
 step: login
 stdin: t.in
 expect: exit 0
@@ -85,7 +83,6 @@ x
 == nul
 # src: a NUL as the first character prints a newline and asks again
 -- case
-terminal: console
 step: login
 stdin: t.in
 expect: exit 0
@@ -98,7 +95,6 @@ x
 == blanks
 # src: a blank in the name becomes _; only 8 characters are kept
 -- case
-terminal: console
 step: login
 stdin: t.in
 expect: exit 0
@@ -112,7 +108,6 @@ x
 == hangup
 # src: argv[2] is the alarm time (atoi), the input ends before it
 -- case
-terminal: console
 step: login daemon 5
 stdin: t.in
 expect: exit 0

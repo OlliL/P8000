@@ -1,7 +1,7 @@
 """Corpus of ex (host/recon/corpusrun.py): the original /bin/ex against the build (src/cmd/ex: ex/vi 2.13 of Plexus with the
 edits of WEGA, ccv0a, the old cas, shrink.sh, libc-v11.a, libtermlib-v1.a), on the cases of compare/ex/tests.txt
 (host/recon/casefile.py): ex in line mode with the commands on stdin (not a terminal: no prompt), the file of the case as
-t.in; vi and view with the minimal terminal (terminal: console, TERM=P8 of /etc/termcap), the keys typed by the operator.
+t.in; vi and view with the minimal terminal (machine: console, TERM=P8 of /etc/termcap), the keys typed by the operator.
 EXINIT sets directory=. so that the temporary file lies in the case directory, not in the /tmp of the tree. A non-terminal
 stdin ends the commands at the first error (exit 0): one case per error. Not in the corpus: ex in line mode on the console
 with typed keys (the step gives no output and runs into the timeout; by hand with Z8K_CONSOLE it works: not looked at),

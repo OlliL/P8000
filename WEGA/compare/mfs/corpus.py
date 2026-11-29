@@ -20,7 +20,7 @@ INSTALLED = True
 ROOT_COPY = ['etc/mnttab']
 TIMEOUT = 60
 FS = 'python3 $WEGA_HOST/tools/wegafs.py'
-PRE = ['user: 0 0', 'time: 600000000', 'device: z image:z.img', 'device: tmp image:tmp.img', 'device: usr image:usr.img',
+PRE = ['machine: user 0 0', 'machine: time 600000000', 'machine: device z image:z.img', 'machine: device tmp image:tmp.img', 'machine: device usr image:usr.img',
        "host: printf 'in z\\n' > m1 && printf 'in usr\\n' > m2 && " + ' && '.join(
            ['%s format %s.img 400 600000000' % (FS, d) for d in ('z', 'tmp', 'usr')] +
            ['%s put z.img /zfile m1 644 3 3 600000000' % FS, '%s mkdir usr.img /lib 755 3 3 600000000' % FS,

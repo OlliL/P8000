@@ -8,7 +8,7 @@
 == man-new-chkfile
 # man: without a chkfile it is made with the whole file; qcv(5): &R, &H, &C, the lines as a0 of diff -f, &D
 -- case
-time: 605545021
+machine: time 605545021
 expect: file a+ contains '&R\n&H '
 expect: file a+ contains '&C note\na0\none\ntwo\n.\n&D\n'
 -- a
@@ -18,7 +18,7 @@ two
 == man-read-only-replaces
 # man: the file is replaced by the read-only version of chkout; qcv(5): $R$ is the version
 -- case
-time: 605545021
+machine: time 605545021
 expect: file a contains 'version 1.1 of a'
 -- a
 version $R$ of $M$
@@ -26,7 +26,7 @@ version $R$ of $M$
 == man-r-removes
 # man: -r removes the file
 -- case
-time: 605545021
+machine: time 605545021
 step: chkin -r -c note a
 expect: missing a
 expect: file a+ contains 'a0\nx\n.\n&D\n'
@@ -36,7 +36,7 @@ x
 == man-new-version
 # man: with a chkfile and its lock file the differences of diff go in, the lock file goes; src: the comment behind &H
 -- case
-time: 605545021
+machine: time 605545021
 step: chkin -c second a
 expect: file a+ contains '&C second\nc2\nTWO\n.\n&D\n'
 expect: missing a-
@@ -58,7 +58,7 @@ three
 == man-new-version-keyword
 # man: the read-only file of the new version; qcv(5): $R$
 -- case
-time: 605545021
+machine: time 605545021
 step: chkin -c second a
 expect: file a contains 'v 1.2'
 -- a
@@ -76,7 +76,7 @@ v $R$
 == man-b-release
 # man: -b the next release, level 1: a new &R line in front of the version
 -- case
-time: 605545021
+machine: time 605545021
 step: chkin -b -c rel a
 expect: file a+ contains '&D\n&R\n&H '
 -- a
@@ -93,7 +93,7 @@ x
 == man-no-lock-file
 # man: without the lock file the file is not taken; src: "no lock file", exit status 1
 -- case
-time: 605545021
+machine: time 605545021
 expect: output contains 'no lock file for a'
 expect: exit 1
 -- a
@@ -109,7 +109,7 @@ x
 == man-d-dir
 # man: -d dir takes the file from dir
 -- case
-time: 605545021
+machine: time 605545021
 host: mkdir d ; echo one > d/a
 step: chkin -r -c note -d d a
 expect: file a+ contains 'a0\none\n.\n&D\n'
@@ -120,7 +120,7 @@ expect: missing d/a
 == src-escape-lines
 # src: a line of the file that starts with & or . gets an & in front (putline of chkout takes it away)
 -- case
-time: 605545021
+machine: time 605545021
 step: chkin -r -c note a
 expect: file a+ contains 'a0\n&&x\n&.\nz\n.\n&D\n'
 -- a

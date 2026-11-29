@@ -19,4 +19,4 @@ SPOOL = '$Z8K_OVERLAY/usr/spool/uucp'
 
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), '/bin/uuclear',
-                             prefix=['user: 0 0', 'time: 600000000', 'host: mkdir -p ' + SPOOL + ' $Z8K_OVERLAY/tmp'])
+                             prefix=['machine: user 0 0', 'machine: time 600000000', 'host: mkdir -p ' + SPOOL + ' $Z8K_OVERLAY/tmp'])

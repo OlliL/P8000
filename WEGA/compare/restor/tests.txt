@@ -95,7 +95,7 @@ expect: output contains 'Wrong volume (1)'
 # src: x wants volume 1 of the dump first: a disk that is a later one: "Not volume 1 of the dump"
 -- case
 host: python3 -c "print('x' * 1000000)" > big2 && python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big2 644 3 3 500000000; : > d2; : > d1
-device: drive2 d2
+machine: drive 2 d2
 step: /etc/dump 0
 operator: at 'insert disk 2: ' insert drive1 d2 type '\n'
 step: restor x /big2
@@ -128,7 +128,7 @@ expect: output contains '6000'
 go
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z2.img 400 500000000
-device: rmd2 image:z2.img
+machine: device rmd2 image:z2.img
 step: /etc/dump 0f /dev/rfd0
 step: restor rf /dev/rfd0 /dev/rmd2
 stdin: go
@@ -144,7 +144,7 @@ expect: output contains ' b'
 go
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z2.img 400 500000000
-device: rmd2 image:z2.img
+machine: device rmd2 image:z2.img
 step: /etc/dump 0uf /dev/rfd0
 host: python3 -c "open('n','w').write('new\n')" && python3 $WEGA_HOST/tools/wegafs.py put z.img /newfile n 644 3 3 600000100; : > d1
 step: /etc/dump 9
@@ -200,7 +200,7 @@ expect: output is '/dev/nonex: cannot open\n'
 go
 -- case
 host: python3 -c "open('o','w').write('old\n')" && python3 $WEGA_HOST/tools/wegafs.py format z2.img 400 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z2.img /old o 644 1 1 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z2.img /old2 o 644 1 1 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z2.img /old3 o 644 1 1 500000000
-device: rmd2 image:z2.img
+machine: device rmd2 image:z2.img
 step: restor r /dev/rmd2
 stdin: go
 host: python3 $WEGA_HOST/tools/wegafs.py scrub z2.img; python3 $WEGA_HOST/tools/wegafs.py ls z2.img /; rm -f rst*

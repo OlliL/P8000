@@ -10,7 +10,7 @@
 # refused, perror of newroot on stderr, exit 1
 -- r/bin/x
 -- case
-user: 0 0
+machine: user 0 0
 step: chroot r /bin/x
 expect: exit 1
 expect: output contains 'r: '
@@ -19,7 +19,7 @@ expect: output contains 'r: '
 # man: only the super-user: another user gets the message of perror (Not owner), exit 1
 -- r/bin/x
 -- case
-user: 100 10
+machine: user 100 10
 step: chroot r /bin/x
 expect: exit 1
 expect: output contains 'r: '
@@ -27,7 +27,7 @@ expect: output contains 'r: '
 == args
 # src: the arguments behind the command are passed on (argv[argc] = 0); the call fails first
 -- case
-user: 0 0
+machine: user 0 0
 step: chroot / /bin/echo a b c
 expect: exit 1
 
@@ -49,7 +49,7 @@ expect: output is 'usage: chroot rootdir command arg ...\n'
 == missing-root
 # src: perror(argv[1]) when chroot fails (a new root that does not exist)
 -- case
-user: 0 0
+machine: user 0 0
 step: chroot nothere /bin/x
 expect: exit 1
 expect: output contains 'nothere: '

@@ -38,7 +38,7 @@ expect: file d/g contains 'z'
 # man: only the super-user should use it (the program itself does not check)
 -- a
 -- case
-user: 0 0
+machine: user 0 0
 step: unlink a
 expect: exit 0
 expect: missing a
@@ -72,7 +72,7 @@ expect: exit 0
 k
 -- case
 host: chmod 555 ro
-user: 100 10
+machine: user 100 10
 step: unlink ro/f
 host: chmod 755 ro
 expect: exit 0
@@ -82,7 +82,7 @@ expect: file ro/f contains 'k'
 # src: a directory: only the super-user may unlink it (unlink(2)); another user: it stays, exit 0
 -- d/f
 -- case
-user: 100 10
+machine: user 100 10
 step: unlink d
 expect: exit 0
 expect: file d/f contains ''

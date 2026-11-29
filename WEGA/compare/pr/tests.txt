@@ -470,7 +470,7 @@ line3
 line4
 line5
 -- case
-time: 437000000
+machine: time 437000000
 step: pr
 stdin: t.in
 expect: exit 0
@@ -566,6 +566,6 @@ expect: exit 0
 a
 b
 -- case
-time: 437000000
+machine: time 437000000
 step: pr -l15
 stdin: t.in

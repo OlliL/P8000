@@ -1,11 +1,15 @@
 # The cases of the corpus of stty (compare/stty/corpus.py); the format: host/recon/casefile.py. src = src/cmd/stty.c.
-# Every step on the console (terminal: console); with CONSOLE_KEEP a later step sees what an earlier one set:
+# Every step on the console (machine: console); with console keep a later step sees what an earlier one set:
 # each mode is set and the settings printed by stty -g (the modes from sane, raw and sane again: both directions).
+
+== machine base default
+# the machine of every case of this file
+-- case
+machine: console keep
 
 == print
 # src: no argument: the settings that differ from sane
 -- case
-terminal: console
 step: stty
 step: stty raw
 step: stty
@@ -14,7 +18,6 @@ step: stty
 
 == all
 -- case
-terminal: console
 step: stty -a
 step: stty raw
 step: stty -a
@@ -25,13 +28,11 @@ step: stty -a
 
 == encoded
 -- case
-terminal: console
 step: stty -g
 
 == speeds
 # each one set and printed; 50, 1800, extb (System III) are no WEGA speeds
 -- case
-terminal: console
 step: stty sane
 step: stty 0
 step: stty -g
@@ -109,7 +110,6 @@ step: stty -g
 
 == cmodes
 -- case
-terminal: console
 step: stty sane
 step: stty -parity
 step: stty -g
@@ -227,7 +227,6 @@ step: stty -g
 
 == imodes
 -- case
-terminal: console
 step: stty sane
 step: stty ignbrk
 step: stty -g
@@ -361,7 +360,6 @@ step: stty -g
 
 == lmodes
 -- case
-terminal: console
 step: stty sane
 step: stty isig
 step: stty -g
@@ -439,7 +437,6 @@ step: stty -g
 
 == omodes
 -- case
-terminal: console
 step: stty sane
 step: stty opost
 step: stty -g
@@ -621,7 +618,6 @@ step: stty -g
 
 == several
 -- case
-terminal: console
 step: stty raw -echo cs7 parenb
 step: stty -a
 step: stty sane
@@ -632,7 +628,6 @@ step: stty -a
 == chars
 # src: a control character, ^x, - (undefined); erase without a value
 -- case
-terminal: console
 step: stty erase ^h kill ^u intr ^c quit ^\\
 step: stty -a
 step: stty eof ^d eol ^e min 1 time 2
@@ -649,20 +644,17 @@ step: stty -a
 == shell
 # the console of the case for the processes of a shell too
 -- case
-terminal: console
 step: sh -c "stty raw; stty -g; stty sane; stty -g"
 
 == unknown
 # src: unknown mode: %s (the modes before it are not set)
 -- case
-terminal: console
 step: stty nosuchmode
 step: stty raw nosuchmode
 step: stty -g
 
 == options
 -- case
-terminal: console
 step: stty -x
 step: stty -ag
 step: stty -a raw

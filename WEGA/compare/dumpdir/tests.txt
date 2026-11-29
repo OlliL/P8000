@@ -61,7 +61,7 @@ expect: output contains 'newfile'
 # src: the first disk of a dump of several is expected: another one gives "Tape is not volume 1 of the dump", status 1
 -- case
 host: python3 -c "print('x' * 1000000)" > big2 && python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big2 644 3 3 500000000; : > d2; : > d1
-device: drive2 d2
+machine: drive 2 d2
 step: /etc/dump 0
 operator: at 'insert disk 2: ' insert drive1 d2 type '\n'
 step: dumpdir
@@ -74,7 +74,7 @@ expect: output contains 'Tape is not volume 1 of the dump'
 # enough (no "insert disk 2 : "), the files of the second disk are listed too
 -- case
 host: python3 -c "print('x' * 1000000)" > big2 && python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big2 644 3 3 500000000; : > d2; : > d1
-device: drive2 d2
+machine: drive 2 d2
 step: /etc/dump 0
 operator: at 'insert disk 2: ' insert drive1 d2 type '\n'
 step: dumpdir

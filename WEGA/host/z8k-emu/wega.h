@@ -59,7 +59,7 @@ typedef struct Dir {
 } Dir;
 typedef struct { int ent; char g[1024]; char h[1200]; } Mnt;
 typedef struct { char name[64]; int ent; } DevName;
-typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; char model[600]; int excl, needcon, opens; } DevEnt;
+typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; char model[1200]; int excl, needcon, opens; } DevEnt;
 
 #define SG_CODE 1
 #define SG_DATA 2
@@ -187,7 +187,9 @@ const char *run_memory(void);
 unsigned mnt_dev(const char *hp);
 int dev_named(const char *name);
 void run_alive_pid(void);
-const char *run_devtab(char *buf, size_t n);
+int run_active(void);
+int run_device(int i, const char **name, const char **back);
+extern const char devtab_wega[];
 
 #include "dev.h"
 

@@ -16,8 +16,12 @@ FILE`: the crash dump format, host/tools/machimg.py) is the backend of /dev/mem 
 table, ENXIO byte by byte as mem.c); mkproc.py and mkkmem.py write one machine image (killall, whodo, mandbmgr),
 mkdump.py also the swap partition (--swap) and a short segment 3 (--limit3); new cases: ps live-e, live-efl (live
 and -k on one machine), live-noswap, live-limit; pstat live-proc, live-limit; df live-plain, live-f, live-t,
-live-arg. The MMU rules of /dev/kmem from the U8010 data sheet (tmp/cpu_docs/U8010-MMU.txt, OCR 2026-11-29); kva.c of ps differs at a limit (quirk; 471c6b75, in the next checkall). Next: step 5. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
-writes the run directory from the fields user:, time:, device:, terminal:). Planned 2026-11-24 as
+live-arg. The MMU rules of /dev/kmem from the U8010 data sheet (tmp/cpu_docs/U8010-MMU.txt, OCR 2026-11-29); kva.c of ps differs at a limit (quirk; 471c6b75, in the next checkall). Step 5 (2026-11-29; checkall pending): every
+corpus on `machine:` lines and templates (the fields user:, time:, device:, terminal: and PIDS, CONSOLE_KEEP gone; each
+case's machine compared before and after: identical), WEGA's /dev built into the emulator and the backends as device
+lines of the machine, the builder host/tools/mkmachine.py with the layouts of mklayout.py (sccvk); ps, pstat, killall,
+whodo, df, mandbmgr on descriptions with the outputs of before; new: df free-good, free-count, free-low, free-end,
+read-error; pstat inodes, texts, files, ttys, user, all (live and on the dump). Next: step 6. Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
 
@@ -202,94 +206,81 @@ From `src/uts/dev/mem.c` and `conf/mch.s` (fpbyte, fkbyte, spbyte, skbyte):
 
 ### The machine description of a case and its builder
 
-In the case file of `tests.txt` (owner 2026-11-28: everything of a case in one place), lines `machine:`; for
-example (the words of each line as in the description language):
+In the case file of `tests.txt` (owner 2026-11-28: everything of a case in one place), lines `machine: KIND ARGS`
+(`host/recon/corpusrun.py`, MACHINE: the words and the key of each kind; built in step 5). For example:
 
 ```
-kernel /wega                                  # the name list the programs read (default: /wega of the root)
-memory 1M                                     # installed RAM
-mount md2 /            md3 /tmp               # the root and the other file systems (device, directory)
-disk md2 image:root.img   md1 image:swap.img  # backends of partitions not given: empty
-terminal console  tty3 user=bob               # terminals with a backend
-proc 0 ppid=0 uid=0 cmd=swapper state=S
-proc 1 ppid=0 uid=0 cmd=init state=S args=/etc/init
-proc 30 ppid=1 uid=100 tty=console cmd=-sh state=S start=599990000
-proc 50 ppid=30 uid=100 tty=tty3 cmd=cat state=S swapped
-inode md2 2 mode=040755 nlink=12 count=3
-file inode=md2:2 flag=read count=1
-text inode=md2:417 count=2
-set _Nmount 8
-raw _sio+16 00 01                             # escape hatch: bytes at a symbol
+machine: user 0 0                             # the WEGA user of the steps (user.c)
+machine: time 425000000                       # the clock
+machine: console keep                         # the minimal terminal; keep: its settings for the whole case
+machine: pids                                 # the process numbers the same in every run
+machine: mount md3 /tmp                       # a file system mounted at the start (default md2 /, md0 /usr, md3 /tmp)
+machine: device z image:z.img                 # a backend for a device of /dev (image:, host:, proc:, console)
+machine: drive 0 d0.img                       # a floppy drive (every fd/rfd name of it); ud, eprom: the 8-bit part
+machine: kernel /wega                         # the memory of the machine: the kernel's data (the builder, below)
+machine: segment 3 base=0x200 limit=0x10      # a descriptor of the kernel's MMU table
+machine: set _Nproc 7                         # a value at a symbol (SIZE 1, 2, 4)
+machine: proc 30 ppid=1 uid=100 tty=console cmd=-sh state=S start=599990000 args=-sh
+machine: proc 50 ppid=1 uid=2 cmd=uucico swapped
+machine: inode md2 2 count=3 i_mode=040755 i_nlink=12
+machine: file inode=md2:2 flag=1 count=1
+machine: text inode=md2:417 x_count=2
+machine: tty 1 t_pgrp=30 rawq=3
+machine: raw proc:1+0x1fe0 ffff2f6574632f696e697400   # escape hatch: bytes at a symbol, a physical address, a process
+machine: dump core                            # the memory also as the crash dump core of the case directory
 ```
 
-The builder (`host/tools/mkmachine.py`, one tool for all corpora) makes from it: the machine image (crash dump format:
-MMU table as the shipped kernel sets it up, the tables at the symbol addresses of the name list, pointers between the
-entries resolved: a file entry points to its inode entry, a proc to its text, a process in core to its user block),
-the swap image, the run directory. It takes the layouts of the structures from a table generated once from the kernel
-headers (`src/head/sys`) with the kernel's compiler (sccvk), never written by hand, and the symbol addresses from the
-name list. Values a case leaves out get the defaults of a quiet system (documented in the tool). It replaces
-`host/tools/mkproc.py` and `compare/ps/mkdump.py`.
+The builder (`host/tools/mkmachine.py`, one tool for all corpora; the runner calls it) makes of the lines of the
+memory kinds (kernel, segment, ram, set, raw, proc, inode, file, text, tty, dump) the machine image (crash dump format:
+the MMU table, kernel segment 1 at click 0 and 3 at 0x100 by default, the initialized data of /wega's segment 1 at its
+place: _Nproc 70, _Ninode 200, _Nmount 20, _swplo 1 as the kernel has them; the tables at the symbol addresses of the
+name list, pointers resolved: a file entry to its inode entry, a text to its inode, a user block to its proc entry),
+`DIR/mem.img` with the line `memory` of the run directory, the user blocks of swapped processes in the swap partition
+(`DIR/disk.md1` at (p_addr + _swplo) << 9) and the dumps. The layouts of the structures come from
+`host/tools/kernel_layout.json`, generated by `host/tools/mklayout.py` from the headers of `src/head/sys` with the
+kernel's compiler (sccvk under z8k-emu), never written by hand. Values a case leaves out get the defaults written in the
+tool. Without a line of the memory kinds the machine has no memory (/dev/kmem, /dev/mem: ENXIO; to confirm by the
+owner: step 6 gives every machine a live process table). It replaced `host/tools/mkproc.py`, `mkkmem.py`, `machimg.py`
+and `compare/ps/mkdump.py`.
 
-#### Templates (proposal, decision 1)
+#### Templates (decision 1, built in step 5)
 
 A corpus whose cases share their machine writes it once in `tests.txt` as a block of its own and names it; a case
-takes it with the kind `use` and may add lines (an added line of the same kind and object replaces the template's):
+takes it with the kind `use` and may add lines (an added line of the same kind and key replaces the template's):
 
 ```
 == machine dump default
 -- case
-machine: kernel /wega
-machine: proc 0 ppid=0 uid=0 cmd=swapper state=S
-machine: proc 30 ppid=1 uid=100 tty=console cmd=-sh state=S
-machine: disk swap image:swap.img
-
-== e
-# src main, prcom: -e: every process (the default template: no machine line needed)
--- case
-step: ps -e
+machine: set _Nproc 7
+machine: proc 0 flag=3 cmd=swapper
+machine: dump core
 
 == swapped
 -- case
-machine: use dump
-machine: proc 50 ppid=30 uid=100 tty=tty3 cmd=cat state=S swapped
+machine: proc 50 ppid=1 uid=2 cmd=uucico swapped
 step: ps -l
 
 == bare
-# the default machine of the runner only
 -- case
 machine: use none
 step: ps -e
 ```
 
-- Every `machine:` line has the same form: a kind, then its arguments. `use NAME` is a kind like `proc` or `disk`, so
-  the name of a template can never be taken for one (a template may be called `proc`).
-- `== machine NAME` is no case (casefile.py keeps its lines and does not run it); with `default` behind the name it
-  is the template of every case of the file that has no `use` line. At most one default per file; without one a case
-  without `use` runs on the default machine of the runner. The default is written at the template, so a template
-  added later does not change the other cases.
-- `use none`: the default machine of the runner, also in a file with a default template.
-- One `use` per case (a template does not take another one: no chains).
-- The lines of a case are added to those of its template; a line of the same kind with the same key replaces the
-  template's whole line (the case wins); `drop KIND KEY` removes one (`drop proc 50`). The keys:
-
-  | Kind | Key | |
-  |---|---|---|
-  | kernel, memory | (one per machine) | replaced |
-  | proc | pid | the whole process replaced |
-  | disk | device (md2, swap) | the backend replaced |
-  | mount | directory | the device replaced |
-  | terminal | name (console, tty3) | replaced |
-  | set | symbol | the value replaced |
-  | raw | symbol+offset | the bytes from there replaced |
-  | inode | device:number | replaced |
-  | file, text | (none) | always added |
+- `== machine NAME` is no case (`host/recon/casefile.py` keeps its lines and does not run it); with `default` it is the
+  template of every case of the file that has no `use` line; `use none`: no template. One `use` per case, no chains.
+- The order: the prefix of corpus.py, the template, the case's lines; a later line of the same kind and key replaces an
+  earlier one, `drop KIND KEY` removes one. The keys: one per machine for user, time, console, pids, ud, eprom, kernel,
+  ram; the device name (device), the drive (drive), the directory (mount), the segment, the symbol (set), the address
+  (raw), the pid (proc), DEV NUMBER (inode), the line (tty), the file (dump); file and text: none, always added (their
+  slots in the order of the lines).
 
 ### What it changes in the corpus runner
 
-The case fields `device:`, `terminal:` and the host lines of mkproc become the machine description; corpusrun.py
-writes the run directory, calls the builder, sets `Z8K_MACHINE`. Every case runs on a machine (the default machine:
-WEGA's /dev, the root on md2, the console, an empty process table with the system processes), so no case sees the
-host's /dev.
+The case fields `user:`, `time:`, `device:`, `terminal:`, the corpus attributes `PIDS`, `CONSOLE_KEEP` and the host
+lines of mkproc became the machine lines (step 5, no compatibility logic: every corpus converted); corpusrun.py writes
+the file machine of the run directory (the emulator's lines; drive, ud, eprom become device lines), calls the builder,
+sets `Z8K_MACHINE`. Every case runs on a machine: WEGA's /dev (built into the emulator: `devtab_gen.c` of
+`devtab.wega`), the root on md2, the console only with `console`; no case sees the host's /dev.
 
 ### Where it lives in the emulator: the source files
 

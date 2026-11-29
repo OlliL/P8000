@@ -119,7 +119,7 @@ step: du -
 x
 -- case
 host: chmod 311 d/sub
-user: 100 100
+machine: user 100 100
 step: du -r d
 host: chmod 755 d/sub
 

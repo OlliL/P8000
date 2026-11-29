@@ -19,6 +19,11 @@ static int mm_open(int e, int mode)
 {
 	const char *img = run_memory();
 	int fd;
+	if (devent[e].minor == 2 && !devent[e].model[0]) {	/* null: always there */
+		if ((fd = open("/dev/null", mode & 3)) < 0) return -errno;
+		devent[e].opens++;
+		return fd;
+	}
 	if (devent[e].minor > 1 || !img) return backend_open(e, mode);
 	if ((fd = open(img, mode & 3)) < 0) return -errno;
 	devent[e].opens++;

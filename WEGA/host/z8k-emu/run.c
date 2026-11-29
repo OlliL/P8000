@@ -13,8 +13,13 @@
  *   memory FILE      the memory of the machine: FILE (a path of the host, relative to DIR) in the format of a WEGA crash
  *                    dump (the kernel's MMU table in the first 1024 bytes, the descriptors at 256; the physical memory
  *                    from 1024): /dev/mem and /dev/kmem read and write it (drv_mm.c)
+ *   device NAME BACKEND [excl] [console]
+ *                    the device of the name NAME of /dev gets the backend (backend.c: image:FILE, host:PATH, proc:CMD,
+ *                    console; FILE relative to DIR); excl: one open at a time; console: only with the console
+ * The /dev of the machine is WEGA's (devtab.wega, built in: devtab_gen.c); a device without a backend: ENXIO, except
+ * null (always there), the console and /dev/tty (with "console": the minimal terminal) and the disks (drv_md.c).
  * The other files of DIR are the state of the run:
- *   dev              the guest /dev (the table of devtab.wega and the model lines; without it /dev is the host's)
+ *   devfs/           the machine's /dev as the guest sees it (dev.c: made by the first process)
  *   mounts, mounts.N the file systems mounted by the guest (mount.c)
  *   owners           the owners of the files (user.c)
  *   console          the console settings (with "console keep")
@@ -24,6 +29,7 @@
  *                    pid to it: the runner waits for the exclusive lock (the processes a program left running in the
  *                    background, uucp's uucico) before it reads the result; a fork inherits the lock
  * Without Z8K_MACHINE: no user model, the host's clock, no console, the host's /dev, nothing kept between processes. */
+#define NRDEV 64
 #include "wega.h"
 
 static int loaded, have;
@@ -33,6 +39,8 @@ static long r_secs;
 static int r_nmount;
 static char r_memory[1200];
 static char r_mdev[8][64], r_mdir[8][64];
+static int r_ndev;
+static char r_dname[NRDEV][64], r_dback[NRDEV][1200];
 
 static void run_load(void)
 {
@@ -66,6 +74,18 @@ static void run_load(void)
 		else if (!strcmp(k, "memory") && n == 2) {
 			if (a[0] == '/') snprintf(r_memory, sizeof r_memory, "%s", a);
 			else snprintf(r_memory, sizeof r_memory, "%.1000s/%.190s", rdir, a);
+		}
+		else if (!strcmp(k, "device") && n == 3 && r_ndev < NRDEV) {	/* device NAME BACKEND...: the rest of the line */
+			char *q, *t;
+			int off = 0;
+			sscanf(line, "%*s %*s %n", &off);
+			q = line + off;
+			for (t = q + strlen(q); t > q && (t[-1] == '\n' || t[-1] == ' ' || t[-1] == '\t'); ) *--t = 0;
+			snprintf(r_dname[r_ndev], sizeof r_dname[0], "%.63s", a);
+			if (!strncmp(q, "image:", 6) && q[6] != '/')	/* a file of the run directory */
+				snprintf(r_dback[r_ndev++], sizeof r_dback[0], "image:%.1000s/%.190s", rdir, q + 6);
+			else
+				snprintf(r_dback[r_ndev++], sizeof r_dback[0], "%.1199s", q);
 		}
 		else if (!strcmp(k, "mount") && n == 3 && r_nmount < 8 && a[0] != '/' && b[0] == '/') {
 			snprintf(r_mdev[r_nmount], sizeof r_mdev[0], "%.63s", a);
@@ -159,10 +179,15 @@ int run_console(void) { run_load(); return r_console; }
 int run_console_keep(void) { run_load(); return r_keep; }
 int run_pids(void) { run_load(); return r_pids; }
 
-/* DIR/dev when the run has a /dev of its own (NULL: the host's) */
-const char *run_devtab(char *buf, size_t n)
+/* the run has a machine (its /dev is WEGA's, not the host's) */
+int run_active(void) { run_load(); return have; }
+
+/* the i-th device line: the name and the backend with its options (excl, console at the end); 0 behind the last */
+int run_device(int i, const char **name, const char **back)
 {
-	struct stat st;
-	if (!run_file("dev", buf, n)) return NULL;
-	return stat(buf, &st) == 0 ? buf : NULL;
+	run_load();
+	if (i < 0 || i >= r_ndev) return 0;
+	*name = r_dname[i];
+	*back = r_dback[i];
+	return 1;
 }

@@ -18,7 +18,7 @@ PROG = 'sysgen'
 CANDIDATES = {'wega': 'src/cmd/sysgen.sh'}
 INSTALLED = True
 TIMEOUT = 900
-PRE = ['user: 0 0', 'time: 600000000',
+PRE = ['machine: user 0 0', 'machine: time 600000000',
        'host: mkdir -p $Z8K_OVERLAY/usr $Z8K_OVERLAY/tmp && cp -r $WEGA_ROOT/usr/sys $Z8K_OVERLAY/usr/sys && chmod -R u+w $Z8K_OVERLAY/usr/sys && find $Z8K_OVERLAY/usr/sys -exec touch -d "1989-01-01" {} + && find $Z8K_OVERLAY/usr/sys -name "*.o" -exec touch -d "1989-01-02" {} +']
 def normalize(kind, text):
     """the path in the messages 'New wega : DIR/wega' and 'New boot : DIR/boot': the directory of the layer holds the name of the

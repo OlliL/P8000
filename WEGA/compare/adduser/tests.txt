@@ -266,7 +266,7 @@ expect: output contains 'No action taken'
 == user
 # src: /etc/adduser has the mode 700: a user cannot run it
 -- case
-user: 100 10
+machine: user 100 10
 step: /etc/adduser
 expect: exit 1
 expect: output is '-- stderr\n/etc/adduser: Permission denied\n'

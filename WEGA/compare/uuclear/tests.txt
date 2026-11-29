@@ -57,7 +57,7 @@ expect: exit 0
 == user
 # src: a user can run the script (the mode of /bin/uuclear) but cannot write the root-owned spool files
 -- case
-user: 100 10
+machine: user 100 10
 host: cd $Z8K_OVERLAY/usr/spool/uucp && printf 'log\n' > LOGFILE
 step: /bin/uuclear
 expect: exit 0

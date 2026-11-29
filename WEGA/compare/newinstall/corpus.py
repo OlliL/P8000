@@ -22,9 +22,9 @@ TIMEOUT = 600
 FS = 'python3 $WEGA_HOST/tools/wegafs.py'
 LINKS = ('for d in man0 man1 man2 man3 man4 man5; do mkdir -p $Z8K_OVERLAY/usr/man/$d; '
          'ln -s $WEGA_ROOT/usr/man/$d/* $Z8K_OVERLAY/usr/man/$d/; done')
-PRE = ['user: 0 0', 'time: 600000000',
-       'device: rmd0 image:usr.img', 'device: rmd2 image:root.img', 'device: rmd3 image:tmp.img', 'device: rmd4 image:z.img',
-       'device: usr image:usr.img', 'device: tmp image:tmp.img', 'device: z image:z.img', 'device: root image:root.img',
+PRE = ['machine: user 0 0', 'machine: time 600000000',
+       'machine: device rmd0 image:usr.img', 'machine: device rmd2 image:root.img', 'machine: device rmd3 image:tmp.img', 'machine: device rmd4 image:z.img',
+       'machine: device usr image:usr.img', 'machine: device tmp image:tmp.img', 'machine: device z image:z.img', 'machine: device root image:root.img',
        'host: ' + '; '.join(['%s format %s.img 400 500000000' % (FS, d) for d in ('usr', 'root', 'tmp', 'z')]) +
        '; mkdir -p $Z8K_OVERLAY/lost+found $Z8K_OVERLAY/usr/lost+found $Z8K_OVERLAY/tmp; ' + LINKS]
 

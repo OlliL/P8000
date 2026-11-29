@@ -6,6 +6,11 @@ A block:
   -- case                 the following lines are lines of the case file (host:, step:, stdin:, env:, expect:, variant:)
                           in their order; without a step the default step of the corpus is added at the end
   -- expect               the following lines are the whole output of the last step (expect: output is ...)
+  == machine NAME [default]   no case: a template of machine lines (its "-- case" lines, only machine:); a case takes it
+                          with "machine: use NAME" (its own machine lines come after the template's: a line of the same
+                          kind and key replaces the template's, "machine: drop KIND KEY" removes one); default: the
+                          template of every case without a use line ("machine: use none": no template). One use per
+                          case, no template takes another one.
 In the expected output @UID@ and @GID@ stand for the user and group number of the host user (@UID-8@: padded to 8 columns).
 A line starting with # is a comment of the text file, everywhere (a file of a case cannot start a line with #; write
 \\043). \\ooo in a line of a file is the byte of that octal value. A file section without lines is an empty file."""
@@ -20,7 +25,7 @@ def _bytes(line):
 
 
 def blocks(path, first='t.in'):
-    """[(name, {file: text}, case lines, expected output or None)]"""
+    """[(name, {file: text}, case lines, expected output or None)], the lines of a template put before the case's"""
     out = []
     cur = None
     sect = None
@@ -55,7 +60,34 @@ def blocks(path, first='t.in'):
             del b[1][first]	# the default file only when it has lines or is named
         if b[3] is not None:
             b[3] = b[3].rstrip('\n') + '\n'
-    return out
+    return _templates(path, out)
+
+
+def _templates(path, out):
+    tpl, default, cases = {}, None, []
+    for b in out:
+        w = b[0].split()
+        if w[:1] != ['machine']:
+            cases.append(b)
+            continue
+        if len(w) not in (2, 3) or len(w) == 3 and w[2] != 'default' or w[1] in tpl or w[1] == 'none':
+            raise ValueError('%s: == machine NAME [default] (%s)' % (path, b[0]))
+        if [l for l in b[2] if not l.startswith('machine:')] or [l for l in b[2] if l.split()[1:2] in (['use'], ['drop'])]:
+            raise ValueError('%s: template %s: only machine lines, no use or drop' % (path, w[1]))
+        if len(w) == 3:
+            if default:
+                raise ValueError('%s: two default templates' % path)
+            default = w[1]
+        tpl[w[1]] = b[2]
+    for b in cases:
+        use = [l for l in b[2] if l.split()[:2] == ['machine:', 'use']]
+        if len(use) > 1 or use and len(use[0].split()) != 3:
+            raise ValueError('%s: %s: one "machine: use NAME"' % (path, b[0]))
+        name = use[0].split()[2] if use else default
+        if name and name != 'none' and name not in tpl:
+            raise ValueError('%s: %s: no template %s' % (path, b[0], name))
+        b[2] = (tpl[name] if name and name != 'none' else []) + [l for l in b[2] if l not in use]
+    return cases
 
 
 def prepare(files, src, work):

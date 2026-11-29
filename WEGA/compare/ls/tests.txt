@@ -140,7 +140,7 @@ a
 # (%-8), the size (%7ld), the date (" %-12.12s " within six months, else month, day and year; the hour in the zone of the
 # guest), the name; "total" first
 -- case
-time: 425000000
+machine: time 425000000
 host: touch -d '1983-05-01 12:00' a && touch -d '1982-01-15 12:00' bb && chmod 640 bb
 step: ls -l
 -- a
@@ -156,7 +156,7 @@ total 2
 # src pentry: -g leaves out the owner, -o the group (and is a long listing by itself), -n numbers instead of names (the
 # expectation: the last step; the others are compared between the original and the build)
 -- case
-time: 425000000
+machine: time 425000000
 host: touch -d '1983-05-01 12:00' a
 step: ls -lg a
 step: ls -o a
@@ -225,7 +225,7 @@ expect: output contains 'rmd2'
 == mknod-special
 # a special file made by /etc/mknod (as root; mknod.c: mode 020666 less the umask 022) in the case directory: c, 6, 2
 -- case
-user: 0 0
+machine: user 0 0
 step: /etc/mknod d c 6 2
 host: touch -d @500000000 d
 step: ls -l d
@@ -234,7 +234,7 @@ expect: output contains '6,  2'
 
 == mknod-block
 -- case
-user: 0 0
+machine: user 0 0
 step: /etc/mknod b b 0 4
 host: touch -d @500000000 b
 step: ls -l b

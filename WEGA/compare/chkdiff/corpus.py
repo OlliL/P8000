@@ -16,4 +16,4 @@ TIMEOUT = 120
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), '/bin/chkdiff', prefix=['user: 0 0', 'time: 600000000'])
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), '/bin/chkdiff', prefix=['machine: user 0 0', 'machine: time 600000000'])

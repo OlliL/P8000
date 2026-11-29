@@ -1,5 +1,10 @@
 # The cases of the corpus of find (compare/find/corpus.py); the format: host/recon/casefile.py. src = src/cmd/find.c.
 
+== machine base default
+# the machine of every case of this file
+-- case
+machine: time 600000000
+
 == print
 # src: -print of a tree
 -- d/a.c
@@ -12,7 +17,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -print
 
 == no-predicate
@@ -27,7 +31,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d
 
 == name
@@ -41,7 +44,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -name '*.c' -print
 
 == name-class
@@ -55,7 +57,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -name '[ab].*' -print
 
 == name-q
@@ -69,7 +70,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -name '?.h' -print
 
 == type-d
@@ -83,7 +83,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -type d -print
 
 == type-f
@@ -97,7 +96,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -type f -print
 
 == size
@@ -112,7 +110,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -size +1 -print
 
 == size-minus
@@ -126,7 +123,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -type f -size -2 -print
 
 == size-eq
@@ -140,7 +136,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -type f -size 1 -print
 
 == links
@@ -154,7 +149,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -links 2 -print
 
 == links-plus
@@ -168,7 +162,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -links +2 -print
 
 == perm
@@ -182,7 +175,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 host: chmod 600 d/a.c
 step: find d -perm 600 -print
 
@@ -197,7 +189,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 host: chmod 755 d/b.h
 step: find d -perm -100 -type f -print
 
@@ -213,7 +204,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -mtime -1 -print
 
 == atime
@@ -227,7 +217,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -atime +1000 -print
 
 == ctime
@@ -241,7 +230,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -ctime 0 -print
 
 == newer
@@ -255,7 +243,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 host: touch -d "2000-01-01" d/b.h
 step: find d -newer d/b.h -type f -print
 
@@ -271,7 +258,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d ! -name '*.c' -print
 
 == or
@@ -286,7 +272,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -name '*.c' -o -name '*.h' -print
 
 == parens
@@ -301,7 +286,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d ( -name '*.c' -o -name '*.h' ) -print
 
 == and
@@ -316,7 +300,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -type f -a -name '*.c' -print
 
 == exec
@@ -331,7 +314,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -name '*.h' -exec /bin/echo found {} ;
 
 == exec-status
@@ -346,7 +328,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -type f -exec /bin/cmp -s {} d/b.h ; -print
 
 == two-paths
@@ -360,7 +341,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 host: mkdir e
 host: touch e/z
 step: find d e -name z -print
@@ -377,8 +357,7 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
-user: 0 0
+machine: user 0 0
 step: find d -user wega -print
 
 == user-unknown
@@ -393,7 +372,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -user nosuchname -print
 
 == group
@@ -407,8 +385,7 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
-user: 0 0
+machine: user 0 0
 step: find d -group system -print
 
 == group-unknown
@@ -422,7 +399,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -group nosuchgroup -print
 
 == inum
@@ -436,7 +412,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -inum 1 -print
 
 == bad-option
@@ -451,7 +426,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d -frob
 
 == missing-path
@@ -466,7 +440,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find nodir -print
 
 == dot
@@ -480,7 +453,6 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find . -name e.txt -print
 
 == nested-not
@@ -494,11 +466,9 @@ yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 e
 -- d/f.c
 -- case
-time: 600000000
 step: find d ! ( -type d -o -name '*.c' ) -print
 
 == usage
 # src: fewer than three arguments: the usage
 -- case
-time: 600000000
 step: find .

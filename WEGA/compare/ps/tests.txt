@@ -1,10 +1,30 @@
 # The cases of the corpus of ps (compare/ps/corpus.py); the format: host/recon/casefile.py (the default step is ps).
-# Where an expectation comes from: src = src/cmd/ps/ps.c (function), kva.c. The dump of the -k cases is made by
-# compare/ps/mkdump.py (its text names the processes); the clock stands at 425000000 (STIME).
+# Where an expectation comes from: src = src/cmd/ps/ps.c (function), kva.c. The machine is the template dump below,
+# the -k cases read it as the crash dump core; the clock stands at 425000000 (STIME, the prefix of corpus.py).
+== machine dump default
+# the machine of the cases (host/tools/mkmachine.py): kernel
+# segment 3 at click 0x200; the proc table of seven slots, six used; the user blocks of 8 KB from click 0x400, each with
+# 4 clicks of text, data and stack; init's arguments as the words it left on its stack (a -1 word, then /etc/init), sh
+# and cat with a pointer to them in the last word (where ps -f follows it); the zombie 40; uucico swapped out (its user
+# block in the swap partition, ps -k shows it empty). The same memory is the crash dump core of the case.
+-- case
+machine: segment 3 base=0x200
+machine: set _Nproc 7
+machine: set _Nmount 8
+machine: set _swplo 0x100 4
+machine: proc 0 flag=3 pgrp=0 ppid=0 addr=0x400 wchan=0x0300a000 cmd=swapper start=424910000 u_tsize=4 u_dsize=4 u_ssize=4
+machine: proc 1 pri=30 pgrp=0 ppid=0 addr=0x420 wchan=0x0300b010 cmd=init utime=30 stime=15 start=424910000 u_tsize=4 u_dsize=4 u_ssize=4
+machine: raw proc:1+0x1fe0 ffff2f6574632f696e697400
+machine: proc 30 state=R pri=60 cpu=12 uid=100 pgrp=30 ppid=1 addr=0x440 cmd=sh u_ttyp=0x0300e000 u_ttyd=0x0801 utime=600 stime=300 start=424999400 argp=0x0000ff00 u_tsize=4 u_dsize=4 u_ssize=4
+machine: proc 31 pri=40 cpu=3 nice=24 uid=100 pgrp=30 ppid=30 addr=0x460 wchan=0x0100c000 cmd=cat u_ttyp=0x0300e100 u_ttyd=0x0802 utime=4000 stime=1000 start=424999970 argp=0x0000ff10 u_tsize=4 u_dsize=4 u_ssize=4
+machine: proc 40 state=Z pri=50 cpu=2 uid=100 pgrp=30 ppid=30 utime=125 stime=61
+machine: proc 50 swapped pri=70 uid=2 pgrp=50 ppid=1 addr=0x20 wchan=0x0300d000 cmd=uucico u_ttyp=0x0300e200 u_ttyd=0x0803 utime=20 stime=10 start=424997000 u_tsize=4 u_dsize=4 u_ssize=4
+machine: dump core
+
 == usage
 # src main: an unknown option: getopt complains, then the usage (two lines) on stderr, exit 1
 -- case
-time: 425000000
+machine: use none
 step: ps -x
 expect: exit 1
 expect: output contains 'usage: ps [ -edalf ]'
@@ -13,7 +33,7 @@ expect: output contains 'usage: ps [ -edalf ]'
 == extra
 # src main: an argument that is no option: the usage, exit 1
 -- case
-time: 425000000
+machine: use none
 step: ps extra
 expect: exit 1
 expect: output contains '[ -g glist ] [-k kcore]'
@@ -22,7 +42,7 @@ expect: output contains '[ -g glist ] [-k kcore]'
 == nonamelist
 # src main: nlist finds none of _proc, _swplo, _Nproc: "ps: no namelist", exit 1
 -- case
-time: 425000000
+machine: use none
 step: ps -n /nix
 expect: exit 1
 expect: output contains 'ps: no namelist'
@@ -31,7 +51,7 @@ expect: output contains 'ps: no namelist'
 == nomem
 # src main: /dev/kmem cannot be opened (the emulator has none): "ps: no mem", exit 1
 -- case
-time: 425000000
+machine: use none
 step: ps -e
 expect: exit 1
 expect: output contains 'ps: no mem'
@@ -40,7 +60,7 @@ expect: output contains 'ps: no mem'
 == nocore
 # src main: -k with a file that does not exist: "ps: no mem", exit 1
 -- case
-time: 425000000
+machine: use none
 step: ps -k /nix -e
 expect: exit 1
 expect: output contains 'ps: no mem'
@@ -49,7 +69,7 @@ expect: output contains 'ps: no mem'
 == badcore
 # kva.c kvtop: a file without an MMU table: the kernel address is not mapped: "ps: error on kvseek", exit 1
 -- case
-time: 425000000
+machine: use none
 host: printf "x" > core
 step: ps -k core -e
 expect: exit 1
@@ -59,9 +79,6 @@ expect: output contains 'ps: error on kvseek'
 == every
 # src main, prcom: -e: every process: PID TTY TIME COMMAND; the zombie as <defunct>; the swapped one with an empty user block
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -e
 expect: exit 0
 expect: output contains 'swapper'
@@ -71,9 +88,6 @@ expect: output contains '<defunct>'
 == full
 # src prcom: -f: the user names (/etc/passwd), STIME, the arguments from the user stack
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -ef
 expect: exit 0
 expect: output contains 'STIME'
@@ -83,9 +97,6 @@ expect: output contains 'uucp'
 == long
 # src prcom: -l: F S UID ... ADDR SZ WCHAN
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -el
 expect: exit 0
 expect: output contains 'WCHAN'
@@ -95,9 +106,6 @@ expect: output contains '300a000'
 == fulllong
 # src prcom: -f and -l
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -efl
 expect: exit 0
 expect: output contains 'COMD'
@@ -106,9 +114,6 @@ expect: output contains 'COMD'
 == pid
 # src main: -p: only the listed process ids
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -p 30,31
 expect: exit 0
 expect: output contains 'cat'
@@ -117,9 +122,6 @@ expect: output contains 'cat'
 == pidmany
 # src main: -p with a blank as separator, an id that does not exist
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -p "1 99"
 expect: exit 0
 expect: output contains 'init'
@@ -128,9 +130,6 @@ expect: output contains 'init'
 == user
 # src uopt: -u by number (2: uucp) and by name (wega: uid 0); a name that does not exist is dropped
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -u 2,wega,nobodyhere
 expect: exit 0
 expect: output contains 'swapper'
@@ -139,9 +138,6 @@ expect: output contains 'swapper'
 == group
 # src main: -g: the process groups
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -g 30
 expect: exit 0
 expect: output contains '<defunct>'
@@ -150,9 +146,6 @@ expect: output contains '<defunct>'
 == tty
 # src prcom: -t: the terminals (a leading tty is dropped)
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -t console,tty2
 expect: exit 0
 expect: output contains 'co   0:15 sh'
@@ -161,9 +154,6 @@ expect: output contains 'co   0:15 sh'
 == all
 # src main: -a: no group leaders, no process without a terminal
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -a
 expect: exit 0
 expect: output contains 'cat'
@@ -172,9 +162,6 @@ expect: output contains 'cat'
 == nolead
 # src main: -d: every process but the group leaders
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -k core -d
 expect: exit 0
 expect: output contains 'init'
@@ -183,25 +170,18 @@ expect: output contains 'init'
 == namelist
 # src main: -n /wega given explicitly; no -e: the terminal of stderr (ttyname(2)), here none: nothing matches, exit 1
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: swap image:core
 step: ps -n /wega -k core -l
 expect: exit 1
 expect: output contains 'WCHAN'
 
 
 # ---- the live kernel: the memory of the machine (increment 162 step 4) --------------------------------------------
-# The dump of mkdump.py is the memory of the machine too (device: memory core): /dev/kmem and /dev/mem read it, the
-# swapped process's user block is in the swap partition (mkdump.py --swap: at (p_addr + _swplo) << 9 of /dev/swap).
+# The machine of the dump core is the live one too: /dev/kmem and /dev/mem read its memory, the swapped process's user
+# block is in the swap partition (at (p_addr + _swplo) << 9 of /dev/swap, mkmachine.py).
 
 == live-e
 # src main: without -k ps reads /dev/kmem (_Nproc, _swplo, _proc), /dev/mem (the user blocks in core) and /dev/swap
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --swap swap.img
-device: memory core
-device: swap image:swap.img
 step: ps -e
 expect: exit 0
 expect: output contains 'uucico'
@@ -210,10 +190,6 @@ expect: output contains 'uucico'
 # src: the long full listing on the live machine and on its dump, one after the other: the same processes (the swapped
 # one with its user block only live: -k gives it a zeroed one)
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --swap swap.img
-device: memory core
-device: swap image:swap.img
 step: ps -efl
 step: ps -k core -efl
 expect: exit 0
@@ -222,9 +198,8 @@ expect: output contains '[ uucico ]'
 == live-noswap
 # src: the swap partition without the user block (an empty partition: zeros): the swapped process with an empty user block
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: memory core
+machine: device swap image:noswap
+host: : > noswap
 step: ps -ef
 expect: exit 0
 
@@ -232,9 +207,7 @@ expect: exit 0
 # src r_read: the proc table (_proc 0x0300df58) behind the limit of kernel segment 3: /dev/kmem gives ENXIO (mem.c
 # fkbyte), "ps: error on read", exit 1; ps -k on the same dump: kvseek finds no place, "ps: error on kvseek"
 -- case
-time: 425000000
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --limit3 0x10
-device: memory core
+machine: segment 3 base=0x200 limit=0x10
 step: ps -e
 step: ps -k core -e
 expect: exit 1

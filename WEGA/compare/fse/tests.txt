@@ -1,5 +1,5 @@
 # The cases of the corpus of fse (compare/fse/corpus.py); the format: host/recon/casefile.py. Every case runs with the
-# minimal terminal (terminal: console; fse opens /dev/tty, puts it into RAW and writes the screen there) and TERM=P8,
+# minimal terminal (machine: console; fse opens /dev/tty, puts it into RAW and writes the screen there) and TERM=P8,
 # the terminal whose control sequences fsepar has put into the binary (the prefix of corpus.py). The keys come as the
 # operator types them (\xNN: ^A = \x01 ... ^Z = \x1a, ESC \x1b, DEL \x7f, RETURN \r). Where an expectation comes from:
 # man = /usr/man/man1/fse.1, src = src/cmd/fse. At the end of the typed keys stdin ends: a read of 0 bytes is the key
@@ -233,7 +233,7 @@ expect: output contains 'file too big, memoryoverflow'
 
 == permission
 -- case
-user: 100 10
+machine: user 100 10
 step: fse -c /.cshrc
 operator: type '\r\x15e'
 # src fseglob.c error: the message of EACCES (/.cshrc of the tree has no read permission for others)

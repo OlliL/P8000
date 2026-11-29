@@ -111,7 +111,7 @@ expect: output contains 'a-stays'
 == user
 # src: /etc/mvdir has the mode 700 (root): a user cannot run it
 -- case
-user: 100 100
+machine: user 100 100
 host: mkdir a && chmod 777 .
 step: /etc/mvdir a b
 expect: exit 1

@@ -1,7 +1,7 @@
 # The cases of the corpus of mv, cp and ln: one program (src/cmd/mv.c) under three names, chosen by argv[0]
 # (compare/mv/corpus.py, ALIASES); the format: host/recon/casefile.py. Where an expectation comes from: man =
 # /usr/man/man1/mv.1, cp.1, ln.1, src = src/cmd/mv.c. Without a terminal mv does not ask before it replaces a target
-# without write permission (src: isatty); the question: the user cases (terminal: console). mv dir1 dir2 links the
+# without write permission (src: isatty); the question: the user cases (machine: console). mv dir1 dir2 links the
 # directory (mv is set-uid root on WEGA): the emulator renames it (host/z8k-emu/README.md).
 
 # ---- mv: the public interface (man page) ------------------------------------------------------------------------
@@ -403,8 +403,8 @@ old
 -- n
 n
 -- case
-terminal: console
-user: 100 10
+machine: console
+machine: user 100 10
 host: chmod 444 b
 step: mv a b
 stdin: n
@@ -422,8 +422,8 @@ old
 -- y
 y
 -- case
-terminal: console
-user: 100 10
+machine: console
+machine: user 100 10
 host: chmod 444 b
 step: mv a b
 stdin: y
@@ -438,8 +438,8 @@ new
 -- b
 old
 -- case
-terminal: console
-user: 0 0
+machine: console
+machine: user 0 0
 host: chmod 444 b
 step: mv a b
 host: cat b
@@ -449,7 +449,7 @@ expect: output contains 'new'
 == user-mv-root-unwritable-dir
 # fio.c access: root may unlink from a directory without write permission
 -- case
-user: 0 0
+machine: user 0 0
 host: mkdir p && echo x > p/a && chmod 555 p
 step: mv p/a b
 host: chmod 755 p; ls p; cat b
@@ -459,7 +459,7 @@ expect: exit 0
 == user-mvdir
 # src (mvdir): a user moves his directory: mv is root for it (set-user-id); the directory stays his
 -- case
-user: 100 10
+machine: user 100 10
 host: mkdir d1 && echo x > d1/f
 step: mv d1 d2
 step: sh -c "ls -ld d2 > l"
@@ -469,7 +469,7 @@ expect: output contains ' 100 '
 == user-mvdir-root-parent
 # src (mvdir): access of the parent with the real user: root may (a user may not: the case mvdir-parent)
 -- case
-user: 0 0
+machine: user 0 0
 host: mkdir p p/d1 && chmod 555 p
 step: mv p/d1 p/d2
 host: chmod 755 p; ls p
@@ -482,7 +482,7 @@ new
 -- b
 old
 -- case
-user: 100 10
+machine: user 100 10
 host: chmod 444 b
 step: cp a b
 host: cat b
@@ -496,7 +496,7 @@ new
 -- b
 old
 -- case
-user: 0 0
+machine: user 0 0
 host: chmod 444 b
 step: cp a b
 host: cat b
@@ -507,7 +507,7 @@ expect: output contains 'new'
 -- a
 x
 -- case
-user: 100 10
+machine: user 100 10
 step: cp a b
 step: sh -c "ls -l b > l"
 host: cut -c1-30 l && rm l
@@ -517,7 +517,7 @@ expect: output contains ' 100 '
 # fio.c access: root links into a directory without write permission
 -- a
 -- case
-user: 0 0
+machine: user 0 0
 host: mkdir d && chmod 555 d
 step: ln a d/b
 host: chmod 755 d; ls d

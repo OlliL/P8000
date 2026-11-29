@@ -10,60 +10,75 @@ int ndevent, ndevname, devtab_on = -1;
 int devof[256];			/* per fd: 1 + the device of a device fd, 0 */
 static struct stat devst[256];	/* per device fd: the stat of its special file as the guest sees it (fstat) */
 
-static void devtab_load(void)	/* the table dev of the machine: the devices (devent) and their names (devname) */
+/* the line s of the table (devtab.wega): an entry, or "l NAME" another name of the entry before it */
+static void devtab_line(const char *s, int *last)
 {
-	char fb[1100];
-	const char *f = run_devtab(fb, sizeof fb);	/* the /dev of the machine of the run (run.c): its file dev */
-	FILE *fp;
-	char line[800], t[16], n[64], m[600];
+	char t[16], n[64];
 	unsigned mo, u, g, ma, mi;
+	if (s[0] == '#' || s[0] == '\n') return;
+	if (s[0] == 'l' && s[1] == ' ' && sscanf(s, "l %63s", n) == 1) {
+		if (*last >= 0 && ndevname < NDEV) {
+			snprintf(devname[ndevname].name, sizeof devname[0].name, "%s", n);
+			devname[ndevname++].ent = *last;
+			devent[*last].nlink++;
+		}
+		return;
+	}
+	if (sscanf(s, "%15s %u %u %u %u %63s", t, &u, &g, &ma, &mi, n) == 6 && (t[0] == 'b' || t[0] == 'c') &&
+	    ndevent < NDEV && ndevname < NDEV) {
+		mo = strtoul(t + 4, NULL, 8);
+		*last = ndevent++;
+		devent[*last] = (DevEnt){ t[0], mo, u, g, ma, mi, 100 + *last, 1, "", 0, 0, 0 };
+		snprintf(devname[ndevname].name, sizeof devname[0].name, "%s", n);
+		devname[ndevname++].ent = *last;
+	}
+}
+
+/* the backend of a device line of the machine: "BACKEND [excl] [console]" to the device of the name */
+static void devtab_backend(const char *name, const char *back)
+{
+	char m[sizeof devent[0].model], *q;
+	int ex = 0, con = 0, i;
+	snprintf(m, sizeof m, "%s", back);
+	for (;;) {	/* the options at the end */
+		q = strrchr(m, ' ');
+		if (q && !strcmp(q + 1, "excl")) { ex = 1; *q = 0; }
+		else if (q && !strcmp(q + 1, "console")) { con = 1; *q = 0; }
+		else break;
+	}
+	for (i = 0; i < ndevname; i++)
+		if (!strcmp(devname[i].name, name)) {
+			DevEnt *e = &devent[devname[i].ent];
+			snprintf(e->model, sizeof e->model, "%s", m);
+			e->excl = ex;
+			e->needcon = con;
+		}
+}
+
+/* the /dev of the machine: WEGA's table (devent, devname) and the backends of the device lines; with the console of the
+   machine the console (sio 1) and /dev/tty (sy) are it */
+static void devtab_load(void)
+{
+	const char *p, *name, *back;
+	char line[200];
 	int i, last = -1;
 
+	if (devtab_on >= 0) return;
 	devtab_on = 0;
-	if (!f || !*f || !(fp = fopen(f, "r")))
-		return;
+	if (!run_active()) return;
 	devtab_on = 1;
-	while (fgets(line, sizeof line, fp)) {
-		if (line[0] == '#' || line[0] == '\n') continue;
-		if (sscanf(line, "l %63s", n) == 1 && line[1] == ' ') {
-			if (last >= 0 && ndevname < NDEV) {
-				snprintf(devname[ndevname].name, sizeof devname[0].name, "%s", n);
-				devname[ndevname++].ent = last;
-				devent[last].nlink++;
-			}
-			continue;
-		}
-		if (!strncmp(line, "model ", 6)) {	/* model NAME KIND[:ARG with blanks] [excl] [console] */
-			int ex = 0, con = 0, k;
-			char *q;
-			if (sscanf(line + 6, "%63s %n", n, &k) < 1) continue;
-			snprintf(m, sizeof m, "%s", line + 6 + k);
-			for (q = m + strlen(m); q > m && (q[-1] == '\n' || q[-1] == ' '); ) *--q = 0;
-			for (;;) {	/* the options at the end */
-				q = strrchr(m, ' ');
-				if (q && !strcmp(q + 1, "excl")) { ex = 1; *q = 0; }
-				else if (q && !strcmp(q + 1, "console")) { con = 1; *q = 0; }
-				else break;
-			}
-			for (i = 0; i < ndevname; i++)
-				if (!strcmp(devname[i].name, n)) {
-					DevEnt *e = &devent[devname[i].ent];
-					snprintf(e->model, sizeof e->model, "%s", m);
-					e->excl = ex;
-					e->needcon = con;
-				}
-			continue;
-		}
-		if (sscanf(line, "%15s %u %u %u %u %63s", t, &u, &g, &ma, &mi, n) == 6 && (t[0] == 'b' || t[0] == 'c') &&
-		    ndevent < NDEV && ndevname < NDEV) {
-			mo = strtoul(t + 4, NULL, 8);
-			last = ndevent++;
-			devent[last] = (DevEnt){ t[0], mo, u, g, ma, mi, 100 + last, 1, "", 0, 0, 0 };
-			snprintf(devname[ndevname].name, sizeof devname[0].name, "%s", n);
-			devname[ndevname++].ent = last;
-		}
+	for (p = devtab_wega; *p; ) {
+		size_t k = strcspn(p, "\n");
+		snprintf(line, sizeof line, "%.*s\n", (int)(k < sizeof line - 2 ? k : sizeof line - 2), p);
+		devtab_line(line, &last);
+		p += k + (p[k] == '\n');
 	}
-	fclose(fp);
+	for (i = 0; run_device(i, &name, &back); i++) devtab_backend(name, back);
+	if (run_console())
+		for (i = 0; i < ndevent; i++)
+			if (devent[i].type == 'c' && !devent[i].model[0] &&
+			    ((devent[i].major == 8 && devent[i].minor == 1) || devent[i].major == 7))
+				snprintf(devent[i].model, sizeof devent[i].model, "console");
 }
 
 int devtab_active(void)

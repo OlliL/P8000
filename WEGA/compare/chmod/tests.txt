@@ -204,7 +204,7 @@ step: chmod g+w t.in u
 == special-file
 # a special file made by /etc/mknod: chmod changes its mode as for any file
 -- case
-user: 0 0
+machine: user 0 0
 step: /etc/mknod d c 6 2
 host: touch -d @500000000 d
 step: chmod 600 d
@@ -214,7 +214,7 @@ expect: output contains 'crw-------'
 == dev-root
 # as root: an entry of the machine's /dev (its mode stays with the run)
 -- case
-user: 0 0
+machine: user 0 0
 step: chmod 600 /dev/null
 step: /bin/ls -l /dev/null
 expect: output contains 'crw-------'
@@ -222,6 +222,6 @@ expect: output contains 'crw-------'
 == dev-not-owner
 # src: chmod fails for an entry of /dev that is not the user's: "chmod: can't change /dev/null"
 -- case
-user: 100 10
+machine: user 100 10
 step: chmod 600 /dev/null
 expect: output contains "chmod: can't change /dev/null"

@@ -6,14 +6,18 @@
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
+== machine base default
+# the machine of every case of this file
+-- case
+machine: console
+machine: ud
+
 == menu
 # man: pburn shows the board it found and its menu; q leaves it
 -- a
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 step: pburn
 stdin: a
 expect: output contains 'pburn - prom programmer board {board}'
@@ -28,9 +32,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i % 256 for i in range(0x800)))" > chip.bin
 step: pburn
 stdin: a
@@ -48,9 +50,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i * 7 % 256 for i in range(0x100)))" > data
 step: pburn
 stdin: a
@@ -70,9 +70,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2732a board=2
+machine: eprom chip.bin e2732a board=2
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i * 7 % 256 for i in range(0x100)))" > data
 step: pburn
 stdin: a
@@ -88,9 +86,7 @@ e2716 -S
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board=1
+machine: eprom chip.bin e2716 board=1
 step: pburn
 stdin: a
 expect: output contains '*** error - invalid options'
@@ -116,9 +112,7 @@ e2716 -V 30
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board=2
+machine: eprom chip.bin e2716 board=2
 host: printf 'x' > data
 step: pburn
 stdin: a
@@ -138,9 +132,7 @@ n
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes([0x0f]) * 0x800)" > chip.bin
 host: printf 'abcdefghijklmnop' > data
 step: pburn
@@ -167,9 +159,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(0x800))" > chip.bin
 host: printf '\001\002\003\004' > data
 step: pburn
@@ -186,9 +176,7 @@ e27128
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board=1
+machine: eprom chip.bin e2716 board=1
 step: pburn
 stdin: a
 expect: output contains '*** error - invalid prom type'
@@ -202,9 +190,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2708 board=2
+machine: eprom chip.bin e2708 board=2
 step: pburn
 stdin: a
 expect: output contains '*** error - invalid prom type'
@@ -218,9 +204,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board} short
+machine: eprom chip.bin e2716 board={board} short
 step: pburn
 stdin: a
 expect: output contains 'short-circuit prom'
@@ -236,9 +220,7 @@ q
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2764 board={board}
+machine: eprom chip.bin e2764 board={board}
 host: printf 'x' > data
 step: pburn
 stdin: a
@@ -255,9 +237,7 @@ e9999
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 step: pburn
 stdin: a
 expect: output contains '*** error - multiple defined'
@@ -276,9 +256,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes([0xff]) * 0x10 + bytes(range(256)) * 7 + bytes(0xf0))" > chip.bin
 step: pburn
 stdin: a
@@ -300,9 +278,7 @@ q
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 step: pburn
 stdin: a
 host: od -An -tx1 -j 16 -N 2 chip.bin
@@ -318,9 +294,7 @@ e2708
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2708 board={board}
+machine: eprom chip.bin e2708 board={board}
 step: pburn
 stdin: a
 expect: output contains 'bytemode prom e2708 not possible'
@@ -335,9 +309,7 @@ y
 n
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i % 256 for i in range(0x800)))" > chip.bin
 step: pburn
 stdin: a
@@ -356,9 +328,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: cp $WEGA_ROOT/bin/sync prog
 step: pburn
 stdin: a
@@ -376,9 +346,7 @@ n
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: cp $WEGA_ROOT/bin/sync prog
 step: pburn
 stdin: a
@@ -394,9 +362,7 @@ v
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(range(16)) + bytes([0xff]) * 0x7f0)" > chip.bin
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(range(8)) + bytes([9]) * 8)" > data
 step: pburn
@@ -415,9 +381,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: printf 'AaBbCcDd' > data
 step: pburn
 stdin: a
@@ -439,9 +403,7 @@ n
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(range(16)) + bytes([0xff]) * 0x7f0)" > chip.bin
 step: pburn
 stdin: a
@@ -461,9 +423,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(range(16)) + bytes([0xff]) * 0x7f0)" > chip.bin
 step: pburn
 stdin: a
@@ -503,9 +463,7 @@ e27512
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board=1
+machine: eprom chip.bin e2716 board=1
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i % 256 for i in range(0x800)))" > chip.bin
 step: pburn
 stdin: a
@@ -554,9 +512,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e27512 board=2
+machine: eprom chip.bin e27512 board=2
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i % 256 for i in range(0x10000)))" > chip.bin
 step: pburn
 stdin: a
@@ -574,9 +530,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e27512 board=2
+machine: eprom chip.bin e27512 board=2
 step: pburn
 stdin: a
 expect: output contains 'prom erased'
@@ -593,9 +547,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2708 board=1
+machine: eprom chip.bin e2708 board=1
 host: printf 'abc' > data
 step: pburn
 stdin: a
@@ -619,9 +571,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: printf 'wxyz' > data
 step: pburn
 stdin: a
@@ -643,9 +593,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i % 256 for i in range(0x800)))" > chip.bin
 step: pburn
 stdin: a
@@ -671,9 +619,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board} busy=3
+machine: eprom chip.bin e2716 board={board} busy=3
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i * 7 % 256 for i in range(0x100)))" > data
 step: pburn
 stdin: a
@@ -691,9 +637,7 @@ y
 q
 q
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board} busy=3
+machine: eprom chip.bin e2716 board={board} busy=3
 host: python3 -c "import sys; sys.stdout.buffer.write(bytes(i * 7 % 256 for i in range(0x100)))" > data
 step: pburn
 stdin: a
@@ -705,9 +649,7 @@ expect: output contains 'programmed'
 # src: at its first question (the menu) the signals are at their default: INT kills pburn
 -- a
 -- case
-terminal: console
-device: ud
-device: eprom chip.bin e2716 board={board}
+machine: eprom chip.bin e2716 board={board}
 step: pburn
 stdin: a
 signal: INT after 2

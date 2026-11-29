@@ -3,7 +3,7 @@ compare/ls/tests.txt (host/recon/casefile.py: the format; the default step is ls
 (-1ACDFRacdfgilmnqrstux), the names of the program (a name ending in l, x, f picks the format on a terminal), the long
 listing and its columns, the sorting, -R, the diagnostics. Every case has an expectation on the original, written from
 the man page or the source.
-The times of the long listing are those of the files of the case: the steps set them by touch (time: of the case) so that
+The times of the long listing are those of the files of the case: the steps set them by touch (machine: time of the case) so that
 both runs print the same dates."""
 import os
 import sys

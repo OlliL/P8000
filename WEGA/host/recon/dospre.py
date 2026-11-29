@@ -9,7 +9,7 @@ TOUCH = "host: find . -type f -exec touch -d '%s' {} +" % STAMP
 
 
 def pre(format_step=True):
-    lines = ['time: 600000000', 'terminal: console', 'device: drive1 d1', 'device: ud', TOUCH,
+    lines = ['machine: time 600000000', 'machine: console', 'machine: drive 1 d1', 'machine: ud', TOUCH,
              "host: python3 -c \"open('d1','wb').write(bytes([0xe5]) * 737280)\"", 'host: echo y > y']
     if format_step:
         lines += ['step: /usr/bin/dosformat /dev/rfd1', 'stdin: y']

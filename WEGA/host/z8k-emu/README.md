@@ -34,10 +34,10 @@ part of this repository; see `../KNOWLEDGE.md`, section "Inputs".
 | `-v` | report lazily allocated memory segments |
 | `Z8K_TMPDIR=DIR` (host environment) | the guest `/tmp` is DIR instead of `ROOT/tmp` (checkall gives each run its own, so that parallel runs do not share it) |
 | `Z8K_ROOTLOG=FILE` (host environment) | every guest path looked up below ROOT (not `/tmp`, `/dev`) is appended to FILE, one per line (a relative FILE is taken from the starting directory; opened per line, so the guest never sees its descriptor): the files of the tree a run depends on, measured by the corpus runner |
-| `Z8K_MACHINE=DIR` (host environment) | the machine of the run (increment 162, `run.c`): the directory that every process of a run shares. `DIR/machine` describes it, one line each: `user UID GID` (the user model, see "Users"), `time SECONDS` (the system call `time` returns it: reproducible `$D$` of `chkout`; the guest zone is EST), `console` (the minimal terminal), `console keep` (its settings in `DIR/console`), `pids` (the process numbers in `DIR/pids`), `mount DEV DIR` (a file system mounted when the machine starts: the device of the files below DIR; without one WEGA's md2 /, md0 /usr, md3 /tmp), `memory FILE` (the memory of the machine: /dev/mem, /dev/kmem). The other files are the state of the run: `dev` the guest /dev, `mounts` the mounted file systems, `owners` the owners of the files, `kill.log` the signals to the model's processes, `alive` the processes of the run (each holds a shared lock on it and has written its host pid there; a fork inherits the lock: the runner takes the exclusive lock and so waits for what a program left running in the background). Without it: the host's clock and /dev, no user model, no console. |
-| the file `dev` of the machine | the guest's devices (increment 162, see "Devices"): the table of `devtab.wega` (WEGA's /dev from the installation: names, types, modes, owners, majors, minors) and lines `model NAME KIND[:ARG] [excl] [console]` that give a device its model: `image:FILE`, `host:PATH`, `proc:CMD`, `console`. Without it the guest sees the host's /dev (outside the corpora: builds, the emulator's tests). |
-| `console` of the machine | the minimal terminal: fds 0, 1, 2 are `/dev/console` (with the file dev): `isatty`, `ttyname` and the tty ioctls (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA...) work and keep their settings; the bytes are still the step's stdin and output. A descriptor 0, 1, 2 that the guest closes or replaces is no console any more (csh does that); a dup of it is the console. Default settings are the model's (B9600, erase #, kill @, ECHO |
-| `console keep` of the machine | the settings of the console (sgtty, tchars, termio) are kept in the file console of the machine, read before every get ioctl and written after every set: every process of the run (a fork is a host fork) and every later run with the same FILE sees them (corpusrun.py: `CONSOLE_KEEP` of a corpus). Without it the settings belong to one process. |
+| `Z8K_MACHINE=DIR` (host environment) | the machine of the run (increment 162, `run.c`): the directory that every process of a run shares. `DIR/machine` describes it, one line each: `user UID GID` (the user model, see "Users"), `time SECONDS` (the system call `time` returns it: reproducible `$D$` of `chkout`; the guest zone is EST), `console` (the minimal terminal), `console keep` (its settings in `DIR/console`), `pids` (the process numbers in `DIR/pids`), `mount DEV DIR` (a file system mounted when the machine starts: the device of the files below DIR; without one WEGA's md2 /, md0 /usr, md3 /tmp), `memory FILE` (the memory of the machine: /dev/mem, /dev/kmem), `device NAME BACKEND [excl] [console]` (the backend of a device of /dev, see "Devices"). The /dev of every machine is WEGA's. The other files are the state of the run: `devfs` the guest /dev, `mounts` the mounted file systems, `owners` the owners of the files, `kill.log` the signals to the model's processes, `alive` the processes of the run (each holds a shared lock on it and has written its host pid there; a fork inherits the lock: the runner takes the exclusive lock and so waits for what a program left running in the background). Without it: the host's clock and /dev, no user model, no console. |
+| `device` lines of the machine | the backends of the guest's devices (increment 162, see "Devices"): `device NAME BACKEND [excl] [console]`, BACKEND `image:FILE` (relative to the run directory), `host:PATH`, `proc:CMD`, `console`. The /dev itself is the table `devtab.wega` (WEGA's /dev from the installation: names, types, modes, owners, majors, minors), built in (`devtab_gen.c`, `make devtab`). Without a machine the guest sees the host's /dev (outside the corpora: builds, the emulator's tests). |
+| `console` of the machine | the minimal terminal: fds 0, 1, 2 are `/dev/console`, and /dev/console and /dev/tty are the console: `isatty`, `ttyname` and the tty ioctls (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA...) work and keep their settings; the bytes are still the step's stdin and output. A descriptor 0, 1, 2 that the guest closes or replaces is no console any more (csh does that); a dup of it is the console. Default settings are the model's (B9600, erase #, kill @, ECHO |
+| `console keep` of the machine | the settings of the console (sgtty, tchars, termio) are kept in the file console of the machine, read before every get ioctl and written after every set: every process of the run (a fork is a host fork) and every later run with the same FILE sees them (corpusrun.py: `machine: console keep`). Without it the settings belong to one process. |
 | `-e NAME=VALUE` | add a variable to the guest environment (default: `PATH=/bin:/usr/bin`, `HOME=/`) |
 | `-0 ARGV0` | the guest gets ARGV0 as `argv[0]` instead of the path of the program (as a shell gives the name typed; mv, cp, ln choose their work by it) |
 
@@ -157,7 +157,7 @@ the tree (a candidate of `INSTALLED`), what a case writes there (`/etc/mnttab` o
 With the file `mounts` of the machine (the table, shared by the processes of a run) mount and umount (sc 21, 22) follow the kernel
 (`src/uts/sys/sys3.c` smount, sumount, getmdev: ENOTBLK for a device that is not a block device, ENXIO without a
 model, EBUSY for a device or directory mounted already, EINVAL for umount of a device not mounted; no check for the
-super-user in this kernel: /etc/mount is set-user-id root). The block device must have an `image:` model with a WEGA
+super-user in this kernel: /etc/mount is set-user-id root). The block device must have an `image:` backend with a WEGA
 file system: mount unpacks it (`host/tools/wegafs.py extract`, `Z8K_WEGAFS` its path) into mounts.ENTRY of the machine, and the guest
 paths below the directory are those below it; with a user model the owners come from the file system. Read only: what is
 written there is lost at umount, the image does not change. Not modelled: ".." above the mounted directory.
@@ -172,7 +172,7 @@ The kernel's structure (`src/uts/conf/conf.c`, `src/uts/dev`), in the files of t
   open goes through the switch, never to the record. So mknod makes one in any directory (the super-user only with
   the user model), and link, rename, unlink, chmod, chown and the directory read are those of every file (`dev.c`).
 - The machine's /dev is the directory `devfs` of the run directory: the first process of a run makes it from the
-  table `dev` (one special file per name, a link per further name, the modes and owners of the table, the times 0),
+  table of WEGA's /dev (`devtab.wega`, built in; one special file per name, a link per further name, the modes and owners of the table, the times 0),
   under a lock on the description; the guest path `/dev` is mapped to it, listed in the order of the table (ttyname
   finds `console` before its link `tty1`); `/` lists `dev` with its inode, and its `..` is `/`.
 - st_dev of every file is the device of the file system it lies on (`mount.c` mnt_dev): the mounts of the machine
@@ -182,24 +182,25 @@ The kernel's structure (`src/uts/conf/conf.c`, `src/uts/dev`), in the files of t
 - The switch (`devsw.c`): bdevsw and cdevsw by major as conf.c. Drivers: md (0), fd (1, SHOWFD), ud (2), mm (6), sy
   (7), sio (8: the console, its tty ioctls), lp (9) (`drv_*.c`); the majors of conf.c the emulator has no driver for
   (mt, cpu2, rd, usr1..6) give ENXIO, as a nodev major. A special file whose numbers are no device of the table (mknod)
-  goes to the driver of its major as well, a device without a model.
-- The drivers open the model of their device (`backend.c`); reads and writes go to the host fd the open gave, or to
+  goes to the driver of its major as well, a device without a backend.
+- The drivers open the backend of their device (`backend.c`: the `device` lines of the machine); a device without
+  one gives ENXIO, except null, the console and /dev/tty with `console`, and the disks (below); reads and writes go to the host fd the open gave, or to
   the driver's `rw`.
 - md (`drv_md.c`): the partition by the minor, its size from md_sizes (`src/uts/conf/wpar.c`: md0 13000, md1 3000, md2
-  7000, md3 4000, md4 60732 blocks, md5..md9 0); block and raw name of a partition are one (the model of either); a
-  partition without a model is the sparse file `disk.mdN` of the run directory; an image smaller than its partition
+  7000, md3 4000, md4 60732 blocks, md5..md9 0); block and raw name of a partition are one (the backend of either); a
+  partition without a backend is the sparse file `disk.mdN` of the run directory; an image smaller than its partition
   reads zeros behind its end; a request with a block behind the end of the partition fails as a whole with EIO (mdstrat).
-- mm (`drv_mm.c`): with the memory of the machine (`memory FILE` of the description, `device: memory FILE` of a case) /dev/mem
+- mm (`drv_mm.c`): with the memory of the machine (`memory FILE` of the description, `machine: memory FILE` of a case) /dev/mem
   and /dev/kmem read and write FILE, in the format of a crash dump (the kernel's MMU table in the first 1024 bytes, the
-  descriptors at 256; the physical memory from 1024; `host/tools/machimg.py` writes it). mem: a physical address; kmem: a
+  descriptors at 256; the physical memory from 1024; `host/tools/mkmachine.py` writes it). mem: a physical address; kmem: a
   kernel address `segment << 24 | offset` through the descriptor of its segment (the rules of the MMU: U8010 data
   sheet; CPUI, EXC, RD, DIRW, the limit). Byte by byte as mem.c: the first byte that cannot be reached (a segment not mapped or behind its limit, an
   address behind the image) ends the call with ENXIO. The same file is the `-k` dump of ps and pstat. Without it mem
-  and kmem are their models (an image as it is); null is the host's /dev/null.
+  and kmem are their backends (an image as it is); null is always there (EOF, writes taken: the host's /dev/null).
 
 ## Floppies
 
-A floppy device of the guest /dev (major 1: fd, rfd) is the image file of its drive (devtab model line `image:`; the
+A floppy device of the guest /dev (major 1: fd, rfd) is the image file of its drive (a `device` line with `image:`; the
 corpus runner makes it a symbolic link to the disk in the drive, which the operator changes). ioctl SHOWFD
 (('f'<<8)|0) gives the blocks of 512 bytes of the format in the minor (src/uts/dev/fd.c fdblocks: 500, 640, 320, 800,
 1280, 1440, 1600, 720, 360, 720 for the formats 1 ... 10), another ioctl or format 0 EINVAL (tar: the size of a disk).
@@ -263,7 +264,7 @@ groups of 8192 i-nodes, and two of them often agreed in the low 16 bits; rmdir t
 
 ## Process numbers, the process table, locks (increment 120)
 
-- `pids` in the machine, the directory `pids` of the machine (the runner makes it new for every step of a corpus with `PIDS = True`): the guest's process numbers are the same in every run. The first
+- `pids` in the machine, the directory `pids` of the machine (the runner makes it new for every step of a case with `machine: pids`): the guest's process numbers are the same in every run. The first
   process is 100, the number of a child is made of its parent's number and the count of the parent's forks (not of a counter that all
   processes share: which process forks first is a matter of timing), a number in use is passed over. `pids/hPID` holds the number of a
   host process, `pids/gNUM` the host pid of a number (kill); `pids/log` lists forks and execs (to see why numbers differ). Without `pids`
@@ -272,10 +273,10 @@ groups of 8192 i-nodes, and two of them often agreed in the low 16 bits; rmdir t
 - the file `kill.log` of the machine: a kill to a number that no guest process has (a process of the model of the process table) is appended to it as
   "PID SIGNAL" and granted (signal 0 only asks); without it ESRCH as before.
 - The process table: `/bin/ps` reads `_Nproc`, `_proc`, `_swplo` of `/wega` (0x01000034, 0x0300df58, 0x010005c0) in /dev/kmem, and for a
-  process in core the user structure (1394 bytes) in /dev/mem at p_addr * 256. `host/tools/mkproc.py` makes the three images (`device:
-  kmem image:km.img` etc.): it is all that ps needs (the layout measured with the compiler of the kernel, sccvk). The command line of a
-  process (ps -f) is the optional 9th field of a PROC (`...:S:cron:599990000:0:/etc/cron`, words separated by commas): mkproc.py puts it where
-  ps looks for it (the last block of the process image); without it ps -f shows `[ name ]`.
+  process in core the user structure (1394 bytes) in /dev/mem at p_addr * 256. The machine's memory with them is made by
+  `host/tools/mkmachine.py` from the `proc` lines of the description (the layouts measured with the compiler of the kernel, sccvk:
+  `host/tools/mklayout.py`, `kernel_layout.json`); the command line of a process (ps -f, `args=`) where ps looks for it (the last block
+  of the process image); without it ps -f shows `[ name ]`.
 - `lkdata` and `unlk` (record locks, sys/lock.c) are granted (passwd locks /etc/passwd); test `tests/lkdata.c`.
 - The layer: a removed name that the tree has too is hidden (an empty `.wh.NAME` in the layer: passwd removes /etc/passwd and links a new
   one); a relative name after an absolute chdir is resolved as that directory's name (gcwd: so that find, which changes into the

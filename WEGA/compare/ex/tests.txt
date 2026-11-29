@@ -533,7 +533,7 @@ q
 step: ex -t func
 stdin: in
 
-# ---- visual and open mode: the minimal terminal of the emulator (terminal: console), TERM=P8 of /etc/termcap; the keys
+# ---- visual and open mode: the minimal terminal of the emulator (machine: console), TERM=P8 of /etc/termcap; the keys
 # typed by the operator (\x1b ESC, \r RETURN)
 
 == vi-edit
@@ -541,7 +541,7 @@ one
 two
 three
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type 'jxdd:wq\r'
@@ -550,7 +550,7 @@ expect: file t.in contains 'one\nthree\n'
 == vi-insert
 one
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type 'Abc\x1boline\x1bOtop\x1b:wq\r'
@@ -559,7 +559,7 @@ expect: file t.in contains 'onebc\ntop\nline\n'
 == vi-change-word
 the quick brown fox
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type 'wcwslow\x1bw.$x:wq\r'
@@ -570,7 +570,7 @@ alpha
 beta
 gamma
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type '/gam\rdduyyP:x\r'
@@ -580,7 +580,7 @@ a
 b
 c
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type 'yyjp"ayyGp"aP:wq\r'
@@ -588,7 +588,7 @@ operator: type 'yyjp"ayyGp"aP:wq\r'
 == vi-quit-modified
 one
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type 'x:q\r:q!\r'
@@ -598,7 +598,7 @@ expect: file t.in contains 'one\n'
 one
 two
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type ':1,$s/o/0/g\r:set nu\r:wq\r'
@@ -606,7 +606,7 @@ operator: type ':1,$s/o/0/g\r:set nu\r:wq\r'
 == vi-shell
 one
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: vi t.in
 operator: type ':!echo hi\r\r:q\r'
@@ -614,7 +614,7 @@ operator: type ':!echo hi\r\r:q\r'
 == vi-unknown-term
 one
 -- case
-terminal: console
+machine: console
 env: TERM=nosuch
 step: vi t.in
 operator: type ':q\r'
@@ -622,7 +622,7 @@ operator: type ':q\r'
 == view-term
 one
 -- case
-terminal: console
+machine: console
 env: TERM=P8
 step: view t.in
 operator: type 'x:w\r:q!\r'

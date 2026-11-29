@@ -142,7 +142,7 @@ expect: output contains 'disk capacity 1440 blocks'
 # into the drive and presses return; the estimate says 2 disks
 -- case
 host: python3 -c "print('x' * 1000000)" > big2 && python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big2 644 3 3 500000000; : > d2; : > d1
-device: drive2 d2
+machine: drive 2 d2
 step: dump 0
 operator: at 'insert disk 2: ' insert drive1 d2 type '\n'
 step: /etc/dumpdir

@@ -200,7 +200,7 @@ expect: output contains 'Only doing 40000 files'
 # /etc/dcheck is set-user-id root (mode 4750): another user reads a file system without read permission too
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; chmod 200 z.img
-user: 100 10
+machine: user 100 10
 step: dcheck z.img
 host: chmod 644 z.img
 expect: exit 0
@@ -212,7 +212,7 @@ expect: output is 'z.img:\n'
 data
 -- case
 host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000
-device: rmd2 image:z.img
+machine: device rmd2 image:z.img
 step: /etc/clri /dev/rmd2 3
 step: dcheck /dev/rmd2
 expect: exit 0
@@ -225,7 +225,7 @@ expect: output contains '3	1	0'
 data
 -- case
 host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000
-device: md3 image:z.img
+machine: device md3 image:z.img
 step: /etc/clri /dev/rmd3 3
 step: dcheck /dev/md3
 step: dcheck /dev/rmd3
@@ -243,7 +243,7 @@ expect: output contains 'Only doing 40000 files'
 == no-partition
 # src: md5 has no blocks (md_sizes of conf/wpar.c): the read of the super block fails (mdstrat: EIO)
 -- case
-user: 0 0
+machine: user 0 0
 step: /etc/mknod m5 c 0 5
 step: dcheck m5
 expect: output contains 'read error 1'

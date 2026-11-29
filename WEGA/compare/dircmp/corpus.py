@@ -15,7 +15,7 @@ INSTALLED = True
 IN_TMP = True
 TIMEOUT = 120
 
-PRE = ['user: 0 0', 'time: 600000000']
+PRE = ['machine: user 0 0', 'machine: time 600000000']
 
 
 def generate(g):

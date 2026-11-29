@@ -19,5 +19,5 @@ def fs_lines(blocks=400, extra=''):
 
 
 def pre(blocks=400):
-    return ['user: 0 0', 'time: 600000000', 'terminal: console', 'device: rmd4 image:z.img', 'device: drive0 d0',
-            'device: drive1 d1', fs_lines(blocks) + ' && : > d0 && : > d1 && mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/ddate']
+    return ['machine: user 0 0', 'machine: time 600000000', 'machine: console', 'machine: device rmd4 image:z.img', 'machine: drive 0 d0',
+            'machine: drive 1 d1', fs_lines(blocks) + ' && : > d0 && : > d1 && mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/ddate']

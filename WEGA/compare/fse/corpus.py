@@ -2,7 +2,7 @@
 parameter block of fsepar), on the cases of compare/fse/tests.txt (host/recon/casefile.py): the public interface of the
 man page (the options, the commands of the text and the dump mode, the backup, .fse, the metakeys, errmsg of -e) and what
 the source has besides (-a, J in the question, the end of the input as F10, the keys of the P8000). fse is a full screen
-editor: every case runs with the minimal terminal of the emulator (terminal: console, /dev/tty is it), TERM=P8 (the
+editor: every case runs with the minimal terminal of the emulator (machine: console, /dev/tty is it), TERM=P8 (the
 terminal of the parameter block; other ones through /etc/termcap), the keys typed by the operator. Each case has its own
 directory: .fse and errmsg (fse reads and writes them in its current directory) are files of the case.
 Not in the corpus: the end of the input at "Press <ET> to continue" and at "Save before quit ?" (fse waits there for
@@ -28,7 +28,7 @@ FNAMELEN = 30	# src/cmd/fse/fse.h: kbd.fname, the first field of .fse
 
 def normalize(what, data):
     """.fse: delwind writes kbd.fname as memcpy of the whole fcb.fname, so what the buffer held behind the name comes along,
-    the mtime of a file among it (stat gives the host's time of the write: no time: fixes it). Those bytes are set to 0; the
+    the mtime of a file among it (stat gives the host's time of the write: no machine: time fixes it). Those bytes are set to 0; the
     name, strtline, longmem and the keys k stay compared."""
     if os.path.basename(what) == '.fse' and isinstance(data, bytes):
         n = data.find(b'\0', 0, FNAMELEN)
@@ -39,4 +39,4 @@ def normalize(what, data):
 
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'fse -c t.in',
-                             prefix=('terminal: console', 'env: TERM=P8'))
+                             prefix=('machine: console', 'env: TERM=P8'))

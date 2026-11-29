@@ -60,7 +60,7 @@ expect: output contains '495'
 == user
 # src: /etc/makewhatis has the mode 700: a user cannot run it
 -- case
-user: 100 10
+machine: user 100 10
 step: /etc/makewhatis
 expect: exit 1
 expect: output is '-- stderr\n/etc/makewhatis: Permission denied\n'

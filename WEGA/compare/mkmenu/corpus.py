@@ -14,7 +14,7 @@ CANDIDATES = {'wega': 'src/cmd/mkmenu.sh'}
 INSTALLED = True
 TIMEOUT = 120
 IN_TMP = True
-PRE = ['user: 0 0', 'time: 600000000', 'env: HOME=/']
+PRE = ['machine: user 0 0', 'machine: time 600000000', 'env: HOME=/']
 
 
 def generate(g):

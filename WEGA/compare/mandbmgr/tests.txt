@@ -94,7 +94,7 @@ expect: output contains '/tmp/man: new sub'
 == user
 # src: /etc/man.dbmgr has the mode 700: a user cannot run it
 -- case
-user: 100 10
+machine: user 100 10
 step: /etc/man.dbmgr
 expect: exit 1
 expect: output is '-- stderr\n/etc/man.dbmgr: Permission denied\n'

@@ -27,7 +27,7 @@ expect: file d/a2 contains 'x'
 -- a
 r
 -- case
-user: 0 0
+machine: user 0 0
 step: link a b
 expect: exit 0
 
@@ -88,7 +88,7 @@ expect: exit 2
 # src: a directory as file1: only the super-user may link it (link(2)): exit 2 for another user
 -- d/f
 -- case
-user: 100 10
+machine: user 100 10
 step: link d d2
 expect: exit 2
 expect: missing d2
@@ -99,7 +99,7 @@ expect: missing d2
 -- ro/keep
 -- case
 host: chmod 555 ro
-user: 100 10
+machine: user 100 10
 step: link a ro/b
 host: chmod 755 ro
 expect: exit 2

@@ -8,10 +8,15 @@ all: z8k-emu
 # signals, processes, the devices (special files, the switch, the drivers, the backends), users, the machine of a run,
 # the host differences
 WEGA_SRC = main.c sys.c sout.c fs.c mount.c sig.c proc.c dev.c devsw.c drv_md.c drv_fd.c drv_ud.c drv_mm.c drv_sio.c drv_lp.c \
-	backend.c user.c run.c host.c
+	backend.c user.c run.c host.c devtab_gen.c
 
 z8k-emu: z8k.c epu.c fpe_gen.c $(WEGA_SRC) z8k.h z8k_int.h wega.h host.h dev.h
 	$(CC) $(CFLAGS) -o $@ z8k.c epu.c $(WEGA_SRC)
+
+# devtab_gen.c is checked in (the /dev of the machine); regenerate after changing devtab.wega
+devtab:
+	{ echo '/* generated from devtab.wega by make devtab: the /dev of WEGA 3.1 (dev.c) */'; \
+	  echo 'const char devtab_wega[] ='; sed -e '/^#/d' -e 's/.*/	"&\\n"/' devtab.wega; echo '	"";'; } > devtab_gen.c
 
 # fpe_gen.c is checked in; regenerate after changing fpe.s or fpe2c.py
 fpe:
@@ -20,4 +25,4 @@ fpe:
 clean:
 	rm -f z8k-emu *.o
 
-.PHONY: all clean fpe
+.PHONY: all clean fpe devtab

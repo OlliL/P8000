@@ -239,7 +239,7 @@ stdin: answers
 expect: file a contains ''
 expect: missing b
 
-# ---- the users and the terminal (user:, terminal: console) ------------------------------------------------------------
+# ---- the users and the terminal (machine: user, machine: console) ------------------------------------------------------------
 # On a terminal rm asks before it removes a file the user may not write (src: access with the real user); root may
 # write every file (fio.c access): no question. Removing a name needs write permission on the directory.
 
@@ -250,8 +250,8 @@ x
 -- n
 n
 -- case
-terminal: console
-user: 100 10
+machine: console
+machine: user 100 10
 host: chmod 444 b
 step: rm b
 stdin: n
@@ -266,8 +266,8 @@ x
 -- y
 y
 -- case
-terminal: console
-user: 100 10
+machine: console
+machine: user 100 10
 host: chmod 444 b
 step: rm b
 stdin: y
@@ -279,8 +279,8 @@ expect: missing b
 -- b
 x
 -- case
-terminal: console
-user: 0 0
+machine: console
+machine: user 0 0
 host: chmod 444 b
 step: rm b
 expect: output is ''
@@ -289,8 +289,8 @@ expect: missing b
 == user-unwritable-dir
 # src: the unlink fails (the directory is not writable for the user): perror; root removes it
 -- case
-terminal: console
-user: 100 10
+machine: console
+machine: user 100 10
 host: mkdir d && echo x > d/a && chmod 555 d
 step: rm d/a
 host: chmod 755 d; ls d
@@ -300,8 +300,8 @@ expect: output contains 'step 1 rm: exit=1'
 == user-root-unwritable-dir
 # fio.c access: root may remove from it
 -- case
-terminal: console
-user: 0 0
+machine: console
+machine: user 0 0
 host: mkdir d && echo x > d/a && chmod 555 d
 step: rm d/a
 host: chmod 755 d
@@ -310,8 +310,8 @@ expect: missing d/a
 == user-r-unwritable
 # src: rm -r of a directory the user may not write: "d not changed" (on a terminal; without one rm is quiet as with -f)
 -- case
-terminal: console
-user: 100 10
+machine: console
+machine: user 100 10
 host: mkdir d && echo x > d/a && chmod 555 d
 step: rm -r d
 host: chmod 755 d
@@ -320,8 +320,8 @@ expect: output contains 'd not changed'
 == user-root-r-unwritable
 # fio.c access: root may write it: rm -r empties it and removes it (with /bin/rmdir)
 -- case
-terminal: console
-user: 0 0
+machine: console
+machine: user 0 0
 host: mkdir d && echo x > d/a && chmod 555 d
 step: rm -r d
 expect: missing d

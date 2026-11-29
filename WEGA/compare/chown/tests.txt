@@ -77,28 +77,28 @@ step: chown '' t.in
 # as user 100 (the emulator models the owners, z8k-emu Z8K_UID): a file of its own
 data
 -- case
-user: 100 100
+machine: user 100 100
 step: chown 1 t.in
 
 == user-missing
 # src: stat and chown of a missing file fail: perror "nofile: No such file or directory", status 1
 data
 -- case
-user: 100 100
+machine: user 100 100
 step: chown 1 nofile t.in
 
 == user-not-owner
 # src: a file of root (/.cshrc of the root): perror "Not owner"
 data
 -- case
-user: 100 100
+machine: user 100 100
 step: chown 1 /.cshrc
 
 == user-twice
 # the second change of the same file: the owner of the first
 data
 -- case
-user: 100 100
+machine: user 100 100
 step: chown 1 t.in
 step: chown 0 t.in
 
@@ -106,7 +106,7 @@ step: chown 0 t.in
 # as root: any file
 data
 -- case
-user: 0 0
+machine: user 0 0
 step: chown 5 t.in
 step: chown 6 t.in
 
@@ -115,7 +115,7 @@ step: chown 6 t.in
 == special-file
 # a special file made by /etc/mknod: chown changes its owner as for any file
 -- case
-user: 0 0
+machine: user 0 0
 step: /etc/mknod d b 0 2
 host: touch -d @500000000 d
 step: chown 5 d
@@ -125,7 +125,7 @@ expect: output contains ' 5 '
 == dev-root
 # as root: an entry of the machine's /dev
 -- case
-user: 0 0
+machine: user 0 0
 step: chown 7 /dev/null
 step: /bin/ls -ln /dev/null
 expect: output contains ' 7 '

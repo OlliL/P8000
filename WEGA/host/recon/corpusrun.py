@@ -5,7 +5,7 @@ host/tools/corpus.sh). --show: only the original, every case printed (steps with
 afterwards, the expectations that fail); no store, no candidate: for writing cases.
 
 A corpus is compare/NAME/corpus.py (NAME, ORIG, PROG, CANDIDATES, optional RC_UNDEFINED (the exit status is not compared:
-main of the original ends without exit), CONSOLE_KEEP (terminal: console keeps its settings for the whole case), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
+main of the original ends without exit), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
 etc/mnttab), INSTALLED (the candidate lies at its place in the tree, ORIG and
 the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
 is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
@@ -25,14 +25,6 @@ the hand-written cases compare/NAME/cases/CASE/ (a file `case`, the starting fil
                       set; each line its own shell)
 The whole run has umask 022 (main: the starting files written here, every step and host line), whatever the umask of
 the caller: the modes of the files are not in the keys of the store.
-  terminal: console   the minimal terminal (z8k-emu: the machine's console): stdin/out of the steps are the console for isatty,
-                      ttyname, the tty ioctls; /dev/console and /dev/tty are it. Its settings belong to one process (a fork
-                      is a host fork); with CONSOLE_KEEP = True in corpus.py they belong to the case: every process and
-                      step of it sees what one of them set (z8k-emu: "console keep", the file console of the machine)
-  device: driveN FILE | ud | NAME KIND:ARG [excl] [console]   the guest /dev (z8k-emu: the file dev of the machine; write_devtab below):
-                      a floppy image of the case directory as drive N, the 8-bit part behind /dev/ud, any device model
-  time: SECONDS       the clock of the guest stands at SECONDS since 1970 (z8k-emu: "time" of the machine): times written to files or
-                      printed do not change between the runs
   signal: SIG after SECONDS | signal: SIG at 'TEXT'
                       (after a step) the signal SIG (a WEGA name: INT QUIT ... USR1, or a number) to the process group
                       of the step, as ^C of a terminal: after SECONDS (and when every process of the step is
@@ -48,11 +40,29 @@ the caller: the modes of the files are not in the keys of the store.
                       puts the disk FILE into drive N (the disk stays in it for the next steps),
                       types TEXT (\n a newline) on the standard input; the stdin of the step stays open until the
                       last action (then a signal: comes, if any)
-  user: UID GID       the steps run as the WEGA user UID, group GID (z8k-emu: "user" of the machine: the kernel's permission rules,
-                      root is 0; the owners of the files: those of the case belong to UID, GID, those of ROOT to root;
-                      host/z8k-emu/README.md, "Users"); the candidate belongs to root as the original in the tree; a
-                      native candidate (host) does not run the case
-  fs:                 reserved for the surroundings; an error until the emulator serves them
+  machine: KIND ARGS  the machine the steps run on (z8k-emu: the file machine of the run directory, machine_text below);
+                      every case runs on one, WEGA's /dev (never the host's). A later line of the same kind and key replaces
+                      an earlier one (MACHINE below; the prefix of the corpus, a template of tests.txt), drop KIND KEY
+                      removes one. The kinds:
+                      user UID GID: the steps run as the WEGA user UID, group GID (the kernel's permission rules, root is 0;
+                        the owners of the files: those of the case belong to UID, GID, those of ROOT to root;
+                        host/z8k-emu/README.md, "Users"); the candidate belongs to root as the original in the tree; a
+                        native candidate (host) does not run the case
+                      time SECONDS: the clock of the guest stands at SECONDS since 1970: times written to files or printed
+                        do not change between the runs
+                      console [keep]: the minimal terminal: stdin/out of the steps are the console for isatty, ttyname,
+                        the tty ioctls; /dev/console and /dev/tty are it. Its settings belong to one process (a fork is a
+                        host fork); keep: to the case, every process and step sees what one of them set
+                      pids: the process numbers of a step are the same in every run (100, then by the tree of forks; a
+                        directory per step)
+                      mount DEV DIR: a file system mounted when the machine starts (default md2 /, md0 /usr, md3 /tmp)
+                      kernel, segment, ram, set, raw, proc, inode, file, text, tty, dump: the memory of the machine
+                        (/dev/mem, /dev/kmem, the swap partition; a crash dump of it in the case directory): the kernel's
+                        tables, made by host/tools/mkmachine.py (its text: the words of each kind). Without one of them
+                        the machine has no memory (/dev/kmem: ENXIO)
+                      device NAME BACKEND [excl] [console]: a device of /dev with a backend of z8k-emu (image:FILE of
+                        the case directory, host:PATH, proc:CMD, console)
+                      drive N FILE [ro], ud, eprom FILE TYPE ...: the floppy drives and the 8-bit part (machine_text)
   variant: N=V ...    the case runs once per variant line with that environment (default: once, none)
   expect: exit N | output contains TEXT | output is TEXT (the whole output of the last step, \n a newline) | file PATH contains TEXT (escapes as there) | file PATH same-as in/FILE|PATH | missing PATH
                       checked on the original's run
@@ -75,6 +85,7 @@ import base64
 import re
 import concurrent.futures
 import fcntl
+import functools
 import glob
 import hashlib
 import importlib.util
@@ -92,6 +103,8 @@ import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
+import mkmachine  # noqa: E402
 ROOT = os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or os.path.normpath(os.path.join(REPO, '..', 'tmp', 'wega31_root'))
 EMU = os.environ.get('EMU') or os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
 STORE = os.environ.get('CORPUS_DB') or os.path.join(REPO, '.corpus')
@@ -143,10 +156,69 @@ class CaseError(Exception):
     pass
 
 
-# the fields of the surroundings of a case the format reserves; each is an error until the emulator serves it
-LATER = {
-    'fs': 'a file system of its own (mount, a block device with a WEGA file system)',
+# the lines of the machine of a case (machine: KIND ARGS): the words of each kind, and its key: a later line of the same
+# kind and key replaces the earlier one (a template's line, a line of the prefix of the corpus); () one per machine
+MACHINE = {
+    'user': (r'\d+ \d+$', ()),			# user UID GID
+    'time': (r'\d+$', ()),				# time SECONDS
+    'console': (r'(keep)?$', ()),			# console [keep]
+    'pids': (r'$', ()),				# pids
+    'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
+    'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]
+    'drive': (r'[0-3] \S+( ro)?$', (0,)),		# drive N FILE [ro]
+    'ud': (r'$', ()),				# ud
+    'eprom': (r'\S+ \S+( \S+)*$', ()),		# eprom FILE TYPE [board=N] [short] [busy=S]
+    # the memory of the machine (host/tools/mkmachine.py: the kernel's tables); file, text: no key, always added
+    'kernel': (r'\S+$', ()),			# kernel FILE
+    'segment': (r'\d+( \w+=\S+)*$', (0,)),	# segment N [base=] [limit=] [attr=]
+    'ram': (r'\S+$', ()),				# ram BYTES
+    'set': (r'\w+ \S+( [124])?$', (0,)),		# set SYMBOL VALUE [SIZE]
+    'raw': (r'\S+ ([0-9a-fA-F]{2})+$', (0,)),	# raw ADDR HEX
+    'proc': (r'\d+( \S+)*$', (0,)),		# proc PID [KEY=VALUE ...]
+    'inode': (r'\S+ \d+( \S+)*$', (0, 1)),	# inode DEV NUMBER [KEY=VALUE ...]
+    'file': (r'.*$', None),			# file inode=DEV:NUMBER [KEY=VALUE ...]
+    'text': (r'.*$', None),			# text inode=DEV:NUMBER [KEY=VALUE ...]
+    'tty': (r'\d+( \S+)*$', (0,)),			# tty N [KEY=VALUE ...]
+    'dump': (r'\S+$', (0,)),			# dump FILE
 }
+BUILDER = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'dump')
+
+
+def machine_key(ws):
+    if MACHINE[ws[0]][1] is None:	# never replaced
+        return (ws[0], id(ws))
+    return (ws[0],) + tuple(ws[1 + i] for i in MACHINE[ws[0]][1])
+
+
+def machine_check(ws):
+    """None, or what is wrong with the machine line ws"""
+    if ws[:1] == ['drop']:
+        return None if len(ws) >= 2 and ws[1] in MACHINE and MACHINE[ws[1]][1] is not None and \
+            len(ws) == 2 + len(MACHINE[ws[1]][1]) else \
+            'drop KIND KEY (a line of the template or the prefix)'
+    if ws[:1] == ['use']:
+        return 'use NAME: only in tests.txt (host/recon/casefile.py: the templates)'
+    if not ws or ws[0] not in MACHINE:
+        return 'unknown kind %s (%s)' % (ws[0] if ws else '', ' '.join(sorted(MACHINE)))
+    if not re.match(MACHINE[ws[0]][0], ' '.join(ws[1:])):
+        return 'the words of %s: %s' % (ws[0], MACHINE[ws[0]][0])
+    return None
+
+
+def machine_add(lines, ws):
+    """the line ws to the machine lines: it replaces one of the same kind and key; drop KIND KEY removes it"""
+    k = tuple(ws[1:]) if ws[0] == 'drop' else machine_key(ws)
+    lines[:] = [l for l in lines if machine_key(l) != k]
+    if ws[0] != 'drop':
+        lines.append(ws)
+
+
+def mline(case, kind):
+    """the words after the kind of the machine line of kind (the first), or None"""
+    for ws in case['machine']:
+        if ws[0] == kind:
+            return ws[1:]
+    return None
 
 # the signals of WEGA (System III) by name, and the host's number of each (z8k-emu sig.c sig_host)
 WSIG = ['HUP', 'INT', 'QUIT', 'ILL', 'TRAP', 'IOT', 'EMT', 'FPE', 'KILL', 'BUS', 'SEGV', 'SYS', 'PIPE', 'ALRM', 'TERM',
@@ -170,8 +242,7 @@ def wega_signal(h):
 
 def parse_case(text, where):
     """{'env': {..}, 'steps': [{'kind': 'step'|'host', 'argv'|'line', 'stdin', 'env'}], 'variants': [{..}], 'expect': [..]}"""
-    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'devices': [], 'terminal': None, 'time': None,
-         'user': None}
+    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': []}
     for n, line in enumerate(text.split('\n'), 1):
         line = line.rstrip()
         if not line.strip() or line.lstrip().startswith('#'):
@@ -233,30 +304,12 @@ def parse_case(text, where):
             c['variants'].append({'env': dict(w.split('=', 1) for w in env), 'words': [w for w in ws if w not in env]})
         elif k == 'expect':
             c['expect'].append(shlex.split(v))
-        elif k == 'user':
-            if not re.match(r'\d+\s+\d+$', v):
-                raise CaseError('%s:%d: user: UID GID (the ids of WEGA the steps run with)' % (where, n))
-            c['user'] = tuple(int(x) for x in v.split())
-        elif k == 'time':
-            if not re.match(r'\d+$', v):
-                raise CaseError('%s:%d: time: SECONDS since 1970 (the clock of the guest stands still there)' % (where, n))
-            c['time'] = v
-        elif k == 'terminal':
-            if v != 'console':
-                raise CaseError('%s:%d: terminal: only "console" (the minimal terminal) so far' % (where, n))
-            c['terminal'] = v
-        elif k == 'device':
+        elif k == 'machine':
             ws = shlex.split(v)
-            if not ws or not (re.match(r'drive[0-3]$', ws[0]) and len(ws) == 2 or
-                              re.match(r'drive[0-3]$', ws[0]) and len(ws) == 3 and ws[2] == 'ro' or ws[0] == 'ud' and len(ws) == 1 or
-                              ws[0] == 'eprom' and len(ws) >= 3 or ws[0] == 'memory' and len(ws) == 2 or
-                              len(ws) >= 2 and ':' in ws[1]):
-                raise CaseError('%s:%d: device: driveN FILE | ud | eprom FILE TYPE [board=N] [short] [busy=S] | memory FILE | NAME KIND:ARG '
-                                '[excl] [console]' % (where, n))
-            c['devices'].append(ws)
-        elif k in LATER:
-            raise CaseError('%s:%d: %s: %s; not served yet (the emulator has no model of it; increment 120 builds it with the '
-                            'first program that needs it)' % (where, n, k, LATER[k]))
+            err = machine_check(ws)
+            if err:
+                raise CaseError('%s:%d: machine: %s' % (where, n, err))
+            machine_add(c['machine'], ws)
         else:
             raise CaseError('%s:%d: unknown field %s' % (where, n, k))
     if not c['steps']:
@@ -557,69 +610,76 @@ def script_shell(prog, rd, overlay):
     return None
 
 
-def write_devtab(case, rd, p):
-    """the guest /dev of a run (z8k-emu: the file dev of the machine, written to p): WEGA's /dev (devtab.wega) and the models the case names:
-    device: driveN FILE [ro]   every floppy device of drive N (fd(4): minor & 3) reads and writes the image FILE; ro: the
-                          disk is write protected for the 8-bit part (FORMAT, COPYDISK, W: error C3)
-    device: ud            /dev/ud is the 8-bit part (models/ud8.py) with the drives of the case; what the 8-bit part
-                          prints on its console is recorded as part of the result
-    device: eprom FILE TYPE [board=N] [short] [busy=S]   the EPROM programmer of the 8-bit part: the EPROM of TYPE (e2708 ..
-                          e27512) in its socket is FILE (made erased when missing), the card board 1 (old) or 2 (new,
-                          default), short: the card reports a short circuit, busy=S: the card works S seconds on
-                          every request (WEGA waits in its read: a time for a signal)
-    device: memory FILE   the memory of the machine (z8k-emu "memory", drv_mm.c): FILE of the case directory in the
-                          format of a crash dump (MMU table, physical memory); /dev/mem and /dev/kmem read and write it
-    device: NAME KIND:ARG [excl] [console]   any device with a model of z8k-emu (image:, host:, proc:, console)
-    terminal: console     the minimal terminal: fds 0-2, /dev/console and /dev/tty are the console"""
-    tab = open(DEVTAB).read()
-    lines = ['model null host:/dev/null']
-    if case.get('terminal') == 'console':
-        lines += ['model console console', 'model tty console']
+def machine_text(cfg, case, rd, md):
+    """the file machine of the run (z8k-emu Z8K_MACHINE, run.c) of the machine lines of the case: those of the emulator
+    as they are (a file of the case directory by its path), and those the runner makes into device lines:
+    drive N FILE [ro]   every floppy device of drive N (fd(4): minor & 3) reads and writes the image FILE (a symbolic
+                        link beside the case directory: operator insert changes it); ro: the disk is write protected for
+                        the 8-bit part (FORMAT, COPYDISK, W: error C3)
+    ud                  /dev/ud is the 8-bit part (models/ud8.py) with the drives of the case; what the 8-bit part prints
+                        on its console is recorded as part of the result
+    eprom FILE TYPE [board=N] [short] [busy=S]   the EPROM programmer of the 8-bit part: the EPROM of TYPE (e2708 ..
+                        e27512) in its socket is FILE (made erased when missing), the card board 1 (old) or 2 (new,
+                        default), short: the card reports a short circuit, busy=S: the card works S seconds on every
+                        request (WEGA waits in its read: a time for a signal)
+    and those of the memory of the machine (BUILDER: host/tools/mkmachine.py makes its image in md, the dumps in rd)"""
+    out = []
+    build = [ws for ws in case['machine'] if ws[0] in BUILDER]
+    if build:
+        clock = mline(case, 'time')
+        try:
+            out += mkmachine.build(build, md, RUNROOT, rd, int(clock[0]) if clock else 0)
+        except mkmachine.Error as e:
+            raise CaseError('machine: %s' % e)
     drives = {}
-    ents = []
-    last = None
-    for l in tab.split('\n'):
-        w = l.split()
-        if len(w) == 6 and w[0][0] in 'bc':
-            last = [w[5], int(w[3]), int(w[4])]
-            ents.append(last)
-        elif len(w) == 2 and w[0] == 'l' and last:
-            ents.append([w[1], last[1], last[2]])
-    eprom = []
     ro = []
-    for ws in case.get('devices', []):	# the EPROM of the programmer first: the line of ud needs it
-        if ws[0] == 'eprom':
+    eprom = []
+    for ws in case['machine']:
+        k = ws[0]
+        if k == 'device':
+            kind, _, arg = ws[2].partition(':')
+            back = '%s:%s' % (kind, os.path.join(rd, arg)) if kind == 'image' else ws[2]
+            out.append(' '.join(['device', ws[1], back] + ws[3:]))
+        elif k == 'drive':
+            n = int(ws[1])
+            img = rd + '.drive%d' % n
+            if os.path.lexists(img):
+                os.remove(img)
+            os.symlink(os.path.join(rd, ws[2]), img)
+            drives[n] = img
+            if ws[3:] == ['ro']:
+                ro.append(n)
+            out += ['device %s image:%s' % (name, img) for name in _fd_names()[n]]
+        elif k == 'eprom':
             eprom = ['--eprom', os.path.join(rd, ws[1]), '--eprom-type', ws[2]]
             for w in ws[3:]:
                 eprom += (['--board', w[6:]] if w.startswith('board=') else ['--short'] if w == 'short' else
                           ['--busy', w[5:]] if w.startswith('busy=') else [])
-    for ws in case.get('devices', []):
-        if ws[0] in ('eprom', 'memory'):	# memory: a line of the machine (run_case)
-            continue
-        if ws[0].startswith('drive'):
-            n = int(ws[0][5:])
-            img = rd + '.drive%d' % n	# the drive: a symbolic link to the disk in it (operator: insert changes it)
-            if os.path.lexists(img):
-                os.remove(img)
-            os.symlink(os.path.join(rd, ws[1]), img)
-            drives[n] = img
-            if ws[2:] == ['ro']:
-                ro.append(n)
-            lines += ['model %s image:%s' % (name, img) for name, ma, mi in ents if ma == 1 and mi & 3 == n]
-        elif ws[0] == 'ud':
-            args = ''.join(' --drive%d %s' % (n, shlex.quote(p)) for n, p in sorted(drives.items()))
-            args += ''.join(' ' + shlex.quote(w) for w in eprom)
-            args += ''.join(' --ro %d' % n for n in ro)
-            lines.append('model ud proc:%s %s%s --console %s excl console' % (sys.executable, UD8, args,
-                                                                             shlex.quote(rd + '.udcon')))
-        else:
-            kind, _, arg = ws[1].partition(':')
-            if kind == 'image':
-                arg = os.path.join(rd, arg)
-            lines.append('model %s %s:%s %s' % (ws[0], kind, arg, ' '.join(ws[2:])))
-    with open(p, 'w') as f:
-        f.write(tab + '\n'.join(lines) + '\n')
-    return p
+        elif k != 'ud' and k not in BUILDER:
+            out.append(' '.join(ws))
+    if mline(case, 'ud') is not None:
+        args = ''.join(' --drive%d %s' % (n, shlex.quote(p)) for n, p in sorted(drives.items()))
+        args += ''.join(' ' + shlex.quote(w) for w in eprom)
+        args += ''.join(' --ro %d' % n for n in ro)
+        out.append('device ud proc:%s %s%s --console %s excl console' % (sys.executable, UD8, args,
+                                                                       shlex.quote(rd + '.udcon')))
+    return ''.join(l + '\n' for l in out)
+
+
+@functools.lru_cache(maxsize=None)
+def _fd_names():
+    """per drive: the names of WEGA's /dev of the floppy devices of that drive (major 1, minor & 3)"""
+    names = {0: [], 1: [], 2: [], 3: []}
+    last = None
+    for l in open(DEVTAB).read().split('\n'):
+        w = l.split()
+        if len(w) == 6 and w[0][0] in 'bc':
+            last = (int(w[3]), int(w[4]))
+            if last[0] == 1:
+                names[last[1] & 3].append(w[5])
+        elif len(w) == 2 and w[0] == 'l' and last and last[0] == 1:
+            names[last[1] & 3].append(w[1])
+    return names
 
 
 def collect_rootlog(d, extra=None):
@@ -717,7 +777,6 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         subprocess.run(['chmod', '-R', 'u+rwx', md], stderr=subprocess.DEVNULL)	# the trees a mount unpacked
         shutil.rmtree(md, ignore_errors=True)
     os.makedirs(md)
-    mach = []
     env = dict(os.environ)
     env['Z8K_MACHINE'] = md
     env['Z8K_OVERLAY'] = overlay
@@ -725,27 +784,14 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     env['Z8K_KILLLOG'] = os.path.join(md, 'kill.log')	# for the host: lines: the signals to the numbers of a process table model
     env['Z8K_MOUNTS'] = os.path.join(md, 'mounts')	# for the host: lines: the table of the mounts, the trees beside it (mounts.N)
     env['Z8K_ROOTLOG'] = rd + '.rootlog'	# beside the case directory: a program that reads its directory must not see it
-    if case.get('user'):	# the user model of the emulator: the ids, the owners of the files (the file owners of the machine)
-        mach.append('user %d %d' % (case['user'][0], case['user'][1]))
-        if side != 'orig':	# the candidate belongs to root as the original in the tree does, with the original's
-            cand = os.path.join(progdir, cfg.PROG)	# mode (its set-user-id bit: mv, rmdir; the build does not set it)
-            os.chmod(cand, os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)
-            st = os.stat(cand)
-            with open(os.path.join(md, 'owners'), 'a') as f:
-                f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
-    for ws in case.get('devices', []):	# the memory of the machine: an image of the case directory
-        if ws[0] == 'memory':
-            mach.append('memory %s' % os.path.join(rd, ws[1]))
-    if case.get('time'):	# the clock of the guest: file times and dates do not change between runs
-        mach.append('time %s' % case['time'])
-    write_devtab(case, rd, os.path.join(md, 'dev'))	# every case on WEGA's /dev (the default machine), never the host's
-    if case.get('devices') or case.get('terminal'):
-        if case.get('terminal') == 'console':
-            mach.append('console keep' if getattr(cfg, 'CONSOLE_KEEP', False) else 'console')	# keep: one console for the case
-    if getattr(cfg, 'PIDS', False):	# the process numbers of a step the same in every run (made new per step below)
-        mach.append('pids')
-    with open(os.path.join(md, 'machine'), 'w') as f:
-        f.write(''.join(l + '\n' for l in mach))
+    if mline(case, 'user') is not None and side != 'orig':	# the user model: the candidate belongs to root as the original in
+        cand = os.path.join(progdir, cfg.PROG)	# the tree does, with the original's mode (its set-user-id bit: mv, rmdir; the
+        os.chmod(cand, os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)	# build does not set it)
+        st = os.stat(cand)
+        with open(os.path.join(md, 'owners'), 'a') as f:
+            f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
+    with open(os.path.join(md, 'machine'), 'w') as f:	# every case on a machine: WEGA's /dev, never the host's
+        f.write(machine_text(cfg, case, rd, md))
     if getattr(cfg, 'IN_TMP', False):	# the case directory is /tmp/NAME of the guest (pwd works: z8k-emu, Z8K_TMPDIR)
         env['Z8K_TMPDIR'] = os.path.dirname(rd)
     else:	# the guest /tmp of this run only: the process numbers are the same in every run (pids), so the temporary names
@@ -804,7 +850,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             else:
                 args += ['-r', RUNROOT, '-0', argv[0], prog] + argv[1:]	# argv[0] the word, as the shell gives it
             e = dict(env)
-            if getattr(cfg, 'PIDS', False):	# PIDS = True: the guest's process numbers of a step are the same in every run (the
+            if mline(case, 'pids') is not None:	# pids: the guest's process numbers of a step are the same in every run (the
                 pd = os.path.join(md, 'pids.%d' % i)	# machine's pids: 100, then by the tree of forks), a directory per step: the link pids
                 os.makedirs(pd)	# points to it (a process of an earlier step still running keeps the directory it began with: run.c). Only for the
                 ln = os.path.join(md, 'pids.link')	# corpora that need it (passwd's salt, the model of the process table): the names of
@@ -1066,7 +1112,7 @@ class Gen:
         return Generated(self.cfg, name or self.name(src), src, sources, prep, text, prep_files)
 
 
-HOST_TOOLS = ('dcpimg.py', 'udosfs.py', 'wegafs.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
+HOST_TOOLS = ('dcpimg.py', 'udosfs.py', 'wegafs.py', 'mkmachine.py', 'kernel_layout.json', 'sout.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
 
 
 def runner_key():
@@ -1077,7 +1123,7 @@ def runner_key():
 
 def model_key(case):
     """the model of /dev/ud (ud8.py) is part of a case that names a device: a change of it makes those results stale"""
-    return [sha1file(UD8)] if case.get('devices') and os.path.exists(UD8) else []
+    return [sha1file(UD8)] if mline(case, 'ud') is not None and os.path.exists(UD8) else []
 
 
 def main():
@@ -1218,7 +1264,7 @@ def main():
             msgs.append('EXPECT failed on the original: ' + '; '.join(r1['expect']))
         res = {}
         for c, path in cands.items():
-            if c == 'host' and case.get('user'):	# a native program runs as the host user: user: is the emulator's
+            if c == 'host' and mline(case, 'user') is not None:	# a native program runs as the host user: user: is the emulator's
                 res[c] = 'n/a'
                 continue
             ckey = mix(okey, json.dumps(r1.get('deps', {}), sort_keys=True), sha1file(path),

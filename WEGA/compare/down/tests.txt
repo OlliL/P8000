@@ -9,7 +9,7 @@
 # and bob's terminal); the interrupt (sent when the warning has appeared on the console: bob's terminal gets it a little later,
 # so its content is not compared) restores the motd that down saved and ends down
 -- case
-terminal: console
+machine: console
 host: printf 'saved\n' > $Z8K_OVERLAY/etc/motd.save; cp $Z8K_OVERLAY/etc/motd motd.before
 step: /etc/down 1 1
 signal: INT at 'PLEASE FINISH UP'
@@ -36,7 +36,7 @@ expect: output contains 'motd motd.save utmp'
 == old-saved
 # src: an old motd.save is removed first (rm -f) and made again from the current motd
 -- case
-terminal: console
+machine: console
 host: printf 'stale\n' > $Z8K_OVERLAY/etc/motd.save
 step: /etc/down 1 1
 signal: INT at 'PLEASE FINISH UP'
@@ -46,7 +46,7 @@ expect: output contains '0'
 == user
 # src: /etc/down has the mode 700: a user cannot run it
 -- case
-user: 100 10
+machine: user 100 10
 step: /etc/down 1 1
 expect: exit 1
 expect: output is '-- stderr\n/etc/down: Permission denied\n'

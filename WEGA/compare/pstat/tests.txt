@@ -1,10 +1,43 @@
 # The cases of the corpus of pstat (compare/pstat/corpus.py); the format: host/recon/casefile.py (the default step is
-# pstat). Where an expectation comes from: src = src/cmd/pstat/pstat.c (function). The dump is made by
-# compare/ps/mkdump.py (the proc table of seven slots, six of them used; _Nproc).
+# pstat). Where an expectation comes from: src = src/cmd/pstat/pstat.c (function). The machine and its dump core: the
+# template dump below (the proc table of seven slots, six of them used; _Nproc; and for -i, -x, -f, -t five inodes, a
+# text, three open files, the console's line).
+
+== machine dump default
+# the machine of compare/ps/tests.txt (the same lines; host/tools/mkmachine.py): kernel
+# segment 3 at click 0x200; the proc table of seven slots, six used; the user blocks of 8 KB from click 0x400, each with
+# 4 clicks of text, data and stack; init's arguments as the words it left on its stack (a -1 word, then /etc/init), sh
+# and cat with a pointer to them in the last word (where ps -f follows it); the zombie 40; uucico swapped out (its user
+# block in the swap partition, ps -k shows it empty). The same memory is the crash dump core of the case.
+-- case
+machine: segment 3 base=0x200
+machine: set _Nproc 7
+machine: set _Nmount 8
+machine: set _swplo 0x100 4
+machine: proc 0 flag=3 pgrp=0 ppid=0 addr=0x400 wchan=0x0300a000 cmd=swapper start=424910000 u_tsize=4 u_dsize=4 u_ssize=4
+machine: proc 1 pri=30 pgrp=0 ppid=0 addr=0x420 wchan=0x0300b010 cmd=init utime=30 stime=15 start=424910000 u_tsize=4 u_dsize=4 u_ssize=4
+machine: raw proc:1+0x1fe0 ffff2f6574632f696e697400
+machine: proc 30 state=R pri=60 cpu=12 uid=100 pgrp=30 ppid=1 addr=0x440 cmd=sh u_ttyp=0x0300e000 u_ttyd=0x0801 utime=600 stime=300 start=424999400 argp=0x0000ff00 u_tsize=4 u_dsize=4 u_ssize=4
+machine: proc 31 pri=40 cpu=3 nice=24 uid=100 pgrp=30 ppid=30 addr=0x460 wchan=0x0100c000 cmd=cat u_ttyp=0x0300e100 u_ttyd=0x0802 utime=4000 stime=1000 start=424999970 argp=0x0000ff10 u_tsize=4 u_dsize=4 u_ssize=4
+machine: proc 40 state=Z pri=50 cpu=2 uid=100 pgrp=30 ppid=30 utime=125 stime=61
+machine: proc 50 swapped pri=70 uid=2 pgrp=50 ppid=1 addr=0x20 wchan=0x0300d000 cmd=uucico u_ttyp=0x0300e200 u_ttyd=0x0803 utime=20 stime=10 start=424997000 u_tsize=4 u_dsize=4 u_ssize=4
+machine: inode md2 2 count=3 i_mode=040755 i_nlink=12 i_size=432
+machine: inode md2 417 count=2 i_flag=040 i_mode=0100755 i_nlink=1 i_uid=2 i_size=10240
+machine: inode md0 77 count=1 i_flag=06 i_mode=0100644 i_nlink=1 i_uid=100 i_gid=10 i_size=123
+machine: inode md2 300 count=2 i_mode=020622 i_nlink=2 rdev=console
+machine: inode md3 5 count=1 i_flag=011 i_mode=040777 i_nlink=2 i_size=64
+machine: text inode=md2:417 x_daddr=100 x_caddr=0x500 x_size=0x20 x_count=2 x_ccount=1 x_flag=04
+machine: file inode=md2:300 flag=3 count=3
+machine: file inode=md0:77 flag=1 count=1 f_un=96
+machine: file inode=md2:2 flag=1 count=1
+machine: tty 1 t_iflag=02446 t_oflag=05 t_cflag=02275 t_lflag=073 t_col=7 t_state=0x34 t_pgrp=30 rawq=3
+machine: dump core
+
 
 == usage
 # src main: no argument: the usage, exit 1
 -- case
+machine: use none
 step: pstat
 expect: exit 1
 expect: output is 'usage: pstat -[a]p or pstat -[ixt] [corefl]\n'
@@ -12,6 +45,7 @@ expect: output is 'usage: pstat -[a]p or pstat -[ixt] [corefl]\n'
 == cantfind
 # src main: the core file cannot be opened: "Can't find", exit 1
 -- case
+machine: use none
 step: pstat -p nosuchcore
 expect: exit 1
 expect: output is 'Can'"'"'t find nosuchcore\n'
@@ -20,7 +54,6 @@ expect: output is 'Can'"'"'t find nosuchcore\n'
 # src getnum, doproc: a namelist that cannot be read leaves the values 0 (nlist), so the size of the table is not known,
 # exit 1
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
 step: pstat -p core /nix
 expect: exit 1
 expect: output contains ': cannot determine size of proc table.'
@@ -28,7 +61,6 @@ expect: output contains ': cannot determine size of proc table.'
 == proc
 # src doproc: the size of the table from _Nproc, the used slots counted, the empty one left out
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
 step: pstat -p core
 expect: exit 0
 expect: output contains '6 processes'
@@ -37,17 +69,14 @@ expect: output contains '     LOC S  F  PR SG UID TIM CPU NI  PGRP   PID  PPID A
 == allproc
 # src doproc: -a lists the empty slot too
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
 step: pstat -ap core
 expect: exit 0
 expect: output contains '6 processes'
 
 == live-proc
-# src doproc: without a core file pstat reads /dev/kmem: the process table of the machine (the dump of compare/ps/mkdump.py
-# as the memory of the machine, increment 162 step 4), the same as on the dump
+# src doproc: without a core file pstat reads /dev/kmem: the process table of the machine (its memory, the
+# template dump), the same as on the dump core
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
-device: memory core
 step: pstat -p
 step: pstat -p core
 expect: exit 0
@@ -56,8 +85,54 @@ expect: output contains '6 processes'
 == live-limit
 # src: the proc table behind the limit of kernel segment 3: the read of /dev/kmem fails (ENXIO)
 -- case
-host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --limit3 0x10
-device: memory core
+machine: segment 3 base=0x200 limit=0x10
 step: pstat -p
 expect: exit 0
 expect: output contains '0 processes'
+
+# ---- the other tables (increment 162 step 5): the inodes, texts, files, sio lines and a user block of the machine
+# (the template dump: its inode, text, file and tty lines; the counts _Ninode 200, _Ntext 40, _Nfile 175, _nsiochan
+# 8 as /wega has them), live through /dev/kmem and on the dump core
+
+== inodes
+# src doinode: the active inodes (i_count not 0): LOC, the flags L U A M W T, CNT, DEVICE, INO, MODE, NLK, UID, SIZE or
+# the device of a special file (i_rdev)
+-- case
+step: pstat -i
+step: pstat -i core
+expect: output contains '5 active inodes'
+
+== texts
+# src dotext: the texts with an inode (x_iptr): LOC, the flags T W L K w, DADDR, CADDR, SIZE, IPTR, CNT, CCNT
+-- case
+step: pstat -x
+step: pstat -x core
+expect: output contains '1 text segments'
+
+== files
+# src dofil: the open files (f_count not 0): LOC, the flags, CNT, IPTR (the inode entry), OFFS
+-- case
+step: pstat -f
+step: pstat -f core
+expect: output contains '3 open files'
+
+== ttys
+# src dotty: every sio line of _nsiochan: the queues RAW CAN OUT, the modes, DEL, COL, the state T W O C B H, PGRP
+-- case
+step: pstat -t
+step: pstat -t core
+expect: output contains '8 sio lines'
+
+== user
+# src dousr: -u ADDR (clicks, hex: oatoi reads hex digits whatever its name): the user block at ADDR << 8 of /dev/mem:
+# sh, process 30, at click 0x440. With a dump the kpseek is undone by the lseek after it (a quirk): the bytes at the file
+# offset ADDR << 8, 1024 bytes before the user block (the MMU table is not skipped)
+-- case
+step: pstat -u 440
+step: pstat -u 440 core
+expect: output contains 'comm sh'
+
+== all
+# src main: several tables in one run, in the order -i -x -t -p -u -f
+-- case
+step: pstat -ixtpf

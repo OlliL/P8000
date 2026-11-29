@@ -1,5 +1,5 @@
 """Corpus of write (host/recon/corpusrun.py): the original /bin/write against the shipped build (src/cmd/write.c), on the cases
-of compare/write/tests.txt (host/recon/casefile.py). The terminals of the other users are image files (device: ttyN
+of compare/write/tests.txt (host/recon/casefile.py). The terminals of the other users are image files (machine: device ttyN
 image:FILE), /etc/utmp is made by the case in the layer over the tree (host/tools/mkutmp.py)."""
 import os
 import sys
@@ -16,4 +16,4 @@ TIMEOUT = 60
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'write', prefix=['time: 600000000'])
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'write', prefix=['machine: time 600000000'])

@@ -1,6 +1,6 @@
 """Corpus of halt (host/recon/corpusrun.py): the original csh script /etc/halt against src/cmd/halt.sh, at its place in the tree
 (INSTALLED), on the cases of compare/halt/tests.txt. /etc is a directory of the layer (the case's motd, utmp), the terminals of the
-logged in users are image files (device: ttyN image:FILE). The script waits 30 seconds (sleep 30)."""
+logged in users are image files (machine: device ttyN image:FILE). The script waits 30 seconds (sleep 30)."""
 import os
 import sys
 
@@ -19,5 +19,5 @@ TIMEOUT = 120
 
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), '/etc/halt',
-                             prefix=['user: 0 0', 'time: 600000000', 'host: : > t2; python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob',
-                                     'device: tty2 image:t2'])
+                             prefix=['machine: user 0 0', 'machine: time 600000000', 'host: : > t2; python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob',
+                                     'machine: device tty2 image:t2'])

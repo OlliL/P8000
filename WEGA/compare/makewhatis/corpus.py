@@ -21,4 +21,4 @@ LINKS = ('for d in man1 man2 man3 man4 man5 man6 man7 manM; do mkdir -p $Z8K_OVE
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), '/etc/makewhatis', prefix=['user: 0 0', 'time: 600000000', 'host: ' + LINKS])
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), '/etc/makewhatis', prefix=['machine: user 0 0', 'machine: time 600000000', 'host: ' + LINKS])

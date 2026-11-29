@@ -44,7 +44,7 @@ expect: exit 0
 # man: read and write permission on the file system are needed: the super-user
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
-user: 0 0
+machine: user 0 0
 step: clri z.img 3
 expect: exit 0
 
@@ -74,7 +74,7 @@ expect: output is 'cannot open nothere\n'
 # /etc/clri is set-user-id root (mode 4750): another user opens a file system without write permission too
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; chmod 444 z.img
-user: 100 10
+machine: user 100 10
 step: clri z.img 3
 host: chmod 644 z.img
 expect: exit 0
@@ -145,7 +145,7 @@ data
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a f 644 3 3 500000000
-device: rmd2 image:z.img
+machine: device rmd2 image:z.img
 step: clri /dev/rmd2 3
 expect: exit 0
 expect: output is 'clearing 3\n'
@@ -157,7 +157,7 @@ data
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a f 644 3 3 500000000
-device: rmd3 image:z.img
+machine: device rmd3 image:z.img
 step: clri /dev/md3 3
 expect: exit 0
 expect: output is 'clearing 3\n'
@@ -165,7 +165,7 @@ expect: output is 'clearing 3\n'
 == no-partition
 # src: md5 has no blocks (md_sizes of conf/wpar.c): the read of the i-node's block fails (mdstrat: EIO)
 -- case
-user: 0 0
+machine: user 0 0
 step: /etc/mknod m5 c 0 5
 step: clri m5 3
 expect: exit 1

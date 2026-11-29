@@ -1,6 +1,6 @@
 """Corpus of stty (host/recon/corpusrun.py): the original /bin/stty against the build (src/cmd/stty, stty.c of System III with the
 WEGA tables, the shipped cc, libc-v15), on the cases of compare/stty/tests.txt (host/recon/casefile.py), on the console of the
-emulator (terminal: console, CONSOLE_KEEP: the console of the case, what a step sets a later one sees): every mode and speed of
+emulator (machine: console, console keep: the console of the case, what a step sets a later one sees): every mode and speed of
 the tables set and the settings printed (-g), from sane and from raw; no argument, -a, the control characters, a shell
 with several stty, the messages."""
 import os
@@ -15,7 +15,6 @@ ORIG = 'bin/stty'
 PROG = 'stty'
 CANDIDATES = {'wega': 'src/cmd/stty'}
 TIMEOUT = 60
-CONSOLE_KEEP = True    # what a step sets, a later step sees (z8k-emu Z8K_CONSOLE_STATE)
 
 
 def generate(g):

@@ -14,7 +14,7 @@ CANDIDATES = {'wega': 'src/cmd/lint.sh'}
 INSTALLED = True
 TIMEOUT = 120
 
-PRE = ['user: 0 0', 'time: 600000000', 'host: mkdir -p $Z8K_OVERLAY/tmp $Z8K_OVERLAY/usr/tmp']
+PRE = ['machine: user 0 0', 'machine: time 600000000', 'host: mkdir -p $Z8K_OVERLAY/tmp $Z8K_OVERLAY/usr/tmp']
 
 
 def generate(g):

@@ -41,7 +41,7 @@ expect: output contains 'motd utmp'
 == user
 # src: /etc/halt has the mode 700: a user cannot run it
 -- case
-user: 100 10
+machine: user 100 10
 step: /etc/halt
 expect: exit 1
 expect: output is '-- stderr\n/etc/halt: Permission denied\n'

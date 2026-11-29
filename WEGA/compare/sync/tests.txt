@@ -32,6 +32,6 @@ expect: exit 0
 == user
 # src: sync needs no rights (a user who is not root)
 -- case
-user: 100 10
+machine: user 100 10
 step: sync
 expect: exit 0

@@ -46,7 +46,7 @@ expect: output is 'make lost+found runs about 3 minutes for nodir\n-- stderr\nmk
 == user
 # src: a user cannot run it (mode 700, root): the message of the shell
 -- case
-user: 100 10
+machine: user 100 10
 host: mkdir fs
 step: /etc/makelost+found fs
 expect: exit 1

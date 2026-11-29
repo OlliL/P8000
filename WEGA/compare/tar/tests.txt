@@ -443,7 +443,7 @@ signal: INT after 2
 expect: exit -2
 
 # ---- the users (src: putfile, gethead, doxtract; the kernel's rules: z8k-emu, user:) --------------------------------
-# A case with `user: UID GID` runs as that user of WEGA (0 is root); its files belong to it. ls -n is not in WEGA's ls:
+# A case with `machine: user UID GID` runs as that user of WEGA (0 is root); its files belong to it. ls -n is not in WEGA's ls:
 # the owners are shown by tar tv (uid/gid) and ls -l (the name from /etc/passwd, or the number).
 
 == user-ids
@@ -451,7 +451,7 @@ expect: exit -2
 -- f1
 one
 -- case
-user: 100 10
+machine: user 100 10
 step: tar cf a.tar f1
 step: tar tvf a.tar
 expect: output contains '100/10'
@@ -461,7 +461,7 @@ expect: output contains '100/10'
 -- f1
 one
 -- case
-user: 0 0
+machine: user 0 0
 step: chown 100 f1
 step: chgrp 10 f1
 step: tar cf a.tar f1
@@ -480,7 +480,7 @@ expect: output contains ' 100 '
 -- f1
 one
 -- case
-user: 200 20
+machine: user 200 20
 step: chown 100 f1
 step: tar cf a.tar f1
 step: rm f1
@@ -498,7 +498,7 @@ expect: output contains ' 200 '
 -- f1
 one
 -- case
-user: 100 10
+machine: user 100 10
 host: chmod 444 f1
 step: tar cf a.tar f1
 step: tar xf a.tar
@@ -509,7 +509,7 @@ expect: output contains 'tar: f1 - cannot create'
 -- f1
 one
 -- case
-user: 0 0
+machine: user 0 0
 host: chmod 444 f1
 step: tar cf a.tar f1
 host: chmod 644 f1 && echo changed > f1 && chmod 444 f1
@@ -527,8 +527,8 @@ expect: output contains 'one'
 # src: c of 500 blocks of data onto disks of 360: two disks; the blocks used are counted at the end; t and x read them
 # back with the same change of disks
 -- case
-user: 100 10
-device: drive1 d1
+machine: user 100 10
+machine: drive 1 d1
 host: python3 -c "open('big','wb').write(bytes(i % 251 for i in range(250000)))" && : > d1 && : > d2 && touch -d '1988-03-04 05:06:07 UTC' big
 step: tar cvf /dev/rfd148ss9 big
 operator: at 'insert next disk : ' insert drive1 d2 type '\n'
@@ -549,8 +549,8 @@ expect: output contains 'same'
 -- f1
 one
 -- case
-user: 100 10
-device: drive1 d1
+machine: user 100 10
+machine: drive 1 d1
 host: : > d1
 step: tar cvdf /dev/rfd148ss9 f1
 step: tar cvdf /dev/rfd196ds9 f1
@@ -562,9 +562,9 @@ expect: output contains 'tar: disk capacity 1440 blocks'
 -- f1
 one
 -- case
-user: 100 10
-device: drive0 d0
-device: drive1 d1
+machine: user 100 10
+machine: drive 0 d0
+machine: drive 1 d1
 host: : > d0 && : > d1
 step: tar cv f1
 step: tar tv

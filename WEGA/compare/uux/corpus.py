@@ -12,10 +12,9 @@ NAME = 'uux'
 ORIG = 'bin/uux'
 PROG = 'uux'
 CANDIDATES = {'wega': 'src/cmd/uucp/uux'}
-PIDS = True
 ROOT_COPY = ['usr/spool/uucp/remotelines', 'usr/lib/uucp/L.sys']	# its directory in the layer: the lock and log files of uux go there, not into the tree
 TIMEOUT = 60
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uux')
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uux', prefix=['machine: pids'])

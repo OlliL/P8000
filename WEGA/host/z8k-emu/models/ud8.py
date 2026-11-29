@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ud8.py - the model of the 8-bit part of the P8000 behind /dev/ud (increment 117).
 
-z8k-emu starts it for an open of /dev/ud (Z8K_DEVTAB: model ud proc:...); its stdin and stdout are the byte stream of the
+z8k-emu starts it for an open of /dev/ud (the device line of the machine: device ud proc:...); its stdin and stdout are the byte stream of the
 coupling: what the WEGA program writes to /dev/ud arrives here, what is written here the program reads.
 
   ud8.py [--drive0 IMAGE] [--drive1 IMAGE] ... [--console FILE] [--date YYMMDD]
