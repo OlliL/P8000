@@ -11,7 +11,12 @@ lines, WEGA's md2 /, md0 /usr, md3 /tmp, the guest's mounts; ROOT/tmp stats as t
 the partitions of md_sizes (one backend for block and raw name, an empty partition a sparse file of the run, EIO
 behind the end), a device of mknod's numbers outside the table goes to its major's driver; new cases of devnm
 (below-mounts, mounted; the real output), dcheck (block-and-raw, empty-partition, no-partition), clri (block-device,
-no-partition). Next: step 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
+no-partition). Step 4 in the working tree (2026-11-29): the memory of the machine (`memory FILE`, `device: memory
+FILE`: the crash dump format, host/tools/machimg.py) is the backend of /dev/mem and /dev/kmem (drv_mm.c: the MMU
+table, ENXIO byte by byte as mem.c); mkproc.py and mkkmem.py write one machine image (killall, whodo, mandbmgr),
+mkdump.py also the swap partition (--swap) and a short segment 3 (--limit3); new cases: ps live-e, live-efl (live
+and -k on one machine), live-noswap, live-limit; pstat live-proc, live-limit; df live-plain, live-f, live-t,
+live-arg. Open: the limit rule of the MMU from the Z8010 data sheet (today kva.c's). Next: checkall of steps 3 and 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
 writes the run directory from the fields user:, time:, device:, terminal:). Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.

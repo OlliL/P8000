@@ -190,3 +190,53 @@ step: ps -n /wega -k core -l
 expect: exit 1
 expect: output contains 'WCHAN'
 
+
+# ---- the live kernel: the memory of the machine (increment 162 step 4) --------------------------------------------
+# The dump of mkdump.py is the memory of the machine too (device: memory core): /dev/kmem and /dev/mem read it, the
+# swapped process's user block is in the swap partition (mkdump.py --swap: at (p_addr + _swplo) << 9 of /dev/swap).
+
+== live-e
+# src main: without -k ps reads /dev/kmem (_Nproc, _swplo, _proc), /dev/mem (the user blocks in core) and /dev/swap
+-- case
+time: 425000000
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --swap swap.img
+device: memory core
+device: swap image:swap.img
+step: ps -e
+expect: exit 0
+expect: output contains 'uucico'
+
+== live-efl
+# src: the long full listing on the live machine and on its dump, one after the other: the same processes (the swapped
+# one with its user block only live: -k gives it a zeroed one)
+-- case
+time: 425000000
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --swap swap.img
+device: memory core
+device: swap image:swap.img
+step: ps -efl
+step: ps -k core -efl
+expect: exit 0
+expect: output contains '[ uucico ]'
+
+== live-noswap
+# src: the swap partition without the user block (an empty partition: zeros): the swapped process with an empty user block
+-- case
+time: 425000000
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
+device: memory core
+step: ps -ef
+expect: exit 0
+
+== live-limit
+# src r_read: the proc table (_proc 0x0300df58) behind the limit of kernel segment 3: /dev/kmem gives ENXIO (mem.c
+# fkbyte), "ps: error on read", exit 1; ps -k on the same dump: kvseek finds no place, "ps: error on kvseek"
+-- case
+time: 425000000
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --limit3 0x10
+device: memory core
+step: ps -e
+step: ps -k core -e
+expect: exit 1
+expect: output contains 'ps: error on read'
+expect: output contains 'ps: error on kvseek'

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""mkdump.py FILE: a small crash dump for `ps -k FILE` (the corpus of ps).
+"""mkdump.py FILE [--swap SWAP] [--limit3 N]: a small crash dump for `ps -k FILE` (the corpus of ps), and the memory of the
+machine for the live ps (`device: memory FILE`: /dev/mem and /dev/kmem of z8k-emu read it, host/z8k-emu/drv_mm.c).
+--swap SWAP: the swap partition (`device: swap image:SWAP`) with the user block of the swapped process at
+(p_addr + _swplo) << 9; --limit3 N: the limit of kernel segment 3 (the proc table at 0xdf58 is behind a small one). _Nmount is 8 (df).
 
 The layout that kva.c and kpa.c of /bin/ps read: the first 1024 bytes hold the MMU table (the segment descriptors at
 256: base (clicks of 256 bytes), limit, attributes, 4 bytes each); a kernel address SEG:OFF is at
@@ -11,7 +14,7 @@ _swplo 010005c0 (segment 1), _proc 0300df58 (segment 3). The proc table (struct 
   pid 30 sh on the console (dev 8/1), in core, uid 100, its stack with the arguments "-sh"
   pid 31 a process on tty2 (dev 8/2), in core, its stack with the arguments "cat" "x=y"
   pid 40 a zombie (struct xproc)
-  pid 50 swapped out (not in core: -k gives a zeroed user block)
+  pid 50 uucico, swapped out (not in core: -k gives a zeroed user block, the live ps reads it from /dev/swap)
   one empty slot
 """
 import struct
@@ -54,12 +57,21 @@ def user(comm, ttyp, ttyd, utime, stime, start, tsize=4, dsize=4, ssize=4):
     return bytes(u)
 
 
+SWPLO = 0x100                      # _swplo (blocks of 512 bytes): the swap area from the start of /dev/swap
+
+
 def main():
+    args = sys.argv[1:]
+    swapf = args[args.index('--swap') + 1] if '--swap' in args else None
+    lim3 = int(args[args.index('--limit3') + 1], 0) if '--limit3' in args else 0xff
     out = bytearray(1024)
-    for seg, base in ((1, SEG1), (3, SEG3)):
-        put(out, 256 + 4 * seg, struct.pack('>HBB', base, 0xff, 0))
+    for seg in range(64):	# the segments the kernel does not map: CPUI_AT (not for the CPU)
+        put(out, 256 + 4 * seg, struct.pack('>HBB', 0, 0, 0o4))
+    for seg, base, lim in ((1, SEG1, 0xff), (3, SEG3, lim3)):
+        put(out, 256 + 4 * seg, struct.pack('>HBB', base, lim, 0))
     put(out, kv(1, SEG1, 0x34), struct.pack('>H', NPROC))
-    put(out, kv(1, SEG1, 0x5c0), struct.pack('>i', 0x1000))
+    put(out, kv(1, SEG1, 0x32), struct.pack('>H', 8))	# _Nmount (df)
+    put(out, kv(1, SEG1, 0x5c0), struct.pack('>i', SWPLO))
     now = 425000000
     procs = [
         proc(1, 3, 0, 0, 20, 0, 0, 0, 0, UBASE, PSIZE, 0x0300a000),
@@ -90,7 +102,11 @@ def main():
         if i == 1:
             # no pointer: the arguments are looked for in the last 512 bytes (a -1 word, then the strings)
             put(out, top + 480, struct.pack('>h', -1) + b'/etc/init\0')
-    open(sys.argv[1], 'wb').write(bytes(out))
+    open(args[0], 'wb').write(bytes(out))
+    if swapf:	# the user block of pid 50 (p_addr 0x20) in the swap area
+        sw = bytearray((0x20 + SWPLO) << 9)
+        put(sw, (0x20 + SWPLO) << 9, user('uucico', 0x0300e200, 0x0803, 20, 10, now - 3000))
+        open(swapf, 'wb').write(bytes(sw))
 
 
 if __name__ == '__main__':

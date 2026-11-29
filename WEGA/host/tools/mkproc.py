@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""mkproc.py PROC ...: the process table of the kernel as ps reads it (device: kmem image:km.img, mem image:mem.img, swap image:swap.img):
-writes km.img, mem.img and swap.img into the working directory. PROC is PID:PPID:UID:TTY:STATE:COMMAND[:START[:UTIME[:ARGS]]]
+"""mkproc.py PROC ...: the process table of the kernel as ps reads it: writes the memory of the machine mem.img (device: memory
+mem.img; the format of a crash dump, host/tools/machimg.py: kernel segment 1 at click 0, segment 3 at click 0x800) and the swap
+partition swap.img (device: swap image:swap.img) into the working directory. PROC is PID:PPID:UID:TTY:STATE:COMMAND[:START[:UTIME[:ARGS]]]
 
   TTY    co (the console), a number N (tty N), or ? (none)
   STATE  R running, S sleeping, Z zombie, T stopped, I being made
@@ -18,21 +19,23 @@ p_addr + 512 + 508): when it is below 256 the block is searched downwards from w
 is the argument list up to the first '=' (the environment): NUL between the words become blanks. The model puts a zero word, the
 words, a NUL and "E=" and filler up to the end of the block (508, a multiple of 4: measured, with other ends ps often shows [ COMMAND ]
 instead), so that no word of the string is zero."""
+import os
 import struct
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import machimg  # noqa: E402
 
 STATE = {'R': 3, 'S': 1, 'Z': 5, 'T': 6, 'I': 4}
 
 
 def main(args):
-    km = open('km.img', 'wb')
-    km.truncate(0x03010000)
-    km.seek(0x01000032)
-    km.write(struct.pack('>H', 8))
-    km.seek(0x01000034)
-    km.write(struct.pack('>H', len(args) + 2))
-    mem = bytearray(0x100000)
-    km.seek(0x0300df58)
+    m = machimg.Machine()
+    m.seg(1, 0x000)
+    m.seg(3, 0x800)
+    m.kput(0x01000032, struct.pack('>H', 8))	# _Nmount
+    m.kput(0x01000034, struct.pack('>H', len(args) + 2))	# _Nproc
+    procs = b''
     pgrp = {}
     for a in args:	# the process group: a login shell (name begins with -) and init lead their own, the others belong to their parent's
         f = a.split(':')
@@ -51,17 +54,17 @@ def main(args):
         struct.pack_into('>i', u, 478, 0x01000000 if tty else 0)
         struct.pack_into('>i', u, 1212, int(f[6]) if len(f) > 6 else 599990000)
         struct.pack_into('>i', u, 342, int(f[7]) if len(f) > 7 else 0)
-        mem[addr << 8:(addr << 8) + 1394] = u
+        m.pput(addr << 8, bytes(u))	# the user block at p_addr (below segment 3)
         if len(f) > 8 and f[8]:
             body = b'\0'.join(w.encode() for w in f[8].split(',')) + b'\0E='
             body = body.ljust(max(16, (len(body) + 3) & ~3), b'x')	# up to the end of the block, a multiple of 4 (measured: otherwise ps finds no arguments)
             start = (508 - len(body)) & ~3
             blk = bytearray(512)
             blk[start:start + len(body)] = body	# the word before it is zero
-            mem[(addr << 8) + 512:(addr << 8) + 1024] = blk
-        km.write(b)
-    km.close()
-    open('mem.img', 'wb').write(mem)
+            m.pput((addr << 8) + 512, bytes(blk))
+        procs += bytes(b)
+    m.kput(0x0300df58, procs)	# _proc
+    m.write('mem.img', 0x100000)
     open('swap.img', 'wb').truncate(0x100000)
 
 

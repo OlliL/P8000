@@ -10,6 +10,9 @@
  *                    directory DIR when the machine starts (the device of every file below DIR, st_dev); without a mount
  *                    line the mounts of WEGA (/etc/rc, the names of its /dev): md2 /, md0 /usr, md3 /tmp. The tree of
  *                    such a directory is the host's (ROOT, the guest /tmp), not the bytes of the device.
+ *   memory FILE      the memory of the machine: FILE (a path of the host, relative to DIR) in the format of a WEGA crash
+ *                    dump (the kernel's MMU table in the first 1024 bytes, the descriptors at 256; the physical memory
+ *                    from 1024): /dev/mem and /dev/kmem read and write it (drv_mm.c)
  * The other files of DIR are the state of the run:
  *   dev              the guest /dev (the table of devtab.wega and the model lines; without it /dev is the host's)
  *   mounts, mounts.N the file systems mounted by the guest (mount.c)
@@ -28,12 +31,13 @@ static char rdir[1100];
 static int r_user, r_uid, r_gid, r_time, r_console, r_keep, r_pids;
 static long r_secs;
 static int r_nmount;
+static char r_memory[1200];
 static char r_mdev[8][64], r_mdir[8][64];
 
 static void run_load(void)
 {
 	const char *e;
-	char f[1200], line[256], k[32], a[64], b[64];
+	char f[1200], line[1400], k[32], a[1100], b[1100];
 	FILE *fp;
 	if (loaded) return;
 	loaded = 1;
@@ -52,16 +56,20 @@ static void run_load(void)
 		char *h = strchr(line, '#');
 		int n;
 		if (h) *h = 0;
-		n = sscanf(line, "%31s %63s %63s", k, a, b);
+		n = sscanf(line, "%31s %1099s %1099s", k, a, b);
 		if (n <= 0) continue;
 		if (!strcmp(k, "user") && n == 3) { r_user = 1; r_uid = atoi(a); r_gid = atoi(b); }
 		else if (!strcmp(k, "time") && n == 2) { r_time = 1; r_secs = strtol(a, NULL, 0); }
 		else if (!strcmp(k, "console") && n == 1) r_console = 1;
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "keep")) { r_console = 1; r_keep = 1; }
 		else if (!strcmp(k, "pids") && n == 1) r_pids = 1;
+		else if (!strcmp(k, "memory") && n == 2) {
+			if (a[0] == '/') snprintf(r_memory, sizeof r_memory, "%s", a);
+			else snprintf(r_memory, sizeof r_memory, "%.1000s/%.190s", rdir, a);
+		}
 		else if (!strcmp(k, "mount") && n == 3 && r_nmount < 8 && a[0] != '/' && b[0] == '/') {
-			snprintf(r_mdev[r_nmount], sizeof r_mdev[0], "%s", a);
-			snprintf(r_mdir[r_nmount++], sizeof r_mdir[0], "%s", b);
+			snprintf(r_mdev[r_nmount], sizeof r_mdev[0], "%.63s", a);
+			snprintf(r_mdir[r_nmount++], sizeof r_mdir[0], "%.63s", b);
 		}
 		else {
 			fprintf(stderr, "z8k: %s: unknown line: %s", f, line);
@@ -143,6 +151,9 @@ int run_mount(int i, const char **dev, const char **dir)
 	*dir = r_mdir[i];
 	return 1;
 }
+
+/* the memory image of the machine (NULL: none) */
+const char *run_memory(void) { run_load(); return r_memory[0] ? r_memory : NULL; }
 
 int run_console(void) { run_load(); return r_console; }
 int run_console_keep(void) { run_load(); return r_keep; }

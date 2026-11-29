@@ -183,6 +183,7 @@ int run_console_keep(void);
 int run_pids(void);
 void run_alive(void);
 int run_mount(int i, const char **dev, const char **dir);
+const char *run_memory(void);
 unsigned mnt_dev(const char *hp);
 int dev_named(const char *name);
 void run_alive_pid(void);

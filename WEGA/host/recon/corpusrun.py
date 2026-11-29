@@ -249,8 +249,9 @@ def parse_case(text, where):
             ws = shlex.split(v)
             if not ws or not (re.match(r'drive[0-3]$', ws[0]) and len(ws) == 2 or
                               re.match(r'drive[0-3]$', ws[0]) and len(ws) == 3 and ws[2] == 'ro' or ws[0] == 'ud' and len(ws) == 1 or
-                              ws[0] == 'eprom' and len(ws) >= 3 or len(ws) >= 2 and ':' in ws[1]):
-                raise CaseError('%s:%d: device: driveN FILE | ud | eprom FILE TYPE [board=N] [short] [busy=S] | NAME KIND:ARG '
+                              ws[0] == 'eprom' and len(ws) >= 3 or ws[0] == 'memory' and len(ws) == 2 or
+                              len(ws) >= 2 and ':' in ws[1]):
+                raise CaseError('%s:%d: device: driveN FILE | ud | eprom FILE TYPE [board=N] [short] [busy=S] | memory FILE | NAME KIND:ARG '
                                 '[excl] [console]' % (where, n))
             c['devices'].append(ws)
         elif k in LATER:
@@ -566,6 +567,8 @@ def write_devtab(case, rd, p):
                           e27512) in its socket is FILE (made erased when missing), the card board 1 (old) or 2 (new,
                           default), short: the card reports a short circuit, busy=S: the card works S seconds on
                           every request (WEGA waits in its read: a time for a signal)
+    device: memory FILE   the memory of the machine (z8k-emu "memory", drv_mm.c): FILE of the case directory in the
+                          format of a crash dump (MMU table, physical memory); /dev/mem and /dev/kmem read and write it
     device: NAME KIND:ARG [excl] [console]   any device with a model of z8k-emu (image:, host:, proc:, console)
     terminal: console     the minimal terminal: fds 0-2, /dev/console and /dev/tty are the console"""
     tab = open(DEVTAB).read()
@@ -591,7 +594,7 @@ def write_devtab(case, rd, p):
                 eprom += (['--board', w[6:]] if w.startswith('board=') else ['--short'] if w == 'short' else
                           ['--busy', w[5:]] if w.startswith('busy=') else [])
     for ws in case.get('devices', []):
-        if ws[0] == 'eprom':
+        if ws[0] in ('eprom', 'memory'):	# memory: a line of the machine (run_case)
             continue
         if ws[0].startswith('drive'):
             n = int(ws[0][5:])
@@ -730,6 +733,9 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             st = os.stat(cand)
             with open(os.path.join(md, 'owners'), 'a') as f:
                 f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
+    for ws in case.get('devices', []):	# the memory of the machine: an image of the case directory
+        if ws[0] == 'memory':
+            mach.append('memory %s' % os.path.join(rd, ws[1]))
     if case.get('time'):	# the clock of the guest: file times and dates do not change between runs
         mach.append('time %s' % case['time'])
     write_devtab(case, rd, os.path.join(md, 'dev'))	# every case on WEGA's /dev (the default machine), never the host's

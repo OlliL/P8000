@@ -41,3 +41,23 @@ host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
 step: pstat -ap core
 expect: exit 0
 expect: output contains '6 processes'
+
+== live-proc
+# src doproc: without a core file pstat reads /dev/kmem: the process table of the machine (the dump of compare/ps/mkdump.py
+# as the memory of the machine, increment 162 step 4), the same as on the dump
+-- case
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
+device: memory core
+step: pstat -p
+step: pstat -p core
+expect: exit 0
+expect: output contains '6 processes'
+
+== live-limit
+# src: the proc table behind the limit of kernel segment 3: the read of /dev/kmem fails (ENXIO)
+-- case
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core --limit3 0x10
+device: memory core
+step: pstat -p
+expect: exit 0
+expect: output contains '0 processes'

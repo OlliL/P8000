@@ -27,3 +27,40 @@ step: df /dev/fd0
 == file
 -- case
 step: df t.in
+
+# ---- the live kernel: the memory of the machine (increment 162 step 4) --------------------------------------------
+# df reads _Nmount from /dev/kmem (the dump of compare/ps/mkdump.py as the memory of the machine: 8), then /etc/mnttab of
+# the tree and the super block of every device listed there (the partitions of the machine: empty, zeros).
+
+== live-plain
+# src printit: the partitions are empty (zeros): s_nfree 0, "bad free count"; the floppy fd1 of /etc/mnttab has no disk:
+# "df: cannot open /dev/fd1"
+-- case
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
+device: memory core
+step: df
+expect: exit 0
+expect: output contains 'bad free count, b=1'
+expect: output contains 'df: cannot open /dev/fd1'
+
+== live-f
+-- case
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
+device: memory core
+step: df -f
+
+== live-t
+-- case
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
+device: memory core
+step: df -t
+
+== live-arg
+# src: an argument that is a device of /etc/mnttab: only that one; another one (a file of the case) after the table
+-- case
+host: python3 $WEGA_HOST/../compare/ps/mkdump.py core
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+device: memory core
+device: z image:z.img
+step: df /dev/z t.in
+expect: output contains '/z      (/dev/z    ):'
