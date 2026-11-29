@@ -16,7 +16,7 @@ FILE`: the crash dump format, host/tools/machimg.py) is the backend of /dev/mem 
 table, ENXIO byte by byte as mem.c); mkproc.py and mkkmem.py write one machine image (killall, whodo, mandbmgr),
 mkdump.py also the swap partition (--swap) and a short segment 3 (--limit3); new cases: ps live-e, live-efl (live
 and -k on one machine), live-noswap, live-limit; pstat live-proc, live-limit; df live-plain, live-f, live-t,
-live-arg. The MMU rules of /dev/kmem from the U8010 data sheet (tmp/cpu_docs/U8010-MMU.txt, OCR 2026-11-29); kva.c of ps differs at a limit (quirk; 471c6b75, in the next checkall). Step 5 (2026-11-29; checkall pending): every
+live-arg. The MMU rules of /dev/kmem from the U8010 data sheet (tmp/cpu_docs/U8010-MMU.txt, OCR 2026-11-29); kva.c of ps differs at a limit (quirk; 471c6b75, in the next checkall). Step 5 (2026-11-29): every
 corpus on `machine:` lines and templates (the fields user:, time:, device:, terminal: and PIDS, CONSOLE_KEEP gone; each
 case's machine compared before and after: identical), WEGA's /dev built into the emulator and the backends as device
 lines of the machine, the builder host/tools/mkmachine.py with the layouts of mklayout.py (sccvk); ps, pstat, killall,
@@ -28,7 +28,9 @@ other live processes hidden: their presence depends on the host's timing; to con
 live-shell, live-beside, the case nomem by a removed /dev/kmem; killall live-run. Step 7 (2026-11-29): adb -k on
 the machine (the builder's kind regs: the 40 bytes of registers of a dump); new: adb k-live (the kernel's data and
 the proc table through /dev/kmem, $r, $m), k-dump (the registers, kvseek, $c), k-write (-w: a word into the live
-machine, read by the next step; into the dump core). Next: the final checkall, then step 8. Planned 2026-11-24 as
+machine, read by the next step; into the dump core). Step 8 (92435e81): README.md the user's guide,
+ARCHITECTURE.md (arc42). Checkall of steps 5 to 8 ALL OK 2026-11-29 (b3194e6a: the memory line with a blank in
+its path, found by the first run). Open: the points "to confirm" under Decisions. Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
 
