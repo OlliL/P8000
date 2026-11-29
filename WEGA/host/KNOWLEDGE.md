@@ -274,6 +274,10 @@ see "ranlib, strip, size on the host").
   /z/bin/lib), -N s|l, -o, -r, -s, -t, -u, -w, -x, -X (keep locals except
   section names and names starting with `L`). Reserved _etext, _edata, _end.
   Libraries are searched once in order.
+- ld and sld take no archive member for a common (an undefined name with a size): measured 2026-11-29
+  (`host/recon/matrixfind.py --log`, the names of code of each program before strip against the members taken):
+  /bin/chkin (ld) has not the member of _tmpnam and _tmpfile, /bin/ps (sld) not that of _swap, though each defines
+  a name that is a common of the program.
 - sld: segmented; -M/-R map sections to segments, segments 0..127;
   `__.SYMDEF` is searched repeatedly. Kernel link: `sld -Ns -o wega -e start
   -X -i -Ms62 ...`.

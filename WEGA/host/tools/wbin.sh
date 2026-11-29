@@ -2,6 +2,8 @@
 # wbin.sh DIR WEGA OLDROOT EMU: scripts under the names of the WEGA tools that run the originals under the emulator, for the PATH
 # of make: the Makefiles of src use the plain names (cc, ld, cas, ccv0p, ...). ccvN run in OLDROOT, the others in WEGA.
 d=$1; wega=$2; old=$3; emu=$4
+# with WBIN_LOG set, each call of a tool goes through wlog.py: one line per call in that log (its files, their sha1)
+wl=`cd \`dirname $0\` && pwd`/wlog.py
 mkdir -p $d
 for t in cc scc cas as ld sld gld ar yacc chkout; do
 	case $t in yacc) g=/usr/bin/$t ;; *) g=/bin/$t ;; esac
@@ -10,7 +12,7 @@ for t in cc scc cas as ld sld gld ar yacc chkout; do
 	# (the clock of a machine of its own: z8k-emu Z8K_MACHINE, a description with "time"; nothing is written there)
 	chkout) mkdir -p $d/chkout.machine && echo 'time 605545021' > $d/chkout.machine/machine
 		printf '#!/bin/sh\nZ8K_MACHINE=%s/chkout.machine exec %s -r %s %s "$@"\n' `cd $d && pwd` $emu $wega $g > $d/$t ;;
-	*) printf '#!/bin/sh\nexec %s -r %s %s "$@"\n' $emu $wega $g > $d/$t ;;
+	*) printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s %s 4} %s -r %s %s "$@"\n' $wl $t $emu $wega $g > $d/$t ;;
 	esac
 	chmod +x $d/$t
 done
@@ -37,12 +39,12 @@ chmod +x $d/wrun
 	echo 'for a; do'
 	echo '	case $a in'
 	echo '	-*) o="$o $a" ;;'
-	echo "	*) (cd \`dirname \$a\` && $emu -r $wega /usr/bin/strip \$o \`basename \$a\`) || exit 1 ;;"
+	echo "	*) (cd \`dirname \$a\` && \${WBIN_LOG:+python3 $wl strip 4} $emu -r $wega /usr/bin/strip \$o \`basename \$a\`) || exit 1 ;;"
 	echo '	esac'
 	echo 'done'
 } > $d/strip
 chmod +x $d/strip
 for t in sccv1 sccv1c sccvk sccvc sccvl ccv1 ccv1c ccv1q ccv1r ccv1l ccv0 ccv0a ccv0p ccvl ccvm ccvz sldo; do
-	printf '#!/bin/sh\nexec %s -r %s /bin/%s "$@"\n' $emu $old $t > $d/$t
+	printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s %s 4} %s -r %s /bin/%s "$@"\n' $wl $t $emu $old $t > $d/$t
 	chmod +x $d/$t
 done

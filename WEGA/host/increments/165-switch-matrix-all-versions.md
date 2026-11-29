@@ -2,7 +2,9 @@
 
 ## Status
 
-active (owner's go 2026-11-29). Planned 2026-11-24.
+active (owner's go 2026-11-29). Planned 2026-11-24. Step 1 built (2026-11-29, `host/recon/matrixfind.py`, the build log
+`host/tools/wlog.py`); its report checked by hand against `OLDCC.md` and the two tables of today (below, "Step 1: what
+the discovery found"); open: the decisions marked "to confirm" before step 2.
 
 ## Goal
 
@@ -126,8 +128,47 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 4. v1r end to end; then v0a; then all other versions, the segmented ones the same way (scc, scparse, scodgen, spopt, the
    segmented libraries); `matrix check`; the old tables replaced; the documents.
 
+## Step 1: what the discovery found (2026-11-29)
+
+`python3 host/recon/matrixfind.py [--log DIR] [VERSION ...]`; the build log of `--log` comes from `checkall.sh -b` with
+`WBIN_LOG` and `WBIN_STORE` (`host/tools/wbin.sh`: each tool through `wlog.py`; 5.7 min, the log 2711 calls).
+
+- 18 versions (the drivers of `src/cmd/cc`): cc, scc and ccv0 ccv0a ccv0p ccv1 ccv1c ccv1l ccv1q ccv1r ccvl ccvm ccvz
+  sccv1 sccv1c sccvc sccvk sccvl; their passes as `cc.c` names them. The old cas (`/lib/old/cas`, `src/cmd/cas/old`) is a
+  pass of v0, v0a, v0p, vc with switches of its own: `OLD_CAS`, `OLD_D13` (-D of the rule). gopt is in every tuple; it
+  runs only with an -O level (cc.c: optlev), none of the logged builds asks for one.
+- The switch sets agree with `OLDCC.md` (sampled: v1r, v1c, vk; the blocks of `oldcc.h`), with three differences to the
+  tables of today: `OLD_D2QI` is not defined in v0p and vc (`#ifndef OLD_V0P`), `OLD_D3KC` not in vc (`#ifndef OLD_VC`):
+  their rows in `OLDCC_SWITCHES.md` and `OLDCC_SWITCHES_VC.md` measured a switch the build does not have. In vc,
+  `OLD_D18` and `OLD_D6R` are defined but no branch vc compiles tests them ("defined, not used").
+- `OLD_V0`, `OLD_V0A`, `OLD_V0P`, `OLD_VC`, `OLD_VK`, `OLD_VL` are tested only in `oldcc.h` (the version blocks): listed
+  as version selectors, not as switches. `OLD_D2QF` is derived (defined under `OLD_D2Q` or `OLD_D2M`). `OLD_ENTBLK`,
+  `OLD_ENTMAX` of cas are constants (a value).
+- Programs: 191 installed files traced to their modules (158 by sha1, 25 archives by their members, 6 programs patched
+  after the build by name); the members taken by each link checked against the names of code of the program: all
+  agree. Not traced: `/bin/fse` (changed by fsepar, a guest program outside the log) and `/usr/sys/conf/u.o`.
+  Modules per version (sources; a source compiled into several objects counts once): cc 137, ccv0 55, ccv0a 28,
+  ccv0p 69, ccv1 212, ccv1c 14, ccv1l 6, ccv1q 7, ccv1r 16, ccvl 102, ccvm 25, ccvz 1, scc 95, sccv1 82, sccv1c 14,
+  sccvc 58, sccvk 12, sccvl 103.
+
+## Decisions
+
+- Claude 2026-11-29 (to confirm): the programs and modules of a version come from a logged build (`wlog.py`, the sha1
+  of every input and output), not from reading the Makefiles as `coverage.py` does: the Makefiles hide what the shell
+  does (ex: mkstr, xstr, shrink.sh, mv; the libraries through `mklib.sh`; fse); the log gives each module with its
+  exact command, which step 2 reruns with the pass of a variant.
+- Claude 2026-11-29 (to confirm): the version selectors (`OLD_V*`) and the derived `OLD_D2QF` are not measured alone.
+- Claude 2026-11-29 (to confirm): the switches of the old cas are measured like those of the passes (the cas stage).
+- Open, for step 2: a switch defined in `oldcc.h` is taken out by an `#undef` after the include; a switch derived from
+  it (`OLD_D2QF` from `OLD_D2Q`) then stays defined. Proposal: the variant reads `oldcc.h` without the `#define` of that
+  switch (a copy of the header in the work directory of the variant, not the tree), so the derived ones follow.
+
 ## Open questions
 
 1. Do we need to distinguish the passes for Table B as well? There are switches which act in more than one pass (v1r: `OLD_D1R` in cparse and codgen, `OLD_D67` in codgen and popt), so a witness can be lost in
    one pass and gained in another. The table could have a column "pass" for each row, or the witness could be listed twice
    (once per pass). The first is more compact, the second is more explicit.
+
+## Log
+
+- 2026-11-29: step 1, the discovery (`host/recon/matrixfind.py`, `host/tools/wlog.py`, `host/tools/wbin.sh`: WBIN_LOG).
