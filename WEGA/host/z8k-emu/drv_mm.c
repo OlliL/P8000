@@ -57,7 +57,14 @@ static int mm_rw(int e, int fd, int wr, uint8_t *buf, int n)
 	struct stat st;
 	off_t off, p;
 	int k;
+	off_t p0 = 0;
+	int psz = 0, np = 0;
+	uint8_t hide[256];
 	if (devent[e].minor > 1 || !run_memory()) return -2;	/* the host fd of the model */
+	if (!wr) {
+		ktab_sync();	/* this process's own entry up to date (its time) */
+		if (!ktab_view(&p0, &psz, &np, hide, 256)) np = 0;	/* the live entries this process does not see */
+	}
 	if ((off = lseek(fd, 0, SEEK_CUR)) < 0 || fstat(fd, &st) < 0) return -errno;
 	for (k = 0; k < n; k++) {
 		if ((p = mm_place(fd, devent[e].minor == 1, wr, (uint32_t)(off + k), st.st_size)) < 0 ||
@@ -65,6 +72,7 @@ static int mm_rw(int e, int fd, int wr, uint8_t *buf, int n)
 			if (lseek(fd, off + k + (wr ? 1 : 0), SEEK_SET) < 0) return -errno;
 			return -ENXIO;
 		}
+		if (np && p >= p0 && p < p0 + (off_t)np * psz && hide[(p - p0) / psz]) buf[k] = 0;
 	}
 	if (lseek(fd, off + n, SEEK_SET) < 0) return -errno;
 	return n;

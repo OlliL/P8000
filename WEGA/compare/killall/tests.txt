@@ -122,3 +122,16 @@ machine: proc 160 ppid=1 uid=0 state=S cmd=sh start=599990000 args=/bin/sh,/etc/
 step: /etc/killall
 host: sort -n $Z8K_KILLLOG | tr '\n' ' '
 expect: output contains '131 9 132 9 150 9'
+
+== live-run
+# src: the processes of the run are in the list of ps -ef too (the live process table of the machine: the shell of the
+# script and ps, increment 162 step 6, z8k-emu ktab.c); they are on the console, the own terminal: the sed line of $b
+# takes them out, the script is not killed; of the description bob's processes are (130 the header, as in first-group)
+-- case
+machine: proc 130 ppid=1 uid=3 tty=tty3 state=S cmd=-csh
+machine: proc 1 ppid=0 uid=0 state=R cmd=INIT
+machine: proc 131 ppid=130 uid=3 tty=tty3 state=S cmd=vi
+machine: proc 132 ppid=130 uid=3 tty=tty3 state=S cmd=cc
+step: /etc/killall
+host: sort -n $Z8K_KILLLOG | tr '\n' ' '
+expect: output contains '131 9 132 9'

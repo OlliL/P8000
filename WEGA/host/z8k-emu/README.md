@@ -277,6 +277,16 @@ groups of 8192 i-nodes, and two of them often agreed in the low 16 bits; rmdir t
   `host/tools/mkmachine.py` from the `proc` lines of the description (the layouts measured with the compiler of the kernel, sccvk:
   `host/tools/mklayout.py`, `kernel_layout.json`); the command line of a process (ps -f, `args=`) where ps looks for it (the last block
   of the process image); without it ps -f shows `[ name ]`.
+- The live process table (`ktab.c`, increment 162 step 6): every guest process of the run has an entry in that table and a user block
+  (the builder's file `kernel` of the run directory: the symbols, the offsets of the members, the clicks of the live user blocks):
+  taken at the start and in the child of a fork (the first free entry, under a lock on the image; the fork child opens the image anew),
+  written at exec (u_comm, the arguments), freed at exit. SRUN, SSLEEP with p_wchan its entry while it waits; nice 20; pid and ppid as
+  the guest sees them (the first process of a step: ppid 1), the process group of the first process of a step; u_utime the
+  instructions done (60 ticks of 500000 instructions a second: a fixed speed, a guess; brought up to date at fork, exec, wait and before
+  the process reads /dev/kmem or /dev/mem); u_start the clock; the console as the terminal with `console`. A reader of the table sees
+  the entries of the description, its own and those of its ancestors; the other live processes (the stages of a pipe beside it) read
+  as zeros (`DIR/ktab`: which entries are live): whether they are there when it looks depends on the host's timing. Not modelled:
+  zombies of live processes, the entry of a process killed by a signal stays (hidden from the others).
 - `lkdata` and `unlk` (record locks, sys/lock.c) are granted (passwd locks /etc/passwd); test `tests/lkdata.c`.
 - The layer: a removed name that the tree has too is hidden (an empty `.wh.NAME` in the layer: passwd removes /etc/passwd and links a new
   one); a relative name after an absolute chdir is resolved as that directory's name (gcwd: so that find, which changes into the

@@ -261,6 +261,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 	}
 	um_exec(hp);
 	exec_map(c, &x, av, ev);
+	ktab_exec(gp, av);
 	sig_exec();
 	free(x.file);
 	for (i = 0; i < na; i++) free(av[i]);

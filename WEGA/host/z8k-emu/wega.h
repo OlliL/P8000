@@ -188,6 +188,14 @@ unsigned mnt_dev(const char *hp);
 int dev_named(const char *name);
 void run_alive_pid(void);
 int run_active(void);
+extern Z8K *ktab_cpu;
+void ktab_start(const char *path, char *const *argv);
+void ktab_fork(void);
+void ktab_exec(const char *path, char *const *argv);
+void ktab_wait(int waiting);
+void ktab_sync(void);
+void ktab_exit(void);
+int ktab_view(off_t *p0, int *size, int *count, uint8_t *hide, int max);
 int run_device(int i, const char **name, const char **back);
 extern const char devtab_wega[];
 

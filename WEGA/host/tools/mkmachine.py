@@ -84,6 +84,23 @@ def devnums():
     return out
 
 
+_KERNELS = {}
+
+
+def kernel_of(path, name):
+    """the name list (s.out) of path, parsed once per process (the runner builds a machine for every case)"""
+    try:
+        st = os.stat(path)
+        key = (path, st.st_mtime_ns, st.st_size)
+        if key not in _KERNELS:
+            k = sout.SOut(open(path, 'rb').read())
+            k.sym = {y['name']: y['value'] for y in k.symbols}
+            _KERNELS[key] = k
+        return _KERNELS[key]
+    except (OSError, ValueError) as e:
+        raise Error('kernel %s: %s' % (name, e))
+
+
 class Machine:
     def __init__(self, lines, root, clock=0):
         self.lines = lines
@@ -92,11 +109,8 @@ class Machine:
         self.dev = devnums()
         kern = [l for l in lines if l[0] == 'kernel']
         self.kernel = kern[-1][1] if kern else '/wega'
-        try:
-            k = sout.SOut(open(root + self.kernel, 'rb').read())
-        except (OSError, ValueError) as e:
-            raise Error('kernel %s: %s' % (self.kernel, e))
-        self.sym = {y['name']: y['value'] for y in k.symbols}
+        k = kernel_of(root + self.kernel, self.kernel)
+        self.sym = k.sym
         self.mmu = bytearray(1024)
         self.segs = {}
         for n in range(64):
@@ -244,9 +258,7 @@ class Machine:
             if l[0] == 'raw':
                 self.raw(l[1], bytes.fromhex(l[2]))
         ram = [l for l in L if l[0] == 'ram']
-        size = cnum(ram[-1][1]) if ram else 0x100000
-        if len(self.mem) < size:
-            self.mem.extend(b'\0' * (size - len(self.mem)))
+        self.ram = max(len(self.mem), cnum(ram[-1][1]) if ram else 0x100000)
 
     def procs(self, procs):
         kvs = [self.kv(l[2:]) for l in procs]
@@ -257,6 +269,7 @@ class Machine:
                 p if str(kv.get('cmd', '')).startswith('-') or pp == 0 else pgrp.get(pp, pp))
         nxt = UBASE
         self.paddr = {}
+        self.live = UBASE
         for i, (l, kv) in enumerate(zip(procs, kvs)):
             p = int(l[1])
             st = kv.get('state', 'S')
@@ -265,6 +278,7 @@ class Machine:
             size = self.num(kv.get('size', USIZE))
             addr = self.num(kv['addr']) if 'addr' in kv else nxt
             nxt = max(nxt, addr + size)
+            self.live = max(self.live, nxt)
             self.paddr[str(p)] = addr
             swapped = 'swapped' in kv
             zomb = st == 'Z'
@@ -338,6 +352,18 @@ class Machine:
     def image(self):
         return bytes(self.mmu) + bytes(self.mem)
 
+    def kernel_file(self):
+        """the file kernel of the run directory: what z8k-emu needs to keep the live process table (ktab.c)"""
+        out = ['sym %s 0x%08x' % (n, self.sym[n]) for n in ('_proc', '_Nproc', '_sio') if n in self.sym]
+        for s, names in (('proc', ('p_stat', 'p_flag', 'p_pri', 'p_nice', 'p_uid', 'p_pgrp', 'p_pid', 'p_ppid', 'p_addr', 'p_size',
+                                   'p_wchan')),
+                         ('user', ('u_comm', 'u_ttyd', 'u_ttyp', 'u_start', 'u_utime', 'u_procp', 'u_uid', 'u_gid', 'u_ruid', 'u_rgid')),
+                         ('tty', ())):
+            out.append('struct %s %d' % (s, LAYOUT[s]['size']))
+            out += ['member %s %d %d' % (n, LAYOUT[s]['members'][n][0], LAYOUT[s]['members'][n][1]) for n in names]
+        out.append('live 0x%x 0x%x' % (self.live, USIZE))
+        return ''.join(l + '\n' for l in out)
+
 
 def build(lines, outdir, root, casedir=None, clock=0):
     """the machine of the lines (lists of words; the kinds of KINDS) into outdir: mem.img, the swap partition disk.md1
@@ -345,8 +371,12 @@ def build(lines, outdir, root, casedir=None, clock=0):
     m = Machine(lines, root, clock)
     m.build()
     img = m.image()
+    size = 1024 + m.ram	# the installed memory: sparse behind the data
     with open(os.path.join(outdir, 'mem.img'), 'wb') as f:
         f.write(img)
+        f.truncate(size)
+    with open(os.path.join(outdir, 'kernel'), 'w') as f:
+        f.write(m.kernel_file())
     if m.swap:
         with open(os.path.join(outdir, 'disk.md1'), 'wb') as f:
             f.truncate(SWAP_BLOCKS * 512)
@@ -357,6 +387,7 @@ def build(lines, outdir, root, casedir=None, clock=0):
         if l[0] == 'dump':
             with open(os.path.join(casedir or outdir, l[1]), 'wb') as f:
                 f.write(img)
+                f.truncate(size)
     return ['memory %s' % os.path.join(outdir, 'mem.img')]
 
 

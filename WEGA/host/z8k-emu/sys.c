@@ -116,6 +116,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 1:		/* exit */
 		i = a_int(&a);
 		tmplog("exit %d", i & 0xFF);
+		ktab_exit();
 		exit(i & 0xFF);
 	case 2: {	/* fork */
 		int ng = 0;
@@ -126,6 +127,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
 			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */
+			ktab_fork();	/* an entry of its own in the process table of the machine */
 			for (i = 1; i < 20; i++) sig_pend[i] = 0;
 			sig_any = 0;
 			memset(kids, 0, sizeof kids);
@@ -198,7 +200,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (i >= 0 && i <= 2) stdcon[i] = 0;
 		return sc_res(c, close(i)); }
 	case 7: {	/* wait */
-		int st; pid_t pid = wait(&st);
+		int st; pid_t pid;
+		ktab_wait(1);
+		pid = wait(&st);
+		ktab_wait(0);
 		if (pid < 0) return sc_err(c, errno);
 		kiddel(pid);
 		return sc_ok2(c, gpid(pid), wstat(st) & 0xFFFF); }

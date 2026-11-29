@@ -49,9 +49,11 @@ expect: output contains 'ps: no namelist'
 
 
 == nomem
-# src main: /dev/kmem cannot be opened (the emulator has none): "ps: no mem", exit 1
+# src main: /dev/kmem cannot be opened (every machine has its memory: here the special file is gone, removed in a step
+# before): "ps: no mem", exit 1
 -- case
 machine: use none
+step: /bin/rm /dev/kmem
 step: ps -e
 expect: exit 1
 expect: output contains 'ps: no mem'
@@ -213,3 +215,31 @@ step: ps -k core -e
 expect: exit 1
 expect: output contains 'ps: error on read'
 expect: output contains 'ps: error on kvseek'
+
+# ---- the live process table (increment 162 step 6): the guest processes of the run in the proc table of the machine
+# (z8k-emu ktab.c), beside those of the description; the process numbers of the run (machine: pids)
+
+== live-own
+# src: without a description the table holds the step's own process: ps itself, running (R), its time the
+# instructions it has done
+-- case
+machine: use none
+step: ps -ef
+step: ps -el
+expect: output contains 'ps -ef'
+
+== live-shell
+# src: a shell and its children: sh waits (S) for ps, which runs; both on the console of the machine (-a: not the
+# group leader sh)
+-- case
+machine: use none
+machine: console
+host: printf 'ps -ef\nps -a\n' > t.sh
+step: sh t.sh
+expect: output contains 'sh t.sh'
+
+== live-beside
+# src: the live processes after the entries of the description: the dump's six, then ps
+-- case
+step: ps -ef
+expect: output contains '[ uucico ]'

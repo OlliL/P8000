@@ -58,8 +58,9 @@ the caller: the modes of the files are not in the keys of the store.
                       mount DEV DIR: a file system mounted when the machine starts (default md2 /, md0 /usr, md3 /tmp)
                       kernel, segment, ram, set, raw, proc, inode, file, text, tty, dump: the memory of the machine
                         (/dev/mem, /dev/kmem, the swap partition; a crash dump of it in the case directory): the kernel's
-                        tables, made by host/tools/mkmachine.py (its text: the words of each kind). Without one of them
-                        the machine has no memory (/dev/kmem: ENXIO)
+                        tables, made by host/tools/mkmachine.py (its text: the words of each kind). Every machine has
+                        its memory (without such a line the kernel's data of /wega) and in it the live process table:
+                        the guest processes of the run (z8k-emu ktab.c)
                       device NAME BACKEND [excl] [console]: a device of /dev with a backend of z8k-emu (image:FILE of
                         the case directory, host:PATH, proc:CMD, console)
                       drive N FILE [ro], ud, eprom FILE TYPE ...: the floppy drives and the 8-bit part (machine_text)
@@ -625,12 +626,11 @@ def machine_text(cfg, case, rd, md):
     and those of the memory of the machine (BUILDER: host/tools/mkmachine.py makes its image in md, the dumps in rd)"""
     out = []
     build = [ws for ws in case['machine'] if ws[0] in BUILDER]
-    if build:
-        clock = mline(case, 'time')
-        try:
-            out += mkmachine.build(build, md, RUNROOT, rd, int(clock[0]) if clock else 0)
-        except mkmachine.Error as e:
-            raise CaseError('machine: %s' % e)
+    clock = mline(case, 'time')
+    try:	# every machine has its memory: the kernel's data, the live process table (z8k-emu ktab.c)
+        out += mkmachine.build(build, md, RUNROOT, rd, int(clock[0]) if clock else 0)
+    except mkmachine.Error as e:
+        raise CaseError('machine: %s' % e)
     drives = {}
     ro = []
     eprom = []

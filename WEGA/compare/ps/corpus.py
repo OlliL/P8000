@@ -19,4 +19,4 @@ TESTS = os.path.join(HERE, 'tests.txt')
 
 
 def generate(g):
-    return casefile.generate(g, TESTS, 'ps', prefix=['machine: time 425000000'])
+    return casefile.generate(g, TESTS, 'ps', prefix=['machine: time 425000000', 'machine: pids'])

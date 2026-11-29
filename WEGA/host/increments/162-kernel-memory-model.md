@@ -21,7 +21,11 @@ corpus on `machine:` lines and templates (the fields user:, time:, device:, term
 case's machine compared before and after: identical), WEGA's /dev built into the emulator and the backends as device
 lines of the machine, the builder host/tools/mkmachine.py with the layouts of mklayout.py (sccvk); ps, pstat, killall,
 whodo, df, mandbmgr on descriptions with the outputs of before; new: df free-good, free-count, free-low, free-end,
-read-error; pstat inodes, texts, files, ttys, user, all (live and on the dump). Next: step 6. Planned 2026-11-24 as
+read-error; pstat inodes, texts, files, ttys, user, all (live and on the dump). Step 6 (2026-11-29): the live process
+table in the machine's memory (z8k-emu ktab.c; every machine has its memory now): each guest process an entry and a
+user block, the times from the instructions done; a reader sees the description, itself and its ancestors (the
+other live processes hidden: their presence depends on the host's timing; to confirm); new: ps live-own,
+live-shell, live-beside, the case nomem by a removed /dev/kmem; killall live-run. Next: step 7. Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
 
@@ -440,6 +444,12 @@ Owner 2026-11-29 (steps 5 to 7 in one go):
 - Step 7: adb -k live and on a dump, the $ commands on kernel data, writes with -w into the machine image; running a
   process (ptrace) stays in 175.
 - A decision that is the owner's: the conservative choice, noted here as "to confirm".
+- To confirm (steps 5, 6): the kinds of the description as built (`console [keep]`, `device NAME BACKEND`, `drive N`,
+  `segment`, `ram`, `dump`, `tty`; `inode DEV NUMBER`, file and text entries in the order of their lines); every
+  machine has its memory (the kernel's data of /wega: _Nproc 70, _Nmount 20 ...) and the live process table; a reader
+  of the table does not see the live processes that run beside it (only itself and its ancestors), so that a corpus
+  does not depend on the host's timing; the first process of a step has ppid 1; the speed of the time is 500000
+  instructions a second.
 
 1. Machine description: in `tests.txt`, lines `machine:` of the case (owner 2026-11-28). Templates only if the lines
    repeat too much: measured 2026-11-28, the corpora with devices repeat one to three lines in nearly every case

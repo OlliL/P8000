@@ -18,4 +18,4 @@ TESTS = os.path.join(HERE, 'tests.txt')
 
 
 def generate(g):
-    return casefile.generate(g, TESTS, 'pstat')
+    return casefile.generate(g, TESTS, 'pstat', prefix=['machine: pids'])
