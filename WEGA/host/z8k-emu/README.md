@@ -192,8 +192,8 @@ The kernel's structure (`src/uts/conf/conf.c`, `src/uts/dev`), in the files of t
 - mm (`drv_mm.c`): with the memory of the machine (`memory FILE` of the description, `device: memory FILE` of a case) /dev/mem
   and /dev/kmem read and write FILE, in the format of a crash dump (the kernel's MMU table in the first 1024 bytes, the
   descriptors at 256; the physical memory from 1024; `host/tools/machimg.py` writes it). mem: a physical address; kmem: a
-  kernel address `segment << 24 | offset` through the descriptor of its segment (the rule kva.c of /bin/ps uses on a
-  dump). Byte by byte as mem.c: the first byte that cannot be reached (a segment not mapped or behind its limit, an
+  kernel address `segment << 24 | offset` through the descriptor of its segment (the rules of the MMU: U8010 data
+  sheet; CPUI, EXC, RD, DIRW, the limit). Byte by byte as mem.c: the first byte that cannot be reached (a segment not mapped or behind its limit, an
   address behind the image) ends the call with ENXIO. The same file is the `-k` dump of ps and pstat. Without it mem
   and kmem are their models (an image as it is); null is the host's /dev/null.
 

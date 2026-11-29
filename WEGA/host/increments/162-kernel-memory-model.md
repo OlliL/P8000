@@ -16,7 +16,7 @@ FILE`: the crash dump format, host/tools/machimg.py) is the backend of /dev/mem 
 table, ENXIO byte by byte as mem.c); mkproc.py and mkkmem.py write one machine image (killall, whodo, mandbmgr),
 mkdump.py also the swap partition (--swap) and a short segment 3 (--limit3); new cases: ps live-e, live-efl (live
 and -k on one machine), live-noswap, live-limit; pstat live-proc, live-limit; df live-plain, live-f, live-t,
-live-arg. Open: the limit rule of the MMU from the Z8010 data sheet (today kva.c's). Next: checkall of steps 3 and 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
+live-arg. The MMU rules of /dev/kmem from the U8010 data sheet (tmp/cpu_docs/U8010-MMU.txt, OCR 2026-11-29); kva.c of ps differs at a limit (quirk). Next: checkall of steps 3 and 4. Open: the `machine:` lines and templates in tests.txt (corpusrun.py still
 writes the run directory from the fields user:, time:, device:, terminal:). Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.

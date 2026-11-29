@@ -203,7 +203,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "register order seg, attr, off, base (sccvk gives seg r1)."
+   "note": "register order seg, attr, off, base (sccvk gives seg r1).; the limit test differs from the MMU (U8010 data sheet 3.1.2, 5.4: offsets 0 .. 256 N + 255, with DIRW 256 N .. 65535): kvtop takes off > (N + 1) << 8 as outside (the offset (N + 1) << 8 passes) and, with DIRW, off < (256 - N) << 8; the emulator's /dev/kmem follows the MMU (host/z8k-emu/drv_mm.c), so a dump and the live kernel can differ at a limit (2026-11-29)"
   },
   "kvseek": {
    "file": "kva.c",
