@@ -2,7 +2,7 @@
 
 ## Status
 
-active (again 2026-11-22, after 155)
+paused for 166 (2026-11-29); active again after it
 
 ## Goal
 

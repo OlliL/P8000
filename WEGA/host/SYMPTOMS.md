@@ -548,6 +548,16 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   Also: sld fills the commons from the last segment of the chain on (segment 2 first, then segment 1); two names equal
   in the first 8 characters are one symbol (`compare/sld/check_names.py`); two bytes used apart can be one 2-byte
   variable.
+  Measured 2026-11-29 (dcheck, cpp): cparse (ccv0 too) writes a `.comm` at each declaration, cas (old and shipped) keeps that
+  order in the symbol table of the object (`nm -p`), and ld allocates the commons in the order of its symbol table (the
+  shipped ld; V7 ld.c and Plexus ld.z8000.c do the same by their source). The odd orders of the originals (dcheck, the
+  57 commons of cpp) follow none of: the declaration order of any historical source (24 dcheck.c, every cpp.c of the
+  unix-history-archive, Plexus, System III), the first use in our byte-identical code, the hash order of cparse (sum of
+  the characters), of cas (subr.c hash, 1000 and 503) or of ld (V7 and WEGA, every table size), cpy.o in front of cpp.o.
+  The rule is the assembler: the PLZ assembler /bin/as writes the symbols in the slot order of its hash table, and so did
+  the assembler of the old compilers (v0 .. v0p): host/recon/asorder.py gives the bss of dcheck from the V7 order
+  exactly (cpp 47 of 57; OLDCC_LOG.md 2026-11-29). Until the old cas has it, the declarations in the order of the
+  original stay; `asorder.py FILE.s NAMES` tells the order a natural source would give.
 Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, mkstr f0042, more
   initterm, sum main
 

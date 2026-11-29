@@ -29,10 +29,11 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 140 | [Subagents: the workflow, on a pilot program](140-subagent-pilot.md) | done (agents dropped: one session per program) |
 | 150 | [The libraries and objects of /lib and /usr/lib](150-libraries.md) | done |
 | 155 | [The compiler sources under src/cmd/cc, the shared parts in mip](155-compiler-tree.md) | done (Claude's decisions for review) |
-| 160 | [The programs of bin, usr/bin, etc, usr/lib](160-programs.md) | active |
+| 160 | [The programs of bin, usr/bin, etc, usr/lib](160-programs.md) | paused for 166 |
 | 161 | [The programs of bin: phase A only (unattended run)](161-bin-phase-a.md) | done |
 | 162 | [Devices in the emulator: one architecture for /dev (kernel memory, swap, disks, terminals)](162-kernel-memory-model.md) | done |
 | 165 | [The switch matrix for every compiler version](165-switch-matrix-all-versions.md) | done |
+| 166 | [The bss order of the old compilers: the symbol order of their assembler](166-bss-order-old-assembler.md) | active |
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | open |
 | 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | planned |
 | 180 | [Whole system: self-hosted build, boot in MAME](180-whole-system.md) | open |

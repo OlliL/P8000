@@ -2817,3 +2817,39 @@ their own" keeps OLD_D64 and OLD_DNR. Removed, as they stood:
 - D2 "Popt, not a difference of the compiler: `rmove` replaces the load of the slot stored last, so `fprintf(..., l)` behind
   `l = lab = getlab()` takes r2 (prtdcon); where comjump merged two arms first, rmove no longer knows the slot and the load
   stays.": a symptom, in SYMPTOMS.md S-REG-SCRATCH.
+
+## 2026-11-29 the bss order of the programs of the old cas: the symbol order of the PLZ assembler
+
+- Chain measured on dcheck (07/82, v0): cparse (ccv0 too) writes a `.comm` at each declaration; our cas and old cas (built
+  from the shipped /bin/cas) keep that order in the symbol table of the object (`nm -p`); ld allocates the commons in the
+  order of its symbol table (the shipped ld; V7 ld.c, Plexus ld.z8000.c by their source). So with these tools the bss is in
+  declaration order, and the sources of dcheck, cpp (57 commons, "the common data, in the order of the original") and
+  codgen (bss3.c) carry declarations in an odd order that no historical source has (24 dcheck.c, every cpp.c of the
+  unix-history-archive, Plexus, System III), and that is neither the first use in the code nor the hash order of cparse,
+  cas (subr.c) or ld (V7, WEGA, every table size).
+- The PLZ assembler /bin/as (/lib/as2) writes the symbols of a module in another order: the ten commons of dcheck given in
+  the V7 order come out as sblock itab nfiles fi ilist nerror ino headpr iaddr ecount, the order of the original; the 57 of
+  cpp given in the System III order come out in the order of the original but six (cinit, toktyp, macdam, lneloc,
+  pflag/trulvl, bufstack; the real .s has more symbols in between). So the assembler of the old compilers wrote its symbol
+  table in the order of the symbol table of as, and the odd declarations stand in for it.
+- The order of as is independent of the input order on the probes; single letters are alphabetical but _i _s _u (at the
+  end: their places taken, guess: by reserved words), two letters in the order of the reversed name (_aa _ba _ca _ab _bb
+  _ac); 200 random names fit none of: sum, shift-add, x*m+c (m 2..69), position-weighted sums, the cas hash of subr.c and
+  its variants, mod N (N up to 3000), the reversed-name sort. Next: read the lookup and the symbol output of /lib/as2.
+- The rule, read from /bin/as itself (pass 1; as2 is the overlay it execs), and modelled in host/recon/asorder.py (C draft:
+  host/recon/asorder.d/plzsym.c): a table of 2039 word slots, hash of the length byte and the characters (each folded by
+  `& 0x5f`, minus 0xda, alternately into the low and the high byte of k, low first; h += k after each byte; h % 2039),
+  open addressing with step 47; the 441 permanent names of the data of as (from 0x413) entered first, the EPU ones
+  (FABS..FLDIQ, FLDTL..F7, FEQ..FUN, SCON..CMPFLG, RN..PROJ) only with -f; the object lists the symbols in slot order.
+  The 200 random names (without -f): exactly. dcheck: the ten commons in the V7 declaration order, with the symbols of
+  the .s of ccv0 (with or without the EPU names, with or without the labels): exactly the bss order of /etc/dcheck.
+  cpp: the 57 commons in the System III order, the symbols of the .s of ccv0p: 47 of 57 in place with the EPU names, 32
+  without; so the assembler of the C compilers had the EPU names in its table.
+- State and next steps (paused 2026-11-29): (1) the 10 commons of cpp not in place: which symbols the original module
+  had (the labels and their numbers, strings, the order of first appearance in its .s) or whether the WEGA cpp.c had
+  another order than System III; try the order of the Plexus cpp and the old cpp sources. (2) codgen (bss3.c): put the
+  commons where PCC has them (mfile2/common, defined in the header of every module) and run the model over the modules
+  in link order (ld takes the first mention in link order). (3) build it into the old cas as a switch (the symbol table
+  written in this order), then dcheck.c with the V7 order, cpp.c, codgen without bss3.c, all byte-identical; matrix and
+  checkall. (4) which compilers had this assembler: v0, v0a, v0p (cas through /lib/old/cas), vc (sccvc builds /bin/cas
+  with the old cas: check its bss too).
