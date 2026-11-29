@@ -69,6 +69,30 @@ from the kernel; measured with the originals under z8k-emu (Z8K_UID, Z8K_DEVTAB)
 
 Possible today, added 2026-11-28: clri and dcheck on a device file (`device: rmd2 image:z.img`, cases `device`).
 
+### The line discipline of the console (entered 2026-11-29, owner)
+
+The console model keeps every setting (TIOCGETP/SETP/SETN, TIOCGETC/SETC, TCGETA/TCSETA/TCSETAW; with `console keep` for the
+whole run): a program that sets a mode reads it back, also in a later step (measured 2026-11-29: `stty raw`, then `stty`
+prints the raw modes). The settings do not act on the bytes (`host/z8k-emu/README.md`: "the bytes are still the step's
+stdin and output"): no echo, no erase and kill, no line assembly (ICANON) or its absence (RAW, CBREAK: a read returns what
+the file has, not one character), no ICRNL, ONLCR, tab expansion, no speed. stty itself is complete (it sets and prints);
+the witnesses are the programs whose input or output depends on the modes they set (from their sources: the mode calls):
+
+| Program | What it sets (source) | Behaviour the corpus cannot show today |
+|---|---|---|
+| more | CBREAK, -ECHO (TIOCSETP, TCSETA) | a key read one at a time without echo (space, q, /pattern), the erase character in the pattern |
+| ex, vi | RAW, CBREAK, -ECHO, -ICANON (TIOCSETN, TCSETAW) | the screen mode: keys one at a time, no echo; ex's line input with erase and kill |
+| fse | RAW, -ECHO (stty) | the full screen editor's keys |
+| dog | -ECHO (TCSETAW) | the input without echo |
+| ed | -ECHO (TCSETA; the key of `x`) | the key typed without echo |
+| csh | RAW (gtty) | the line editing of the terminal it relies on |
+| remote | RAW, -ECHO, -ICANON (TCSETA) | the bytes passed one at a time (also a terminal of its own: "New devices" below) |
+| login, su, passwd, newgrp, gpasswd | -ECHO (getpass of the libc; login TCSETA) | the password not echoed; the echo of the name |
+
+Needed: a line discipline in the console driver (`drv_sio.c`, as `src/uts/dev/tty.c` of the kernel: canonical input with
+erase and kill, echo, the output modes, RAW and CBREAK reads) on a console backend that has a typist (the operator of a
+case types at a text, increment 162 "terminal" backend), so that what a program reads depends on the modes it set.
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of
