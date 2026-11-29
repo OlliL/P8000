@@ -15,7 +15,8 @@ entry; its findings.json note names the entry: `"symptoms": ["S-..."]`. The line
 (`python3 host/tools/symptoms.py write`: every function whose note names the entry), do not edit it by hand.
 `symptoms.py check` reports a note that names an unknown entry and an entry without an example. The first names of the
 notes (2026-11-29) were set by patterns over the note texts: a note under a wrong entry is corrected when it is met.
-The source forms found in `OLDCC_LOG.md` up to 2026-11-29 are taken into the entries (named by program and function).
+The source forms found in `OLDCC_LOG.md` and `KNOWLEDGE.md` up to 2026-11-29 are taken into the entries (named by
+program and function).
 
 Areas: [compiler](#compiler) · [frame](#frame) · [registers](#registers) · [expressions](#expressions) ·
 [control flow](#control-flow) · [data](#data) · [library and link](#library-and-link) · [the original itself](#the-original-itself)
@@ -56,13 +57,28 @@ Examples (99, generated): cas iputexpr, cas opmatch, cas yylex, cas main, cas es
   scodgen optim, scodgen rmconv, scparse defid, scparse optim, scparse oalloc, sh copy, sh assign, sh await, spopt
   xjump, spopt backjmp, time main
 
+### S-COMP-LIMIT  the old compiler stops, or a name goes missing
+Keywords: Symbol table out of space, Symbol redefined, empty label, /*~~:*/, _::, 8 characters, identifier length,
+  same symbol, register jam, Compiler error, split the file
+Seen: the build stops ("Symbol table out of space", "Symbol redefined", "register jam", "Compiler error"), or the `.s`
+  has an empty label (`/*~~:*/`, `_::`), or two names act as one.
+Cause: the limits of the old compilers (`KNOWLEDGE.md`, "sld: limits of the old compiler for the work file"): only 8
+  characters of an identifier count (an external name is `_` + 7), the symbol table of scc holds about 560 global names,
+  and near that limit a function loses its name (which one is chaotic).
+Remedy:
+  1. Names equal in the first 8 characters renamed (`compare/sld/check_names.py`).
+  2. A large file split into the C files of the program, each compiled alone (sld); `accept.py` looks for empty labels.
+  3. A jam on one expression: the expression reduced to the smallest case, then the form changed (codgen regargs: the
+     cast of a long quotient on the left of a compare went away; cas: `(char *)STAB + idx` needed OLD_D13 in vc).
+Examples: (generated) none yet
+
 <a id="frame"></a>
 ## Frame
 
 ### S-FRAME-SIZE  the frame of the original is larger (or smaller)
 Keywords: frame, frame size, dec r15, sub r15, unused local, spare, unused word, frame word, frame bytes, ldm,
   saved registers, register variable unused, D1, D1S, sfldc, symbol entries, spare words, int unused, int spare, dummy,
-  block local, nested call
+  block local, nested call, segmented member, pointer spare, int u
 Seen: `dec r15,#n` differs; the offsets of the locals are shifted by a constant; the original saves a register it never uses.
 Cause: the original declares a local (or a register variable) that nothing uses; or the compiler gives frame words of its own
   (vm: the stale sfldc of OLD_D1S; v1: OLD_D1 gives a register variable a frame place at its declaration).
@@ -78,6 +94,8 @@ Remedy:
      temporary (S-FRAME-TEMP); count these before adding a spare.
   6. Two compilers that agree on an extra word (ld and sld index16) point to an unused local of the common source
      (guess); spare words that match the number of register locals point to D1 (v1) or D1S (vm; sld, kernel lock.c).
+  7. The segmented copy of a member shows the type of a spare (a pointer takes 4 bytes there) where the nonsegmented
+     one cannot tell (libc ctime).
 Examples (72, generated): adb chkget, adb printregs, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen
   readsyms, codgen eread, codgen cbgen, cparse defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode,
   cparse ncopy, cparse tyreduce, cparse lookup, csh echo, date main, gopt eread, gopt talloc, gopt wrtree, gopt
@@ -110,7 +128,8 @@ Examples (17, generated): chkin header, csh main, date main, gopt main, gopt asg
 
 ### S-FRAME-TEMP  a value goes through a temporary of the frame (or not)
 Keywords: temporary, return temporary, return value, frame temporary, nested call, call value, ld r2 from frame, D1R,
-  D53, D14L, D14T, return(f()), slookup, return(e), return temporary per block, lookup, dead store, per statement
+  D53, D14L, D14T, return(f()), slookup, return(e), return temporary per block, lookup, dead store, per statement,
+  f(g()), return(yyparse()), single statement
 Seen: the original stores a value into a frame slot and loads it again (or keeps it in r2 where we store it).
 Cause: return temporaries (OLD_D1R, OLD_D53), the value of `&&`/`||` (OLD_D14L), the temporaries of call arguments (OLD_D14T).
 Remedy:
@@ -124,6 +143,9 @@ Remedy:
   6. `p = f(p); p = g(p);` takes no temporary (popt drops the store into the overwritten register), `g(f(p))` takes one
      (codgen order, expand); the temporaries of an expression are reset only per statement (gopt initopts).
   7. Dead code that popt deleted leaves its store: `i = 0;` behind the last return, `if (0) a = 0;` (S-REG-RELOAD).
+  8. `f(g())` keeps the result of g in a frame temporary, and the temporaries of nested calls get their slots in a
+     fixed order (cat, savestr: single statements); `return(yyparse());` reserves the 2-byte return slot, `yyparse();`
+     none (liby main).
 Examples (11, generated): adb frsize, cparse buildtree, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp
   regcmp, scparse buildtree, sld slookup, sld pslookup, spopt toofar
 
@@ -241,7 +263,8 @@ Examples (16, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable,
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
-  ldb, (unsigned char), &= 0377, -=, int arithmetic, D8, tcc, extsb r2, (char)(a == b), daddr_t, (long) cast
+  ldb, (unsigned char), &= 0377, -=, int arithmetic, D8, tcc, extsb r2, (char)(a == b), daddr_t, (long) cast, cpb,
+  ldb rl,rh, ule, ugt, zero extension, exts
 Seen: `ldb`/`extsb` where ours has `ld`; an arithmetic shift for a logical one; a byte subtraction.
 Cause: the types of the source (`OLDCC.md`, D8).
 Remedy:
@@ -251,25 +274,34 @@ Remedy:
   4. `(char)(a == b)` gives `tcc; extsb r2` in front of a word store (tail, ctime tzset); `(char)n + '0'` narrows
      before the add (popt findbyte).
   5. A compare signed in the original where the type is unsigned: `(long)` casts (df alloc against `daddr_t`).
+  6. `(char)f(x) == 'c'` gives `cpb`; `x >> 8` on an int gives `ldb rl,rh; extsb`; `putc((int)*str++, f)` gives `extsb
+     r6; ld r7,r6`; `if ((c = *str++) < '0' || c > '9')` keeps c in rl3 (doprnt).
+  7. Struct fields declared `unsigned` give `ule`/`ugt` branches; `(unsigned)x` in `long += x` gives `ldk r4,#0` (zero
+     extension), a plain int `exts` (sld).
 Examples (17, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
   asmimm, cas putbits, df alloc, file english, gopt aliasm, more checkf, more readch, od cput, ps within, sld setupout
 
 ### S-EXPR-BIT  `bit` against `and; test`, and other test forms
 Keywords: bit, and, test, tcc, testl, comparison, != 0, == 0, mask, flag test, cp, compare as statement, testb, addl,
-  !*b++
+  !*b++, testb rl2, testb @r14, & 0xff00, precedence
 Seen: `bit rN,#k` where the original has `and; test` (or the other way round), or a `tcc`.
 Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `bit` (chk_ranlib); `(x >> 2 & 1) == 0`
   (mapregs); `ferror(fp) != 0` gives the tcc of the original; `if (s == 0) ;` for a lone `cp` without jump (symreg).
   Also: `if (!*b++)` gives `testb @r2`, `*b++ == 0` gives `ldb; testb` (popt equstr); no `!= 0` behind an `addl` (the
   flags are used directly, the comparison writes `testl`; codgen); `(x & m) != 0` (ranlib); `if (x) ; else {...}`
   (libcisam isexit).
+  Also: `if ((a[i] = *cp) != 0) cp++;` gives `testb rl2`, `a[i] = *cp; if (*cp) cp++;` gives `testb @r14` (ar); `if
+  ((ch = *s) & 0x80)` avoids a copy (sld unpack_run); `cursym.sseg << 8` without a mask, `if ((w12 = ...) & 0xff00)`,
+  `if (!(a & b & c))` give the `and` forms (sld load2td); `!c & 0x20` (a precedence bug of the original) gives `ldk 1/0;
+  bit` (sld warn_sym_redef).
 Examples (7, generated): chkin copyfile, chkout wfprintf, codgen mapregs, codgen symreg, gopt sameopnd, scodgen mapregs,
   scodgen symreg
 
 ### S-EXPR-ORDER  the operands, the address arithmetic or the stores in another order
 Keywords: operand order, order of evaluation, commutative, address arithmetic, index, base, (char *)TAB + offset,
   one expression, chain, a = b = c, two statements, store order, D19, D19P, D19K, D5, assignment in an argument,
-  increment, postfix, max, min, .extern, first use
+  increment, postfix, max, min, .extern, first use, multiplication order, struct on the stack, constant offsets, row,
+  post-increment
 Seen: the same instructions with the operands swapped; the index added before the base; two stores in another order.
 Cause: the order of the operands in the source (`OLDCC.md`, D19), the address forms of codgen (D5).
 Remedy:
@@ -289,6 +321,13 @@ Remedy:
      (libcisam itpress); a comma inside a switch or if expression (cparse yylex).
   8. The `.extern` list of the original object names the externals in the order of their first use: the order of the
      statements (libcisam isaddindex).
+  9. `BLOCKS * disks` gives `ld r3,BLOCKS; mult rr2,disks`, `disks * BLOCKS` the reverse (tar); `x = n; x >>= 1;` gives
+     `ld r9,r5; sra r9,#1` (sld mget).
+  10. A stack array read with constant offsets (`|C|(r15)`) is a struct in the source, not a `char tmp[16]` with casts
+     (sld load2seg, put_sym, read_entry_hdr); a row of a table is a struct field `reslist[x].d`, not `*(int *)(tab + x *
+     8)`; the offset of a field is `(char *)&h.f - (char *)&h` (sld patch_hdr).
+  11. `return *(*(int **)(q + 6))++;` keeps the old value in a local; `if (--*(int *)(q + 4) < 0)` is the pre-decrement
+     test (sld get).
 Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas itabp, cas exprval, cas symadjust, cas
   jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen endline, ex getone, gopt almap, gopt dfs, gopt
   initlive, gopt killdefs, gopt initreach, gopt clearflags, gopt srchdflist, gopt deltmplpdefs, scodgen argplace,
@@ -296,7 +335,8 @@ Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
-  falls off the end, stack arguments, printf, five arguments, nested call, assignment in an argument, widened result
+  falls off the end, stack arguments, printf, five arguments, nested call, assignment in an argument, widened result,
+  undeclared, implicit int, cut to int, K&R argument, putc
 Seen: an extra copy before a call, two calls where the original has one, a value left in r2.
 Remedy:
   1. The call as argument instead of a variable (setnames); `flag ? "a" : "b"` as argument gives one call (tcreat).
@@ -306,6 +346,13 @@ Remedy:
      between does not (codgen expand `p = argprep(p, c); p = canon(p);`); `defalign(talign(..))` without a local the
      original does not store (cparse beginit, endinit); `(long)(unsigned)(idx = f(..)) == 0` widens the result from r2
      into rr0 (cas yylex).
+  5. A function that returns a long or a pointer and is not declared: the result is cut to an int (cas.h: symreloc,
+     italloc, stalloc, namalloc, mkseg); an argument must have the type of the parameter (K&R: `(long)(unsigned)` for a
+     long; cas asmins); the segmented member shows `index()` not declared `char *` and `execl(..., (char *)0)` (libc
+     execvp, popen, system).
+  6. A `?:` as the argument of a call can give the call in both arms (tail merge brings one back): `if`/`else` with two
+     calls (sld); the stdio macro as an expression statement, `--p->cnt < 0 ? f(c, p) : (int)(*p->ptr++ = c)`, not an
+     `if`/`else` (sld printf core).
 Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops, gopt markall, more printf
 
 <a id="control-flow"></a>
@@ -314,7 +361,7 @@ Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops
 ### S-POPT-MOVE  popt moves a block (or keeps it) other than the original
 Keywords: popt, codemove, block, moved, moved up, moved down, behind, in front of, exit, ret, return, tail, common tail,
   jpr, jump to the next label, goto, label, comjump, xjump, tend, D20, D45, D49, D50, D51, D52, merge, loop inversion,
-  raw code, every popt, return (v), workaround
+  raw code, every popt, return (v), workaround, cold block, error block, goto lib, done(2)
 Seen: the same instructions in another order; a block (often a `return`) stands behind the exit in one and in front of
   it in the other; an error block in a gap behind a `break`.
 Cause: codemove of popt moves a block behind a jump to the site of a jump to it (`OLDCC.md`, D20; the old popt: OLD_D20,
@@ -338,6 +385,12 @@ Remedy, in this order:
      switches): the popt that gives the layout names the pass (od putn, dd match). An odd form found against a popt rule
      can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
      was narrowed (`OLDCC_LOG.md`, 2026-11-28).
+  9. A cold block at the end of the loop body: `if (s[0] != '-') goto lib; ... lib: call; next: i++` puts the loop head
+     and the dispatch behind the entry jump (sld main, endload); popt moves an error block into the gap behind an
+     earlier `break` and shares its tail with the other error calls (sld scan_m_opt: a goto stub gives the code but puts
+     the string in the wrong place of the pool).
+  10. A `goto` or `done(n)` written in several places is not merged: the shared `done(2)` comes from `if (...) { ...;
+     goto writeblock; } done(2);` (tar writearchiv); a `goto` into an `if` chain (libc fltioc, odd form).
 Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`).
 Examples (38, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
   nextcmd, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match, codgen optim, cparse defid,
@@ -372,7 +425,8 @@ Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
-  holes, range check, constant switch, fall through, D6, D29, default first, bodies in front of the dispatch
+  holes, range check, constant switch, fall through, D6, D29, default first, bodies in front of the dispatch, dense,
+  6 labels, merged case, swcmp
 Seen: a jump table where the original compares one by one (or cpir), the bodies in another order, an extra range check.
 Cause: the switch forms of codgen (`OLDCC.md`, D6, D29).
 Remedy:
@@ -385,6 +439,12 @@ Remedy:
      case 9: case 11: flag++; break;` (ld load2td).
   6. The bodies in front of the dispatch, reached by `goto sw` (cparse argregs, odd form); the switch head behind the
      bodies (codgen mapregs).
+  7. The shipped cc: a switch of 6 or more labels in a dense range gets a jump table, fewer or sparse ones a `cpir`
+     search; with three case constants `cpir` and a jump table, the tests ascending, the bodies in source order (sld). A
+     case body equal to an earlier one is merged by popt: the later copy stays for `if` arms with a shared then block,
+     the earlier one for `goto` targets.
+  8. The case labels of a switch with a jump table are read from the table (`tools/swcmp.py` compares the switches of
+     two programs); the table of a switch follows the switch in the data.
 Examples (92, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputexpr, cas putins, cas
   putrow, cas yylex, cas symreloc, cas setsym, cas exprreloc, cas p2tag, cas seekout, cas igetexpr, cas sgetnode, cas
   jpr, cas jpput, chkin apply, chkout apply, clist main, codgen mainp2, codgen cbranch, codgen oreg2, codgen upput,
@@ -430,11 +490,14 @@ Examples (14, generated): adb runpcs, cas setsym, codgen tsuffix, codgen sucomp,
   operand, gopt bsize, gopt settmptable, gopt vnumber, scodgen tsuffix, scodgen sucomp, scodgen argscan, scodgen newnode
 
 ### S-JUMP-FORM  jp against jr, call against calr
-Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17
+Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17,
+  defined in the same file, jr against jp, scc
 Seen: `jp` where ours has `jr`, `call` where `calr` would reach.
 Cause: the old cas (`/lib/old/cas`, D17) decides the long forms; `calr` reaches only a function of the same assembly file.
 Remedy: the cas of the version (v0, v0a, v0p, vc: the old one); a backward `call` in reach means another file: split the
   module (sputc, typeof).
+  Also: scc: whether a variable is defined in the same file changes a `jr` into a `jp` in some places (sld, `ext.c`);
+  the file that defines a variable can be found by this.
 Examples (9, generated): bc xbundle, cparse yylex, cparse sputc, gopt itfind, login typeof, popt rmove, scodgen zzzcode,
   scparse yylex, spopt rmove
 
@@ -443,7 +506,8 @@ Examples (9, generated): bc xbundle, cparse yylex, cparse sputc, gopt itfind, lo
 
 ### S-DATA-STRINGS  the strings (or the initialized data) lie in another order
 Keywords: strings, string literals, string pool, data order, data, order of the strings, duplicate, merged, usage[],
-  initialized array, sccsid, padding, D12
+  initialized array, sccsid, padding, D12, statement order, SCCS string, module of a function, pointer initialiser,
+  yacc, end of the module
 Seen: the data of a module in another order; one string where we have two; a string at the start of the data.
 Cause: the compiler emits the literals of a file in source order and does not merge equal ones (`OLDCC.md`, D12;
   `KNOWLEDGE.md`, sld strings).
@@ -451,15 +515,29 @@ Remedy:
   1. The statement order of the source (the k-th literal of a function is its k-th string address).
   2. An initialized global array instead of a literal (`usage[]`, `ddname[] = "dd"`), used by name.
   3. One literal where the original has one (error called from one place).
+  4. Reordering the statements to the order of the strings improves the code too (sld scan_m_opt 145 to 49 lines,
+     scan_options, load2td); a function belongs to the file whose strings it uses, the SCCS strings start the data of
+     each file in link order (`compare/sld/module_map.py`).
+  5. The initialized variables of a file come first, in the order of their definition, then the strings of the
+     functions; a pointer initialized with a string is followed by its string, an array of pointers by its strings;
+     `static char nullstr[]` declared behind the function that uses it (doprnt).
+  6. The shipped scc puts the strings of a function in front of the data that follow, the old one at the end of the
+     module (cas parser.c, yacc output).
 Examples (5, generated): chkin main, chkout main, chkwhat main, dd chkres, gopt setsym
 
 ### S-DATA-BSS  the globals lie at other addresses
 Keywords: bss, globals, common, .comm, order of the globals, first mention, link order, declaration order, static,
-  address distance, array size
+  address distance, array size, initialised, = 0 is data, forward extern, last segment, 8 characters, symbol order
 Seen: the variables of the bss in another order; an array size off.
 Cause: commons are allocated in the order of first mention in link order (`KNOWLEDGE.md`, sld layout).
 Remedy: the declarations in the order of the bss of the original (dcheck, sum, mkstr); array sizes are address distances;
   a static with an initialiser goes to the data, not the bss (chkin header, more initterm).
+  Also: Initialised globals (also with 0) are data, uninitialised ones bss: a `= 1` adds a data word and moves the bss
+  (tar disks); a forward `extern char buf[];` in front of a pointer initialiser keeps buf last; the order of the `.comm`
+  lines of a module matters (cc: `_rc` before `__pfile`; doprnt: `_pfile` declared between `_align` and `_doprnt`).
+  Also: sld fills the commons from the last segment of the chain on (segment 2 first, then segment 1); two names equal
+  in the first 8 characters are one symbol (`compare/sld/check_names.py`); two bytes used apart can be one 2-byte
+  variable.
 Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, mkstr f0042, more
   initterm, sum main
 
@@ -468,13 +546,15 @@ Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, 
 
 ### S-LIB-MEMBER  a libc function differs, or the library code is at other addresses
 Keywords: libc, library, member, libc-vN, oldlibc, whichlibc, libcplace, printf, doprnt, _doprnt, link order, gap,
-  common pulls member, crt0, call target, C name, fegcvt
+  common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes
 Seen: the own code exact, the library part not; a member missing or one too many.
 Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `src/lib/oldlibc`); ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
 Remedy: `host/tools/whichlibc.py`, `host/recon/libcplace.py PROG`; the printf/_doprnt of the program's own time (ls, csh,
   adb have their own).
   Also: A call target differs: the C name of the callee (`fegcvt` against `_fegcvt`, adb doprnt).
+  Also: The member sizes of the library fill the address gaps of the original exactly (`compare/sld/libc_names.txt`);
+  ld takes members in archive order, so a real library (`src/lib/oldlibc`) also gives the original order of the members.
 Examples (12, generated): adb printf, adb doprnt, adb acnvt, ex printf, ex _align, gopt f4_0000, gopt nullfn, mkstr
   f0000, mkstr f0010, mkstr f0018, mkstr f0042, sh e3
 
