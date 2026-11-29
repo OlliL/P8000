@@ -165,7 +165,8 @@ int isused();
 
 /*
  * The globals in the order of their places in the bss of the original: every module includes this list, the
- * first one linked gives the commons their order.
+ * first one linked gives the commons their order. popt is of Zilog (no historical source) and not of the PLZ order
+ * (host/OLDCC.md D17): the list stays (increment 166).
  */
 int nchange;
 int nrename;

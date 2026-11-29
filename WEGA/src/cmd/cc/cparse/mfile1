@@ -320,7 +320,9 @@ struct shdr { int h_magic; long h_syms; long h_names; int h_tags; int h_refs; };
 struct ref { long r_id; char r_flag; };
 
 /* the globals in the order of their places in the bss of /lib/cparse: every module includes this list, the first
- * one linked (cgram1) gives the commons their order */
+ * one linked (cgram1) gives the commons their order. No historical layout gives it (cparse is not of the PLZ order,
+ * host/OLDCC.md D17; with the definitions in their modules as PCC has them 34 of 73 in order; measured 2026-11-29,
+ * increment 166); bssgap1, bssgap2 hold the places of globals of the original that are not known */
 struct symtab *curftn;
 int asavbc[100];
 int instruct;

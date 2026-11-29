@@ -41,6 +41,9 @@ the old compilers, which wrote the symbol table of an object in the slot order o
    layout does not give it either: the model of ld (first mention in link order) gives bss3.c exactly (98 of 98); without
    bss3.c 29 of 98 in order; PCC (Plexus pcc.d) defines only 21 of the 98, the other 77 are of the Zilog code generator;
    the externs of mfile3 have another order (5 of 42). bss3.c stays (owner 2026-11-29), with this note in its head.
+   cparse: the list in mfile1 (73 globals, first in cgram1) stays: with the definitions in their modules (xdefs1, scan1,
+   code1, ... as PCC) the model gives 34 of 73 in order. popt: the list in z2.h stays (a program of Zilog, no historical
+   source). Measured 2026-11-29.
 3. Done: `-H` of the old cas (src/cmd/cas, host/cas/casold), `-:a-H` through ccv0/ccv0p, `PLZ` in the Makefiles.
 4. The sources in the natural form, one program at a time, each byte-identical; then the list of all bss arrangements of
    the programs of the old compilers (grep "in the order of the original", bss*.c) worked off.
