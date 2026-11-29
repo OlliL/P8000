@@ -38,13 +38,13 @@ int nosuffix = 0;
 
 #define FREE_	100
 
-static void fpinc();
-static void fpdec();
-static void regrestore();
-static void regsave();
-static void epilog();
-static void regargs();
-static void prolog();
+static void fpinc(unsigned tot);
+static void fpdec(unsigned tot);
+static void regrestore(int a, long sz, int b, long w, int tot);
+static void regsave(int a, long sz, int b, long w, int tot);
+static void epilog(int a, long sz, int b, long w, int tot);
+static void regargs(int tot);
+static void prolog(int a, long sz, int b, long w, int tot);
 
 /* the type suffix of the type of the node */
 void

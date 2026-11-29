@@ -77,13 +77,13 @@ static char sccsid[] __attribute__((unused)) = "@[$]regs3.c\t2.5  10/06/83 10:55
 #define D3PWORD(t)	((t) == INT || (t) == UNSIGNED || ISPTR(t))
 #endif
 
-static void rnassign();
-static void rnnullp();
+static void rnassign(NODE *p1, NODE *p2);
+static void rnnullp(NODE *p);
 static void rnnullcall();
 static void rnnullall();
-static void rnnulll();
-static void rnnullw();
-static void rnnull();
+static void rnnulll(int r);
+static void rnnullw(int r);
+static void rnnull(int reg, int type);
 
 /* the table of the temporaries: tmptab[], an entry with a negative key ends the used part */
 void

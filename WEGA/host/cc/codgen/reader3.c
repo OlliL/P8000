@@ -48,9 +48,9 @@ static int d3jdead;		/* v0p: the record before was an unconditional jump */
 /* the relation that is true when the one in the index is false */
 
 
-static void delstrip();
-static void delay2();
-static int delay1();
+static void delstrip(NODE *p);
+static void delay2(NODE *p);
+static int delay1(NODE *p);
 
 /* the p2init: the number of the first argument that is no option, or 0 */
 int

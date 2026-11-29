@@ -40,12 +40,12 @@ int fltused = 0;
 #define istnode(q)	((q)->in.op == REG && istreg((q)->tn.rval))
 #endif
 
-static int orderadd();
-static int lmuldiv();
-static NODE *argscan();
+static int orderadd(NODE *p);
+static int lmuldiv(NODE *p);
+static NODE *argscan(NODE *p);
 static void argsort();
-static void fixstarg();
-static void argstrip();
+static void fixstarg(NODE *p);
+static void argstrip(NODE *p, NODE *rest);
 static void argplace();
 
 /* an assignment under an indirection: nothing to store, the check only */

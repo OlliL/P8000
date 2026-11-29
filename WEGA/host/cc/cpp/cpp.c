@@ -112,6 +112,7 @@ char	*savch	= sbf;
 # define MAXFRM 31	/* max number of formals/actuals to a macro */
 
 static char warnc = WARN;
+static char nullact[1];	/* host: the "" of the null actual (""+1 gives clang -Wstring-plus-int) */
 
 
 
@@ -566,7 +567,7 @@ unfill(char *p) {
 		*savch++='\0';
 	}
 	instack[mactop]=np; op=pend-BUFSZ; if (op<p) op=p;
-	for (;;) {while ((*np++= *op++)); if (eob(op)) break;} /* out with old */
+	for (;;) {while ((*np++= *op++)) {} if (eob(op)) break;} /* out with old */
 	endbuf[mactop++]=np;	/* mark end of saved text */
 	np=pbuf+BUFSZ; op=pend-BUFSZ; pend=np; if (op<p) op=p;
 	while (outp<op) *--np= *--op; /* slide over new */
@@ -635,7 +636,7 @@ doincl(char *p) {
 	}
 	if (filok==0) pperror("Can't find include file %s",filname);
 	else {
-		lineno[ifno]=1; fnames[ifno]=cp=nfil; while (*cp++); savch=cp;
+		lineno[ifno]=1; fnames[ifno]=cp=nfil; while (*cp++) {} savch=cp;
 		dirnams[ifno]=dirs[0]=trmdir(copy(nfil));
 		sayline();
 		/* save current contents of buffer */
@@ -960,7 +961,7 @@ subst(char *p, struct symtab *sp) {
 			}
 		}
 		if (params!=0) ppwarn(match,sp->name);
-		while (--params>=0) *pa++=""+1;	/* null string for missing actuals */
+		while (--params>=0) *pa++=nullact+1;	/* null string for missing actuals (""+1 of the original: read backwards, *--ca is its NUL) */
 		--flslvl; fasscan();
 	}
 	for (;;) {/* push definition onto front of input stack */

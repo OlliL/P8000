@@ -325,7 +325,7 @@ extern int rlmode;
 extern int rmode;
 extern char *rnames[];
 extern struct rs *rsfree;
-extern void rsreturn();
+extern void rsreturn(int cls, int reg);
 extern int rstatus[];
 extern struct rs *rsuse;
 extern struct respref { int cform; int mform; } respref[];
