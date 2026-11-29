@@ -100,7 +100,10 @@
     "0x0132",
     "0x08f2"
    ],
-   "note": "name guessed; sic: compares the char buf[i] with the constant '!!' (0x2121), never equal"
+   "note": "name guessed; sic: compares the char buf[i] with the constant '!!' (0x2121), never equal",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "ascom": {
    "file": "file.c",
@@ -130,7 +133,12 @@
    "callers": [
     "0x0132"
    ],
-   "note": "sic: bp[j] < NASC is compiled by ccv0 as a byte compare with 0x80 (-128): nothing is counted, english() always returns 0, \"English text\" is never printed"
+   "note": "sic: bp[j] < NASC is compiled by ccv0 as a byte compare with 0x80 (-128): nothing is counted, english() always returns 0, \"English text\" is never printed",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-QUIRK",
+    "S-COMP-VERSION"
+   ]
   },
   "refill": {
    "file": "file.c",

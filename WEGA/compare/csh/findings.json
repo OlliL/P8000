@@ -82,7 +82,13 @@
    "size_orig": 1194,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc. Odd form (2026-11-26): the lowercase loop written with gotos (i = 0; goto tst; up: set ...; continue; z: if (name[i] <= 'Z') ...; nx: i++; tst: if (name[i] == 0) goto up; if (name[i] < 'A') goto nx; goto z;): the loop inversion of popt then gives the original's layout (set and the clear loop between the entry jump and the body, the test and the 'A' compare at the bottom); the plain for, continue, nested if, while, do-while and for (;;) forms give the plain inversion."
+   "note": "WEGA: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc. Odd form (2026-11-26): the lowercase loop written with gotos (i = 0; goto tst; up: set ...; continue; z: if (name[i] <= 'Z') ...; nx: i++; tst: if (name[i] == 0) goto up; if (name[i] < 'A') goto nx; goto z;): the loop inversion of popt then gives the original's layout (set and the clear loop between the entry jump and the body, the test and the 'A' compare at the bottom); the plain for, continue, nested if, while, do-while and for (;;) forms give the plain inversion.",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "importpath": {
    "file": "sh.c",
@@ -180,7 +186,12 @@
    "size_orig": 400,
    "status": "exact",
    "lines": 0,
-   "note": "The ret block behind the pack loop as in Berkeley (popt OLD_D20 moves it to the goto ret of case '\\n', as the original)."
+   "note": "The ret block behind the pack loop as in Berkeley (popt OLD_D20 moves it to the goto ret of case '\\n', as the original).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-COMP-SWITCH"
+   ]
   },
   "DgetC": {
    "file": "sh.dol.c",
@@ -283,7 +294,10 @@
    "orig": "0x2222",
    "size_orig": 474,
    "status": "exact",
-   "note": "WEGA: a script without a shell alias is run by the shell of its first line (#!/path, #!sh, #!csh, # alone: csh, else sh); a #!/path is copied over the string vp[0] points to (the value of $shell or the constant \"/bin/csh\"): a bug of the original, kept."
+   "note": "WEGA: a script without a shell alias is run by the shell of its first line (#!/path, #!sh, #!csh, # alone: csh, else sh); a #!/path is copied over the string vp[0] points to (the value of $shell or the constant \"/bin/csh\"): a bug of the original, kept.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "execash": {
    "file": "sh.exec.c",
@@ -591,7 +605,10 @@
    "orig": "0x38e4",
    "size_orig": 510,
    "status": "exact",
-   "note": "WEGA: the cases if( and while( (ZIF2, ZWHILE2: unreadc of the \"(\" then as if and while); the switch value in a local i."
+   "note": "WEGA: the cases if( and while( (ZIF2, ZWHILE2: unreadc of the \"(\" then as if and while); the switch value in a local i.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "getword": {
    "file": "sh.func.c",
@@ -629,7 +646,10 @@
    "orig": "0x3cda",
    "size_orig": 434,
    "status": "exact",
-   "note": "WEGA: -n and the escapes \\b \\c \\f \\n \\r \\t \\\\ \\0nnn (also behind ESC); an escape suppresses the blank after the word; flush at the end. The local x is never used (its frame word is in the original)."
+   "note": "WEGA: -n and the escapes \\b \\c \\f \\n \\r \\t \\\\ \\0nnn (also behind ESC); an escape suppresses the blank after the word; flush at the end. The local x is never used (its frame word is in the original).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "dosetenv": {
    "file": "sh.func.c",
@@ -1299,7 +1319,11 @@
    "size_orig": 1352,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: \"source\" with output redirection is an error; nice with a \"-\" argument (as donice). Source form of the nice test: if (!any(cp[0], \"-\")) { s: nice(7) ... } else if (digit(*++cp)) { n: nice(getn(cp)) ... } else if (any(cp[0], \"+-\")) goto n; else goto s; (the plain && || form, the negated form and the then part first give other block orders)."
+   "note": "WEGA: \"source\" with output redirection is an error; nice with a \"-\" argument (as donice). Source form of the nice test: if (!any(cp[0], \"-\")) { s: nice(7) ... } else if (digit(*++cp)) { n: nice(getn(cp)) ... } else if (any(cp[0], \"+-\")) goto n; else goto s; (the plain && || form, the negated form and the then part first give other block orders).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-IF-LAYOUT"
+   ]
   },
   "doio": {
    "file": "sh.sem.c",
@@ -1524,7 +1548,11 @@
    "size_orig": 108,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: nice 7 without argument; only -N (digit or sign after the -). Source form: if (*v == 0 && digit(*cp)) { n: nice(getn(cp)); return (1); } if (*v == 0 && any(cp[0], \"+-\")) goto n; (the loop inversion of popt then puts the digit test behind the jump of nice(7), as the original)."
+   "note": "WEGA: nice 7 without argument; only -N (digit or sign after the -). Source form: if (*v == 0 && digit(*cp)) { n: nice(getn(cp)); return (1); } if (*v == 0 && any(cp[0], \"+-\")) goto n; (the loop inversion of popt then puts the digit test behind the jump of nice(7), as the original).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT"
+   ]
   },
   "pwait": {
    "file": "sh.wait.c",

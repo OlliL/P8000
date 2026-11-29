@@ -1,0 +1,409 @@
+# What a difference looks like, and what fixed it
+
+One entry per symptom: what is seen in the comparison with the original (bincmp, odis, fnc, strictcmp), why, and the
+source forms that fixed it, in the order to try. Search it first, before a trace: `grep -i WORD host/SYMPTOMS.md`
+(the `Keywords:` line of each entry has the words of the diff and their synonyms) or
+`python3 host/tools/symptoms.py find WORD ...` (also the notes of every `compare/*/findings.json`).
+
+What is not here: the mechanism of a switch of the old compilers (`OLDCC.md`, section 3), facts of the tools and of the
+system (`KNOWLEDGE.md`), the history of the attempts (`OLDCC_LOG.md`), the state of a function (`compare/NAME/findings.json`).
+The order of the remedies (`HOWTO_reconstruct.md`, "Evidence rules"): source forms first, then an existing switch, a new
+switch last.
+
+Upkeep: every difference that is solved adds to the entry of its symptom (a remedy, a limit, a keyword) or opens a new
+entry; its findings.json note names the entry: `"symptoms": ["S-..."]`. The line `Examples:` is generated
+(`python3 host/tools/symptoms.py write`: every function whose note names the entry), do not edit it by hand.
+`symptoms.py check` reports a note that names an unknown entry and an entry without an example. The first names of the
+notes (2026-11-29) were set by patterns over the note texts: a note under a wrong entry is corrected when it is met.
+
+Areas: [compiler](#compiler) · [frame](#frame) · [registers](#registers) · [expressions](#expressions) ·
+[control flow](#control-flow) · [data](#data) · [library and link](#library-and-link) · [the original itself](#the-original-itself)
+
+<a id="compiler"></a>
+## The compiler
+
+### S-COMP-VERSION  many functions differ in the same way
+Keywords: compiler, version, ccv0, ccv1, wrong compiler, neighbour version, stdio.h, oldv7, dating, crt0, packed strings,
+  tight frame, loose frame, every function, all functions, D1, D12
+Seen: differences in nearly every function of a program, of the same kinds (frame size, return temporary, string order).
+Cause: the compiler or the stdio.h of another time (`OLDCC.md`, section 2, "Dating"; `OLDCC_DATES.md`).
+Remedy:
+  1. The version whose time the date of the program lies in (`OLDCC_DATES.md`), then its neighbours; measure all of them.
+  2. The stdio.h of the time (`src/head/oldv7`: `char *_ptr`, the V7 getc/putc).
+  3. A program of the shipped compiler with an old libc: the libc first (S-LIB-MEMBER).
+Examples (6, generated): dd match, file english, od putn, ps getmmu, regcmp regcmp, sh await
+
+### S-COMP-SWITCH  a difference that no source form gives
+Keywords: switch, OLD_, no source form, compiler rule, codgen, cparse, popt, scparse, scodgen, spopt, cas, trace, KDBG,
+  candidate, K1, cluster
+Seen: the source forms are exhausted (written down in findings.json), the same kind of difference in several functions.
+Cause: a rule of the old compiler: see the switches of the version in `OLDCC_SWITCHES_<VERSION>.md` and their mechanism in
+  `OLDCC.md`, section 3.
+Remedy: collect the kind in `compare/NAME/SWITCH_CANDIDATES.md` (`HOWTO_reconstruct.md`, Phase B), a trace of the pass
+  (`KDBG` printf in a copy), an existing switch extended, a new switch last; `oldcc.sh matrix VERSION` and checkall after.
+Examples (99, generated): cas iputexpr, cas opmatch, cas yylex, cas main, cas escape, cas symreloc, cas stabp, cas
+  itabp, cas stenter, cas exprreloc, cas ohdrinit, cas symtype, cas stabout, cas asmword, cas error, cas jpr, cas
+  jprange, cas jpput, cas jrput, cas optim, cas jdeps, cas jiter, cas lstsync, chkout wfprintf, chkout readchk, chkout
+  getat, chkout setnames, codgen sortsyms, codgen special, codgen notoff, codgen freeparm, codgen rclass, codgen usable,
+  codgen rsinsert, codgen scmd, codgen optim, codgen rmconv, cparse defid, cparse optim, cparse oalloc, cpp subst, csh
+  Dword, date main, dd match, ex getone, ex setty, ex gTTY, ex dosub, gopt asgfold, gopt tmpsearch, gopt initallist,
+  gopt addallist, gopt pralvars, gopt domspace, gopt initopts, gopt islive, gopt setlbit, gopt clrlbit, gopt
+  linkreachdefs, gopt solvereach, gopt solvelive, gopt constfold, gopt canopt, gopt clearblocks, gopt marklpblocks, gopt
+  liveonexit, gopt orderbl, gopt ceval, gopt insrtstmpmove, gopt mkconstopnd, gopt insrtopstmp, gopt insrtlpdef, gopt
+  nodeno, gopt prcgraph, mkstr f0042, od cput, od putn, popt xjump, popt backjmp, regcmp regcmp, scodgen sortsyms,
+  scodgen special, scodgen notoff, scodgen freeparm, scodgen rclass, scodgen usable, scodgen rsinsert, scodgen scmd,
+  scodgen optim, scodgen rmconv, scparse defid, scparse optim, scparse oalloc, sh copy, sh assign, sh await, spopt
+  xjump, spopt backjmp, time main
+
+<a id="frame"></a>
+## Frame
+
+### S-FRAME-SIZE  the frame of the original is larger (or smaller)
+Keywords: frame, frame size, dec r15, sub r15, unused local, spare, unused word, frame word, frame bytes, ldm, saved
+  registers, register variable unused, D1, D1S, sfldc, symbol entries
+Seen: `dec r15,#n` differs; the offsets of the locals are shifted by a constant; the original saves a register it never uses.
+Cause: the original declares a local (or a register variable) that nothing uses; or the compiler gives frame words of its own
+  (vm: the stale sfldc of OLD_D1S; v1: OLD_D1 gives a register variable a frame place at its declaration).
+Remedy:
+  1. An unused local of the size of the gap, at the place the offsets say (the first declared has the lowest offset); a
+     register variable that the original saves but never uses: an unused `register` declaration (Plexus and PCC have them).
+  2. v1 (OLD_D1): move the `register` declaration to the free word (date main, time main).
+  3. vm (ccvm, crt0 11/16/83 or 11/18/83): the count of symbol entries in front of the function, not a spare
+     (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`).
+  4. A frame smaller than ours: one local too many, or one variable used for two purposes in the original.
+Examples (72, generated): adb chkget, adb printregs, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen
+  readsyms, codgen eread, codgen cbgen, cparse defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode,
+  cparse ncopy, cparse tyreduce, cparse lookup, csh echo, date main, gopt eread, gopt talloc, gopt wrtree, gopt
+  setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt
+  countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld index16, make
+  eqstr, passwd main, popt findcopy, popt adrlen, popt regof, ps access, scodgen p2init, scodgen oreg2, scodgen
+  readsyms, scodgen eread, scodgen cbgen, scparse defid, scparse psavel, scparse argdebug, scparse buildtree, scparse
+  efcode, scparse ncopy, scparse tyreduce, scparse lookup, sh await, sh e3, sld lookloc, sld table16_entry, sld flush,
+  sld list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld
+  pslookup, spopt findcopy, spopt regof, time main
+
+### S-FRAME-ORDER  the locals lie at other offsets
+Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
+  chain, q = last = x, framemap
+Seen: the same frame size, the locals permuted; a mapping that mirrors when two declarations are swapped.
+Cause: the frame layout (`KNOWLEDGE.md`, "codgen fidelity": arguments area, saved register parameters, locals in declaration
+  order, locals of inner blocks, temporaries, saved registers).
+Remedy:
+  1. The declaration order (x declared in front of c ...); `host/recon/framemap.py` gives new -> orig per function.
+  2. A local into an inner block (sibling blocks share places) or out of it.
+  3. A chain or statement order: `q = last = x` against `last = q = x`, or two statements.
+Examples (17, generated): chkin header, csh main, date main, gopt main, gopt asgop2, gopt operand, gopt eread, gopt
+  addblk, gopt clearflags, gopt betainit, gopt orderbl, gopt chkcalls, gopt setedges, gopt savecolors, gopt nodeno, ps
+  przom, time main
+
+### S-FRAME-TEMP  a value goes through a temporary of the frame (or not)
+Keywords: temporary, return temporary, return value, frame temporary, nested call, call value, ld r2 from frame, D1R, D53,
+  D14L, D14T, return(f()), slookup
+Seen: the original stores a value into a frame slot and loads it again (or keeps it in r2 where we store it).
+Cause: return temporaries (OLD_D1R, OLD_D53), the value of `&&`/`||` (OLD_D14L), the temporaries of call arguments (OLD_D14T).
+Remedy:
+  1. `return (f(x));` against `f(x); return;` or a variable: the form decides the temporary (adb frsize, slookup).
+  2. A nested call as argument against a variable first (kpseek, setnames).
+  3. The compiler of the time (v1r: no return temporary; v1q: with it).
+Examples (11, generated): adb frsize, cparse buildtree, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp
+  regcmp, scparse buildtree, sld slookup, sld pslookup, spopt toofar
+
+### S-FRAME-ZERO  `@fp` against `0(fp)` (a frame operand at offset 0)
+Keywords: @fp, 0(fp), ~L1, offset 0, frame operand, lda rN,~L1(fp), ld rN,fp, shrink.sh, D18, D18A
+Seen: `ld r2,@fp` where ours has `ld r2,0(fp)` (2 bytes shorter), or the other way round.
+Cause: the old compilers write the frame operand at offset 0 as `0(fp)` (OLD_D18), ex has `@fp` for the stores of the
+  parameters (OLD_D18A) and shrink.sh of WEGA turns the rest into `@fp` (`OLDCC.md`, D18; `src/cmd/ex/shrink.sh`).
+Remedy: the compiler of the version; for ex the rules of shrink.sh (`~L1+0(fp)` is left alone).
+Examples (3, generated): ex listchar, ex normchar, ex vgotab
+
+<a id="registers"></a>
+## Registers
+
+### S-REG-VARS  the register variables are other registers
+Keywords: register variable, r14, r13, r12, rr12, declaration order, register parameter, ldm, saved registers, procopt,
+  leaf, scratch pair, rename
+Seen: r14 where we have r13; another `ldm` set; a parameter kept in its register in the original, spilled by ours.
+Cause: register variables go from r14 (scc: r13) down in the order of declaration, a pointer of scc takes a pair, a
+  `register` parameter comes first; popt `procopt` renames the registers of leaf functions.
+Remedy:
+  1. The declaration order and the types (long, pointer: a pair).
+  2. A parameter that is not spilled is `register`; a copy `ldl rr12,rr6` of a spilled parameter is a local
+     `register char *p; p = a;`.
+  3. An incremented register is the pointer, not a counter.
+Examples (11, generated): cas opmatch, cas putrow, cas pstlook, cas ohdrinit, codgen tsuffix, gopt initopts, gopt
+  prgraph, popt regof, ps kvtop, scodgen tsuffix, spopt regof
+
+### S-REG-ARGS  the arguments are in other registers or spill slots
+Keywords: argument, parameter, rr6, rr4, r5, r3, r7, spill, spilled offsets, parameter order, type, long, int, callee
+Seen: the spill of the arguments at other offsets; the caller loads other registers.
+Cause: the first argument in rr6 (r7), the second in rr4 (r5), a word after them in r5 or r3: a wrong parameter order or type.
+Remedy: the order and the types from the callers (mput(stream, data, n)); `long` against `int`; a struct for a mixed record.
+Examples (5, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checkalias, scodgen notoff
+
+### S-REG-SCRATCH  the same code with another scratch register (r2 against r3, rr2 against rr4)
+Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
+  weight, D2, parentheses, grouping, &&, ||, nested if
+Seen: one instruction or a few take another register; the rest is equal.
+Cause: the register choice of codgen (`OLDCC.md`, D2) and what codgen still knows of a register at that point.
+Remedy, in this order:
+  1. Wrong types, parameter order, declaration order first (most register differences are these).
+  2. The grouping of a condition: `a ORF (b ORF (c ORF d))` (adb getreg), `rel && (rel == r && lev == l)` (readchk);
+     nested `if` where `&&` gives the registers back (lay_out, chk_ranlib).
+  3. The statement form: a copy into a variable, the call as argument, the value kept in x first (p2tag).
+  4. The switches of the version (D2: OLD_D2*): `OLDCC_SWITCHES_<VERSION>.md`.
+Examples (36, generated): adb stfind, adb getreg, adb findsym, cas opmatch, cas symtype, cas asmword, chkin readchk,
+  chkin apply, chkout wfprintf, chkout readchk, chkout getat, codgen sortsyms, codgen mapnm, gopt asgfold, gopt clrmat,
+  gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt
+  solvereach, gopt solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt
+  mkconstopnd, gopt nodeno, gopt prcgraph, ld chk_ranlib, scodgen sortsyms, scodgen mapnm, sld lay_out
+
+### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
+Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, goto label,
+  forgets, if (0), dead code, D3, D3J, D3K, D3B, knowledge, known in register
+Seen: the original reloads a parameter or a variable from its frame home (`ld r2,%0000(r15)`) where ours uses the
+  register, or the other way round.
+Cause: what codgen knows of a register at a statement: at a label no jump names the old compiler forgets the parameters
+  (OLD_D3K), at a label of several jumps it keeps only what all of them knew (OLD_D3J); behind `&&`, `||`; behind a store.
+Remedy:
+  1. An unreferenced label in front of the statement (readmems, rwprint, subst, slookup, mkstr, chkout main, dd main).
+  2. Dead code that keeps a parameter in the frame: `if (0) a = 0;` at the start (mkleaf, deledge, qmkstore).
+  3. A block reached by goto: `if (0) { L: ... }` (the code behind a label is entered without the knowledge).
+  4. `(p = expr)->field = 0;` reloads p behind it (mkhash, mkdomtree).
+Examples (52, generated): adb stfind, adb exform, adb findsym, chkout main, codgen readmems, codgen notoff, codgen
+  freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, cpp slookup, cpp subst, dd main,
+  gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash, gopt mkleaf, gopt aliasm, gopt testbit, gopt
+  checkops, gopt initaffect, gopt initallist, gopt addallist, gopt deledge, gopt mkdomtree, gopt domspace, gopt islive,
+  gopt vnumber, gopt canopt, gopt qmkstore, gopt clropt, gopt fillindvar, gopt chklpdefs, gopt buildgraph, gopt
+  setedges, gopt canshare, ld chk_ranlib, mkstr f0042, scodgen readmems, scodgen notoff, scodgen freeparm, scodgen
+  rclass, scodgen rwprint, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib
+
+<a id="expressions"></a>
+## Expressions
+
+### S-EXPR-FOLD  a constant folded by us and computed by the original (or the other way round)
+Keywords: fold, folded, constant, sizeof, x - x, zero, + 0, add r2,#0, negate, subl, cast, pointer cast, (char *),
+  ldk, constant switch, optim, D23, D65
+Seen: the original computes at run time what ours has as a constant (`subl rr4,rr4; subl rr4,#20`), or keeps `add r2,#0`.
+Cause: cparse folds a cast of an integer constant to a pointer only in optim (`OLDCC.md`, v1, folding); codgen optim
+  drops x - x and a zero addend (or not: OLD_D23, OLD_D65).
+Remedy:
+  1. A pointer cast in the chain keeps the constant: `-(long)(char *)sizeof(x)` (login utscan), `ctob((long)(char *)USIZE)`.
+  2. `(rv >> 8) - 1 + 1` keeps the zero addend (usable, OLD_D23).
+  3. `braslist[i & 0177777]` keeps the difference of two arrays (more re_exec); a constant switch
+     `switch (sizeof(x))` keeps the load of its value (cas igetaddr, putrow).
+Examples (16, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse defid, cparse
+  optim, ex dosub, gopt vnumber, login utscan, more re_exec, ps prcom, scodgen usable, scodgen optim, scparse defid,
+  scparse optim
+
+### S-EXPR-BYTE  byte against word, signed against unsigned
+Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign,
+  rl2, ldb, (unsigned char), &= 0377, -=, int arithmetic, D8
+Seen: `ldb`/`extsb` where ours has `ld`; an arithmetic shift for a logical one; a byte subtraction.
+Cause: the types of the source (`OLDCC.md`, D8).
+Remedy:
+  1. The type: `unsigned` parameter (putbits), `unsigned` char (asmimm), `register unsigned i`.
+  2. `code = code - 0x3C` (int) against `code -= 0x3C` (byte) (asmfield); `(unsigned char)5` as argument (opsub).
+  3. `c1 &= 0377` on a char loads and stores it back (bcmp); a char compared with 0x80 is a byte compare with -128 (file).
+Examples (17, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
+  asmimm, cas putbits, df alloc, file english, gopt aliasm, more checkf, more readch, od cput, ps within, sld setupout
+
+### S-EXPR-BIT  `bit` against `and; test`, and other test forms
+Keywords: bit, and, test, tcc, testl, comparison, != 0, == 0, mask, flag test, cp, compare as statement
+Seen: `bit rN,#k` where the original has `and; test` (or the other way round), or a `tcc`.
+Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `bit` (chk_ranlib); `(x >> 2 & 1) == 0`
+  (mapregs); `ferror(fp) != 0` gives the tcc of the original; `if (s == 0) ;` for a lone `cp` without jump (symreg).
+Examples (7, generated): chkin copyfile, chkout wfprintf, codgen mapregs, codgen symreg, gopt sameopnd, scodgen mapregs,
+  scodgen symreg
+
+### S-EXPR-ORDER  the operands, the address arithmetic or the stores in another order
+Keywords: operand order, order of evaluation, commutative, address arithmetic, index, base, (char *)TAB + offset, one
+  expression, chain, a = b = c, two statements, store order, D19, D19P, D19K, D5
+Seen: the same instructions with the operands swapped; the index added before the base; two stores in another order.
+Cause: the order of the operands in the source (`OLDCC.md`, D19), the address forms of codgen (D5).
+Remedy:
+  1. The operand order of the source: `q == defs[*pk]`, `betatbl[x].x1 == betatbl[q].x1` (initreach, srchdflist).
+  2. The address as one expression `(char *)TAB + offset` (cas stalloc ...); `*(int *)((char *)tab + (j * 10 + 8))`
+     (gopt initlive); `(tab + g * 5)[k]` for a row with a variable index.
+  3. A chain `x = y = z` against two statements (deltmplpdefs, fixtemp, newnode).
+Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas itabp, cas exprval, cas symadjust, cas
+  jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen endline, ex getone, gopt almap, gopt dfs, gopt
+  initlive, gopt killdefs, gopt initreach, gopt clearflags, gopt srchdflist, gopt deltmplpdefs, scodgen argplace,
+  scodgen rsmerge, scodgen endline
+
+### S-EXPR-CALL  a call, its arguments and its value
+Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
+  falls off the end, stack arguments, printf, five arguments
+Seen: an extra copy before a call, two calls where the original has one, a value left in r2.
+Remedy:
+  1. The call as argument instead of a variable (setnames); `flag ? "a" : "b"` as argument gives one call (tcreat).
+  2. The copy of the parameter as argument: `r = p; ... getfile(r)` (load1arg).
+  3. No `return` at the end leaves r2 as it is (put_pad, sgetnode, domloops).
+Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops, gopt markall, more printf
+
+<a id="control-flow"></a>
+## Control flow
+
+### S-POPT-MOVE  popt moves a block (or keeps it) other than the original
+Keywords: popt, codemove, block, moved, moved up, moved down, behind, in front of, exit, ret, return, tail, common tail,
+  jpr, jump to the next label, goto, label, comjump, xjump, tend, D20, D45, D49, D50, D51, D52
+Seen: the same instructions in another order; a block (often a `return`) stands behind the exit in one and in front of
+  it in the other; an error block in a gap behind a `break`.
+Cause: codemove of popt moves a block behind a jump to the site of a jump to it (`OLDCC.md`, D20; the old popt: OLD_D20,
+  OLD_D20S, OLD_D45 ... OLD_D52).
+Remedy, in this order:
+  1. Whether a jump stands in front of the target decides: `if (c) goto L; L:` leaves `jpr L2; L:` and codemove takes
+     the block, `if (!c) { L: ... }` does not.
+  2. A block reached by goto: `if (0) { L: ... }` behind the code it belongs in front of (gopt checkops, clropt, aliasm).
+  3. The goto skeleton of the original's physical order (codgen match, getreg, regjam).
+  4. The combinations by script, not by hand (codgen sucomp); the version's popt switches.
+Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`).
+Examples (38, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
+  nextcmd, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match, codgen optim, cparse defid,
+  cparse optim, cparse oalloc, csh main, csh Dword, csh execute, csh donice, dd match, gopt clropt, od putn, popt xjump,
+  popt backjmp, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim, scparse
+  defid, scparse optim, scparse oalloc, sh copy, spopt xjump, spopt backjmp
+
+### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
+Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test,
+  continue, back jump, D7, D49, D50
+Seen: `jr test; body; test: ...; jr cc,body` against `jr ncc,end; body; jr top`.
+Cause: the loop layout of the compiler and the loop inversion of popt (`OLDCC.md`, D7, D49, D50).
+Remedy:
+  1. A goto skeleton: `goto test; body: ...; test: if (c) goto body;` (ld, sld: copy, unpack_run, load2 ...).
+  2. `while (p = p->back) { if (c) continue; break; }`: the continue keeps the back jump (popt xjump, backjmp).
+  3. `for (;;)` with the break on top is turned by the compiler; a `top:` label with `goto end` keeps the order.
+  4. for against while: another target for continue (rsmerge).
+Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
+  codgen optim, cparse defid, cparse optim, csh main, csh donice, dd match, gopt chkcalls, ld copy, ld put_sym, ld
+  unpack_run, ld cp8c, ld read_entry_hdr, ld load2arg, ld finishout, ld load2, ld main, local main, make lookarch, popt
+  xjump, popt backjmp, scodgen mainp2, scodgen argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse defid,
+  scparse optim, sld unpack_run, sld get_block, sld read_entry_hdr, sld chk_ranlib, spopt xjump, spopt backjmp
+
+### S-SWITCH  the switch is dispatched or laid out otherwise
+Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
+  holes, range check, constant switch, fall through, D6, D29
+Seen: a jump table where the original compares one by one (or cpir), the bodies in another order, an extra range check.
+Cause: the switch forms of codgen (`OLDCC.md`, D6, D29).
+Remedy:
+  1. The real case values (`switch (ep[4])` with 0x20.. instead of `switch (ep[4] - 0x20)`); case order is code order.
+  2. Explicit empty cases for the holes of a table, default only for values out of range (nxwork).
+  3. Cases jumping by goto to bodies behind the switch (sld endload, argscan); a case falls through (opact).
+Examples (92, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputexpr, cas putins, cas
+  putrow, cas yylex, cas symreloc, cas setsym, cas exprreloc, cas p2tag, cas seekout, cas igetexpr, cas sgetnode, cas
+  jpr, cas jpput, chkin apply, chkout apply, clist main, codgen mainp2, codgen cbranch, codgen oreg2, codgen upput,
+  codgen special, codgen sucomp, codgen lmuldiv, codgen argscan, codgen tshape, codgen match, codgen newnode, codgen
+  regjam, codgen rsfreeall, codgen nxwork, codgen clocal, codgen buildstar, codgen conval, cparse buildtree, cparse
+  opact, cparse argregs, csh Dword, csh search, gopt main, gopt operand, gopt map, gopt propnd, gopt writeil, gopt
+  mktree, gopt mkleaf, gopt wrtree, gopt treeeq, gopt setposition, gopt almap, gopt initopts, gopt setsym, gopt bitpos,
+  gopt vnumber, gopt chkfamindvar, local argcat, ls _doprnt, more xprintf, nm main, popt dest, ps main, scodgen mainp2,
+  scodgen cbranch, scodgen oreg2, scodgen zzzcode, scodgen upput, scodgen special, scodgen sucomp, scodgen lmuldiv,
+  scodgen argscan, scodgen tshape, scodgen match, scodgen newnode, scodgen regjam, scodgen rsfreeall, scodgen nxwork,
+  scodgen clocal, scodgen buildstar, scodgen conval, scparse buildtree, scparse opact, scparse argregs, sld endload, sld
+  ins_block, spopt dest, spopt movedat, uusend main, uusend makedir
+
+### S-IF-LAYOUT  the arms of an if/else stand in another order
+Keywords: if, else, then part, else part, arm, block order, else if, chain, return, nested, condition, negated, D15
+Seen: the then and the else part swapped in the code, or a block in front of a test.
+Cause: the block layout of if/else (`OLDCC.md`, D15) and what popt does with it.
+Remedy:
+  1. The arm order: the short case last (oreg2), the error first or last; `if (A) { both: ... } else if (B) goto both;`
+     (oalloc).
+  2. else chain against returns (sucomp); if/else if/else against goto (regargs, allocreg).
+  3. An ELIF of its own so that popt merges its tail (adb runpcs).
+Examples (29, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, codgen oreg2,
+  codgen rddata, codgen regargs, codgen shtemp, codgen conput, codgen sucomp, codgen allocreg, cparse oalloc, csh
+  execute, gopt map, gopt prmat, gopt checkops, gopt vnumber, scodgen oreg2, scodgen rddata, scodgen regargs, scodgen
+  shtemp, scodgen conput, scodgen sucomp, scodgen allocreg, scparse oalloc, sh assign, sld ins_block
+
+### S-TAIL  a common tail is shared (or kept twice)
+Keywords: tail merging, common tail, shared tail, merged, copy, which copy stays, comjump, xjump, rmove, D11
+Seen: one copy of a tail where ours has two, or the other copy stays.
+Cause: tail merging of popt: which copy stays depends on iterate, comjump, rmove (`OLDCC.md`, D11, D20).
+Remedy: the number of jumps behind a statement decides (sucomp); `m->reg = n->reg = x` merges behind the first load
+  (newnode); the combinations by script.
+Examples (14, generated): adb runpcs, cas setsym, codgen tsuffix, codgen sucomp, codgen argscan, codgen newnode, gopt
+  operand, gopt bsize, gopt settmptable, gopt vnumber, scodgen tsuffix, scodgen sucomp, scodgen argscan, scodgen newnode
+
+### S-JUMP-FORM  jp against jr, call against calr
+Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17
+Seen: `jp` where ours has `jr`, `call` where `calr` would reach.
+Cause: the old cas (`/lib/old/cas`, D17) decides the long forms; `calr` reaches only a function of the same assembly file.
+Remedy: the cas of the version (v0, v0a, v0p, vc: the old one); a backward `call` in reach means another file: split the
+  module (sputc, typeof).
+Examples (9, generated): bc xbundle, cparse yylex, cparse sputc, gopt itfind, login typeof, popt rmove, scodgen zzzcode,
+  scparse yylex, spopt rmove
+
+<a id="data"></a>
+## Data
+
+### S-DATA-STRINGS  the strings (or the initialized data) lie in another order
+Keywords: strings, string literals, string pool, data order, data, order of the strings, duplicate, merged, usage[],
+  initialized array, sccsid, padding, D12
+Seen: the data of a module in another order; one string where we have two; a string at the start of the data.
+Cause: the compiler emits the literals of a file in source order and does not merge equal ones (`OLDCC.md`, D12;
+  `KNOWLEDGE.md`, sld strings).
+Remedy:
+  1. The statement order of the source (the k-th literal of a function is its k-th string address).
+  2. An initialized global array instead of a literal (`usage[]`, `ddname[] = "dd"`), used by name.
+  3. One literal where the original has one (error called from one place).
+Examples (5, generated): chkin main, chkout main, chkwhat main, dd chkres, gopt setsym
+
+### S-DATA-BSS  the globals lie at other addresses
+Keywords: bss, globals, common, .comm, order of the globals, first mention, link order, declaration order, static,
+  address distance, array size
+Seen: the variables of the bss in another order; an array size off.
+Cause: commons are allocated in the order of first mention in link order (`KNOWLEDGE.md`, sld layout).
+Remedy: the declarations in the order of the bss of the original (dcheck, sum, mkstr); array sizes are address distances;
+  a static with an initialiser goes to the data, not the bss (chkin header, more initterm).
+Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, mkstr f0042, more
+  initterm, sum main
+
+<a id="library-and-link"></a>
+## Library and link
+
+### S-LIB-MEMBER  a libc function differs, or the library code is at other addresses
+Keywords: libc, library, member, libc-vN, oldlibc, whichlibc, libcplace, printf, doprnt, _doprnt, link order, gap,
+  common pulls member, crt0
+Seen: the own code exact, the library part not; a member missing or one too many.
+Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `src/lib/oldlibc`); ld takes a member for an undefined name,
+  not for a common (`KNOWLEDGE.md`, ld).
+Remedy: `host/tools/whichlibc.py`, `host/recon/libcplace.py PROG`; the printf/_doprnt of the program's own time (ls, csh,
+  adb have their own).
+Examples (12, generated): adb printf, adb doprnt, adb acnvt, ex printf, ex _align, gopt f4_0000, gopt nullfn, mkstr
+  f0000, mkstr f0010, mkstr f0018, mkstr f0042, sh e3
+
+<a id="the-original-itself"></a>
+## The original itself
+
+### S-ODD-FORM  only an odd form gives the bytes
+Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forced form, guess, not plain
+Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
+Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
+  plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
+Examples (103, generated): cas yylex, cas jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen
+  readmems, codgen eread, codgen efcode, codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match,
+  codgen freereg, codgen rwprint, codgen reclaim, codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen
+  parminit, codgen mapregs, codgen nxwork, codgen symreg, codgen gswitch, codgen clocal, codgen optim, cparse defid,
+  cparse psavel, cparse buildtree, cparse argregs, cparse optim, cparse oalloc, cpp slookup, cpp subst, csh main, dd
+  main, gopt cmwalk, gopt deledge, gopt tstlbit, ld copy, ld put_sym, ld unpack_run, ld cp8c, ld read_entry_hdr, ld
+  index16, ld load2arg, ld chk_ranlib, ld finishout, ld load2, ld main, login main, login utscan, ls main, make eqstr,
+  passwd main, popt rmove, popt usesreg, ps prcom, ps access, ps l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen
+  cbranch, scodgen rddata, scodgen readnums, scodgen readmems, scodgen eread, scodgen efcode, scodgen gencall, scodgen
+  cbgen, scodgen argscan, scodgen match, scodgen freereg, scodgen rwprint, scodgen reclaim, scodgen regjam, scodgen
+  getreg, scodgen rsreturn, scodgen rsmatch, scodgen parminit, scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen
+  clocal, scodgen optim, scparse defid, scparse psavel, scparse buildtree, scparse argregs, scparse optim, scparse
+  oalloc, sld unpack_run, sld get_block, sld read_entry_hdr, sld endload, sld setupout, sld ins_block, sld lay_out, sld
+  chk_ranlib, uusend makedir
+
+### S-QUIRK  the original has a bug
+Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour
+Seen: the original does something wrong or useless; the right code would differ.
+Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
+  says so.
+Examples (55, generated): adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd main, cas opoff,
+  cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen eread, codgen efcode, codgen rsinsert,
+  codgen regjam, codgen tcopy, codgen clocal, cpio chartobin, csh texec, df getnmount, ex dosub, file plzcom, file
+  english, getfile main, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt
+  clrbit, gopt setsymtable, gopt bitpos, gpasswd main, ls lsprintf, more checkf, more re_exec, nm datasize, passwd main,
+  popt dest, ps within, ps kvseek, scodgen eread, scodgen efcode, scodgen rsinsert, scodgen regjam, scodgen tcopy,
+  scodgen clocal, sh rplnode, sh execscr, spopt dest, spopt movedat

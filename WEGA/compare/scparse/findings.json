@@ -148,7 +148,10 @@
    "orig": "0x1b2a",
    "size_orig": 2026,
    "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
   },
   "lxres": {
    "file": "scan1.c",
@@ -161,7 +164,15 @@
    "orig": "0x2448",
    "size_orig": 1946,
    "note": "Odd form: the step of the SMEMB loop as goto mstep; with mstep: cp1 -= sizeof(int); goto mtest; behind the goto mismatch. One unused int behind cp2; its name is a guess. The dimension loop is a goto loop: the entry's store cross-jumps to the store of the step (OLD_D20X removed).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-EXPR-FOLD",
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
   },
   "psave": {
    "file": "pftn1.c",
@@ -174,7 +185,11 @@
    "orig": "0x2c0e",
    "size_orig": 54,
    "note": "Odd form: *(long *)(ip = &paramstk[paramno]) = l; ip is not used again (the original saves r14 and leaves it unused).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "ftnend": {
    "file": "pftn1.c",
@@ -283,14 +298,23 @@
    "orig": "0x397a",
    "size_orig": 10,
    "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "buildtree": {
    "file": "trees1.c",
    "orig": "0x3984",
    "size_orig": 2450,
    "note": "Odd form: case QUEST: { int a1, a2, a3; ... } gives the temporary at 0x12. Unused words at the function level and in the STREF block; these names are guesses.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP",
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "strargs": {
    "file": "trees1.c",
@@ -406,7 +430,10 @@
    "orig": "0x4f80",
    "size_orig": 552,
    "note": "PLUS falls through into SUBSR, no break.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "moditype": {
    "file": "trees1.c",
@@ -443,7 +470,11 @@
    "orig": "0x54f4",
    "size_orig": 214,
    "note": "Odd form: the bodies in front of the dispatch with goto sw, a switch of two cases, the case of 4 as an if behind it.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "tempnode": {
    "file": "trees1.c",
@@ -462,7 +493,14 @@
    "orig": "0x566e",
    "size_orig": 1628,
    "note": "Odd form: the MINUS loop as a goto loop with its test inside the if (no switch of popt needed, OLD_D20L removed); the constant folding a while with a goto into its body; the joined and folded trees are tested again.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
   },
   "conval": {
    "file": "optim1.c",
@@ -577,7 +615,10 @@
    "orig": "0x6880",
    "size_orig": 182,
    "note": "An unused long behind size (4 frame bytes of the original); the name is a guess.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "bfcode": {
    "file": "code1.c",
@@ -837,7 +878,10 @@
    "orig": "0x80be",
    "size_orig": 34,
    "note": "An unused register i (the original saves r12).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "tcopy": {
    "file": "comm1.c",
@@ -947,7 +991,13 @@
    "orig": "0x8cb2",
    "size_orig": 288,
    "note": "Odd form: if (A) { both: ... } else if (B) goto both; the block behind the first test (OLD_D20C removed).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-IF-LAYOUT",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
   },
   "falloc": {
    "file": "sym1.c",
@@ -978,7 +1028,10 @@
    "orig": "0x929a",
    "size_orig": 156,
    "note": "The dimension through a long local (4 frame bytes of the original); the name off is a guess.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "fixtype": {
    "file": "sym1.c",
@@ -1009,7 +1062,10 @@
    "orig": "0x9638",
    "size_orig": 506,
    "note": "One unused int between i and n (a frame word of the original); the name j is a guess.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "copysym": {
    "file": "sym1.c",

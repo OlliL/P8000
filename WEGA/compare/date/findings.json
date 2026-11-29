@@ -36,7 +36,12 @@
    "callers": [
     "0x0000"
    ],
-   "note": "rewritten by WEGA (from the code): -u (GMT, gmtime), the usage message, tzset and ftime first (the zone from timeb), asctime, printf for the output and the messages, close of wtmp, *--aptr in the bad format message. register char *tzn declared in front of tb (2026-11-24): under OLD_D1 of v1 a register variable has a frame place at its declaration, the free word in front of tb (tb at 0xc) of the original."
+   "note": "rewritten by WEGA (from the code): -u (GMT, gmtime), the usage message, tzset and ftime first (the zone from timeb), asctime, printf for the output and the messages, close of wtmp, *--aptr in the bad format message. register char *tzn declared in front of tb (2026-11-24): under OLD_D1 of v1 a register variable has a frame place at its declaration, the free word in front of tb (tb at 0xc) of the original.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-ORDER",
+    "S-COMP-SWITCH"
+   ]
   },
   "gtime": {
    "file": "date.c",

@@ -20,7 +20,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: ispipe (name guessed) for a fifo; the magic numbers as WEGA wrote them (0x505 ... 0x711, 0177545): the first byte is sign extended and the second shifted, so no WEGA magic (E707 gives 0xffe7) is matched (KNOWLEDGE.md quirks)."
+   "note": "WEGA: ispipe (name guessed) for a fifo; the magic numbers as WEGA wrote them (0x505 ... 0x711, 0177545): the first byte is sign extended and the second shifted, so no WEGA magic (E707 gives 0xffe7) is matched (KNOWLEDGE.md quirks).",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-QUIRK"
+   ]
   },
   "putch": {
    "file": "more.c",
@@ -78,7 +82,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: the five register arguments into an array and xprintf (name guessed) with the place of the stack arguments; no return (a return(expr) gives the frame word)."
+   "note": "WEGA: the five register arguments into an array and xprintf (name guessed) with the place of the stack arguments; no return (a return(expr) gives the frame word).",
+   "symptoms": [
+    "S-EXPR-CALL"
+   ]
   },
   "xprintf": {
    "file": "more.c",
@@ -87,7 +94,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "Plexus printf with the switch to the stack arguments after five."
+   "note": "Plexus printf with the switch to the stack arguments after five.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "printd": {
    "file": "more.c",
@@ -258,7 +268,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "buf and clearbuf static (in the data of the original); savetty (name guessed) keeps the flags for reset_tty."
+   "note": "buf and clearbuf static (in the data of the original); savetty (name guessed) keeps the flags for reset_tty.",
+   "symptoms": [
+    "S-DATA-BSS"
+   ]
   },
   "readch": {
    "file": "more.c",
@@ -267,7 +280,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "char (no extsb of the value); end_it on a read error other than EINTR."
+   "note": "char (no extsb of the value); end_it on a read error other than EINTR.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
   },
   "ttyin": {
    "file": "more.c",
@@ -341,7 +357,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "braslist[i & 0177777]: the original computes braelist[i] - braslist[i]; written plainly every compiler folds the difference to 0 (codgen optim x - x, treeeq compares the array names by value only: KNOWLEDGE.md quirks /bin/cc); the mask changes the tree and codgen drops it."
+   "note": "braslist[i & 0177777]: the original computes braelist[i] - braslist[i]; written plainly every compiler folds the difference to 0 (codgen optim x - x, treeeq compares the array names by value only: KNOWLEDGE.md quirks /bin/cc); the mask changes the tree and codgen drops it.",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-QUIRK"
+   ]
   },
   "backref": {
    "file": "regex.c",

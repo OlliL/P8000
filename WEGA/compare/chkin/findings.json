@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "names guessed (rflag, bflag, vflag, comment, currel, sigint...); the usage message is an initialised array usage[]."
+   "note": "names guessed (rflag, bflag, vflag, comment, currel, sigint...); the usage message is an initialised array usage[].",
+   "symptoms": [
+    "S-DATA-STRINGS"
+   ]
   },
   "doit": {
    "file": "chkin.c",
@@ -48,7 +51,10 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "the temporary copy of the chkfile: tmpname gets the directory of the chkfile (dirname) and is then overwritten by sprintf(tmpname, \"%.8s%d\", ...): the copy is made in the current directory (quirks table). \"cannot access file\" does not count as an error (exit status 0)."
+   "note": "the temporary copy of the chkfile: tmpname gets the directory of the chkfile (dirname) and is then overwritten by sprintf(tmpname, \"%.8s%d\", ...): the copy is made in the current directory (quirks table). \"cannot access file\" does not count as an error (exit status 0).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "delta": {
    "file": "chkin.c",
@@ -70,7 +76,11 @@
     "0x04e0",
     "0x07ea"
    ],
-   "note": "j, bad, n, s are locals of the block of the comment loop (they share the frame place of the temporaries of getpwuid(getuid()) and ctime() in front). first and clist are static with an initialiser (in the data)."
+   "note": "j, bad, n, s are locals of the block of the comment loop (they share the frame place of the temporaries of getpwuid(getuid()) and ctime() in front). first and clist are static with an initialiser (in the data).",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-DATA-BSS"
+   ]
   },
   "newfile": {
    "file": "chkin.c",
@@ -81,7 +91,10 @@
    "callers": [
     "0x01bc"
    ],
-   "note": "the loop that ends a last line without a newline runs over all 512 bytes of line behind the NUL (it reads bytes fgets did not write; quirks table)."
+   "note": "the loop that ends a last line without a newline runs over all 512 bytes of line behind the NUL (it reads bytes fgets did not write; quirks table).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "putline": {
    "file": "chkin.c",
@@ -112,7 +125,10 @@
    "callers": [
     "0x01bc"
    ],
-   "note": "ferror(out) != 0 (the tcc of the original); also in wfprintf and fclosechk."
+   "note": "ferror(out) != 0 (the tcc of the original); also in wfprintf and fclosechk.",
+   "symptoms": [
+    "S-EXPR-BIT"
+   ]
   },
   "dirname": {
    "file": "chkin.c",
@@ -208,7 +224,10 @@
    "callers": [
     "0x01bc"
    ],
-   "note": "if (rel && (rel == r && lev == l)): the inner && in parentheses gives the r3 of the original with cc (without them r2); chkout (ccv0) is the same with both."
+   "note": "if (rel && (rel == r && lev == l)): the inner && in parentheses gives the r3 of the original with cc (without them r2); chkout (ccv0) is the same with both.",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
   "apply": {
    "file": "common.c",
@@ -220,7 +239,11 @@
     "0x01bc",
     "0x08ea"
    ],
-   "note": "nested if (cmd != *) if (curline >= n1) switch ... else putline, else putline: the registers of the original switch with cc; the same code for ccv0 (chkout) as the && form."
+   "note": "nested if (cmd != *) if (curline >= n1) switch ... else putline, else putline: the registers of the original switch with cc; the same code for ccv0 (chkout) as the && form.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-SWITCH"
+   ]
   },
   "nextcmd": {
    "file": "common.c",

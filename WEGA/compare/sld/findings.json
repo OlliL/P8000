@@ -20,7 +20,10 @@
    "orig": "0x34b8",
    "size_orig": 94,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "eq": {
    "file": "ld.c",
@@ -33,7 +36,10 @@
    "orig": "0x6fd0",
    "size_orig": 46,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word."
+   "note": "Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "table32_entry": {
    "file": "symbols.c",
@@ -46,7 +52,11 @@
    "orig": "0x0056",
    "size_orig": 152,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "swap_pair": {
    "file": "swap.c",
@@ -71,7 +81,10 @@
    "orig": "0x3ac6",
    "size_orig": 88,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "add": {
    "file": "ld.c",
@@ -90,7 +103,10 @@
    "orig": "0x642e",
    "size_orig": 162,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "finishout": {
    "file": "ld.c",
@@ -115,7 +131,11 @@
    "orig": "0x06c6",
    "size_orig": 156,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "tcreat": {
    "file": "ld.c",
@@ -146,7 +166,10 @@
    "orig": "0x3b1e",
    "size_orig": 58,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "pack_entry": {
    "file": "symbols.c",
@@ -171,7 +194,11 @@
    "orig": "0x6684",
    "size_orig": 380,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "read_words": {
    "file": "ld.c",
@@ -190,7 +217,11 @@
    "orig": "0x11ea",
    "size_orig": 378,
    "status": "exact",
-   "note": "Odd form: only case f has its body in the switch; the other cases jump to blocks behind it (bt/consume, nn, ll, mm), so the switch register r2 (a TEMP held from the evaluation to the dispatch) is free there; an unreachable load2arg(a) behind case R kills the TEMP before the dispatch (the cpir count then takes r6). Dead code: that call."
+   "note": "Odd form: only case f has its body in the switch; the other cases jump to blocks behind it (bt/consume, nn, ll, mm), so the switch register r2 (a TEMP held from the evaluation to the dispatch) is free there; an unreachable load2arg(a) behind case R kills the TEMP before the dispatch (the cpir count then takes r6). Dead code: that call.",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "lookup_name": {
    "file": "symbols.c",
@@ -221,7 +252,11 @@
    "orig": "0x2056",
    "size_orig": 590,
    "status": "exact",
-   "note": "Odd form: ((unsigned)p->torig & 0xffffL): spopt turns and r4,#0 into ldk r4,#0 and drops the first ldk of the conversion (ld r5,r2; ldk r4,#0)."
+   "note": "Odd form: ((unsigned)p->torig & 0xffffL): spopt turns and r4,#0 into ldk r4,#0 and drops the first ldk of the conversion (ld r5,r2; ldk r4,#0).",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-ODD-FORM"
+   ]
   },
   "main": {
    "file": "ld.c",
@@ -240,7 +275,10 @@
    "orig": "0x70ce",
    "size_orig": 68,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word."
+   "note": "Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "limit_msg": {
    "file": "symbols.c",
@@ -295,14 +333,23 @@
    "orig": "0x5a2c",
    "size_orig": 1216,
    "status": "exact",
-   "note": "Odd form: if (size <= ...) { switch } instead of continue; case 4: goto gotblk (its code is there once); the then part of case 3 is a label setdat in front of case 3, reached by goto (its code stands in front of the test in the original)."
+   "note": "Odd form: if (size <= ...) { switch } instead of continue; case 4: goto gotblk (its code is there once); the then part of case 3 is a label setdat in front of case 3, reached by goto (its code stands in front of the test in the original).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-IF-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "lay_out": {
    "file": "ldm.c",
    "orig": "0x4a16",
    "size_orig": 4118,
    "status": "exact",
-   "note": "Odd form: if (reslist[k].res > 500) if (reslist[k].res != 2000) {...}: nested ifs where && would clear the register knowledge of codgen (the original keeps r2, r3); as chk_ranlib of ld."
+   "note": "Odd form: if (reslist[k].res > 500) if (reslist[k].res != 2000) {...}: nested ifs where && would clear the register knowledge of codgen (the original keeps r2, r3); as chk_ranlib of ld.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-ODD-FORM"
+   ]
   },
   "dmp_p1": {
    "file": "dump.c",
@@ -363,7 +410,10 @@
    "orig": "0x23fe",
    "size_orig": 148,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "getfile": {
    "file": "ld.c",
@@ -376,7 +426,10 @@
    "orig": "0x2492",
    "size_orig": 402,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "mget": {
    "file": "ld.c",
@@ -431,7 +484,10 @@
    "orig": "0x27d8",
    "size_orig": 1252,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "patch_hdr": {
    "file": "ld.c",
@@ -456,7 +512,10 @@
    "orig": "0x3516",
    "size_orig": 586,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm)."
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "mlist_add": {
    "file": "ldm.c",
@@ -517,7 +576,11 @@
    "orig": "0x6b5a",
    "size_orig": 42,
    "status": "exact",
-   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original)."
+   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP"
+   ]
   },
   "enter": {
    "file": "symbols.c",
@@ -548,7 +611,12 @@
    "orig": "0x6f46",
    "size_orig": 138,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while; label known that no goto names."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while; label known that no goto names.",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "put_all": {
    "file": "symbols.c",
@@ -561,7 +629,11 @@
    "orig": "0x6b84",
    "size_orig": 42,
    "status": "exact",
-   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original)."
+   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP"
+   ]
   },
   "resize_symtab": {
    "file": "symbols.c",

@@ -154,7 +154,10 @@
    "orig": "0x1b2a",
    "size_orig": 2026,
    "status": "exact",
-   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas."
+   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas.",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
   },
   "lxres": {
    "file": "scan1.c",
@@ -167,7 +170,15 @@
    "orig": "0x2448",
    "size_orig": 1946,
    "status": "exact",
-   "note": "Odd form: the step of the SMEMB loop as goto mstep; with mstep: cp1 -= sizeof(int); goto mtest; behind the goto mismatch. One unused int behind cp2; its name is a guess. The dimension loop is a goto loop: the entry's store cross-jumps to the store of the step (OLD_D20X removed)."
+   "note": "Odd form: the step of the SMEMB loop as goto mstep; with mstep: cp1 -= sizeof(int); goto mtest; behind the goto mismatch. One unused int behind cp2; its name is a guess. The dimension loop is a goto loop: the entry's store cross-jumps to the store of the step (OLD_D20X removed).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-EXPR-FOLD",
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
   },
   "psave": {
    "file": "pftn1.c",
@@ -180,7 +191,11 @@
    "orig": "0x2c0e",
    "size_orig": 54,
    "status": "exact",
-   "note": "Odd form: *(long *)(ip = &paramstk[paramno]) = l; ip is not used again (the original saves r14 and leaves it unused)."
+   "note": "Odd form: *(long *)(ip = &paramstk[paramno]) = l; ip is not used again (the original saves r14 and leaves it unused).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "ftnend": {
    "file": "pftn1.c",
@@ -289,14 +304,23 @@
    "orig": "0x3970",
    "size_orig": 10,
    "status": "exact",
-   "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess."
+   "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "buildtree": {
    "file": "trees1.c",
    "orig": "0x397a",
    "size_orig": 2464,
    "status": "exact",
-   "note": "Odd form: case QUEST: { int a1, a2, a3; ... } gives the temporary at 0x12. Unused words at the function level and in the STREF block; these names are guesses."
+   "note": "Odd form: case QUEST: { int a1, a2, a3; ... } gives the temporary at 0x12. Unused words at the function level and in the STREF block; these names are guesses.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP",
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "strargs": {
    "file": "trees1.c",
@@ -412,7 +436,10 @@
    "orig": "0x4f6e",
    "size_orig": 552,
    "status": "exact",
-   "note": "PLUS falls through into SUBSR, no break."
+   "note": "PLUS falls through into SUBSR, no break.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "moditype": {
    "file": "trees1.c",
@@ -449,7 +476,11 @@
    "orig": "0x54e2",
    "size_orig": 214,
    "status": "exact",
-   "note": "Odd form: the bodies in front of the dispatch with goto sw, a switch of two cases, the case of 4 as an if behind it."
+   "note": "Odd form: the bodies in front of the dispatch with goto sw, a switch of two cases, the case of 4 as an if behind it.",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "tempnode": {
    "file": "trees1.c",
@@ -468,7 +499,14 @@
    "orig": "0x565c",
    "size_orig": 1628,
    "status": "exact",
-   "note": "Odd form: the MINUS loop as a goto loop with its test inside the if (no switch of popt needed, OLD_D20L removed); the constant folding a while with a goto into its body; the joined and folded trees are tested again."
+   "note": "Odd form: the MINUS loop as a goto loop with its test inside the if (no switch of popt needed, OLD_D20L removed); the constant folding a while with a goto into its body; the joined and folded trees are tested again.",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
   },
   "conval": {
    "file": "optim1.c",
@@ -583,7 +621,10 @@
    "orig": "0x680a",
    "size_orig": 166,
    "status": "exact",
-   "note": "An unused long behind size (4 frame bytes of the original); the name is a guess."
+   "note": "An unused long behind size (4 frame bytes of the original); the name is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "bfcode": {
    "file": "code1.c",
@@ -843,7 +884,10 @@
    "orig": "0x7f9a",
    "size_orig": 34,
    "status": "exact",
-   "note": "An unused register i (the original saves r12)."
+   "note": "An unused register i (the original saves r12).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "tcopy": {
    "file": "comm1.c",
@@ -953,7 +997,13 @@
    "orig": "0x8b6e",
    "size_orig": 288,
    "status": "exact",
-   "note": "Odd form: if (A) { both: ... } else if (B) goto both; the block behind the first test (OLD_D20C removed)."
+   "note": "Odd form: if (A) { both: ... } else if (B) goto both; the block behind the first test (OLD_D20C removed).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-IF-LAYOUT",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
   },
   "falloc": {
    "file": "sym1.c",
@@ -984,7 +1034,10 @@
    "orig": "0x9156",
    "size_orig": 156,
    "status": "exact",
-   "note": "The dimension through a long local (4 frame bytes of the original); the name off is a guess."
+   "note": "The dimension through a long local (4 frame bytes of the original); the name off is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "fixtype": {
    "file": "sym1.c",
@@ -1015,7 +1068,10 @@
    "orig": "0x94e8",
    "size_orig": 506,
    "status": "exact",
-   "note": "One unused int between i and n (a frame word of the original); the name j is a guess."
+   "note": "One unused int between i and n (a frame word of the original); the name j is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "copysym": {
    "file": "sym1.c",
@@ -1094,7 +1150,10 @@
    "orig": "0x9ece",
    "size_orig": 54,
    "status": "exact",
-   "note": "Own module (the name sym2.c is a guess): putnames reaches sputc by long calls in reach, and calr cannot leave its module. Nothing else in the original tells where the file begins."
+   "note": "Own module (the name sym2.c is a guess): putnames reaches sputc by long calls in reach, and calr cannot leave its module. Nothing else in the original tells where the file begins.",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
   },
   "aobeg": {
    "file": "sym2.c",

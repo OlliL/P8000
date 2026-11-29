@@ -10,7 +10,11 @@
    "orig": "0x002a",
    "size_orig": 372,
    "note": "Odd form: two register variables without use; strcpy and strcat through a local x, setbuf through a local b (frame words).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "init": {
    "file": "reader3.c",
@@ -23,7 +27,12 @@
    "orig": "0x023c",
    "size_orig": 1318,
    "note": "The main loop is a for without init and step, the blank skipping of case C a while with continue: both decide what popt moves (OLDCC_LOG 2026-11-03).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-SWITCH"
+   ]
   },
   "p2compile": {
    "file": "reader3.c",
@@ -102,7 +111,11 @@
    "orig": "0x12d0",
    "size_orig": 766,
    "note": "Odd form: the false case of the constant and the assignment in front of the test that reaches them, by goto; the switch cases of the constant reach the free at their end.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "rcount": {
    "file": "reader3.c",
@@ -121,7 +134,12 @@
    "orig": "0x1772",
    "size_orig": 224,
    "note": "One unused register variable. if (ql->rval < 0) { ... } else stw = 0, the short case last.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-SWITCH",
+    "S-IF-LAYOUT"
+   ]
   },
   "canon": {
    "file": "reader3.c",
@@ -140,7 +158,11 @@
    "orig": "0x197a",
    "size_orig": 218,
    "note": "Odd form: ok is set and never read; if/else for constants written to the frame.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-IF-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "rdsym": {
    "file": "rdr3.c",
@@ -153,7 +175,10 @@
    "orig": "0x1b32",
    "size_orig": 204,
    "note": "One unused word in the frame.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "readtab": {
    "file": "rdr3.c",
@@ -167,21 +192,32 @@
    "orig": "0x1c3a",
    "size_orig": 162,
    "note": "Odd form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "readmems": {
    "file": "rdr3.c",
    "orig": "0x1cdc",
    "size_orig": 436,
    "note": "Odd form: an unreferenced label in front of the first test: the old compiler forgets the parameter at a label no jump has named, which gives the test in the frame. What the authors wrote there is not known.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
   "sortsyms": {
    "file": "rdr3.c",
    "orig": "0x1e90",
    "size_orig": 192,
    "note": "Exact with rweight { 3, 4, 2, 3, ... } of v0 and OLD_D2G: an idle r0 does not win a tie of weight.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
   },
   "tagfind": {
    "file": "rdr3.c",
@@ -206,7 +242,10 @@
    "orig": "0x208e",
    "size_orig": 838,
    "note": "Exact with rweight { 3, 4, 2, 3, ... } of v0.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
   "mkhash": {
    "file": "rdr3.c",
@@ -225,7 +264,12 @@
    "orig": "0x244e",
    "size_orig": 538,
    "note": "Odd form: op is reused for its type class; if (op == 0x73) erflag = 1 can never hold (quirk table); three unused register variables.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
   },
   "rdin": {
    "file": "rdr3.c",
@@ -250,7 +294,12 @@
    "orig": "0x2764",
    "size_orig": 244,
    "note": "t is a register variable; the bodies in the order s, d, l, b, popt merges the putchar code.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-POPT-MOVE",
+    "S-TAIL"
+   ]
   },
   "lineout": {
    "file": "local3.c",
@@ -269,7 +318,11 @@
    "orig": "0x28d6",
    "size_orig": 154,
    "note": "Odd form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
   },
   "epilog": {
    "file": "local3.c",
@@ -313,7 +366,10 @@
    "orig": "0x2b92",
    "size_orig": 376,
    "note": "Form: if / else if / else as in the SEG branch, no goto. One unused frame word.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
   },
   "hopcode": {
    "file": "local3.c",
@@ -332,7 +388,11 @@
    "orig": "0x2e06",
    "size_orig": 3784,
    "note": "Left: one jp where ours has jr, the old cas, D17. Case T: the frame block behind REG; case u: the unaddressable form first.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-JUMP-FORM"
+   ]
   },
   "rmove": {
    "file": "local3.c",
@@ -358,7 +418,10 @@
    "orig": "0x3e6a",
    "size_orig": 72,
    "note": "One conditional expression with two logical arms.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
   },
   "shincr": {
    "file": "local3.c",
@@ -383,7 +446,10 @@
    "orig": "0x3fb6",
    "size_orig": 174,
    "note": "bad oreg goes to the end, it is the first arm of an else if.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
   },
   "insput": {
    "file": "local3.c",
@@ -402,7 +468,10 @@
    "orig": "0x413a",
    "size_orig": 320,
    "note": "Form: the ICON case ends with goto ac, the label stands behind a break inside the switch (at any such place).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "adrput": {
    "file": "local3.c",
@@ -427,14 +496,21 @@
    "orig": "0x45ec",
    "size_orig": 296,
    "note": "Odd form: long save in the frame also without SEG, unused there.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "cbgen": {
    "file": "local3.c",
    "orig": "0x4714",
    "size_orig": 102,
    "note": "Odd form: two unused register variables behind the parameters.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "nextcook": {
    "file": "local3.c",
@@ -465,7 +541,11 @@
    "orig": "0x4820",
    "size_orig": 234,
    "note": "Exact with cparse OLD_D6D: the base of a direct switch stays a long (bcon cuts it to int otherwise), sub r2,#32769. One witness, on the owner's word.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-COMP-SWITCH"
+   ]
   },
   "mycanon": {
    "file": "local3.c",
@@ -497,14 +577,24 @@
    "orig": "0x4ac6",
    "size_orig": 48,
    "note": "Form: four parameters as in the PCC, cp unused. The original stores only off: OLD_D3J gives only a long parameter its home after it came back at a label (d3jmark); one witness, taken on the owner's word.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-ARGS",
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
   },
   "sucomp": {
    "file": "order3.c",
    "orig": "0x4af6",
    "size_orig": 2040,
    "status": "exact",
-   "note": "Form found by search over the combinations: plain if / else everywhere and an else chain in place of the returns in the BITYPE case; a conditional expression or a return changes which copy of ld r2,fl stays (xjump and comjump of popt)."
+   "note": "Form found by search over the combinations: plain if / else everywhere and an else chain in place of the returns in the BITYPE case; a conditional expression or a return changes which copy of ld r2,fl stays (xjump and comjump of popt).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-IF-LAYOUT",
+    "S-TAIL"
+   ]
   },
   "mkrall": {
    "file": "order3.c",
@@ -549,7 +639,10 @@
    "orig": "0x5742",
    "size_orig": 430,
    "note": "Form: no goto; the test of istnode(l) with niceuty, offstar and order written out in the first if and at the end. popt moves the blocks.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
   },
   "setstr": {
    "file": "order3.c",
@@ -568,7 +661,10 @@
    "orig": "0x59e4",
    "size_orig": 66,
    "note": "default: return 0 inside the switch.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "setasop": {
    "file": "order3.c",
@@ -599,7 +695,13 @@
    "orig": "0x5ccc",
    "size_orig": 384,
    "note": "Odd form: the switch with only case 4 in place, cases 1 and 2 and default in front of it by goto; --argreg & 1; default has its own copy that popt merges.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-TAIL",
+    "S-ODD-FORM"
+   ]
   },
   "argsort": {
    "file": "order3.c",
@@ -624,14 +726,21 @@
    "orig": "0x5fac",
    "size_orig": 358,
    "note": "cnt is reached by ++cnt[x]: the postfix form computes the address twice. for loops with nargs++ as their step.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-LOOP-LAYOUT"
+   ]
   },
   "tshape": {
    "file": "match3.c",
    "orig": "0x6112",
    "size_orig": 356,
    "note": "Case FLD stands before STAR in the source, the order of the bodies in the original.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "ttype": {
    "file": "match3.c",
@@ -650,7 +759,12 @@
    "orig": "0x6416",
    "size_orig": 686,
    "note": "Odd form: the switch tail and the search loop in the physical order of the original, by goto; the candidate code stands inside the last test of the operator class, so that no jump stands in front of its label. Found with a trace of popt (OLDCC_LOG 2026-11-03).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "expand": {
    "file": "match3.c",
@@ -675,7 +789,11 @@
    "orig": "0x6a12",
    "size_orig": 86,
    "note": "Exact with OLD_D3L: a word cast of a global long is not taken from the register that holds the long. One witness, on the owner's word.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
   },
   "allo": {
    "file": "allo3.c",
@@ -695,28 +813,43 @@
    "orig": "0x6e70",
    "size_orig": 106,
    "note": "Exact: OLD_D3J restores parameters also at a label with several jumps.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
   },
   "allocreg": {
    "file": "allo3.c",
    "orig": "0x6eda",
    "size_orig": 284,
    "note": "Form: if / else if / else, no goto.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
   },
   "freereg": {
    "file": "allo3.c",
    "orig": "0x6ff6",
    "size_orig": 286,
    "note": "Odd form: the found code inside the first loop, the second loop tests at the top with a return inside.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "usable": {
    "file": "allo3.c",
    "orig": "0x7114",
    "size_orig": 198,
    "note": "(rv >> 8) - 1 + 1 keeps add r2,#0: cparse folds it to x + 0 and the optim of codgen v0p does not take a zero away (OLD_D23).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-COMP-SWITCH"
+   ]
   },
   "recl2": {
    "file": "allo3.c",
@@ -735,14 +868,21 @@
    "orig": "0x72b0",
    "size_orig": 142,
    "note": "Odd form: an unreferenced label in front of the first test, as readmems.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
   "reclaim": {
    "file": "allo3.c",
    "orig": "0x733e",
    "size_orig": 920,
    "note": "Odd form: done in front of the code for a register result, reached by goto from behind it.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "pairmate": {
    "file": "regallo3.c",
@@ -773,14 +913,23 @@
    "orig": "0x78b8",
    "size_orig": 112,
    "note": "m->reg = n->reg = n->reg * 2 in case 2 and 6: the tail is merged behind the first load, as in the original.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-TAIL"
+   ]
   },
   "rsinsert": {
    "file": "regallo3.c",
    "orig": "0x7928",
    "size_orig": 318,
    "note": "Exact with OLD_D3J forgetting all jump records at a label no jump has named (d3klabel); one witness, taken on the owner's word. No else return: with another mode a and b are not set (quirk table).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-QUIRK",
+    "S-COMP-SWITCH"
+   ]
   },
   "rcount_reset": {
    "file": "regallo3.c",
@@ -799,21 +948,32 @@
    "orig": "0x7bee",
    "size_orig": 762,
    "note": "Odd form: the split loop stands inside the first loop and is reached by goto from behind it; the code that links the new node stands in the last case and case 1 and 6 reach it by goto; roverlap(1, reg) without a third argument (quirk table).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
   },
   "getreg": {
    "file": "regallo3.c",
    "orig": "0x7ee8",
    "size_orig": 832,
    "note": "Odd form: as regjam the split loop inside the free list loop, reached by goto; the found and return code inside the loop of the register variables, in front of its test. The source form is what gives the bytes, not proved to be what the authors wrote.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "rsreturn": {
    "file": "regallo3.c",
    "orig": "0x8228",
    "size_orig": 462,
    "note": "Odd form: if (rspool) n->next = rspool; n->next is 0 from before. The whole rest of the function stands inside the search loop.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "nullsyms": {
    "file": "regallo3.c",
@@ -826,7 +986,10 @@
    "orig": "0x8436",
    "size_orig": 102,
    "note": "Form: case 1 ends with goto ret into case 3, case 2 falls through, no default.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "rspush": {
    "file": "regallo3.c",
@@ -839,14 +1002,21 @@
    "orig": "0x84d6",
    "size_orig": 494,
    "note": "The chars gone1, gone2, drop1, drop2 on the frame; while loops, a for gives another target for continue; q = rsexcl = p->next in a chain.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-LOOP-LAYOUT"
+   ]
   },
   "rsmatch": {
    "file": "regallo3.c",
    "orig": "0x86c4",
    "size_orig": 142,
    "note": "Odd form: the step of the first search in front of its loop, by goto.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "rsrelease": {
    "file": "regallo3.c",
@@ -998,7 +1168,10 @@
    "orig": "0x8d00",
    "size_orig": 210,
    "note": "Quirk: the second rbusy has two arguments (quirk table).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "ispow2": {
    "file": "comm3.c",
@@ -1041,14 +1214,20 @@
    "orig": "0x8f06",
    "size_orig": 82,
    "note": "The pointer assigned inside the first test: if (*(cp = &ftitle[n - 1]) == '\"').",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
   },
   "parminit": {
    "file": "wrt3.c",
    "orig": "0x8f58",
    "size_orig": 778,
    "note": "Odd form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "structretcode": {
    "file": "wrt3.c",
@@ -1111,7 +1290,11 @@
    "orig": "0x980a",
    "size_orig": 314,
    "note": "Odd form: (sflags >> 2 & 1) == 0 written with the comparison: without it the compiler takes bit, the original has and and test.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-BIT",
+    "S-ODD-FORM"
+   ]
   },
   "symuse": {
    "file": "regs3.c",
@@ -1178,14 +1361,22 @@
    "orig": "0x9bdc",
    "size_orig": 1784,
    "note": "Odd form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   },
   "symreg": {
    "file": "regs3.c",
    "orig": "0xa2d4",
    "size_orig": 94,
    "note": "Odd form: if (s == 0) ; for the lone cp r1,#0, the found code in front of its test, by goto.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-BIT",
+    "S-ODD-FORM"
+   ]
   },
   "regforsym": {
    "file": "regs3.c",
@@ -1230,7 +1421,11 @@
    "orig": "0xa7a2",
    "size_orig": 322,
    "note": "The argument -n is taken from the frame (OLD_D3AW).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
   },
   "tcmd": {
    "file": "regs3.c",
@@ -1269,7 +1464,12 @@
    "orig": "0xaf12",
    "size_orig": 982,
    "note": "Odd form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
   },
   "makeblock": {
    "file": "tr3.c",
@@ -1288,7 +1488,10 @@
    "orig": "0xb3fe",
    "size_orig": 188,
    "note": "clocal after the switch, also for STAR and UAND; no default.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "bcon": {
    "file": "tr3.c",
@@ -1307,14 +1510,24 @@
    "orig": "0xb592",
    "size_orig": 1532,
    "note": "Odd forms: the MINUS loop as a goto loop with its test inside the if; if (...) { zapleft: ... } if (...) goto zapleft; the joined and folded trees are tested again. OLD_D20L and OLD_D20C removed.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
   },
   "conval": {
    "file": "optim3.c",
    "orig": "0xbb8e",
    "size_orig": 698,
    "note": "The body of ULT stands in front of ULE.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "treeeq": {
    "file": "optim3.c",
@@ -1327,7 +1540,11 @@
    "orig": "0xbeda",
    "size_orig": 294,
    "note": "Exact: OLD_D3J, the record ] between a jump and a label does not count.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
   },
   "notflt": {
    "file": "optim3.c",

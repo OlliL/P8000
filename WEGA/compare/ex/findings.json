@@ -478,7 +478,11 @@
    "orig": "0x330e",
    "size_orig": 90,
    "status": "exact",
-   "note": "G.argv[G.argc0 - 1] of the local struct glob: (index + frame + member) + fp (OLD_D5S, its only witness for a member array)."
+   "note": "G.argv[G.argc0 - 1] of the local struct glob: (index + frame + member) + fp (OLD_D5S, its only witness for a member array).",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-COMP-SWITCH"
+   ]
   },
   "rop": {
    "file": "ex_io.c",
@@ -570,14 +574,20 @@
    "orig": "0x3b6c",
    "size_orig": 112,
    "status": "exact",
-   "note": "indirect call (*Outchar)(c): the store of the function address keeps 0(fp), only the last load of the function is @fp (shrink.sh; read off the binary, mechanism not known; 6 places, all in these three)."
+   "note": "indirect call (*Outchar)(c): the store of the function address keeps 0(fp), only the last load of the function is @fp (shrink.sh; read off the binary, mechanism not known; 6 places, all in these three).",
+   "symptoms": [
+    "S-FRAME-ZERO"
+   ]
   },
   "normchar": {
    "file": "ex_put.c",
    "orig": "0x3bdc",
    "size_orig": 232,
    "status": "exact",
-   "note": "indirect call (*Outchar)(c): the store of the function address keeps 0(fp), only the last load of the function is @fp (shrink.sh; read off the binary, mechanism not known; 6 places, all in these three)."
+   "note": "indirect call (*Outchar)(c): the store of the function address keeps 0(fp), only the last load of the function is @fp (shrink.sh; read off the binary, mechanism not known; 6 places, all in these three).",
+   "symptoms": [
+    "S-FRAME-ZERO"
+   ]
   },
   "numbline": {
    "file": "ex_put.c",
@@ -758,14 +768,20 @@
    "orig": "0x46d8",
    "size_orig": 62,
    "status": "exact",
-   "note": "nttyc = ottyc: the destination is copied from r0 for ldir into r4 (setty) or r6 (gTTY), the even half of the pair a pair request would take (v0a OLD_D66; its only witnesses)."
+   "note": "nttyc = ottyc: the destination is copied from r0 for ldir into r4 (setty) or r6 (gTTY), the even half of the pair a pair request would take (v0a OLD_D66; its only witnesses).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
   },
   "gTTY": {
    "file": "ex_put.c",
    "orig": "0x4716",
    "size_orig": 52,
    "status": "exact",
-   "note": "nttyc = ottyc: the destination is copied from r0 for ldir into r4 (setty) or r6 (gTTY), the even half of the pair a pair request would take (v0a OLD_D66; its only witnesses)."
+   "note": "nttyc = ottyc: the destination is copied from r0 for ldir into r4 (setty) or r6 (gTTY), the even half of the pair a pair request would take (v0a OLD_D66; its only witnesses).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
   },
   "sTTY": {
    "file": "ex_put.c",
@@ -839,7 +855,12 @@
    "orig": "0x4cb4",
    "size_orig": 314,
    "status": "exact",
-   "note": "loc2 = sp + (linebuf - genbuf): the compiler of ex computes the difference of the two arrays (v0a OLD_D65); v0, v1 and the shipped cc fold it to 0, wrong code (KNOWLEDGE.md quirks)."
+   "note": "loc2 = sp + (linebuf - genbuf): the compiler of ex computes the difference of the two arrays (v0a OLD_D65); v0, v1 and the shipped cc fold it to 0, wrong code (KNOWLEDGE.md quirks).",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-QUIRK",
+    "S-COMP-SWITCH"
+   ]
   },
   "fixcase": {
    "file": "ex_re.c",
@@ -2170,7 +2191,10 @@
    "orig": "0xcfc4",
    "size_orig": 50,
    "status": "exact",
-   "note": "indirect call (*Outchar)(c): the store of the function address keeps 0(fp), only the last load of the function is @fp (shrink.sh; read off the binary, mechanism not known; 6 places, all in these three)."
+   "note": "indirect call (*Outchar)(c): the store of the function address keeps 0(fp), only the last load of the function is @fp (shrink.sh; read off the binary, mechanism not known; 6 places, all in these three).",
+   "symptoms": [
+    "S-FRAME-ZERO"
+   ]
   },
   "vprepins": {
    "file": "ex_vput.c",
@@ -2363,14 +2387,20 @@
    "orig": "0xe54a",
    "size_orig": 52,
    "status": "exact",
-   "note": "WEGA printf.c (no source): printf as oldlibc printf 0_5, without stdout, return (0)."
+   "note": "WEGA printf.c (no source): printf as oldlibc printf 0_5, without stdout, return (0).",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
   },
   "_align": {
    "file": "printf.c",
    "orig": "0xe57e",
    "size_orig": 86,
    "status": "exact",
-   "note": "WEGA printf.c: as doprnt 0_7."
+   "note": "WEGA printf.c: as doprnt 0_7.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
   },
   "_doprnt": {
    "file": "printf.c",

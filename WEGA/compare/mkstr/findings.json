@@ -10,7 +10,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)"
+   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
   },
   "f0010": {
    "file": "crt0-mkstr.s",
@@ -19,7 +22,10 @@
    "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)"
+   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
   },
   "f0018": {
    "file": "crt0-mkstr.s",
@@ -28,7 +34,10 @@
    "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)"
+   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
   },
   "f0042": {
    "file": "src/cmd/mkstr.c",
@@ -40,7 +49,13 @@
     "0x0000"
    ],
    "name": "main",
-   "note": "exact 2026-11-23 (phase B, a source form): an unused label in front of \"argc--, progname = *argv++\" (OLD_D3K forgets the parameters at a label no jump names: argv is loaded from its frame home, ld r2,%0000(r15)). The same in libc calloc (oldlibc/calloc/0_1.c, a label in front of num *= size: mult rr2,%0000(r15)). The globals declared in the order of the bss of the original. Not an older compiler: ccv0 as it is."
+   "note": "exact 2026-11-23 (phase B, a source form): an unused label in front of \"argc--, progname = *argv++\" (OLD_D3K forgets the parameters at a label no jump names: argv is loaded from its frame home, ld r2,%0000(r15)). The same in libc calloc (oldlibc/calloc/0_1.c, a label in front of num *= size: mult rr2,%0000(r15)). The globals declared in the order of the bss of the original. Not an older compiler: ccv0 as it is.",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-DATA-BSS",
+    "S-LIB-MEMBER",
+    "S-COMP-SWITCH"
+   ]
   },
   "f0196": {
    "file": "src/cmd/mkstr.c",

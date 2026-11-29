@@ -27,7 +27,10 @@
    "orig": "0x0076",
    "size_orig": 30,
    "status": "exact",
-   "note": "The local t is never used (its frame word is in the original)."
+   "note": "The local t is never used (its frame word is in the original).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "access": {
    "file": "access.c",
@@ -48,7 +51,10 @@
    "orig": "0x04d4",
    "size_orig": 42,
    "status": "exact",
-   "note": "WEGA: the segment must match; the bounds unsigned."
+   "note": "WEGA: the segment must match; the bounds unsigned.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
   },
   "command": {
    "file": "command.c",
@@ -81,7 +87,10 @@
    "orig": "0x12ec",
    "size_orig": 42,
    "status": "exact",
-   "note": "A name longer than 127 characters makes the loop endless (readchar is called only while there is room): a bug of the original, kept."
+   "note": "A name longer than 127 characters makes the loop endless (readchar is called only while there is room): a bug of the original, kept.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "lookupsym": {
    "file": "expr.c",
@@ -125,14 +134,25 @@
    "orig": "0x14e8",
    "size_orig": 250,
    "status": "exact",
-   "note": "WEGA: the search in the segment symbol table (struct segsym) for the symbol below an address, its own static fndseg/fnddiff (a copy of findsym in sym.c that returns the low word of the value). Source form: the last two tests grouped, ... ANDF (off-(base=p->ss_base)<... ANDF off>=base): off stays known in rr4 for the then part (ldl rr2,rr4), as the original."
+   "note": "WEGA: the search in the segment symbol table (struct segsym) for the symbol below an address, its own static fndseg/fnddiff (a copy of findsym in sym.c that returns the low word of the value). Source form: the last two tests grouped, ... ANDF (off-(base=p->ss_base)<... ANDF off>=base): off stays known in rr4 for the then part (ldl rr2,rr4), as the original.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD",
+    "S-IF-LAYOUT"
+   ]
   },
   "frsize": {
    "file": "findfn.c",
    "orig": "0x15e2",
    "size_orig": 332,
    "status": "exact",
-   "note": "WEGA: the frame size of a routine from its first instruction (jr: follow; dec r15,#n; sub r15,#nn; jp: follow). Source form: the segmented jp case ends `frsize(&b); return;` (the value from r2, no return temporary: the frame of the original is exactly its autos, 16 bytes; a return(frsize(&b)) in the block of b takes a temporary behind b); quirk in host/KNOWLEDGE.md."
+   "note": "WEGA: the frame size of a routine from its first instruction (jr: follow; dec r15,#n; sub r15,#nn; jp: follow). Source form: the segmented jp case ends `frsize(&b); return;` (the value from r2, no return temporary: the frame of the original is exactly its autos, 16 bytes; a return(frsize(&b)) in the block of b takes a temporary behind b); quirk in host/KNOWLEDGE.md.",
+   "symptoms": [
+    "S-FRAME-TEMP",
+    "S-EXPR-CALL",
+    "S-SWITCH",
+    "S-QUIRK"
+   ]
   },
   "stkoff": {
    "file": "findfn.c",
@@ -157,7 +177,11 @@
    "orig": "0x1d98",
    "size_orig": 1054,
    "status": "exact",
-   "note": "WEGA: formats as printed by the original (%%%04x, %06o, %6d ...), no I z Z, 'i' through printins; a long is masked to 31 bits; f and F convert the float with the EPU first. The long case as in Plexus (wx=itol(w,get(...))), the mask as a statement of its own. Source form: the long case with a local of its own block, THEN POS t; t=get(inkdot(2),itype); wx=itol(w,t); (t lands behind the autos at 0x28, the temporary of inkdot at 0x2a, w is loaded again; the name t is a guess)."
+   "note": "WEGA: formats as printed by the original (%%%04x, %06o, %6d ...), no I z Z, 'i' through printins; a long is masked to 31 bits; f and F convert the float with the EPU first. The long case as in Plexus (wx=itol(w,get(...))), the mask as a statement of its own. Source form: the long case with a local of its own block, THEN POS t; t=get(inkdot(2),itype); wx=itol(w,t); (t lands behind the autos at 0x28, the temporary of inkdot at 0x2a, w is loaded again; the name t is a guess).",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-SWITCH"
+   ]
   },
   "unox": {
    "file": "format.c",
@@ -298,7 +322,10 @@
    "orig": "0x2a6c",
    "size_orig": 100,
    "status": "exact",
-   "note": "printf and sprintf with the four double registers (fregs) as the printf of the oldlibc (printf/0_4.c)."
+   "note": "printf and sprintf with the four double registers (fregs) as the printf of the oldlibc (printf/0_4.c).",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
   },
   "align": {
    "file": "output.c",
@@ -311,7 +338,12 @@
    "orig": "0x2b30",
    "size_orig": 984,
    "status": "exact",
-   "note": "WEGA: the _doprnt of the oldlibc (ls, csh) with the floats (fpap, fegcvt: the C name, not _fegcvt), %Y (_date), %T %t %M %m (tabs, adb's own), through printc2(c, sp) for printf and sprintf. conv_int stands as its own block behind the break of %Y (uns and d jump to it), popt moves it behind uns; at conv_int in the order of codgen, r2 (the switch temporary until the first call) is free (host/OLDCC_LOG.md 2026-11-28)."
+   "note": "WEGA: the _doprnt of the oldlibc (ls, csh) with the floats (fpap, fegcvt: the C name, not _fegcvt), %Y (_date), %T %t %M %m (tabs, adb's own), through printc2(c, sp) for printf and sprintf. conv_int stands as its own block behind the break of %Y (uns and d jump to it), popt moves it behind uns; at conv_int in the order of codgen, r2 (the switch temporary until the first call) is free (host/OLDCC_LOG.md 2026-11-28).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-LIB-MEMBER"
+   ]
   },
   "atoip": {
    "file": "output.c",
@@ -385,7 +417,10 @@
    "orig": "0x3354",
    "size_orig": 944,
    "status": "exact",
-   "note": "WEGA: $x and $d set the input base (ibase); $v lists the address variables and 42 longs from var (var has 42 entries); $e prints the value of each external data and bss symbol; no $a, $o. The locals narg..dynam, hi, argp, frame are never used (their frame words are in the original)."
+   "note": "WEGA: $x and $d set the input base (ibase); $v lists the address variables and 42 longs from var (var has 42 entries); $e prints the value of each external data and bss symbol; no $a, $o. The locals narg..dynam, hi, argp, frame are never used (their frame words are in the original).",
+   "symptoms": [
+    "S-DATA-BSS"
+   ]
   },
   "printmap": {
    "file": "print.c",
@@ -405,14 +440,20 @@
    "orig": "0x383c",
    "size_orig": 208,
    "status": "exact",
-   "note": "The local a is never used (its frame words are in the original)."
+   "note": "The local a is never used (its frame words are in the original).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "getreg": {
    "file": "print.c",
    "orig": "0x390c",
    "size_orig": 162,
    "status": "exact",
-   "note": "WEGA: register names r0..r14, sp, fcw, pc (two or three letters, fcw); returns the offset in regs[] or -1. Source form: the four tests grouped to the right, regnam=='r' ORF (regnam=='f' ORF (regnam=='s' ORF regnam=='p')): codgen gives the registers back at the end of each inner ||, so only the right grouping keeps regnam in rl7 for all four (host/OLDCC_LOG.md 2026-11-28)."
+   "note": "WEGA: register names r0..r14, sp, fcw, pc (two or three letters, fcw); returns the offset in regs[] or -1. Source form: the four tests grouped to the right, regnam=='r' ORF (regnam=='f' ORF (regnam=='s' ORF regnam=='p')): codgen gives the registers back at the end of each inner ||, so only the right grouping keeps regnam in rl7 for all four (host/OLDCC_LOG.md 2026-11-28).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
   "printpc": {
    "file": "print.c",
@@ -437,7 +478,13 @@
    "orig": "0x3a16",
    "size_orig": 504,
    "status": "exact",
-   "note": "WEGA: ptrace or sptrace by segflg; bpwait(4,5); the breakpoint command runs with ':' replaced by '.'; samepc. Source form: the samepc case as an ELIF of its own (count++, execbkpt, ...): popt merges its tail with the then part, so the samepc test jumps to count++ as in the original."
+   "note": "WEGA: ptrace or sptrace by segflg; bpwait(4,5); the breakpoint command runs with ':' replaced by '.'; samepc. Source form: the samepc case as an ELIF of its own (count++, execbkpt, ...): popt merges its tail with the then part, so the samepc test jumps to count++ as in the original.",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-IF-LAYOUT",
+    "S-TAIL"
+   ]
   },
   "endpcs": {
    "file": "runpcs.c",
@@ -498,7 +545,10 @@
    "orig": "0x42e0",
    "size_orig": 910,
    "status": "exact",
-   "note": "WEGA: the s.out header, the segment table (struct segtab) and the segment symbol table (struct segsym, 300 entries, grown by 101); findsym(&dot) is called before the header is read; nsyms is divided by sizeof twice (pointer difference / 12): a bug of the original, kept."
+   "note": "WEGA: the s.out header, the segment table (struct segtab) and the segment symbol table (struct segsym, 300 entries, grown by 101); findsym(&dot) is called before the header is read; nsyms is divided by sizeof twice (pointer difference / 12): a bug of the original, kept.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "setcor": {
    "file": "setup.c",
@@ -530,7 +580,10 @@
    "orig": "0x4a80",
    "size_orig": 420,
    "status": "exact",
-   "note": "For the core file the end of the map takes segtab[j].st_bss with the j of the loop (not i; j is not set when the program is not segmented): a bug of the original, kept."
+   "note": "For the core file the end of the map takes segtab[j].st_bss with the j of the loop (not i; j is not set when the program is not segmented): a bug of the original, kept.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "longseek": {
    "file": "sym.c",
@@ -562,7 +615,12 @@
    "orig": "0x4d12",
    "size_orig": 248,
    "status": "exact",
-   "note": "WEGA (sym.c): the copy of stfind that returns &fnd (static ADDR: the segment and the distance) and reads the symbol into fsymbuf. Source form: the last two tests grouped, ... ANDF (off-(base=p->ss_base)<... ANDF off>=base): off stays known in rr4 for the then part (ldl rr2,rr4), as the original."
+   "note": "WEGA (sym.c): the copy of stfind that returns &fnd (static ADDR: the segment and the distance) and reads the symbol into fsymbuf. Source form: the last two tests grouped, ... ANDF (off-(base=p->ss_base)<... ANDF off>=base): off stays known in rr4 for the then part (ldl rr2,rr4), as the original.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD",
+    "S-IF-LAYOUT"
+   ]
   },
   "nextsym": {
    "file": "sym.c",
@@ -609,7 +667,10 @@
    "orig": "0x2f82",
    "size_orig": 244,
    "status": "exact",
-   "note": "The _cnvt of the oldlibc (no _hexchar), under another name (_acnvt, guessed): the libc's cnvt is linked too."
+   "note": "The _cnvt of the oldlibc (no _hexchar), under another name (_acnvt, guessed): the libc's cnvt is linked too.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
   }
  }
 }

@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "odd: if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given."
+   "note": "odd: if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given.",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "catch": {
    "file": "login.c",
@@ -75,7 +78,11 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "odd form: lseek(utf, -(long)(char *)sizeof(wtmp), 1). The original negates 20L at run time (subl rr4,rr4; subl rr4,#20, before ld r7,r14); only a cast to a pointer in the chain keeps the constant from cparse's folding (host/OLDCC.md, v1). The form is a guess: any pointer cast of the constant gives the same bytes."
+   "note": "odd form: lseek(utf, -(long)(char *)sizeof(wtmp), 1). The original negates 20L at run time (subl rr4,rr4; subl rr4,#20, before ld r7,r14); only a cast to a pointer in the chain keeps the constant from cparse's folding (host/OLDCC.md, v1). The form is a guess: any pointer cast of the constant gives the same bytes.",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
   },
   "setenv": {
    "file": "login.c",
@@ -120,7 +127,10 @@
    "callers": [
     "0x07ae"
    ],
-   "note": "name guessed; file ttytype.c (guess): own file, since main calls gettype with call, not calr. fclose(f) also when fopen failed (f NULL). type and name are static."
+   "note": "name guessed; file ttytype.c (guess): own file, since main calls gettype with call, not calr. fclose(f) also when fopen failed (f NULL). type and name are static.",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
   },
   "gettype": {
    "file": "ttytype.c",

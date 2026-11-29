@@ -36,7 +36,12 @@
    "callers": [
     "0x0000"
    ],
-   "note": "register p declared in front of the longs before, after (2026-11-24): under OLD_D1 of v1 a register variable has a frame place at its declaration, the free word at 0x18 of the original; at the end (as before) it lay at 0x20 and the longs at 0x18/0x1c."
+   "note": "register p declared in front of the longs before, after (2026-11-24): under OLD_D1 of v1 a register variable has a frame place at its declaration, the free word at 0x18 of the original; at the end (as before) it lay at 0x20 and the longs at 0x18/0x1c.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-ORDER",
+    "S-COMP-SWITCH"
+   ]
   },
   "cputime": {
    "file": "time.c",

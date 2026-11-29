@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "the globals are declared \"} suma, tempa;\" (System III: tempa, suma): the order of the two unions in the bss of the original"
+   "note": "the globals are declared \"} suma, tempa;\" (System III: tempa, suma): the order of the two unions in the bss of the original",
+   "symptoms": [
+    "S-DATA-BSS"
+   ]
   }
  }
 }

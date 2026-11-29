@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "getfile.c 1.7 of ZEUS 3.21 (tmp/zeus321_root/usr/src, Zilog 11/19/84) set back to 1.6: the version line; the scanf of the 1.6 quirk passes c, not &c (twice)."
+   "note": "getfile.c 1.7 of ZEUS 3.21 (tmp/zeus321_root/usr/src, Zilog 11/19/84) set back to 1.6: the version line; the scanf of the 1.6 quirk passes c, not &c (twice).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "time_out": {
    "file": "getfile.c",

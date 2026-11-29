@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "System III main rewritten for s.out: getopt, -v -l, long names, segmented formats. swap_flg is declared char here (the int of goodmagic): testb reads its high byte, always 0, so byte-swapped files are never swapped back (swaphdr, swab dead) and the default file is always a.out (s.out never). A type the switch does not name (5, 6, 0x1b..0x1d) prints the letter of the symbol before (c not set). The line table warning counts one entry too many (s_lines - i + 1). arch_flg and sep_id are never reset: after an archive argument every later file is read as an archive. The buffer symrest behind sym (name guessed) takes the entries of a long name."
+   "note": "System III main rewritten for s.out: getopt, -v -l, long names, segmented formats. swap_flg is declared char here (the int of goodmagic): testb reads its high byte, always 0, so byte-swapped files are never swapped back (swaphdr, swab dead) and the default file is always a.out (s.out never). A type the switch does not name (5, 6, 0x1b..0x1d) prints the letter of the symbol before (c not set). The line table warning counts one entry too many (s_lines - i + 1). arch_flg and sep_id are never reset: after an archive argument every later file is read as an archive. The buffer symrest behind sym (name guessed) takes the entries of a long name.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "compare": {
    "file": "nm.c",
@@ -116,7 +119,10 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "name guessed; sic: the sum is not set to 0 first (nm -s on a separate I&D file)"
+   "note": "name guessed; sic: the sum is not set to 0 first (nm -s on a separate I&D file)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   }
  }
 }

@@ -800,7 +800,10 @@
    "callers": [
     "0x262c"
    ],
-   "note": "WEGA: the entry point of an object archive by symscan (libc); \"if(!eqstr(..)) continue;\" and a goto loop around symscan: with a back jump to the loop head popt turns the loop (D7); nc = LONGNAME (127) for the entry point of an object archive (the long names of s.out)"
+   "note": "WEGA: the entry point of an object archive by symscan (libc); \"if(!eqstr(..)) continue;\" and a goto loop around symscan: with a back jump to the loop head popt turns the loop (D7); nc = LONGNAME (127) for the entry point of an object archive (the long names of s.out)",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ]
   },
   "clarch": {
    "file": "files.c",
@@ -851,7 +854,11 @@
    "callers": [
     "0x2a76"
    ],
-   "note": "odd form: int unused (1 frame word of the original that ccvm does not give: files.c would need 2 permanent symbol entries fewer in front of eqstr, which ones is not in the bytes; host/OLDCC_REGSLOTS.md)"
+   "note": "odd form: int unused (1 frame word of the original that ccvm does not give: files.c would need 2 permanent symbol entries fewer in front of eqstr, which ones is not in the bytes; host/OLDCC_REGSLOTS.md)",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "dosys": {
    "file": "dosys.c",

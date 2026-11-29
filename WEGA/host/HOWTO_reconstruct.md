@@ -74,7 +74,9 @@ of a pass (KDBG, poptrace) is phase B (owner 2026-11-23).
 
 ### Forms that often decide (in this order)
 
-More, found on sld: `KNOWLEDGE.md`, "what fixed the findings functions".
+Every difference: first `host/SYMPTOMS.md` (`grep -i WORD`, `python3 host/tools/symptoms.py find WORD ...`): what is
+seen, why, and the forms that fixed it before, with the functions where they did. A solved difference adds to its entry
+and its findings.json note names it (`"symptoms": ["S-..."]`, then `symptoms.py write`). The first rules:
 
 - The compiler or the stdio.h of the wrong time. Try the neighbour version before anything else.
 - Wrong types, wrong parameter order, wrong declaration order: most "register differences" are these. Register variables go from r14 (scc r13) downwards in declaration order; a pointer in scc takes a pair. A parameter not spilled is `register`. `ldm` counts the registers.

@@ -18,7 +18,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "From Plexus ps.c: -k kcore (memf = coref = optarg) new, the cases s and c gone from the switch (s: and c: stay in the getopt string), Nproc (sizeof int) read before swplo."
+   "note": "From Plexus ps.c: -k kcore (memf = coref = optarg) new, the cases s and c gone from the switch (s: and c: stay in the getopt string), Nproc (sizeof int) read before swplo.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "getdev": {
    "file": "ps.c",
@@ -60,7 +63,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (host/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos)."
+   "note": "odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (host/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos).",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
   },
   "getbyte": {
    "file": "ps.c",
@@ -85,7 +92,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd: two unused locals (int *word = 0 of Plexus, and a char * whose name is guessed: wp); returns 1 instead of the word read."
+   "note": "odd: two unused locals (int *word = 0 of Plexus, and a char * whose name is guessed: wp); returns 1 instead of the word read.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "within": {
    "file": "ps.c",
@@ -94,7 +105,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "bug kept: the bounds are declared pos (unsigned) but the callers pass longs (map b1/e1): the callee takes the low word of the lower bound and its high word as the upper bound."
+   "note": "bug kept: the bounds are declared pos (unsigned) but the callers pass longs (map b1/e1): the callee takes the low word of the lower bound and its high word as the upper bound.",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-QUIRK"
+   ]
   },
   "done": {
    "file": "ps.c",
@@ -143,7 +158,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd form: -k: return after a good kvseek, the error falls into the lseek part (no else)."
+   "note": "odd form: -k: return after a good kvseek, the error falls into the lseek part (no else).",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "r_read": {
    "file": "ps.c",
@@ -176,7 +194,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd: the state letters through a local char *stat = \"OSWRIZT\" declared last."
+   "note": "odd: the state letters through a local char *stat = \"OSWRIZT\" declared last.",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-ODD-FORM"
+   ]
   },
   "nothing": {
    "file": "ps.c",
@@ -194,7 +216,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "kva.c by sccvk (the compiler of the kernel objects): its MMU table is read once (mmuok)."
+   "note": "kva.c by sccvk (the compiler of the kernel objects): its MMU table is read once (mmuok).",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
   },
   "kvtop": {
    "file": "kva.c",
@@ -203,7 +228,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "register order seg, attr, off, base (sccvk gives seg r1).; the limit test differs from the MMU (U8010 data sheet 3.1.2, 5.4: offsets 0 .. 256 N + 255, with DIRW 256 N .. 65535): kvtop takes off > (N + 1) << 8 as outside (the offset (N + 1) << 8 passes) and, with DIRW, off < (256 - N) << 8; the emulator's /dev/kmem follows the MMU (host/z8k-emu/drv_mm.c), so a dump and the live kernel can differ at a limit (2026-11-29)"
+   "note": "register order seg, attr, off, base (sccvk gives seg r1).; the limit test differs from the MMU (U8010 data sheet 3.1.2, 5.4: offsets 0 .. 256 N + 255, with DIRW 256 N .. 65535): kvtop takes off > (N + 1) << 8 as outside (the offset (N + 1) << 8 passes) and, with DIRW, off < (256 - N) << 8; the emulator's /dev/kmem follows the MMU (host/z8k-emu/drv_mm.c), so a dump and the live kernel can differ at a limit (2026-11-29)",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
   },
   "kvseek": {
    "file": "kva.c",
@@ -212,7 +240,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "bug kept: tests getmmu() == -1, but getmmu returns 0 on an error: an unreadable table is not reported here (kvtop then answers -1 for every address, mmuok being 0)."
+   "note": "bug kept: tests getmmu() == -1, but getmmu returns 0 on an error: an unreadable table is not reported here (kvtop then answers -1 for every address, mmuok being 0).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "kptop": {
    "file": "kpa.c",
@@ -229,7 +260,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd form: return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame."
+   "note": "odd form: return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame.",
+   "symptoms": [
+    "S-FRAME-TEMP",
+    "S-ODD-FORM"
+   ]
   }
  }
 }

@@ -36,7 +36,12 @@
    "callers": [
     "0x0000"
    ],
-   "note": "a spare long after u (the frame of the original has 4 bytes more there, odd form); close(pf) on the FILE pointer (sic, kept); the lock of the passwd file with lkdata/unlk (sys/lockblk.h)."
+   "note": "a spare long after u (the frame of the original has 4 bytes more there, odd form); close(pf) on the FILE pointer (sic, kept); the lock of the passwd file with lkdata/unlk (sys/lockblk.h).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
   }
  }
 }

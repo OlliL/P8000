@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "odd: pwdf is still opened (/etc/passwd, or /etc/group with gflg, which -l sets) but never read: the names come from getpwuid and getgrgid in pentry."
+   "note": "odd: pwdf is still opened (/etc/passwd, or /etc/group with gflg, which -l sets) but never read: the names come from getpwuid and getgrgid in pentry.",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "pdirectory": {
    "file": "ls.c",
@@ -188,7 +191,10 @@
     "0x09fe",
     "0x0c30"
    ],
-   "note": "name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (KNOWLEDGE.md, quirks)."
+   "note": "name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (KNOWLEDGE.md, quirks).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "_align": {
    "file": "ls.c",
@@ -208,7 +214,10 @@
     "0x0e84",
     "0x17b4"
    ],
-   "note": "own: integers and strings only, the output through pputchar, the flag - only; a precision > 0 prints a 0 in front. The l conversions as goto (lo, lx) and if (c == d) case D: the original compares the value of c = *fmt++ three times in a row."
+   "note": "own: integers and strings only, the output through pputchar, the flag - only; a precision > 0 prints a 0 in front. The l conversions as goto (lo, lx) and if (c == d) case D: the original compares the value of c = *fmt++ three times in a row.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "_atoip": {
    "file": "ls.c",

@@ -20,7 +20,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "2.11BSD uusend main (RECOVER) with the changes of WEGA: the usage with -fname, a directory as source refused (exit 6), uux without -gn -z, the default directory test appends to dnbuf, makedir and chmod 0777 apart; count initialised in its declaration."
+   "note": "2.11BSD uusend main (RECOVER) with the changes of WEGA: the usage with -fname, a directory as source refused (exit 6), uux without -gn -z, the default directory test appends to dnbuf, makedir and chmod 0777 apart; count initialised in its declaration.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
   },
   "index": {
    "file": "uusend.c",
@@ -45,7 +48,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd form: the default case first in the switch, a return behind exit(1) in the child; no mode argument (main calls chmod)."
+   "note": "odd form: the default case first in the switch, a return behind exit(1) in the child; no mode argument (main calls chmod).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
   }
  }
 }

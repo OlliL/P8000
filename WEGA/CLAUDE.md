@@ -18,7 +18,10 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
   and follow what it says; `host/OLDCC_SWITCHES_<VERSION>.md` (one per compiler version) are generated, see `host/HOWTO_reconstruct.md`, "Evidence rules".
 - The old compilers: `host/OLDCC.md` holds only what is currently fact (rewritten, not appended to; no removed switches, refuted ideas or
   counts on the way); running notes, measurements, attempts and what went away go as dated entries to `host/OLDCC_LOG.md`. Other documents do not repeat this knowledge.
-- Notes on findings only in the program's `findings.json`.
+- Notes on findings only in the program's `findings.json`; a note names the entries of `host/SYMPTOMS.md` it is an example of
+  (`"symptoms": [...]`, then `host/tools/symptoms.py write`).
+- A difference to the original: search `host/SYMPTOMS.md` first (`grep -i`, `host/tools/symptoms.py find WORD ...`) before a
+  trace; when it is solved, add the remedy, its limits and new keywords to the entry of its symptom (or open a new entry).
 - Byte identity with the original has priority over fixing a bug found in the original: rebuild the bug first, record it in the quirks table, and fix it only when the owner says so.
 - SYSIII sources (tmp/sys3) can and should be the base for reconstructing the WEGA sources. They are allowed to be copied from. The Plexus sources (tmp/plexus) are the second base, above all for what is specific to the Z8000; they may be copied from too (owner 2026-11-22).
   For a library without a System III source, 2.11BSD and 4.4BSD-Lite (see Local directories) may be copied from too (owner 2026-11-18).
@@ -117,7 +120,8 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
 
 ## Where to look things up
 
-- Tool facts, formats, syscall ABI, results: `host/KNOWLEDGE.md`; the old compilers: `host/OLDCC.md`; how a program is reconstructed: `host/HOWTO_reconstruct.md`.
+- Tool facts, formats, syscall ABI, results: `host/KNOWLEDGE.md`; the old compilers: `host/OLDCC.md`; how a program is reconstructed: `host/HOWTO_reconstruct.md`;
+  what a difference looks like and what fixed it: `host/SYMPTOMS.md`.
 - CPU instruction tables, segmented addressing: `tmp/cpu_docs`.
 - Man pages of the tools: `tmp/wega31_root/usr/man` (via `pcat`).
 - System behaviour, kernel interfaces: `tmp/wega31_kernel`, `src/uts`, `src/head/sys`.

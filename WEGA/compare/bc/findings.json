@@ -72,7 +72,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "guessed name: the body of bundle (called by calr from bundle; the binary is stripped)."
+   "note": "guessed name: the body of bundle (called by calr from bundle; the binary is stripped).",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
   },
   "routput": {
    "file": "bc.y",
@@ -135,7 +138,10 @@
    "callers": [
     "main"
    ],
-   "note": "a quirk of the original: yyerror(\"cannot open input file\") comes before ss = sargv[1], so the message names the null pointer, (null)."
+   "note": "a quirk of the original: yyerror(\"cannot open input file\") comes before ss = sargv[1], so the message names the null pointer, (null).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "getout": {
    "file": "bc.y",

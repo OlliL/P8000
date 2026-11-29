@@ -20,7 +20,11 @@
    "callers": [
     "start"
    ],
-   "note": "no source known; all names guessed (written from the binary). switch with case 0 falling into case 2 (the .line line is kept after the C lines). An unused global char[256] stands first in the bss (name buf guessed; its place only from the bss addresses)."
+   "note": "no source known; all names guessed (written from the binary). switch with case 0 falling into case 2 (the .line line is kept after the C lines). An unused global char[256] stands first in the bss (name buf guessed; its place only from the bss addresses).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-DATA-BSS"
+   ]
   },
   "classify": {
    "file": "clist.c",

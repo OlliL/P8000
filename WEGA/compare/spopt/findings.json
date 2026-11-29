@@ -114,7 +114,12 @@
    "orig": "0x1012",
    "size_orig": 126,
    "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-COMP-SWITCH"
+   ]
   },
   "insertl": {
    "file": "z21.c",
@@ -139,14 +144,22 @@
    "orig": "0x1340",
    "size_orig": 122,
    "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-COMP-SWITCH"
+   ]
   },
   "rmove": {
    "file": "z22.c",
    "orig": "0x13ba",
    "size_orig": 3318,
    "note": "Left: three jp in the original where ours has jr: the old cas, D17, as in popt.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
   },
   "jumpsw": {
    "file": "z22.c",
@@ -165,7 +178,10 @@
    "orig": "0x2230",
    "size_orig": 78,
    "note": "n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ]
   },
   "ilen": {
    "file": "z22.c",
@@ -251,7 +267,10 @@
    "orig": "0x2728",
    "size_orig": 76,
    "note": "An unused local word behind r (frame 8); a guess.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "memreg": {
    "file": "z22.c",
@@ -276,7 +295,11 @@
    "orig": "0x2a5a",
    "size_orig": 80,
    "note": "Dead code of the original: the second test sub == 0 in the EXTS case (quirks table).",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-QUIRK"
+   ]
   },
   "killreg": {
    "file": "z22.c",
@@ -337,7 +360,11 @@
    "orig": "0x302c",
    "size_orig": 422,
    "note": "Quirk: *prev = 0 through a pointer not set and hd not cleared (quirk table). The subops by a switch.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-SWITCH",
+    "S-QUIRK"
+   ]
   },
   "redunbr": {
    "file": "z22.c",
@@ -392,7 +419,11 @@
    "orig": "0x378c",
    "size_orig": 42,
    "note": "Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it.",
-   "status": "exact"
+   "status": "exact",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-REG-VARS"
+   ]
   },
   "rename_regs": {
    "file": "z23.c",

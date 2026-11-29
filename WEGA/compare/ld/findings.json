@@ -128,7 +128,11 @@
    "orig": "0x1a12",
    "size_orig": 98,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "delexit": {
    "file": "ld.c",
@@ -153,7 +157,10 @@
    "orig": "0x26ac",
    "size_orig": 30,
    "status": "exact",
-   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word)."
+   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word).",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ]
   },
   "pslookup": {
    "file": "symbols.c",
@@ -190,7 +197,11 @@
    "orig": "0x27be",
    "size_orig": 112,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "add": {
    "file": "ld.c",
@@ -203,14 +214,22 @@
    "orig": "0x22e8",
    "size_orig": 120,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "cp8c": {
    "file": "copyname.c",
    "orig": "0x2360",
    "size_orig": 130,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body0, test0, body1, test1, body2, test2) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body0, test0, body1, test1, body2, test2) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "put_name": {
    "file": "printname.c",
@@ -223,7 +242,11 @@
    "orig": "0x249a",
    "size_orig": 104,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "ldrsym": {
    "file": "symbols.c",
@@ -260,14 +283,22 @@
    "orig": "0x2b04",
    "size_orig": 54,
    "status": "exact",
-   "note": "Odd form: unused local spare for the frame of the original (sld index16, built by the shipped scc, has the same word: in the common source, a guess)."
+   "note": "Odd form: unused local spare for the frame of the original (sld index16, built by the shipped scc, has the same word: in the common source, a guess).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "load2arg": {
    "file": "ld.c",
    "orig": "0x13ca",
    "size_orig": 136,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body0, test0, body1, test1) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body0, test0, body1, test1) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "getfile": {
    "file": "ld.c",
@@ -286,7 +317,12 @@
    "orig": "0x294e",
    "size_orig": 136,
    "status": "exact",
-   "note": "Odd form: the label known that no goto names and the register variable r without use: they give the registers of the original (r3 for q2, r14 saved but unused)."
+   "note": "Odd form: the label known that no goto names and the register variable r without use: they give the registers of the original (r3 for q2, r14 saved but unused).",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
   "table16_entry": {
    "file": "symbols.c",
@@ -299,7 +335,11 @@
    "orig": "0x194a",
    "size_orig": 200,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body1, test1, body2, test2) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body1, test1, body2, test2) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "load_header": {
    "file": "ld.c",
@@ -348,7 +388,11 @@
    "orig": "0x1452",
    "size_orig": 732,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "load2td": {
    "file": "ld.c",
@@ -367,7 +411,11 @@
    "orig": "0x009c",
    "size_orig": 724,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while."
+   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
+   ]
   },
   "endload": {
    "file": "ld.c",

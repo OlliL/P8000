@@ -79,7 +79,10 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, KNOWLEDGE.md quirks)"
+   "note": "the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, KNOWLEDGE.md quirks)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "gethdr": {
    "file": "src/cmd/cpio.c",

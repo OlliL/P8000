@@ -108,7 +108,12 @@
    "orig": "0x100e",
    "size_orig": 126,
    "status": "exact",
-   "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed)."
+   "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-COMP-SWITCH"
+   ]
   },
   "insertl": {
    "file": "z21.c",
@@ -133,7 +138,12 @@
    "orig": "0x133c",
    "size_orig": 122,
    "status": "exact",
-   "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed)."
+   "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-COMP-SWITCH"
+   ]
   },
   "alloc": {
    "file": "z22.c",
@@ -212,7 +222,10 @@
    "orig": "0x26c2",
    "size_orig": 76,
    "status": "exact",
-   "note": "An unused local word behind r (frame 8); a guess."
+   "note": "An unused local word behind r (frame 8); a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "memreg": {
    "file": "z22.c",
@@ -237,7 +250,11 @@
    "orig": "0x29f4",
    "size_orig": 82,
    "status": "exact",
-   "note": "Dead code of the original: the second test sub == 0 in the EXTS case (quirks table)."
+   "note": "Dead code of the original: the second test sub == 0 in the EXTS case (quirks table).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-QUIRK"
+   ]
   },
   "killreg": {
    "file": "z22.c",
@@ -352,7 +369,10 @@
    "orig": "0x21fe",
    "size_orig": 78,
    "status": "exact",
-   "note": "n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open."
+   "note": "n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open.",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ]
   },
   "ilen": {
    "file": "z22.c",
@@ -365,14 +385,21 @@
    "orig": "0x2352",
    "size_orig": 78,
    "status": "exact",
-   "note": "An unused local word (the frame of the original is 8); a guess."
+   "note": "An unused local word (the frame of the original is 8); a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "rmove": {
    "file": "z22.c",
    "orig": "0x13b6",
    "size_orig": 3272,
    "status": "exact",
-   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas. Odd form: the TST arm inside the block behind goto cp_chk."
+   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas. Odd form: the TST arm inside the block behind goto cp_chk.",
+   "symptoms": [
+    "S-JUMP-FORM",
+    "S-ODD-FORM"
+   ]
   },
   "itoa_": {
    "file": "z23.c",
@@ -405,7 +432,10 @@
    "orig": "0x38d0",
    "size_orig": 714,
    "status": "exact",
-   "note": "Less usual form: dflt: inside if (reg != r10 && reg != r10 + 1) of MUL."
+   "note": "Less usual form: dflt: inside if (reg != r10 && reg != r10 + 1) of MUL.",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "isused": {
    "file": "z23.c",
@@ -442,7 +472,11 @@
    "orig": "0x36a6",
    "size_orig": 42,
    "status": "exact",
-   "note": "Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it."
+   "note": "Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-REG-VARS"
+   ]
   },
   "dumpnodes": {
    "file": "z21.c",

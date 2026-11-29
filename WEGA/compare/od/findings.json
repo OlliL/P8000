@@ -66,7 +66,11 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "exact with v1r OLD_D67 (2026-11-24): the idle r7 of the parameter goes back before c &= 0377 takes a word, so r2 (the split rr2) as in the original."
+   "note": "exact with v1r OLD_D67 (2026-11-24): the idle r7 of the parameter goes back before c &= 0377 takes a word, so r2 (the split rr2) as in the original.",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-COMP-SWITCH"
+   ]
   },
   "putn": {
    "file": "od.c",
@@ -80,7 +84,12 @@
     "0x0254",
     "0x0522"
    ],
-   "note": "exact with the popt of v1r (v1 without OLD_D52, 2026-11-24): the else arm of the inline putc stands in front of the shared _ptr++, its --_cnt test at the end (jr ge back), as the popt of v0, v0p and the shipped one do; OLD_D52 of v1 kept it in source order."
+   "note": "exact with the popt of v1r (v1 without OLD_D52, 2026-11-24): the else arm of the inline putc stands in front of the shared _ptr++, its --_cnt test at the end (jr ge back), as the popt of v0, v0p and the shipped one do; OLD_D52 of v1 kept it in source order.",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-COMP-SWITCH",
+    "S-COMP-VERSION"
+   ]
   },
   "pre": {
    "file": "od.c",
