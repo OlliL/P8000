@@ -56,7 +56,7 @@ the caller: the modes of the files are not in the keys of the store.
                       pids: the process numbers of a step are the same in every run (100, then by the tree of forks; a
                         directory per step)
                       mount DEV DIR: a file system mounted when the machine starts (default md2 /, md0 /usr, md3 /tmp)
-                      kernel, segment, ram, set, raw, proc, inode, file, text, tty, dump: the memory of the machine
+                      kernel, segment, ram, set, raw, proc, inode, file, text, tty, regs, dump: the memory of the machine
                         (/dev/mem, /dev/kmem, the swap partition; a crash dump of it in the case directory): the kernel's
                         tables, made by host/tools/mkmachine.py (its text: the words of each kind). Every machine has
                         its memory (without such a line the kernel's data of /wega) and in it the live process table:
@@ -180,9 +180,10 @@ MACHINE = {
     'file': (r'.*$', None),			# file inode=DEV:NUMBER [KEY=VALUE ...]
     'text': (r'.*$', None),			# text inode=DEV:NUMBER [KEY=VALUE ...]
     'tty': (r'\d+( \S+)*$', (0,)),			# tty N [KEY=VALUE ...]
+    'regs': (r'(\w+=\S+ ?)+$', ()),		# regs NAME=VALUE ... (the registers of the dump)
     'dump': (r'\S+$', (0,)),			# dump FILE
 }
-BUILDER = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'dump')
+BUILDER = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'regs', 'dump')
 
 
 def machine_key(ws):

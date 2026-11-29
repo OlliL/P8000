@@ -25,7 +25,10 @@ read-error; pstat inodes, texts, files, ttys, user, all (live and on the dump). 
 table in the machine's memory (z8k-emu ktab.c; every machine has its memory now): each guest process an entry and a
 user block, the times from the instructions done; a reader sees the description, itself and its ancestors (the
 other live processes hidden: their presence depends on the host's timing; to confirm); new: ps live-own,
-live-shell, live-beside, the case nomem by a removed /dev/kmem; killall live-run. Next: step 7. Planned 2026-11-24 as
+live-shell, live-beside, the case nomem by a removed /dev/kmem; killall live-run. Step 7 (2026-11-29): adb -k on
+the machine (the builder's kind regs: the 40 bytes of registers of a dump); new: adb k-live (the kernel's data and
+the proc table through /dev/kmem, $r, $m), k-dump (the registers, kvseek, $c), k-write (-w: a word into the live
+machine, read by the next step; into the dump core). Next: the final checkall, then step 8. Planned 2026-11-24 as
 "kernel memory for the corpora"; widened 2026-11-28 by the owner to the whole of /dev: one architecture, not a model
 per program. How the emulator does devices today does not bind the design: what does not fit is rebuilt.
 

@@ -37,6 +37,9 @@ the kernel's compiler; the addresses of the symbols from the name list):
   text inode=DEV:NUMBER [KEY=V ...]   an entry of _text: x_iptr that inode; any x_NAME=V
   tty N [KEY=V ...]   the struct tty of sio line N (_sio + N * its size): rawq=, canq=, outq= the characters in a
                       queue (c_cc), any t_NAME=V
+  regs NAME=V ...     the registers of the dump (the first 40 bytes: 20 words as adb -k reads them, setup.c setcor):
+                      r0 .. r14, sp (r15), fcw (word 17), pc (a segmented address SEG << 24 | OFF: word 18 the
+                      segment SEG << 8, word 19 the offset); the other words 0
   dump FILE           the image also as FILE of the case directory (a crash dump for -k)
 A VALUE is a number (as C: 0x.. hex, 0.. octal), a name of /dev for a device number, or proc:PID, inode:DEV:NUMBER, text:N, file:N, a
 SYMBOL[+OFF]: the kernel address of it."""
@@ -51,7 +54,7 @@ import sout  # noqa: E402
 
 LAYOUT = json.load(open(os.path.join(HERE, 'kernel_layout.json')))
 DEVTAB = os.path.join(HERE, '..', 'z8k-emu', 'devtab.wega')
-KINDS = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'dump')
+KINDS = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'regs', 'dump')
 CPUI = 0o4
 STATE = {'S': 1, 'W': 2, 'R': 3, 'I': 4, 'Z': 5, 'T': 6}
 SLOAD = 1
@@ -257,6 +260,17 @@ class Machine:
         for l in L:
             if l[0] == 'raw':
                 self.raw(l[1], bytes.fromhex(l[2]))
+        for l in L:
+            if l[0] == 'regs':
+                for k, v in self.kv(l[1:]).items():
+                    v = self.num(v)
+                    if k == 'pc':
+                        struct.pack_into('>HH', self.mmu, 36, (v >> 24 & 0x7f) << 8, v & 0xffff)
+                    else:
+                        n = 15 if k == 'sp' else 17 if k == 'fcw' else int(k[1:]) if k[:1] == 'r' and k[1:].isdigit() else -1
+                        if not 0 <= n <= 17:
+                            raise Error('regs: %s (r0 .. r14, sp, fcw, pc)' % k)
+                        struct.pack_into('>H', self.mmu, 2 * n, v & 0xffff)
         ram = [l for l in L if l[0] == 'ram']
         self.ram = max(len(self.mem), cnum(ram[-1][1]) if ram else 0x100000)
 

@@ -215,3 +215,73 @@ expect: output is 'ADB: P8000 1.6\ncannot open `nosuchfile'"'"'\n? 		     1\n? '
 step: adb a b c d
 expect: exit 1
 expect: output is 'usage: adb [-w]	[-k] [objectfile] [corefile]\n'
+
+# ---- the kernel (increment 162 step 7): adb -k reads /wega's symbols and the memory of the machine, live through
+# /dev/kmem and /dev/mem, or a crash dump of it (the builder: machine: dump, its registers machine: regs)
+
+== machine kernel
+# the machine of the -k cases: two processes, the counts as /wega has them, the registers of a dump
+-- case
+machine: set _Nproc 4
+machine: proc 0 flag=3 pgrp=0 ppid=0 cmd=swapper
+machine: proc 1 pri=30 pgrp=0 ppid=0 cmd=init wchan=0x0300b010
+machine: regs r0=0x1234 r1=0x5678 r14=0x0300 sp=0xfe20 fcw=0x5800 pc=0x00001a2c
+machine: dump core
+
+== k-live
+# main -k: the name list /wega, the core /dev/kmem, the memory /dev/mem (setcor, argc 2: no registers); access.c: an
+# address with a segment through /dev/kmem; the counts and the proc table as words, the registers all 0
+-- case
+machine: use kernel
+step: adb -k
+stdin: t.in
+expect: output contains '%0300  %b010'
+-- t.in
+_Nproc/d
+_Ninode/d
+_Nmount/d
+_swplo/D
+_proc,2/18x
+$r
+$m
+
+== k-dump
+# setcor: a second file after -k: a crash dump (kdump): its first 40 bytes the registers (r0, r1, r14, sp, fcw, the pc
+# segment and offset), the kernel addresses through the dump's MMU table (kva.c kvseek); $c: findfn from the pc and sp
+# of the registers: "text address not found" (measured)
+-- case
+machine: use kernel
+step: adb -k /wega core
+stdin: t.in
+expect: output contains '<<%0>>%1a2c'
+expect: output contains 'text address not found'
+-- t.in
+$r
+_Nproc/d
+_proc+%10/x
+$c
+
+== k-write
+# main -w: the name list and /dev/kmem opened for writing (the name list a copy of /wega in the case directory: the
+# tree's is read only for the host); /w a word into the memory of the machine (drv_mm.c: the machine image), which the
+# next step reads: the new value; then the same on the dump core of the case (the file of the case written)
+-- case
+machine: use kernel
+host: cp $WEGA_ROOT/wega k && chmod 644 k
+step: adb -w -k k
+stdin: t.in
+step: adb -k
+stdin: t2
+step: adb -w -k k core
+stdin: t2w
+step: adb -k /wega core
+stdin: t2
+expect: output contains '%0004  ='
+-- t.in
+_Nmount/w 9
+-- t2
+_Nmount/d
+_Nproc/d
+-- t2w
+_Nproc/w 3
+_Nproc/d
