@@ -217,24 +217,17 @@ The first run 1:46 min on all cores, a second one 16 s (every stage from the sto
   exact command, which step 2 reruns with the pass of a variant.
 - Claude 2026-11-29 (confirmed by the owner 2026-11-29): the version selectors (`OLD_V*`) and the derived `OLD_D2QF` are not measured alone.
 - Claude 2026-11-29 (confirmed by the owner 2026-11-29): the switches of the old cas are measured like those of the passes (the cas stage).
-- Open, for step 2: a switch defined in `oldcc.h` is taken out by an `#undef` after the include; a switch derived from
-  it (`OLD_D2QF` from `OLD_D2Q`) then stays defined. Proposal: the variant reads `oldcc.h` without the `#define` of that
+- Claude 2026-11-29, built in step 2: a switch defined in `oldcc.h` is not taken out by an `#undef` after the include (a
+  switch derived from it, `OLD_D2QF` from `OLD_D2Q`, would stay defined); the variant reads `oldcc.h` without the `#define` of that
   switch (a copy of the header in the work directory of the variant, not the tree), so the derived ones follow.
   A switch given by -D in the rule of the pass build (cparse, popt, the codgen of v1 ...) is taken out of that compile
   line; what is derived from it follows by itself.
+- Owner 2026-11-29: no pass column in table B. A switch acts in more than one pass build of a version only in v0, v0a,
+  v0p and vc (`OLD_D22`, `OLD_D6T`: cparse and codgen; in vc also `OLD_D13`: cparse, codgen, popt, cas); the variant takes
+  the switch out of every pass where it acts at once (taken out of one pass only it is a compiler that never existed), so
+  a witness belongs to the switch; table A names the passes.
 - Owner 2026-11-29: cc and scc (the shipped drivers) are not measured: their pass builds have no switch. They stay in
   the discovery, so that `matrix check` notices a switch that comes to them.
-
-## Open questions
-
-1. Do we need to distinguish the passes for Table B as well? Measured by the discovery (2026-11-29): a switch acts in
-   more than one pass build of a version only in v0, v0a, v0p and vc: `OLD_D22` and `OLD_D6T` (cparse and codgen),
-   in vc also `OLD_D13` (cparse, codgen, popt, cas). (The example of v1r was wrong: there `OLD_D1R` and `OLD_D67` act
-   in codgen only; the popt of v1r has no switch.) Proposal (Claude, open): no pass column in table B; the variant takes
-   the switch out of every pass where it acts at once (one mechanism: the double in rq4 of `OLD_D22` must agree between
-   cparse and codgen; taken out of one pass only it is a compiler that never existed), so a witness belongs to the
-   switch; table A names the passes. A variant per pass only if the owner wants it.
-   Owner 2026-11-29: agreed, no pass column.
 
 ## Log
 

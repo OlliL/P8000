@@ -817,7 +817,8 @@ Results (all byte-identical to the objects shipped with WEGA, see
 ### EPU (floating point)
 
 EPU instructions (0E/0F/4E/4F/8E/8F) run through a C port of the kernel's
-floating point emulator `src/uts/conf/fpe.s` (2026-10-22): `z8k-emu/fpe2c.py`
+floating point emulator `src/uts/conf/fpe.s` (2026-10-22; the emulator of the shipped kernel:
+`usr/sys/conf/fpe.o` and `wega` built from it are byte-identical): `z8k-emu/fpe2c.py`
 translates it instruction by instruction into `z8k-emu/fpe_gen.c`, which
 `z8k-emu/epu.c` runs on a second CPU context with the semantics of the CPU
 core, `struct state` and `u.u_fpstate` in its memory, like `uniminstr` in
@@ -973,17 +974,6 @@ Sources: `UDOS/WEGA/koppeldoc` and `K.*.S` (beside `WEGA/`: the coupling softwar
   disk, CA pointer error, D2 invalid attribute, D3 disk full, D6 file already open, D8 properties protection, D9 invalid
   open request, DA insufficient memory ("Belegungsplaene": NDOS keeps the allocation of a disk in memory); warnings 81,
   82, 84.
-
-## Open questions
-
-- Is `src/uts/conf/fpe.s` the floating point emulator of the shipped kernel?
-  z8k-emu reproduces exactly that file (see "EPU (floating point)").
-- Which cas condition code and flag names to emit (both `ne`/`nz`,
-  `c`/`ult` exist).
-- `gld` options beyond the man page.
-  (`p8000c`, the second `sa.diags`, is for the P8000 compact, a newer hardware;
-  not relevant, answer of the owner. The `87wega3.2` suffix is a literal string; its meaning
-  is not needed for the rebuild, see the facts section on the versions.)
 
 ## Bugs and quirks of the originals
 
