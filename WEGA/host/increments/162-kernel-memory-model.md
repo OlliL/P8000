@@ -438,6 +438,18 @@ step's input and output (175, "The line discipline of the console": the witnesse
 
 ## Decisions and open points
 
+Owner 2026-11-29 (steps 5 to 7 in one go):
+- Every corpus moves to the `machine:` lines and templates; the old fields (user:, time:, device:, terminal:) and
+  their parsing go, no compatibility logic. A clean, less complex solution; refactoring is welcome.
+- Steps 5, 6, 7 committed one by one without checkall between; a checkall after step 5 (every corpus changed), the
+  final one after step 7, then step 8. Each checkall watched (the time of every corpus against the last run; a hang
+  found by ps and wchan; stopped only by its task or a pid, never pkill -f).
+- Step 6: the live process table shows the guest processes of the run (the pids as today) and the processes of the
+  model; the times from the emulator (counted instructions, not the host clock).
+- Step 7: adb -k live and on a dump, the $ commands on kernel data, writes with -w into the machine image; running a
+  process (ptrace) stays in 175.
+- A decision that is the owner's: the conservative choice, noted here as "to confirm".
+
 1. Machine description: in `tests.txt`, lines `machine:` of the case (owner 2026-11-28). Templates only if the lines
    repeat too much: measured 2026-11-28, the corpora with devices repeat one to three lines in nearly every case
    (pburn: `device: ud` in 32 of 32 cases, `device: eprom ...` in 21; putud: `ud` 21 of 21, `drive0` 19; getud: 17,
