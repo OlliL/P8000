@@ -66,3 +66,13 @@ host: : > "$PWD.overlay/usr/lib/crontab"; : > "$PWD.overlay/usr/lib/cronlog"
 step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /usr/lib/cronlog log"
 expect: exit 0
 expect: file log contains 'crontab read'
+
+== no-table
+# src: no /usr/lib/crontab (stat fails): every minute is skipped before the table is read; the log gets only the hourly
+# line, nothing runs. The copy of ROOT_COPY goes and a whiteout hides the tree's table
+-- case
+host: rm "$PWD.overlay/usr/lib/crontab"; : > "$PWD.overlay/usr/lib/.wh.crontab"; : > "$PWD.overlay/usr/lib/cronlog"
+step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /usr/lib/cronlog log"
+expect: exit 0
+expect: file log contains 'Wed Oct 26 04:00:00 1983'
+

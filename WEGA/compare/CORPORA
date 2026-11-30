@@ -31,6 +31,7 @@ scc
 cc
 cpp
 tar
+cron
 make
 strip
 sld
@@ -169,3 +170,9 @@ devnm
 chroot
 link
 unlink
+clist
+lex
+local
+remote
+setmnt
+update
