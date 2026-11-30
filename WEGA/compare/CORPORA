@@ -46,6 +46,7 @@ dosrmdir
 dosrm
 down
 labelit
+getty
 sysgen
 adduser
 dump

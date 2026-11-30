@@ -1,0 +1,174 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/etc/getty",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "getty.c",
+   "orig": "0x0042",
+   "size_orig": 874,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have."
+  },
+  "getname": {
+   "file": "getty.c",
+   "orig": "0x03ac",
+   "size_orig": 240,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "WEGA's erase (backspace, blank, backspace echoed before np is taken back) and the ECHO test moved behind erase and kill; islower/isupper and _tolower of ctype.h (the lda form of c = c-'A'+'a')."
+  },
+  "puts": {
+   "file": "getty.c",
+   "orig": "0x049c",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "putchr": {
+   "file": "getty.c",
+   "orig": "0x04d0",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x03ac",
+    "0x049c"
+   ]
+  },
+  "hangup": {
+   "file": "getty.c",
+   "orig": "0x0504",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "bailout": {
+   "file": "getty.c",
+   "orig": "0x0532",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0504"
+   ]
+  },
+  "utscan": {
+   "file": "getty.c",
+   "orig": "0x054e",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05b8"
+   ]
+  },
+  "rmut": {
+   "file": "getty.c",
+   "orig": "0x05b8",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "register utf, i (Plexus: int); the wtmp open has no mode argument (O_CREAT): a quirk of the original."
+  },
+  "err": {
+   "file": "getty.c",
+   "orig": "0x067a",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x03ac",
+    "0x049c"
+   ]
+  },
+  "hupclr": {
+   "file": "getty.c",
+   "orig": "0x068e",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "typeof": {
+   "file": "ttytype.c",
+   "orig": "0x0694",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06f4"
+   ]
+  },
+  "gettype": {
+   "file": "ttytype.c",
+   "orig": "0x06f4",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "getcl": {
+   "file": "ttytype.c",
+   "orig": "0x070e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

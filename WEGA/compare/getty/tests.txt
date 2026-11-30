@@ -1,0 +1,157 @@
+# The cases of the corpus of getty (compare/getty/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/getty.c, man = src/man/manM/getty.M. t.in is the console input: the login name, then what
+# /etc/login reads (its password: getpass on /dev/tty); at the end of the input login ends. The clock stands still.
+# What is compared: the exit status and the files getty writes (/etc/utmp, /usr/adm/wtmp in the layer). The output is
+# not seen: getty writes to dup(0) of the console, and z8k-emu gives EBADF for a write there (fd 0 of the console is the
+# step's input); so is the output of /etc/login, which getty starts with that descriptor.
+
+== machine base default
+-- case
+machine: console
+machine: user 0 0
+machine: time 436000000
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== name
+# src: the prompt, the name read (echoed by getty: the first table has no ECHO), then /etc/login with the name and "60"
+-- t.in
+nobody
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== name-with-type
+# man: getty line type: the table of the type ('2': 9600 baud); as a tty the line is the console (argp)
+-- t.in
+nobody
+secret
+-- case
+step: getty 2
+stdin: t.in
+expect: exit 0
+
+== name-with-delay
+# man: the third argument (as a tty the second) is the delay, given to login instead of "60"
+-- t.in
+nobody
+secret
+-- case
+step: getty 3 30
+stdin: t.in
+expect: exit 0
+
+== unknown-type
+# src: a type without a table: the first table ('0')
+-- t.in
+nobody
+secret
+-- case
+step: getty z
+stdin: t.in
+expect: exit 0
+
+== xonly
+# src: the type ! only updates utmp and wtmp: hangup with delay 0 (no third argument: 2; here 0): exit 0
+-- case
+step: getty ! 0
+expect: exit 0
+
+# ---- the name (src: getname) --------------------------------------------------------------------------------------
+
+== upper-case
+# src: a name in capitals: lower case for login, upper set (IUCLC, OLCUC, XCASE in the final modes)
+-- t.in
+NOBODY
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== erase
+# src (WEGA): the erase character (backspace) echoes backspace, blank, backspace and takes back one character
+-- t.in
+nobx\010ody
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== erase-at-start
+# src: an erase at the start of the name takes nothing back
+-- t.in
+\010\010nobody
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== kill
+# src: the kill character (^X) echoes CR LF and starts the name again
+-- t.in
+xyz\030nobody
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== blank
+# src: a blank in the name becomes _
+-- t.in
+no body
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== long-name
+# src: 16 characters end the name (name[16])
+-- t.in
+abcdefghijklmnopqrstuvwxyz
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== return
+# src: a name ended by CR: crmod (ICRNL, ONLCR in the final modes)
+-- t.in
+nobody\015secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== nul
+# src: a NUL: getname returns 0, the next table (nname) after sleep 2, prompt again
+-- t.in
+\000nobody
+secret
+-- case
+step: getty
+stdin: t.in
+expect: exit 0
+
+== eof
+# src: the end of the input before a name: err(10): sleep 10, exit 9
+-- case
+step: getty
+stdin: /dev/null
+expect: exit 9
+
+== ctrl-d
+# src: ^D (CEOF): err(6): sleep 6, exit 9
+-- t.in
+\004
+-- case
+step: getty
+stdin: t.in
+expect: exit 9
