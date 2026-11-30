@@ -120,6 +120,7 @@ nice
 mkdir
 dcheck
 clri
+ncheck
 mail
 lorder
 kill

@@ -1,0 +1,152 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/etc/ncheck",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "ncheck.c",
+   "orig": "0x0042",
+   "size_orig": 294,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "check": {
+   "file": "ncheck.c",
+   "orig": "0x0168",
+   "size_orig": 340,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "pass1": {
+   "file": "ncheck.c",
+   "orig": "0x02bc",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0168"
+   ]
+  },
+  "pass2": {
+   "file": "ncheck.c",
+   "orig": "0x0336",
+   "size_orig": 228,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0168"
+   ]
+  },
+  "pass3": {
+   "file": "ncheck.c",
+   "orig": "0x041a",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0168"
+   ]
+  },
+  "dotname": {
+   "file": "ncheck.c",
+   "orig": "0x0530",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0336",
+    "0x041a"
+   ]
+  },
+  "pname": {
+   "file": "ncheck.c",
+   "orig": "0x0562",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x041a",
+    "0x0562"
+   ]
+  },
+  "lookup": {
+   "file": "ncheck.c",
+   "orig": "0x05b4",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02bc",
+    "0x0336",
+    "0x041a",
+    "0x0562"
+   ]
+  },
+  "bread": {
+   "file": "ncheck.c",
+   "orig": "0x0624",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0168",
+    "0x0336",
+    "0x041a",
+    "0x067e"
+   ]
+  },
+  "bmap": {
+   "file": "ncheck.c",
+   "orig": "0x067e",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0336",
+    "0x041a"
+   ]
+  },
+  "getline": {
+   "file": "ncheck.c",
+   "orig": "0x06da",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

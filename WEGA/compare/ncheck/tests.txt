@@ -1,0 +1,106 @@
+# The cases of the corpus of ncheck (compare/ncheck/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/ncheck.M, src = src/cmd/ncheck.c. The file systems are images made by
+# host/tools/wegafs.py (format: as /etc/mkfs; put, mkdir: i-node 3 and on in their order).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== empty
+# man: ncheck filesystem lists the files with their i-numbers: an empty file system has only the name (src: "NAME:")
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: ncheck z.img
+expect: exit 0
+expect: output is 'z.img:\n'
+
+== tree
+# man: every file with its path; directories end in "/."
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W mkdir z.img /d 755 0 0 500000000; python3 $W put z.img /d/b f 644 0 0 500000000; python3 $W mkdir z.img /d/e 755 0 0 500000000; python3 $W put z.img /d/e/c f 644 0 0 500000000
+step: ncheck z.img
+expect: exit 0
+expect: output contains '/d/e/c'
+
+== all-names
+# man: -a lists . and .. too
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W mkdir z.img /d 755 0 0 500000000; python3 $W put z.img /d/b f 644 0 0 500000000
+step: ncheck -a z.img
+expect: exit 0
+expect: output contains '/d/..'
+
+== inumbers
+# man: -i numbers: only the files of these i-numbers
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; for n in a b c d e; do python3 $W put z.img /$n f 644 0 0 500000000; done
+step: ncheck -i 4 6 z.img
+expect: exit 0
+expect: output contains '/b'
+
+== inumbers-end
+# src: -i takes numbers up to the first argument whose atol is 0
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; for n in a b c; do python3 $W put z.img /$n f 644 0 0 500000000; done
+step: ncheck -i 3 -a z.img
+expect: exit 0
+
+== special
+# man: -s only device files and set-user-id files
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 0 0 500000000; python3 $W put z.img /su f 4755 0 0 500000000; python3 $W put z.img /sg f 2755 0 0 500000000
+step: ncheck -s z.img
+expect: exit 0
+expect: output contains '/su'
+
+== several
+# man: [filesystem]: every argument in its order
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W format y.img 200 500000000
+step: ncheck z.img y.img
+expect: exit 0
+expect: output is 'z.img:\ny.img:\n'
+
+== many
+# src: the hash table and the directory blocks: many files in several directories
+-- f
+data
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 400 500000000; for d in d1 d2 d3; do python3 $W mkdir z.img /$d 755 0 0 500000000; for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40; do python3 $W put z.img /$d/file$n f 644 0 0 500000000; done; done
+step: ncheck z.img
+expect: exit 0
+expect: output contains '/d3/file40'
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== bad-flag
+# src: an unknown flag: "ncheck: bad flag x", counted in the exit status; the file system is listed still
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: ncheck -x z.img
+expect: exit 1
+expect: output contains 'ncheck: bad flag x'
+
+== cannot-open
+# src: "ncheck: cannot open NAME", counted; the next file system goes on
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: ncheck nosuch z.img
+expect: exit 1
+expect: output contains 'ncheck: cannot open nosuch'
+
+== read-error
+# src: a block beyond the image (an i-list larger than the file): "ncheck: read error N"
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_isize=200
+step: ncheck z.img
+expect: output contains 'ncheck: read error'
