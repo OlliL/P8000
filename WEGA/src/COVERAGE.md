@@ -133,7 +133,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/stty` | binary E707 | `src/cmd/stty.c` | exact | cc | libc-v15.a |
 | `bin/su` | binary E707 | `src/cmd/su.c` | exact | ccv1 | libc-v4.a |
 | `bin/sum` | binary E707 | `src/cmd/sum.c` | exact | ccv0 | libc-v1.a |
-| `bin/sync` | binary E707 | `src/cmd/sync.c` | exact | cc | libc.a |
+| `bin/sync` | binary E707 | `src/cmd/sync.c` | exact | cc | libc-v1.a |
 | `bin/tail` | binary E707 | `src/cmd/tail.c` | exact | ccv0 | libc-v1.a |
 | `bin/tar` | binary E707 | `src/cmd/tar.c` | exact | cc | libc.a |
 | `bin/tee` | binary E707 | `src/cmd/tee.c` | exact | ccv1 | libc-v4.a |
@@ -193,7 +193,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/kdb` | binary E707 | - | todo | D12 new?, D1 slots | - |
 | `etc/killall` | text | `src/cmd/killall.sh` | exact | - | - |
 | `etc/labelit` | binary E707 | `src/cmd/labelit.c` | exact | ccv1 | libc-v16.a |
-| `etc/link` | binary E707 | `src/cmd/link.c` | exact | ccv0 | libc-v6.a |
+| `etc/link` | binary E707 | `src/cmd/link.c` | exact | ccv0 | libc-v1.a |
 | `etc/login` | binary E707 | `src/cmd/login.c` | exact | ccv1 | libc-v9.a |
 | `etc/makelost+found` | text | `src/cmd/makelost+found.sh` | exact | - | - |
 | `etc/makewhatis` | text | `src/cmd/makewhatis.sh` | exact | - | - |
@@ -223,7 +223,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/ttytype` | text | `src/etc/ttytype` | exact | - | - |
 | `etc/umfs` | text | `src/cmd/mfs.sh` | exact | - | - |
 | `etc/umount` | binary E707 | `src/cmd/umount.c` | exact | ccv1 | libc-v9.a |
-| `etc/unlink` | binary E707 | `src/cmd/unlink.c` | exact | ccv0 | libc-v6.a |
+| `etc/unlink` | binary E707 | `src/cmd/unlink.c` | exact | ccv0 | libc-v1.a |
 | `etc/update` | binary E707 | `src/cmd/update.c` | exact | ccv1 | libc-v9.a |
 | `etc/upkeep` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `etc/wall` | binary E707 | `src/cmd/wall.c` | exact | ccv0 | libc-v1.a |
