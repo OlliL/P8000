@@ -18,6 +18,20 @@ const char *fdpath(int fd, char *buf, size_t n)
 #endif
 }
 
+/* macOS: the default volume is case-insensitive, and the guest programs make names that differ only in case (the cc driver:
+ * cc.PID.s and cc.PID.S in /tmp): they are one file there and the passes overwrite each other's (codgen: "local ascii table
+ * overflow"). A warning for a directory the guest works in (what: its name for the message), once per directory. */
+void host_check_case(const char *dir, const char *what)
+{
+#ifdef __APPLE__
+	if (dir && *dir && !getenv("Z8K_NOCASEWARN") && pathconf(dir, _PC_CASE_SENSITIVE) == 0)
+		fprintf(stderr, "z8k-emu: warning: %s %s is on a case-insensitive volume: names that differ only in case "
+			"(cc.N.s and cc.N.S) are one file there; use a case-sensitive one (Z8K_TMPDIR, host/tools/macvol.sh)\n", what, dir);
+#else
+	(void)dir; (void)what;
+#endif
+}
+
 /* close of a proc model's socket: end the stream and wait until the model has ended its side (its files are written).
  * macOS (XNU): a shutdown(SHUT_WR) sometimes does not wake the model blocked in its read (measured: lost wakeup, 4 of 8 test
  * processes in 15000 rounds hang, a close of the whole end never). So if the end of the stream does not come, this end is closed

@@ -855,6 +855,10 @@ written in C. Details and limits: `z8k-emu/README.md`.
 `make all` and `make checkall` run on macOS and Linux; what differs is guarded by `__APPLE__`, a shim or `uname`.
 
 - Volume: `checkall.sh` makes and mounts a case-sensitive APFS image (`host/tools/macvol.sh`) for the corpus store and CHECK_TMP.
+  The default volume is case-insensitive: the cc driver keeps `cc.PID.s` (assembler) and `cc.PID.S` (symbol table) side by side
+  (in the guest /tmp without `-:d`), one file there, so codgen stops with "local ascii table overflow" or "error in reading symbol
+  table file" (measured 2026-11-30: `cc -s tail.c` with ROOT/tmp on the default volume; fine with `Z8K_TMPDIR` on the image).
+  z8k-emu warns when its /tmp or working directory is on such a volume (`host_check_case`; `Z8K_NOCASEWARN=1` silences it).
   It is mounted `noatime`: with atime updates the host sets the atime of a file to today while the guest clock is 1989, `find -atime +N`
   in `man.dbmgr` then never matches and the csh loop of the mandbmgr corpus runs without end.
 - Shims for what BSD lacks (`host/tools/shim/`: timeout, touch -d, stat, wc, od; PATH only on macOS); `sed` has no newline in the

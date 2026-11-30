@@ -39,6 +39,11 @@ int main(int argc, char **argv)
 		else
 			snprintf(t, sizeof t, "%s/tmp", root);
 		mkdir(t, 0777);
+		host_check_case(t, "the guest /tmp");
+	}
+	{
+		char cwd[1024];
+		if (getcwd(cwd, sizeof cwd)) host_check_case(cwd, "the working directory");
 	}
 	{
 		const char *f = getenv("Z8K_ROOTLOG");
