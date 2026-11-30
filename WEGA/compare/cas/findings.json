@@ -981,5 +981,6 @@
    "orig": "0x9638",
    "status": "exact"
   }
- }
+ },
+ "note": "byte-identical since 2026-11-14 (checkall), all 152 functions exact, compiler sccvc (host/OLDCC.md, \"The old scc of cas\"). Open, not for the bytes: jpr keeps its odd loop `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the natural `for (p = list; p; ...)` has 12 lines under OLD_D50/D51: the classic inversion at the step label must not be made; two limits of the inversion tried, both change other modules: OLDCC_LOG 2026-11-14); OLD_D45, D20S, D49, D50, D51 have one witness each (OLDCC.md, section 3, at each switch). The search for jpr: OLDCC_LOG \"cas jpr\", scripts host/recon/poptveto/README.md."
 }

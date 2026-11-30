@@ -492,7 +492,7 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   The rule is the assembler: the PLZ assembler /bin/as writes the symbols in the slot order of its hash table, and so did
   the assembler of many programs of v0 and v0p: the old cas `-H` (`PLZ` of the Makefiles; OLDCC.md D17).
   Remedy for those: the historical declaration order and `$(PLZ)` in the rule (dcheck, cpp, pwd, tail, file, find, mkstr,
-  whereis, bc, chmod, clri, sum); `host/recon/asorder.py FILE.s NAMES` tells the order a source gives. A program whose
+  whereis, bc, chmod, clri, sum, cron); `host/recon/asorder.py FILE.s NAMES` tells the order a source gives. A program whose
   bss is not the PLZ order in any layout (more increasing runs of slots than modules: ranlib, chkout, clist, cparse,
   codgen, popt) keeps the declarations in the order of the original, without `-H`.
 Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, mkstr f0042, more

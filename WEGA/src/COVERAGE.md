@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 41 | 0 | 0 | 12 | 14 |
+| [etc](#etc) | 67 | 43 | 0 | 0 | 11 | 13 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 974 | 0 | 8 | 132 | 83 |
+| **all** | 1197 | 976 | 0 | 8 | 131 | 82 |
 
 <a id="root"></a>
 ## root
@@ -171,7 +171,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/chog` | binary E707 | - | todo | D12 old, D1 slots | - |
 | `etc/chroot` | binary E707 | `src/cmd/chroot.c` | exact | ccv1 | libc-v4.a |
 | `etc/clri` | binary E707 | `src/cmd/clri.c` | exact | ccv0 | libc-v1.a |
-| `etc/cron` | binary E707 | `tmp/sys3/usr/src/cmd/cron.c` | sys3 | D12 -, D1 tight | - |
+| `etc/cron` | binary E707 | `src/cmd/cron.c` | exact | ccv0 | libc-v1.a |
 | `etc/cshprofile` | text | `src/etc/cshprofile` | exact | - | - |
 | `etc/datem` | binary E707 | - | todo | D12 old, D1 slots | - |
 | `etc/dcheck` | binary E707 | `src/cmd/dcheck.c` | exact | ccv0 | libc-v1.a |
@@ -224,7 +224,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/umfs` | text | `src/cmd/mfs.sh` | exact | - | - |
 | `etc/umount` | binary E707 | `tmp/sys3/usr/src/cmd/umount.c` | sys3 | D12 -, D1 slots | - |
 | `etc/unlink` | binary E707 | `src/cmd/unlink.c` | exact | ccv0 | libc-v6.a |
-| `etc/update` | binary E707 | - | todo | D12 -, D1 - | - |
+| `etc/update` | binary E707 | `src/cmd/update.c` | exact | ccv1 | libc-v9.a |
 | `etc/upkeep` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `etc/wall` | binary E707 | `tmp/sys3/usr/src/cmd/wall.sh` | sys3 | D12 -, D1 tight | - |
 | `etc/whois` | text | `src/etc/whois` | exact | - | - |

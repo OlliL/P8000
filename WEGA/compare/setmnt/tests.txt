@@ -109,7 +109,7 @@ expect: exit 0
 
 == forty-one
 # src: a line more than NMOUNT finds no free entry but is counted: the write takes 41 entries from mtab, the last 70 bytes
-# from the bss behind the table (a quirk of the original, KNOWLEDGE.md)
+# from the bss behind the table (a quirk of the original, KNOWLEDGE.md); the shipped build writes 40 (fixed() of corpus.py)
 /dev/md0 /m0
 /dev/md1 /m1
 /dev/md2 /m2

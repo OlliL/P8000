@@ -1,5 +1,5 @@
 {
- "commit": "2922d540",
+ "commit": "6523c2bf",
  "defined_not_used": [],
  "modules": {
   "src/cmd/chgrp.o": {
@@ -939,6 +939,18 @@
    "OLD_D62": {},
    "OLD_D8L": {}
   },
+  "src/cmd/setmnt.o": {
+   "OLD_D1": {},
+   "OLD_D12": {},
+   "OLD_D20": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
   "src/cmd/sh/args.o": {
    "OLD_D1": {
     "_copyargs": 6,
@@ -1490,6 +1502,18 @@
    "OLD_D12": {
     "(data)": 26
    },
+   "OLD_D20": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/update.o": {
+   "OLD_D1": {},
+   "OLD_D12": {},
    "OLD_D20": {},
    "OLD_D3": {},
    "OLD_D3B": {},

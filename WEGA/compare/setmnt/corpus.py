@@ -14,6 +14,15 @@ PROG = 'setmnt'
 CANDIDATES = {'wega': 'src/cmd/setmnt'}
 TIMEOUT = 60
 ROOT_COPY = ['etc/mnttab']	# setmnt writes it anew
+NMOUNT, ENTRY = 40, 70	# src/cmd/setmnt.c, struct mnttab
+
+
+def fixed(name, data):
+    """the table as the setmnt of the shipped build writes it (-DSHIPPED): at most NMOUNT entries, where the original writes
+    one more entry per line beyond them, from the bss behind the table (KNOWLEDGE.md, "Quirks fixed in the shipped build")"""
+    if name == 'mt':
+        return data[:NMOUNT * ENTRY]
+    return data
 
 
 def generate(g):

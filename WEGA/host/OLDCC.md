@@ -40,7 +40,9 @@ peephole optimizer (descends from the Plexus `c2`); cas decides the jump forms.
   v1 runs `/bin/cas`. cpp, gopt, ld, crt0.o and libc.a are the shipped ones.
 - `make -C host oldroot` builds all of them and installs them into a tree of symbolic links to the WEGA tree
   (`host/tools/oldroot.sh`, default `tmp/oldroot`, bin and lib real directories, guest /tmp shared). Then
-  `z8k-emu -r <oldroot> /bin/ccv0p -c -O foo.c`.
+  `z8k-emu -r <oldroot> /bin/ccv0p -c -O foo.c`. After the checkout moved, the tree is made again (else `sccvc` cannot
+  load `/lib/cpp`); a pass changed in the sources is old in it until then (the old cas: `make oldinstall PREFIX=<oldroot>`
+  in `src/cmd/cas`). A copy of it per parallel run: its `tmp` is a symbolic link into the WEGA tree, each copy needs its own.
 - The switches of codgen are set in `codgen/oldcc.h`, the version Makefile names only `OLD_V0` or `OLD_V0P`: the native
   cc takes about 160 characters of -D options.
 
@@ -642,7 +644,7 @@ The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 
 | Group | Programs | Evidence |
 |---|---|---|
-| PLZ, proven | dcheck, cpp, pwd, tail, file, find, mkstr, whereis, bc | the historical order byte-identical only with `-H` |
+| PLZ, proven | dcheck, cpp, pwd, tail, file, find, mkstr, whereis, bc, cron | the historical order byte-identical only with `-H` |
 | PLZ, fits | chmod, clri, sum | the order is the historical one: identical with and without `-H` |
 | not PLZ, proven | ranlib, chkout, clist, codgen/scodgen, cparse/scparse, popt/spopt | more increasing runs of slots than modules (cparse, popt: counted without collisions) |
 | not decidable | cat, echo, echo2, env, gets, kill, link, mkdir, nohup, printenv, sleep, unlink | fewer than two commons of their own |

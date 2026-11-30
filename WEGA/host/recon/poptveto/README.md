@@ -49,3 +49,24 @@ function with the original (`compare/cas/FUNC_orig.txt`, made by `jfast.py ref F
 model run; the count equals strictcmp's for jpr. `fveto.py SPOPT RAW.s DEPTH` is the veto search on top of it (8 small
 roots holding only `lib/vc/spopt` and `tmp/`; set `FVETO_DIR`). The full model (`condrun.py`) is still needed to see
 whether a rule loses other functions.
+
+## The scripts of the last step (2026-11-14, `s1114/`)
+
+From `compare/cas/HANDOFF.md`, sections 10 and 11 (the file is gone, 2026-11-30). Set the scratch path in each script
+(written `/tmp/SCRATCH`); give each slot its own OLDROOT copy (its `tmp` is a symbolic link into the WEGA root) and run
+spopt under `timeout -s KILL` (a looping spopt keeps running after a plain timeout).
+
+- `pb.sh NAME "DEFINES"` with `PPY=` one of: `liv.py` (`-DLIV`: rule LIV in the loop inversion of codemove), `win.py`
+  (`-DRJ_WIN=24`, optional `-DRJ_INSIDE`, `-DRJ_DBG`: rule WIN in the block move), `all.py` (`-DVETO -DLIV`: `vpatchX.py`
+  and `liv.py`), `lw.py` (`liv.py` and `win.py`).
+- `ev.py SPOPT RAW.s [n ...]`: one veto run, the lines and the event list; `lab.py SPOPT RAW.s M111 M105 ...`: vetoes by
+  event type and label (first occurrence each); `zeros.py SPOPT RAW.s DEPTH`: every veto set that gives 0.
+- `rawcmp.sh` (`model.sh` has the idea): a spopt variant on the raw code (`sccvc -S`) of all 28 modules of cas, assembled
+  with `host/cas/casold`, the objects compared with those of the committed spopt (10 s): the fast test whether a rule
+  changes another module.
+- jpr exact by a veto popt, to repeat: `PPY=s1114/all.py pb.sh vx "-DOLD_D13 -DOLD_D45 -DOLD_D20S -DOLD_D49 -DVETO -DLIV"`,
+  then `ev.py o_vx/lib/vc/spopt gd/jpr.s 3 4 5` prints `lines 0` (gd/jpr.s: `sccvc -S` of the form
+  `jpr_adb_plain_goto_done.c.txt`; the three vetoes M111, M105, M110). Without vetoes: `PPY=s1114/lw.py pb.sh w24
+  "-DOLD_D13 -DOLD_D45 -DOLD_D20S -DOLD_D49 -DLIV -DRJ_WIN=24"`, `jfast.py o_w24/lib/vc/spopt gd/jpr.s jpr` prints 0.
+  What went into the tree: OLD_D50 (LIV) and OLD_D51 (the three refusals, narrower than WIN; `host/OLDCC.md`).
+

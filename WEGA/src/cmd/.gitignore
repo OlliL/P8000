@@ -217,3 +217,5 @@
 /devnm
 /dcheck
 /setmnt
+/update
+/cron

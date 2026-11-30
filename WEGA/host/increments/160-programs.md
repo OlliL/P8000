@@ -27,7 +27,7 @@ Everything below is meant without what belongs to PLZ (increment 170).
 
 - 2026-11-15: bin 25 of 111 exact, usr/bin 10 of 145, etc 33 of 67, usr/lib 1 of 197 (counts include text files, 130).
 - The tool chain is done except `yacc` and the PLZ tools (`gopt` byte-identical since 2026-11-21) (`host/HANDOFF_wega_disasm.md`, inventory);
-  `/bin/cas` is byte-identical, left there: the natural `for` loop of jpr (`compare/cas/HANDOFF.md`).
+  `/bin/cas` is byte-identical, left there: the natural `for` loop of jpr (`compare/cas/findings.json`, note).
 
 ## Steps
 

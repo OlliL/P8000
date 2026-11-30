@@ -443,7 +443,7 @@ One field per line; a line starting with `#` is a comment.
 | `expect: file PATH same-as OTHER` | Two files of the directory are equal (or `in/FILE` of a hand-written case). |
 | `expect: missing PATH` | The file is gone afterwards. |
 | `machine: console [keep]` | The minimal terminal: stdin and stdout of every step are the console (`isatty`, `ttyname` give `/dev/console`, the tty ioctls work). Needed by programs that run only on the system console (getud, putud, format). Its settings belong to one process; `keep`: to the case (every process and step sees what one of them set: stty). |
-| (corpus.py) `ROOT_COPY = ['etc/mnttab']` | Files of the tree a case changes: every case gets a copy of its own in its layer over ROOT. |
+| (corpus.py) `ROOT_COPY = ['etc/mnttab']` | Files of the tree a case changes: every case gets a copy of its own in its layer over ROOT. The layer is not compared and `expect: file` sees the case directory only: a further step copies the file there (`step: /bin/cp /etc/mnttab mt`). A `host:` line finds the layer at `"$PWD.overlay"` (a file without write permission: `host: chmod 444 "$PWD.overlay/etc/mnttab"` with `machine: user 100 100`). Example: `compare/setmnt`. |
 | (corpus.py) `INSTALLED = True` | The candidate lies at its place in the tree (`ORIG` and the paths of `ALIASES`) in a layer over ROOT that every case has (z8k-emu `Z8K_OVERLAY`); the steps call it by that path (`step: /etc/mfs`). A shell script is run as `execvp()` of the libc does it (`whichshell`): by `/bin/csh` when its first byte is `#`, else by `/bin/sh`, with `$0` that path. What a case writes into a directory of the layer stays in the layer (the tree is not changed). |
 | `machine: drive N FILE [ro]` | Floppy drive N (0..3) is the image FILE of the case directory (`ro`: write protected for the 8-bit part): every `/dev/fd*`, `/dev/rfd*` of that drive reads and writes it. A UDOS disk is made by `host: python3 $WEGA_HOST/tools/udosfs.py format FILE` (and filled with `udosfs.py put`). |
 | `operator: [at 'TEXT'] [insert driveN FILE] [type 'TEXT']` | (after a `step:`, any number, in order) What the operator does when TEXT has appeared in the step's output (after the text of the action before; without `at`: when the step starts): puts the disk FILE of the case into drive N (it stays there for the next steps), types TEXT on the standard input (`\n` a newline). The step's stdin stays open until the last action. Example: `compare/tar/tests.txt`, the disks cases (an archive over two disks). |
@@ -452,7 +452,7 @@ One field per line; a line starting with `#` is a comment.
 | `machine: device NAME BACKEND [excl] [console]` | A device of WEGA's `/dev` with a backend of the emulator (`image:FILE` of the case directory, `host:`, `proc:`, `console`; `host/z8k-emu/README.md`). The disks: `md2` and `rmd2` are one partition. |
 | `machine: kernel`, `segment`, `ram`, `set`, `raw`, `proc`, `inode`, `file`, `text`, `tty`, `regs`, `dump` | The memory of the machine: the kernel's tables as the case describes them (`host/tools/mkmachine.py`: the words of each kind; the layouts of the structures measured with the kernel's compiler, `kernel_layout.json`; the symbols and the initialized data from `/wega`). `/dev/mem`, `/dev/kmem` and the swap partition read it, `dump FILE` writes it as a crash dump into the case directory (`ps -k`, `pstat`). Example: the template `dump` of `compare/ps/tests.txt`. Every machine has its memory (without such a line the kernel's data of `/wega`) and in it the live process table: the guest processes of the run. |
 | `machine: mount DEV DIR` | A file system mounted when the machine starts (the device of the files below DIR, st_dev); without one WEGA's md2 /, md0 /usr, md3 /tmp. |
-| `machine: pids` | The process numbers of a step are the same in every run (100, then by the tree of forks): passwd's salt, the temporary names of a program. |
+| `machine: pids` | The process numbers of a step are the same in every run (100, then by the tree of forks): passwd's salt, the temporary names of a program. `pids.N/log` of the run's machine directory (`-k`, or `--show`: `CORPUS_TMP/corpusrun/NAME/show/run.0.machine`) names them. A `kill` reaches only a process of the same step (one of an earlier step goes to `kill.log` only): a daemon is started and killed in one shell step (`compare/update`). |
 | `machine: time SECONDS` | The clock of the guest stands at SECONDS since 1970: times a program writes or prints do not change between the runs. |
 | `signal: SIG after SECONDS` / `signal: SIG at 'TEXT'` | (after a `step:`) The signal SIG (a WEGA name: `HUP INT QUIT ILL TRAP IOT EMT FPE KILL BUS SEGV SYS PIPE ALRM TERM USR1 USR2 CLD PWR`, or its number) goes to the process group of the step, as ^C of a terminal: after SECONDS, or as soon as TEXT has appeared in its output (stdout through a pipe is buffered: TEXT is found only when the program flushes it). The step's stdin stays open until then, so a program that reads waits. The program's handlers run as on WEGA. A step killed by a signal records `exit=-N` with the WEGA number N (`expect: exit -3`). Example: `compare/dc/tests.txt`, cases `interrupt` and `sigquit`. |
 | `machine: user UID GID` | The steps run as the WEGA user UID with group GID (0 is root) whatever the host user is: the emulator decides permissions by the kernel's rules, the files of the case belong to UID, GID, those of the tree to root (`host/z8k-emu/README.md`, "Users"). A native candidate (`host`) runs as the host user: it does not run these cases (the summary line counts them apart). The candidate gets the owner the original has in the tree (root): a set-user-id program (mv, rmdir) is root as on WEGA. Examples: the user cases of `compare/tar/tests.txt`, `mv`, `rm`, `rmdir`, `compare/ar/cases/user*`. |
@@ -634,9 +634,13 @@ changes between runs makes a case unstable or a false difference:
 ### What must not become a case
 
 Behaviour that depends on the **memory layout of the binary** – writing past an array, reading uninitialised memory
-that differs in every build. The shipped build is compiled differently and cannot show the same garbage. Such
-behaviour is recorded as a bug in `host/KNOWLEDGE.md` and named in the head comment of `corpus.py` ("Not in the
-corpus: …").
+that differs in every build – as it is: the shipped build is compiled differently and cannot show the same garbage.
+Such a quirk is fixed in the source under `#ifdef SHIPPED` (the byte-identical build keeps it), recorded in
+`host/KNOWLEDGE.md`, "Quirks fixed in the shipped build", and its case compares the candidates with the original's
+result as the fixed program gives it: `fixed:` of the case or `fixed()` of `corpus.py` (section 8; examples:
+`compare/setmnt` forty-one, `compare/tar`, `compare/dcheck`). A local run against the byte-identical build shows such a
+case as a difference; the shipped build (`CORPUS_BIN_WEGA`) or checkall is its test. Behaviour no fix makes defined is
+named in the head comment of `corpus.py` ("Not in the corpus: …").
 
 Behaviour the emulator cannot provide yet (a terminal, a device) is also listed there, until the model exists.
 
@@ -689,6 +693,11 @@ directories (`CORPUS_TMP/corpusrun/NAME/wega/CASE.0`) and look at the files.
 
 **A step ends with `exit=-999` and `timeout`** – it ran longer than `TIMEOUT`. A loop in the case? (In dc, `[lyx]sy lyx`
 loops for ever: a tail call does not nest.)
+
+**`processes left running after the last step`** – the case left a process behind (a daemon); the runner kills it after
+20 s, and the case is wrong. Stop it inside the case (`machine: pids`, section 8). Never `kill` a number the run does not
+have: `kill 0` (a wrong word as the number) ends the whole run and leaves its processes; one that ignores TERM (update) is
+ended by `kill -9` with its host PID.
 
 **`CASE …: unknown field` / `unknown expect`** – a typing error in the case, or a quoting problem: `expect: output
 contains unable to open` has too many words; write `'unable to open'`.

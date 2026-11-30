@@ -1,5 +1,5 @@
 {
- "commit": "2922d540",
+ "commit": "6523c2bf",
  "defined_not_used": [],
  "modules": {
   "src/cmd/bc/bc.o": {
@@ -260,6 +260,69 @@
    "OLD_D5S": {
     "_main": 7
    },
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/cron.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 74
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_cmp": 17,
+    "_ex": 7,
+    "_number": 8
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {
+    "_init": 3
+   },
+   "OLD_D1R": {
+    "_cmp": 4,
+    "_number": 4
+   },
+   "OLD_D2C": {
+    "_ex": 7
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_cmp": 34
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_cmp": 8,
+    "_init": 92,
+    "_main": 26,
+    "_number": 10
+   },
+   "OLD_D2T": {
+    "_cmp": 34
+   },
+   "OLD_D2W": {
+    "_init": 6,
+    "_main": 3
+   },
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_number": 4
+   },
+   "OLD_D5S": {},
    "OLD_D5T": {},
    "OLD_D6C": {},
    "OLD_D6D": {},

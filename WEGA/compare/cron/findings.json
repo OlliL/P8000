@@ -1,0 +1,97 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/etc/cron",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "cron.c",
+   "orig": "0x0042",
+   "size_orig": 496,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "cmp": {
+   "file": "cron.c",
+   "orig": "0x0232",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "slp": {
+   "file": "cron.c",
+   "orig": "0x02ec",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ex": {
+   "file": "cron.c",
+   "orig": "0x0318",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "init": {
+   "file": "cron.c",
+   "orig": "0x039c",
+   "size_orig": 862,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "number": {
+   "file": "cron.c",
+   "orig": "0x06fa",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x039c"
+   ]
+  }
+ },
+ "libc": "src/lib/libc-v1.a",
+ "note": "exact 2026-11-30: System III cron.c with the WEGA SCCS line; ccv0 with -H (the PLZ order of the bss: without -H 38 bytes differ), ccv1r and ccv0p not; libc-v1 with puts 0_1 and setuid added (owner 2026-11-30)"
+}

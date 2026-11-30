@@ -453,7 +453,7 @@ Ein Feld pro Zeile; eine Zeile, die mit `#` beginnt, ist ein Kommentar.
 | `expect: file PFAD same-as ANDERE` | Zwei Dateien des Verzeichnisses sind gleich (oder `in/DATEI` eines handgeschriebenen Falls). |
 | `expect: missing PFAD` | Die Datei ist hinterher weg. |
 | `machine: console [keep]` | Das minimale Terminal: stdin und stdout jedes Schritts sind die Konsole (`isatty`, `ttyname` liefern `/dev/console`, die tty-ioctls funktionieren). Nötig für Programme, die nur an der Systemkonsole laufen (getud, putud, format). Ihre Einstellungen gehören einem Prozess; `keep`: dem Fall (jeder Prozess und Schritt sieht, was einer davon gesetzt hat: stty). |
-| (corpus.py) `ROOT_COPY = ['etc/mnttab']` | Dateien des Baums, die ein Fall ändert: jeder Fall bekommt eine eigene Kopie in seiner Schicht über ROOT. |
+| (corpus.py) `ROOT_COPY = ['etc/mnttab']` | Dateien des Baums, die ein Fall ändert: jeder Fall bekommt eine eigene Kopie in seiner Schicht über ROOT. Die Schicht wird nicht verglichen, und `expect: file` sieht nur das Fallverzeichnis: ein weiterer Schritt kopiert die Datei dorthin (`step: /bin/cp /etc/mnttab mt`). Eine `host:`-Zeile findet die Schicht unter `"$PWD.overlay"` (eine Datei ohne Schreibrecht: `host: chmod 444 "$PWD.overlay/etc/mnttab"` mit `machine: user 100 100`). Beispiel: `compare/setmnt`. |
 | (corpus.py) `INSTALLED = True` | Der Kandidat liegt an seinem Platz im Baum (`ORIG` und die Pfade von `ALIASES`) in einer Schicht über ROOT, die jeder Fall hat (z8k-emu `Z8K_OVERLAY`); die Schritte rufen ihn über diesen Pfad auf (`step: /etc/mfs`). Ein Shell-Skript startet `/bin/sh` mit `$0` = diesem Pfad, wie WEGAs sh. Was ein Fall in ein Verzeichnis der Schicht schreibt, bleibt in der Schicht (der Baum ändert sich nicht). |
 | `machine: drive N DATEI [ro]` | Diskettenlaufwerk N (0..3) ist das Image DATEI im Fallverzeichnis (`ro`: für den 8-Bit-Teil schreibgeschützt): jedes `/dev/fd*`, `/dev/rfd*` dieses Laufwerks liest und schreibt es. Eine UDOS-Diskette macht `host: python3 $WEGA_HOST/tools/udosfs.py format DATEI` (gefüllt mit `udosfs.py put`). |
 | `operator: [at 'TEXT'] [insert driveN DATEI] [type 'TEXT']` | (nach einem `step:`, beliebig viele, der Reihe nach) Was der Bediener tut, wenn TEXT in der Ausgabe des Schritts erschienen ist (nach dem Text der Aktion davor; ohne `at`: wenn der Schritt beginnt): legt die Diskette DATEI des Falls in Laufwerk N (sie bleibt für die nächsten Schritte darin), tippt TEXT auf die Standardeingabe (`\n` ein Zeilenende). Die Standardeingabe des Schritts bleibt bis zur letzten Aktion offen. Beispiel: `compare/tar/tests.txt`, die disks-Fälle (ein Archiv über zwei Disketten). |
@@ -462,7 +462,7 @@ Ein Feld pro Zeile; eine Zeile, die mit `#` beginnt, ist ein Kommentar.
 | `machine: device NAME BACKEND [excl] [console]` | Ein Gerät aus WEGAs `/dev` mit einem Backend des Emulators (`image:DATEI` im Fallverzeichnis, `host:`, `proc:`, `console`; `host/z8k-emu/README.md`). Die Platten: `md2` und `rmd2` sind eine Partition. |
 | `machine: kernel`, `segment`, `ram`, `set`, `raw`, `proc`, `inode`, `file`, `text`, `tty`, `regs`, `dump` | Der Speicher der Maschine: die Tabellen des Kernels, wie der Fall sie beschreibt (`host/tools/mkmachine.py`: die Wörter jeder Art; die Layouts der Strukturen mit dem Compiler des Kernels gemessen, `kernel_layout.json`; die Symbole und die initialisierten Daten aus `/wega`). `/dev/mem`, `/dev/kmem` und die Swap-Partition lesen ihn, `dump DATEI` schreibt ihn als Crash-Dump ins Fallverzeichnis (`ps -k`, `pstat`). Beispiel: die Vorlage `dump` in `compare/ps/tests.txt`. Jede Maschine hat ihren Speicher (ohne eine solche Zeile die Kerneldaten aus `/wega`) und darin die lebende Prozesstabelle: die Gastprozesse des Laufs. |
 | `machine: mount GERÄT VERZ` | Ein Dateisystem, das beim Start der Maschine eingehängt ist (das Gerät der Dateien unter VERZ, st_dev); ohne eine solche Zeile WEGAs md2 /, md0 /usr, md3 /tmp. |
-| `machine: pids` | Die Prozessnummern eines Schritts sind in jedem Lauf gleich (100, dann nach dem Baum der Forks): das Salz von passwd, die temporären Namen eines Programms. |
+| `machine: pids` | Die Prozessnummern eines Schritts sind in jedem Lauf gleich (100, dann nach dem Baum der Forks): das Salz von passwd, die temporären Namen eines Programms. `pids.N/log` im Maschinenverzeichnis des Laufs (`-k`, oder `--show`: `CORPUS_TMP/corpusrun/NAME/show/run.0.machine`) nennt sie. Ein `kill` erreicht nur einen Prozess desselben Schritts (einer aus einem früheren Schritt landet nur in `kill.log`): ein Daemon wird in einem Shell-Schritt gestartet und beendet (`compare/update`). |
 | `machine: time SEKUNDEN` | Die Uhr des Gasts steht auf SEKUNDEN seit 1970: Zeiten, die ein Programm schreibt oder ausgibt, ändern sich zwischen den Läufen nicht. |
 | `signal: SIG after SEKUNDEN` / `signal: SIG at 'TEXT'` | (nach einem `step:`) Das Signal SIG (ein WEGA-Name: `HUP INT QUIT ILL TRAP IOT EMT FPE KILL BUS SEGV SYS PIPE ALRM TERM USR1 USR2 CLD PWR`, oder seine Nummer) geht an die Prozessgruppe des Schritts, wie ^C eines Terminals: nach SEKUNDEN, oder sobald TEXT in seiner Ausgabe erschienen ist (stdout in eine Pipe ist gepuffert: TEXT wird erst gefunden, wenn das Programm ihn ausschreibt). Die Standardeingabe des Schritts bleibt bis dahin offen, ein lesendes Programm wartet also. Die Handler des Programms laufen wie unter WEGA. Ein durch ein Signal beendeter Schritt steht mit `exit=-N` und der WEGA-Nummer N im Protokoll (`expect: exit -3`). Beispiel: `compare/dc/tests.txt`, Fälle `interrupt` und `sigquit`. |
 | `machine: user UID GID` | Die Schritte laufen als WEGA-Benutzer UID mit Gruppe GID (0 ist root), egal welcher Host-Benutzer: der Emulator entscheidet die Rechte nach den Regeln des Kernels, die Dateien des Falls gehören UID, GID, die des Baums root (`host/z8k-emu/README.md`, "Users"). Ein nativer Kandidat (`host`) läuft als Host-Benutzer: er läuft diese Fälle nicht (die Zusammenfassung zählt sie gesondert). Der Kandidat bekommt den Besitzer, den das Original im Baum hat (root): ein set-user-id-Programm (mv, rmdir) ist root wie unter WEGA. Beispiele: die user-Fälle von `compare/tar/tests.txt`, `mv`, `rm`, `rmdir`, `compare/ar/cases/user*`. |
@@ -649,9 +649,14 @@ Alles, was sich zwischen Läufen ändert, macht einen Fall instabil oder erzeugt
 ### Was kein Fall werden darf
 
 Verhalten, das vom **Speicherlayout des Binarys** abhängt – Schreiben über ein Array hinaus, Lesen von nicht
-initialisiertem Speicher, der in jedem Build anders ist. Der shipped build ist anders übersetzt und kann nicht denselben
-Datenmüll zeigen. Solches Verhalten wird als Fehler in `host/KNOWLEDGE.md` eingetragen und im Kopfkommentar von
-`corpus.py` genannt („Not in the corpus: …").
+initialisiertem Speicher, der in jedem Build anders ist – so wie es ist: der shipped build ist anders übersetzt und kann
+nicht denselben Datenmüll zeigen. Ein solcher Quirk wird in der Quelle unter `#ifdef SHIPPED` behoben (der bytegleiche
+Build behält ihn), in `host/KNOWLEDGE.md`, „Quirks fixed in the shipped build", eingetragen, und sein Fall vergleicht die
+Kandidaten mit dem Ergebnis des Originals, wie es das behobene Programm liefert: `fixed:` im Fall oder `fixed()` in
+`corpus.py` (Abschnitt 8; Beispiele: `compare/setmnt` forty-one, `compare/tar`, `compare/dcheck`). Ein lokaler Lauf gegen
+den bytegleichen Build zeigt einen solchen Fall als Unterschied; sein Test ist der shipped build (`CORPUS_BIN_WEGA`) oder
+checkall. Verhalten, das keine Korrektur definiert macht, wird im Kopfkommentar von `corpus.py` genannt („Not in the
+corpus: …").
 
 Verhalten, das der Emulator noch nicht bieten kann (ein Terminal, ein Gerät), wird ebenfalls dort aufgeführt, bis das
 Modell existiert.
@@ -708,6 +713,11 @@ angeben.
 
 **Ein Schritt endet mit `exit=-999` und `timeout`** – er lief länger als `TIMEOUT`. Eine Schleife im Fall? (In dc läuft
 `[lyx]sy lyx` endlos: ein Aufruf am Ende eines Strings verschachtelt nicht.)
+
+**`processes left running after the last step`** – der Fall hat einen Prozess hinterlassen (einen Daemon); der Runner
+beendet ihn nach 20 s, und der Fall ist falsch. Ihn im Fall beenden (`machine: pids`, Abschnitt 8). Nie eine Nummer
+`kill`en, die der Lauf nicht hat: `kill 0` (ein falsches Wort als Nummer) beendet den ganzen Lauf und lässt seine Prozesse
+zurück; einer, der TERM ignoriert (update), wird mit `kill -9` über seine Host-PID beendet.
 
 **`CASE …: unknown field` / `unknown expect`** – ein Tippfehler im Fall oder ein Problem mit Anführungszeichen:
 `expect: output contains unable to open` hat zu viele Wörter; `'unable to open'` schreiben.

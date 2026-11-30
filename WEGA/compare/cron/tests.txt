@@ -1,0 +1,68 @@
+# The cases of the corpus of cron (compare/cron/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/cron.M, src = src/cmd/cron.c.
+# The clock of the guest stands at 436003200 (Wed Oct 26 04:00:00 1983, a full hour, second 0): cron's first minute is
+# now, the hourly line is written. The table and the log of a case lie in the layer over the tree (a host line writes
+# them); the step copies the log into the case directory (log). The daemon is killed in the same step by its number
+# (6402: fork 6402 by 24051, the cron that sh started; pids/log of the machine).
+
+== machine fixed default
+-- case
+machine: time 436003200
+machine: pids
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== every-minute
+# man: five fields minute hour day month weekday, * matches every value; the command runs by sh, its output goes to the
+# log; src: the log gets the hourly line and "crontab read", then each command it starts
+-- case
+host: printf '* * * * * echo hi\n' > "$PWD.overlay/usr/lib/crontab"; : > "$PWD.overlay/usr/lib/cronlog"
+step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /usr/lib/cronlog log"
+expect: exit 0
+expect: file log contains 'crontab read'
+expect: file log contains 'hi\n'
+
+== fields
+# man: a number, a list a,b, a range a-b per field; src: minute 0-59, hour 0-23, day 1-31, month 1-12, weekday 0-6 (0
+# Sunday); only the lines that match 04:00 of Wednesday Oct 26 run. Each command writes a file of its own (the commands
+# run at the same time: their output in the log would come in any order); a range and a list in one field (0-5,30) is
+# not in the syntax: the line is ignored (mrange wants a blank behind the second number)
+-- case
+host: printf '0-5 * * * * echo > /tmp/range\n30,0 * * * * echo > /tmp/list\n0-5,30 * * * * echo > /tmp/no-range-list\n1 * * * * echo > /tmp/no-minute\n* 4 * * * echo > /tmp/hour\n* 5 * * * echo > /tmp/no-hour\n0 4 26 10 3 echo > /tmp/all\n* * * 11 * echo > /tmp/no-month\n* * * * 0,6 echo > /tmp/no-weekday\n' > "$PWD.overlay/usr/lib/crontab"; : > "$PWD.overlay/usr/lib/cronlog"
+step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /usr/lib/cronlog log; /bin/ls /tmp"
+expect: exit 0
+expect: output is 'all\nhour\nlist\nrange\n'
+
+== percent
+# man: a % in the command is a newline, the text behind the first % is the standard input of the command
+-- case
+host: printf '* * * * * cat%%line one%%line two\n' > "$PWD.overlay/usr/lib/crontab"; : > "$PWD.overlay/usr/lib/cronlog"
+step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /usr/lib/cronlog log"
+expect: exit 0
+expect: file log contains 'line one\nline two'
+
+== bad-lines
+# src: a line with a bad field (a letter, a number out of range, no blank behind a field, fewer than six fields) is
+# ignored; the good line behind it runs
+-- case
+host: printf 'x * * * * echo letter\n60 * * * * echo minute\n* 24 * * * echo hour\n*  * 0 * * echo day\n* *\n* * * * * echo good\n' > "$PWD.overlay/usr/lib/crontab"; : > "$PWD.overlay/usr/lib/cronlog"
+step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /usr/lib/cronlog log"
+expect: exit 0
+expect: file log contains 'good\n'
+
+== no-log
+# src: without a writable /usr/lib/cronlog the output goes to /dev/null; the commands still run (the file of the
+# command shows it)
+-- case
+host: printf '* * * * * echo ran > /tmp/cron.out\n' > "$PWD.overlay/usr/lib/crontab"
+step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /tmp/cron.out out"
+expect: exit 0
+expect: file out contains 'ran'
+
+== empty-table
+# src: an empty table: the log gets the hourly line and "crontab read", nothing runs
+-- case
+host: : > "$PWD.overlay/usr/lib/crontab"; : > "$PWD.overlay/usr/lib/cronlog"
+step: /bin/sh -c "/etc/cron; /bin/sleep 3; /bin/kill -9 6402; /bin/cp /usr/lib/cronlog log"
+expect: exit 0
+expect: file log contains 'crontab read'

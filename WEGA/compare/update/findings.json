@@ -1,0 +1,55 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "?",
+ "binary": "/etc/update",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "update.c",
+   "orig": "0x0042",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "dosync": {
+   "file": "update.c",
+   "orig": "0x00aa",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "name guessed (the alarm handler: sync, signal, alarm)"
+  }
+ },
+ "libc": "src/lib/libc-v9.a",
+ "note": "exact 2026-11-30: no source known, written from the binary (the form of the update of V7 and System III); ccv1 and cc give the same bytes, ccv0 not; ccv1 by the date (03/83); libc-v9 by the date (setmnt 03/83), every libc-vN of the walk fits"
+}
