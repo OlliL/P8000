@@ -1,5 +1,5 @@
 """Corpus of tee (host/recon/corpusrun.py): the original /bin/tee against the build (src/cmd/tee, tee.c of System III with
-the WEGA sccsid, ccv1, the shipped libc.a), on the cases of compare/tee/tests.txt (host/recon/casefile.py): the options
+the WEGA sccsid, ccv1, libc-v4.a), on the cases of compare/tee/tests.txt (host/recon/casefile.py): the options
 -a, -i and -, files, the message of the source. Its own puts writes to the standard error."""
 import os
 import sys

@@ -343,7 +343,7 @@ mknod.o: mknod.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c mknod.c
 mknod: crt0-mknod.o mknod.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-mknod.o mknod.o $(LIBC_V9)
-# labelit: System III labelit.c as WEGA changed it (2.2 02/11/83), ccv1, libc-v16
+# labelit: System III labelit.c as WEGA changed it (2.2 02/11/83), ccv1, libc-v16 (with more and init)
 labelit.o: labelit.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c labelit.c
 labelit: crt0-labelit.o labelit.o $(LIBC_V16)
@@ -370,13 +370,12 @@ mkfs.o: mkfs.c
 	$(CC) $(CFLAGS) -c mkfs.c
 mkfs: crt0-mkfs.o mkfs.o
 	$(LD) -e start -o $@ crt0-mkfs.o mkfs.o -lc
-# init: System III init.c as WEGA changed it (2.5 04/14/83) and ttytype.c (as login), termcap of libtermlib, ccv1, libc-v9; INIT a link.
-# Open (checkall OPEN): the own code is exact, the library is not: init needs kill and setpgrp (here from -lc) and index
-# behind strlen, ctype_ behind errlst, which login's libc-v9 does not allow (owner 2026-11-30: left open)
+# init: System III init.c as WEGA changed it (2.5 04/14/83) and ttytype.c (as login), termcap of libtermlib, ccv1, libc-v16
+# (libc-v9 with the stubs kill, setpgrp and index behind strlen, which login's v9 does not allow); INIT a link
 init.o: init.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c init.c
-init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9) -lc
+init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V16)
+	$(LD) -e start -o $@ crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V16)
 # fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8
 fsdb.o: fsdb.c
 	$(CCVM) $(CFLAGS) -c fsdb.c
@@ -528,10 +527,11 @@ gpasswd: crt0-gpasswd.o gpasswd.o $(LIBC_V12)
 
 
 
+# tee: libc-v4 (01/83, as the programs of its time; the shipped libc.a fits too)
 tee.o: tee.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c tee.c
-tee: crt0-tee.o tee.o
-	$(LD) -e start -o $@ crt0-tee.o tee.o -lc
+tee: crt0-tee.o tee.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-tee.o tee.o $(LIBC_V4)
 
 du.o: du.c
 	$(CCVM) $(CFLAGS) -c du.c

@@ -228,11 +228,5 @@
    "kind": "candidate",
    "callers": []
   }
- },
- "clusters": {
-  "library": {
-   "functions": [],
-   "note": "The own code (init.c, ttytype.c) is exact; the library is not: init needs libc-v9 with the stubs kill (behind ioctl) and setpgrp (behind setgid), index behind strlen and ctype_ behind errlst (measured byte-identical 2026-11-30). index behind strlen breaks /bin/login (libc-v9), so no libc-vN fits; the owner left it open (2026-11-30). The build links kill and setpgrp from libc.a (-lc)."
-  }
  }
 }

@@ -16,4 +16,5 @@
 - `perror("INIT")` before the message when an exec fails (iexec, runrc).
 - `index` instead of `strchr`.
 
-ccv1. The own code is exact; the library is open (compare/init/findings.json, cluster library).
+ccv1 and libc-v16 (libc-v9 with kill, setpgrp, index behind strlen, ctype_ behind errlst, shared with labelit and more;
+owner 2026-11-30) give the bytes of the original.

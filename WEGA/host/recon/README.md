@@ -26,6 +26,8 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `rename.py OLD NEW ...` | rename everywhere: sources, tables, findings.json, the .md files of the tools and of the project |
 | `inventory.py`, `own_table.py` | function starts and call graph of an original (nonsegmented or segmented), the first `findings.json` |
 | `libcplace.py [-u vN=a,b] PROG [START]` | manual libc assignment (nonsegmented): the members the program needs, member and order collisions per libc-vN against the original binaries of its users, the SCCS stamps (HOWTO_reconstruct.md, step 5) |
+| `libcmatrix.py [-o FILE]` | `host/LIBC_MEMBERS.md`: per reconstructed program (COVERAGE exact or partial, linked with a libc or slibc) the dates of its sources and crt0, per member its position and version; behind it the member order of every library the build makes (below) |
+| `libcgroups.py [-n TRIES] [-s] [-u PROG,...]` | how few libc-vN variants the programs need: the lower bound, groupings by date and at random, the fit of every program against the libraries of the build; `-u`: can these programs share one library, and its member order (below) |
 | `datemap.py [-m] [WEGA]` | the build dates of all original programs (crt0 stamp, own SCCS ids, libc marks, D12 read from the data), the input of `host/OLDCC_DATES.md` |
 | `witness.py [-c ARGS] [PROG ...]` | test bench of the old compiler v1: the System III sources (SYS3SRC, not in git) of 26 WEGA programs of the v1 time compiled with ccv1 (or another compiler) and aligned with the originals; equal functions per program, compared with and without a switch |
 | `oldvar.sh NAME PATCH.py [PASS]` | a change of a pass of ccv0p measured in a copy: the three models with it, the functions that changed against the last `oldcc.sh model` |
@@ -39,3 +41,28 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `matrixrun.py run --log DIR [VERSION ...]`, `check` | the switch matrix: each switch of each version taken out alone, every module of the version compared function by function: `host/OLDCC_SWITCHES_<VERSION>.md`, data in `host/recon/matrix/` (through `oldcc.sh matrix`) |
 
 Popt trace: build popt v0p (`src/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in addition to its switches, run it under the emulator as `popt + in.s out.s` on the codgen output of one function (`ccv0p -S` without -O, cut to the function): out.s holds the node list after every iterate and comjump round and every block move (`/*CM ...*/`).
+
+## The libc members of the programs (libcmatrix.py, libcgroups.py)
+
+`libcmatrix.py` writes `host/LIBC_MEMBERS.md`, `libcgroups.py` reads it. The data they need, in this order:
+
+1. The objects of the libraries: `make -C src/lib/oldlibc` and `make -C src/lib/oldslibc` (the module versions
+   `NAME/0_n.o`, the shipped members of `src/lib/libc/build/nonseg` and `seg`, `oldslibc/tmp`: extracted from /lib/slibc.a
+   with ar); `make -C host wbin` must have run (the tools under the emulator).
+2. `src/COVERAGE.md` with the libc column of the build: `CHECK_KEEP=1 make -C host checkall WEGA=...` (or
+   `checkall.sh -b`), then `INSTALL=/tmp/wega_check/install python3 host/tools/coverage.py`.
+3. `host/OLDCC_DATES.md` (the crt0 stamps and the SCCS dates of the sources): `python3 host/recon/datemap.py -m`.
+4. The original binaries below the WEGA root (`WEGA=`, default `tmp/wega31_root`).
+
+Then:
+
+    python3 host/recon/libcmatrix.py            # host/LIBC_MEMBERS.md (about 40 s)
+    python3 host/recon/libcgroups.py            # the analysis of the libc table (markdown on stdout)
+    python3 host/recon/libcgroups.py -s         # the same for slibc
+    python3 host/recon/libcgroups.py -u labelit,more,init   # one library for these? its member order
+
+How the table is made: the libc part of each original binary (from OWN_LIM of `compare/NAME/progcfg.py`, else the
+start the walk finds) walked with every module version; the version of a member is the one of the library the build
+links (COVERAGE), `s` for a member of the shipped library; equal code under two names (index, strchr) takes the name
+the linked library has at that place. A hard link is one row. What the walk cannot see (members without code, very
+small ones) is not in the table: a library that the analysis proposes is confirmed only by linking and `cmp`.
