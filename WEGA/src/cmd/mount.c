@@ -36,6 +36,9 @@ char **argv;
 				flg[mp->mt_ro_flg], ctime(&mp->mt_time));
 			}
 		}
+#ifdef SHIPPED
+		exit(0);	/* the original returns without a value: its status is what r2 holds (KNOWLEDGE.md) */
+#endif
 		return;
 	}
 /* check for proper arguments */

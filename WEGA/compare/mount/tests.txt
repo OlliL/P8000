@@ -17,6 +17,8 @@ machine: device md4 image:z.img
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
 step: mount
+# quirk: the listing ends with return; without a value: the status is what r2 holds (186 here); exit 0 under -DSHIPPED
+fixed: output 'exit=186' 'exit=0'
 
 == mount
 # man: mount device directory; src: the entry with the last name of the device, exit 0
@@ -34,6 +36,8 @@ step: /bin/mkdir /tmp/mp
 step: mount /dev/md4 /tmp/mp
 step: mount
 expect: output contains '/tmp/mp on /dev/md4 read/write on'
+# quirk: the listing ends with return; without a value: the status is what r2 holds (186 here); exit 0 under -DSHIPPED
+fixed: output 'exit=186' 'exit=0'
 
 == read-only
 # man: a third argument mounts read only (src: argc > 3; mt_ro_flg = argc - 3)
@@ -43,6 +47,8 @@ step: /bin/mkdir /tmp/mp
 step: mount /dev/md4 /tmp/mp -r
 step: mount
 expect: output contains '/tmp/mp on /dev/md4 read only on'
+# quirk: the listing ends with return; without a value: the status is what r2 holds (186 here); exit 0 under -DSHIPPED
+fixed: output 'exit=186' 'exit=0'
 
 == name-fits
 # src: the name of the super block is the directory without its / (the first 5 characters): no warning
@@ -84,6 +90,8 @@ step: mount
 expect: output contains 'on /dev/md4 '
 
 # ---- every message of the source ----------------------------------------------------------------------------------
+# quirk: the listing ends with return; without a value: the status is what r2 holds (186 here); exit 0 under -DSHIPPED
+fixed: output 'exit=186' 'exit=0'
 
 == usage
 # src: one argument: "usage: mount [device] [name]", exit 2
