@@ -21,7 +21,7 @@
 # its keys are by content). A second run in a directory that a living run uses stops with exit status 2.
 #
 # Environment: WEGA (the WEGA 3.1 tree), CHECK_TMP (default /tmp/wega_check, or /tmp/wega_check.NAME, a local disk),
-# CHECK_NAME, CHECK_PATCH, MAKEJOBS (default -j<cores>), CHECK_CORPORA (how many corpora run at a time, default half the cores), CORPUS_NOCACHE=1 (the corpora ignore the store: make checkall-nocache),
+# CHECK_NAME, CHECK_PATCH, MAKEJOBS (default -j<cores>), CHECK_CORPORA (how many corpora run at a time, default half the cores), CHECK_JOBS (jobs of each corpus: 2 up to 8 cores, else 4), CORPUS_NOCACHE=1 (the corpora ignore the store: make checkall-nocache),
 # CORPUS_DB (the store of the corpora, default WEGA/.corpus; on a case-sensitive file system), CHECK_KEEP=1 (keep CHECK_TMP after a run that passed; it is removed then, and kept after a failure or with -b).
 
 HERE=`cd \`dirname $0\` && pwd`
@@ -305,14 +305,17 @@ fi
 stamp '3 emulator tests'
 # the corpora run side by side, each in a work directory of its own; every candidate of a program is tested against the
 # same inputs (the original runs once). At most CHECK_CORPORA corpora run at a time (default: half the cores, each corpus has
-# 2 jobs, a corpus with JOBS in its corpus.py that many), in the order of compare/CORPORA (the slowest first): the next one starts when one is done.
+# 2 jobs (4 with more than 8 cores), a corpus with JOBS in its corpus.py that many), in the order of compare/CORPORA (the slowest first): the next one starts when one is done.
 CS=$T/shipped/WEGA/host/tools/corpus.sh
 CORP=`grep -v '^#' $T/shipped/WEGA/compare/CORPORA`
 touch $T/store.stamp	# the store: what the corpora of this run do not use is older than this (corpus_prune.py in finish)
 NC=${CHECK_CORPORA:-`expr \( $NPROC + 1 \) / 2`}
+# jobs of a corpus: 2 up to 8 cores, 4 above (CHECK_JOBS)
+if [ $NPROC -le 8 ]; then CJ=2; else CJ=4; fi
+CJ=${CHECK_JOBS:-$CJ}
 echo "corpora start: load `loadavg`, $NC at a time" >> $T/timing.log
-export CS T REPO STORE WEGA OLD CORPUS_OPTS
-echo $CORP | tr ' ' '\n' | xargs -P $NC -I{} sh -c 'CORPUS_DB=$STORE CORPUS_TMP=$T/corpus_{} CORPUS_OPTS="-k $CORPUS_OPTS" JOBS=2 WEGA_ROOT=$WEGA OLDROOT=$OLD sh $CS {} > $T/corpus_{}.log 2>&1'
+export CS T REPO STORE WEGA OLD CORPUS_OPTS CJ
+echo $CORP | tr ' ' '\n' | xargs -P $NC -I{} sh -c 'CORPUS_DB=$STORE CORPUS_TMP=$T/corpus_{} CORPUS_OPTS="-k $CORPUS_OPTS" JOBS=$CJ WEGA_ROOT=$WEGA OLDROOT=$OLD sh $CS {} > $T/corpus_{}.log 2>&1'
 stamp '3 all corpora (CHECK_CORPORA at a time)'
 echo "corpora end: load `loadavg`" >> $T/timing.log
 grep -h '^TIME ' $T/corpus_*.log | sed 's/^TIME //' | sort >> $T/timing_corpus.log

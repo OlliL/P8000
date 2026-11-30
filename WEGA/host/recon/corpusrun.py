@@ -25,11 +25,11 @@ the hand-written cases compare/NAME/cases/CASE/ (a file `case`, the starting fil
                       set; each line its own shell)
 The whole run has umask 022 (main: the starting files written here, every step and host line), whatever the umask of
 the caller: the modes of the files are not in the keys of the store.
-  signal: SIG after SECONDS | signal: SIG at 'TEXT'
+  signal: SIG after SECONDS | signal: SIG at 'TEXT' | signal: SIG at file NAME 'TEXT'
                       (after a step) the signal SIG (a WEGA name: INT QUIT ... USR1, or a number) to the process group
                       of the step, as ^C of a terminal: after SECONDS (and when every process of the step is
                       blocked, asleep in a system call: not while it starts under load), or when TEXT has
-                      appeared in its output; the
+                      appeared in its output (or in the file NAME of the case directory); the processes are blocked then (3 seconds at most); the
                       stdin of the step stays open until then (a program that reads waits). A step killed by a signal
                       has exit=-N with the WEGA number N
                       (every step starts with INT and QUIT at their default and no signal blocked, as from a
@@ -285,15 +285,15 @@ def parse_case(text, where):
             op['at'] = ws[1] if ws[0] == 'at' else None
             c['steps'][-1]['ops'].append(op)
         elif k == 'signal':
-            m = re.match(r"([A-Z0-9]+)\s+(after\s+(\d+(?:\.\d+)?)|at\s+'([^']*)')$", v)
+            m = re.match(r"([A-Z0-9]+)\s+(after\s+(\d+(?:\.\d+)?)|at\s+'([^']*)'|at\s+file\s+([^\s']+)\s+'([^']*)')$", v)
             if not c['steps'] or c['steps'][-1]['kind'] != 'step':
                 raise CaseError('%s:%d: signal without a step' % (where, n))
             w = m and (int(m.group(1)) if m.group(1).isdigit() else (WSIG.index(m.group(1)) + 1 if m.group(1) in WSIG
                                                                      else 0))
             if not m or not 1 <= w <= 19:
-                raise CaseError("%s:%d: signal: NAME|NUMBER after SECONDS, or NAME|NUMBER at 'TEXT' (NAME: %s)"
+                raise CaseError("%s:%d: signal: NAME|NUMBER after SECONDS, or NAME|NUMBER at 'TEXT' | at file NAME 'TEXT' (NAME: %s)"
                                 % (where, n, ' '.join(WSIG)))
-            c['steps'][-1]['signal'] = (w, float(m.group(3)) if m.group(3) else None, m.group(4))
+            c['steps'][-1]['signal'] = (w, float(m.group(3)) if m.group(3) else None, m.group(4) or m.group(6), m.group(5))
         elif k == 'stdin':
             if not c['steps'] or c['steps'][-1]['kind'] != 'step':
                 raise CaseError('%s:%d: stdin without a step' % (where, n))
@@ -416,13 +416,13 @@ def group_waiting(pgid):
     """every process of the process group sleeps (blocked in a system call: an open of a FIFO, a read, a wait)"""
     states = []
     if not os.path.isdir('/proc'):
-        # no /proc (macOS): ps; I idle, S sleeping, U uninterruptible, T stopped
+        # no /proc (macOS): ps; I idle, S sleeping, T stopped; not U (uninterruptible: a program that starts waits for its pages)
         out = subprocess.run(['ps', '-A', '-o', 'pgid=,stat='], stdout=subprocess.PIPE, text=True).stdout
         for ln in out.splitlines():
             w = ln.split()
             if len(w) == 2 and w[0] == str(pgid):
                 states.append(w[1][0])
-        return bool(states) and all(x in 'ISUT' for x in states)
+        return bool(states) and all(x in 'IST' for x in states)
     for d in os.listdir('/proc'):
         if d.isdigit():
             try:
@@ -447,9 +447,10 @@ def wait_blocked(p, end):
 def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
     """spawn with the operator's actions (ops: in order, each when its text has appeared in stdout or stderr after the
     one before: a disk inserted into a drive, text typed) and then a signal to the step's process group (as ^C of a terminal reaches the job): sig = (WEGA number,
-    seconds or None, text or None): after the seconds, or when the text has appeared in stdout or stderr. Stdin (the
+    seconds or None, text or None, file or None): after the seconds, or when the text has appeared in stdout or stderr (or in the file of the case directory: a
+    program that writes its readiness to a device image). Stdin (the
     file's bytes) stays open until the signal is sent: a program that reads on waits for it."""
-    w, secs, text = sig or (None, None, None)
+    w, secs, text, sfile = sig or (None, None, None, None)
     ops = list(ops)
     pre = b''
     while ops and not ops[0]['at']:	# the actions when the step starts: before it starts (a disk in the drive before
@@ -523,8 +524,18 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
         if w is None or secs is not None:
             pass
         else:
-            cond.wait_for(lambda: p.poll() is not None or any(text.encode('latin-1') in bytes(b) for b in bufs.values()),
-                          max(end - time.time(), 0))
+            def ready():
+                if sfile:
+                    try:
+                        return text.encode('latin-1') in open(os.path.join(cwd, sfile), 'rb').read()
+                    except OSError:
+                        return False
+                return any(text.encode('latin-1') in bytes(b) for b in bufs.values())
+            while not cond.wait_for(lambda: p.poll() is not None or ready(), 0.05 if sfile else max(end - time.time(), 0)) \
+                    and sfile and time.time() < end:
+                pass
+    if w is not None and secs is None and p.poll() is None and time.time() < end:	# the text is out: the program goes on (halt: who, then sleep), a signal meets it where it waits
+        wait_blocked(p, min(end, time.time() + 3))
     if w is not None and p.poll() is None:
         try:
             os.killpg(p.pid, host_signal(w))

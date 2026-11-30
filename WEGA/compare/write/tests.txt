@@ -213,7 +213,7 @@ machine: console
 host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
 machine: device tty2 image:t2
 step: write bob
-signal: INT after 1
+signal: INT at file t2 'Message from'
 host: cat -v t2
 expect: output contains 'EOF'
 
