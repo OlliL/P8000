@@ -202,8 +202,8 @@ crt0-sync.o: crt0-sync.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-sync.s; fi
 
 sync.o: sync.c
-sync: crt0-sync.o sync.o
-	$(LD) -o $@ -e start crt0-sync.o sync.o -lc
+sync: crt0-sync.o sync.o $(LIBC_V1)
+	$(LD) -o $@ -e start crt0-sync.o sync.o $(LIBC_V1)
 
 # The single-file commands: each with its own compiler (as before in their own Makefiles), its own libc
 # and its own start-up file crt0-NAME.o. -I../head/oldv7: the stdio.h of the time.
@@ -301,13 +301,13 @@ uname: crt0-uname.o uname.o $(LIBC_V6)
 
 unlink.o: unlink.c
 	$(CCV0) $(CFLAGS) -c unlink.c
-unlink: crt0-unlink.o unlink.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-unlink.o unlink.o $(LIBC_V6)
+unlink: crt0-unlink.o unlink.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-unlink.o unlink.o $(LIBC_V1)
 
 link.o: link.c
 	$(CCV0) $(CFLAGS) -c link.c
-link: crt0-link.o link.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-link.o link.o $(LIBC_V6)
+link: crt0-link.o link.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-link.o link.o $(LIBC_V1)
 
 chroot.o: chroot.c
 	$(CCV1) $(CFLAGS) -c chroot.c
