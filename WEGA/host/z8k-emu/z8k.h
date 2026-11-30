@@ -41,7 +41,7 @@ struct Z8K {
 };
 
 uint8_t *z8k_block(Z8K *c, int space, unsigned seg); /* space 0 = I, 1 = D */
-int  z8k_step(Z8K *c);		/* execute one instruction, 0 = ok */
+int  z8k_run(Z8K *c);		/* run until halt (0), error (>0 / <0), -2 = stack fault */
 void z8k_dump(Z8K *c, FILE *f);
 int  z8k_epu(Z8K *c, uint16_t w0);	/* EPU instruction (epu.c) */
 void z8k_epu_reset(Z8K *c);		/* EPU registers after exec */

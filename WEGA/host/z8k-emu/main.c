@@ -85,14 +85,13 @@ int main(int argc, char **argv)
 	ktab_cpu = c;
 	ktab_start(argv[i], argv + i);
 	free(x.file);
-	for (;;) {
-		int r = z8k_step(c);
-		if (brkend && !c->segmode && c->r[15] < brkend) {	/* the stack grew into the data */
+	{
+		int r = z8k_run(c);
+		if (r == -2) {	/* the stack grew into the data */
 			fprintf(stderr, "Memory fault\n");
 			return 128 + SIGSEGV;
 		}
 		if (r) { z8k_dump(c, stderr); return 255; }
-		if (c->halted) return 0;
-		if (sig_any) sig_deliver(c);
+		return 0;
 	}
 }
