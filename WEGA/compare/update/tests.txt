@@ -9,14 +9,15 @@ machine: pids
 # src: the parent ends with exit 0 at once; the child closes 0, 1, 2, keeps /bin, /usr, /usr/bin open, ignores the signals
 # 1 .. 19, syncs every 30 seconds and waits in pause: SIGKILL (not ignorable) ends it (its number in the step: pids/log of the
 # machine: fork 6402 by 24051, the update that sh started)
+# the sleep before the kill: the child has opened /bin, /usr, /usr/bin by then (else the files a run reads differ: UNSTABLE)
 -- case
-step: /bin/sh -c "/etc/update; echo $?; /bin/kill -9 6402; echo $?"
+step: /bin/sh -c "/etc/update; echo $?; /bin/sleep 1; /bin/kill -9 6402; echo $?"
 expect: exit 0
 
 == ignores
 # src: signal(i, 1) for 1 .. 19: HUP, INT, QUIT, TERM leave the child running; the SIGKILL after them finds it (exit 0 of
 # kill: the process is there)
 -- case
-step: /bin/sh -c "/etc/update; /bin/kill -1 6402; /bin/kill -2 6402; /bin/kill -3 6402; /bin/kill -15 6402; /bin/kill -9 6402; echo $?"
+step: /bin/sh -c "/etc/update; /bin/sleep 1; /bin/kill -1 6402; /bin/kill -2 6402; /bin/kill -3 6402; /bin/kill -15 6402; /bin/kill -9 6402; echo $?"
 expect: exit 0
 expect: output is '0\n'
