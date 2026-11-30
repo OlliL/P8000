@@ -104,6 +104,12 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 | the line printer /dev/lp (c 9 3) with the ioctls SHOWLPR, SETLPR (`struct lparms` of sgtty.h: lines, cols, indent) | /dev/lp is in the devtab, the open fails: "can't open device /dev/lp", exit 255 | setlp: the parameters shown (no option) and set (-l, -w, -s, read back with the same call) have no case, only the options and errors | the lp driver of "New devices" below, with the two ioctls (the values kept per device) |
 | mdmctl (sc 62): request 0x7413 reads the modem mask of a serial board (major 8, 23: a long, a bit per line), 0x7414 sets it (mdmctl(2)) | "unimplemented system call 62" on stderr, -1: every board reads as missing, "Modem ports: none", "Terminal ports: none"; -m/-t set nothing | ttyconfig: the port lists of the boards (tty0 ... of major 8 are known from /dev) and the switch between modem and terminal have no case | sc 62 with a mask per board (all lines terminal at the start, as the man page says), EINVAL for a major that is no board; the effect on open (DTR, DSR, CTS) belongs to the terminals of "New devices" |
 
+### getty, UGETTY: the output on the console (entered 2026-11-30)
+
+| Feature | Emulator today (measured 2026-11-30) | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| a write to `dup(0)` of the console (getty opens nothing: it writes its prompt and echo to the descriptor it got as fd 0, and /etc/login inherits it) | EBADF: fd 0 of `machine: console` is the step's input, its dup cannot be written; the output is lost | getty: the prompt (clear string, message, node name, " login: ") and the echo of erase, kill and the name have no case; UGETTY: its only difference to getty (no output at all) cannot be seen, its corpus (the getty cases) passes with getty as well | fd 0 of the console readable and writable (the console device open for both, as `/dev/console` on WEGA), its output in the record of the step |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of

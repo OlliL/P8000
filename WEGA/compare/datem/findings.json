@@ -1,0 +1,82 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/datem",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "timeout": {
+   "file": "datem.c",
+   "orig": "0x0042",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "datem.c",
+   "orig": "0x0052",
+   "size_orig": 336,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The second loop starts at its body (popt: the test of ok just cleared). clearerr(stdin) when gets returns NULL: the time loop asks for ever at the end of the input (the alarm is off then).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "date": {
+   "file": "datem.c",
+   "orig": "0x01a2",
+   "size_orig": 450,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0052"
+   ],
+   "note": "`date(str) { register char *s; s = str; }`: the parameter is stored in its frame word (the original's `ld @r15,r7`), the register declared after it gets the slot before f (ccv1 D1). The lower-case loop runs again for every month name tried. The year is set only by a date line: after an empty date line /bin/date gets \" 0\" as its year (a quirk).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-QUIRK"
+   ]
+  },
+  "tim": {
+   "file": "datem.c",
+   "orig": "0x0364",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0052"
+   ],
+   "note": "int t[6] declared before the register variables (their slots lie behind it, ccv1 D1); three fields are taken, the third ignored.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  }
+ }
+}

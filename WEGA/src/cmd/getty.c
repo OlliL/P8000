@@ -255,7 +255,9 @@ char **argv;
 		strcat(buf, tabp->message);
 		strcat(buf, un.nodename);
 		strcat(buf, " login: ");
+#ifndef UGETTY
 		puts(buf);
+#endif
 		if(getname()) {
 			tmode.c_iflag=tabp->fiflag;
 			tmode.c_oflag=tabp->foflag;
@@ -283,8 +285,10 @@ char **argv;
 				tmode.c_lflag &= ~XCASE;
 			}
 			ioctl(0, TCSETAF, &tmode);
+#ifndef UGETTY
 			if ((tabp->ilflag&ECHO) == 0)
 				putchr('\n');
+#endif
 			execl("/etc/login","login",name,(NARGS>3?TDELAY:"60"),0);
 			err(300);
 		}
@@ -313,21 +317,27 @@ getname()
 		if (c=='\r' || c=='\n' || np >= &name[16])
 			break;
 		if (c==CERASE) {
+#ifndef UGETTY
 			putchr('\b');
 			putchr(' ');
 			putchr('\b');
+#endif
 			if (np > name)
 				np--;
 			continue;
 		}
 		if (c==CKILL) {
+#ifndef UGETTY
 			putchr('\r');
 			putchr('\n');
+#endif
 			np = name;
 			continue;
 		}
+#ifndef UGETTY
 		if ((tabp->ilflag&ECHO) == 0)
 			putchr(c);
+#endif
 		if (islower(c))
 			lower++;
 		else if (isupper(c)) {

@@ -1,0 +1,129 @@
+# The cases of the corpus of chmog and chog (compare/chmog/corpus.py); the format: host/recon/casefile.py. Where an
+# expectation comes from: src = src/cmd/chmog.c (written from the binary), man = src/man/manM/chmog.M. The steps run as
+# root (chown); the files have a fixed time and the clock stands, so that ls -l prints the same date in every run.
+# Users and groups of the tree: bin 3, adm 6 (users); other 1, adm 4 (groups).
+
+== machine base default
+-- case
+machine: user 0 0
+machine: time 436000000
+
+== numeric
+# man: user and group as numbers; chmog sets the mode (octal) too
+-- f
+-- case
+host: touch -d '1983-03-25 08:00:00 UTC' f
+step: chmog 600 3 4 f
+step: ls -l f
+expect: output contains '-rw-------'
+expect: output contains 'bin'
+expect: output contains 'adm'
+
+== names
+# man: user and group by name, several files; a set-user-id mode
+-- f
+-- g
+-- case
+host: touch -d '1983-03-25 08:00:00 UTC' f g
+step: chmog 4711 adm other f g
+step: ls -l f g
+expect: output contains '-rws--x--x'
+expect: output contains 'adm      other'
+
+== chog
+# man: chog sets owner and group, not the mode
+-- f
+-- case
+host: touch -d '1983-03-25 08:00:00 UTC' f
+host: chmod 640 f
+step: chog bin adm f
+step: ls -l f
+expect: output contains '-rw-r-----'
+expect: output contains 'bin'
+
+== usage-chmog
+# src: chmog with fewer than 4 arguments: "Usage: chmog mode owner group files...", exit(-1)
+-- case
+step: chmog 644 bin adm
+expect: exit 255
+expect: output contains 'Usage: chmog mode owner group files...'
+
+== usage-chog
+# src: chog with fewer than 3 arguments: "Usage: chog owner group files...", exit(-1)
+-- case
+step: chog bin adm
+expect: exit 255
+expect: output contains 'Usage: chog owner group files...'
+
+== other-name
+# src: the program called by a name that is neither chmog nor chog: "huh?, command not understood", exit(-1)
+-- f
+-- case
+step: xchmog 644 bin adm f
+expect: exit 255
+expect: output contains 'huh?, command not understood'
+
+== illegal-mode
+# src: the digit 8 in the mode (the bound of number: '0' + base - 1): "608: is an illegal mode", exit(-1)
+-- f
+-- case
+host: touch -d '1983-03-25 08:00:00 UTC' f
+step: chmog 608 bin adm f
+expect: exit 255
+expect: output contains '608: is an illegal mode'
+
+== unknown-user
+# src: a user that is neither a number nor in /etc/passwd: "NAME: Unknown user", exit(-1)
+-- f
+-- case
+step: chmog 644 nobody adm f
+expect: exit 255
+expect: output contains 'nobody: Unknown user'
+
+== unknown-group
+# src: a group that is neither a number nor in /etc/group: "NAME: Unknown group", exit(-1)
+-- f
+-- case
+step: chog bin nogroup f
+expect: exit 255
+expect: output contains 'nogroup: Unknown group'
+
+== mixed-number
+# src: a user with a character that is no digit is a name (12a: unknown)
+-- f
+-- case
+step: chog 12a adm f
+expect: exit 255
+expect: output contains '12a: Unknown user'
+
+== missing-file
+# src: a file chown cannot change: perror(NAME), the next file; exit 0
+-- f
+-- case
+host: touch -d '1983-03-25 08:00:00 UTC' f
+step: chog bin adm nosuch f
+step: ls -l f
+expect: output contains 'nosuch: No such file or directory'
+expect: output contains 'bin'
+
+== chmod-fails
+# src: chmog: a failed chmod gives perror and skips the chown of that file
+-- f
+-- case
+host: touch -d '1983-03-25 08:00:00 UTC' f
+step: chmog 600 bin adm nosuch f
+step: ls -l f
+expect: output contains 'nosuch: No such file or directory'
+expect: output contains '-rw-------'
+
+== setuid
+# the mode of /etc/chmog (4750, owner root, group system): a user of the group system runs it as root, chown works for
+# a file of that user too
+-- f
+-- case
+machine: user 100 0
+host: touch -d '1983-03-25 08:00:00 UTC' f
+step: chmog 600 bin adm f
+step: ls -l f
+expect: exit 0
+expect: output contains '-rw------- 1 bin      adm'

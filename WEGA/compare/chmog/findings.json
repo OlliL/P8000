@@ -1,0 +1,94 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/chmog",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "chmog.c",
+   "orig": "0x0042",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The name in argv[0] decides: chmog, chog, else \"huh?, command not understood\". chog passes the flag -2 (any value but 1)."
+  },
+  "chmog": {
+   "file": "chmog.c",
+   "orig": "0x00dc",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "change": {
+   "file": "chmog.c",
+   "orig": "0x0110",
+   "size_orig": 226,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x00dc"
+   ],
+   "note": "The loop over the files: every instruction is the original's, the blocks lie otherwise: the original has the chmod test and the perror in front of the test of flag (codemove of popt), ours in the order of the source. Tried (2026-11-30): && with continue, nested if, if/else if, || in one condition, flag != 1 || ..., the goto form; ccv1r and ccv1q (worse). Open for phase B (the popt of v1).",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
+  },
+  "number": {
+   "file": "chmog.c",
+   "orig": "0x01f2",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00dc",
+    "0x0110"
+   ],
+   "note": "`n *= base; n += c - '0';` (two stores of the original); the bound of a digit is `'0' + base - 1`."
+  },
+  "error": {
+   "file": "chmog.c",
+   "orig": "0x0264",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x00dc",
+    "0x0110"
+   ]
+  }
+ }
+}

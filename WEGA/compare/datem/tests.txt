@@ -1,0 +1,192 @@
+# The cases of the corpus of datem (compare/datem/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/datem.c (written from the binary), man = src/man/manM/datem.M. The input "in" is what the
+# user types; it always ends with a valid date and time (an end of input makes datem ask for ever). /bin/date of the
+# case's layer is /bin/echo: the last line of the output is the argument datem gives date (MMDDhhmmYY). The clock
+# stands (the date of an empty date line, the line "Last known date and time"). The steps run on the console (as datem on
+# WEGA): its output is not buffered; into a file the buffer would be lost at the execl of /bin/date.
+
+== machine base default
+-- case
+machine: console
+machine: time 436000000
+
+== mmddyy
+# man: the date as MM/DD/YY, the time as HH:MM; datem calls /bin/date MMDDhhmmYY (here /bin/echo prints it)
+-- in
+3/4/85
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains '0304134585'
+expect: output contains 'Last known date and time: '
+
+== name-month
+# man: the date as DD-mon-YY (4-Jan-86 in the man page); src: the month name is made lower case
+-- in
+4-JAN-86
+09:05
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains '0104090586'
+
+== time-only
+# man: an empty date keeps the date of the clock; src: the year is the global year, never set then: "%2d" of 0 gives " 0" (a quirk: /bin/date gets MMDD1030 0)
+-- in
+
+10:30
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains '1030 0'
+
+== bad-format
+# src: not three fields: "Invalid date, format is MM/DD/YY; Try again", asked again
+-- in
+3/4
+3/4/85
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid date, format is MM/DD/YY; Try again'
+expect: output contains '0304134585'
+
+== bad-day
+# src: MM/DD/YY with a day outside 1..31: "Invalid day specified"
+-- in
+3/32/85
+3/4/85
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid day specified; Try again'
+expect: output contains '0304134585'
+
+== bad-month
+# src: MM/DD/YY with a month outside 1..12: "Invalid month specified"
+-- in
+13/4/85
+3/4/85
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid month specified; Try again'
+expect: output contains '0304134585'
+
+== bad-name-day
+# src: DD-mon-YY with a day outside 1..31: "Invalid day specified"
+-- in
+32-jan-85
+3/4/85
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid day specified; Try again'
+expect: output contains '0304134585'
+
+== bad-name
+# src: a month name that is none of jan .. dec: "Invalid month specified"
+-- in
+4-foo-85
+3/4/85
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid month specified; Try again'
+expect: output contains '0304134585'
+
+== bad-year
+# src: the year: more than two characters, not two digits, below 81: "Invalid year specified" each
+-- in
+3/4/123
+3/4/8x
+3/4/80
+3/4/99
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid year specified; Try again'
+expect: output contains '0304134599'
+
+== no-time
+# src: an empty time: "A time must be specified!  Try again"
+-- in
+3/4/85
+
+13:45
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'A time must be specified!  Try again'
+expect: output contains '0304134585'
+
+== bad-hour
+# src: an hour outside 0..23: "Invalid hour specified (24 hour clock)"
+-- in
+3/4/85
+24:00
+-1:00
+23:59
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid hour specified (24 hour clock); Try again'
+expect: output contains '0304235985'
+
+== bad-minutes
+# src: minutes outside 0..59: "Invalid minutes specified"
+-- in
+3/4/85
+12:60
+12:00
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid minutes specified; Try again'
+expect: output contains '0304120085'
+
+== bad-time
+# src: one field (12) or four (1:2:3:4): "Invalid time specified"; three fields are taken, the seconds ignored
+-- in
+3/4/85
+12
+1:2:3:4
+12:5:7
+-- case
+host: mkdir -p "$PWD.overlay/bin" && cp "$WEGA_ROOT/bin/echo" "$PWD.overlay/bin/date"
+step: datem
+stdin: in
+expect: exit 0
+expect: output contains 'Invalid time specified; Try again'
+expect: output contains '0304120585'

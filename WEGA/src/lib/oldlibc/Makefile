@@ -18,6 +18,7 @@
 #              (more 03/83 went to libc-v16 on 2026-11-30, its members fseek 0_1, ungetc, setret, dup with it; its orders stay: ctime before getenv, getenv before perror, sleep before ttyname, creat before execl, _exit before fcntl, fstat behind fork: orders no user forced, measured with host/recon/libcplace.py; owner 2026-11-26)
 #              mount (03/83: the stub mount behind lseek added; owner 2026-11-30)
 #              icheck (03/11/83, the day of chgrp and chown: atol 0_1 behind atoi, l3 0_2 behind isatty added; owner 2026-11-30)
+#              datem (03/03/83, the day of date and mount: clrerr behind flsbuf added; owner 2026-11-30)
 #   libc-v7.a  cparse, scparse, find (10/83)
 #   libc-v8.a  cc, scc; fsdb (09/83: fseek, ungetc, filbuf, setbuf, ctime 0_1, getenv 0_2, l3 0_2 (ccv1), setret, read added;
 #              cc and scc stay identical; owner 2026-11-30)
@@ -122,7 +123,7 @@ LIBv5 = freopen/0_1.o fseek/0_2.o ftell/0_2.o rdwr/0_3.o fopen/0_1.o printf/0_5.
 
 LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o getpwnam/0_1.o getpwent/0_1.o fgets/0_1.o ../libc/build/nonseg/rew.o rdwr/0_2.o \
 	 getopt/0_1.o fputc/0_1.o ../libc/build/nonseg/freopen.o fputs/0_2.o ../libc/build/nonseg/fopen.o printf/0_6.o doprnt/0_6.o \
-	 ../libc/build/nonseg/ffltioc.o gets/0_1.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o \
+	 ../libc/build/nonseg/ffltioc.o gets/0_1.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o ../libc/build/nonseg/clrerr.o endopen/0_2.o findiop/0_1.o \
 	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o getenv/0_2.o perror/0_2.o \
 	 ../libc/build/nonseg/sleep.o ttyname/0_2.o atoi/0_2.o atol/0_1.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
 	 length/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o ../libc/build/nonseg/fakcu.o ../libc/build/nonseg/isatty.o l3/0_2.o nlist/0_1.o qsort/0_1.o ../libc/build/nonseg/stty.o strcat/0_1.o strncat/0_1.o strrchr/0_2.o \

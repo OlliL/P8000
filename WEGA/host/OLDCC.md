@@ -67,7 +67,7 @@ register variables: "slots" (as many never used frame words as saved registers: 
 | 10/82 .. 11/82 (crt0 3.1) | packed | ex, vi, at, xstr | v0a (ex, xstr measured; the libraries of ex v0); shut, dd 11/82 .. 12/82 loose |
 | 01/05/83 (crt0 3.1) | packed | write, rmdir | v1r (write fits v1q and v1 too, rmdir does not fit v1) |
 | 01/14/83 (crt0 3.1) | packed | size, lex | size: v1, v1q and v1r all fit its own code; its libc: v1q. lex: v1l (also the libPW regcmp in regcmp) |
-| 01/24/83 .. 05/83 (crt0 3.1) | packed | strip, ls, sort, passwd, mount, icheck, rm, lint1 | v1 (strip, rm measured: v1q, v1r do not fit) |
+| 01/24/83 .. 05/83 (crt0 3.1) | packed | strip, ls, sort, passwd, mount, datem, icheck, chmog, rm, lint1 | v1 (strip, rm measured: v1q, v1r do not fit) |
 | 07/83 (crt0 3.2) | packed | ld, cp/ln/mv, login, get, yacc | v1 (ld, mv checked) |
 | 08/11/83 | packed | csh | v1 (last packed one) |
 | 08/22/83 .. 09/01/83 | padded | sh service.c, kdb, fsdb | vm (sh service.c by ccvm, the rest of sh by v1; fsdb, kdb measured: vm (2026-11-30)) |
