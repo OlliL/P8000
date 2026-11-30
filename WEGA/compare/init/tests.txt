@@ -1,0 +1,33 @@
+# The cases of the corpus of init (compare/init/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/init.c, man = src/man/manM/init.M. init runs as an ordinary process here (not process 1):
+# with an argument it sends the signal of the state to process 1; without one it refuses.
+
+== machine root default
+-- case
+machine: user 0 0
+
+== usage
+# src: no argument and not process 1: "usage: init state", exit 2
+-- case
+step: init
+expect: exit 2
+expect: output contains 'usage: init state'
+
+== state-low
+# src: a state below '1': "init: invalid state", exit 2
+-- case
+step: init 0
+expect: exit 2
+expect: output contains 'init: invalid state'
+
+== state-high
+# src: a state above '9'
+-- case
+step: init a
+expect: exit 2
+expect: output contains 'init: invalid state'
+
+== state
+# man: init N tells the running init (process 1) to go to state N: kill(1, ST[N]); the result of the kill decides
+-- case
+step: init 2

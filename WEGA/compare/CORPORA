@@ -123,6 +123,7 @@ dcheck
 clri
 ncheck
 mkfs
+init
 mail
 lorder
 kill

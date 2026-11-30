@@ -1,0 +1,238 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/init",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "init.c",
+   "orig": "0x0042",
+   "size_orig": 412,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "fit": {
+   "file": "init.c",
+   "orig": "0x01de",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05d8"
+   ]
+  },
+  "invttys": {
+   "file": "init.c",
+   "orig": "0x026e",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "iexec": {
+   "file": "init.c",
+   "orig": "0x030c",
+   "size_orig": 170,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x026e"
+   ]
+  },
+  "waitttys": {
+   "file": "init.c",
+   "orig": "0x03b6",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0406"
+   ]
+  },
+  "runrc": {
+   "file": "init.c",
+   "orig": "0x0406",
+   "size_orig": 466,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "readttys": {
+   "file": "init.c",
+   "orig": "0x05d8",
+   "size_orig": 996,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "lookproc": {
+   "file": "init.c",
+   "orig": "0x09bc",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03b6"
+   ]
+  },
+  "lookid": {
+   "file": "init.c",
+   "orig": "0x09f4",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x05d8"
+   ]
+  },
+  "chst": {
+   "file": "init.c",
+   "orig": "0x0a94",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "WEGA: a switch on SIGHUP (state 1) and SIGINT (nothing); System III's STx/SIGPWR branch went."
+  },
+  "rckill": {
+   "file": "init.c",
+   "orig": "0x0af6",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ignsigs": {
+   "file": "init.c",
+   "orig": "0x0b24",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "setsigs": {
+   "file": "init.c",
+   "orig": "0x0b6c",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0406"
+   ]
+  },
+  "rsetsigs": {
+   "file": "init.c",
+   "orig": "0x0bce",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x030c",
+    "0x0406"
+   ]
+  },
+  "err": {
+   "file": "init.c",
+   "orig": "0x0c16",
+   "size_orig": 276,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01de",
+    "0x030c",
+    "0x03b6",
+    "0x0406",
+    "0x05d8"
+   ]
+  },
+  "itoa": {
+   "file": "init.c",
+   "orig": "0x0d2a",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0406"
+   ]
+  },
+  "typeof": {
+   "file": "ttytype.c",
+   "orig": "0x0dfa",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e5a"
+   ]
+  },
+  "gettype": {
+   "file": "ttytype.c",
+   "orig": "0x0e5a",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "getcl": {
+   "file": "ttytype.c",
+   "orig": "0x0e74",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ },
+ "clusters": {
+  "library": {
+   "functions": [],
+   "note": "The own code (init.c, ttytype.c) is exact; the library is not: init needs libc-v9 with the stubs kill (behind ioctl) and setpgrp (behind setgid), index behind strlen and ctype_ behind errlst (measured byte-identical 2026-11-30). index behind strlen breaks /bin/login (libc-v9), so no libc-vN fits; the owner left it open (2026-11-30). The build links kill and setpgrp from libc.a (-lc)."
+  }
+ }
+}
