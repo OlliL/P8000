@@ -124,6 +124,7 @@ clri
 ncheck
 mkfs
 init
+fsdb
 mail
 lorder
 kill

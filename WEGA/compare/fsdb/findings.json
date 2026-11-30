@@ -1,0 +1,204 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/fsdb",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "fsdb.c",
+   "orig": "0x0042",
+   "size_orig": 3164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "getnumb": {
+   "file": "fsdb.c",
+   "orig": "0x0c9e",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "get": {
+   "file": "fsdb.c",
+   "orig": "0x0da6",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1d82"
+   ]
+  },
+  "icheck": {
+   "file": "fsdb.c",
+   "orig": "0x0e70",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "putf": {
+   "file": "fsdb.c",
+   "orig": "0x0eaa",
+   "size_orig": 402,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "One operand: the original compares c with '\\\\' from the frame (cpb 1(r15)) after the two compares in rl7; ours keeps rl7 (popt). Plain forms of the condition tried (cluster putf)."
+  },
+  "put": {
+   "file": "fsdb.c",
+   "orig": "0x103c",
+   "size_orig": 356,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getblk": {
+   "file": "fsdb.c",
+   "orig": "0x11a0",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "insert": {
+   "file": "fsdb.c",
+   "orig": "0x12ac",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "allign": {
+   "file": "fsdb.c",
+   "orig": "0x12d4",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "err": {
+   "file": "fsdb.c",
+   "orig": "0x1346",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "devcheck": {
+   "file": "fsdb.c",
+   "orig": "0x1396",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "nullblk": {
+   "file": "fsdb.c",
+   "orig": "0x13c2",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "dircheck": {
+   "file": "fsdb.c",
+   "orig": "0x13e0",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "puta": {
+   "file": "fsdb.c",
+   "orig": "0x1410",
+   "size_orig": 480,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "fprnt": {
+   "file": "fsdb.c",
+   "orig": "0x15f0",
+   "size_orig": 1936,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "reload": {
+   "file": "fsdb.c",
+   "orig": "0x1d80",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "bcomp": {
+   "file": "fsdb.c",
+   "orig": "0x1dee",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "~(long)(char *)ADRMSK: the pointer cast keeps the long constant from cparse's folding (the original computes ~0777L at run time: ldl, com, com); also put, getblk, the read of fprnt (odd form).",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "bmap": {
+   "file": "fsdb.c",
+   "orig": "0x1e38",
+   "size_orig": 306,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ },
+ "clusters": {
+  "library": {
+   "functions": [],
+   "note": "libc-v8 (cc, scc) has printf, doprnt, malloc 0_4 of fsdb and no collision, but lacks fseek, ungetc, filbuf, setbuf, ctime, getenv, setret, read (libcplace.py fsdb 0x1f6a). The build links libc-v8.a then libc.a (-lc): the missing members land behind v8, so the library part is not in the original's order. Extending v8 is the owner's decision (asked 2026-11-30)."
+  },
+  "putf": {
+   "functions": [
+    "putf"
+   ],
+   "note": "the third compare of c from the frame; tried: <=037/<040, the order of the operands, parentheses."
+  },
+  "data": {
+   "functions": [],
+   "note": "The switch tables of main lie at the start of the data in ours, behind the strings in the original (probably with the library: to check when the library is right)."
+  }
+ }
+}

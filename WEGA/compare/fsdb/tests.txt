@@ -1,0 +1,140 @@
+# The cases of the corpus of fsdb (compare/fsdb/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/fsdb.c, man = src/man/manM/fsdb.M. The file system z.img (host/tools/wegafs.py) with a file
+# and a directory; t.in are the commands (stdin), each case ends with q. The image is compared after the run.
+
+== usage
+# src: not 1 or 2 arguments: "usage: fsdb /dev/rp??", exit 1
+-- case
+step: fsdb
+expect: exit 1
+expect: output contains 'usage: fsdb /dev/rp??'
+
+== cannot-open
+# src: "cannot open NAME", exit 1
+-- case
+step: fsdb nosuch
+expect: exit 1
+expect: output contains 'cannot open nosuch'
+
+== quit
+# src: the banner "WEGA T/S assembly", the super block read, q ends
+-- t.in
+q
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: fsdb z.img
+stdin: t.in
+expect: output contains 'WEGA T/S assembly'
+
+== inode
+# man: N i prints the i-node N (i#, md, ln, uid, gid, sz, the addresses, the times)
+-- f
+data
+-- t.in
+2i
+3i
+q
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 3 3 500000000
+step: fsdb z.img
+stdin: t.in
+expect: output contains 'i#:'
+
+== directory
+# man: 2i.fd prints the root directory; d0, d1 its entries
+-- f
+data
+-- t.in
+2i.fd
+2i.f0d
+q
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 3 3 500000000; python3 $W mkdir z.img /d 755 0 0 500000000
+step: fsdb z.img
+stdin: t.in
+expect: output contains 'd0:'
+
+== block-print
+# man: a block address and p: the block as octal words, bytes, characters (po, pd, pc)
+-- t.in
+1b.p0o
+1b.p0d
+1b.p0c
+q
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: fsdb z.img
+stdin: t.in
+
+== fields
+# man: the fields of the current i-node: md, ln, uid, gid, sz, a0, at, mt, maj, min (WEGA: maj 13, min 14)
+-- f
+data
+-- t.in
+3i
+md
+ln
+uid
+gid
+sz
+a0
+mt
+maj
+min
+q
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 3 3 500000000
+step: fsdb z.img
+stdin: t.in
+
+== assign
+# man: field=value writes the i-node (here the mode and the link count of i-node 3); the image is compared
+-- f
+data
+-- t.in
+3i
+ln=5
+uid=7
+md=0100600
+q
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 3 3 500000000
+step: fsdb z.img
+stdin: t.in
+
+== name-assign
+# man: d1.nm="x" renames an entry (in a block outside the i-list)
+-- f
+data
+-- t.in
+2i.fd
+2i.f0
+d2.nm="zz"
+2i.fd
+q
+-- case
+host: W=$WEGA_HOST/tools/wegafs.py; python3 $W format z.img 100 500000000; python3 $W put z.img /a f 644 3 3 500000000
+step: fsdb z.img
+stdin: t.in
+
+== errors
+# src: an unknown command gives "?", an i-node out of range "inode out of range", a byte address and B
+-- t.in
+zz
+9999i
+512B
+q
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: fsdb z.img
+stdin: t.in
+
+== override
+# src: a second argument: "error checking off"
+-- t.in
+q
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: fsdb z.img -
+stdin: t.in
+expect: output contains 'error checking off'
