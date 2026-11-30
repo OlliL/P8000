@@ -1,0 +1,121 @@
+# The cases of the corpus of fsck (compare/fsck/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/fsck.c, man = src/man/manM/fsck.M. The file system z.img (host/tools/wegafs.py) of 100
+# blocks with a directory d and a file d/f; an image is a plain file: fsck asks "file is not a block or character
+# device; OK" first (WEGA), -n answers it no. The image is compared after the run.
+
+== bad-option
+# src: an unknown option: "X option?", exit 8
+-- case
+step: fsck -x z.img
+expect: exit 8
+expect: output contains 'x option?'
+
+== bad-t
+# src: -t without a file name: "Bad -t option", exit 8
+-- case
+step: fsck -t
+expect: exit 8
+expect: output contains 'Bad -t option'
+
+== incompatible
+# src: -n with -s: "Incompatible options: -n and -s", exit 8
+-- case
+step: fsck -n -s z.img
+expect: exit 8
+expect: output contains 'Incompatible options: -n and -s'
+
+== invalid-s
+# src: -s3 has no step (atoi of ""): "Invalid -s argument, defaults assumed"; then -n with -s stops
+-- case
+step: fsck -s3 -n z.img
+expect: exit 8
+expect: output contains 'Invalid -s argument, defaults assumed'
+
+== no-stat
+# src: a name stat cannot find: "Can't stat NAME", the next name; exit 0
+-- case
+step: fsck nosuch
+expect: exit 0
+expect: output contains "Can't stat nosuch"
+
+== no-answer
+# src (WEGA): a plain file needs the answer yes; -n answers no and the file is skipped
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: fsck -n z.img
+expect: exit 0
+expect: output contains 'file is not a block or character device; OK?  no'
+
+== clean
+# man: the five phases on a sound file system, then "N files N blocks N free"; nothing changed
+-- f
+hi
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f
+step: fsck -y z.img
+expect: exit 0
+expect: output contains '** Phase 5 - Check Free List'
+expect: output contains '4 files 3 blocks 91 free'
+
+== stdin-yes
+# src: without -y or -n the answer is read from stdin (y: yes)
+-- f
+hi
+-- y.in
+y
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /f f
+step: fsck z.img
+stdin: y.in
+expect: exit 0
+expect: output contains '3 files 2 blocks 92 free'
+
+== counts-wrong
+# src (WEGA): the free block and i-node counts of the super block are not checked: they stay wrong (quirk)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_tfree=5 s_tinode=3
+step: fsck -y z.img
+expect: exit 0
+expect: output contains '2 files 1 blocks 93 free'
+
+== bad-free-list
+# src: block numbers of the i-list in the free list: "N BAD BLKS IN FREE LIST", "BAD FREE LIST", SALVAGE: phase 6
+# makes the free list again (the spacing of the super block, m/n 1 72), the counts with it
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.3=2 s_free.4=2 s_tfree=5
+step: fsck -y z.img
+expect: exit 0
+expect: output contains '2 BAD BLKS IN FREE LIST'
+expect: output contains '** Phase 6 - Salvage Free List'
+expect: output contains '***** FILE SYSTEM WAS MODIFIED *****'
+
+== bad-free-list-no
+# src: the same with -n: no salvage, the file system stays
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.3=2
+step: fsck -n z.img
+expect: exit 0
+
+== salvage
+# man: -s salvages the free list unconditionally (-sCYL:STEP the spacing)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_tfree=5
+step: fsck -y -s10:2 z.img
+expect: exit 0
+expect: output contains '** Phase 6 - Salvage Free List'
+
+== dump
+# src (WEGA): -f appends every message to /tmp/fsck.err too
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: fsck -f -y z.img
+step: /bin/cat /tmp/fsck.err
+expect: exit 0
+expect: output contains '** Phase 1 - Check Blocks and Sizes'

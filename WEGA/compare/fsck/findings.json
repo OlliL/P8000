@@ -1,0 +1,504 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/etc/fsck",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "fsck.c",
+   "orig": "0x0042",
+   "size_orig": 536,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The local n of the signal loop is unused (WEGA catches only SIGINT, and only when it is not ignored)."
+  },
+  "error": {
+   "file": "fsck.c",
+   "orig": "0x025a",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x028a",
+    "0x1378",
+    "0x2104"
+   ]
+  },
+  "errexit": {
+   "file": "fsck.c",
+   "orig": "0x028a",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x02a0",
+    "0x0ee0",
+    "0x1378",
+    "0x19d8",
+    "0x1b88",
+    "0x1c48",
+    "0x1d1a",
+    "0x1e48"
+   ]
+  },
+  "check": {
+   "file": "fsck.c",
+   "orig": "0x02a0",
+   "size_orig": 1972,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "Sets the global nblks (guessed name) to 0 beside filsize, never reads it. The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code)."
+  },
+  "ckinode": {
+   "file": "fsck.c",
+   "orig": "0x0a54",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x0fd8",
+    "0x23f2"
+   ]
+  },
+  "iblock": {
+   "file": "fsck.c",
+   "orig": "0x0b24",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a54",
+    "0x0b24"
+   ]
+  },
+  "pass1": {
+   "file": "fsck.c",
+   "orig": "0x0bde",
+   "size_orig": 352,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "pass1b": {
+   "file": "fsck.c",
+   "orig": "0x0d3e",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "pass2": {
+   "file": "fsck.c",
+   "orig": "0x0d9e",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "pass4": {
+   "file": "fsck.c",
+   "orig": "0x0e78",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "pass5": {
+   "file": "fsck.c",
+   "orig": "0x0ee0",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x207c"
+   ]
+  },
+  "blkerr": {
+   "file": "fsck.c",
+   "orig": "0x0f98",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "descend": {
+   "file": "fsck.c",
+   "orig": "0x0fd8",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ]
+  },
+  "dirscan": {
+   "file": "fsck.c",
+   "orig": "0x1034",
+   "size_orig": 258,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "direrr": {
+   "file": "fsck.c",
+   "orig": "0x1136",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "adjust": {
+   "file": "fsck.c",
+   "orig": "0x11ee",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "clri": {
+   "file": "fsck.c",
+   "orig": "0x12d4",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "setup": {
+   "file": "fsck.c",
+   "orig": "0x1378",
+   "size_orig": 1380,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ]
+  },
+  "ginode": {
+   "file": "fsck.c",
+   "orig": "0x18dc",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x0fd8",
+    "0x1f28",
+    "0x23f2"
+   ]
+  },
+  "ftypeok": {
+   "file": "fsck.c",
+   "orig": "0x19a6",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ]
+  },
+  "reply": {
+   "file": "fsck.c",
+   "orig": "0x19d8",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x0ee0",
+    "0x1378",
+    "0x1e48",
+    "0x23f2"
+   ]
+  },
+  "getline": {
+   "file": "fsck.c",
+   "orig": "0x1aa8",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1378",
+    "0x19d8"
+   ]
+  },
+  "stype": {
+   "file": "fsck.c",
+   "orig": "0x1b22",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "dostate": {
+   "file": "fsck.c",
+   "orig": "0x1b88",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x0fd8",
+    "0x23f2"
+   ]
+  },
+  "domap": {
+   "file": "fsck.c",
+   "orig": "0x1c48",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ee0",
+    "0x2104"
+   ]
+  },
+  "dolncnt": {
+   "file": "fsck.c",
+   "orig": "0x1d1a",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x23f2"
+   ]
+  },
+  "getblk": {
+   "file": "fsck.c",
+   "orig": "0x1db0",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x0b24",
+    "0x1378",
+    "0x18dc",
+    "0x1b88",
+    "0x1c48",
+    "0x1d1a",
+    "0x207c"
+   ]
+  },
+  "flush": {
+   "file": "fsck.c",
+   "orig": "0x1e1a",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x1378",
+    "0x1db0",
+    "0x1eda",
+    "0x2104"
+   ]
+  },
+  "rwerr": {
+   "file": "fsck.c",
+   "orig": "0x1e48",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2634",
+    "0x268e"
+   ]
+  },
+  "sizechk": {
+   "file": "fsck.c",
+   "orig": "0x1e8c",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ],
+   "note": "WEGA dropped the block count (POSSIBLE FILE SIZE ERROR) and its locals; only DIRECTORY MISALIGNED is left."
+  },
+  "ckfini": {
+   "file": "fsck.c",
+   "orig": "0x1eda",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x1378"
+   ]
+  },
+  "pinode": {
+   "file": "fsck.c",
+   "orig": "0x1f28",
+   "size_orig": 306,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x23f2"
+   ]
+  },
+  "copy": {
+   "file": "fsck.c",
+   "orig": "0x205a",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ]
+  },
+  "freechk": {
+   "file": "fsck.c",
+   "orig": "0x207c",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ]
+  },
+  "makefree": {
+   "file": "fsck.c",
+   "orig": "0x2104",
+   "size_orig": 470,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ]
+  },
+  "clear": {
+   "file": "fsck.c",
+   "orig": "0x22da",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x1378",
+    "0x2104"
+   ]
+  },
+  "search": {
+   "file": "fsck.c",
+   "orig": "0x22fe",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1db0"
+   ]
+  },
+  "findino": {
+   "file": "fsck.c",
+   "orig": "0x232c",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "mkentry": {
+   "file": "fsck.c",
+   "orig": "0x2376",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "chgdd": {
+   "file": "fsck.c",
+   "orig": "0x23c0",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "linkup": {
+   "file": "fsck.c",
+   "orig": "0x23f2",
+   "size_orig": 578,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0"
+   ]
+  },
+  "bread": {
+   "file": "fsck.c",
+   "orig": "0x2634",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x18dc",
+    "0x1db0"
+   ]
+  },
+  "bwrite": {
+   "file": "fsck.c",
+   "orig": "0x268e",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02a0",
+    "0x18dc",
+    "0x1e1a"
+   ]
+  },
+  "catch": {
+   "file": "fsck.c",
+   "orig": "0x2700",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ustat": {
+   "file": "fsck.c",
+   "orig": "0x270a",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1378"
+   ],
+   "note": "WEGA has no ustat system call: a stub that fails, so setup never sets hotroot for a mounted block device."
+  }
+ }
+}

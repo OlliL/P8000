@@ -186,3 +186,4 @@ umount
 mount
 wall
 mknod
+fsck
