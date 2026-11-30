@@ -5,6 +5,8 @@
 static char sccsid[] = "@[$]quads2.c\t1.8  03/04/83 16:00:29 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
+extern struct ctent ctmp[];
+
 int ntl = 0, ctmpoff = 0, nctmp = 0, nctmpuses = 0, nest = 0;
 
 extern void ncopy(), tfree(), fwalk();
@@ -12,21 +14,18 @@ extern void ncopy(), tfree(), fwalk();
 extern char *symtab0;
 extern struct quad *addquad();
 extern void cerror();
-extern struct { int a, b; } ctmp[];
-extern struct { int rv; int d[4]; } fconsttbl[];
 
 static void fold1(), fold2(), asgop2(), asgsimp();
 struct qa *operand();
 int tlookup(), constlook(), fconstlook();
 
 extern struct quad *qfree, *qtail, *qhead;
-extern struct { int p0; int p2; int x4; int p6, p8; } *betatbl;
 void normop(), denorm();
 extern int tmpno;
 NODE *mknode();
 extern void dotree();
 extern NODE *mknode(), *bcon(), *mktemp2();
-extern int qop[], nest;
+extern int nest;
 extern void tfree();
 static void fold1(), fold2(), asgop2();
 /* forward declarations (the functions are in the order of the original) */
@@ -485,7 +484,7 @@ fconstlook(p)
 			break;
 	if (i == nfconst) {
 		fconsttbl[i].rv = p->tn.rval;
-		q = fconsttbl[nfconst].d;
+		q = (int *)&fconsttbl[nfconst].d;
 		nfconst++;
 		fseek(dfile, p->in.left, 0);
 		fscanf(dfile, "\t.word\t%%%x\n\t.word\t%%%x\n\t.word\t%%%x\n\t.word\t%%%x\n", q, q + 1, q + 2, q + 3);
@@ -503,11 +502,11 @@ dconstlook(x)
 	int i;
 
 	for (i = 0; i < nfconst; i++)
-		if (*(double *)fconsttbl[i].d == x)
+		if (fconsttbl[i].d == x)
 			break;
 	if (i == nfconst) {
 		fconsttbl[i].rv = 0;
-		*(double *)fconsttbl[nfconst].d = x;
+		fconsttbl[nfconst].d = x;
 		nfconst++;
 	}
 	if (nfconst >= 200)
@@ -691,7 +690,7 @@ normop(a)
 	else if (a->b2 == OASTEMP)
 		w = -a->w4;
 	else if (a->b2 == OABTEMP)
-		w = betatbl[a->w4].x4;
+		w = betatbl[a->w4].v.s.x4;
 	else
 		return;
 	if (w > 1000 || w < -1000) {
@@ -711,7 +710,7 @@ denorm(a)
 	if (a->b2 == OATEMP)
 		*(ctpos + a->w4) -= 1;
 	else if (a->b2 == OABTEMP)
-		*(ctpos + betatbl[a->w4].x4) -= 1;
+		*(ctpos + betatbl[a->w4].v.s.x4) -= 1;
 	else if (a->b2 == OASTEMP)
 		*(ctneg + a->w4) -= 1;
 }

@@ -18,13 +18,12 @@ static void fold1(NODE *p);
 int ntl = 0, ctmpoff = 0, nctmp = 0, nctmpuses = 0, nest = 0;
 
 extern char *symtab0;
-extern struct ctmp ctmp[];
+extern struct ctent ctmp[];
 
 static void fold2(NODE *p), asgop2(NODE *p);
 
-extern struct { int p0; int p2; int x4; int p6, p8; } *betatbl;
 extern int tmpno;
-extern int qop[], nest;
+extern int nest;
 
 /*
  * the quads of a tree (names guessed, written from /lib/gopt): the operands of the node become operand structures p1, p2, p3
@@ -643,7 +642,7 @@ void normop(struct qa *a)
 	else if (a->b2 == OASTEMP)
 		w = -a->w4;
 	else if (a->b2 == OABTEMP)
-		w = betatbl[a->w4].x4;
+		w = betatbl[a->w4].v.s.x4;
 	else
 		return;
 	if (w > 1000 || w < -1000) {
@@ -661,7 +660,7 @@ void denorm(struct qa *a)
 	if (a->b2 == OATEMP)
 		*(ctpos + a->w4) -= 1;
 	else if (a->b2 == OABTEMP)
-		*(ctpos + betatbl[a->w4].x4) -= 1;
+		*(ctpos + betatbl[a->w4].v.s.x4) -= 1;
 	else if (a->b2 == OASTEMP)
 		*(ctneg + a->w4) -= 1;
 }

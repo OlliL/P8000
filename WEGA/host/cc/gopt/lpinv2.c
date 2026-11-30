@@ -7,16 +7,12 @@ static char sccsid[] __attribute__((unused)) = "@[$]lpinv2.c\t1.10  03/04/83 15:
 
 static int lblcnt = 15000;
 
-extern struct bt *betatbl;
 
 extern int invset;
-extern struct pr *edges;
 extern unsigned *exitlive;
 extern struct dnode *hdrdtree;
 extern int invagain, invfound;
 extern struct dl *invdefs;
-extern struct pr *edges;
-extern struct dl *freend;
 /* the loop number of every block is cleared (name from the debug output) */
 void clearblocks(void)
 {
@@ -119,9 +115,9 @@ void clrsymflag(struct quad *q, int ot)
 	if (t == 4)
 		symtab[i].sflags &= ~SFLPOPT;
 	else if (t == 6)
-		betatbl[i].b12 = 0;
+		betatbl[i].f.b.b12 = 0;
 	else if (t == 8) {
-		betatbl[i].b12 = 0;
+		betatbl[i].f.b.b12 = 0;
 		if ((ot == 2 && q->op == QIDR) || (ot == 1 && q->op == QSTORE))
 			symtab[betatbl[i].x1].sflags &= ~SFLPOPT;
 	}
@@ -183,14 +179,14 @@ void setopt(struct quad *q)
 		if (pdebug > 3)
 			printf("setopt(), rslt sym=%s, lpopt=%d\n", ascii + symtab[q->c.w4].nameoff, SFISLPOPT(symtab[q->c.w4].sflags));
 	} else if (q->c.b2 == OASTEMP || q->c.b2 == OABTEMP)
-		betatbl[q->c.w4].b12 = 1;
+		betatbl[q->c.w4].f.b.b12 = 1;
 	if (q->c.b2 == OABTEMP && q->op == QSTORE) {
 		symtab[betatbl[q->c.w4].x1].sflags |= SFLPOPT;
 		if (pdebug > 3)
 			printf("setopt(), rslt beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->c.w4].x1].nameoff, SFISLPOPT(symtab[betatbl[q->c.w4].x1].sflags));
 	}
 	if (q->op == QPARV && q->a.b2 == OABTEMP) {
-		betatbl[q->a.w4].b12 = 1;
+		betatbl[q->a.w4].f.b.b12 = 1;
 		symtab[betatbl[q->a.w4].x1].sflags |= SFLPOPT;
 		if (pdebug > 3)
 			printf("setopt(), qparv beta=%s, lpopt=%d\n", ascii + symtab[betatbl[q->a.w4].x1].nameoff, SFISLPOPT(symtab[betatbl[q->a.w4].x1].sflags));
@@ -235,9 +231,9 @@ struct quad *skiphdrs(struct quad *q)
 	struct quad *x, *y;
 
 	while (q->op == QBBLOCK) {
-		if (q->a.w4 < 0 || edges[q->a.w4].x != -1)
+		if (q->a.w4 < 0 || edges[q->a.w4].next != -1)
 			break;
-		y = blks[edges[q->a.w4].y];
+		y = blks[edges[q->a.w4].blk];
 		for (x = y->next; x != 0; x = x->next)
 			if (x->op == QBBLOCK)
 				break;
@@ -404,7 +400,7 @@ void liveonexit(struct loop *lp)
 		if (pdebug > 3)
 			printf("\nexit block = %d, successors = ", e->blk);
 		while (i >= 0) {
-			s = edges[i].y;
+			s = edges[i].blk;
 			if (pdebug > 3)
 				printf(" %d", s);
 			y = (blks[s])->rec;
@@ -415,7 +411,7 @@ void liveonexit(struct loop *lp)
 				}
 				orvec(exitlive, y->f4, lvwords);
 			}
-			i = edges[i].x;
+			i = edges[i].next;
 		}
 		e = e->next;
 	}
@@ -893,8 +889,8 @@ int addpreheader(struct loop *lp, int flag)
 		cerror("loop without a label");
 	else
 		lbl = hq->next->a.w4;
-	for (i = hq->a.w4; i >= 0; i = edges[i].x) {
-		p = edges[i].y;
+	for (i = hq->a.w4; i >= 0; i = edges[i].next) {
+		p = edges[i].blk;
 		pq = blks[p];
 		if (pdebug > 3)
 			printf("checking block = %d\n", p);
@@ -944,8 +940,8 @@ found:
 	lp->b10 = 1;
 	nq = insertquad(QBBLOCK, &qa1, &qa2, &qa3, pv);
 	phquad = nq;
-	for (i = hq->a.w4; i >= 0; i = edges[i].x) {
-		p = edges[i].y;
+	for (i = hq->a.w4; i >= 0; i = edges[i].next) {
+		p = edges[i].blk;
 		pq = blks[p];
 		if (inbl(lp->bls, p))
 			continue;

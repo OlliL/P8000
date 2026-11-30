@@ -9,9 +9,8 @@ extern int ebbcalls, nkill, nstores, vnnext, nuse;
 extern char *vnlist;
 extern struct hent *htab[32];
 extern struct aln *usetbl[];
-extern struct a71e stores[];
+extern struct stent stores[];
 extern struct aln *killtbl[];
-extern struct bt *betatbl;
 /* an entry of the value table (name guessed): 16 bytes */
 extern unsigned curblk;
 
@@ -833,7 +832,7 @@ L1:				q = delquad(q);
 					goto L1;
 				break;
 			case OABTEMP:
-				if (ctpos[betatbl[q->c.w4].x[0]] <= 1)
+				if (ctpos[betatbl[q->c.w4].v.x[0]] <= 1)
 					goto L1;
 				break;
 			}

@@ -5,13 +5,11 @@
 static char sccsid[] = "@[$]debug2.c\t1.3  02/07/83 15:51:07 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
+extern char *qname[];
+
 extern struct quad *qhead;
-extern struct { int rv; double d; } fconsttbl[];
 extern void tprint();
 
-char *qname[128];
-int qop[128];
-int qdop[128];
 
 struct dopest { int dopeop; char opst[8]; int dopeval; };	/* 12 bytes, as indope of common */
 

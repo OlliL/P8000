@@ -5,6 +5,8 @@
 static char sccsid[] = "@[$]ebbo2.c\t1.8  03/04/83 15:54:14 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
+extern struct stent stores[];
+
 extern int ebbcalls, nkill, nstores, vnnext, nuse;
 extern struct quad *qhead;
 extern char *vnlist;
@@ -12,10 +14,7 @@ struct aln { int x0; struct aln *next; struct aln *link; };
 struct hent { struct hent *next; int op; int v1; int v2; int val; unsigned cst:1, num:15; struct quad *q; };	/* an entry of htab (guessed) */
 extern struct hent *htab[32];
 extern struct aln *usetbl[];
-extern struct { struct quad *q; struct sym *s; } stores[];
 extern struct aln *killtbl[];
-struct bt { int x0; int x1; int x[2]; unsigned f15:1, f14:1, bopt:1, rest:13; };	/* an entry of betatbl: 10 bytes (guessed) */
-extern struct bt *betatbl;
 /* an entry of the value table (name guessed): 16 bytes */
 struct vn { struct vn *next; struct qa a; int val; int al; unsigned cst:1, dead:1, rest:14; };
 extern struct quad *checkalias();
@@ -26,7 +25,6 @@ extern unsigned curblk;
 extern struct qa constfold();
 extern struct hent *exprfind();
 
-extern struct { int rv; double d; } fconsttbl[];
 /* forward declarations (the functions are in the order of the original) */
 void ebbinit();
 struct vn * vnfind();
@@ -891,7 +889,7 @@ L1:				q = delquad(q);
 					goto L1;
 				break;
 			case OABTEMP:
-				if (ctpos[betatbl[q->c.w4].x[0]] <= 1)
+				if (ctpos[betatbl[q->c.w4].v.x[0]] <= 1)
 					goto L1;
 				break;
 			}

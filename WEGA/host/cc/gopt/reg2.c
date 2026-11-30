@@ -5,12 +5,10 @@
 static char sccsid[] __attribute__((unused)) = "@[$]reg2.c\t1.11  03/04/83 16:04:05 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
-extern struct bt *betatbl;
 extern int matwords;
 extern unsigned *adjmat;
 extern struct gn *cgraph;
 extern unsigned *regused;
-extern struct pr *edges;
 extern int bblockno, nnodes, ncolors;
 extern struct gnn *gnodes;
 
@@ -694,7 +692,7 @@ void addsavequads(void)
 				e = blks[b]->a.w4;
 				if (e < 0)
 					continue;
-				for (s = edges[e].y, c = e; c >= 0; c = edges[c].x, s = edges[c].y) {
+				for (s = edges[e].blk, c = e; c >= 0; c = edges[c].next, s = edges[c].blk) {
 					findend(s, &out);
 					if (regused[out] & (1 << r)) {
 						pa = &rquad(out, r)->b;
@@ -734,9 +732,9 @@ void rmrestorequad(void)
 				continue;
 			if (rdebug)
 				printf("// rmrestorequad, pred = %d\n", e);
-			s = edges[e].y;
+			s = edges[e].blk;
 			ok = 1;
-			for (c = e; c >= 0; c = edges[c].x, s = edges[c].y) {
+			for (c = e; c >= 0; c = edges[c].next, s = edges[c].blk) {
 				findend(s, &out);
 				t = rquad(out, reg);
 				if (t == 0 || !eqopnd(&q->b, &t->b))
@@ -805,12 +803,12 @@ int r_used(int b, int r)
 	e = blks[b]->a.w4;
 	if (e < 0)
 		return -1;
-	s = edges[e].y;
-	for (c = e; c >= 0; c = edges[c].x, s = edges[c].y)
+	s = edges[e].blk;
+	for (c = e; c >= 0; c = edges[c].next, s = edges[c].blk)
 		if (regused[s] & (1 << r))
 			return s;
-	s = edges[e].y;
-	for (c = e; c >= 0; c = edges[c].x, s = edges[c].y) {
+	s = edges[e].blk;
+	for (c = e; c >= 0; c = edges[c].next, s = edges[c].blk) {
 		if (!(regused[s] & 1)) {
 			t = r_used(s, r);
 			if (t >= 0)
@@ -861,7 +859,7 @@ struct quad *findend(int b, int *px)
 				return q;
 			}
 		}
-		c = edges[e].y;
+		c = edges[e].blk;
 		e = blks[c]->a.w4;
 	}
 	*px = 0;

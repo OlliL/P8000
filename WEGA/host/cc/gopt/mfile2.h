@@ -140,7 +140,6 @@ static char mfile2sccs[] __attribute__((unused)) = "@[$]mfile2.h\t1.7  03/04/83 
 /* host: the structures that the modules of the original declare each for itself (the same memory, some with more fields
    or other names); one definition here. Sizes in the comments are those of the Z8000. */
 struct edge { int next; int blk; };				/* the edge lists of the flow graph: 4 bytes */
-struct pr { int x; int y; };					/* the same entries, seen by lpinv2.c and reg2.c */
 struct bl { struct bl *next; int blk; };			/* a list of blocks: 6 */
 struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt;
 	unsigned b15:1, b14:1, b13:1, b12:1, b11:1, b10:1; };	/* a loop: 20 */
@@ -150,7 +149,13 @@ struct brec { unsigned *f0, *f4, *f8, *fc, *f10, *f14, *f18; int w12; int callfn
 	   lpinv2.c and reg2.c as hrec with two words at 12 (w12, callfnd) where lrec has fc, which nobody uses */
 #define lrec brec
 #define hrec brec
-struct bt { int x0; int x1; int x[2]; unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; };	/* betatbl: 10 */
+struct bt {	/* betatbl: 10 */
+	int	x0;
+	int	x1;
+	union { int x[2]; struct { int x4; int x6; } s; } v;
+	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; } b; } f;	/* host: no word view (the bits
+									   are not in the places of the Z8000): bbit() */
+};
 int bbit(int j, int n);						/* host: bit n of the flag word of betatbl[j] (15 = f15) */
 struct aln { int x0; struct aln *next; struct aln *link; };	/* the alias lists: 10 */
 struct rn { struct rn *next; int idx; } __attribute__((packed, aligned(4)));	/* the reach map: 6; the numbers of the
@@ -166,10 +171,10 @@ struct gn { int row; struct gn *link; struct gedge *edges; int cnt; int x12; int
 struct gnn { int x0; struct quad *q; int blk; int kind; };	/* the table gnodes: 10 */
 
 /* host: the tables that the modules declare with an anonymous structure (the same layout in every module) */
-struct ctmp { int a, b; };
+struct ctent { int a, b; };
 struct tagent { int tag; struct sym *sym; };
-struct a71e { struct quad *q; struct sym *s; };
-struct fconst { int rv; int d[4]; };	/* d: the four words of the double, big endian (the Z8000 format); fcget(), fcput() */
+struct stent { struct quad *q; struct sym *s; };
+struct fct { int rv; int d[4]; };	/* host: d the four words of the double, big endian (the Z8000 format); fcget(), fcput() */
 double fcget(int i);
 void fcput(int i, double x);
 int rd16(FILE *f);
@@ -216,7 +221,11 @@ extern int dflag;
 extern int dfwords;
 extern struct dnode *domroot;
 extern int eflag;
-extern struct fconst fconsttbl[];
+extern struct fct fconsttbl[];
+extern struct edge *edges;
+extern struct bt *betatbl;
+extern struct nd *freend;
+extern int qop[], qdop[];
 extern char ftitle[];
 extern int hdrblk;
 extern int *idfn;

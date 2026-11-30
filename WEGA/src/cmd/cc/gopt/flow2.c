@@ -5,11 +5,8 @@
 static char sccsid[] = "@[$]flow2.c\t1.6  03/04/83 15:55:39 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
-struct edge { int next; int blk; };	/* an entry of the edge lists: 4 bytes (guessed) */
 
 extern int nedge;
-extern struct quad **blks;
-extern struct edge *edges;
 extern void optflow();
 extern struct quad *qhead;
 extern void rmlabels(), rmjumps(), rm_deadblks(), prstats(), joinblk(), delrun();

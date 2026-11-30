@@ -9,7 +9,6 @@ extern int *affect, *modval;
 extern int matw, affdim;
 extern struct aln *alfree, *allist, *alcur, *alast;
 extern int ndist, nlist;
-extern struct { int pos; int y[4]; } *betatbl;	/* a table of 10 byte entries (guessed) */
 extern struct quad *pcur;
 extern struct qa opnd70c8;
 extern int op70d8;
@@ -919,7 +918,7 @@ struct aln *checkalias(struct quad *q, int ot)
 		printf("// checkalias opndtype = %d\n", ot);
 	if (ot == 2) {
 		if (q->a.b2 == OABTEMP)
-			pos = betatbl[q->a.w4].pos;
+			pos = betatbl[q->a.w4].x0;
 		else if (q->op == QADDR)
 			pos = almap(&q->a, QADDR);
 		else if (q->op == QIDR || q->op == QLOAD)
@@ -928,12 +927,12 @@ struct aln *checkalias(struct quad *q, int ot)
 			pos = almap(&q->a, QSTORE);
 	} else if (ot == 1) {
 		if (q->c.b2 == OABTEMP)
-			pos = betatbl[q->c.w4].pos;
+			pos = betatbl[q->c.w4].x0;
 		else
 			pos = almap(&q->c, QSTORE);
 	} else {
 		if (q->b.b2 == OABTEMP)
-			pos = betatbl[q->b.w4].pos;
+			pos = betatbl[q->b.w4].x0;
 		else
 			pos = almap(&q->b, QSTORE);
 	}

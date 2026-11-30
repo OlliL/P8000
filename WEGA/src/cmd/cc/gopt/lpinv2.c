@@ -12,9 +12,6 @@ struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int 
 struct aln { int x0; struct aln *next; struct aln *link; };
 struct hrec { unsigned *f0; unsigned *f4; unsigned *f8; int w12; };	/* the record of a block that the header quad points to at 6 (guessed) */
 #define QHREC(q)	(*(struct hrec **)((char *)(q) + 6))
-extern struct quad **blks;
-struct bt { int x0; int x1; int x[2]; unsigned f15:1, f14:1, bopt:1, rest:13; };
-extern struct bt *betatbl;
 
 struct dl { int x0; struct quad *q; long l6; long l10; struct qa e14; int x20; unsigned f15:1, f14:1, f13:1, f12:1, f11:1, f10:1, rest:10; struct dl *next; };	/* a node of the list of the definitions (28 bytes, guessed) */
 extern int invset;
@@ -22,8 +19,6 @@ extern struct quad *tmpsearch();
 extern void addlpdef(), setopt();
 extern void clrsymflag(), cerror();
 extern struct dl *srchdflist();
-struct pr { int x; int y; };
-extern struct pr *edges;
 #define BBIT(j, n)	((*(int *)((char *)betatbl + ((j) * 10 + 8)) >> (n)) & 1)
 extern struct aln *checkalias();
 extern unsigned *exitlive;
@@ -34,10 +29,8 @@ extern struct dl *invdefs;
 extern void chkbscindvar(), marklpinv(), prlpdefs();
 extern struct quad *qhead;
 extern void addedge(), updatelooplist();
-extern struct pr *edges;
 extern struct quad *insrtstmpmove(), *chkfamindvar();
 extern void deltmplpdefs();
-extern struct dl *freend;
 /* forward declarations (the functions are in the order of the original) */
 int inbl();
 
@@ -281,9 +274,9 @@ struct quad *q;
 	struct quad *x, *y;
 
 	while (q->op == QBBLOCK) {
-		if (q->a.w4 < 0 || edges[q->a.w4].x != -1)
+		if (q->a.w4 < 0 || edges[q->a.w4].next != -1)
 			break;
-		y = blks[edges[q->a.w4].y];
+		y = blks[edges[q->a.w4].blk];
 		for (x = y->next; x != 0; x = x->next)
 			if (x->op == QBBLOCK)
 				break;
@@ -459,7 +452,7 @@ struct loop *lp;
 		if (pdebug > 3)
 			printf("\nexit block = %d, successors = ", e->blk);
 		while (i >= 0) {
-			s = edges[i].y;
+			s = edges[i].blk;
 			if (pdebug > 3)
 				printf(" %d", s);
 			y = QHREC(blks[s]);
@@ -470,7 +463,7 @@ struct loop *lp;
 				}
 				orvec(exitlive, y->f4, lvwords);
 			}
-			i = edges[i].x;
+			i = edges[i].next;
 		}
 		e = e->next;
 	}
@@ -991,8 +984,8 @@ int flag;
 		cerror("loop without a label");
 	else
 		lbl = hq->next->a.w4;
-	for (i = hq->a.w4; i >= 0; i = edges[i].x) {
-		p = edges[i].y;
+	for (i = hq->a.w4; i >= 0; i = edges[i].next) {
+		p = edges[i].blk;
 		pq = blks[p];
 		if (pdebug > 3)
 			printf("checking block = %d\n", p);
@@ -1042,8 +1035,8 @@ found:
 	lp->b10 = 1;
 	nq = insertquad(QBBLOCK, &qa1, &qa2, &qa3, pv);
 	phquad = nq;
-	for (i = hq->a.w4; i >= 0; i = edges[i].x) {
-		p = edges[i].y;
+	for (i = hq->a.w4; i >= 0; i = edges[i].next) {
+		p = edges[i].blk;
 		pq = blks[p];
 		if (inbl(lp->bls, p))
 			continue;

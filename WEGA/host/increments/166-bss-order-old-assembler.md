@@ -17,8 +17,8 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 - The old cas writes the symbol table in the order of as with `-H` (per program, `PLZ` of the Makefiles; OLDCC.md D17). Done 2026-11-29.
 - The programs whose original bss is the PLZ order in their historical form: dcheck, cpp, pwd, tail, file, find, mkstr,
   whereis, bc, chmod, clri, sum (done); dc is increment 172; byte-identical (checkall ALL OK); SYMPTOMS.md S-DATA-BSS updated. The programs
-  with the order of their declarations (ranlib, chkout, clist, cparse, codgen, popt, measured) keep their sources; bss3.c
-  stays (not the PLZ order in any layout).
+  with the order of their declarations (ranlib, chkout, clist, cparse, codgen, popt, measured) keep their sources; the
+  passes have their globals as a list in a header (cparse mfile1, codgen mfile3, popt z2.h, gopt gdata.h; done 2026-11-30).
 
 ## Read first
 
@@ -44,6 +44,9 @@ the old compilers, which wrote the symbol table of an object in the slot order o
    cparse: the list in mfile1 (73 globals, first in cgram1) stays: with the definitions in their modules (xdefs1, scan1,
    code1, ... as PCC) the model gives 34 of 73 in order. popt: the list in z2.h stays (a program of Zilog, no historical
    source). Measured 2026-11-29.
+   gopt: gdata.c (byte arrays) became gdata.h, the list with the types, included by reader2.c only (owner 2026-11-30): in every
+   module it overflows the heap of the old scparse in lpinv2.c ("malloc: Not enough core", 3 names too many). The forms of the
+   tables that the modules saw each in their own way are one in mfile2.h (struct bt with two unions, fct, edge, ...).
 3. Done: `-H` of the old cas (src/cmd/cas, host/cas/casold), `-:a-H` through ccv0/ccv0p, `PLZ` in the Makefiles.
 4. The sources in the natural form, one program at a time, each byte-identical; then the list of all bss arrangements of
    the programs of the old compilers (grep "in the order of the original", bss*.c) worked off.
@@ -65,3 +68,4 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 - 2026-11-29: dc parked as increment 172 (owner).
 - 2026-11-29: codgen: no historical layout gives the order; the list as in cparse and popt at the end of mfile3, bss3.c
   gone (owner: one way for the passes); ex (exbss.c) found PLZ, to increment 172.
+- 2026-11-30: gopt: gdata.h instead of gdata.c, the types made one in mfile2.h; /lib/gopt identical (measured alone); the host copy the same (gdata.h, its functions in host2.c; gcc and clang without warnings, corpus [host] 1285 of 1285).

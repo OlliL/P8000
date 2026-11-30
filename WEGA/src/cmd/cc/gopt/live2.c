@@ -7,11 +7,8 @@ static char sccsid[] = "@[$]live2.c\t1.9  01/07/83 13:42:01 Copr. 1981 87wega3.2
 extern int lvmark, nlv, lvidx;
 struct lv { unsigned kind:1, alias:1, var:14; };	/* an entry of the table of the live variables (guessed names) */
 extern struct lv *lvtab;
-struct bt { int x0; int x1; int x[2]; unsigned f15:1, f14:1, bopt:1, rest:13; };	/* an entry of betatbl: 10 bytes (guessed) */
-extern struct bt *betatbl;
 struct aln { int x0; struct aln *next; struct aln *link; };
 extern struct aln *checkalias();
-extern struct quad **blks;
 struct bl { struct bl *next; int blk; };
 struct loop { struct bl *bls; int hdr; struct loop *link; };	/* see dom2.c */
 extern struct quad *qhead;
@@ -23,8 +20,6 @@ extern struct rn *reachmap;
 #define QLREC(q)	(*(struct lrec **)((char *)(q) + 6))
 #define MASK(p)	((struct quad *)((long)(p) & ~1L))
 extern void copyvec(), andnotvec();
-struct edge { int next; int blk; };
-extern struct edge *edges;
 extern unsigned *tmpv;
 extern int lvfirst, dffirst;
 extern void initlive(), initreach(), setwords();

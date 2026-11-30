@@ -7,7 +7,6 @@ static char sccsid[] __attribute__((unused)) = "@[$]wrtil2.c\t1.7  03/04/83 16:0
 static int treeeq(NODE *p, NODE *q);
 static void wrtree(NODE *p);
 
-extern struct { int p0; int p2; int x4; int p6, p8; } *betatbl;
 
 static NODE *pend = 0;
 static int flab = 9000;
@@ -16,7 +15,6 @@ static int tmpoff = 0;
 static int treeeq(NODE *p, NODE *q);
 static void wrtree(NODE *p);
 
-extern int qdop[];
 extern struct edge *edges;
 
 /* the quads are written as trees in the intermediate language (names guessed, written from /lib/gopt) */
@@ -100,7 +98,7 @@ void writeil(void)
 				else {
 					if (q->a.b2 == OABTEMP) {
 						q->a.b2 = OATEMP;
-						q->a.w4 = betatbl[q->a.w4].x4;
+						q->a.w4 = betatbl[q->a.w4].v.s.x4;
 					}
 					if (pend) {
 						p = talloc();
@@ -149,17 +147,17 @@ void writeil(void)
 			if (q->b.b2 == OANAME) {
 				printf("R%d\t%d\t\n", q->a.w4, SFSYMNO(symtab[q->b.w4].sflags));
 				regsym[q->a.w4] = symtab + q->b.w4;
-			} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].p6 < 0) {
+			} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].v.s.x6 < 0) {
 				if (qflag > 2)
 					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
 				printf("R%d\t%d\t%d\t\n", q->a.w4, -tmpoff, q->b.w0);
-				betatbl[q->b.w4].p6 = tmpoff;
+				betatbl[q->b.w4].v.s.x6 = tmpoff;
 				tmpoff += szty(q->b.w0) * 2;
 			} else if (q->b.b2 == OASTEMP)
-				printf("R%d\t%d\t%d\t\n", q->a.w4, -betatbl[q->b.w4].p6, q->b.w0);
+				printf("R%d\t%d\t%d\t\n", q->a.w4, -betatbl[q->b.w4].v.s.x6, q->b.w0);
 			else {
 				q->b.b2 = OATEMP;
-				q->b.w4 = betatbl[q->b.w4].x4;
+				q->b.w4 = betatbl[q->b.w4].v.s.x4;
 				u = mkleaf(&q->b);
 				*(ctpos + q->b.w4) += 1;
 				printf("R%d\t%d\t%d\t\n", q->a.w4, -u->tn.temp, q->b.w0);
@@ -168,17 +166,17 @@ void writeil(void)
 		case QRESTORE:
 			if (q->b.b2 == OANAME)
 				printf("T%d\t\n", SFSYMNO(symtab[q->b.w4].sflags));
-			else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].p6 < 0) {
+			else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].v.s.x6 < 0) {
 				if (qflag > 2)
 					printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
 				printf("T%d\t\n", -tmpoff);
-				betatbl[q->b.w4].p6 = tmpoff;
+				betatbl[q->b.w4].v.s.x6 = tmpoff;
 				tmpoff += szty(q->b.w0) * 2;
 			} else if (q->b.b2 == OASTEMP)
-				printf("T%d\t\n", -betatbl[q->b.w4].p6);
+				printf("T%d\t\n", -betatbl[q->b.w4].v.s.x6);
 			else {
 				q->b.b2 = OATEMP;
-				q->b.w4 = betatbl[q->b.w4].x4;
+				q->b.w4 = betatbl[q->b.w4].v.s.x4;
 				u = mkleaf(&q->b);
 				*(ctpos + q->b.w4) += 1;
 				printf("T%d\t\n", -u->tn.temp);
@@ -209,39 +207,39 @@ void mktree(struct quad *q)
 	if (p->in.op == 0x7e) {
 		p->in.op = UNARY MUL;
 		if (q->c.b2 == OABTEMP && q->a.b2 == OABTEMP)
-			fl = (betatbl[q->a.w4].p8 >> 10) & 1;
+			fl = betatbl[q->a.w4].f.b.b10;
 	}
 	if (q->op == QCOPY && q->a.b2 == OANAME && q->c.b2 == OABTEMP && ISPTR(q->a.w0))
-		betatbl[q->c.w4].p8 |= 1 << 10;
+		betatbl[q->c.w4].f.b.b10 = 1;
 	if (q->op == QCALL) {
 		q->c = q->b;
 		q->b.b2 = OANONE;
 	}
 	if (q->a.b2 == OABTEMP) {
 		q->a.b2 = OATEMP;
-		q->a.w4 = betatbl[q->a.w4].x4;
-	} else if (q->a.b2 == OASTEMP && betatbl[q->a.w4].p6 < 0) {
+		q->a.w4 = betatbl[q->a.w4].v.s.x4;
+	} else if (q->a.b2 == OASTEMP && betatbl[q->a.w4].v.s.x6 < 0) {
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->a.w4, tmpoff);
-		betatbl[q->a.w4].p6 = tmpoff;
+		betatbl[q->a.w4].v.s.x6 = tmpoff;
 		tmpoff += szty(q->a.w0) * 2;
 	}
 	if (q->b.b2 == OABTEMP) {
 		q->b.b2 = OATEMP;
-		q->b.w4 = betatbl[q->b.w4].x4;
-	} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].p6 < 0) {
+		q->b.w4 = betatbl[q->b.w4].v.s.x4;
+	} else if (q->b.b2 == OASTEMP && betatbl[q->b.w4].v.s.x6 < 0) {
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->b.w4, tmpoff);
-		betatbl[q->b.w4].p6 = tmpoff;
+		betatbl[q->b.w4].v.s.x6 = tmpoff;
 		tmpoff += szty(q->b.w0) * 2;
 	}
 	if (q->c.b2 == OABTEMP) {
 		q->c.b2 = OATEMP;
-		q->c.w4 = betatbl[q->c.w4].x4;
-	} else if (q->c.b2 == OASTEMP && betatbl[q->c.w4].p6 < 0) {
+		q->c.w4 = betatbl[q->c.w4].v.s.x4;
+	} else if (q->c.b2 == OASTEMP && betatbl[q->c.w4].v.s.x6 < 0) {
 		if (qflag > 2)
 			printf("// assigning S%d to offset %d\n", q->c.w4, tmpoff);
-		betatbl[q->c.w4].p6 = tmpoff;
+		betatbl[q->c.w4].v.s.x6 = tmpoff;
 		tmpoff += szty(q->c.w0) * 2;
 	}
 	if (p->in.op != DESC) {
@@ -488,7 +486,7 @@ NODE *mkleaf(struct qa *a)
 		q->tn.lval = --ctneg[a->w4];
 		if (tlfind(a))
 			q->tn.lval = -q->tn.lval;
-		q->tn.temp = betatbl[a->w4].p6;
+		q->tn.temp = betatbl[a->w4].v.s.x6;
 		break;
 	case OATEMP:
 		for (r = node; r <= &node[TREESZ - 1]; ++r) {

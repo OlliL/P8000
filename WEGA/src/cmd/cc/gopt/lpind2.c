@@ -296,7 +296,6 @@ struct quad *outq;
 	return insrtopstmp(opqd, p, t, kind, outq);
 }
 
-extern struct nd *freend;
 
 /* the stemp of the definition p is used for the operand of opqd of t; a node of the induction variable lists is filled (name from the debug output) */
 struct quad *

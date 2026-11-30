@@ -5,8 +5,6 @@
 static char sccsid[] = "@[$]beta2.c\t1.5  01/07/83 13:38:14 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
-struct bt { int x0; int x1; int x[2]; unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; };	/* an entry of betatbl: 10 bytes (guessed) */
-extern struct bt *betatbl;
 extern struct quad *qhead;
 #define BBIT(j, n)	((*(int *)((char *)betatbl + ((j) * 10 + 8)) >> (n)) & 1)
 
@@ -87,14 +85,14 @@ betainit()
 		t = (struct bt *)taballoc(10, 5);
 		t->x0 = x;
 		t->x1 = y;
-		t->x[0] = q->c.w4;
-		t->x[1] = -1;
-		t->bopt = 0;
-		t->b12 = 0;
-		t->f15 = 0;
-		t->fl = flag;
-		t->f14 = 0;
-		t->b10 = 0;
+		t->v.x[0] = q->c.w4;
+		t->v.x[1] = -1;
+		t->f.b.bopt = 0;
+		t->f.b.b12 = 0;
+		t->f.b.f15 = 0;
+		t->f.b.fl = flag;
+		t->f.b.f14 = 0;
+		t->f.b.b10 = 0;
 		q->c.b2 = OABTEMP;
 		q->c.w4 = nbeta;
 		nbeta++;
@@ -110,7 +108,7 @@ struct qa *a;
 	int i;
 
 	for (i = maxtmp; i < nbeta; i++)
-		if (betatbl[i].x[0] == a->w4) {
+		if (betatbl[i].v.x[0] == a->w4) {
 			a->b2 = OABTEMP;
 			a->w4 = i;
 			break;
@@ -123,13 +121,13 @@ int n;
 	struct bt *t;
 
 	t = (struct bt *)taballoc(10, 5);
-	t->f14 = 1;
-	t->f15 = 0;
-	t->bopt = 0;
-	t->b12 = 0;
-	t->b10 = 0;
-	t->x[0] = n;
-	t->x[1] = -1;
+	t->f.b.f14 = 1;
+	t->f.b.f15 = 0;
+	t->f.b.bopt = 0;
+	t->f.b.b12 = 0;
+	t->f.b.b10 = 0;
+	t->v.x[0] = n;
+	t->v.x[1] = -1;
 	t->x0 = 0;
 	t->x1 = 0;
 	return 1;
@@ -144,7 +142,7 @@ betaprint()
 		printf("// (%d)", i);
 		printf("variable = %s, ", ascii + symtab[betatbl[i].x1].nameoff);
 		printf("aliaspos = %d, ", betatbl[i].x0);
-		printf("tempno = %d, ", betatbl[i].x[0]);
+		printf("tempno = %d, ", betatbl[i].v.x[0]);
 		if (!BBIT(i, 13))
 			printf("boptimize = FALSE\n");
 		else

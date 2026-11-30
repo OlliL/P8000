@@ -242,3 +242,23 @@ extern int nexttmp;
 extern int vafc;
 extern long frame0;
 extern int *vertex;
+
+struct edge { int next; int blk; };	/* an entry of the edge lists of flow2.c: 4 bytes (guessed) */
+struct bt {	/* an entry of betatbl: 10 bytes (guessed names) */
+	int	x0;
+	int	x1;	/* the symbol, symtab[x1] */
+	union { int x[2]; struct { int x4; int x6; } s; } v;	/* beta2 and ebbo2 index it, quads2 and wrtil2 read the words */
+	union { struct { unsigned f15:1, f14:1, bopt:1, b12:1, fl:1, b10:1, rest:10; } b; int w; } f;	/* beta2 sets the bits, wrtil2 the word */
+};
+struct fct { int rv; double d; };	/* an entry of fconsttbl: the label (or the register value) and the value (guessed) */
+struct ctent { int a, b; };	/* an entry of ctmp (guessed) */
+struct nument { int tag; int x; };	/* an entry of numtab (guessed) */
+struct tagent { int tag; struct sym *sym; };	/* an entry of tagtab (guessed) */
+struct stent { struct quad *q; struct sym *s; };	/* an entry of stores (guessed) */
+/* the tables of more than one module (their definitions: gdata.h) */
+extern struct quad **blks;
+extern struct edge *edges;
+extern struct bt *betatbl;
+extern struct fct fconsttbl[];
+extern struct nd *freend;
+extern int qop[], qdop[];

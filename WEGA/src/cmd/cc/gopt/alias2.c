@@ -5,13 +5,13 @@
 static char sccsid[] = "@[$]alias2.c\t1.5  02/07/83 15:50:16 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
-extern struct { int tag; int x; } numtab[];
+extern struct nument numtab[];
+
 extern int *affect, *modval;
 extern int matw, affdim;
 struct aln { int x0; struct aln *next; struct aln *link; };	/* a node of the alias lists (guessed; link: 6, the list of the lists) */
 extern struct aln *alfree, *allist, *alcur, *alast;
 extern int ndist, nlist;
-extern struct { int pos; int y[4]; } *betatbl;	/* a table of 10 byte entries (guessed) */
 extern struct quad *qhead;
 extern struct quad *pcur;
 extern struct qa opnd70c8;
@@ -998,7 +998,7 @@ checkalias(q, ot)
 		printf("// checkalias opndtype = %d\n", ot);
 	if (ot == 2) {
 		if (q->a.b2 == OABTEMP)
-			pos = betatbl[q->a.w4].pos;
+			pos = betatbl[q->a.w4].x0;
 		else if (q->op == QADDR)
 			pos = almap(&q->a, QADDR);
 		else if (q->op == QIDR || q->op == QLOAD)
@@ -1007,12 +1007,12 @@ checkalias(q, ot)
 			pos = almap(&q->a, QSTORE);
 	} else if (ot == 1) {
 		if (q->c.b2 == OABTEMP)
-			pos = betatbl[q->c.w4].pos;
+			pos = betatbl[q->c.w4].x0;
 		else
 			pos = almap(&q->c, QSTORE);
 	} else {
 		if (q->b.b2 == OABTEMP)
-			pos = betatbl[q->b.w4].pos;
+			pos = betatbl[q->b.w4].x0;
 		else
 			pos = almap(&q->b, QSTORE);
 	}

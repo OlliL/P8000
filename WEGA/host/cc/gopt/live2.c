@@ -6,10 +6,8 @@ static char sccsid[] __attribute__((unused)) = "@[$]live2.c\t1.9  01/07/83 13:42
 
 extern int lvmark, nlv, lvidx;
 extern struct lv *lvtab;
-extern struct bt *betatbl;
 extern struct rn *reachmap;
 #define MASK(p)	((struct quad *)((uintptr_t)(p) & ~(uintptr_t)1))
-extern struct edge *edges;
 extern unsigned *tmpv;
 extern int lvfirst, dffirst;
 extern char *livevecs, *livevecs;
@@ -95,9 +93,9 @@ int settmptable(struct quad *q, int which)
 		break;
 	}
 	if (ldebug > 3)
-		printf("settmptable(), i=%d, betatbl[i].bopt=%d\n", t, bbit(t, 13));
+		printf("settmptable(), i=%d, betatbl[i].f.b.bopt=%d\n", t, bbit(t, 13));
 	if (!bbit(t, 13)) {
-		betatbl[t].bopt = 1;
+		betatbl[t].f.b.bopt = 1;
 		if (!islive(t, 0, 0) && nlv > 480)
 			return 0;
 	}
@@ -1098,7 +1096,7 @@ void clearflags(void)
 			if (ldebug > 1)
 				printf("clearing flag for beta sym %s\n", ascii + symtab[betatbl[lvtab[i].var].x1].nameoff);
 			symtab[betatbl[lvtab[i].var].x1].sflags &= ~SFOPT;
-			betatbl[lvtab[i].var].bopt = 0;
+			betatbl[lvtab[i].var].f.b.bopt = 0;
 		}
 	}
 }

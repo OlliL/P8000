@@ -9,15 +9,12 @@ struct bl { struct bl *next; int blk; };	/* a list of blocks */
 struct loop { struct bl *bls; int hdr; struct loop *link; struct bl *exits; int tail; int cnt; unsigned b15:1, b14:1, b13:1, b12:1, b11:1, b10:1; };
 struct hrec { unsigned *f0; unsigned *f4; unsigned *f8; int w12; int callfnd; };
 #define QHREC(q)	(*(struct hrec **)((char *)(q) + 6))
-extern struct quad **blks;
 extern struct quad *qhead;
-extern struct bt *betatbl;
-struct bt { int x0; int x1; int x[2]; unsigned f15:1, f14:1, bopt:1, rest:13; };
 #define BBIT(j, n)	((*(int *)((char *)betatbl + ((j) * 10 + 8)) >> (n)) & 1)
 extern int matwords;
 extern unsigned *adjmat;
-struct edge { int k; struct edge *next; };
-struct gn { int row; struct gn *link; struct edge *edges; int cnt; int x12; int x14; int cost; unsigned f15:1; };
+struct gedge { int k; struct gedge *next; };
+struct gn { int row; struct gn *link; struct gedge *edges; int cnt; int x12; int x14; int cost; unsigned f15:1; };
 extern struct gn *cgraph;
 struct gnn { int x0; struct quad *q; int blk; int kind; };
 extern void clrlbit(), setlbit();
@@ -29,8 +26,6 @@ extern void addrestore();
 extern void markreg();
 extern struct quad *addsave(), *ebbtail();
 extern void propagate(), addsavequads(), rmrestorequad(), prcgraph();
-struct pr { int x; int y; };
-extern struct pr *edges;
 #define PY(i)	(*(int *)((char *)edges + ((i) * 4 + 2)))
 extern struct quad *rquad();
 extern void addsavequads(), rmrestorequad(), propagate();
@@ -386,7 +381,7 @@ unsigned *vec;
 {
 	int j, k, c;
 	struct gn *p;
-	struct edge *e;
+	struct gedge *e;
 	struct quad *q, *q2;
 
 	q = GF(i, 2, struct quad *);
@@ -415,7 +410,7 @@ unsigned *vec;
 		if (rdebug > 2)
 			printf("// setedge : (%d, %d)\n", c, k);
 		if (!testbit(adjmat, c, k, matwords)) {
-			e = (struct edge *)taballoc(6, 0);
+			e = (struct gedge *)taballoc(6, 0);
 			e->k = k;
 			e->next = p->edges;
 			p->edges = e;
@@ -489,7 +484,7 @@ void
 restoredges()
 {
 	struct gn *p;
-	struct edge *r;
+	struct gedge *r;
 
 	for (p = cgraph; p != 0; p = p->link) {
 		for (r = p->edges; r != 0; r = r->next) {
@@ -778,7 +773,7 @@ addsavequads()
 				e = blks[b]->a.w4;
 				if (e < 0)
 					continue;
-				for (s = PY(e), c = e; c >= 0; c = edges[c].x, s = PY(c)) {
+				for (s = PY(e), c = e; c >= 0; c = edges[c].next, s = PY(c)) {
 					findend(s, &out);
 					if (regused[out] & (1 << r)) {
 						pa = &rquad(out, r)->b;
@@ -821,7 +816,7 @@ rmrestorequad()
 				printf("// rmrestorequad, pred = %d\n", e);
 			s = PY(e);
 			ok = 1;
-			for (c = e; c >= 0; c = edges[c].x, s = PY(c)) {
+			for (c = e; c >= 0; c = edges[c].next, s = PY(c)) {
 				findend(s, &out);
 				t = rquad(out, reg);
 				if (t == 0 || !eqopnd(&q->b, &t->b))
@@ -894,11 +889,11 @@ int b, r;
 	if (e < 0)
 		return -1;
 	s = PY(e);
-	for (c = e; c >= 0; c = edges[c].x, s = PY(c))
+	for (c = e; c >= 0; c = edges[c].next, s = PY(c))
 		if (regused[s] & (1 << r))
 			return s;
 	s = PY(e);
-	for (c = e; c >= 0; c = edges[c].x, s = PY(c)) {
+	for (c = e; c >= 0; c = edges[c].next, s = PY(c)) {
 		if (!(regused[s] & 1)) {
 			t = r_used(s, r);
 			if (t >= 0)
@@ -1081,7 +1076,7 @@ void
 prcgraph()
 {
 	struct gn *p;
-	struct edge *e;
+	struct gedge *e;
 	int i, j;
 
 	for (i = 0; i < nnodes; i++) {

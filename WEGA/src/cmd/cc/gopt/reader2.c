@@ -4,19 +4,18 @@
  */
 static char sccsid[] = "@[$]reader2.c\t1.5  03/04/83 16:01:42 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
+#include "gdata.h"
 
 int aborted = 0;
 
-extern long qhead;
 extern int nerrors;
 extern int ntmp;
 extern NODE *saved[];
-extern long qtail, qfree, maxoff;
 extern int vafe;
 extern int aborted;
 extern long baseoff;
 extern void mkhash(), nlcheck(), fwalk(), mapnm(), ncopy(), tprint();
-extern long addquad();
+extern struct quad *addquad();
 extern void aliasm(), betainit(), optimize(), writeil(), mapall();
 extern int dope[];
 
@@ -137,7 +136,7 @@ main(argc, argv)
 				abortpass();
 				fseek(infile, ifpos, 0);
 				tabfree(1, qhead);
-				qhead = taballoc(0, 1);
+				qhead = (struct quad *)taballoc(0, 1);
 			}
 			break;
 		case 'L':

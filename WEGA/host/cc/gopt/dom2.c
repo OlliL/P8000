@@ -5,7 +5,6 @@
 static char sccsid[] __attribute__((unused)) = "@[$]dom2.c\t1.2  01/07/83 13:38:58 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
-extern struct edge *edges;
 extern int *dfn, *label, *ancest, *child, *size, *parent, *dom;
 extern int ndfs;
 extern struct dnode **darr;

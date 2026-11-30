@@ -4,7 +4,6 @@
 static char sccsid[] = "@[$]alias2.c\t1.3  08/30/82 17:11:29 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
-extern struct quad **blks;
 
 /* the block b ends an extended basic block (name guessed) */
 int

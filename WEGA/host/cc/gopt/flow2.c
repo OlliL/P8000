@@ -6,7 +6,6 @@ static char sccsid[] __attribute__((unused)) = "@[$]flow2.c\t1.6  03/04/83 15:55
 #include "mfile2.h"
 
 extern int nedge;
-extern struct edge *edges;
 
 /* the basic blocks of the quads: a quad of the op 0x3b is inserted at the start of every block, the edges between the blocks are collected in its operands a.w4 (the predecessors) and b.w4 (the successors) */
 int flow_graph(void)

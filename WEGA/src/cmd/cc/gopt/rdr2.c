@@ -5,13 +5,14 @@
 static char sccsid[] = "@[$]rdr2.c\t1.3  03/04/83 16:01:05 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
+extern struct nument numtab[];
+extern struct tagent tagtab[];
+
 extern long rdin2();
 extern int nglob;
 extern long nsymbytes, nasciibytes;
 extern int nnumbytes, nmembytes;
 extern int nsyms, nnums, nmems;
-extern long numtab[];
-extern struct { int tag; struct sym *sym; } tagtab[];
 extern void readsyms();
 extern void readtab();
 extern void readnums();

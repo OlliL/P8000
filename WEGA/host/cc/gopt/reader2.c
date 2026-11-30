@@ -4,6 +4,7 @@
  */
 static char sccsid[] __attribute__((unused)) = "@[$]reader2.c\t1.5  03/04/83 16:01:42 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
+#include "gdata.h"
 static void prtbl(void);
 static void passes(void);
 static void abortpass(void);
@@ -14,7 +15,6 @@ int aborted = 0;
 extern int nerrors;
 extern int ntmp;
 extern NODE *saved[];
-extern long maxoff;
 extern int vafe;
 extern int aborted;
 extern long baseoff;

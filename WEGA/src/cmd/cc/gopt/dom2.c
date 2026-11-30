@@ -5,10 +5,7 @@
 static char sccsid[] = "@[$]dom2.c\t1.2  01/07/83 13:38:58 Copr. 1981 87wega3.2.";
 #include "mfile2.h"
 
-struct edge { int next; int blk; };	/* the edge lists of flow2.c */
 
-extern struct quad **blks;
-extern struct edge *edges;
 extern int *dfn, *label, *ancest, *child, *size, *parent, *dom;
 extern int ndfs;
 struct dnode { struct dnode *next; struct dnode *down; int dblkno; };	/* the dominator tree: 10 bytes (guessed) */
