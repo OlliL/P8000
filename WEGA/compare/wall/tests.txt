@@ -1,0 +1,68 @@
+# The cases of the corpus of wall (compare/wall/tests.txt); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/wall.M, src = src/cmd/wall.c.
+# wall reads up to 50 entries of /etc/utmp (made by the case in the layer, host/tools/mkutmp.py) and the message (stdin
+# or the file of its argument), then for every entry with a name, after a second, forks a child that writes the message
+# to /dev/LINE. The terminals are image files of the case (machine: device ttyN image:tN), compared afterwards.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== two-users
+# man: the message of the standard input to every user logged in; src: the bells and "Broadcast Message ...", a blank line
+hello all
+-- case
+host: : > t2; : > t3; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp tty2:bob tty3:ann
+machine: device tty2 image:t2
+machine: device tty3 image:t3
+step: wall
+stdin: t.in
+expect: exit 0
+expect: file t2 contains 'hello all'
+expect: file t3 contains 'Broadcast Message ...'
+
+== from-file
+# man: the message from the file named as the argument
+system goes down
+-- case
+host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp tty2:bob
+machine: device tty2 image:t2
+step: wall t.in
+expect: exit 0
+expect: file t2 contains 'system goes down'
+
+# ---- every message of the source ----------------------------------------------------------------------------------
+
+== no-file
+# src: the file does not open: "Cannot open NAME", exit 1
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp tty2:bob
+step: wall nofile
+expect: exit 1
+expect: output contains 'Cannot open nofile'
+
+== no-utmp
+# src: /etc/utmp does not open: "Cannot open /etc/utmp", exit 1
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
+step: wall
+expect: exit 1
+expect: output contains 'Cannot open /etc/utmp'
+
+== no-terminal
+# src: the child cannot open /dev/LINE (a line in a directory /dev does not have): "cannot open /dev/LINE" on its standard error; wall itself ends with 0 (the
+# child writes after wall has ended: the shell step waits for it)
+hi
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp nod/tty:nobody
+step: /bin/sh -c "/etc/wall < t.in; echo status $?; /bin/sleep 2"
+expect: exit 0
+expect: output contains 'status 0'
+expect: output contains 'cannot open /dev/nod/tty'
+
+== empty-utmp
+# src: no entries: nothing is sent, exit 0
+hi
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/utmp
+step: wall
+stdin: t.in
+expect: exit 0

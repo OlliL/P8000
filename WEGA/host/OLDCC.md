@@ -644,7 +644,7 @@ The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 
 | Group | Programs | Evidence |
 |---|---|---|
-| PLZ, proven | dcheck, cpp, pwd, tail, file, find, mkstr, whereis, bc, cron | the historical order byte-identical only with `-H` |
+| PLZ, proven | dcheck, cpp, pwd, tail, file, find, mkstr, whereis, bc, cron, wall | the historical order byte-identical only with `-H` |
 | PLZ, fits | chmod, clri, sum | the order is the historical one: identical with and without `-H` |
 | not PLZ, proven | ranlib, chkout, clist, codgen/scodgen, cparse/scparse, popt/spopt | more increasing runs of slots than modules (cparse, popt: counted without collisions) |
 | not decidable | cat, echo, echo2, env, gets, kill, link, mkdir, nohup, printenv, sleep, unlink | fewer than two commons of their own |
