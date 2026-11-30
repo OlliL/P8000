@@ -14,6 +14,7 @@ PROG = 'UGETT1'
 CANDIDATES = {'wega': 'src/cmd/UGETT1.sh'}
 INSTALLED = True
 TIMEOUT = 60
+ROOT_WRITES = ['etc/utmp', 'usr/adm/wtmp', 'usr/spool/uucp/']	# what the program writes into the tree: the line's entry in utmp and wtmp; the lock GET.ttyN of the line stays
 
 
 def generate(g):

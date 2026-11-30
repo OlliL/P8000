@@ -93,7 +93,7 @@ void tmplog(const char *fmt, ...)
 static int sys_call_impl(Z8K *c, unsigned n)
 {
 	Args a = { c, 0 };
-	char gp[1024], hb[1100], gp2[1024], hb2[1100];
+	char gp[1024], hb[1100], gp2[1024], hb2[1100], hbw[1100];	/* hbw: a name of ROOT moved into the layer (layer_cow) */
 	const char *hp;
 	Ad p, p2;
 	int i, j, k;
@@ -167,6 +167,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		hp = hostpath(gp, hb, sizeof hb);
 		if ((k = dev_open_file(hp, i)) != -2)	/* a special file: its device through the switch */
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
+		if (((i & 3) != 0 || (i & 01400)) && !(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))	/* writing: the layer, not ROOT */
+			return sc_err(c, errno);
 		if (i & 0400) {		/* FCREAT, FEXCL, FTRUNC of the kernel's open (sys2.c copen); the mode is the third argument */
 			int cm = a_int(&a);
 			k = open(hp, open_acc(i) | O_CREAT | ((i & 02000) ? O_EXCL : 0) | ((i & 01000) ? O_TRUNC : 0), cm & 0777);
@@ -182,6 +184,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		hp = hostpath(gp, hb, sizeof hb);
 		if ((k = dev_open_file(hp, 1)) != -2)	/* a special file: its device opened for writing */
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
+		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))
+			return sc_err(c, errno);
 		k = open(hp, O_WRONLY | O_CREAT | O_TRUNC, i & 07777);
 		tmplog("creat %s -> %d", gp, k < 0 ? -errno : k);
 		return sc_res(c, k);
@@ -214,6 +218,12 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			const char *h1 = hostpath(gp, hb, sizeof hb), *h2 = hostpath(gp2, hb2, sizeof hb2);
 			struct stat sd;
 			int r;
+			char hb1w[1100];
+			if (lstat(h1, &sd) < 0 || !S_ISDIR(sd.st_mode)) {	/* a file: its copy in the layer gets the new name there */
+				if (!(h1 = layer_cow(h1, hb1w, sizeof hb1w, LAYER_MOD)) || !(h2 = layer_cow(h2, hbw, sizeof hbw, LAYER_NEW)))
+					return sc_err(c, errno);
+			} else if (lstat(h2, &sd) < 0 && errno == ENOENT && layer_isroot(h1))
+				return sc_err(c, EPERM);	/* the rename below of a directory of ROOT under a layer: the tree stays as it is */
 			/* a link to a directory (mv dir1 dir2 as root: link, then unlink of the old name): the host cannot link a
 			   directory, it is renamed, and the unlink of the old name that follows is taken as done (dirmoved) */
 			if (lstat(h1, &sd) == 0 && S_ISDIR(sd.st_mode) && lstat(h2, &sd) < 0 && errno == ENOENT) {
@@ -249,10 +259,11 @@ static int sys_call_impl(Z8K *c, unsigned n)
 				*dirmoved = 0;
 				return sc_ok(c, 0);
 			}
+			if (lstat(hp, &st) == 0 && S_ISDIR(st.st_mode) && (!strcmp(base, ".") || !strcmp(base, "..")))
+				return sc_ok(c, 0);	/* WEGA rmdir unlinks dir/.. and dir/. first; the host removes them with the directory */
+			if ((k = layer_remove(hp)) != 0)	/* a name of ROOT under a layer: hidden, not removed */
+				return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
 			if (lstat(hp, &st) == 0 && S_ISDIR(st.st_mode)) {
-				/* WEGA rmdir unlinks dir/.. and dir/. first; the host removes them with the directory */
-				if (!strcmp(base, ".") || !strcmp(base, ".."))
-					return sc_ok(c, 0);
 				k = rmdir(hp);
 				if (k == 0) layer_whiteout(hp);
 				return sc_res(c, k);
@@ -286,6 +297,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 14:	/* mknod (mkdir uses this for directories); a device: a special file (dev.c), the number j = major << 8 | minor */
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a); gstr(c, p, gp, sizeof gp);
 		hp = hostpath(gp, hb, sizeof hb);
+		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_NEW)))
+			return sc_err(c, errno);
 		if ((i & S_IFMT) == S_IFDIR) return sc_res(c, mkdir(hp, i & 07777));
 		if ((i & S_IFMT) == S_IFBLK || (i & S_IFMT) == S_IFCHR) {
 			k = spec_put(hp, (i & S_IFMT) == S_IFBLK ? 'b' : 'c', (j >> 8) & 255, j & 255, i & 07777);
@@ -294,7 +307,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		return sc_res(c, mknod(hp, i, j));
 	case 15:	/* chmod */
 		p = a_ptr(&a); i = a_int(&a); gstr(c, p, gp, sizeof gp);
-		return sc_res(c, chmod(hostpath(gp, hb, sizeof hb), i & 07777));
+		if (!(hp = layer_cow(hostpath(gp, hb, sizeof hb), hbw, sizeof hbw, LAYER_MOD)))
+			return sc_err(c, errno);
+		return sc_res(c, chmod(hp, i & 07777));
 	case 16:	/* chown: ignored */
 		return sc_ok(c, 0);
 	case 17:	/* break */
@@ -434,7 +449,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		gstr(c, p, gp, sizeof gp);
 		gread(c, p2, b, 8);
 		ub.actime = be32(b); ub.modtime = be32(b + 4);
-		return sc_res(c, utime(hostpath(gp, hb, sizeof hb), &ub)); }
+		if (!(hp = layer_cow(hostpath(gp, hb, sizeof hb), hbw, sizeof hbw, LAYER_MOD)))
+			return sc_err(c, errno);
+		return sc_res(c, utime(hp, &ub)); }
 	case 33:	/* access */
 		p = a_ptr(&a); i = a_int(&a); gstr(c, p, gp, sizeof gp);
 		hp = hostpath(gp, hb, sizeof hb);

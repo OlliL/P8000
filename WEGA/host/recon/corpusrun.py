@@ -6,7 +6,9 @@ afterwards, the expectations that fail); no store, no candidate: for writing cas
 
 A corpus is compare/NAME/corpus.py (NAME, ORIG, PROG, CANDIDATES, optional RC_UNDEFINED (the exit status is not compared:
 main of the original ends without exit), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
-etc/mnttab), INSTALLED (the candidate lies at its place in the tree, ORIG and
+etc/mnttab), ROOT_WRITES (paths of the tree, a directory with a trailing /, that the program may write without a copy:
+every other write into the tree that the case did not put into the layer itself and that is a change at the end fails the
+case; z8k-emu Z8K_WRITELOG), INSTALLED (the candidate lies at its place in the tree, ORIG and
 the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
 is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
 directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd), host_setup(),
@@ -75,7 +77,8 @@ the caller: the modes of the files are not in the keys of the store.
                       afterwards as the fixed program writes it)
 Compared: per step its output (stdout, then stderr apart; after_step(argv, rc, out, err, dir) of the corpus may cut what the
 original leaves undefined) and exit status, afterwards every entry of the directory: type, mode, size,
-checksum, link count (not owner and times).
+checksum, link count (not owner and times), and every file of the layer over the tree (what the steps wrote into the
+tree: the tree itself never changes, z8k-emu copies on write; a removed name as a whiteout).
 
 The files of the tree (ROOT) a run or a preparation reads through the emulator are measured (Z8K_ROOTLOG) and kept with
 the result: a result or prepared input whose files have changed since is made again; the candidate's key holds them too.
@@ -599,6 +602,104 @@ def listing(d, norm=None):
     return '\n'.join(out)
 
 
+def layer_listing(ov, skip, norm=None):
+    """the files of the layer over the tree after a case (z8k-emu Z8K_OVERLAY: what the program wrote into the tree, the
+    tree itself stays as it is): type, mode, size, checksum as listing(), the names as guest paths (/etc/mnttab); a
+    whiteout (.wh.NAME, a name of the tree removed) as "w PATH"; not the directories (the layer makes the ones above a
+    file) and not the paths in skip (the candidate at its place in the tree: INSTALLED)"""
+    out = []
+    for dp, dn, fn in os.walk(ov):
+        dn.sort()
+        for name in sorted(fn):
+            p = os.path.join(dp, name)
+            rel = '/' + os.path.relpath(p, ov)
+            if rel in skip or rel == '/tmp' or rel.startswith('/tmp/'):
+                continue
+            if name.startswith('.wh.'):
+                out.append('w %s' % os.path.join(os.path.dirname(rel), name[4:]))
+                continue
+            st = os.lstat(p)
+            if os.path.islink(p):
+                out.append('l %s -> %s' % (rel, os.readlink(p)))
+            elif not stat.S_ISREG(st.st_mode):
+                out.append('%s %o %s' % ('p' if stat.S_ISFIFO(st.st_mode) else '?', st.st_mode & 0o7777, rel))
+            else:
+                data = readall(p)
+                if norm:
+                    data = norm(rel, data)
+                out.append('f %o %d %08x %d %s' % (st.st_mode & 0o7777, len(data), zlib.crc32(data), st.st_nlink, rel))
+    return '\n'.join(out)
+
+
+def layer_names(ov):
+    """the guest paths in the layer (files and directories, whiteouts as their names)"""
+    out = set()
+    for dp, dn, fn in os.walk(ov):
+        for name in dn + fn:
+            rel = '/' + os.path.relpath(os.path.join(dp, name), ov)
+            out.add(os.path.join(os.path.dirname(rel), name[4:]) if name.startswith('.wh.') else rel)
+    return out
+
+
+def undeclared_writes(cfg, aliases, logf, pos, pre):
+    """the guest paths the steps wrote in the tree (z8k-emu Z8K_WRITELOG, read from pos on; run_case keeps those that are
+    changed at the end: tree_changed) that the case did not put into
+    the layer itself before the step (ROOT_COPY, INSTALLED, a host: line) and that ROOT_WRITES of the corpus does not name
+    (a path, or a directory with a trailing /); (the paths, the new position)"""
+    if not os.path.exists(logf):
+        return set(), pos
+    with open(logf, encoding='latin-1') as f:
+        f.seek(pos)
+        lines = f.read().split('\n')
+        pos = f.tell()
+    decl = ['/' + x for x in list(getattr(cfg, 'ROOT_COPY', [])) + list(getattr(cfg, 'ROOT_WRITES', []))]
+    if getattr(cfg, 'INSTALLED', False):
+        decl += ['/' + a for a in aliases.values()]
+    bad = set()
+    for g in lines:
+        g = os.path.normpath(g) if g else ''
+        if not g or g in pre or any(g == d.rstrip('/') or (d.endswith('/') and g.startswith(d)) for d in decl):
+            continue
+        bad.add(g)
+    return bad, pos
+
+
+def tree_changed(ov, g):
+    """whether the guest path g is changed in the tree after the run, by the layer ov over RUNROOT: a new file or directory, a
+    file whose contents or mode differ from the tree's, a name of the tree removed (whiteout). A temporary file that a program
+    makes and removes again, or a copy the layer took for a call that then failed, is no change"""
+    lp, tp = ov + g, RUNROOT + g
+    wh = os.path.join(os.path.dirname(lp), '.wh.' + os.path.basename(lp))
+    if os.path.lexists(wh):
+        return os.path.lexists(tp)
+    if not os.path.lexists(lp):
+        return False
+    if not os.path.lexists(tp):
+        return True
+    a, b = os.lstat(lp), os.lstat(tp)
+    if stat.S_IFMT(a.st_mode) != stat.S_IFMT(b.st_mode) or (a.st_mode & 0o7777) != (b.st_mode & 0o7777):
+        return True
+    if stat.S_ISREG(a.st_mode):
+        return a.st_size != b.st_size or readall(lp) != readall(tp)
+    return False
+
+
+def readall(p):
+    """the bytes of a file of the layer or the tree; one without a read bit for its owner (a copy keeps the mode of the
+    guest: /usr/adm/wtmp) is read after giving it one for the moment"""
+    try:
+        with open(p, 'rb') as f:
+            return f.read()
+    except PermissionError:
+        m = os.stat(p).st_mode
+        os.chmod(p, m | 0o400)
+        try:
+            with open(p, 'rb') as f:
+                return f.read()
+        finally:
+            os.chmod(p, m & 0o7777)
+
+
 def _read_rootlog(p, paths):
     # not the work directories of the run themselves: a program that finds its working directory by name (find, pwd) looks up
     # the path of the case directory, which differs by side and run (orig, orig2) and is no file of the tree
@@ -836,6 +937,11 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     env['Z8K_KILLLOG'] = os.path.join(md, 'kill.log')	# for the host: lines: the signals to the numbers of a process table model
     env['Z8K_MOUNTS'] = os.path.join(md, 'mounts')	# for the host: lines: the table of the mounts, the trees beside it (mounts.N)
     env['Z8K_ROOTLOG'] = rd + '.rootlog'	# beside the case directory: a program that reads its directory must not see it
+    env['Z8K_WRITELOG'] = rd + '.writelog'	# what the steps change in the tree (in the layer): held against ROOT_WRITES
+    if os.path.exists(rd + '.writelog'):
+        os.remove(rd + '.writelog')
+    wpos, undecl = 0, set()
+    pre = layer_names(overlay)	# what the case has put into the layer before a step
     if mline(case, 'user') is not None and side != 'orig':	# the user model: the candidate belongs to root as the original in
         cand = os.path.join(progdir, cfg.PROG)	# the tree does, with the original's mode (its set-user-id bit: mv, rmdir; the
         if not native:
@@ -910,6 +1016,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
                 os.symlink(os.path.basename(pd), ln)	# temporary files (/tmp/cc.100.s) are then the same in every run, and runs that share
                 os.replace(ln, os.path.join(md, 'pids'))	# a /tmp (IN_TMP) clash
         args = ['sh', '-c', 'umask 022; exec "$@"', 'sh'] + args	# every step with umask 022 (the modes of new files)
+        pre = layer_names(overlay)	# what the case has put into the layer up to here
         fin = open(os.path.join(rd, st['stdin']), 'rb') if st['stdin'] else None
         try:
             rc, out, err = spawn(args, rd, e, fin, getattr(cfg, 'TIMEOUT', 600), st.get('signal'),
@@ -926,6 +1033,8 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         norm = getattr(cfg, 'normalize', None)
         if norm:
             text = norm('output', text)
+        bad, wpos = undeclared_writes(cfg, aliases, rd + '.writelog', wpos, pre)
+        undecl |= bad
         if getattr(cfg, 'RC_UNDEFINED', False) and rc >= 0:	# main of the original ends without exit: its status is a register left over
             res['steps'].append('step %d %s: exit=undefined\n%s' % (i, argv[0], text))
         else:
@@ -933,11 +1042,20 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     left = wait_run(md)
     if left:
         res['steps'].append(left)
+    bad, wpos = undeclared_writes(cfg, aliases, rd + '.writelog', wpos, pre)
+    undecl |= bad
     if os.path.exists(rd + '.udcon'):	# what the 8-bit part printed on its console
         res['steps'].append('8-bit console:\n' + open(rd + '.udcon', encoding='latin-1').read())
         os.remove(rd + '.udcon')
     used = collect_rootlog(rd, rd + '.rootlog')
     res['tree'] = listing(rd, getattr(cfg, 'normalize', None))
+    lay = layer_listing(overlay, {'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and side != 'orig' else set(),
+                        getattr(cfg, 'normalize', None))
+    if lay:	# what the steps wrote into the tree: compared as the files of the case directory
+        res['tree'] += ('\n' if res['tree'] else '') + '--- the tree (layer) ---\n' + lay
+    undecl = {g for g in undecl if tree_changed(overlay, g)}	# what the tree holds changed at the end, not every call
+    if undecl:
+        res['undeclared'] = sorted(undecl)
     res['deps'] = deps_of(RUNROOT, used)
     if not native:
         shutil.rmtree(progdir, ignore_errors=True)
@@ -946,6 +1064,9 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
 
 def check_expect(case, res, rd):
     bad = []
+    if res.get('undeclared'):	# a write into the tree the case does not name: a side effect nobody described
+        bad.append('writes into the tree not declared (ROOT_WRITES of corpus.py, or a file the case puts there): %s'
+                   % ' '.join(res['undeclared']))
     last = [s for s in res['steps'] if s.startswith('step ')]
     for e in case['expect']:
         if e[0] == 'exit':
@@ -1024,6 +1145,9 @@ def fixed_result(cfg, case, res, rd):
             data = op(data)
         return data
     r = {'steps': steps, 'tree': listing(rd, fix)}
+    lay = layer_listing(rd + '.overlay', set(), fix)	# the original's side: the candidate is not in its layer
+    if lay:
+        r['tree'] += ('\n' if r['tree'] else '') + '--- the tree (layer) ---\n' + lay
     return (r if r != {'steps': res['steps'], 'tree': res['tree']} else None), stale
 
 
@@ -1037,6 +1161,9 @@ def explain(r1, r2, n=12):
     d1, d2 = r1.get('deps') or {}, r2.get('deps') or {}
     if d1 != d2:	# the files of the tree the runs read differ (the measured dependencies)
         out[0] += ' | deps differ: ' + ' '.join(sorted(set(d1) ^ set(d2))[:8])
+    for k in sorted(set(r1) | set(r2)):	# another field (the undeclared writes)
+        if k not in ('steps', 'tree', 'deps') and r1.get(k) != r2.get(k):
+            out[0] += ' | %s: %r | %r' % (k, r1.get(k), r2.get(k))
     return out
 
 

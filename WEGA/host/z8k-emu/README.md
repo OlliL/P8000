@@ -53,7 +53,8 @@ kernel does.
 | Variable | Meaning |
 |---|---|
 | `Z8K_MACHINE=DIR` | the machine of the run, a directory shared by all processes of the run (below). Without it: the host's /dev and clock, no user model, no console, no kernel memory |
-| `Z8K_OVERLAY=DIR` | a layer over ROOT: a guest path that exists in DIR is taken from there, a new name whose directory exists in DIR is made there; a directory in both lists the names of both (the layer's first); an empty `.wh.NAME` hides NAME of the tree; a `/tmp` in the layer is the whole guest /tmp |
+| `Z8K_OVERLAY=DIR` | a layer over ROOT: a guest path that exists in DIR is taken from there, a new name whose directory exists in DIR is made there; a directory in both lists the names of both (the layer's first); an empty `.wh.NAME` hides NAME of the tree; a `/tmp` in the layer is the whole guest /tmp. ROOT never changes under a layer (copy on write): a call that changes a name of the tree (open for writing, creat, link, mknod, chmod, chown, utime) makes the directories above it in DIR (those the tree has: a name below a directory missing in both fails with ENOENT as without a layer) and copies the file there first; unlink and rmdir leave a whiteout; the rename of a directory of the tree (link of a directory) is refused (EPERM) |
+| `Z8K_WRITELOG=FILE` | every guest path a call changes in the tree or in the layer (not /tmp, not /dev), one line each, appended, also when the call then fails: the corpus runner keeps the paths that are changed at the end and holds them against what a case declares (ROOT_WRITES) |
 | `Z8K_TMPDIR=DIR` | the guest's /tmp is DIR instead of `ROOT/tmp` (a mount: `..` of it is ROOT, so that pwd finds /tmp/NAME) |
 | `Z8K_ROOTLOG=FILE` | every guest path looked up below ROOT (not /tmp, /dev) is appended to FILE: the files of the tree a run depends on |
 | `Z8K_WEGAFS=PATH` | the path of `host/tools/wegafs.py` (mount unpacks a file system image with it) |

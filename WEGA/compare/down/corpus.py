@@ -15,6 +15,7 @@ CANDIDATES = {'wega': 'src/cmd/down.sh'}
 INSTALLED = True
 ROOT_COPY = ['etc/motd']
 TIMEOUT = 120
+ROOT_WRITES = ['etc/motd.save']	# what the program writes into the tree: the saved motd (stays when shut fails: KNOWLEDGE.md)
 
 
 def generate(g):

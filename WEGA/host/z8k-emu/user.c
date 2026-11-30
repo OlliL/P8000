@@ -6,6 +6,7 @@ static void um_owner(const char *hp, struct stat *st);
 static int um_perm(const char *hp, int m, int uid, int gid);
 static void um_parent(const char *hp, char *dir, size_t n);
 static int um_isowner(const char *hp, struct stat *st);
+static const char *um_cow(const char *hp, char *buf, size_t n, int kind);
 
 int um_on, um_ruid, um_euid, um_rgid, um_egid, um_fuid, um_fgid;	/* the user model (see um_start) */
 
@@ -84,6 +85,19 @@ int owners_find(const struct stat *st, int *uid, int *gid)
 	return found;
 }
 
+/* layer_cow with the owner: the copy of a file of ROOT in the layer keeps the owner the guest saw */
+static const char *um_cow(const char *hp, char *buf, size_t n, int kind)
+{
+	struct stat so, sn;
+	int had = lstat(hp, &so) == 0;
+	const char *lp = layer_cow(hp, buf, n, kind);
+	if (lp && lp != hp && had && lstat(lp, &sn) == 0) {
+		um_owner(hp, &so);
+		um_setown(&sn, so.st_uid, so.st_gid);
+	}
+	return lp;
+}
+
 void um_setown(const struct stat *st, int u, int g)	/* u < 0: the inode is gone */
 {
 	char l[100];
@@ -142,7 +156,7 @@ void um_exec(const char *hp)	/* set-user-id, set-group-id: the effective ids bec
 int um_call(Z8K *c, unsigned n)
 {
 	Args a = { c, 0 };
-	char gp[1024], hb[1100], gp2[1024], hb2[1100], dir[1100];
+	char gp[1024], hb[1100], gp2[1024], hb2[1100], dir[1100], hbw[1100], hbw2[1100];	/* hbw, hbw2: names of ROOT moved into the layer */
 	const char *hp, *hp2;
 	struct stat st;
 	Ad p, p2;
@@ -185,6 +199,7 @@ int um_call(Z8K *c, unsigned n)
 			if (!(i & 0400) || errno != ENOENT) return sc_err(c, errno);
 			um_parent(hp, dir, sizeof dir);
 			if ((e = um_perm(dir, 2, um_euid, um_egid))) return sc_err(c, e);
+			if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_NEW))) return sc_err(c, errno);
 			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, open(hp, open_acc(i) | O_CREAT | O_EXCL, cm & 0777));
 			if (k < 0) return sc_err(c, errno);
 			if (fstat(k, &st) == 0) um_setown(&st, um_euid, um_egid);
@@ -195,6 +210,7 @@ int um_call(Z8K *c, unsigned n)
 		if (((i & 3) != 0 || (i & 01000)) && (e = um_perm(hp, 2, um_euid, um_egid))) return sc_err(c, e);
 		if ((k = dev_open_file(hp, i)) != -2)	/* a special file: its device through the switch */
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
+		if (((i & 3) != 0 || (i & 01000)) && !(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD))) return sc_err(c, errno);
 		k = UM_RETRY(hp, (i & 3) == 0 && !(i & 01000) ? S_IRUSR : (i & 3) == 1 ? S_IWUSR : S_IRUSR | S_IWUSR,
 			     open(hp, open_acc(i) | ((i & 01000) ? O_TRUNC : 0)));
 		if (k < 0) return sc_err(c, errno);
@@ -207,11 +223,13 @@ int um_call(Z8K *c, unsigned n)
 			if ((e = um_perm(hp, 2, um_euid, um_egid))) return sc_err(c, e);
 			if ((k = dev_open_file(hp, 1)) != -2)	/* a special file: its device opened for writing */
 				return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
+			if (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD))) return sc_err(c, errno);
 			k = UM_RETRY(hp, S_IWUSR, open(hp, O_WRONLY | O_TRUNC));
 			return k < 0 ? sc_err(c, errno) : sc_ok(c, k);
 		}
 		um_parent(hp, dir, sizeof dir);
 		if ((e = um_perm(dir, 2, um_euid, um_egid))) return sc_err(c, e);
+		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_NEW))) return sc_err(c, errno);
 		k = UM_RETRY(dir, S_IWUSR | S_IXUSR, open(hp, O_WRONLY | O_CREAT | O_TRUNC, i & 07777));
 		if (k < 0) return sc_err(c, errno);
 		if (fstat(k, &st) == 0) um_setown(&st, um_euid, um_egid);
@@ -221,6 +239,7 @@ int um_call(Z8K *c, unsigned n)
 		if (um_euid != 0) return sc_err(c, EPERM);
 		hp = hostpath(gp, hb, sizeof hb);
 		um_parent(hp, dir, sizeof dir);
+		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_NEW))) return sc_err(c, errno);
 		if ((i & S_IFMT) == S_IFBLK || (i & S_IFMT) == S_IFCHR) {	/* a device: a special file (dev.c) */
 			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, spec_put(hp, (i & S_IFMT) == S_IFBLK ? 'b' : 'c', (j >> 8) & 255, j & 255, i & 07777) < 0 ? -1 : 0);	/* errno: the open's */
 		} else
@@ -240,8 +259,12 @@ int um_call(Z8K *c, unsigned n)
 			b = b ? b + 1 : hp;
 			if (um_euid != 0) return sc_err(c, EPERM);	/* a directory: the super-user only (sys2.c unlink) */
 			if (!strcmp(b, ".") || !strcmp(b, "..")) return sc_ok(c, 0);
+		}
+		if ((k = layer_remove(hp)) != 0)	/* a name of ROOT under a layer: hidden, not removed */
+			return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
+		if (S_ISDIR(st.st_mode))
 			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, rmdir(hp));
-		} else
+		else
 			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, unlink(hp));
 		if (k < 0) return sc_err(c, errno);
 		layer_whiteout(hp);
@@ -254,6 +277,10 @@ int um_call(Z8K *c, unsigned n)
 		if (S_ISDIR(st.st_mode) && um_euid != 0) return sc_err(c, EPERM);
 		um_parent(hp2, dir, sizeof dir);
 		if ((e = um_perm(dir, 2, um_euid, um_egid))) return sc_err(c, e);
+		if (S_ISDIR(st.st_mode) && access(hp2, F_OK) < 0 && errno == ENOENT && layer_isroot(hp))
+			return sc_err(c, EPERM);	/* the rename of a directory of ROOT under a layer: the tree stays as it is */
+		if (!S_ISDIR(st.st_mode) && (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD)) || !(hp2 = layer_cow(hp2, hbw2, sizeof hbw2, LAYER_NEW))))
+			return sc_err(c, errno);
 		if (S_ISDIR(st.st_mode)) {	/* a directory link: a rename (as the normal code), both directories given */
 			char dir1[1100];
 			struct stat s2;
@@ -271,11 +298,13 @@ int um_call(Z8K *c, unsigned n)
 		hp = hostpath(gp, hb, sizeof hb);
 		if ((e = um_isowner(hp, &st))) return sc_err(c, e);
 		if (um_euid) i &= ~S_ISVTX;
+		if (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD))) return sc_err(c, errno);
 		return chmod(hp, i & 07777) < 0 ? sc_err(c, errno) : sc_ok(c, 0);
 	case 16:	/* chown: the owner or the super-user; set-id bits cleared unless the super-user */
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a); gstr(c, p, gp, sizeof gp);
 		hp = hostpath(gp, hb, sizeof hb);
 		if ((e = um_isowner(hp, &st))) return sc_err(c, e);
+		if (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD)) || lstat(hp, &st) < 0) return sc_err(c, errno);
 		um_setown(&st, (uint16_t)i, (uint16_t)j);
 		if (um_euid && (st.st_mode & (S_ISUID | S_ISGID))) chmod(hp, st.st_mode & 07777 & ~(S_ISUID | S_ISGID));
 		return sc_ok(c, 0);

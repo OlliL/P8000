@@ -15,6 +15,7 @@ PROG = 'install'
 CANDIDATES = {'wega': 'src/cmd/install.sh'}
 INSTALLED = True
 TIMEOUT = 300
+ROOT_WRITES = ['usr/bin/OLDzzprog']	# what the program writes into the tree: the file it replaces, kept under the name OLD<name> (old-in-default)
 
 
 def generate(g):

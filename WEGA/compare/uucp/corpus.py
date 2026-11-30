@@ -14,6 +14,7 @@ PROG = 'uucp'
 CANDIDATES = {'wega': 'src/cmd/uucp/uucp'}
 ROOT_COPY = ['usr/spool/uucp/remotelines', 'usr/lib/uucp/L.sys', 'usr/lib/uucp/USERFILE']	# the lock and log files of uucp go to the layer
 TIMEOUT = 60
+ROOT_WRITES = ['usr/spool/uucp/']	# what the program writes into the tree: the log and lock files of the spool
 
 
 def generate(g):

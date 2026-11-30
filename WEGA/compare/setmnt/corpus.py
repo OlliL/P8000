@@ -20,7 +20,7 @@ NMOUNT, ENTRY = 40, 70	# src/cmd/setmnt.c, struct mnttab
 def fixed(name, data):
     """the table as the setmnt of the shipped build writes it (-DSHIPPED): at most NMOUNT entries, where the original writes
     one more entry per line beyond them, from the bss behind the table (KNOWLEDGE.md, "Quirks fixed in the shipped build")"""
-    if name == 'mt':
+    if name in ('mt', '/etc/mnttab'):	# the copy of the case, the table in the layer over the tree
         return data[:NMOUNT * ENTRY]
     return data
 

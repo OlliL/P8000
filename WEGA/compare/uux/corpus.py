@@ -14,6 +14,7 @@ PROG = 'uux'
 CANDIDATES = {'wega': 'src/cmd/uucp/uux'}
 ROOT_COPY = ['usr/spool/uucp/remotelines', 'usr/lib/uucp/L.sys']	# its directory in the layer: the lock and log files of uux go there, not into the tree
 TIMEOUT = 60
+ROOT_WRITES = ['usr/lib/uucp/SEQF', 'usr/spool/uucp/']	# what the program writes into the tree: the sequence number and the work files of the spool
 
 
 def generate(g):

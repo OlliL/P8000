@@ -602,6 +602,10 @@ l2:
 	if(idbuf.id_incno != incno) goto l2;
 l3:
 	lseek(df, (long)n*sizeof(idbuf), 0);
+#ifdef SHIPPED
+	for(i=0; i<sizeof(idbuf); i++)	/* the original leaves what the stack or the record read last holds behind the name and in the pad byte */
+		((char *)&idbuf)[i] = 0;
+#endif
 	for(i=0;; i++) {
 		idbuf.id_name[i] = fname[i];
 		if(fname[i] == '\0')

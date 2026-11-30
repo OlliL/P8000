@@ -49,6 +49,13 @@ int main(int argc, char **argv)
 			else
 				snprintf(rootlogf, sizeof rootlogf, "%s/%s", cwd, f);
 		}
+		f = getenv("Z8K_WRITELOG");
+		if (f && *f) {
+			if (f[0] == '/' || !getcwd(cwd, sizeof cwd))
+				snprintf(writelogf, sizeof writelogf, "%s", f);
+			else
+				snprintf(writelogf, sizeof writelogf, "%s/%s", cwd, f);
+		}
 	}
 	c->syscall = sys_call;
 	c->trap = sig_trap;

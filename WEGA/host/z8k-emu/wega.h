@@ -38,6 +38,7 @@
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <utime.h>
+#include <sys/time.h>
 #include "z8k.h"
 #include "host.h"
 
@@ -89,6 +90,7 @@ extern int mainseg;
 extern unsigned brkend;
 extern const char *root;
 extern char rootlogf[1100];
+extern char writelogf[1100];
 extern char dirmoved[1100];
 extern Dir *dirs;
 extern char gcwd[1100];
@@ -127,6 +129,11 @@ const char *guesttmp(void);
 const char *realroot(void);
 const char *realtmp(void);
 void layer_whiteout(const char *hp);
+#define LAYER_NEW 0	/* layer_cow: a new name (mkdir, mknod, the new name of link) */
+#define LAYER_MOD 1	/* layer_cow: a name that is changed (open for writing, creat, chmod, utime): the tree's file is copied first */
+const char *layer_cow(const char *hp, char *buf, size_t n, int kind);
+int layer_remove(const char *hp);
+int layer_isroot(const char *hp);
 void gcwd_normalize(char *out, size_t n, const char *abs);
 const char *hostpath(const char *g, char *buf, size_t n);
 int istmp(const char *gp);

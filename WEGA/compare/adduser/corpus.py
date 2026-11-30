@@ -17,6 +17,7 @@ CANDIDATES = {'wega': 'src/cmd/adduser.sh'}
 INSTALLED = True
 ROOT_COPY = ['etc/passwd', 'etc/group', 'etc/whois']
 TIMEOUT = 120
+ROOT_WRITES = ['etc/opasswd', 'usr/home/', 'usr/spool/mail/']	# what the program writes into the tree: passwd's copy of the old file, the home directory and the mail file of the new user
 PRE = ['machine: user 0 0', 'machine: pids', 'machine: time 600000000', 'machine: console',
        'host: mkdir -p $Z8K_OVERLAY/tmp $Z8K_OVERLAY/usr/spool/mail $Z8K_OVERLAY/usr/home']
 

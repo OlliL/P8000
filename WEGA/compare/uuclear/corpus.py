@@ -14,6 +14,7 @@ PROG = 'uuclear'
 CANDIDATES = {'wega': 'src/cmd/uuclear.sh'}
 INSTALLED = True
 TIMEOUT = 120
+ROOT_WRITES = ['usr/spool/uucp/']	# what the program writes into the tree: the log files it keeps or empties
 SPOOL = '$Z8K_OVERLAY/usr/spool/uucp'
 
 

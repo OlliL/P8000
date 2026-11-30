@@ -16,6 +16,7 @@ ORIG = 'bin/su'
 PROG = 'su'
 CANDIDATES = {'wega': 'src/cmd/su'}
 TIMEOUT = 60
+ROOT_WRITES = ['usr/adm/sulog']	# what the program writes into the tree: the log of every su
 
 
 def generate(g):

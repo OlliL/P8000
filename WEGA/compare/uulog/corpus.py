@@ -14,6 +14,7 @@ PROG = 'uulog'
 CANDIDATES = {'wega': 'src/cmd/uucp/uulog'}
 ROOT_COPY = ['usr/spool/uucp/remotelines']	# its directory in the layer: the lock and log files of uulog go there, not into the tree
 TIMEOUT = 60
+ROOT_WRITES = ['usr/spool/uucp/']	# what the program writes into the tree: the log it gathers, LOGFILE
 
 
 def generate(g):

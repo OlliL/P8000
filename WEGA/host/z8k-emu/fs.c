@@ -9,6 +9,7 @@ static unsigned ino16(ino_t ino);
 
 const char *root = "";
 char rootlogf[1100];	/* Z8K_ROOTLOG, absolute (see rootlog) */
+char writelogf[1100];	/* Z8K_WRITELOG, absolute (see layer_cow) */
 char dirmoved[1100];	/* the old name of a directory given a new one by link (renamed) */
 
 /* an open directory: its WEGA image (16-byte struct direct records) and the read position in it */
@@ -137,6 +138,196 @@ void layer_whiteout(const char *hp)	/* after the removal of hp: a mark when hp i
 	if (lstat(rp, &st) < 0) return;
 	wh_name(hp, wh, sizeof wh);
 	if ((fd = open(wh, O_WRONLY | O_CREAT, 0600)) >= 0) close(fd);
+}
+
+/* Copy-on-write of the Z8K_OVERLAY layer: with a layer set, nothing a guest does changes ROOT. A call that changes a name
+   of the tree (one that hostpath took from ROOT, not from the layer, the guest /tmp or /dev) gets its place in the layer
+   instead: the directories above it are made there (with the modes of the tree's), a file that is changed is copied there
+   first (LAYER_MOD), and the removal of a name of the tree leaves a whiteout (layer_remove). Every guest path a call
+   changes, of the tree or already in the layer (not /tmp, not /dev), is written to Z8K_WRITELOG (one line each,
+   appended): the corpus runner holds it against what a case declares. */
+
+static void writelog(const char *g)
+{
+	char line[1100];
+	int fd, n;
+
+	if (!*writelogf)
+		return;
+	n = snprintf(line, sizeof line - 1, "%s\n", g);
+	if (n > (int)sizeof line - 2)
+		return;
+	fd = open(writelogf, O_WRONLY | O_CREAT | O_APPEND, 0644);
+	if (fd < 0)
+		return;
+	if (write(fd, line, n) < 0) {
+		close(fd);
+		return;
+	}
+	close(fd);
+}
+
+/* hp a name in the layer (not its /tmp): the guest path; else NULL */
+static const char *in_layer(const char *hp)
+{
+	const char *ov = getenv("Z8K_OVERLAY");
+	size_t ol = ov ? strlen(ov) : 0;
+	const char *g;
+
+	if (!ol || strncmp(hp, ov, ol) || hp[ol] != '/')
+		return NULL;
+	g = hp + ol;
+	if (!strncmp(g, "/tmp", 4) && (g[4] == 0 || g[4] == '/'))
+		return NULL;
+	return g;
+}
+
+/* hp a name of ROOT (not its /tmp): the guest path, and in lp its place in the layer; else NULL */
+static const char *layer_of(const char *hp, char *lp, size_t n)
+{
+	const char *ov = getenv("Z8K_OVERLAY");
+	size_t rl = strlen(root);
+	const char *g;
+
+	if (!ov || !*ov || !rl || strncmp(hp, root, rl) || hp[rl] != '/')
+		return NULL;
+	g = hp + rl;
+	if (!strncmp(g, "/tmp", 4) && (g[4] == 0 || g[4] == '/'))
+		return NULL;
+	snprintf(lp, n, "%s%s", ov, g);
+	return g;
+}
+
+/* the directories above the guest path g in the layer, each with the mode of the tree's directory (ENOENT, ENOTDIR when the
+   tree has none there) */
+static int layer_dirs(const char *g)
+{
+	const char *ov = getenv("Z8K_OVERLAY");
+	char d[1100], t[1100];
+	const char *s;
+	struct stat st;
+
+	for (s = strchr(g + 1, '/'); s; s = strchr(s + 1, '/')) {
+		snprintf(d, sizeof d, "%s%.*s", ov, (int)(s - g), g);
+		if (stat(d, &st) == 0)
+			continue;
+		snprintf(t, sizeof t, "%s%.*s", root, (int)(s - g), g);
+		if (stat(t, &st) < 0 || !S_ISDIR(st.st_mode)) {	/* not in the tree either: the call fails as without a layer */
+			errno = stat(t, &st) < 0 ? ENOENT : ENOTDIR;
+			return -1;
+		}
+		if (mkdir(d, 0755) < 0 && errno != EEXIST)
+			return -1;
+		chmod(d, st.st_mode & 07777);
+	}
+	return 0;
+}
+
+static int layer_copy(const char *from, const char *to, const struct stat *st)
+{
+	char b[8192];
+	ssize_t k;
+	int fi, fo;
+	struct timeval tv[2];
+
+	if ((fi = open(from, O_RDONLY)) < 0)
+		return -1;
+	if ((fo = open(to, O_WRONLY | O_CREAT | O_EXCL, 0600)) < 0) {
+		close(fi);
+		return -1;
+	}
+	while ((k = read(fi, b, sizeof b)) > 0)
+		if (write(fo, b, k) != k) {
+			k = -1;
+			break;
+		}
+	close(fi);
+	if (close(fo) < 0 || k < 0)
+		return -1;
+	chmod(to, st->st_mode & 07777);
+	tv[0].tv_sec = st->st_atime; tv[0].tv_usec = 0;
+	tv[1].tv_sec = st->st_mtime; tv[1].tv_usec = 0;
+	utimes(to, tv);
+	return 0;
+}
+
+/* the name to change instead of hp: hp itself when it is not a name of ROOT; else its place in the layer (in buf), or NULL
+   (errno set) when the layer cannot take it */
+const char *layer_cow(const char *hp, char *buf, size_t n, int kind)
+{
+	char lp[1100];
+	const char *g = layer_of(hp, lp, sizeof lp);
+	struct stat st, lst;
+
+	if (!g) {
+		if ((g = in_layer(hp)) != NULL)	/* already in the layer: logged too */
+			writelog(g);
+		return hp;
+	}
+	if (layer_dirs(g) < 0)
+		return NULL;
+	if (kind == LAYER_MOD && lstat(lp, &lst) < 0 && lstat(hp, &st) == 0) {
+		if (S_ISREG(st.st_mode)) {
+			if (layer_copy(hp, lp, &st) < 0)
+				return NULL;
+		} else if (S_ISDIR(st.st_mode)) {
+			if (mkdir(lp, st.st_mode & 07777) < 0 && errno != EEXIST)
+				return NULL;
+		} else {
+			errno = EROFS;	/* a symbolic link or a special file of the tree: not copied */
+			return NULL;
+		}
+	}
+	writelog(g);
+	snprintf(buf, n, "%s", lp);
+	return buf;
+}
+
+int layer_isroot(const char *hp)	/* a name of ROOT that a change would take into the layer */
+{
+	char lp[1100];
+	return layer_of(hp, lp, sizeof lp) != NULL;
+}
+
+/* the removal (unlink, rmdir) of hp: 0 when hp is not a name of ROOT (the caller removes it); else the tree's name is
+   hidden by a whiteout in the layer: 1, or -1 with errno */
+int layer_remove(const char *hp)
+{
+	char lp[1100], wh[1100];
+	const char *g = layer_of(hp, lp, sizeof lp);
+	struct stat st;
+	int fd;
+
+	if (!g) {
+		if ((g = in_layer(hp)) != NULL)	/* a name in the layer: the caller removes it, logged here */
+			writelog(g);
+		return 0;
+	}
+	if (lstat(hp, &st) < 0)
+		return -1;
+	if (S_ISDIR(st.st_mode)) {	/* only an empty directory */
+		DIR *dp = opendir(hp);
+		struct dirent *de;
+		int any = 0;
+		if (!dp)
+			return -1;
+		while ((de = readdir(dp)) != NULL)
+			if (strcmp(de->d_name, ".") && strcmp(de->d_name, ".."))
+				any = 1;
+		closedir(dp);
+		if (any) {
+			errno = ENOTEMPTY;
+			return -1;
+		}
+	}
+	if (layer_dirs(g) < 0)
+		return -1;
+	wh_name(lp, wh, sizeof wh);
+	if ((fd = open(wh, O_WRONLY | O_CREAT, 0600)) < 0)
+		return -1;
+	close(fd);
+	writelog(g);
+	return 1;
 }
 
 /* The working directory as the guest knows it (an absolute guest path after a chdir to one), for the layer: the host's working directory
