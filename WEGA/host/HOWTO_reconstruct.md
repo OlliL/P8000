@@ -1,6 +1,6 @@
 # HOWTO: reconstructing a WEGA binary
 
-Goal: `make install` gives the original, `cmp` is the only proof (`checkall`). Bugs of the original are rebuilt and listed in `KNOWLEDGE.md`, "Bugs and quirks". Rules of the project: `../CLAUDE.md`. The plan: `increments/README.md` (new programs: increments 140 to 160).
+Goal: `make install` gives the original, `cmp` is the only proof (`checkall`). Bugs of the original are rebuilt and listed in `KNOWLEDGE.md`, "Bugs and quirks". Rules of the project: `../CLAUDE.md`. The plan: `increments/README.md` (the programs: increment 160 with its parts 167, 168, 169; PLZ: 170).
 
 Phase A of a program is done in the running session, step by step, from `setup.py` to the commit; no subagents (the definitions in
 `.claude/agents/` stay, used only when the owner names them). Phase B (an open block that needs the compiler) follows when phase A
@@ -23,6 +23,9 @@ What costs context is the output of the tools, not the thinking. Rules:
   not what was tried: attempts go to `OLDCC_LOG.md` when they concern the compiler, else nowhere.
 - When fnc.py has every function masked-equal, the program is not done: link it and compare strictly (Phase B, framemap.py);
   the masked compare hides frame layout, constants, globals and members (gopt: about 50 functions).
+- A program with a host port (`host/cc/*`, `host/cas`, ld, ar, ...): a change of its source in `src` goes into the host copy
+  in the same commit; the host build without warnings with gcc and clang (`make -B`, `make -B HOSTCC=clang`), then its
+  corpus `[host]` (`host/tools/corpus.sh --host NAME`).
 
 ## Phase A
 
@@ -65,11 +68,15 @@ of a pass (KDBG, poptrace) is phase B (owner 2026-11-23).
    compilers need `make -C host oldroot` once; the emulator sees only paths below its root and the working directory). Then
    `host/tools/bincmp.py ORIG NEW -v` (NEW stripped when ORIG is), in this order; each one moves the rest:
    - Data size, then data bytes (`SYMPTOMS.md`, S-DATA-STRINGS).
-   - Bss (S-DATA-BSS; `-v` shows new -> original).
+   - Bss (S-DATA-BSS; `-v` shows new -> original). A program of ccv0 or ccv0p: first whether its bss is the PLZ order
+     (`host/recon/asorder.py`, `OLDCC.md` D17); then the declarations in the order of its historical source and `$(PLZ)` in
+     its rule (never in `make shipped`: SHIPCC sets `PLZ=` empty, checkall fails on `-H`). Otherwise the declarations in the
+     order of the original; a program of several modules has the list of its globals in a header that the first module
+     linked includes (cparse `mfile1`, codgen `mfile3`, popt `z2.h`, gopt `gdata.h`), no `bss*.c`.
    - Code: the blocks of `bincmp.py`, per block at most 6 attempts with the forms of `SYMPTOMS.md` (below). Then record it in `findings.json` (per function a `note`, only for an open difference, an odd form, a guessed name, dead code) and go on. `odis.py NAME` shows the original of a function of findings.json, `odis.py LO HI` any range.
-   The Makefile rules: an `install` target that strips when the original is stripped; `make install` of `src/cmd` must reach it (one file: SIMPLE rules as `ranlib`, `pr`; a directory: SUBDIRS, `shipped`). A file not yet identical goes to `OPEN` of `host/tools/checkall.sh`.
+   The Makefile rules: an `install` target that strips when the original is stripped; `make install` of `src/cmd` must reach it (one file: SIMPLE rules as `ranlib`, `pr`; a directory: SUBDIRS, `shipped`). A file not yet identical goes to `OPEN` of `host/tools/checkall.sh`. A hard link or a 1:1 copy of another file (the same inode, or `cmp` equal) is no program of its own: `ln` (or `cp`) in the install target of the original. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`).
 3. **No source.** One C file per module, K&R, a draft per function from `odis.py`, compared by `fncheck.py DRAFT LO HI` (compiled with progcfg CC under `WEGA_ROOT`; for an old compiler: `CC = '/bin/ccv1'` and `WEGA_ROOT=$OLDROOT`). Names from messages, system calls, strings. The source carries no status; findings go to `findings.json` only.
-4. **Corpus**. The bytes do not prove a draft while it is open. The original and ours run under the emulator on the same cases; outputs, messages, exit codes and the files left behind are compared: `compare/NAME/corpus.py` and `compare/NAME/cases/` or the blocks of `compare/NAME/tests.txt` (`host/recon/casefile.py`; dc, rm, mv, tar, sum are patterns: every case with an expectation from the man page or the source) (the case format: head comment of `host/recon/corpusrun.py`; `--show` runs the original alone; the C sources as inputs: `host/recon/corpusc.py`; design: `host/increments/110-corpus-architecture.md`), run by `host/tools/corpus.sh NAME` (`CORPUS_BIN_WEGA=FILE`: a build outside the tree). Run it after each batch; `checkall` runs it on a build by the shipped cc.
+4. **Corpus**. The bytes do not prove a draft while it is open. The original and ours run under the emulator on the same cases; outputs, messages, exit codes and the files left behind are compared: `compare/NAME/corpus.py` and `compare/NAME/cases/` or the blocks of `compare/NAME/tests.txt` (`host/recon/casefile.py`; dc, rm, mv, tar, sum are patterns: every case with an expectation from the man page or the source) (the case format: head comment of `host/recon/corpusrun.py`; `--show` runs the original alone; the C sources as inputs: `host/recon/corpusc.py`; design: `host/increments/110-corpus-architecture.md`), run by `host/tools/corpus.sh NAME` (`CORPUS_BIN_WEGA=FILE`: a build outside the tree). Run it after each batch; `checkall` runs it on `make shipped` (the shipped cc, `-DSHIPPED`). A quirk of the original that makes a case fail there (mostly a read of what the original leaves undefined: a null pointer, the frame, a buffer) is fixed in the source under `#ifdef SHIPPED`, entered in `KNOWLEDGE.md`, "Quirks fixed in the shipped build", and the case gets a `fixed:` line (or `fixed()` in corpus.py; the head comment of corpusrun.py); the cause first, per corpus.
 5. **Handoff or done.** `IDENTICAL`: the install target lets `checkall` compare it. When `checkall` is ALL OK: the functions of `findings.json` get their names (`f<entry>` -> the name: `nm -n` of the unstripped build, or `rename.py` where the sources must change too; the start-up code has status `crt0`) and status `exact`; `findings.py NAME` writes `FINDINGS.md`, which lists only the open and masked functions and the exact ones with a note (odd forms, guessed names, dead code, a kept bug); `findings.json` keeps every function. Then `src/COVERAGE.md` again: `WEGA=<WEGA_ROOT> CHECK_NAME=cov sh host/tools/checkall.sh -b` (build and install only, the install tree stays in /tmp/wega_check.cov/install), `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`. Report. Otherwise a section "Current work" in `HANDOFF_wega_disasm.md`, as short as possible: compiler, the output of `bincmp.py`, per open function what was tried (the functions themselves: `findings.json`). Commit.
 
 ### Forms that often decide
@@ -122,12 +129,9 @@ For what is left: finding the source form of a hard function, and changing the c
   statement order) instead of a switch.
 - The masked compare (fnc.py) hides frame offsets, constants, globals and members: when the masked count is complete, link
   and compare strictly (`host/tools/bincmp.py`; segmented: `recon/framemap.py`, the frame offsets new -> orig per function).
-- The checks of each compiler change, before its commit (from the gopt reconstruction, 2026-11-21/22): (1) the models:
-  `oldcc.sh build codgen v0`, `v0a` and `v0p` (remove the installed file first; v0a: then ex, 339 of 391 functions exact), then `oldcc.sh model P` for cparse scparse codgen
-  scodgen popt spopt cpp, all strictly equal, and `oldcc.sh bench`; (2) `recon/oldcc.sh matrix log`, then
-  `oldcc.sh matrix VERSION` for each version the change touches and `oldcc.sh matrix check`; (3) the program itself (`fnc.py -a` over its files);
-  (4) checkall with umask 002 on the change (`R=$(git stash create); make -C host checkall ... NAME=x PATCH=$R`), ALL OK.
-  The shipped codgen, scodgen, popt stay byte-identical: change them only inside `#ifdef OLD_*`; a cosmetic change of the
+- The checks of each compiler change, before its commit: "Evidence rules", the last item (`oldcc.sh build codgen v0`,
+  `v0a`, `v0p`: remove the installed file first); checkall on the change as a variant (`R=$(git stash create); make -C host
+  checkall ... NAME=x PATCH=$R`). The shipped codgen, scodgen, popt stay byte-identical: change them only inside `#ifdef OLD_*`; a cosmetic change of the
   passes (names, macros) is compared against a fixed good commit, every variant and `/lib` (a baseline rebuilt on the way
   hid one wrong instruction, 2026-11-22). 2-3 switch changes per checkall, each measured alone first.
 - The vc build of a pass: `cd src/cmd/cc/codgen; rm build/segvc/*.o; PATH=<wbin>:$PATH make build/segvc/scodgen` (spopt:
