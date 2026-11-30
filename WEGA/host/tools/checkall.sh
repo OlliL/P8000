@@ -34,12 +34,16 @@ umask 002
 command -v timeout >/dev/null 2>&1 || PATH=$REPO/host/tools/shim:$PATH
 # the store of the corpora (CORPUS_DB) holds files whose names differ only in case (Makefile, makefile): on a case-insensitive
 # file system (the default of macOS) they clash, a corpus then fails; make the store on a case-sensitive volume (an APFS image)
-# macOS: without CORPUS_DB and CHECK_TMP the work volume is made and mounted by host/tools/macvol.sh
+# macOS: without CORPUS_DB and CHECK_TMP the work volumes are made and mounted by host/tools/macvol.sh (the store on the persistent
+# one, CHECK_TMP on a scratch volume of the run, which is detached and deleted after a run that passed)
 if [ "`uname -s`" = Darwin ] && { [ -z "$CORPUS_DB" ] || [ -z "$CHECK_TMP" ]; }; then
 	VOL=`sh $HERE/macvol.sh` || { echo "checkall: cannot prepare the work volume" >&2; exit 2; }
 	[ -z "$CORPUS_DB" ] && CORPUS_DB=$VOL/corpusdb
 	if [ -z "$CHECK_TMP" ]; then
-		if [ -n "$CHECK_NAME" ]; then CHECK_TMP=$VOL/wega_check.$CHECK_NAME; else CHECK_TMP=$VOL/wega_check; fi
+		# the work directory gets a volume of its own, thrown away after a run that passed (rm -rf of it takes 10 minutes)
+		SCRATCH=${CHECK_NAME:-default}
+		SVOL=`sh $HERE/macvol.sh scratch $SCRATCH` || { echo "checkall: cannot prepare the scratch volume" >&2; exit 2; }
+		CHECK_TMP=$SVOL/wega_check
 	fi
 fi
 STORE=${CORPUS_DB:-$REPO/.corpus}
@@ -143,7 +147,7 @@ finish() {
 	# a run that passed leaves nothing behind (not with -b: coverage.py reads its install tree; not with CHECK_KEEP=1);
 	# a run that failed keeps CHECK_TMP for the logs
 	if [ $FAIL = 0 ] && [ $BUILDONLY = 0 ] && [ -z "$CHECK_KEEP" ]; then
-		rm -rf $T
+		if [ -n "$SCRATCH" ]; then cd / && sh $HERE/macvol.sh drop $SCRATCH || rm -rf $T; else rm -rf $T; fi
 	fi
 	[ $FAIL = 0 ] && echo ALL OK || echo "FAILED (the logs are in $T)"
 	exit $FAIL

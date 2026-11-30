@@ -4,10 +4,33 @@
 # clock is 1989: a host that updates atime on reading breaks find -atime in man.dbmgr, mandbmgr then loops without end).
 # Environment: WEGA_VOL_IMG (default ~/.cache/wega/wegacs.sparseimage), WEGA_VOL_MNT (default /private/tmp/wega_cs),
 # WEGA_VOL_SIZE (default 60g, the image is sparse: it only takes what it holds).
+#   macvol.sh                prints the mount point of the persistent volume (it holds the corpus store)
+#   macvol.sh scratch [NAME] makes and mounts a fresh volume of its own for the work directory of one checkall run (image
+#                            ~/.cache/wega/scratch.NAME.sparseimage on /private/tmp/wega_scratch.NAME; one that is mounted is kept
+#                            as it is), prints the mount point
+#   macvol.sh drop [NAME]    detaches that volume and deletes its image (seconds; rm -rf of 10 GB of small files takes 10 minutes)
+MODE=${1:-persistent}
 IMG=${WEGA_VOL_IMG:-$HOME/.cache/wega/wegacs.sparseimage}
 MNT=${WEGA_VOL_MNT:-/private/tmp/wega_cs}
 SIZE=${WEGA_VOL_SIZE:-60g}
+if [ "$MODE" = scratch ] || [ "$MODE" = drop ]; then
+	N=${2:-default}
+	IMG=`dirname "$IMG"`/scratch.$N.sparseimage
+	MNT=`dirname "$MNT"`/wega_scratch.$N
+	if [ "$MODE" = drop ]; then
+		i=0
+		while mount | grep -q " on $MNT ("; do
+			hdiutil detach -quiet "$MNT" >/dev/null 2>&1 || { [ $i -ge 5 ] && hdiutil detach -quiet -force "$MNT" >&2; }
+			i=$((i + 1)); [ $i -ge 10 ] && break
+			mount | grep -q " on $MNT (" && sleep 1
+		done
+		mount | grep -q " on $MNT (" && { echo "macvol: cannot detach $MNT" >&2; exit 1; }
+		rm -f "$IMG"; rmdir "$MNT" 2>/dev/null
+		exit 0
+	fi
+fi
 if ! mount | grep -q " on $MNT ("; then
+	[ "$MODE" = scratch ] && rm -f "$IMG"	# an image that is not mounted is a leftover
 	if [ ! -f "$IMG" ]; then
 		mkdir -p "`dirname "$IMG"`"
 		hdiutil create -quiet -size $SIZE -type SPARSE -fs 'Case-sensitive APFS' -volname wega_cs "$IMG" >&2 || exit 1
