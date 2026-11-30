@@ -122,9 +122,9 @@ static char sccsid[] __attribute__((unused)) = "@[$]cgram1.y\t2.5  10/06/83 12:5
 		cast_type null_decl funct_idn declarator fdeclarator nfdeclarator
 		elist
 
-%token <intval> CLASS NAME STRUCT RELOP CM DIVOP PLUS MINUS SHIFTOP MUL AND OR ER ANDAND OROR
+%type <intval> CLASS NAME STRUCT RELOP CM DIVOP PLUS MINUS SHIFTOP MUL AND OR ER ANDAND OROR
 		ASSIGN STROP INCOP UNOP ICON
-%token <nodep> TYPE
+%type <nodep> TYPE
 
 %%
 
@@ -275,7 +275,7 @@ type_declaration:  type declarator_list
 declarator_list:   declarator
 			{ defid( tymerge($<nodep>0,$1), curclass);  stwart = instruct; }
 		|  declarator_list  CM {$<nodep>$=$<nodep>0;}  declarator
-			{ defid( tymerge($<nodep>0,$4), curclass);  stwart = instruct; }
+			{ (void)$<nodep>3; defid( tymerge($<nodep>0,$4), curclass);  stwart = instruct; }
 		;
 declarator:	   fdeclarator
 		|  nfdeclarator
@@ -363,6 +363,7 @@ name_list:	   NAME
 init_dcl_list:	   init_declarator
 			%prec CM
 		|  init_dcl_list  CM {$<nodep>$=$<nodep>0;}  init_declarator
+			{ (void)$<nodep>3; }
 		;
 		/* always preceeded by attributes */
 xnfdeclarator:	   nfdeclarator %prec CM

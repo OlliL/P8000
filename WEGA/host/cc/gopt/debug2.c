@@ -8,7 +8,16 @@ static char sccsid[] __attribute__((unused)) = "@[$]debug2.c\t1.3  02/07/83 15:5
 extern char *qname[];
 
 /* the quad operators: quad op, name, operator of the trees (the third field is the index of qop[]) */
-struct dopest { int dopeop; char opst[8]; int dopeval; };	/* 12 bytes, as indope of common */
+#if defined(__has_attribute)
+#if __has_attribute(nonstring)
+#define NONSTRING __attribute__((nonstring))
+#endif
+#endif
+#ifndef NONSTRING
+#define NONSTRING
+#endif
+/* "REGISTER" fills opst; the 0 of dopeval ends it */
+struct dopest { int dopeop; char opst[8] NONSTRING; int dopeval; };	/* 12 bytes, as indope of common */
 
 static struct dopest qtab[] = {
 	{ QADD, "ADD", PLUS },

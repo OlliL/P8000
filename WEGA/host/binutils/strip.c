@@ -22,7 +22,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]strip.c\t1.2  11/19/82 14:08
 #include "sobj.h"
 
 unsigned char head[SEXEC_SIZE];
-unsigned char segt[65536 + SEGT_SIZE];		/* 4095 entries at most; the original has 256 */
+static unsigned char segt[65536 + SEGT_SIZE];		/* 4095 entries at most; the original has 256 */
 FILE *tf;
 uint32_t imsize;
 unsigned segtsz;

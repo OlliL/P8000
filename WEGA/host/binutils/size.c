@@ -11,7 +11,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]size.c\t2.1  01/14/83 20:29:
 #include <string.h>
 #include "sobj.h"
 
-unsigned char segt[65536];		/* 4095 entries at most (s_segt >> 4); the original has 256 */
+static unsigned char segt[65536];		/* 4095 entries at most (s_segt >> 4); the original has 256 */
 
 int
 main(int argc, char **argv)
