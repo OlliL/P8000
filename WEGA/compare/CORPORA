@@ -179,5 +179,6 @@ remote
 setmnt
 update
 umount
+mount
 wall
 mknod

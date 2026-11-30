@@ -15,6 +15,7 @@
 #              ls (02/83: getgrgid 0_1, getpwuid 0_1, rdwr 0_2, calloc 0_2, qsort 0_1, strncat 0_1 added; atoi behind getenv),
 #              df (04/83: nlist 0_1, strncmp, sync added),
 #              more (03/83: freopen before fputs, fseek 0_1, ungetc, setret, dup added; ctime before getenv, getenv before perror, sleep before ttyname, creat before execl, _exit before fcntl, fstat behind fork: orders no user forced, measured with host/recon/libcplace.py; owner 2026-11-26)
+#              mount (03/83: the stub mount behind lseek added; owner 2026-11-30)
 #   libc-v7.a  cparse, scparse, find (10/83)
 #   libc-v8.a  cc, scc
 #   libc-v9.a  ld (07/83), login (07/83: the members of getpass, getpwnam, fopen, execvp, crypt, ttyname, a64l etc.
@@ -124,7 +125,7 @@ LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o
 	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
 	 ../libc/build/nonseg/dup.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fcntl.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o \
 	 ../libc/build/nonseg/ftime.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/link.o \
-	 ../libc/build/nonseg/lseek.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
+	 ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mount.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
 	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/stime.o \
 	 ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/uname.o ../libc/build/nonseg/unlink.o \
 	 ../libc/build/nonseg/wait.o ../libc/build/nonseg/utime.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o

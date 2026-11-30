@@ -1,0 +1,118 @@
+# The cases of the corpus of mount (compare/mount/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/mount.M, src = src/cmd/mount.c.
+# mount reads /etc/mnttab (a copy in the layer: ROOT_COPY), mounts the device and writes its entry into the first free
+# slot, then the table up to its last used entry. The table in the layer is compared. The clock of the guest stands still
+# (machine: time). The file system: the image z.img (host/tools/wegafs.py) as md4; its name s_fname at byte 940.
+
+== machine fixed default
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: device md4 image:z.img
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== list
+# man: mount without arguments prints the table: "NAME on /dev/DEV read/write on DATE"
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: mount
+
+== mount
+# man: mount device directory; src: the entry with the last name of the device, exit 0
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: /bin/mkdir /tmp/mp
+step: mount /dev/md4 /tmp/mp
+expect: exit 0
+
+== mount-list
+# man: the new entry in the listing
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: /bin/mkdir /tmp/mp
+step: mount /dev/md4 /tmp/mp
+step: mount
+expect: output contains '/tmp/mp on /dev/md4 read/write on'
+
+== read-only
+# man: a third argument mounts read only (src: argc > 3; mt_ro_flg = argc - 3)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: /bin/mkdir /tmp/mp
+step: mount /dev/md4 /tmp/mp -r
+step: mount
+expect: output contains '/tmp/mp on /dev/md4 read only on'
+
+== name-fits
+# src: the name of the super block is the directory without its / (the first 5 characters): no warning
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+host: printf 'tmp/mp' | dd of=z.img bs=1 seek=940 conv=notrunc 2>/dev/null
+step: /bin/mkdir /tmp/mp
+step: mount /dev/md4 /tmp/mp
+expect: exit 0
+expect: output is ''
+
+== name-slash
+# src (WEGA): a name of the super block that starts with / is compared without it
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+host: printf '/tmp/m' | dd of=z.img bs=1 seek=940 conv=notrunc 2>/dev/null
+step: /bin/mkdir /tmp/mp
+step: mount /dev/md4 /tmp/mp
+expect: exit 0
+expect: output is ''
+
+== name-differs
+# src: another name: "WARNING!! - mounting: <NAME> as <DIR>", mounted still
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+host: printf 'usr\0' | dd of=z.img bs=1 seek=940 conv=notrunc 2>/dev/null
+step: /bin/mkdir /tmp/mp
+step: mount /dev/md4 /tmp/mp
+expect: exit 0
+expect: output contains 'WARNING!! - mounting: <usr> as </tmp/mp>'
+
+== device-slashes
+# src: the entry takes the last component of the device, trailing slashes cut
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: /bin/mkdir /tmp/mp
+step: mount /dev//md4 /tmp/mp
+step: mount
+expect: output contains 'on /dev/md4 '
+
+# ---- every message of the source ----------------------------------------------------------------------------------
+
+== usage
+# src: one argument: "usage: mount [device] [name]", exit 2
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: mount /dev/md4
+expect: exit 2
+expect: output contains 'usage: mount [device] [name]'
+
+== no-slash
+# src: a directory without a leading /: "usage: precede argument with / such as : /NAME", exit 2
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: mount /dev/md4 tmp
+expect: exit 2
+expect: output contains 'usage: precede argument with / such as : /tmp'
+
+== cannot-open
+# src: the device cannot be opened: "mount: cannot open NAME", exit 2
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: mount /dev/nosuch /tmp
+expect: exit 2
+expect: output contains 'mount: cannot open /dev/nosuch'
+
+== mount-fails
+# src: the system call fails (no such directory): perror "mount: ...", exit 2
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: mount /dev/md4 /nosuchdir
+expect: exit 2
+expect: output contains 'mount: '
