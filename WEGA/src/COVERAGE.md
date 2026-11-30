@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 53 | 2 | 0 | 1 | 11 |
+| [etc](#etc) | 67 | 55 | 0 | 0 | 1 | 11 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 986 | 2 | 8 | 121 | 80 |
+| **all** | 1197 | 988 | 0 | 8 | 121 | 80 |
 
 <a id="root"></a>
 ## root
@@ -100,7 +100,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/mail` | binary E707 | `src/cmd/mail.c` | exact | ccvm | libc-v12.a |
 | `bin/make` | binary E711 | `src/cmd/make` | exact | ccvm | libc.a |
 | `bin/mkdir` | binary E707 | `src/cmd/mkdir.c` | exact | ccv0 | libc-v1.a |
-| `bin/more` | binary E707 | `src/cmd/more` | exact | ccv1 | libc-v6.a |
+| `bin/more` | binary E707 | `src/cmd/more` | exact | ccv1 | libc-v16.a |
 | `bin/mv` | binary E707 | `src/cmd/mv.c` | exact | ccv1 | libc-v6.a |
 | `bin/newgrp` | binary E707 | `src/cmd/newgrp.c` | exact | cc | libc-v12.a |
 | `bin/nice` | binary E707 | `src/cmd/nice.c` | exact | ccv1 | libc-v4.a |
@@ -108,7 +108,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/nm` | binary E707 | `src/cmd/nm.c` | exact | ccvm | libc.a |
 | `bin/nohup` | binary E707 | `src/cmd/nohup.c` | exact | ccv0 | libc-v1.a |
 | `bin/od` | binary E707 | `src/cmd/od.c` | exact | ccv1r | libc-v3.a |
-| `bin/page` | binary E707 | `src/cmd/more` | exact | ccv1 | libc-v6.a |
+| `bin/page` | binary E707 | `src/cmd/more` | exact | ccv1 | libc-v16.a |
 | `bin/passwd` | binary E707 | `src/cmd/passwd.c` | exact | ccv1 | libc-v4.a |
 | `bin/pburn` | binary E611 | `src/cmd/pburn` | exact | scc | slibc.a |
 | `bin/pr` | binary E707 | `src/cmd/pr.c` | exact | ccvm | libc.a |
@@ -136,7 +136,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/sync` | binary E707 | `src/cmd/sync.c` | exact | cc | libc.a |
 | `bin/tail` | binary E707 | `src/cmd/tail.c` | exact | ccv0 | libc-v1.a |
 | `bin/tar` | binary E707 | `src/cmd/tar.c` | exact | cc | libc.a |
-| `bin/tee` | binary E707 | `src/cmd/tee.c` | exact | ccv1 | libc.a |
+| `bin/tee` | binary E707 | `src/cmd/tee.c` | exact | ccv1 | libc-v4.a |
 | `bin/test` | binary E707 | `src/cmd/test.c` | exact | ccv1 | libc-v6.a |
 | `bin/time` | binary E707 | `src/cmd/time.c` | exact | ccv1 | libc-v4.a |
 | `bin/touch` | binary E707 | `src/cmd/touch.c` | exact | ccv1 | libc-v6.a |
@@ -162,7 +162,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
 | `etc/GETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
-| `etc/INIT` | binary E707 | `src/cmd` | partial | cc | libc.a |
+| `etc/INIT` | binary E707 | `src/cmd` | exact | cc | libc.a |
 | `etc/UGETT1` | text | `src/cmd/UGETT1.sh` | exact | - | - |
 | `etc/UGETTY` | binary E711 | - | todo | D12 mixed, D1 loose | - |
 | `etc/adduser` | text | `src/cmd/adduser.sh` | exact | - | - |
@@ -187,7 +187,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/group` | text | `src/etc/group` | exact | - | - |
 | `etc/halt` | text | `src/cmd/halt.sh` | exact | - | - |
 | `etc/icheck` | binary E707 | - | todo | D12 old, D1 slots | - |
-| `etc/init` | binary E707 | `src/cmd/init.c` | partial | ccv1 | libc-v9.a |
+| `etc/init` | binary E707 | `src/cmd/init.c` | exact | ccv1 | libc-v16.a |
 | `etc/inittab` | text | `src/etc/inittab` | exact | - | - |
 | `etc/install` | text | `src/cmd/install.sh` | exact | - | - |
 | `etc/kdb` | binary E707 | - | todo | D12 new?, D1 slots | - |
@@ -542,7 +542,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/me/sh.me` | text | `src/cmd/me` | exact | - | - |
 | `usr/lib/me/tbl.me` | text | `src/cmd/me` | exact | - | - |
 | `usr/lib/me/thesis.me` | text | `src/cmd/me` | exact | - | - |
-| `usr/lib/more.help` | text | `src/cmd/more` | exact | ccv1 | libc-v6.a |
+| `usr/lib/more.help` | text | `src/cmd/more` | exact | ccv1 | libc-v16.a |
 | `usr/lib/news/news` | text | `src/cmd/news` | exact | - | - |
 | `usr/lib/news/wega` | text | `src/cmd/news` | exact | - | - |
 | `usr/lib/plzcg.errs` | text | `src/cmd/plzcg` | exact | - | - |
