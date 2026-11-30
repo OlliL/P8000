@@ -1,0 +1,121 @@
+# 168 The programs of /usr/lib
+
+## Status
+
+planned (part of 160; after 167)
+
+## Goal
+
+Every file of `usr/lib` that COVERAGE shows as `source`, `sys3` or `todo` byte-identical from source, each program with a
+corpus (120 pattern); PLZ excepted (increment 170).
+
+## Done when
+
+- Every entry of the list below ticked (exact, or its state in `findings.json`); COVERAGE shows `usr/lib` without
+  `source`, `sys3`, `todo` except PLZ.
+- checkall ALL OK on the last commit; `src/COVERAGE.md` regenerated.
+
+## Read first
+
+- `../../CLAUDE.md`, `host/HOWTO_reconstruct.md` (setup.py, phase A, source forms, "No source").
+- `161-bin-phase-a.md`, "Rules of this run" (they apply here, unless the owner decides otherwise).
+- `host/OLDCC.md` section 2 (which compiler a dating points to), `host/OLDCC_DATES.md`.
+
+## Known
+
+- The list from `src/COVERAGE.md` (2026-11-30, on 4b10d342), ordered by status (`source` and `sys3` first, then
+  `todo`, as the owner set it 2026-11-30), within a status by the size of the original (bytes; kind E707/E711/...).
+- Copies: the identical files of the root (md5), noted in the list.
+- Not in the list (PLZ, 170): plzcg2, plzcg2d, plzcg3, plzcg3d, libp.a (the PLZ runtime: PLZ.IO.N.o, bstream.o ...).
+- usr/lib/font and usr/lib/termv7: tables (E711 with data only, code size 0, measured on ftR and tab37); System III has sources of the same names.
+
+## Steps
+
+The list, in this order. Ticked = worked on, no statement whether exact.
+
+### source (2: a source is in src, nothing built from it yet)
+- [ ] spell (9800, E707)
+- [ ] text (16948, E711)
+
+### sys3 (57: a file of the name in tmp/sys3)
+- [ ] font/ftB (264, E711)
+- [ ] font/ftBC (264, E711)
+- [ ] font/ftC (264, E711)
+- [ ] font/ftCE (264, E711)
+- [ ] font/ftCI (264, E711)
+- [ ] font/ftCK (264, E711)
+- [ ] font/ftCS (264, E711)
+- [ ] font/ftCW (264, E711)
+- [ ] font/ftG (264, E711)
+- [ ] font/ftGI (264, E711)
+- [ ] font/ftGM (264, E711)
+- [ ] font/ftGR (264, E711)
+- [ ] font/ftI (264, E711)
+- [ ] font/ftL (264, E711)
+- [ ] font/ftLI (264, E711)
+- [ ] font/ftPA (264, E711)
+- [ ] font/ftPB (264, E711)
+- [ ] font/ftPI (264, E711)
+- [ ] font/ftR (264, E711)
+- [ ] font/ftS (264, E711)
+- [ ] font/ftSB (264, E711)
+- [ ] font/ftSI (264, E711)
+- [ ] font/ftSM (264, E711)
+- [ ] font/ftUD (264, E711); a copy of font/ftFD (rule 3 of 161: ln/cp, no program of its own)
+- [ ] font/ftXM (264, E711)
+- [ ] termv7/tablp (1188, E711)
+- [ ] termv7/tabtn300 (1198, E711)
+- [ ] termv7/tab37 (1312, E711)
+- [ ] termv7/tab300s-12 (1454, E711)
+- [ ] termv7/tab832 (1456, E711)
+- [ ] termv7/taba1 (1456, E711)
+- [ ] termv7/tab300-12 (1458, E711)
+- [ ] termv7/tab300s (1458, E711)
+- [ ] termv7/tab450 (1458, E711)
+- [ ] termv7/tab300 (1460, E711)
+- [ ] termv7/tab450-12 (1464, E711)
+- [ ] acct/acctwtmp (2654, E707)
+- [ ] makekey (3284, E707)
+- [ ] acct/acctdisk (4824, E707)
+- [ ] cref/upost (5188, E707)
+- [ ] cref/crpost (5260, E707)
+- [ ] calprog (5540, E707)
+- [ ] acct/accton (5718, E707)
+- [ ] diff3prog (7726, E707)
+- [ ] acct/acctcon2 (7998, E707)
+- [ ] diffh (8350, E707)
+- [ ] acct/wtmpfix (8952, E707)
+- [ ] acct/fwtmp (9200, E707)
+- [ ] uucp/uuclean (9752, E707)
+- [ ] acct/acctdusg (9808, E707)
+- [ ] acct/acctcms (11162, E707)
+- [ ] acct/acctprc2 (11710, E707)
+- [ ] acct/acctmerg (12086, E707)
+- [ ] lp (15116, E711)
+- [ ] acct/acctprc1 (15904, E707)
+- [ ] uucp/uuxqt (21770, E707)
+- [ ] acct/acctcon1 (23968, E707)
+
+### todo (14: no source)
+- [ ] font/ftFD (264, E711)
+- [ ] font/ftH (264, E711); a copy of font/ftG (rule 3 of 161: ln/cp, no program of its own)
+- [ ] font/ftHI (264, E711); a copy of font/ftGI (rule 3 of 161: ln/cp, no program of its own)
+- [ ] termv7/tab450-12-8 (1470, E711)
+- [ ] uucp/uusetty (9740, E707)
+- [ ] ex2.13preserve (10124, E707)
+- [ ] atrun (10128, E707)
+- [ ] ex2.13recover (11170, E707)
+- [ ] lp_nf (16488, E711)
+- [ ] text_nf (16948, E711)
+- [ ] lp_ban (17082, E711)
+- [ ] lint2 (19094, E711)
+- [ ] uucp/uucico (51186, E707)
+- [ ] lint1 (63820, E711)
+
+## Decisions
+
+## Not part of it
+
+PLZ: increment 170.
+
+## Log

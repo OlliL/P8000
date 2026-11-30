@@ -2,7 +2,7 @@
 
 ## Status
 
-paused for 166 (2026-11-29); active again after it
+active (2026-11-30): its parts are the increments 167 (etc), 168 (usr/lib), 169 (usr/bin)
 
 ## Goal
 
@@ -10,8 +10,13 @@ Every program of the WEGA tree from source, byte-identical, each with a corpus.
 
 ## Done when
 
-- COVERAGE shows no program as `sys3` or `todo` (except PLZ, increment 170), each with a corpus (120 pattern).
-- checkall ALL OK.
+Everything below is meant without what belongs to PLZ (increment 170).
+
+- 167: everything of /etc exact.
+- 168: everything of /usr/lib exact.
+- 169: everything of /usr/bin exact.
+- Then everything exact except PLZ: COVERAGE shows no file as `source`, `sys3` or `todo` (bin is done by 161), each
+  program with a corpus (120 pattern); checkall ALL OK.
 
 ## Read first
 
@@ -48,6 +53,9 @@ Every program of the WEGA tree from source, byte-identical, each with a corpus.
    which program comes next.
 
 ## Decisions
+
+- Owner 2026-11-30: 160 in three steps, 167 (etc), 168 (usr/lib), 169 (usr/bin); in each first the files with a
+  System III source (`sys3`), then those without (`todo`), as the lists of 161.
 
 ## Not part of it
 
@@ -264,3 +272,4 @@ PLZ programs and `as`: 170.
   (SUBDIRS), OPEN of checkall; corpus compare/make (45 cases, identical).
 - 2026-11-24 make exact: the unused frame words as `int unused` (14 functions; yyparse by sed in the Makefile), nc =
   LONGNAME in lookarch; the register slots are collected in host/OLDCC_REGSLOTS.md for a session of their own. Installed.
+- 2026-11-30: planned again after 166: 167, 168, 169 (owner).

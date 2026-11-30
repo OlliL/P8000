@@ -2,7 +2,8 @@
 
 ## Status
 
-active (2026-11-29, paused 160 for it; owner: solve it now, before more bss hacks are built)
+done 2026-11-30 (4b10d342): the PLZ order as -H of the old cas, the programs in their historical order, the passes with
+their lists in a header; dc and ex go on in increment 172
 
 ## Goal
 
@@ -69,3 +70,4 @@ the old compilers, which wrote the symbol table of an object in the slot order o
 - 2026-11-29: codgen: no historical layout gives the order; the list as in cparse and popt at the end of mfile3, bss3.c
   gone (owner: one way for the passes); ex (exbss.c) found PLZ, to increment 172.
 - 2026-11-30: gopt: gdata.h instead of gdata.c, the types made one in mfile2.h; /lib/gopt identical (measured alone); the host copy the same (gdata.h, its functions in host2.c; gcc and clang without warnings, corpus [host] 1285 of 1285).
+- 2026-11-30: done (owner): 160 resumes, planned as 167 (etc), 168 (usr/lib), 169 (usr/bin).
