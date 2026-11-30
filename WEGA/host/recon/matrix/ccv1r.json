@@ -1,5 +1,5 @@
 {
- "commit": "a1fbac9e",
+ "commit": "2922d540",
  "defined_not_used": [],
  "modules": {
   "src/cmd/dd.o": {
@@ -247,7 +247,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+   "sources": "a3588e3ad943057c00dc8a574b7341b2648ece35"
   },
   "OLD_D12": {
    "builds": [
@@ -258,7 +258,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+   "sources": "a3588e3ad943057c00dc8a574b7341b2648ece35"
   },
   "OLD_D14Q": {
    "builds": [
@@ -269,7 +269,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "14266992dd253d4b60580ad0155db4e6292eff22"
+   "sources": "2557c76f41fd702f74823b774a88e91cf60df0e0"
   },
   "OLD_D1R": {
    "builds": [
@@ -280,7 +280,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "14266992dd253d4b60580ad0155db4e6292eff22"
+   "sources": "2557c76f41fd702f74823b774a88e91cf60df0e0"
   },
   "OLD_D67": {
    "builds": [
@@ -291,7 +291,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "14266992dd253d4b60580ad0155db4e6292eff22"
+   "sources": "2557c76f41fd702f74823b774a88e91cf60df0e0"
   },
   "OLD_D8L": {
    "builds": [
@@ -302,7 +302,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "55bf270f1a139eb8e01d6904ce0fbb34662f753d"
+   "sources": "a3588e3ad943057c00dc8a574b7341b2648ece35"
   }
  },
  "version": "ccv1r"
