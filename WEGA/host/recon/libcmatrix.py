@@ -84,8 +84,11 @@ def walk(path, M, seg, start):
             continue
         key = max(h[0] for h in hits)
         top = [h for h in hits if h[0] == key]
-        mod = top[0][1]
-        rows.append((addr[i], mod, {h[2] for h in hits if h[1] == mod and h[0][0] == key[0]}, key[0]))
+        mods = {}	# every module of the best fit: equal code under two names (index and strchr)
+        for h in hits:
+            if h[0][0] == key[0] and h[1] in {t[1] for t in top}:
+                mods.setdefault(h[1], set()).add(h[2])
+        rows.append((addr[i], mods, None, key[0]))
         i += top[0][3]
     if start is None:
         k0, run = 0, 0
@@ -97,7 +100,7 @@ def walk(path, M, seg, start):
         while k > k0 and rows[k - 1]:
             k -= 1
         rows = rows[k:]
-    return [r for r in rows if r and r[1] not in LP.SKIP]
+    return [r for r in rows if r and not set(r[1]) & set(LP.SKIP)]
 
 
 def libs_nonseg():
@@ -212,7 +215,7 @@ def dates(rel):
 
 
 def programs():
-    out = []
+    out, seen = [], {}
     for line in open(COVERAGE):
         c = [x.strip() for x in line.split('|')]
         if len(c) < 7 or not c[1].startswith('`') or c[4] not in ('exact', 'partial'):
@@ -221,19 +224,48 @@ def programs():
         if not m:
             continue
         seg = m.group(1)[1] == '6'
-        if linked(c[6], seg):
-            out.append((c[1].strip('`'), seg, c[4], c[5], c[6]))
+        rel = c[1].strip('`')
+        ino = os.stat(os.path.join(LP.WEGA, rel)).st_ino
+        if not linked(c[6], seg):
+            continue
+        if ino in seen:		# a hard link of a program already listed (INIT, GETTY): one row, the lower-case name
+            k = seen[ino]
+            if os.path.basename(out[k][0]).isupper() and not os.path.basename(rel).isupper():
+                out[k] = (rel, seg, c[4], c[5], c[6])
+            continue
+        seen[ino] = len(out)
+        out.append((rel, seg, c[4], c[5], c[6]))
     return out
 
 
 def table(rows, seg, libs, M):
     res, members = [], []
+    orders = dict(lib_orders(seg))
     for rel, _, status, cc, col in rows:
         path = os.path.join(LP.WEGA, rel)
         L = [libs.get(x, {}) for x in linked(col, seg)]
         shipped = 'libc' in linked(col, seg)
         got = {}
-        for _, mod, vers, _ in walk(path, M, seg, progcfg(rel)):
+        names = linked(col, seg)
+        first = names[0] if names else 'libc'
+        lname = ('slibc' if seg else 'libc') + ('-' + first if first != 'libc' else ' (shipped)')
+        rank = {m: k for k, (m, _) in enumerate(orders.get(lname, []))}
+        last = -1
+        for _, mods, _, _ in walk(path, M, seg, progcfg(rel)):
+            # equal code under two names (index, strchr): the one of the linked library that lies behind the member
+            # before it in the archive order
+            cand = [m for m in sorted(mods) if m in rank]
+            behind = sorted((rank[m], m) for m in cand if rank[m] > last)
+            if behind:
+                mod = behind[0][1]
+            elif cand:
+                mod = cand[0]
+            else:
+                mod = next((m for l in L for m in sorted(mods) if m in l), None) or \
+                    next((m for m in sorted(mods) if m in shipped_order(seg)), sorted(mods)[0])
+            if mod in rank:
+                last = max(last, rank[mod])
+            vers = mods[mod]
             if mod in got:
                 continue
             v = next((l[mod] for l in L if mod in l), None)
