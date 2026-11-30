@@ -2,14 +2,20 @@
 # src/cmd/icheck.c, man = src/man/manM/icheck.M. The file system z.img (host/tools/wegafs.py) of 100 blocks with a
 # directory d and a file d/f; the image is compared after the run.
 
+
+== machine base default
+# the clock stands: fsck and icheck write the time into the super block when they salvage (time(2)); wegafs.py makes
+# the files with the same fixed time
+-- case
+machine: time 500000000
 == clean
 # man: the counts of files and blocks, free, missing 0 on a sound file system
 -- f
 hi
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
-host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d
-host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
 step: icheck z.img
 expect: exit 0
 expect: output contains 'missing    0'
@@ -61,7 +67,7 @@ expect: output contains '2 bad; inode=0, class=free'
 hi
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
-host: python3 $WEGA_HOST/tools/wegafs.py put z.img /f f
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /f f 644 0 0 500000000
 step: icheck -b 98 99 z.img
 expect: exit 0
 

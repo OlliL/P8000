@@ -3,6 +3,12 @@
 # blocks with a directory d and a file d/f; an image is a plain file: fsck asks "file is not a block or character
 # device; OK" first (WEGA), -n answers it no. The image is compared after the run.
 
+
+== machine base default
+# the clock stands: fsck and icheck write the time into the super block when they salvage (time(2)); wegafs.py makes
+# the files with the same fixed time
+-- case
+machine: time 500000000
 == bad-option
 # src: an unknown option: "X option?", exit 8
 -- case
@@ -52,8 +58,8 @@ expect: output contains 'file is not a block or character device; OK?  no'
 hi
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
-host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d
-host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
 step: fsck -y z.img
 expect: exit 0
 expect: output contains '** Phase 5 - Check Free List'
@@ -67,7 +73,7 @@ hi
 y
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
-host: python3 $WEGA_HOST/tools/wegafs.py put z.img /f f
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /f f 644 0 0 500000000
 step: fsck z.img
 stdin: y.in
 expect: exit 0

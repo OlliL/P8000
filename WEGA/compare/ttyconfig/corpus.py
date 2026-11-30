@@ -3,6 +3,7 @@ written from the binary, ccvm, libc.a), on the cases of compare/ttyconfig/tests.
 the port lists and the errors; the emulator has no mdmctl (system call 62: every board reads as missing) and no tty of
 the majors 8 and 23 in /dev, so every port is unknown."""
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,6 +15,12 @@ ORIG = 'etc/ttyconfig'
 PROG = 'ttyconfig'
 CANDIDATES = {'wega': 'src/cmd/ttyconfig'}
 TIMEOUT = 30
+
+
+
+def after_step(argv, rc, out, err, rd):
+    """z8k-emu has no mdmctl: its message names the address of the call, which moves with the code (as compare/date)"""
+    return out, re.sub(r'unimplemented system call (\d+) at [0-9a-f]+:[0-9a-f]+', r'unimplemented system call \1', err)
 
 
 def generate(g):
