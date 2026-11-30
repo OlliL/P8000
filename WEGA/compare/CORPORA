@@ -122,6 +122,7 @@ mkdir
 dcheck
 clri
 ncheck
+mkfs
 mail
 lorder
 kill

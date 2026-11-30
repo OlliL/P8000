@@ -1,0 +1,194 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/etc/mkfs",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "mkfs.c",
+   "orig": "0x0042",
+   "size_orig": 826,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "cfile": {
+   "file": "mkfs.c",
+   "orig": "0x037c",
+   "size_orig": 760,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "gmode": {
+   "file": "mkfs.c",
+   "orig": "0x0674",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c"
+   ],
+   "note": "WEGA unrolled V7's (&m0)[i]: the parameters lie in registers (saved by ldm in the reverse order), so the four compares are written out."
+  },
+  "getnum": {
+   "file": "mkfs.c",
+   "orig": "0x06e4",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x037c"
+   ]
+  },
+  "getstr": {
+   "file": "mkfs.c",
+   "orig": "0x0758",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x037c",
+    "0x06e4"
+   ],
+   "note": "V7: the end of a prototype file is getc's EOF (-1), which getstr does not end on (only '\\0'): it fills string[50] past its end and does not return (a quirk of the original)."
+  },
+  "rdfs": {
+   "file": "mkfs.c",
+   "orig": "0x07cc",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0858",
+    "0x0c76"
+   ]
+  },
+  "wtfs": {
+   "file": "mkfs.c",
+   "orig": "0x0812",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x08d8",
+    "0x09d4",
+    "0x0c76"
+   ]
+  },
+  "alloc": {
+   "file": "mkfs.c",
+   "orig": "0x0858",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09d4"
+   ]
+  },
+  "bfree": {
+   "file": "mkfs.c",
+   "orig": "0x08d8",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a92"
+   ]
+  },
+  "entry": {
+   "file": "mkfs.c",
+   "orig": "0x0948",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "newblk": {
+   "file": "mkfs.c",
+   "orig": "0x09d4",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c"
+   ]
+  },
+  "getch": {
+   "file": "mkfs.c",
+   "orig": "0x0a48",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0758"
+   ]
+  },
+  "bflist": {
+   "file": "mkfs.c",
+   "orig": "0x0a92",
+   "size_orig": 484,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "iput": {
+   "file": "mkfs.c",
+   "orig": "0x0c76",
+   "size_orig": 488,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c",
+    "0x0a92"
+   ]
+  },
+  "badblk": {
+   "file": "mkfs.c",
+   "orig": "0x0e5e",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a92"
+   ]
+  }
+ }
+}

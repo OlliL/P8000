@@ -1,0 +1,245 @@
+# The cases of the corpus of mkfs (compare/mkfs/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/mkfs.c, man = src/man/manM/mkfs.M. The image z.img is made in the case directory and compared.
+# The clock stands still (machine: time): s_time and the times of the i-nodes.
+
+== machine fixed default
+-- case
+machine: time 436000000
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== size
+# man: mkfs filsys size: an empty file system of size blocks, size/25 i-node blocks (+2); "isize = N", "m/n = 1 72"
+-- case
+step: mkfs z.img 200
+expect: exit 0
+expect: output is 'isize = 80\nm/n = 1 72\n'
+
+== size-small
+# src: fewer than 25 blocks: one i-node block
+-- case
+step: mkfs z.img 20
+expect: exit 0
+expect: output contains 'isize = 24'
+
+== size-m-n
+# man: m n: the interleave of the free list (src: n above 0 and below 1000, m above 0 and not above n)
+-- case
+step: mkfs z.img 300 5 400
+expect: exit 0
+expect: output contains 'm/n = 5 400'
+
+== size-m-n-bad
+# src: n out of range: 1000; m above n: 3
+-- case
+step: mkfs z.img 300 2000 0
+expect: exit 0
+expect: output contains 'm/n = 3 1000'
+
+== proto
+# man: a prototype file: the boot program, size and i-nodes, then the tree (mode, uid, gid, files, directories, $)
+-- f1
+hello
+-- p
+/dev/null
+300 64
+d--755 3 1
+f1 ---644 3 1 f1
+dir d--755 2 2
+ f2 ---600 0 0 f1
+ $
+b0 b--640 0 0 1 2
+c0 c--620 0 0 3 4
+su -u-4755 0 0 f1
+sg --g2755 0 0 f1
+$
+-- case
+step: mkfs z.img p
+expect: exit 0
+expect: output contains 'm/n = 1 72'
+
+== proto-boot
+# src: a boot program of the s.out format (N_MAGIC1, s_imsize bytes behind the header of 24) to block 0
+-- boot.py
+import struct
+code = bytes(range(64))
+open('boot', 'wb').write(struct.pack('>HlLHHlHHH', 0xE707, len(code), 0, 0, 0, 0, 0, 0, 0) + code)
+-- p
+boot
+100 32
+d--755 0 0
+$
+-- case
+host: python3 boot.py
+step: mkfs z.img p
+expect: exit 0
+
+# ---- the messages of the source -----------------------------------------------------------------------------------
+
+== usage
+# src: fewer than 2 arguments: the usage, exit 1
+-- case
+step: mkfs z.img
+expect: exit 1
+expect: output contains 'usage: mkfs filsys proto/size [ m n ]'
+
+== cannot-create
+# src: "NAME: cannot create", exit 1
+-- case
+step: mkfs nodir/z.img 100
+expect: exit 1
+expect: output contains 'nodir/z.img: cannot create'
+
+== bad-size
+# src: a size that is no number and no file: "NAME: cannot open", exit 1
+-- case
+step: mkfs z.img 12x
+expect: exit 1
+expect: output contains '12x: cannot open'
+
+== bad-ratio
+# src: the i-list not smaller than the file system: "N/M: bad ratio", exit 1
+-- p
+/dev/null
+20 400
+d--755 0 0
+$
+-- case
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'bad ratio'
+
+== no-init
+# src: a boot program that cannot be opened: "NAME: cannot  open init", the rest goes on
+-- p
+nosuch
+100 32
+d--755 0 0
+$
+-- case
+step: mkfs z.img p
+expect: exit 0
+expect: output contains 'nosuch: cannot  open init'
+
+== bad-format
+# src (WEGA): a boot program without N_MAGIC1: "NAME: bad format"
+-- p
+p
+100 32
+d--755 0 0
+$
+-- case
+step: mkfs z.img p
+expect: output contains 'p: bad format'
+
+== too-big
+# src: a boot program of more than 512 bytes: "NAME: too big"
+-- boot.py
+import struct
+open('boot', 'wb').write(struct.pack('>HlLHHlHHH', 0xE707, 600, 0, 0, 0, 0, 0, 0, 0) + bytes(600))
+-- p
+boot
+100 32
+d--755 0 0
+$
+-- case
+host: python3 boot.py
+step: mkfs z.img p
+expect: output contains 'boot: too big'
+
+== bad-mode
+# src: a bad mode character: "C/NAME: bad mode", error 1
+-- p
+/dev/null
+100 32
+x--755 0 0
+$
+-- case
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'bad mode'
+
+== bad-octal
+# src: a mode digit that is not octal: "C/NAME: bad octal mode digit"
+-- p
+/dev/null
+100 32
+d--795 0 0
+$
+-- case
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'bad octal mode digit'
+
+== bad-number
+# src: a number with another character: "NAME: bad number"
+-- p
+/dev/null
+100 32
+d--755 0x 0
+$
+-- case
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'bad number'
+
+== file-missing
+# src: a file of the prototype that cannot be opened: "NAME: cannot open"
+-- p
+/dev/null
+100 32
+d--755 0 0
+a ---644 0 0 nosuch
+$
+-- case
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'nosuch: cannot open'
+
+== out-of-space
+# src: more data than blocks: "out of free space", exit 1
+-- big.py
+open('big', 'wb').write(bytes(40000))
+-- p
+/dev/null
+40 16
+d--755 0 0
+big ---644 0 0 big
+$
+-- case
+host: python3 big.py
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'out of free space'
+
+== ilist-small
+# src: more files than i-nodes: "ilist too small", exit 1
+-- p
+/dev/null
+100 1
+d--755 0 0
+a d--755 0 0
+$
+b d--755 0 0
+$
+c d--755 0 0
+$
+d d--755 0 0
+$
+e d--755 0 0
+$
+f d--755 0 0
+$
+g d--755 0 0
+$
+h d--755 0 0
+$
+i d--755 0 0
+$
+j d--755 0 0
+$
+$
+-- case
+step: mkfs z.img p
+expect: exit 1
+expect: output contains 'ilist too small'
