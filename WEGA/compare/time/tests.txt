@@ -1,5 +1,10 @@
 # The cases of the corpus of time (compare/time/corpus.py); the format: host/recon/casefile.py. src = src/cmd/time.c.
 
+== machine base default
+# the clock stands: the real time of time (whole seconds of time(2) at the start and at the end) is 0:00, not 0:00 or 0:01 by the second the run lies in
+-- case
+machine: time 605545021
+
 == none
 -- case
 step: time
