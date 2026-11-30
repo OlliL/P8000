@@ -147,8 +147,12 @@ finish() {
 	# a run that passed leaves nothing behind (not with -b: coverage.py reads its install tree; not with CHECK_KEEP=1);
 	# a run that failed keeps CHECK_TMP for the logs
 	if [ $FAIL = 0 ] && [ $BUILDONLY = 0 ] && [ -z "$CHECK_KEEP" ]; then
-		if [ -n "$SCRATCH" ]; then cd / && sh $HERE/macvol.sh drop $SCRATCH || rm -rf $T; else rm -rf $T; fi
+		if [ -n "$SCRATCH" ]; then
+			# no fallback to rm -rf: a volume that cannot be detached has to be looked at
+			cd / && sh $HERE/macvol.sh drop $SCRATCH || { echo "checkall: the scratch volume $T could not be detached and deleted: clean it up by hand (hdiutil detach -force, rm ~/.cache/wega/scratch.$SCRATCH.sparseimage)" >&2; FAIL=1; DROPFAIL=1; }
+		else rm -rf $T; fi
 	fi
+	[ -n "$DROPFAIL" ] && { echo "FAILED (scratch volume not removed, see above)"; exit 1; }
 	[ $FAIL = 0 ] && echo ALL OK || echo "FAILED (the logs are in $T)"
 	exit $FAIL
 }

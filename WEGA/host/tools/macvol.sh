@@ -6,7 +6,7 @@
 # WEGA_VOL_SIZE (default 60g, the image is sparse: it only takes what it holds).
 #   macvol.sh                prints the mount point of the persistent volume (it holds the corpus store)
 #   macvol.sh scratch [NAME] makes and mounts a fresh volume of its own for the work directory of one checkall run (image
-#                            ~/.cache/wega/scratch.NAME.sparseimage on /private/tmp/wega_scratch.NAME; one that is mounted is kept
+#                            ~/.cache/wega/scratch.NAME.sparseimage on /private/tmp/wega_scratch/NAME; one that is mounted is kept
 #                            as it is), prints the mount point
 #   macvol.sh drop [NAME]    detaches that volume and deletes its image (seconds; rm -rf of 10 GB of small files takes 10 minutes)
 MODE=${1:-persistent}
@@ -16,7 +16,7 @@ SIZE=${WEGA_VOL_SIZE:-60g}
 if [ "$MODE" = scratch ] || [ "$MODE" = drop ]; then
 	N=${2:-default}
 	IMG=`dirname "$IMG"`/scratch.$N.sparseimage
-	MNT=`dirname "$MNT"`/wega_scratch.$N
+	MNT=`dirname "$MNT"`/wega_scratch/$N	# not beside the persistent volume: the root of every volume is i-node 2, the guest pwd would take the wrong one
 	if [ "$MODE" = drop ]; then
 		i=0
 		while mount | grep -q " on $MNT ("; do
@@ -25,7 +25,7 @@ if [ "$MODE" = scratch ] || [ "$MODE" = drop ]; then
 			mount | grep -q " on $MNT (" && sleep 1
 		done
 		mount | grep -q " on $MNT (" && { echo "macvol: cannot detach $MNT" >&2; exit 1; }
-		rm -f "$IMG"; rmdir "$MNT" 2>/dev/null
+		rm -f "$IMG"; rmdir "$MNT" "`dirname "$MNT"`" 2>/dev/null
 		exit 0
 	fi
 fi
