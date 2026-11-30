@@ -755,6 +755,27 @@ def deps_ok(root, deps):
     return all(dep_hash(root, g) == h for g, h in (deps or {}).items())
 
 
+STAGE = threading.Lock()
+
+
+def staged(cfg_name, binary, mode):
+    """a native candidate as a file of its own with this mode, one per binary and mode: a hardlink to it is the program of every run.
+    macOS examines the code of every new file at its first exec (some 120 ms against 6), a copy per run paid that every time.
+    The links stay until the work directory goes: a program that is started while another link of its file is removed is
+    killed now and then (SIGKILL, seen 1 in 5000 on macOS)"""
+    st = os.stat(binary)
+    name = hashlib.sha1(('%s %d %d %o' % (os.path.abspath(binary), st.st_mtime_ns, st.st_size, mode)).encode()).hexdigest()
+    d = os.path.join(WORK, cfg_name, 'stage')
+    path = os.path.join(d, name)
+    with STAGE:
+        if not os.path.exists(path):
+            os.makedirs(d, exist_ok=True)
+            shutil.copyfile(binary, path + '.new')
+            os.chmod(path + '.new', mode)
+            os.replace(path + '.new', path)
+    return path
+
+
 def run_case(cfg, indir, case, variant, side, binary, rd):
     """one run of the case (its starting files in indir): side 'orig', or a candidate name with its binary; the result as a
     dict of strings"""
@@ -772,8 +793,14 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     shutil.rmtree(progdir, ignore_errors=True)
     if side != 'orig':
         os.makedirs(progdir)
-        with SPAWN:
-            shutil.copy(binary, os.path.join(progdir, cfg.PROG))
+        if native:
+            mode = stat.S_IMODE(os.stat(binary).st_mode)
+            if getattr(cfg, 'INSTALLED', False) or mline(case, 'user') is not None:	# the original's mode (see below)
+                mode = os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777
+            os.link(staged(cfg.NAME, binary, mode), os.path.join(progdir, cfg.PROG))
+        else:
+            with SPAWN:
+                shutil.copy(binary, os.path.join(progdir, cfg.PROG))
         for a in aliases:
             if a != cfg.PROG:
                 os.link(os.path.join(progdir, cfg.PROG), os.path.join(progdir, a))
@@ -789,7 +816,8 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             dest = os.path.join(overlay, path)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             os.link(os.path.join(progdir, a), dest)
-        os.chmod(os.path.join(progdir, cfg.PROG), os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)
+        if not native:
+            os.chmod(os.path.join(progdir, cfg.PROG), os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)
     for f in getattr(cfg, 'ROOT_COPY', []):	# files of the tree a case changes: a copy of its own in the layer
         dest = os.path.join(overlay, f)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -810,7 +838,8 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     env['Z8K_ROOTLOG'] = rd + '.rootlog'	# beside the case directory: a program that reads its directory must not see it
     if mline(case, 'user') is not None and side != 'orig':	# the user model: the candidate belongs to root as the original in
         cand = os.path.join(progdir, cfg.PROG)	# the tree does, with the original's mode (its set-user-id bit: mv, rmdir; the
-        os.chmod(cand, os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)	# build does not set it)
+        if not native:
+            os.chmod(cand, os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)	# build does not set it)
         st = os.stat(cand)
         with open(os.path.join(md, 'owners'), 'a') as f:
             f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
@@ -910,7 +939,8 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     used = collect_rootlog(rd, rd + '.rootlog')
     res['tree'] = listing(rd, getattr(cfg, 'normalize', None))
     res['deps'] = deps_of(RUNROOT, used)
-    shutil.rmtree(progdir, ignore_errors=True)
+    if not native:
+        shutil.rmtree(progdir, ignore_errors=True)
     return res
 
 
