@@ -1,0 +1,44 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/setmnt",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "setmnt.c",
+   "orig": "0x0042",
+   "size_orig": 290,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA against System III: the SCCS line, NMOUNT 40, exit(0) at the end of the input, fprintf \"/etc/mnttab: cannot create\" without a newline (compare/setmnt/SYSIII.md); a 41st line is counted though it finds no entry (quirk, KNOWLEDGE.md)"
+  }
+ },
+ "libc": "src/lib/libc-v9.a",
+ "note": "exact 2026-11-30: System III setmnt.c with the WEGA changes; ccv1 by the dating (03/83), ccv1r, ccv1q, ccv1c, ccv1l and cc give the same bytes, ccv0 not"
+}

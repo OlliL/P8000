@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 40 | 0 | 0 | 13 | 14 |
+| [etc](#etc) | 67 | 41 | 0 | 0 | 12 | 14 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 973 | 0 | 8 | 133 | 83 |
+| **all** | 1197 | 974 | 0 | 8 | 132 | 83 |
 
 <a id="root"></a>
 ## root
@@ -215,7 +215,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/restor` | binary E707 | `src/cmd/restor.c` | exact | cc | libc.a |
 | `etc/rmuser` | text | `src/cmd/rmuser.sh` | exact | - | - |
 | `etc/setlp` | binary E707 | - | todo | D12 -, D1 loose | - |
-| `etc/setmnt` | binary E707 | `tmp/sys3/usr/src/cmd/setmnt.c` | sys3 | D12 -, D1 slots | - |
+| `etc/setmnt` | binary E707 | `src/cmd/setmnt.c` | exact | ccv1 | libc-v9.a |
 | `etc/shut` | binary E707 | - | todo | D12 old?, D1 loose | - |
 | `etc/sysgen` | text | `src/cmd/sysgen.sh` | exact | - | - |
 | `etc/termcap` | text | `src/etc/termcap` | exact | - | - |

@@ -1,0 +1,171 @@
+# The cases of the corpus of setmnt (compare/setmnt/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/setmnt.M, src = src/cmd/setmnt.c.
+# setmnt reads "filesys node" lines from stdin and writes one entry of /etc/mnttab per line (struct mnttab, 70 bytes:
+# mt_dev[32], mt_filsys[32], mt_ro_flg, mt_time); the clock of the guest stands still (machine: time), so mt_time is the
+# same in every run. The table lies in the layer over the tree (ROOT_COPY), which the corpus does not compare: the
+# second step copies it into the case directory (mt), whose files are compared.
+
+== machine fixed default
+-- case
+machine: time 436000000
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== two
+# man: one entry per input line, filesys and node; src: exit 0 at the end of the input
+/dev/md2 /
+/dev/md0 /usr
+-- case
+step: setmnt
+stdin: t.in
+step: /bin/cp /etc/mnttab mt
+expect: exit 0
+expect: file mt contains '/dev/md0'
+
+== empty
+# src: no input: an empty table, exit 0
+-- case
+step: setmnt
+stdin: t.in
+step: /bin/cp /etc/mnttab mt
+expect: exit 0
+
+== no-node
+# src: a line without a blank: the node is the empty string behind it
+/dev/md3
+-- case
+step: setmnt
+stdin: t.in
+step: /bin/cp /etc/mnttab mt
+expect: exit 0
+
+== long-names
+# src: the names are copied with strncpy into 32 bytes; the line buffer holds 25 characters (24 and the newline)
+/dev/abcdefghij /klmnopqrst
+-- case
+step: setmnt
+stdin: t.in
+step: /bin/cp /etc/mnttab mt
+expect: exit 0
+
+== no-newline
+# src: the last line without a newline is not entered (read returns 0 before the newline)
+/dev/md2 /
+/dev/md0 /usr
+-- case
+host: printf '/dev/md2 /\n/dev/md0 /usr' > t.in
+step: setmnt
+stdin: t.in
+step: /bin/cp /etc/mnttab mt
+expect: exit 0
+
+== forty
+# src: NMOUNT 40 entries
+/dev/md0 /m0
+/dev/md1 /m1
+/dev/md2 /m2
+/dev/md3 /m3
+/dev/md4 /m4
+/dev/md5 /m5
+/dev/md6 /m6
+/dev/md7 /m7
+/dev/md8 /m8
+/dev/md9 /m9
+/dev/md10 /m10
+/dev/md11 /m11
+/dev/md12 /m12
+/dev/md13 /m13
+/dev/md14 /m14
+/dev/md15 /m15
+/dev/md16 /m16
+/dev/md17 /m17
+/dev/md18 /m18
+/dev/md19 /m19
+/dev/md20 /m20
+/dev/md21 /m21
+/dev/md22 /m22
+/dev/md23 /m23
+/dev/md24 /m24
+/dev/md25 /m25
+/dev/md26 /m26
+/dev/md27 /m27
+/dev/md28 /m28
+/dev/md29 /m29
+/dev/md30 /m30
+/dev/md31 /m31
+/dev/md32 /m32
+/dev/md33 /m33
+/dev/md34 /m34
+/dev/md35 /m35
+/dev/md36 /m36
+/dev/md37 /m37
+/dev/md38 /m38
+/dev/md39 /m39
+-- case
+step: setmnt
+stdin: t.in
+step: /bin/cp /etc/mnttab mt
+expect: exit 0
+
+== forty-one
+# src: a line more than NMOUNT finds no free entry but is counted: the write takes 41 entries from mtab, the last 70 bytes
+# from the bss behind the table (a quirk of the original, KNOWLEDGE.md)
+/dev/md0 /m0
+/dev/md1 /m1
+/dev/md2 /m2
+/dev/md3 /m3
+/dev/md4 /m4
+/dev/md5 /m5
+/dev/md6 /m6
+/dev/md7 /m7
+/dev/md8 /m8
+/dev/md9 /m9
+/dev/md10 /m10
+/dev/md11 /m11
+/dev/md12 /m12
+/dev/md13 /m13
+/dev/md14 /m14
+/dev/md15 /m15
+/dev/md16 /m16
+/dev/md17 /m17
+/dev/md18 /m18
+/dev/md19 /m19
+/dev/md20 /m20
+/dev/md21 /m21
+/dev/md22 /m22
+/dev/md23 /m23
+/dev/md24 /m24
+/dev/md25 /m25
+/dev/md26 /m26
+/dev/md27 /m27
+/dev/md28 /m28
+/dev/md29 /m29
+/dev/md30 /m30
+/dev/md31 /m31
+/dev/md32 /m32
+/dev/md33 /m33
+/dev/md34 /m34
+/dev/md35 /m35
+/dev/md36 /m36
+/dev/md37 /m37
+/dev/md38 /m38
+/dev/md39 /m39
+/dev/md40 /m40
+-- case
+step: setmnt
+stdin: t.in
+step: /bin/cp /etc/mnttab mt
+expect: exit 0
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== cannot-create
+# src: creat of /etc/mnttab fails (a user without write permission on /etc): "/etc/mnttab: cannot create" (no newline), exit 1
+/dev/md2 /
+-- case
+machine: user 100 100
+host: chmod 444 "$PWD.overlay/etc/mnttab"
+step: setmnt
+stdin: t.in
+expect: exit 1
+expect: output contains '/etc/mnttab: cannot create'
