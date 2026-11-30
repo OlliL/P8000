@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 43 | 0 | 0 | 11 | 13 |
+| [etc](#etc) | 67 | 48 | 0 | 0 | 6 | 13 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 976 | 0 | 8 | 131 | 82 |
+| **all** | 1197 | 981 | 0 | 8 | 126 | 82 |
 
 <a id="root"></a>
 ## root
@@ -192,7 +192,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/install` | text | `src/cmd/install.sh` | exact | - | - |
 | `etc/kdb` | binary E707 | - | todo | D12 new?, D1 slots | - |
 | `etc/killall` | text | `src/cmd/killall.sh` | exact | - | - |
-| `etc/labelit` | binary E707 | `tmp/sys3/usr/src/cmd/labelit.c` | sys3 | D12 old, D1 slots | - |
+| `etc/labelit` | binary E707 | `src/cmd/labelit.c` | exact | ccv1 | libc-v16.a |
 | `etc/link` | binary E707 | `src/cmd/link.c` | exact | ccv0 | libc-v6.a |
 | `etc/login` | binary E707 | `src/cmd/login.c` | exact | ccv1 | libc-v9.a |
 | `etc/makelost+found` | text | `src/cmd/makelost+found.sh` | exact | - | - |
@@ -200,13 +200,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/man.dbmgr` | text | `src/cmd/man.dbmgr.sh` | exact | - | - |
 | `etc/mfs` | text | `src/cmd/mfs.sh` | exact | - | - |
 | `etc/mkfs` | binary E707 | `tmp/sys3/usr/src/cmd/mkfs.c` | sys3 | D12 new, D1 loose | - |
-| `etc/mknod` | binary E707 | `tmp/sys3/usr/src/cmd/mknod.c` | sys3 | D12 old?, D1 slots | - |
+| `etc/mknod` | binary E707 | `src/cmd/mknod.c` | exact | ccv1 | libc-v9.a |
 | `etc/mlf` | text | `src/cmd/makelost+found.sh` | exact | - | - |
 | `etc/mnttab` | data | `src/etc/mnttab` | exact | - | - |
 | `etc/motd` | text | `src/etc/motd` | exact | - | - |
 | `etc/mount` | binary E707 | `tmp/sys3/usr/src/cmd/mount.c` | sys3 | D12 old, D1 slots | - |
 | `etc/mvdir` | text | `src/cmd/mvdir.sh` | exact | - | - |
-| `etc/ncheck` | binary E711 | `tmp/sys3/usr/src/cmd/ncheck.c` | sys3 | D12 new?, D1 loose | - |
+| `etc/ncheck` | binary E711 | `src/cmd/ncheck.c` | exact | cc | libc.a |
 | `etc/new.install` | text | `src/cmd/new.install.sh` | exact | - | - |
 | `etc/passwd` | text | `src/etc/passwd` | exact | - | - |
 | `etc/profile` | text | `src/etc/profile` | exact | - | - |
@@ -222,11 +222,11 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/ttyconfig` | binary E707 | - | todo | D12 new?, D1 loose | - |
 | `etc/ttytype` | text | `src/etc/ttytype` | exact | - | - |
 | `etc/umfs` | text | `src/cmd/mfs.sh` | exact | - | - |
-| `etc/umount` | binary E707 | `tmp/sys3/usr/src/cmd/umount.c` | sys3 | D12 -, D1 slots | - |
+| `etc/umount` | binary E707 | `src/cmd/umount.c` | exact | ccv1 | libc-v9.a |
 | `etc/unlink` | binary E707 | `src/cmd/unlink.c` | exact | ccv0 | libc-v6.a |
 | `etc/update` | binary E707 | `src/cmd/update.c` | exact | ccv1 | libc-v9.a |
 | `etc/upkeep` | binary E707 | - | todo | D12 old, D1 tight | - |
-| `etc/wall` | binary E707 | `tmp/sys3/usr/src/cmd/wall.sh` | sys3 | D12 -, D1 tight | - |
+| `etc/wall` | binary E707 | `src/cmd/wall.c` | exact | ccv0 | libc-v1.a |
 | `etc/whois` | text | `src/etc/whois` | exact | - | - |
 
 <a id="lib"></a>
