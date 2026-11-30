@@ -1,0 +1,155 @@
+# The cases of the corpus of labelit (compare/labelit/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/labelit.M, src = src/cmd/labelit.c. The file systems are images made by
+# host/tools/wegafs.py (format: as /etc/mkfs); a tape is a file named rmt0 (IFTAPE: the name starts with "rmt"): the
+# header of volcopy (t_magic "Volcopy", t_volume, t_reels, t_reel, t_time) in its first 512 bytes, made by mktape.py
+# (arguments: magic volume reels reel; the file system z.img behind it). The images are compared after the run.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== show
+# man: labelit with the device alone prints the current labels; src: fsname, volname, blocks, the date, exit 0
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: labelit z.img
+expect: exit 0
+
+== show-named
+# src: the names of the super block, at most 6 characters each (%.6s)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 300 500000000
+host: printf 'usr1\0\0back01' | dd of=z.img bs=1 seek=940 conv=notrunc 2>/dev/null
+step: labelit z.img
+expect: exit 0
+expect: output contains 'Current fsname: usr1, Current volname: back01, Blocks: 300'
+
+== relabel
+# man: labelit device fsname volume writes the new names into the super block; src: sleep 10 first, the names cut to 6
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: labelit z.img root longvolume
+expect: exit 0
+expect: output contains 'NEW fsname = root, NEW volname = longvo -- DEL if wrong!!'
+
+== relabel-show
+# man: the new names are read back by a second labelit
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: labelit z.img usr p0042
+step: labelit z.img
+expect: exit 0
+expect: output contains 'Current fsname: usr, Current volname: p0042'
+
+# ---- tapes (src: IFTAPE) -------------------------------------------------------------------------------------------
+
+== tape-show
+# src: a tape: the volcopy header first ("Tape volume: ..., tape N of M tapes", "Written: ..."), then the file system
+-- mktape.py
+import struct, sys
+h = sys.argv[1].encode().ljust(8, b'\0')[:8] + sys.argv[2].encode().ljust(6, b'\0')[:6]
+h += bytes([int(sys.argv[3]), int(sys.argv[4])]) + struct.pack('>l', 500000000)
+open('rmt0', 'wb').write(h.ljust(512, b'\0') + open('z.img', 'rb').read())
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 mktape.py Volcopy vol1 3 1
+step: labelit rmt0
+expect: exit 0
+expect: output contains 'Tape volume: vol1, tape 1 of 3 tapes'
+
+== tape-later-reel
+# src: the device alone and a reel after the first: exit 0 behind the tape lines, no file system read
+-- mktape.py
+import struct, sys
+h = sys.argv[1].encode().ljust(8, b'\0')[:8] + sys.argv[2].encode().ljust(6, b'\0')[:6]
+h += bytes([int(sys.argv[3]), int(sys.argv[4])]) + struct.pack('>l', 500000000)
+open('rmt0', 'wb').write(h.ljust(512, b'\0') + open('z.img', 'rb').read())
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 mktape.py Volcopy vol1 3 2
+step: labelit rmt0
+expect: exit 0
+expect: output contains 'tape 2 of 3 tapes'
+
+== tape-relabel
+# src: a tape relabelled: the header with the new volume and the file system behind it are written again
+-- mktape.py
+import struct, sys
+h = sys.argv[1].encode().ljust(8, b'\0')[:8] + sys.argv[2].encode().ljust(6, b'\0')[:6]
+h += bytes([int(sys.argv[3]), int(sys.argv[4])]) + struct.pack('>l', 500000000)
+open('rmt0', 'wb').write(h.ljust(512, b'\0') + open('z.img', 'rb').read())
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 mktape.py Volcopy vol1 1 1
+step: labelit rmt0 tfs tvol
+expect: exit 0
+
+== tape-not-labelled
+# src: no "Volcopy" in the header: "labelit: tape not labelled!", exit 2
+-- mktape.py
+import struct, sys
+h = sys.argv[1].encode().ljust(8, b'\0')[:8] + sys.argv[2].encode().ljust(6, b'\0')[:6]
+h += bytes([int(sys.argv[3]), int(sys.argv[4])]) + struct.pack('>l', 500000000)
+open('rmt0', 'wb').write(h.ljust(512, b'\0') + open('z.img', 'rb').read())
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 mktape.py Volcopx vol1 1 1
+step: labelit rmt0
+expect: exit 2
+expect: output contains 'labelit: tape not labelled!'
+
+== tape-skip
+# src: -n (tape only): "Skipping label check!", nothing read; the header and an empty super block with the new names
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: cp z.img rmt0
+step: labelit rmt0 nfs nvol -n
+expect: exit 0
+expect: output contains 'Skipping label check!'
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== usage-none
+# src: not 2, 4 or 5 arguments: the usage on stderr, exit 2
+-- case
+step: labelit
+expect: exit 2
+expect: output contains 'Usage: labelit /dev/r??? [fsname volume [-n]]'
+
+== usage-three
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: labelit z.img fsname
+expect: exit 2
+expect: output contains 'Usage: labelit'
+
+== usage-five-not-n
+# src: a fifth argument other than -n: the usage
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: labelit z.img a b -x
+expect: exit 2
+expect: output contains 'Usage: labelit'
+
+== n-not-tape
+# src: -n on a device that is no tape: "labelit: `-n' option for tape only", exit 2
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+step: labelit z.img a b -n
+expect: exit 2
+expect: output contains "labelit: `-n' option for tape only"
+
+== cannot-open
+# src: open fails: "labelit: cannot open device", exit 2
+-- case
+step: labelit nosuch
+expect: exit 2
+expect: output contains 'labelit: cannot open device'
+
+== short-read
+# src: fewer than 5120 bytes: "labelit: cannot read 5120 char block.", exit 2
+-- small
+abc
+-- case
+step: labelit small
+expect: exit 2
+expect: output contains 'labelit: cannot read 5120 char block.'
+

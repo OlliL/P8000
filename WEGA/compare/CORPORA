@@ -45,6 +45,7 @@ restor
 dosrmdir
 dosrm
 down
+labelit
 sysgen
 adduser
 dump
