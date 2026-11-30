@@ -94,6 +94,16 @@ case types at a text, increment 162 "terminal" backend), so that what a program 
 this increment (owner 2026-11-29), in the architecture of 162 (the sio driver, the terminal backend); the line
 discipline is then the one of every further terminal that comes after this increment ("New devices" below).
 
+### setlp, ttyconfig (entered 2026-11-30)
+
+The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; measured with the originals under z8k-emu
+(the machine of the corpus):
+
+| Feature | Emulator today (measured 2026-11-30) | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| the line printer /dev/lp (c 9 3) with the ioctls SHOWLPR, SETLPR (`struct lparms` of sgtty.h: lines, cols, indent) | /dev/lp is in the devtab, the open fails: "can't open device /dev/lp", exit 255 | setlp: the parameters shown (no option) and set (-l, -w, -s, read back with the same call) have no case, only the options and errors | the lp driver of "New devices" below, with the two ioctls (the values kept per device) |
+| mdmctl (sc 62): request 0x7413 reads the modem mask of a serial board (major 8, 23: a long, a bit per line), 0x7414 sets it (mdmctl(2)) | "unimplemented system call 62" on stderr, -1: every board reads as missing, "Modem ports: none", "Terminal ports: none"; -m/-t set nothing | ttyconfig: the port lists of the boards (tty0 ... of major 8 are known from /dev) and the switch between modem and terminal have no case | sc 62 with a mask per board (all lines terminal at the start, as the man page says), EINVAL for a major that is no board; the effect on open (DTR, DSR, CTS) belongs to the terminals of "New devices" |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of
