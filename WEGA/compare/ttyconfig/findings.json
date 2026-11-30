@@ -1,0 +1,128 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/etc/ttyconfig",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "ttyconfig.c",
+   "orig": "0x0042",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The vm slots of readdev and lookup need 21 symbol entries more in front of the functions: <sgtty.h> and <utmp.h> give them (a guess among equivalent forms: <termio.h>, <pwd.h>, <utmp.h> fit too).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "options": {
+   "file": "ttyconfig.c",
+   "orig": "0x00ae",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "set": {
+   "file": "ttyconfig.c",
+   "orig": "0x0126",
+   "size_orig": 496,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00ae"
+   ]
+  },
+  "show": {
+   "file": "ttyconfig.c",
+   "orig": "0x0316",
+   "size_orig": 336,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "print": {
+   "file": "ttyconfig.c",
+   "orig": "0x0466",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0316"
+   ]
+  },
+  "error": {
+   "file": "ttyconfig.c",
+   "orig": "0x04ca",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00ae",
+    "0x0126",
+    "0x0502"
+   ]
+  },
+  "readdev": {
+   "file": "ttyconfig.c",
+   "orig": "0x0502",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "`register fd, i` declared between st and name: the vm register slots lie there (OLDCC.md, vm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "lookup": {
+   "file": "ttyconfig.c",
+   "orig": "0x05ca",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0126"
+   ],
+   "note": "`goto found` out of the double loop (the found block behind return (1)).",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
+  }
+ }
+}

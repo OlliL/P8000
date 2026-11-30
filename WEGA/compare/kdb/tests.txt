@@ -1,0 +1,45 @@
+# The cases of the corpus of kdb (compare/kdb/corpus.py); the format: host/recon/casefile.py. src = src/cmd/kdb.c
+# (written from the binary; no man page of kdb in WEGA). kdb reads _kdebug of /wega by nlist and reads or writes it in
+# /dev/kmem (the memory model of the machine of the emulator).
+
+== usage
+# src: more than one argument: "usage: NAME [on] [off] [y] [n]", exit 2
+-- case
+step: kdb on off
+expect: exit 2
+expect: output contains 'usage: '
+
+== bad-argument
+# src: an argument that is not y..., n..., on or off: "bad argument 'X'; must be one of y, n, on, or off", exit 2
+-- case
+step: kdb maybe
+expect: exit 2
+expect: output contains "bad argument 'maybe'; must be one of y, n, on, or off"
+
+== show
+# src: no argument reads the flag: "NAME off", exit 1 (on: exit 0)
+-- case
+step: kdb
+expect: exit 1
+expect: output contains 'kdb off'
+
+== on
+# src: on (y...) writes 1, reads it back: "NAME on", exit 0
+-- case
+step: kdb on
+expect: exit 0
+expect: output contains 'kdb on'
+
+== yes-prefix
+# src: the first letter y is enough
+-- case
+step: kdb yes
+expect: exit 0
+expect: output contains 'kdb on'
+
+== no-prefix
+# src: the first letter n is enough: writes 0, "NAME off", exit 1
+-- case
+step: kdb nope
+expect: exit 1
+expect: output contains 'kdb off'

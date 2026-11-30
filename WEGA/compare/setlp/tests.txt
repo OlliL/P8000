@@ -1,0 +1,45 @@
+# The cases of the corpus of setlp (compare/setlp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/setlp.c
+# (written from the binary; no man page of setlp in WEGA). The emulator has no /dev/lp: a run past the options ends with
+# "can't open device", exit 255.
+
+== no-device
+# src: no option shows the parameters; the open of /dev/lp fails: "can't open device /dev/lp", exit(-1)
+-- case
+step: setlp
+expect: exit 255
+expect: output contains "can't open device /dev/lp"
+
+== other-device
+# src: -d names the device
+-- case
+step: setlp -d /dev/nosuch -l 66
+expect: exit 255
+expect: output contains "can't open device /dev/nosuch"
+
+== not-a-number
+# src: a value with a character other than a digit: "X: not a valid decimal number", exit(-1)
+-- case
+step: setlp -w 8x
+expect: exit 255
+expect: output contains '8x: not a valid decimal number'
+
+== bad-option
+# src: an unknown option: getopt's message, then the usage, exit(-1)
+-- case
+step: setlp -q
+expect: exit 255
+expect: output contains 'usage: setlp [-l length] [-w width] [-s start-column] [-d devname]'
+
+== extra-argument
+# src: an argument behind the options: the usage
+-- case
+step: setlp -l 66 lp
+expect: exit 255
+expect: output contains 'usage: setlp'
+
+== missing-value
+# src: an option without its value: getopt "option requires an argument", the usage
+-- case
+step: setlp -s
+expect: exit 255
+expect: output contains 'option requires an argument -- s'

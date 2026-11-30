@@ -187,3 +187,7 @@ mount
 wall
 mknod
 fsck
+setlp
+kdb
+ttyconfig
+icheck

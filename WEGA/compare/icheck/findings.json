@@ -1,0 +1,155 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/icheck",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "icheck.c",
+   "orig": "0x0042",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "check": {
+   "file": "icheck.c",
+   "orig": "0x0106",
+   "size_orig": 692,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "`(long)d < (long)sblock.s_fsize`: the signed compare of the original, as chk.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "pass1": {
+   "file": "icheck.c",
+   "orig": "0x03ba",
+   "size_orig": 614,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106"
+   ],
+   "note": "WEGA: a FIFO (IFIFO) is a known mode, not counted and not \"bad file mode\" (V7: \"bad mode\")."
+  },
+  "chk": {
+   "file": "icheck.c",
+   "orig": "0x0620",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106",
+    "0x03ba"
+   ],
+   "note": "`long bno` and `(long)sblock.s_fsize`: the original compares signed, daddr_t of the sys/param.h of WEGA is unsigned long (as df alloc).",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "duped": {
+   "file": "icheck.c",
+   "orig": "0x06c4",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106",
+    "0x0620",
+    "0x0938"
+   ],
+   "note": "`long d` (daddr_t of V7): the signed / and % of the original.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "alloc": {
+   "file": "icheck.c",
+   "orig": "0x072e",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106"
+   ]
+  },
+  "bfree": {
+   "file": "icheck.c",
+   "orig": "0x0800",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0938"
+   ]
+  },
+  "bread": {
+   "file": "icheck.c",
+   "orig": "0x0894",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106",
+    "0x03ba",
+    "0x072e"
+   ]
+  },
+  "bwrite": {
+   "file": "icheck.c",
+   "orig": "0x08fc",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0800",
+    "0x0938"
+   ]
+  },
+  "makefree": {
+   "file": "icheck.c",
+   "orig": "0x0938",
+   "size_orig": 396,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106"
+   ],
+   "note": "`long f, d` and `(long)sblock.s_fsize`: signed compares and %, as chk.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  }
+ }
+}

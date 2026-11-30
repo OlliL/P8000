@@ -1,0 +1,29 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/etc/kdb",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "kdb.c",
+   "orig": "0x0042",
+   "size_orig": 892,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "Written from the binary. strncmp(argv[1], \"on\") and \"off\" without a length (the length is what r5 holds: a quirk); every failure after the open calls perror(kmem) (the device name as prefix). The validity check of the flag before the write is `else switch` of `if (argc == 1)`.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  }
+ }
+}

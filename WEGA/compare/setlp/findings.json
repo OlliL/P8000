@@ -1,0 +1,65 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/etc/setlp",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "setlp.c",
+   "orig": "0x0042",
+   "size_orig": 404,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The SETLPR/SHOWLPR of sgtty.h; `case '?': default:` (no match calls usage too)."
+  },
+  "usage": {
+   "file": "setlp.c",
+   "orig": "0x01d6",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "number": {
+   "file": "setlp.c",
+   "orig": "0x01ec",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "`'0' <= *p` gives the int compare of the original (`*p >= '0'` gives cpb).",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  }
+ }
+}

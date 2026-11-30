@@ -1,0 +1,82 @@
+# The cases of the corpus of icheck (compare/icheck/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/icheck.c, man = src/man/manM/icheck.M. The file system z.img (host/tools/wegafs.py) of 100 blocks with a
+# directory d and a file d/f; the image is compared after the run.
+
+== clean
+# man: the counts of files and blocks, free, missing 0 on a sound file system
+-- f
+hi
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f
+step: icheck z.img
+expect: exit 0
+expect: output contains 'missing    0'
+
+== cannot-open
+# src: "cannot open NAME", nerror |= 04, the exit status is nerror
+-- case
+step: icheck nosuch
+expect: exit 4
+expect: output contains 'cannot open nosuch'
+
+== bad-flag
+# src: an unknown flag: "Bad flag", then the flag is taken as a name (cannot open -x, exit 4)
+-- case
+step: icheck -x
+expect: exit 4
+expect: output contains 'Bad flag'
+
+== missing
+# man: -m lists the missing blocks; a free block taken out of the free list is missing
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_nfree=40
+step: icheck -m z.img
+expect: exit 0
+expect: output contains 'missing'
+
+== dup
+# src: a block twice in the free list: "N dup; inode=0, class=free"
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.5=50 s_free.6=50
+step: icheck z.img
+expect: exit 0
+expect: output contains 'dup; inode=0, class=free'
+
+== bad
+# src: a block number outside the data area in the free list: "N bad; inode=0, class=free"
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.5=2
+step: icheck z.img
+expect: exit 0
+expect: output contains '2 bad; inode=0, class=free'
+
+== block-arg
+# man: -b N ... reports where the blocks are used
+-- f
+hi
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /f f
+step: icheck -b 98 99 z.img
+expect: exit 0
+
+== salvage
+# man: -s makes the free list again (the spacing of the super block, m/n 1 72)
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.5=2 s_tfree=5
+step: icheck -s z.img
+expect: exit 0
+
+== dflag
+# man: -d: no check of duplicates and missing blocks
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.5=50 s_free.6=50
+step: icheck -d z.img
+expect: exit 0

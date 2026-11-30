@@ -230,3 +230,7 @@
 /init
 /fsdb
 /fsck
+/icheck
+/setlp
+/kdb
+/ttyconfig

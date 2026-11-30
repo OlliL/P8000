@@ -1,0 +1,47 @@
+# The cases of the corpus of ttyconfig (compare/ttyconfig/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/ttyconfig.c (written from the binary), man = src/man/manM/ttyconfig.M. The emulator has no mdmctl (system call
+# 62, "unimplemented" on stderr): every board reads as missing (none) and setting does nothing; the ports of the /dev of
+# the machine are known (tty0 ...), tty98 and tty99 are not.
+
+== show
+# man: without arguments the setting of the ports; no board: "Modem ports:    none", "Terminal ports: none"
+-- case
+step: ttyconfig
+expect: exit 0
+expect: output contains 'Terminal ports: none'
+
+== unknown-ports
+# man: -m PORTS, a list with commas; src: a port with no device: "ttyN: No such device" (for a single number the text
+# of the argument)
+-- case
+step: ttyconfig -m 0,99,
+expect: exit 0
+expect: output contains 'tty99: No such device'
+
+== range
+# man: -t 1-3,5-7: ranges; src: a range prints every number of it
+-- case
+step: ttyconfig -t 1-3,97-99
+expect: exit 0
+expect: output contains 'tty98: No such device'
+
+== invalid
+# src: a character outside "0123456789,-": "Invalid option argument: X", exit 1
+-- case
+step: ttyconfig -m a1
+expect: exit 1
+expect: output contains 'Invalid option argument: a1'
+
+== usage
+# src: an unknown option: getopt's message and "Usage: ttyconfig [ -m terminals ] [-t terminals ]", exit 1
+-- case
+step: ttyconfig -x
+expect: exit 1
+expect: output contains 'Usage: ttyconfig [ -m terminals ] [-t terminals ]'
+
+== leading-zero
+# src: atoi of "007" is 7: tty%s prints the text
+-- case
+step: ttyconfig -t 099
+expect: exit 0
+expect: output contains 'tty099: No such device'
