@@ -377,11 +377,11 @@ init.o: init.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c init.c
 init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9) -lc
-# fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccv1
+# fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8
 fsdb.o: fsdb.c
-	$(CCV1) $(CFLAGS) -c fsdb.c
+	$(CCVM) $(CFLAGS) -c fsdb.c
 fsdb: crt0-fsdb.o fsdb.o $(LIBC_V8)
-	$(LD) -e start -o $@ crt0-fsdb.o fsdb.o $(LIBC_V8) -lc
+	$(LD) -e start -o $@ crt0-fsdb.o fsdb.o $(LIBC_V8)
 # update: no source known, written from the binary (1.2 03/31/83)
 update.o: update.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c update.c

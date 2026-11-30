@@ -17,7 +17,8 @@
 #              more (03/83: freopen before fputs, fseek 0_1, ungetc, setret, dup added; ctime before getenv, getenv before perror, sleep before ttyname, creat before execl, _exit before fcntl, fstat behind fork: orders no user forced, measured with host/recon/libcplace.py; owner 2026-11-26)
 #              mount (03/83: the stub mount behind lseek added; owner 2026-11-30)
 #   libc-v7.a  cparse, scparse, find (10/83)
-#   libc-v8.a  cc, scc
+#   libc-v8.a  cc, scc; fsdb (09/83: fseek, ungetc, filbuf, setbuf, ctime 0_1, getenv 0_2, l3 0_2 (ccv1), setret, read added;
+#              cc and scc stay identical; owner 2026-11-30)
 #   libc-v9.a  ld (07/83), login (07/83: the members of getpass, getpwnam, fopen, execvp, crypt, ttyname, a64l etc.
 #              added; data 0_1 of ld fits login too); sh (08/83: atol 0_1, setret, dup, execve, fcntl, fork, geteuid,
 #              pipe, profil, times, wait and fakcu behind atol added), csh (08/83: perror 0_2, errlst 0_2,
@@ -150,13 +151,13 @@ LIBv7 = popen/0_1.o fgets/0_2.o fputs/0_1.o fltioc/0_1.o fseek/0_2.o ftell/0_2.o
 ../libc-v7.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv7)
 
-LIBv8 = ../libc/build/nonseg/freopen.o ../libc/build/nonseg/fopen.o printf/0_4.o doprnt/0_4.o ../libc/build/nonseg/ffltioc.o \
+LIBv8 = ../libc/build/nonseg/freopen.o ../libc/build/nonseg/fopen.o ../libc/build/nonseg/fseek.o printf/0_4.o doprnt/0_4.o ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/filbuf.o ../libc/build/nonseg/setbuf.o \
 	 ../libc/build/nonseg/flsbuf.o ../libc/build/nonseg/endopen.o ../libc/build/nonseg/findiop.o ../libc/build/nonseg/data.o \
-	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ../libc/build/nonseg/abort.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
-	 length/0_1.o malloc/0_4.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/isatty.o ../libc/build/nonseg/stty.o strcat/0_1.o \
+	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o getenv/0_2.o ../libc/build/nonseg/abort.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
+	 length/0_1.o malloc/0_4.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/isatty.o l3/0_2.o ../libc/build/nonseg/setret.o ../libc/build/nonseg/stty.o strcat/0_1.o \
 	 ../libc/build/nonseg/strcmp.o strcpy/0_1.o strlen/0_1.o ../libc/build/nonseg/access.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o \
 	 ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/execv.o ../libc/build/nonseg/fork.o \
-	 ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/open.o ../libc/build/nonseg/signal.o \
+	 ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/open.o ../libc/build/nonseg/read.o ../libc/build/nonseg/signal.o \
 	 ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o \
 	 ../libc/build/nonseg/cerror.o
 # ccv1

@@ -8,9 +8,12 @@ CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
 
-objs: 0_1.o
+objs: 0_1.o 0_2.o
 
 0_1.o: ../../libc/common/gen/l3.c
 	$(CCV0) -O -I../../libc/common/gen -c ../../libc/common/gen/l3.c ; mv l3.o 0_1.o
 
 .PHONY: objs
+
+0_2.o: ../../libc/common/gen/l3.c
+	$(CCV1) -O -I../../libc/common/gen -c ../../libc/common/gen/l3.c ; mv l3.o 0_2.o

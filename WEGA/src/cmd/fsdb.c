@@ -660,7 +660,7 @@ icheck(address)
  */
 
 putf(c)
-	char  c;
+	register	char  c;
 {
 
 	if(c<=037 || c>=0177 || c=='\\') {
@@ -1132,8 +1132,8 @@ fprnt(style,count)
 				ip->di_nlink,ip->di_uid,ip->di_gid);
 			printf("  sz: %8lu\n", ip->di_size);
 			if(ip->di_mode & IFCHR) 
-				printf("maj:%3.3o  min:%3.3o  ",
-					ip->di_addr[1] & 0377, ip->di_addr[0] & 0377);
+				printf("maj:%3.3d  min:%3.3d  ",
+					ip->di_addr[1] & 0377, ip->di_addr[2] & 0377);
 			else {
 				for(i = 0; i < NADDR; i++) {
 					l3tol(&tmp,&ip->di_addr[3*i],1);
