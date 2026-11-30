@@ -1,0 +1,64 @@
+# The cases of the corpus of umount (compare/umount/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/umount.M, src = src/cmd/umount.c.
+# umount reads /etc/mnttab (a copy in the layer: ROOT_COPY), unmounts the device and clears its entry (mt_dev[0] = 0,
+# mt_time), then writes the table up to its last used entry. The table in the layer is compared (no copy into the case directory). The clock of the guest stands still (machine: time). A
+# mounted file system: the image z.img (host/tools/wegafs.py) as md4, mounted by the original /etc/mount on /tmp/mp.
+
+== machine fixed default
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: device md4 image:z.img
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== unmount
+# man: the file system on the device is removed; src: its entry of /etc/mnttab is cleared, exit 0
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: /bin/mkdir /tmp/mp
+step: /etc/mount /dev/md4 /tmp/mp
+step: umount /dev/md4
+expect: exit 0
+
+# ---- every message of the source ----------------------------------------------------------------------------------
+
+== usage
+# src: no argument: "usage: umount device", exit 2 (after /etc/mnttab is read)
+-- case
+step: umount
+expect: exit 2
+expect: output contains 'usage: umount device'
+
+== two-arguments
+# src: more than one argument: the usage
+-- case
+step: umount /dev/md4 /dev/md5
+expect: exit 2
+expect: output contains 'usage'
+
+== not-mounted
+# src: umount(2) fails: "umount: cannot unmount NAME", exit 2
+-- case
+step: umount /dev/md4
+expect: exit 2
+expect: output contains 'cannot unmount /dev/md4'
+
+== no-mnttab
+# src: /etc/mnttab does not open: "umount: cannot open /etc/mnttab", exit 2, before the arguments are looked at
+-- case
+host: rm "$PWD.overlay/etc/mnttab"; : > "$PWD.overlay/etc/.wh.mnttab"
+step: umount
+expect: exit 2
+expect: output contains 'cannot open /etc/mnttab'
+
+== not-in-table
+# src: unmounted, but no entry of that name: "warning: /dev/md4 was not in mount table", exit 2; the table stays
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 400000000
+step: /bin/mkdir /tmp/mp
+step: /etc/mount /dev/md4 /tmp/mp
+host: : > "$PWD.overlay/etc/mnttab"
+step: umount /dev/md4
+expect: exit 2
+expect: output contains 'was not in mount table'
