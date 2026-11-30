@@ -178,3 +178,4 @@ setmnt
 update
 umount
 wall
+mknod

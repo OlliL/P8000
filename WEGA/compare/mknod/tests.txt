@@ -1,0 +1,92 @@
+# The cases of the corpus of mknod (compare/mknod/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/manM/mknod.M, src = src/cmd/mknod.c.
+# The nodes are made in the case directory, whose files are compared. Root: machine: user 0 0; another user: user 100 10.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== fifo
+# man: mknod name p makes a fifo, for every user; src: exit 0
+-- case
+machine: user 100 10
+step: mknod f p
+expect: exit 0
+
+== char
+# man: a character special file with major and minor; src: mode 020666, (major<<8)|minor
+-- case
+machine: user 0 0
+step: mknod c1 c 6 2
+expect: exit 0
+
+== block-octal
+# src: a number with a leading 0 is octal
+-- case
+machine: user 0 0
+step: mknod b1 b 010 017
+expect: exit 0
+
+# ---- every message of the source ----------------------------------------------------------------------------------
+
+== not-root
+# src: neither root nor group 0: "mknod: must be super-user or in system group", exit 2
+-- case
+machine: user 100 10
+step: mknod c1 c 6 2
+expect: exit 2
+expect: output contains 'must be super-user or in system group'
+
+== system-group
+# src: group 0 is enough (getuid() && getgid())
+-- case
+machine: user 100 0
+step: mknod c1 c 6 2
+expect: exit 0
+
+== arg-count
+# src: not 5 arguments: "mknod: arg count" and the usage, exit 2
+-- case
+machine: user 0 0
+step: mknod c1 c 6
+expect: exit 2
+expect: output contains 'arg count'
+
+== bad-type
+# src: the type neither b nor c: the usage
+-- case
+machine: user 0 0
+step: mknod x1 x 6 2
+expect: exit 2
+expect: output contains 'mknod name p'
+
+== bad-octal
+# src: 8 in an octal number: the usage
+-- case
+machine: user 0 0
+step: mknod b1 b 08 1
+expect: exit 2
+expect: output contains 'usage'
+
+== bad-decimal
+# src: a letter in a decimal number: the usage
+-- case
+machine: user 0 0
+step: mknod b1 b 6 1x
+expect: exit 2
+expect: output contains 'usage'
+
+== exists
+# src: mknod(2) fails: perror("mknod"), exit 0
+-- case
+machine: user 0 0
+host: : > c1
+step: mknod c1 c 6 2
+expect: exit 0
+expect: output contains 'mknod:'
+
+== fifo-exists
+# src: the fifo cannot be made: exit 2
+-- case
+machine: user 100 10
+host: : > f
+step: mknod f p
+expect: exit 2

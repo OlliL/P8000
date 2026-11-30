@@ -221,3 +221,4 @@
 /cron
 /umount
 /wall
+/mknod
