@@ -350,7 +350,7 @@ labelit: crt0-labelit.o labelit.o $(LIBC_V16)
 # ncheck: System III ncheck.c with the WEGA sccsid (2.1 11/18/83), the shipped cc (ccvm adds a frame word to pname, lookup, getline) and libc, split I/D
 ncheck.o: ncheck.c
 	$(CC) $(CFLAGS) -c ncheck.c
-ncheck: crt0-ncheck.o ncheck.o mount.o getty.o
+ncheck: crt0-ncheck.o ncheck.o
 	$(LD) -i -e start -o $@ crt0-ncheck.o ncheck.o -lc
 # mount: System III mount.c as WEGA changed it (2.3 03/03/83), ccv1, libc-v6
 mount.o: mount.c
@@ -769,7 +769,7 @@ clean:
 	rm -f $(PROGS) $(FILES) $(CLEANFILES) $(SIMPLE) regcmppw.o
 	rm -rf regcmppw.d
 	rm -f gld.o egrep.o egrep.c nm.o file.o stty.o ls.o login.o ttytype.o
-	rm -f mv.o rm.o rmdir.o write.o size.o strip.o ranlib.o sum.o pr.o cpio.o clist.o cat.o echo.o cmp.o chmod.o chgrp.o chown.o pwd.o kill.o sleep.o tail.o uname.o tee.o du.o env.o nohup.o gets.o sort.o touch.o grep.o nl.o su.o mkdir.o find.o mkstr.o unlink.o link.o chroot.o clri.o devnm.o dcheck.o setmnt.o update.o cron.o umount.o wall.o mknod.o labelit.o ncheck.o gttytype.o
+	rm -f mv.o rm.o rmdir.o write.o size.o strip.o ranlib.o sum.o pr.o cpio.o clist.o cat.o echo.o cmp.o chmod.o chgrp.o chown.o pwd.o kill.o sleep.o tail.o uname.o tee.o du.o env.o nohup.o gets.o sort.o touch.o grep.o nl.o su.o mkdir.o find.o mkstr.o unlink.o link.o chroot.o clri.o devnm.o dcheck.o setmnt.o update.o cron.o umount.o wall.o mknod.o labelit.o ncheck.o mount.o getty.o gttytype.o
 	rm -f crt0-ar.o crt0-sync.o crt0-ar.s crt0-sync.s
 	rm -f crt0-mv.o crt0-rm.o crt0-rmdir.o crt0-write.o crt0-size.o crt0-strip.o crt0-ranlib.o crt0-sum.o crt0-pr.o crt0-cpio.o crt0-clist.o crt0-cat.o crt0-echo.o crt0-cmp.o crt0-chmod.o crt0-chgrp.o crt0-chown.o crt0-pwd.o crt0-kill.o crt0-sleep.o crt0-tail.o crt0-uname.o crt0-tee.o crt0-du.o crt0-env.o crt0-nohup.o crt0-gets.o crt0-sort.o crt0-touch.o crt0-grep.o crt0-nl.o crt0-su.o crt0-mkdir.o crt0-find.o crt0-mkstr.o crt0-unlink.o crt0-link.o crt0-chroot.o crt0-clri.o crt0-devnm.o crt0-dcheck.o crt0-setmnt.o crt0-update.o crt0-cron.o crt0-umount.o crt0-wall.o crt0-mknod.o crt0-labelit.o crt0-ncheck.o crt0-mount.o crt0-getty.o
 	rm -f crt0-mv.s crt0-rm.s crt0-rmdir.s crt0-write.s crt0-size.s crt0-strip.s crt0-ranlib.s crt0-sum.s crt0-pr.s crt0-cpio.s crt0-clist.s crt0-cat.s crt0-echo.s crt0-cmp.s crt0-chmod.s crt0-chgrp.s crt0-chown.s crt0-pwd.s crt0-kill.s crt0-sleep.s crt0-tail.s crt0-uname.s crt0-tee.s crt0-du.s crt0-env.s crt0-nohup.s crt0-gets.s crt0-sort.s crt0-touch.s crt0-grep.s crt0-nl.s crt0-su.s crt0-mkdir.s crt0-find.s crt0-mkstr.s crt0-unlink.s crt0-link.s crt0-chroot.s crt0-clri.s crt0-devnm.s crt0-dcheck.s crt0-setmnt.s crt0-update.s crt0-cron.s crt0-umount.s crt0-wall.s crt0-mknod.s crt0-labelit.s crt0-ncheck.s crt0-mount.s crt0-getty.s
