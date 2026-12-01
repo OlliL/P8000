@@ -39,7 +39,6 @@ char *prog;
 	long off;
 	int n, first;
 	char buf2[130];
-	char *act;
 
 	acf = digest(1);
 	if (acf == 0) {
@@ -68,14 +67,16 @@ char *prog;
 		printf("\nQ:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS\n");
 		break;
 	case 1:
-		act = getlkpid(acffd, (long)OFF(h, h_pid), (long)OFF(h, h_lock)) ? "ACTIVE" : "INACTIVE";
-		printf("\nWega Printer Spooler: (%s) Number of entries: %d\n", act, acf->h_count);
+		printf("\nWega Printer Spooler: (%s) Number of entries: %d\n",
+		    getlkpid(acffd, (long)OFF(h, h_pid), (long)OFF(h, h_lock)) ? "ACTIVE" : "INACTIVE", acf->h_count);
 		printf("\nQ:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  %% DONE\n");
 		break;
 	}
 	for (; c; c = c->c_next.p) {
 		printf("\n%-14s  ", c->c_name);
-		if (c->c_sp) {
+		if (c->c_sp == 0)
+			printf("UNKNOWN  ");
+		else {
 			switch (c->c_sp->cs_state) {
 			case 6:
 				printf("READY   ");
@@ -124,8 +125,7 @@ char *prog;
 			case 1:
 				break;
 			}
-		} else
-			printf("UNKNOWN  ");
+		}
 		printf("\n");
 		for (d = c->c_dev.p; d; d = d->d_next.p) {
 			strcpy(name, c->c_name);
@@ -184,10 +184,10 @@ char *prog;
 				printf("%-9s", ds.Dform);
 				if (held) {
 					printf("%5d    ", ds.Dseqn);
-					if (ds.Dpgsdone == -1)
-						printf("           ");
-					else
+					if (ds.Dpgsdone != -1)
 						printf("%7d    ", ds.Dpgsdone);
+					else
+						printf("           ");
 					if (ds.Dpercentd != -1)
 						printf(" %d%%", ds.Dpercentd);
 				}

@@ -31,11 +31,11 @@ char *strcpy(), *strcat(), *fgets();
 char nextc();
 
 /* a message: on stderr (flags 1), to the log (flags 2) */
-#define ERR(n)	{ \
+#define ERR(code)	{ \
 		if (flags & 1) \
 			fprintf(stderr, "%s\n", buf); \
 		if (flags & 2) \
-			qlog(n, buf, WARN); \
+			qlog(code, buf, WARN); \
 		return (-1); \
 	}
 

@@ -300,9 +300,10 @@
     "0x0042"
    ],
    "symptoms": [
-    "S-SWITCH"
+    "S-SWITCH",
+    "S-DATA-STRINGS"
    ],
-   "note": "switch(mode){case 0: ...; case 1: break;} gives the dead cp of the original (diff 105 -> 82, 519 -> 522 of 525 instructions); open: the block order of the loop body (else UNKNOWN block, select chain placed before the exit), OFF, register r3/r4 at acf->h_count."
+   "note": "switch(mode){case 0: ...; case 1: break;} gives the dead cp of the original. The string order of the data fixes the source: the ?: of getlkpid inside the printf, `if (c->c_sp == 0) printf(\"UNKNOWN  \"); else {...}`, `if (ds.Dpgsdone != -1) ... else ...` (diff 82 -> 20 lines, 523 of 525 instructions). Open: only OFF of the first member (S-EXPR-FOLD 5) and the register r2/r3 after it."
   },
   "f309a": {
    "file": "",

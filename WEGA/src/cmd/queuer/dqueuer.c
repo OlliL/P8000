@@ -17,7 +17,7 @@ extern int acffd;
 extern int logfd;
 
 static char *prog;
-static int again;
+static int again = 1;
 static struct request best;
 static int bestfd;
 static char bestname[66];

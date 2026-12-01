@@ -23,7 +23,7 @@ DQOBJ = dqueuer.o qparse.o backmgr.o summary.o acfdigest.o icom.o misc.o
 all: dqueuer
 
 dqueuer: crt0.o $(DQOBJ) $(LIBC)
-	$(LD) -e start -o $@ crt0.o $(DQOBJ) $(LIBC)
+	$(LD) -i -e start -o $@ crt0.o $(DQOBJ) $(LIBC)
 
 crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh dqueuer > $@
