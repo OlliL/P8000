@@ -87,12 +87,35 @@ struct devstat {
 
 /* a request in a request file (470 bytes); the requests of a file are chained by rq_next */
 struct request {
-	char	rq_pad[0x1a];
+	int	rq_pid;			/* 0: the process that handles it (locked while it runs) */
+	int	rq_lock;		/* 2 */
+	char	rq_user[9];		/* 4 */
+	char	rq_x0d[9];		/* 0xd */
+	int	rq_x16;
+	int	rq_x18;
 	char	rq_cls[9];		/* 0x1a: the device class (destination "class:device") */
 	char	rq_dev[9];		/* 0x23: the device */
-	int	rq_x2c;
+	unsigned rq_b0 : 1;		/* 0x2c: switches */
+	unsigned rq_b1 : 1;
+	unsigned rq_b2 : 1;		/* the request is held */
+	unsigned rq_b3 : 1;
+	unsigned rq_b4 : 1;
+	unsigned rq_b5 : 1;
+	unsigned : 10;
 	int	rq_seq;			/* 0x2e: the sequence number */
-	char	rq_pad2[0x1d2 - 0x30];
+	int	rq_prio;		/* 0x30 */
+	char	rq_x32[65];
+	char	rq_x73[65];
+	char	rq_xb4[65];
+	char	rq_pad3[0x136 - 0xf5];
+	int	rq_state;		/* 0x136: 5 dispatched, 6 waiting */
+	long	rq_dsptime;		/* 0x138 */
+	char	rq_form[10];		/* 0x13c */
+	long	rq_x146;
+	int	rq_x14a;
+	long	rq_x14c;
+	char	rq_x150[65];
+	char	rq_x191[65];
 	long	rq_next;		/* 0x1d2: the offset of the next request, 0 at the end */
 };
 
