@@ -226,6 +226,7 @@
 /cron
 /calprog
 /diff3prog
+/diffh
 /umount
 /wall
 /mknod

@@ -1,0 +1,179 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/diffh",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "getl": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01ee",
+    "0x0318",
+    "0x044e"
+   ]
+  },
+  "clrl": {
+   "file": "",
+   "orig": "0x0146",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01ee",
+    "0x044e"
+   ]
+  },
+  "movstr": {
+   "file": "",
+   "orig": "0x01d4",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0146"
+   ]
+  },
+  "main": {
+   "file": "",
+   "orig": "0x01ee",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA 1.3 against System III: `int status` (0, 1 when two lines differ), exit(status) at the end; the end written `if(s0!=NULL||s1!=NULL) {..}` (the code of the original: one exit for both ways); guessed form."
+  },
+  "easysynch": {
+   "file": "",
+   "orig": "0x0318",
+   "size_orig": 310,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01ee"
+   ],
+   "note": "every `return(output(..))` of System III is `{ output(..); return(1); }` (popt joins the four tails into one `call output; ldk r2,#1`); output returns no value."
+  },
+  "output": {
+   "file": "",
+   "orig": "0x044e",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01ee",
+    "0x0318"
+   ],
+   "note": "WEGA 1.3: no `return(1)` at the end (frame 14, not 16)."
+  },
+  "change": {
+   "file": "",
+   "orig": "0x056e",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x044e",
+    "0x079e"
+   ]
+  },
+  "range": {
+   "file": "",
+   "orig": "0x059a",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x056e"
+   ]
+  },
+  "cmp": {
+   "file": "",
+   "orig": "0x05d6",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01ee",
+    "0x0318",
+    "0x0666"
+   ],
+   "note": "WEGA 1.3: without the debug print of System III; `int debug` is gone too (the data is 2 bytes shorter)."
+  },
+  "dopen": {
+   "file": "",
+   "orig": "0x0666",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01ee"
+   ]
+  },
+  "progerr": {
+   "file": "",
+   "orig": "0x076a",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01ee"
+   ]
+  },
+  "error": {
+   "file": "",
+   "orig": "0x077c",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01ee",
+    "0x0666",
+    "0x076a",
+    "0x079e"
+   ]
+  },
+  "hardsynch": {
+   "file": "",
+   "orig": "0x079e",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01ee"
+   ]
+  }
+ }
+}

@@ -1,0 +1,368 @@
+# The cases of the corpus of diffh (compare/diffh/corpus.py); the format: host/recon/casefile.py. src = src/cmd/diffh.c.
+
+== same
+# src main: no difference: exit 0
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- f2
+a
+b
+c
+d
+e
+f
+g
+-- case
+step: diffh f1 f2
+
+== change
+# src easysynch, output: one line changed (c)
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- f2
+a
+b
+X
+d
+e
+f
+g
+-- case
+step: diffh f1 f2
+
+== add
+# src output: lines added (a)
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- f2
+a
+b
+c
+new1
+new2
+d
+e
+f
+g
+-- case
+step: diffh f1 f2
+
+== delete
+# src output: lines deleted (d)
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- f2
+a
+b
+e
+f
+g
+-- case
+step: diffh f1 f2
+
+== tail
+# src main: the second file ends first: output(INF,-1)
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- f2
+a
+b
+c
+-- case
+step: diffh f1 f2
+
+== head
+# src main: the first file ends first
+-- f1
+a
+b
+-- f2
+a
+b
+c
+d
+e
+f
+g
+-- case
+step: diffh f1 f2
+
+== blank
+# without -b: blanks count
+-- f1
+a b
+c
+d
+e
+-- f2
+a   b
+c
+d
+e
+-- case
+step: diffh f1 f2
+
+== blank-b
+# src cmp: -b, runs of blanks compare equal
+-- f1
+a b
+c
+d
+e
+-- f2
+a   b
+c
+d
+e
+-- case
+step: diffh -b f1 f2
+
+== hardsynch
+# src hardsynch: no 3 matching lines within the range of 30
+-- f1
+line0
+line1
+line2
+line3
+line4
+line5
+line6
+line7
+line8
+line9
+line10
+line11
+line12
+line13
+line14
+line15
+line16
+line17
+line18
+line19
+line20
+line21
+line22
+line23
+line24
+line25
+line26
+line27
+line28
+line29
+line30
+line31
+line32
+line33
+line34
+line35
+line36
+line37
+line38
+line39
+line40
+line41
+line42
+line43
+line44
+line45
+line46
+line47
+line48
+line49
+line50
+line51
+line52
+line53
+line54
+line55
+line56
+line57
+line58
+line59
+-- f2
+line0
+line1
+line2
+line3
+line4
+other5
+other6
+other7
+other8
+other9
+other10
+other11
+other12
+other13
+other14
+other15
+other16
+other17
+other18
+other19
+other20
+other21
+other22
+other23
+other24
+other25
+other26
+other27
+other28
+other29
+other30
+other31
+other32
+other33
+other34
+other35
+other36
+other37
+other38
+other39
+other40
+other41
+other42
+other43
+other44
+line45
+line46
+line47
+line48
+line49
+line50
+line51
+line52
+line53
+line54
+line55
+line56
+line57
+line58
+line59
+-- case
+step: diffh f1 f2
+
+== empty
+-- f1
+
+-- f2
+a
+b
+c
+d
+e
+f
+g
+-- case
+step: diffh f1 f2
+
+== stdin
+# src dopen: - is the standard input (as the second name: a first name - is taken for the flags)
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- f2
+a
+b
+c
+d
+E
+f
+g
+-- case
+step: diffh f2 -
+stdin: f1
+
+== minus-minus
+# src dopen: - - (behind -b: a first - is taken for the flags)
+-- case
+step: diffh -b - -
+
+== minus-first
+# src main: a first name - is taken for the flags: arg count
+-- case
+step: diffh - f2
+
+== arg-count
+# src main: not two names
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- case
+step: diffh f1
+
+== no-file
+# src dopen: a file that is not there
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- case
+step: diffh f1 nofile
+
+== dir
+# src dopen: a directory takes the last name of the other file
+-- f1
+a
+b
+c
+d
+e
+f
+g
+-- d/f1
+a
+Z
+c
+d
+e
+f
+g
+-- case
+step: diffh f1 d

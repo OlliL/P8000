@@ -83,7 +83,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v13 + acct, getuid, setuid (owner); corpus 5 cases
 - [x] diff3prog (7726, E707) -- exact (2026-12-01): System III diff3prog.c + sccsid, ccv0, oldv7 stdio.h, libc-v1; corpus 17 cases
 - [x] acct/acctcon2 (7998, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, as acctwtmp): main equal masked (ccv1r); its libc is libc-v13 + fltioc, atof, ecvt, pow10, and fltioc has frames 2 bytes larger than the original (findings.json)
-- [ ] diffh (8350, E707)
+- [x] diffh (8350, E707) -- exact (2026-12-01): System III diffh.c + sccsid + the changes of WEGA 1.3 (exit status, output without value, no debug), ccv1, libc-v4; corpus 16 cases
 - [ ] acct/wtmpfix (8952, E707)
 - [ ] acct/fwtmp (9200, E707)
 - [ ] uucp/uuclean (9752, E707)
