@@ -1,4 +1,4 @@
-# roff.d: the sources of nroff and troff are not here yet (programs). Here: the terminal driving tables (terms.d), the troff width tables (fonts.d) and suftab, the table of
+# roff.d: the sources of nroff and troff are not here yet (programs). Here: the terminal driving tables (terms.d, termv7.d), the troff width tables (fonts.d) and suftab, the table of
 # the suffixes for the hyphenation of nroff/troff (/usr/lib/suftab): suftabmake.c includes the tables of suftab.c and writes the file suftab
 # (a program of the WEGA system, run by make: RUN is what runs it, "wrun" under the emulator, empty on WEGA itself).
 #
@@ -6,7 +6,7 @@
 
 CC = cc
 PREFIX = /
-SUBDIRS = terms.d fonts.d
+SUBDIRS = terms.d termv7.d fonts.d
 
 all: suftab
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done

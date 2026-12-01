@@ -63,17 +63,17 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] font/ftSM (264, E711) -- exact (2026-12-01): V7 troff/font/ftSM.c, cc -c, ld -i -s
 - [x] font/ftUD (264, E711); a copy of font/ftFD (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftUD.c, cc -c, ld -i -s
 - [x] font/ftXM (264, E711) -- exact (2026-12-01): V7 troff/font/ftXM.c, cc -c, ld -i -s
-- [ ] termv7/tablp (1188, E711)
-- [ ] termv7/tabtn300 (1198, E711)
-- [ ] termv7/tab37 (1312, E711)
-- [ ] termv7/tab300s-12 (1454, E711)
-- [ ] termv7/tab832 (1456, E711)
-- [ ] termv7/taba1 (1456, E711)
-- [ ] termv7/tab300-12 (1458, E711)
-- [ ] termv7/tab300s (1458, E711)
-- [ ] termv7/tab450 (1458, E711)
-- [ ] termv7/tab300 (1460, E711)
-- [ ] termv7/tab450-12 (1464, E711)
+- [x] termv7/tablp (1188, E711) -- exact (2026-12-01): V7 troff/term/tablp.c, cc -c, strip
+- [x] termv7/tabtn300 (1198, E711) -- exact (2026-12-01): V7 troff/term/tabtn300.c, cc -c, strip
+- [x] termv7/tab37 (1312, E711) -- exact (2026-12-01): V7 troff/term/tab37.c, cc -c, strip
+- [x] termv7/tab300s-12 (1454, E711) -- exact (2026-12-01): V7 troff/term/tab300s-12.c, cc -c, strip
+- [x] termv7/tab832 (1456, E711) -- exact (2026-12-01): V7 troff/term/tab832.c, cc -c, strip
+- [x] termv7/taba1 (1456, E711) -- exact (2026-12-01): V7 troff/term/taba1.c, cc -c, strip
+- [x] termv7/tab300-12 (1458, E711) -- exact (2026-12-01): V7 troff/term/tab300-12.c, cc -c, strip
+- [x] termv7/tab300s (1458, E711) -- exact (2026-12-01): V7 troff/term/tab300s.c, cc -c, strip
+- [x] termv7/tab450 (1458, E711) -- exact (2026-12-01): V7 troff/term/tab450.c, cc -c, strip
+- [x] termv7/tab300 (1460, E711) -- exact (2026-12-01): V7 troff/term/tab300.c, cc -c, strip
+- [x] termv7/tab450-12 (1464, E711) -- exact (2026-12-01): V7 troff/term/tab450-12.c, cc -c, strip
 - [ ] acct/acctwtmp (2654, E707)
 - [ ] makekey (3284, E707)
 - [ ] acct/acctdisk (4824, E707)
@@ -100,7 +100,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] font/ftFD (264, E711) -- exact (2026-12-01): V7 troff/font/ftUD.c (a copy, cp)
 - [x] font/ftH (264, E711); a copy of font/ftG (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftG.c (a copy, cp)
 - [x] font/ftHI (264, E711); a copy of font/ftGI (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftGI.c (a copy, cp)
-- [ ] termv7/tab450-12-8 (1470, E711)
+- [x] termv7/tab450-12-8 (1470, E711) -- exact (2026-12-01): V7 troff/term/tab450-12-8.c, cc -c, strip
 - [ ] uucp/uusetty (9740, E707)
 - [ ] ex2.13preserve (10124, E707)
 - [ ] atrun (10128, E707)

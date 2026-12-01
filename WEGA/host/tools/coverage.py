@@ -152,6 +152,8 @@ def find_source(rel):
         return p if os.path.exists(os.path.join(SRC, p)) else None
     if rel.startswith('usr/lib/font/'):
         return 'cmd/text/roff.d/fonts.d'
+    if rel.startswith('usr/lib/termv7/'):
+        return 'cmd/text/roff.d/termv7.d'
     if rel.startswith('usr/man/'):
         p = 'man/' + rel[len('usr/man/'):]
         return p if os.path.exists(os.path.join(SRC, p)) else None

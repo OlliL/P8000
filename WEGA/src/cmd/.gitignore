@@ -245,3 +245,5 @@
 /spell/crt0.s
 /text/roff.d/fonts.d/ft*
 !/text/roff.d/fonts.d/ft*.c
+/text/roff.d/termv7.d/tab*
+!/text/roff.d/termv7.d/tab*.c
