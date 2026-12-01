@@ -1,0 +1,58 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/acct/acctwtmp",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 104,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III acctwtmp.c (same as Plexus); masked equal with ccv1, ccv1r, ccv1q."
+  },
+  "fseek": {
+   "file": "",
+   "orig": "0x00aa",
+   "size_orig": 324,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "libc, not own code (setup counted it to OWN_LIM). fseek/0_3 (ccv1q, common/stdio/fseek.c) has the code of the original exactly, its frame is 2 bytes larger (24, original 0x16): an unused word at the end that no source form removes (register c moved, block local, return forms, V7 fseek; ccv1r has the frame but other code). The other members: libc-v10 (rmdir, write 01/05/83) plus strncpy (ccv1r from common/gen/strncpy.c: exact) and time (time.o of the shipped libc: exact). Not built: no Makefile rule, libc not extended (owner 2026-12-01); increment 168.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-COMP-SWITCH"
+   ]
+  }
+ }
+}
