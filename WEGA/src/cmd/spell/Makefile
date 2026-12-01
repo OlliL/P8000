@@ -29,12 +29,15 @@ LIBC = ../../lib/libc-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
 CRT0MODE =
+# make shipped: SPLIT=-i (separate I and D): the larger shipped libc leaves too little stack under the hash table
+# (bss) of 52 KB, printf of -x ran into it (Memory fault)
+SPLIT =
 PREFIX = /
 
 all: hlista hlistb hstop spellprog
 
 spellprog: crt0.o spell.o $(LIBC)
-	$(LD) -e start -o $@ crt0.o spell.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ crt0.o spell.o $(LIBC)
 
 spell.o: spell.c spell.h
 	$(CCV0) $(PLZ) $(CFLAGS) -c spell.c
