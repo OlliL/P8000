@@ -63,6 +63,10 @@
    "size_orig": 1700,
    "status": "open",
    "kind": "proven",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ],
+   "note": "open (465 of 470 instructions, 118 diff lines, plus OFF). The inner request loop: the original has [step; test; exit code; jp outer] up front and the body behind it, the error path `off = 0` jumps into the step tail (retargeted over the shared ldl); ours rotates the loop with the body in front. Not changed by for/while/do/for(;;) forms, `continue` for `break`, or the T2 form at the loop end (all 115..120 lines). Also open: the compare chain (jp ge against jr lt), jr eq against jp eq at idx ~178.",
    "callers": [
     "0x051c"
    ]
