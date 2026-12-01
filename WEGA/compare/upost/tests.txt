@@ -1,0 +1,77 @@
+# The cases of the corpus of upost (compare/upost/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/cref/upost.c: edl keeps a line only when its first field (up to the tab) differs from the fields of the lines
+# before and after it; put/flsh buffer 512 bytes for fd 1.
+
+== usage
+# src main: no file
+-- case
+step: upost
+
+== unique
+# src edl: a and c once, b twice: a and c are written
+-- f
+a	1 x
+b	2 y
+b	3 z
+c	4 w
+-- case
+step: upost f
+
+== all-same
+-- f
+k	1
+k	2
+k	3
+-- case
+step: upost f
+
+== two-files
+# src main: the files one after the other (psw, lno over the files)
+-- f
+a	1
+b	2
+-- g
+b	3
+c	4
+-- case
+step: upost f g
+
+== digit-option
+# src main: -d with 0 < d < 10 is taken (fct is not used by edl)
+-- f
+a	1
+-- case
+step: upost -5 f
+
+== bad-option
+# src main: -0 is out of range
+-- f
+a	1
+-- case
+step: upost -0 f
+
+== no-tab
+# src edl: a last line without a tab
+-- f
+a	1
+lonely
+-- case
+step: upost f
+
+== big
+# src put: more than 512 bytes go through flsh
+-- f
+a1	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+a2	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+a3	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+a4	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+a5	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+a6	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+a7	yyyy
+-- case
+step: upost f
+
+== nofile
+# src get: open fails, read of fd -1
+-- case
+step: upost nofile

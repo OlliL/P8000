@@ -1,0 +1,117 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/lib/cref/upost",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "upost.c",
+   "orig": "0x0042",
+   "size_orig": 176,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "edl": {
+   "file": "upost.c",
+   "orig": "0x00f2",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "gfld": {
+   "file": "upost.c",
+   "orig": "0x020c",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "copy": {
+   "file": "upost.c",
+   "orig": "0x0254",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ]
+  },
+  "comp": {
+   "file": "upost.c",
+   "orig": "0x028e",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ]
+  },
+  "get": {
+   "file": "upost.c",
+   "orig": "0x02c6",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ],
+   "note": "An unreferenced label rd: in front of the read: the original reloads ifile from its frame home for read (v0 forgets the parameters at a label no jump names; OLD_D3K).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "put": {
+   "file": "upost.c",
+   "orig": "0x0320",
+   "size_orig": 214,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ],
+   "note": "o = &obuf[fil][optr[fil]-1] in place of System III's &obuf[fil][optr[fil]] - 1 (both places): the original adds obuf[fil] last."
+  },
+  "flsh": {
+   "file": "upost.c",
+   "orig": "0x03f6",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0320"
+   ]
+  }
+ }
+}
