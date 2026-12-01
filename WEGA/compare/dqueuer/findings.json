@@ -28,14 +28,19 @@
    "callers": []
   },
   "f0042": {
-   "file": "",
+   "file": "dqueuer.c",
    "orig": "0x0042",
    "size_orig": 1242,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
-   ]
+   ],
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT"
+   ],
+   "note": "for (c = acf->h_class.p; c; ...) shares the tail of init and step (same offset 0xA); if/else around the kill block merges the error tails; return after exit(-1)."
   },
   "f051c": {
    "file": "dqueuer.c",

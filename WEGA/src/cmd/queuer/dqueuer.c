@@ -122,15 +122,16 @@ char **argv;
 		if (nflag) {
 			fprintf(stderr, "%s: cannot find dqueuer\n", prog);
 			exit(-1);
+		} else {
+			login = getlogin();
+			sprintf(buf, "dqueuer shutdown requested by %s", login ? login : "an intruder");
+			qlog(177, buf, 2);
+			if (kill(h.h_pid, 15)) {
+				fprintf(stderr, "%s: cannot signal dqueuer\n", prog);
+				exit(-1);
+			} else
+				exit(0);
 		}
-		login = getlogin();
-		sprintf(buf, "dqueuer shutdown requested by %s", login ? login : "an intruder");
-		qlog(177, buf, 2);
-		if (kill(h.h_pid, 15)) {
-			fprintf(stderr, "%s: cannot signal dqueuer\n", prog);
-			exit(-1);
-		}
-		exit(0);
 	}
 	if (nflag == 0 || nflag == 5) {
 		if (rflag && h.h_pid) {
@@ -138,11 +139,13 @@ char **argv;
 				return;
 			fprintf(stderr, "%s: unable to signal dqueuer at pid %d\n", prog, h.h_pid);
 			exit(-1);
+			return;
 		}
 		if (h.h_pid)
 			return;
-		fprintf(stderr, "%s: cannot determine pid of active dqueuer\n", prog, h.h_pid);
+		fprintf(stderr, "%s: cannot determine pid of active dqueuer\n", prog);
 		exit(-1);
+		return;
 	}
 	pid = fork();
 	if (pid) {
@@ -170,7 +173,7 @@ char **argv;
 		acf = reparse(acf);
 	else
 		setpid(acffd, (long)OFF(h, h_pid), prog, "active config file");
-	for (c = (struct class *)acf; c = c->c_next.p; ) {
+	for (c = acf->h_class.p; c; c = c->c_next.p) {
 		for (d = c->c_dev.p; d; d = d->d_next.p) {
 			fd = open(d->d_stat, 2);
 			if (fd == -1)

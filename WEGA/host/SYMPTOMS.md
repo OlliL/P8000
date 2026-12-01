@@ -370,6 +370,9 @@ Remedy, in this order:
      the string in the wrong place of the pool).
   10. A `goto` or `done(n)` written in several places is not merged: the shared `done(2)` comes from `if (...) { ...;
      goto writeblock; } done(2);` (tar writearchiv); a `goto` into an `if` chain (libc fltioc, odd form).
+  11. Two error blocks `fprintf(...); exit(-1);` in a row are merged (xjump/comjump: the second jumps into the tail of the
+     first, `exit(-1)` shares the `call exit` of `exit(0)`) only when written as `if {A; exit(-1);} else {...; if (k) {B;
+     exit(-1);} else exit(0);}`; a `return;` after `exit(-1)` in the other error blocks keeps them separate (dqueuer main).
 Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`).
 Examples (38, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
 
