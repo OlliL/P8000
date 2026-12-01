@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 164 | 1 | 4 | 13 | 15 |
+| [usr/lib](#usr-lib) | 197 | 167 | 1 | 2 | 12 | 15 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1045 | 1 | 10 | 76 | 65 |
+| **all** | 1197 | 1048 | 1 | 8 | 75 | 65 |
 
 <a id="root"></a>
 ## root
@@ -457,8 +457,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/cref/eign` | text | `src/cmd/cref` | exact | cc | - |
 | `usr/lib/cref/upost` | binary E707 | `src/cmd/cref` | exact | cas, ccv0 | libc-v1.a |
 | `usr/lib/crontab` | text | `src/cmd/crontab.sh` | exact | - | - |
-| `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | source | ccv0 | libc-v1.a |
-| `usr/lib/diffh` | binary E707 | `src/cmd/diffh.c` | source | cc | libc.a |
+| `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | exact | ccv0 | libc-v1.a |
+| `usr/lib/diffh` | binary E707 | `src/cmd/diffh.c` | exact | ccv1 | libc-v4.a |
 | `usr/lib/ex2.13preserve` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/lib/ex2.13recover` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/lib/font/ftB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
@@ -613,7 +613,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/uucp/SQFILE` | text | `src/cmd/uucp` | exact | cc | - |
 | `usr/lib/uucp/USERFILE` | text | `src/cmd/uucp` | exact | cc | - |
 | `usr/lib/uucp/uucico` | binary E707 | - | todo | D12 new, D1 loose | - |
-| `usr/lib/uucp/uuclean` | binary E707 | `tmp/sys3/usr/src/cmd/uucp/uuclean.c` | sys3 | D12 new?, D1 loose | - |
+| `usr/lib/uucp/uuclean` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uusetty` | binary E707 | - | todo | D12 new?, D1 loose | - |
 | `usr/lib/uucp/uuxqt` | binary E707 | `tmp/sys3/usr/src/cmd/uucp/uuxqt.c` | sys3 | D12 new, D1 loose | - |
 | `usr/lib/whatis` | text | `src/man` | exact | - | - |
