@@ -1,0 +1,44 @@
+# The cases of the corpus of calprog (compare/calprog/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/calprog.c: the egrep pattern of today and tomorrow (Friday: to Monday) by the clock of the machine (EST).
+
+== monday
+# src main: a Monday: today and tomorrow (Mon 1983-03-14)
+-- case
+machine: time 416509200
+step: calprog
+
+== friday
+# src main: case 5: Friday to Monday (Fri 1983-03-18)
+-- case
+machine: time 416854800
+step: calprog
+
+== saturday
+# src main: case 6: Saturday to Monday (Sat 1983-03-19)
+-- case
+machine: time 416941200
+step: calprog
+
+== sunday
+# src main: a Sunday: default (Sun 1983-03-20)
+-- case
+machine: time 417027600
+step: calprog
+
+== month-end
+# src main: a Friday at the end of a month (Apr 29 to May 2) (Fri 1983-04-29)
+-- case
+machine: time 420483600
+step: calprog
+
+== year-end
+# src main: a Friday at the end of the year (Fri 1982-12-31)
+-- case
+machine: time 410202000
+step: calprog
+
+== feb
+# src main: a leap year: Feb 28 to Feb 29 (Tue 1984-02-28)
+-- case
+machine: time 446835600
+step: calprog

@@ -224,6 +224,7 @@
 /setmnt
 /update
 /cron
+/calprog
 /umount
 /wall
 /mknod
