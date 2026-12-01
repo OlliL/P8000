@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 66 | 1 | 0 | 0 | 0 |
+| [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 999 | 1 | 8 | 120 | 69 |
+| **all** | 1197 | 1000 | 0 | 8 | 120 | 69 |
 
 <a id="root"></a>
 ## root
@@ -225,7 +225,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/umount` | binary E707 | `src/cmd/umount.c` | exact | ccv1 | libc-v9.a |
 | `etc/unlink` | binary E707 | `src/cmd/unlink.c` | exact | ccv0 | libc-v1.a |
 | `etc/update` | binary E707 | `src/cmd/update.c` | exact | ccv1 | libc-v9.a |
-| `etc/upkeep` | binary E707 | `src/cmd/upkeep.c` | partial | ccv0p | libc-v7.a |
+| `etc/upkeep` | binary E707 | `src/cmd/upkeep.c` | exact | ccv0p | libc-v7.a |
 | `etc/wall` | binary E707 | `src/cmd/wall.c` | exact | ccv0 | libc-v1.a |
 | `etc/whois` | text | `src/etc/whois` | exact | - | - |
 
