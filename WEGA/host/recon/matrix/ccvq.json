@@ -1,0 +1,49 @@
+{
+ "commit": "a3c7f7eb",
+ "defined_not_used": [],
+ "modules": {
+  "src/cmd/queuer/acfdigest.o": {
+   "OLD_D68": {}
+  },
+  "src/cmd/queuer/backmgr.o": {
+   "OLD_D68": {
+    "_backmgr": 88
+   }
+  },
+  "src/cmd/queuer/dqueuer.o": {
+   "OLD_D68": {
+    "_dispatch": 23
+   }
+  },
+  "src/cmd/queuer/icom.o": {
+   "OLD_D68": {
+    "_setstat": 15
+   }
+  },
+  "src/cmd/queuer/misc.o": {
+   "OLD_D68": {}
+  },
+  "src/cmd/queuer/qparse.o": {
+   "OLD_D68": {}
+  },
+  "src/cmd/queuer/summary.o": {
+   "OLD_D68": {
+    "_summary": 11
+   }
+  }
+ },
+ "switches": {
+  "OLD_D68": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegvq"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "9c3e73c37357903bcffe85347843b9c902d9df46"
+  }
+ },
+ "version": "ccvq"
+}
