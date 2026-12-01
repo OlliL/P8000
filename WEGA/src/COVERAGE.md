@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 63 | 3 | 0 | 0 | 1 |
+| [etc](#etc) | 67 | 63 | 4 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 996 | 3 | 8 | 120 | 70 |
+| **all** | 1197 | 996 | 4 | 8 | 120 | 69 |
 
 <a id="root"></a>
 ## root
@@ -178,7 +178,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/default/dos` | text | `src/etc/default/dos` | exact | - | - |
 | `etc/devnm` | binary E707 | `src/cmd/devnm.c` | exact | ccv1 | libc-v4.a |
 | `etc/down` | text | `src/cmd/down.sh` | exact | - | - |
-| `etc/dqueuer` | binary E711 | - | todo | D12 new, D1 loose | - |
+| `etc/dqueuer` | binary E711 | `src/cmd/queuer` | partial | - | - |
 | `etc/dump` | binary E707 | `src/cmd/dump.c` | exact | cc | libc.a |
 | `etc/dumpdir` | binary E707 | `src/cmd/dumpdir.c` | exact | cc | libc.a |
 | `etc/fsck` | binary E707 | `src/cmd/fsck.c` | exact | ccvm | libc.a |
