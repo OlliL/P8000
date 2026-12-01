@@ -237,13 +237,15 @@ sched()
 				d = d->d_next.p;
 				continue;
 			}
-			if (read(fd, &ds, sizeof(ds)) != sizeof(ds) ||
-			    (ds.Dstatus != 6 && ds.Dstatus != 2 && ds.Dstatus != 5)) {
+			if (read(fd, &ds, sizeof(ds)) != sizeof(ds)) {
 				d = d->d_next.p;
 				close(fd);
 				continue;
-			}
-			if (getlkpid(fd, (long)OFF(ds, Dpid.pide), (long)OFF(ds, Dpid.accesse))) {
+			} else if (ds.Dstatus != 6 && ds.Dstatus != 2 && ds.Dstatus != 5) {
+				d = d->d_next.p;
+				close(fd);
+				continue;
+			} else if (getlkpid(fd, (long)OFF(ds, Dpid.pide), (long)OFF(ds, Dpid.accesse))) {
 				d = d->d_next.p;
 				close(fd);
 				continue;

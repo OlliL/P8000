@@ -38,14 +38,18 @@
    ]
   },
   "f051c": {
-   "file": "",
+   "file": "dqueuer.c",
    "orig": "0x051c",
    "size_orig": 492,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "sched: the three conditions after the open of a device are an if / else if / else if chain with one skip block each (a single || condition or a goto lays the block out elsewhere).",
+   "symptoms": [
+    "S-IF-LAYOUT"
    ]
   },
   "f0708": {

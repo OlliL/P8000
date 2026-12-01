@@ -427,6 +427,9 @@ Remedy:
   4. The case written out in place of an inner test: `IF a THEN .. ELIF b THEN .. ELSE .. FI` (adb runpcs: comjump
      merges the tails); `if (A) { zapleft: ... } if (B) goto zapleft;` (optim); `bad:` inside the error branch (libcisam
      btdelitem).
+  5. The same skip block after several conditions of a loop (`d = d->next; close(fd); continue;`): the original keeps the
+     first copy, one `if (A) {skip} else if (B) {skip} else if (C) {skip}` chain gives that; `A || B || C` or a goto lay it out
+     elsewhere (dqueuer sched).
 Examples (29, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, codgen oreg2,
 
 ### S-TAIL  a common tail is shared (or kept twice)
