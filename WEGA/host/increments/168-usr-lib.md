@@ -75,7 +75,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] termv7/tab300 (1460, E711) -- exact (2026-12-01): V7 troff/term/tab300.c, cc -c, strip
 - [x] termv7/tab450-12 (1464, E711) -- exact (2026-12-01): V7 troff/term/tab450-12.c, cc -c, strip
 - [x] acct/acctwtmp (2654, E707) -- open (2026-12-01): source in the tree (System III), not built, not installed (owner): its libc is libc-v10 + fseek, strncpy, time, and fseek of the original is not reachable by source forms (Decisions)
-- [ ] makekey (3284, E707)
+- [x] makekey (3284, E707) -- open (2026-12-01): System III source in the tree, not built (as acctwtmp): crypt of the original is in no libc and no compiler gives its sizes (findings.json)
 - [ ] acct/acctdisk (4824, E707)
 - [ ] cref/upost (5188, E707)
 - [ ] cref/crpost (5260, E707)

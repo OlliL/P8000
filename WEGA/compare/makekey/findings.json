@@ -1,0 +1,42 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0?",
+ "binary": "/usr/lib/makekey",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "makekey.c",
+   "orig": "0x0042",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III makekey.c; equal with masked addresses with ccv0, ccv0p, ccv1. Not built (owner 2026-12-01: as acctwtmp): the libc of the original has crypt (setkey 0x8c, encrypt 0x166, crypt 0x318) behind cuexit and in front of read: no libc-vN has crypt there, crypt/0_1 is ccv1; common/gen/crypt.c (and V7's) with every old compiler and the shipped cc gives other sizes (setkey 218 bytes in the original; ccv0p 222, ccv0 226, v1 232)."
+  }
+ }
+}
