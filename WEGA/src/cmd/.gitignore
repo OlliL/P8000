@@ -243,3 +243,5 @@
 /upkeep
 /spell/spellprog
 /spell/crt0.s
+/text/roff.d/fonts.d/ft*
+!/text/roff.d/fonts.d/ft*.c

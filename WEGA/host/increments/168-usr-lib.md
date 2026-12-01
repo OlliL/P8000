@@ -38,31 +38,31 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] text (16948, E711)
 
 ### sys3 (57: a file of the name in tmp/sys3)
-- [ ] font/ftB (264, E711)
-- [ ] font/ftBC (264, E711)
-- [ ] font/ftC (264, E711)
-- [ ] font/ftCE (264, E711)
-- [ ] font/ftCI (264, E711)
-- [ ] font/ftCK (264, E711)
-- [ ] font/ftCS (264, E711)
-- [ ] font/ftCW (264, E711)
-- [ ] font/ftG (264, E711)
-- [ ] font/ftGI (264, E711)
-- [ ] font/ftGM (264, E711)
-- [ ] font/ftGR (264, E711)
-- [ ] font/ftI (264, E711)
-- [ ] font/ftL (264, E711)
-- [ ] font/ftLI (264, E711)
-- [ ] font/ftPA (264, E711)
-- [ ] font/ftPB (264, E711)
-- [ ] font/ftPI (264, E711)
-- [ ] font/ftR (264, E711)
-- [ ] font/ftS (264, E711)
-- [ ] font/ftSB (264, E711)
-- [ ] font/ftSI (264, E711)
-- [ ] font/ftSM (264, E711)
-- [ ] font/ftUD (264, E711); a copy of font/ftFD (rule 3 of 161: ln/cp, no program of its own)
-- [ ] font/ftXM (264, E711)
+- [x] font/ftB (264, E711) -- exact (2026-12-01): V7 troff/font/ftB.c, cc -c, ld -i -s
+- [x] font/ftBC (264, E711) -- exact (2026-12-01): V7 troff/font/ftBC.c, cc -c, ld -i -s
+- [x] font/ftC (264, E711) -- exact (2026-12-01): V7 troff/font/ftC.c, cc -c, ld -i -s
+- [x] font/ftCE (264, E711) -- exact (2026-12-01): V7 troff/font/ftCE.c, cc -c, ld -i -s
+- [x] font/ftCI (264, E711) -- exact (2026-12-01): V7 troff/font/ftCI.c, cc -c, ld -i -s
+- [x] font/ftCK (264, E711) -- exact (2026-12-01): V7 troff/font/ftCK.c, cc -c, ld -i -s
+- [x] font/ftCS (264, E711) -- exact (2026-12-01): V7 troff/font/ftCS.c, cc -c, ld -i -s
+- [x] font/ftCW (264, E711) -- exact (2026-12-01): V7 troff/font/ftCW.c, cc -c, ld -i -s
+- [x] font/ftG (264, E711) -- exact (2026-12-01): V7 troff/font/ftG.c, cc -c, ld -i -s
+- [x] font/ftGI (264, E711) -- exact (2026-12-01): V7 troff/font/ftGI.c, cc -c, ld -i -s
+- [x] font/ftGM (264, E711) -- exact (2026-12-01): V7 troff/font/ftGM.c, cc -c, ld -i -s
+- [x] font/ftGR (264, E711) -- exact (2026-12-01): V7 troff/font/ftGR.c, cc -c, ld -i -s
+- [x] font/ftI (264, E711) -- exact (2026-12-01): V7 troff/font/ftI.c, cc -c, ld -i -s
+- [x] font/ftL (264, E711) -- exact (2026-12-01): V7 troff/font/ftL.c, cc -c, ld -i -s
+- [x] font/ftLI (264, E711) -- exact (2026-12-01): V7 troff/font/ftLI.c, cc -c, ld -i -s
+- [x] font/ftPA (264, E711) -- exact (2026-12-01): V7 troff/font/ftPA.c, cc -c, ld -i -s
+- [x] font/ftPB (264, E711) -- exact (2026-12-01): V7 troff/font/ftPB.c, cc -c, ld -i -s
+- [x] font/ftPI (264, E711) -- exact (2026-12-01): V7 troff/font/ftPI.c, cc -c, ld -i -s
+- [x] font/ftR (264, E711) -- exact (2026-12-01): V7 troff/font/ftR.c, cc -c, ld -i -s
+- [x] font/ftS (264, E711) -- exact (2026-12-01): V7 troff/font/ftS.c, cc -c, ld -i -s
+- [x] font/ftSB (264, E711) -- exact (2026-12-01): V7 troff/font/ftSB.c, cc -c, ld -i -s
+- [x] font/ftSI (264, E711) -- exact (2026-12-01): V7 troff/font/ftSI.c, cc -c, ld -i -s
+- [x] font/ftSM (264, E711) -- exact (2026-12-01): V7 troff/font/ftSM.c, cc -c, ld -i -s
+- [x] font/ftUD (264, E711); a copy of font/ftFD (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftUD.c, cc -c, ld -i -s
+- [x] font/ftXM (264, E711) -- exact (2026-12-01): V7 troff/font/ftXM.c, cc -c, ld -i -s
 - [ ] termv7/tablp (1188, E711)
 - [ ] termv7/tabtn300 (1198, E711)
 - [ ] termv7/tab37 (1312, E711)
@@ -97,9 +97,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] acct/acctcon1 (23968, E707)
 
 ### todo (14: no source)
-- [ ] font/ftFD (264, E711)
-- [ ] font/ftH (264, E711); a copy of font/ftG (rule 3 of 161: ln/cp, no program of its own)
-- [ ] font/ftHI (264, E711); a copy of font/ftGI (rule 3 of 161: ln/cp, no program of its own)
+- [x] font/ftFD (264, E711) -- exact (2026-12-01): V7 troff/font/ftUD.c (a copy, cp)
+- [x] font/ftH (264, E711); a copy of font/ftG (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftG.c (a copy, cp)
+- [x] font/ftHI (264, E711); a copy of font/ftGI (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftGI.c (a copy, cp)
 - [ ] termv7/tab450-12-8 (1470, E711)
 - [ ] uucp/uusetty (9740, E707)
 - [ ] ex2.13preserve (10124, E707)
