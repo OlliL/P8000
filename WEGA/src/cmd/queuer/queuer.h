@@ -82,7 +82,9 @@ struct devstat {
 	int	ds_count;		/* 0x12 */
 	int	ds_pid;			/* 0x14 */
 	int	ds_x16;			/* 0x16 */
-	char	ds_pad2[6];
+	int	ds_pgsdone;		/* 0x18 */
+	int	ds_reqno;		/* 0x1a: the sequence number of the request */
+	int	ds_percentd;		/* 0x1c */
 };
 
 /* a request in a request file (470 bytes); the requests of a file are chained by rq_next */
