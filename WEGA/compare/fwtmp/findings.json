@@ -1,0 +1,67 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1r",
+ "binary": "/usr/lib/acct/fwtmp",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 214,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III fwtmp.c with the WEGA sccsid: main and inp equal with masked addresses with ccv1r (ccv1q: inp differs); not built (owner 2026-12-01, the rule for acct: as acctwtmp)."
+  },
+  "inp": {
+   "file": "",
+   "orig": "0x0118",
+   "size_orig": 148,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "fgets": {
+   "file": "",
+   "orig": "0x01ac",
+   "size_orig": 122,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x0118"
+   ],
+   "note": "libc, not own code (setup counted it to OWN_LIM): fgets in front of rdwr, 122 bytes; fgets/0_1 120, 0_2 112, the shipped 110. The libc of the original is libc-v13 plus fgets (in front of rdwr) and ctime+getenv (after cuexit, 1286 bytes as in wtmpfix; ctime/0_1 + getenv 1270). Open: fgets and ctime in no fitting version.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  }
+ }
+}
