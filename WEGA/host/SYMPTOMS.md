@@ -395,6 +395,10 @@ Remedy:
      (;;)` with the end test as its first statement and a copy in each arm (doscopy dosout); `for (;;) { while (c) {...}
      if (!flag) break; ... }` for a goto skeleton (sld main).
   8. With -O the loops with the test at the head (while, for, goto) are turned; without -O the head stays on top.
+  9. An error path that sets the loop variable and jumps into the store of the step (`subl rr2,rr2; jr` to the `ldl
+     off,rr2` of `off = p->next`), then through the test: `while (off) { ...; if (bad) { ...; off = 0; continue; } ...;
+     off = p->next; }`, not `for (; off; off = p->next)` with `off = 0; break;` (popt merges the two stores; dqueuer
+     dispatch).
 Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise

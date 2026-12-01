@@ -332,13 +332,13 @@ struct Dstat *ds;
 					qlog(34, "error reading the request directory", 0);
 				continue;
 			}
-			for (; off; off = req.rq_next) {
+			while (off) {
 				lseek(reqfd, off, 0);
 				if (read(reqfd, &req, sizeof(req)) != sizeof(req)) {
 					movebad(de.d_name, "/usr/spool/queuer/requestdir/");
 					qlog(36, "error req in a reqfl ... moving", 1);
 					off = 0;
-					break;
+					continue;
 				}
 				if (getlkpid(reqfd, (long)OFF(req, rq_pid) + off, (long)OFF(req, rq_lock) + off) == 0) {
 					if (req.rq_state == 5 && req.rq_dsptime - time(0) > 10) {
@@ -355,11 +355,11 @@ struct Dstat *ds;
 						if (best.rq_seq == -1 || req.rq_prio < best.rq_prio)
 							found++;
 						else if (req.rq_prio == best.rq_prio) {
-							if (cs->cs_select) {
-								if (req.rq_x146 < best.rq_x146)
+							if (cs->cs_select == 0) {
+								if (req.rq_x14c < best.rq_x14c)
 									found++;
 							} else {
-								if (req.rq_x14c < best.rq_x14c)
+								if (req.rq_x146 < best.rq_x146)
 									found++;
 							}
 						}
@@ -400,6 +400,7 @@ struct Dstat *ds;
 						}
 					}
 				}
+				off = req.rq_next;
 			}
 			if (reqfd != bestfd)
 				close(reqfd);
