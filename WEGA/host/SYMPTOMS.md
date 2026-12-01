@@ -416,6 +416,8 @@ Remedy:
      the earlier one for `goto` targets.
   8. The case labels of a switch with a jump table are read from the table (`tools/swcmp.py` compares the switches of
      two programs); the table of a switch follows the switch in the data.
+  9. A dead `cp r2,#1; jr END` in front of the exit comes from `switch (mode) { case 0: ...; break; case 1: break; }`
+     in place of `if (mode == 0) {...}`: the case 1 jump is turned into a plain jump, the compare stays (dqueuer summary).
 Examples (92, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputexpr, cas putins, cas
 
 ### S-IF-LAYOUT  the arms of an if/else stand in another order

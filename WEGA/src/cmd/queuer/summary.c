@@ -107,7 +107,8 @@ char *prog;
 				printf("UNKNOWN   ");
 				break;
 			}
-			if (mode == 0) {
+			switch (mode) {
+			case 0:
 				switch (c->c_sp->cs_select) {
 				case 0:
 					printf("FIFO  ");
@@ -119,6 +120,9 @@ char *prog;
 					printf("UNKN  ");
 					break;
 				}
+				break;
+			case 1:
+				break;
 			}
 		} else
 			printf("UNKNOWN  ");

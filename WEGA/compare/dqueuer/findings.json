@@ -281,7 +281,7 @@
    "callers": []
   },
   "f2978": {
-   "file": "",
+   "file": "summary.c",
    "orig": "0x2978",
    "size_orig": 1826,
    "status": "open",
@@ -289,7 +289,11 @@
    "callers": [
     "0x0000",
     "0x0042"
-   ]
+   ],
+   "symptoms": [
+    "S-SWITCH"
+   ],
+   "note": "switch(mode){case 0: ...; case 1: break;} gives the dead cp of the original (diff 105 -> 82, 519 -> 522 of 525 instructions); open: the block order of the loop body (else UNKNOWN block, select chain placed before the exit), OFF, register r3/r4 at acf->h_count."
   },
   "f309a": {
    "file": "",
