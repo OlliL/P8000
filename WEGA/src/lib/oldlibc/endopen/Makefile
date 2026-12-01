@@ -26,7 +26,8 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o
 0_5.o: 0_5.c
 	$(CCV1R) -O -I../../../head/oldv7 -c 0_5.c
 
-0_6.o: 0_6.c
-	$(CCV1R) -O -I../../../head/oldv7 -c 0_6.c
+0_6.o: 0_3.c
+	-@mkdir 0_6.d 2>/dev/null
+	cd 0_6.d ; $(CCV1R) -O -I../../../../head/oldv7 -c ../0_3.c ; mv 0_3.o ../0_6.o
 
 .PHONY: objs

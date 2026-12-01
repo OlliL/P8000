@@ -2894,4 +2894,5 @@ innum 48/46, instr 30/28, getccl 14/12): the return temporary of v1q. A codgen o
 (a test build, not committed) gives the original bytes, with the hex digit test of innum written as a goto form (the
 tcc of an `&&` on the left of a `||` comes only at the root of a condition: constore). Tried: ccv0, ccv1, ccv1q, ccv1r, ccvm,
 cc (no tcc form), ccv1l (frames). The owner chose an assembler file over a new driver: doscan/0_3.s, made by that codgen.
-scanf, ungetc, tolower and endopen 0_6 of the same program: ccv1r (their frames).
+scanf, ungetc, tolower and endopen 0_6 of the same program: ccv1r (their frames); endopen 0_6 is the source 0_3.c
+(that of cat and mkstr, 10/82 .. 11/82, LIBC_MEMBERS.md), not that of 0_5 (from 01/83 on).

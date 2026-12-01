@@ -1880,7 +1880,7 @@ with the original member: `.s` with `/bin/as` (PLZ/ASM; `-u`, `-f` tried), `.s` 
     register variables).
   - `fltioc` (`stdio/fltioc.c`): the digit copying of `_fegcvt` is written with `goto` into the `if` chain: the plain forms all gave another block order in popt; odd form.
   - `endopen` 0_3: `mode[0] = 'a'` for `rw` and `wr` (the shipped one has `'r'`).
-  - `endopen` 0_6 (shut): the same `'a'`; its `create` is that of 0_3 (no umask, no chmod), the rest that of 0_5.
+  - `endopen` 0_6 (shut): 0_3.c by ccv1r (0_3 itself is ccv0); 0_5 (umask, chmod, `'r'`) appears only from 01/83 (write).
   - `doscan` 0_3 (shut): 0_1 with the hex digit test of `innum` as a goto form (`if (isdigit(c)) goto dig; if (base != 16) break;
     if (a..f || A..F) { dig: ...`): the tcc of v1l comes only at the root of a condition; odd form.
 - Findings while fixing sources: getpass uses `struct termio` (`c_lflag`, ioctl 0x5401/0x5404/0x5403);
@@ -2019,7 +2019,7 @@ Programs were linked from real libraries: with `ar` archives of the members, `ld
 | libc-isstore | write, rmdir (01/83) |
 | libc-v11 | cat (10/82), echo (08/82), mkstr (11/82), ex (10/82; extended by its 23 members, 2026-11-24) |
 | libc-v12 | chkin (09/83): the shipped libc.a with printf and doprnt 0_4 in their places (ar r); newgrp (09/83), mail (11/83) |
-| libc-v13 | dd (12/82): libc-v10 with open 0_1 (two arguments; write and rmdir have the open of three); shut (11/24/82: scanf 0_1, doscan 0_3 (`0_3.s`: the codgen of v1l with `OLD_D1R`), ungetc 0_2, setbuf, sleep 0_3, setret, ctype_, tolower 0_1, pause added; endopen 0_6 (mode[0] = 'a' for `rw`, `wr`; create without umask and chmod) in place of 0_5, which no user of v13 takes; dd stays identical; owner 2026-12-01) |
+| libc-v13 | dd (12/82): libc-v10 with open 0_1 (two arguments; write and rmdir have the open of three); shut (11/24/82: scanf 0_1, doscan 0_3 (`0_3.s`: the codgen of v1l with `OLD_D1R`), ungetc 0_2, setbuf, sleep 0_3, setret, ctype_, tolower 0_1, pause added; endopen 0_6 (0_3.c, the source of the programs of 10/82 .. 11/82 (cat, mkstr), by ccv1r) in place of 0_5, which no user of v13 takes; dd stays identical; owner 2026-12-01) |
 | libc-v14 | local (02/84): the shipped libc.a with data 0_2, filbuf 0_5 (both `_NFILE` 40, `src/head/oldnfile40`), doscan 0_2, printf 0_8, doprnt 0_9, malloc 0_7 in their places (ar r): the members of the libc.a of ZEUS 3.21 |
 | libc-v15 | stty (12/83): the shipped libc.a with doprnt 0_10 in its place (ar r): the shipped doprnt.c with `base = 0; val.l = 0;` after `fpn = 0;` (two more locals set to 0, a version after 11/83); no other libc-vN has the members of stty in its versions (printf of the shipped libc.a) |
 | libc-v16 | labelit (02/83), more (03/83), init (07/83): libc-v9 with printf, doprnt 0_2 (labelit), freopen and fseek 0_1 (more), ctime 0_1, the stubs kill and setpgrp, index and rindex behind strlen, exit before fcntl, ctype_ behind errlst (init); found with host/recon/libcgroups.py (the three are compatible; 17 libraries are the lower bound), measured byte-identical for all three; it replaces the libc-v16 of labelit alone and keeps init from a libc-v17 (owner 2026-11-30) |
