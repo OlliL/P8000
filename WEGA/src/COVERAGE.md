@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 160 | 1 | 2 | 19 | 15 |
+| [usr/lib](#usr-lib) | 197 | 164 | 1 | 4 | 13 | 15 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1041 | 1 | 8 | 82 | 65 |
+| **all** | 1197 | 1045 | 1 | 10 | 76 | 65 |
 
 <a id="root"></a>
 ## root
@@ -427,7 +427,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/acct/acctdisk` | binary E707 | `src/cmd/acct` | exact | cas, ccv1r | libc-v13.a |
 | `usr/lib/acct/acctdusg` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctdusg.c` | sys3 | D12 -, D1 loose | - |
 | `usr/lib/acct/acctmerg` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctmerg.c` | sys3 | D12 -, D1 loose | - |
-| `usr/lib/acct/accton` | binary E707 | `tmp/sys3/usr/src/cmd/acct/accton.c` | sys3 | D12 old, D1 loose | - |
+| `usr/lib/acct/accton` | binary E707 | `src/cmd/acct` | exact | cas, ccv1r | libc-v13.a |
 | `usr/lib/acct/acctprc1` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctprc1.c` | sys3 | D12 old?, D1 loose | - |
 | `usr/lib/acct/acctprc2` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctprc2.c` | sys3 | D12 -, D1 slots | - |
 | `usr/lib/acct/acctwtmp` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctwtmp.c` | sys3 | D12 -, D1 slots | - |
@@ -450,15 +450,15 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/acct/turnacct` | text | `src/cmd/acct` | exact | - | libc-v13.a |
 | `usr/lib/acct/wtmpfix` | binary E707 | `tmp/sys3/usr/src/cmd/acct/wtmpfix.c` | sys3 | D12 -, D1 loose | - |
 | `usr/lib/atrun` | binary E707 | - | todo | D12 old?, D1 tight | - |
-| `usr/lib/calprog` | binary E707 | `tmp/sys3/usr/src/cmd/calprog.c` | sys3 | D12 old?, D1 tight | - |
+| `usr/lib/calprog` | binary E707 | `src/cmd/calprog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/cref/cign` | data | `src/cmd/cref` | exact | cc | - |
-| `usr/lib/cref/crpost` | binary E707 | `tmp/sys3/usr/src/cmd/cref/crpost.c` | sys3 | D12 -, D1 tight | - |
+| `usr/lib/cref/crpost` | binary E707 | `src/cmd/cref` | exact | cas, ccv0 | libc-v1.a |
 | `usr/lib/cref/ctab` | data | `src/cmd/cref` | exact | cc | - |
 | `usr/lib/cref/eign` | text | `src/cmd/cref` | exact | cc | - |
-| `usr/lib/cref/upost` | binary E707 | `tmp/sys3/usr/src/cmd/cref/upost.c` | sys3 | D12 -, D1 tight | - |
+| `usr/lib/cref/upost` | binary E707 | `src/cmd/cref` | exact | cas, ccv0 | libc-v1.a |
 | `usr/lib/crontab` | text | `src/cmd/crontab.sh` | exact | - | - |
-| `usr/lib/diff3prog` | binary E707 | `tmp/sys3/usr/src/cmd/diff3prog.c` | sys3 | D12 -, D1 tight | - |
-| `usr/lib/diffh` | binary E707 | `tmp/sys3/usr/src/cmd/diffh.c` | sys3 | D12 old?, D1 slots | - |
+| `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | source | ccv0 | libc-v1.a |
+| `usr/lib/diffh` | binary E707 | `src/cmd/diffh.c` | source | cc | libc.a |
 | `usr/lib/ex2.13preserve` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/lib/ex2.13recover` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/lib/font/ftB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
