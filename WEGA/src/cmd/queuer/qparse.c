@@ -95,7 +95,7 @@ int seq, count, fl;
 		}
 		getline();
 	}
-	if ((state & 4) == 0) {
+	if (!(state & 4)) {
 		sprintf(buf, "%s: end of file not expected after line %d", prog, lineno - 1);
 		ERR(85)
 	}
@@ -111,7 +111,7 @@ queue()
 	char *p;
 	char buf[100];
 
-	if ((state & 1) == 0) {
+	if (!(state & 1)) {
 		sprintf(buf, "%s: queue entry misplaced, line %d", prog, lineno);
 		ERR(86)
 	}
@@ -213,7 +213,7 @@ device()
 	char buf[100];
 	int n;
 
-	if ((state & 2) == 0) {
+	if (!(state & 2)) {
 		sprintf(buf, "%s: device entry misplaced, line %d", prog, lineno);
 		ERR(101)
 	}
@@ -243,7 +243,11 @@ device()
 	}
 	n = 0;
 	for (p = d.d_opts; *lp; lp++, p++, n++) {
-		if (*lp == '\n' || *lp == '\r' || n >= 65)
+		if (*lp == '\n')
+			break;
+		if (*lp == '\r')
+			break;
+		if (n >= 65)
 			break;
 		*p = *lp;
 	}
@@ -293,8 +297,8 @@ getline()
 }
 
 getword(buf, max)
-char *buf;
-int max;
+register char *buf;
+register int max;
 {
 	int n;
 
@@ -325,8 +329,9 @@ nextc()
 		return (0);
 	}
 	c = *lp++;
-	if (*lp == 0 || *lp == ' ' || *lp == '\t' || *lp == '\n' || *lp == '\r' || *lp == ',')
-		return (c);
-	errno = 1;
-	return (0);
+	if (*lp && *lp != ' ' && *lp != '\t' && *lp != '\n' && *lp != '\r' && *lp != ',') {
+		errno = 1;
+		return (0);
+	}
+	return (c);
 }
