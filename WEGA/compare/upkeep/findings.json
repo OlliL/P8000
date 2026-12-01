@@ -1,0 +1,312 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p",
+ "binary": "/etc/upkeep",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "upkeep.c",
+   "orig": "0x0042",
+   "size_orig": 532,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original). Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "list": {
+   "file": "upkeep.c",
+   "orig": "0x0256",
+   "size_orig": 126,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted. Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "init": {
+   "file": "upkeep.c",
+   "orig": "0x02d4",
+   "size_orig": 272,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "modify": {
+   "file": "upkeep.c",
+   "orig": "0x03e4",
+   "size_orig": 334,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "`if (getline(&ans, stdin) == 0) ;`: the result is compared and not used (a cp without a jump; also change and correct). Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change.",
+   "symptoms": [
+    "S-EXPR-BIT"
+   ]
+  },
+  "cmp": {
+   "file": "upkeep.c",
+   "orig": "0x0532",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "usage": {
+   "file": "upkeep.c",
+   "orig": "0x0564",
+   "size_orig": 64,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "fatal": {
+   "file": "upkeep.c",
+   "orig": "0x05a4",
+   "size_orig": 54,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "warn": {
+   "file": "upkeep.c",
+   "orig": "0x05da",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "readc": {
+   "file": "upkeep.c",
+   "orig": "0x0616",
+   "size_orig": 148,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "`n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed. Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change.",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "diff": {
+   "file": "upkeep.c",
+   "orig": "0x06aa",
+   "size_orig": 480,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "find": {
+   "file": "upkeep.c",
+   "orig": "0x088a",
+   "size_orig": 56,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "out": {
+   "file": "upkeep.c",
+   "orig": "0x08c2",
+   "size_orig": 52,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "show": {
+   "file": "upkeep.c",
+   "orig": "0x08f6",
+   "size_orig": 198,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "mktmps": {
+   "file": "upkeep.c",
+   "orig": "0x09bc",
+   "size_orig": 108,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "getline": {
+   "file": "upkeep.c",
+   "orig": "0x0a28",
+   "size_orig": 414,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "`*pp = calloc(..); if (*pp == 0)` as two statements. Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "do_input": {
+   "file": "upkeep.c",
+   "orig": "0x0bc6",
+   "size_orig": 152,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "lookup": {
+   "file": "upkeep.c",
+   "orig": "0x0c5e",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "prefix": {
+   "file": "upkeep.c",
+   "orig": "0x0cba",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "lower": {
+   "file": "upkeep.c",
+   "orig": "0x0cfe",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "finish": {
+   "file": "upkeep.c",
+   "orig": "0x0d20",
+   "size_orig": 328,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "write(nfd, start, (last - start) * sizeof(struct entry)): the original multiplies rr2 in place, ours copies to rr0; tried: the operands swapped, 22, casts (int), (unsigned).",
+   "symptoms": []
+  },
+  "add": {
+   "file": "upkeep.c",
+   "orig": "0x0e68",
+   "size_orig": 182,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "delete": {
+   "file": "upkeep.c",
+   "orig": "0x0f1e",
+   "size_orig": 54,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "change": {
+   "file": "upkeep.c",
+   "orig": "0x0f54",
+   "size_orig": 518,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Block order: the original puts the end of the loop body (cfree, i = 0, the test of feof) right behind case 0, the cases 1, 2 behind it; tried: the cases as if/else chains, the success of chmod first (phase B, popt)."
+  },
+  "correct": {
+   "file": "upkeep.c",
+   "orig": "0x115a",
+   "size_orig": 364,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "pentry": {
+   "file": "upkeep.c",
+   "orig": "0x12c6",
+   "size_orig": 108,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "setup": {
+   "file": "upkeep.c",
+   "orig": "0x1332",
+   "size_orig": 62,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "getname": {
+   "file": "upkeep.c",
+   "orig": "0x1370",
+   "size_orig": 86,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "update": {
+   "file": "upkeep.c",
+   "orig": "0x13c6",
+   "size_orig": 696,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "ask": {
+   "file": "upkeep.c",
+   "orig": "0x167e",
+   "size_orig": 112,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  },
+  "onintr": {
+   "file": "upkeep.c",
+   "orig": "0x16ee",
+   "size_orig": 40,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "Equal with masked addresses (fncheck.py); its calls and data addresses move with the open finish and change."
+  }
+ }
+}

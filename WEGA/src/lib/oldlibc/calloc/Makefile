@@ -8,7 +8,7 @@ CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
 
-objs: 0_1.o 0_2.o
+objs: 0_1.o 0_2.o 0_3.o
 
 # 0_1 (mkstr): the System III calloc.c with an unused label in front of num *= size (size from its frame home)
 0_1.o: 0_1.c
@@ -17,5 +17,9 @@ objs: 0_1.o 0_2.o
 # 0_2 (df 04/83, lex 01/83): the System III calloc.c, ccv1 (ccv1q gives the same bytes)
 0_2.o: 0_2.c
 	$(CCV1) -O -c 0_2.c
+
+0_3.o: 0_1.c
+	-@mkdir 0_3.d 2>/dev/null
+	cd 0_3.d ; $(CCV0P) -O -c ../0_1.c ; mv 0_1.o ../0_3.o
 
 .PHONY: objs

@@ -1,0 +1,226 @@
+# The cases of the corpus of upkeep (compare/upkeep/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/upkeep.c (written from the binary), man = src/man/manM/upkeep.M. The directory of a case is d
+# with the files a (644), b (755) and the directory s; .contents is there before upkeep -i (an empty file), so that it is
+# in the directory when -i reads it (z8k-emu reads a directory as it was at its open: increment 175) and lists itself.
+# -m reads .contents relative to the directory it changed to (a bug of the original, KNOWLEDGE.md): its cases work in
+# the case directory itself ("."). The answers of -m and -s come on stdin.
+
+== machine base default
+-- case
+machine: user 0 0
+machine: time 600000000
+machine: pids
+
+== usage
+# src main: without a flag the usage; the directory defaults to "."
+-- case
+step: upkeep
+expect: exit 1
+expect: output contains 'usage: upkeep [-flags] [directory]'
+expect: output contains 'l = list .contents file'
+
+== unknown-flag
+# src main: a flag letter not in m, d, f, s, l, i
+-- case
+step: upkeep -x
+expect: exit 1
+expect: output contains "Unknown flag '-x'"
+
+== two-dirs
+# src main: only one directory
+-- case
+host: mkdir a b
+step: upkeep -l a b
+expect: exit 1
+expect: output contains 'Only one directory can be specified'
+
+== no-dir
+# src main: the directory must exist
+-- case
+step: upkeep -l nodir
+expect: exit 1
+expect: output contains 'nodir: does not exist'
+
+== not-dir
+# src main: and be a directory
+-- case
+host: : > f
+step: upkeep -l f
+expect: exit 1
+expect: output contains 'f: is not a directory'
+
+== no-contents
+# src readc: -l without .contents
+-- case
+host: mkdir d
+step: upkeep -l d
+expect: exit 1
+expect: output contains 'd/.contents: does not exist'
+
+== init-list
+# man: -i writes .contents from the directory, -l lists it (mode, uid, gid of every file)
+-- case
+host: mkdir d d/s && : > d/.contents && : > d/a && : > d/b && chmod 644 d/a && chmod 755 d/b d/s
+step: upkeep -i d
+step: upkeep -l d
+expect: exit 0
+expect: file d/.contents contains ''
+expect: output contains 'name a'
+expect: output contains 'name b'
+expect: output contains 'name s'
+expect: output contains 'name .contents'
+expect: output contains 'mode:  755'
+
+== diff
+# man: -d lists the differences: files not in .contents, files of .contents not in the directory, changed modes
+-- case
+host: mkdir d d/s && : > d/.contents && : > d/a && : > d/b && chmod 644 d/a && chmod 755 d/b d/s
+step: upkeep -i d
+host: chmod 600 d/a && rm d/b && : > d/new
+step: upkeep -d d
+expect: exit 0
+expect: output contains 'Files not listed:'
+expect: output contains '   new'
+expect: output contains 'Files not present:'
+expect: output contains '   b'
+expect: output contains 'Files that have been changed:'
+expect: output contains 'a: mode has changed'
+expect: output contains 'mode is: 0600, should be: 0644'
+
+== fast
+# man: -f updates the directory from .contents: an unlisted file or directory is removed (rm -rf for a directory), a
+# mode set back; src update: a file of .contents not in the directory is reported
+-- case
+host: mkdir d d/s && : > d/.contents && : > d/a && : > d/b && chmod 644 d/a && chmod 755 d/b d/s
+step: upkeep -i d
+host: chmod 600 d/a && rm d/b && : > d/new && mkdir d/x && : > d/x/y
+step: upkeep -f d
+host: ls -l d | awk '{print $1, $NF}'
+expect: exit 0
+expect: output contains 'new:	should not be in directory'
+expect: output contains 'new:	[removed]'
+expect: output contains 'x:	[removed]'
+expect: output contains 'a:	mode is: 0600,  should be: 0644'
+expect: output contains 'a:	[updated]'
+expect: output contains 'b:	[not in directory]'
+expect: missing d/new
+expect: missing d/x
+
+== slow
+# man: -s as -f, every change asked first; src ask: yes or no, a prefix is enough, a wrong answer asked again
+-- in
+no
+what
+y
+-- case
+host: mkdir d && : > d/.contents && : > d/a && chmod 644 d/a
+step: upkeep -i d
+host: chmod 600 d/a && : > d/new
+step: upkeep -s d
+stdin: in
+expect: exit 0
+expect: output contains 'new:	[not updated]'
+expect: output contains 'What ? Try again'
+expect: output contains 'a:	[updated]'
+expect: file d/new contains ''
+
+== modify-relative
+# src modify (a bug of the original): after chdir(d) the file d/.contents is looked for in d
+-- case
+host: mkdir d && : > d/.contents && : > d/a
+step: upkeep -i d
+step: upkeep -m d
+expect: exit 1
+expect: output contains 'd/.contents: does not exist'
+
+== modify-delete-add
+# man: -m add takes a file of the directory into .contents, delete removes it from both (at the end of the input);
+# src lookup: an ambiguous prefix (c: change, correct) is asked again; add of a file already listed
+-- in
+a
+c
+de
+new
+add
+b
+add
+-- case
+host: : > .contents && : > a && : > b && chmod 644 a b in
+step: upkeep -i .
+host: : > new
+step: upkeep -m .
+stdin: in
+step: upkeep -l .
+expect: exit 0
+expect: output contains 'Please enter the first two characters'
+expect: output contains 'new ADDED'
+expect: output contains 'b already exist in .contents file'
+expect: output contains 'a DELETED'
+expect: output contains 'name new'
+expect: missing a
+
+== modify-change
+# man: -m change sets mode, uid or gid of a file and of its entry; src change: an illegal mode, a field asked again
+-- in
+a
+ch
+mode
+7777777
+mode
+600
+xyz
+done
+-- case
+host: : > .contents && : > a && chmod 644 a in
+step: upkeep -i .
+step: upkeep -m .
+stdin: in
+step: upkeep -l .
+host: ls -l a | awk '{print $1}'
+expect: exit 0
+expect: output contains 'enter field(mode, uid, gid or done):'
+expect: output contains 'illegal mode'
+expect: output contains "huh ? what's that again ?"
+expect: output contains '-rw-------'
+
+== modify-correct
+# man: -m correct sets the file back to its entry of .contents; src correct: a file equal in both needs none
+-- in
+a
+co
+yes
+b
+co
+-- case
+host: : > .contents && : > a && : > b && chmod 644 a b in
+step: upkeep -i .
+host: chmod 600 a
+step: upkeep -m .
+stdin: in
+host: ls -l a | awk '{print $1}'
+expect: exit 0
+expect: output contains 'make correction (yes or no) ?'
+expect: output contains 'b: same in both .contents and directory'
+expect: output contains '-rw-r--r--'
+
+== modify-unknown
+# src add, delete, change, correct: a name that is neither in the directory nor in .contents
+-- in
+zz
+add
+zz
+del
+zz
+ch
+zz
+co
+-- case
+host: : > .contents && : > a
+step: upkeep -i .
+step: upkeep -m .
+stdin: in
+expect: exit 0
+expect: output contains 'zz must be in directory before added to .contents file'
+expect: output contains 'zz does not exist in the .contents file'
+expect: output contains 'zz ? there is no such file in the .contents file!'
+expect: output contains 'zz ? but its not in the .contents file !!!'

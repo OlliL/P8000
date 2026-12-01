@@ -19,7 +19,8 @@
 #              mount (03/83: the stub mount behind lseek added; owner 2026-11-30)
 #              icheck (03/11/83, the day of chgrp and chown: atol 0_1 behind atoi, l3 0_2 behind isatty added; owner 2026-11-30)
 #              datem (03/03/83, the day of date and mount: clrerr behind flsbuf added; owner 2026-11-30)
-#   libc-v7.a  cparse, scparse, find (10/83)
+#   libc-v7.a  cparse, scparse, find (10/83), upkeep (11/22/83: system 0_3, scanf 0_2, doscan 0_4, clrerr 0_1, abort, calloc 0_3,
+#              mktemp 0_2, qsort 0_2, tolower 0_2 (all ccv0p), access, chown, getpid, unlink added; owner 2026-12-01)
 #   libc-v8.a  cc, scc; fsdb (09/83: fseek, ungetc, filbuf, setbuf, ctime 0_1, getenv 0_2, l3 0_2 (ccv1), setret, read added;
 #              cc and scc stay identical; owner 2026-11-30)
 #              kdb (08/31/83, ccvm as fsdb: perror 0_2 behind abort, errlst 0_2 behind malloc, nlist 0_1 behind isatty,
@@ -142,18 +143,18 @@ LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o
 ../libc-v6.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv6)
 
-LIBv7 = popen/0_1.o fgets/0_2.o fputs/0_1.o fltioc/0_1.o fseek/0_2.o ftell/0_2.o rdwr/0_3.o fopen/0_1.o fdopen/0_1.o \
+LIBv7 = popen/0_1.o fgets/0_2.o fputs/0_1.o fltioc/0_1.o fseek/0_2.o ftell/0_2.o rdwr/0_3.o system/0_3.o fopen/0_1.o fdopen/0_1.o scanf/0_2.o doscan/0_4.o \
 	 printf/0_5.o doprnt/0_5.o ../libc/build/nonseg/ffltioc.o ungetc/0_1.o ../libc/build/nonseg/atof.o ecvt/0_1.o \
-	 ../libc/build/nonseg/pow10.o puts/0_1.o filbuf/0_3.o data/0_1.o setbuf/0_1.o flsbuf/0_2.o endopen/0_4.o findiop/0_2.o \
-	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o perror/0_1.o execvp/0_1.o getenv/0_1.o sleep/0_2.o \
-	 atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o \
-	 ../libc/build/nonseg/setret.o stty/0_3.o index/0_1.o strcat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strlen/0_2.o \
-	 strrchr/0_1.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
+	 ../libc/build/nonseg/pow10.o puts/0_1.o filbuf/0_3.o data/0_1.o setbuf/0_1.o flsbuf/0_2.o endopen/0_4.o findiop/0_2.o clrerr/0_1.o \
+	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ../libc/build/nonseg/abort.o perror/0_1.o execvp/0_1.o getenv/0_1.o sleep/0_2.o \
+	 atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o calloc/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o mktemp/0_2.o qsort/0_2.o \
+	 ../libc/build/nonseg/setret.o stty/0_3.o tolower/0_2.o index/0_1.o strcat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strlen/0_2.o \
+	 strrchr/0_1.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
+	 ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
 	 ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/execv.o ../libc/build/nonseg/exit.o \
-	 ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o \
+	 ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o \
 	 ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o \
+	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
 	 ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
 # ccv0p
 ../libc-v7.a: objs
@@ -359,6 +360,7 @@ objs:
 	cd ungetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 	cd scanf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 	cd tolower ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
+	cd clrerr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 	cd ttyname ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 
 clean:

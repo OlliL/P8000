@@ -74,10 +74,10 @@ register variables: "slots" (as many never used frame words as saved registers: 
 | 09/09/83 and later | padded | troffv7, adb 09/83, setlp 10/25, sld 10/27, ps 11/83 | shipped (D1 loose) |
 | 11/16/83 .. 11/18/83 (SCCS lines `87wega3.2`) | padded | ar, cmp, cpio, diff, du, egrep, fsck, getfile, grep, mail, make, nl, nm, pr, putfile, remote, ttyconfig, who | vm (D1 register slots; fsck measured 2026-11-30, the shipped cc misses its frame words) |
 | 02/28/84 (SCCS line overwritten) | padded | local | vz (a Zilog binary: the cparse and libc of 1984, those of ZEUS 3.21) |
-| no stamp, built late | packed | cparse, scparse, codgen, scodgen (sources 10/06/83), popt, spopt, gopt (03/83), cpp, find 10/83, upkeep 11/83 | v0p for the passes and cpp |
+| no stamp, built late | packed | cparse, scparse, codgen, scodgen (sources 10/06/83), popt, spopt, gopt (03/83), cpp, find 10/83, upkeep 11/83 | v0p for the passes and cpp; upkeep measured 2026-12-01: v0p with the shipped headers, its libc-v7 members ccv0p |
 | no stamp, libc 09/83 | padded | cc, scc, tar, format, verify, copydisk, gld, pburn | shipped |
 
-To check: nroff 07/08/83 padded (its first strings may be the binary hyphenation tables), find 10/25/83, upkeep 11/22/83
+To check: nroff 07/08/83 padded (its first strings may be the binary hyphenation tables), find 10/25/83
 id 05/83 and the getty programs mixed. (stty 12/21/83, packed by the measure: the shipped cc, measured; few strings.)
 
 ### shipped

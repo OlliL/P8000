@@ -110,6 +110,12 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 |---|---|---|---|
 | a write to `dup(0)` of the console (getty opens nothing: it writes its prompt and echo to the descriptor it got as fd 0, and /etc/login inherits it) | EBADF: fd 0 of `machine: console` is the step's input, its dup cannot be written; the output is lost | getty: the prompt (clear string, message, node name, " login: ") and the echo of erase, kill and the name have no case; UGETTY: its only difference to getty (no output at all) cannot be seen, its corpus (the getty cases) passes with getty as well | fd 0 of the console readable and writable (the console device open for both, as `/dev/console` on WEGA), its output in the record of the step |
 
+### upkeep: a directory read while it changes (entered 2026-12-01)
+
+| Feature | Emulator today (measured 2026-12-01) | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| a directory opened and then written (a file created in it) is read with the new entry, as the kernel reads the directory file | the reads of the open directory give its entries as they were at the open: upkeep -i creates .contents after the open of the directory and does not list it | upkeep: the cases make .contents before -i (an empty file), so that it is there at the open | the directory read at each read(2), not at open |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of
