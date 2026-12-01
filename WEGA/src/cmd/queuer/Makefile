@@ -43,6 +43,9 @@ install: dqueuer
 	cp config $(PREFIX)/usr/spool/queuer/config ; chmod 664 $(PREFIX)/usr/spool/queuer/config
 	cp logfile $(PREFIX)/usr/spool/queuer/logfile ; chmod 640 $(PREFIX)/usr/spool/queuer/logfile
 
+# make shipped: LIBC_V12=/lib/libc.a, the library of the guest
+/lib/libc.a:
+
 clean:
 	rm -f *.o crt0.s dqueuer
 
