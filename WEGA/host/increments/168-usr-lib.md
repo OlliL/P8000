@@ -84,7 +84,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] diff3prog (7726, E707) -- exact (2026-12-01): System III diff3prog.c + sccsid, ccv0, oldv7 stdio.h, libc-v1; corpus 17 cases
 - [x] acct/acctcon2 (7998, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, as acctwtmp): main equal masked (ccv1r); its libc is libc-v13 + fltioc, atof, ecvt, pow10, and fltioc has frames 2 bytes larger than the original (findings.json)
 - [x] diffh (8350, E707) -- exact (2026-12-01): System III diffh.c + sccsid + the changes of WEGA 1.3 (exit status, output without value, no debug), ccv1, libc-v4; corpus 16 cases
-- [ ] acct/wtmpfix (8952, E707)
+- [x] acct/wtmpfix (8952, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, the acct rule): own code equal masked (ccv1q); its libc is libc-v10 + ftell, ctime, getenv, calloc, ctype_, mktemp, getpid, and ctime+getenv and calloc exist in no fitting version (findings.json)
 - [ ] acct/fwtmp (9200, E707)
 - [ ] uucp/uuclean (9752, E707)
 - [ ] acct/acctdusg (9808, E707)
@@ -130,6 +130,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   objects, exact, after ungetc). fltioc: common/stdio/fltioc.c, ccv1l, oldv7 stdio.h, three source forms (findings.json)
   give its size and code; each of its four frames is 2 bytes larger (a return temporary the original lacks; ccv1r has
   none but other code). Open: a compiler question, as acctwtmp's fseek.
+- 2026-12-01 (owner): the rule for the acct programs: when the libc of the original needs a member that exists in no
+  exact version, the program goes as acctwtmp (source and findings into the tree, no Makefile rule, no libc extension),
+  without asking again. First case: wtmpfix (ctime+getenv 1286 bytes against 1270, calloc 92 against 96).
 
 ## Not part of it
 

@@ -1,0 +1,129 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1q",
+ "binary": "/usr/lib/acct/wtmpfix",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "intr": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 24,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0288",
+    "0x02b8"
+   ]
+  },
+  "main": {
+   "file": "",
+   "orig": "0x005a",
+   "size_orig": 558,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III wtmpfix.c with the WEGA sccsid: every own function equal with masked addresses with ccv1, ccv1q, ccv1l, ccv1c (ccv1r: adjust keeps dp in r4, 8 bytes shorter); not built (owner 2026-12-01, the rule for acct: as acctwtmp)."
+  },
+  "err": {
+   "file": "",
+   "orig": "0x0288",
+   "size_orig": 48,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x005a",
+    "0x0384",
+    "0x03c6"
+   ]
+  },
+  "winp": {
+   "file": "",
+   "orig": "0x02b8",
+   "size_orig": 178,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x005a"
+   ]
+  },
+  "wout": {
+   "file": "",
+   "orig": "0x036a",
+   "size_orig": 26,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x005a"
+   ]
+  },
+  "mkdtab": {
+   "file": "",
+   "orig": "0x0384",
+   "size_orig": 66,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x005a"
+   ]
+  },
+  "setdtab": {
+   "file": "",
+   "orig": "0x03c6",
+   "size_orig": 94,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x005a"
+   ]
+  },
+  "adjust": {
+   "file": "",
+   "orig": "0x0424",
+   "size_orig": 72,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x005a"
+   ]
+  },
+  "ftell": {
+   "file": "",
+   "orig": "0x046c",
+   "size_orig": 178,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x02b8"
+   ],
+   "note": "libc, not own code (setup counted it to OWN_LIM): ftell in front of rdwr (ftell/0_2 or the shipped ftell.o, 178 bytes, equal masked). The libc of the original is libc-v10 plus ftell (in front of rdwr), ctime and getenv (after cuexit), calloc (after length), ctype_ and mktemp (after isatty), getpid (after creat). Open: ctime+getenv is 1286 bytes in the original, ctime/0_1 + getenv 1270 (ctime/0_2, the shipped ctime less); calloc is 92 bytes, calloc/0_1, 0_2 96, 0_3 100.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  }
+ }
+}
