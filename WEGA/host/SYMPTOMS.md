@@ -217,7 +217,7 @@ Examples (52, generated): adb stfind, adb exform, adb findsym, chkout main, codg
 ## Expressions
 
 ### S-EXPR-FOLD  a constant folded by us and computed by the original (or the other way round)
-Keywords: fold, folded, constant, sizeof, x - x, zero, + 0, add r2,#0, negate, subl, cast, pointer cast, (char *), ldk,
+Keywords: fold, folded, OFFSET, offsetof, ldk r5,#0, sub r2,r2, constant, sizeof, x - x, zero, + 0, add r2,#0, negate, subl, cast, pointer cast, (char *), ldk,
   constant switch, optim, D23, D65, ?:, then arm, ldk r2,#0, && value
 Seen: the original computes at run time what ours has as a constant (`subl rr4,rr4; subl rr4,#20`), or keeps `add r2,#0`.
 Cause: cparse folds a cast of an integer constant to a pointer only in optim (`OLDCC.md`, v1, folding); codgen optim
@@ -230,6 +230,13 @@ Remedy:
   4. `t == STRTY ? (int)dimtab[s+1] : 0` (the conversion in the then arm; cparse instk); if/else in place of `?:` for
      constants written to the frame (`ld 8(r15),#1`, `clr`; codgen); `return (a && b)` gives the `ldk r2,#0` of the
      value (cparse treeeq).
+  5. Not solved (dqueuer, 2026-12-01): the original has `ld r2,#K; sub r2,r2; ld r5,r2; exts rr4` for `OFFSET(s, m)` of the
+     FIRST member of a frame struct (x - x of two equal frame ICONs, the left load stays), every other member gives
+     `ld r2,#K+n; sub r2,#K` (as ours). All our compilers (shipped cc, ccv0, v0p, v0a, v1, v1c, v1l, v1q, v1r, vc, vl, vm, vz) fold
+     the equal pair to `ldk r5,#0`; no form of about 250 measured does it: `(char *)&s.m - (char *)&s` with every cast
+     (int, long, unsigned, char *, int *), a struct or array first member, `&s.a.b` through a typedef struct, pointer or
+     array bases, `+ 0`, a variable on both sides. Only `int *` operands give a late `sub r4,r4; sra r4,#1`. The macro of the
+     original is OFFSET of `<spool.h>` (`(off_t)((char *)&(struct.item) - (char *)&struct)`), the structs Dstat and ippid.
 Examples (16, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse defid, cparse
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
