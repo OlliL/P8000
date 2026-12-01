@@ -76,7 +76,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] termv7/tab450-12 (1464, E711) -- exact (2026-12-01): V7 troff/term/tab450-12.c, cc -c, strip
 - [x] acct/acctwtmp (2654, E707) -- open (2026-12-01): source in the tree (System III), not built, not installed (owner): its libc is libc-v10 + fseek, strncpy, time, and fseek of the original is not reachable by source forms (Decisions)
 - [x] makekey (3284, E707) -- open (2026-12-01): System III source in the tree, not built (as acctwtmp): crypt of the original is in no libc and no compiler gives its sizes (findings.json)
-- [x] acct/acctdisk (4824, E707) -- open (2026-12-01): System III source + sccsid in the tree, not built; byte-identical with libc-v13 + strncpy (ccv1r) in a scratch build (Decisions)
+- [x] acct/acctdisk (4824, E707) -- exact (2026-12-01): System III source + sccsid, ccv1r, libc-v13 + strncpy 0_3 (owner); corpus 4 cases
 - [ ] cref/upost (5188, E707)
 - [ ] cref/crpost (5260, E707)
 - [ ] calprog (5540, E707)
@@ -121,8 +121,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   end of the frame that no source form removes; ccv1r has the frame but other code). v10 could take the three without
   a change for rmdir and write (they cannot reference what v10 lacks). Open: fseek needs a compiler question (a v1q
   without that word), not allowed by rule 1 of this run. The other acct programs (01/83) probably need the same libc.
-- Open question (2026-12-01): acctdisk is byte-identical (cmp) with libc-v13 + strncpy (ccv1r) in front of strrchr (a
-  scratch archive); its users shut and dd cannot reference strncpy (v13 lacks it). Extend v13 by strncpy? (owner)
+- 2026-12-01 (owner): libc-v13 extended by strncpy 0_3 (ccv1r) in front of strrchr: acctdisk byte-identical; shut and dd
+  cannot reference strncpy (v13 lacked it).
 
 ## Not part of it
 

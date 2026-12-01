@@ -93,6 +93,7 @@ shipped:
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		cc/cpp|cc/cparse|cc/codgen|cc/popt|cc|dc|ed|bc|ld|sh|csh) X="LIBC=/lib/libc.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \
+		acct) X="LIBC=/lib/libc.a" ;; \
 		lex) X="LIBC=/lib/libc.a LIBY=/lib/liby.a" ;; \
 		remote) X="LIBC_V14=" ;; \
 		ex) X="CCV0A=cc TERMLIB=/usr/lib/libtermlib.a" ;; \

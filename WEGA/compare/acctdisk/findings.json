@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "?",
+ "compiler": "ccv1r",
  "binary": "/usr/lib/acct/acctdisk",
  "functions": {
   "f0000": {
@@ -31,12 +31,12 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "System III acctdisk.c with the WEGA sccsid. Byte-identical (cmp of the whole program, a scratch build) with ccv1, ccv1r or ccv1q and libc-v13 with strncpy (ccv1r from common/gen/strncpy.c) put in front of strrchr. Not built: no libc extended (owner 2026-12-01, see acctwtmp; increment 168)."
+   "note": "System III acctdisk.c with the WEGA sccsid; ccv1r (ccv1, ccv1q give the same bytes); libc-v13 with strncpy 0_3 (owner 2026-12-01)."
   }
  }
 }

@@ -1,0 +1,36 @@
+# The cases of the corpus of acctdisk (compare/acctdisk/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/acct/acctdisk.c: scanf("%u\t%s\t%f") per line, one tacct record (uid, name, du, count 1) per line to stdout.
+
+== records
+# src main: three users
+-- in
+0	root	120
+2	bin	3400.5
+100	oliver	7
+-- case
+step: acctdisk
+stdin: in
+
+== long-name
+# src main: CPYN copies at most the size of ta_name
+-- in
+5	averylongloginname	1
+-- case
+step: acctdisk
+stdin: in
+
+== empty
+-- in
+-- case
+step: acctdisk
+stdin: in
+expect: output is ''
+
+== bad-line
+# src main: a line that does not match: scanf stops converting, the record is written with what it has
+-- in
+1	adm	5
+not a number
+-- case
+step: acctdisk
+stdin: in
