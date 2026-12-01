@@ -1,0 +1,170 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1r",
+ "binary": "/usr/lib/acct/acctdusg",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 346,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III acctdusg.c with the WEGA sccsid: every own function equal with masked addresses with ccv1r except inblks; not built (owner 2026-12-01, the rule for acct: as acctwtmp)."
+  },
+  "openerr": {
+   "file": "",
+   "orig": "0x019c",
+   "size_orig": 30,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "output": {
+   "file": "",
+   "orig": "0x01ba",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "strndx": {
+   "file": "",
+   "orig": "0x01f4",
+   "size_orig": 38,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x021a"
+   ]
+  },
+  "makdlst": {
+   "file": "",
+   "orig": "0x021a",
+   "size_orig": 404,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ccount": {
+   "file": "",
+   "orig": "0x03ae",
+   "size_orig": 34,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x021a"
+   ]
+  },
+  "dsort": {
+   "file": "",
+   "orig": "0x03d0",
+   "size_orig": 120,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "swapd": {
+   "file": "",
+   "orig": "0x0448",
+   "size_orig": 80,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03d0"
+   ],
+   "note": "`switch((int)p)`: System III's `switch(p)` on a pointer does not compile (invalid type for switch expression); the cast gives the code of the original."
+  },
+  "charge": {
+   "file": "",
+   "orig": "0x0498",
+   "size_orig": 340,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "inblks": {
+   "file": "",
+   "orig": "0x05ec",
+   "size_orig": 56,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0498"
+   ],
+   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); not worked on: the program is not built.",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "clean": {
+   "file": "",
+   "orig": "0x0624",
+   "size_orig": 150,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "fgets": {
+   "file": "",
+   "orig": "0x06ba",
+   "size_orig": 122,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "libc, not own code: fgets in front of fopen, 122 bytes (as fwtmp; fgets/0_1 120). The libc of the original is libc-v13 with endopen 0_5 (436 bytes) in place of 0_6, plus fgets, calloc (after length, 92 bytes as wtmpfix; calloc/0_1 96) and strncmp (after tolower, 78 bytes; strncmp/0_1 and the shipped 70). Open: fgets, calloc, strncmp in no fitting version.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  }
+ }
+}

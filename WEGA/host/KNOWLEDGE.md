@@ -301,7 +301,7 @@ see "ranlib, strip, size on the host").
 ### ld on the host (`host/ld/nonseg`, taken over from `src/cmd/ld`; measured with the original `/bin/ld`, ld.c 1.18)
 
 `host/ld/nonseg` is `src/cmd/ld` ported by the rules of `HANDOFF_wega_disasm.md` (146 command lines identical to the original in the corpus
-`compare/ld`, also built with the sanitizers; `-Wall -Wextra` clean). It has everything of the source (8 bit objects E507/E511, `-T`, `-v`). The
+`compare/ld`, also built with the sanitizers; `-Wall -Wextra` fgets). It has everything of the source (8 bit objects E507/E511, `-T`, `-v`). The
 structures that come from or go to a file, and the names that run over several entries of the symbol table, are kept as the byte image of the
 Z8000 (big endian) and read with `rd16`/`rd32`; the integers of the program are `int16_t`/`int32_t`. Where the original reads outside its
 data the host does the same on defined data: `areas[4]` (a kind of 4 in `place_sec`) is an all-zero entry, `libpath` has 26 bytes (the name
@@ -356,7 +356,7 @@ behind a long name are null and are skipped where the original stores 0 at addre
 ### sld on the host (`host/ld/seg`, taken over from `src/cmd/sld`; measured with the original `/bin/sld`, ld.c 3.8)
 
 `host/ld/seg` is `src/cmd/sld` ported by the same rules (91 command lines identical in the corpus `compare/sld`, also with the sanitizers; `-Wall -Wextra`
-clean; all options of the source: `-f`, `-A`, `-b`, `-t`, `-M`). Differences from the original source: `get_block(-1)` (the index -1 of `copy_blocks`) is an
+fgets; all options of the source: `-f`, `-A`, `-b`, `-t`, `-M`). Differences from the original source: `get_block(-1)` (the index -1 of `copy_blocks`) is an
 all-zero block, the words of the output are written big endian, a segment record of `p1seg`/`p2seg` is decoded from and encoded to its 16 byte image, the
 value of a symbol is a long whose high word is the segment (`map_sym`, the high word is cleared by `& 0xffff`), 16 bit sums are cut where the original
 adds `unsigned` words (`middle`), and `load1` has the two parameters the callers pass (the original declares a third that nobody passes). Earlier it was
@@ -1289,7 +1289,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/etc/killall` | the header of the kill command is made of line 2 of the ps list (`2s/.*/kill -9 \\/`), and line 2 is init, which `/INIT/d` deletes first: the group of the first sed is not started when init is the first process; the second group looks for `/etc/cron` etc. in the list (needs the command line of ps -ef: the model has it when a process has ARGS, else ps -f shows `[ name ]` and nothing is found); with an argument (`killall 15`) and processes without command lines nothing is killed | kept | `compare/killall` |
 | `/etc/adduser` | at the end of the input (EOF) every loop that asks (name, "Okay to add", the group) goes on for ever: the answers must be complete | kept | `compare/adduser` |
 | `/etc/new.install` | the pages are unpacked in the mounted /usr (after /etc/mfs): with the model's mount (read only, and the image of the case) the unpacked page is not kept; unpack itself works (checked in MAME: `unpack /tmp/up/*` unpacks m1.z, names with dots too) | kept | `compare/newinstall` |
-| `/bin/find` | reads a directory in blocks up to its st_size: with the size of the host (4096) the emulator made it say `find: cannot read NAME` after the last entry; with the WEGA size (16 bytes per entry) it is clean, as in MAME | kept (emulator fixed) | `compare/mandbmgr`, `compare/rmuser` |
+| `/bin/find` | reads a directory in blocks up to its st_size: with the size of the host (4096) the emulator made it say `find: cannot read NAME` after the last entry; with the WEGA size (16 bytes per entry) it is fgets, as in MAME | kept (emulator fixed) | `compare/mandbmgr`, `compare/rmuser` |
 | `/usr/bin/basename` | the suffix of the second argument goes into the regular expression of expr as it is: the dot matches any character (`basename /a/b/c.o .c` prints `b`: ".c" matches "/c"); `basename /` prints an empty line, status 1 | kept | `compare/basename` |
 | `/usr/bin/dirname` | the text of basename: the name of the call ($0) decides; `dirname /` calls expr with an empty expression: "syntax error", status 2; a name without slash: empty output, status 1 | kept | `compare/dirname` |
 | `/usr/bin/diff3` | with two arguments the test `-f $3` has no argument: "test: argument expected", status 1; the usage is only printed when the test is well formed (three words that are not all files) | kept | `compare/diff3` |
@@ -2858,7 +2858,7 @@ compared using `cmp` and are identical.
 ### codgen host version (`host/cc/codgen`, ANSI C)
 
 Taken over anew from `src/cmd/cc/codgen` by the port rules in `HANDOFF_wega_disasm.md` (same files, same order; `scodgen` is the same source with `-DSEG`, which
-makes `table3.c` include `table3.szcc.c`). Corpus (`compare/codgen`, `compare/scodgen`): 282 of 282 inputs identical for each, also built with `-fsanitize=address,undefined`; `-Wall -Wextra` clean.
+makes `table3.c` include `table3.szcc.c`). Corpus (`compare/codgen`, `compare/scodgen`): 282 of 282 inputs identical for each, also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets.
 What differs from the original source besides the K&R to ANSI conversion (each is a rule of the port, the behaviour is the original's):
 - The symbol file (`x.S`) is decoded field by field, big endian (`rd16`, `rd32`, `symdecode`; the host `struct sym` has another size); the nodes are separate fields, `bn.label` is `long`.
 - `setbuf(dfile, malloc(0x200))`: glibc writes `BUFSIZ` bytes into it; `setvbuf(..., 0x200)`. A bump allocator on one arena replaces the break (`allocinit`, `alloc`, `inarena`: words of `sname` that hold numbers are not read as symbols).
@@ -2870,7 +2870,7 @@ What differs from the original source besides the K&R to ANSI conversion (each i
 
 ### cparse host version (`host/cc/cparse`, ANSI C)
 
-Taken over anew from `src/cmd/cc/cparse` (same files; `scparse` is the same source with `-DSEG`; `cgram1.y` for `bison -y`, K&R definitions converted by `host/tools/kr2ansi.py`, prototypes in `cpproto.h`). Corpus (`compare/cparse`, `compare/scparse`): 287 of 287 inputs identical for each (cpp output of every C source of the tree, the `.I`, `.D` and `.S` file compared), also built with `-fsanitize=address,undefined`; `-Wall -Wextra` clean. The rules it needed are in `HANDOFF_wega_disasm.md` ("Front end of the compiler"); the places where the original reads outside its data are in the quirks table.
+Taken over anew from `src/cmd/cc/cparse` (same files; `scparse` is the same source with `-DSEG`; `cgram1.y` for `bison -y`, K&R definitions converted by `host/tools/kr2ansi.py`, prototypes in `cpproto.h`). Corpus (`compare/cparse`, `compare/scparse`): 287 of 287 inputs identical for each (cpp output of every C source of the tree, the `.I`, `.D` and `.S` file compared), also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets. The rules it needed are in `HANDOFF_wega_disasm.md` ("Front end of the compiler"); the places where the original reads outside its data are in the quirks table.
 
 
 ## sld: how far the reconstruction is
