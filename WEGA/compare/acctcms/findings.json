@@ -1,0 +1,219 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1r",
+ "binary": "/usr/lib/acct/acctcms",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 188,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III acctcms.c with the WEGA sccsid and expand.c of System III's acct/lib; ccv1r with a KCORE of our own (acctdef.h has one only for pdp11 and vax): the sizes fit but ccmp, kcmp (8 bytes each) and print (4 bytes); not worked on further: not built (owner 2026-12-01, the rule for acct: as acctwtmp)."
+  },
+  "dofile": {
+   "file": "",
+   "orig": "0x00fe",
+   "size_orig": 304,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "enter": {
+   "file": "",
+   "orig": "0x022e",
+   "size_orig": 212,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x00fe",
+    "0x0302"
+   ]
+  },
+  "fixjunk": {
+   "file": "",
+   "orig": "0x0302",
+   "size_orig": 104,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmadd": {
+   "file": "",
+   "orig": "0x036a",
+   "size_orig": 100,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x022e",
+    "0x0302",
+    "0x0548"
+   ]
+  },
+  "squeeze": {
+   "file": "",
+   "orig": "0x03ce",
+   "size_orig": 208,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ccmp": {
+   "file": "",
+   "orig": "0x049e",
+   "size_orig": 62,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "kcmp": {
+   "file": "",
+   "orig": "0x04dc",
+   "size_orig": 62,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ncmp": {
+   "file": "",
+   "orig": "0x051a",
+   "size_orig": 46,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "outputa": {
+   "file": "",
+   "orig": "0x0548",
+   "size_orig": 122,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "print": {
+   "file": "",
+   "orig": "0x05c2",
+   "size_orig": 254,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0548"
+   ]
+  },
+  "outputc": {
+   "file": "",
+   "orig": "0x06c0",
+   "size_orig": 52,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "expand": {
+   "file": "",
+   "orig": "0x06f4",
+   "size_orig": 66,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x00fe"
+   ]
+  },
+  "_fltuse": {
+   "file": "",
+   "orig": "0x0736",
+   "size_orig": 2,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": [],
+   "note": "libc, not own code: fltioc in front of rdwr, the one of acctcon2 (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470; its frames are open, see compare/acctcon2). The libc part has besides libc-v10 a 78-byte strncmp after stty (strncmp/0_1 and the shipped 70) and other members not looked into (gaps of 454, 548, 506, 76 bytes). Open: fltioc, strncmp in no fitting version.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "_inflt": {
+   "file": "",
+   "orig": "0x0738",
+   "size_orig": 836,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "gcvt": {
+   "file": "",
+   "orig": "0x0a7c",
+   "size_orig": 32,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fegcvt": {
+   "file": "",
+   "orig": "0x0a9c",
+   "size_orig": 34,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "_fegcvt": {
+   "file": "",
+   "orig": "0x0abe",
+   "size_orig": 470,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "freopen": {
+   "file": "",
+   "orig": "0x0c94",
+   "size_orig": 40,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x00fe"
+   ],
+   "note": "libc, not own code: freopen (fclose, then _endopen) in front of rdwr."
+  }
+ }
+}

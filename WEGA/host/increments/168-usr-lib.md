@@ -88,7 +88,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] acct/fwtmp (9200, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, the acct rule): own code equal masked (ccv1r); its libc is libc-v13 + fgets (122 bytes) and ctime+getenv (1286), both in no fitting version (findings.json)
 - [x] uucp/uuclean (9752, E707) -- exact (2026-12-01): 32V uuclean.c and sdmail.c (also 3BSD, 4BSD) with the uucp modules of the tree, shipped cc, /lib/libc.a; corpus 9 cases
 - [x] acct/acctdusg (9808, E707) -- open (2026-12-01): source in the tree (System III + sccsid + a cast in swapd), not built (owner, the acct rule): own code equal masked (ccv1r) but inblks; its libc is libc-v13 (endopen 0_5) + fgets, calloc, strncmp, none in a fitting version (findings.json)
-- [ ] acct/acctcms (11162, E707)
+- [x] acct/acctcms (11162, E707) -- open (2026-12-01): source in the tree (System III + sccsid, lib/expand.c), not built (owner, the acct rule): KCORE for the Z8000 not known, ccmp, kcmp, print differ; its libc has the fltioc of acctcon2 and a 78-byte strncmp, in no fitting version (findings.json)
 - [ ] acct/acctprc2 (11710, E707)
 - [ ] acct/acctmerg (12086, E707)
 - [ ] lp (15116, E711)
