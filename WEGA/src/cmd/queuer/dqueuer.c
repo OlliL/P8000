@@ -340,7 +340,7 @@ struct Dstat *ds;
 					off = 0;
 					continue;
 				}
-				if (getlkpid(reqfd, (long)OFF(req, rq_pid) + off, (long)OFF(req, rq_lock) + off) == 0) {
+				if (getlkpid(reqfd, off + (long)OFF(req, rq_pid), off + (long)OFF(req, rq_lock)) == 0) {
 					if (req.rq_state == 5 && req.rq_dsptime - time(0) > 10) {
 						req.rq_state = 6;
 						lseek(reqfd, off + (long)OFF(req, rq_state), 0);

@@ -145,6 +145,7 @@ Rules of the target:
 
 ## Not part of it
 
+- 2026-12-01 (owner): optim 2.5 keeps OLD_D68 under PASS3 (codgen vq: x-x of two constants stays, dqueuer); the switch is in the condition of the x-x rule itself, which no walk in front of optim or behind it can reach (the second optim of a condition sees ICON - ICON again).
 - lint1, lint2 (later members of the tree).
 - The consolidation of the switches (the gopt handoff, steps 10 to 12: host/OLDCC_LOG.md, 2026-11-22), except moving a switch's code out of mip.
 

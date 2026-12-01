@@ -249,7 +249,7 @@ char *prog;
 				printf("%-14s %-8s ", buf, req.rq_b5 ? "" : req.rq_x32);
 				switch (req.rq_state) {
 				case 6:
-					if (getlkpid(fd, (long)OFF(req, rq_pid) + off, (long)OFF(req, rq_lock) + off))
+					if (getlkpid(fd, off + (long)OFF(req, rq_pid), off + (long)OFF(req, rq_lock)))
 						printf("RUNNING ");
 					else
 						printf("READY   ");

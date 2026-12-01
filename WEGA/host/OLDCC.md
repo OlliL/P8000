@@ -72,6 +72,7 @@ register variables: "slots" (as many never used frame words as saved registers: 
 | 08/11/83 | packed | csh | v1 (last packed one) |
 | 08/22/83 .. 09/01/83 | padded | sh service.c, kdb, fsdb | vm (sh service.c by ccvm, the rest of sh by v1; fsdb, kdb measured: vm (2026-11-30)) |
 | 09/09/83 and later | padded | troffv7, adb 09/83, setlp 10/25, sld 10/27, ps 11/83 | shipped (D1 loose) |
+| 09/12/83 (crt0 3.2) | padded | dqueuer (nq, xq, lpr: the same idiom) | vq (the shipped passes with the codgen of OLD_D68) |
 | 11/16/83 .. 11/18/83 (SCCS lines `87wega3.2`) | padded | ar, cmp, cpio, diff, du, egrep, fsck, getfile, grep, mail, make, nl, nm, pr, putfile, remote, ttyconfig, who | vm (D1 register slots; fsck measured 2026-11-30, the shipped cc misses its frame words) |
 | 02/28/84 (SCCS line overwritten) | padded | local | vz (a Zilog binary: the cparse and libc of 1984, those of ZEUS 3.21) |
 | no stamp, built late | packed | cparse, scparse, codgen, scodgen (sources 10/06/83), popt, spopt, gopt (03/83), cpp, find 10/83, upkeep 11/83 | v0p for the passes and cpp; upkeep measured 2026-12-01: v0p with the shipped headers, its libc-v7 members ccv0p |
@@ -228,6 +229,13 @@ binary; of the passes only the cparse makes a difference (the ZEUS cparse with t
 lines that make no bytes (`.data` at the head, the order of `sp`, `fp`, an `.even` behind each initialised item): not modelled.
 Measured: local.c and three test files with every kind of static (char, char arrays, structs, pointers, float, double, long,
 short, unsigned, unions, enums, statics of a function) give the object of the ZEUS cparse.
+
+### vq: the codgen of the spooler programs (09/12/83)
+
+dqueuer (09/12/83, crt0 3.2, padded, D1 loose: the shipped generation) subtracts the frame offsets of `OFFSET` of a first
+member at run time, which no other codgen of WEGA does (D68). `ccvq` (`-DOLD_VQ` in `src/cmd/cc`, `build/nonsegvq`) runs
+the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen (built as `build/nonseg`) with `OLD_D68`. Its
+users: dqueuer (nq, xq and lpr have the same idiom in setstat of icom.c).
 
 ### The old scc of cas
 
@@ -885,6 +893,18 @@ v1l `OLD_D67S` (lcl3.c gswitch, with OLD_D67): the register of the switch value,
 behind the bodies, is taken there (busy), so OLD_D67 does not give it back with its free mate (lex space: the table address in
 the free r7, `cpir r6,@r7,r2`); when the bodies have given it back (usescape: the `||` and the temporaries), the dispatch takes rr2
 (`cpir r6,@r2,r3`). In the bodies OLD_D67 gives the idle TEMP back (usescape `c -= '0'` in r2, not r7). OLD_D2T without its getreg.
+
+### D68 x - x of two constants stays
+
+vq `OLD_D68` (codgen, the x-x rule of the MINUS case of mip/optim.2.5 under PASS3; an exception in mip, increment 155):
+`x - x` is not taken for 0 when both operands are constants (ICON). The frame offsets of `OFFSET(s, m)` of the first member
+(`(char *)&s.m - (char *)&s`, after `(x+a)-(x+b)` an ICON K - ICON K; in a condition the tree goes through optim again as
+that) are subtracted at run time: `ld r3,#K; sub r3,#K`, which popt writes `sub r3,r3`. With the offset on the right
+of the long addend (`off + (long)OFF(s, m)`) the argument is built in its pair at once (`ld r5,r3; exts rr4; addl
+rr4,off`), as the original; `(long)OFF + off` builds it in another pair and moves it. Witnesses: dqueuer dispatch,
+backmgr, summary, setstat (the only places of the idiom in WEGA: dqueuer, nq, xq, lpr). No source form replaces it
+(about 190 measured, OLDCC_LOG.md 2026-12-01): every compiler of WEGA folds the pair. Every other codgen build is
+byte-identical with and without it.
 
 ### Switches without a class of their own
 

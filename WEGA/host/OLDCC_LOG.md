@@ -2913,3 +2913,15 @@ already as ICON - ICON). Measured with test builds of codgen (scratch, not commi
   addl rr4,off`); setstat (no `+ off`) goes through rr2 in the original too. So the codgen of dqueuer differs in more than
   the rule: open. dispatch has the same form at 0x09d4.
 Not decided: a compiler of its own for dqueuer (nq, xq) is the owner's.
+
+## 2026-12-01 dqueuer: OLD_D68 (codgen vq) for OFF of the first member
+
+Owner: no source form, a codgen of its own. The test codgen without the x-x rule after the rebuild of (x+a)-(x+b) only
+leaves the condition context folded (optim runs again on ICON - ICON); without the rule for two ICONs (now OLD_D68)
+setstat is exact, and with `off + (long)OFF(...)` (the offset on the right, as `boff + (long)OFF(req, rq_state)` of
+backmgr, exact before) dispatch 0x09d4, backmgr 0x1dd4 and summary 0x2fb4 too: the argument is then built in rr4 at once
+(raw codgen: `ld r4,#K; sub r4,#K; ld r7,r4; exts rr6; addl; ldl rr4,rr6` against the original `ld r3; sub r3; ld r5,r3;
+exts rr4; addl rr4`). Every codgen build of src/cmd/cc/codgen (old, nonseg, seg) byte-identical with and without the
+change but nonsegvq. Source forms measured before (about 190, none): casts of every kind on either side, masks, + 0,
+- 0, * 1, | 0, comma, ?:, unary - and ~, the second member as a detour, unions, an array of one struct, ->, &*, (&x)[0];
+ccvm, ccvz, ccv1, ccv0p fold too.

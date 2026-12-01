@@ -52,7 +52,7 @@ struct request *rp;
 	signal(5, 1);
 	signal(4, 1);
 	signal(15, bkterm);
-	setpid(bestfd, (long)OFF(req, rq_pid) + boff, d->d_back, "request file");
+	setpid(bestfd, boff + (long)OFF(req, rq_pid), d->d_back, "request file");
 	if (getstat(fd, &ds))
 		qlog(123, "cant get status of device", 0);
 	if (setstat(fd, 6, 0, time(0)))

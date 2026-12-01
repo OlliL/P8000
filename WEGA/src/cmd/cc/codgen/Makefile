@@ -22,7 +22,7 @@ CRT0MODE =
 NONSEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 SEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 ALL_TARGETS = build/nonseg/codgen build/seg/scodgen
-OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1q/codgen build/nonsegv1r/codgen build/nonsegv1l/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen
+OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1q/codgen build/nonsegv1r/codgen build/nonsegv1l/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen build/nonsegvq/codgen
 
 all: $(ALL_TARGETS)
 
@@ -62,6 +62,10 @@ build/nonsegvl/codgen: crt0.o FORCE
 build/segvl/scodgen: crt0.o FORCE
 	cd build/segvl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VL"
 
+# vq: the shipped codgen (built as build/nonseg) with OLD_D68, for the spooler programs dqueuer, nq, xq, lpr
+build/nonsegvq/codgen: crt0.o FORCE
+	cd build/nonsegvq ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CFLAGS="$(CFLAGS) -DOLD_D68"
+
 build/segvk/scodgen: crt0.o FORCE
 	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"
 
@@ -96,6 +100,8 @@ oldinstall: $(OLD_TARGETS)
 	[ -d $(PREFIX)/lib/vl ] || mkdir $(PREFIX)/lib/vl
 	cp build/nonsegvl/codgen $(PREFIX)/lib/vl/codgen
 	cp build/segvl/scodgen $(PREFIX)/lib/vl/scodgen
+	[ -d $(PREFIX)/lib/vq ] || mkdir $(PREFIX)/lib/vq
+	cp build/nonsegvq/codgen $(PREFIX)/lib/vq/codgen
 
 #################
 # CRT0 Target

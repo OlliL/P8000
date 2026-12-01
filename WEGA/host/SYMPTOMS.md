@@ -230,7 +230,7 @@ Remedy:
   4. `t == STRTY ? (int)dimtab[s+1] : 0` (the conversion in the then arm; cparse instk); if/else in place of `?:` for
      constants written to the frame (`ld 8(r15),#1`, `clr`; codgen); `return (a && b)` gives the `ldk r2,#0` of the
      value (cparse treeeq).
-  5. Not solved (dqueuer, 2026-12-01): the original has `ld r2,#K; sub r2,r2; ld r5,r2; exts rr4` for `OFFSET(s, m)` of the
+  5. Solved by a compiler (dqueuer, 2026-12-01, OLDCC.md D68, ccvq) after no source form did it: the original has `ld r2,#K; sub r2,r2; ld r5,r2; exts rr4` for `OFFSET(s, m)` of the
      FIRST member of a frame struct (x - x of two equal frame ICONs, the left load stays), every other member gives
      `ld r2,#K+n; sub r2,#K` (as ours). All our compilers (shipped cc, ccv0, v0p, v0a, v1, v1c, v1l, v1q, v1r, vc, vl, vm, vz) fold
      the equal pair to `ldk r5,#0`; no form of about 250 measured does it: `(char *)&s.m - (char *)&s` with every cast
@@ -239,7 +239,8 @@ Remedy:
      original is OFFSET of `<spool.h>` (`(off_t)((char *)&(struct.item) - (char *)&struct)`), the structs Dstat and ippid.
      The `sub r2,r2` is popt's form of `sub r2,#K` (no -O: `ld r2,#K; sub r2,#K`): the codgen of the original does not
      fold ICON K - ICON K; a test codgen without the x-x rule for ICONs gives setstat, not the register pair of
-     `(long)OFF(s, first) + off` (`OLDCC_LOG.md`, 2026-12-01).
+     `(long)OFF(s, first) + off` (`OLDCC_LOG.md`, 2026-12-01). With `OLD_D68` and the offset on the right of the
+     long addend (`off + (long)OFF(s, first)`) every place is exact.
 Examples (16, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse defid, cparse
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned

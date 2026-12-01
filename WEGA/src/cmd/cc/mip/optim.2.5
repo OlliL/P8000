@@ -127,7 +127,13 @@ optim(p) register NODE *p; {
 		minus1:
 			if( LO(p) == MINUS ) goto minus2;
 			}
+# if defined(PASS3) && defined(OLD_D68)
+		/* (OLD_D68: codgen vq, an exception in mip: host/increments/155) x-x of two constants stays: the frame
+		   offsets of OFFSET(s, first member) are subtracted at run time (dqueuer, nq, xq, lpr) */
+		if( treeeq( p->in.left, p->in.right ) && p->in.type != FLOAT && p->in.type != DOUBLE && p->in.left->in.op != ICON ){
+# else
 		if( treeeq( p->in.left, p->in.right ) && p->in.type != FLOAT && p->in.type != DOUBLE ){
+# endif
 			tfree( p->in.left );
 			tfree( p->in.right );
 			p->in.op = ICON;
