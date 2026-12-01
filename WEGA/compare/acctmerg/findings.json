@@ -1,0 +1,163 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "?",
+ "binary": "/usr/lib/acct/acctmerg",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0042": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 284,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "f015e": {
+   "file": "",
+   "orig": "0x015e",
+   "size_orig": 116,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f01d2": {
+   "file": "",
+   "orig": "0x01d2",
+   "size_orig": 142,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0260": {
+   "file": "",
+   "orig": "0x0260",
+   "size_orig": 184,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x01d2"
+   ]
+  },
+  "f0318": {
+   "file": "",
+   "orig": "0x0318",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01d2"
+   ]
+  },
+  "f0342": {
+   "file": "",
+   "orig": "0x0342",
+   "size_orig": 210,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01d2"
+   ]
+  },
+  "f0414": {
+   "file": "",
+   "orig": "0x0414",
+   "size_orig": 144,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0318"
+   ]
+  },
+  "f04a4": {
+   "file": "",
+   "orig": "0x04a4",
+   "size_orig": 46,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x01d2"
+   ]
+  },
+  "_fltuse": {
+   "file": "",
+   "orig": "0x04d2",
+   "size_orig": 2,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": [],
+   "note": "libc, not own code: fltioc in front of rdwr, the one of acctcon2 (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470; its frames are open, see compare/acctcon2). The libc part has besides libc-v13 a 78-byte strncmp (strncmp/0_1 and the shipped 70) and other members not looked into. Open: fltioc, strncmp in no fitting version; the own code is not compared (owner 2026-12-01, the rule for acct: as acctwtmp).",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "_inflt": {
+   "file": "",
+   "orig": "0x04d4",
+   "size_orig": 836,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "gcvt": {
+   "file": "",
+   "orig": "0x0818",
+   "size_orig": 32,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fegcvt": {
+   "file": "",
+   "orig": "0x0838",
+   "size_orig": 34,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "_fegcvt": {
+   "file": "",
+   "orig": "0x085a",
+   "size_orig": 470,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  }
+ }
+}

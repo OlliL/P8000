@@ -1,0 +1,272 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "?",
+ "binary": "/usr/lib/acct/acctprc1",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0042": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 400,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "f01d2": {
+   "file": "",
+   "orig": "0x01d2",
+   "size_orig": 38,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f01f8": {
+   "file": "",
+   "orig": "0x01f8",
+   "size_orig": 312,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0330": {
+   "file": "",
+   "orig": "0x0330",
+   "size_orig": 158,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x01d2"
+   ]
+  },
+  "f03ce": {
+   "file": "",
+   "orig": "0x03ce",
+   "size_orig": 386,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0550": {
+   "file": "",
+   "orig": "0x0550",
+   "size_orig": 104,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "f05b8": {
+   "file": "",
+   "orig": "0x05b8",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "f05f4": {
+   "file": "",
+   "orig": "0x05f4",
+   "size_orig": 46,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "f0622": {
+   "file": "",
+   "orig": "0x0622",
+   "size_orig": 66,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0664": {
+   "file": "",
+   "orig": "0x0664",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "f069e": {
+   "file": "",
+   "orig": "0x069e",
+   "size_orig": 70,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "f06e4": {
+   "file": "",
+   "orig": "0x06e4",
+   "size_orig": 114,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x01d2"
+   ]
+  },
+  "f0756": {
+   "file": "",
+   "orig": "0x0756",
+   "size_orig": 46,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x06e4"
+   ]
+  },
+  "f0784": {
+   "file": "",
+   "orig": "0x0784",
+   "size_orig": 34,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x06e4",
+    "0x0756"
+   ]
+  },
+  "f07a6": {
+   "file": "",
+   "orig": "0x07a6",
+   "size_orig": 20,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0756"
+   ]
+  },
+  "f07ba": {
+   "file": "",
+   "orig": "0x07ba",
+   "size_orig": 56,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x07f2"
+   ]
+  },
+  "f07f2": {
+   "file": "",
+   "orig": "0x07f2",
+   "size_orig": 178,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0756"
+   ]
+  },
+  "_fltuse": {
+   "file": "",
+   "orig": "0x08a4",
+   "size_orig": 2,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": [],
+   "note": "libc, not own code: fltioc in front of rdwr, the one of acctcon2 (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470; its frames are open, see compare/acctcon2). The libc part has besides libc-v13 a 78-byte strncmp (strncmp/0_1 and the shipped 70) and other members not looked into. Open: fltioc, strncmp in no fitting version; the own code is not compared (owner 2026-12-01, the rule for acct: as acctwtmp).",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "_inflt": {
+   "file": "",
+   "orig": "0x08a6",
+   "size_orig": 836,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "gcvt": {
+   "file": "",
+   "orig": "0x0bea",
+   "size_orig": 32,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fegcvt": {
+   "file": "",
+   "orig": "0x0c0a",
+   "size_orig": 34,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "_fegcvt": {
+   "file": "",
+   "orig": "0x0c2c",
+   "size_orig": 470,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0e7c": {
+   "file": "",
+   "orig": "0x0e7c",
+   "size_orig": 78,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x0784"
+   ],
+   "note": "libc (not identified), 78 bytes in front of rdwr."
+  },
+  "fgets": {
+   "file": "",
+   "orig": "0x0e02",
+   "size_orig": 122,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x07f2"
+   ],
+   "note": "libc: fgets, 122 bytes (as fwtmp; fgets/0_1 120), in front of rdwr."
+  }
+ }
+}
