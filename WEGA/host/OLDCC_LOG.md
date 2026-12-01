@@ -2896,3 +2896,20 @@ tcc of an `&&` on the left of a `||` comes only at the root of a condition: cons
 cc (no tcc form), ccv1l (frames). The owner chose an assembler file over a new driver: doscan/0_3.s, made by that codgen.
 scanf, ungetc, tolower and endopen 0_6 of the same program: ccv1r (their frames); endopen 0_6 is the source 0_3.c
 (that of cat and mkstr, 10/82 .. 11/82, LIBC_MEMBERS.md), not that of 0_5 (from 01/83 on).
+
+## 2026-12-01 dqueuer: OFF of the first member (x - x of two frame ICONs)
+
+The OFF(s, m) of the first member in dqueuer (backmgr, summary, setstat; S-EXPR-FOLD 5) is no fold of the original
+compiler: `ld r2,#K; sub r2,r2` is popt's form of `ld r2,#K; sub r2,#K` (cc -S without -O shows it), so the codgen of
+the original leaves ICON K - ICON K as it is. The shipped codgen folds it in optim (mip/optim.2.5, MINUS: the
+`(x+a)-(x+b)` rule makes a - b of the frame offsets, then `treeeq` gives 0; in a condition the tree passes optim again,
+already as ICON - ICON). Measured with test builds of codgen (scratch, not committed; the unchanged copy gives
+/lib/codgen byte for byte) under Z8K_OVERLAY with the shipped cpp, cparse, popt:
+- x-x not after the rebuild of (x+a)-(x+b) only: setstat exact (70 of 70); summary still `ldk r5,#0` (the condition
+  context, `if (getlkpid(...))`).
+- x-x not for two ICONs in PASS3 (`OLD_DXF` in the test): setstat exact; summary, backmgr compute K - K, but the
+  argument `(long)OFF(s, first) + off` is built in another pair and moved (`ld r4,#K; sub r4,r4; ld r3,r4; exts rr2;
+  addl rr2,off; ldl rr4,rr2`), where the original builds it in rr4 at once (`ld r2,#K; sub r2,r2; ld r5,r2; exts rr4;
+  addl rr4,off`); setstat (no `+ off`) goes through rr2 in the original too. So the codgen of dqueuer differs in more than
+  the rule: open. dispatch has the same form at 0x09d4.
+Not decided: a compiler of its own for dqueuer (nq, xq) is the owner's.

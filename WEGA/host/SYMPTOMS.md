@@ -237,6 +237,9 @@ Remedy:
      (int, long, unsigned, char *, int *), a struct or array first member, `&s.a.b` through a typedef struct, pointer or
      array bases, `+ 0`, a variable on both sides. Only `int *` operands give a late `sub r4,r4; sra r4,#1`. The macro of the
      original is OFFSET of `<spool.h>` (`(off_t)((char *)&(struct.item) - (char *)&struct)`), the structs Dstat and ippid.
+     The `sub r2,r2` is popt's form of `sub r2,#K` (no -O: `ld r2,#K; sub r2,#K`): the codgen of the original does not
+     fold ICON K - ICON K; a test codgen without the x-x rule for ICONs gives setstat, not the register pair of
+     `(long)OFF(s, first) + off` (`OLDCC_LOG.md`, 2026-12-01).
 Examples (16, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse defid, cparse
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
