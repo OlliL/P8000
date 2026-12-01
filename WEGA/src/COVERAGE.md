@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 60 | 0 | 0 | 0 | 7 |
+| [etc](#etc) | 67 | 63 | 3 | 0 | 0 | 1 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 993 | 0 | 8 | 120 | 76 |
+| **all** | 1197 | 996 | 3 | 8 | 120 | 70 |
 
 <a id="root"></a>
 ## root
@@ -164,16 +164,16 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/GETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
 | `etc/INIT` | binary E707 | `src/cmd` | exact | cc | libc.a |
 | `etc/UGETT1` | text | `src/cmd/UGETT1.sh` | exact | - | - |
-| `etc/UGETTY` | binary E711 | - | todo | D12 mixed, D1 loose | - |
+| `etc/UGETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
 | `etc/adduser` | text | `src/cmd/adduser.sh` | exact | - | - |
 | `etc/checklist` | text | `src/etc/checklist` | exact | - | - |
-| `etc/chmog` | binary E707 | - | todo | D12 old, D1 slots | - |
-| `etc/chog` | binary E707 | - | todo | D12 old, D1 slots | - |
+| `etc/chmog` | binary E707 | `src/cmd/chmog.c` | partial | ccv1 | libc-v6.a |
+| `etc/chog` | binary E707 | `src/cmd` | partial | cc | libc.a |
 | `etc/chroot` | binary E707 | `src/cmd/chroot.c` | exact | ccv1 | libc-v4.a |
 | `etc/clri` | binary E707 | `src/cmd/clri.c` | exact | ccv0 | libc-v1.a |
 | `etc/cron` | binary E707 | `src/cmd/cron.c` | exact | ccv0 | libc-v1.a |
 | `etc/cshprofile` | text | `src/etc/cshprofile` | exact | - | - |
-| `etc/datem` | binary E707 | - | todo | D12 old, D1 slots | - |
+| `etc/datem` | binary E707 | `src/cmd/datem.c` | exact | ccv1 | libc-v6.a |
 | `etc/dcheck` | binary E707 | `src/cmd/dcheck.c` | exact | ccv0 | libc-v1.a |
 | `etc/default/dos` | text | `src/etc/default/dos` | exact | - | - |
 | `etc/devnm` | binary E707 | `src/cmd/devnm.c` | exact | ccv1 | libc-v4.a |
@@ -216,7 +216,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/rmuser` | text | `src/cmd/rmuser.sh` | exact | - | - |
 | `etc/setlp` | binary E707 | `src/cmd/setlp.c` | exact | cc | libc-v12.a |
 | `etc/setmnt` | binary E707 | `src/cmd/setmnt.c` | exact | ccv1 | libc-v9.a |
-| `etc/shut` | binary E707 | - | todo | D12 old?, D1 loose | - |
+| `etc/shut` | binary E707 | `src/cmd/shut.c` | exact | ccv1 | libc-v13.a |
 | `etc/sysgen` | text | `src/cmd/sysgen.sh` | exact | - | - |
 | `etc/termcap` | text | `src/etc/termcap` | exact | - | - |
 | `etc/ttyconfig` | binary E707 | `src/cmd/ttyconfig.c` | exact | ccvm | libc.a |
@@ -225,7 +225,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/umount` | binary E707 | `src/cmd/umount.c` | exact | ccv1 | libc-v9.a |
 | `etc/unlink` | binary E707 | `src/cmd/unlink.c` | exact | ccv0 | libc-v1.a |
 | `etc/update` | binary E707 | `src/cmd/update.c` | exact | ccv1 | libc-v9.a |
-| `etc/upkeep` | binary E707 | - | todo | D12 old, D1 tight | - |
+| `etc/upkeep` | binary E707 | `src/cmd/upkeep.c` | partial | ccv0p | libc-v7.a |
 | `etc/wall` | binary E707 | `src/cmd/wall.c` | exact | ccv0 | libc-v1.a |
 | `etc/whois` | text | `src/etc/whois` | exact | - | - |
 
