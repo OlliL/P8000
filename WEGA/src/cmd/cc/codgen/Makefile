@@ -62,9 +62,11 @@ build/nonsegvl/codgen: crt0.o FORCE
 build/segvl/scodgen: crt0.o FORCE
 	cd build/segvl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VL"
 
-# vq: the shipped codgen (built as build/nonseg) with OLD_D68, for the spooler programs dqueuer, nq, xq, lpr
+# vq: the shipped codgen (built as build/nonseg, by ccv0p) with OLD_D68, for the spooler programs dqueuer, nq, xq, lpr;
+# VQCC: stage1 of src/Makefile, before ccv0p exists, builds it by cc (stage2 builds it again by ccv0p)
+VQCC = $(CC)
 build/nonsegvq/codgen: crt0.o FORCE
-	cd build/nonsegvq ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CFLAGS="$(CFLAGS) -DOLD_D68"
+	cd build/nonsegvq ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="$(VQCC)" CFLAGS="$(CFLAGS) -DOLD_D68"
 
 build/segvk/scodgen: crt0.o FORCE
 	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"
