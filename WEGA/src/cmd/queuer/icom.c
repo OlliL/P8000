@@ -1,12 +1,14 @@
 static char sccsid[] = "@[$]icom.c\t2.3  09/12/83 22:16:37 - 87wega3.2";
 
 /*
- * icom.c: what dqueuer, nq and xq share: the locks of the files (lkdata), the log file, the status of a device, the
+ * icom.c: what dqueuer, nq and xq share: the sequence number of the requests and the pid of the running dqueuer (seqno,
+ * getlkpid, signalq; errors in errno), the locks of the files (lkdata), the log file, the status of a device, the
  * removal of a request from its request file, a list of files to remove. No source is known: written from the binary.
  */
 
 #include <stdio.h>
 #include <time.h>
+#include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/lockblk.h>
@@ -15,6 +17,128 @@ static char sccsid[] = "@[$]icom.c\t2.3  09/12/83 22:16:37 - 87wega3.2";
 struct tm *localtime();
 long time(), lseek();
 char *malloc(), *strcpy(), *strcat(), *strncpy();
+
+extern int errno;
+extern int acffd;
+
+seqno(n)
+int n;
+{
+	struct acfhdr h;
+	struct lockblk lk;
+
+	if (openacf()) {
+		errno = 1;
+		return (-1);
+	}
+	lk.lklen = 2L;
+	lk.lkoff = (long)OFF(h, h_seq);
+	lk.lkwhnce = 0;
+	if (lkdata(acffd, LKEXCLUSIVE | LKEXP, &lk) == -1L) {
+		errno = 2;
+		return (-1);
+	}
+	lk.lklen = 2L;
+	lk.lkoff = (long)OFF(h, h_count);
+	lk.lkwhnce = 0;
+	if (lkdata(acffd, LKEXCLUSIVE | LKEXP, &lk) == -1L) {
+		errno = 2;
+		return (-1);
+	}
+	lseek(acffd, (long)OFF(h, h_seq), 0);
+	if (read(acffd, &h.h_seq, 2) != 2) {
+		errno = 2;
+		return (-1);
+	}
+	lseek(acffd, (long)OFF(h, h_count), 0);
+	if (read(acffd, &h.h_count, 2) != 2) {
+		errno = 2;
+		return (-1);
+	}
+	h.h_seq += n == 1 ? 1 : 0;
+	h.h_count += n;
+	if (h.h_count <= 0)
+		countreq(&h.h_seq, &h.h_count);
+	lseek(acffd, (long)OFF(h, h_seq), 0);
+	if (write(acffd, &h.h_seq, 2) != 2) {
+		errno = 2;
+		return (-1);
+	}
+	lseek(acffd, (long)OFF(h, h_count), 0);
+	if (write(acffd, &h.h_count, 2) != 2) {
+		errno = 2;
+		return (-1);
+	}
+	lk.lklen = 2L;
+	lk.lkoff = (long)OFF(h, h_count);
+	lk.lkwhnce = 0;
+	unlk(acffd, LKEXP, &lk);
+	lk.lklen = 2L;
+	lk.lkoff = (long)OFF(h, h_seq);
+	lk.lkwhnce = 0;
+	unlk(acffd, LKEXP, &lk);
+	return (h.h_seq);
+}
+
+getlkpid(fd, off, lkoff)
+int fd;
+long off, lkoff;
+{
+	int pid, n;
+	struct lockblk lk, lk2;
+	int ret;
+
+	lk2.lklen = 2L;
+	lk2.lkoff = lkoff;
+	lk2.lkwhnce = 0;
+	if (lkdata(fd, LKEXCLUSIVE | LKEXP, &lk2) == -1L) {
+		errno = 1;
+		return (0);
+	}
+	ret = 0;
+	lk.lklen = 2L;
+	lk.lkoff = off;
+	lk.lkwhnce = 0;
+	if (lkdata(fd, LKEXCLUSIVE | LKNOBLOCK | LKEXP, &lk) == -1L) {
+		if (errno != 13)
+			ret = 2;
+		else {
+			lseek(fd, off, 0);
+			if (read(fd, &pid, 2) != 2)
+				ret = 3;
+			else if (pid == 0)
+				ret = 5;
+		}
+	} else {
+		unlk(fd, LKEXP, &lk);
+		ret = 6;
+	}
+	unlk(fd, LKEXP, &lk2);
+	if (errno = ret)
+		return (0);
+	return (pid);
+}
+
+signalq(hp)
+struct acfhdr *hp;
+{
+	struct acfhdr h;
+
+	if (openacf()) {
+		errno = 1;
+		return (-1);
+	}
+	if (hp->h_pid = getlkpid(acffd, (long)OFF(h, h_pid), (long)OFF(h, h_lock))) {
+		if (kill(hp->h_pid, SIGEMT)) {
+			errno = 4;
+			return (-1);
+		}
+		errno = 0;
+	}
+	if (errno)
+		return (-1);
+	return (0);
+}
 
 /* write the pid of this process at off of the file fd and lock it */
 setpid(fd, off, prog, file)

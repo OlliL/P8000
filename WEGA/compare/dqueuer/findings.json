@@ -337,7 +337,7 @@
    "callers": []
   },
   "seqno": {
-   "file": "acfdigest.c",
+   "file": "icom.c",
    "orig": "0x33d4",
    "size_orig": 470,
    "status": "exact",
@@ -347,7 +347,7 @@
    ]
   },
   "getlkpid": {
-   "file": "acfdigest.c",
+   "file": "icom.c",
    "orig": "0x35aa",
    "size_orig": 232,
    "status": "exact",
@@ -362,7 +362,7 @@
    ]
   },
   "signalq": {
-   "file": "acfdigest.c",
+   "file": "icom.c",
    "orig": "0x3692",
    "size_orig": 118,
    "status": "exact",
@@ -468,12 +468,12 @@
    "file": "icom.c",
    "orig": "0x3b70",
    "size_orig": 436,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1d8c"
    ],
-   "note": "Equal with masked addresses except the call of seqno (acfdigest.c): the original has `calr`, ours `call`. The cc gives calr only for a function of the same file (every other call across the files of dqueuer is a call); cause unknown.",
+   "note": "Its calr to seqno sets the module boundary: icom.c starts with seqno, getlkpid, signalq (not acfdigest.c, after catch); they use no data, so the data cannot tell. nq and xq have the same calr with the same distance.",
    "symptoms": [
     "S-JUMP-FORM"
    ]

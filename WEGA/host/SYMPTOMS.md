@@ -454,12 +454,16 @@ Remedy: the number of jumps behind a statement decides (sucomp); `m->reg = n->re
 Examples (14, generated): adb runpcs, cas setsym, codgen tsuffix, codgen sucomp, codgen argscan, codgen newnode, gopt
 
 ### S-JUMP-FORM  jp against jr, call against calr
-Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17,
+Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17, module boundary,
   defined in the same file, jr against jp, scc
 Seen: `jp` where ours has `jr`, `call` where `calr` would reach.
 Cause: the old cas (`/lib/old/cas`, D17) decides the long forms; `calr` reaches only a function of the same assembly file.
 Remedy: the cas of the version (v0, v0a, v0p, vc: the old one); a backward `call` in reach means another file: split the
   module (sputc, typeof).
+  The other way round: a `calr` across what looked like a module boundary means the boundary lies elsewhere (cas makes
+  calr only for a label of the same assembly, `jpr.c`; cas takes one source file, and two `static sccsid` cannot share
+  one C file): move the functions between the files. Functions without data (no strings, no statics) can sit on either
+  side of the sccsid of the next module (dqueuer: seqno, getlkpid, signalq belong to icom.c, found by delreq's calr).
   Also: scc: whether a variable is defined in the same file changes a `jr` into a `jp` in some places (sld, `ext.c`);
   the file that defines a variable can be found by this.
 Examples (9, generated): bc xbundle, cparse yylex, cparse sputc, gopt itfind, login typeof, popt rmove, scodgen zzzcode,
