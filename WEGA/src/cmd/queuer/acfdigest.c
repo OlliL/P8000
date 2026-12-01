@@ -199,7 +199,7 @@ int n;
 	h.h_seq += n == 1 ? 1 : 0;
 	h.h_count += n;
 	if (h.h_count <= 0)
-		fixseq(&h.h_seq, &h.h_count);
+		countreq(&h.h_seq, &h.h_count);
 	lseek(acffd, (long)OFF(h, h_seq), 0);
 	if (write(acffd, &h.h_seq, 2) != 2) {
 		errno = 2;

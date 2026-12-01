@@ -116,6 +116,15 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 |---|---|---|---|
 | a directory opened and then written (a file created in it) is read with the new entry, as the kernel reads the directory file | the reads of the open directory give its entries as they were at the open: upkeep -i creates .contents after the open of the directory and does not list it | upkeep: the cases make .contents before -i (an empty file), so that it is there at the open | the directory read at each read(2), not at open |
 
+### dqueuer: processes of a daemon (entered 2026-12-01)
+
+| Feature | Emulator today | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| a daemon that outlives its step (`dqueuer` forks and the parent exits 0; the child runs for ever) | not measured: a case ends with its step; no case starts the daemon | dqueuer without option and with -r: the active configuration file, the start, the devices reset | a step that leaves a process behind, which a later step of the case signals and which the runner ends at the end of the case |
+| signals between processes of a case (kill of the pid in the active configuration file: SIGUSR1 = reparse, SIGTERM = end, SIGEMT = wake) | `signal:` reaches the process group of the step only | dqueuer -k, -r with a running daemon; nq and xq wake it | a `kill` of a process of an earlier step, by the pid that the program wrote into a file |
+| locks by `lkdata` between processes (getlkpid: who holds the lock of a request, a device, the active configuration file) | not measured | dqueuer (sched, dispatch, backmgr, summary -> "RUNNING"), nq, xq | the lock table of the kernel as the programs see it |
+| a backend started by the grandchild (fork, setuid, execv of /usr/lib/lp on /dev/lp) | no /dev/lp (see New devices) | dqueuer backmgr: the printing of a request, the mail to the user | lp or a device with a backend of the machine file |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of

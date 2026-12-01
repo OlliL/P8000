@@ -1,0 +1,45 @@
+# The cases of the corpus of dqueuer (compare/dqueuer/corpus.py); the format: host/recon/casefile.py. src = src/cmd/queuer
+# (written from the binary); the man page: src/man/manM/dqueuer.M (-r -n -k). No daemon runs here.
+
+== two-arguments
+# src: more than one argument: the usage, exit(-1)
+-- case
+step: dqueuer -n -r
+expect: exit 255
+expect: output contains "usage: dqueuer [-nrk]"
+
+== no-dash
+# src: an argument that does not start with '-'
+-- case
+step: dqueuer r
+expect: exit 255
+expect: output contains "'-' expected: r"
+
+== long-option
+# src: more than one letter after the dash
+-- case
+step: dqueuer -rn
+expect: exit 255
+expect: output contains "invalid option: rn"
+
+== bad-option
+# src: a letter that is no option
+-- case
+step: dqueuer -x
+expect: exit 255
+expect: output contains "invalid option: x"
+
+== kill-without-dqueuer
+# man: -k ends the running dqueuer; there is no active configuration file in the tree
+-- case
+step: dqueuer -k
+expect: exit 255
+expect: output contains "cannot find dqueuer"
+
+== summary
+# man: -n prints a summary of /usr/spool/queuer/config, without a daemon
+-- case
+step: dqueuer -n
+expect: exit 0
+expect: output contains "Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS"
+expect: output contains "/usr/lib/lp"
