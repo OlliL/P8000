@@ -1,0 +1,219 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/lib/diff3prog",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "readin": {
+   "file": "",
+   "orig": "0x0124",
+   "size_orig": 360,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "number": {
+   "file": "",
+   "orig": "0x028c",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0124"
+   ]
+  },
+  "digit": {
+   "file": "",
+   "orig": "0x02d2",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x028c",
+    "0x02ea"
+   ]
+  },
+  "getchange": {
+   "file": "",
+   "orig": "0x02ea",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0124"
+   ]
+  },
+  "getline": {
+   "file": "",
+   "orig": "0x0310",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ea",
+    "0x0706"
+   ],
+   "note": "System III diff3prog.c with the WEGA sccsid; ccv0 (-:a-H), the stdio.h of the time (src/head/oldv7: getc tests --_cnt>=0 first, *_ptr++&0377 with extsb, and); the stdio.h of the tree gives 4 bytes less.",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
+  },
+  "merge": {
+   "file": "",
+   "orig": "0x037c",
+   "size_orig": 638,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "separate": {
+   "file": "",
+   "orig": "0x05fa",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c"
+   ]
+  },
+  "change": {
+   "file": "",
+   "orig": "0x0610",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c",
+    "0x06c8"
+   ]
+  },
+  "prange": {
+   "file": "",
+   "orig": "0x0670",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0610",
+    "0x093e"
+   ]
+  },
+  "keep": {
+   "file": "",
+   "orig": "0x06c8",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c"
+   ]
+  },
+  "skip": {
+   "file": "",
+   "orig": "0x0706",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0610",
+    "0x0776",
+    "0x08ac"
+   ]
+  },
+  "duplicate": {
+   "file": "",
+   "orig": "0x0776",
+   "size_orig": 238,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c"
+   ],
+   "note": "getc of oldv7 as in getline (8 bytes more than with the stdio.h of the tree).",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
+  },
+  "repos": {
+   "file": "",
+   "orig": "0x0864",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0776"
+   ]
+  },
+  "trouble": {
+   "file": "",
+   "orig": "0x089a",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0706",
+    "0x0776",
+    "0x093e"
+   ]
+  },
+  "edit": {
+   "file": "",
+   "orig": "0x08ac",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c"
+   ]
+  },
+  "edscript": {
+   "file": "",
+   "orig": "0x093e",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x037c"
+   ]
+  }
+ }
+}

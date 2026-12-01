@@ -225,6 +225,7 @@
 /update
 /cron
 /calprog
+/diff3prog
 /umount
 /wall
 /mknod

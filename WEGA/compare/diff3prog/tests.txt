@@ -1,0 +1,607 @@
+# The cases of the corpus of diff3prog (compare/diff3prog/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/diff3prog.c: diff3prog [-e|-x|-3] d13 d23 f1 f2 f3; d13, d23 are the outputs of diff f1 f3 and diff f2 f3
+# (made once with diff, as diff3 does), the result: the ==== blocks of the three files or an ed script.
+
+== one-each
+# src main, merge: the changes of the three files
+-- d13
+4c4
+< d
+---
+> D
+-- d23
+2c2
+< B
+---
+> b
+4c4
+< d
+---
+> D
+-- f1
+a
+b
+c
+d
+e
+-- f2
+a
+B
+c
+d
+e
+-- f3
+a
+b
+c
+D
+e
+-- case
+step: diff3prog d13 d23 f1 f2 f3
+
+== one-each-e
+-- d13
+4c4
+< d
+---
+> D
+-- d23
+2c2
+< B
+---
+> b
+4c4
+< d
+---
+> D
+-- f1
+a
+b
+c
+d
+e
+-- f2
+a
+B
+c
+d
+e
+-- f3
+a
+b
+c
+D
+e
+-- case
+step: diff3prog -e  d13 d23 f1 f2 f3
+
+== one-each-x
+-- d13
+4c4
+< d
+---
+> D
+-- d23
+2c2
+< B
+---
+> b
+4c4
+< d
+---
+> D
+-- f1
+a
+b
+c
+d
+e
+-- f2
+a
+B
+c
+d
+e
+-- f3
+a
+b
+c
+D
+e
+-- case
+step: diff3prog -x  d13 d23 f1 f2 f3
+
+== one-each-3
+-- d13
+4c4
+< d
+---
+> D
+-- d23
+2c2
+< B
+---
+> b
+4c4
+< d
+---
+> D
+-- f1
+a
+b
+c
+d
+e
+-- f2
+a
+B
+c
+d
+e
+-- f3
+a
+b
+c
+D
+e
+-- case
+step: diff3prog -3  d13 d23 f1 f2 f3
+
+== all-differ
+# src main, merge: the changes of the three files
+-- d13
+2c2
+< b
+---
+> Y
+-- d23
+2c2
+< X
+---
+> Y
+-- f1
+a
+b
+c
+d
+-- f2
+a
+X
+c
+d
+-- f3
+a
+Y
+c
+d
+-- case
+step: diff3prog d13 d23 f1 f2 f3
+
+== all-differ-e
+-- d13
+2c2
+< b
+---
+> Y
+-- d23
+2c2
+< X
+---
+> Y
+-- f1
+a
+b
+c
+d
+-- f2
+a
+X
+c
+d
+-- f3
+a
+Y
+c
+d
+-- case
+step: diff3prog -e  d13 d23 f1 f2 f3
+
+== all-differ-x
+-- d13
+2c2
+< b
+---
+> Y
+-- d23
+2c2
+< X
+---
+> Y
+-- f1
+a
+b
+c
+d
+-- f2
+a
+X
+c
+d
+-- f3
+a
+Y
+c
+d
+-- case
+step: diff3prog -x  d13 d23 f1 f2 f3
+
+== all-differ-3
+-- d13
+2c2
+< b
+---
+> Y
+-- d23
+2c2
+< X
+---
+> Y
+-- f1
+a
+b
+c
+d
+-- f2
+a
+X
+c
+d
+-- f3
+a
+Y
+c
+d
+-- case
+step: diff3prog -3  d13 d23 f1 f2 f3
+
+== same-change
+# src main, merge: the changes of the three files
+-- d13
+2c2
+< b
+---
+> Z
+-- d23
+
+-- f1
+a
+b
+c
+-- f2
+a
+Z
+c
+-- f3
+a
+Z
+c
+-- case
+step: diff3prog d13 d23 f1 f2 f3
+
+== add-delete
+# src main, merge: the changes of the three files
+-- d13
+2d1
+< b
+-- d23
+2,3d1
+< b
+< new
+-- f1
+a
+b
+c
+d
+-- f2
+a
+b
+new
+c
+d
+-- f3
+a
+c
+d
+-- case
+step: diff3prog d13 d23 f1 f2 f3
+
+== multi
+# src main, merge: the changes of the three files
+-- d13
+4c4
+< 4
+---
+> four
+9c9,10
+< 9
+---
+> nine
+> ten
+-- d23
+2c2
+< two
+---
+> 2
+4c4
+< 4
+---
+> four
+6,7c6,7
+< six
+< seven
+---
+> 6
+> 7
+9c9,10
+< 9
+---
+> nine
+> ten
+-- f1
+1
+2
+3
+4
+5
+6
+7
+8
+9
+-- f2
+1
+two
+3
+4
+5
+six
+seven
+8
+9
+-- f3
+1
+2
+3
+four
+5
+6
+7
+8
+nine
+ten
+-- case
+step: diff3prog d13 d23 f1 f2 f3
+
+== multi-e
+-- d13
+4c4
+< 4
+---
+> four
+9c9,10
+< 9
+---
+> nine
+> ten
+-- d23
+2c2
+< two
+---
+> 2
+4c4
+< 4
+---
+> four
+6,7c6,7
+< six
+< seven
+---
+> 6
+> 7
+9c9,10
+< 9
+---
+> nine
+> ten
+-- f1
+1
+2
+3
+4
+5
+6
+7
+8
+9
+-- f2
+1
+two
+3
+4
+5
+six
+seven
+8
+9
+-- f3
+1
+2
+3
+four
+5
+6
+7
+8
+nine
+ten
+-- case
+step: diff3prog -e  d13 d23 f1 f2 f3
+
+== multi-x
+-- d13
+4c4
+< 4
+---
+> four
+9c9,10
+< 9
+---
+> nine
+> ten
+-- d23
+2c2
+< two
+---
+> 2
+4c4
+< 4
+---
+> four
+6,7c6,7
+< six
+< seven
+---
+> 6
+> 7
+9c9,10
+< 9
+---
+> nine
+> ten
+-- f1
+1
+2
+3
+4
+5
+6
+7
+8
+9
+-- f2
+1
+two
+3
+4
+5
+six
+seven
+8
+9
+-- f3
+1
+2
+3
+four
+5
+6
+7
+8
+nine
+ten
+-- case
+step: diff3prog -x  d13 d23 f1 f2 f3
+
+== multi-3
+-- d13
+4c4
+< 4
+---
+> four
+9c9,10
+< 9
+---
+> nine
+> ten
+-- d23
+2c2
+< two
+---
+> 2
+4c4
+< 4
+---
+> four
+6,7c6,7
+< six
+< seven
+---
+> 6
+> 7
+9c9,10
+< 9
+---
+> nine
+> ten
+-- f1
+1
+2
+3
+4
+5
+6
+7
+8
+9
+-- f2
+1
+two
+3
+4
+5
+six
+seven
+8
+9
+-- f3
+1
+2
+3
+four
+5
+6
+7
+8
+nine
+ten
+-- case
+step: diff3prog -3  d13 d23 f1 f2 f3
+
+== arg-count
+# src main: fewer than five names
+-- case
+step: diff3prog d13 d23 f1 f2
+
+== no-file
+# src main: a file that does not open (the message to stdout)
+-- d13
+-- d23
+-- case
+step: diff3prog d13 d23 f1 f2 f3
+
+== bad-diff
+# src readin, getchange: a d13 that is no diff output: logic error or nothing
+-- d13
+garbage
+-- d23
+1c1
+< x
+---
+> y
+-- f1
+x
+-- f2
+x
+-- f3
+y
+-- case
+step: diff3prog d13 d23 f1 f2 f3

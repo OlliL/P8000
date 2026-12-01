@@ -81,7 +81,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] cref/crpost (5260, E707) -- exact (2026-12-01): System III crpost.c + sccsid, the two source forms of upost (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] calprog (5540, E707) -- exact (2026-12-01): System III calprog.c + sccsid, the egrep pattern of the original, ccv0, libc-v1; corpus 7 cases
 - [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v13 + acct, getuid, setuid (owner); corpus 5 cases
-- [ ] diff3prog (7726, E707)
+- [x] diff3prog (7726, E707) -- exact (2026-12-01): System III diff3prog.c + sccsid, ccv0, oldv7 stdio.h, libc-v1; corpus 17 cases
 - [ ] acct/acctcon2 (7998, E707)
 - [ ] diffh (8350, E707)
 - [ ] acct/wtmpfix (8952, E707)
