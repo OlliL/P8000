@@ -82,7 +82,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] calprog (5540, E707) -- exact (2026-12-01): System III calprog.c + sccsid, the egrep pattern of the original, ccv0, libc-v1; corpus 7 cases
 - [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v13 + acct, getuid, setuid (owner); corpus 5 cases
 - [x] diff3prog (7726, E707) -- exact (2026-12-01): System III diff3prog.c + sccsid, ccv0, oldv7 stdio.h, libc-v1; corpus 17 cases
-- [ ] acct/acctcon2 (7998, E707)
+- [x] acct/acctcon2 (7998, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, as acctwtmp): main equal masked (ccv1r); its libc is libc-v13 + fltioc, atof, ecvt, pow10, and fltioc has frames 2 bytes larger than the original (findings.json)
 - [ ] diffh (8350, E707)
 - [ ] acct/wtmpfix (8952, E707)
 - [ ] acct/fwtmp (9200, E707)
@@ -125,6 +125,11 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   cannot reference strncpy (v13 lacked it).
 - 2026-12-01 (owner): libc-v13 extended by acct (after access), getuid (after fstat), setuid (after read), the order of
   the original accton: accton byte-identical; the users of v13 before (dd, shut, acctdisk) cannot reference them.
+- 2026-12-01 (owner): acctcon2 as acctwtmp: source and findings into the tree, no Makefile rule, no libc extension.
+  Measured: libc-v13 plus fltioc (in front of rdwr: the program references `__fltuse`) and atof, ecvt, pow10 (shipped
+  objects, exact, after ungetc). fltioc: common/stdio/fltioc.c, ccv1l, oldv7 stdio.h, three source forms (findings.json)
+  give its size and code; each of its four frames is 2 bytes larger (a return temporary the original lacks; ccv1r has
+  none but other code). Open: a compiler question, as acctwtmp's fseek.
 
 ## Not part of it
 
