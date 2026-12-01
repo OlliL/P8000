@@ -63,8 +63,12 @@ int flag;
 	argv++;
 	argv++;
 	for (ap = argv; *ap; ap++) {
-		if (flag == 1 && chmod(*ap, mode) == -1 || chown(*ap, uid, gid) == -1)
+		if (flag == 1 && chmod(*ap, mode) == -1)
 			perror(*ap);
+		else if (chown(*ap, uid, gid) == -1)
+			perror(*ap);
+		else
+			continue;
 	}
 }
 

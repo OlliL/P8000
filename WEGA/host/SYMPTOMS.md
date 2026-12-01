@@ -454,7 +454,7 @@ Remedy:
      btdelitem).
   5. The same skip block after several conditions of a loop (`d = d->next; close(fd); continue;`): the original keeps the
      first copy, one `if (A) {skip} else if (B) {skip} else if (C) {skip}` chain gives that; `A || B || C` or a goto lay it out
-     elsewhere (dqueuer sched).
+     elsewhere (dqueuer sched); also chmog change: `if (A && chmod()) perror; else if (chown()) perror; else continue;`.
 Examples (29, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, codgen oreg2,
 
 ### S-TAIL  a common tail is shared (or kept twice)

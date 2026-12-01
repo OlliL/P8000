@@ -53,16 +53,17 @@
    "file": "chmog.c",
    "orig": "0x0110",
    "size_orig": 226,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042",
     "0x00dc"
    ],
-   "note": "The loop over the files: every instruction is the original's, the blocks lie otherwise: the original has the chmod test and the perror in front of the test of flag (codemove of popt), ours in the order of the source. Tried (2026-11-30): && with continue, nested if, if/else if, || in one condition, flag != 1 || ..., the goto form; ccv1r and ccv1q (worse). Open for phase B (the popt of v1).",
+   "note": "The loop over the files: 'if (flag == 1 && chmod() == -1) perror; else if (chown() == -1) perror; else continue;' - comjump merges the two perror copies and keeps the first; codemove then puts the block behind the entry jump, as in the original.",
    "symptoms": [
-    "S-POPT-MOVE"
+    "S-POPT-MOVE",
+    "S-IF-LAYOUT"
    ]
   },
   "number": {

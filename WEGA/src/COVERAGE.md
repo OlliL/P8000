@@ -11,7 +11,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|---|
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 67 | 64 | 3 | 0 | 0 | 0 |
+| [etc](#etc) | 67 | 66 | 1 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
 | [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
@@ -19,7 +19,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 997 | 3 | 8 | 120 | 69 |
+| **all** | 1197 | 999 | 1 | 8 | 120 | 69 |
 
 <a id="root"></a>
 ## root
@@ -167,8 +167,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/UGETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
 | `etc/adduser` | text | `src/cmd/adduser.sh` | exact | - | - |
 | `etc/checklist` | text | `src/etc/checklist` | exact | - | - |
-| `etc/chmog` | binary E707 | `src/cmd/chmog.c` | partial | ccv1 | libc-v6.a |
-| `etc/chog` | binary E707 | `src/cmd` | partial | cc | libc.a |
+| `etc/chmog` | binary E707 | `src/cmd/chmog.c` | exact | ccv1 | libc-v6.a |
+| `etc/chog` | binary E707 | `src/cmd` | exact | cc | libc.a |
 | `etc/chroot` | binary E707 | `src/cmd/chroot.c` | exact | ccv1 | libc-v4.a |
 | `etc/clri` | binary E707 | `src/cmd/clri.c` | exact | ccv0 | libc-v1.a |
 | `etc/cron` | binary E707 | `src/cmd/cron.c` | exact | ccv0 | libc-v1.a |
