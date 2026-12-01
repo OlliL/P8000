@@ -574,10 +574,10 @@
    ]
   },
   "f4334": {
-   "file": "",
+   "file": "misc.c",
    "orig": "0x4334",
    "size_orig": 78,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -585,10 +585,10 @@
    ]
   },
   "f4382": {
-   "file": "",
+   "file": "misc.c",
    "orig": "0x4382",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   }
