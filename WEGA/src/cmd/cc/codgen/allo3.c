@@ -412,7 +412,12 @@ allocreg(p, cookie)
 		r = freereg(p, want, cookie);	/* v0: a long result into the pair of its left operand */
 #endif
 #if defined(OLD_D2M) || defined(OLD_D2S)
-	if (r == -1 && cls == RCPAIR && want == -1 && (p->in.op == MUL || p->in.op == DIV || p->in.op == SCONV) && p->in.left->in.op == REG &&
+	if (r == -1 && cls == RCPAIR && (want == -1
+#ifdef OLD_D2MO
+	    /* v0: also when an odd word register is wanted (an argument): the product stays in the pair of its factor (upkeep finish: div rr2; mult rr2; ld r5,r3) */
+	    || p->in.op == MUL && want >= 0 && want < R8 && (want & 1) && p->in.left->in.op == REG && p->in.left->tn.rval != want
+#endif
+	    ) && (p->in.op == MUL || p->in.op == DIV || p->in.op == SCONV) && p->in.left->in.op == REG &&
 	    szty(p->in.left->in.type) == 1 && p->in.left->tn.rval < R8) {
 		register NODE *l = p->in.left;
 		register int lr = l->tn.rval;

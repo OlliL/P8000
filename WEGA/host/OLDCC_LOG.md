@@ -2936,3 +2936,13 @@ several places; the end of the best block plain, `else ;`, `step; continue;`, `g
 loop or into the getlkpid step). Only `if (getlkpid(...)) { next: off = req.rq_next; continue; }`, `} else ;` behind
 the chain and `goto next` at the end of the best block give the layout. Strictly then: qlog's second switch needs
 `default:` with FATAL, scan `path[130]` (both hidden by the masked compare). dqueuer byte-identical.
+
+## 2026-12-02 upkeep: D2MO for an argument, D3AW in the arms of a ?:
+
+- `OLD_D2MO` (allocreg): also when an odd word register is wanted (the whole argument, MUSTDO) for MUL: upkeep finish
+  `mult rr2,#22; ld r5,r3` (fncheck: 98 instructions equal). No source form changed it.
+- `OLD_D3AW` (d3aw): the arms of a `?:` are searched (the condition is not): a parameter as an address under an indirection
+  is forgotten from its register: doscan innum `ptr? *(char **)ptr: 0` tests the frame (0xA(r15)). The value in an arm
+  (popt `x + 1`) stays. Without the arms popt and spopt differ (first try: the whole `?:`).
+- doscan 0_1.c: `nreg++; if (nreg == 5)` (v0p loads, increments and stores `++nreg == 5`; the original has `inc mem,#1; cp mem,#5`).
+- checkall -b: ALL OK. Left in innum: at the label of the second `if` the original knows no parameter (ours r2..r5).

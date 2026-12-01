@@ -358,7 +358,7 @@ Where a value goes:
   (adddef `ld r3,r2; mult rr2,#%0006`); a word divided too when it is a name found in its register (gopt affsize
   `matw = affdim / 16 + 1`: `ld r3,r2; exts rr2; div rr2`), not a computed value (codgen tagfind `(lo + hi) / 2`). `OLD_D2MO`: for an odd left register the pair below it when the even half is
   free or idle (dclstruct, dc `mult rr2,%5F24`), not for a register that holds a parameter (it is copied first: gopt
-  canshare, setedges, testbit). No source form tried yet (a register choice).
+  canshare, setedges, testbit). Also for an odd register wanted for the whole argument (`want`, an argument has MUSTDO): upkeep finish `write(fd, ..., n * sizeof(*ep))` as `mult rr2,#22; ld r5,r3`. About 20 source forms did not change it.
 - v0p `OLD_D2U` (rallo): the right operand of a long multiplication wants no register (upoff).
 - v0 `OLD_D6R` (gswitch): the count register of cpir is in neither half of rr0.
 - v0p `OLD_D2A` (match): the value of an assignment wanted in a register for a test (cookie INTAREG) is copied into a new pair
@@ -471,7 +471,7 @@ All in codgen.
 - v0a, v0p `OLD_D3AW` (argplace): the register of a parameter is forgotten only for an argument that is the parameter itself, uses it
   as an address or goes through +, -, unary -, * or a cast (scmd, readsyms, readtab), or a parameter added to an address constant
   (exname), and only when it lies in the register the argument is wanted in: putbyte `bcon(v)` reloads, popt setcon
-  `natural(loc)` is `ld r7,r6`. Not in the condition of a `?:`; its arms do not take a parameter from the wanted register (regof).
+  `natural(loc)` is `ld r7,r6`. Not in the condition of a `?:`; its arms only as an address under an indirection (doscan innum `ptr? *(char **)ptr: 0`, the test of ptr reads the frame), not as a value (regof, popt `x + 1`).
   An idle parameter in the register the argument is wanted in that the argument does not use goes back to the free list
   (gopt setposition: X in rr2, the second argument wanted in r3: the index is computed in rr2, `ld r3,r2; mult rr2`).
 - v1c `OLD_D3H` (codgen, scodgen; allo3.c, reader3.c): a register given out inside a condition that holds the frame home of

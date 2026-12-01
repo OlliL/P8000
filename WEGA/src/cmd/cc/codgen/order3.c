@@ -972,8 +972,12 @@ d3aw(p, top)
 		return;
 	}
 	k = optype(p->in.op);
-	if (k == LTYPE || p->in.op == QUEST)
+	if (k == LTYPE)
 		return;
+	if (p->in.op == QUEST) {	/* not the condition; an address under the branches (doscan innum) */
+		d3aw(p->in.right, 0);
+		return;
+	}
 	if (p->in.op == UNARY MUL)
 		top = 1;		/* below an indirection: an address */
 	else if (p->in.op != PLUS && p->in.op != MINUS && p->in.op != UNARY MINUS && p->in.op != MUL && p->in.op != SCONV)

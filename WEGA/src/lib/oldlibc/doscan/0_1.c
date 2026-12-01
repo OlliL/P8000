@@ -47,7 +47,8 @@ int **stackp;
 		ptr = 0;
 		if (ch != '*') {
 			ptr = argp++;
-			if (++nreg == 5)
+			nreg++;
+			if (nreg == 5)
 				argp = stackp;
 		} else
 			ch = *fmt++;
