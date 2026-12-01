@@ -78,7 +78,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] makekey (3284, E707) -- open (2026-12-01): System III source in the tree, not built (as acctwtmp): crypt of the original is in no libc and no compiler gives its sizes (findings.json)
 - [x] acct/acctdisk (4824, E707) -- exact (2026-12-01): System III source + sccsid, ccv1r, libc-v13 + strncpy 0_3 (owner); corpus 4 cases
 - [x] cref/upost (5188, E707) -- exact (2026-12-01): System III upost.c + sccsid, two source forms (findings.json), ccv0, libc-v1; corpus 9 cases
-- [ ] cref/crpost (5260, E707)
+- [x] cref/crpost (5260, E707) -- exact (2026-12-01): System III crpost.c + sccsid, the two source forms of upost (findings.json), ccv0, libc-v1; corpus 9 cases
 - [ ] calprog (5540, E707)
 - [ ] acct/accton (5718, E707)
 - [ ] diff3prog (7726, E707)

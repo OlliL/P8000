@@ -171,4 +171,6 @@ exact programs of 07/82 (dc, bc, tail, sum, mkdir, ranlib).
   `ld r7,(r15)` (and r6, r5, r4 in front of the call of wfprintf) that the original does not have: OLD_D3AW. OLD_D3AC and
   OLD_D2NS change nothing in chkout. chkout stays with v0; its open places (putline, wfprintf, setnames) are not v0a.
 - 2026-11-23 crpost (07/26/82, System III crpost.c with ccv0, not in the tree): get reloads its parameter `ld r7,0(r15)`
-  before a call, the place of OLD_D3AW; chkout (07/23/82) does not. Not yet looked at in detail.
+  before a call, the place of OLD_D3AW; chkout (07/23/82) does not.
+- 2026-12-01 crpost, upost (07/26/82): exact with v0 and an unreferenced label in front of the read of get (OLD_D3K, the
+  remedy 1 of S-REG-RELOAD); v0a reloads there too, but stores the parameter with @fp (OLD_D18A): not v0a.

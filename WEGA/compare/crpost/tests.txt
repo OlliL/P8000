@@ -1,0 +1,74 @@
+# The cases of the corpus of crpost (compare/crpost/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/cref/crpost.c: edf compares the first fct fields (default 3) with those of the line before; a repeated field
+# becomes a tab; -E: the first field folded to lower case; -dx: field d-1 ignored.
+
+== usage
+# src main: no file
+-- case
+step: crpost
+
+== default
+# src edf: three fields, the first two repeated
+-- f
+alpha	file.c	main	10 line one
+alpha	file.c	main	12 line two
+alpha	file.c	sub	20 line three
+beta	other.c	main	5 line four
+-- case
+step: crpost f
+
+== two-fields
+# src main: -2
+-- f
+alpha	file.c	10 a
+alpha	file.c	12 b
+alpha	g.c	3 c
+beta	g.c	4 d
+-- case
+step: crpost -2 f
+
+== ignore
+# src main: -3x, the third field ignored
+-- f
+alpha	file.c	main	10 a
+alpha	file.c	sub	12 b
+beta	file.c	main	1 c
+-- case
+step: crpost -3x f
+
+== upper-E
+# src edf: -E2, upper case of the first field folded
+-- f
+ALPHA	file.c	10 a
+Alpha	file.c	12 b
+beta	g.c	3 c
+-- case
+step: crpost -E2 f
+
+== bad-option
+-- f
+a	b	c
+-- case
+step: crpost -0 f
+
+== two-files
+-- f
+a	x	1 one
+-- g
+a	x	2 two
+b	y	3 three
+-- case
+step: crpost f g
+
+== short-line
+# src edf: a line with fewer fields than fct
+-- f
+a	x
+a	y	1 z
+b
+-- case
+step: crpost f
+
+== nofile
+-- case
+step: crpost nofile

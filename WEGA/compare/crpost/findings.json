@@ -1,0 +1,105 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/lib/cref/crpost",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "crpost.c",
+   "orig": "0x0042",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "edf": {
+   "file": "crpost.c",
+   "orig": "0x013e",
+   "size_orig": 634,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "copy": {
+   "file": "crpost.c",
+   "orig": "0x03b8",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "comp": {
+   "file": "crpost.c",
+   "orig": "0x03f2",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "get": {
+   "file": "crpost.c",
+   "orig": "0x042a",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x013e"
+   ],
+   "note": "An unreferenced label rd: in front of the read: the original reloads ifile from its frame home for read (as upost get; v0 forgets the parameters at a label no jump names; OLD_D3K).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "put": {
+   "file": "crpost.c",
+   "orig": "0x0484",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x013e"
+   ],
+   "note": "o = &obuf[optr-1] in place of System III's &obuf[optr] - 1 (both places): the original loads optr first (as upost put)."
+  },
+  "flsh": {
+   "file": "crpost.c",
+   "orig": "0x052a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0484"
+   ]
+  }
+ }
+}

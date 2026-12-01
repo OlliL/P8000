@@ -1,8 +1,8 @@
 # cref: the cross reference of System III (usr/src/cmd/cref). So far the three tables of /usr/lib/cref that the WEGA root has, made the way
 # System III makes them: ctab by mtab from ctable, cign by mign from csym, eign is a copy of esym (System III makes atab, etab and aign
 # as well, and links /usr/lib/eign: the WEGA root has neither). mtab and mign are programs of the WEGA system that make runs itself
-# (RUN: "wrun" under the emulator, empty on WEGA). Programs: upost (07/26/82: System III's upost.c with the WEGA sccsid and two source forms, ccv0, libc-v1, the old crt0).
-# The programs cref and crpost are not here yet.
+# (RUN: "wrun" under the emulator, empty on WEGA). Programs: upost, crpost (07/26/82: System III's upost.c, crpost.c with the WEGA sccsid and two source forms, ccv0,
+# libc-v1, the old crt0). The program cref is not here yet.
 #
 #   make install PREFIX=dir    install the tables below dir/usr/lib/cref
 
@@ -19,7 +19,7 @@ CRT = ../../lib/libc/nonseg/crt
 CRT0MODE =
 PREFIX = /
 
-all: ctab cign eign upost
+all: ctab cign eign upost crpost
 
 upost: crt0-upost.o upost.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-upost.o upost.o $(LIBC_V1)
@@ -32,6 +32,18 @@ crt0-upost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 
 crt0-upost.o: crt0-upost.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-upost.s; fi
+
+crpost: crt0-crpost.o crpost.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-crpost.o crpost.o $(LIBC_V1)
+
+crpost.o: crpost.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c crpost.c
+
+crt0-crpost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh crpost > $@
+
+crt0-crpost.o: crt0-crpost.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-crpost.s; fi
 
 # make shipped: LIBC_V1=/lib/libc.a, the library of the guest
 /lib/libc.a:
@@ -54,8 +66,9 @@ install: all
 	cp ctab $(PREFIX)/usr/lib/cref/ctab ; chmod 664 $(PREFIX)/usr/lib/cref/ctab
 	cp eign $(PREFIX)/usr/lib/cref/eign ; chmod 644 $(PREFIX)/usr/lib/cref/eign
 	rm -f $(PREFIX)/usr/lib/cref/upost ; cp upost $(PREFIX)/usr/lib/cref/upost ; $(STRIP) $(PREFIX)/usr/lib/cref/upost ; chmod 751 $(PREFIX)/usr/lib/cref/upost
+	rm -f $(PREFIX)/usr/lib/cref/crpost ; cp crpost $(PREFIX)/usr/lib/cref/crpost ; $(STRIP) $(PREFIX)/usr/lib/cref/crpost ; chmod 751 $(PREFIX)/usr/lib/cref/crpost
 
 clean:
-	rm -f mtab mign ctab cign eign upost *.o crt0-*.s
+	rm -f mtab mign ctab cign eign upost crpost *.o crt0-*.s
 
 .PHONY: all install clean
