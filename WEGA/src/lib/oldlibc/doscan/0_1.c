@@ -110,8 +110,9 @@ struct _iobuf *iop;
 	long lcval;
 
 	ndigit = 0;
-	if (type=='c' || type=='s' || type=='[')
+	if (type=='c' || type=='s' || type=='[') {
 		return(instr(ptr? *(char **)ptr: (char *)NULL, type, len, iop, eofptr));
+	}
 	if (type=='e'||type=='f')
 		return(_inflt(ptr, len, size, iop, eofptr));
 	lcval = 0;
