@@ -243,7 +243,11 @@
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "Block order: the original puts the end of the loop body (cfree, i = 0, the test of feof) right behind case 0, the cases 1, 2 behind it; tried: the cases as if/else chains, the success of chmod first (phase B, popt)."
+   "note": "The loop as `goto start; do { ... start: i = 0; } while (!feof(stdin)); cfree(ans); return;` (cc warns \"loop not entered at top\"): with `while` the return jump of the DELETE test stands in front of the loop head and popt moves the head behind case 0; without the explicit return the block of the loop end has no end jump and stays at the end. Found by trace of popt (codemove, loop inversion); tried before: the case orders, if/else chains in the cases, the early tests as if/else.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-POPT-MOVE"
+   ]
   },
   "correct": {
    "file": "upkeep.c",

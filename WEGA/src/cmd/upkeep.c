@@ -67,7 +67,6 @@ char **argv;
 {
 	register int i;
 	struct stat st;
-	int n;
 
 	progname = argv[0];
 	for (i = 1; i < argc; i++) {
@@ -659,8 +658,8 @@ char *name;
 		printf("%s was marked DELETE\n", name);
 		return;
 	}
-	i = 0;
-	while (!feof(stdin)) {
+	goto start;
+	do {
 		if (i < 0)
 			printf("huh ? what's that again ?\n");
 		pentry(ep, name);
@@ -715,7 +714,7 @@ char *name;
 				break;
 			}
 			if (chown(name, ep->uid, val) == -1) {
-				printf("%s: cannot chown\n", name);
+				printf("%s: cannot chown\n");
 				break;
 			}
 			ep->gid = val;
@@ -726,9 +725,11 @@ char *name;
 			printf("pray and try again\n");
 		}
 		cfree(ans);
+start:
 		i = 0;
-	}
+	} while (!feof(stdin));
 	cfree(ans);
+	return;
 }
 
 correct(name)

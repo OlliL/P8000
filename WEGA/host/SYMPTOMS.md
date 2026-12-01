@@ -411,6 +411,10 @@ Remedy:
   10. The step in front of the body: `if (skip) { next: off = p->next; continue; }` at the top of the body, the step at
      the loop end merges into it; a block that ends with `goto next` jumps there without a copy of its own (`off =
      p->next; continue;` there takes rr4, no merge). Found by script over about 120 forms (dqueuer dispatch).
+  11. A loop entered at its end (`goto start; do { ... start: i = 0; } while (c);`, cc: "loop not entered at top"),
+     with `return;` behind the loop: no jump stands in front of the loop head, so popt inverts the loop where the
+     block of the loop end lands instead of moving the loop head (codemove); the explicit return gives that block an
+     end jump, so it moves behind the first jumps of the switch (upkeep change).
 Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise

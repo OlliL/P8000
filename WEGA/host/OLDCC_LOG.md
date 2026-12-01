@@ -2946,3 +2946,14 @@ the chain and `goto next` at the end of the best block give the layout. Strictly
   (popt `x + 1`) stays. Without the arms popt and spopt differ (first try: the whole `?:`).
 - doscan 0_1.c: `nreg++; if (nreg == 5)` (v0p loads, increments and stores `++nreg == 5`; the original has `inc mem,#1; cp mem,#5`).
 - checkall -b: ALL OK. Left in innum: at the label of the second `if` the original knows no parameter (ours r2..r5).
+
+## 2026-12-01 upkeep change: loop entered at its end (no compiler change)
+
+- `change`: with `while (!feof(stdin))` the return jump of the DELETE test stands in front of the loop head; popt
+  (codemove) moves the head behind case 0 when it meets the jump of the loop end. `goto start; do { ... start: i = 0; }
+  while (!feof(stdin)); cfree(ans); return;` (cc: "loop not entered at top"): no jump in front of the head, the explicit
+  return gives the block of the loop end its end jump, so it moves behind the chmod error of case 0 as in the original.
+  Found with a traced popt that prints the label order after each codemove and loop inversion (scratch build).
+- Strictly then: case 2 `printf("%s: cannot chown\n")` without its argument (the original jumps behind `ld r6,name`),
+  main without the unused `int n`. Own code 30 of 30 strictly equal; left: qsort (libc-v7 qsort 0_2: qs1 has a frame
+  2 bytes larger than the original; without `foo2` cmp IDENTICAL).
