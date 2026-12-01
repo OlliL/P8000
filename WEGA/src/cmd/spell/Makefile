@@ -65,6 +65,9 @@ install: all
 	mkdir -p $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/usr/lib/spell ; cp spellprog $(PREFIX)/usr/lib/spell ; $(STRIP) $(PREFIX)/usr/lib/spell ; chmod 751 $(PREFIX)/usr/lib/spell
 
+# make shipped: LIBC=/lib/libc.a, the library of the guest
+/lib/libc.a:
+
 clean:
 	rm -f spellin hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
 
