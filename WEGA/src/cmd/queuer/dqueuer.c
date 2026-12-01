@@ -402,8 +402,9 @@ struct Dstat *ds;
 				close(reqfd);
 		}
 		n = read(dirfd, &de, sizeof(de));
-		if (n != sizeof(de) && n != 0)
-			qlog(37, "error reading the request directory", 0);
+		if (n == sizeof(de) || n == 0)
+			continue;
+		qlog(37, "error reading the request directory", 0);
 	}
 	if (bestfd == -1)
 		return;

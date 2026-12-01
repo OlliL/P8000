@@ -578,5 +578,8 @@
    "kind": "candidate",
    "callers": []
   }
+ },
+ "f0708": {
+  "note": "Loop end as \"if (n == sizeof(de) || n == 0) continue; qlog(...)\" keeps the head test on top (430 -> 118 diff lines); open: inner for(;off;off=rq_next) layout, best-selection chain, OFF."
  }
 }
