@@ -2925,3 +2925,14 @@ exts rr4; addl rr4`). Every codgen build of src/cmd/cc/codgen (old, nonseg, seg)
 change but nonsegvq. Source forms measured before (about 190, none): casts of every kind on either side, masks, + 0,
 - 0, * 1, | 0, comma, ?:, unary - and ~, the second member as a detour, unions, an array of one struct, ->, &*, (&x)[0];
 ccvm, ccvz, ccv1, ccv0p fold too.
+
+## 2026-12-01 dqueuer dispatch: byte-identical by source forms (no compiler change)
+
+The popt move of dispatch (the body of the getlkpid test and the `prio == best` chain behind the loop) is a source form;
+the shipped, v0 and v1 popt give the same output for every form tried. About 120 forms by script against fncheck
+(scratch, popt with -DTRACE for the CM lines): getlkpid as `== 0 { body }` or `{ step; continue; }`; the chain as
+if/else if, a single `||` with `?:`, inverted (`!= -1 && >=` with `else found++`), goto take, switch, `else ;` at
+several places; the end of the best block plain, `else ;`, `step; continue;`, `goto next` (to a label behind the
+loop or into the getlkpid step). Only `if (getlkpid(...)) { next: off = req.rq_next; continue; }`, `} else ;` behind
+the chain and `goto next` at the end of the best block give the layout. Strictly then: qlog's second switch needs
+`default:` with FATAL, scan `path[130]` (both hidden by the masked compare). dqueuer byte-identical.

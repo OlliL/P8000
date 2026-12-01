@@ -84,7 +84,7 @@ stamp() {
 }
 
 # not byte-identical yet: reported, not counted (compare/NAME/findings.json)
-OPEN='etc/chmog etc/chog etc/upkeep etc/dqueuer'
+OPEN='etc/chmog etc/chog etc/upkeep'
 
 # the snapshot, made once: the files known to git (or the tree of the git commit CHECK_PATCH), the patch CHECK_PATCH applied
 snapshot() {

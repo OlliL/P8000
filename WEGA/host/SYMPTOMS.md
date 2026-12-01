@@ -374,6 +374,11 @@ Remedy, in this order:
      the string in the wrong place of the pool).
   10. A `goto` or `done(n)` written in several places is not merged: the shared `done(2)` comes from `if (...) { ...;
      goto writeblock; } done(2);` (tar writearchiv); a `goto` into an `if` chain (libc fltioc, odd form).
+  12. The order of the moves decides: `if (A || B) x++; else if (C) {...}` keeps the later `x++` (the last arm falls into
+     the label) and the chain inline; with `} else ;` behind the chain the first `x++` stays and the chain goes behind
+     the next jump, but a codemove in the first iteration can spoil a loop inversion that needs the exit label behind
+     the back jump (`goto next` to a step in front of the body keeps it: dqueuer dispatch; trace: popt with -DTRACE, the
+     CM lines per iteration).
   11. Two error blocks `fprintf(...); exit(-1);` in a row are merged (xjump/comjump: the second jumps into the tail of the
      first, `exit(-1)` shares the `call exit` of `exit(0)`) only when written as `if {A; exit(-1);} else {...; if (k) {B;
      exit(-1);} else exit(0);}`; a `return;` after `exit(-1)` in the other error blocks keeps them separate (dqueuer main).
@@ -403,6 +408,9 @@ Remedy:
      off,rr2` of `off = p->next`), then through the test: `while (off) { ...; if (bad) { ...; off = 0; continue; } ...;
      off = p->next; }`, not `for (; off; off = p->next)` with `off = 0; break;` (popt merges the two stores; dqueuer
      dispatch).
+  10. The step in front of the body: `if (skip) { next: off = p->next; continue; }` at the top of the body, the step at
+     the loop end merges into it; a block that ends with `goto next` jumps there without a copy of its own (`off =
+     p->next; continue;` there takes rr4, no merge). Found by script over about 120 forms (dqueuer dispatch).
 Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise

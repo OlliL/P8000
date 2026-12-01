@@ -340,64 +340,71 @@ struct Dstat *ds;
 					off = 0;
 					continue;
 				}
-				if (getlkpid(reqfd, off + (long)OFF(req, rq_pid), off + (long)OFF(req, rq_lock)) == 0) {
-					if (req.rq_state == 5 && req.rq_dsptime - time(0) > 10) {
-						req.rq_state = 6;
-						lseek(reqfd, off + (long)OFF(req, rq_state), 0);
-						if (write(reqfd, &req.rq_state, 2) != 2)
-							qlog(38, "error while write/undispching", 1);
-					}
-					if (req.rq_state == 6 && strcmp(c->c_name, req.rq_cls) == 0 &&
-					    req.rq_prio <= cs->cs_prio && !req.rq_b2 &&
-					    strcmp(ds->Dform, req.rq_form) == 0 &&
-					    (req.rq_dev[0] == 0 || strcmp(d->d_name, req.rq_dev) == 0)) {
-						found = 0;
-						if (best.rq_seq == -1 || req.rq_prio < best.rq_prio)
-							found++;
-						else if (req.rq_prio == best.rq_prio) {
-							if (cs->cs_select == 0) {
-								if (req.rq_x14c < best.rq_x14c)
-									found++;
-							} else {
-								if (req.rq_x146 < best.rq_x146)
-									found++;
-							}
+				/* the request is not locked; next: the step, also of a request taken as the best (the forms of the
+				   original: goto next and the empty else, see compare/dqueuer/findings.json) */
+				if (getlkpid(reqfd, off + (long)OFF(req, rq_pid), off + (long)OFF(req, rq_lock))) {
+next:
+					off = req.rq_next;
+					continue;
+				}
+				if (req.rq_state == 5 && req.rq_dsptime - time(0) > 10) {
+					req.rq_state = 6;
+					lseek(reqfd, off + (long)OFF(req, rq_state), 0);
+					if (write(reqfd, &req.rq_state, 2) != 2)
+						qlog(38, "error while write/undispching", 1);
+				}
+				if (req.rq_state == 6 && strcmp(c->c_name, req.rq_cls) == 0 &&
+				    req.rq_prio <= cs->cs_prio && !req.rq_b2 &&
+				    strcmp(ds->Dform, req.rq_form) == 0 &&
+				    (req.rq_dev[0] == 0 || strcmp(d->d_name, req.rq_dev) == 0)) {
+					found = 0;
+					if (best.rq_seq == -1 || req.rq_prio < best.rq_prio)
+						found++;
+					else if (req.rq_prio == best.rq_prio) {
+						if (cs->cs_select == 0) {
+							if (req.rq_x14c < best.rq_x14c)
+								found++;
+						} else {
+							if (req.rq_x146 < best.rq_x146)
+								found++;
 						}
-						if (found) {
-							if (bestfd != reqfd) {
-								if (bestfd != -1)
-									close(bestfd);
-								bestfd = reqfd;
-								strcpy(bestname, de.d_name);
-								strcpy(bestdir, "/usr/spool/queuer/requestdir/");
-							}
-							bestoff = off;
-							strcpy(best.rq_user, req.rq_user);
-							strcpy(best.rq_x0d, req.rq_x0d);
-							best.rq_x16 = req.rq_x16;
-							best.rq_x18 = req.rq_x18;
-							strcpy(best.rq_cls, req.rq_cls);
-							strcpy(best.rq_dev, req.rq_dev);
-							best.rq_b0 = req.rq_b0;
-							best.rq_b1 = req.rq_b1;
-							best.rq_b2 = req.rq_b2;
-							best.rq_b3 = req.rq_b3;
-							best.rq_b4 = req.rq_b4;
-							best.rq_b5 = req.rq_b5;
-							best.rq_seq = req.rq_seq;
-							best.rq_prio = req.rq_prio;
-							strcpy(best.rq_x32, req.rq_x32);
-							strcpy(best.rq_x73, req.rq_x73);
-							strcpy(best.rq_xb4, req.rq_xb4);
-							strcpy(best.rq_form, req.rq_form);
-							strcpy(best.rq_x191, req.rq_x191);
-							strcpy(best.rq_x150, req.rq_x150);
-							best.rq_state = req.rq_state;
-							best.rq_x146 = req.rq_x146;
-							best.rq_x14a = req.rq_x14a;
-							best.rq_x14c = req.rq_x14c;
-							best.rq_next = req.rq_next;
+					} else
+						;
+					if (found) {
+						if (bestfd != reqfd) {
+							if (bestfd != -1)
+								close(bestfd);
+							bestfd = reqfd;
+							strcpy(bestname, de.d_name);
+							strcpy(bestdir, "/usr/spool/queuer/requestdir/");
 						}
+						bestoff = off;
+						strcpy(best.rq_user, req.rq_user);
+						strcpy(best.rq_x0d, req.rq_x0d);
+						best.rq_x16 = req.rq_x16;
+						best.rq_x18 = req.rq_x18;
+						strcpy(best.rq_cls, req.rq_cls);
+						strcpy(best.rq_dev, req.rq_dev);
+						best.rq_b0 = req.rq_b0;
+						best.rq_b1 = req.rq_b1;
+						best.rq_b2 = req.rq_b2;
+						best.rq_b3 = req.rq_b3;
+						best.rq_b4 = req.rq_b4;
+						best.rq_b5 = req.rq_b5;
+						best.rq_seq = req.rq_seq;
+						best.rq_prio = req.rq_prio;
+						strcpy(best.rq_x32, req.rq_x32);
+						strcpy(best.rq_x73, req.rq_x73);
+						strcpy(best.rq_xb4, req.rq_xb4);
+						strcpy(best.rq_form, req.rq_form);
+						strcpy(best.rq_x191, req.rq_x191);
+						strcpy(best.rq_x150, req.rq_x150);
+						best.rq_state = req.rq_state;
+						best.rq_x146 = req.rq_x146;
+						best.rq_x14a = req.rq_x14a;
+						best.rq_x14c = req.rq_x14c;
+						best.rq_next = req.rq_next;
+						goto next;
 					}
 				}
 				off = req.rq_next;

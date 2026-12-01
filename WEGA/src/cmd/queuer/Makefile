@@ -1,6 +1,6 @@
 # queuer: the files of the spooler queue in /usr/spool/queuer (the files of the WEGA root; no source in System III, Plexus or 4.4BSD):
 # config (the configuration of dqueuer) and logfile (empty), and the program dqueuer (etc/dqueuer: no source known,
-# written from the binary, 2.x 09/12/83; ccvq: the shipped passes with the codgen of OLD_D68, libc-v12; not byte-identical yet). nq and xq are not here yet.
+# written from the binary, 2.x 09/12/83; ccvq: the shipped passes with the codgen of OLD_D68, libc-v12; byte-identical). nq and xq are not here yet.
 #
 #   make                       build ./dqueuer
 #   make install PREFIX=dir    install dir/etc/dqueuer and below dir/usr/spool/queuer (config mode 664, logfile mode 640)

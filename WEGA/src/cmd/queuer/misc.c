@@ -192,7 +192,7 @@ scan()
 	struct direct dbuf;
 	long off;
 	int n, cnt, max;
-	char path[132];
+	char path[130];
 
 	cnt = max = 0;
 	if ((dfd = open(REQDIR, 0)) == -1)

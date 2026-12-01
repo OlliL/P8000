@@ -272,6 +272,7 @@ int sev;
 	}
 	switch (sev) {
 	case FATAL:
+	default:
 		exit(-1);
 	case WARN:
 	case INFO:
