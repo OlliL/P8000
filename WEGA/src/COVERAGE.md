@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 119 | 0 | 2 | 57 | 19 |
+| [usr/lib](#usr-lib) | 197 | 159 | 1 | 1 | 21 | 15 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1000 | 0 | 8 | 120 | 69 |
+| **all** | 1197 | 1040 | 1 | 7 | 84 | 65 |
 
 <a id="root"></a>
 ## root
@@ -461,34 +461,34 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/diffh` | binary E707 | `tmp/sys3/usr/src/cmd/diffh.c` | sys3 | D12 old?, D1 slots | - |
 | `usr/lib/ex2.13preserve` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/lib/ex2.13recover` | binary E707 | - | todo | D12 old, D1 tight | - |
-| `usr/lib/font/ftB` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftB.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftBC` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftBC.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftC` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftC.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftCE` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftCE.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftCI` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftCI.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftCK` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftCK.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftCS` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftCS.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftCW` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftCW.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftFD` | binary E711 | - | todo | D12 -, D1 - | - |
-| `usr/lib/font/ftG` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftG.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftGI` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftGI.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftGM` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftGM.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftGR` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftGR.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftH` | binary E711 | - | todo | D12 -, D1 - | - |
-| `usr/lib/font/ftHI` | binary E711 | - | todo | D12 -, D1 - | - |
-| `usr/lib/font/ftI` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftI.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftL` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftL.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftLI` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftLI.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftPA` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftPA.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftPB` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftPB.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftPI` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftPI.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftR` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftR.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftS` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftS.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftSB` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftSB.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftSI` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftSI.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftSM` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftSM.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftUD` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftUD.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/font/ftXM` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/fonts.d/ftXM.c` | sys3 | D12 -, D1 - | - |
+| `usr/lib/font/ftB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftBC` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftC` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftCE` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftCI` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftCK` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftCS` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftCW` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftFD` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftG` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftGI` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftGM` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftGR` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftH` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftHI` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftI` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftL` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftLI` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftPA` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftPB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftPI` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftR` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftS` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftSB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftSI` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftSM` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftUD` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
+| `usr/lib/font/ftXM` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
 | `usr/lib/help/ad` | text | `src/cmd/sccs/help.d` | exact | - | - |
 | `usr/lib/help/bd` | text | `src/cmd/bd.c` | exact | cc | libc.a |
 | `usr/lib/help/cb` | text | `src/cmd/sccs/help.d` | exact | - | - |
@@ -562,7 +562,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/slibscreen.a` | archive | `src/lib/libscreen` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibtermlib.a` | archive | `src/lib/libtermlib` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibu8000.a` | archive | `src/lib/libu8000` | exact | sccv1 | n/a (archive) |
-| `usr/lib/spell` | binary E707 | `src/cmd/spell.sh` | source | - | - |
+| `usr/lib/spell` | binary E707 | `src/cmd/spell` | partial | cc | libc-v1.a |
 | `usr/lib/suftab` | data | `src/cmd/text/roff.d` | exact | cc | - |
 | `usr/lib/tabset/std` | data | `src/cmd/tabset` | exact | - | - |
 | `usr/lib/tabset/vt100` | data | `src/cmd/tabset` | exact | - | - |
@@ -583,18 +583,18 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/term/taba1` | data | `src/?` | exact | - | - |
 | `usr/lib/term/tablp` | data | `src/?` | exact | - | - |
 | `usr/lib/term/tabtn300` | data | `src/?` | exact | - | - |
-| `usr/lib/termv7/tab300` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab300.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tab300-12` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab300-12.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tab300s` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab300s.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tab300s-12` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab300s-12.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tab37` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab37.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tab450` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab450.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tab450-12` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab450-12.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tab450-12-8` | binary E711 | - | todo | D12 -, D1 - | - |
-| `usr/lib/termv7/tab832` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tab832.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/taba1` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/taba1.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tablp` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tablp.c` | sys3 | D12 -, D1 - | - |
-| `usr/lib/termv7/tabtn300` | binary E711 | `tmp/sys3/usr/src/cmd/text/roff.d/terms.d/tabtn300.c` | sys3 | D12 -, D1 - | - |
+| `usr/lib/termv7/tab300` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab300-12` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab300s` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab300s-12` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab37` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab450` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab450-12` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab450-12-8` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tab832` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/taba1` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tablp` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
+| `usr/lib/termv7/tabtn300` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
 | `usr/lib/text` | binary E711 | `src/cmd/text` | source | - | - |
 | `usr/lib/text_nf` | binary E711 | - | todo | D12 old?, D1 slots | - |
 | `usr/lib/tmac/tmac.an` | text | `src/cmd/text/macros.d` | exact | - | - |
@@ -659,11 +659,11 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
 | `usr/boot` | binary E707 | `src/uts/conf` | exact | cc | BOOTLIB |
-| `usr/dict/hlista` | data | `src/cmd/spell` | exact | cc | - |
-| `usr/dict/hlistb` | data | `src/cmd/spell` | exact | cc | - |
-| `usr/dict/hstop` | data | `src/cmd/spell` | exact | cc | - |
-| `usr/dict/spellhist` | data | `src/cmd/spell` | exact | cc | - |
-| `usr/dict/words` | text | `src/cmd/spell` | exact | cc | - |
+| `usr/dict/hlista` | data | `src/cmd/spell` | exact | cc | libc-v1.a |
+| `usr/dict/hlistb` | data | `src/cmd/spell` | exact | cc | libc-v1.a |
+| `usr/dict/hstop` | data | `src/cmd/spell` | exact | cc | libc-v1.a |
+| `usr/dict/spellhist` | data | `src/cmd/spell` | exact | cc | libc-v1.a |
+| `usr/dict/words` | text | `src/cmd/spell` | exact | cc | libc-v1.a |
 | `usr/doc/fse.doc` | text | `src/cmd/fse` | exact | scc | - |
 | `usr/pub/ascii` | text | `src/cmd/pub` | exact | - | - |
 | `usr/pub/dmalias` | text | `src/cmd/pub` | exact | - | - |
