@@ -2,7 +2,7 @@
 
 ## Status
 
-planned (part of 160; after 167)
+active (2026-12-01; part of 160; after 167)
 
 ## Goal
 

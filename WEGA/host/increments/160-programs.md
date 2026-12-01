@@ -2,7 +2,7 @@
 
 ## Status
 
-active (2026-11-30): its parts are the increments 167 (etc), 168 (usr/lib), 169 (usr/bin)
+active (2026-11-30): its parts are the increments 167 (etc, done 2026-12-01), 168 (usr/lib), 169 (usr/bin)
 
 ## Goal
 

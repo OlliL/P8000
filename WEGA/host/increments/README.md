@@ -29,13 +29,13 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 140 | [Subagents: the workflow, on a pilot program](140-subagent-pilot.md) | done (agents dropped: one session per program) |
 | 150 | [The libraries and objects of /lib and /usr/lib](150-libraries.md) | done |
 | 155 | [The compiler sources under src/cmd/cc, the shared parts in mip](155-compiler-tree.md) | done (Claude's decisions for review) |
-| 160 | [The programs of bin, usr/bin, etc, usr/lib](160-programs.md) | active: 167, 168, 169 |
+| 160 | [The programs of bin, usr/bin, etc, usr/lib](160-programs.md) | active: 168, 169 (167 done) |
 | 161 | [The programs of bin: phase A only (unattended run)](161-bin-phase-a.md) | done |
 | 162 | [Devices in the emulator: one architecture for /dev (kernel memory, swap, disks, terminals)](162-kernel-memory-model.md) | done |
 | 165 | [The switch matrix for every compiler version](165-switch-matrix-all-versions.md) | done |
 | 166 | [The bss order of the old compilers: the symbol order of their assembler](166-bss-order-old-assembler.md) | done |
-| 167 | [The programs of /etc](167-etc.md) | next (part of 160) |
-| 168 | [The programs of /usr/lib](168-usr-lib.md) | planned (part of 160) |
+| 167 | [The programs of /etc](167-etc.md) | done |
+| 168 | [The programs of /usr/lib](168-usr-lib.md) | active (part of 160) |
 | 169 | [The programs of /usr/bin](169-usr-bin.md) | planned (part of 160) |
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | open |
 | 172 | [dc and ex: the PLZ order and the names the table lacks](172-dc-plz-order.md) | planned (after 170 and 160) |
