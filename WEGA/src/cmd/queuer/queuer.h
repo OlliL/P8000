@@ -8,6 +8,7 @@
 #define ACF	"/usr/spool/queuer/activeconfig"
 #define REQDIR	"/usr/spool/queuer/requestdir/"
 #define LOGFILE	"/usr/spool/queuer/logfile"
+#define STATDIR	"/usr/spool/queuer/statusdir/"
 
 /* the offset of a member: the difference of two addresses, as the sources write it (the compiler does not fold it) */
 #define OFF(s, m)	((char *)&(s).m - (char *)&(s))
@@ -35,6 +36,13 @@ struct acfhdr {
 };
 #define AMAGIC	0xAB00
 
+/* the status of a device class in the status directory (6 bytes) */
+struct cstat {
+	int	cs_state;
+	int	cs_prio;
+	int	cs_select;
+};
+
 /* a device class (86 bytes) */
 struct class {
 	char	c_name[10];
@@ -57,14 +65,19 @@ struct device {
 		long	off;
 		struct device *p;
 	} d_next;			/* 0xa */
-	char	d_stat[260];		/* 0xe: the name of its status file */
+	char	d_stat[65];		/* 0xe: the name of its status file */
+	char	d_dev[65];		/* 0x4f: the special file */
+	char	d_back[65];		/* 0x90: the backend */
+	char	d_opts[65];		/* 0xd1: the options of the backend */
 	struct devstat *d_sp;		/* 0x112: the status read from it */
 };
 
 /* the status of a device in the status directory (30 bytes) */
 struct devstat {
 	int	ds_state;		/* 0 */
-	char	ds_pad1[12];
+	int	ds_x2;
+	char	ds_flag;		/* 4 */
+	char	ds_pad1[9];
 	long	ds_time;		/* 0xe: when it was dispatched */
 	int	ds_count;		/* 0x12 */
 	int	ds_pid;			/* 0x14 */
