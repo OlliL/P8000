@@ -36,7 +36,8 @@
 #   libc-v13.a dd (12/82): libc-v10 with open 0_1 (two arguments)
 #              shut (11/24/82: scanf 0_1, doscan 0_3 (0_3.s), ungetc 0_2, setbuf, sleep 0_3, setret, ctype_, tolower 0_1, pause
 #              added; endopen 0_6 (0_3.c by ccv1r) in place of 0_5, which no user of v13 takes; owner 2026-12-01),
-#              acctdisk (01/04/83: strncpy 0_3 (ccv1r) in front of strrchr added; owner 2026-12-01)
+#              acctdisk (01/04/83: strncpy 0_3 (ccv1r) in front of strrchr added; owner 2026-12-01),
+#              accton (01/04/83: acct, getuid, setuid added; owner 2026-12-01)
 #   libc-v14.a local (02/84): the shipped libc.a (../libc) with _NFILE 40 and data, filbuf, doscan, printf, doprnt, malloc of 1984
 #   libc-v15.a stty (12/83): the shipped libc.a (../libc) with doprnt 0_10 (base and val set to 0 first)
 #   libc-v16.a labelit (02/83), more (03/83), init (07/83): libc-v9 with printf, doprnt 0_2, freopen, fseek 0_1, ctime 0_1,
@@ -207,10 +208,10 @@ LIBv13 = rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o doprnt/0_8
 	 ../libc/build/nonseg/setbuf.o flsbuf/0_3.o endopen/0_6.o \
 	 findiop/0_3.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o sleep/0_3.o perror/0_4.o ttyname/0_1.o cnvt/0_3.o \
 	 ../libc/build/nonseg/decimal.o length/0_4.o malloc/0_6.o errlst/0_2.o isatty/0_3.o ../libc/build/nonseg/setret.o ../libc/build/nonseg/ctype_.o stty/0_4.o tolower/0_1.o strcat/0_3.o strcmp/0_2.o \
-	 strcpy/0_3.o strlen/0_3.o strncpy/0_3.o strrchr/0_3.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
+	 strcpy/0_3.o strlen/0_3.o strncpy/0_3.o strrchr/0_3.o ../libc/build/nonseg/access.o ../libc/build/nonseg/acct.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
 	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/fork.o \
-	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o \
+	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
+	 ../libc/build/nonseg/setuid.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o \
 	 ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
 ../libc-v13.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv13)

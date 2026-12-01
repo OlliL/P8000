@@ -80,7 +80,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] cref/upost (5188, E707) -- exact (2026-12-01): System III upost.c + sccsid, two source forms (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] cref/crpost (5260, E707) -- exact (2026-12-01): System III crpost.c + sccsid, the two source forms of upost (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] calprog (5540, E707) -- exact (2026-12-01): System III calprog.c + sccsid, the egrep pattern of the original, ccv0, libc-v1; corpus 7 cases
-- [ ] acct/accton (5718, E707)
+- [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v13 + acct, getuid, setuid (owner); corpus 5 cases
 - [ ] diff3prog (7726, E707)
 - [ ] acct/acctcon2 (7998, E707)
 - [ ] diffh (8350, E707)
@@ -123,6 +123,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   without that word), not allowed by rule 1 of this run. The other acct programs (01/83) probably need the same libc.
 - 2026-12-01 (owner): libc-v13 extended by strncpy 0_3 (ccv1r) in front of strrchr: acctdisk byte-identical; shut and dd
   cannot reference strncpy (v13 lacked it).
+- 2026-12-01 (owner): libc-v13 extended by acct (after access), getuid (after fstat), setuid (after read), the order of
+  the original accton: accton byte-identical; the users of v13 before (dd, shut, acctdisk) cannot reference them.
 
 ## Not part of it
 

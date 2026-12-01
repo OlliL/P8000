@@ -1,0 +1,46 @@
+# The cases of the corpus of accton (compare/accton/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/acct/accton.c: stat of /usr/adm/pacct, then root or the owner of the file may switch accounting on (an argument)
+# or off (none).
+
+== no-pacct
+# src main: stat fails: the message and perror
+-- case
+machine: user 0 0
+step: accton
+expect: exit 1
+
+== on-root
+# src main: root, an argument: acct(pacct) (EINVAL in the emulator)
+-- in
+-- case
+machine: user 0 0
+step: /bin/cp in /usr/adm/pacct
+step: accton on
+expect: exit 1
+
+== off-root
+# src main: root, no argument: acct(0)
+-- in
+-- case
+machine: user 0 0
+step: /bin/cp in /usr/adm/pacct
+step: accton
+expect: exit 1
+
+== not-owner
+# src main: neither root nor the owner of pacct (made in the layer, root's in the owners of the machine)
+-- case
+machine: user 100 10
+host: p="$Z8K_OVERLAY/usr/adm/pacct"; mkdir -p "${p%/*}" && : > "$p" && stat -c '%d %i 0 0' "$p" >> "$Z8K_MACHINE/owners"
+step: accton on
+expect: exit 1
+
+== owner
+# src main: the owner of pacct may switch it (the user of the case makes the file); accton is set-user-id root, setuid(0) works
+-- in
+-- case
+machine: user 100 10
+host: mkdir -p "$Z8K_OVERLAY/usr/adm" && chmod 777 "$Z8K_OVERLAY/usr/adm"
+step: /bin/cp in /usr/adm/pacct
+step: accton
+expect: exit 1
