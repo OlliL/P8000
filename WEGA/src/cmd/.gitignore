@@ -241,3 +241,5 @@
 /shut
 /upkeep
 /upkeep
+/spell/spellprog
+/spell/crt0.s

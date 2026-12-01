@@ -1,0 +1,104 @@
+# The cases of the corpus of spellprog (compare/spellprog/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/spell/spell.c (V7), man = spell(1). /usr/lib/spell HASH FOUND [-v] [-x] [-b] reads one word a
+# line from stdin; a word not in HASH (nor derived by the suffix and prefix rules) goes to stdout, a found one with its
+# affix to the file FOUND.
+
+== known
+# src main: words of the list are not printed
+-- in
+the
+house
+and
+-- case
+step: spell /usr/dict/hlista found
+stdin: in
+expect: exit 0
+expect: output is ''
+
+== misspelled
+# src main: a word the table does not have goes to stdout as it was read
+-- in
+the
+qwxzzy
+housse
+-- case
+step: spell /usr/dict/hlista found
+stdin: in
+expect: output contains 'qwxzzy'
+expect: output contains 'housse'
+
+== suffixes
+# src suffix: plurals and endings derived from the stem
+-- in
+houses
+walking
+quickly
+nationality
+reorganize
+-- case
+step: spell /usr/dict/hlista found
+stdin: in
+
+== v-flag
+# src main: -v puts the derivation in front of the word (to FOUND); the file is shown
+-- in
+houses
+walked
+unhappy
+-- case
+step: spell /usr/dict/hlista found -v
+stdin: in
+step: cat found
+
+== x-flag
+# src dict: -x prints each stem tried as =stem
+-- in
+houses
+qwxzzy
+-- case
+step: spell /usr/dict/hlista found -x
+stdin: in
+
+== british
+# src main: -b, the british table (ise for ize)
+-- in
+colour
+color
+realise
+realize
+-- case
+step: spell /usr/dict/hlistb found -b
+stdin: in
+
+== capitals
+# src main: a word with capitals is tried folded; a proper name needs its capital (src an)
+-- in
+House
+HOUSE
+Bell
+bell
+-- case
+step: spell /usr/dict/hlista found
+stdin: in
+
+== stop
+# the stop list: a word derived wrongly is caught there
+-- in
+thier
+-- case
+step: spell /usr/dict/hstop found
+stdin: in
+
+== bad-table
+# src main: a hash file that does not load
+-- case
+step: spell nofile found
+expect: exit 1
+expect: output contains 'spell: cannot initialize hash table'
+
+== empty
+-- in
+-- case
+step: spell /usr/dict/hlista found
+stdin: in
+expect: exit 0

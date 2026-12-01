@@ -12,12 +12,38 @@
 # The 123 other words of System III's local (words of Bell Laboratories: Aho, Amdahl, awk, AFIPS, ...) are not in the tables of the WEGA root.
 # words and spellhist are copied (no source in System III builds them).
 #
-#   make install PREFIX=dir    install below dir/usr/dict
+# spellprog: /usr/lib/spell (spell.c 1.1 07/23/82) from V7's spell.c (unix-history-archive V7/usr/src/cmd/spell), ccv0 with the old cas order (-:a-H),
+# libc-v1.a (07/82), the old crt0.
+#
+#   make install PREFIX=dir    install below dir/usr/dict and dir/usr/lib/spell
 
 CC = cc
+CCV0 = ccv0
+CAS = cas
+LD = ld
+STRIP = strip
+CFLAGS = -O -I../../head/oldv7
+# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
+PLZ = -:a-H
+LIBC = ../../lib/libc-v1.a
+CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
+CRT0MODE =
 PREFIX = /
 
-all: hlista hlistb hstop
+all: hlista hlistb hstop spellprog
+
+spellprog: crt0.o spell.o $(LIBC)
+	$(LD) -e start -o $@ crt0.o spell.o $(LIBC)
+
+spell.o: spell.c spell.h
+	$(CCV0) $(PLZ) $(CFLAGS) -c spell.c
+
+crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh spell > $@
+
+crt0.o: crt0.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 spellin: spellin.c spell.h
 	$(CC) -O $(SHIP) -o spellin spellin.c
@@ -36,8 +62,10 @@ install: all
 	for f in hlista hlistb hstop ; do cp $$f $(PREFIX)/usr/dict/$$f ; chmod 644 $(PREFIX)/usr/dict/$$f ; done
 	cp words $(PREFIX)/usr/dict/words ; chmod 664 $(PREFIX)/usr/dict/words
 	cp spellhist $(PREFIX)/usr/dict/spellhist ; chmod 666 $(PREFIX)/usr/dict/spellhist
+	mkdir -p $(PREFIX)/usr/lib
+	rm -f $(PREFIX)/usr/lib/spell ; cp spellprog $(PREFIX)/usr/lib/spell ; $(STRIP) $(PREFIX)/usr/lib/spell ; chmod 751 $(PREFIX)/usr/lib/spell
 
 clean:
-	rm -f spellin hlist hlista hlistb hstop
+	rm -f spellin hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
 
 .PHONY: all install clean

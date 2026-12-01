@@ -34,7 +34,7 @@ corpus (120 pattern); PLZ excepted (increment 170).
 The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (2: a source is in src, nothing built from it yet)
-- [ ] spell (9800, E707)
+- [x] spell (9800, E707) -- open (2026-12-01): V7 spell.c (unix-history-archive, owner), ccv0, libc-v1, compare/spellprog; 6 functions open (findings.json), in OPEN (owner); libc-v1: tolower 0_2 in place of toupper 0_1 (owner); corpus 10 cases
 - [ ] text (16948, E711)
 
 ### sys3 (57: a file of the name in tmp/sys3)

@@ -39,7 +39,8 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'lib/cpp': 'cmd/cc/cpp', 'lib/cparse': 'cmd/cc/cparse', 'lib/scparse': 'cmd/cc/cparse', 'lib/codgen': 'cmd/cc/codgen',
           'lib/scodgen': 'cmd/cc/codgen', 'lib/popt': 'cmd/cc/popt', 'lib/spopt': 'cmd/cc/popt', 'pb.image': 'cmd/BOOT0',
           'lib/libc.a': 'lib/libc', 'lib/crt0.o': 'lib/libc/nonseg/csu', 'lib/slibc.a': 'lib/libc', 'lib/scrt0.o': 'lib/libc/seg/csu', 'etc/dump': 'cmd/dump.c', 'etc/dumpdir': 'cmd/dumpdir.c',
-          'etc/restor': 'cmd/restor.c', 'etc/umfs': 'cmd/mfs.sh', 'etc/mlf': 'cmd/makelost+found.sh'}
+          'etc/restor': 'cmd/restor.c', 'etc/umfs': 'cmd/mfs.sh', 'etc/mlf': 'cmd/makelost+found.sh',
+          'usr/lib/spell': 'cmd/spell'}
 # links made by an install rule (ln): the file whose rule gives compiler and libc
 LINKOF = {'bin/edit': 'ex', 'bin/vi': 'ex', 'bin/view': 'ex'}
 

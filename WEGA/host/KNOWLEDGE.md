@@ -2022,7 +2022,7 @@ Programs were linked from real libraries: with `ar` archives of the members, `ld
 
 | Library | Programs |
 |---|---|
-| libc-v1 | dc, ranlib, chmod, env, gets, kill, nohup, pwd, sleep, tail, bc (07/82; mkdir partial; pipe for bc); chkout (getpwuid, getpwent, fgets 0_2, rewind, fdopen 0_2, ctime 0_2, getenv in front of atoi); echo2, printenv, whereis (07/82); link, unlink, sync (07/82; before libc-v6 and the shipped libc.a): fakcu behind cuexit added (the _cleanup of exit without stdio; the other users take flsbuf's first and stay identical; owner 2026-11-30) |
+| libc-v1 | dc, ranlib, chmod, env, gets, kill, nohup, pwd, sleep, tail, bc (07/82; mkdir partial; pipe for bc); chkout (getpwuid, getpwent, fgets 0_2, rewind, fdopen 0_2, ctime 0_2, getenv in front of atoi); echo2, printenv, whereis (07/82); link, unlink, sync (07/82; before libc-v6 and the shipped libc.a): fakcu behind cuexit added (the _cleanup of exit without stdio; the other users take flsbuf's first and stay identical; owner 2026-11-30); spellprog /usr/lib/spell (07/82): tolower 0_2 alone in place of toupper 0_1, which no other user calls (owner 2026-12-01) |
 | libc-v2 | cpp (12/82), clist |
 | libc-v3 | size (01/83; the members of od added, od not started); lex (01/83: atoi 0_3 (ccv1q) behind cuexit, calloc 0_2 behind length) |
 | libc-v4 | strip (01/83), su (02/83; the members of passwd too), nice (01/83: fputs 0_2, execvp 0_2, sleep 0_3, setret, index, alarm, nice, pause), time (01/83: fork, times 0_1, wait); ed (01/83: fakcu, strncpy 0_2, chown, dup, pipe, execlp (in front of execvp) added, mktemp in front of setret; checkall unchanged, 2026-11-25); tee (01/83, before: the shipped libc.a; the date of v4, measured byte-identical 2026-11-30) |
