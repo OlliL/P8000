@@ -1,0 +1,103 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/usr/lib/uucp/uuclean",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "",
+   "orig": "0x002a",
+   "size_orig": 474,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "32V uuclean.c (the same in 3BSD, 4BSD, V7M) with sdmail.c of 32V and the uucp modules of the tree (gnamef, prefix, getpwinfo); the shipped cc and /lib/libc.a."
+  },
+  "chkpre": {
+   "file": "",
+   "orig": "0x0204",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "stpre": {
+   "file": "",
+   "orig": "0x0240",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "gnamef": {
+   "file": "",
+   "orig": "0x026c",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "prefix": {
+   "file": "",
+   "orig": "0x02d2",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0204"
+   ]
+  },
+  "sdmail": {
+   "file": "",
+   "orig": "0x0308",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "mailst": {
+   "file": "",
+   "orig": "0x0360",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0308"
+   ]
+  },
+  "guinfo": {
+   "file": "",
+   "orig": "0x03a6",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "gninfo": {
+   "file": "",
+   "orig": "0x03ee",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ }
+}

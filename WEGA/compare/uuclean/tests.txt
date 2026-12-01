@@ -1,0 +1,87 @@
+# The cases of the corpus of uuclean (compare/uuclean/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/uucp/uuclean.c. -m (mail to the owner through sdmail) is not run: it starts mail.
+
+== old
+# src main: the clock long after the ctime: the files with a prefix go, the others stay
+-- C.sysA1234
+x
+-- D.sysB5678
+y
+-- LOGFILE
+z
+-- case
+machine: time 2000000000
+step: uuclean -d. -pC. -pD.
+
+== young
+# src main: the clock before the ctime: nothing goes
+-- C.sysA1234
+x
+-- D.sysB5678
+y
+-- case
+machine: time 600000000
+step: uuclean -d. -pC. -pD.
+
+== no-prefix
+# src chkpre: without -p no name has a prefix
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -d.
+
+== hours-overflow
+# src main: -n (hours) through atoi into a 16-bit int: 100000 becomes -31072, a negative age, every file with a prefix goes
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -d. -pC. -n100000
+
+== dir
+# src main: a directory with a prefix stays
+-- C.dir/f
+x
+-- C.file
+y
+-- case
+machine: time 2000000000
+step: uuclean -d. -pC.
+
+== debug
+# src main: -x, the DEBUG lines
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -x5 -d. -pC.
+
+== unknown-flag
+# src main: an unknown flag is printed and skipped
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -z -d. -pC.
+
+== no-dir
+# src main: a spool directory that does not open
+-- case
+step: uuclean -dnodir -pC.
+
+== many-prefixes
+# src stpre: at most 8 prefixes (MAXPRE - 2) are kept
+-- a1
+-- b1
+-- c1
+-- d1
+-- e1
+-- f1
+-- g1
+-- h1
+-- i1
+-- j1
+-- case
+machine: time 2000000000
+step: uuclean -d. -pa -pb -pc -pd -pe -pf -pg -ph -pi -pj

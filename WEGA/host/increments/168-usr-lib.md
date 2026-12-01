@@ -86,7 +86,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] diffh (8350, E707) -- exact (2026-12-01): System III diffh.c + sccsid + the changes of WEGA 1.3 (exit status, output without value, no debug), ccv1, libc-v4; corpus 16 cases
 - [x] acct/wtmpfix (8952, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, the acct rule): own code equal masked (ccv1q); its libc is libc-v10 + ftell, ctime, getenv, calloc, ctype_, mktemp, getpid, and ctime+getenv and calloc exist in no fitting version (findings.json)
 - [x] acct/fwtmp (9200, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, the acct rule): own code equal masked (ccv1r); its libc is libc-v13 + fgets (122 bytes) and ctime+getenv (1286), both in no fitting version (findings.json)
-- [ ] uucp/uuclean (9752, E707)
+- [x] uucp/uuclean (9752, E707) -- exact (2026-12-01): 32V uuclean.c and sdmail.c (also 3BSD, 4BSD) with the uucp modules of the tree, shipped cc, /lib/libc.a; corpus 9 cases
 - [ ] acct/acctdusg (9808, E707)
 - [ ] acct/acctcms (11162, E707)
 - [ ] acct/acctprc2 (11710, E707)

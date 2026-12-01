@@ -212,6 +212,7 @@
 /pstat/pstat
 /uucp/uusend
 /uucp/uucp
+/uucp/uuclean
 /csh/csh
 /sh/sh
 /adb/adb
