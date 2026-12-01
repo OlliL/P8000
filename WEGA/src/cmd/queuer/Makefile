@@ -11,7 +11,7 @@ LD = ld
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc-v12.a
+LIBC_V12 = ../../lib/libc-v12.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
@@ -22,8 +22,8 @@ DQOBJ = dqueuer.o qparse.o backmgr.o summary.o acfdigest.o icom.o misc.o
 
 all: dqueuer
 
-dqueuer: crt0.o $(DQOBJ) $(LIBC)
-	$(LD) -i -e start -o $@ crt0.o $(DQOBJ) $(LIBC)
+dqueuer: crt0.o $(DQOBJ) $(LIBC_V12)
+	$(LD) -i -e start -o $@ crt0.o $(DQOBJ) $(LIBC_V12)
 
 crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh dqueuer > $@

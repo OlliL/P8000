@@ -15,6 +15,7 @@ PROG = 'dqueuer'
 CANDIDATES = {'wega': 'src/cmd/queuer/dqueuer'}
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/queuer/statusdir/']	# -n makes the status files of the devices and classes
+ROOT_COPY = ['usr/spool/queuer/config']	# the cfg- cases write their own configuration
 
 
 def generate(g):

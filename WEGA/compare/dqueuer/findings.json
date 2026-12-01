@@ -3,11 +3,11 @@
  "compiler": "cc",
  "binary": "/etc/dqueuer",
  "functions": {
-  "f0000": {
+  "start": {
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -23,11 +23,11 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
+  "main": {
    "file": "dqueuer.c",
    "orig": "0x0042",
    "size_orig": 1242,
@@ -42,7 +42,7 @@
    ],
    "note": "for (c = acf->h_class.p; c; ...) shares the tail of init and step (same offset 0xA); if/else around the kill block merges the error tails; return after exit(-1)."
   },
-  "f051c": {
+  "sched": {
    "file": "dqueuer.c",
    "orig": "0x051c",
    "size_orig": 492,
@@ -57,8 +57,8 @@
     "S-IF-LAYOUT"
    ]
   },
-  "f0708": {
-   "file": "",
+  "dispatch": {
+   "file": "dqueuer.c",
    "orig": "0x0708",
    "size_orig": 1700,
    "status": "open",
@@ -71,7 +71,7 @@
     "0x051c"
    ]
   },
-  "f0dac": {
+  "reparse": {
    "file": "dqueuer.c",
    "orig": "0x0dac",
    "size_orig": 378,
@@ -82,7 +82,7 @@
     "0x0042"
    ]
   },
-  "f0f26": {
+  "term": {
    "file": "dqueuer.c",
    "orig": "0x0f26",
    "size_orig": 22,
@@ -90,7 +90,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0f3c": {
+  "reparsesig": {
    "file": "dqueuer.c",
    "orig": "0x0f3c",
    "size_orig": 22,
@@ -98,7 +98,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0f52": {
+  "catchsegv": {
    "file": "dqueuer.c",
    "orig": "0x0f52",
    "size_orig": 16,
@@ -106,7 +106,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0f62": {
+  "catchtrap": {
    "file": "dqueuer.c",
    "orig": "0x0f62",
    "size_orig": 16,
@@ -114,7 +114,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0f72": {
+  "catchiot": {
    "file": "dqueuer.c",
    "orig": "0x0f72",
    "size_orig": 16,
@@ -122,7 +122,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0f82": {
+  "catchfpe": {
    "file": "dqueuer.c",
    "orig": "0x0f82",
    "size_orig": 16,
@@ -130,7 +130,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0f92": {
+  "catchemt": {
    "file": "dqueuer.c",
    "orig": "0x0f92",
    "size_orig": 16,
@@ -138,7 +138,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0fa2": {
+  "catchbus": {
    "file": "dqueuer.c",
    "orig": "0x0fa2",
    "size_orig": 16,
@@ -146,7 +146,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0fb2": {
+  "catchill": {
    "file": "dqueuer.c",
    "orig": "0x0fb2",
    "size_orig": 16,
@@ -154,7 +154,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0fc2": {
+  "catchsys": {
    "file": "dqueuer.c",
    "orig": "0x0fc2",
    "size_orig": 16,
@@ -162,7 +162,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0fd2": {
+  "catchpipe": {
    "file": "dqueuer.c",
    "orig": "0x0fd2",
    "size_orig": 16,
@@ -170,7 +170,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0fe2": {
+  "emt": {
    "file": "dqueuer.c",
    "orig": "0x0fe2",
    "size_orig": 18,
@@ -178,11 +178,11 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0ff4": {
-   "file": "",
+  "parse": {
+   "file": "qparse.c",
    "orig": "0x0ff4",
    "size_orig": 514,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -190,49 +190,49 @@
     "0x0dac"
    ]
   },
-  "f11f6": {
-   "file": "",
+  "queue": {
+   "file": "qparse.c",
    "orig": "0x11f6",
    "size_orig": 1502,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
-  "f17d4": {
-   "file": "",
+  "device": {
+   "file": "qparse.c",
    "orig": "0x17d4",
    "size_orig": 1152,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
-  "f1c54": {
-   "file": "",
+  "getline": {
+   "file": "qparse.c",
    "orig": "0x1c54",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0ff4"
    ]
   },
-  "f1c7e": {
-   "file": "",
+  "getword": {
+   "file": "qparse.c",
    "orig": "0x1c7e",
    "size_orig": 142,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
-  "f1d0c": {
-   "file": "",
+  "nextc": {
+   "file": "qparse.c",
    "orig": "0x1d0c",
    "size_orig": 128,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
-  "f1d8c": {
+  "backmgr": {
    "file": "backmgr.c",
    "orig": "0x1d8c",
    "size_orig": 2602,
@@ -247,49 +247,49 @@
    ],
    "note": "Only the OFF idiom of the first member is left (S-EXPR-FOLD 5); status>>8 and boff + (long)OFF(...) are exact."
   },
-  "f27b6": {
-   "file": "",
+  "mailuser": {
+   "file": "backmgr.c",
    "orig": "0x27b6",
    "size_orig": 226,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1d8c"
    ]
   },
-  "f2898": {
-   "file": "",
+  "bkterm": {
+   "file": "backmgr.c",
    "orig": "0x2898",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f28be": {
-   "file": "",
+  "cancel": {
+   "file": "backmgr.c",
    "orig": "0x28be",
    "size_orig": 94,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f291c": {
-   "file": "",
+  "sigfpe": {
+   "file": "backmgr.c",
    "orig": "0x291c",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f294a": {
-   "file": "",
+  "sigtrap": {
+   "file": "backmgr.c",
    "orig": "0x294a",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f2978": {
+  "summary": {
    "file": "summary.c",
    "orig": "0x2978",
    "size_orig": 1826,
@@ -305,11 +305,11 @@
    ],
    "note": "switch(mode){case 0: ...; case 1: break;} gives the dead cp of the original. The string order of the data fixes the source: the ?: of getlkpid inside the printf, `if (c->c_sp == 0) printf(\"UNKNOWN  \"); else {...}`, `if (ds.Dpgsdone != -1) ... else ...` (diff 82 -> 20 lines, 523 of 525 instructions). Open: only OFF of the first member (S-EXPR-FOLD 5) and the register r2/r3 after it."
   },
-  "f309a": {
-   "file": "",
+  "digest": {
+   "file": "acfdigest.c",
    "orig": "0x309a",
    "size_orig": 648,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -318,39 +318,39 @@
     "0x2978"
    ]
   },
-  "f3322": {
-   "file": "",
+  "freeacf": {
+   "file": "acfdigest.c",
    "orig": "0x3322",
    "size_orig": 146,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0dac"
    ]
   },
-  "f33b4": {
-   "file": "",
+  "catch": {
+   "file": "acfdigest.c",
    "orig": "0x33b4",
    "size_orig": 32,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f33d4": {
-   "file": "",
+  "seqno": {
+   "file": "acfdigest.c",
    "orig": "0x33d4",
    "size_orig": 470,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x3b70"
    ]
   },
-  "f35aa": {
-   "file": "",
+  "getlkpid": {
+   "file": "acfdigest.c",
    "orig": "0x35aa",
    "size_orig": 232,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -361,21 +361,21 @@
     "0x3692"
    ]
   },
-  "f3692": {
-   "file": "",
+  "signalq": {
+   "file": "acfdigest.c",
    "orig": "0x3692",
    "size_orig": 118,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1d8c"
    ]
   },
-  "f3708": {
-   "file": "",
+  "setpid": {
+   "file": "icom.c",
    "orig": "0x3708",
    "size_orig": 172,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -384,11 +384,11 @@
     "0x1d8c"
    ]
   },
-  "f37b4": {
-   "file": "",
+  "lock": {
+   "file": "icom.c",
    "orig": "0x37b4",
    "size_orig": 70,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0708",
@@ -396,30 +396,30 @@
     "0x3b70"
    ]
   },
-  "f37fa": {
-   "file": "",
+  "unlock": {
+   "file": "icom.c",
    "orig": "0x37fa",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0708",
     "0x3b70"
    ]
   },
-  "f3820": {
-   "file": "",
+  "openlog": {
+   "file": "icom.c",
    "orig": "0x3820",
    "size_orig": 84,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f3874": {
-   "file": "",
+  "qlog": {
+   "file": "icom.c",
    "orig": "0x3874",
    "size_orig": 500,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -437,19 +437,19 @@
     "0x42b2"
    ]
   },
-  "f3a68": {
-   "file": "",
+  "getstat": {
+   "file": "icom.c",
    "orig": "0x3a68",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1d8c",
     "0x3a98"
    ]
   },
-  "f3a98": {
-   "file": "",
+  "setstat": {
+   "file": "icom.c",
    "orig": "0x3a98",
    "size_orig": 216,
    "status": "open",
@@ -458,39 +458,47 @@
     "0x051c",
     "0x0708",
     "0x1d8c"
+   ],
+   "note": "Only OFF of the first member: the original keeps `ld r4,#0xC; sub r4,r4` (x - x), ours folds it to `ldk r5,#0` (S-EXPR-FOLD 5, cluster OFF); 6 forms tried.",
+   "symptoms": [
+    "S-EXPR-FOLD"
    ]
   },
-  "f3b70": {
-   "file": "",
+  "delreq": {
+   "file": "icom.c",
    "orig": "0x3b70",
    "size_orig": 436,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1d8c"
+   ],
+   "note": "Equal with masked addresses except the call of seqno (acfdigest.c): the original has `calr`, ours `call`. The cc gives calr only for a function of the same file (every other call across the files of dqueuer is a call); cause unknown.",
+   "symptoms": [
+    "S-JUMP-FORM"
    ]
   },
-  "f3d24": {
-   "file": "",
+  "addname": {
+   "file": "icom.c",
    "orig": "0x3d24",
    "size_orig": 80,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f3d74": {
-   "file": "",
+  "rmnames": {
+   "file": "icom.c",
    "orig": "0x3d74",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f3d9c": {
-   "file": "",
+  "openacf": {
+   "file": "misc.c",
    "orig": "0x3d9c",
    "size_orig": 80,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -501,53 +509,53 @@
     "0x3692"
    ]
   },
-  "f3dec": {
-   "file": "",
+  "closeacf": {
+   "file": "misc.c",
    "orig": "0x3dec",
    "size_orig": 24,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0dac"
    ]
   },
-  "f3e04": {
-   "file": "",
+  "parsedest": {
+   "file": "misc.c",
    "orig": "0x3e04",
    "size_orig": 298,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f3f2e": {
-   "file": "",
+  "finddest": {
+   "file": "misc.c",
    "orig": "0x3f2e",
    "size_orig": 236,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f401a": {
-   "file": "",
+  "abbrev": {
+   "file": "misc.c",
    "orig": "0x401a",
    "size_orig": 106,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f4084": {
-   "file": "",
+  "findreq": {
+   "file": "misc.c",
    "orig": "0x4084",
    "size_orig": 32,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
-  "f40a4": {
-   "file": "",
+  "countreq": {
+   "file": "misc.c",
    "orig": "0x40a4",
    "size_orig": 22,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -556,21 +564,21 @@
     "0x33d4"
    ]
   },
-  "f40ba": {
-   "file": "",
+  "scan": {
+   "file": "misc.c",
    "orig": "0x40ba",
    "size_orig": 504,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x40a4"
    ]
   },
-  "f42b2": {
-   "file": "",
+  "movebad": {
+   "file": "misc.c",
    "orig": "0x42b2",
    "size_orig": 130,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0708",
@@ -578,7 +586,7 @@
     "0x40ba"
    ]
   },
-  "f4334": {
+  "qsleep": {
    "file": "misc.c",
    "orig": "0x4334",
    "size_orig": 78,
@@ -589,7 +597,7 @@
     "0x0042"
    ]
   },
-  "f4382": {
+  "wakeup": {
    "file": "misc.c",
    "orig": "0x4382",
    "size_orig": 6,
@@ -598,7 +606,8 @@
    "callers": []
   }
  },
- "f0708": {
+ "dispatch": {
   "note": "Loop end as \"if (n == sizeof(de) || n == 0) continue; qlog(...)\" keeps the head test on top (430 -> 118 diff lines); open: inner for(;off;off=rq_next) layout, best-selection chain, OFF."
- }
+ },
+ "note": "Cluster OFF (backmgr, summary, setstat): OFF(s, m) of the first member (offset 0): the original keeps `ld rN,#K; sub rN,rN` (x - x), the shipped cc of ours folds it to 0 (SYMPTOMS S-EXPR-FOLD 5, not solved). summary: the register r2/r3 of the next OFF follows from it. Open besides: dispatch (S-LOOP-LAYOUT)."
 }

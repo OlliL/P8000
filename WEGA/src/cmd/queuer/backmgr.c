@@ -26,7 +26,7 @@ char *ctime(), *getpwnam(), *strcpy(), *strcat();
 long lseek(), time();
 int (*signal())();
 FILE *popen();
-int term(), cancel(), sigfpe(), sigtrap();
+int bkterm(), cancel(), sigfpe(), sigtrap();
 
 backmgr(acf, fd, bestfd, off, name, dir, d, rp)
 struct acfhdr *acf;
@@ -51,7 +51,7 @@ struct request *rp;
 	signal(8, 1);
 	signal(5, 1);
 	signal(4, 1);
-	signal(15, term);
+	signal(15, bkterm);
 	setpid(bestfd, (long)OFF(req, rq_pid) + boff, d->d_back, "request file");
 	if (getstat(fd, &ds))
 		qlog(123, "cant get status of device", 0);
@@ -291,7 +291,7 @@ struct device *d;
 }
 
 static
-term()
+bkterm()
 {
 	if (cpid)
 		kill(cpid, 15);

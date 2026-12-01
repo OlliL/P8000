@@ -43,3 +43,282 @@ step: dqueuer -n
 expect: exit 0
 expect: output contains "Q:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS"
 expect: output contains "/usr/lib/lp"
+
+# the configuration file of each case below (-n parses it, flags 1: the messages on stderr); 97, 98, 108..111 need
+# a failing creat or write and are not tested; the %s of 95 and 96 is lineno taken as a pointer: only the prefix is held
+== cfg-empty
+-- cfg
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "configuration file is empty"
+expect: output contains "error while parsing. Cannot continue"
+== cfg-bad-first-char
+-- cfg
+Xa,R,N,S
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid character at beginning of line 1: 'X' (hex 58)"
+== cfg-comments-only
+-- cfg
+\043 nothing
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "end of file not expected after line 1"
+== cfg-queue-without-device
+-- cfg
+Qa,R,N,S
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "end of file not expected after line 1"
+== cfg-queue-misplaced
+-- cfg
+Qa,R,N,S
+Qb,R,N,S
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "queue entry misplaced, line 2"
+== cfg-device-first
+-- cfg
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "device entry misplaced, line 1"
+== cfg-queue-name-long
+-- cfg
+Qabcdefghi,R,N,S
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "queue name invalid on line 1"
+== cfg-queue-name-colon
+-- cfg
+Qa:b,R,N,S
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "queue name invalid on line 1 (':' not allowed)"
+== cfg-queue-no-status
+-- cfg
+Qa
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid status for queue a on line 1"
+== cfg-queue-long-status
+-- cfg
+Qa,RR,N,S
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "no status for queue a on line 1"
+== cfg-queue-bad-status
+-- cfg
+Qa,X,N,S
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid status ('X') for queue a on line 1"
+== cfg-queue-no-priority
+-- cfg
+Qa,R
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid priority for queue a on line 1"
+== cfg-queue-long-priority
+-- cfg
+Qa,R,NN,S
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "no priority for queue a on line 1"
+== cfg-queue-bad-priority
+-- cfg
+Qa,R,X,S
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid priority ('X') for queue a on line 1"
+== cfg-queue-no-selection
+-- cfg
+Qa,R,N
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid selection for queue a on line 1"
+== cfg-queue-long-selection
+-- cfg
+Qa,R,N,SS
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "no selection for queue a on line 1"
+== cfg-queue-bad-selection
+-- cfg
+Qa,R,N,X
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid selection ('X') for queue a on line 1"
+== cfg-queue-extra-char
+-- cfg
+Qa,R,N,S,x
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "extra characters on line for queue"
+== cfg-queue-extra-word
+-- cfg
+Qa,R,N,S,xy
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "extra characters on line for queue"
+== cfg-device-name-long
+-- cfg
+Qa,R,N,S
+Dabcdefghi,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "device name invalid on line 2"
+== cfg-device-no-status
+-- cfg
+Qa,R,N,S
+D1
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid status for queue 1 on line 2"
+== cfg-device-long-status
+-- cfg
+Qa,R,N,S
+D1,RR,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "no status for device 1 on line 2"
+== cfg-device-bad-status
+-- cfg
+Qa,R,N,S
+D1,X,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "invalid status ('X') for device 1 on line 2"
+== cfg-device-no-special
+-- cfg
+Qa,R,N,S
+D1,R
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "device special file name invalid on line 2"
+== cfg-device-no-backend
+-- cfg
+Qa,R,N,S
+D1,R,/dev/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "device backend name invalid on line 2"
+== cfg-device-options-long
+-- cfg
+Qa,R,N,S
+D1,R,/dev/lp,/usr/lib/lp oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 255
+expect: output contains "device backend option list too long on line 2"
+== cfg-lowercase-rush-fifo
+-- cfg
+qa,r,r,f
+d1,d,/dev/lp,/usr/lib/lp -x -y
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 0
+expect: output contains "RUSH"
+expect: output contains "FIFO"
+expect: output contains "a:1"
+expect: output contains "/usr/lib/lp -x -y"
+== cfg-upper-rush-is-deferred
+-- cfg
+QA,R,R,S
+D1,R,/dev/lp,/usr/lib/lp
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 0
+expect: output contains "DEFERRED"
+expect: output contains "SIZE"
+== cfg-down-normal-size
+-- cfg
+Qa,D,N,s
+\043 a comment
+Db,D,/dev/tty6,/usr/lib/text
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 0
+expect: output contains "DOWN"
+expect: output contains "NORMAL"
+expect: output contains "SIZE"
+expect: output contains "a:b"
+== cfg-two-queues
+-- cfg
+Qa,R,D,S
+D1,R,/dev/lp,/usr/lib/lp
+D2,R,/dev/tty5,/usr/lib/lp
+Qb,R,N,F
+D1,R,/dev/tty6,/usr/lib/text
+-- case
+host: mkdir -p "$PWD.overlay/usr/spool/queuer" && cp "$PWD/cfg" "$PWD.overlay/usr/spool/queuer/config"
+step: dqueuer -n
+expect: exit 0
+expect: output contains "DEFERRED"
+expect: output contains "a:2"
+expect: output contains "b:1"
+expect: output contains "FIFO"
