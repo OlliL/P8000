@@ -70,6 +70,17 @@ corpus runs.
       collision; a pair only the Makefile list has the other way round is free); last the SCCS stamps of the users and of
       the program (crt0 and sources, from `host/OLDCC_DATES.md`). The owner decides which library takes the program (a new
       or extended libc-vN only with the owner).
+      A member that no source or compiler gives (a frame no compiler makes, a size no version has) is cut from the original
+      as assembler (nonsegmented): `WEGA=tmp/wega31_root python3 host/tools/unlink.py SPEC PROG OUTDIR OWNOBJ.o`. Run it on
+      a scratch copy of the module directories of `src/lib/oldlibc` (OUTDIR); OWNOBJ.o may be a dummy crt0.o with `noown`.
+      SPEC, one line per module in link order: `NAME old START END DATASIZE [dstart=HEX] [text:SYM=HEX ...] [SYM=HEX ...]
+      [comm:SYM=HEX:SIZE ...]` (addresses of the original, hex), plus `noown` and `tsym SYM=HEX` for the text names the module
+      calls (e.g. `tsym _getenv=2664`); the docstring of `unlink.py` has the full format. It writes `NAME/0_<n>.s` (cas syntax).
+      Pointer words in the data stay raw bytes: make them `.addr` (`host/tools/datafix.py MODULE.s DSTART WORD=data|SYM ...`,
+      or by hand with a `D<offset>` label, ctime/0_3: `_tzname`). Check: `cas -u` the module and compare its bytes with the
+      original at the same address (`host/tools/sout.py`, `SOut`): only relocation words may differ. Then the module gets a
+      rule `0_<n>.o: 0_<n>.s ; $(CAS) -u -o 0_<n>.o 0_<n>.s` in its Makefile and its place in the `LIBvN` list; the
+      `src/lib/oldlibc/README.md` names where it was cut from.
 2. **Build and compare**. The own code with the stdio.h of the time for ccv0 and ccv1 (`src/head/oldv7`), the
    start-up file from `crt0.list`, linked with LIBC (`E="z8k-emu -r $OLDROOT"; $E /bin/ccv1 -O -I../head/oldv7 -c x.c`; the old
    compilers need `make -C host oldroot` once; the emulator sees only paths below its root and the working directory). Then

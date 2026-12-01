@@ -1,0 +1,149 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/text_nf",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0042": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 366,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "f01b0": {
+   "file": "",
+   "orig": "0x01b0",
+   "size_orig": 426,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f035a": {
+   "file": "",
+   "orig": "0x035a",
+   "size_orig": 796,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0676": {
+   "file": "",
+   "orig": "0x0676",
+   "size_orig": 108,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x035a"
+   ]
+  },
+  "f06e2": {
+   "file": "",
+   "orig": "0x06e2",
+   "size_orig": 164,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x035a"
+   ]
+  },
+  "f0786": {
+   "file": "",
+   "orig": "0x0786",
+   "size_orig": 1716,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0e3a": {
+   "file": "",
+   "orig": "0x0e3a",
+   "size_orig": 318,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0f78": {
+   "file": "",
+   "orig": "0x0f78",
+   "size_orig": 418,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0786"
+   ]
+  },
+  "f111a": {
+   "file": "",
+   "orig": "0x111a",
+   "size_orig": 52,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f114e": {
+   "file": "",
+   "orig": "0x114e",
+   "size_orig": 150,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f11e4": {
+   "file": "",
+   "orig": "0x11e4",
+   "size_orig": 148,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f1278": {
+   "file": "",
+   "orig": "0x1278",
+   "size_orig": 40,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0e3a"
+   ]
+  }
+ }
+}

@@ -1,5 +1,5 @@
 """Corpus of accton (host/recon/corpusrun.py): the original /usr/lib/acct/accton against the build (src/cmd/acct/accton.c:
-System III's with three perror calls, ccv1r, libc-v13), on the cases of compare/accton/tests.txt (host/recon/casefile.py).
+System III's with three perror calls, ccv1r, libc-v10), on the cases of compare/accton/tests.txt (host/recon/casefile.py).
 /usr/adm/pacct is made by a step of the case (cp into the layer); the emulator has no acct call (EINVAL), so a root case
 ends in "acctg not on/off" and the perror message of EINVAL."""
 import os

@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "System III acctdisk.c with the WEGA sccsid; ccv1r (ccv1, ccv1q give the same bytes); libc-v13 with strncpy 0_3 (owner 2026-12-01)."
+   "note": "System III acctdisk.c with the WEGA sccsid; ccv1r (ccv1, ccv1q give the same bytes); libc-v10, extended (owner 2026-12-01)."
   }
  }
 }

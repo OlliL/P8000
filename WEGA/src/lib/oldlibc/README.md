@@ -30,3 +30,4 @@ The 13 `.s`, waiting for a compiler or a source form (`host/tools/libcfit.py`, `
   argument), `fltioc` 0_1.
 - Others: `swap` 0_1, `malloc` 0_4, `doprnt` 0_8 (0_1 with a smaller frame in `_strout`, libc-v10).
 - Assembler in the original, these stay `.s`: `open` 0_1, `ecvt` 0_1.
+- Cut from a program (`unlink.py` of git b0d50b5f^), no compiler or source form found yet: `ftell` 0_3, `fdopen` 0_3 (lp_nf; libc-v4, libc-v9), `ctime` 0_3 (lp; libc-v17).

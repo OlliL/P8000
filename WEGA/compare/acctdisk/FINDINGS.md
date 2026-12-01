@@ -12,4 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | System III acctdisk.c with the WEGA sccsid; ccv1r (ccv1, ccv1q give the same bytes); libc-v13 with strncpy 0_3 (owner 2026-12-01). |
+| main | 0x0042 | System III acctdisk.c with the WEGA sccsid; ccv1r (ccv1, ccv1q give the same bytes); libc-v10, extended (owner 2026-12-01). |

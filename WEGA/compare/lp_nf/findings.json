@@ -1,0 +1,126 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/lp_nf",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0042": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 358,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "f01a8": {
+   "file": "",
+   "orig": "0x01a8",
+   "size_orig": 340,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f02fc": {
+   "file": "",
+   "orig": "0x02fc",
+   "size_orig": 796,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0618": {
+   "file": "",
+   "orig": "0x0618",
+   "size_orig": 108,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x02fc"
+   ]
+  },
+  "f0684": {
+   "file": "",
+   "orig": "0x0684",
+   "size_orig": 164,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x02fc"
+   ]
+  },
+  "f0728": {
+   "file": "",
+   "orig": "0x0728",
+   "size_orig": 520,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0930": {
+   "file": "",
+   "orig": "0x0930",
+   "size_orig": 418,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0ad2": {
+   "file": "",
+   "orig": "0x0ad2",
+   "size_orig": 52,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0b06": {
+   "file": "",
+   "orig": "0x0b06",
+   "size_orig": 150,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0b9c": {
+   "file": "",
+   "orig": "0x0b9c",
+   "size_orig": 142,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  }
+ }
+}

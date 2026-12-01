@@ -1,0 +1,238 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/acct/acctcon1",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0042": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 310,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "f0178": {
+   "file": "",
+   "orig": "0x0178",
+   "size_orig": 32,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0198": {
+   "file": "",
+   "orig": "0x0198",
+   "size_orig": 120,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0210": {
+   "file": "",
+   "orig": "0x0210",
+   "size_orig": 114,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0282": {
+   "file": "",
+   "orig": "0x0282",
+   "size_orig": 170,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f032c": {
+   "file": "",
+   "orig": "0x032c",
+   "size_orig": 112,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0282"
+   ]
+  },
+  "f039c": {
+   "file": "",
+   "orig": "0x039c",
+   "size_orig": 134,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0282"
+   ]
+  },
+  "f0422": {
+   "file": "",
+   "orig": "0x0422",
+   "size_orig": 44,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0282"
+   ]
+  },
+  "f044e": {
+   "file": "",
+   "orig": "0x044e",
+   "size_orig": 284,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0282",
+    "0x0422"
+   ]
+  },
+  "f056a": {
+   "file": "",
+   "orig": "0x056a",
+   "size_orig": 136,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f05f2": {
+   "file": "",
+   "orig": "0x05f2",
+   "size_orig": 316,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f072e": {
+   "file": "",
+   "orig": "0x072e",
+   "size_orig": 74,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x044e"
+   ]
+  },
+  "f0778": {
+   "file": "",
+   "orig": "0x0778",
+   "size_orig": 522,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x044e"
+   ]
+  },
+  "f0982": {
+   "file": "",
+   "orig": "0x0982",
+   "size_orig": 104,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  },
+  "f09ea": {
+   "file": "",
+   "orig": "0x09ea",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  },
+  "f0a26": {
+   "file": "",
+   "orig": "0x0a26",
+   "size_orig": 48,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  },
+  "f0a56": {
+   "file": "",
+   "orig": "0x0a56",
+   "size_orig": 68,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x039c"
+   ]
+  },
+  "f0a9a": {
+   "file": "",
+   "orig": "0x0a9a",
+   "size_orig": 138,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x044e"
+   ]
+  },
+  "f0b24": {
+   "file": "",
+   "orig": "0x0b24",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  },
+  "f0b5e": {
+   "file": "",
+   "orig": "0x0b5e",
+   "size_orig": 66,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  }
+ }
+}

@@ -1,5 +1,5 @@
-# acct: the shell scripts of the accounting (/usr/lib/acct, as in System III's acct.mk: cp NAME.sh NAME; install -f /usr/lib/acct NAME; mode 750) and the table of holidays of the accounting (/usr/lib/acct/holidays): acct.mk of Plexus copies it (cp holidays.sh holidays; install); the file is the one of the WEGA root. Programs: acctdisk (01/04/83: System III's acctdisk.c with the WEGA sccsid, ccv1r, libc-v13, the old crt0); accton
-# (01/04/83: System III's accton.c with the WEGA sccsid and three perror calls of the original, ccv1r, libc-v13);
+# acct: the shell scripts of the accounting (/usr/lib/acct, as in System III's acct.mk: cp NAME.sh NAME; install -f /usr/lib/acct NAME; mode 750) and the table of holidays of the accounting (/usr/lib/acct/holidays): acct.mk of Plexus copies it (cp holidays.sh holidays; install); the file is the one of the WEGA root. Programs: acctdisk (01/04/83: System III's acctdisk.c with the WEGA sccsid, ccv1r, libc-v10, the old crt0); accton
+# (01/04/83: System III's accton.c with the WEGA sccsid and three perror calls of the original, ccv1r, libc-v10);
 # acctwtmp.c is here but not built (compare/acctwtmp, increment 168).
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
@@ -9,7 +9,7 @@ CAS = cas
 LD = ld
 STRIP = strip
 CFLAGS = -O
-LIBC = ../../lib/libc-v13.a
+LIBC = ../../lib/libc-v10.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
 CRT0MODE =

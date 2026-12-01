@@ -35,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (2: a source is in src, nothing built from it yet)
 - [x] spell (9800, E707) -- open (2026-12-01): V7 spell.c (unix-history-archive, owner), ccv0, libc-v1, compare/spellprog; 6 functions open (findings.json), in OPEN (owner); libc-v1: tolower 0_2 in place of toupper 0_1 (owner); corpus 10 cases
-- [ ] text (16948, E711)
+- [x] text (16948, E711) -- open (2026-12-01): libc-v9 (extended) covers the libc part; still open: the source (the match in src is the kernel text.c; the own code from the binary)
 
 ### sys3 (57: a file of the name in tmp/sys3)
 - [x] font/ftB (264, E711) -- exact (2026-12-01): V7 troff/font/ftB.c, cc -c, ld -i -s
@@ -74,27 +74,27 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] termv7/tab450 (1458, E711) -- exact (2026-12-01): V7 troff/term/tab450.c, cc -c, strip
 - [x] termv7/tab300 (1460, E711) -- exact (2026-12-01): V7 troff/term/tab300.c, cc -c, strip
 - [x] termv7/tab450-12 (1464, E711) -- exact (2026-12-01): V7 troff/term/tab450-12.c, cc -c, strip
-- [x] acct/acctwtmp (2654, E707) -- open (2026-12-01): source in the tree (System III), not built, not installed (owner): its libc is libc-v10 + fseek, strncpy, time, and fseek of the original is not reachable by source forms (Decisions)
+- [x] acct/acctwtmp (2654, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus time (shipped, exact); still open: fseek, fseek/0_3 has the code but a frame of 24 against 0x16 (findings.json)
 - [x] makekey (3284, E707) -- open (2026-12-01): System III source in the tree, not built (as acctwtmp): crypt of the original is in no libc and no compiler gives its sizes (findings.json)
-- [x] acct/acctdisk (4824, E707) -- exact (2026-12-01): System III source + sccsid, ccv1r, libc-v13 + strncpy 0_3 (owner); corpus 4 cases
+- [x] acct/acctdisk (4824, E707) -- exact (2026-12-01): System III source + sccsid, ccv1r, libc-v10 extended (owner); corpus 4 cases
 - [x] cref/upost (5188, E707) -- exact (2026-12-01): System III upost.c + sccsid, two source forms (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] cref/crpost (5260, E707) -- exact (2026-12-01): System III crpost.c + sccsid, the two source forms of upost (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] calprog (5540, E707) -- exact (2026-12-01): System III calprog.c + sccsid, the egrep pattern of the original, ccv0, libc-v1; corpus 7 cases
-- [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v13 + acct, getuid, setuid (owner); corpus 5 cases
+- [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v10 extended (owner); corpus 5 cases
 - [x] diff3prog (7726, E707) -- exact (2026-12-01): System III diff3prog.c + sccsid, ccv0, oldv7 stdio.h, libc-v1; corpus 17 cases
-- [x] acct/acctcon2 (7998, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, as acctwtmp): main equal masked (ccv1r); its libc is libc-v13 + fltioc, atof, ecvt, pow10, and fltioc has frames 2 bytes larger than the original (findings.json)
+- [x] acct/acctcon2 (7998, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus atof, ecvt, pow10 (shipped, exact); still open: fltioc, each of its four frames 2 bytes larger (findings.json)
 - [x] diffh (8350, E707) -- exact (2026-12-01): System III diffh.c + sccsid + the changes of WEGA 1.3 (exit status, output without value, no debug), ccv1, libc-v4; corpus 16 cases
-- [x] acct/wtmpfix (8952, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, the acct rule): own code equal masked (ccv1q); its libc is libc-v10 + ftell, ctime, getenv, calloc, ctype_, mktemp, getpid, and ctime+getenv and calloc exist in no fitting version (findings.json)
-- [x] acct/fwtmp (9200, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built (owner, the acct rule): own code equal masked (ccv1r); its libc is libc-v13 + fgets (122 bytes) and ctime+getenv (1286), both in no fitting version (findings.json)
+- [x] acct/wtmpfix (8952, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus ftell 0_2, getpid (exact); still open: ctime+getenv (1286 bytes, ctime/0_1 + getenv 1270), calloc (92, calloc/0_1 96), mktemp (122): in no version (findings.json)
+- [x] acct/fwtmp (9200, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus nothing exact; still open: fgets (122 bytes, fgets/0_1 120) and ctime+getenv (1286, as wtmpfix): in no version (findings.json)
 - [x] uucp/uuclean (9752, E707) -- exact (2026-12-01): 32V uuclean.c and sdmail.c (also 3BSD, 4BSD) with the uucp modules of the tree, shipped cc, /lib/libc.a; corpus 9 cases
-- [x] acct/acctdusg (9808, E707) -- open (2026-12-01): source in the tree (System III + sccsid + a cast in swapd), not built (owner, the acct rule): own code equal masked (ccv1r) but inblks; its libc is libc-v13 (endopen 0_5) + fgets, calloc, strncmp, none in a fitting version (findings.json)
-- [x] acct/acctcms (11162, E707) -- open (2026-12-01): source in the tree (System III + sccsid, lib/expand.c), not built (owner, the acct rule): KCORE for the Z8000 not known, ccmp, kcmp, print differ; its libc has the fltioc of acctcon2 and a 78-byte strncmp, in no fitting version (findings.json)
-- [x] acct/acctprc2 (11710, E707) -- open (2026-12-01): source in the tree (System III + sccsid), not built, not compared (owner, the acct rule): its libc has the fltioc of acctcon2 and a 78-byte strncmp (findings.json)
-- [x] acct/acctmerg (12086, E707) -- open (2026-12-01): as acctprc2 (fltioc, 78-byte strncmp)
-- [ ] lp (15116, E711)
-- [x] acct/acctprc1 (15904, E707) -- open (2026-12-01): as acctprc2 (fltioc, 78-byte strncmp), and fgets of 122 bytes as fwtmp
+- [x] acct/acctdusg (9808, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus nothing exact; still open: fgets (122, as fwtmp), calloc (92, as wtmpfix), strncmp (78, strncmp/0_1 70): in no version; own code inblks (findings.json)
+- [x] acct/acctcms (11162, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus atof, freopen 0_1 (exact); still open: fltioc (frames, as acctcon2), strncmp (78), a 506-byte member after isatty not identified; own code KCORE, ccmp, kcmp, print (findings.json)
+- [x] acct/acctprc2 (11710, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus atof (exact); still open: fltioc (frames), strncmp (78), a 506-byte member after isatty not identified; own code not compared (findings.json)
+- [x] acct/acctmerg (12086, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus atof (exact); still open: fltioc (frames), strncmp (78); own code not compared (findings.json)
+- [x] lp (15116, E711) -- open (2026-12-01): libc-v17 (new, owner) covers the libc part; still open: the source (System III has only the kernel driver lp.c; the own code from the binary)
+- [x] acct/acctprc1 (15904, E707) -- open (2026-12-01): source in the tree, no Makefile rule (owner, the acct rule); libc-v10 (extended) plus atof (exact); still open: fltioc (frames), strncmp (78), fgets (122), a 78-byte member in front of rdwr, a 1384-byte region after cuexit and 12 bytes after open not identified; own code not compared (findings.json)
 - [ ] uucp/uuxqt (21770, E707)
-- [ ] acct/acctcon1 (23968, E707)
+- [x] acct/acctcon1 (23968, E707) -- open (2026-12-01): no source in the tree yet (System III acctcon1.c); libc-v9 (extended) leaves 17 gaps (732, 464, 414, 238, 124, 120, 90, 82 bytes and smaller): members in no version, not identified
 
 ### todo (14: no source)
 - [x] font/ftFD (264, E711) -- exact (2026-12-01): V7 troff/font/ftUD.c (a copy, cp)
@@ -105,9 +105,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] ex2.13preserve (10124, E707)
 - [ ] atrun (10128, E707)
 - [ ] ex2.13recover (11170, E707)
-- [ ] lp_nf (16488, E711)
-- [ ] text_nf (16948, E711)
-- [ ] lp_ban (17082, E711)
+- [x] lp_nf (16488, E711) -- open (2026-12-01): libc-v4 (extended) covers the libc part; still open: the source (the own code from the binary)
+- [x] text_nf (16948, E711) -- open (2026-12-01): libc-v9 (extended) covers the libc part; still open: the source (the own code from the binary)
+- [x] lp_ban (17082, E711) -- open (2026-12-01): libc-v17 (new, owner) covers the libc part; still open: the source (the own code from the binary)
 - [ ] lint2 (19094, E711)
 - [ ] uucp/uucico (51186, E707)
 - [ ] lint1 (63820, E711)
@@ -133,6 +133,23 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - 2026-12-01 (owner): the rule for the acct programs: when the libc of the original needs a member that exists in no
   exact version, the program goes as acctwtmp (source and findings into the tree, no Makefile rule, no libc extension),
   without asking again. First case: wtmpfix (ctime+getenv 1286 bytes against 1270, calloc 92 against 96).
+
+- 2026-12-01 (owner): extending a library whose users do not lose ALWAYS comes before a new library (checked with
+  host/LIBC_MEMBERS.md: a user loses when a member it links would change its version). Groups by measurement (whichlibc
+  against trial archives holding each member once):
+  - group 2, the acct programs of 01/04/83 (acctdisk, accton, acctwtmp, acctcon2, wtmpfix, fwtmp, acctdusg, acctcms,
+    acctprc2, acctmerg, acctprc1): libc-v10 (write, rmdir 01/05/83: no loser). acctdisk and accton moved from libc-v13 to
+    libc-v10, extended by the members they take (byte-identical, so are write and rmdir); libc-v13 lost strncpy 0_3, acct,
+    getuid, setuid again (dd, shut byte-identical). Still to add with the other programs: atof, ecvt, pow10, ftell 0_2,
+    freopen 0_1, qsort 0_1, getpid, time (exact); ctime 0_1.c by ccv1r; getenv (100 bytes), calloc (92), strncmp (78),
+    fgets (122), mktemp (122, wtmpfix), fltioc (frames), fseek (frame).
+  - lp_nf (01/24/83): libc-v4 (12 users, no loser): ftell 0_3, fdopen 0_3 (cut from lp_nf as .s), scanf, doscan 0_1,
+    ungetc, tolower added.
+  - group 4, text, text_nf, acctcon1 (03/83 .. 05/83): libc-v9 (9 users, no loser): fseek 0_1, ftell 0_3, fdopen 0_3,
+    ctime 0_1 added; text and text_nf have no gap left (whichlibc); acctcon1 still has gaps (732, 464, 414, 238 ... bytes).
+  - group 1, lp and lp_ban (11/22/82): every library of the time has losers (libc-v11: cat, mkstr, echo); a new library,
+    libc-v17: libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, ffltioc 0_1, ctime 0_3 (cut from lp), strncpy 0_1; lp and
+    lp_ban have no gap left (whichlibc).
 
 ## Not part of it
 
