@@ -610,5 +610,5 @@
  "dispatch": {
   "note": "Loop end as \"if (n == sizeof(de) || n == 0) continue; qlog(...)\" keeps the head test on top (430 -> 118 diff lines); open: inner for(;off;off=rq_next) layout, best-selection chain, OFF."
  },
- "note": "Cluster OFF (backmgr, summary, setstat): OFF(s, m) of the first member (offset 0): the original keeps `ld rN,#K; sub rN,rN` (x - x), the shipped cc of ours folds it to 0 (SYMPTOMS S-EXPR-FOLD 5, not solved). summary: the register r2/r3 of the next OFF follows from it. Open besides: dispatch (S-LOOP-LAYOUT)."
+ "note": "Cluster OFF (backmgr, summary, setstat): OFF(s, m) of the first member (offset 0): the original keeps `ld rN,#K; sub rN,rN` (x - x), the shipped cc of ours folds it to 0 (SYMPTOMS S-EXPR-FOLD 5, not solved: the codgen of the original does not fold ICON K - ICON K; a test codgen without that rule gives setstat but not the register pair of `(long)OFF + off`, OLDCC_LOG.md 2026-12-01). summary: the register r2/r3 of the next OFF follows from it. Open besides: dispatch (S-LOOP-LAYOUT)."
 }
