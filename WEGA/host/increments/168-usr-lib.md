@@ -2,7 +2,7 @@
 
 ## Status
 
-planned (part of 160; after 167)
+open (part of 160; after 167)
 
 ## Goal
 

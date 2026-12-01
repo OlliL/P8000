@@ -35,7 +35,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 165 | [The switch matrix for every compiler version](165-switch-matrix-all-versions.md) | done |
 | 166 | [The bss order of the old compilers: the symbol order of their assembler](166-bss-order-old-assembler.md) | done |
 | 167 | [The programs of /etc](167-etc.md) | active (part of 160) |
-| 168 | [The programs of /usr/lib](168-usr-lib.md) | planned (part of 160) |
+| 168 | [The programs of /usr/lib](168-usr-lib.md) | open (part of 160) |
 | 169 | [The programs of /usr/bin](169-usr-bin.md) | planned (part of 160) |
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | open |
 | 172 | [dc and ex: the PLZ order and the names the table lacks](172-dc-plz-order.md) | planned (after 170 and 160) |
