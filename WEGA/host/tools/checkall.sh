@@ -217,14 +217,29 @@ if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install PREFIX=$I MAKEARGS="$J
 	finish
 fi
 stamp '2 make install'
+# macOS: the copy of the root of WEGA lost the files whose names differ only in case (getty and GETTY, init and INIT: two names of
+# one i-node, the Makefile links them); they are taken from the floppy w31root4 (extracted on the case-sensitive work volume), the
+# second name is a link of the first
+REF=$WEGA
+if [ ! -e $WEGA/etc/getty ] && [ ! -e $WEGA/etc/init ] && [ -f $WEGA/../wega31_disks/w31root4.raw ]; then
+	rm -rf $T/ref
+	mkdir -p $T/ref/etc
+	python3 $HERE/wegafs.py extract $WEGA/../wega31_disks/w31root4.raw $T/ref/disk > /dev/null && \
+		cp $T/ref/disk/getty $T/ref/etc/getty && cp $T/ref/disk/getty $T/ref/etc/GETTY && \
+		cp $T/ref/disk/init $T/ref/etc/init && cp $T/ref/disk/init $T/ref/etc/INIT || result 'reference' fail 'getty and init from w31root4'
+fi
+refof() {
+	if [ -e $WEGA/$1 ]; then echo $WEGA/$1; elif [ -e $T/ref/$1 ]; then echo $T/ref/$1; else echo $WEGA/$1; fi
+}
 same=0
 o=
 for f in `cd $I && find . -type f | sed 's|^\./||' | sort`; do
 	case " $OPEN " in *" $f "*)
-		cmp -s $I/$f $WEGA/$f && result "$f" fail 'identical now: remove it from OPEN' || o="$o $f"
+		cmp -s $I/$f `refof $f` && result "$f" fail 'identical now: remove it from OPEN' || o="$o $f"
 		continue ;;
 	esac
-	if cmp -s $I/$f $WEGA/$f; then same=`expr $same + 1`; else result "$f" fail "python3 host/tools/bincmp.py $WEGA/$f $I/$f"; fi
+	r=`refof $f`
+	if cmp -s $I/$f $r; then same=`expr $same + 1`; else result "$f" fail "python3 host/tools/bincmp.py $r $I/$f"; fi
 done
 result 'install root' ok "$same files identical with WEGA ($I)"
 # what must be there: every file src/COVERAGE.md has as exact or partial (a directory that failed in make install leaves
