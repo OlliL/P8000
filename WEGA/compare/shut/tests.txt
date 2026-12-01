@@ -1,0 +1,92 @@
+# The cases of the corpus of shut (compare/shut/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/shut.c (written from the binary), man = src/man/manM/shut.M. A terminal of /etc/utmp is a
+# file /dev/ttyN of the case's layer; an entry of /etc/utmp is 20 bytes (ut_line[8], ut_name[8], ut_time). The console
+# is the output of the step (shut writes its warnings to /dev/console). A case that reaches the sleep after the first
+# warning is ended by SIGINT (exit -2).
+
+== no-tty
+# src main: without the two arguments the times are asked for; standard input must be a terminal
+-- case
+step: shut
+expect: exit 1
+expect: output contains 'AUTOMATIC SYSTEM SHUTDOWN PROGRAM'
+expect: output contains 'Standard input is not a tty'
+
+== btime-zero
+# src main: an argument btime <= 0 is an error
+-- case
+step: shut 10 0
+expect: exit 1
+expect: output contains 'Time between messages cannot be <= 0'
+
+== btime-negative
+# src main: the same for a negative btime
+-- case
+step: shut 10 -3
+expect: exit 1
+expect: output contains 'Time between messages cannot be <= 0'
+
+== no-utmp
+# src warning, broadcast: the warning goes to the console first, then /etc/utmp is read (the tree has none)
+-- case
+machine: console
+step: shut 10 2
+expect: exit 1
+expect: output contains '10 MINUTE WARNING SENT'
+expect: output contains 'Cannot open /etc/utmp'
+
+== dtime-short
+# src main: dtime < 5 only warns; shutdown then starts at the 5 minute mark (man: from 5 minutes on every minute)
+-- case
+machine: console
+step: shut 3 1
+expect: exit 1
+expect: output contains 'Default minimum down time is 5 minutes'
+expect: output contains '5 MINUTE WARNING SENT'
+expect: output contains 'Cannot open /etc/utmp'
+
+== no-console
+# src console: without a console device /dev/console cannot be opened
+-- case
+step: shut 10 2
+expect: exit 1
+expect: output contains 'Cannot open console'
+
+== broadcast
+# src broadcast: both messages go to every terminal of /etc/utmp (the image is written from its start at every open: the
+# second message stays); an entry without a user name is skipped (tty7: its open would fail, as in tty-missing); then
+# shut sleeps (7 - 2 <= 5: (7 - 5) * 60 s) and is ended by SIGINT
+-- case
+machine: console
+machine: device tty2 image:t2
+host: : > t2; mkdir -p "$PWD.overlay/etc"; python3 $WEGA_HOST/tools/mkutmp.py "$PWD.overlay/etc/utmp" tty7: tty2:root
+step: shut 7 2
+signal: INT after 3
+expect: exit -2
+expect: output contains '7 MINUTE WARNING SENT'
+expect: file t2 contains 'SYSTEM GOING DOWN IN 7 MINUTES, PLEASE FINISH UP'
+
+== tty-missing
+# src broadcast: a terminal of /etc/utmp that cannot be opened ends shut
+-- case
+machine: console
+host: mkdir -p "$PWD.overlay/etc"; python3 $WEGA_HOST/tools/mkutmp.py "$PWD.overlay/etc/utmp" tty7:root
+step: shut 6 1
+expect: exit 1
+expect: output contains '6 MINUTE WARNING SENT'
+expect: output contains 'cannot open /dev/tty7'
+
+== ask
+# man: without arguments the times are asked for; src main: dtime < 5 and btime <= 0 are asked again (scanf "%d%c")
+-- case
+machine: console
+step: shut
+operator: at 'SYSTEM SHUTDOWN?' type '3\n'
+operator: at 'SYSTEM SHUTDOWN?' type '8\n'
+operator: at 'WARNING MESSAGES?' type '0\n'
+operator: at 'WARNING MESSAGES?' type '3\n'
+expect: exit 1
+expect: output contains 'Minimum time is 5; use halt(m) for fast take_down'
+expect: output contains 'Time between warnings cannot be <= 0'
+expect: output contains '8 MINUTE WARNING SENT'
+expect: output contains 'Cannot open /etc/utmp'

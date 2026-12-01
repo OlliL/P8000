@@ -2886,3 +2886,12 @@ their own" keeps OLD_D64 and OLD_DNR. Removed, as they stood:
   (`poptveto/jpr_OS.spec.txt`) is a fixpoint of the committed spopt (0 lines): only the path to it was missing; the
   four popt witnesses of vc (stabout, exprreloc, yylex, jpr) are all switch code, popt of 12/82 and 8/84 agree.
 
+## 2026-12-01 shut: doscan of v1l without the return temporary
+
+shut (11/24/82) is byte-identical with its own code by ccv1 and libc-v13. The 2000 bytes behind scanf are doscan 0_1 with
+the tcc form of v1l (`OLD_D14L`); ccv1l gives every function of it a frame 2 bytes larger than the original (doscan 40/38,
+innum 48/46, instr 30/28, getccl 14/12): the return temporary of v1q. A codgen of v1l built with `-DOLD_D1R` in addition
+(a test build, not committed) gives the original bytes, with the hex digit test of innum written as a goto form (the
+tcc of an `&&` on the left of a `||` comes only at the root of a condition: constore). Tried: ccv0, ccv1, ccv1q, ccv1r, ccvm,
+cc (no tcc form), ccv1l (frames). The owner chose an assembler file over a new driver: doscan/0_3.s, made by that codgen.
+scanf, ungetc, tolower and endopen 0_6 of the same program: ccv1r (their frames).

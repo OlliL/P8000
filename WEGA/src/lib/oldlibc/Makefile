@@ -32,6 +32,8 @@
 #   libc-v11.a mkstr (11/82), cat (10/82), echo (08/82), ex (10/82; its members as in libc-v1, but length 0_3)
 #   libc-v12.a chkin (09/83): the shipped libc.a (../libc) with printf and doprnt 0_4 in their places
 #   libc-v13.a dd (12/82): libc-v10 with open 0_1 (two arguments)
+#              shut (11/24/82: scanf 0_1, doscan 0_3 (0_3.s), ungetc 0_2, setbuf, sleep 0_3, setret, ctype_, tolower 0_1, pause
+#              added; endopen 0_6 in place of 0_5, which no user of v13 takes; owner 2026-12-01)
 #   libc-v14.a local (02/84): the shipped libc.a (../libc) with _NFILE 40 and data, filbuf, doscan, printf, doprnt, malloc of 1984
 #   libc-v15.a stty (12/83): the shipped libc.a (../libc) with doprnt 0_10 (base and val set to 0 first)
 #   libc-v16.a labelit (02/83), more (03/83), init (07/83): libc-v9 with printf, doprnt 0_2, freopen, fseek 0_1, ctime 0_1,
@@ -197,12 +199,14 @@ LIBv10 = rdwr/0_4.o fopen/0_2.o printf/0_7.o doprnt/0_8.o ../libc/build/nonseg/f
 	sh mklib.sh $@ $(AR) $(LIBv10)
 
 # dd (12/82): libc-v10 with the open of two arguments (open 0_1); write and rmdir have the one of three
-LIBv13 = rdwr/0_4.o fopen/0_2.o printf/0_7.o doprnt/0_8.o ../libc/build/nonseg/ffltioc.o filbuf/0_4.o flsbuf/0_3.o endopen/0_5.o \
-	 findiop/0_3.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o perror/0_4.o ttyname/0_1.o cnvt/0_3.o \
-	 ../libc/build/nonseg/decimal.o length/0_4.o malloc/0_6.o errlst/0_2.o isatty/0_3.o stty/0_4.o strcat/0_3.o strcmp/0_2.o \
+# shut (11/82): scanf, doscan 0_3 (the codgen of v1l with OLD_D1R, as 0_3.s), endopen 0_6, ungetc and tolower of ccv1r
+LIBv13 = rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o doprnt/0_8.o ../libc/build/nonseg/ffltioc.o ungetc/0_2.o filbuf/0_4.o \
+	 ../libc/build/nonseg/setbuf.o flsbuf/0_3.o endopen/0_6.o \
+	 findiop/0_3.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o sleep/0_3.o perror/0_4.o ttyname/0_1.o cnvt/0_3.o \
+	 ../libc/build/nonseg/decimal.o length/0_4.o malloc/0_6.o errlst/0_2.o isatty/0_3.o ../libc/build/nonseg/setret.o ../libc/build/nonseg/ctype_.o stty/0_4.o tolower/0_1.o strcat/0_3.o strcmp/0_2.o \
 	 strcpy/0_3.o strlen/0_3.o strrchr/0_3.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
 	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/fork.o \
-	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/read.o \
+	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
 	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o \
 	 ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
 ../libc-v13.a: objs
@@ -353,6 +357,8 @@ objs:
 	cd swap ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 	cd system ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 	cd ungetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
+	cd scanf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
+	cd tolower ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 	cd ttyname ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1Q='$(CCV1Q)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
 
 clean:

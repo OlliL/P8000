@@ -8,7 +8,7 @@ CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
 
-objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o
+objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o
 
 0_1.o: 0_5.c
 	-@mkdir 0_1.d 2>/dev/null
@@ -25,5 +25,8 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o
 
 0_5.o: 0_5.c
 	$(CCV1R) -O -I../../../head/oldv7 -c 0_5.c
+
+0_6.o: 0_6.c
+	$(CCV1R) -O -I../../../head/oldv7 -c 0_6.c
 
 .PHONY: objs

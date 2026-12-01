@@ -8,9 +8,12 @@ CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
 
-objs: 0_1.o
+objs: 0_1.o 0_2.o
 
 0_1.o: ../../libc/common/stdio/ungetc.c
 	$(CCV0P) -O -I../../libc/common/stdio -c ../../libc/common/stdio/ungetc.c ; mv ungetc.o 0_1.o
+
+0_2.o: ../../libc/common/stdio/ungetc.c
+	$(CCV1R) -O -I../../libc/common/stdio -c ../../libc/common/stdio/ungetc.c ; mv ungetc.o 0_2.o
 
 .PHONY: objs

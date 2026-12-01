@@ -64,7 +64,7 @@ register variables: "slots" (as many never used frame words as saved registers: 
 | Time (build stamp) | D12 of the data | Programs (examples) | Compiler |
 |---|---|---|---|
 | 1981 .. 1982, no crt0 stamp (sources 07/82 ..) | packed | chmod, dc, file (07/82), m4, eqn, cpp (12/82), ranlib, the plz tools | v0 (D1 tight) |
-| 10/82 .. 11/82 (crt0 3.1) | packed | ex, vi, at, xstr | v0a (ex, xstr measured; the libraries of ex v0); shut, dd 11/82 .. 12/82 loose |
+| 10/82 .. 11/82 (crt0 3.1) | packed | ex, vi, at, xstr, shut | v0a (ex, xstr measured; the libraries of ex v0); shut 11/24/82: v1 (measured 2026-12-01; its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, scanf, ungetc, tolower, endopen 0_6: v1r); dd 12/82 loose |
 | 01/05/83 (crt0 3.1) | packed | write, rmdir | v1r (write fits v1q and v1 too, rmdir does not fit v1) |
 | 01/14/83 (crt0 3.1) | packed | size, lex | size: v1, v1q and v1r all fit its own code; its libc: v1q. lex: v1l (also the libPW regcmp in regcmp) |
 | 01/24/83 .. 05/83 (crt0 3.1) | packed | strip, ls, sort, passwd, mount, datem, icheck, chmog, rm, lint1 | v1 (strip, rm measured: v1q, v1r do not fit) |
@@ -122,7 +122,9 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   `OLD_D67` and `OLD_D67S` (the switch value stays taken in the dispatch); cparse of v1, the popt of v1r. Driver `ccv1l`, runs
   `/lib/v1/cparse`, `/lib/v1l/codgen`, `/lib/v1r/popt`. Built with v1q's `-DOLD_D3 -DOLD_D14Q` and the four switches (codgen/Makefile).
 - Byte-identical: `/usr/bin/lex` (SCCS 01/14/83, System III lex, liby, libc-v3) and the libPW regcmp inside `/bin/regcmp`
-  (the source of the libPW member). Not yet checked: the other witnesses of the tcc form (acctcom, shut, error, units; increment 161).
+  (the source of the libPW member). Not yet checked: the other witnesses of the tcc form (acctcom, error, units; increment 161).
+- shut (11/24/82): its tcc form is the libc member doscan 0_3, whose frames have no temporary for a return: the codgen of v1l
+  with `OLD_D1R`, a combination no driver has; kept as `src/lib/oldlibc/doscan/0_3.s` (owner 2026-12-01).
 - No D1R: the value of a return goes through the temporary as in v1q (digit, alpha).
 
 ### The time line v1r, v1q, v1
