@@ -157,10 +157,10 @@ int sev;
 
 getstat(fd, ds)
 int fd;
-struct devstat *ds;
+struct Dstat *ds;
 {
 	lseek(fd, 0L, 0);
-	if (read(fd, ds, sizeof(struct devstat)) != sizeof(struct devstat))
+	if (read(fd, ds, sizeof(struct Dstat)) != sizeof(struct Dstat))
 		return (-1);
 	return (0);
 }
@@ -169,13 +169,13 @@ setstat(fd, state, count, t)
 int fd, state, count;
 long t;
 {
-	struct devstat ds;
+	struct Dstat ds;
 	int n;
 
 	if (state) {
 		getstat(fd, &ds);
-		if ((state & 0400) || ds.ds_state != 3) {
-			lseek(fd, (long)OFF(ds, ds_state), 0);
+		if ((state & 0400) || ds.Dstatus != 3) {
+			lseek(fd, (long)OFF(ds, Dstatus), 0);
 			state &= ~0400;
 			if (write(fd, &state, 2) != 2)
 				return (-1);
@@ -183,12 +183,12 @@ long t;
 	}
 	if (count) {
 		n = count == -1 ? 0 : count;
-		lseek(fd, (long)OFF(ds, ds_count), 0);
+		lseek(fd, (long)OFF(ds, retrys), 0);
 		if (write(fd, &n, 2) != 2)
 			return (-1);
 	}
 	if (t) {
-		lseek(fd, (long)OFF(ds, ds_time), 0);
+		lseek(fd, (long)OFF(ds, last_dispatched), 0);
 		if (write(fd, &t, 4) != 4)
 			return (-1);
 	}

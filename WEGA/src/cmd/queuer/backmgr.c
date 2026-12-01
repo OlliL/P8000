@@ -41,7 +41,7 @@ struct request *rp;
 	char *p, *q;
 	char buf[150];
 	int i, status, more;
-	struct devstat ds;
+	struct Dstat ds;
 	struct request req;
 
 	boff = off;
@@ -57,23 +57,23 @@ struct request *rp;
 		qlog(123, "cant get status of device", 0);
 	if (setstat(fd, 6, 0, time(0)))
 		qlog(4, "can't grab a device", 1);
-	setpid(fd, (long)OFF(ds, ds_pid), d->d_back, "device status file");
-	lseek(fd, (long)OFF(ds, ds_x2), 0);
+	setpid(fd, (long)OFF(ds, Dpid.pide), d->d_back, "device status file");
+	lseek(fd, (long)OFF(ds, Duid), 0);
 	write(fd, &breq->rq_x16, 2);
 	breq->rq_state = 6;
 	lseek(bestfd, (long)OFF(req, rq_state) + boff, 0);
 	if (write(bestfd, &breq->rq_state, 2) != 2)
 		qlog(0, "cannot change status of file after pid set", 1);
-	lseek(fd, (long)OFF(ds, ds_reqno), 0);
+	lseek(fd, (long)OFF(ds, Dseqn), 0);
 	if (write(fd, &breq->rq_seq, 2) != 2)
 		qlog(1, "cannot set reqno in device stat file", 1);
-	ds.ds_percentd = -1;
-	ds.ds_pgsdone = -1;
-	lseek(fd, (long)OFF(ds, ds_pgsdone), 0);
-	if (write(fd, &ds.ds_pgsdone, 2) != 2)
+	ds.Dpercentd = -1;
+	ds.Dpgsdone = -1;
+	lseek(fd, (long)OFF(ds, Dpgsdone), 0);
+	if (write(fd, &ds.Dpgsdone, 2) != 2)
 		qlog(2, "cannot set pgsdone in device stat file", 1);
-	lseek(fd, (long)OFF(ds, ds_percentd), 0);
-	if (write(fd, &ds.ds_percentd, 2) != 2)
+	lseek(fd, (long)OFF(ds, Dpercentd), 0);
+	if (write(fd, &ds.Dpercentd, 2) != 2)
 		qlog(3, "cannot set percentd in device stat file", 1);
 	chdir(breq->rq_xb4);
 	if (bestfd == 2) {
@@ -93,10 +93,10 @@ struct request *rp;
 	}
 	devfd = open(d->d_dev, 1);
 	if (devfd == -1) {
-		if (ds.ds_count > 2) {
+		if (ds.retrys > 2) {
 			setstat(2, 2, 0, 0L);
 			exit(0);
-		} else if (ds.ds_count == 2) {
+		} else if (ds.retrys == 2) {
 			sprintf(buf, "can't open special file: %s errno = %d", d->d_dev, errno);
 			qlog(10, buf, 1);
 			setstat(2, 2, 0, 0L);
@@ -242,7 +242,7 @@ struct request *rp;
 	if (delreq(5, boff, breq->rq_next, bname, bdir))
 		qlog(23, "unable to delete request after printing", 1);
 	getstat(2, &ds);
-	if (ds.ds_count > 2) {
+	if (ds.retrys > 2) {
 		sprintf(buf, "device online: %s", d->d_dev);
 		qlog(168, buf, 2);
 	}

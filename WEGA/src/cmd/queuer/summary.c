@@ -26,7 +26,7 @@ char *prog;
 	struct acfhdr *acf;
 	struct class *c;
 	struct device *d;
-	struct devstat ds;
+	struct Dstat ds;
 	struct tm *tp;
 	int held, dfd, fd;
 	char name[65];
@@ -139,8 +139,8 @@ char *prog;
 					if (read(fd, &ds, 30) != 30)
 						printf("UNKNOWN  ");
 					else
-						held = getlkpid(fd, (long)OFF(ds, ds_pid), (long)OFF(ds, ds_x16));
-					switch (ds.ds_state) {
+						held = getlkpid(fd, (long)OFF(ds, Dpid.pide), (long)OFF(ds, Dpid.accesse));
+					switch (ds.Dstatus) {
 					case 6:
 						switch (mode) {
 						case 0:
@@ -177,15 +177,15 @@ char *prog;
 				break;
 			case 1:
 				printf("         ");
-				printf("%-9s", &ds.ds_flag);
+				printf("%-9s", ds.Dform);
 				if (held) {
-					printf("%5d    ", ds.ds_reqno);
-					if (ds.ds_pgsdone == -1)
+					printf("%5d    ", ds.Dseqn);
+					if (ds.Dpgsdone == -1)
 						printf("           ");
 					else
-						printf("%7d    ", ds.ds_pgsdone);
-					if (ds.ds_percentd != -1)
-						printf(" %d%%", ds.ds_percentd);
+						printf("%7d    ", ds.Dpgsdone);
+					if (ds.Dpercentd != -1)
+						printf(" %d%%", ds.Dpercentd);
 				}
 				printf("\n");
 				break;

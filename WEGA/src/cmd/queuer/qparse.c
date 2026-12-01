@@ -205,7 +205,7 @@ queue()
 device()
 {
 	struct device d;
-	struct devstat ds;
+	struct Dstat ds;
 	int fd;
 	char c;
 	char *p;
@@ -232,7 +232,7 @@ device()
 		sprintf(buf, "%s: invalid status ('%c') for device %s on line %d", prog, c, d.d_name, lineno);
 		ERR(104)
 	}
-	ds.ds_state = lc == 'r' ? 6 : 3;
+	ds.Dstatus = lc == 'r' ? 6 : 3;
 	if (getword(d.d_dev, 65) == 0) {
 		sprintf(buf, "%s: device special file name invalid on line %d", prog, lineno);
 		ERR(105)
@@ -256,7 +256,7 @@ device()
 		ERR(107)
 	}
 	*p = 0;
-	ds.ds_flag = 0;
+	ds.Dform[0] = 0;
 	strcpy(d.d_stat, STATDIR);
 	strcat(d.d_stat, curq);
 	strcat(d.d_stat, ":");

@@ -69,22 +69,25 @@ struct device {
 	char	d_dev[65];		/* 0x4f: the special file */
 	char	d_back[65];		/* 0x90: the backend */
 	char	d_opts[65];		/* 0xd1: the options of the backend */
-	struct devstat *d_sp;		/* 0x112: the status read from it */
+	struct Dstat *d_sp;		/* 0x112: the status read from it */
 };
 
-/* the status of a device in the status directory (30 bytes) */
-struct devstat {
-	int	ds_state;		/* 0 */
-	int	ds_x2;
-	char	ds_flag;		/* 4 */
-	char	ds_pad1[9];
-	long	ds_time;		/* 0xe: when it was dispatched */
-	int	ds_count;		/* 0x12 */
-	int	ds_pid;			/* 0x14 */
-	int	ds_x16;			/* 0x16 */
-	int	ds_pgsdone;		/* 0x18 */
-	int	ds_reqno;		/* 0x1a: the sequence number of the request */
-	int	ds_percentd;		/* 0x1c */
+/* the status of a device in the status directory (30 bytes): struct Dstat of <spool.h> */
+typedef struct ippid {
+	int	pide;			/* pid element */
+	int	accesse;		/* access element */
+} ippid;
+
+struct Dstat {
+	int	Dstatus;		/* 0 */
+	int	Duid;
+	char	Dform[9];		/* 4 */
+	long	last_dispatched;	/* 0xe: when it was dispatched */
+	int	retrys;			/* 0x12 */
+	ippid	Dpid;			/* 0x14: the pid of the backend, locked while it runs */
+	int	Dpgsdone;		/* 0x18 */
+	int	Dseqn;			/* 0x1a: the sequence number of the request */
+	int	Dpercentd;		/* 0x1c */
 };
 
 /* a request in a request file (470 bytes); the requests of a file are chained by rq_next */

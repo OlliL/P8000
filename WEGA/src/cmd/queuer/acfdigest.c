@@ -107,11 +107,11 @@ int running;
 			if ((fd = open(dp->d_stat, 0)) == -1)
 				dp->d_sp = 0;
 			else {
-				if ((dp->d_sp = (struct devstat *)malloc(sizeof(struct devstat))) == 0) {
+				if ((dp->d_sp = (struct Dstat *)malloc(sizeof(struct Dstat))) == 0) {
 					errno = 1;
 					goto out;
 				}
-				if (read(fd, dp->d_sp, sizeof(struct devstat)) != sizeof(struct devstat)) {
+				if (read(fd, dp->d_sp, sizeof(struct Dstat)) != sizeof(struct Dstat)) {
 					close(fd);
 					errno = 4;
 					goto out;

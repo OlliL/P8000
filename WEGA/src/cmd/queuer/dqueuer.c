@@ -45,7 +45,7 @@ char **argv;
 	struct acfhdr h;
 	struct class *c;
 	struct device *d;
-	struct devstat ds;
+	struct Dstat ds;
 	int fd;
 	char *login;
 	char buf[150];
@@ -177,9 +177,9 @@ char **argv;
 				continue;
 			lseek(fd, 0L, 0);
 			if (read(fd, &ds, sizeof(ds)) == sizeof(ds)) {
-				if (ds.ds_state == 2)
-					ds.ds_state = 6;
-				ds.ds_count = 0;
+				if (ds.Dstatus == 2)
+					ds.Dstatus = 6;
+				ds.retrys = 0;
 				lseek(fd, 0L, 0);
 				write(fd, &ds, sizeof(ds));
 			}
@@ -209,7 +209,7 @@ sched()
 	struct class *c;
 	struct device *d;
 	struct cstat cs;
-	struct devstat ds;
+	struct Dstat ds;
 	char buf[150];
 
 	dirfd = open("/usr/spool/queuer/requestdir/", 0);
@@ -238,19 +238,19 @@ sched()
 				continue;
 			}
 			if (read(fd, &ds, sizeof(ds)) != sizeof(ds) ||
-			    (ds.ds_state != 6 && ds.ds_state != 2 && ds.ds_state != 5)) {
+			    (ds.Dstatus != 6 && ds.Dstatus != 2 && ds.Dstatus != 5)) {
 				d = d->d_next.p;
 				close(fd);
 				continue;
 			}
-			if (getlkpid(fd, (long)OFF(ds, ds_pid), (long)OFF(ds, ds_x16))) {
+			if (getlkpid(fd, (long)OFF(ds, Dpid.pide), (long)OFF(ds, Dpid.accesse))) {
 				d = d->d_next.p;
 				close(fd);
 				continue;
 			}
-			if (ds.ds_state == 5) {
-				if (ds.ds_time - time(0) > 10) {
-					if (ds.ds_count >= 2) {
+			if (ds.Dstatus == 5) {
+				if (ds.last_dispatched - time(0) > 10) {
+					if (ds.retrys >= 2) {
 						if (setstat(fd, 3, 0, 0L))
 							qlog(30, "cannot set a device down", 1);
 						sprintf(buf, "dqueuer: %s placed out of service (timed out)", d->d_name);
@@ -280,7 +280,7 @@ int dirfd, fd;
 struct class *c;
 struct device *d;
 struct cstat *cs;
-struct devstat *ds;
+struct Dstat *ds;
 {
 	int reqfd;
 	struct request req;
@@ -344,7 +344,7 @@ struct devstat *ds;
 					}
 					if (req.rq_state == 6 && strcmp(c->c_name, req.rq_cls) == 0 &&
 					    req.rq_prio <= cs->cs_prio && !req.rq_b2 &&
-					    strcmp(&ds->ds_flag, req.rq_form) == 0 &&
+					    strcmp(ds->Dform, req.rq_form) == 0 &&
 					    (req.rq_dev[0] == 0 || strcmp(d->d_name, req.rq_dev) == 0)) {
 						found = 0;
 						if (best.rq_seq == -1 || req.rq_prio < best.rq_prio)
@@ -414,9 +414,9 @@ struct devstat *ds;
 	if (write(bestfd, &best.rq_state, 2) != 2)
 		qlog(38, "error while write/dispching", 1);
 	unlock(bestfd, 0L, 4L);
-	if (ds->ds_state == 2)
+	if (ds->Dstatus == 2)
 		sleeptime = 60;
-	setstat(fd, 5, ++ds->ds_count, 0L);
+	setstat(fd, 5, ++ds->retrys, 0L);
 	pid = fork();
 	if (pid == 0) {
 		pid = fork();
