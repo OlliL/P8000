@@ -252,7 +252,8 @@ Remedy:
   4. `(char)(a == b)` gives `tcc; extsb r2` in front of a word store (tail, ctime tzset); `(char)n + '0'` narrows
      before the add (popt findbyte).
   5. A compare signed in the original where the type is unsigned: `(long)` casts (df alloc against `daddr_t`).
-  6. `(char)f(x) == 'c'` gives `cpb`; `x >> 8` on an int gives `ldb rl,rh; extsb`; `putc((int)*str++, f)` gives `extsb
+  6. `(char)f(x) == 'c'` gives `cpb`; `x >> 8` on an int gives `ldb rl,rh; extsb` (an additional `(int)(char)` gives a
+     second `extsb`, dqueuer backmgr); `putc((int)*str++, f)` gives `extsb
      r6; ld r7,r6`; `if ((c = *str++) < '0' || c > '9')` keeps c in rl3 (doprnt).
   7. Struct fields declared `unsigned` give `ule`/`ugt` branches; `(unsigned)x` in `long += x` gives `ldk r4,#0` (zero
      extension), a plain int `exts` (sld).
@@ -306,6 +307,9 @@ Remedy:
      test (sld get).
   12. `x = a + b; x /= 8;` against `x = (a + b) / 8` (codgen efcode: `sz = parmax + maxoff; sz /= 8;` gives the sum in
      rr2 and the move to rr6, as PCC writes `spoff /= SZCHAR`).
+  13. `lseek(fd, boff + (long)OFF(req, rq_state), 0)` with a long global `boff` gives `ld r3,#K; sub r3,#M; ld r5,r3; exts
+     rr4; addl rr4,boff` (the long on the left, the cast sum in rr4); `(long)OFF(...) + boff` goes via rr6 and `ldl rr4,rr6`
+     (dqueuer backmgr).
 Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas itabp, cas exprval, cas symadjust, cas
 
 ### S-EXPR-CALL  a call, its arguments and its value

@@ -224,14 +224,19 @@
    "callers": []
   },
   "f1d8c": {
-   "file": "",
+   "file": "backmgr.c",
    "orig": "0x1d8c",
    "size_orig": 2602,
    "status": "open",
    "kind": "proven",
    "callers": [
     "0x0708"
-   ]
+   ],
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-EXPR-BYTE"
+   ],
+   "note": "Only the OFF idiom of the first member is left (S-EXPR-FOLD 5); status>>8 and boff + (long)OFF(...) are exact."
   },
   "f27b6": {
    "file": "",

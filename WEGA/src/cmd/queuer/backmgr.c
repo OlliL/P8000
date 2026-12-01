@@ -61,7 +61,7 @@ struct request *rp;
 	lseek(fd, (long)OFF(ds, Duid), 0);
 	write(fd, &breq->rq_x16, 2);
 	breq->rq_state = 6;
-	lseek(bestfd, (long)OFF(req, rq_state) + boff, 0);
+	lseek(bestfd, boff + (long)OFF(req, rq_state), 0);
 	if (write(bestfd, &breq->rq_state, 2) != 2)
 		qlog(0, "cannot change status of file after pid set", 1);
 	lseek(fd, (long)OFF(ds, Dseqn), 0);
@@ -228,7 +228,7 @@ struct request *rp;
 		if (setstat(2, 6, 0, 0L))
 			qlog(18, "cant free a device on bad backend", 1);
 		sprintf(buf, "device backend %s on device %s terminated abnormally %d:%d", d->d_back, d->d_dev,
-		    status & 0xff, (int)(char)(status >> 8));
+		    status & 0xff, status >> 8);
 		qlog(19, buf, 0);
 	}
 	if (breq->rq_b1 | breq->rq_b2)
