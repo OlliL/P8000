@@ -102,9 +102,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] font/ftHI (264, E711); a copy of font/ftGI (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftGI.c (a copy, cp)
 - [x] termv7/tab450-12-8 (1470, E711) -- exact (2026-12-01): V7 troff/term/tab450-12-8.c, cc -c, strip
 - [ ] uucp/uusetty (9740, E707)
-- [ ] ex2.13preserve (10124, E707)
+- [x] ex2.13preserve (10124, E707) -- exact (2026-12-02): src/cmd/ex/expreserve.c (Plexus, WEGA sccsid), ccv0 without -O, libc-v11 (extended), two unreferenced labels (S-REG-RELOAD)
 - [ ] atrun (10128, E707)
-- [ ] ex2.13recover (11170, E707)
+- [ ] ex2.13recover (11170, E707) -- open (2026-12-02), to exact: src/cmd/ex/exrecover.c (Plexus) + sccsid; (1) libc: needs cuexit < ctime 0_2 < getenv and qsort behind isatty, libc-v11 cannot (ex needs getenv < cuexit, measured), no other version fits: a new libc: open (owner 2026-12-02); (2) `eq(argv[1], "-r")`: every compiler (the shipped cc too) jumps to false for the string constant in `&&`, the original calls strcmp (both "-r" in its data): phase B (owner 2026-12-02); (3) own code ccv0p -O nearest (ccv0: parameter reloads in 6 functions)
 - [x] lp_nf (16488, E711) -- open (2026-12-02), to exact: ccv1 (1 block): the register plan of the setopt switch, as text: phase B
 - [x] text_nf (16948, E711) -- open (2026-12-02), to exact: as text (2 blocks, the same cause): phase B
 - [x] lp_ban (17082, E711) -- exact (2026-12-02): backend.c -DBANNER, ccv0p, libc-v17

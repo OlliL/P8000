@@ -44,6 +44,8 @@
 #              behind cuexit, calloc 0_4 behind length, mktemp 0_3, qsort 0_1 behind isatty, strncmp 0_2 in front of strcpy, strncpy
 #              in front of strlen, getpid behind fstat, time behind stat (the new versions cut as .s); 2026-12-02
 #   libc-v11.a mkstr (11/82), cat (10/82), echo (08/82), ex (10/82; its members as in libc-v1, but length 0_3)
+#              ex2.13preserve (10/82): getpwuid 0_2, getpwent 0_2, popen 0_2 (popen.c by ccv0), fgets 0_2, fdopen 0_2, atoi 0_1,
+#              chown, dup2 added (no v11 user links them; 2026-12-02)
 #   libc-v12.a chkin (09/83): the shipped libc.a (../libc) with printf and doprnt 0_4 in their places
 #   libc-v13.a dd (12/82): libc-v10 with open 0_1 (two arguments)
 #              shut (11/24/82: scanf 0_1, doscan 0_3 (0_3.s), ungetc 0_2, setbuf, sleep 0_3, setret, ctype_, tolower 0_1, pause
@@ -232,11 +234,11 @@ LIBv13 = rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o doprnt/0_8
 ../libc-v13.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv13)
 
-LIBv11 = putchar/0_1.o freopen/0_1.o fseek/0_2.o ftell/0_1.o rew/0_1.o rdwr/0_3.o fopen/0_1.o printf/0_3.o doprnt/0_7.o ffltioc/0_1.o \
+LIBv11 = putchar/0_1.o freopen/0_1.o fseek/0_2.o ftell/0_1.o getpwuid/0_2.o getpwent/0_2.o popen/0_2.o fgets/0_2.o rew/0_1.o rdwr/0_3.o fopen/0_1.o fdopen/0_2.o printf/0_3.o doprnt/0_7.o ffltioc/0_1.o \
 	 ungetc/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o ../libc/build/nonseg/__callex.o getenv/0_1.o sleep/0_1.o ../libc/build/nonseg/cuexit.o \
-	 perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o calloc/0_1.o malloc/0_3.o errlst/0_1.o isatty/0_1.o ../libc/build/nonseg/setret.o stty/0_1.o \
+	 perror/0_3.o atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o calloc/0_1.o malloc/0_3.o errlst/0_1.o isatty/0_1.o ../libc/build/nonseg/setret.o stty/0_1.o \
 	 swab/0_1.o toupper/0_1.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strlen/0_2.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o \
-	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o \
+	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o \
 	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o \
 	 ../libc/build/nonseg/read.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
 # ccv0 (putchar, perror, rew, calloc)

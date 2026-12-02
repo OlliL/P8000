@@ -1,0 +1,197 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0 (no -O)",
+ "binary": "/usr/lib/ex2.13preserve",
+ "functions": {
+  "f0000": {
+   "file": "crt0-ex2.13preserve.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0-ex2.13preserve.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0-ex2.13preserve.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "callers": []
+  },
+  "main": {
+   "file": "expreserve.c",
+   "orig": "0x0042",
+   "size_orig": 238,
+   "status": "exact",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "expreserve.c of Plexus (cmd/plx/ex) with the WEGA sccsid; ccv0 without -O: the prologue at the end of each function (the jr form of codgen alone), cp #0 in place of test. libc-v11 with getpwuid 0_2, getpwent 0_2, popen 0_2 (popen.c by ccv0 -O), fgets 0_2, fdopen 0_2, atoi 0_1, chown, dup2."
+  },
+  "f0130": {
+   "file": "expreserve.c",
+   "orig": "0x0130",
+   "size_orig": 14,
+   "status": "exact",
+   "callers": [],
+   "part_of": "main"
+  },
+  "copyout": {
+   "file": "expreserve.c",
+   "orig": "0x013e",
+   "size_orig": 454,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "f0304": {
+   "file": "expreserve.c",
+   "orig": "0x0304",
+   "size_orig": 12,
+   "status": "exact",
+   "callers": [],
+   "part_of": "copyout"
+  },
+  "mkdigits": {
+   "file": "expreserve.c",
+   "orig": "0x0310",
+   "size_orig": 78,
+   "status": "exact",
+   "callers": [
+    "0x013e"
+   ]
+  },
+  "f035e": {
+   "file": "expreserve.c",
+   "orig": "0x035e",
+   "size_orig": 14,
+   "status": "exact",
+   "callers": [],
+   "part_of": "mkdigits"
+  },
+  "mknext": {
+   "file": "expreserve.c",
+   "orig": "0x036c",
+   "size_orig": 172,
+   "status": "exact",
+   "callers": [
+    "0x013e"
+   ],
+   "note": "An unreferenced label `top:` in front of the first statement (odd form): ccv0 loads cp again from its home there as the original does.",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "f0418": {
+   "file": "expreserve.c",
+   "orig": "0x0418",
+   "size_orig": 10,
+   "status": "exact",
+   "callers": [],
+   "part_of": "mknext"
+  },
+  "notify": {
+   "file": "expreserve.c",
+   "orig": "0x0422",
+   "size_orig": 206,
+   "status": "exact",
+   "callers": [
+    "0x013e"
+   ],
+   "note": "`struct passwd *pp = getpwuid(uid);` of Plexus split into a declaration and `top: pp = getpwuid(uid);` (odd form): the original loads uid from its home.",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "f04f0": {
+   "file": "expreserve.c",
+   "orig": "0x04f0",
+   "size_orig": 16,
+   "status": "exact",
+   "callers": [],
+   "part_of": "notify"
+  },
+  "f0500": {
+   "file": "",
+   "orig": "0x0500",
+   "size_orig": 46,
+   "status": "libc",
+   "callers": [
+    "0x0422"
+   ]
+  },
+  "f052e": {
+   "file": "",
+   "orig": "0x052e",
+   "size_orig": 34,
+   "status": "libc",
+   "callers": [
+    "0x0500"
+   ]
+  },
+  "f0550": {
+   "file": "",
+   "orig": "0x0550",
+   "size_orig": 20,
+   "status": "libc",
+   "callers": [
+    "0x0500"
+   ]
+  },
+  "f0564": {
+   "file": "",
+   "orig": "0x0564",
+   "size_orig": 56,
+   "status": "libc",
+   "callers": [
+    "0x059c"
+   ]
+  },
+  "f059c": {
+   "file": "",
+   "orig": "0x059c",
+   "size_orig": 178,
+   "status": "libc",
+   "callers": [
+    "0x0500"
+   ]
+  },
+  "f064e": {
+   "file": "",
+   "orig": "0x064e",
+   "size_orig": 186,
+   "status": "libc",
+   "callers": [
+    "0x0422"
+   ]
+  },
+  "f0708": {
+   "file": "",
+   "orig": "0x0708",
+   "size_orig": 132,
+   "status": "libc",
+   "callers": [
+    "0x0422"
+   ]
+  },
+  "f078c": {
+   "file": "",
+   "orig": "0x078c",
+   "size_orig": 112,
+   "status": "libc",
+   "callers": [
+    "0x059c"
+   ]
+  }
+ }
+}

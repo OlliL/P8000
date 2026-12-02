@@ -1,0 +1,33 @@
+# The cases of the corpus of ex2.13preserve (compare/ex2.13preserve/corpus.py); the format: host/recon/casefile.py.
+# src = src/cmd/ex/expreserve.c: with one argument or more only the super user may run it (it preserves all of /tmp);
+# without an argument it preserves the buffer on its standard input.
+
+== not-super-user
+# src: an argument and not the super user: "NOT super user", exit(1)
+-- case
+machine: user 100 1
+step: /usr/lib/ex2.13preserve -a
+expect: exit 1
+expect: output contains "NOT super user"
+
+== stdin-empty
+# src: no argument: the header of the buffer from the standard input; an empty input
+-- case
+machine: user 100 1
+step: /usr/lib/ex2.13preserve
+stdin: t.in
+
+== stdin-garbage
+# src: no argument: a header that is no editor buffer
+hello this is not an editor temporary file at all
+-- case
+machine: user 100 1
+step: /usr/lib/ex2.13preserve
+stdin: t.in
+
+== root-tmp
+# src: as root with an argument: every Ex* file of /tmp; one that is no buffer (a format error), one name too long
+-- case
+machine: user 0 0
+host: mkdir -p $Z8K_OVERLAY/tmp && printf 'garbage' > $Z8K_OVERLAY/tmp/Exa12345 && printf 'x' > $Z8K_OVERLAY/tmp/Exabcdefghij
+step: /usr/lib/ex2.13preserve -a

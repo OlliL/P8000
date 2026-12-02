@@ -220,6 +220,8 @@ xq	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/xq
 atrun	COPR. 1981 87wega3.2.			usr/lib/atrun
 calprog	COPR. 1981 87wega3.2.			usr/lib/calprog
 diff3prog	COPR. 1981 87wega3.2.			usr/lib/diff3prog
+ex2.13preserve	COPR. 1981 87wega3.2.	3.1	10/29/82 08:29:20	usr/lib/ex2.13preserve	stamp1
+ex2.13recover	COPR. 1981 87wega3.2.	3.1	10/29/82 08:29:20	usr/lib/ex2.13recover	stamp1
 diffh	COPR. 1981 87wega3.2.	3.1	01/26/83 00:05:05	usr/lib/diffh
 lint1	COPR. 1981 87wega3.2.	3.1	05/12/83 00:05:05	usr/lib/lint1
 lint2	COPR. 1981 87wega3.2.	3.1	05/12/83 00:05:05	usr/lib/lint2

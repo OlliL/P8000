@@ -1,4 +1,5 @@
 /* Copyright (c) 1979 Regents of the University of California */
+static char sccsid[] = "@[$]expreserve.c\t1.1  10/29/82 14:40:41 - 87wega3.2";
 #ifdef V6
 #include <retrofit.h>
 #endif
@@ -285,6 +286,7 @@ mknext(cp)
 	char *dcp;
 	struct stat stb;
 
+top:
 	dcp = cp + strlen(cp) - 1;
 	while (isdigit(*dcp))
 		dcp--;
@@ -311,10 +313,12 @@ notify(uid, fname, flag)
 	int uid;
 	char *fname;
 {
-	struct passwd *pp = getpwuid(uid);
+	struct passwd *pp;
 	register FILE *mf;
 	char cmd[BUFSIZ];
 
+top:
+	pp = getpwuid(uid);
 	if (pp == NULL)
 		return;
 	sprintf(cmd, "mail %s", pp->pw_name);

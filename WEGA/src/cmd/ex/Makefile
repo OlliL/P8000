@@ -11,8 +11,11 @@
 # (../xstr.c) are programs of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty on WEGA.
 # printf.c is WEGA's printf (printf and doprnt of the libc of the time printing by putchar), not pprintf.c of Plexus.
 #
-#   make                       ex and ex2.13strings
-#   make install PREFIX=dir    install dir/bin/ex (links edit, vi, view) and dir/lib/ex2.13strings
+# ex2.13preserve: expreserve.c of Plexus with the WEGA sccsid; ccv0 without -O (the original has the frames and jumps of
+# codgen alone), the old cas, libc-v11; two unreferenced labels `top:` (mknext, notify: the parameter loaded from its home).
+#
+#   make                       ex, ex2.13strings and ex2.13preserve
+#   make install PREFIX=dir    install dir/bin/ex (links edit, vi, view), dir/lib/ex2.13strings, dir/usr/lib/ex2.13preserve
 
 CC = cc
 CCV0 = ccv0
@@ -29,13 +32,14 @@ CRT = ../../lib/libc/nonseg/crt
 CRT0MODE =
 TERMLIB = ../../lib/libtermlib-v1.a
 LIBC_V11 = ../../lib/libc-v11.a
+OLDV7 = -I../../head/oldv7
 SRCS = ex ex_addr ex_cmds ex_cmds2 ex_cmdsub ex_data ex_get ex_io ex_put ex_re ex_set ex_subr ex_temp ex_tty ex_unix ex_v ex_vadj ex_vget \
 	ex_vmain ex_voper ex_vops ex_vops2 ex_vops3 ex_vput ex_vwind printf
 CFILES = ex.c ex_addr.c ex_cmds.c ex_cmds2.c ex_cmdsub.c ex_data.c ex_get.c ex_io.c ex_put.c ex_re.c ex_set.c ex_subr.c \
 	ex_temp.c ex_tty.c ex_unix.c ex_v.c ex_vadj.c ex_vget.c ex_vmain.c ex_voper.c ex_vops.c ex_vops2.c ex_vops3.c ex_vput.c ex_vwind.c printf.c
 HFILES = ex.h ex_argv.h ex_re.h ex_temp.h ex_tty.h ex_tune.h ex_vars.h ex_vis.h
 
-all: ex ex$(VERSION)strings
+all: ex ex$(VERSION)strings ex$(VERSION)preserve
 
 mkstr: ../mkstr.c
 	$(CC) -O $(SHIP) -o mkstr ../mkstr.c
@@ -83,14 +87,29 @@ ex: objs crt0-ex.o exbss.o $(TERMLIB) $(LIBC_V11)
 # the libraries of the tree are not made here (make shipped: /lib/libc.a, /usr/lib/libtermlib.a)
 /lib/libc.a /usr/lib/libtermlib.a:
 
-install: ex ex$(VERSION)strings
+ex$(VERSION)preserve: crt0-ex$(VERSION)preserve.o expreserve.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-ex$(VERSION)preserve.o expreserve.o $(LIBC_V11)
+
+expreserve.o: expreserve.c
+	$(CCV0) $(SHIP) $(OLDV7) -S expreserve.c
+	$(CCV0) -c expreserve.s ; rm -f expreserve.s
+
+crt0-ex$(VERSION)preserve.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh ex$(VERSION)preserve > $@
+
+crt0-ex$(VERSION)preserve.o: crt0-ex$(VERSION)preserve.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0) -c crt0-ex$(VERSION)preserve.s; fi
+
+install: ex ex$(VERSION)strings ex$(VERSION)preserve
 	mkdir -p $(PREFIX)/bin $(PREFIX)/lib
 	cp ex $(PREFIX)/bin/ex ; $(STRIP) $(PREFIX)/bin/ex
 	rm -f $(PREFIX)/bin/edit $(PREFIX)/bin/vi $(PREFIX)/bin/view
 	ln $(PREFIX)/bin/ex $(PREFIX)/bin/edit ; ln $(PREFIX)/bin/ex $(PREFIX)/bin/vi ; ln $(PREFIX)/bin/ex $(PREFIX)/bin/view
 	cp ex$(VERSION)strings $(PREFIX)/lib/ex$(VERSION)strings ; chmod 644 $(PREFIX)/lib/ex$(VERSION)strings
+	mkdir -p $(PREFIX)/usr/lib
+	cp ex$(VERSION)preserve $(PREFIX)/usr/lib/ex$(VERSION)preserve ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)preserve ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)preserve
 
 clean:
-	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s
+	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s ex$(VERSION)preserve crt0-ex$(VERSION)preserve.s expreserve.s
 
 .PHONY: all install clean
