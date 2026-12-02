@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 172 | 6 | 2 | 2 | 15 |
+| [usr/lib](#usr-lib) | 197 | 174 | 9 | 1 | 1 | 12 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1053 | 6 | 8 | 65 | 65 |
+| **all** | 1197 | 1055 | 9 | 7 | 64 | 62 |
 
 <a id="root"></a>
 ## root
@@ -522,9 +522,9 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/llib-lm` | text | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-port` | text | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-port.ln` | data | `src/cmd/lint` | exact | - | - |
-| `usr/lib/lp` | binary E711 | `tmp/sys3/usr/src/uts/vax/io/lp.c` | sys3 | D12 old?, D1 tight | - |
-| `usr/lib/lp_ban` | binary E711 | - | todo | D12 old?, D1 tight | - |
-| `usr/lib/lp_nf` | binary E711 | - | todo | D12 old?, D1 slots | - |
+| `usr/lib/lp` | binary E711 | `src/cmd/backend` | exact | ccv0p | libc-v17.a |
+| `usr/lib/lp_ban` | binary E711 | `src/cmd/backend` | exact | ccv0p | libc-v17.a |
+| `usr/lib/lp_nf` | binary E711 | `src/cmd/backend` | partial | - | - |
 | `usr/lib/macros/mmn` | text | `src/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/macros/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |
 | `usr/lib/macros/vmca` | text | `src/cmd/text/macros.d` | exact | - | - |
@@ -595,8 +595,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/termv7/taba1` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
 | `usr/lib/termv7/tablp` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
 | `usr/lib/termv7/tabtn300` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
-| `usr/lib/text` | binary E711 | `src/cmd/text` | source | - | - |
-| `usr/lib/text_nf` | binary E711 | - | todo | D12 old?, D1 slots | - |
+| `usr/lib/text` | binary E711 | `src/cmd/text` | partial | - | - |
+| `usr/lib/text_nf` | binary E711 | `src/cmd/backend` | partial | - | - |
 | `usr/lib/tmac/tmac.an` | text | `src/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/tmac/tmac.e` | text | `src/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/tmac/tmac.m` | text | `src/cmd/text/macros.d` | exact | - | - |

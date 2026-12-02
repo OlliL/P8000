@@ -1,0 +1,297 @@
+# The cases of the corpus of text (compare/text/corpus.py); the format: host/recon/casefile.py. src = src/cmd/backend
+# (backend.c, written from the binaries; 2.7 03/23/83: the title page of 58 columns, -T runs stty); the man page: backend(M). The backend reads the request on
+# fd 3 (RFFD), writes to fd 1 (SFFD) and its counters into the status file on fd 2 (STATUSFD, opened by >> so that
+# lseek writes in place: 30 bytes of struct Dstat, Dpgsdone at 24, Dpercentd at 28).
+
+== copy
+# spool.h: copy RFFD to SFFD; backspace, tab, return and form feed as the man page says, the escape sequence filtered
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text 3<t.in 2>>st"
+expect: exit 0
+== copies
+# -c n: n copies, a form feed between them
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -c 3 3<t.in 2>>st"
+== banner
+# the options of dqueuer: -b title page, -F from, -d dest, -f file, -s time, -t title
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -b -F joe -d printer1 -f /tmp/report -s 'Mon Jan  2 10:00:00 1989' -t Report 3<t.in 2>>st"
+== banner-from
+# no -d: the big letters of the title page are the from string
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -b -F operator 3<t.in 2>>st"
+== nofile
+# -B: the file does not exist; the title page only, RFFD is not read
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -b -B -F joe -f gone 3<t.in 2>>st"
+== sitefile
+# /etc/sitefile: its first word repeated on the title page
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+host: mkdir -p $Z8K_OVERLAY/etc && echo "WEGA-SITE here" > $Z8K_OVERLAY/etc/sitefile
+step: sh -c "/usr/lib/text -b -F joe -t Title 3<t.in 2>>st"
+== badopt
+# an option that is none: exit(-1)
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -x 3<t.in 2>>st"
+expect: exit 255
+== longopt
+# more than one letter after the dash: exit(-1)
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -bF joe 3<t.in 2>>st"
+expect: exit 255
+== badcount
+# -c without a number: exit(-1)
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -c many 3<t.in 2>>st"
+expect: exit 255
+== pages
+# more than 66 lines: the page counter and the percentage in the status file
+line 1 of the long file
+line 2 of the long file
+line 3 of the long file
+line 4 of the long file
+line 5 of the long file
+line 6 of the long file
+line 7 of the long file
+line 8 of the long file
+line 9 of the long file
+line 10 of the long file
+line 11 of the long file
+line 12 of the long file
+line 13 of the long file
+line 14 of the long file
+line 15 of the long file
+line 16 of the long file
+line 17 of the long file
+line 18 of the long file
+line 19 of the long file
+line 20 of the long file
+line 21 of the long file
+line 22 of the long file
+line 23 of the long file
+line 24 of the long file
+line 25 of the long file
+line 26 of the long file
+line 27 of the long file
+line 28 of the long file
+line 29 of the long file
+line 30 of the long file
+line 31 of the long file
+line 32 of the long file
+line 33 of the long file
+line 34 of the long file
+line 35 of the long file
+line 36 of the long file
+line 37 of the long file
+line 38 of the long file
+line 39 of the long file
+line 40 of the long file
+line 41 of the long file
+line 42 of the long file
+line 43 of the long file
+line 44 of the long file
+line 45 of the long file
+line 46 of the long file
+line 47 of the long file
+line 48 of the long file
+line 49 of the long file
+line 50 of the long file
+line 51 of the long file
+line 52 of the long file
+line 53 of the long file
+line 54 of the long file
+line 55 of the long file
+line 56 of the long file
+line 57 of the long file
+line 58 of the long file
+line 59 of the long file
+line 60 of the long file
+line 61 of the long file
+line 62 of the long file
+line 63 of the long file
+line 64 of the long file
+line 65 of the long file
+line 66 of the long file
+line 67 of the long file
+line 68 of the long file
+line 69 of the long file
+line 70 of the long file
+line 71 of the long file
+line 72 of the long file
+line 73 of the long file
+line 74 of the long file
+line 75 of the long file
+line 76 of the long file
+line 77 of the long file
+line 78 of the long file
+line 79 of the long file
+line 80 of the long file
+line 81 of the long file
+line 82 of the long file
+line 83 of the long file
+line 84 of the long file
+line 85 of the long file
+line 86 of the long file
+line 87 of the long file
+line 88 of the long file
+line 89 of the long file
+line 90 of the long file
+line 91 of the long file
+line 92 of the long file
+line 93 of the long file
+line 94 of the long file
+line 95 of the long file
+line 96 of the long file
+line 97 of the long file
+line 98 of the long file
+line 99 of the long file
+line 100 of the long file
+line 101 of the long file
+line 102 of the long file
+line 103 of the long file
+line 104 of the long file
+line 105 of the long file
+line 106 of the long file
+line 107 of the long file
+line 108 of the long file
+line 109 of the long file
+line 110 of the long file
+line 111 of the long file
+line 112 of the long file
+line 113 of the long file
+line 114 of the long file
+line 115 of the long file
+line 116 of the long file
+line 117 of the long file
+line 118 of the long file
+line 119 of the long file
+line 120 of the long file
+line 121 of the long file
+line 122 of the long file
+line 123 of the long file
+line 124 of the long file
+line 125 of the long file
+line 126 of the long file
+line 127 of the long file
+line 128 of the long file
+line 129 of the long file
+line 130 of the long file
+line 131 of the long file
+line 132 of the long file
+line 133 of the long file
+line 134 of the long file
+line 135 of the long file
+line 136 of the long file
+line 137 of the long file
+line 138 of the long file
+line 139 of the long file
+line 140 of the long file
+line 141 of the long file
+line 142 of the long file
+line 143 of the long file
+line 144 of the long file
+line 145 of the long file
+line 146 of the long file
+line 147 of the long file
+line 148 of the long file
+line 149 of the long file
+line 150 of the long file
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text 3<t.in 2>>st"
+== wide
+# a line wider than the buffer of 256 columns, overstrike of many characters
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+a\010a\010a\010a\010a\010a\010a\010a\010a\010a\010
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text 3<t.in 2>>st"
+== empty
+# an empty request
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text 3<t.in 2>>st"
+== stty
+# -T: the stty parameters; stty on SFFD (here a plain file) fails: exit(-1)
+hello	world	and	tabs
+bold: a\010a b\010b
+under: _\010x_\010y
+ret\015over
+esc: \033[1mX\033[0m
+\014page two
+end
+-- case
+host: python3 -c "open('st','wb').write(bytes([255])*30)"
+step: sh -c "/usr/lib/text -T 9600 3<t.in 2>>st >o"

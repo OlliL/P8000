@@ -4,146 +4,136 @@
  "binary": "/usr/lib/text",
  "functions": {
   "f0000": {
-   "file": "",
+   "file": "crt0-text.s",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
   "f0010": {
-   "file": "",
+   "file": "crt0-text.s",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
   "f0018": {
-   "file": "",
+   "file": "crt0-text.s",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "backend.c",
    "orig": "0x0042",
    "size_orig": 366,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000"
    ]
   },
-  "f01b0": {
-   "file": "",
+  "setopt": {
+   "file": "backend.c",
    "orig": "0x01b0",
    "size_orig": 426,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "ccv1: the switch on the option letter loads the letter with another register plan (the original copies arg to r3, the letter to r4, then r2 for cpir r2,@r3; ours cpir r3,@r2). ccv1c has the form of the original here but differs in pr1/pr2 and bsopt (other scratch registers): a codgen of v1 with the switch of v1c? Tried: switch (arg[0]), switch ((int)*arg), a char local. Phase B (cluster S-COMP-VERSION). The -t case has a bug of the original: `*p = 0` after the title copy writes into the option word itself (p, not q); -T copies 63 bytes but ends the string at sttyargs[31]: kept.",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-SWITCH"
    ]
   },
-  "f035a": {
-   "file": "",
+  "bsopt": {
+   "file": "backend.c",
    "orig": "0x035a",
    "size_orig": 784,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f066a": {
-   "file": "",
+  "pr1": {
+   "file": "backend.c",
    "orig": "0x066a",
    "size_orig": 108,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x035a"
    ]
   },
-  "f06d6": {
-   "file": "",
+  "pr2": {
+   "file": "backend.c",
    "orig": "0x06d6",
    "size_orig": 164,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x035a"
    ]
   },
-  "f077a": {
-   "file": "",
+  "banner": {
+   "file": "backend.c",
    "orig": "0x077a",
    "size_orig": 1716,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f0e2e": {
-   "file": "",
+  "dostty": {
+   "file": "backend.c",
    "orig": "0x0e2e",
    "size_orig": 318,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "ccv1: `args[i] = p` stores p from r2 (the test of *p left it there) and builds the address in r4 with r3; ours builds the address in r3 with r2 and loads p again. Tried: !*p, *(args + i), a register local. Phase B (cluster S-COMP-VERSION, with setopt). stty runs with stdin = SFFD (dup2), stderr = /dev/null; args has 50 slots but i runs to 51 (kept).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-REG-RELOAD"
    ]
   },
-  "f0f6c": {
-   "file": "",
+  "sitefile": {
+   "file": "backend.c",
    "orig": "0x0f6c",
    "size_orig": 418,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x077a"
-   ]
+   ],
+   "note": "#ifdef TEXT: 58 columns (120 in lp_ban)."
   },
-  "f110e": {
-   "file": "",
+  "quit": {
+   "file": "backend.c",
    "orig": "0x110e",
    "size_orig": 52,
    "status": "open",
-   "kind": "candidate",
    "callers": []
   },
-  "f1142": {
-   "file": "",
+  "backsp": {
+   "file": "backend.c",
    "orig": "0x1142",
    "size_orig": 150,
    "status": "open",
-   "kind": "candidate",
    "callers": []
   },
-  "f11d8": {
-   "file": "",
+  "restart": {
+   "file": "backend.c",
    "orig": "0x11d8",
    "size_orig": 148,
    "status": "open",
-   "kind": "candidate",
    "callers": []
-  },
-  "f126c": {
-   "file": "",
-   "orig": "0x126c",
-   "size_orig": 40,
-   "status": "open",
-   "kind": "proven",
-   "callers": [
-    "0x0e2e"
-   ]
   }
  }
 }

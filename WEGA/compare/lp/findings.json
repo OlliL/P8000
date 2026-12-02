@@ -1,125 +1,127 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccv0p",
  "binary": "/usr/lib/lp",
  "functions": {
   "f0000": {
-   "file": "",
+   "file": "crt0-lp.s",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
   "f0010": {
-   "file": "",
+   "file": "crt0-lp.s",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
   "f0018": {
-   "file": "",
+   "file": "crt0-lp.s",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "backend.c",
    "orig": "0x0042",
    "size_orig": 358,
-   "status": "open",
-   "kind": "proven",
+   "status": "exact",
    "callers": [
     "0x0000"
+   ],
+   "note": "An unreferenced label `top:` in front of the first statement (odd form, under #ifdef V25): ccv0p forgets the parameters there (OLD_D3K) and loads argv from its frame home as the original does; without it ours takes the register (3 attempts of plain forms first).",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
    ]
   },
-  "f01a8": {
-   "file": "",
+  "setopt": {
+   "file": "backend.c",
    "orig": "0x01a8",
    "size_orig": 334,
-   "status": "open",
-   "kind": "proven",
+   "status": "exact",
    "callers": [
     "0x0000",
     "0x0042"
-   ]
+   ],
+   "note": "The names of the functions and globals are guessed (no source); the option letters from backend(M). Every option word is blanked in argv (ps)."
   },
-  "f02f6": {
-   "file": "",
+  "bsopt": {
+   "file": "backend.c",
    "orig": "0x02f6",
    "size_orig": 784,
-   "status": "open",
-   "kind": "proven",
+   "status": "exact",
    "callers": [
     "0x0000",
     "0x0042"
-   ]
+   ],
+   "note": "bsopt, pr1, pr2 and banner are those of V7addenda lpr/lpd.c (ARK's backspace optimiser) with the counters of the spooler. A form feed counts the page twice (page++ before and after the status update): kept. bss order size2, size1, b1, b2 (the declaration order of the 2.5 source)."
   },
-  "f0606": {
-   "file": "",
+  "pr1": {
+   "file": "backend.c",
    "orig": "0x0606",
    "size_orig": 106,
-   "status": "open",
-   "kind": "proven",
+   "status": "exact",
    "callers": [
     "0x02f6"
    ]
   },
-  "f0670": {
-   "file": "",
+  "pr2": {
+   "file": "backend.c",
    "orig": "0x0670",
    "size_orig": 162,
-   "status": "open",
-   "kind": "proven",
+   "status": "exact",
    "callers": [
     "0x02f6"
    ]
   },
-  "f0712": {
-   "file": "",
+  "banner": {
+   "file": "backend.c",
    "orig": "0x0712",
    "size_orig": 520,
-   "status": "open",
-   "kind": "proven",
+   "status": "exact",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f091a": {
-   "file": "",
+  "sitefile": {
+   "file": "backend.c",
    "orig": "0x091a",
    "size_orig": 424,
-   "status": "open",
-   "kind": "candidate",
-   "callers": []
+   "status": "exact",
+   "callers": [],
+   "note": "Dead code in lp (nobody calls it; lp_ban and text print /etc/sitefile on the title page). An unreferenced label `top:` in front of the first statement (odd form, under #ifdef V25): ccv0p forgets the parameters there (OLD_D3K) and loads s from its frame home as the original does; without it ours takes the register (3 attempts of plain forms first). With an empty /etc/sitefile (or none) len is 0 and `120 / len` divides by zero (the emulator gives 0: four empty lines).",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
-  "f0ac2": {
-   "file": "",
+  "quit": {
+   "file": "backend.c",
    "orig": "0x0ac2",
    "size_orig": 52,
-   "status": "open",
-   "kind": "candidate",
+   "status": "exact",
    "callers": []
   },
-  "f0af6": {
-   "file": "",
+  "backsp": {
+   "file": "backend.c",
    "orig": "0x0af6",
    "size_orig": 152,
-   "status": "open",
-   "kind": "candidate",
+   "status": "exact",
    "callers": []
   },
-  "f0b8e": {
-   "file": "",
+  "restart": {
+   "file": "backend.c",
    "orig": "0x0b8e",
    "size_orig": 144,
-   "status": "open",
-   "kind": "candidate",
+   "status": "exact",
    "callers": []
   }
  }

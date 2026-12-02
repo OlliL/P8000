@@ -35,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (2: a source is in src, nothing built from it yet)
 - [x] spell (9800, E707) -- open (2026-12-02), to exact: the 6 open functions of findings.json (phase A/B)
-- [ ] text (16948, E711) -- open (2026-12-01): libc-v9 (extended) covers the libc part; still open: the source (the match in src is the kernel text.c; the own code from the binary) -- to exact (2026-12-02): libc done (libc-v9); missing: the own source (0x0018..0x1294, about 4.7 KB, ccv1 by dating), drafted from the binary (phase A step 3), then Makefile, install, corpus
+- [x] text (16948, E711) -- open (2026-12-02), to exact: ccv1 (2 blocks): the register plan of the setopt switch and of `args[i] = p` in dostty (ccv1c has the switch form, not the rest): phase B
 
 ### sys3 (57: a file of the name in tmp/sys3)
 - [x] font/ftB (264, E711) -- exact (2026-12-01): V7 troff/font/ftB.c, cc -c, ld -i -s
@@ -91,7 +91,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] acct/acctcms (11162, E707) -- open (2026-12-02), to exact: ccv1r (12 blocks): the float compare of ccmp/kcmp and the float arguments of print in the form of ccv1c (both loaded, fcp f0,f1), the rest of ccv1r: phase B
 - [x] acct/acctprc2 (11710, E707) -- open (2026-12-02), to exact: ccv1r (7 blocks, all in enter): a float `+=` evaluates the right side before the address of ub[i] in the original; no source form fits: phase B
 - [x] acct/acctmerg (12086, E707) -- open (2026-12-02), to exact: ccv1l (6 blocks): the frames of getleast and prtacct (the temporaries of D14L at other offsets): phase B (v1l with OLD_D1R?)
-- [ ] lp (15116, E711) -- open (2026-12-01): libc-v17 (new, owner) covers the libc part; still open: the source (System III has only the kernel driver lp.c; the own code from the binary) -- to exact (2026-12-02): libc done (libc-v17); missing: the own source (..0x0c1e, ccv0 by dating; System III has only the kernel driver), then Makefile, install, corpus
+- [x] lp (15116, E711) -- exact (2026-12-02): src/cmd/backend/backend.c (written from the binary; bsopt, pr1, pr2, banner of V7addenda lpr/lpd.c, chrtab.c of V7addenda), ccv0p, libc-v17, two unreferenced labels (S-REG-RELOAD)
 - [x] acct/acctprc1 (15904, E707) -- open (2026-12-02), to exact: ccv1l (7 blocks; lib/a.a exact): the frames of main and getname (a return temporary): phase B (v1l with OLD_D1R?)
 - [ ] uucp/uuxqt (21770, E707)
 - [x] acct/acctcon1 (23968, E707) -- exact (2026-12-02): System III acctcon1.c + sccsid 1.4 with WEGA's valid() (' ' and '.' in names) and output format (%-9s), ccv1; lib/a1.a (03/83: every module ccv1q, pnpsplit2.c = WEGA's pnpsplit reading /usr/lib/acct/holidays, drafted from the binary; no source in the unix-history-archive fits: SunOS/OpenSolaris have the S5R3 form); libc-v9 extended (errlst behind malloc); corpus 7 cases (shipped build)
@@ -105,9 +105,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] ex2.13preserve (10124, E707)
 - [ ] atrun (10128, E707)
 - [ ] ex2.13recover (11170, E707)
-- [ ] lp_nf (16488, E711) -- open (2026-12-01): libc-v4 (extended) covers the libc part; still open: the source (the own code from the binary) -- to exact (2026-12-02): libc done (libc-v4); missing: the own source (..0x0c2a, ccv1 by dating; probably lp with changes), then Makefile, install, corpus
-- [ ] text_nf (16948, E711) -- open (2026-12-01): libc-v9 (extended) covers the libc part; still open: the source (the own code from the binary) -- to exact (2026-12-02): libc done (libc-v9); missing: the own source (..0x12a0, ccv1 by dating; probably text with small changes), then Makefile, install, corpus
-- [ ] lp_ban (17082, E711) -- open (2026-12-01): libc-v17 (new, owner) covers the libc part; still open: the source (the own code from the binary) -- to exact (2026-12-02): libc done (libc-v17); missing: the own source (..0x12b2, ccv0 by dating), then Makefile, install, corpus
+- [x] lp_nf (16488, E711) -- open (2026-12-02), to exact: ccv1 (1 block): the register plan of the setopt switch, as text: phase B
+- [x] text_nf (16948, E711) -- open (2026-12-02), to exact: as text (2 blocks, the same cause): phase B
+- [x] lp_ban (17082, E711) -- exact (2026-12-02): backend.c -DBANNER, ccv0p, libc-v17
 - [ ] lint2 (19094, E711)
 - [ ] uucp/uucico (51186, E707)
 - [ ] lint1 (63820, E711)

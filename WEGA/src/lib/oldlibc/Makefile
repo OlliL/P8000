@@ -13,7 +13,8 @@
 #   libc-v4.a  strip (01/83), su (02/83; the members of passwd too), nice, time (01/83), ed (01/83: fakcu, strncpy 0_2,
 #              chown, dup, pipe, execlp (in front of execvp) added, mktemp in front of setret),
 #              lp_nf (01/24/83: scanf, doscan 0_1 behind fopen, ungetc behind ffltioc, tolower behind stty added; no v4 user
-#              links them; ftell 0_3 behind fseek and fdopen 0_3 behind fopen, both cut from lp_nf as .s; owner 2026-12-01)
+#              links them; ftell 0_3 behind fseek and fdopen 0_3 behind fopen, both cut from lp_nf as .s; owner 2026-12-01;
+#              fgets in front of fseek and ftell for lp_nf, the pw members stay in front of fgets: 2026-12-02)
 #   libc-v5.a  codgen, scodgen, popt, spopt
 #   libc-v6.a  rm, mv, cp, ln (05/83 .. 07/83), chgrp, chown, sort, touch (02/83 .. 03/83), uname, test (01/83), tr (05/83), dog (03/83)
 #              ls (02/83: getgrgid 0_1, getpwuid 0_1, rdwr 0_2, calloc 0_2, qsort 0_1, strncat 0_1 added; atoi behind getenv),
@@ -109,8 +110,8 @@ LIBv3 = ../libc/build/nonseg/freopen.o fseek/0_3.o rdwr/0_1.o ../libc/build/nons
 ../libc-v3.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv3)
 
-LIBv4 = fseek/0_1.o ftell/0_3.o cuserid/0_1.o rdwr/0_2.o getpass/0_1.o putpwent/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o \
-	 fgets/0_1.o ../libc/build/nonseg/rew.o ../libc/build/nonseg/fopen.o fdopen/0_3.o ../libc/build/nonseg/scanf.o doscan/0_1.o fputs/0_2.o printf/0_2.o doprnt/0_2.o \
+LIBv4 = cuserid/0_1.o getpass/0_1.o putpwent/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o \
+	 fgets/0_1.o fseek/0_1.o ftell/0_3.o rdwr/0_2.o ../libc/build/nonseg/rew.o ../libc/build/nonseg/fopen.o fdopen/0_3.o ../libc/build/nonseg/scanf.o doscan/0_1.o fputs/0_2.o printf/0_2.o doprnt/0_2.o \
 	 ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o \
 	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ../libc/build/nonseg/execlp.o execvp/0_2.o ctime/0_1.o getenv/0_2.o sleep/0_3.o ../libc/build/nonseg/fakcu.o \
 	 getlogin/0_1.o perror/0_2.o ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \

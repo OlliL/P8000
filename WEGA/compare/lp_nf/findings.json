@@ -4,122 +4,119 @@
  "binary": "/usr/lib/lp_nf",
  "functions": {
   "f0000": {
-   "file": "",
+   "file": "crt0-lp_nf.s",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
   "f0010": {
-   "file": "",
+   "file": "crt0-lp_nf.s",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
   "f0018": {
-   "file": "",
+   "file": "crt0-lp_nf.s",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "backend.c",
    "orig": "0x0042",
    "size_orig": 358,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000"
-   ]
+   ],
+   "note": "total = copies * st.st_size; as a statement of its own (the assignment inside the if differs under ccv1)."
   },
-  "f01a8": {
-   "file": "",
+  "setopt": {
+   "file": "backend.c",
    "orig": "0x01a8",
    "size_orig": 340,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "ccv1: the switch on the option letter loads the letter with another register plan (the original copies arg to r3, the letter to r4, then r2 for cpir r2,@r3; ours cpir r3,@r2). ccv1c has the form of the original here but differs in pr1/pr2 and bsopt (other scratch registers): a codgen of v1 with the switch of v1c? Tried: switch (arg[0]), switch ((int)*arg), a char local. Phase B (cluster S-COMP-VERSION).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-SWITCH"
    ]
   },
-  "f02fc": {
-   "file": "",
+  "bsopt": {
+   "file": "backend.c",
    "orig": "0x02fc",
    "size_orig": 796,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
-   ]
+   ],
+   "note": "#ifdef NF: the control characters pass (isascii && !isspace && c != '\\b' into the line buffer, the man page: lp_nf does not filter). The bss order of V7 (b1, b2, size1, size2). libc-v4 with fgets in front of fseek and ftell (the order of lp_nf; no user of libc-v4 loses)."
   },
-  "f0618": {
-   "file": "",
+  "pr1": {
+   "file": "backend.c",
    "orig": "0x0618",
    "size_orig": 108,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x02fc"
    ]
   },
-  "f0684": {
-   "file": "",
+  "pr2": {
+   "file": "backend.c",
    "orig": "0x0684",
    "size_orig": 164,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x02fc"
    ]
   },
-  "f0728": {
-   "file": "",
+  "banner": {
+   "file": "backend.c",
    "orig": "0x0728",
    "size_orig": 520,
    "status": "open",
-   "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f0930": {
-   "file": "",
+  "sitefile": {
+   "file": "backend.c",
    "orig": "0x0930",
    "size_orig": 418,
    "status": "open",
-   "kind": "candidate",
    "callers": []
   },
-  "f0ad2": {
-   "file": "",
+  "quit": {
+   "file": "backend.c",
    "orig": "0x0ad2",
    "size_orig": 52,
    "status": "open",
-   "kind": "candidate",
    "callers": []
   },
-  "f0b06": {
-   "file": "",
+  "backsp": {
+   "file": "backend.c",
    "orig": "0x0b06",
    "size_orig": 150,
    "status": "open",
-   "kind": "candidate",
    "callers": []
   },
-  "f0b9c": {
-   "file": "",
+  "restart": {
+   "file": "backend.c",
    "orig": "0x0b9c",
    "size_orig": 142,
    "status": "open",
-   "kind": "candidate",
    "callers": []
   }
  }
