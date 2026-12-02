@@ -1,0 +1,26 @@
+# The cases of the corpus of uuxqt (compare/uuxqt/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/uucp/uuxqt.c: the lock LCK.XQT, every X. file of the spool whose files are there is run, then removed.
+
+== empty
+# src: no X. file: the lock is taken and removed again
+-- case
+step: /usr/lib/uucp/uuxqt
+
+== unknown-flag
+# src: an unknown flag: "unknown flag -z" (WEGA: fprintf, 3BSD had sprintf(stderr, ...)), then as empty
+-- case
+step: /usr/lib/uucp/uuxqt -z
+expect: output contains "unknown flag -z"
+
+== echo
+# src: an X. file with the allowed command echo (L-cmd): run with its output to /dev/null, status 0 (no mail), the X.
+# file removed
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucp && printf 'U root wega\nC echo hello\n' > $Z8K_OVERLAY/usr/spool/uucp/X.wegaX0001
+step: /usr/lib/uucp/uuxqt
+
+== missing-file
+# src: an X. file whose required file (F line) is not there: not run, left in the spool
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucp && printf 'U root wega\nF D.wegaB0001\nI D.wegaB0001\nC cat\n' > $Z8K_OVERLAY/usr/spool/uucp/X.wegaX0002
+step: /usr/lib/uucp/uuxqt

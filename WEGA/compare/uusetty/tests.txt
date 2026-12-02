@@ -1,0 +1,37 @@
+# The cases of the corpus of uusetty (compare/uusetty/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/uucp/setty.c. /etc/utmp: records of 20 bytes (line[8], name[8], time); the tree has no /etc/utmp.
+
+== no-utmp
+# src: /etc/utmp cannot be opened: exit(0), nothing changed
+-- case
+step: /usr/lib/uucp/uusetty tt12 !
+expect: exit 0
+
+== logged-in
+# src: the line has a user in /etc/utmp: exit(0), nothing changed
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt11\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000tt12\000\000\000\000root\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+step: /usr/lib/uucp/uusetty tt12 !
+expect: exit 0
+
+== free-no-line
+# src: the line is free; /etc/inittab of the tree has no line 2:..:/etc/UGETTY tt12: "tspeed==0", inittab.tmp removed
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt12\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+step: /usr/lib/uucp/uusetty tt12 !
+expect: output contains "tspeed==0"
+
+== not-in-utmp
+# src: the line is not in /etc/utmp at all (read to its end): as free-no-line
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt11\000\000\000\000root\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+step: /usr/lib/uucp/uusetty tt12 !
+expect: output contains "tspeed==0"
+
+== speed-zero
+# src: the inittab line is found and changed in inittab.tmp, but its speed field reads 0 (atoi): "tspeed==0", inittab.tmp
+# removed, /etc/inittab unchanged
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt12\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp && printf '1:00:k:/etc/GETTY tty0 !\n2:12:c:/etc/UGETTY tt12 0\n' > $Z8K_OVERLAY/etc/inittab
+step: /usr/lib/uucp/uusetty tt12 !
+expect: output contains "tspeed==0"

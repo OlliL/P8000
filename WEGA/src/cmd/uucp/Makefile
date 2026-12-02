@@ -1,6 +1,6 @@
 # uucp: the programs of BSD uucp (WEGA's uucp is BSD's: uuname.c of 4BSD with uucp.h of 3BSD, UNAME defined, UUCP
 # /bin/uucp; uucpname.c alike in both; uulog and its modules of 3BSD: uucpdefs.h with the version string of WEGA and one
-# Sysfiles entry, ulockf.c without lock() and its sccs string, rmlock keeps the result of unlink), built by the shipped cc with /lib/libc.a; and SQFILE (/usr/lib/uucp) and remotelines (/usr/spool/uucp) of the WEGA root, and the files of uucp in /usr/lib/uucp that System III's uucp.mk copies (cp $(UPATH)/L* $(UPATH)/USERFILE $(INSDIR); chmod 400 L.sys USERFILE); the files are those of the WEGA root. Of the programs uuname, uulog, uux, uusend, uucp and uuclean are here yet. uuclean: 32V uuclean.c and sdmail.c (the same in 3BSD and 4BSD). uucp: 3BSD uucp.c and logent.c with the modules of uux and the changes of WEGA (no sccs string of uucp.c; versys only without -e; the X line with User and Optns as R and S). uusend: the uusend.c of 2.11BSD (RECOVER) with the changes of WEGA (see the file; makedir: the default case first, a return behind exit). uux: 3BSD uux.c and modules with the changes of WEGA (fread/fwrite
+# Sysfiles entry, ulockf.c without lock() and its sccs string, rmlock keeps the result of unlink), built by the shipped cc with /lib/libc.a; and SQFILE (/usr/lib/uucp) and remotelines (/usr/spool/uucp) of the WEGA root, and the files of uucp in /usr/lib/uucp that System III's uucp.mk copies (cp $(UPATH)/L* $(UPATH)/USERFILE $(INSDIR); chmod 400 L.sys USERFILE); the files are those of the WEGA root. Of the programs uuname, uulog, uux, uusend, uucp, uuclean, uusetty and uuxqt are here yet (uusetty: setty.c of WEGA, written from the binary). uuclean: 32V uuclean.c and sdmail.c (the same in 3BSD and 4BSD). uucp: 3BSD uucp.c and logent.c with the modules of uux and the changes of WEGA (no sccs string of uucp.c; versys only without -e; the X line with User and Optns as R and S). uusend: the uusend.c of 2.11BSD (RECOVER) with the changes of WEGA (see the file; makedir: the default case first, a return behind exit). uux: 3BSD uux.c and modules with the changes of WEGA (fread/fwrite
 # of stdin with the count in ret (no variable n), fprintf for the unknown flag, no expfile in the local receive, no sccs strings; gename: sprintf then fprintf; chkpth:
 # DEBUG lines in chkperm, no ANYWRITE test, (char *)u in rdpth); uucp.h: PUBDIR /usr/spool/uucp/uucppublic.
 #
@@ -11,7 +11,7 @@ CC = cc
 CFLAGS = -O
 STRIP = strip
 
-all: uuname uulog uux uusend uucp uuclean
+all: uuname uulog uux uusend uucp uuclean uusetty uuxqt
 
 uuname: uuname.o uucpname.o
 	$(CC) -o uuname uuname.o uucpname.o
@@ -55,6 +55,24 @@ uuclean: $(UUCLEANO)
 
 uuclean.o: uuclean.c uucp.h
 	$(CC) $(CFLAGS) -c uuclean.c
+
+# uuxqt: 3BSD uuxqt.c with the changes of WEGA (cmdok reads the commands from /usr/lib/uucp/L-cmd, Cmds[] kept unused;
+# PATH with /z/bin; notify only for a status not 0; stcico = 1 behind the S line of a remote output; sleep(5) in front of
+# xuucico; fprintf for the unknown flag) and the modules of the 3BSD makefile, in its order
+UUXQTO = uuxqt.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o sdmail.o getprm.o gnamef.o logent.o uucpname.o
+
+uuxqt: $(UUXQTO)
+	$(CC) -o uuxqt $(UUXQTO)
+
+uuxqt.o: uuxqt.c uucp.h uucpdefs.h
+	$(CC) $(CFLAGS) -c uuxqt.c
+
+# uusetty: setty.c (WEGA, D. Gierth 02/22/89; written from the binary, which is not stripped), shipped cc, /lib/libc.a
+uusetty: setty.o
+	$(CC) -o uusetty setty.o
+
+setty.o: setty.c uucp.h uucpdefs.h
+	$(CC) $(CFLAGS) -c setty.c
 
 sdmail.o: sdmail.c uucp.h
 	$(CC) $(CFLAGS) -c sdmail.c
@@ -116,7 +134,7 @@ uuname.o: uuname.c uucp.h
 uucpname.o: uucpname.c uucp.h
 	$(CC) $(CFLAGS) -c uucpname.c
 
-install: uuname uulog uux uusend uucp uuclean
+install: uuname uulog uux uusend uucp uuclean uusetty uuxqt
 	cp uucp $(PREFIX)/bin/uucp ; $(STRIP) $(PREFIX)/bin/uucp ; chmod 555 $(PREFIX)/bin/uucp
 	cp uusend $(PREFIX)/bin/uusend ; $(STRIP) $(PREFIX)/bin/uusend ; chmod 555 $(PREFIX)/bin/uusend
 	cp uux $(PREFIX)/bin/uux ; $(STRIP) $(PREFIX)/bin/uux ; chmod 555 $(PREFIX)/bin/uux
@@ -124,6 +142,8 @@ install: uuname uulog uux uusend uucp uuclean
 	cp uuname $(PREFIX)/bin/uuname ; $(STRIP) $(PREFIX)/bin/uuname ; chmod 555 $(PREFIX)/bin/uuname
 	mkdir -p $(PREFIX)/usr/lib/uucp
 	cp uuclean $(PREFIX)/usr/lib/uucp/uuclean ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuclean ; chmod 544 $(PREFIX)/usr/lib/uucp/uuclean
+	cp uusetty $(PREFIX)/usr/lib/uucp/uusetty ; chmod 554 $(PREFIX)/usr/lib/uucp/uusetty
+	cp uuxqt $(PREFIX)/usr/lib/uucp/uuxqt ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuxqt ; chmod 555 $(PREFIX)/usr/lib/uucp/uuxqt
 	rm -f $(PREFIX)/usr/lib/uucp/L-cmd ; cp L-cmd $(PREFIX)/usr/lib/uucp/L-cmd ; chmod 400 $(PREFIX)/usr/lib/uucp/L-cmd
 	rm -f $(PREFIX)/usr/lib/uucp/L-devices ; cp L-devices $(PREFIX)/usr/lib/uucp/L-devices ; chmod 400 $(PREFIX)/usr/lib/uucp/L-devices
 	rm -f $(PREFIX)/usr/lib/uucp/L.sys ; cp L.sys $(PREFIX)/usr/lib/uucp/L.sys ; chmod 400 $(PREFIX)/usr/lib/uucp/L.sys
@@ -133,6 +153,6 @@ install: uuname uulog uux uusend uucp uuclean
 	cp remotelines $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 
 clean:
-	rm -f uuname uulog uux uusend uucp uuclean *.o
+	rm -f uuname uulog uux uusend uucp uuclean uusetty uuxqt *.o
 
 .PHONY: all install clean

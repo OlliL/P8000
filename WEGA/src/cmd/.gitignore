@@ -216,6 +216,8 @@
 /uucp/uusend
 /uucp/uucp
 /uucp/uuclean
+/uucp/uusetty
+/uucp/uuxqt
 /csh/csh
 /sh/sh
 /adb/adb
@@ -230,6 +232,7 @@
 /cron
 /calprog
 /makekey
+/atrun
 /diff3prog
 /diffh
 /umount

@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 176 | 11 | 0 | 1 | 9 |
+| [usr/lib](#usr-lib) | 197 | 178 | 12 | 0 | 0 | 7 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1057 | 11 | 6 | 64 | 59 |
+| **all** | 1197 | 1059 | 12 | 6 | 63 | 57 |
 
 <a id="root"></a>
 ## root
@@ -449,7 +449,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/acct/startup` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/turnacct` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/wtmpfix` | binary E707 | `src/cmd/acct` | exact | cas, ccv1q | libc-v10.a |
-| `usr/lib/atrun` | binary E707 | - | todo | D12 old?, D1 tight | - |
+| `usr/lib/atrun` | binary E707 | `src/cmd/atrun.c` | partial | ccv0 | libc-v1.a |
 | `usr/lib/calprog` | binary E707 | `src/cmd/calprog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/cref/cign` | data | `src/cmd/cref` | exact | cc | - |
 | `usr/lib/cref/crpost` | binary E707 | `src/cmd/cref` | exact | cas, ccv0 | libc-v1.a |
@@ -614,8 +614,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/uucp/USERFILE` | text | `src/cmd/uucp` | exact | cc | - |
 | `usr/lib/uucp/uucico` | binary E707 | - | todo | D12 new, D1 loose | - |
 | `usr/lib/uucp/uuclean` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
-| `usr/lib/uucp/uusetty` | binary E707 | - | todo | D12 new?, D1 loose | - |
-| `usr/lib/uucp/uuxqt` | binary E707 | `tmp/sys3/usr/src/cmd/uucp/uuxqt.c` | sys3 | D12 new, D1 loose | - |
+| `usr/lib/uucp/uusetty` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
+| `usr/lib/uucp/uuxqt` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/whatis` | text | `src/man` | exact | - | - |
 | `usr/lib/yaccpar` | text | `src/cmd/yacc` | exact | - | - |
 

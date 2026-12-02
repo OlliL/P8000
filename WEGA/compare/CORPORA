@@ -206,6 +206,8 @@ accton
 diff3prog
 diffh
 uuclean
+uusetty
+uuxqt
 acctwtmp
 acctcon2
 wtmpfix
@@ -223,5 +225,6 @@ text
 text_nf
 ex2.13preserve
 makekey
+atrun
 lint2
 lint1

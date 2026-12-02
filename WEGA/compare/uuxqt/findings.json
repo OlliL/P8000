@@ -1,0 +1,456 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/usr/lib/uucp/uuxqt",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "uuxqt.c",
+   "orig": "0x002a",
+   "size_orig": 1750,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "3BSD main with the changes of WEGA: fprintf for the unknown flag, notify only when ret != 0, stcico = 1 behind the S line of a remote output, sleep(5) in front of xuucico; PATH with /z/bin."
+  },
+  "cleanup": {
+   "file": "uuxqt.c",
+   "orig": "0x0700",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a",
+    "0x071a",
+    "0x08c6",
+    "0x0d78",
+    "0x0fc6",
+    "0x11ac"
+   ]
+  },
+  "gtxfile": {
+   "file": "uuxqt.c",
+   "orig": "0x071a",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "gotfiles": {
+   "file": "uuxqt.c",
+   "orig": "0x07bc",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x071a"
+   ]
+  },
+  "rmxfiles": {
+   "file": "uuxqt.c",
+   "orig": "0x084e",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "mvxfiles": {
+   "file": "uuxqt.c",
+   "orig": "0x08c6",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "cmdok": {
+   "file": "uuxqt.c",
+   "orig": "0x0988",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ],
+   "note": "WEGA: the commands are the lines of /usr/lib/uucp/L-cmd (fgets, the newline cut by a loop over 512 bytes); the local char **ptr of the Cmds[] version stays unused (the frame has its word at 4); Cmds[] stays in the data, unused."
+  },
+  "notify": {
+   "file": "uuxqt.c",
+   "orig": "0x0a20",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "xcp": {
+   "file": "cpmv.c",
+   "orig": "0x0a7c",
+   "size_orig": 242,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0b6e"
+   ]
+  },
+  "xmv": {
+   "file": "cpmv.c",
+   "orig": "0x0b6e",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "expfile": {
+   "file": "expfile.c",
+   "orig": "0x0bae",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a",
+    "0x07bc",
+    "0x08c6"
+   ]
+  },
+  "isdir": {
+   "file": "expfile.c",
+   "orig": "0x0c64",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "mkdirs": {
+   "file": "expfile.c",
+   "orig": "0x0c98",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "gename": {
+   "file": "gename.c",
+   "orig": "0x0d30",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "getseq": {
+   "file": "gename.c",
+   "orig": "0x0d78",
+   "size_orig": 304,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0d30"
+   ]
+  },
+  "guinfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x0ea8",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "gninfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x0ef0",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0bae",
+    "0x0fc6"
+   ]
+  },
+  "index": {
+   "file": "index.c",
+   "orig": "0x0f36",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1686"
+   ]
+  },
+  "lastpart": {
+   "file": "lastpart.c",
+   "orig": "0x0f5a",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a",
+    "0x0a7c"
+   ]
+  },
+  "prefix": {
+   "file": "prefix.c",
+   "orig": "0x0f90",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a",
+    "0x071a",
+    "0x0a20"
+   ]
+  },
+  "shio": {
+   "file": "shio.c",
+   "orig": "0x0fc6",
+   "size_orig": 330,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "ulockf": {
+   "file": "ulockf.c",
+   "orig": "0x1110",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a",
+    "0x0d78",
+    "0x18aa"
+   ]
+  },
+  "stlock": {
+   "file": "ulockf.c",
+   "orig": "0x11ac",
+   "size_orig": 206,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1110"
+   ]
+  },
+  "rmlock": {
+   "file": "ulockf.c",
+   "orig": "0x127a",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0700",
+    "0x0d78",
+    "0x18aa"
+   ]
+  },
+  "isalock": {
+   "file": "ulockf.c",
+   "orig": "0x12e8",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "unlock": {
+   "file": "ulockf.c",
+   "orig": "0x1316",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "onelock": {
+   "file": "ulockf.c",
+   "orig": "0x1334",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1110"
+   ]
+  },
+  "delock": {
+   "file": "ulockf.c",
+   "orig": "0x1396",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "mlock": {
+   "file": "ulockf.c",
+   "orig": "0x13bc",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ultouch": {
+   "file": "ulockf.c",
+   "orig": "0x13f6",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "xuucico": {
+   "file": "xqt.c",
+   "orig": "0x143e",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "xuuxqt": {
+   "file": "xqt.c",
+   "orig": "0x14dc",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "xuucp": {
+   "file": "xqt.c",
+   "orig": "0x154c",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "sdmail": {
+   "file": "sdmail.c",
+   "orig": "0x15e8",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "mailst": {
+   "file": "sdmail.c",
+   "orig": "0x1640",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "getprm": {
+   "file": "getprm.c",
+   "orig": "0x1686",
+   "size_orig": 256,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "split": {
+   "file": "getprm.c",
+   "orig": "0x1786",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "gnamef": {
+   "file": "gnamef.c",
+   "orig": "0x1844",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x071a"
+   ]
+  },
+  "logent": {
+   "file": "logent.c",
+   "orig": "0x18aa",
+   "size_orig": 220,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  },
+  "mlogent": {
+   "file": "logent.c",
+   "orig": "0x1986",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x18aa"
+   ]
+  },
+  "logcls": {
+   "file": "logent.c",
+   "orig": "0x1a18",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0700"
+   ]
+  },
+  "syslog": {
+   "file": "logent.c",
+   "orig": "0x1a34",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "uucpname": {
+   "file": "uucpname.c",
+   "orig": "0x1ac4",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ]
+  }
+ }
+}

@@ -93,7 +93,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] acct/acctmerg (12086, E707) -- open (2026-12-02), to exact: ccv1l (6 blocks): the frames of getleast and prtacct (the temporaries of D14L at other offsets): phase B (v1l with OLD_D1R?)
 - [x] lp (15116, E711) -- exact (2026-12-02): src/cmd/backend/backend.c (written from the binary; bsopt, pr1, pr2, banner of V7addenda lpr/lpd.c, chrtab.c of V7addenda), ccv0p, libc-v17, two unreferenced labels (S-REG-RELOAD)
 - [x] acct/acctprc1 (15904, E707) -- open (2026-12-02), to exact: ccv1l (7 blocks; lib/a.a exact): the frames of main and getname (a return temporary): phase B (v1l with OLD_D1R?)
-- [ ] uucp/uuxqt (21770, E707)
+- [x] uucp/uuxqt (21770, E707) -- exact (2026-12-02): 3BSD uuxqt.c with the changes of WEGA (cmdok reads /usr/lib/uucp/L-cmd; PATH /z/bin; notify only for status != 0; stcico, sleep(5); fprintf) and the uucp modules in the order of the 3BSD makefile, shipped cc, /lib/libc.a; corpus 4 cases
 - [x] acct/acctcon1 (23968, E707) -- exact (2026-12-02): System III acctcon1.c + sccsid 1.4 with WEGA's valid() (' ' and '.' in names) and output format (%-9s), ccv1; lib/a1.a (03/83: every module ccv1q, pnpsplit2.c = WEGA's pnpsplit reading /usr/lib/acct/holidays, drafted from the binary; no source in the unix-history-archive fits: SunOS/OpenSolaris have the S5R3 form); libc-v9 extended (errlst behind malloc); corpus 7 cases (shipped build)
 
 ### todo (14: no source)
@@ -101,15 +101,15 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] font/ftH (264, E711); a copy of font/ftG (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftG.c (a copy, cp)
 - [x] font/ftHI (264, E711); a copy of font/ftGI (rule 3 of 161: ln/cp, no program of its own) -- exact (2026-12-01): V7 troff/font/ftGI.c (a copy, cp)
 - [x] termv7/tab450-12-8 (1470, E711) -- exact (2026-12-01): V7 troff/term/tab450-12-8.c, cc -c, strip
-- [ ] uucp/uusetty (9740, E707)
+- [x] uucp/uusetty (9740, E707) -- exact (2026-12-02): setty.c written from the binary (WEGA, D. Gierth 02/22/89; not stripped: the names of the functions, globals and object are the original ones), uucpdefs.h with version in lower case, shipped cc, /lib/libc.a; corpus 5 cases (no case runs /etc/init)
 - [x] ex2.13preserve (10124, E707) -- exact (2026-12-02): src/cmd/ex/expreserve.c (Plexus, WEGA sccsid), ccv0 without -O, libc-v11 (extended), two unreferenced labels (S-REG-RELOAD)
-- [ ] atrun (10128, E707)
+- [x] atrun (10128, E707) -- open (2026-12-02), to exact: ccv0 (2 blocks): main, the sixth argument of sscanf goes through a temporary (every compiler; codgen argplace regs < 1 with su 2); innum of doscan 0_5 (the parameters kept in their registers as v0p, without D3AW: no compiler has it): phase B. libc-v1 extended (scanf 0_3, doscan 0_5, nice, setgid); corpus 5 cases (shipped build)
 - [ ] ex2.13recover (11170, E707) -- open (2026-12-02), to exact: src/cmd/ex/exrecover.c (Plexus) + sccsid; (1) libc: needs cuexit < ctime 0_2 < getenv and qsort behind isatty, libc-v11 cannot (ex needs getenv < cuexit, measured), no other version fits: a new libc: open (owner 2026-12-02); (2) `eq(argv[1], "-r")`: every compiler (the shipped cc too) jumps to false for the string constant in `&&`, the original calls strcmp (both "-r" in its data): phase B (owner 2026-12-02); (3) own code ccv0p -O nearest (ccv0: parameter reloads in 6 functions)
 - [x] lp_nf (16488, E711) -- open (2026-12-02), to exact: ccv1 (1 block): the register plan of the setopt switch, as text: phase B
 - [x] text_nf (16948, E711) -- open (2026-12-02), to exact: as text (2 blocks, the same cause): phase B
 - [x] lp_ban (17082, E711) -- exact (2026-12-02): backend.c -DBANNER, ccv0p, libc-v17
 - [x] lint2 (19094, E711) -- open (2026-12-02), to exact: ccv1 (1 block): a scratch register in chkcompat (r.l.decflag in r2, ours r3): phase B
-- [ ] uucp/uucico (51186, E707)
+- [ ] uucp/uucico (51186, E707) -- started (2026-12-02): base 3BSD (cico conn cntrl pk0 pk1 gio pkon anlwrk gnsys gnxseq imsg sysacct systat + the modules of uux, the order of the 3BSD makefile; setret.h for setjmp.h), shipped cc, /lib/libc.a; masked equal but 28 functions: main (2822 against 2392), cleanup, timeout, startup, gdial, direct, login, expect, sendthem, genbrk, a new function at 0x32b8 (290; stty: "RETURN FROM STTY", uusetty), pkcntl, pkaccept, pkread, pkwrite, pkoutput, pkclose, pkgetpack, pkdata, pkcget, gwrmsg, grdmsg, gwrdata, grddata, grdblk, cmtseq, imsg, callok; two new 12-byte functions (0xdfe, 0x1f96). The pk0/pk1/gio of System III fit worse than those of 3BSD
 - [x] lint1 (63820, E711) -- open (2026-12-02), to exact: ccv1 (12 blocks in chkstr, opact, yylex, ispow2, lprt): block order and scratch registers (long temporaries through rr4): phase B
 
 ## Decisions

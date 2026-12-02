@@ -1,0 +1,33 @@
+# The cases of the corpus of atrun (compare/atrun/corpus.py); the format: host/recon/casefile.py. src = src/cmd/atrun.c:
+# every entry of /usr/spool/at named yy.ddd.hhmm.uu whose time has come is run (mode 0440 required, else removed with
+# "atrun: Cannot execute at file, bad magic number."); at the end the time hhmm goes to /usr/spool/at/lasttimedone.
+
+== empty
+# src: no job: only lasttimedone
+-- case
+step: /usr/lib/atrun
+
+== bad-mode
+# src: a job whose time has come with mode 0644: the message, the file removed
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/at && printf 'echo hi\n' > $Z8K_OVERLAY/usr/spool/at/80.001.0000.00 && chmod 644 $Z8K_OVERLAY/usr/spool/at/80.001.0000.00
+step: /usr/lib/atrun
+expect: output contains "bad magic number"
+
+== future
+# src: a job of a later year, day and time: not run, not removed
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/at && printf 'echo hi\n' > $Z8K_OVERLAY/usr/spool/at/99.365.2359.99 && chmod 440 $Z8K_OVERLAY/usr/spool/at/99.365.2359.99
+step: /usr/lib/atrun
+
+== other-names
+# src: entries that sscanf does not read as four numbers are left alone (also with a wrong mode)
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/at && printf 'x' > $Z8K_OVERLAY/usr/spool/at/junk && printf 'x' > $Z8K_OVERLAY/usr/spool/at/80.abc && chmod 644 $Z8K_OVERLAY/usr/spool/at/junk
+step: /usr/lib/atrun
+
+== due-sh
+# src: a job whose time has come, mode 0440, first character not #: moved to past, run by sh as its owner, then removed
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/at && printf 'echo hi\n' > $Z8K_OVERLAY/usr/spool/at/80.001.0000.00 && chmod 440 $Z8K_OVERLAY/usr/spool/at/80.001.0000.00
+step: /usr/lib/atrun
