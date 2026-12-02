@@ -1,5 +1,5 @@
 {
- "commit": "0e97d9ae",
+ "commit": "39eeede0",
  "defined_not_used": [],
  "modules": {
   "src/cmd/queuer/acfdigest.o": {
@@ -12,7 +12,7 @@
   },
   "src/cmd/queuer/dqueuer.o": {
    "OLD_D68": {
-    "_dispatch": 23
+    "_dispatch": 22
    }
   },
   "src/cmd/queuer/icom.o": {
@@ -42,7 +42,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "9c3e73c37357903bcffe85347843b9c902d9df46"
+   "sources": "d26e25e342ce306228283fc21797387dd372581f"
   }
  },
  "version": "ccvq"

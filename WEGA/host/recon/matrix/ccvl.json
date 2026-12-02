@@ -1,5 +1,5 @@
 {
- "commit": "2922d540",
+ "commit": "39eeede0",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/nonseg/__callex.o": {
@@ -529,10 +529,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:11"
+    "src/cmd/cc/codgen/oldcc.h:34"
    ],
    "same_binary": false,
-   "sources": "2557c76f41fd702f74823b774a88e91cf60df0e0"
+   "sources": "d26e25e342ce306228283fc21797387dd372581f"
   },
   "OLD_D53": {
    "builds": [
@@ -540,10 +540,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:9"
+    "src/cmd/cc/codgen/oldcc.h:32"
    ],
    "same_binary": false,
-   "sources": "2557c76f41fd702f74823b774a88e91cf60df0e0"
+   "sources": "d26e25e342ce306228283fc21797387dd372581f"
   },
   "OLD_D57": {
    "builds": [
@@ -551,10 +551,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:10"
+    "src/cmd/cc/codgen/oldcc.h:33"
    ],
    "same_binary": false,
-   "sources": "2557c76f41fd702f74823b774a88e91cf60df0e0"
+   "sources": "d26e25e342ce306228283fc21797387dd372581f"
   }
  },
  "version": "ccvl"

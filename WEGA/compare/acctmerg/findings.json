@@ -3,7 +3,7 @@
  "compiler": "?",
  "binary": "/usr/lib/acct/acctmerg",
  "functions": {
-  "f0000": {
+  "start": {
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
@@ -27,8 +27,8 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "acctmerg.c",
    "orig": "0x0042",
    "size_orig": 284,
    "status": "open",
@@ -37,8 +37,8 @@
     "0x0000"
    ]
   },
-  "f015e": {
-   "file": "",
+  "getleast": {
+   "file": "acctmerg.c",
    "orig": "0x015e",
    "size_orig": 116,
    "status": "open",
@@ -48,8 +48,8 @@
     "0x0042"
    ]
   },
-  "f01d2": {
-   "file": "",
+  "sumcurr": {
+   "file": "acctmerg.c",
    "orig": "0x01d2",
    "size_orig": 142,
    "status": "open",
@@ -59,8 +59,8 @@
     "0x0042"
    ]
   },
-  "f0260": {
-   "file": "",
+  "tacctadd": {
+   "file": "acctmerg.c",
    "orig": "0x0260",
    "size_orig": 184,
    "status": "open",
@@ -69,8 +69,8 @@
     "0x01d2"
    ]
   },
-  "f0318": {
-   "file": "",
+  "output": {
+   "file": "acctmerg.c",
    "orig": "0x0318",
    "size_orig": 42,
    "status": "open",
@@ -81,8 +81,8 @@
     "0x01d2"
    ]
   },
-  "f0342": {
-   "file": "",
+  "getnext": {
+   "file": "acctmerg.c",
    "orig": "0x0342",
    "size_orig": 210,
    "status": "open",
@@ -93,8 +93,8 @@
     "0x01d2"
    ]
   },
-  "f0414": {
-   "file": "",
+  "prtacct": {
+   "file": "acctmerg.c",
    "orig": "0x0414",
    "size_orig": 144,
    "status": "open",
@@ -105,8 +105,8 @@
     "0x0318"
    ]
   },
-  "f04a4": {
-   "file": "",
+  "copyn": {
+   "file": "lib/copyn.c",
    "orig": "0x04a4",
    "size_orig": 46,
    "status": "open",

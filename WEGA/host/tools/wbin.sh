@@ -48,7 +48,7 @@ chmod +x $d/strip
 # so that a later step can run it again on other input (host/recon/matrixstage.py); make's own shell is /bin/sh
 printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s sh 1} /bin/sh "$@"\n' $wl > $d/sh
 chmod +x $d/sh
-for t in sccv1 sccv1c sccvk sccvc sccvl ccv1 ccv1c ccv1q ccv1r ccv1l ccv0 ccv0a ccv0p ccvl ccvm ccvz ccvq sldo; do
+for t in sccv1 sccv1c sccvk sccvc sccvl ccv1 ccv1c ccv1r ccv1l ccv1j ccv0 ccv0a ccv0p ccvl ccvm ccvz ccvq sldo; do
 	printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s %s 4} %s -r %s /bin/%s "$@"\n' $wl $t $emu $old $t > $d/$t
 	chmod +x $d/$t
 done

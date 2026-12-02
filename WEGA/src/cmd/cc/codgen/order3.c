@@ -736,7 +736,11 @@ rew:	/* rewrite, accounting for autoincrement and autodecrement */
 			return 1;
 		}
 	}
+#ifdef OLD_D69
+	if (sul > sur && fr == 0 && p->in.left->in.op == UNARY MUL) {	/* v1j: a float right side first (acctprc2 enter) */
+#else
 	if (sul > sur && p->in.left->in.op == UNARY MUL) {
+#endif
 		if (lmuldiv(p))
 			p->in.left->in.left->in.rall = MUSTDO|R2;
 		OFFSTARA(p->in.left);
@@ -882,7 +886,11 @@ argsort()
 	register int r;
 	register NODE *n;
 
+#ifdef OLD_D69
+#define ARGSU(q)	((q)->in.su + (q)->in.fsu)	/* v1j: a float argument that needs a register comes before the words (acctcms print) */
+#else
 #define ARGSU(q)	((q)->in.su)
+#endif
 	for (ai = argl; ai->node; ai++)
 		for (aj = ai + 1; aj->node; aj++)
 			if (ARGSU(ai->node) < ARGSU(aj->node)) {

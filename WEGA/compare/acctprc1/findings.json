@@ -3,7 +3,7 @@
  "compiler": "?",
  "binary": "/usr/lib/acct/acctprc1",
  "functions": {
-  "f0000": {
+  "start": {
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
@@ -27,8 +27,8 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "acctprc1.c",
    "orig": "0x0042",
    "size_orig": 400,
    "status": "open",
@@ -37,8 +37,8 @@
     "0x0000"
    ]
   },
-  "f01d2": {
-   "file": "",
+  "getname": {
+   "file": "acctprc1.c",
    "orig": "0x01d2",
    "size_orig": 38,
    "status": "open",
@@ -48,8 +48,8 @@
     "0x0042"
    ]
   },
-  "f01f8": {
-   "file": "",
+  "readctmp": {
+   "file": "acctprc1.c",
    "orig": "0x01f8",
    "size_orig": 312,
    "status": "open",
@@ -59,8 +59,8 @@
     "0x0042"
    ]
   },
-  "f0330": {
-   "file": "",
+  "getnamc": {
+   "file": "acctprc1.c",
    "orig": "0x0330",
    "size_orig": 158,
    "status": "open",
@@ -69,8 +69,8 @@
     "0x01d2"
    ]
   },
-  "f03ce": {
-   "file": "",
+  "pnpsplit": {
+   "file": "lib/pnpsplit.c",
    "orig": "0x03ce",
    "size_orig": 386,
    "status": "open",
@@ -80,8 +80,8 @@
     "0x0042"
    ]
   },
-  "f0550": {
-   "file": "",
+  "checkhol": {
+   "file": "acctprc1.c",
    "orig": "0x0550",
    "size_orig": 104,
    "status": "open",
@@ -90,8 +90,8 @@
     "0x03ce"
    ]
   },
-  "f05b8": {
-   "file": "",
+  "ssh": {
+   "file": "acctprc1.c",
    "orig": "0x05b8",
    "size_orig": 60,
    "status": "open",
@@ -100,8 +100,8 @@
     "0x03ce"
    ]
   },
-  "f05f4": {
-   "file": "",
+  "copyn": {
+   "file": "lib/copyn.c",
    "orig": "0x05f4",
    "size_orig": 46,
    "status": "open",
@@ -110,8 +110,8 @@
     "0x03ce"
    ]
   },
-  "f0622": {
-   "file": "",
+  "expand": {
+   "file": "lib/expand.c",
    "orig": "0x0622",
    "size_orig": 66,
    "status": "open",
@@ -121,8 +121,8 @@
     "0x0042"
    ]
   },
-  "f0664": {
-   "file": "",
+  "tmless": {
+   "file": "lib/tmless.c",
    "orig": "0x0664",
    "size_orig": 58,
    "status": "open",
@@ -131,8 +131,8 @@
     "0x03ce"
    ]
   },
-  "f069e": {
-   "file": "",
+  "tmsecs": {
+   "file": "lib/tmsecs.c",
    "orig": "0x069e",
    "size_orig": 70,
    "status": "open",
@@ -141,8 +141,8 @@
     "0x03ce"
    ]
   },
-  "f06e4": {
-   "file": "",
+  "uidtonam": {
+   "file": "lib/uidtonam.c",
    "orig": "0x06e4",
    "size_orig": 114,
    "status": "open",

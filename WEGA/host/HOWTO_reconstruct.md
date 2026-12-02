@@ -50,7 +50,7 @@ corpus runs.
       A source not below `cmd` is only named. What WEGA changed against System III goes later to `compare/NAME/SYSIII.md`.
       For what is specific to the Z8000 the Plexus sources (`tmp/plexus`) are the second base; they may be copied from too (owner 2026-11-22). Without a source: step 3.
    3. **Dating.** The line of `OLDCC_DATES.md`, and the compiler of that time (`OLDCC.md`, section 2): D1 tight = v0 (1982),
-      slots = v1 (01/83 .. 07/83, neighbours v1r, v1q), loose with the libc of 09/83 = the shipped cc (scc). The script names the
+      slots = v1 (01/83 .. 07/83, neighbours v1r, v1j, v1l), loose with the libc of 09/83 = the shipped cc (scc). The script names the
       candidate; the decision measures the neighbours too ("Evidence rules"). No candidate (`candidate ?`: a program too
       small for D1 and D12, etc/update): the date of its SCCS line names the version, the neighbours are measured.
    4. **compare/NAME/.** `progcfg.py` (NAME, ORIG, OWN_LIM, ORIG_LIM when stripped, CC; for a segmented program SEG and CC by

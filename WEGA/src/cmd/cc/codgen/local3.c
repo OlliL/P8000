@@ -1545,6 +1545,9 @@ gencall(p, cookie)
 	register int fop;
 	register int indirect;
 	long save;
+#ifdef OLD_D73
+	long d73save;
+#endif
 
 	/* generate the call given by p */
 	f = p->in.left;
@@ -1563,6 +1566,10 @@ gencall(p, cookie)
 		}
 	}
 	if (p->in.right) {
+#ifdef OLD_D73
+		d73save = tmpoff;
+		tmpoff = 0;	/* v1j: the stack part of the arguments starts at the beginning of the parameter area */
+#endif
 #ifdef OLD_D14T
 		/* vc (gopt initopts fopen(strcat(strcpy(..), ..), ..)): a temporary that holds an argument (the result of an
 		   inner call, put there by argprep) is free again once the arguments are placed: the result of this call
@@ -1574,6 +1581,10 @@ gencall(p, cookie)
 			paroff = d14targ;	/* only when the result of this call goes to a temporary (an argument itself) */
 #else
 		genargs(p->in.right);
+#endif
+#ifdef OLD_D73
+		if (tmpoff < d73save)
+			tmpoff = d73save;	/* the temporaries stay above it */
 #endif
 	}
 #ifdef SEG

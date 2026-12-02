@@ -261,6 +261,9 @@ reread:
 			maxoff = rdin(10) << 3;
 			maxoff += frame0 << 3;
 			nparm = rdin(10);
+#ifdef OLD_D73
+			tmpoff = frame0 << 3;	/* v1j: the temporaries lie behind the largest stack part of the arguments (acctmerg prtacct, acctprc1 main) */
+#endif
 			nlcheck();
 #ifdef OLD_D12K
 			if (!d12kdata())
@@ -611,6 +614,19 @@ delay(p)
 		for (n = rsuse; n; n = n->next)
 			if (n->sym == p->in.left->in.sname)
 				n->sym = 0;
+	}
+#endif
+#ifdef OLD_D70
+	/* v1j: the idle word register that holds the name the statement assigns to goes back to the free list at its start
+	   (acctdusg makdlst `dl->dsk_np = dp; dl = dp;`: dp is loaded into r2, where dl was) */
+	if (p->in.op == ASSIGN && p->in.left->in.op == NAME && p->in.left->in.sname) {
+		register struct rs *n, *nx;
+
+		for (n = rsuse; n; n = nx) {
+			nx = n->next;
+			if (n->sym == p->in.left->in.sname && n->cls == RCWORD && n->busy <= 0 && n->kind != RKTEMP)
+				rsreturn(RCWORD, n->reg);
+		}
 	}
 #endif
 #ifdef OLD_D2FA

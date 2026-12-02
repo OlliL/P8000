@@ -2,7 +2,7 @@
 
 CC = cc
 CCV1 = ccv1
-CCV1Q = ccv1q
+CCV1L = ccv1l
 CCV1R = ccv1r
 CCV0 = ccv0
 CCV0P = ccv0p
@@ -11,7 +11,7 @@ CAS = cas
 objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o
 
 0_1.o: ../../libc/common/stdio/filbuf.c
-	$(CCV1Q) -O -I../../../head/oldv7 -I../../libc/common/stdio -c ../../libc/common/stdio/filbuf.c ; mv filbuf.o 0_1.o
+	$(CCV1L) -O -I../../../head/oldv7 -I../../libc/common/stdio -c ../../libc/common/stdio/filbuf.c ; mv filbuf.o 0_1.o
 
 0_2.o: ../../libc/common/stdio/filbuf.c
 	$(CCV1) -O -I../../../head/oldv7 -I../../libc/common/stdio -c ../../libc/common/stdio/filbuf.c ; mv filbuf.o 0_2.o

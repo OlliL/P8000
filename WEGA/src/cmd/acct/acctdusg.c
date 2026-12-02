@@ -175,15 +175,12 @@ register char *p;
 		if(dp->dsk_logdir[i] == '/')
 			dp->dsk_ns++; /* count # of slashes */
 
-	if(dl == NULL) /* link ptrs */
+	if(dl == NULL) { /* link ptrs */
 		Dp = dl = dp;
-	else {
+	} else {
 		dl->dsk_np = dp;
-		goto set;	/* WEGA (guess): the label in front of dl = dp gives r2 free as in the original */
+		dl = dp;
 	}
-	return;
-set:
-	dl = dp;
 	return;
 }
 
@@ -290,8 +287,8 @@ register char *n;
 		blks += (blks+117)/128 + (blks+16245)/16384 + (blks+2080629)/2097152;
 
 	if(dp == NULL) {
-		if(nchrg && ((statb.st_size) &&
-		   (statb.st_mode&S_IFMT) == S_IFDIR))	/* WEGA (guess): this grouping keeps st_size in rr2 */
+		if(nchrg && (statb.st_size) &&
+		   (statb.st_mode&S_IFMT) == S_IFDIR)
 			fprintf(nchrg, "%5u\t%7lu\t%s\n",
 			statb.st_uid, blks, n);
 		return;

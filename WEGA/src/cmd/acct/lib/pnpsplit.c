@@ -9,7 +9,7 @@
 /*
  * day of year (less 1) for BTL holidays, change elsewhere
  */
-static	thisyear = 1980;	/* recompile warning appears aft. Christmas */
+static	thisyear = 1983;	/* recompile warning appears aft. Christmas */
 static	holidays[] = {
 	0,	/* New Year's (Jan 1) */
 	48,	/* Wash. Birthday (Feb 18) */

@@ -1,17 +1,17 @@
-# acct: the shell scripts of the accounting (/usr/lib/acct, as in System III's acct.mk: cp NAME.sh NAME; install -f /usr/lib/acct NAME; mode 750) and the table of holidays of the accounting (/usr/lib/acct/holidays): acct.mk of Plexus copies it (cp holidays.sh holidays; install); the file is the one of the WEGA root. Programs: acctdisk (01/04/83: System III's acctdisk.c with the WEGA sccsid, ccv1r, libc-v10, the old crt0); accton
-# (01/04/83: System III's accton.c with the WEGA sccsid and three perror calls of the original, ccv1r, libc-v10);
-# acctwtmp (ccv1), acctcon2 (ccv1r), wtmpfix (ccv1q), fwtmp (ccv1r): System III sources with the WEGA sccsid, libc-v10 (01/04/83);
+# acct: the shell scripts of the accounting (/usr/lib/acct, as in System III's acct.mk: cp NAME.sh NAME; install -f /usr/lib/acct NAME; mode 750) and the table of holidays of the accounting (/usr/lib/acct/holidays): acct.mk of Plexus copies it (cp holidays.sh holidays; install); the file is the one of the WEGA root. Programs:
+# the ten of crt0 01/04/83 (acctdisk, acctwtmp, acctcon2, wtmpfix, fwtmp, acctdusg, acctcms, acctprc2, acctmerg, acctprc1):
+# System III sources (WEGA sccsids), ccv1j, libc-v10, the old crt0; the last five with lib/a.a of System III's acct/lib
+# (ccv1j; copyn, tmless, tmsecs ccv0; pnpsplit with thisyear = 1983); acctprc2 not byte-identical yet (OPEN of checkall).
+# accton (01/07/83: System III's accton.c with the WEGA sccsid and three perror calls of the original, ccv1r, libc-v10);
 # acctcon1 (03/83: System III's with the WEGA sccsid 1.4 and WEGA's valid() and output format, ccv1, lib/a1.a, libc-v9).
-# acctdusg, acctcms, acctprc2 (ccv1r), acctmerg, acctprc1 (ccv1l), with lib/a.a of System III's acct/lib: built, not
-# byte-identical yet (OPEN of checkall).
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
 CCV0 = ccv0
 CCV1 = ccv1
-CCV1Q = ccv1q
 CCV1L = ccv1l
 CCV1R = ccv1r
+CCV1J = ccv1j
 CAS = cas
 LD = ld
 STRIP = strip
@@ -31,7 +31,7 @@ acctdisk: crt0-acctdisk.o acctdisk.o $(LIBC)
 	$(LD) -e start -o $@ crt0-acctdisk.o acctdisk.o $(LIBC)
 
 acctdisk.o: acctdisk.c acctdef.h tacct.h
-	$(CCV1R) $(CFLAGS) -c acctdisk.c
+	$(CCV1J) $(CFLAGS) -c acctdisk.c
 
 crt0-acctdisk.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctdisk > $@
@@ -55,7 +55,7 @@ acctwtmp: crt0-acctwtmp.o acctwtmp.o $(LIBC)
 	$(LD) -e start -o $@ crt0-acctwtmp.o acctwtmp.o $(LIBC)
 
 acctwtmp.o: acctwtmp.c
-	$(CCV1) $(CFLAGS) -c acctwtmp.c
+	$(CCV1J) $(CFLAGS) -c acctwtmp.c
 
 crt0-acctwtmp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctwtmp > $@
@@ -67,7 +67,7 @@ acctcon2: crt0-acctcon2.o acctcon2.o $(LIBC)
 	$(LD) -e start -o $@ crt0-acctcon2.o acctcon2.o $(LIBC)
 
 acctcon2.o: acctcon2.c acctdef.h ctmp.h tacct.h
-	$(CCV1R) $(CFLAGS) -c acctcon2.c
+	$(CCV1J) $(CFLAGS) -c acctcon2.c
 
 crt0-acctcon2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcon2 > $@
@@ -79,7 +79,7 @@ wtmpfix: crt0-wtmpfix.o wtmpfix.o $(LIBC)
 	$(LD) -e start -o $@ crt0-wtmpfix.o wtmpfix.o $(LIBC)
 
 wtmpfix.o: wtmpfix.c
-	$(CCV1Q) $(CFLAGS) -c wtmpfix.c
+	$(CCV1J) $(CFLAGS) -c wtmpfix.c
 
 crt0-wtmpfix.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh wtmpfix > $@
@@ -91,7 +91,7 @@ fwtmp: crt0-fwtmp.o fwtmp.o $(LIBC)
 	$(LD) -e start -o $@ crt0-fwtmp.o fwtmp.o $(LIBC)
 
 fwtmp.o: fwtmp.c
-	$(CCV1R) $(CFLAGS) -c fwtmp.c
+	$(CCV1J) $(CFLAGS) -c fwtmp.c
 
 crt0-fwtmp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh fwtmp > $@
@@ -103,7 +103,7 @@ acctdusg: crt0-acctdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
 
 acctdusg.o: acctdusg.c
-	$(CCV1R) $(CFLAGS) -c acctdusg.c
+	$(CCV1J) $(CFLAGS) -c acctdusg.c
 
 crt0-acctdusg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctdusg > $@
@@ -115,7 +115,7 @@ acctcms: crt0-acctcms.o acctcms.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctcms.o acctcms.o $(ACCTLIB) $(LIBC)
 
 acctcms.o: acctcms.c acctdef.h
-	$(CCV1R) $(CFLAGS) -c acctcms.c
+	$(CCV1J) $(CFLAGS) -c acctcms.c
 
 crt0-acctcms.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcms > $@
@@ -127,7 +127,7 @@ acctprc2: crt0-acctprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
 
 acctprc2.o: acctprc2.c acctdef.h ptmp.h tacct.h
-	$(CCV1R) $(CFLAGS) -c acctprc2.c
+	$(CCV1J) $(CFLAGS) -c acctprc2.c
 
 crt0-acctprc2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctprc2 > $@
@@ -139,7 +139,7 @@ acctmerg: crt0-acctmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
 
 acctmerg.o: acctmerg.c acctdef.h tacct.h
-	$(CCV1L) $(CFLAGS) -c acctmerg.c
+	$(CCV1J) $(CFLAGS) -c acctmerg.c
 
 crt0-acctmerg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctmerg > $@
@@ -151,7 +151,7 @@ acctprc1: crt0-acctprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
 
 acctprc1.o: acctprc1.c acctdef.h ctmp.h ptmp.h
-	$(CCV1L) $(CFLAGS) -c acctprc1.c
+	$(CCV1J) $(CFLAGS) -c acctprc1.c
 
 crt0-acctprc1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctprc1 > $@
@@ -172,10 +172,10 @@ crt0-acctcon1.o: crt0-acctcon1.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctcon1.s; fi
 
 $(ACCTLIB): lib/pnpsplit.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintodev.c lib/namtouid.c lib/tmless.c lib/tmsecs.c lib/uidtonam.c lib/substr.c lib/cat.c lib/regex.c lib/regcmp.c acctdef.h
-	cd lib ; $(MAKE) a.a CCV0='$(CCV0)' CCV1R='$(CCV1R)'
+	cd lib ; $(MAKE) a.a CCV0='$(CCV0)' CCV1J='$(CCV1J)'
 
 $(ACCTLIB1): lib/pnpsplit2.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintodev.c lib/namtouid.c lib/tmless.c lib/tmsecs.c lib/uidtonam.c lib/substr.c lib/cat.c lib/regex.c lib/regcmp.c acctdef.h
-	cd lib ; $(MAKE) a1.a CCV1Q='$(CCV1Q)'
+	cd lib ; $(MAKE) a1.a CCV1L='$(CCV1L)'
 
 # make shipped: LIBC=/lib/libc.a, the library of the guest
 /lib/libc.a:

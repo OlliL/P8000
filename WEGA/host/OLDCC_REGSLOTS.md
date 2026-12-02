@@ -81,7 +81,7 @@ Unused words of another kind (no register local in the function; not counted her
   its earlier use as a parameter in the file (setmflgs has `p` after getmflgs and gets no word), not the type, the number
   of register locals, `for (x = ...)`, an initializer, `++`/`--`, a leaf function or a register parameter (a table of the 77
   functions with register locals of make, diff, mail, nl, gpasswd).
-- Other compilers for the whole of make: ccv1, ccv1r, ccv1q lose more functions than they win; the v1 cparse (`OLD_D1`) with
+- Other compilers for the whole of make: ccv1, ccv1r, the former ccv1q lose more functions than they win; the v1 cparse (`OLD_D1`) with
   the shipped codgen and popt (a scratch root): 177 of 211 functions against 197 of the shipped cc (a word for every
   register local is too many).
 - Stale sfldc: a scratch copy of the shipped cparse without `q->sfldc = 0` in `lookup`, behind the shipped `/bin/cc`

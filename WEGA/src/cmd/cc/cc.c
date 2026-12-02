@@ -80,8 +80,15 @@ char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/v1c/codgen", "/lib/v1c/scodgen");
 char	*popt		= SEG("/lib/v1/popt", "/lib/v1/spopt");
 #else
+#ifdef OLD_V1J
+/* ccv1j: the compiler of the acct programs of 01/04/83 (v1 cparse, its own code generator, the popt of v1r; in work) */
+char	*cparse		= "/lib/v1/cparse";
+char	*gopt		= "/lib/gopt";
+char	*codgen		= "/lib/v1j/codgen";
+char	*popt		= "/lib/v1r/popt";
+#else
 #ifdef OLD_V1L
-/* ccv1l: the compiler of lex (01/83): v1q with its own code generator and the popt of v1r (host/OLDCC.md, v1l) */
+/* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: v1j without OLD_D1R, with OLD_D3O, OLD_D67S (host/OLDCC.md, v1l) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1l/codgen";
@@ -93,13 +100,6 @@ char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1r/codgen";
 char	*popt		= "/lib/v1r/popt";	/* without the switches of v1 (OLD_D20, OLD_D52) */
-#else
-#ifdef OLD_V1Q
-/* ccv1q (v1q/Makefile): v1 with its own code generator */
-char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v1q/codgen";
-char	*popt		= "/lib/v1/popt";
 #else
 #ifdef OLD_V1
 /* ccv1 (v1/Makefile): the passes of the old compiler v1 are in /lib/v1 */

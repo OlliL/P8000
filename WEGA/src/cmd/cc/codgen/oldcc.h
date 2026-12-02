@@ -3,6 +3,29 @@
  * (OLD_V0, OLD_V0P): the native cc takes about 160 characters of -D options (more overwrite the name of its
  * temporary file: "Can't create /tmp/cc.../lib/cpp"). Without a version nothing is set: the shipped codgen.
  */
+#if defined(OLD_V1J) || defined(OLD_V1L)
+/* v1j, the compiler of the acct programs of 01/04/83, and v1l, that of lex and regcmp (01/14/83) and of the users of the
+   former v1q: one set of switches (host/OLDCC.md, v1j, v1l; here, as the command line of the shipped cc is too short for them) */
+#define OLD_D14Q	/* the value of a ?: through a temporary of the parameter area */
+#define OLD_D67		/* an idle parameter word goes back before a word is taken */
+#define OLD_D3		/* the registers at the join label of && and || keep their contents */
+#define OLD_D63		/* a float widened to double stays a conversion */
+#define OLD_D62		/* a float compare with memory without rounding */
+#define OLD_D69		/* a float argument and a float right side first */
+#define OLD_D70		/* the register of the name a statement assigns to is free at its start */
+#define OLD_D72		/* no save of rr4 for its own left operand */
+#define OLD_D14L	/* the value of && and || through a temporary */
+#define OLD_D73		/* the temporaries lie behind the stack part of the arguments */
+#define OLD_D74		/* the copy of a temporary keeps it */
+#ifdef OLD_V1J
+#define OLD_D1R		/* v1j: no temporary for the value of a return */
+#endif
+#ifdef OLD_V1L
+#define OLD_D3O		/* v1l: behind a || the idle registers go back (lex mn2) */
+#define OLD_D67S	/* v1l: the switch value stays taken in the dispatch (lex space) */
+#endif
+#endif
+
 #ifdef OLD_VL
 /* vl, the code generator of libc.a and slibc.a (08/83, 09/83): the shipped one with the switches below (codgen and scodgen;
    cparse and popt are the shipped ones, scparse has OLD_D25). Found by measuring on the members of the two libraries (host/OLDCC.md section 2) */

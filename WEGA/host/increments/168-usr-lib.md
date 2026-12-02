@@ -74,25 +74,25 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] termv7/tab450 (1458, E711) -- exact (2026-12-01): V7 troff/term/tab450.c, cc -c, strip
 - [x] termv7/tab300 (1460, E711) -- exact (2026-12-01): V7 troff/term/tab300.c, cc -c, strip
 - [x] termv7/tab450-12 (1464, E711) -- exact (2026-12-01): V7 troff/term/tab450-12.c, cc -c, strip
-- [x] acct/acctwtmp (2654, E707) -- exact (2026-12-02): System III source + sccsid, ccv1 (the sccsid added 2026-12-02), libc-v10 extended (its missing members cut from the originals as .s); corpus 4 cases (shipped build)
+- [x] acct/acctwtmp (2654, E707) -- exact (2026-12-02): System III source + sccsid, ccv1j (before ccv1), libc-v10 extended (its missing members cut from the originals as .s); corpus 4 cases (shipped build)
 - [x] makekey (3284, E707) -- exact (2026-12-02): System III makekey.c + sccsid, ccv0, libc-v1 with crypt 0_2 (cut from the original as .s)
-- [x] acct/acctdisk (4824, E707) -- exact (2026-12-01): System III source + sccsid, ccv1r, libc-v10 extended (owner); corpus 4 cases
+- [x] acct/acctdisk (4824, E707) -- exact (2026-12-01): System III source + sccsid, ccv1j (before ccv1r), libc-v10 extended (owner); corpus 4 cases
 - [x] cref/upost (5188, E707) -- exact (2026-12-01): System III upost.c + sccsid, two source forms (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] cref/crpost (5260, E707) -- exact (2026-12-01): System III crpost.c + sccsid, the two source forms of upost (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] calprog (5540, E707) -- exact (2026-12-01): System III calprog.c + sccsid, the egrep pattern of the original, ccv0, libc-v1; corpus 7 cases
 - [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v10 extended (owner); corpus 5 cases
 - [x] diff3prog (7726, E707) -- exact (2026-12-01): System III diff3prog.c + sccsid, ccv0, oldv7 stdio.h, libc-v1; corpus 17 cases
-- [x] acct/acctcon2 (7998, E707) -- exact (2026-12-02): System III source + sccsid, ccv1r, libc-v10 extended (its missing members cut from the originals as .s); corpus 4 cases (shipped build)
+- [x] acct/acctcon2 (7998, E707) -- exact (2026-12-02): System III source + sccsid, ccv1j (before ccv1r), libc-v10 extended (its missing members cut from the originals as .s); corpus 4 cases (shipped build)
 - [x] diffh (8350, E707) -- exact (2026-12-01): System III diffh.c + sccsid + the changes of WEGA 1.3 (exit status, output without value, no debug), ccv1, libc-v4; corpus 16 cases
-- [x] acct/wtmpfix (8952, E707) -- exact (2026-12-02): System III source + sccsid, ccv1q, libc-v10 extended (its missing members cut from the originals as .s); corpus 8 cases (shipped build)
-- [x] acct/fwtmp (9200, E707) -- exact (2026-12-02): System III source + sccsid, ccv1r, libc-v10 extended (its missing members cut from the originals as .s); corpus 8 cases (shipped build)
+- [x] acct/wtmpfix (8952, E707) -- exact (2026-12-02): System III source + sccsid, ccv1j (before ccv1q), libc-v10 extended (its missing members cut from the originals as .s); corpus 8 cases (shipped build)
+- [x] acct/fwtmp (9200, E707) -- exact (2026-12-02): System III source + sccsid, ccv1j (before ccv1r), libc-v10 extended (its missing members cut from the originals as .s); corpus 8 cases (shipped build)
 - [x] uucp/uuclean (9752, E707) -- exact (2026-12-01): 32V uuclean.c and sdmail.c (also 3BSD, 4BSD) with the uucp modules of the tree, shipped cc, /lib/libc.a; corpus 9 cases
-- [x] acct/acctdusg (9808, E707) -- open (2026-12-02), to exact: ccv1r (1 block): inblks, the ldl pair around the divl of the ?: (rr4 busy behind the long condition); makdlst (goto set) and charge (grouping) solved by source forms
-- [x] acct/acctcms (11162, E707) -- open (2026-12-02), to exact: ccv1r (12 blocks): the float compare of ccmp/kcmp and the float arguments of print in the form of ccv1c (both loaded, fcp f0,f1), the rest of ccv1r: phase B
-- [x] acct/acctprc2 (11710, E707) -- open (2026-12-02), to exact: ccv1r (7 blocks, all in enter): a float `+=` evaluates the right side before the address of ub[i] in the original; no source form fits: phase B
-- [x] acct/acctmerg (12086, E707) -- open (2026-12-02), to exact: ccv1l (6 blocks): the frames of getleast and prtacct (the temporaries of D14L at other offsets): phase B (v1l with OLD_D1R?)
+- [x] acct/acctdusg (9808, E707) -- exact (2026-12-02): System III source (back to its form: `switch((int)p)`, sccsid), ccv1j, lib/a.a, libc-v10
+- [x] acct/acctcms (11162, E707) -- exact (2026-12-02): System III source, ccv1j, lib/a.a, libc-v10
+- [x] acct/acctprc2 (11710, E707) -- open (2026-12-02), to exact: ccv1j, all functions but output equal; output: the float copies `tb.ta_cpu[0] = ub[i].ut_cpu[0]` take f2, f3 in the original, f0, f1 here (ccv1r the same)
+- [x] acct/acctmerg (12086, E707) -- exact (2026-12-02): System III source, ccv1j, lib/a.a, libc-v10
 - [x] lp (15116, E711) -- exact (2026-12-02): src/cmd/backend/backend.c (written from the binary; bsopt, pr1, pr2, banner of V7addenda lpr/lpd.c, chrtab.c of V7addenda), ccv0p, libc-v17, two unreferenced labels (S-REG-RELOAD)
-- [x] acct/acctprc1 (15904, E707) -- open (2026-12-02), to exact: ccv1l (7 blocks; lib/a.a exact): the frames of main and getname (a return temporary): phase B (v1l with OLD_D1R?)
+- [x] acct/acctprc1 (15904, E707) -- exact (2026-12-02): System III source, ccv1j, lib/a.a (pnpsplit `thisyear = 1983`, as its header asks each year), libc-v10
 - [x] uucp/uuxqt (21770, E707) -- exact (2026-12-02): 3BSD uuxqt.c with the changes of WEGA (cmdok reads /usr/lib/uucp/L-cmd; PATH /z/bin; notify only for status != 0; stcico, sleep(5); fprintf) and the uucp modules in the order of the 3BSD makefile, shipped cc, /lib/libc.a; corpus 4 cases
 - [x] acct/acctcon1 (23968, E707) -- exact (2026-12-02): System III acctcon1.c + sccsid 1.4 with WEGA's valid() (' ' and '.' in names) and output format (%-9s), ccv1; lib/a1.a (03/83: every module ccv1q, pnpsplit2.c = WEGA's pnpsplit reading /usr/lib/acct/holidays, drafted from the binary; no source in the unix-history-archive fits: SunOS/OpenSolaris have the S5R3 form); libc-v9 extended (errlst behind malloc); corpus 7 cases (shipped build)
 
@@ -150,9 +150,15 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   - group 1, lp and lp_ban (11/22/82): every library of the time has losers (libc-v11: cat, mkstr, echo); a new library,
     libc-v17: libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, ffltioc 0_1, ctime 0_3 (cut from lp), strncpy 0_1; lp and
     lp_ban have no gap left (whichlibc).
+- 2026-12-02 (owner): one new compiler for the programs of crt0 01/04/83, with natural sources: ccv1j (host/OLDCC.md v1j,
+  D69 D70 D72 D73 D74); the ten acct programs and lib/a.a (but copyn, tmless, tmsecs: ccv0) built by it. Next: widen the
+  date window step by step (01/05, 01/07, 01/14 ...).
 
 ## Not part of it
 
 PLZ: increment 170.
 
 ## Log
+
+- 2026-12-02: ccv1j; acctdusg, acctcms, acctmerg, acctprc1 exact, acctwtmp, acctdisk, acctcon2, wtmpfix, fwtmp moved to it
+  (still exact); acctprc2 open (output). checkall -b ALL OK (oldcc.sh matrix log); matrix of every version regenerated.

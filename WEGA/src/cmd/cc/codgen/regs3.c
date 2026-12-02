@@ -681,6 +681,22 @@ nxwork(p, nx)
 		break;
 	case 15:
 		rnassign(getlr(p, '1'), getlr(p, 'L'));
+#ifdef OLD_D74
+		/* v1j: the register that copies the temporary of a ?: (D14Q) to its target keeps the temporary, not the
+		   target: a later store to the target does not free it (acctprc1 main: pb.pt_cpu[1] = c ? a : 0 through 6(fp),
+		   then pb.pt_cpu[1] = stime - ... takes rr4, and if (stime) rr4 too; not when the target is a temporary
+		   too: acctdusg charge). A name no load finds: off < 0 */
+		{
+			register NODE *q = getlr(p, 'R');
+
+			if (q->in.op == OREG && q->tn.rval == FP && q->in.sname == 0 && getlr(p, '1')->in.op == REG &&
+			    !(getlr(p, 'L')->in.op == OREG && getlr(p, 'L')->tn.rval == FP && getlr(p, 'L')->in.sname == 0) &&
+			    (n = rfind(getlr(p, '1')->tn.rval, rclass(p->in.type, getlr(p, '1')->tn.rval))) && n->kind != RKTEMP) {
+				n->sym = fpsym1;
+				n->off = -1 - q->tn.lval;
+			}
+		}
+#endif
 		break;
 	case 18:
 		rnnullw(getlr(p, '1')->tn.rval);
@@ -747,6 +763,9 @@ nxwork(p, nx)
 		rmode = 0;
 		rlmode = 0;
 		nsave = 0;
+#ifdef OLD_D72
+		if (!usable(p, 'L', 4))	/* v1j: not when the left operand itself is in rr4 (acctdusg inblks) */
+#endif
 		SAVEREGS;
 		rnnullcall();
 		break;

@@ -2957,3 +2957,31 @@ the chain and `goto next` at the end of the best block give the layout. Strictly
 - Strictly then: case 2 `printf("%s: cannot chown\n")` without its argument (the original jumps behind `ld r6,name`),
   main without the unused `int n`. Own code 30 of 30 strictly equal; left: qsort (libc-v7 qsort 0_2: qs1 has a frame
   2 bytes larger than the original; without `foo2` cmp IDENTICAL).
+
+## 2026-12-02 v1j: one compiler for the programs of 01/04/83
+
+- Goal (owner): one new compiler for every program whose crt0 carries 01/04/83, with natural (System III) sources. Start:
+  v1r plus the v1q/v1l switches; measured over the ten acct programs (acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix: v1r/v1/v1q
+  before; acctdusg, acctcms, acctprc2: v1r; acctmerg, acctprc1: v1l).
+- Taken: D3 (wtmpfix adjust, acctdusg charge, acctprc1 getnamc), D63 (ccmp, kcmp), D62 with D69 (acctcms print), D69 setasop
+  (acctprc2 enter), D70 (acctdusg makdlst), D72 (inblks), D14L (acctmerg getleast, acctprc1 readctmp), D73 (prtacct, acctprc1
+  main frame), D74 (acctprc1 main `if (stime)`).
+- No effect: D61; D3O, D67S of v1l. Dropped: a QUEST rule giving idle unnamed pairs back (no effect on inblks: the save came
+  from SAVEREGS of case 34, rr4 busy as the left operand).
+- D73, ways that failed: reset tmpoff to 0 at every call (temporaries reused: acctprc1 main frame 4 bytes small); reserve the
+  stack words of the call at the hoisted `?:` (prtacct right, acctprc1 wrong). frame0 of the header is that size.
+- D74, ways that failed: rule 011 naming the register by the source always (wtmpfix, acctdusg, acctprc1 got worse).
+- acctdusg.c back to the System III form (`switch((int)p)`); acctprc1's last byte was pnpsplit `thisyear = 1983`.
+- Open: acctprc2 output (f2/f3 in the original, f0/f1: free list 16 17 18 19 at the first copy, nothing in use; ccv1r the same).
+
+## 2026-12-02 v1l rebuilt as v1j without D1R; v1q removed
+
+- Measured: every user of ccv1q (oldlibc fseek 0_3, endopen 0_1, printf 0_1, rdwr 0_1, atoi 0_3, filbuf 0_1, malloc 0_1;
+  acct lib/a1.a of acctcon1) differs from ccv1j only by OLD_D1R; lex and regcmp (ccv1l) need besides OLD_D3O (mn2) and
+  OLD_D67S (space). v1j with D1R, D3O, D67S keeps the acct programs; v1j without D1R breaks six of them.
+- So v1l = v1j - OLD_D1R + OLD_D3O + OLD_D67S (owner): lex, regcmp, acctcon1 and the seven modules byte-identical with it
+  (the popt of v1r instead of that of v1 changes none of the former v1q modules). v1q (driver, codgen, build) removed, its
+  users moved to CCV1L.
+- The v1l set on the command line (13 -D options and the -I of codgen/Makefile) overflows the shipped cc: cpp "Can't
+  create /tmp/cc.N/lib/cpp" (checkall stage1 failed twice); oldcc.sh build (no -I) still fitted. The sets of v1j and v1l
+  moved to codgen/oldcc.h (OLD_V1J, OLD_V1L), as vl, vk, vc (owner).

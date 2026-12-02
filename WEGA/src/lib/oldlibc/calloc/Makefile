@@ -2,7 +2,7 @@
 
 CC = cc
 CCV1 = ccv1
-CCV1Q = ccv1q
+CCV1L = ccv1l
 CCV1R = ccv1r
 CCV0 = ccv0
 CCV0P = ccv0p
@@ -14,7 +14,7 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o
 0_1.o: 0_1.c
 	$(CCV0) -O -c 0_1.c
 
-# 0_2 (df 04/83, lex 01/83): the System III calloc.c, ccv1 (ccv1q gives the same bytes)
+# 0_2 (df 04/83, lex 01/83): the System III calloc.c, ccv1 (ccv1l gives the same bytes)
 0_2.o: 0_2.c
 	$(CCV1) -O -c 0_2.c
 

@@ -1,5 +1,5 @@
 {
- "commit": "2922d540",
+ "commit": "39eeede0",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -36,7 +36,32 @@
     "_yyparse": 4
    }
   },
+  "src/cmd/fsck.o": {
+   "OLD_D1S": {
+    "_descend": 6,
+    "_dirscan": 8,
+    "_findino": 2,
+    "_freechk": 15,
+    "_ginode": 10,
+    "_linkup": 5,
+    "_makefree": 23,
+    "_mkentry": 2,
+    "_pass1": 4,
+    "_pass1b": 4,
+    "_pass2": 5,
+    "_search": 2,
+    "_setup": 48
+   }
+  },
+  "src/cmd/fsdb.o": {
+   "OLD_D1S": {
+    "_puta": 20
+   }
+  },
   "src/cmd/grep.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/kdb.o": {
    "OLD_D1S": {}
   },
   "src/cmd/mail.o": {
@@ -117,6 +142,12 @@
     "_scan": 4
    }
   },
+  "src/cmd/ttyconfig.o": {
+   "OLD_D1S": {
+    "_lookup": 7,
+    "_readdev": 8
+   }
+  },
   "src/cmd/who.o": {
    "OLD_D1S": {}
   }
@@ -131,7 +162,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "a3588e3ad943057c00dc8a574b7341b2648ece35"
+   "sources": "2a63c25348a5c9e26478d4af899e891279e0b93f"
   }
  },
  "version": "ccvm"

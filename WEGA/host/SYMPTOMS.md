@@ -117,7 +117,7 @@ Cause: return temporaries (OLD_D1R, OLD_D53), the value of `&&`/`||` (OLD_D14L),
 Remedy:
   1. `return (f(x));` against `f(x); return;` or a variable: the form decides the temporary (adb frsize, slookup).
   2. A nested call as argument against a variable first (kpseek, setnames).
-  3. The compiler of the time (v1r: no return temporary; v1q: with it).
+  3. The compiler of the time (v1r, v1j: no return temporary; v1l: with it).
   4. A frame of exactly the autos rules out a `return (e)` in that block: the shipped codgen takes a return temporary
      behind the autos of the block for every return with a value (adb frsize: `frsize(&b); return;`).
   5. `return (lookup());` through a function that returns the value itself: the spare word of the frame was its return
@@ -241,7 +241,7 @@ Remedy:
      value (cparse treeeq).
   5. Solved by a compiler (dqueuer, 2026-12-01, OLDCC.md D68, ccvq) after no source form did it: the original has `ld r2,#K; sub r2,r2; ld r5,r2; exts rr4` for `OFFSET(s, m)` of the
      FIRST member of a frame struct (x - x of two equal frame ICONs, the left load stays), every other member gives
-     `ld r2,#K+n; sub r2,#K` (as ours). All our compilers (shipped cc, ccv0, v0p, v0a, v1, v1c, v1l, v1q, v1r, vc, vl, vm, vz) fold
+     `ld r2,#K+n; sub r2,#K` (as ours). All our compilers (shipped cc, ccv0, v0p, v0a, v1, v1c, v1j, v1l, v1r, vc, vl, vm, vz) fold
      the equal pair to `ldk r5,#0`; no form of about 250 measured does it: `(char *)&s.m - (char *)&s` with every cast
      (int, long, unsigned, char *, int *), a struct or array first member, `&s.a.b` through a typedef struct, pointer or
      array bases, `+ 0`, a variable on both sides. Only `int *` operands give a late `sub r4,r4; sra r4,#1`. The macro of the
