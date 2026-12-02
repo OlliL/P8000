@@ -71,7 +71,7 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | 11/24/82 | packed | shut | v1 (its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, kept as .s; scanf, ungetc, tolower, endopen 0_6: v1r) |
 | 12/06/82 | packed | dd | v1r |
 | 01/04/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1 (acctprc2 open) | v1j |
-| 01/05/83 .. 01/07/83 | packed | write, rmdir, accton | write, rmdir: v1j; accton: v1r (v1j gives the same bytes) |
+| 01/05/83 .. 01/07/83 | packed | write, rmdir, accton | v1j |
 | 01/14/83 | packed | lex, size, hd | lex: v1l (also the libPW regcmp in regcmp; the libc of size: v1l modules); size: v1; hd (od): v1r |
 | 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, lint2, rm, ld, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one) |
 | 08/22/83 | padded | rsh (sh) | v1 (service.c of sh: vm) |
@@ -140,7 +140,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   overflow the shipped cc (its cpp call gets a broken temporary name, "Can't create /tmp/cc.N/lib/cpp").
 - Byte-identical from their System III sources (WEGA: acctdusg sccsid, pnpsplit `thisyear = 1983`): the ten programs whose
   crt0 carries 01/04/83 but acctprc2: acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1;
-  `/bin/write` and `/bin/rmdir` (01/05/83, before v1r).
+  `/bin/write`, `/bin/rmdir` (01/05/83) and accton (01/07/83), before v1r.
   acctprc2: all functions equal but output, whose float copies (`tb.ta_cpu[0] = ub[i].ut_cpu[0]`) take f2, f3 in the
   original, f0, f1 here.
 
@@ -151,7 +151,7 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
 ### v1r (01/83)
 
 - v1 with `OLD_D14Q` (the `?:` through a temporary), `OLD_D1R` (no temporary for the value of a return) and `OLD_D67`, without `OLD_D3` (no module of v1r needs it). Driver `ccv1r`, its own codgen, its own popt (`/lib/v1r/popt`: without the switches of
-  v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/od` (`hd`), `/bin/dd`, accton (write and rmdir, 01/05/83, moved to v1j).
+  v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/od` (`hd`), `/bin/dd` (write, rmdir 01/05/83 and accton 01/07/83 moved to v1j).
 
 ### v0 (1982)
 

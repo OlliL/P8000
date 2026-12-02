@@ -80,7 +80,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] cref/upost (5188, E707) -- exact (2026-12-01): System III upost.c + sccsid, two source forms (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] cref/crpost (5260, E707) -- exact (2026-12-01): System III crpost.c + sccsid, the two source forms of upost (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] calprog (5540, E707) -- exact (2026-12-01): System III calprog.c + sccsid, the egrep pattern of the original, ccv0, libc-v1; corpus 7 cases
-- [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1r, libc-v10 extended (owner); corpus 5 cases
+- [x] acct/accton (5718, E707) -- exact (2026-12-01): System III accton.c + sccsid + three perror calls, ccv1j (before ccv1r), libc-v10 extended (owner); corpus 5 cases
 - [x] diff3prog (7726, E707) -- exact (2026-12-01): System III diff3prog.c + sccsid, ccv0, oldv7 stdio.h, libc-v1; corpus 17 cases
 - [x] acct/acctcon2 (7998, E707) -- exact (2026-12-02): System III source + sccsid, ccv1j (before ccv1r), libc-v10 extended (its missing members cut from the originals as .s); corpus 4 cases (shipped build)
 - [x] diffh (8350, E707) -- exact (2026-12-01): System III diffh.c + sccsid + the changes of WEGA 1.3 (exit status, output without value, no debug), ccv1, libc-v4; corpus 16 cases

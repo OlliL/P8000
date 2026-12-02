@@ -427,7 +427,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/acct/acctdisk` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
 | `usr/lib/acct/acctdusg` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | a.a, libc-v10.a |
 | `usr/lib/acct/acctmerg` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | a.a, libc-v10.a |
-| `usr/lib/acct/accton` | binary E707 | `src/cmd/acct` | exact | cas, ccv1r | libc-v10.a |
+| `usr/lib/acct/accton` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
 | `usr/lib/acct/acctprc1` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | a.a, libc-v10.a |
 | `usr/lib/acct/acctprc2` | binary E707 | `src/cmd/acct` | partial | - | - |
 | `usr/lib/acct/acctwtmp` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |

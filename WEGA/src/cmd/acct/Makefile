@@ -2,7 +2,7 @@
 # the ten of crt0 01/04/83 (acctdisk, acctwtmp, acctcon2, wtmpfix, fwtmp, acctdusg, acctcms, acctprc2, acctmerg, acctprc1):
 # System III sources (WEGA sccsids), ccv1j, libc-v10, the old crt0; the last five with lib/a.a of System III's acct/lib
 # (ccv1j; copyn, tmless, tmsecs ccv0; pnpsplit with thisyear = 1983); acctprc2 not byte-identical yet (OPEN of checkall).
-# accton (01/07/83: System III's accton.c with the WEGA sccsid and three perror calls of the original, ccv1r, libc-v10);
+# accton (01/07/83: System III's accton.c with the WEGA sccsid and three perror calls of the original, ccv1j, libc-v10);
 # acctcon1 (03/83: System III's with the WEGA sccsid 1.4 and WEGA's valid() and output format, ccv1, lib/a1.a, libc-v9).
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
@@ -10,7 +10,6 @@
 CCV0 = ccv0
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
 CCV1J = ccv1j
 CAS = cas
 LD = ld
@@ -43,7 +42,7 @@ accton: crt0-accton.o accton.o $(LIBC)
 	$(LD) -e start -o $@ crt0-accton.o accton.o $(LIBC)
 
 accton.o: accton.c
-	$(CCV1R) $(CFLAGS) -c accton.c
+	$(CCV1J) $(CFLAGS) -c accton.c
 
 crt0-accton.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh accton > $@
