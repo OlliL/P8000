@@ -31,7 +31,7 @@
    "file": "acctprc2.c",
    "orig": "0x0042",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -47,13 +47,17 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "ccv1r (best of all old compilers: 7 blocks, all here): `ub[i].ut_cpu[k] += MINT(...)` and the kcore lines: the original evaluates the right side (fldil, fdivd) before the address of ub[i] (ld r3,r13; mult), ccv1r the address first. Tried: `= ub[i].x + MINT()`, `= MINT() + ub[i].x`, `register i` (no effect). Phase B: the order of a float assignment operator in codgen.",
+   "symptoms": [
+    "S-EXPR-ORDER"
    ]
   },
   "squeeze": {
    "file": "acctprc2.c",
    "orig": "0x0278",
    "size_orig": 230,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -64,7 +68,7 @@
    "file": "acctprc2.c",
    "orig": "0x035e",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -72,7 +76,7 @@
    "file": "acctprc2.c",
    "orig": "0x038e",
    "size_orig": 174,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",

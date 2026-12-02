@@ -1,12 +1,16 @@
 # acct: the shell scripts of the accounting (/usr/lib/acct, as in System III's acct.mk: cp NAME.sh NAME; install -f /usr/lib/acct NAME; mode 750) and the table of holidays of the accounting (/usr/lib/acct/holidays): acct.mk of Plexus copies it (cp holidays.sh holidays; install); the file is the one of the WEGA root. Programs: acctdisk (01/04/83: System III's acctdisk.c with the WEGA sccsid, ccv1r, libc-v10, the old crt0); accton
 # (01/04/83: System III's accton.c with the WEGA sccsid and three perror calls of the original, ccv1r, libc-v10);
 # acctwtmp (ccv1), acctcon2 (ccv1r), wtmpfix (ccv1q), fwtmp (ccv1r): System III sources with the WEGA sccsid, libc-v10 (01/04/83);
-# acctdusg, acctcms, acctprc2, acctmerg, acctprc1 (ccv1r, with lib/a.a of System III's acct/lib): built, not byte-identical yet (OPEN of checkall).
+# acctcon1 (03/83: System III's with the WEGA sccsid 1.4 and WEGA's valid() and output format, ccv1, lib/a1.a, libc-v9).
+# acctdusg, acctcms, acctprc2 (ccv1r), acctmerg, acctprc1 (ccv1l), with lib/a.a of System III's acct/lib: built, not
+# byte-identical yet (OPEN of checkall).
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
+CCV0 = ccv0
 CCV1 = ccv1
 CCV1Q = ccv1q
+CCV1L = ccv1l
 CCV1R = ccv1r
 CAS = cas
 LD = ld
@@ -18,8 +22,10 @@ CRT = ../../lib/libc/nonseg/crt
 CRT0MODE =
 PREFIX = /
 ACCTLIB = lib/a.a
+ACCTLIB1 = lib/a1.a
+LIBC_V9 = ../../lib/libc-v9.a
 
-all: acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1
+all: acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1
 
 acctdisk: crt0-acctdisk.o acctdisk.o $(LIBC)
 	$(LD) -e start -o $@ crt0-acctdisk.o acctdisk.o $(LIBC)
@@ -133,7 +139,7 @@ acctmerg: crt0-acctmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
 
 acctmerg.o: acctmerg.c acctdef.h tacct.h
-	$(CCV1R) $(CFLAGS) -c acctmerg.c
+	$(CCV1L) $(CFLAGS) -c acctmerg.c
 
 crt0-acctmerg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctmerg > $@
@@ -145,7 +151,7 @@ acctprc1: crt0-acctprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
 
 acctprc1.o: acctprc1.c acctdef.h ctmp.h ptmp.h
-	$(CCV1R) $(CFLAGS) -c acctprc1.c
+	$(CCV1L) $(CFLAGS) -c acctprc1.c
 
 crt0-acctprc1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctprc1 > $@
@@ -153,8 +159,23 @@ crt0-acctprc1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-acctprc1.o: crt0-acctprc1.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctprc1.s; fi
 
+acctcon1: crt0-acctcon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-acctcon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
+
+acctcon1.o: acctcon1.c acctdef.h ctmp.h
+	$(CCV1) $(CFLAGS) -c acctcon1.c
+
+crt0-acctcon1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh acctcon1 > $@
+
+crt0-acctcon1.o: crt0-acctcon1.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctcon1.s; fi
+
 $(ACCTLIB): lib/pnpsplit.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintodev.c lib/namtouid.c lib/tmless.c lib/tmsecs.c lib/uidtonam.c lib/substr.c lib/cat.c lib/regex.c lib/regcmp.c acctdef.h
-	cd lib ; $(MAKE) CCV1R='$(CCV1R)'
+	cd lib ; $(MAKE) a.a CCV0='$(CCV0)' CCV1R='$(CCV1R)'
+
+$(ACCTLIB1): lib/pnpsplit2.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintodev.c lib/namtouid.c lib/tmless.c lib/tmsecs.c lib/uidtonam.c lib/substr.c lib/cat.c lib/regex.c lib/regcmp.c acctdef.h
+	cd lib ; $(MAKE) a1.a CCV1Q='$(CCV1Q)'
 
 # make shipped: LIBC=/lib/libc.a, the library of the guest
 /lib/libc.a:
@@ -172,12 +193,13 @@ install: all
 	rm -f $(PREFIX)/usr/lib/acct/acctprc2 ; cp acctprc2 $(PREFIX)/usr/lib/acct/acctprc2 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctprc2 ; chmod 750 $(PREFIX)/usr/lib/acct/acctprc2
 	rm -f $(PREFIX)/usr/lib/acct/acctmerg ; cp acctmerg $(PREFIX)/usr/lib/acct/acctmerg ; $(STRIP) $(PREFIX)/usr/lib/acct/acctmerg ; chmod 750 $(PREFIX)/usr/lib/acct/acctmerg
 	rm -f $(PREFIX)/usr/lib/acct/acctprc1 ; cp acctprc1 $(PREFIX)/usr/lib/acct/acctprc1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctprc1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctprc1
+	rm -f $(PREFIX)/usr/lib/acct/acctcon1 ; cp acctcon1 $(PREFIX)/usr/lib/acct/acctcon1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctcon1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctcon1
 	for f in chargefee ckpacct dodisk lastlogin monacct nulladm prctmp prdaily prtacct remove runacct sdisk shutacct startup turnacct ; do rm -f $(PREFIX)/usr/lib/acct/$$f ; cp $$f.sh $(PREFIX)/usr/lib/acct/$$f ; chmod 750 $(PREFIX)/usr/lib/acct/$$f ; done
 	mkdir -p $(PREFIX)/usr/lib/acct
 	rm -f $(PREFIX)/usr/lib/acct/holidays ; cp holidays $(PREFIX)/usr/lib/acct/holidays ; chmod 750 $(PREFIX)/usr/lib/acct/holidays
 
 clean:
-	rm -f acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 *.o crt0-*.s
+	rm -f acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 *.o crt0-*.s
 	cd lib ; $(MAKE) clean
 
 .PHONY: all install clean

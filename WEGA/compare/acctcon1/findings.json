@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -23,212 +23,214 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "acctcon1.c",
    "orig": "0x0042",
    "size_orig": 310,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ]
   },
-  "f0178": {
-   "file": "",
+  "wread": {
+   "file": "acctcon1.c",
    "orig": "0x0178",
    "size_orig": 32,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f0198": {
-   "file": "",
+  "valid": {
+   "file": "acctcon1.c",
    "orig": "0x0198",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
-   ]
+   ],
+   "note": "WEGA (acctcon1.c 1.4): ' ' and '.' count as characters of a name, only '\\0' ends it (System III: ' ' ends it too)."
   },
-  "f0210": {
-   "file": "",
+  "fixup": {
+   "file": "acctcon1.c",
    "orig": "0x0210",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f0282": {
-   "file": "",
+  "loop": {
+   "file": "acctcon1.c",
    "orig": "0x0282",
    "size_orig": 170,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f032c": {
-   "file": "",
+  "bootshut": {
+   "file": "acctcon1.c",
    "orig": "0x032c",
    "size_orig": 112,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0282"
    ]
   },
-  "f039c": {
-   "file": "",
+  "iline": {
+   "file": "acctcon1.c",
    "orig": "0x039c",
    "size_orig": 134,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0282"
    ]
   },
-  "f0422": {
-   "file": "",
+  "upall": {
+   "file": "acctcon1.c",
    "orig": "0x0422",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0282"
    ]
   },
-  "f044e": {
-   "file": "",
+  "update": {
+   "file": "acctcon1.c",
    "orig": "0x044e",
    "size_orig": 284,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0282",
     "0x0422"
    ]
   },
-  "f056a": {
-   "file": "",
+  "printrep": {
+   "file": "acctcon1.c",
    "orig": "0x056a",
    "size_orig": 136,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f05f2": {
-   "file": "",
+  "printlin": {
+   "file": "acctcon1.c",
    "orig": "0x05f2",
    "size_orig": 316,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f072e": {
-   "file": "",
+  "prctmp": {
+   "file": "acctcon1.c",
    "orig": "0x072e",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x044e"
    ]
   },
-  "f0778": {
-   "file": "",
+  "pnpsplit": {
+   "file": "lib/pnpsplit2.c",
    "orig": "0x0778",
    "size_orig": 522,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x044e"
-   ]
+   ],
+   "note": "WEGA pnpsplit of 03/83 (src/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form."
   },
-  "f0982": {
-   "file": "",
+  "checkhol": {
+   "file": "lib/pnpsplit2.c",
    "orig": "0x0982",
    "size_orig": 104,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0778"
    ]
   },
-  "f09ea": {
-   "file": "",
+  "ssh": {
+   "file": "lib/pnpsplit2.c",
    "orig": "0x09ea",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0778"
    ]
   },
-  "f0a26": {
-   "file": "",
+  "copyn": {
+   "file": "lib/copyn.c",
    "orig": "0x0a26",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0778"
    ]
   },
-  "f0a56": {
-   "file": "",
+  "lintodev": {
+   "file": "lib/lintodev.c",
    "orig": "0x0a56",
    "size_orig": 68,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x039c"
    ]
   },
-  "f0a9a": {
-   "file": "",
+  "namtouid": {
+   "file": "lib/namtouid.c",
    "orig": "0x0a9a",
    "size_orig": 138,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x044e"
    ]
   },
-  "f0b24": {
-   "file": "",
+  "tmless": {
+   "file": "lib/tmless.c",
    "orig": "0x0b24",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0778"
    ]
   },
-  "f0b5e": {
-   "file": "",
+  "tmsecs": {
+   "file": "lib/tmsecs.c",
    "orig": "0x0b5e",
    "size_orig": 66,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0778"

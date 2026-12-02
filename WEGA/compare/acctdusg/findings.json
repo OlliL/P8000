@@ -31,7 +31,7 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 346,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -42,7 +42,7 @@
    "file": "",
    "orig": "0x019c",
    "size_orig": 30,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -53,7 +53,7 @@
    "file": "",
    "orig": "0x01ba",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -64,7 +64,7 @@
    "file": "",
    "orig": "0x01f4",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -81,13 +81,17 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "ccv1r: `dl->dsk_np = dp; dl = dp;` reloads dp into r3, the original into r2 (S-REG-SCRATCH); `dl = dl->dsk_np = dp` gives the size of the original but stores r3 at once; `dl->dsk_np = dp, dl = dp` and a reload through dl no better. Phase B (codgen register choice).",
+   "symptoms": [
+    "S-REG-SCRATCH"
    ]
   },
   "ccount": {
    "file": "",
    "orig": "0x03ae",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x021a"
@@ -97,7 +101,7 @@
    "file": "",
    "orig": "0x03d0",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -108,7 +112,7 @@
    "file": "",
    "orig": "0x0448",
    "size_orig": 80,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x03d0"
@@ -124,6 +128,10 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "ccv1r: `(statb.st_mode&S_IFMT) == S_IFDIR` in r2, the original in r4 (S-REG-SCRATCH). Phase B.",
+   "symptoms": [
+    "S-REG-SCRATCH"
    ]
   },
   "inblks": {
@@ -135,7 +143,7 @@
    "callers": [
     "0x0498"
    ],
-   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall.",
+   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. Tried: `1L + bytes/512L`, int constants, an if with two returns (worse), parentheses: no effect. Phase B.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
@@ -144,7 +152,7 @@
    "file": "",
    "orig": "0x0624",
    "size_orig": 150,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",

@@ -31,7 +31,7 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 188,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -42,7 +42,7 @@
    "file": "",
    "orig": "0x00fe",
    "size_orig": 304,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -53,7 +53,7 @@
    "file": "",
    "orig": "0x022e",
    "size_orig": 212,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x00fe",
@@ -64,7 +64,7 @@
    "file": "",
    "orig": "0x0302",
    "size_orig": 104,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -75,7 +75,7 @@
    "file": "",
    "orig": "0x036a",
    "size_orig": 100,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x022e",
@@ -87,7 +87,7 @@
    "file": "",
    "orig": "0x03ce",
    "size_orig": 208,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -100,7 +100,11 @@
    "size_orig": 62,
    "status": "open",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "note": "ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r).",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
   },
   "kcmp": {
    "file": "",
@@ -108,13 +112,17 @@
    "size_orig": 62,
    "status": "open",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "note": "ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r).",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
   },
   "ncmp": {
    "file": "",
    "orig": "0x051a",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -122,7 +130,7 @@
    "file": "",
    "orig": "0x0548",
    "size_orig": 122,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -137,13 +145,17 @@
    "kind": "proven",
    "callers": [
     "0x0548"
+   ],
+   "note": "ccv1r: the floats for printf take an extra `fld sgl` conversion each (8E34 9300); the string addresses differ only by the 20 bytes of code. Same cause as ccmp. Phase B.",
+   "symptoms": [
+    "S-COMP-VERSION"
    ]
   },
   "outputc": {
    "file": "",
    "orig": "0x06c0",
    "size_orig": 52,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -154,7 +166,7 @@
    "file": "",
    "orig": "0x06f4",
    "size_orig": 66,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x00fe"
