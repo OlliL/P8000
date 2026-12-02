@@ -1,5 +1,5 @@
 {
- "commit": "39eeede0",
+ "commit": "8bba1f8d",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/seg/a64l.o": {
@@ -644,10 +644,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:34"
+    "src/cmd/cc/codgen/oldcc.h:35"
    ],
    "same_binary": false,
-   "sources": "f750742d6a3b760e4ec8539a9e26fbf89a21570a"
+   "sources": "eb045cbd39bab5ff9afc8b2ad7fdb69dbaf15ce1"
   },
   "OLD_D25": {
    "builds": [
@@ -666,10 +666,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:32"
+    "src/cmd/cc/codgen/oldcc.h:33"
    ],
    "same_binary": false,
-   "sources": "f750742d6a3b760e4ec8539a9e26fbf89a21570a"
+   "sources": "eb045cbd39bab5ff9afc8b2ad7fdb69dbaf15ce1"
   },
   "OLD_D57": {
    "builds": [
@@ -677,10 +677,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:33"
+    "src/cmd/cc/codgen/oldcc.h:34"
    ],
    "same_binary": false,
-   "sources": "f750742d6a3b760e4ec8539a9e26fbf89a21570a"
+   "sources": "eb045cbd39bab5ff9afc8b2ad7fdb69dbaf15ce1"
   }
  },
  "version": "sccvl"

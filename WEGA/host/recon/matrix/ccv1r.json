@@ -1,5 +1,5 @@
 {
- "commit": "39eeede0",
+ "commit": "8bba1f8d",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/accton.o": {
@@ -341,7 +341,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "d26e25e342ce306228283fc21797387dd372581f"
+   "sources": "b6ff0c798411a6510bdbfb962174292a0c084c20"
   },
   "OLD_D1R": {
    "builds": [
@@ -352,7 +352,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "d26e25e342ce306228283fc21797387dd372581f"
+   "sources": "b6ff0c798411a6510bdbfb962174292a0c084c20"
   },
   "OLD_D67": {
    "builds": [
@@ -363,7 +363,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "d26e25e342ce306228283fc21797387dd372581f"
+   "sources": "b6ff0c798411a6510bdbfb962174292a0c084c20"
   },
   "OLD_D8L": {
    "builds": [

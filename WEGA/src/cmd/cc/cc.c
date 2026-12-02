@@ -88,7 +88,7 @@ char	*codgen		= "/lib/v1j/codgen";
 char	*popt		= "/lib/v1r/popt";
 #else
 #ifdef OLD_V1L
-/* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: v1j without OLD_D1R, with OLD_D3O, OLD_D67S (host/OLDCC.md, v1l) */
+/* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: D14Q, D3, D14L as v1j, with a return temporary, D67, D3O, D67S (host/OLDCC.md, v1l) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1l/codgen";

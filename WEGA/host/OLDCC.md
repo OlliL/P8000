@@ -114,10 +114,10 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1l (01/14/83, the compiler of lex; the former v1q)
 
-- v1j without `OLD_D1R` (the value of a return goes through a temporary: lex digit, alpha) and with `OLD_D3O` (behind a `||`
-  the idle registers go back: lex mn2) and `OLD_D67S` (the switch value stays taken in the dispatch: lex space); cparse of v1,
-  the popt of v1r. Driver `ccv1l`, runs `/lib/v1/cparse`, `/lib/v1l/codgen`, `/lib/v1r/popt`. The other switches of v1j
-  change none of its modules.
+- `OLD_D14Q`, `OLD_D3`, `OLD_D14L` (shared with v1j), `OLD_D67`, `OLD_D3O` (behind a `||` the idle registers go back: lex
+  mn2) and `OLD_D67S` (the switch value stays taken in the dispatch: lex space); no `OLD_D1R` (the value of a return goes
+  through a temporary: lex digit, alpha). cparse of v1, the popt of v1r. Driver `ccv1l`, runs `/lib/v1/cparse`,
+  `/lib/v1l/codgen`, `/lib/v1r/popt`. The other switches of v1j have no witness in its modules.
 - Byte-identical: `/usr/bin/lex` (SCCS 01/14/83, System III lex, liby, libc-v3), the libPW regcmp inside `/bin/regcmp`
   (the source of the libPW member), lib/a1.a of acctcon1 (03/83) and the oldlibc modules fseek 0_3, endopen 0_1, printf 0_1,
   rdwr 0_1, atoi 0_3, filbuf 0_1, malloc 0_1 (before by v1q, v1 with `OLD_D14Q` and the popt of v1: the same bytes; v1q
@@ -127,8 +127,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1j (01/04/83, the compiler of the acct programs)
 
-- v1r with `OLD_D3`, `OLD_D62`, `OLD_D63`, `OLD_D14L` (of v1l) and the switches of its own `OLD_D69`, `OLD_D70`, `OLD_D72`, `OLD_D73`,
-  `OLD_D74`; cparse of v1, the popt of v1r. Driver `ccv1j`, runs `/lib/v1/cparse`, `/lib/v1j/codgen`, `/lib/v1r/popt`.
+- v1r without `OLD_D67` (no witness), with `OLD_D3`, `OLD_D62`, `OLD_D63`, `OLD_D14L` (of v1l) and the switches of its own
+  `OLD_D69`, `OLD_D70`, `OLD_D72`, `OLD_D73`, `OLD_D74`; cparse of v1, the popt of v1r. Driver `ccv1j`, runs `/lib/v1/cparse`, `/lib/v1j/codgen`, `/lib/v1r/popt`.
   The switches of v1j and v1l are set in `codgen/oldcc.h` (`-DOLD_V1J`, `-DOLD_V1L`): on the command line their -D options
   overflow the shipped cc (its cpp call gets a broken temporary name, "Can't create /tmp/cc.N/lib/cpp").
 - Byte-identical from their System III sources (WEGA: acctdusg sccsid, pnpsplit `thisyear = 1983`): the ten programs whose
@@ -138,7 +138,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### The time line v1r, v1j, v1l, v1
 
-v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r with the acct switches. v1l (01/14/83): v1j with that return temporary again, `OLD_D3O`, `OLD_D67S`. v1: `?:` without a temporary (changed after 01/05/83, by 01/24/83). v1r needs the cparse of v1 (`OLD_D1`: 28 functions of its modules, `OLDCC_SWITCHES_ccv1r.md`); its codgen has no `OLD_D3` (no module of v1r needs it).
+v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r with the acct switches. v1l (01/14/83): D14Q, D3, D14L as v1j, with that return temporary, `OLD_D67`, `OLD_D3O`, `OLD_D67S`. v1: `?:` without a temporary (changed after 01/05/83, by 01/24/83). v1r needs the cparse of v1 (`OLD_D1`: 28 functions of its modules, `OLDCC_SWITCHES_ccv1r.md`); its codgen has no `OLD_D3` (no module of v1r needs it).
 
 ### v1r (01/83)
 

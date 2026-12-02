@@ -2985,3 +2985,5 @@ the chain and `goto next` at the end of the best block give the layout. Strictly
 - The v1l set on the command line (13 -D options and the -I of codgen/Makefile) overflows the shipped cc: cpp "Can't
   create /tmp/cc.N/lib/cpp" (checkall stage1 failed twice); oldcc.sh build (no -I) still fitted. The sets of v1j and v1l
   moved to codgen/oldcc.h (OLD_V1J, OLD_V1L), as vl, vk, vc (owner).
+- Switches without a witness (matrix 2026-12-02) removed: v1j OLD_D67; v1l OLD_D62, D63, D69, D70, D72, D73, D74 (v1l is
+  again D14Q, D3, D14L, D67, D3O, D67S). Together without effect too (all users measured).
