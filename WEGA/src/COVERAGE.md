@@ -90,7 +90,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/gld` | binary E607 | `src/cmd/gld.c` | exact | scc | libc.a |
 | `bin/gpasswd` | binary E707 | `src/cmd/gpasswd.c` | exact | cc | libc-v12.a |
 | `bin/grep` | binary E707 | `src/cmd/grep.c` | exact | ccvm | libc.a |
-| `bin/hd` | binary E707 | `src/cmd/od.c` | exact | ccv1r | libc-v3.a |
+| `bin/hd` | binary E707 | `src/cmd/od.c` | exact | ccv1l | libc-v3.a |
 | `bin/kill` | binary E707 | `src/cmd/kill.c` | exact | ccv0 | libc-v1.a |
 | `bin/ld` | binary E711 | `src/cmd/ld` | exact | ccv1 | libc-v9.a |
 | `bin/ln` | binary E707 | `src/cmd/mv.c` | exact | ccv1 | libc-v6.a |
@@ -107,7 +107,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/nl` | binary E707 | `src/cmd/nl.c` | exact | ccvm | libc.a |
 | `bin/nm` | binary E707 | `src/cmd/nm.c` | exact | ccvm | libc.a |
 | `bin/nohup` | binary E707 | `src/cmd/nohup.c` | exact | ccv0 | libc-v1.a |
-| `bin/od` | binary E707 | `src/cmd/od.c` | exact | ccv1r | libc-v3.a |
+| `bin/od` | binary E707 | `src/cmd/od.c` | exact | ccv1l | libc-v3.a |
 | `bin/page` | binary E707 | `src/cmd/more` | exact | ccv1 | libc-v16.a |
 | `bin/passwd` | binary E707 | `src/cmd/passwd.c` | exact | ccv1 | libc-v4.a |
 | `bin/pburn` | binary E611 | `src/cmd/pburn` | exact | scc | slibc.a |
@@ -126,7 +126,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/rsh` | binary E711 | `src/cmd/sh` | exact | ccv1 | libc-v9.a |
 | `bin/scc` | binary E707 | `src/cmd/cc` | exact | cc | libc-v8.a |
 | `bin/sh` | binary E711 | `src/cmd/sh` | exact | ccv1 | libc-v9.a |
-| `bin/size` | binary E707 | `src/cmd/size.c` | exact | ccv1 | libc-v3.a |
+| `bin/size` | binary E707 | `src/cmd/size.c` | exact | ccv1l | libc-v3.a |
 | `bin/sld` | binary E611 | `src/cmd/sld` | exact | scc | slibc-v9.a |
 | `bin/sleep` | binary E707 | `src/cmd/sleep.c` | exact | ccv0 | libc-v1.a |
 | `bin/sort` | binary E707 | `src/cmd/sort.c` | exact | ccv1 | libc-v6.a |

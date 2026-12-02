@@ -234,7 +234,7 @@ write: crt0-write.o write.o $(LIBC_V10)
 	$(LD) -e start -o $@ crt0-write.o write.o $(LIBC_V10)
 
 size.o: size.c
-	$(CCV1) $(CFLAGS) -c size.c
+	$(CCV1L) $(CFLAGS) -c size.c
 size: crt0-size.o size.o $(LIBC_V3)
 	$(LD) -e start -o $@ crt0-size.o size.o $(LIBC_V3)
 
@@ -498,9 +498,9 @@ nice.o: nice.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c nice.c
 nice: crt0-nice.o nice.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-nice.o nice.o $(LIBC_V4)
-# od: System III od.c with the main of WEGA (hd by argv[0], the name in the message, base per option, exit(1)), putn of base in cput; partial: cput, putn (compiler)
+# od: System III od.c with the main of WEGA (hd by argv[0], the name in the message, base per option, exit(1)), putn of base in cput; ccv1l (the compiler of 01/14/83, as lex and size)
 od.o: od.c
-	$(CCV1R) $(CFLAGS) $(OLDV7) -c od.c
+	$(CCV1L) $(CFLAGS) $(OLDV7) -c od.c
 od: crt0-od.o od.o $(LIBC_V3)
 	$(LD) -e start -o $@ crt0-od.o od.o $(LIBC_V3)
 # df: System III df.c as WEGA changed it: the mount table of Nmount entries (getnmount: nlist of /wega, /dev/kmem, calloc), free blocks counted from the super-block (no ustat), sync; partial: alloc, calloc

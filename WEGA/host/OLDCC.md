@@ -9,7 +9,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 ## State
 
 With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
-popt, spopt. With v1: size, strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: od, dd. With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
+popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: dd. With v1l: lex, size, od (hd). With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building
 
@@ -71,7 +71,7 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | 11/24/82 | packed | shut | v1 (its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, kept as .s; scanf, ungetc, tolower, endopen 0_6: v1r) |
 | 12/06/82 | packed | dd | v1r |
 | 01/04/83 .. 01/07/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1, acctprc2, write, rmdir, accton | v1j |
-| 01/14/83 | packed | lex, size, hd | lex: v1l (also the libPW regcmp in regcmp; the libc of size: v1l modules); size: v1; hd (od): v1r |
+| 01/14/83 | packed | lex, size, hd | v1l (also the libPW regcmp in regcmp and the libc-v3 modules of size and lex) |
 | 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, lint2, rm, ld, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one) |
 | 08/22/83 | padded | rsh (sh) | v1 (service.c of sh: vm) |
 | 08/31/83 .. 09/01/83 | padded | kdb, fsdb | vm |
@@ -124,7 +124,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   mn2) and `OLD_D67S` (the switch value stays taken in the dispatch: lex space); no `OLD_D1R` (the value of a return goes
   through a temporary: lex digit, alpha). cparse of v1, the popt of v1r. Driver `ccv1l`, runs `/lib/v1/cparse`,
   `/lib/v1l/codgen`, `/lib/v1r/popt`. The other switches of v1j have no witness in its modules.
-- Byte-identical: `/usr/bin/lex` (SCCS 01/14/83, System III lex, liby, libc-v3), the libPW regcmp inside `/bin/regcmp`
+- Byte-identical: `/usr/bin/lex` (SCCS 01/14/83, System III lex, liby, libc-v3), `/bin/size` and `/bin/od` (`hd`) (01/14/83,
+  libc-v3; before v1 and v1r), the libPW regcmp inside `/bin/regcmp`
   (the source of the libPW member), lib/a1.a of acctcon1 (03/83) and the oldlibc modules fseek 0_3, endopen 0_1, printf 0_1,
   rdwr 0_1, atoi 0_3, filbuf 0_1, malloc 0_1 (before by v1q, v1 with `OLD_D14Q` and the popt of v1: the same bytes; v1q
   went 2026-12-02). Not yet checked: the other witnesses of the tcc form (acctcom, error, units; increment 161).
@@ -150,7 +151,7 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
 ### v1r (01/83)
 
 - v1 with `OLD_D14Q` (the `?:` through a temporary), `OLD_D1R` (no temporary for the value of a return) and `OLD_D67`, without `OLD_D3` (no module of v1r needs it). Driver `ccv1r`, its own codgen, its own popt (`/lib/v1r/popt`: without the switches of
-  v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/od` (`hd`), `/bin/dd` (write, rmdir 01/05/83 and accton 01/07/83 moved to v1j).
+  v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/dd` (write, rmdir 01/05/83 and accton 01/07/83 moved to v1j, od 01/14/83 to v1l).
 
 ### v0 (1982)
 
