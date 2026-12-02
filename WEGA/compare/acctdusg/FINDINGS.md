@@ -10,7 +10,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 | Function | Address | Lines | Note |
 |---|---|---|---|
-| main | 0x0042 |  | System III acctdusg.c with the WEGA sccsid: every own function equal with masked addresses with ccv1r except inblks; not built (owner 2026-12-01, the rule for acct: as acctwtmp). |
+| main | 0x0042 |  | System III acctdusg.c with the WEGA sccsid: every own function equal with masked addresses with ccv1r except inblks; built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. |
 | openerr | 0x019c |  |  |
 | output | 0x01ba |  |  |
 | strndx | 0x01f4 |  |  |
@@ -19,7 +19,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 | dsort | 0x03d0 |  |  |
 | swapd | 0x0448 |  | `switch((int)p)`: System III's `switch(p)` on a pointer does not compile (invalid type for switch expression); the cast gives the code of the original. |
 | charge | 0x0498 |  |  |
-| inblks | 0x05ec |  | ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); not worked on: the program is not built. |
+| inblks | 0x05ec |  | ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. |
 | clean | 0x0624 |  |  |
 
 ## Exact, with a note

@@ -1,3 +1,4 @@
+static char sccsid[] = "@[$]acctwtmp.c\t1.2  01/04/83 10:05:56 - 87wega3.2";
 /*
  *	acctwtmp [name [line]] >>/usr/adm/wtmp
  *	writes utmp.h record (with current time) to end of std. output

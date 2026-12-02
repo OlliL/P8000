@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 167 | 1 | 2 | 12 | 15 |
+| [usr/lib](#usr-lib) | 197 | 171 | 6 | 2 | 3 | 15 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1048 | 1 | 8 | 75 | 65 |
+| **all** | 1197 | 1052 | 6 | 8 | 66 | 65 |
 
 <a id="root"></a>
 ## root
@@ -421,34 +421,34 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `usr/lib/acct/acctcms` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctcms.c` | sys3 | D12 old?, D1 slots | - |
+| `usr/lib/acct/acctcms` | binary E707 | `src/cmd/acct` | partial | - | - |
 | `usr/lib/acct/acctcon1` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctcon1.c` | sys3 | D12 old, D1 slots | - |
-| `usr/lib/acct/acctcon2` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctcon2.c` | sys3 | D12 -, D1 slots | - |
+| `usr/lib/acct/acctcon2` | binary E707 | `src/cmd/acct` | exact | cas, ccv1r | libc-v10.a |
 | `usr/lib/acct/acctdisk` | binary E707 | `src/cmd/acct` | exact | cas, ccv1r | libc-v10.a |
-| `usr/lib/acct/acctdusg` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctdusg.c` | sys3 | D12 -, D1 loose | - |
-| `usr/lib/acct/acctmerg` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctmerg.c` | sys3 | D12 -, D1 loose | - |
+| `usr/lib/acct/acctdusg` | binary E707 | `src/cmd/acct` | partial | - | - |
+| `usr/lib/acct/acctmerg` | binary E707 | `src/cmd/acct` | partial | - | - |
 | `usr/lib/acct/accton` | binary E707 | `src/cmd/acct` | exact | cas, ccv1r | libc-v10.a |
-| `usr/lib/acct/acctprc1` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctprc1.c` | sys3 | D12 old?, D1 loose | - |
-| `usr/lib/acct/acctprc2` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctprc2.c` | sys3 | D12 -, D1 slots | - |
-| `usr/lib/acct/acctwtmp` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctwtmp.c` | sys3 | D12 -, D1 slots | - |
-| `usr/lib/acct/chargefee` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/ckpacct` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/dodisk` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/fwtmp` | binary E707 | `tmp/sys3/usr/src/cmd/acct/fwtmp.c` | sys3 | D12 -, D1 loose | - |
-| `usr/lib/acct/holidays` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/lastlogin` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/monacct` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/nulladm` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/prctmp` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/prdaily` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/prtacct` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/remove` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/runacct` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/sdisk` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/shutacct` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/startup` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/turnacct` | text | `src/cmd/acct` | exact | - | libc-v10.a |
-| `usr/lib/acct/wtmpfix` | binary E707 | `tmp/sys3/usr/src/cmd/acct/wtmpfix.c` | sys3 | D12 -, D1 loose | - |
+| `usr/lib/acct/acctprc1` | binary E707 | `src/cmd/acct` | partial | - | - |
+| `usr/lib/acct/acctprc2` | binary E707 | `src/cmd/acct` | partial | - | - |
+| `usr/lib/acct/acctwtmp` | binary E707 | `src/cmd/acct` | exact | cas, ccv1 | libc-v10.a |
+| `usr/lib/acct/chargefee` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/ckpacct` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/dodisk` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/fwtmp` | binary E707 | `src/cmd/acct` | exact | cas, ccv1r | libc-v10.a |
+| `usr/lib/acct/holidays` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/lastlogin` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/monacct` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/nulladm` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/prctmp` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/prdaily` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/prtacct` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/remove` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/runacct` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/sdisk` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/shutacct` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/startup` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/turnacct` | text | `src/cmd/acct` | exact | - | - |
+| `usr/lib/acct/wtmpfix` | binary E707 | `src/cmd/acct` | exact | cas, ccv1q | libc-v10.a |
 | `usr/lib/atrun` | binary E707 | - | todo | D12 old?, D1 tight | - |
 | `usr/lib/calprog` | binary E707 | `src/cmd/calprog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/cref/cign` | data | `src/cmd/cref` | exact | cc | - |

@@ -27,18 +27,19 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "acctprc2.c",
    "orig": "0x0042",
    "size_orig": 74,
    "status": "open",
    "kind": "proven",
    "callers": [
     "0x0000"
-   ]
+   ],
+   "note": "System III acctprc2.c, built since 2026-12-02 (ccv1r), in OPEN of checkall; KCORE: acctdef.h has a default for WEGA (clicks/4, a guess; 2, 8, 16 change nothing in the differing blocks)."
   },
-  "f008c": {
-   "file": "",
+  "enter": {
+   "file": "acctprc2.c",
    "orig": "0x008c",
    "size_orig": 492,
    "status": "open",
@@ -48,8 +49,8 @@
     "0x0042"
    ]
   },
-  "f0278": {
-   "file": "",
+  "squeeze": {
+   "file": "acctprc2.c",
    "orig": "0x0278",
    "size_orig": 230,
    "status": "open",
@@ -59,16 +60,16 @@
     "0x0042"
    ]
   },
-  "f035e": {
-   "file": "",
+  "ucmp": {
+   "file": "acctprc2.c",
    "orig": "0x035e",
    "size_orig": 48,
    "status": "open",
    "kind": "candidate",
    "callers": []
   },
-  "f038e": {
-   "file": "",
+  "output": {
+   "file": "acctprc2.c",
    "orig": "0x038e",
    "size_orig": 174,
    "status": "open",
@@ -85,7 +86,7 @@
    "status": "libc",
    "kind": "candidate",
    "callers": [],
-   "note": "libc, not own code: fltioc in front of rdwr, the one of acctcon2 (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470; its frames are open, see compare/acctcon2). The libc part has besides libc-v13 a 78-byte strncmp (strncmp/0_1 and the shipped 70) and other members not looked into. Open: fltioc, strncmp in no fitting version; the own code is not compared (owner 2026-12-01, the rule for acct: as acctwtmp).",
+   "note": "libc: fltioc 0_2 (src/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-LIB-MEMBER"
    ]

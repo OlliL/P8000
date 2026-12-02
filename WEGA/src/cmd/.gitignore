@@ -257,3 +257,13 @@
 !/text/roff.d/termv7.d/tab*.c
 /acct/acctdisk
 /acct/accton
+/acct/acctwtmp
+/acct/acctcon2
+/acct/wtmpfix
+/acct/fwtmp
+/acct/acctdusg
+/acct/acctcms
+/acct/acctprc2
+/acct/acctmerg
+/acct/acctprc1
+/acct/lib/a.a

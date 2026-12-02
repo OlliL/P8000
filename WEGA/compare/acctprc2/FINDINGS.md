@@ -10,7 +10,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 | Function | Address | Lines | Note |
 |---|---|---|---|
-| f0042 | 0x0042 |  |  |
+| f0042 | 0x0042 |  | System III acctprc2.c, built since 2026-12-02 (ccv1r), in OPEN of checkall; KCORE: acctdef.h has a default for WEGA (clicks/4, a guess; 2, 8, 16 change nothing in the differing blocks). |
 | f008c | 0x008c |  |  |
 | f0278 | 0x0278 |  |  |
 | f035e | 0x035e |  |  |

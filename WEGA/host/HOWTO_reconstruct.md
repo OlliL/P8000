@@ -58,7 +58,7 @@ corpus runs.
       `findings.json` (`own_table.py`: every function start `f<entry>` with orig, size_orig, status open). Names later with `rename.py`.
    5. **Library and OWN_LIM.** The walk of `host/tools/whichlibc.py` over every `src/lib/libc-vN.a` and the shipped `/lib/libc.a`: the libc
       starts at the first member of at least 32 bytes (with the members right before it); the best library covers the most
-      bytes from there. No gap: that library is LIBC; when several cover it alike (a small program), the one of a program of the same date.
+      bytes from there (its fit masks every constant, frames too: a member is exact only after a byte comparison, KNOWLEDGE.md "oldlibc"). No gap: that library is LIBC; when several cover it alike (a small program), the one of a program of the same date.
       OWN_LIM of the report can lie behind small members (`__callex`, `exit`, `_cleanup` of etc/update): `nm -n` of the
       build shows the first member, progcfg.py gets it. A gap is a module of another version, or a program of another library: the
       decision is made by measuring. `ld` takes from an archive what is referenced, in its order. `crt0.list` must have the program.

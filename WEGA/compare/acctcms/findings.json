@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "System III acctcms.c with the WEGA sccsid and expand.c of System III's acct/lib; ccv1r with a KCORE of our own (acctdef.h has one only for pdp11 and vax): the sizes fit but ccmp, kcmp (8 bytes each) and print (4 bytes); not worked on further: not built (owner 2026-12-01, the rule for acct: as acctwtmp)."
+   "note": "System III acctcms.c with the WEGA sccsid and expand.c of System III's acct/lib; ccv1r with a KCORE of our own (acctdef.h has one only for pdp11 and vax): the sizes fit but ccmp, kcmp (8 bytes each) and print (4 bytes); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. KCORE: acctdef.h has a default for WEGA (clicks/4, a guess; 2, 8, 16 change nothing in the differing blocks)."
   },
   "dofile": {
    "file": "",
@@ -167,7 +167,7 @@
    "status": "libc",
    "kind": "candidate",
    "callers": [],
-   "note": "libc, not own code: fltioc in front of rdwr, the one of acctcon2 (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470; its frames are open, see compare/acctcon2). The libc part has besides libc-v10 a 78-byte strncmp after stty (strncmp/0_1 and the shipped 70) and other members not looked into (gaps of 454, 548, 506, 76 bytes). Open: fltioc, strncmp in no fitting version.",
+   "note": "libc: fltioc 0_2 (src/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-LIB-MEMBER"
    ]
@@ -213,7 +213,7 @@
    "callers": [
     "0x00fe"
    ],
-   "note": "libc, not own code: freopen (fclose, then _endopen) in front of rdwr."
+   "note": "libc: freopen 0_2 (src/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10."
   }
  }
 }

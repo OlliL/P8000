@@ -1,0 +1,35 @@
+# The cases of the corpus of acctcon2 (compare/acctcon2/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctcon2.c:
+# acctcon2: ctmp lines (dev, uid, name, prime, nonprime connect seconds, start) on stdin become tacct records (binary) on stdout.
+
+== records
+# src main: one tacct record per line (prime and nonprime connect time)
+-- c
+0	0	root	3600	1800	410227200
+1	100	oliver	120	60	410230800
+-- case
+step: acctcon2
+stdin: c
+
+== empty
+# src main: no line, no record
+-- case
+step: acctcon2
+expect: output is ''
+
+== bad
+# src main: a line that scanf cannot read stops the loop
+-- c
+2	3	bin	10	20	30
+not a line
+4	5	sys	1	2	3
+-- case
+step: acctcon2
+stdin: c
+
+== long
+# src main: CPYN copies 8 characters of the name
+-- c
+7	42	averyverylongname	99999	88888	410227200
+-- case
+step: acctcon2
+stdin: c

@@ -8,9 +8,12 @@ CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
 
-objs: 0_1.o
+objs: 0_1.o 0_2.o
 
 0_1.o: 0_1.s
 	$(CAS) -u -o 0_1.o 0_1.s
+
+0_2.o: 0_2.s
+	$(CAS) -u -o 0_2.o 0_2.s
 
 .PHONY: objs

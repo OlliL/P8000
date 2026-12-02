@@ -1,0 +1,73 @@
+# The cases of the corpus of wtmpfix (compare/wtmpfix/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/wtmpfix.c:
+# wtmpfix [file ...]: utmp records of the files (or stdin) to stdout, the times before a date change ("|", "{") adjusted; a bad record stops it.
+
+== plain
+# src main: records without a date change are copied
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b528'))"
+machine: pids
+step: wtmpfix w
+expect: exit 0
+
+== stdin
+# src main: without arguments stdin ("-")
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b528'))"
+machine: pids
+step: wtmpfix
+stdin: w
+expect: exit 0
+
+== datechange
+# src main: "|" and "{" give the adjustment, the records before are moved, the pair is dropped
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7e000000000000000000000000000000187392007474793100000000726f6f7400000000187392647c000000000000000000000000000000187392c87b0000000000000000000000000000001874e448747479310000000000000000000000001874e4ac747479320000000061646d00000000001874e510'))"
+machine: pids
+step: wtmpfix w
+expect: exit 0
+
+== twofiles
+# src main: several files, the offsets count on
+-- case
+host: python3 -c "open('a','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b528'))"
+host: python3 -c "open('b','wb').write(bytes.fromhex('7e000000000000000000000000000000187392007474793100000000726f6f7400000000187392647c000000000000000000000000000000187392c87b0000000000000000000000000000001874e448747479310000000000000000000000001874e4ac747479320000000061646d00000000001874e510'))"
+machine: pids
+step: wtmpfix a b
+expect: exit 0
+
+== noopen
+# src main: a file that cannot be opened
+-- case
+machine: pids
+step: wtmpfix nosuch
+expect: exit 1
+expect: output contains 'Cannot open: nosuch'
+
+== bad
+# src winp: a record whose line starts with another character is a bad file
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b5282378000000000000750000000000000018739200'))"
+machine: pids
+step: wtmpfix w
+expect: exit 1
+expect: output contains 'Bad file at offset 60'
+
+== nonew
+# src main: "|" without "{" behind it
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7c000000000000000000000000000000187392007474793100000000780000000000000018739200'))"
+machine: pids
+step: wtmpfix w
+expect: exit 1
+expect: output contains 'New date expected'
+fixed: output 'offset 8037' 'offset 0'
+
+== trunc
+# src main: "|" as the last record
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b5287c00000000000000000000000000000018739200'))"
+machine: pids
+step: wtmpfix w
+expect: exit 1
+expect: output contains 'Input truncated'
+fixed: output 'offset 3942174' 'offset 60'

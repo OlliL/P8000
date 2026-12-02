@@ -1,0 +1,46 @@
+# The cases of the corpus of acctdusg (compare/acctdusg/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctdusg.c:
+# acctdusg [-u file] [-p passwd]: file names on stdin, their blocks charged to the owner of the home directory they lie in.
+
+== files
+# src main: the files named on stdin, charged by the home directory of passwd -p
+-- pw
+root::0:0::/:
+oliver::100:1::/usr/home/oliver:
+adm::4:4::/usr/adm:
+-- n
+d/f1
+/usr/home/oliver/x
+-- case
+host: mkdir -p d && printf aaaa > d/f1
+step: acctdusg -p pw
+stdin: n
+expect: exit 0
+
+== nopw
+# src main: a passwd file that cannot be opened
+-- n
+x
+-- case
+step: acctdusg -p nosuch
+stdin: n
+expect: exit 1
+expect: output contains 'Cannot open nosuch'
+
+== badarg
+# src main: an unknown option
+-- case
+step: acctdusg -x
+expect: output contains 'Invalid argument'
+
+== ufile
+# src main: -u names the file of the names not charged
+-- pw
+root::0:0::/:
+oliver::100:1::/usr/home/oliver:
+adm::4:4::/usr/adm:
+-- n
+/nowhere/f
+-- case
+step: acctdusg -u nc -p pw
+stdin: n
+expect: exit 0

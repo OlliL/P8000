@@ -10,7 +10,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 | Function | Address | Lines | Note |
 |---|---|---|---|
-| main | 0x0042 |  | System III acctcms.c with the WEGA sccsid and expand.c of System III's acct/lib; ccv1r with a KCORE of our own (acctdef.h has one only for pdp11 and vax): the sizes fit but ccmp, kcmp (8 bytes each) and print (4 bytes); not worked on further: not built (owner 2026-12-01, the rule for acct: as acctwtmp). |
+| main | 0x0042 |  | System III acctcms.c with the WEGA sccsid and expand.c of System III's acct/lib; ccv1r with a KCORE of our own (acctdef.h has one only for pdp11 and vax): the sizes fit but ccmp, kcmp (8 bytes each) and print (4 bytes); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. KCORE: acctdef.h has a default for WEGA (clicks/4, a guess; 2, 8, 16 change nothing in the differing blocks). |
 | dofile | 0x00fe |  |  |
 | enter | 0x022e |  |  |
 | fixjunk | 0x0302 |  |  |

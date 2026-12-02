@@ -1,0 +1,26 @@
+# The cases of the corpus of acctwtmp (compare/acctwtmp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctwtmp.c:
+# acctwtmp [name [line]]: one utmp record (line, name, the current time) to stdout; the clock of the machine is fixed.
+
+== noargs
+# src main: without arguments name and line stay empty
+-- case
+machine: time 410263200
+step: acctwtmp
+
+== name
+# src main: argv[1] is the name, the line stays empty (a reboot record)
+-- case
+machine: time 410263200
+step: acctwtmp runacct
+
+== nameline
+# src main: argv[2] is the line
+-- case
+machine: time 410263200
+step: acctwtmp oliver tty3
+
+== long
+# src main: strncpy cuts both at 8 characters
+-- case
+machine: time 420000000
+step: acctwtmp averylongname averylongline

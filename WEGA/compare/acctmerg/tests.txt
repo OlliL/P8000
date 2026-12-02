@@ -1,0 +1,41 @@
+# The cases of the corpus of acctmerg (compare/acctmerg/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctmerg.c:
+# acctmerg [-aiptuv] [file ...]: merges tacct records (binary, -i ASCII) by uid; -a ASCII output.
+
+== ascii
+# src main: -i ASCII input, -a ASCII output, records of one uid merged
+-- a
+0	root	1 2 3 4 5 6 7 1	2	3	4
+100	oliver	1 1 1 1 1 1 1 1	1	1	1
+-- b
+0	root	1 1 1 1 1 1 1 1	1	1	1
+200	adm	2 2 2 2 2 2 2 2	2	2	2
+-- case
+step: acctmerg -a -i a b
+expect: output contains oliver
+
+== binout
+# src main: -i ASCII input, binary output
+-- a
+0	root	1 2 3 4 5 6 7 1	2	3	4
+-- case
+step: acctmerg -i a
+
+== verbose
+# src main: -v
+-- a
+5	bin	1 2 3 4 5 6 7 8	9	10	11
+-- case
+step: acctmerg -a -i -v a
+
+== noopen
+# src main: a file that cannot be opened
+-- case
+step: acctmerg -a -i nosuch
+expect: output contains "can't open"
+
+== ptu
+# src main: -p, -t, -u
+-- a
+1	daemon	1 2 3 4 5 6 7 8	9	10	11
+-- case
+step: acctmerg -a -i -t a

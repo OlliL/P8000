@@ -1,0 +1,63 @@
+# The cases of the corpus of fwtmp (compare/fwtmp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/fwtmp.c:
+# fwtmp [-ic]: utmp records binary to text (default), text to binary (-ic), text to text (-i).
+
+== totext
+# src main: binary records to text lines (ctime)
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b528'))"
+step: fwtmp
+stdin: w
+expect: output contains oliver
+
+== totext-tz
+# ctime with another zone
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b528'))"
+step: fwtmp
+stdin: w
+variant: TZ=MET-1MEST
+variant: TZ=PST8PDT
+expect: output contains tty1
+
+== empty
+# src main: no record, no output
+-- case
+step: fwtmp
+expect: output is ''
+
+== short
+# src main: fread of a short last record stops
+-- case
+host: python3 -c "open('w','wb').write(bytes.fromhex('7474793100000000726f6f74000000001873a01074747932000000006f6c6976657200001873ae207e0000000000000000000000000000001873b52874747933'))"
+step: fwtmp
+stdin: w
+expect: output contains tty2
+
+== tobin
+# src inp: -ic text lines (line, name in 8 columns) to binary
+-- t
+tty1     root     410230800
+tty2     oliver   410234400
+-- case
+step: fwtmp -ic
+stdin: t
+expect: exit 0
+
+== itext
+# src main: -i reads text and prints text again
+-- t
+tty1     root     410230800
+tty2     oliver   410234400
+-- case
+step: fwtmp -i
+stdin: t
+expect: output contains 410234400
+
+== ci-sep
+# src main: -c and -i as separate words
+-- t
+console  adm      410230000
+-- case
+step: fwtmp -c -i
+stdin: t
+expect: exit 0

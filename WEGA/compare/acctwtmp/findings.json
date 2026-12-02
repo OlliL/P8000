@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -23,7 +23,7 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -31,7 +31,7 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 104,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -48,7 +48,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "libc, not own code (setup counted it to OWN_LIM). fseek/0_3 (ccv1q, common/stdio/fseek.c) has the code of the original exactly, its frame is 2 bytes larger (24, original 0x16): an unused word at the end that no source form removes (register c moved, block local, return forms, V7 fseek; ccv1r has the frame but other code). The other members: libc-v10 (rmdir, write 01/05/83) plus strncpy (ccv1r from common/gen/strncpy.c: exact) and time (time.o of the shipped libc: exact). Not built: no Makefile rule, libc not extended (owner 2026-12-01); increment 168.",
+   "note": "libc: fseek 0_4 (src/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-COMP-SWITCH"

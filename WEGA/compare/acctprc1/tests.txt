@@ -1,0 +1,39 @@
+# The cases of the corpus of acctprc1 (compare/acctprc1/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctprc1.c:
+# acctprc1 [ctmp]: pacct records on stdin become ptmp lines (uid, name, prime/nonprime cpu, kcore) on stdout.
+
+== records
+# src main: one ptmp line per pacct record (uid, name from passwd, cpu prime/nonprime, kcore)
+-- case
+host: python3 -c "open('p','wb').write(bytes.fromhex('000000000000000018739200003c001e02580028040000086c7300000000000000000064000000001873920002580078025800c8040000086363000000000000010000020000000018743ac0003c001e02580028040000087368000000000000'))"
+step: acctprc1
+stdin: p
+expect: output contains wega
+
+== nouser
+# src getname: a uid that passwd does not know
+-- case
+host: python3 -c "open('p','wb').write(bytes.fromhex('000012670000000018739200003c001e02580028040000087878000000000000'))"
+step: acctprc1
+stdin: p
+
+== ctmp
+# src readctmp: the names from a ctmp file first
+-- c
+0	100	olli	10	20	410227200
+-- case
+host: python3 -c "open('p','wb').write(bytes.fromhex('000000000000000018739200003c001e02580028040000086c7300000000000000000064000000001873920002580078025800c8040000086363000000000000010000020000000018743ac0003c001e02580028040000087368000000000000'))"
+step: acctprc1 c
+stdin: p
+
+== empty
+# src main: no record
+-- case
+step: acctprc1
+expect: output is ''
+
+== noctmp
+# src readctmp: a ctmp file that cannot be opened
+-- case
+host: python3 -c "open('p','wb').write(bytes.fromhex('000000000000000018739200003c001e02580028040000086c7300000000000000000064000000001873920002580078025800c8040000086363000000000000010000020000000018743ac0003c001e02580028040000087368000000000000'))"
+step: acctprc1 nosuch
+stdin: p

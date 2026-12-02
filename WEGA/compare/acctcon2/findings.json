@@ -31,12 +31,12 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 134,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "System III acctcon2.c with the WEGA sccsid; ccv1r: equal with masked addresses (strictcmp); not built (owner 2026-12-01, as acctwtmp)."
+   "note": "System III acctcon2.c with the WEGA sccsid; ccv1r: byte-identical with libc-v10 (2026-12-02)."
   },
   "_fltuse": {
    "file": "",
@@ -45,7 +45,7 @@
    "status": "libc",
    "kind": "candidate",
    "callers": [],
-   "note": "libc, not own code (setup counted it to OWN_LIM): fltioc in front of rdwr. The libc of the original is libc-v13 plus fltioc (in front of rdwr) and atof, ecvt, pow10 (the objects of the shipped libc, exact, after ungetc)."
+   "note": "libc: fltioc 0_2 (src/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10."
   },
   "_inflt": {
    "file": "",
@@ -54,11 +54,11 @@
    "status": "libc",
    "kind": "proven",
    "callers": [],
-   "note": "fltioc: src/lib/libc/common/stdio/fltioc.c by ccv1l with the oldv7 stdio.h and three source forms gives the size and the code of the original (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470): `char c` declared before `register char *np, *q` in _inflt; `if (c == 'f') mode = -ndigit; else mode = ndigit + 1;` and `decpt <= (ndigit < 6 ? 6 : ndigit)` in _fegcvt. Open: every frame is 2 bytes larger than the original's (_inflt 0xB2/0xB0, gcvt 14/12, fegcvt 16/14, _fegcvt 0x26/0x24): the return temporary of v1q/v1l, which the original lacks (v1r has none, but other code: 1338 bytes against 1374). The pattern of acctwtmp's fseek; a compiler question (rule 1 of 161).",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-COMP-VERSION"
-   ]
+   ],
+   "note": "fltioc: src/lib/libc/common/stdio/fltioc.c by ccv1l with the oldv7 stdio.h and three source forms gives the size and the code of the original (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470): `char c` declared before `register char *np, *q` in _inflt; `if (c == 'f') mode = -ndigit; else mode = ndigit + 1;` and `decpt <= (ndigit < 6 ? 6 : ndigit)` in _fegcvt. Open: every frame is 2 bytes larger than the original's (_inflt 0xB2/0xB0, gcvt 14/12, fegcvt 16/14, _fegcvt 0x26/0x24): the return temporary of v1q/v1l, which the original lacks (v1r has none, but other code: 1338 bytes against 1374). The pattern of acctwtmp's fseek; a compiler question (rule 1 of 161)."
   },
   "gcvt": {
    "file": "",

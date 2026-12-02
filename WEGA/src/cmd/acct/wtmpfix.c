@@ -75,9 +75,27 @@ char	**argv;
 			}
 			if(strcmp(wrec.ut_line,ODATE)==0){
 				if(!winp(Wtmp,&wrec2))
+					{
+#ifdef SHIPPED
+					/* err() takes ints: the original prints a register for the long (KNOWLEDGE.md) */
+					char b[64];
+					sprintf(b, "Input truncated at offset %ld", recno);
+					err("%s", b);
+#else
 					err("Input truncated at offset %ld",recno);
+#endif
+				}
 				if(strcmp(wrec2.ut_line,NDATE)!=0)
+					{
+#ifdef SHIPPED
+					/* err() takes ints: the original prints a register for the long (KNOWLEDGE.md) */
+					char b[64];
+					sprintf(b, "New date expected at offset %ld", recno);
+					err("%s", b);
+#else
 					err("New date expected at offset %ld",recno);
+#endif
+				}
 				setdtab(recno,&wrec,&wrec2);
 				recno += sizeof(struct utmp);
 				recno += sizeof(struct utmp);

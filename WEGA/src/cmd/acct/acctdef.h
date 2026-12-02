@@ -32,4 +32,8 @@ typedef	unsigned short	uid_t;
 #ifdef vax
 #define KCORE(clicks)	((double) clicks/2)
 #endif
+#ifndef KCORE
+/* WEGA (z8000): not in System III; clicks/16 as for the pdp11: the corpus of acctcms (kcore) */
+#define KCORE(clicks)	((double) clicks/16)
+#endif
 #define SECSINDAY	86400L

@@ -151,52 +151,53 @@
     "0x01d2"
    ]
   },
-  "f0756": {
+  "getpwuid": {
    "file": "",
    "orig": "0x0756",
    "size_orig": 46,
-   "status": "open",
+   "status": "libc",
    "kind": "proven",
    "callers": [
     "0x06e4"
-   ]
+   ],
+   "note": "libc: getpwuid (the shipped getpwuid.o, exact) and getpwent 0_3 (src/lib/oldlibc, cut from acctprc1 as .s; its names guessed after the shipped getpwent.o) in front of fltioc; libc-v10."
   },
-  "f0784": {
+  "setpwent": {
    "file": "",
    "orig": "0x0784",
    "size_orig": 34,
-   "status": "open",
+   "status": "libc",
    "kind": "proven",
    "callers": [
     "0x06e4",
     "0x0756"
    ]
   },
-  "f07a6": {
+  "endpwent": {
    "file": "",
    "orig": "0x07a6",
    "size_orig": 20,
-   "status": "open",
+   "status": "libc",
    "kind": "proven",
    "callers": [
     "0x0756"
    ]
   },
-  "f07ba": {
+  "pwskip": {
    "file": "",
    "orig": "0x07ba",
    "size_orig": 56,
-   "status": "open",
+   "status": "libc",
    "kind": "proven",
    "callers": [
     "0x07f2"
    ]
   },
-  "f07f2": {
+  "getpwent": {
    "file": "",
    "orig": "0x07f2",
    "size_orig": 178,
-   "status": "open",
+   "status": "libc",
    "kind": "proven",
    "callers": [
     "0x0756"
@@ -209,7 +210,7 @@
    "status": "libc",
    "kind": "candidate",
    "callers": [],
-   "note": "libc, not own code: fltioc in front of rdwr, the one of acctcon2 (_inflt 836, gcvt 32, fegcvt 34, _fegcvt 470; its frames are open, see compare/acctcon2). The libc part has besides libc-v13 a 78-byte strncmp (strncmp/0_1 and the shipped 70) and other members not looked into. Open: fltioc, strncmp in no fitting version; the own code is not compared (owner 2026-12-01, the rule for acct: as acctwtmp).",
+   "note": "libc: fltioc 0_2 (src/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-LIB-MEMBER"
    ]
@@ -246,7 +247,7 @@
    "kind": "proven",
    "callers": []
   },
-  "f0e7c": {
+  "rewind": {
    "file": "",
    "orig": "0x0e7c",
    "size_orig": 78,
@@ -255,7 +256,7 @@
    "callers": [
     "0x0784"
    ],
-   "note": "libc (not identified), 78 bytes in front of rdwr."
+   "note": "libc: rew (the shipped rew.o, exact), in front of rdwr; libc-v10."
   },
   "fgets": {
    "file": "",
@@ -266,7 +267,7 @@
    "callers": [
     "0x07f2"
    ],
-   "note": "libc: fgets, 122 bytes (as fwtmp; fgets/0_1 120), in front of rdwr."
+   "note": "libc: fgets 0_3 (src/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10."
   }
  }
 }

@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "System III acctdusg.c with the WEGA sccsid: every own function equal with masked addresses with ccv1r except inblks; not built (owner 2026-12-01, the rule for acct: as acctwtmp)."
+   "note": "System III acctdusg.c with the WEGA sccsid: every own function equal with masked addresses with ccv1r except inblks; built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall."
   },
   "openerr": {
    "file": "",
@@ -135,7 +135,7 @@
    "callers": [
     "0x0498"
    ],
-   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); not worked on: the program is not built.",
+   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
@@ -161,7 +161,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "libc, not own code: fgets in front of fopen, 122 bytes (as fwtmp; fgets/0_1 120). The libc of the original is libc-v13 with endopen 0_5 (436 bytes) in place of 0_6, plus fgets, calloc (after length, 92 bytes as wtmpfix; calloc/0_1 96) and strncmp (after tolower, 78 bytes; strncmp/0_1 and the shipped 70). Open: fgets, calloc, strncmp in no fitting version.",
+   "note": "libc: fgets 0_3 (src/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-LIB-MEMBER"
    ]

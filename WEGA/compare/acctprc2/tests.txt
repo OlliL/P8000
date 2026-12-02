@@ -1,0 +1,27 @@
+# The cases of the corpus of acctprc2 (compare/acctprc2/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctprc2.c:
+# acctprc2: ptmp lines on stdin become tacct records (binary) per uid on stdout.
+
+== records
+# src main: ptmp lines summed per uid, one tacct record each
+-- t
+0	root	10	5	40
+100	oliver	60	0	200
+0	root	1	1	8
+-- case
+step: acctprc2
+stdin: t
+
+== empty
+# src main: no line
+-- case
+step: acctprc2
+expect: output is ''
+
+== bad
+# src main: scanf stops at a line it cannot read
+-- t
+5	bin	3	4	9
+nonsense
+-- case
+step: acctprc2
+stdin: t

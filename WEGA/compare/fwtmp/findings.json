@@ -31,7 +31,7 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 214,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -42,7 +42,7 @@
    "file": "",
    "orig": "0x0118",
    "size_orig": 148,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -58,7 +58,7 @@
    "callers": [
     "0x0118"
    ],
-   "note": "libc, not own code (setup counted it to OWN_LIM): fgets in front of rdwr, 122 bytes; fgets/0_1 120, 0_2 112, the shipped 110. The libc of the original is libc-v13 plus fgets (in front of rdwr) and ctime+getenv (after cuexit, 1286 bytes as in wtmpfix; ctime/0_1 + getenv 1270). Open: fgets and ctime in no fitting version.",
+   "note": "libc: fgets 0_3 (src/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-LIB-MEMBER"
    ]
