@@ -368,7 +368,7 @@ def complete(rel, k, src, cc, lib):
             for w in words:
                 m = re.match(r'^\$\((\w+)\)$', w)
                 for x in (v.get(m.group(1), '').split() if m else [w]):
-                    if x.endswith('.o') and '/' not in x:
+                    if x.endswith('.o') and '/' not in x and not x.startswith('crt0'):	# the start-up file (cas) is no compiler of the program
                         deps.append(x)
             if deps:
                 cc = join([obj_tools(o) for o in deps])

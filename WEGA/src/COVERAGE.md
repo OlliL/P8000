@@ -55,9 +55,9 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/cc` | binary E707 | `src/cmd/cc` | exact | cc | libc-v8.a |
 | `bin/chgrp` | binary E707 | `src/cmd/chgrp.c` | exact | ccv1 | libc-v6.a |
 | `bin/chkdiff` | text | `src/cmd/chkdiff.sh` | exact | - | - |
-| `bin/chkin` | binary E707 | `src/cmd/sccs` | exact | cas, cc | libc-v12.a |
-| `bin/chkout` | binary E707 | `src/cmd/sccs` | exact | cas, ccv0 | libc-v1.a |
-| `bin/chkwhat` | binary E707 | `src/cmd/sccs` | exact | cas, ccv1 | libc-v4.a |
+| `bin/chkin` | binary E707 | `src/cmd/sccs` | exact | cc | libc-v12.a |
+| `bin/chkout` | binary E707 | `src/cmd/sccs` | exact | ccv0 | libc-v1.a |
+| `bin/chkwhat` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a |
 | `bin/chmod` | binary E707 | `src/cmd/chmod.c` | exact | ccv0 | libc-v1.a |
 | `bin/chown` | binary E707 | `src/cmd/chown.c` | exact | ccv1 | libc-v6.a |
 | `bin/cmp` | binary E707 | `src/cmd/cmp.c` | exact | ccvm | libc.a |
@@ -178,7 +178,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/default/dos` | text | `src/etc/default/dos` | exact | - | - |
 | `etc/devnm` | binary E707 | `src/cmd/devnm.c` | exact | ccv1 | libc-v4.a |
 | `etc/down` | text | `src/cmd/down.sh` | exact | - | - |
-| `etc/dqueuer` | binary E711 | `src/cmd/queuer` | exact | cas, ccvq | libc-v12.a |
+| `etc/dqueuer` | binary E711 | `src/cmd/queuer` | exact | ccvq | libc-v12.a |
 | `etc/dump` | binary E707 | `src/cmd/dump.c` | exact | cc | libc.a |
 | `etc/dumpdir` | binary E707 | `src/cmd/dumpdir.c` | exact | cc | libc.a |
 | `etc/fsck` | binary E707 | `src/cmd/fsck.c` | exact | ccvm | libc.a |
@@ -421,20 +421,20 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `usr/lib/acct/acctcms` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | a.a, libc-v10.a |
-| `usr/lib/acct/acctcon1` | binary E707 | `src/cmd/acct` | exact | cas, ccv1 | a1.a, libc-v9.a |
-| `usr/lib/acct/acctcon2` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
-| `usr/lib/acct/acctdisk` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
-| `usr/lib/acct/acctdusg` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | a.a, libc-v10.a |
-| `usr/lib/acct/acctmerg` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | a.a, libc-v10.a |
-| `usr/lib/acct/accton` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
-| `usr/lib/acct/acctprc1` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | a.a, libc-v10.a |
+| `usr/lib/acct/acctcms` | binary E707 | `src/cmd/acct` | exact | ccv1j | a.a, libc-v10.a |
+| `usr/lib/acct/acctcon1` | binary E707 | `src/cmd/acct` | exact | ccv1 | a1.a, libc-v9.a |
+| `usr/lib/acct/acctcon2` | binary E707 | `src/cmd/acct` | exact | ccv1j | libc-v10.a |
+| `usr/lib/acct/acctdisk` | binary E707 | `src/cmd/acct` | exact | ccv1j | libc-v10.a |
+| `usr/lib/acct/acctdusg` | binary E707 | `src/cmd/acct` | exact | ccv1j | a.a, libc-v10.a |
+| `usr/lib/acct/acctmerg` | binary E707 | `src/cmd/acct` | exact | ccv1j | a.a, libc-v10.a |
+| `usr/lib/acct/accton` | binary E707 | `src/cmd/acct` | exact | ccv1j | libc-v10.a |
+| `usr/lib/acct/acctprc1` | binary E707 | `src/cmd/acct` | exact | ccv1j | a.a, libc-v10.a |
 | `usr/lib/acct/acctprc2` | binary E707 | `src/cmd/acct` | partial | - | - |
-| `usr/lib/acct/acctwtmp` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
+| `usr/lib/acct/acctwtmp` | binary E707 | `src/cmd/acct` | exact | ccv1j | libc-v10.a |
 | `usr/lib/acct/chargefee` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/ckpacct` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/dodisk` | text | `src/cmd/acct` | exact | - | - |
-| `usr/lib/acct/fwtmp` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
+| `usr/lib/acct/fwtmp` | binary E707 | `src/cmd/acct` | exact | ccv1j | libc-v10.a |
 | `usr/lib/acct/holidays` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/lastlogin` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/monacct` | text | `src/cmd/acct` | exact | - | - |
@@ -448,14 +448,14 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/acct/shutacct` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/startup` | text | `src/cmd/acct` | exact | - | - |
 | `usr/lib/acct/turnacct` | text | `src/cmd/acct` | exact | - | - |
-| `usr/lib/acct/wtmpfix` | binary E707 | `src/cmd/acct` | exact | cas, ccv1j | libc-v10.a |
+| `usr/lib/acct/wtmpfix` | binary E707 | `src/cmd/acct` | exact | ccv1j | libc-v10.a |
 | `usr/lib/atrun` | binary E707 | `src/cmd/atrun.c` | partial | ccv0 | libc-v1.a |
 | `usr/lib/calprog` | binary E707 | `src/cmd/calprog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/cref/cign` | data | `src/cmd/cref` | exact | cc | - |
-| `usr/lib/cref/crpost` | binary E707 | `src/cmd/cref` | exact | cas, ccv0 | libc-v1.a |
+| `usr/lib/cref/crpost` | binary E707 | `src/cmd/cref` | exact | ccv0 | libc-v1.a |
 | `usr/lib/cref/ctab` | data | `src/cmd/cref` | exact | cc | - |
 | `usr/lib/cref/eign` | text | `src/cmd/cref` | exact | cc | - |
-| `usr/lib/cref/upost` | binary E707 | `src/cmd/cref` | exact | cas, ccv0 | libc-v1.a |
+| `usr/lib/cref/upost` | binary E707 | `src/cmd/cref` | exact | ccv0 | libc-v1.a |
 | `usr/lib/crontab` | text | `src/cmd/crontab.sh` | exact | - | - |
 | `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/diffh` | binary E707 | `src/cmd/diffh.c` | exact | ccv1 | libc-v4.a |
@@ -516,7 +516,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/libtermlib.a` | archive | `src/lib/libtermlib` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libu8000.a` | archive | `src/lib/libu8000` | exact | ccv1 | n/a (archive) |
 | `usr/lib/lint1` | binary E711 | `src/cmd/lint` | partial | - | - |
-| `usr/lib/lint2` | binary E711 | `src/cmd/lint` | exact | cas, ccv1 | libc-v9.a |
+| `usr/lib/lint2` | binary E711 | `src/cmd/lint` | exact | ccv1 | libc-v9.a |
 | `usr/lib/llib-lc` | text | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-lc.ln` | data | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-lm` | text | `src/cmd/lint` | exact | - | - |
