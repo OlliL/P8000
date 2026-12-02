@@ -122,7 +122,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/remote` | binary E707 | `src/cmd/remote` | exact | ccvm | -lc |
 | `bin/rm` | binary E707 | `src/cmd/rm.c` | exact | ccv1 | libc-v6.a |
 | `bin/rmail` | binary E707 | `src/cmd/mail.c` | exact | ccvm | libc-v12.a |
-| `bin/rmdir` | binary E707 | `src/cmd/rmdir.c` | exact | ccv1r | libc-v10.a |
+| `bin/rmdir` | binary E707 | `src/cmd/rmdir.c` | exact | ccv1j | libc-v10.a |
 | `bin/rsh` | binary E711 | `src/cmd/sh` | exact | ccv1 | libc-v9.a |
 | `bin/scc` | binary E707 | `src/cmd/cc` | exact | cc | libc-v8.a |
 | `bin/sh` | binary E711 | `src/cmd/sh` | exact | ccv1 | libc-v9.a |
@@ -154,7 +154,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/whereis` | binary E707 | `src/cmd/whereis.c` | exact | ccv0 | libc-v1.a |
 | `bin/who` | binary E707 | `src/cmd/who.c` | exact | ccvm | libc.a |
 | `bin/whodo` | text | `src/cmd/whodo.sh` | exact | - | - |
-| `bin/write` | binary E707 | `src/cmd/write.c` | exact | ccv1r | libc-v10.a |
+| `bin/write` | binary E707 | `src/cmd/write.c` | exact | ccv1j | libc-v10.a |
 
 <a id="etc"></a>
 ## etc

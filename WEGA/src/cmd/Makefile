@@ -24,6 +24,7 @@ PLZ = -:a-H
 CCV1 = ccv1
 CCV1R = ccv1r
 CCV1L = ccv1l
+CCV1J = ccv1j
 CCVM = ccvm
 CCVQ = ccvq
 YACC = yacc
@@ -78,7 +79,7 @@ SHIPFLAGS = -O -DSHIPPED
 # SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
 # line, so every sub-make has it)
 SHIP =
-SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
+SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCV1J=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
 
 shipped:
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(PROGS) $(FILES) $(SIMPLE) $(SHIPCC) LIBC=/lib/libc.a
@@ -223,12 +224,12 @@ rm: crt0-rm.o rm.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-rm.o rm.o $(LIBC_V6)
 
 rmdir.o: rmdir.c
-	$(CCV1R) $(CFLAGS) $(OLDV7) -c rmdir.c
+	$(CCV1J) $(CFLAGS) $(OLDV7) -c rmdir.c
 rmdir: crt0-rmdir.o rmdir.o $(LIBC_V10)
 	$(LD) -e start -o $@ crt0-rmdir.o rmdir.o $(LIBC_V10)
 
 write.o: write.c
-	$(CCV1R) $(CFLAGS) $(OLDV7) -c write.c
+	$(CCV1J) $(CFLAGS) $(OLDV7) -c write.c
 write: crt0-write.o write.o $(LIBC_V10)
 	$(LD) -e start -o $@ crt0-write.o write.o $(LIBC_V10)
 

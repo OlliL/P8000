@@ -9,7 +9,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 ## State
 
 With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
-popt, spopt. With v1: size, strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: write, rmdir, od, dd. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
+popt, spopt. With v1: size, strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: od, dd. With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building
 
@@ -61,25 +61,32 @@ literals, the shipped one pads every odd one to an even address. D1, read from t
 register variables: "slots" (as many never used frame words as saved registers: v1), "tight" (no unused word: v0),
 "loose" (shipped).
 
+The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by its build stamp:
+
 | Time (build stamp) | D12 of the data | Programs (examples) | Compiler |
 |---|---|---|---|
-| 1981 .. 1982, no crt0 stamp (sources 07/82 ..) | packed | chmod, dc, file (07/82), m4, eqn, cpp (12/82), ranlib, the plz tools | v0 (D1 tight) |
-| 10/82 .. 11/82 (crt0 3.1) | packed | ex, vi, at, xstr, shut | v0a (ex, xstr measured; the libraries of ex v0); shut 11/24/82: v1 (measured 2026-12-01; its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, scanf, ungetc, tolower, endopen 0_6: v1r); dd 12/82 loose |
-| 01/05/83 (crt0 3.1) | packed | write, rmdir | v1r (write fits v1 too, rmdir does not fit v1) |
-| 01/14/83 (crt0 3.1) | packed | size, lex | size: v1 and v1r both fit its own code; its libc: v1l. lex: v1l (also the libPW regcmp in regcmp) |
-| 01/24/83 .. 05/83 (crt0 3.1) | packed | strip, ls, sort, passwd, mount, datem, icheck, chmog, rm, lint1 | v1 (strip, rm measured: v1r does not fit) |
-| 07/83 (crt0 3.2) | packed | ld, cp/ln/mv, login, get, yacc | v1 (ld, mv checked) |
-| 08/11/83 | packed | csh | v1 (last packed one) |
-| 08/22/83 .. 09/01/83 | padded | sh service.c, kdb, fsdb | vm (sh service.c by ccvm, the rest of sh by v1; fsdb, kdb measured: vm (2026-11-30)) |
-| 09/09/83 and later | padded | troffv7, adb 09/83, setlp 10/25, sld 10/27, ps 11/83 | shipped (D1 loose) |
-| 09/12/83 (crt0 3.2) | padded | dqueuer (nq, xq, lpr: the same idiom) | vq (the shipped passes with the codgen of OLD_D68) |
-| 11/16/83 .. 11/18/83 (SCCS lines `87wega3.2`) | padded | ar, cmp, cpio, diff, du, egrep, fsck, getfile, grep, mail, make, nl, nm, pr, putfile, remote, ttyconfig, who | vm (D1 register slots; fsck measured 2026-11-30, the shipped cc misses its frame words) |
+| no crt0 stamp, sources 07/82 | packed | chmod, dc, file, kill, mkdir, cron, bc, ranlib, makekey, whereis (30 programs) | v0 (D1 tight) |
+| 10/28/82 .. 11/01/82 (crt0 3.1) | packed | edit (ex), cat, mkstr | edit: v0a; cat, mkstr: v0 |
+| 11/22/82 | packed | lp, lp_ban | v0p |
+| 11/24/82 | packed | shut | v1 (its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, kept as .s; scanf, ungetc, tolower, endopen 0_6: v1r) |
+| 12/06/82 | packed | dd | v1r |
+| 01/04/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1 (acctprc2 open) | v1j |
+| 01/05/83 .. 01/07/83 | packed | write, rmdir, accton | write, rmdir: v1j; accton: v1r (v1j gives the same bytes) |
+| 01/14/83 | packed | lex, size, hd | lex: v1l (also the libPW regcmp in regcmp; the libc of size: v1l modules); size: v1; hd (od): v1r |
+| 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, lint2, rm, ld, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one) |
+| 08/22/83 | padded | rsh (sh) | v1 (service.c of sh: vm) |
+| 08/31/83 .. 09/01/83 | padded | kdb, fsdb | vm |
+| 09/12/83 | padded | dqueuer; chkin, gpasswd | dqueuer: vq (the shipped passes with the codgen of OLD_D68); chkin, gpasswd: shipped |
+| 09/23/83 .. 01/03/84 | padded | newgrp, adb, setlp, sld (scc), mkfs, stty, getty, UGETTY | shipped (D1 loose) |
+| 10/25/83, 11/22/83 | packed | find, upkeep | v0p (upkeep with the shipped headers, its libc-v7 members ccv0p) |
+| 11/16/83 .. 11/18/83 (SCCS lines `87wega3.2`) | padded | mail, ar, cmp, cpio, diff, du, egrep, fsck, getfile, grep, make, nl, nm, pr, putfile, remote, ttyconfig, who | vm (D1 register slots); ps, pstat (segmented): vk; ncheck: shipped |
 | 02/28/84 (SCCS line overwritten) | padded | local | vz (a Zilog binary: the cparse and libc of 1984, those of ZEUS 3.21) |
-| no stamp, built late | packed | cparse, scparse, codgen, scodgen (sources 10/06/83), popt, spopt, gopt (03/83), cpp, find 10/83, upkeep 11/83 | v0p for the passes and cpp; upkeep measured 2026-12-01: v0p with the shipped headers, its libc-v7 members ccv0p |
-| no stamp, libc 09/83 | padded | cc, scc, tar, format, verify, copydisk, gld, pburn | shipped |
+| no stamp, built late | packed | cpp (12/82), cparse, scparse, codgen, scodgen (sources 10/06/83), popt, spopt (03/83), clist | v0p |
+| no stamp | packed | gopt (03/83), cas (07/83) | vc |
+| no stamp, libc 09/83 | padded | cc, scc, tar, format, verify, copydisk, uucp, dump, the dos and ft tools, the tab files, fc, fsc, pburn (scc) | shipped |
 
-To check: nroff 07/08/83 padded (its first strings may be the binary hyphenation tables), find 10/25/83
-id 05/83 and the getty programs mixed. (stty 12/21/83, packed by the measure: the shipped cc, measured; few strings.)
+To check: nroff 07/08/83 padded (its first strings may be the binary hyphenation tables), id 05/83 mixed. (stty 12/21/83,
+packed by the measure: the shipped cc, measured; few strings. find 10/25/83: v0p, measured.)
 
 ### shipped
 
@@ -132,7 +139,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   The switches of v1j and v1l are set in `codgen/oldcc.h` (`-DOLD_V1J`, `-DOLD_V1L`): on the command line their -D options
   overflow the shipped cc (its cpp call gets a broken temporary name, "Can't create /tmp/cc.N/lib/cpp").
 - Byte-identical from their System III sources (WEGA: acctdusg sccsid, pnpsplit `thisyear = 1983`): the ten programs whose
-  crt0 carries 01/04/83 but acctprc2: acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1.
+  crt0 carries 01/04/83 but acctprc2: acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1;
+  `/bin/write` and `/bin/rmdir` (01/05/83, before v1r).
   acctprc2: all functions equal but output, whose float copies (`tb.ta_cpu[0] = ub[i].ut_cpu[0]`) take f2, f3 in the
   original, f0, f1 here.
 
@@ -143,7 +151,7 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
 ### v1r (01/83)
 
 - v1 with `OLD_D14Q` (the `?:` through a temporary), `OLD_D1R` (no temporary for the value of a return) and `OLD_D67`, without `OLD_D3` (no module of v1r needs it). Driver `ccv1r`, its own codgen, its own popt (`/lib/v1r/popt`: without the switches of
-  v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/write`, `/bin/rmdir`, with `libc-isstore.a`; `/bin/od` (`hd`), `/bin/dd`.
+  v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/od` (`hd`), `/bin/dd`, accton (write and rmdir, 01/05/83, moved to v1j).
 
 ### v0 (1982)
 
