@@ -75,7 +75,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] termv7/tab300 (1460, E711) -- exact (2026-12-01): V7 troff/term/tab300.c, cc -c, strip
 - [x] termv7/tab450-12 (1464, E711) -- exact (2026-12-01): V7 troff/term/tab450-12.c, cc -c, strip
 - [x] acct/acctwtmp (2654, E707) -- exact (2026-12-02): System III source + sccsid, ccv1 (the sccsid added 2026-12-02), libc-v10 extended (its missing members cut from the originals as .s); corpus 4 cases (shipped build)
-- [ ] makekey (3284, E707) -- open (2026-12-02), to exact: main is equal (masked) with ccv0; missing: crypt, in no libc version and no compiler gives it: cut it from the original as .s (as the acct members) into a library of its time, then Makefile, install, corpus
+- [x] makekey (3284, E707) -- exact (2026-12-02): System III makekey.c + sccsid, ccv0, libc-v1 with crypt 0_2 (cut from the original as .s)
 - [x] acct/acctdisk (4824, E707) -- exact (2026-12-01): System III source + sccsid, ccv1r, libc-v10 extended (owner); corpus 4 cases
 - [x] cref/upost (5188, E707) -- exact (2026-12-01): System III upost.c + sccsid, two source forms (findings.json), ccv0, libc-v1; corpus 9 cases
 - [x] cref/crpost (5260, E707) -- exact (2026-12-01): System III crpost.c + sccsid, the two source forms of upost (findings.json), ccv0, libc-v1; corpus 9 cases
@@ -108,9 +108,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] lp_nf (16488, E711) -- open (2026-12-02), to exact: ccv1 (1 block): the register plan of the setopt switch, as text: phase B
 - [x] text_nf (16948, E711) -- open (2026-12-02), to exact: as text (2 blocks, the same cause): phase B
 - [x] lp_ban (17082, E711) -- exact (2026-12-02): backend.c -DBANNER, ccv0p, libc-v17
-- [ ] lint2 (19094, E711)
+- [x] lint2 (19094, E711) -- open (2026-12-02), to exact: ccv1 (1 block): a scratch register in chkcompat (r.l.decflag in r2, ours r3): phase B
 - [ ] uucp/uucico (51186, E707)
-- [ ] lint1 (63820, E711)
+- [x] lint1 (63820, E711) -- open (2026-12-02), to exact: ccv1 (12 blocks in chkstr, opact, yylex, ispow2, lprt): block order and scratch registers (long temporaries through rr4): phase B
 
 ## Decisions
 

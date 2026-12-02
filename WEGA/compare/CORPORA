@@ -222,3 +222,6 @@ lp_nf
 text
 text_nf
 ex2.13preserve
+makekey
+lint2
+lint1

@@ -160,6 +160,9 @@
 /lint/headers
 /lint/include/
 /lint/llib-lc.ln
+/lint/lint2
+/lint/lint1
+/lint/cgram.c
 /lint/llib-port.ln
 /lint/ln/
 /me/strip/
@@ -226,6 +229,7 @@
 /update
 /cron
 /calprog
+/makekey
 /diff3prog
 /diffh
 /umount

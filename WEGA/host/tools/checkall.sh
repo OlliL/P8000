@@ -84,7 +84,7 @@ stamp() {
 }
 
 # not byte-identical yet: reported, not counted (compare/NAME/findings.json)
-OPEN='usr/lib/spell usr/lib/acct/acctdusg usr/lib/acct/acctcms usr/lib/acct/acctprc2 usr/lib/acct/acctmerg usr/lib/acct/acctprc1 usr/lib/lp_nf usr/lib/text usr/lib/text_nf'
+OPEN='usr/lib/spell usr/lib/acct/acctdusg usr/lib/acct/acctcms usr/lib/acct/acctprc2 usr/lib/acct/acctmerg usr/lib/acct/acctprc1 usr/lib/lp_nf usr/lib/text usr/lib/text_nf usr/lib/lint2 usr/lib/lint1'
 
 # the snapshot, made once: the files known to git (or the tree of the git commit CHECK_PATCH), the patch CHECK_PATCH applied
 snapshot() {

@@ -1,0 +1,224 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/lint2",
+ "functions": {
+  "f0000": {
+   "file": "crt0-lint2.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0-lint2.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0-lint2.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "callers": []
+  },
+  "main": {
+   "file": "lpass2.c",
+   "orig": "0x0042",
+   "size_orig": 224,
+   "status": "exact",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "mloop": {
+   "file": "lpass2.c",
+   "orig": "0x0122",
+   "size_orig": 48,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "lread": {
+   "file": "lpass2.c",
+   "orig": "0x0152",
+   "size_orig": 106,
+   "status": "exact",
+   "callers": [
+    "0x0122"
+   ]
+  },
+  "setfno": {
+   "file": "lpass2.c",
+   "orig": "0x01bc",
+   "size_orig": 102,
+   "status": "exact",
+   "callers": [
+    "0x0152"
+   ]
+  },
+  "find": {
+   "file": "lpass2.c",
+   "orig": "0x0222",
+   "size_orig": 150,
+   "status": "exact",
+   "callers": [
+    "0x0122"
+   ]
+  },
+  "tget": {
+   "file": "lpass2.c",
+   "orig": "0x02b8",
+   "size_orig": 46,
+   "status": "exact",
+   "callers": [
+    "0x05da"
+   ]
+  },
+  "chkcompat": {
+   "file": "lpass2.c",
+   "orig": "0x02e6",
+   "size_orig": 466,
+   "status": "open",
+   "callers": [
+    "0x0122"
+   ],
+   "note": "ccv1 (v1q, v1r the same): in `(q->decflag&LDI) && (r.l.decflag&(LDI|LIB))` the original loads r.l.decflag into r2, ours into r3 (S-REG-SCRATCH); tried: != 0, the order of the operands, the masks swapped, two ifs. Phase B.",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "lastone": {
+   "file": "lpass2.c",
+   "orig": "0x04b8",
+   "size_orig": 242,
+   "status": "exact",
+   "callers": [
+    "0x05aa"
+   ]
+  },
+  "cleanup": {
+   "file": "lpass2.c",
+   "orig": "0x05aa",
+   "size_orig": 48,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "setuse": {
+   "file": "lpass2.c",
+   "orig": "0x05da",
+   "size_orig": 274,
+   "status": "exact",
+   "callers": [
+    "0x0122",
+    "0x02e6"
+   ]
+  },
+  "chktype": {
+   "file": "lpass2.c",
+   "orig": "0x06ec",
+   "size_orig": 156,
+   "status": "exact",
+   "callers": [
+    "0x02e6"
+   ]
+  },
+  "ptb": {
+   "file": "lpass2.c",
+   "orig": "0x0788",
+   "size_orig": 112,
+   "status": "exact",
+   "callers": [
+    "0x07f8"
+   ]
+  },
+  "pst": {
+   "file": "lpass2.c",
+   "orig": "0x07f8",
+   "size_orig": 90,
+   "status": "exact",
+   "callers": [
+    "0x04b8"
+   ]
+  },
+  "tmpopen": {
+   "file": "lerror2.c",
+   "orig": "0x0852",
+   "size_orig": 124,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "lerror": {
+   "file": "lerror2.c",
+   "orig": "0x08ce",
+   "size_orig": 96,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0222",
+    "0x02b8",
+    "0x0852",
+    "0x092e",
+    "0x0b2e",
+    "0x0c1a"
+   ]
+  },
+  "unbuffer": {
+   "file": "lerror2.c",
+   "orig": "0x092e",
+   "size_orig": 338,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "catchsig": {
+   "file": "lerror2.c",
+   "orig": "0x0a80",
+   "size_orig": 112,
+   "status": "exact",
+   "callers": [
+    "0x0852"
+   ]
+  },
+  "onintr": {
+   "file": "lerror2.c",
+   "orig": "0x0af0",
+   "size_orig": 62,
+   "status": "exact",
+   "callers": []
+  },
+  "buffer": {
+   "file": "lerror2.c",
+   "orig": "0x0b2e",
+   "size_orig": 236,
+   "status": "exact",
+   "callers": [
+    "0x02e6",
+    "0x04b8"
+   ]
+  },
+  "un2buffer": {
+   "file": "lerror2.c",
+   "orig": "0x0c1a",
+   "size_orig": 502,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

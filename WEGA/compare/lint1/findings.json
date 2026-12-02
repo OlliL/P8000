@@ -1,0 +1,1264 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/lint1",
+ "functions": {
+  "f0000": {
+   "file": "crt0-lint1.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0-lint1.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0-lint1.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "callers": []
+  },
+  "buildtree": {
+   "file": "mip/trees.c",
+   "orig": "0x0042",
+   "size_orig": 2334,
+   "status": "exact",
+   "callers": [
+    "0x1240"
+   ]
+  },
+  "strargs": {
+   "file": "mip/trees.c",
+   "orig": "0x0960",
+   "size_orig": 110,
+   "status": "exact",
+   "callers": []
+  },
+  "chkstr": {
+   "file": "mip/trees.c",
+   "orig": "0x09ce",
+   "size_orig": 216,
+   "status": "open",
+   "callers": [],
+   "note": "ccv1: the blocks of the loop and of `return(0)` lie otherwise (the original shares `sub r2,r2` behind the uerror call; both case compares jump to the body); tried: default: break / continue, the case order. Phase B (popt block order).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-COMP-VERSION"
+   ]
+  },
+  "conval": {
+   "file": "mip/trees.c",
+   "orig": "0x0aa6",
+   "size_orig": 596,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "chkpun": {
+   "file": "mip/trees.c",
+   "orig": "0x0cfa",
+   "size_orig": 442,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "stref": {
+   "file": "mip/trees.c",
+   "orig": "0x0eb4",
+   "size_orig": 342,
+   "status": "exact",
+   "callers": []
+  },
+  "notlval": {
+   "file": "mip/trees.c",
+   "orig": "0x100a",
+   "size_orig": 112,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "bcon": {
+   "file": "mip/trees.c",
+   "orig": "0x107a",
+   "size_orig": 54,
+   "status": "exact",
+   "callers": [
+    "0x7df2"
+   ]
+  },
+  "bpsize": {
+   "file": "mip/trees.c",
+   "orig": "0x10b0",
+   "size_orig": 40,
+   "status": "exact",
+   "callers": [
+    "0x1138"
+   ]
+  },
+  "psize": {
+   "file": "mip/trees.c",
+   "orig": "0x10d8",
+   "size_orig": 96,
+   "status": "exact",
+   "callers": [
+    "0x10b0"
+   ]
+  },
+  "convert": {
+   "file": "mip/trees.c",
+   "orig": "0x1138",
+   "size_orig": 110,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "econvert": {
+   "file": "mip/trees.c",
+   "orig": "0x11a6",
+   "size_orig": 154,
+   "status": "exact",
+   "callers": [
+    "0x1602"
+   ]
+  },
+  "pconvert": {
+   "file": "mip/trees.c",
+   "orig": "0x1240",
+   "size_orig": 90,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "oconvert": {
+   "file": "mip/trees.c",
+   "orig": "0x129a",
+   "size_orig": 144,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ptmatch": {
+   "file": "mip/trees.c",
+   "orig": "0x132a",
+   "size_orig": 376,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "tymatch": {
+   "file": "mip/trees.c",
+   "orig": "0x14a2",
+   "size_orig": 352,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "makety": {
+   "file": "mip/trees.c",
+   "orig": "0x1602",
+   "size_orig": 176,
+   "status": "exact",
+   "callers": [
+    "0x132a",
+    "0x14a2"
+   ]
+  },
+  "block": {
+   "file": "mip/trees.c",
+   "orig": "0x16b2",
+   "size_orig": 76,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x107a",
+    "0x1138",
+    "0x1602"
+   ]
+  },
+  "icons": {
+   "file": "mip/trees.c",
+   "orig": "0x16fe",
+   "size_orig": 74,
+   "status": "exact",
+   "callers": []
+  },
+  "opact": {
+   "file": "mip/trees.c",
+   "orig": "0x1748",
+   "size_orig": 530,
+   "status": "open",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "ccv1: the constants 1 and 0 of a value of `&&`/`||` in r2 in the original, r3 in ours (S-REG-SCRATCH). Phase B.",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "moditype": {
+   "file": "mip/trees.c",
+   "orig": "0x195a",
+   "size_orig": 52,
+   "status": "exact",
+   "callers": [
+    "0x1748"
+   ]
+  },
+  "doszof": {
+   "file": "mip/trees.c",
+   "orig": "0x198e",
+   "size_orig": 76,
+   "status": "exact",
+   "callers": []
+  },
+  "prtdcon": {
+   "file": "mip/trees.c",
+   "orig": "0x19da",
+   "size_orig": 82,
+   "status": "exact",
+   "callers": []
+  },
+  "ecomp": {
+   "file": "mip/trees.c",
+   "orig": "0x1a2c",
+   "size_orig": 66,
+   "status": "exact",
+   "callers": []
+  },
+  "defid": {
+   "file": "mip/pftn.c",
+   "orig": "0x1a6e",
+   "size_orig": 1654,
+   "status": "exact",
+   "callers": []
+  },
+  "psave": {
+   "file": "mip/pftn.c",
+   "orig": "0x20e4",
+   "size_orig": 42,
+   "status": "exact",
+   "callers": []
+  },
+  "ftnend": {
+   "file": "mip/pftn.c",
+   "orig": "0x210e",
+   "size_orig": 140,
+   "status": "exact",
+   "callers": [
+    "0x2668"
+   ]
+  },
+  "dclargs": {
+   "file": "mip/pftn.c",
+   "orig": "0x219a",
+   "size_orig": 148,
+   "status": "exact",
+   "callers": []
+  },
+  "rstruct": {
+   "file": "mip/pftn.c",
+   "orig": "0x222e",
+   "size_orig": 180,
+   "status": "exact",
+   "callers": []
+  },
+  "moedef": {
+   "file": "mip/pftn.c",
+   "orig": "0x22e2",
+   "size_orig": 60,
+   "status": "exact",
+   "callers": []
+  },
+  "bstruct": {
+   "file": "mip/pftn.c",
+   "orig": "0x231e",
+   "size_orig": 208,
+   "status": "exact",
+   "callers": []
+  },
+  "dclstruct": {
+   "file": "mip/pftn.c",
+   "orig": "0x23ee",
+   "size_orig": 620,
+   "status": "exact",
+   "callers": []
+  },
+  "yyerror": {
+   "file": "mip/pftn.c",
+   "orig": "0x265a",
+   "size_orig": 14,
+   "status": "exact",
+   "callers": [
+    "0x5aa2"
+   ]
+  },
+  "yyaccpt": {
+   "file": "mip/pftn.c",
+   "orig": "0x2668",
+   "size_orig": 4,
+   "status": "exact",
+   "callers": [
+    "0x3e72"
+   ]
+  },
+  "ftnarg": {
+   "file": "mip/pftn.c",
+   "orig": "0x266c",
+   "size_orig": 120,
+   "status": "exact",
+   "callers": []
+  },
+  "talign": {
+   "file": "mip/pftn.c",
+   "orig": "0x26e4",
+   "size_orig": 210,
+   "status": "exact",
+   "callers": [
+    "0x132a"
+   ]
+  },
+  "tsize": {
+   "file": "mip/pftn.c",
+   "orig": "0x27b6",
+   "size_orig": 228,
+   "status": "exact",
+   "callers": [
+    "0x10d8"
+   ]
+  },
+  "inforce": {
+   "file": "mip/pftn.c",
+   "orig": "0x289a",
+   "size_orig": 206,
+   "status": "exact",
+   "callers": []
+  },
+  "vfdalign": {
+   "file": "mip/pftn.c",
+   "orig": "0x2968",
+   "size_orig": 74,
+   "status": "exact",
+   "callers": []
+  },
+  "beginit": {
+   "file": "mip/pftn.c",
+   "orig": "0x29b2",
+   "size_orig": 162,
+   "status": "exact",
+   "callers": []
+  },
+  "instk": {
+   "file": "mip/pftn.c",
+   "orig": "0x2a54",
+   "size_orig": 448,
+   "status": "exact",
+   "callers": []
+  },
+  "getstr": {
+   "file": "mip/pftn.c",
+   "orig": "0x2c14",
+   "size_orig": 192,
+   "status": "exact",
+   "callers": []
+  },
+  "putbyte": {
+   "file": "mip/pftn.c",
+   "orig": "0x2cd4",
+   "size_orig": 46,
+   "status": "exact",
+   "callers": []
+  },
+  "endinit": {
+   "file": "mip/pftn.c",
+   "orig": "0x2d02",
+   "size_orig": 252,
+   "status": "exact",
+   "callers": []
+  },
+  "doinit": {
+   "file": "mip/pftn.c",
+   "orig": "0x2dfe",
+   "size_orig": 382,
+   "status": "exact",
+   "callers": []
+  },
+  "gotscal": {
+   "file": "mip/pftn.c",
+   "orig": "0x2f7c",
+   "size_orig": 308,
+   "status": "exact",
+   "callers": []
+  },
+  "ilbrace": {
+   "file": "mip/pftn.c",
+   "orig": "0x30b0",
+   "size_orig": 110,
+   "status": "exact",
+   "callers": []
+  },
+  "irbrace": {
+   "file": "mip/pftn.c",
+   "orig": "0x311e",
+   "size_orig": 24,
+   "status": "exact",
+   "callers": []
+  },
+  "f3136": {
+   "file": "mip/pftn.c",
+   "orig": "0x3136",
+   "size_orig": 28,
+   "status": "exact",
+   "callers": [],
+   "part_of": "irbrace"
+  },
+  "upoff": {
+   "file": "mip/pftn.c",
+   "orig": "0x3152",
+   "size_orig": 96,
+   "status": "exact",
+   "callers": []
+  },
+  "oalloc": {
+   "file": "mip/pftn.c",
+   "orig": "0x31b2",
+   "size_orig": 148,
+   "status": "exact",
+   "callers": []
+  },
+  "falloc": {
+   "file": "mip/pftn.c",
+   "orig": "0x3246",
+   "size_orig": 458,
+   "status": "exact",
+   "callers": []
+  },
+  "nidcl": {
+   "file": "mip/pftn.c",
+   "orig": "0x3410",
+   "size_orig": 132,
+   "status": "exact",
+   "callers": []
+  },
+  "types": {
+   "file": "mip/pftn.c",
+   "orig": "0x3494",
+   "size_orig": 268,
+   "status": "exact",
+   "callers": []
+  },
+  "tymerge": {
+   "file": "mip/pftn.c",
+   "orig": "0x35a0",
+   "size_orig": 232,
+   "status": "exact",
+   "callers": []
+  },
+  "tyreduce": {
+   "file": "mip/pftn.c",
+   "orig": "0x3688",
+   "size_orig": 180,
+   "status": "exact",
+   "callers": []
+  },
+  "fixtype": {
+   "file": "mip/pftn.c",
+   "orig": "0x373c",
+   "size_orig": 320,
+   "status": "exact",
+   "callers": []
+  },
+  "uclass": {
+   "file": "mip/pftn.c",
+   "orig": "0x387c",
+   "size_orig": 50,
+   "status": "exact",
+   "callers": []
+  },
+  "fixclass": {
+   "file": "mip/pftn.c",
+   "orig": "0x38ae",
+   "size_orig": 384,
+   "status": "exact",
+   "callers": []
+  },
+  "mknonuniq": {
+   "file": "mip/pftn.c",
+   "orig": "0x3a2e",
+   "size_orig": 150,
+   "status": "exact",
+   "callers": []
+  },
+  "lookup": {
+   "file": "mip/pftn.c",
+   "orig": "0x3ac4",
+   "size_orig": 268,
+   "status": "exact",
+   "callers": []
+  },
+  "relook": {
+   "file": "mip/pftn.c",
+   "orig": "0x3bd0",
+   "size_orig": 90,
+   "status": "exact",
+   "callers": []
+  },
+  "clearst": {
+   "file": "mip/pftn.c",
+   "orig": "0x3c2a",
+   "size_orig": 240,
+   "status": "exact",
+   "callers": []
+  },
+  "movestab": {
+   "file": "mip/pftn.c",
+   "orig": "0x3d1a",
+   "size_orig": 106,
+   "status": "exact",
+   "callers": []
+  },
+  "hide": {
+   "file": "mip/pftn.c",
+   "orig": "0x3d84",
+   "size_orig": 124,
+   "status": "exact",
+   "callers": []
+  },
+  "unhide": {
+   "file": "mip/pftn.c",
+   "orig": "0x3e00",
+   "size_orig": 114,
+   "status": "exact",
+   "callers": []
+  },
+  "mainp1": {
+   "file": "mip/scan.c",
+   "orig": "0x3e72",
+   "size_orig": 326,
+   "status": "exact",
+   "callers": [
+    "0x8048"
+   ]
+  },
+  "lxenter": {
+   "file": "mip/scan.c",
+   "orig": "0x3fb8",
+   "size_orig": 42,
+   "status": "exact",
+   "callers": [
+    "0x4058"
+   ]
+  },
+  "lxmore": {
+   "file": "mip/scan.c",
+   "orig": "0x3fe2",
+   "size_orig": 118,
+   "status": "exact",
+   "callers": [
+    "0x4f30"
+   ]
+  },
+  "lxinit": {
+   "file": "mip/scan.c",
+   "orig": "0x4058",
+   "size_orig": 188,
+   "status": "exact",
+   "callers": [
+    "0x3e72"
+   ]
+  },
+  "lxstr": {
+   "file": "mip/scan.c",
+   "orig": "0x4114",
+   "size_orig": 604,
+   "status": "exact",
+   "callers": []
+  },
+  "lxcom": {
+   "file": "mip/scan.c",
+   "orig": "0x4370",
+   "size_orig": 342,
+   "status": "exact",
+   "callers": []
+  },
+  "yylex": {
+   "file": "mip/scan.c",
+   "orig": "0x44c6",
+   "size_orig": 2072,
+   "status": "open",
+   "callers": [
+    "0x5aa2"
+   ],
+   "note": "ccv1: a long masked and tested (`ldk r3,#0; testl rr2` in place of a copy through rr4): the long temporary of codgen. Phase B (cluster with ispow2).",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-VERSION"
+   ]
+  },
+  "lxres": {
+   "file": "mip/scan.c",
+   "orig": "0x4cde",
+   "size_orig": 594,
+   "status": "exact",
+   "callers": []
+  },
+  "lxtitle": {
+   "file": "mip/scan.c",
+   "orig": "0x4f30",
+   "size_orig": 328,
+   "status": "exact",
+   "callers": [
+    "0x4058"
+   ]
+  },
+  "caloff": {
+   "file": "mip/common",
+   "orig": "0x5078",
+   "size_orig": 54,
+   "status": "exact",
+   "callers": [
+    "0x3e72"
+   ]
+  },
+  "uerror": {
+   "file": "mip/common",
+   "orig": "0x50ae",
+   "size_orig": 62,
+   "status": "exact",
+   "callers": [
+    "0x265a",
+    "0x6b30",
+    "0x729c"
+   ]
+  },
+  "cerror": {
+   "file": "mip/common",
+   "orig": "0x50ec",
+   "size_orig": 100,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x129a",
+    "0x210e",
+    "0x27b6",
+    "0x44c6",
+    "0x50ae",
+    "0x51b6",
+    "0x5214"
+   ]
+  },
+  "werror": {
+   "file": "mip/common",
+   "orig": "0x5150",
+   "size_orig": 62,
+   "status": "exact",
+   "callers": [
+    "0x6ac4"
+   ]
+  },
+  "tinit": {
+   "file": "mip/common",
+   "orig": "0x518e",
+   "size_orig": 40,
+   "status": "exact",
+   "callers": [
+    "0x3e72",
+    "0x5214"
+   ]
+  },
+  "talloc": {
+   "file": "mip/common",
+   "orig": "0x51b6",
+   "size_orig": 94,
+   "status": "exact",
+   "callers": [
+    "0x16b2"
+   ]
+  },
+  "tcheck": {
+   "file": "mip/common",
+   "orig": "0x5214",
+   "size_orig": 52,
+   "status": "exact",
+   "callers": [
+    "0x210e"
+   ]
+  },
+  "tfree": {
+   "file": "mip/common",
+   "orig": "0x5248",
+   "size_orig": 26,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "tfree1": {
+   "file": "mip/common",
+   "orig": "0x5262",
+   "size_orig": 28,
+   "status": "exact",
+   "callers": []
+  },
+  "fwalk": {
+   "file": "mip/common",
+   "orig": "0x527e",
+   "size_orig": 120,
+   "status": "exact",
+   "callers": []
+  },
+  "walkf": {
+   "file": "mip/common",
+   "orig": "0x52f6",
+   "size_orig": 80,
+   "status": "exact",
+   "callers": [
+    "0x5248",
+    "0x52f6"
+   ]
+  },
+  "mkdope": {
+   "file": "mip/common",
+   "orig": "0x5346",
+   "size_orig": 52,
+   "status": "exact",
+   "callers": [
+    "0x3e72"
+   ]
+  },
+  "fortarg": {
+   "file": "mip/optim.c",
+   "orig": "0x537a",
+   "size_orig": 102,
+   "status": "exact",
+   "callers": []
+  },
+  "optim": {
+   "file": "mip/optim.c",
+   "orig": "0x53e0",
+   "size_orig": 906,
+   "status": "exact",
+   "callers": []
+  },
+  "ispow2": {
+   "file": "mip/optim.c",
+   "orig": "0x576a",
+   "size_orig": 80,
+   "status": "open",
+   "callers": [],
+   "note": "ccv1: `c & (c-1)` of a long: the original ands rr2 with rr6 in place, ours copies through rr4 (as yylex). Phase B.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-VERSION"
+   ]
+  },
+  "nncon": {
+   "file": "mip/optim.c",
+   "orig": "0x57ba",
+   "size_orig": 34,
+   "status": "exact",
+   "callers": []
+  },
+  "mkty": {
+   "file": "mip/cgram.y",
+   "orig": "0x57dc",
+   "size_orig": 34,
+   "status": "exact",
+   "callers": []
+  },
+  "bdty": {
+   "file": "mip/cgram.y",
+   "orig": "0x57fe",
+   "size_orig": 96,
+   "status": "exact",
+   "callers": []
+  },
+  "dstash": {
+   "file": "mip/cgram.y",
+   "orig": "0x585e",
+   "size_orig": 42,
+   "status": "exact",
+   "callers": []
+  },
+  "savebc": {
+   "file": "mip/cgram.y",
+   "orig": "0x5888",
+   "size_orig": 78,
+   "status": "exact",
+   "callers": []
+  },
+  "resetbc": {
+   "file": "mip/cgram.y",
+   "orig": "0x58d6",
+   "size_orig": 68,
+   "status": "exact",
+   "callers": []
+  },
+  "addcase": {
+   "file": "mip/cgram.y",
+   "orig": "0x591a",
+   "size_orig": 104,
+   "status": "exact",
+   "callers": []
+  },
+  "adddef": {
+   "file": "mip/cgram.y",
+   "orig": "0x5982",
+   "size_orig": 62,
+   "status": "exact",
+   "callers": []
+  },
+  "swstart": {
+   "file": "mip/cgram.y",
+   "orig": "0x59c0",
+   "size_orig": 52,
+   "status": "exact",
+   "callers": []
+  },
+  "swend": {
+   "file": "mip/cgram.y",
+   "orig": "0x59f4",
+   "size_orig": 174,
+   "status": "exact",
+   "callers": []
+  },
+  "yyparse": {
+   "file": "mip/cgram.y",
+   "orig": "0x5aa2",
+   "size_orig": 3702,
+   "status": "exact",
+   "callers": [
+    "0x3e72"
+   ]
+  },
+  "iscfile": {
+   "file": "lerror.c",
+   "orig": "0x6918",
+   "size_orig": 56,
+   "status": "exact",
+   "callers": [
+    "0x6ac4",
+    "0x6b30",
+    "0x7f8c"
+   ]
+  },
+  "tmpopen": {
+   "file": "lerror.c",
+   "orig": "0x6950",
+   "size_orig": 232,
+   "status": "exact",
+   "callers": [
+    "0x8048"
+   ]
+  },
+  "hdrclose": {
+   "file": "lerror.c",
+   "orig": "0x6a38",
+   "size_orig": 44,
+   "status": "exact",
+   "callers": [
+    "0x71b8"
+   ]
+  },
+  "lerror": {
+   "file": "lerror.c",
+   "orig": "0x6a64",
+   "size_orig": 96,
+   "status": "exact",
+   "callers": [
+    "0x50ec",
+    "0x6950",
+    "0x6a38",
+    "0x6b8a",
+    "0x6c94",
+    "0x6e2e"
+   ]
+  },
+  "lwerror": {
+   "file": "lerror.c",
+   "orig": "0x6ac4",
+   "size_orig": 108,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0cfa",
+    "0x71b8",
+    "0x79cc"
+   ]
+  },
+  "luerror": {
+   "file": "lerror.c",
+   "orig": "0x6b30",
+   "size_orig": 90,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0cfa",
+    "0x10d8",
+    "0x14a2",
+    "0x1748",
+    "0x27b6",
+    "0x800e"
+   ]
+  },
+  "bufsource": {
+   "file": "lerror.c",
+   "orig": "0x6b8a",
+   "size_orig": 266,
+   "status": "exact",
+   "callers": [
+    "0x6ac4",
+    "0x6b30"
+   ]
+  },
+  "bufhdr": {
+   "file": "lerror.c",
+   "orig": "0x6c94",
+   "size_orig": 410,
+   "status": "exact",
+   "callers": [
+    "0x6ac4",
+    "0x6b30"
+   ]
+  },
+  "unbuffer": {
+   "file": "lerror.c",
+   "orig": "0x6e2e",
+   "size_orig": 560,
+   "status": "exact",
+   "callers": [
+    "0x71b8"
+   ]
+  },
+  "catchsig": {
+   "file": "lerror.c",
+   "orig": "0x705e",
+   "size_orig": 112,
+   "status": "exact",
+   "callers": [
+    "0x6950"
+   ]
+  },
+  "onintr": {
+   "file": "lerror.c",
+   "orig": "0x70ce",
+   "size_orig": 62,
+   "status": "exact",
+   "callers": []
+  },
+  "contx": {
+   "file": "lint.c",
+   "orig": "0x710c",
+   "size_orig": 138,
+   "status": "exact",
+   "callers": []
+  },
+  "ecode": {
+   "file": "lint.c",
+   "orig": "0x7196",
+   "size_orig": 34,
+   "status": "exact",
+   "callers": []
+  },
+  "ejobcode": {
+   "file": "lint.c",
+   "orig": "0x71b8",
+   "size_orig": 228,
+   "status": "exact",
+   "callers": [
+    "0x3e72"
+   ]
+  },
+  "astype": {
+   "file": "lint.c",
+   "orig": "0x729c",
+   "size_orig": 202,
+   "status": "exact",
+   "callers": [
+    "0x82ce"
+   ]
+  },
+  "bfcode": {
+   "file": "lint.c",
+   "orig": "0x7366",
+   "size_orig": 246,
+   "status": "exact",
+   "callers": []
+  },
+  "ctargs": {
+   "file": "lint.c",
+   "orig": "0x745c",
+   "size_orig": 46,
+   "status": "exact",
+   "callers": []
+  },
+  "lpta": {
+   "file": "lint.c",
+   "orig": "0x748a",
+   "size_orig": 144,
+   "status": "exact",
+   "callers": []
+  },
+  "lprt": {
+   "file": "lint.c",
+   "orig": "0x751a",
+   "size_orig": 1026,
+   "status": "open",
+   "callers": [],
+   "note": "ccv1: two scratch registers swapped (r2/r3) around a store through a pointer of the header buffer. Phase B.",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "lmerge": {
+   "file": "lint.c",
+   "orig": "0x791c",
+   "size_orig": 176,
+   "status": "exact",
+   "callers": []
+  },
+  "efcode": {
+   "file": "lint.c",
+   "orig": "0x79cc",
+   "size_orig": 82,
+   "status": "exact",
+   "callers": [
+    "0x210e"
+   ]
+  },
+  "aocode": {
+   "file": "lint.c",
+   "orig": "0x7a1e",
+   "size_orig": 228,
+   "status": "exact",
+   "callers": []
+  },
+  "defnam": {
+   "file": "lint.c",
+   "orig": "0x7b02",
+   "size_orig": 66,
+   "status": "exact",
+   "callers": []
+  },
+  "zecode": {
+   "file": "lint.c",
+   "orig": "0x7b44",
+   "size_orig": 34,
+   "status": "exact",
+   "callers": []
+  },
+  "andable": {
+   "file": "lint.c",
+   "orig": "0x7b66",
+   "size_orig": 116,
+   "status": "exact",
+   "callers": []
+  },
+  "clocal": {
+   "file": "lint.c",
+   "orig": "0x7bda",
+   "size_orig": 536,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x107a",
+    "0x1138",
+    "0x132a",
+    "0x1602"
+   ]
+  },
+  "offcon": {
+   "file": "lint.c",
+   "orig": "0x7df2",
+   "size_orig": 46,
+   "status": "exact",
+   "callers": [
+    "0x10b0"
+   ]
+  },
+  "noinit": {
+   "file": "lint.c",
+   "orig": "0x7e20",
+   "size_orig": 18,
+   "status": "exact",
+   "callers": []
+  },
+  "cinit": {
+   "file": "lint.c",
+   "orig": "0x7e32",
+   "size_orig": 72,
+   "status": "exact",
+   "callers": []
+  },
+  "exname": {
+   "file": "lint.c",
+   "orig": "0x7e7a",
+   "size_orig": 104,
+   "status": "exact",
+   "callers": [
+    "0x82ce"
+   ]
+  },
+  "strip": {
+   "file": "lint.c",
+   "orig": "0x7ee2",
+   "size_orig": 100,
+   "status": "exact",
+   "callers": [
+    "0x6ac4",
+    "0x6b30",
+    "0x7f46",
+    "0x7f8c",
+    "0x8048",
+    "0x82ce"
+   ]
+  },
+  "fsave": {
+   "file": "lint.c",
+   "orig": "0x7f46",
+   "size_orig": 70,
+   "status": "exact",
+   "callers": [
+    "0x82ce"
+   ]
+  },
+  "where": {
+   "file": "lint.c",
+   "orig": "0x7f8c",
+   "size_orig": 80,
+   "status": "exact",
+   "callers": [
+    "0x50ae",
+    "0x50ec",
+    "0x5150"
+   ]
+  },
+  "branch": {
+   "file": "lint.c",
+   "orig": "0x7fdc",
+   "size_orig": 8,
+   "status": "exact",
+   "callers": []
+  },
+  "defalign": {
+   "file": "lint.c",
+   "orig": "0x7fe4",
+   "size_orig": 8,
+   "status": "exact",
+   "callers": []
+  },
+  "deflab": {
+   "file": "lint.c",
+   "orig": "0x7fec",
+   "size_orig": 8,
+   "status": "exact",
+   "callers": []
+  },
+  "bycode": {
+   "file": "lint.c",
+   "orig": "0x7ff4",
+   "size_orig": 8,
+   "status": "exact",
+   "callers": []
+  },
+  "cisreg": {
+   "file": "lint.c",
+   "orig": "0x7ffc",
+   "size_orig": 10,
+   "status": "exact",
+   "callers": []
+  },
+  "fldty": {
+   "file": "lint.c",
+   "orig": "0x8006",
+   "size_orig": 8,
+   "status": "exact",
+   "callers": []
+  },
+  "fldal": {
+   "file": "lint.c",
+   "orig": "0x800e",
+   "size_orig": 58,
+   "status": "exact",
+   "callers": [
+    "0x26e4"
+   ]
+  },
+  "main": {
+   "file": "lint.c",
+   "orig": "0x8048",
+   "size_orig": 412,
+   "status": "exact",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "ctype": {
+   "file": "lint.c",
+   "orig": "0x81e4",
+   "size_orig": 12,
+   "status": "exact",
+   "callers": [
+    "0x11a6"
+   ]
+  },
+  "commdec": {
+   "file": "lint.c",
+   "orig": "0x81f0",
+   "size_orig": 38,
+   "status": "exact",
+   "callers": []
+  },
+  "isitfloat": {
+   "file": "lint.c",
+   "orig": "0x8216",
+   "size_orig": 22,
+   "status": "exact",
+   "callers": []
+  },
+  "fldcon": {
+   "file": "lint.c",
+   "orig": "0x822c",
+   "size_orig": 162,
+   "status": "exact",
+   "callers": []
+  },
+  "outdef": {
+   "file": "lint.c",
+   "orig": "0x82ce",
+   "size_orig": 250,
+   "status": "exact",
+   "callers": [
+    "0x79cc"
+   ]
+  }
+ }
+}

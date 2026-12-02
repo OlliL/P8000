@@ -1,0 +1,76 @@
+# The cases of the corpus of lint2 (compare/lint2/corpus.py); the format: host/recon/casefile.py. src = src/cmd/lint/lpass2.c
+# (the second pass: chkcompat, setuse, cleanup, the messages of lerror2.c) by way of /usr/bin/lint (lint1, then lint2).
+
+== args
+# lpass2.c chkcompat: a function called with another number of arguments, an argument of another type
+-- a.c
+int f(a, b) int a; char *b; { return a; }
+-- b.c
+main() { long l; f(1); f(l, "x"); return 0; }
+-- case
+step: /usr/bin/lint a.c b.c
+
+== values
+# chkcompat: the value used inconsistently, returned value ignored, value used but none returned
+-- a.c
+long g() { return 1L; }
+h() { }
+int k() { return 2; }
+-- b.c
+main() { int i; i = g(); i = h(); k(); return i; }
+-- case
+step: /usr/bin/lint a.c b.c
+
+== multiple
+# chkcompat: a function defined twice
+-- a.c
+f() { return 1; }
+-- b.c
+f() { return 2; }
+main() { return f(); }
+-- case
+step: /usr/bin/lint a.c b.c
+
+== unused
+# lpass2.c cleanup: defined but never used, used but not defined, declared but never used
+-- a.c
+extern int nowhere();
+int unusedfn() { return 0; }
+main() { return undef(); }
+-- case
+step: /usr/bin/lint a.c
+
+== library
+# the library llib-lc: printf with a wrong type, a library function's value ignored
+-- a.c
+#include <stdio.h>
+main() { char *p; p = (char *)malloc(4); fopen("x", "r"); strlen(3); return 0; }
+-- case
+step: /usr/bin/lint a.c
+
+== options
+# -u (no complaints about used/defined), -x (externals not used), -h, -a, -p (portability library)
+-- a.c
+int unusedfn() { return 0; }
+extern int x;
+main() { long l; int i; i = l; return i; }
+-- case
+step: /usr/bin/lint -u -x a.c
+step: /usr/bin/lint -p a.c
+
+== struct-return
+# chkcompat: a function declared to return a structure called as int
+-- a.c
+struct s { int a; } sf() { struct s v; v.a = 1; return v; }
+-- b.c
+main() { int i; i = sf(); return i; }
+-- case
+step: /usr/bin/lint a.c b.c
+
+== clean
+# no message
+-- a.c
+int add(a, b) int a, b; { return a + b; }
+main() { return add(1, 2); }
+-- case
+step: /usr/bin/lint a.c

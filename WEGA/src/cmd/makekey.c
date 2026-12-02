@@ -1,3 +1,4 @@
+static char sccsid[] = "@[$]makekey.c\t1.1  07/24/82 01:31:20 - 87wega3.2";
 /*
  * You send it 10 bytes.
  * It sends you 13 bytes.

@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 175 | 9 | 1 | 1 | 11 |
+| [usr/lib](#usr-lib) | 197 | 176 | 11 | 0 | 1 | 9 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1056 | 9 | 7 | 64 | 61 |
+| **all** | 1197 | 1057 | 11 | 6 | 64 | 59 |
 
 <a id="root"></a>
 ## root
@@ -515,8 +515,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/libscreen.a` | archive | `src/lib/libscreen` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libtermlib.a` | archive | `src/lib/libtermlib` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libu8000.a` | archive | `src/lib/libu8000` | exact | ccv1 | n/a (archive) |
-| `usr/lib/lint1` | binary E711 | - | todo | D12 old, D1 slots | - |
-| `usr/lib/lint2` | binary E711 | - | todo | D12 old, D1 slots | - |
+| `usr/lib/lint1` | binary E711 | `src/cmd/lint` | partial | - | - |
+| `usr/lib/lint2` | binary E711 | `src/cmd/lint` | partial | - | - |
 | `usr/lib/llib-lc` | text | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-lc.ln` | data | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-lm` | text | `src/cmd/lint` | exact | - | - |
@@ -528,7 +528,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/macros/mmn` | text | `src/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/macros/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |
 | `usr/lib/macros/vmca` | text | `src/cmd/text/macros.d` | exact | - | - |
-| `usr/lib/makekey` | binary E707 | `src/cmd/makekey.c` | source | cc | libc.a |
+| `usr/lib/makekey` | binary E707 | `src/cmd/makekey.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/me/acm.me` | text | `src/cmd/me` | exact | - | - |
 | `usr/lib/me/chars.me` | text | `src/cmd/me` | exact | - | - |
 | `usr/lib/me/deltext.me` | text | `src/cmd/me` | exact | - | - |

@@ -11,16 +11,92 @@
 #   first line (the comment) out:               sys/times.h
 # llib-lc of the root has the comment and /*LINTLIBRARY*/ in one line, the library was made with two lines (the line numbers).
 #
+# lint1 (05/83): System III's mip (trees.c, pftn.c, scan.c, comm1.c with common, messages.c, optim.c, xdefs.c, cgram.y by
+# yacc), lerror.c, msgbuf.c, lint.c (System III's own sccs string of lint.c out), with the WEGA sccsids, ccv1 with the flags of
+# lint.mk, libc-v9; 12 blocks open in chkstr, opact, yylex, ispow2, lprt (compare/lint1/findings.json).
+# lint2 (05/83): System III's lpass2.c, lerror2.c, msgbuf2.c, mip/messages.c (headers lpass2.h, lerror.h, lmanifest,
+# mip/manifest, mip/messages.h unchanged) with the WEGA sccsids, ccv1 with the flags of lint.mk, libc-v9; one block of
+# chkcompat open (compare/lint2/findings.json).
+#
+#   make                       lint1, lint2 and the .ln files
 #   make install PREFIX=dir    install below dir/usr/lib
 
 PREFIX = /
 HEAD = ../../head
+CCV1 = ccv1
+CAS = cas
+LD = ld
+STRIP = strip
+CFLAGS = -O
+OLDV7 = -I../../head/oldv7
+LINTFLAGS = -DLINT -Imip -I. -DBUG4
+LIBC_V9 = ../../lib/libc-v9.a
+CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
+CRT0MODE =
+OFILES1 = trees.o pftn.o scan.o comm1.o messages.o optim.o xdefs.o cgram.o lerror.o msgbuf.o lint.o
+OFILES2 = lpass2.o lerror2.o messages.o msgbuf2.o
+YACC = yacc
+MFILES = macdefs mip/manifest mip/mfile1
 # the headers of the .ln files: the layouts of include/ (made from ../../head); make shipped: empty, the headers of /usr/include
 LINTINC = -I../include
 LIBS = llib-lc llib-lc.ln llib-lm llib-port llib-port.ln
 B2 = grp.h nlist.h pwd.h sgtty.h s.out.h stdio.h sys/lockblk.h sys/stat.h time.h
 NBJ = sys/timeb.h sys/utsname.h
-all: llib-lc.ln llib-port.ln
+all: lint1 lint2 llib-lc.ln llib-port.ln
+
+lint1: crt0-lint1.o $(OFILES1) $(LIBC_V9)
+	$(LD) -i -e start -o $@ crt0-lint1.o $(OFILES1) $(LIBC_V9)
+
+trees.o: mip/trees.c mip/messages.h $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/trees.c
+pftn.o: mip/pftn.c mip/messages.h $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/pftn.c
+scan.o: mip/scan.c mip/messages.h $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/scan.c
+comm1.o: mip/comm1.c mip/common $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/comm1.c
+optim.o: mip/optim.c $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/optim.c
+xdefs.o: mip/xdefs.c $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/xdefs.c
+cgram.c: mip/cgram.y
+	$(YACC) mip/cgram.y ; mv y.tab.c cgram.c
+cgram.o: cgram.c mip/messages.h $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c cgram.c
+lerror.o: lerror.c lerror.h mip/messages.h
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror.c
+msgbuf.o: msgbuf.c lerror.h mip/messages.h
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf.c
+lint.o: lint.c lerror.h lmanifest mip/messages.h $(MFILES)
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lint.c
+
+crt0-lint1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh lint1 > $@
+
+crt0-lint1.o: crt0-lint1.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-lint1.s; fi
+
+lint2: crt0-lint2.o $(OFILES2) $(LIBC_V9)
+	$(LD) -i -e start -o $@ crt0-lint2.o $(OFILES2) $(LIBC_V9)
+
+lpass2.o: lpass2.c lerror.h lmanifest lpass2.h mip/manifest
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lpass2.c
+lerror2.o: lerror2.c lerror.h lmanifest lpass2.h mip/manifest mip/messages.h
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror2.c
+messages.o: mip/messages.c mip/messages.h
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/messages.c
+msgbuf2.o: msgbuf2.c lerror.h
+	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf2.c
+
+crt0-lint2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh lint2 > $@
+
+crt0-lint2.o: crt0-lint2.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-lint2.s; fi
+
+# make shipped: the library of the guest
+/lib/libc.a:
 
 # one rule with one target (a rule with several targets would run its commands once for each of them under make -j)
 headers: $(HEAD)/stdio.h
@@ -46,8 +122,10 @@ llib-port.ln: llib-port headers llib-lc.ln
 install: all
 	mkdir -p $(PREFIX)/usr/lib
 	for f in $(LIBS) ; do cp $$f $(PREFIX)/usr/lib/$$f ; chmod 644 $(PREFIX)/usr/lib/$$f ; done
+	cp lint1 $(PREFIX)/usr/lib/lint1 ; $(STRIP) $(PREFIX)/usr/lib/lint1 ; chmod 755 $(PREFIX)/usr/lib/lint1
+	cp lint2 $(PREFIX)/usr/lib/lint2 ; $(STRIP) $(PREFIX)/usr/lib/lint2 ; chmod 755 $(PREFIX)/usr/lib/lint2
 
 clean:
-	rm -rf include ln hlint headers llib-lc.ln llib-port.ln
+	rm -rf include ln hlint headers llib-lc.ln llib-port.ln lint1 lint2 *.o crt0-lint1.s crt0-lint2.s cgram.c y.tab.c
 
 .PHONY: all install clean

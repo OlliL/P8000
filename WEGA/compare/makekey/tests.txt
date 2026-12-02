@@ -1,0 +1,45 @@
+# The cases of the corpus of makekey (compare/makekey/corpus.py); the format: host/recon/casefile.py. src = src/cmd/makekey.c
+# (System III): read(0, key, 8); read(0, salt, 2); write(1, crypt(key, salt), 13).
+
+== key-salt
+# 8 bytes of key, 2 of salt
+-- k
+secret12ab
+-- case
+step: makekey
+stdin: k
+== salt-dot
+# salt with . and /
+-- k
+password./
+-- case
+step: makekey
+stdin: k
+== short-key
+# a key of fewer than 8 characters (NUL bytes)
+-- k
+abc\000\000\000\000\000XY
+-- case
+step: makekey
+stdin: k
+== high-bits
+# bytes with the high bit
+-- k
+\377\200\177\001zzzzQQ
+-- case
+step: makekey
+stdin: k
+== short-input
+# fewer than 10 bytes: read returns what is there
+-- k
+abc
+-- case
+step: makekey
+stdin: k
+== empty
+# no input
+-- k
+
+-- case
+step: makekey
+stdin: k
