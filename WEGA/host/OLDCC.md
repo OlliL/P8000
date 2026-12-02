@@ -70,8 +70,7 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | 11/22/82 | packed | lp, lp_ban | v0p |
 | 11/24/82 | packed | shut | v1 (its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, kept as .s; scanf, ungetc, tolower, endopen 0_6: v1r) |
 | 12/06/82 | packed | dd | v1r |
-| 01/04/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1 (acctprc2 open) | v1j |
-| 01/05/83 .. 01/07/83 | packed | write, rmdir, accton | v1j |
+| 01/04/83 .. 01/07/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1, acctprc2, write, rmdir, accton | v1j |
 | 01/14/83 | packed | lex, size, hd | lex: v1l (also the libPW regcmp in regcmp; the libc of size: v1l modules); size: v1; hd (od): v1r |
 | 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, lint2, rm, ld, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one) |
 | 08/22/83 | padded | rsh (sh) | v1 (service.c of sh: vm) |
