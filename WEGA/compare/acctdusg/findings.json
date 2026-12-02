@@ -76,15 +76,16 @@
    "file": "",
    "orig": "0x021a",
    "size_orig": 404,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "ccv1r: `dl->dsk_np = dp; dl = dp;` reloads dp into r3, the original into r2 (S-REG-SCRATCH); `dl = dl->dsk_np = dp` gives the size of the original but stores r3 at once; `dl->dsk_np = dp, dl = dp` and a reload through dl no better. Phase B (codgen register choice).",
+   "note": "the link `dl->dsk_np = dp; goto set; ... set: dl = dp;` (WEGA guess; the function already has the label nocore): the label in front of dl = dp frees r2, the reload takes r2 as in the original. `while (0);` in front of it gives the same; `dl->dsk_np = dp; dl = dp;`, `dl = dl->dsk_np = dp`, an early return, a shared `dl = dp` behind the if/else: r3 (2026-12-02).",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-SCRATCH",
+    "S-ODD-FORM"
    ]
   },
   "ccount": {
@@ -123,13 +124,13 @@
    "file": "",
    "orig": "0x0498",
    "size_orig": 340,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "ccv1r: `(statb.st_mode&S_IFMT) == S_IFDIR` in r2, the original in r4 (S-REG-SCRATCH). Phase B.",
+   "note": "`nchrg && ((statb.st_size) && (statb.st_mode&S_IFMT) == S_IFDIR)` (grouped): st_size stays in rr2, the mode goes to r4 as in the original; ungrouped, nested ifs, != 0: r2 (2026-12-02).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -143,7 +144,7 @@
    "callers": [
     "0x0498"
    ],
-   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. Tried: `1L + bytes/512L`, int constants, an if with two returns (worse), parentheses: no effect. Phase B.",
+   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. Tried: `1L + bytes/512L`, int constants, an if with two returns (worse), parentheses: no effect. Phase B. 2026-12-02 (phase B): the ?: condition `bytes % 512L` keeps rr4 busy in every v1 (ldl rr2,rr4 / rmove around the divl of the then arm); the original divides in place with rr6 still taken as bytes. Tried further: != 0L, > 0L, (long), !!, (0, x), cast of the whole ?:, the arms in other forms, if with returns (3 copies), a local; `(int)(bytes % 512L)` and `&& 1` drop the copies but reload rr6 and take the result from rr6 (DIFF 6..8). Compiler (the register state behind a long ?: condition).",
    "symptoms": [
     "S-REG-RELOAD"
    ]

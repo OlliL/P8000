@@ -124,7 +124,9 @@ char *arg, *next;
 		arg++;
 	if (*arg == '-') {
 		arg++;
-		if (arg[1] == 0) {
+		if (arg[1] != 0)	/* not if (arg[1] == 0) { ... }: the value of the switch then takes r2 as in the original */
+			return(0);
+		{
 			n = 1;
 			switch (*arg) {
 			case 'b':
@@ -454,15 +456,16 @@ dostty()
 	for (p = sttyargs; *p == ' ' || *p == '\t' || *p == '\n' || *p == '\r'; p++)
 		;
 	while (i++ <= 50) {
-		if (*p == 0)
+		if (*p) {	/* not if (*p == 0) break;: the original keeps p in r2 for args[i] = p */
+			args[i] = p;
+			for (; *p; p++)
+				if (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+					break;
+			*p = 0;
+			while (*++p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+				;
+		} else
 			break;
-		args[i] = p;
-		for (; *p; p++)
-			if (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
-				break;
-		*p = 0;
-		while (*++p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
-			;
 	}
 	args[i++] = 0;
 	if ((pid = fork()) == 0) {

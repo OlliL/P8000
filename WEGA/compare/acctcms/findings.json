@@ -101,7 +101,7 @@
    "status": "open",
    "kind": "candidate",
    "callers": [],
-   "note": "ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r).",
+   "note": "ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r). 2026-12-02 (phase B): rule 051 (fcpf f0,f1) needs the right operand in a register: under v1r the conversion float->double of `p2->cm_cpu` is dropped (D63 of v1c keeps it); tried (0, x), (double)x, (float)x, *&x, -(-x) (fneg), x - y == 0, !(x != y): none loads both. ccv1c (D63) has the compare but loses main, enter, ncmp, print and the return temporary of ?: (6 functions).",
    "symptoms": [
     "S-COMP-VERSION"
    ]
@@ -113,7 +113,7 @@
    "status": "open",
    "kind": "candidate",
    "callers": [],
-   "note": "ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r).",
+   "note": "ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r). 2026-12-02 (phase B): rule 051 (fcpf f0,f1) needs the right operand in a register: under v1r the conversion float->double of `p2->cm_cpu` is dropped (D63 of v1c keeps it); tried (0, x), (double)x, (float)x, *&x, -(-x) (fneg), x - y == 0, !(x != y): none loads both. ccv1c (D63) has the compare but loses main, enter, ncmp, print and the return temporary of ?: (6 functions).",
    "symptoms": [
     "S-COMP-VERSION"
    ]

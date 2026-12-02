@@ -3,9 +3,9 @@
 # of V7addenda lpr with the WEGA sccsid). One source for five versions of the original backend.c, chosen by -D:
 #   lp       2.5 11/22/82, ccv0p, libc-v17, chrtab.c          (byte-identical)
 #   lp_ban   2.5 11/22/82 -DBANNER, ccv0p, libc-v17, chrtab.c (byte-identical)
-#   lp_nf    2.6 01/24/83 -DNF, ccv1, libc-v4, chrtab.c -DNF  (open: the register of the switch in setopt)
-#   text     2.7 03/23/83 -DTEXT, ccv1, libc-v9                (open: setopt switch, args[i] in dostty)
-#   text_nf  2.7 05/31/83 -DTEXT -DNF, ccv1, libc-v9           (open: as text)
+#   lp_nf    2.6 01/24/83 -DNF, ccv1, libc-v4, chrtab.c -DNF (byte-identical)
+#   text     2.7 03/23/83 -DTEXT, ccv1, libc-v9 (byte-identical)
+#   text_nf  2.7 05/31/83 -DTEXT -DNF, ccv1, libc-v9 (byte-identical)
 #
 #   make                       build the five programs here
 #   make install PREFIX=dir    install them to dir/usr/lib (stripped, mode 751)

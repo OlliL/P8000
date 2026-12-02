@@ -35,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (2: a source is in src, nothing built from it yet)
 - [x] spell (9800, E707) -- open (2026-12-02), to exact: the 6 open functions of findings.json (phase A/B)
-- [x] text (16948, E711) -- open (2026-12-02), to exact: ccv1 (2 blocks): the register plan of the setopt switch and of `args[i] = p` in dostty (ccv1c has the switch form, not the rest): phase B
+- [x] text (16948, E711) -- exact (2026-12-02): backend.c -DTEXT, ccv1, libc-v9; phase B source forms: setopt `if (arg[1] != 0) return(0);` in front of the switch, dostty `if (*p) { ... } else break;`
 
 ### sys3 (57: a file of the name in tmp/sys3)
 - [x] font/ftB (264, E711) -- exact (2026-12-01): V7 troff/font/ftB.c, cc -c, ld -i -s
@@ -87,7 +87,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] acct/wtmpfix (8952, E707) -- exact (2026-12-02): System III source + sccsid, ccv1q, libc-v10 extended (its missing members cut from the originals as .s); corpus 8 cases (shipped build)
 - [x] acct/fwtmp (9200, E707) -- exact (2026-12-02): System III source + sccsid, ccv1r, libc-v10 extended (its missing members cut from the originals as .s); corpus 8 cases (shipped build)
 - [x] uucp/uuclean (9752, E707) -- exact (2026-12-01): 32V uuclean.c and sdmail.c (also 3BSD, 4BSD) with the uucp modules of the tree, shipped cc, /lib/libc.a; corpus 9 cases
-- [x] acct/acctdusg (9808, E707) -- open (2026-12-02), to exact: ccv1r (4 blocks): register choice only (makdlst r2/r3, charge r4/r2, the ldl pair around divl in inblks); no source form fits (findings.json): phase B
+- [x] acct/acctdusg (9808, E707) -- open (2026-12-02), to exact: ccv1r (1 block): inblks, the ldl pair around the divl of the ?: (rr4 busy behind the long condition); makdlst (goto set) and charge (grouping) solved by source forms
 - [x] acct/acctcms (11162, E707) -- open (2026-12-02), to exact: ccv1r (12 blocks): the float compare of ccmp/kcmp and the float arguments of print in the form of ccv1c (both loaded, fcp f0,f1), the rest of ccv1r: phase B
 - [x] acct/acctprc2 (11710, E707) -- open (2026-12-02), to exact: ccv1r (7 blocks, all in enter): a float `+=` evaluates the right side before the address of ub[i] in the original; no source form fits: phase B
 - [x] acct/acctmerg (12086, E707) -- open (2026-12-02), to exact: ccv1l (6 blocks): the frames of getleast and prtacct (the temporaries of D14L at other offsets): phase B (v1l with OLD_D1R?)
@@ -105,10 +105,10 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] ex2.13preserve (10124, E707) -- exact (2026-12-02): src/cmd/ex/expreserve.c (Plexus, WEGA sccsid), ccv0 without -O, libc-v11 (extended), two unreferenced labels (S-REG-RELOAD)
 - [x] atrun (10128, E707) -- open (2026-12-02), to exact: ccv0 (2 blocks): main, the sixth argument of sscanf goes through a temporary (every compiler; codgen argplace regs < 1 with su 2); innum of doscan 0_5 (the parameters kept in their registers as v0p, without D3AW: no compiler has it): phase B. libc-v1 extended (scanf 0_3, doscan 0_5, nice, setgid); corpus 5 cases (shipped build)
 - [ ] ex2.13recover (11170, E707) -- open (2026-12-02), to exact: src/cmd/ex/exrecover.c (Plexus) + sccsid; (1) libc: needs cuexit < ctime 0_2 < getenv and qsort behind isatty, libc-v11 cannot (ex needs getenv < cuexit, measured), no other version fits: a new libc: open (owner 2026-12-02); (2) `eq(argv[1], "-r")`: every compiler (the shipped cc too) jumps to false for the string constant in `&&`, the original calls strcmp (both "-r" in its data): phase B (owner 2026-12-02); (3) own code ccv0p -O nearest (ccv0: parameter reloads in 6 functions)
-- [x] lp_nf (16488, E711) -- open (2026-12-02), to exact: ccv1 (1 block): the register plan of the setopt switch, as text: phase B
-- [x] text_nf (16948, E711) -- open (2026-12-02), to exact: as text (2 blocks, the same cause): phase B
+- [x] lp_nf (16488, E711) -- exact (2026-12-02): backend.c -DNF, ccv1, libc-v4; setopt as text
+- [x] text_nf (16948, E711) -- exact (2026-12-02): backend.c -DTEXT -DNF, ccv1, libc-v9; setopt and dostty as text
 - [x] lp_ban (17082, E711) -- exact (2026-12-02): backend.c -DBANNER, ccv0p, libc-v17
-- [x] lint2 (19094, E711) -- open (2026-12-02), to exact: ccv1 (1 block): a scratch register in chkcompat (r.l.decflag in r2, ours r3): phase B
+- [x] lint2 (19094, E711) -- exact (2026-12-02): System III lint pass 2, ccv1, libc-v9; chkcompat: the multiply-declared test as `if( !(q->decflag&LDI) ) ; else if( ... )`
 - [ ] uucp/uucico (51186, E707) -- started (2026-12-02): base 3BSD (cico conn cntrl pk0 pk1 gio pkon anlwrk gnsys gnxseq imsg sysacct systat + the modules of uux, the order of the 3BSD makefile; setret.h for setjmp.h), shipped cc, /lib/libc.a; masked equal but 28 functions: main (2822 against 2392), cleanup, timeout, startup, gdial, direct, login, expect, sendthem, genbrk, a new function at 0x32b8 (290; stty: "RETURN FROM STTY", uusetty), pkcntl, pkaccept, pkread, pkwrite, pkoutput, pkclose, pkgetpack, pkdata, pkcget, gwrmsg, grdmsg, gwrdata, grddata, grdblk, cmtseq, imsg, callok; two new 12-byte functions (0xdfe, 0x1f96). The pk0/pk1/gio of System III fit worse than those of 3BSD
 - [x] lint1 (63820, E711) -- open (2026-12-02), to exact: ccv1 (12 blocks in chkstr, opact, yylex, ispow2, lprt): block order and scratch registers (long temporaries through rr4): phase B
 

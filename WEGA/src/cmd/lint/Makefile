@@ -15,8 +15,8 @@
 # yacc), lerror.c, msgbuf.c, lint.c (System III's own sccs string of lint.c out), with the WEGA sccsids, ccv1 with the flags of
 # lint.mk, libc-v9; 12 blocks open in chkstr, opact, yylex, ispow2, lprt (compare/lint1/findings.json).
 # lint2 (05/83): System III's lpass2.c, lerror2.c, msgbuf2.c, mip/messages.c (headers lpass2.h, lerror.h, lmanifest,
-# mip/manifest, mip/messages.h unchanged) with the WEGA sccsids, ccv1 with the flags of lint.mk, libc-v9; one block of
-# chkcompat open (compare/lint2/findings.json).
+# mip/manifest, mip/messages.h unchanged) with the WEGA sccsids, ccv1 with the flags of lint.mk, libc-v9; byte-identical
+# (chkcompat: the multiply-declared test as `if( !(q->decflag&LDI) ) ; else if( ... )`, compare/lint2/findings.json).
 #
 #   make                       lint1, lint2 and the .ln files
 #   make install PREFIX=dir    install below dir/usr/lib

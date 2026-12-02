@@ -83,13 +83,14 @@
    "file": "lpass2.c",
    "orig": "0x02e6",
    "size_orig": 466,
-   "status": "open",
+   "status": "exact",
    "callers": [
     "0x0122"
    ],
-   "note": "ccv1 (v1q, v1r the same): in `(q->decflag&LDI) && (r.l.decflag&(LDI|LIB))` the original loads r.l.decflag into r2, ours into r3 (S-REG-SCRATCH); tried: != 0, the order of the operands, the masks swapped, two ifs. Phase B.",
+   "note": "the multiply-declared test written `if( !(q->decflag&LDI) ) ; else if( r.l.decflag&(LDI|LIB) )` (System III: `(q->decflag&LDI) && (r.l.decflag&(LDI|LIB))`): with the empty then part codgen takes r2 for r.l.decflag as the original does; `&&`, two nested ifs, != 0, swapped operands keep q in r2 and take r3. A goto past the test gives the same bytes (2026-12-02).",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-SCRATCH",
+    "S-ODD-FORM"
    ]
   },
   "lastone": {

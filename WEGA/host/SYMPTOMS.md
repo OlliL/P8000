@@ -172,7 +172,8 @@ Examples (5, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checka
 
 ### S-REG-SCRATCH  the same code with another scratch register (r2 against r3, rr2 against rr4)
 Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
-  weight, D2, parentheses, grouping, &&, ||, nested if, comma, switch value, RKTEMP, r2 busy, stored last
+  weight, D2, parentheses, grouping, &&, ||, nested if, comma, switch value, RKTEMP, r2 busy, stored last, early return,
+  else break, empty then, goto, jump out, temp of the switch
 Seen: one instruction or a few take another register; the rest is equal.
 Cause: the register choice of codgen (`OLDCC.md`, D2) and what codgen still knows of a register at that point.
 Remedy, in this order:
@@ -189,6 +190,14 @@ Remedy, in this order:
      registers (doprnt conv_int).
   7. `... ANDF (off-(base=...) < ... ANDF off >= base)` keeps off in its pair (adb stfind, findsym); `if ((a || b) &&
      c) ... else if` (perror 0_2).
+  8. A conditional jump out of the block in place of a nested block or `&&` (v1): the register the condition
+     loaded is free again, while its value stays known (the next value takes r2, the name is copied out first):
+     `if (arg[1] != 0) return(0); { switch ... }` for `if (arg[1] == 0) { switch ... }` (backend setopt: the switch
+     value in r2); `if (!a) ; else if (b)` (or a goto past it) for `if (a && b)` (lint2 chkcompat); the other way round
+     `if (*p) { ... } else break;` for `if (*p == 0) break;` keeps p known in r2 (backend dostty). Try both directions;
+     the neighbour version (v1c: D2CT, D3H) shows the same picture in one function but breaks others.
+     A label in front of the statement frees the registers too (acctdusg makdlst: `goto set; ... set: dl = dp;`,
+     `while (0);` the same).
 Examples (36, generated): adb stfind, adb getreg, adb findsym, cas opmatch, cas symtype, cas asmword, chkin readchk,
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
@@ -314,6 +323,9 @@ Remedy:
   13. `lseek(fd, boff + (long)OFF(req, rq_state), 0)` with a long global `boff` gives `ld r3,#K; sub r3,#M; ld r5,r3; exts
      rr4; addl rr4,boff` (the long on the left, the cast sum in rr4); `(long)OFF(...) + boff` goes via rr6 and `ldl rr4,rr6`
      (dqueuer backmgr).
+  Limit: an assignment operator (`x += e`) takes the address of x first when its need su is larger than that of e
+     (codgen setasop `sul > sur`); a float e loaded from memory has su 0, so `ub[i].f += (double)l/c` cannot get the
+     right side first by a source form (acctprc2 enter).
 Examples (24, generated): cas stalloc, cas italloc, cas namalloc, cas stabp, cas itabp, cas exprval, cas symadjust, cas
 
 ### S-EXPR-CALL  a call, its arguments and its value

@@ -48,7 +48,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "ccv1r (best of all old compilers: 7 blocks, all here): `ub[i].ut_cpu[k] += MINT(...)` and the kcore lines: the original evaluates the right side (fldil, fdivd) before the address of ub[i] (ld r3,r13; mult), ccv1r the address first. Tried: `= ub[i].x + MINT()`, `= MINT() + ub[i].x`, `register i` (no effect). Phase B: the order of a float assignment operator in codgen.",
+   "note": "ccv1r (best of all old compilers: 7 blocks, all here): `ub[i].ut_cpu[k] += MINT(...)` and the kcore lines: the original evaluates the right side (fldil, fdivd) before the address of ub[i] (ld r3,r13; mult), ccv1r the address first. Tried: `= ub[i].x + MINT()`, `= MINT() + ub[i].x`, `register i` (no effect). Phase B: the order of a float assignment operator in codgen. 2026-12-02 (phase B): codgen setasop takes the left address first when sul > sur; the left `ub[i].ut_cpu[k]` has su 2 (mult), the right `((double)p->pt_cpu[k])/3600.` su 0 (fldil from memory), so no source form of the right side turns the order without other code: the su of the old compiler.",
    "symptoms": [
     "S-EXPR-ORDER"
    ]
