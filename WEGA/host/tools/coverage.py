@@ -53,7 +53,7 @@ def files(root):
     for dp, dn, fn in os.walk(root):
         for f in fn:
             p = os.path.join(dp, f)
-            if os.path.isfile(p):
+            if os.path.isfile(p) and p[len(root):].lstrip('/') not in ('.complete', '.wegafs-manifest.tsv'):
                 out.append(os.path.relpath(p, root))
     return sorted(out)
 

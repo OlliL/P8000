@@ -9,6 +9,7 @@
 #              link, unlink, sync (07/82: fakcu behind cuexit added, the _cleanup of exit for programs without stdio; owner 2026-11-30),
 #              spellprog (07/82: tolower 0_2 alone in place of toupper 0_1, which no other user of v1 calls; owner 2026-12-01)
 #              makekey (07/82: crypt 0_2 behind cuexit, cut from makekey as .s; no other user of v1 links crypt; 2026-12-02)
+#              echo (08/82: putchar 0_1 in front of freopen added; no other v1 user links it; owner 2026-12-03)
 #   libc-v2.a  cpp (12/82), clist
 #   libc-v3.a  size, od, lex (01/83; lex: atoi 0_3, calloc 0_2)
 #   libc-v4.a  strip (01/83), su (02/83; the members of passwd too), nice, time (01/83), ed (01/83: fakcu, strncpy 0_2,
@@ -44,7 +45,7 @@
 #              fltioc 0_2, freopen 0_2, fseek 0_4, fgets 0_3, rew, ftell 0_4 in front of rdwr, atof, ecvt 0_2, pow10 0_1 behind ungetc, ctime 0_4, getenv 0_3, atoi 0_4
 #              behind cuexit, calloc 0_4 behind length, mktemp 0_3, qsort 0_1 behind isatty, strncmp 0_2 in front of strcpy, strncpy
 #              in front of strlen, getpid behind fstat, time behind stat (the new versions cut as .s); 2026-12-02
-#   libc-v11.a mkstr (11/82), cat (10/82), echo (08/82), ex (10/82; its members as in libc-v1, but length 0_3)
+#   libc-v11.a mkstr (11/82), cat (10/82), ex (10/82; its members as in libc-v1, but length 0_3)
 #              ex2.13preserve (10/82): getpwuid 0_2, getpwent 0_2, popen 0_2 (popen.c by ccv0), fgets 0_2, fdopen 0_2, atoi 0_1,
 #              chown, dup2 added (no v11 user links them; 2026-12-02)
 #   libc-v12.a chkin (09/83): the shipped libc.a (../libc) with printf and doprnt 0_4 in their places
@@ -76,7 +77,7 @@ LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-
 
 all: $(LIBS)
 
-LIBv1 = freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o rew/0_1.o readsym/0_1.o rdwr/0_3.o system/0_1.o fopen/0_1.o fdopen/0_2.o fputs/0_1.o puts/0_1.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
+LIBv1 = putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o rew/0_1.o readsym/0_1.o rdwr/0_3.o system/0_1.o fopen/0_1.o fdopen/0_2.o fputs/0_1.o puts/0_1.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
 	 ../libc/build/nonseg/ffltioc.o ungetc/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
 	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o crypt/0_2.o ../libc/build/nonseg/fakcu.o ../libc/build/nonseg/abort.o ctime/0_2.o \
 	 abs/0_1.o execvp/0_1.o getenv/0_1.o atoi/0_1.o sleep/0_1.o atol/0_2.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_2.o malloc/0_3.o errlst/0_2.o isatty/0_1.o \

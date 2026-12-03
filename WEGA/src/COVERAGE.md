@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 186 | 4 | 0 | 0 | 7 |
+| [usr/lib](#usr-lib) | 197 | 187 | 3 | 0 | 0 | 7 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1067 | 4 | 6 | 63 | 57 |
+| **all** | 1197 | 1068 | 3 | 6 | 63 | 57 |
 
 <a id="root"></a>
 ## root
@@ -71,7 +71,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/diff` | binary E711 | `src/cmd/diff.c` | exact | ccvm | libc.a |
 | `bin/dog` | binary E707 | `src/cmd/dog.c` | exact | ccv1 | libc-v6.a |
 | `bin/du` | binary E707 | `src/cmd/du.c` | exact | ccvm | libc.a |
-| `bin/echo` | binary E707 | `src/cmd/echo.c` | exact | ccv0 | libc-v11.a |
+| `bin/echo` | binary E707 | `src/cmd/echo.c` | exact | ccv0 | libc-v1.a |
 | `bin/echo2` | binary E707 | `src/cmd/echo2.c` | exact | ccv0 | libc-v1.a |
 | `bin/ed` | binary E707 | `src/cmd/ed` | exact | ccv1 | libc-v4.a |
 | `bin/edit` | binary E711 | `src/cmd/ex` | exact | ccv0a, cc | libtermlib-v1.a, libc-v11.a |
@@ -133,7 +133,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/stty` | binary E707 | `src/cmd/stty.c` | exact | cc | libc-v15.a |
 | `bin/su` | binary E707 | `src/cmd/su.c` | exact | ccv1 | libc-v4.a |
 | `bin/sum` | binary E707 | `src/cmd/sum.c` | exact | ccv0 | libc-v1.a |
-| `bin/sync` | binary E707 | `src/cmd/sync.c` | exact | cc | libc-v1.a |
+| `bin/sync` | binary E707 | `src/cmd/sync.c` | exact | ccv0 | libc-v1.a |
 | `bin/tail` | binary E707 | `src/cmd/tail.c` | exact | ccv0 | libc-v1.a |
 | `bin/tar` | binary E707 | `src/cmd/tar.c` | exact | cc | libc.a |
 | `bin/tee` | binary E707 | `src/cmd/tee.c` | exact | ccv1 | libc-v4.a |
@@ -161,10 +161,10 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `etc/GETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
-| `etc/INIT` | binary E707 | `src/cmd` | exact | cc | libc.a |
+| `etc/GETTY` | binary E711 | `src/cmd/GETTY.c` | exact | cc | libc.a |
+| `etc/INIT` | binary E707 | `src/cmd/INIT.c` | exact | cc | libc.a |
 | `etc/UGETT1` | text | `src/cmd/UGETT1.sh` | exact | - | - |
-| `etc/UGETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
+| `etc/UGETTY` | binary E711 | `src/cmd/UGETTY.sh` | exact | - | - |
 | `etc/adduser` | text | `src/cmd/adduser.sh` | exact | - | - |
 | `etc/checklist` | text | `src/etc/checklist` | exact | - | - |
 | `etc/chmog` | binary E707 | `src/cmd/chmog.c` | exact | ccv1 | libc-v6.a |
@@ -562,7 +562,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/slibscreen.a` | archive | `src/lib/libscreen` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibtermlib.a` | archive | `src/lib/libtermlib` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibu8000.a` | archive | `src/lib/libu8000` | exact | sccv1 | n/a (archive) |
-| `usr/lib/spell` | binary E707 | `src/cmd/spell` | partial | cc | libc-v1.a |
+| `usr/lib/spell` | binary E707 | `src/cmd/spell` | partial | ccv0 | libc-v1.a |
 | `usr/lib/suftab` | data | `src/cmd/text/roff.d` | exact | cc | - |
 | `usr/lib/tabset/std` | data | `src/cmd/tabset` | exact | - | - |
 | `usr/lib/tabset/vt100` | data | `src/cmd/tabset` | exact | - | - |

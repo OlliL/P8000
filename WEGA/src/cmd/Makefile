@@ -252,8 +252,8 @@ cat: crt0-cat.o cat.o $(LIBC_V11)
 
 echo.o: echo.c
 	$(CCV0) $(CFLAGS) -c echo.c
-echo: crt0-echo.o echo.o $(LIBC_V11)
-	$(LD) -e start -o $@ crt0-echo.o echo.o $(LIBC_V11)
+echo: crt0-echo.o echo.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-echo.o echo.o $(LIBC_V1)
 
 cmp.o: cmp.c
 	$(CCVM) $(CFLAGS) -c cmp.c
