@@ -2987,3 +2987,21 @@ the chain and `goto next` at the end of the best block give the layout. Strictly
   moved to codgen/oldcc.h (OLD_V1J, OLD_V1L), as vl, vk, vc (owner).
 - Switches without a witness (matrix 2026-12-02) removed: v1j OLD_D67; v1l OLD_D62, D63, D69, D70, D72, D73, D74 (v1l is
   again D14Q, D3, D14L, D67, D3O, D67S). Together without effect too (all users measured).
+
+## spell (usr/lib/spell, ccv0), increment 168 phase B (2026-12-03)
+- Source forms (spell.c of V7 with the WEGA sccsid and System III spell.h; `an`, `ize`, `y_to_e`, `bility`, `skipv`, `vowel`):
+  the 7 spell.c variants of the unix-history-archive (V7, 3BSD, Ultrix-3.1, 4.x BSD): none better than V7; `ize`: 14 prefixes
+  (`L:`, `if(0) ep=0;`, `goto L; L:`, ...) times 9 statement forms and 15 declaration variants (`char ep[]`, `unsigned char *`,
+  `register`, ...): none below 7 blocks; `vowel`: 10 forms (ternary, `if` in front, register, char parameter, ...): none better.
+  Found: `an` with braces around `return(0)` (the then part is a block): `a` and `lev` are reloaded as in the original (7 -> 6).
+- Trace (KDBG in codgen, copy in a scratch tree): `ize`, `y_to_e`, `bility` (`*ep++ = 'e'` first statement): in the original `ep`
+  comes from its frame home, `lev` stays known. The OLD_D3K rule "a parameter the statement assigns to is forgotten at its
+  start" applied to an assignment to the name only; extended to the operand of a `++`/`--` in the statement (reader3.c `d3kincr`,
+  v0 only). `skipv` (`vowel(*s)` behind `s>=word&&`): original `ldb rl7,@r7`, ours `ld r2,r7; ldb rl7,@r2`: the rule "a
+  parameter wanted in its own register is taken as it is" (match3.c, OLD_D2C) only saw a NAME; the child of an indirection is
+  a REG by then (offstar): the rule now takes that REG too (v0, not D3KC). spellprog 6 -> 2 blocks; bench of v0 unchanged
+  (162, same 145, 234 lines); checkall -b ALL OK (1068 files identical).
+- Open: `vowel` (2 blocks): in the original the block of the switch head stands behind `call tolower` and the false arm of the
+  ternary (`ld r2,0(r15); jr`) behind the `jp @r2`. popt trace (TRACE build of the v0 popt): codemove moves the head (L412) at the
+  join of the arms (`ld r2,r2; jpr L412`, jlen 1); the original moved it at the jump of the true arm. See
+  compare/spellprog/SWITCH_CANDIDATES.md K1.
