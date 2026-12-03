@@ -206,7 +206,9 @@ crt0-sync.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-sync.o: crt0-sync.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-sync.s; fi
 
+# sync: ccv0, libc-v1 (byte-identical with cc; make shipped: CCV0=cc)
 sync.o: sync.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c sync.c
 sync: crt0-sync.o sync.o $(LIBC_V1)
 	$(LD) -o $@ -e start crt0-sync.o sync.o $(LIBC_V1)
 
