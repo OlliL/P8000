@@ -245,8 +245,9 @@ clist.o: clist.c
 clist: crt0-clist.o clist.o $(LIBC_V2)
 	$(LD) -e start -o $@ crt0-clist.o clist.o $(LIBC_V2)
 
+# cat, mkstr: ccv0p (byte-identical with ccv0 too; 10/82, 11/82 next to lp, lp_ban 11/22/82)
 cat.o: cat.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c cat.c
+	$(CCV0P) $(CFLAGS) $(OLDV7) -c cat.c
 cat: crt0-cat.o cat.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-cat.o cat.o $(LIBC_V11)
 
@@ -706,7 +707,7 @@ find: crt0-find.o find.o $(LIBC_V7)
 	$(LD) -e start -o $@ crt0-find.o find.o $(LIBC_V7)
 
 mkstr.o: mkstr.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c mkstr.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c mkstr.c
 mkstr: crt0-mkstr.o mkstr.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-mkstr.o mkstr.o $(LIBC_V11)
 
