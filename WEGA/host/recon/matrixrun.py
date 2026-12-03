@@ -52,6 +52,8 @@ from sout import SOut   # noqa: E402
 import z8k              # noqa: E402
 
 OUTDIR = os.path.join(HERE, 'matrix')
+# a variant that links but cannot run: the text of a nonsegmented program over 65280 bytes gets sg_code 0 (ld) and the pass hangs
+NOROOM = {'OLD_DNR': 'the text of the vc scodgen is over 65280 bytes without it (sg_code 0): it hangs'}
 STAGE_ORDER = ['cas', 'popt', 'codgen', 'cparse', 'gopt', 'cpp']
 
 
@@ -370,6 +372,8 @@ def run(argv):
         (sw, bl), _ = item
         passes = {}
         for k in bl:
+            if sw in NOROOM and B[k]['dir'].endswith('segvc'):
+                return item, None, '%s: %s' % (B[k]['dir'], NOROOM[sw])
             try:
                 p, e = make_variant(b, tree, B[k], sw)
             except Exception as x:          # one variant, not the run

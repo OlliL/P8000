@@ -965,7 +965,9 @@ take f0, f1, f2, f3, not f0, f1, f0, f1). Every other build is byte-identical wi
 - vc `OLD_DNR` (scodgen; regs3.c, reader3.c): the register records of gopt (F R S T, only with -O3 and -O5, which no build
   of the tree uses) are not read, their code (fcmd, rcmd, scmd, tcmd, memname, findtemp) is left out for room: the text of
   the vc scodgen is near 64 KiB (section 2, the old scc of cas). It has no witness and needs none: it changes no output of
-  the tree.
+  the tree. Measured (text sum of the objects): 63920 bytes with, 65520 without. ld rounds the header text size to
+  (tsize+255)&0xff00, so above 65280 sg_code is 0 and the program hangs: without DNR the vc scodgen does not run
+  (the matrix lists it as "does not build alone").
 
 ## 4 Objects and their differences
 

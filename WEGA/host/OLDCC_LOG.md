@@ -3012,3 +3012,10 @@ the chain and `goto next` at the end of the best block give the layout. Strictly
   `jpr L412`, which iterate turns, and codemove moves the head there. The `ld r2,r2` is codgen output (match, ASSIGN REG REG):
   `OLD_D6S` (so far v0p, vc) prints nothing; moved from the v0p block of `oldcc.h` to the v0 block (v0p, v0a, vc follow). popt is
   unchanged. spellprog byte-identical (9800 bytes); checkall -b: only spell out of OPEN.
+
+## scodgen size, OLD_DNR (2026-12-04)
+
+Measured with a patched ld (text sum): fd667285 63762 with / 65362 without DNR; before d3kforget 63988 / 65588; now 63920 / 65520.
+ld writes tsize as (tsize+255)&0xff00: above 65280 the header text is 0 (sg_code 0) and the program hangs (all 62 sccvc modules,
+60 s timeout). The DNR-less variant hung before the d3k/REG commits too. `d3kforget` (reader3.c) merges two loops (-68 bytes).
+Matrix: OLD_DNR marked "does not build alone" (matrixrun.py NOROOM); matrix timeout 60 s (MATRIX_TIMEOUT); all tables regenerated.

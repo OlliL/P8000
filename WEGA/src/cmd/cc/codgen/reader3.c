@@ -572,19 +572,25 @@ p2compile(p)
 }
 
 #if defined(OLD_D3K) && !defined(OLD_D3KC)
-/* v0: a parameter a ++ or -- of the statement changes is not known in its register from its start on (spell ize `*ep++ = 'e'`) */
+/* v0: a parameter the statement changes (assigns to, ++ or --) is not known in its register from its start on (spell ize `*ep++ = 'e'`) */
+static void
+d3kforget(q)
+	register NODE *q;
+{
+	register struct rs *n;
+
+	if (q->in.op == NAME && q->in.sname && q->in.sname->sclass == PARAM)
+		for (n = rsuse; n; n = n->next)
+			if (n->sym == q->in.sname)
+				n->sym = 0;
+}
+
 static void
 d3kincr(p)
 	register NODE *p;
 {
-	register struct rs *n;
-
-	if (p->in.op == INCR || p->in.op == DECR) {
-		if (p->in.left->in.op == NAME && p->in.left->in.sname && p->in.left->in.sname->sclass == PARAM)
-			for (n = rsuse; n; n = n->next)
-				if (n->sym == p->in.left->in.sname)
-					n->sym = 0;
-	}
+	if (p->in.op == INCR || p->in.op == DECR)
+		d3kforget(p->in.left);
 	switch (optype(p->in.op)) {
 	case BITYPE:
 		d3kincr(p->in.right);
@@ -631,14 +637,8 @@ delay(p)
 #endif
 #if defined(OLD_D3K) && !defined(OLD_D3KC)
 	d3kincr(p);
-	/* v0: a parameter the statement assigns to is not known in its register from its start on */
-	if (p->in.op == ASSIGN && p->in.left->in.op == NAME && p->in.left->in.sname && p->in.left->in.sname->sclass == PARAM) {
-		register struct rs *n;
-
-		for (n = rsuse; n; n = n->next)
-			if (n->sym == p->in.left->in.sname)
-				n->sym = 0;
-	}
+	if (p->in.op == ASSIGN)
+		d3kforget(p->in.left);
 #endif
 #ifdef OLD_D70
 	/* v1j: the idle word register that holds the name the statement assigns to goes back to the free list at its start
