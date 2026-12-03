@@ -4,8 +4,8 @@
 NAME is the library without the s of the segmented one, e.g. libm: it takes lib/libm.a and lib/slibm.a (or usr/lib/...), as
 many of them as the WEGA root has (WEGA=dir names the root; OLDROOT the old compilers, default tmp/oldroot). In order:
   1. the members of each archive (war.py), and Library.SC: the SCCS lines of the sources, with their dates;
-  2. the source of each member, from System III (tmp/sys3/usr/src/lib/NAME), else 2.11BSD (usr.lib/NAME), else 4.4BSD-Lite
-     (usr/src/lib/NAME; BSD=dir names the directory of both trees): STEM.c or .s (STEM: the member without .o, and without
+  2. the source of each member, from System III (tmp/sys3/usr/src/lib/NAME), else every release of the
+     unix-history-archive that has a directory NAME (UNIX_ARCHIVE=dir; V7, 3BSD ... 4.4BSD first): STEM.c or .s (STEM: the member without .o, and without
      the .s of a segmented member such as main.s.o); a member without one is named (it needs a source by hand, or is skipped);
   3. per member every compiler of its kind (nonsegmented: cc, ccv1, ccv1c, ccv1l, ccv1j, ccv1r, ccv0, ccv0a, ccv0p, ccvl; segmented: scc, sccv1, sccv1c,
      sccvk, sccvl, sccvc), with and without -O, with the guest's headers and with the stdio.h of src/head/oldv7 and
@@ -34,22 +34,52 @@ import war  # noqa: E402
 ROOT = paths.WEGA_ROOT
 OLD = paths.OLDROOT
 SYS3 = os.path.join(REPO, 'tmp', 'sys3', 'usr', 'src', 'lib')
-BSD = paths.BSD
-ALIAS = {'libtermlib': ['libtermlib', 'libterm', 'libtermcap']}	# the same library under another name in BSD
+ARCHIVE = paths.UNIX_ARCHIVE
+ALIAS = {'libtermlib': ['libtermlib', 'libterm', 'libtermcap']}	# the same library under another name in the archive
+
+
+# the releases of the archive in the order they are searched: those closest to WEGA (System III, 1980s BSD, V7) first, the rest after
+RELEASES = ['V7', 'V7M', '32V', '3BSD', '4BSD', '2.9BSD', '2.11BSD', '4.1cBSD', '4.2BSD', '4.3BSD', '4.3BSD-UWisc', '4.3BSD-Tahoe', '4.3BSD-Reno',
+            'Net2', '4.4BSD', 'V8', 'V9', 'V10', 'Ultrix-3.1', 'SunOS-4.1.4']
+NOISE = ('regress', 'compat', 'test', 'tests', 'doc', 'contrib')		# directories of the archive that are not library sources
+_ARCH = {}
+
+
+def archive_dirs(name):
+    """every directory named NAME in the unix-history-archive (UNIX_ARCHIVE), per release in the order of RELEASES, then the other releases by
+    name; the outermost of NAME/NAME only; found once by a walk of at most six levels"""
+    if name in _ARCH:
+        return _ARCH[name]
+    out = []
+    if os.path.isdir(ARCHIVE):
+        rel = [r for r in RELEASES if os.path.isdir(os.path.join(ARCHIVE, r))]
+        rel += sorted(r for r in os.listdir(ARCHIVE) if r not in rel and os.path.isdir(os.path.join(ARCHIVE, r)) and not r.startswith('.')
+                      and r not in ('scripts', 'LICENSES'))
+        for r in rel:
+            top = os.path.join(ARCHIVE, r)
+            for dp, dn, fn in os.walk(top):
+                depth = dp[len(top):].count(os.sep)
+                dn[:] = sorted(d for d in dn if d not in NOISE and d != name) if depth < 5 else []
+                if depth < 5 and name in os.listdir(dp) and os.path.isdir(os.path.join(dp, name)):
+                    out.append(os.path.join(dp, name))
+    _ARCH[name] = out
+    return out
 
 
 def roots(name):
-    """the directories that may hold the sources of library NAME, in this order: System III, 2.11BSD, 4.4BSD-Lite (owner 2026-11-18)"""
+    """the directories that may hold the sources of library NAME, in this order: System III, then the unix-history-archive (UNIX_ARCHIVE:
+    every release that has a directory NAME), then src/lib/NAME of the checkout when no tree has one"""
     out = []
     for n in ALIAS.get(name, [name]):
-        for d in (os.path.join(SYS3, n), os.path.join(BSD, '2.11BSD', 'usr.lib', n), os.path.join(BSD, '2.11BSD', 'lib', n),
-                  os.path.join(BSD, '4.4BSD-Lite', 'usr', 'src', 'lib', n)):
+        for d in [os.path.join(SYS3, n)] + archive_dirs(n):
             if os.path.isdir(d) and d not in out:
                 out.append(d)
     own = os.path.join(W, 'src', 'lib', name)		# no tree has one: the sources written from the objects (libscreen)
     if not out and os.path.isdir(own) and any(f.endswith('.c') for f in os.listdir(own)):
         out.append(own)
     return out
+
+
 EMU = os.path.join(W, 'host', 'z8k-emu', 'z8k-emu')
 NONSEG = [('cc', ROOT), ('ccv1', OLD), ('ccv1c', OLD), ('ccv1l', OLD), ('ccv1j', OLD), ('ccv1r', OLD), ('ccv0', OLD), ('ccv0a', OLD), ('ccv0p', OLD), ('ccvl', OLD)]
 SEG = [('scc', ROOT), ('sccv1', OLD), ('sccv1c', OLD), ('sccvk', OLD), ('sccvl', OLD), ('sccvc', OLD)]
@@ -92,9 +122,10 @@ def find_source(name, stem, bases=None):
 
 
 def short(p):
-    for pre, tag in ((SYS3 + '/', 'sys3:'), (os.path.join(BSD, '2.11BSD') + '/', '2.11BSD:'), (os.path.join(BSD, '4.4BSD-Lite') + '/', '4.4BSD:')):
-        if p.startswith(pre):
-            return tag + p[len(pre):]
+    if p.startswith(SYS3 + '/'):
+        return 'sys3:' + p[len(SYS3) + 1:]
+    if p.startswith(ARCHIVE + '/'):
+        return p[len(ARCHIVE) + 1:]
     return p
 
 
@@ -195,7 +226,7 @@ def main():
     if not ars:
         sys.exit('no archive %s.a in lib or usr/lib of %s' % (name, ROOT))
     if not roots(name):
-        print('RESULT:   skipped: no source directory for %s (System III, 2.11BSD, 4.4BSD-Lite, src/lib/%s)' % (name, name))
+        print('RESULT:   skipped: no source directory for %s (System III, the unix-history-archive, src/lib/%s)' % (name, name))
         return
     print('SOURCES:  ' + ', '.join(roots(name)))
     os.makedirs(dst, exist_ok=True)
@@ -247,7 +278,7 @@ def main():
             # the source under WEGA's name (the member's: Library.SC names them so), and compiled under it (the object holds it)
             local = os.path.join(dst, stem + src[-2:])
             if not os.path.exists(local):
-                shutil.copyfile(src, local)		# not the mode: the BSD trees are read-only
+                shutil.copyfile(src, local)		# not the mode: the trees of the archive are read-only
                 os.chmod(local, 0o644)
             res = best(local, m['body'], seg, tmp)
             if not res:

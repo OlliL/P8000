@@ -16,7 +16,7 @@
 #   RECON_TMP    scratch of the recon tools
 #   MATRIX_LOG   the build log of the matrix (host/recon/oldcc.sh matrix log)
 #   SYS3SRC, SYS3LIBC   usr/src/cmd and usr/src/lib/libc of the System III tree
-#   BSD          the directory with the 2.11BSD and 4.4BSD-Lite trees (library sources where System III has none)
+#   UNIX_ARCHIVE the unix-history-archive (all UNIX releases; library sources where System III has none)
 #   MAME_ROMS8   the ROMs of the P8000 for MAME
 if [ -z "$REPO" ]; then
 	REPO=`cd "\`dirname "$0"\`/../.." && pwd`
@@ -42,13 +42,13 @@ fi
 [ -n "$MATRIX_LOG" ] || MATRIX_LOG=$WORK/wega_matrix_log
 [ -n "$SYS3SRC" ] || SYS3SRC=$P8000/tmp/sys3/usr/src/cmd
 [ -n "$SYS3LIBC" ] || SYS3LIBC=$P8000/tmp/sys3/usr/src/lib/libc
-[ -n "$BSD" ] || BSD=$P8000/tmp/Operating_Systems
+[ -n "$UNIX_ARCHIVE" ] || UNIX_ARCHIVE=$HOME/git/unix-history-archive
 [ -n "$MAME_ROMS8" ] || MAME_ROMS8=$HOME/Downloads/P8000/mame/roms
-export REPO P8000 WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC BSD MAME_ROMS8
+export REPO P8000 WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8
 unset _pu _pm
 case "${PATHS_MODE-}" in
 print)
-	for _n in REPO P8000 WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC BSD MAME_ROMS8; do
+	for _n in REPO P8000 WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8; do
 		eval "echo $_n=\$$_n"
 	done ;;
 conf)
