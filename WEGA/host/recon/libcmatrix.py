@@ -19,6 +19,7 @@ make -C src/lib/oldlibc and src/lib/oldslibc first. Output: host/LIBC_MEMBERS.md
 import glob
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +30,8 @@ TOP = LP.TOP
 OLDSLIBC = os.path.join(TOP, 'src', 'lib', 'oldslibc')
 SLIBCOBJ = os.path.join(TOP, 'src', 'lib', 'libc', 'build', 'seg')
 COVERAGE = os.path.join(TOP, 'src', 'COVERAGE.md')
+# the complete root of WEGA of this host (macOS: with getty, GETTY, init, INIT)
+WROOT = subprocess.check_output(['sh', os.path.join(TOP, 'host', 'tools', 'wegaroot.sh')], universal_newlines=True).strip()
 
 
 def norm(t):
@@ -141,7 +144,7 @@ def libs_seg():
 
 def shipped_order(seg):
     """the member names of the shipped /lib/libc.a or /lib/slibc.a in archive order"""
-    arch = os.path.join(LP.WEGA, 'lib', 'slibc.a' if seg else 'libc.a')
+    arch = os.path.join(WROOT, 'lib', 'slibc.a' if seg else 'libc.a')
     return [m['name'].strip()[:-2] for m in LP.war.members(open(arch, 'rb').read()) if m['name'].strip().endswith('.o')]
 
 
@@ -225,7 +228,7 @@ def programs():
             continue
         seg = m.group(1)[1] == '6'
         rel = c[1].strip('`')
-        ino = os.stat(os.path.join(LP.WEGA, rel)).st_ino
+        ino = os.stat(os.path.join(WROOT, rel)).st_ino
         if not linked(c[6], seg):
             continue
         if ino in seen:		# a hard link of a program already listed (INIT, GETTY): one row, the lower-case name
@@ -242,7 +245,7 @@ def table(rows, seg, libs, M):
     res, members = [], []
     orders = dict(lib_orders(seg))
     for rel, _, status, cc, col in rows:
-        path = os.path.join(LP.WEGA, rel)
+        path = os.path.join(WROOT, rel)
         L = [libs.get(x, {}) for x in linked(col, seg)]
         shipped = 'libc' in linked(col, seg)
         got = {}

@@ -217,19 +217,10 @@ if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install PREFIX=$I MAKEARGS="$J
 	finish
 fi
 stamp '2 make install'
-# macOS: the copy of the root of WEGA lost the files whose names differ only in case (getty and GETTY, init and INIT: two names of
-# one i-node, the Makefile links them); they are taken from the floppy w31root4 (extracted on the case-sensitive work volume), the
-# second name is a link of the first
-REF=$WEGA
-if [ ! -e $WEGA/etc/getty ] && [ ! -e $WEGA/etc/init ] && [ -f $WEGA/../wega31_disks/w31root4.raw ]; then
-	rm -rf $T/ref
-	mkdir -p $T/ref/etc
-	python3 $HERE/wegafs.py extract $WEGA/../wega31_disks/w31root4.raw $T/ref/disk > /dev/null && \
-		cp $T/ref/disk/getty $T/ref/etc/getty && cp $T/ref/disk/getty $T/ref/etc/GETTY && \
-		cp $T/ref/disk/init $T/ref/etc/init && cp $T/ref/disk/init $T/ref/etc/INIT || result 'reference' fail 'getty and init from w31root4'
-fi
+# the complete root of WEGA (macOS: with getty, GETTY, init, INIT, see host/tools/wegaroot.sh)
+WR=`sh $HERE/wegaroot.sh` || { result 'reference' fail 'root of WEGA (wegaroot.sh)'; finish; }
 refof() {
-	if [ -e $WEGA/$1 ]; then echo $WEGA/$1; elif [ -e $T/ref/$1 ]; then echo $T/ref/$1; else echo $WEGA/$1; fi
+	echo $WR/$1
 }
 same=0
 o=

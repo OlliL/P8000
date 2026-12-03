@@ -53,6 +53,10 @@ Popt trace: build popt v0p (`src/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in
    `checkall.sh -b`), then `INSTALL=/tmp/wega_check/install python3 host/tools/coverage.py`.
 3. `host/OLDCC_DATES.md` (the crt0 stamps and the SCCS dates of the sources): `python3 host/recon/datemap.py -m`.
 4. The original binaries below the WEGA root (`WEGA=`, default `tmp/wega31_root`).
+   On macOS the root of the checkout lacks getty/GETTY/init/INIT (case-insensitive file system): `host/tools/wegaroot.sh`
+   prints the complete root (a copy on the case-sensitive work volume); `libcmatrix.py`, `checkall.sh` and `host/Makefile`
+   (`WEGAABS`) take it from there. The builds of step 1 need a case-sensitive guest /tmp on macOS: `Z8K_TMPDIR=DIR` (DIR on
+   the volume of `host/tools/macvol.sh`) and `Z8K_NOCASEWARN=1`; `make -C host oldroot` makes the old compilers first.
 
 Then:
 
