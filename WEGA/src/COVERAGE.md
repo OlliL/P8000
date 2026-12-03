@@ -51,7 +51,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/bcmp` | binary E711 | `src/cmd/bcmp.c` | exact | cc | libc.a |
 | `bin/bd` | binary E707 | `src/cmd/bd.c` | exact | cc | libc.a |
 | `bin/cas` | binary E611 | `src/cmd/cas` | exact | sccvc | slibc-v11.a |
-| `bin/cat` | binary E707 | `src/cmd/cat.c` | exact | ccv0 | libc-v11.a |
+| `bin/cat` | binary E707 | `src/cmd/cat.c` | exact | ccv0p | libc-v11.a |
 | `bin/cc` | binary E707 | `src/cmd/cc` | exact | cc | libc-v8.a |
 | `bin/chgrp` | binary E707 | `src/cmd/chgrp.c` | exact | ccv1 | libc-v6.a |
 | `bin/chkdiff` | text | `src/cmd/chkdiff.sh` | exact | - | - |
@@ -344,7 +344,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/man` | binary E707 | `tmp/sys3/usr/src/cmd/text/shells.d/man.sh` | sys3 | D12 new, D1 loose | - |
 | `usr/bin/mesg` | binary E707 | `tmp/sys3/usr/src/cmd/mesg.c` | sys3 | D12 -, D1 tight | - |
 | `usr/bin/mkmenu` | text | `src/cmd/mkmenu.sh` | exact | - | - |
-| `usr/bin/mkstr` | binary E707 | `src/cmd/mkstr.c` | exact | ccv0 | libc-v11.a |
+| `usr/bin/mkstr` | binary E707 | `src/cmd/mkstr.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/mm` | text | `src/cmd/mm.sh` | exact | - | - |
 | `usr/bin/mmchek` | binary E711 | - | todo | D12 new?, D1 loose | - |
 | `usr/bin/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |

@@ -1,5 +1,5 @@
 {
- "commit": "e706d414",
+ "commit": "fd667285",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/copyn.o": {
@@ -309,55 +309,6 @@
    "OLD_D5S": {},
    "OLD_D5T": {},
    "OLD_D6C": {},
-   "OLD_D6D": {},
-   "OLD_D6R": {},
-   "OLD_D6T": {},
-   "OLD_D8L": {}
-  },
-  "src/cmd/cat.o": {
-   "OLD_CAS": {},
-   "OLD_D10": {},
-   "OLD_D12": {
-    "(data)": 64
-   },
-   "OLD_D13": {},
-   "OLD_D18": {
-    "_main": 35
-   },
-   "OLD_D19K": {},
-   "OLD_D19P": {},
-   "OLD_D1R": {},
-   "OLD_D2C": {},
-   "OLD_D2F": {},
-   "OLD_D2G": {},
-   "OLD_D2L": {
-    "_main": 28
-   },
-   "OLD_D2LP": {},
-   "OLD_D2M": {},
-   "OLD_D2MO": {},
-   "OLD_D2N": {},
-   "OLD_D2P": {},
-   "OLD_D2Q": {},
-   "OLD_D2QI": {},
-   "OLD_D2R": {
-    "_main": 46
-   },
-   "OLD_D2T": {
-    "_main": 26
-   },
-   "OLD_D2W": {},
-   "OLD_D3J": {},
-   "OLD_D3K2": {},
-   "OLD_D3P": {},
-   "OLD_D4O": {},
-   "OLD_D4R": {},
-   "OLD_D5S": {},
-   "OLD_D5T": {},
-   "OLD_D6C": {
-    "(data)": 82,
-    "_main": 89
-   },
    "OLD_D6D": {},
    "OLD_D6R": {},
    "OLD_D6T": {},
@@ -1679,75 +1630,6 @@
    "OLD_D6D": {},
    "OLD_D6R": {},
    "OLD_D6T": {},
-   "OLD_D8L": {}
-  },
-  "src/cmd/mkstr.o": {
-   "OLD_CAS": {},
-   "OLD_D10": {
-    "_hashit": 14
-   },
-   "OLD_D12": {
-    "(data)": 32
-   },
-   "OLD_D13": {},
-   "OLD_D18": {
-    "_fgetNUL": 12,
-    "_hashit": 15,
-    "_main": 11,
-    "_match": 11,
-    "_process": 16
-   },
-   "OLD_D19K": {},
-   "OLD_D19P": {},
-   "OLD_D1R": {
-    "_fgetNUL": 4,
-    "_match": 4,
-    "_octdigit": 2
-   },
-   "OLD_D2C": {},
-   "OLD_D2F": {
-    "_match": 2
-   },
-   "OLD_D2G": {},
-   "OLD_D2L": {
-    "_copystr": 77
-   },
-   "OLD_D2LP": {},
-   "OLD_D2M": {},
-   "OLD_D2MO": {},
-   "OLD_D2N": {},
-   "OLD_D2P": {},
-   "OLD_D2Q": {},
-   "OLD_D2QI": {},
-   "OLD_D2R": {
-    "_copystr": 39,
-    "_fgetNUL": 18,
-    "_main": 23,
-    "_match": 17,
-    "_process": 20
-   },
-   "OLD_D2T": {
-    "_copystr": 77
-   },
-   "OLD_D2W": {
-    "_hashit": 6,
-    "_match": 4
-   },
-   "OLD_D3J": {},
-   "OLD_D3K2": {},
-   "OLD_D3P": {},
-   "OLD_D4O": {},
-   "OLD_D4R": {},
-   "OLD_D5S": {},
-   "OLD_D5T": {},
-   "OLD_D6C": {},
-   "OLD_D6D": {},
-   "OLD_D6R": {
-    "_copystr": 2
-   },
-   "OLD_D6T": {
-    "_copystr": 17
-   },
    "OLD_D8L": {}
   },
   "src/cmd/nohup.o": {
