@@ -1,5 +1,5 @@
 {
- "commit": "e90e8d0c",
+ "commit": "96703ba7",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/seg/a64l.o": {
@@ -110,12 +110,6 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
-  "src/lib/libc/build/seg/fopen.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
   "src/lib/libc/build/seg/fputc.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -123,12 +117,6 @@
    "OLD_D57": {}
   },
   "src/lib/libc/build/seg/fputs.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
-  "src/lib/libc/build/seg/freopen.o": {
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D53": {},
@@ -368,12 +356,6 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
-  "src/lib/libc/build/seg/strcmp.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
   "src/lib/libc/build/seg/strcspn.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -524,6 +506,18 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
+  "src/lib/oldslibc/tmp/fopen.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
+  "src/lib/oldslibc/tmp/freopen.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
   "src/lib/oldslibc/tmp/isatty.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -583,6 +577,12 @@
    "OLD_D57": {}
   },
   "src/lib/oldslibc/tmp/strchr.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
+  "src/lib/oldslibc/tmp/strcmp.o": {
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D53": {},

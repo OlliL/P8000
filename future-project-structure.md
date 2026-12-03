@@ -2,16 +2,16 @@
 
 Status: plan, not implemented. Nothing moves before the restoration of
 the original WEGA is finished; then only the old tool chain moves to
-`old/` (see "Steps"). The split into `src/` and `variant/` follows
-after ZEUS 3.21 has been restored.
+`old/` (see "Steps"). The split into `src/common`, `src/zeus` and
+`src/wega` follows after ZEUS 3.21 has been restored.
 
 ## Repository
 
 The new tree lives in its own git repository **`ZEUS-WEGA`**. It holds
 only the operating system: ZEUS (machine S8000) and WEGA (machine
 P8000), with everything that is under `WEGA/` today: sources, `host/`
-(emulator, recon, tools), the corpora in `compare/`, and `contrib/`
-(moves to `variant/wega/contrib/`). The other parts of the `P8000`
+(emulator, recon, tools), the corpora in `compare/`, and third-party
+sources in `contrib/`. The other parts of the `P8000`
 repository (firmware, UDOS, MAME) do not move.
 
 ## Background
@@ -38,97 +38,68 @@ Older WEGA versions do not matter. The original WEGA 3.1 lives only in its
 tag, the byte-identical ZEUS 3.21 in its own. After both tags the tree
 builds ZEUS 3.3 and the WEGA 3.3.
 
-## Rule: `src/` holds only what both variants share
+## Source placement: `src/common/` and system-specific trees
 
 | File | Place |
 |---|---|
-| same source in ZEUS and WEGA (copyright string aside) | `src/` |
-| only ZEUS (e.g. drivers for Zilog hardware that WEGA replaced) | `variant/zeus/` |
-| only WEGA (own programs, new hardware) | `variant/wega/` |
-| in both, but with different content | two copies: `variant/zeus/` and `variant/wega/` |
+| shared official source; small system differences handled with `#ifdef WEGA` | `src/common/` |
+| only ZEUS (e.g. drivers for Zilog hardware that WEGA replaced) | `src/zeus/` |
+| only WEGA (own programs, new hardware) | `src/wega/` |
+| in both, but with substantially different implementations | two copies: `src/zeus/` and `src/wega/` |
 
-- A path exists either in `src/` or in variant directories, never both.
-  There is no shadowing. The build checks this.
-- This applies to the kernel too: shared objects in `src/uts`, hardware
-  specific objects in the variant. Hardware dependent headers
-  (`head/sys`) the same way.
-- Strings that WEGA exchanged in the binaries do not split a file. The
-  source holds the ZEUS string; the WEGA build exchanges it as a final
-  step (see "Branding"), the same way WEGA did with the hex editor.
+- `src/` is the complete source tree for the official system. A system
+  build uses `src/common/` and exactly one of `src/zeus/` or `src/wega/`.
+  The tree can be transferred to the target system and built there;
+  the other system's source directory is not needed for that build and
+  may be omitted.
+- A path exists either in `src/common/` or in a system-specific source
+  directory, never in both. There is no shadowing. The build checks this.
+- Small differences in strings or behavior within otherwise shared code
+  use `#ifdef WEGA`. The root build defines `WEGA` for the WEGA build;
+  ZEUS is built without it. For example, a program can select its
+  system-specific default device at compile time.
+- SCCS strings remain as recorded in the source and are compiled normally.
+  No strings are removed or changed by patching the binaries after the
+  build. If a shared file needs different SCCS strings for the two systems,
+  select the original literals in the source with `#ifdef WEGA`.
+- This applies to the kernel too. Share kernel code where the
+  implementation and interfaces are genuinely common; keep hardware-
+  specific components in the corresponding `src/zeus/` or `src/wega/`.
+  Drivers that have no meaningful
+  implementation in common, such as the different disk drivers, remain
+  separate. Do not force unification just because components serve the
+  same role. Hardware-dependent headers (`head/sys`) follow the same rule.
+- Use `#ifdef WEGA` for small, localized differences. If a file becomes
+  dominated by conditional code or has substantially different
+  implementations, split the common parts from system-specific files or
+  keep separate system copies.
 - The whole tree must build natively under WEGA and ZEUS (and as a
   cross build): only sh, make, cc and C programs built in the tree; no
   host-only tools. WEGA's make has `VPATH` for prerequisites
-  (`src/cmd/make/misc.c`, `findfl`), so `src/` plus `variant/X/` works
-  natively.
-
-## Branding
-
-WEGA exchanged more than the copyright and SCCS strings: e.g. the
-default terminal became "P8", and texts in printf calls changed. All of
-these are exchanged in the binaries by one program, `brand`, run once
-over the install root as the last step of the build. The Makefiles of
-the programs do not call it.
-
-### Control file `variant/wega/brand.tab`
-
-One line per exchange, fields separated by tabs:
-
-```
-# file          count  old               new
-bin/ls          1      "Zilog\0"         "WEGA\0\0"
-etc/profile     1      "TERM=zterm"      "TERM=P8\0\0\0"
-lib/libc.a      2      "..."             "..."
-```
-
-- file: path relative to the install root. A pattern (e.g. `bin/*`) is
-  allowed for a string that occurs in many files; the count then holds
-  per file.
-- count: the expected number of matches per file. `+` means "at least
-  one"; it weakens the check and is the exception.
-- old, new: C escapes (`\0`, `\n`, `\t`, `\ooo`). The terminating `\0`
-  belongs to the search text, so that a longer string with the same
-  start is not hit.
-- new must have the length of old. A shorter text is padded with `\0`
-  explicitly, as the hex editor had to. A longer text is an error.
-- The search is dynamic (find and replace), not by offset, so a source
-  change does not require a new table. A source change that changes the
-  number of matches stops the build and names the file.
-
-### Program `brand`
-
-- Source `src/tools/brand.c`, K&R C and stdio only, so it builds the
-  same on WEGA, ZEUS and the cross host. Not installed.
-- Reads the table, patches the files in the install root.
-- Two passes per file: first count, then write. On a wrong count it
-  stops with file, text and found count, before anything is changed.
-- Streams through the file with a buffer that overlaps by the length of
-  the search text minus 1 (large files such as the kernel or libc do not
-  fit into memory on the Z8000).
-- Can run again: if old is no longer found but new is found with the
-  expected count, the file counts as branded, no error. After
-  reinstalling single programs it simply runs over everything again.
-- If s.out or ar files had a checksum, brand would have to update it.
-  None is known; not measured.
-
-### Build order
-
-`make` builds, `make install` installs, then the root Makefile runs
-`brand` if `variant/$(VARIANT)/brand.tab` exists. ZEUS has no table,
-since the sources hold the ZEUS strings.
+  (`src/common/cmd/make/misc.c`, `findfl`), so `src/common/` plus the
+  selected system source directory works natively.
+- The build is recursive: each source subdirectory's Makefile owns the
+  files, dependencies, and build/install/clean rules within that
+  directory. A parent Makefile invokes the corresponding targets in its
+  child directories; it does not enumerate or interpret their source
+  files. The top-level Makefile consumes `VARIANT` to select the system
+  subtree and to decide whether to add `-DWEGA` to compilation. It invokes
+  the common and selected system sub-makes, passing only the build settings
+  they need; `VARIANT` itself is not part of their interface. This is
+  orchestration, not a separate list of expected source files.
 
 ## Layout
 
 ```
 ZEUS-WEGA/
-  src/                 shared: cmd, lib, head, uts (shared objects only), etc
-  variant/
-    zeus/
-      cmd/ head/ uts/ man/  ZEUS-only files and the ZEUS copy of differing files
-    wega/
-      cmd/ head/ uts/ man/  WEGA-only files and the WEGA copy of differing files
-      brand.tab        string exchange in the binaries (see Branding)
-      contrib/         today's WEGA/contrib
-  src/tools/brand.c    the branding program (shared, not installed)
+  src/                 complete source tree for the official systems
+    common/            shared cmd, lib, head, uts objects, etc
+    zeus/              ZEUS-only files and ZEUS copies of differing files
+    wega/              WEGA-only files and WEGA copies of differing files
+  contrib/             third-party source, not part of the base system build
+    common/             third-party sources for both systems (if any)
+    zeus/               ZEUS-specific third-party sources (if any)
+    wega/               WEGA-specific third-party sources (today's contrib)
   host/                shared: emulator, recon, bincmp
   ref/                 shipped binaries as reference
     zeus-3.21/
@@ -142,6 +113,10 @@ ZEUS-WEGA/
     s8000-zeus/
   build/               (.gitignore) out/zeus, out/wega
 ```
+
+`contrib/` is kept outside `src/` to distinguish third-party code from
+the official source tree. Its subdirectories follow the same common/system
+organization, but are optional and are not needed to build the base system.
 
 ### Corpora for both systems
 
@@ -194,7 +169,13 @@ system and put files and directories into it; `host/tools/mamerun.py`
 drives MAME and boots WEGA in single-user mode).
 
 - Build: `make VARIANT=zeus` or `make VARIANT=wega`. Sources come from
-  `src/` and `variant/$(VARIANT)/`.
+  `src/common/` and either `src/zeus/` or `src/wega/`. The top-level
+  Makefile consumes `VARIANT` to choose that system directory and, for
+  WEGA, sets `-DWEGA` for conditional compilation. It delegates
+  recursively to the common and selected system subdirectory Makefiles,
+  passing the needed compiler/build settings but not `VARIANT`; those
+  Makefiles define their own build and install details. The other system's
+  source directory is not part of the build.
 - checkall takes `VARIANT`. ZEUS 3.3 and the WEGA 3.3 are built with
   the newest compiler and libc only (see "Old tool chain"), so they are
   no longer byte-identical with `ref/`; the corpora (original binary
@@ -228,11 +209,11 @@ old/
   BUILD.mk       the one in use: a copy of BUILD.$(VARIANT)
 ```
 
-- `src/` holds no compiler until `ZEUS_3.21`: the shipped WEGA cc is
+- `src/common/` holds no compiler until `ZEUS_3.21`: the shipped WEGA cc is
   the version without switches of `old/cc`, built from there (no
   duplicate code). The newest compiler is probably the one of ZEUS 3.21,
   known only after its restoration, as one more version in `old/cc`.
-- `src/` then holds the shipped libc only.
+- `src/common/` then holds the shipped libc only.
 - `BUILD.*` is the only place that says which compiler and libc a
   program uses. It is a make include file, one block per program:
 
@@ -250,7 +231,7 @@ old/
   	$(CC_ed) -o ed ed.o $(LIBC_ed)
   ```
 
-- WEGA's make (`src/cmd/make/gram.y`) has `include`, measured:
+- WEGA's make (`src/common/cmd/make/gram.y`) has `include`, measured:
   - the path goes to `fopen` unchanged, macros are not expanded, so
     `include .../BUILD.$(VARIANT)` does not work: a fixed relative path
     only (depending on the depth of the directory);
@@ -271,7 +252,7 @@ old/
 - One header `old/cc/oldcc.h` for all passes with switches (cparse,
   codgen, popt, cas, sld, the driver): one block per version with all its
   switches. The Makefiles name only the version (`-DOLD_V1`). Today only
-  codgen works this way (`src/cmd/cc/codgen/oldcc.h`); cparse, popt,
+  codgen works this way (`src/common/cmd/cc/codgen/oldcc.h`); cparse, popt,
   cas and sld get single `-DOLD_D...` from their Makefiles. Reasons:
   - one place per version ("what is ccv1?" is one block); the D numbers
     are global (D1 ... D64), so there is no clash between the passes,
@@ -306,11 +287,11 @@ tags.
 
 ## Trade-offs
 
-- A shared file that diverges later is copied out of `src/` into both
-  variants; its git history follows only one copy. A file that becomes
-  identical again moves back to `src/`.
+- A shared file that diverges later is copied out of `src/common/` into
+  both system source directories; its git history follows only one copy.
+  A file that becomes identical again moves back to `src/common/`.
 - The WEGA change to a ZEUS file is only visible as
-  `diff variant/zeus/X variant/wega/X`. A small tool lists all of these
+  `diff src/zeus/X src/wega/X`. A small tool lists all of these
   diffs (the "WEGA patches against ZEUS").
 
 ## Steps
@@ -331,20 +312,22 @@ tags.
 6. Restore ZEUS 3.21 byte-identically, with the same `old/` (extended
    as needed, `BUILD.zeus`).
 7. Tag `ZEUS_3.21`: both originals build byte-identically.
-8. Create the clean compiler in `src/`: `unifdef` once with the switch
-   set of the newest compiler on `old/cc` gives `src/cmd/cc` without any
+8. Create the clean compiler in `src/common/`: `unifdef` once with the switch
+   set of the newest compiler on `old/cc` gives `src/common/cmd/cc` without any
    `OLD_...`. Then remove `old/`; everything builds with the newest
    compiler and libc. The corpora are the test.
 9. Split file by file:
-   - identical (copyright string aside): `src/`
-   - only in one variant: that variant
-   - different: both variants; the WEGA copy becomes a merge task
-   Files that differ only in exchanged strings go to `src/` with the
-   ZEUS strings; the differences become lines of `brand.tab`. Until
-   then the WEGA strings stay in the source, as now.
+   - shared official code, including small differences handled with `#ifdef WEGA`: `src/common/`
+   - only in one system: `src/zeus/` or `src/wega/`
+   - substantially different implementations: separate system copies
+   SCCS strings are not normalized or patched after building. System-
+   specific strings and behavior are selected in the source with
+   `#ifdef WEGA` where the code is otherwise suitable for sharing.
 10. WEGA 3.3: for each differing file decide whether the WEGA change
    (hardware) is carried over onto the 3.21 version, or the 3.21 version
-   is taken as is. Taken as is means it moves to `src/`.
+   is taken as is. Share the result only where the implementation is
+   meaningfully common; otherwise keep the system-specific file in its
+   `src/zeus/` or `src/wega/` directory.
 11. Bug fixes for 3.3: until the tag `ZEUS_3.21` a bug of an original is
    rebuilt, not fixed (byte identity first). Only after that tag the
    bugs are fixed, each on the owner's word. The work list is the table
@@ -352,5 +335,7 @@ tags.
    holds every bug found while restoring; each fix is checked with the
    corpus of the program.
 
-Goal: a large `src/` and small variant directories. What remains of
-WEGA is mainly its hardware and its own programs.
+Goal: share code where that is clear and maintainable, without forcing
+unification. `src/` contains the official source tree, with system-specific
+hardware, programs and substantially different implementations kept in
+`src/zeus/` or `src/wega/`. Third-party sources remain in `contrib/`.

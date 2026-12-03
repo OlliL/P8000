@@ -161,10 +161,10 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `etc/GETTY` | binary E711 | `src/cmd/GETTY.c` | exact | cc | libc.a |
-| `etc/INIT` | binary E707 | `src/cmd/INIT.c` | exact | cc | libc.a |
+| `etc/GETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
+| `etc/INIT` | binary E707 | `src/cmd` | exact | cc | libc.a |
 | `etc/UGETT1` | text | `src/cmd/UGETT1.sh` | exact | - | - |
-| `etc/UGETTY` | binary E711 | `src/cmd/UGETTY.sh` | exact | - | - |
+| `etc/UGETTY` | binary E711 | `src/cmd` | exact | cc | libc.a |
 | `etc/adduser` | text | `src/cmd/adduser.sh` | exact | - | - |
 | `etc/checklist` | text | `src/etc/checklist` | exact | - | - |
 | `etc/chmog` | binary E707 | `src/cmd/chmog.c` | exact | ccv1 | libc-v6.a |
