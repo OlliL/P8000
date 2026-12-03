@@ -88,7 +88,6 @@
 #define OLD_D2QO	/* OLD_D2Q also when an odd word register is wanted (the low half: an argument) */
 #define OLD_D2O		/* a long loaded through an odd address register into the pair below it (allocreg) */
 #define OLD_D16A	/* ++ of a frame slot by a constant, value to a temporary: load, increment, store (match) */
-#define OLD_D6S		/* an assignment of a register to itself prints nothing (match) */
 #define OLD_D12K	/* a double constant goes into the data at its statement (rddata, d12kout) */
 #define OLD_D22		/* a double argument, parameter and result in rq4 (r4..r7); a floating compare without rounding */
 #define OLD_D2U		/* the right operand of a long multiplication wants no register (rallo) */
@@ -98,6 +97,7 @@
 
 #ifdef OLD_V0
 /* v0, the programs of 1982 */
+#define OLD_D6S		/* an assignment of a register to itself prints nothing (match) */
 #define OLD_D2MO	/* OLD_D2M for an odd left register: the pair below it when its even half is free or idle */
 #define OLD_D2R		/* a load through a pointer (UNARY MUL, OREG) into the register of its address first (allocreg) */
 #define OLD_D18		/* the frame operand at offset 0 written as 0(fp), never @fp */
