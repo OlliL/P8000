@@ -19,6 +19,7 @@
 #define OLD_D72		/* no save of rr4 for its own left operand */
 #define OLD_D73		/* the temporaries lie behind the stack part of the arguments */
 #define OLD_D74		/* the copy of a temporary keeps it */
+#define OLD_D75		/* a store to a member of a global does not forget a float register that holds another member */
 #endif
 #ifdef OLD_V1L
 #define OLD_D67		/* an idle parameter word goes back before a word is taken */

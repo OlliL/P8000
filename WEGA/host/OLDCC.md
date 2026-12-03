@@ -139,10 +139,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   The switches of v1j and v1l are set in `codgen/oldcc.h` (`-DOLD_V1J`, `-DOLD_V1L`): on the command line their -D options
   overflow the shipped cc (its cpp call gets a broken temporary name, "Can't create /tmp/cc.N/lib/cpp").
 - Byte-identical from their System III sources (WEGA: acctdusg sccsid, pnpsplit `thisyear = 1983`): the ten programs whose
-  crt0 carries 01/04/83 but acctprc2: acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1;
+  crt0 carries 01/04/83: acctprc2 (with `OLD_D75`), acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1;
   `/bin/write`, `/bin/rmdir` (01/05/83) and accton (01/07/83), before v1r.
-  acctprc2: all functions equal but output, whose float copies (`tb.ta_cpu[0] = ub[i].ut_cpu[0]`) take f2, f3 in the
-  original, f0, f1 here.
 
 ### The time line v1r, v1j, v1l, v1
 
@@ -951,6 +949,13 @@ v1j `OLD_D74` (regs3.c nxwork case 15, the memory-to-memory copy of rule 011): w
 target is not one, the register keeps the temporary (a name no load finds) instead of the target, so a later store to the
 target does not free it (acctprc1 main: `pb.pt_cpu[1] = ... ? ... : 0`, then `if (stime)` loads into rr4 as the original).
 Not when the target is a temporary too (acctdusg charge).
+
+### D75 A store to a member keeps the float registers of the other members
+
+v1j `OLD_D75` (match3.c asg, regs3.c symuse): the store to a NAME forgets the registers that hold that name only when they
+hold the same member (offset); an idle float register that holds another member of the global stays known, so the next
+float copy takes the next register (acctprc2 output: `tb.ta_cpu[0] = ub[i].ut_cpu[0]; tb.ta_cpu[1] = ...; tb.ta_kcore[0] = ...`
+take f0, f1, f2, f3, not f0, f1, f0, f1). Every other build is byte-identical with and without it (checkall -b).
 
 ### Switches without a class of their own
 

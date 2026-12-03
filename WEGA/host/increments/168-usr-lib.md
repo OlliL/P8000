@@ -89,7 +89,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] uucp/uuclean (9752, E707) -- exact (2026-12-01): 32V uuclean.c and sdmail.c (also 3BSD, 4BSD) with the uucp modules of the tree, shipped cc, /lib/libc.a; corpus 9 cases
 - [x] acct/acctdusg (9808, E707) -- exact (2026-12-02): System III source (back to its form: `switch((int)p)`, sccsid), ccv1j, lib/a.a, libc-v10
 - [x] acct/acctcms (11162, E707) -- exact (2026-12-02): System III source, ccv1j, lib/a.a, libc-v10
-- [x] acct/acctprc2 (11710, E707) -- open (2026-12-02), to exact: ccv1j, all functions but output equal; output: the float copies `tb.ta_cpu[0] = ub[i].ut_cpu[0]` take f2, f3 in the original, f0, f1 here (ccv1r the same)
+- [x] acct/acctprc2 (11710, E707) -- exact (2026-12-03): ccv1j with `OLD_D75` (a store to a member of a global keeps a float register that holds another member: `tb.ta_cpu[0] = ..; tb.ta_cpu[1] = ..` take f0 .. f3)
 - [x] acct/acctmerg (12086, E707) -- exact (2026-12-02): System III source, ccv1j, lib/a.a, libc-v10
 - [x] lp (15116, E711) -- exact (2026-12-02): src/cmd/backend/backend.c (written from the binary; bsopt, pr1, pr2, banner of V7addenda lpr/lpd.c, chrtab.c of V7addenda), ccv0p, libc-v17, two unreferenced labels (S-REG-RELOAD)
 - [x] acct/acctprc1 (15904, E707) -- exact (2026-12-02): System III source, ccv1j, lib/a.a (pnpsplit `thisyear = 1983`, as its header asks each year), libc-v10
@@ -161,4 +161,4 @@ PLZ: increment 170.
 ## Log
 
 - 2026-12-02: ccv1j; acctdusg, acctcms, acctmerg, acctprc1 exact, acctwtmp, acctdisk, acctcon2, wtmpfix, fwtmp moved to it
-  (still exact); acctprc2 open (output). checkall -b ALL OK (oldcc.sh matrix log); matrix of every version regenerated.
+  (still exact); acctprc2 open (output; exact 2026-12-03, OLD_D75). checkall -b ALL OK (oldcc.sh matrix log); matrix of every version regenerated.

@@ -452,6 +452,10 @@ mapregs(p)
 	}
 }
 
+#ifdef OLD_D75
+long symuseoff = -1L;	/* the member a store to a NAME writes (match3 asg), -1: any */
+#endif
+
 /* the registers that hold the symbol are no longer valid */
 void
 symuse(s)
@@ -464,6 +468,12 @@ symuse(s)
 		if (s && s == n->sym) {
 			if ((s == fpsym1 || s == fpsym2) && n->off != s->soffset)
 				continue;
+#ifdef OLD_D75
+			/* v1j: a float register that holds another member of the global stays known (acctprc2 output:
+			   tb.ta_cpu[0] = ..., tb.ta_cpu[1] = ... take f0 .. f3) */
+			if (n->cls == RCFLOAT && symuseoff >= 0 && n->off != symuseoff)
+				continue;
+#endif
 			if (n->busy <= 0) {
 				n->off = 0;
 				n->sym = 0;

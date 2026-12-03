@@ -3,6 +3,10 @@
  */
 #include "mfile3"
 
+#ifdef OLD_D75
+extern long symuseoff;
+#endif
+
 #ifdef OLD_D2C
 extern void d2cforget();
 #endif
@@ -255,7 +259,13 @@ match(p, cookie)
 		goto cont;
 	asg:		/* an assignment: the target must stay in memory */
 		t = (int)p->in.left;
+#ifdef OLD_D75
+		symuseoff = ((NODE *)t)->in.op == NAME ? ((NODE *)t)->tn.lval : -1L;
+#endif
 		symuse(((NODE *)t)->in.sname);
+#ifdef OLD_D75
+		symuseoff = -1L;
+#endif
 		oregfix((NODE *)t);
 	rgt:
 		if (p->in.right->in.op == NAME) {
