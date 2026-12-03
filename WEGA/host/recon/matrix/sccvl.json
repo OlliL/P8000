@@ -1,5 +1,5 @@
 {
- "commit": "8bba1f8d",
+ "commit": "6f77c4bd",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/seg/a64l.o": {
@@ -110,6 +110,12 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
+  "src/lib/libc/build/seg/fopen.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
   "src/lib/libc/build/seg/fputc.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -117,6 +123,12 @@
    "OLD_D57": {}
   },
   "src/lib/libc/build/seg/fputs.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
+  "src/lib/libc/build/seg/freopen.o": {
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D53": {},
@@ -356,6 +368,12 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
+  "src/lib/libc/build/seg/strcmp.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
   "src/lib/libc/build/seg/strcspn.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -506,18 +524,6 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
-  "src/lib/oldslibc/tmp/fopen.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
-  "src/lib/oldslibc/tmp/freopen.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
   "src/lib/oldslibc/tmp/isatty.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -582,12 +588,6 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
-  "src/lib/oldslibc/tmp/strcmp.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
   "src/lib/oldslibc/tmp/strcpy.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -644,10 +644,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:35"
+    "src/cmd/cc/codgen/oldcc.h:36"
    ],
    "same_binary": false,
-   "sources": "eb045cbd39bab5ff9afc8b2ad7fdb69dbaf15ce1"
+   "sources": "0a9cebc5a3dac4a1e367f27b61ec742265570454"
   },
   "OLD_D25": {
    "builds": [
@@ -666,10 +666,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:33"
+    "src/cmd/cc/codgen/oldcc.h:34"
    ],
    "same_binary": false,
-   "sources": "eb045cbd39bab5ff9afc8b2ad7fdb69dbaf15ce1"
+   "sources": "0a9cebc5a3dac4a1e367f27b61ec742265570454"
   },
   "OLD_D57": {
    "builds": [
@@ -677,10 +677,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:34"
+    "src/cmd/cc/codgen/oldcc.h:35"
    ],
    "same_binary": false,
-   "sources": "eb045cbd39bab5ff9afc8b2ad7fdb69dbaf15ce1"
+   "sources": "0a9cebc5a3dac4a1e367f27b61ec742265570454"
   }
  },
  "version": "sccvl"

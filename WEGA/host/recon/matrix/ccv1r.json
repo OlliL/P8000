@@ -1,17 +1,7 @@
 {
- "commit": "8bba1f8d",
+ "commit": "6f77c4bd",
  "defined_not_used": [],
  "modules": {
-  "src/cmd/acct/accton.o": {
-   "OLD_D1": {},
-   "OLD_D12": {
-    "(data)": 31
-   },
-   "OLD_D14Q": {},
-   "OLD_D1R": {},
-   "OLD_D67": {},
-   "OLD_D8L": {}
-  },
   "src/cmd/dd.o": {
    "OLD_D1": {
     "_ascii": 4,
@@ -31,56 +21,6 @@
     "_match": 4,
     "_number": 4
    },
-   "OLD_D67": {},
-   "OLD_D8L": {}
-  },
-  "src/cmd/od.o": {
-   "OLD_D1": {
-    "_line": 4,
-    "_main": 33,
-    "_offset": 12,
-    "_putn": 4
-   },
-   "OLD_D12": {
-    "(data)": 55
-   },
-   "OLD_D14Q": {
-    "_cput": 25,
-    "_line": 51,
-    "_main": 52,
-    "_pre": 16,
-    "_putn": 32,
-    "_putx": 35
-   },
-   "OLD_D1R": {},
-   "OLD_D67": {
-    "_cput": 5
-   },
-   "OLD_D8L": {}
-  },
-  "src/cmd/rmdir.o": {
-   "OLD_D1": {},
-   "OLD_D12": {
-    "(data)": 131
-   },
-   "OLD_D14Q": {
-    "_main": 14
-   },
-   "OLD_D1R": {},
-   "OLD_D67": {},
-   "OLD_D8L": {}
-  },
-  "src/cmd/write.o": {
-   "OLD_D1": {
-    "_ex": 4,
-    "_main": 17,
-    "_sigs": 4
-   },
-   "OLD_D12": {
-    "(data)": 180
-   },
-   "OLD_D14Q": {},
-   "OLD_D1R": {},
    "OLD_D67": {},
    "OLD_D8L": {}
   },
@@ -341,7 +281,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "b6ff0c798411a6510bdbfb962174292a0c084c20"
+   "sources": "10980d831fffa15bef5765770d30f42cd769b920"
   },
   "OLD_D1R": {
    "builds": [
@@ -352,7 +292,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "b6ff0c798411a6510bdbfb962174292a0c084c20"
+   "sources": "10980d831fffa15bef5765770d30f42cd769b920"
   },
   "OLD_D67": {
    "builds": [
@@ -363,7 +303,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "b6ff0c798411a6510bdbfb962174292a0c084c20"
+   "sources": "10980d831fffa15bef5765770d30f42cd769b920"
   },
   "OLD_D8L": {
    "builds": [
