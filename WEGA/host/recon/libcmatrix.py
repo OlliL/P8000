@@ -281,7 +281,9 @@ def table(rows, seg, libs, M):
     rank = {m: k for k, m in enumerate(shipped_order(seg))}
     members.sort(key=lambda m: (rank.get(m, len(rank)), m))
     key = lambda d: (int(d[6:]), int(d[:2]), int(d[3:5])) if re.match(r'\d\d/\d\d/\d\d$', d) else (99, 0, 0)
-    res.sort(key=lambda r: (key(r[2]), key(r[1]), r[0]))
+    # no crt0 date but sources date: at the top; neither: at the end; then crt0 date, sources date, compiler, library
+    miss = lambda r: 2 if key(r[2])[0] == 99 and key(r[1])[0] == 99 else (0 if key(r[2])[0] == 99 else 1)
+    res.sort(key=lambda r: (miss(r), key(r[2]), key(r[1]), r[4], r[5], r[0]))
     head = ['Program', 'sources', 'crt0', 'status', 'cc', 'library'] + members
     out = ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
     for rel, src, crt0, status, cc, col, got in res:
@@ -303,7 +305,9 @@ def main():
            '/lib/slibc.a with ar), `v12` an object of its own in oldslibc, `a/b` the versions that fit where the linked library',
            'does not decide; the number in front is the position of the member in the program\'s libc part (its link order).',
            'The member columns stand in the order of the shipped archive (/lib/libc.a, /lib/slibc.a), members it lacks at the',
-           'end. Programs sorted by the crt0 date. Behind each table the member order of every library the build makes.', '',
+           'end. Programs sorted by: those without a crt0 date but with a sources date first, those with neither last, the rest by',
+           'crt0 date; then in every group by sources date, compiler and library. Behind each table the member order of every',
+           'library the build makes.', '',
            '## libc (nonsegmented)', '']
     txt += table([p for p in P if not p[1]], False, libs_nonseg(), objs(False))
     txt += ['', '### The libraries of the build (libc)', '']
