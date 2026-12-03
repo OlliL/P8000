@@ -31,7 +31,7 @@ WEGA=`cd $WEGA && pwd`
 # the umask of the owner's shell: z8k-emu tests/openflags.out expects a created file with mode 664
 umask 002
 # hosts without GNU timeout (macOS): a stand-in
-command -v timeout >/dev/null 2>&1 || PATH=$REPO/host/tools/shim:$PATH
+. $REPO/host/tools/hostenv.sh
 # the store of the corpora (CORPUS_DB) holds files whose names differ only in case (Makefile, makefile): on a case-insensitive
 # file system (the default of macOS) they clash, a corpus then fails; make the store on a case-sensitive volume (an APFS image)
 # macOS: without CORPUS_DB and CHECK_TMP the work volumes are made and mounted by host/tools/macvol.sh (the store on the persistent

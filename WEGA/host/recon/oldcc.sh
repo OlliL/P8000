@@ -24,19 +24,20 @@
 
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
-WEGA_ROOT=${WEGA_ROOT:-${WEGA:-$HOME/git/P8000/tmp/wega31_root}}
+. $REPO/host/tools/hostenv.sh
+WEGA_ROOT=`sh $REPO/host/tools/wegaroot.sh` || exit 1
 OLDROOT=${OLDROOT:-$HOME/git/P8000/tmp/oldroot}
 RECON_TMP=${RECON_TMP:-$HOME/git/P8000/tmp/tmp}
 SYS3SRC=${SYS3SRC:-$HOME/git/P8000/tmp/sys3/usr/src/cmd}
-EMU=$REPO/host/z8k-emu/z8k-emu
-W="$EMU -r $WEGA_ROOT"
-export RECON_TMP WEGA_ROOT
 mkdir -p $RECON_TMP
+# the tools of WEGA and the emulator with the guest environment of this host (wbin.sh, guestenv.sh), as in checkall.sh and host/Makefile
+sh $REPO/host/tools/wbin.sh $RECON_TMP/wbin $WEGA_ROOT $OLDROOT $REPO/host/z8k-emu/z8k-emu || exit 1
+EMU=$RECON_TMP/wbin/emu
+export RECON_TMP WEGA_ROOT EMU
 
 case "$1" in
 build)
 	pass=$2 ver=$3 sw=$4
-	sh $REPO/host/tools/wbin.sh $RECON_TMP/wbin $WEGA_ROOT $OLDROOT $EMU
 	cd $REPO/src/cmd/cc/$pass || exit 1
 	d=build/nonseg$ver
 	rm -f $d/*.o $d/$pass

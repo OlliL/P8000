@@ -25,7 +25,7 @@ from sout import SOut; import zcode
 S3 = os.environ.get('SYS3SRC') or '/home/olivleh1/git/P8000/tmp/sys3/usr/src/cmd'
 R = os.path.abspath(os.environ.get('WEGA', os.path.join(HERE, '..', '..', '..', 'tmp', 'wega31_root')))
 OLDROOT = os.path.abspath(os.environ.get('OLDROOT', os.path.join(HERE, '..', '..', '..', 'tmp', 'oldroot')))
-EMU = os.path.join(HERE, '..', 'z8k-emu', 'z8k-emu')
+EMU = os.environ.get('EMU') or os.path.join(HERE, '..', 'z8k-emu', 'z8k-emu')
 PROGS=[('bin/chgrp','chgrp.c'),('bin/chown','chown.c'),('bin/mv','mv.c'),('bin/date','date.c'),('bin/df','df.c'),
  ('bin/od','od.c'),('bin/login','login.c'),('bin/ls','ls.c'),('bin/nice','nice.c'),('bin/passwd','passwd.c'),
  ('bin/regcmp','regcmp.c'),('bin/rmdir','rmdir.c'),('bin/rm','rm.c'),('bin/sort','sort.c'),('bin/su','su.c'),
