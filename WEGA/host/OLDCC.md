@@ -460,9 +460,9 @@ All in codgen.
   codgen (there word registers only); at a label only a later jump names, or none, it is forgotten (twords), unless the
   function ends right behind that label. Such a register is not a scratch one for the tree (tshape, istnode): an operator
   copies it first (fixclass).
-- v0 (not v0p, `OLD_D3KC` sets the v0p side): a parameter wanted in its own register (also as the address of a load into it) is taken as it is, no copy (`ld r7,4(r7)`,
+- v0 (not v0p, `OLD_D3KC` sets the v0p side): a parameter wanted in its own register (also as the address of a load into it, also the REG that an indirection of a parameter has become: `ldb rl7,@r7`, spell skipv) is taken as it is, no copy (`ld r7,4(r7)`,
   `isatty`: no `ld r2,r7`); otherwise it is copied first (`ld r2,r7; ld r13,2(r2)`); a name in a scratch register is taken only when no lighter one is free (`ld r2,r3; ld r13,2(r2)`, dc 3 places); `&&` and `||` keep long parameters too (fseek); an idle pair
-  that holds a parameter is not taken for a new pair; a parameter whose address is taken is forgotten, so it gets its home (swap); a parameter a statement assigns to is forgotten at the start of the statement (scalint `p = removc(p,n)`); behind a conditional jump the idle registers go back, the known parameters stay.
+  that holds a parameter is not taken for a new pair; a parameter whose address is taken is forgotten, so it gets its home (swap); a parameter a statement assigns to or increments or decrements is forgotten at the start of the statement (scalint `p = removc(p,n)`; spell ize `*ep++ = 'e'`: `ep` from its frame home, `lev` stays known); behind a conditional jump the idle registers go back, the known parameters stay.
 - v0p `OLD_D3KC`: `regforsym` (`if (s == fpsym1 || s == fpsym2) return symreg(s, off, type);`): the original reloads the long parameter `off` from its frame home behind the `||` (`ldl rr4,0(r15)`), without the switch it is taken from rr2. No source form reloads it (`OLDCC_LOG.md`).
 - v0, v0a (not v0p) `OLD_D3K2` (d3klabel, cbranch): at a label and behind `&&` and `||` only the first two parameters (in
   the order of the declaration) stay known in their registers, the others are forgotten; at a label behind a jump the
@@ -550,8 +550,8 @@ bodies in source order. The shipped compiler uses `cpir` from 1 or 3 cases on, v
   rr0. cas: iputexpr, main, defsym, p2tag, asmins, getop, error and others.
 - v0, v0p `OLD_D6D` (cparse genswitch): the limit of the jump table is 3 values per case, `range <= 3*(n-1)` where `n` counts one more than the cases; the shipped one `range <= 3*n` (zzzcode, switch of
   `fldsz`; doprnt 0_5: 4 cases over a range of 14 by cpir).
-- v0p `OLD_D6S` (codgen, match): the value of a switch assigned to its register when it is already there prints no `ld r2,r2`
-  (falloc). No source form found (`OLDCC_LOG.md`, 2026-11-08).
+- v0, v0p `OLD_D6S` (codgen, match): the value of a switch assigned to its register when it is already there prints no `ld r2,r2`
+  (falloc; spell vowel: the `?:` as switch value; with the `ld r2,r2` in place the first sweep of popt does not see a jump behind the true arm, and codemove moves the head at the join of the arms instead of the true arm). No source form found (`OLDCC_LOG.md`, 2026-11-08, 2026-12-03).
 
 ### D7 Loop layout
 

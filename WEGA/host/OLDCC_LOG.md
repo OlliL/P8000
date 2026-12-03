@@ -3005,3 +3005,10 @@ the chain and `goto next` at the end of the best block give the layout. Strictly
   ternary (`ld r2,0(r15); jr`) behind the `jp @r2`. popt trace (TRACE build of the v0 popt): codemove moves the head (L412) at the
   join of the arms (`ld r2,r2; jpr L412`, jlen 1); the original moved it at the jump of the true arm. See
   compare/spellprog/SWITCH_CANDIDATES.md K1.
+- `vowel` closed (2026-12-03): popt trace with the `ld r2,r2` taken out of the input of popt (TRACE build): the layout of the original
+  (head behind `call tolower`, false arm behind the `jp @r2`). popt iterate: the jump of the true arm (`jpr L10091`) comes before the
+  jump at the join of the arms; its target is `ld r2,r2` (no jump to turn, no codemove); codemove moves the head at the join
+  (`jpr L412`, jlen 1); `rmove` deletes `ld r2,r2` only afterwards. Without the `ld r2,r2` the target of the true arm is the jump
+  `jpr L412`, which iterate turns, and codemove moves the head there. The `ld r2,r2` is codgen output (match, ASSIGN REG REG):
+  `OLD_D6S` (so far v0p, vc) prints nothing; moved from the v0p block of `oldcc.h` to the v0 block (v0p, v0a, vc follow). popt is
+  unchanged. spellprog byte-identical (9800 bytes); checkall -b: only spell out of OPEN.

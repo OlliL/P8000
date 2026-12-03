@@ -6,6 +6,7 @@ System III's `spellprog.c` (fwrite): `src/cmd/spell/spell.c` is V7's file from t
 (without `-Dsmall` the same as V7's). Built by ccv0 with the old cas order (-:a-H), libc-v1, the old crt0 (`src/cmd/spell/Makefile`).
 The compare directory is `spellprog`: `compare/spell` is the corpus of the script /usr/bin/spell.
 
-Not byte-identical yet (findings.json): an, ize, y_to_e, bility, skipv (the parameters reloaded or not), vowel (block
-order) are open; in OPEN of checkall.sh (owner). libc-v1 has tolower/0_2 alone in place of toupper/0_1 (owner 2026-12-01).
+Byte-identical (checkall). Odd source forms (findings.json): `s` (nested `if` instead of `&&`), `an` (`return(0)` in braces), `ily`
+(an unused label); the rest follows from the rules of ccv0 (`OLD_D3K` for `ize`, `y_to_e`, `bility`, `skipv`; `OLD_D6S` for
+`vowel`, `OLDCC.md`). libc-v1 has tolower/0_2 alone in place of toupper/0_1 (owner 2026-12-01).
 The corpus: `tests.txt` (10 cases).

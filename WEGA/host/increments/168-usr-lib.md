@@ -34,7 +34,7 @@ corpus (120 pattern); PLZ excepted (increment 170).
 The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (2: a source is in src, nothing built from it yet)
-- [x] spell (9800, E707) -- open (2026-12-02), to exact: the 6 open functions of findings.json (phase A/B)
+- [x] spell (9800, E707) -- exact (2026-12-03): V7 spell.c + sccsid, System III spell.h, ccv0 (-:a-H), libc-v1; source forms: `s` (nested `if`), `an` (`return(0)` in braces), `ily` (unused label); ccv0 rules: `OLD_D3K` also for `++`/`--` of a parameter in the statement (ize, y_to_e, bility) and for the REG under an indirection (skipv), `OLD_D6S` also for v0 (vowel)
 - [x] text (16948, E711) -- exact (2026-12-02): backend.c -DTEXT, ccv1, libc-v9; phase B source forms: setopt `if (arg[1] != 0) return(0);` in front of the switch, dostty `if (*p) { ... } else break;`
 
 ### sys3 (57: a file of the name in tmp/sys3)

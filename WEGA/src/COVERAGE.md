@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 187 | 3 | 0 | 0 | 7 |
+| [usr/lib](#usr-lib) | 197 | 188 | 2 | 0 | 0 | 7 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1068 | 3 | 6 | 63 | 57 |
+| **all** | 1197 | 1069 | 2 | 6 | 63 | 57 |
 
 <a id="root"></a>
 ## root
@@ -168,7 +168,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/adduser` | text | `src/cmd/adduser.sh` | exact | - | - |
 | `etc/checklist` | text | `src/etc/checklist` | exact | - | - |
 | `etc/chmog` | binary E707 | `src/cmd/chmog.c` | exact | ccv1 | libc-v6.a |
-| `etc/chog` | binary E707 | `src/cmd` | exact | cc | libc.a |
+| `etc/chog` | binary E707 | `src/cmd` | exact | ccv1 | libc-v6.a |
 | `etc/chroot` | binary E707 | `src/cmd/chroot.c` | exact | ccv1 | libc-v4.a |
 | `etc/clri` | binary E707 | `src/cmd/clri.c` | exact | ccv0 | libc-v1.a |
 | `etc/cron` | binary E707 | `src/cmd/cron.c` | exact | ccv0 | libc-v1.a |
@@ -562,7 +562,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/slibscreen.a` | archive | `src/lib/libscreen` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibtermlib.a` | archive | `src/lib/libtermlib` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibu8000.a` | archive | `src/lib/libu8000` | exact | sccv1 | n/a (archive) |
-| `usr/lib/spell` | binary E707 | `src/cmd/spell` | partial | ccv0 | libc-v1.a |
+| `usr/lib/spell` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
 | `usr/lib/suftab` | data | `src/cmd/text/roff.d` | exact | cc | - |
 | `usr/lib/tabset/std` | data | `src/cmd/tabset` | exact | - | - |
 | `usr/lib/tabset/vt100` | data | `src/cmd/tabset` | exact | - | - |

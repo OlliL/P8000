@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -23,62 +23,62 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
   "prime": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0042",
    "size_orig": 188,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x00fe"
    ]
   },
   "main": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x00fe",
    "size_orig": 516,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "V7 spell.c (unix-history-archive V7/usr/src/cmd/spell), the WEGA sccsid in front of the include. libc-v1 has tolower/0_2 alone in place of toupper/0_1 (owner 2026-12-01): the libc part is equal; the 8 bytes of the open functions shift the data addresses."
+   "note": "V7 spell.c (unix-history-archive V7/usr/src/cmd/spell), the WEGA sccsid in front of the include. libc-v1 has tolower/0_2 alone in place of toupper/0_1 (owner 2026-12-01): the libc part is equal."
   },
   "suffix": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0302",
    "size_orig": 218,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x00fe"
    ]
   },
   "nop": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x03dc",
    "size_orig": 4,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
   "strip": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x03e0",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "s": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x040a",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "`if(*ep=='s') if(ep[-1]=='s') return(0);` nested (V7: `&&`): the original reloads a and lev from the frame for strip.",
@@ -87,46 +87,44 @@
    ]
   },
   "an": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x043c",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "Open: the original reloads a and lev (`ld r6,2(r15); ld r5,0(r15)`) for putsuf, ours moves them from r5, r4 (4 bytes); tried: a label in front of the return (reloads ep too), else, the test inverted or `== 0`.",
+   "note": "`return(0)` in braces (`if(...) { return(0); }`): the block, not a single statement, makes the old compiler reload a and lev (`ld r6,2(r15); ld r5,0(r15)`) for putsuf.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
   },
   "ize": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0466",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "Open: the original loads ep from the frame for `*ep++ = 'e'` (ld r2,6(r15)), ours takes r7; tried: a label, `if (0) ep = 0;`, `*(ep++)`, `ep++[0]`, two statements, `ep += 1`, casts, int lev, register ep; every old compiler (only ccv0 has 11 instructions).",
    "symptoms": [
     "S-REG-RELOAD"
    ]
   },
   "y_to_e": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x048c",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "Open: as ize (the same body).",
    "symptoms": [
     "S-REG-RELOAD"
    ]
   },
   "ily": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x04b2",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "An unused label in the else (`else L: return(strip(...))`): the original reloads all four parameters there (S-REG-RELOAD 1).",
@@ -135,130 +133,128 @@
    ]
   },
   "ncy": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x04de",
    "size_orig": 62,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
   "bility": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x051c",
    "size_orig": 30,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "Open: as ize (`*ep++ = 'l'`).",
    "symptoms": [
     "S-REG-RELOAD"
    ]
   },
   "i_to_y": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x053a",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "es": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x056a",
    "size_orig": 88,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
   "metry": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x05c2",
    "size_orig": 30,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
   "tion": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x05e0",
    "size_orig": 76,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
   "CCe": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x062c",
    "size_orig": 210,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
   "VCe": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x06fe",
    "size_orig": 146,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
   "lookuppref": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0790",
    "size_orig": 122,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x080a"
    ]
   },
   "putsuf": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x080a",
    "size_orig": 168,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x00fe"
    ]
   },
   "putw": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x08b2",
    "size_orig": 244,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x080a"
    ]
   },
   "monosyl": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x09a6",
    "size_orig": 108,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x08b2"
    ]
   },
   "skipv": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0a12",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "Open: the original loads the char through r7 itself (`ldb rl7,@r7`), ours copies s to r2 first (2 bytes more); tried: s[0], `if (0) s = 0;`, a label, the declarations char s[], unsigned char *, register.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
   },
   "vowel": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0a4e",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0302",
@@ -266,36 +262,35 @@
     "0x08b2",
     "0x09a6"
    ],
-   "note": "Open: the else arm of Tolower (c from the frame) stands behind the jp @r2 of the switch in the original, inline in ours; tried: the arms of ?: swapped, == 0, Tolower in front of the switch, an if.",
    "symptoms": [
     "S-POPT-MOVE"
    ]
   },
   "ise": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0a88",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x00fe"
    ]
   },
   "ztos": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0ab4",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a88"
    ]
   },
   "dict": {
-   "file": "",
+   "file": "spell.c",
    "orig": "0x0ada",
    "size_orig": 182,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x08b2"
