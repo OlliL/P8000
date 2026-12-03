@@ -173,7 +173,8 @@ Examples (5, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checka
 ### S-REG-SCRATCH  the same code with another scratch register (r2 against r3, rr2 against rr4)
 Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
   weight, D2, parentheses, grouping, &&, ||, nested if, comma, switch value, RKTEMP, r2 busy, stored last, early return,
-  else break, empty then, goto, jump out, temp of the switch
+  else break, empty then, goto, jump out, temp of the switch, float register, f0, f1, f2, f3, flds, float copy,
+  consecutive stores, member of a global, struct member, symuse, D75
 Seen: one instruction or a few take another register; the rest is equal.
 Cause: the register choice of codgen (`OLDCC.md`, D2) and what codgen still knows of a register at that point.
 Remedy, in this order:
@@ -198,6 +199,11 @@ Remedy, in this order:
      the neighbour version (v1c: D2CT, D3H) shows the same picture in one function but breaks others.
      A label in front of the statement frees the registers too (acctdusg makdlst: `goto set; ... set: dl = dp;`,
      `while (0);` the same).
+  9. Float registers, consecutive stores to members of one global (v1j): `tb.ta_cpu[0] = ub[i].ut_cpu[0];
+     tb.ta_cpu[1] = ...; tb.ta_kcore[0] = ...` take f0, f1, f2, f3 in the original, f0, f1, f0, f1 here: the store to a
+     NAME made codgen forget every register that held that name (symuse), also an idle float register that held another
+     member. No source form changes it; v1j `OLD_D75` (match3.c asg, regs3.c symuse: only the register that holds the
+     same member, the same offset, is forgotten; acctprc2 output).
 Examples (36, generated): adb stfind, adb getreg, adb findsym, cas opmatch, cas symtype, cas asmword, chkin readchk,
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)

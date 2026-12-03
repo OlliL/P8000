@@ -79,7 +79,10 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "OLD_D75 (ccv1j): a store to a member of a global keeps a float register that holds another member (f0 .. f3)."
+   "note": "OLD_D75 (ccv1j): a store to a member of a global keeps a float register that holds another member (f0 .. f3).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
   "_fltuse": {
    "file": "",

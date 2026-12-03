@@ -24,10 +24,10 @@
 
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
-WEGA_ROOT=${WEGA_ROOT:-${WEGA:-/home/olivleh1/git/P8000/tmp/wega31_root}}
-OLDROOT=${OLDROOT:-/home/olivleh1/git/P8000/tmp/oldroot}
-RECON_TMP=${RECON_TMP:-/home/olivleh1/git/P8000/tmp/tmp}
-SYS3SRC=${SYS3SRC:-/home/olivleh1/git/P8000/tmp/sys3/usr/src/cmd}
+WEGA_ROOT=${WEGA_ROOT:-${WEGA:-$HOME/git/P8000/tmp/wega31_root}}
+OLDROOT=${OLDROOT:-$HOME/git/P8000/tmp/oldroot}
+RECON_TMP=${RECON_TMP:-$HOME/git/P8000/tmp/tmp}
+SYS3SRC=${SYS3SRC:-$HOME/git/P8000/tmp/sys3/usr/src/cmd}
 EMU=$REPO/host/z8k-emu/z8k-emu
 W="$EMU -r $WEGA_ROOT"
 export RECON_TMP WEGA_ROOT
@@ -71,12 +71,20 @@ findings)
 matrix)
 	shift
 	MATRIX_LOG=${MATRIX_LOG:-/tmp/wega_matrix_log}
+	# macOS: the store on the case-sensitive volume, with a short path
+	# and the temporary directories (the guest /tmp is one of them: case-sensitive, or cc.N.s and cc.N.S clash)
+	if [ "`uname -s`" = Darwin ]; then
+		MV=`sh $REPO/host/tools/macvol.sh` || exit 1
+		[ -z "$MATRIX_STORE" ] && export MATRIX_STORE=$MV/matrix
+		mkdir -p $MV/mxtmp && export TMPDIR=$MV/mxtmp
+	fi
 	case "$1" in
 	log)
 		rm -rf $MATRIX_LOG && mkdir -p $MATRIX_LOG || exit 1
 		WEGA=$WEGA_ROOT CHECK_NAME=mx WBIN_LOG=$MATRIX_LOG/build.log WBIN_STORE=$MATRIX_LOG/store \
 			sh $REPO/host/tools/checkall.sh -b > $MATRIX_LOG/checkall.out 2>&1 || { tail -3 $MATRIX_LOG/checkall.out; exit 1; }
-		ln -sfn /tmp/wega_check.mx/install $MATRIX_LOG/install
+		if [ "`uname -s`" = Darwin ]; then CT=`sh $REPO/host/tools/macvol.sh scratch mx`/c; else CT=/tmp/wega_check.mx; fi
+		ln -sfn $CT/install $MATRIX_LOG/install
 		tail -1 $MATRIX_LOG/checkall.out
 		;;
 	check)

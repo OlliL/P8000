@@ -43,7 +43,7 @@ if [ "`uname -s`" = Darwin ] && { [ -z "$CORPUS_DB" ] || [ -z "$CHECK_TMP" ]; };
 		# the work directory gets a volume of its own, thrown away after a run that passed (rm -rf of it takes 10 minutes)
 		SCRATCH=${CHECK_NAME:-default}
 		SVOL=`sh $HERE/macvol.sh scratch $SCRATCH` || { echo "checkall: cannot prepare the scratch volume" >&2; exit 2; }
-		CHECK_TMP=$SVOL/wega_check
+		CHECK_TMP=$SVOL/c	# short: the guest cc breaks on long paths (local ascii table overflow)
 	fi
 fi
 STORE=${CORPUS_DB:-$REPO/.corpus}
