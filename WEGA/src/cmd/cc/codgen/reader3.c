@@ -571,6 +571,29 @@ p2compile(p)
 	tcheck();
 }
 
+#if defined(OLD_D3K) && !defined(OLD_D3KC)
+/* v0: a parameter a ++ or -- of the statement changes is not known in its register from its start on (spell ize `*ep++ = 'e'`) */
+static void
+d3kincr(p)
+	register NODE *p;
+{
+	register struct rs *n;
+
+	if (p->in.op == INCR || p->in.op == DECR) {
+		if (p->in.left->in.op == NAME && p->in.left->in.sname && p->in.left->in.sname->sclass == PARAM)
+			for (n = rsuse; n; n = n->next)
+				if (n->sym == p->in.left->in.sname)
+					n->sym = 0;
+	}
+	switch (optype(p->in.op)) {
+	case BITYPE:
+		d3kincr(p->in.right);
+	case UTYPE:
+		d3kincr(p->in.left);
+	}
+}
+#endif
+
 /* a statement tree */
 void
 delay(p)
@@ -607,6 +630,7 @@ delay(p)
 	d3ac(p);
 #endif
 #if defined(OLD_D3K) && !defined(OLD_D3KC)
+	d3kincr(p);
 	/* v0: a parameter the statement assigns to is not known in its register from its start on */
 	if (p->in.op == ASSIGN && p->in.left->in.op == NAME && p->in.left->in.sname && p->in.left->in.sname->sclass == PARAM) {
 		register struct rs *n;

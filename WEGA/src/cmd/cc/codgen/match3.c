@@ -228,6 +228,14 @@ match(p, cookie)
 		q = rwdefault;
 		goto top;
 	case LTYPE:
+#if defined(OLD_D2C) && defined(OLD_D3K) && !defined(OLD_D3KC)
+		/* v0: a parameter already in the register the value is wanted in, under an indirection (ldb rl7,@r7): taken as it is */
+		if (p->in.op == REG && (cookie & STAREG) && (rstatus[p->tn.rval] & STAREG) && p->in.type != LONG && p->in.type != ULONG &&
+		    p->in.sname && p->in.sname->sclass == PARAM && (p->in.rall & ~MUSTDO) == p->tn.rval) {
+			symdrop(p->tn.rval);
+			return MDONE;
+		}
+#endif
 		if (p->in.op != NAME)
 			goto cont;
 #ifdef OLD_D2FA
