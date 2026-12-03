@@ -6,12 +6,10 @@
 # -DSPOPT -DTRACE, RECON_TMP/poptrace/spopt) and the shipped scc -S. Writes RECON_TMP/poptrace/FUNC.in and FUNC.out: the out
 # file holds the nodes after each iteration (/*TRACE iterate n*/, /*TRACE comjump*/) and a line /*CM ...*/ for each
 # block moved by codemove. Prints those lines. Run it with the sources of the function as they are now.
+REPO=`cd "\`dirname "$0"\`/../.." && pwd`; . "$REPO/host/tools/paths.sh"
 
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
-WEGA_ROOT=${WEGA_ROOT:-${WEGA:-/home/olivleh1/git/P8000/tmp/wega31_root}}
-OLDROOT=${OLDROOT:-/home/olivleh1/git/P8000/tmp/oldroot}
-RECON_TMP=${RECON_TMP:-/home/olivleh1/git/P8000/tmp/tmp}
 EMU=$REPO/host/z8k-emu/z8k-emu
 Z="$EMU -r $WEGA_ROOT"
 prog=$1 func=$2

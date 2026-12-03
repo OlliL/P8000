@@ -8,6 +8,7 @@ The words are read from /bin/sld (data offset = image offset of the data area).
 Usage: libc_data_seg.py SEGDIR
 """
 import os
+import paths
 import re
 import sys
 
@@ -15,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from sout import SOut  # noqa: E402
 
-PROG = '/home/olivleh1/git/P8000/tmp/wega31_root/bin/sld'
+PROG = (paths.WEGA_ROOT + '/bin/sld')
 GAP = 0x10
 REF = re.compile(r'<<1>>%([0-9A-F]{4})')
 

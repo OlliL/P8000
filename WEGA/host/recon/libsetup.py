@@ -28,12 +28,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W = os.path.normpath(os.path.join(HERE, '..', '..'))
 REPO = os.path.dirname(W)
 sys.path.insert(0, os.path.join(W, 'host', 'tools'))
+import paths  # noqa: E402
 import war  # noqa: E402
 
-ROOT = os.environ.get('WEGA', os.path.join(REPO, 'tmp', 'wega31_root'))
-OLD = os.environ.get('OLDROOT', os.path.join(REPO, 'tmp', 'oldroot'))
+ROOT = paths.WEGA_ROOT
+OLD = paths.OLDROOT
 SYS3 = os.path.join(REPO, 'tmp', 'sys3', 'usr', 'src', 'lib')
-BSD = os.environ.get('BSD', '/mnt/users/olivleh1/BACKUPs/Operating_Systems')
+BSD = paths.BSD
 ALIAS = {'libtermlib': ['libtermlib', 'libterm', 'libtermcap']}	# the same library under another name in BSD
 
 

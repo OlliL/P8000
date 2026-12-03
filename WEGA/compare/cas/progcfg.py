@@ -3,6 +3,7 @@
 The corpus: compare/cas/corpus.py.
 """
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths
 
 NAME = 'cas'
 ORIG = 'bin/cas'
@@ -16,13 +17,13 @@ MODULES = ['ifile', 'instr', 'scanner', 'main', 'nodes', 'parser', 'pst', 'subr'
 NOOPT = ('parser', 'assemble')
 EXTRA_FUNCS = {'yyparse': {'file': 'parser.y', 'orig': '0x1ff6', 'status': 'open'}}    # not listed by check.sh
 STATICFUNCS = True    # static functions (escape, digval) get a symbol, so that strictcmp finds them
-MODEL_OUT = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'd12model_cas', 'casm')
+MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_cas', 'casm')
 STRICT_INPUT = MODEL_OUT
 
 
 def _emu():
     here = os.path.dirname(os.path.abspath(__file__))
-    root = os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or '/home/olivleh1/git/P8000/tmp/wega31_root'
+    root = paths.WEGA_ROOT
     return [os.path.normpath(os.path.join(here, '..', '..', 'host', 'z8k-emu', 'z8k-emu')), '-r', root]
 
 

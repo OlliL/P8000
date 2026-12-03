@@ -13,6 +13,7 @@ MAME: /mnt/share/git/mame/mame (MAME_BIN), its floptool beside it; ROMs: MAME_RO
 tree: a directory per machine) and MAME_ROMS8 (the owner's ROM files, flat: linked as WORK/roms/p8000). The floppies go in as RAW (host/tools/imd.py: RAW -> IMD -> floptool -> MFI) and come back the same way.
 Machines (mame/LOG.md): p8000 (8-bit only, UDOS), p8000_16 (with the 16-bit board: WEGA from a hard disk image)."""
 import os
+import paths
 import shutil
 import socket
 import subprocess
@@ -26,7 +27,7 @@ import imd  # noqa: E402
 MAME = os.environ.get('MAME_BIN', '/mnt/share/git/mame/mame')
 FLOPTOOL = os.path.join(os.path.dirname(MAME), 'floptool')
 ROMS = os.environ.get('MAME_ROMS', '/mnt/share/git/mame/roms')	# a directory per machine (p8000_16 is there)
-ROMS8 = os.environ.get('MAME_ROMS8', '/home/olivleh1/Downloads/P8000/mame/roms')	# the ROMs flat, among them the
+ROMS8 = paths.MAME_ROMS8	# the ROMs flat, among them the
 # *_nur8bit of the machine p8000 (the 8-bit board alone): a session links them into WORK/roms/p8000
 
 LUA = r'''

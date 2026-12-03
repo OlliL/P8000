@@ -1,14 +1,15 @@
 #!/bin/sh
 # cgb.sh NAME "SW1 SW2 ...": scodgen of vc without the given switches of the OLD_VC block (taken from the working tree),
 # installed into a private root $S/o_NAME (copy of OLDROOT). Also +SW adds a define.
+REPO=`cd "\`dirname "$0"\`/../../.." && pwd`; . "$REPO/host/tools/paths.sh"
 S=/tmp/claude-1000/-mnt-share-cvs-P8000/6b8d4c9d-ace2-40e9-b4e5-33a880fd019b/scratchpad
-O=/home/olivleh1/git/P8000/tmp/oldroot; W=/home/olivleh1/git/P8000/tmp/wega31_root; E=/home/olivleh1/git/P8000/WEGA/host/z8k-emu/z8k-emu
+O=$OLDROOT; W=$WEGA_ROOT; E=$REPO/host/z8k-emu/z8k-emu
 name=$1; sw=$2
 B=$S/cb_$name
 rm -rf $B $S/o_$name; mkdir -p $B/src/cmd/cc $B/src/lib/libc
-[ -d $S/wbin ] || sh /home/olivleh1/git/P8000/WEGA/host/tools/wbin.sh $S/wbin $W $O $E
-cp -r /home/olivleh1/git/P8000/WEGA/src/cmd/cc/codgen $B/src/cmd/cc/codgen; cp -r /home/olivleh1/git/P8000/WEGA/src/cmd/cc/mip /home/olivleh1/git/P8000/WEGA/src/cmd/cc/z8000 $B/src/cmd/cc/
-cp /home/olivleh1/git/P8000/WEGA/src/lib/libc-v5.a $B/src/lib/; mkdir -p $B/src/lib/libc/nonseg; cp -r /home/olivleh1/git/P8000/WEGA/src/lib/libc/nonseg/crt $B/src/lib/libc/nonseg/crt; cp /home/olivleh1/git/P8000/WEGA/src/lib/libc/* $B/src/lib/libc/ 2>/dev/null
+[ -d $S/wbin ] || sh $REPO/host/tools/wbin.sh $S/wbin $W $O $E
+cp -r $REPO/src/cmd/cc/codgen $B/src/cmd/cc/codgen; cp -r $REPO/src/cmd/cc/mip $REPO/src/cmd/cc/z8000 $B/src/cmd/cc/
+cp $REPO/src/lib/libc-v5.a $B/src/lib/; mkdir -p $B/src/lib/libc/nonseg; cp -r $REPO/src/lib/libc/nonseg/crt $B/src/lib/libc/nonseg/crt; cp $REPO/src/lib/libc/* $B/src/lib/libc/ 2>/dev/null
 python3 - "$B/src/cmd/cc/codgen/oldcc.h" $sw <<'PY'
 import re,sys
 p=sys.argv[1]; s=open(p).read()

@@ -1,5 +1,6 @@
 import sys,os,re,subprocess
-S='/tmp/SCRATCH'; W='/home/olivleh1/git/P8000/WEGA'
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools')); import paths
+S='/tmp/SCRATCH'; W=paths.REPO
 d=S+'/pq0'; V=sys.argv[1:]
 open(d+'/root/tmp/veto.txt','w').write(' '.join(['0']+V)+'\n')
 for f in ('casm','jpr.o','jpr.s'):

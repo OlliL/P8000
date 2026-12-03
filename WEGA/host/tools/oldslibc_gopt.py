@@ -7,6 +7,7 @@ the relocations of such an object say which symbol an address word is, the linke
 Usage: oldslibc_gopt.py names | cut OLDSLIBC_DIR [NAME...]    (env OLDSLIBC_VERSION, default 0_3)
 """
 import os
+import paths
 import re
 import shutil
 import struct
@@ -23,10 +24,10 @@ import war  # noqa: E402
 import z8k  # noqa: E402
 from sout import SOut  # noqa: E402
 
-WEGA = os.environ.get('WEGA', '/home/olivleh1/git/P8000/tmp/wega31_root')
-OLDROOT = os.environ.get('OLDROOT', '/home/olivleh1/git/P8000/tmp/oldroot')
+WEGA = paths.WEGA_ROOT
+OLDROOT = paths.OLDROOT
 EMU = U.EMU
-TMP = os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp')
+TMP = paths.RECON_TMP
 VERSION = '0_3'    # invented revision number of the gopt members (0_1 sld, 0_2 cas)
 SRC = os.path.join(HERE, '..', '..', 'src', 'lib')
 CODE = {4: (0, 65534), 5: (65534, 50432)}    # segment -> (image offset, size)

@@ -9,6 +9,7 @@ build, old and tools directories). The input of a pass is made from a source by 
 Each returns None when the original cannot make the input; the case is skipped then.
 """
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 import shutil
 import subprocess
 
@@ -17,7 +18,7 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))     # the WEGA directory
 
 
 def root():
-    return os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or '/home/olivleh1/git/P8000/tmp/wega31_root'
+    return paths.WEGA_ROOT
 
 
 def emu():

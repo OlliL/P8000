@@ -1,5 +1,6 @@
 """Configuration of the recon toolkit (host/recon/progcfg.py) for popt."""
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths
 
 NAME = 'popt'
 ORIG = 'lib/popt'
@@ -21,11 +22,11 @@ def model_link(work, objs):
     src = os.path.normpath(os.path.join(here, '..', '..', 'src', 'cmd', 'cc', 'popt'))
     hostld = os.path.normpath(os.path.join(src, '..', '..', '..', '..', 'host', 'ld', 'ld'))
     libc = [os.path.join(src, '..', '..', '..', 'lib', 'libc-v5.a')]
-    return [os.environ.get('LDBIN', hostld), '-i', '-e', 'start', os.path.join(os.environ.get('WEGA', '/home/olivleh1/git/P8000/tmp/wega31_root'), 'lib', 'crt0.o')] + objs + libc + \
+    return [os.environ.get('LDBIN', hostld), '-i', '-e', 'start', os.path.join(paths.WEGA_ROOT, 'lib', 'crt0.o')] + objs + libc + \
         ['-o', 'poptm']
 
 
-MODEL_OUT = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'd12model_popt', 'poptm')
+MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_popt', 'poptm')
 STRICT_INPUT = MODEL_OUT
 STATICFUNCS = True  # the static functions get global labels in the model (d12model.py), so that strictcmp finds them
 

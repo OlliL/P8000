@@ -1,6 +1,7 @@
 """Configuration of the recon toolkit (host/recon/progcfg.py) for spopt: the sources of popt with -DSPOPT."""
 import importlib.util
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _s = importlib.util.spec_from_file_location('popt_progcfg', os.path.join(HERE, '..', 'popt', 'progcfg.py'))
@@ -19,7 +20,7 @@ D18 = True
 D6TABLES = True
 CCFLAGS = ['-DSPOPT']
 model_link = _p.model_link
-MODEL_OUT = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'd12model_spopt', 'poptm')
+MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_spopt', 'poptm')
 STRICT_INPUT = MODEL_OUT
 STATICFUNCS = True
 

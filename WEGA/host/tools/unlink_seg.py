@@ -15,6 +15,7 @@ the assembler relocates (symbols). Returns the number of differing non-masked by
 """
 import json
 import os
+import paths
 import re
 import subprocess
 import sys
@@ -24,8 +25,8 @@ sys.path.insert(0, HERE)
 import z8k  # noqa: E402
 from sout import SOut  # noqa: E402
 
-EMU = '/home/olivleh1/git/P8000/WEGA/host/z8k-emu/z8k-emu'
-WEGA = '/home/olivleh1/git/P8000/tmp/wega31_root'
+EMU = (paths.REPO + '/host/z8k-emu/z8k-emu')
+WEGA = paths.WEGA_ROOT
 
 
 def decode_range(code, seg, a, b):

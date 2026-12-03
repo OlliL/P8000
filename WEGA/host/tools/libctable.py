@@ -15,6 +15,7 @@ Environment: WEGA, OLDROOT (with bin/ccvN), JOBS, LIBC_TMP (scratch, default /tm
 import concurrent.futures
 import glob
 import os
+import paths
 import re
 import shutil
 import subprocess
@@ -29,7 +30,7 @@ from sout import SOut  # noqa: E402
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 WEGA = os.environ.get('WEGA', os.path.normpath(os.path.join(REPO, '..', 'tmp', 'wega31_root')))
 OLDROOT = os.environ.get('OLDROOT', os.path.normpath(os.path.join(REPO, '..', 'tmp', 'oldroot')))
-SYS3 = os.environ.get('SYS3LIBC', '/home/olivleh1/git/P8000/tmp/sys3/usr/src/lib/libc')
+SYS3 = paths.SYS3LIBC
 TMP = os.environ.get('LIBC_TMP', '/tmp/wega_libc')
 EMU = os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
 COMPILERS = [('cc', WEGA, '/bin/cc'), ('ccv1', OLDROOT, '/bin/ccv1'), ('ccv1l', OLDROOT, '/bin/ccv1l'), ('ccv1j', OLDROOT, '/bin/ccv1j'), ('ccv1r', OLDROOT, '/bin/ccv1r'), ('ccv0', OLDROOT, '/bin/ccv0'), ('ccv0p', OLDROOT, '/bin/ccv0p')]

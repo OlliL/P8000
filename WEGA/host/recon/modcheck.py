@@ -20,6 +20,7 @@ fast loop of step 5; a function counts as exact only with strictcmp.py on the wh
 import difflib
 import json
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 import shutil
 import subprocess
 import sys
@@ -34,7 +35,7 @@ from sout import SOut  # noqa: E402
 
 def build(mod):
     base = os.path.splitext(mod)[0]
-    work = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'modcheck_' + CFG.NAME)
+    work = os.path.join(paths.RECON_TMP, 'modcheck_' + CFG.NAME)
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
     for f in os.listdir(CFG.SRCDIR):

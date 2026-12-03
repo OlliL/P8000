@@ -1,5 +1,6 @@
 """Configuration of the recon toolkit (host/recon/progcfg.py) for codgen."""
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths
 
 NAME = 'codgen'
 ORIG = 'lib/codgen'
@@ -26,7 +27,7 @@ def model_link(work, objs):
     return [os.environ.get('LDBIN', hostld), '-X', '-e', 'start', '-i', crt] + objs + libc + ['-o', 'codgenm']
 
 
-MODEL_OUT = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'd12model_codgen', 'codgenm')
+MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_codgen', 'codgenm')
 STRICT_INPUT = MODEL_OUT
 
 

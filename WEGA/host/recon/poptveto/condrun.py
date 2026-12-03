@@ -1,8 +1,9 @@
 """condrun.py NAME=COND ... : spopt with PPY d41c.py (D41C=COND) built in parallel, full models, strictcmp lines."""
 import os, subprocess, sys, re
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools')); import paths
 from concurrent.futures import ThreadPoolExecutor
 S='/tmp/SCRATCH'
-W='/home/olivleh1/git/P8000/WEGA'; E=W+'/host/z8k-emu/z8k-emu'
+W=paths.REPO; E=W+'/host/z8k-emu/z8k-emu'
 DEF="-DOLD_D13 -DOLD_D45 -DOLD_D20S -DOLD_D49"
 PPY=os.environ.get('CPPY', S+'/d41c.py')
 def one(arg):

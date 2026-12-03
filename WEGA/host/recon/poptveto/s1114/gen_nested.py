@@ -1,5 +1,6 @@
 import os,itertools
-src=open('/home/olivleh1/git/P8000/WEGA/src/cmd/cas/jpr.c').read()
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tools')); import paths
+src=open((paths.REPO + '/src/cmd/cas/jpr.c')).read()
 a=src.index('\tncc = 0;'); b=src.index('done:')
 tail=src[src.index('\tif (type == 1) {',b):]
 tail=tail.replace('\treturn;\nplain:\n\tjpput(tok, list);\n\treturn (0);\n}','\treturn;\n}',1)

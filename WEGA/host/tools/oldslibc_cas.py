@@ -8,6 +8,7 @@ the other data of a member lies in its range of the data segment and is written 
 Assembled by sccvc (the assembler that keeps bit 31 of an address constant) each source is verified against the bytes of /bin/cas, relocated words masked.
 """
 import os
+import paths
 import re
 import subprocess
 import sys
@@ -19,8 +20,8 @@ import z8k  # noqa: E402
 from sout import SOut  # noqa: E402
 
 U.CODESEG = 4
-WEGA = os.environ.get('WEGA', '/home/olivleh1/git/P8000/tmp/wega31_root')
-OLDROOT = os.environ.get('OLDROOT', '/home/olivleh1/git/P8000/tmp/oldroot')
+WEGA = paths.WEGA_ROOT
+OLDROOT = paths.OLDROOT
 EMU = U.EMU
 
 # (object, text start, text end, data start, data end, {entry: names})
@@ -67,7 +68,7 @@ def main():
     for o in OBJ:
         for a, ns in o[5].items():
             ext['0x%x' % a] = ns[0]
-    work = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'oldslibc_cas')
+    work = os.path.join(paths.RECON_TMP, 'oldslibc_cas')
     os.makedirs(work, exist_ok=True)
     bad = 0
     for name, a, b, da, db, exports in OBJ:

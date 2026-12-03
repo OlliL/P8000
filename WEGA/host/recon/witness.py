@@ -19,10 +19,11 @@ fits more of the old compiler's output). A source restored to the WEGA version i
 instead of the System III file. Work directory RECON_TMP/w3. Measurement only; nothing of it goes into git.
 """
 import sys, os, re, subprocess, difflib, shutil
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools')); sys.path.insert(0, HERE)
 from sout import SOut; import zcode
-S3 = os.environ.get('SYS3SRC') or '/home/olivleh1/git/P8000/tmp/sys3/usr/src/cmd'
+S3 = paths.SYS3SRC
 R = os.path.abspath(os.environ.get('WEGA', os.path.join(HERE, '..', '..', '..', 'tmp', 'wega31_root')))
 OLDROOT = os.path.abspath(os.environ.get('OLDROOT', os.path.join(HERE, '..', '..', '..', 'tmp', 'oldroot')))
 EMU = os.environ.get('EMU') or os.path.join(HERE, '..', 'z8k-emu', 'z8k-emu')
@@ -62,7 +63,7 @@ def main():
     if '-c' in a:
         i=a.index('-c'); cc=a[i+1].split(); del a[i:i+2]
     sel=set(a)
-    work=os.path.join(os.environ.get('RECON_TMP','/home/olivleh1/git/P8000/tmp/tmp'),'w3'); os.makedirs(work,exist_ok=True)
+    work=os.path.join(paths.RECON_TMP,'w3'); os.makedirs(work,exist_ok=True)
     tot_same=tot=0; tot_d=0
     for b,src in progs:
         name=os.path.basename(b)

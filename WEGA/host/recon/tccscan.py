@@ -4,13 +4,14 @@ into a frame word and tested at once: `tcc cc,rN; ld F(r15),rN; test rN|F(r15); 
 libPW regcmp in /bin/regcmp (`||`/`&&` of a condition through a temporary of the compiler, increment 161, regcmp); no
 compiler of the tree makes it. Prints the file, the number of places and the first addresses."""
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 import libcver as L  # noqa: E402
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('WEGA_ROOT', '/home/olivleh1/git/P8000/tmp/wega31_root')
+ROOT = sys.argv[1] if len(sys.argv) > 1 else paths.WEGA_ROOT
 for d in ('bin', 'usr/bin', 'etc', 'lib', 'usr/lib'):
     dd = os.path.join(ROOT, d)
     if not os.path.isdir(dd):

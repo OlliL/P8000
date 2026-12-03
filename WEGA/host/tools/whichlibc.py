@@ -9,6 +9,7 @@ the one to link: LIBC in the Makefile, then compare (bincmp.py). `fakcu` beside 
 """
 import glob
 import os
+import paths
 import re
 import subprocess
 import sys
@@ -19,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import zcode  # noqa: E402
 from sout import SOut  # noqa: E402
 
-WEGA = os.environ.get('WEGA', '/home/olivleh1/git/P8000/tmp/wega31_root')
+WEGA = paths.WEGA_ROOT
 HERE = os.path.dirname(os.path.abspath(__file__))
 EMU = os.path.normpath(os.path.join(HERE, '..', 'z8k-emu', 'z8k-emu'))
 

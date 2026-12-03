@@ -26,7 +26,8 @@
 
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
-WEGA=${WEGA:-$REPO/../tmp/wega31_root}
+. $REPO/host/tools/paths.sh
+WEGA=${WEGA:-$WEGA_ROOT}
 WEGA=`cd $WEGA && pwd`
 # the umask of the owner's shell: z8k-emu tests/openflags.out expects a created file with mode 664
 umask 002
@@ -56,8 +57,8 @@ if [ -e $STORE/.case_a ]; then
 fi
 rm -f $STORE/.case_A
 if [ -n "$CHECK_TMP" ]; then T=$CHECK_TMP
-elif [ -n "$CHECK_NAME" ]; then T=/tmp/wega_check.$CHECK_NAME
-else T=/tmp/wega_check; fi
+elif [ -n "$CHECK_NAME" ]; then T=$WORK/wega_check.$CHECK_NAME
+else T=$WORK/wega_check; fi
 PATCH=$CHECK_PATCH
 case "$PATCH" in ''|/*) ;; *) [ -f "$PATCH" ] && PATCH=`pwd`/$PATCH ;; esac
 EMU=$REPO/host/z8k-emu/z8k-emu

@@ -1,9 +1,10 @@
 """pveto.py: parallel veto search. 8 slots, each with its own root copy, model copy and source copy.
 setup(module_src_overrides) ; bfs(module, func, fidx, depth)"""
 import os, re, shutil, subprocess, collections, queue, sys, itertools
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools')); import paths
 from concurrent.futures import ThreadPoolExecutor
 S='/tmp/SCRATCH'
-W='/home/olivleh1/git/P8000/WEGA'; E=W+'/host/z8k-emu/z8k-emu'
+W=paths.REPO; E=W+'/host/z8k-emu/z8k-emu'
 N=8
 free=queue.Queue()
 def setup(files=None, base='t', root='o_veto'):

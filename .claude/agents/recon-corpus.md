@@ -7,8 +7,8 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 
 You write and run the corpus of ONE WEGA program: the original and our build run under the emulator on the same cases;
 outputs, exit status and the files left behind are compared. Everything you need is in this file and the prompt: read no
-document or tool source of the repository. `W=/home/olivleh1/git/P8000/WEGA`, `R=/home/olivleh1/git/P8000/tmp/wega31_root`
-(read only), `T=/home/olivleh1/git/P8000/tmp/tmp/NAME` (scratch; never `/tmp`). Keep tool output small.
+document or tool source of the repository. `W=$P8000/WEGA`, `R=$P8000/tmp/wega31_root`
+(read only), `T=$P8000/tmp/tmp/NAME` (scratch; never `/tmp`). Keep tool output small.
 
 ## Input (from the prompt)
 

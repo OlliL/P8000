@@ -1,6 +1,7 @@
 """Configuration of the recon toolkit (host/recon/progcfg.py) for scodgen: the sources of codgen with -DSEG."""
 import importlib.util
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _s = importlib.util.spec_from_file_location('codgen_progcfg', os.path.join(HERE, '..', 'codgen', 'progcfg.py'))
@@ -15,7 +16,7 @@ SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'cmd', 'cc', 'co
 CCFLAGS = ['-DSEG']
 MODULES = _p.MODULES
 model_link = _p.model_link
-MODEL_OUT = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'd12model_scodgen', os.path.basename(_p.MODEL_OUT))
+MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_scodgen', os.path.basename(_p.MODEL_OUT))
 STRICT_INPUT = MODEL_OUT
 
 

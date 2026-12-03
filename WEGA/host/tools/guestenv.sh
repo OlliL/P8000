@@ -3,10 +3,11 @@
 # file ("local ascii table overflow"), and the warnings about the working directory are off (it is the checkout). A caller that
 # sets Z8K_TMPDIR itself (checkall.sh: one per run) keeps its own. Nothing on Linux.
 if [ "`uname -s`" = Darwin ] && [ -z "$Z8K_TMPDIR" ]; then
-	_G=${WEGA_VOL_MNT:-/private/tmp/wega_cs}/guesttmp
-	if [ ! -d "$_G" ]; then
-		_V=`sh "${GUESTENV_HERE:-\`dirname "$0"\`}/macvol.sh"` && mkdir -p "$_V/guesttmp" && _G=$_V/guesttmp
-	fi
+	_H=${GUESTENV_HERE:-`dirname "$0"`}
+	[ -n "$REPO" ] || REPO=`cd "$_H/../.." && pwd`
+	. "$REPO/host/tools/paths.sh"
+	mkdir -p "$WORK/guesttmp"
+	_G=$WORK/guesttmp
 	Z8K_TMPDIR=$_G
 	Z8K_NOCASEWARN=1
 	export Z8K_TMPDIR Z8K_NOCASEWARN

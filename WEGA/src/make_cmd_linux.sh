@@ -1,2 +1,3 @@
-export PATH="/home/olivleh1/git/P8000/tmp/wbin:${PATH}"
+REPO=`cd "\`dirname "$0"\`/.." && pwd`; . "$REPO/host/tools/paths.sh"
+export PATH="$WBIN:${PATH}"
 make $*

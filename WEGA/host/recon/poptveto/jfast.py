@@ -9,7 +9,8 @@ against the original, without the model link (0.2 s instead of 15 s).
 Normalized: jump targets inside the function as offsets, calls and segment numbers masked, 32-bit immediates masked.
 The layout of the code is compared exactly; constants that the link sets are not (use strictcmp for the final check)."""
 import difflib, os, re, subprocess, sys, tempfile
-W = '/home/olivleh1/git/P8000/WEGA'
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools')); import paths
+W = paths.REPO
 sys.path.insert(0, W + '/host/tools'); sys.path.insert(0, W + '/host/recon')
 from sout import SOut  # noqa: E402
 import unlink_seg as U  # noqa: E402

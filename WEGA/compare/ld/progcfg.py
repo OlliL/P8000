@@ -3,6 +3,7 @@ import atexit
 import importlib.util
 import json
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../host/tools')); import paths
 import shlex
 import shutil
 import tempfile
@@ -30,6 +31,6 @@ def model_link(work, objs):
 
 
 # the strict comparison runs on the d12model link (our data layout differs from the original only by D12)
-MODEL_OUT = os.path.join(os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'), 'd12model_ld', 'ldm')
+MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_ld', 'ldm')
 STRICT_INPUT = MODEL_OUT
 

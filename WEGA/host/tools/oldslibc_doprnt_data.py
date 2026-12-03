@@ -13,6 +13,7 @@ immediates of doprnt are written as _dXXXX and the stdout address of printf (0x1
 Usage: oldslibc_doprnt_data.py OLDSLIBC_DIR      (idempotent: reads the cut source, writes the same file)
 """
 import os
+import paths
 import re
 import sys
 
@@ -21,7 +22,7 @@ sys.path.insert(0, HERE)
 from sout import SOut  # noqa: E402
 import unlink_seg as U  # noqa: E402
 
-PROG = '/home/olivleh1/git/P8000/tmp/wega31_root/bin/sld'
+PROG = (paths.WEGA_ROOT + '/bin/sld')
 A, B = 0x7bbc, 0x8682
 DATA = 0x186a
 TABLE = 0x189e

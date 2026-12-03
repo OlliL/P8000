@@ -56,7 +56,8 @@ Popt trace: build popt v0p (`src/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in
    On macOS the root of the checkout lacks getty/GETTY/init/INIT (case-insensitive file system): `host/tools/wegaroot.sh`
    prints the complete root (a copy on the case-sensitive work volume); `libcmatrix.py`, `checkall.sh` and `host/Makefile`
    (`WEGAABS`) take it from there. The tools of `wbin.sh` run the emulator through `host/tools/guestenv.sh` (macOS: the guest /tmp on the case-sensitive
-   volume, no setting of yours). Steps 1 to 4 and the table in one go: `make -C host libmembers`.
+   volume, no setting of yours). All paths (root, old root, scratch, the work volume) come from `host/tools/paths.sh` / `paths.py`; the
+   environment overrides them. Steps 1 to 4 and the table in one go: `make -C host libmembers`.
 
 Then:
 

@@ -41,20 +41,24 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
 
 ## Local directories
 
+`$P8000` is the directory above `WEGA` (the checkout of the repository). The paths of this host (Linux and macOS: HOME, /tmp, the case-sensitive
+volume of macOS) come from one place only: `host/tools/paths.sh` (`paths.py` for Python), every variable can be set in the environment.
+No script spells a path of a machine or a user; a new script sources `paths.sh`.
+
 | Path                                             | Content                                              | Use                                                 |
 | ------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------- |
-| `/home/olivleh1/git/P8000/tmp/wega31_root`           | extracted WEGA 3.1 file tree (`bin/ etc/ lib/ usr/`) | ROOT for `z8k-emu -r`; originals to compare against |
-| `/home/olivleh1/git/P8000/WEGA/host/z8k-emu/z8k-emu` | z8k Emulator (oracle)                                | run original WEGA binaries                          |
-| `/home/olivleh1/git/P8000/tmp/wega31_root/usr/man`   | man pages                                            | read with `pcat` under the emulator                 |
-| `/home/olivleh1/git/P8000/tmp/wega31_books`          | WEGA manuals and handbooks (scans, OCR text)         | lookup                                              |
-| `/home/olivleh1/git/P8000/tmp/cpu_docs`              | Z8000/Z8001/Z8002 CPU manuals (PDF + OCR text)       | instruction sets, formats                           |
-| `/home/olivleh1/git/P8000/tmp/wega31_kernel`         | original kernel objects / libraries                  | compare, disassemble                                |
-| `/home/olivleh1/git/P8000/tmp/plexus`                | Plexus sources                                       | second base after SYS III; may be copied from       |
-| `/home/olivleh1/git/P8000/tmp/sys3`                  | SYS III sources                                      | use as a starting point for source reconstruction   |
-| `/home/olivleh1/git/P8000/tmp/wega31_disks`          | WEGA 3.1 floppy images and raw conversions           | extract originals                                   |
-| `/mnt/users/olivleh1/BACKUPs/Operating_Systems`  | 2.11BSD and 4.4BSD-Lite trees                        | library sources where System III has none           |
+| `$P8000/tmp/wega31_root`           | extracted WEGA 3.1 file tree (`bin/ etc/ lib/ usr/`) | ROOT for `z8k-emu -r`; originals to compare against |
+| `WEGA/host/z8k-emu/z8k-emu` | z8k Emulator (oracle)                                | run original WEGA binaries                          |
+| `$P8000/tmp/wega31_root/usr/man`   | man pages                                            | read with `pcat` under the emulator                 |
+| `$P8000/tmp/wega31_books`          | WEGA manuals and handbooks (scans, OCR text)         | lookup                                              |
+| `$P8000/tmp/cpu_docs`              | Z8000/Z8001/Z8002 CPU manuals (PDF + OCR text)       | instruction sets, formats                           |
+| `$P8000/tmp/wega31_kernel`         | original kernel objects / libraries                  | compare, disassemble                                |
+| `$P8000/tmp/plexus`                | Plexus sources                                       | second base after SYS III; may be copied from       |
+| `$P8000/tmp/sys3`                  | SYS III sources                                      | use as a starting point for source reconstruction   |
+| `$P8000/tmp/wega31_disks`          | WEGA 3.1 floppy images and raw conversions           | extract originals                                   |
+| `$P8000/tmp/Operating_Systems` ($BSD)  | 2.11BSD and 4.4BSD-Lite trees                        | library sources where System III has none           |
 | `/mnt/share/git/mame/`                           | MAME fork with P8000 machines (`p8000`, `p8000_16`)  | real-system tests, boot WEGA                        |
-| `/home/olivleh1/git/P8000/tmp/tmp`                   | temp directory                                       | intermediate files, build logs                      |
+| `$P8000/tmp/tmp`                   | temp directory                                       | intermediate files, build logs                      |
 
 Paths on the owner's machine are in his scripts (`src/make_cmd_linux.sh`); do not copy them into documents.
 

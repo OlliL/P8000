@@ -14,6 +14,7 @@ the whole program. Prints OK or the differing instructions (original | object).
 """
 import difflib
 import os
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 import re
 import shutil
 import subprocess
@@ -29,7 +30,7 @@ from sout import SOut  # noqa: E402
 
 
 def compile_obj(src):
-    tmp = tempfile.mkdtemp(prefix='fncheck', dir=os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp'))
+    tmp = tempfile.mkdtemp(prefix='fncheck', dir=paths.RECON_TMP)
     base = os.path.splitext(os.path.basename(src))[0]
     shutil.copy(src, os.path.join(tmp, base + '.c'))
     for d in [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'head', 'oldv7')] * bool(os.environ.get('FNC_OLDV7')) + [CFG.SRCDIR]:

@@ -7,12 +7,10 @@
 # RECON_TMP/oldcc_model_PROG.txt: run `oldcc.sh model PROG` first, so that these lists fit the current sources.
 # Environment as in oldcc.sh. The results stay in RECON_TMP/oldvar/NAME/PROG/.
 # A switch of codgen is taken out with a patch that deletes its #define from oldcc.h (host/OLDCC.md, Evidence rules).
+REPO=`cd "\`dirname "$0"\`/../.." && pwd`; . "$REPO/host/tools/paths.sh"
 
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
-WEGA_ROOT=${WEGA_ROOT:-${WEGA:-/home/olivleh1/git/P8000/tmp/wega31_root}}
-OLDROOT=${OLDROOT:-/home/olivleh1/git/P8000/tmp/oldroot}
-RECON_TMP=${RECON_TMP:-/home/olivleh1/git/P8000/tmp/tmp}
 EMU=$REPO/host/z8k-emu/z8k-emu
 Z="$EMU -r $WEGA_ROOT"
 name=$1 patch=$2 pass=${3:-codgen}

@@ -13,6 +13,7 @@ only reason for the directory oldslibc. The own code (0x56..0x71ca, the start co
 resolved to the same names. Data: run libc_data_seg.py on OLDSLIBC_DIR afterwards.
 """
 import os
+import paths
 import shutil
 import subprocess
 import sys
@@ -23,8 +24,8 @@ sys.path.insert(0, HERE)
 import unlink_seg as U  # noqa: E402
 from sout import SOut  # noqa: E402
 
-EMU = '/home/olivleh1/git/P8000/WEGA/host/z8k-emu/z8k-emu'
-WEGA = '/home/olivleh1/git/P8000/tmp/wega31_root'
+EMU = (paths.REPO + '/host/z8k-emu/z8k-emu')
+WEGA = paths.WEGA_ROOT
 PROG = os.path.join(WEGA, 'bin', 'sld')
 SLIBC = os.path.join(WEGA, 'lib', 'slibc.a')
 
@@ -88,7 +89,7 @@ def main():
     s = SOut(open(PROG, 'rb').read())
     prog = bytes(s.image[0:s.segs[0]['code']])
     seg = (s.magic >> 8) == 0xE6
-    tmp = tempfile.mkdtemp(prefix='oldslibc', dir='/home/olivleh1/git/P8000/tmp/tmp')
+    tmp = tempfile.mkdtemp(prefix='oldslibc', dir=paths.RECON_TMP)
     extract_members(tmp)
     syms = {}
     for obj, a, b, kind in OBJECTS:

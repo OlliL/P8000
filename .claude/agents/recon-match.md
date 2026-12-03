@@ -6,9 +6,9 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 You bring ONE WEGA program to byte identity by changing its C source only. Everything you need is in this file and the
-prompt: read no document of the repository. `W=/home/olivleh1/git/P8000/WEGA`, `R=/home/olivleh1/git/P8000/tmp/wega31_root`
-(originals, read only), `O=/home/olivleh1/git/P8000/tmp/oldroot` (the old compilers), `E=$W/host/z8k-emu/z8k-emu`,
-`T=/home/olivleh1/git/P8000/tmp/tmp/NAME` (scratch; never `/tmp`). Keep every tool output small (`| head`, `| tail`, `grep`);
+prompt: read no document of the repository. `W=$P8000/WEGA`, `R=$P8000/tmp/wega31_root`
+(originals, read only), `O=$P8000/tmp/oldroot` (the old compilers), `E=$W/host/z8k-emu/z8k-emu`,
+`T=$P8000/tmp/tmp/NAME` (scratch; never `/tmp`). Keep every tool output small (`| head`, `| tail`, `grep`);
 read the source and the disassembly in ranges.
 
 ## Input (from the prompt)

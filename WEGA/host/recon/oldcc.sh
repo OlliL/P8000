@@ -11,7 +11,7 @@
 #   oldcc.sh lines [PROG]                the differing functions of the last model run and the sum of their lines
 #   oldcc.sh findings [PROG]             findings.json (status from the last model) and FINDINGS.md of PROG
 #   oldcc.sh matrix log                  the build the matrix measures: checkall.sh -b with the build log of wlog.py, in MATRIX_LOG
-#                                        (default /tmp/wega_matrix_log; checkall's directory /tmp/wega_check.mx stays)
+#                                        (default: paths.sh)
 #   oldcc.sh matrix [-j N] [VERSION ...] each switch of each version (ccv1r, sccvc ...; default all) taken out alone, every module
 #                                        of the version measured: host/OLDCC_SWITCHES_VERSION.md (host/recon/matrixrun.py)
 #   oldcc.sh matrix check                no measurement: versions, switches and modules of the sources against those tables
@@ -25,13 +25,10 @@
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
 . $REPO/host/tools/hostenv.sh
-WEGA_ROOT=`sh $REPO/host/tools/wegaroot.sh` || exit 1
-OLDROOT=${OLDROOT:-$HOME/git/P8000/tmp/oldroot}
-RECON_TMP=${RECON_TMP:-$HOME/git/P8000/tmp/tmp}
-SYS3SRC=${SYS3SRC:-$HOME/git/P8000/tmp/sys3/usr/src/cmd}
+. $REPO/host/tools/paths.sh
 mkdir -p $RECON_TMP
 # the tools of WEGA and the emulator with the guest environment of this host (wbin.sh, guestenv.sh), as in checkall.sh and host/Makefile
-sh $REPO/host/tools/wbin.sh $RECON_TMP/wbin $WEGA_ROOT $OLDROOT $REPO/host/z8k-emu/z8k-emu || exit 1
+sh $REPO/host/tools/wbin.sh $RECON_TMP/wbin $WEGA_ROOT $OLDROOT $EMU || exit 1
 EMU=$RECON_TMP/wbin/emu
 export RECON_TMP WEGA_ROOT EMU
 
@@ -71,7 +68,6 @@ findings)
 	;;
 matrix)
 	shift
-	MATRIX_LOG=${MATRIX_LOG:-/tmp/wega_matrix_log}
 	# macOS: the store on the case-sensitive volume, with a short path
 	# and the temporary directories (the guest /tmp is one of them: case-sensitive, or cc.N.s and cc.N.S clash)
 	if [ "`uname -s`" = Darwin ]; then
@@ -84,7 +80,7 @@ matrix)
 		rm -rf $MATRIX_LOG && mkdir -p $MATRIX_LOG || exit 1
 		WEGA=$WEGA_ROOT CHECK_NAME=mx WBIN_LOG=$MATRIX_LOG/build.log WBIN_STORE=$MATRIX_LOG/store \
 			sh $REPO/host/tools/checkall.sh -b > $MATRIX_LOG/checkall.out 2>&1 || { tail -3 $MATRIX_LOG/checkall.out; exit 1; }
-		if [ "`uname -s`" = Darwin ]; then CT=`sh $REPO/host/tools/macvol.sh scratch mx`/c; else CT=/tmp/wega_check.mx; fi
+		if [ "`uname -s`" = Darwin ]; then CT=`sh $REPO/host/tools/macvol.sh scratch mx`/c; else CT=$WORK/wega_check.mx; fi
 		ln -sfn $CT/install $MATRIX_LOG/install
 		tail -1 $MATRIX_LOG/checkall.out
 		;;

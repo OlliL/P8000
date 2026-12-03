@@ -375,6 +375,8 @@ def run(argv):
             except Exception as x:          # one variant, not the run
                 p, e = None, '%s: %r' % (type(x).__name__, x)
             if e:
+                # no path of this machine in the data: the tree of the store is the root of the paths
+                e = re.sub(r'\S*?/tree/(?:[0-9a-f]{40}|WEGA)/', '', e)
                 return item, None, '%s: %s' % (B[k]['dir'], e)
             passes.update(p)
         return item, passes, None

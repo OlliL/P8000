@@ -8,6 +8,7 @@ the bytes of the code can still differ in the addresses); -v shows the diff of t
 """
 import difflib
 import os
+import paths
 import re
 import shutil
 import subprocess
@@ -20,10 +21,10 @@ sys.path.insert(0, os.path.join(HERE, '..', 'recon'))
 import zcode  # noqa: E402
 from sout import SOut  # noqa: E402
 
-WEGA = os.environ.get('WEGA', '/home/olivleh1/git/P8000/tmp/wega31_root')
-OLDROOT = os.environ.get('OLDROOT', '/home/olivleh1/git/P8000/tmp/oldroot')
+WEGA = paths.WEGA_ROOT
+OLDROOT = paths.OLDROOT
 EMU = os.path.normpath(os.path.join(HERE, '..', 'z8k-emu', 'z8k-emu'))
-TMP = os.environ.get('RECON_TMP', '/home/olivleh1/git/P8000/tmp/tmp')
+TMP = paths.RECON_TMP
 COMPILERS = [('scc', WEGA, '/bin/scc')] + [(c, OLDROOT, '/bin/' + c) for c in ('sccvc', 'sccv1', 'sccv1c', 'sccvk', 'sccvl', 'scc')]
 CODESEGS = {4: (0, 65534), 5: (65534, 50432)}    # gopt; others: pass -s SEG=OFF,SIZE
 

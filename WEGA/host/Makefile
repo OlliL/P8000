@@ -40,7 +40,11 @@ OLDROOTABS = $(abspath $(OLDROOT))
 WBIN = $(abspath ../../tmp/wbin)
 WPATH = RUN=wrun PATH=$(WBIN):$$PATH
 
-all: cc popt codgen gopt cparse ar binutils cas ld cpp
+all: conf cc popt codgen gopt cparse ar binutils cas ld cpp
+
+# cc/cc.conf, cc/scc.conf, ld/ld.conf: local files (not in git), made from the .example files with the paths of tools/paths.sh
+conf:
+	REPO=$(abspath ..) PATHS_MODE=conf sh tools/paths.sh
 
 cc ar binutils cas ld:
 	$(MAKE) -C $@ all
@@ -86,4 +90,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp
+.PHONY: conf libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp

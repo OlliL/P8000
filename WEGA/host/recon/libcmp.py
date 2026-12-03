@@ -2,13 +2,14 @@
 """libcmp.py - the libc part of src/cmd/cc/gopt/gopt against /lib/gopt instruction by instruction (masked): segment 5 from
 5:9bbe (ours from __fltuse) and segment 4 from 4:fc3a (ours from _fseek)."""
 import sys,os,re,difflib
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 os.environ['RECON_PROG']='gopt'
-sys.path.insert(0,'/home/olivleh1/git/P8000/WEGA/host/recon'); sys.path.insert(0,'/home/olivleh1/git/P8000/WEGA/host/tools')
+sys.path.insert(0, paths.REPO + '/host/recon'); sys.path.insert(0, paths.REPO + '/host/tools')
 import progcfg, zcode
 from sout import SOut
 CFG=progcfg.load()
-o=SOut(open('/home/olivleh1/git/P8000/tmp/wega31_root/lib/gopt','rb').read())
-n=SOut(open('/home/olivleh1/git/P8000/WEGA/src/cmd/cc/gopt/gopt','rb').read())
+o=SOut(open((paths.WEGA_ROOT + '/lib/gopt'),'rb').read())
+n=SOut(open((paths.REPO + '/src/cmd/cc/gopt/gopt'),'rb').read())
 def segs(s):
     out,off={},0
     for g in s.segs:

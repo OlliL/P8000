@@ -1,4 +1,5 @@
 import itertools,os,sys,subprocess
+import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools')); import paths
 from concurrent.futures import ThreadPoolExecutor
 S='/tmp/SCRATCH/'
 src=open(S+'jpr_old.c').read()
@@ -88,7 +89,7 @@ def run(j):
     if not os.path.exists(d+'/jpr.s'): return name,['FAIL']
     r=[]
     for bb in builds:
-        o=subprocess.run(['python3','/home/olivleh1/git/P8000/WEGA/host/recon/poptveto/jfast.py',S+'o_%s/lib/vc/spopt'%bb,d+'/jpr.s'],capture_output=True,text=True).stdout.split()
+        o=subprocess.run(['python3',(paths.REPO + '/host/recon/poptveto/jfast.py'),S+'o_%s/lib/vc/spopt'%bb,d+'/jpr.s'],capture_output=True,text=True).stdout.split()
         r.append(o[0] if o else '?')
     return name,r
 out=open(S+'g3.txt','w')
