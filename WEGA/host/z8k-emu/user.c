@@ -234,9 +234,9 @@ int um_call(Z8K *c, unsigned n)
 		if (k < 0) return sc_err(c, errno);
 		if (fstat(k, &st) == 0) um_setown(&st, um_euid, um_egid);
 		return sc_ok(c, k);
-	case 14:	/* mknod: the super-user only; the new name needs write permission on its directory */
+	case 14:	/* mknod: the super-user only (a fifo: every user); the new name needs write permission on its directory */
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a); gstr(c, p, gp, sizeof gp);
-		if (um_euid != 0) return sc_err(c, EPERM);
+		if (um_euid != 0 && (i & S_IFMT) != S_IFIFO) return sc_err(c, EPERM);
 		hp = hostpath(gp, hb, sizeof hb);
 		um_parent(hp, dir, sizeof dir);
 		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_NEW))) return sc_err(c, errno);

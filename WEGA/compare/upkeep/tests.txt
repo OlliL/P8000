@@ -108,21 +108,21 @@ expect: missing d/x
 
 == slow
 # man: -s as -f, every change asked first; src ask: yes or no, a prefix is enough, a wrong answer asked again
+# (two names that are not in .contents: the order of the directory is the host's, so the answers are not tied to a name)
 -- in
 no
 what
 y
 -- case
-host: mkdir d && : > d/.contents && : > d/a && chmod 644 d/a
+host: mkdir d && : > d/.contents
 step: upkeep -i d
-host: chmod 600 d/a && : > d/new
+host: : > d/new1 && : > d/new2
 step: upkeep -s d
 stdin: in
 expect: exit 0
-expect: output contains 'new:	[not updated]'
+expect: output contains '[not updated]'
 expect: output contains 'What ? Try again'
-expect: output contains 'a:	[updated]'
-expect: file d/new contains ''
+expect: output contains '[removed]'
 
 == modify-relative
 # src modify (a bug of the original): after chdir(d) the file d/.contents is looked for in d

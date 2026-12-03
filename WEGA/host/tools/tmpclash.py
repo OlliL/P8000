@@ -3,7 +3,8 @@
 
 Every process belongs to the tree of the guest process it was forked from (lines "fork child PID"); a tree starts with a
 "start" line. A clash: a file below /tmp is created (creat) by one tree while another tree has it created and not yet
-removed, or opened by a tree that did not create it while another tree holds it. Also lists the guest pids that two
+removed, or opened by a tree that did not create it while another tree holds it (one that is still alive: a later step of a case
+may read the file an earlier step left). Also lists the guest pids that two
 trees alive at the same time have got from getpid (the cause of a clash of names like /tmp/cc.<pid>.x).
 Prints one line per finding and a summary line.
 """
@@ -45,13 +46,15 @@ def main():
         elif len(f) >= 3 and f[2] == 'start':
             parent[int(f[1])].append((float(f[0]), 0))
     for f in lines:
+        if len(f) >= 3:
+            t = float(f[0])
+            life.setdefault(tree(int(f[1]), t), [t, t])[1] = t
+    for f in lines:
         if len(f) < 3:
             continue
         n += 1
         t, pid, ev = float(f[0]), int(f[1]), f[2]
         tr = tree(pid, t)
-        lf = life.setdefault(tr, [t, t])
-        lf[1] = t
         if ev == 'getpid' and len(f) >= 5:
             gpids[(tmpdir.get(tr, ''), f[4])].append((tr, t))
         elif ev == 'creat' and len(f) >= 4 and f[-1] != '->' and not f[-1].startswith('-'):
@@ -76,7 +79,8 @@ def main():
             live.pop(path, None)
         elif ev == 'open' and len(f) >= 4:
             path = tmpdir.get(tr, '') + f[3]
-            if path in live and live[path][0] != tr:
+            # a file that a finished tree left (a step of a case reads what an earlier step wrote) is no clash
+            if path in live and live[path][0] != tr and life[live[path][0]][1] >= t:
                 o, ot = live[path]
                 print('clash open %s: tree %d at %.6f, created by tree %d at %.6f' % (path, tr[0], t, o[0], ot))
                 clashes += 1

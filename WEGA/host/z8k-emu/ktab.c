@@ -238,8 +238,8 @@ static void kt_take(const char *comm, char *const *argv)
 	}
 	if (i >= np) return;	/* the table is full: no entry (the kernel's fork fails; here the process runs on) */
 	kt_slot = i;
+	kt_mark(i, 1);	/* before the entry is written: a reader must not see an entry that is not marked as live yet */
 	kt_write(3, comm, argv);
-	kt_mark(i, 1);
 }
 
 static const char *base(const char *p) { const char *q = strrchr(p, '/'); return q ? q + 1 : p; }

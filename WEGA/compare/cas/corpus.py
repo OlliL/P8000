@@ -21,6 +21,16 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
 sys.path.insert(0, TESTDIR)
 import corpusc  # noqa: E402
 
+
+@functools.lru_cache(maxsize=None)
+def _casgen():
+    # host/tools has a casgen.py of its own (the tables of cas); this one is the generator of the cases
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('cas_testgen', os.path.join(TESTDIR, 'casgen.py'))
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
 NAME = 'cas'
 ORIG = 'bin/cas'
 PROG = 'cas'
@@ -63,7 +73,7 @@ def _write(path, text):
 
 def prepare(kind, arg, src, work):
     """the starting files of a case (kind as in the head comment)"""
-    import casgen
+    casgen = _casgen()
     if kind == 'c':
         for cc, out in (('/bin/cc', 'n'), ('/bin/scc', 's')):
             if corpusc.prepare_s(src, work, cc, ['-O']) is None:
@@ -89,7 +99,7 @@ def _steps(runs):
 
 
 def generate(g, exclude=EXCLUDE):
-    import casgen
+    casgen = _casgen()
     for src in g.c_sources():
         name = 'c ' + g.name(src)
         yield g.case(src, functools.partial(prepare, 'c', None), _steps([('n.s', '-u'), ('s.s', '-u')]) + EXPECT.get(name, ''),
