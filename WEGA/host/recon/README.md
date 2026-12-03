@@ -55,8 +55,8 @@ Popt trace: build popt v0p (`src/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in
 4. The original binaries below the WEGA root (`WEGA=`, default `tmp/wega31_root`).
    On macOS the root of the checkout lacks getty/GETTY/init/INIT (case-insensitive file system): `host/tools/wegaroot.sh`
    prints the complete root (a copy on the case-sensitive work volume); `libcmatrix.py`, `checkall.sh` and `host/Makefile`
-   (`WEGAABS`) take it from there. The builds of step 1 need a case-sensitive guest /tmp on macOS: `Z8K_TMPDIR=DIR` (DIR on
-   the volume of `host/tools/macvol.sh`) and `Z8K_NOCASEWARN=1`; `make -C host oldroot` makes the old compilers first.
+   (`WEGAABS`) take it from there. The tools of `wbin.sh` run the emulator through `host/tools/guestenv.sh` (macOS: the guest /tmp on the case-sensitive
+   volume, no setting of yours). Steps 1 to 4 and the table in one go: `make -C host libmembers`.
 
 Then:
 

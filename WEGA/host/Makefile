@@ -66,6 +66,12 @@ wbin:
 oldroot: wbin
 	$(WPATH) $(MAKE) -C ../src MAKEARGS="-j8" stage1 lib stage2 OLDROOT=$(OLDROOTABS)
 
+# host/LIBC_MEMBERS.md: the old compilers, the objects of the libraries, then the table (recon/libcmatrix.py)
+libmembers: oldroot
+	$(WPATH) $(MAKE) -C ../src/lib/oldlibc
+	$(WPATH) $(MAKE) -C ../src/lib/oldslibc
+	python3 recon/libcmatrix.py
+
 src: wbin
 	$(WPATH) $(MAKE) -C ../src MAKEARGS="-j8" all OLDROOT=$(OLDROOTABS)
 
@@ -80,4 +86,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp
+.PHONY: libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp

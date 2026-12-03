@@ -5,6 +5,11 @@ d=$1; wega=$2; old=$3; emu=$4
 # with WBIN_LOG set, each call of a tool goes through wlog.py: one line per call in that log (its files, their sha1)
 wl=`cd \`dirname $0\` && pwd`/wlog.py
 mkdir -p $d
+# every tool goes through $d/emu: the emulator with the guest environment of this host (guestenv.sh: the guest /tmp on macOS)
+th=`cd \`dirname $0\` && pwd`
+printf '#!/bin/sh\nGUESTENV_HERE=%s\n. %s/guestenv.sh\nexec %s "$@"\n' $th $th $emu > $d/emu
+chmod +x $d/emu
+emu=`cd $d && pwd`/emu
 for t in cc scc cas as ld sld gld ar yacc chkout; do
 	case $t in yacc) g=/usr/bin/$t ;; *) g=/bin/$t ;; esac
 	case $t in
