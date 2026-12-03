@@ -232,8 +232,9 @@ char *ep,*d,*a;
 an(ep,d,a,lev)
 char *ep,*d,*a;
 {
-	if(!isupper(*word))	/*must be proper name*/
+	if(!isupper(*word)) {	/*must be proper name*/
 		return(0);
+	}
 	return(putsuf(ep,a,lev));
 }
 
