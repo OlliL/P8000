@@ -33,11 +33,11 @@ corpus (120 pattern); PLZ excepted (increment 170).
 The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (5: a source is in src, nothing built from it yet)
-- [ ] xstr (9794, E707)
-- [ ] units (11258, E707)
-- [ ] news (12074, E707)
-- [ ] cref (12646, E707)
-- [ ] yacc (37224, E611)
+- [ ] xstr (9794, E707); the source is here: src/cmd/xstr.c
+- [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c)
+- [ ] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c)
+- [ ] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3)
+- [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3)
 
 ### sys3 (62: a file of the name in tmp/sys3)
 - [ ] reset (364, E707)
@@ -103,51 +103,100 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] get (30466, E707)
 - [ ] delta (32524, E707)
 
-### todo (44: no source)
+### todo, a possible source in the archive (24: see "Templates in the unix-history-archive" below)
+- [ ] users (5844, E707) -> [3BSD](#3bsd)
+- [ ] daytime (5940, E707) -> [2BSD](#2bsd)
+- [ ] getNAME (6196, E707) -> [3BSD](#3bsd)
+- [ ] talk (6766, E707) -> [4.2BSD](#42bsd)
+- [ ] apropos (6808, E707) -> [3BSD](#3bsd)
+- [ ] whoami (7412, E707) -> [2BSD](#2bsd)
+- [ ] head (7750, E707) -> [3BSD](#3bsd)
+- [ ] look (7798, E707) -> [V7](#v7)
+- [ ] script (9028, E707) -> [3BSD](#3bsd)
+- [ ] strings (9476, E707) -> [3BSD](#3bsd)
+- [ ] at (10094, E707) -> [V7](#v7)
+- [ ] quot (14180, E707) -> [V7](#v7)
+- [ ] whois (14384, E707) -> [4.1cBSD](#41cbsd)
+- [ ] sed (16734, E707) -> [V7](#v7)
+- [ ] ctags (18462, E707) -> [3BSD](#3bsd)
+- [ ] rmdel (25488, E707); a copy of cdc (rule 3 of 161: ln/cp, no program of its own) -> [PWB1](#pwb1)
+- [ ] neqn (27314, E711) -> [V7](#v7)
+- [ ] eqn (30016, E711) -> [V7](#v7)
+- [ ] tbl (36424, E711) -> [V7](#v7)
+- [ ] nroffv7 (39066, E711) -> [V7](#v7)
+- [ ] troffv7 (42446, E711) -> [V7](#v7)
+- [ ] troff (42600, E711) -> [V7](#v7)
+- [ ] awk (50302, E711) -> [V7](#v7)
+- [ ] nroff (55202, E711) -> [V7](#v7)
+
+### todo, no source found (20: not in System III, not in the archive by name)
 - [ ] SEND (5194, E707)
-- [ ] users (5844, E707)
-- [ ] daytime (5940, E707)
-- [ ] getNAME (6196, E707)
-- [ ] talk (6766, E707)
-- [ ] apropos (6808, E707)
-- [ ] whoami (7412, E707)
-- [ ] head (7750, E707)
-- [ ] look (7798, E707)
 - [ ] dfilter (8116, E707)
 - [ ] LOAD (8130, E707)
 - [ ] objhdr (8246, E707)
-- [ ] script (9028, E707)
-- [ ] strings (9476, E707)
 - [ ] objsu (9710, E707)
-- [ ] at (10094, E707)
 - [ ] objdu (10212, E707)
 - [ ] sprof (10774, E707)
-- [ ] quot (14180, E707)
-- [ ] whois (14384, E707)
 - [ ] mmchek (14508, E711)
 - [ ] uimage (15302, E707)
 - [ ] flow (16192, E707)
-- [ ] sed (16734, E707)
 - [ ] zmprint (16796, E711)
 - [ ] str (18082, E707)
-- [ ] ctags (18462, E707)
 - [ ] sact (19352, E707)
 - [ ] vnews (22772, E707)
 - [ ] cdc (25488, E707)
-- [ ] rmdel (25488, E707); a copy of cdc (rule 3 of 161: ln/cp, no program of its own)
 - [ ] vls (25886, E707)
 - [ ] xq (27214, E711)
-- [ ] neqn (27314, E711)
 - [ ] nq (28762, E711); a copy of lpr (rule 3 of 161: ln/cp, no program of its own)
 - [ ] zmenu (28998, E711)
-- [ ] eqn (30016, E711)
 - [ ] bcheck (33048, E707)
-- [ ] tbl (36424, E711)
-- [ ] nroffv7 (39066, E711)
-- [ ] troffv7 (42446, E711)
-- [ ] troff (42600, E711)
-- [ ] awk (50302, E711)
-- [ ] nroff (55202, E711)
+
+### Templates in the unix-history-archive (~/git/unix-history-archive), by system
+
+Best guess from a search by name only (nothing compiled, nothing compared; a template may miss or differ). Grouped by the
+system chosen as the first try; "also" lists the other systems of the period (V6 to 4.2BSD, PWB1, 2.11BSD) that have a
+source of the name and could hit as well (the dates of the original decide, host/OLDCC_DATES.md). Not considered: 4.3BSD and
+later, Net2, SunOS, NetBSD (too new). Paths are below the archive directory of the system.
+
+#### V7
+Below V7/usr/src/cmd.
+- at: at.c; also V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- awk: awk (directory); also V7M, V7addenda, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- sed: sed (directory); also V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- look: look.c; also V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- quot: quot.c; also V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD (usr/src/etc), 2.11BSD
+- eqn: eqn (directory); also V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, PWB1 (type/eqn), 2.11BSD
+- neqn: neqn (directory); also V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, PWB1 (sys/source/s7/neqn), 2.11BSD
+- tbl: tbl (directory); also V6, V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, PWB1 (sys/source/s7/tbl), 2.11BSD
+- troff: troff (directory: t*.c troff, n*.c nroff); also V7M, 32V, 2.9BSD, 3BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- troffv7: the same directory (the name suggests the V7 troff); also the systems of troff
+- nroffv7: the same directory (n*.c); also the systems of troff
+- nroff: the same directory (n*.c; the size 55202 against nroffv7 39066 points to a later version); also 4.2BSD (usr.bin/nroff), 2.11BSD, and the systems of troff
+
+#### 3BSD
+Below 3BSD/usr/src/cmd.
+- apropos: apropos.c; also 2BSD (src/apropos.c), 4BSD and 4.1cBSD (apropos.sh, a shell script)
+- getNAME: getNAME.c; also 2BSD, 2.9BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- head: head.c; also 1BSD, 2BSD, 2.9BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- script: script.c; also 2.9BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- strings: strings.c; also 2BSD, 2.9BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- users: users.c; also 2.9BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+- ctags: ctags.c; also 2BSD (ctags.sh), 2.9BSD, 4BSD, 4.1cBSD, 4.2BSD, 2.11BSD
+
+#### 2BSD
+Below 2BSD/src.
+- daytime: daytime.c; also 2.9BSD (usr/src/ucb/daytime.c)
+- whoami: whoami.c; also 1BSD, 2.9BSD (usr/src/ucb/whoami.c), 4.2BSD (usr/src/ucb/whoami.c), 2.11BSD; 4BSD and 4.1cBSD matched by name only (not looked at); in 3BSD only the whoami of pi and pxp
+
+#### 4.1cBSD
+- whois: usr/src/ucb/netser/misc/whois.c; also 2.9BSD (usr/net/local/whois.c), 4.2BSD (usr/src/ucb/whois.c), 2.11BSD
+
+#### 4.2BSD
+- talk: usr/src/ucb/talk (talk.c); also 2.11BSD
+
+#### PWB1
+Below PWB1/sys/source/sccs4/cmd.
+- rmdel: rmdel.c (an older SCCS than that of System III; PWB1 has no cdc.c); rmdel here is a copy of cdc, so this is at most a hint for cdc
 
 ## Decisions
 

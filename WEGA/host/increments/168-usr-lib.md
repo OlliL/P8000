@@ -2,7 +2,7 @@
 
 ## Status
 
-active 2026-12-01 (part of 160; after 167)
+done 2026-12-04 (part of 160; after 167; checkall ALL OK 2026-12-04 with all corpora; COVERAGE: usr/lib exact except libp.a and plzcg2, plzcg2d, plzcg3, plzcg3d, which belong to PLZ, increment 170). Last program: uucico
 
 ## Goal
 
@@ -162,3 +162,8 @@ PLZ: increment 170.
 
 - 2026-12-02: ccv1j; acctdusg, acctcms, acctmerg, acctprc1 exact, acctwtmp, acctdisk, acctcon2, wtmpfix, fwtmp moved to it
   (still exact); acctprc2 open (output; exact 2026-12-03, OLD_D75). checkall -b ALL OK (oldcc.sh matrix log); matrix of every version regenerated.
+- 2026-12-04: uucico (the last open program) byte-identical, 51186 bytes, by source forms alone, no compiler change: phase A
+  (c0470bce) the 3BSD sources with the changes of WEGA, phase B the bytes. The original links two index functions (the own
+  of uucp and the libc member index.o called by main for the TZ search): the own one is uucpindex in the source. Placeholders
+  measured, not known: p_unk and pkunk[2] in src/cmd/uucp/pk.h, the size of tname (50). The whole uucp family stays exact.
+  wegaroot.sh (macOS) copies with ditto (hard links kept), so LIBC_MEMBERS.md has no rows for the names of hard links.
