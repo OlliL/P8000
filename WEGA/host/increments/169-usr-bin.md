@@ -41,7 +41,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### sys3 (62: a file of the name in tmp/sys3)
 - [ ] reset (364, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
-- [ ] line (400, E707)
+- [ ] line (400, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
 - [ ] tabs (3536, E707)
 - [ ] cut (3596, E707)
 - [ ] paste (4198, E707)
