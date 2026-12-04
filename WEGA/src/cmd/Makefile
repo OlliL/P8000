@@ -98,7 +98,7 @@ shipped:
 		backend) X="LIBC_V17=/lib/libc.a" ;; \
 		lex) X="LIBC=/lib/libc.a LIBY=/lib/liby.a" ;; \
 		remote) X="LIBC_V14=" ;; \
-		ex) X="CCV0A=cc TERMLIB=/usr/lib/libtermlib.a" ;; \
+		ex) X="CCV0A=cc TERMLIB=/usr/lib/libtermlib.a LIBC_V18=/lib/libc.a" ;; \
 		adb) X="LIBU=/usr/lib/libu8000.a" ;; \
 		*) X="" ;; \
 		esac ; \

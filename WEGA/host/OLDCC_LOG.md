@@ -3060,3 +3060,9 @@ of trees.c): both `!` values are CCODES results, the first in r2 with busy 1, th
 again. No such state in ccv1 for the same pattern with memory operands (lint1 fldcon `!hflag & !pflag`: r2, r3, exact), only when the `!` holds a `bit` of
 a register variable. OLD_D3N (order3.c, setbin, before the right operand of `&` is ordered): `AND` with right operand `NOT` of `AND` of a register
 variable, left a REG: `rfree` of the left register. Result: lint1 0 differing bytes. v0, v0p, v1j/l/r/c unchanged (only the nonsegv1 rule has the switch).
+
+### 2026-12-04 ex2.13recover: libc-v18
+Owner's order after the analysis of ex (host/recon/libcplace.py): ex cannot leave libc-v11 (libc-v1: ex links toupper 0_1, which holds tolower too, while atrun and spell
+link tolower 0_2 alone: `_tolower` multiply defined; six v1 users have `cuexit < getenv`, ex the other way). A new libc-v18 (src/lib/oldlibc/Makefile, LIBv18): the members of the
+original's libc part, `cuexit < ctime 0_2 < getenv`; qsort 0_4 (qsort 0_1.c by ccv0 -O; 0_2 and 0_3 by ccv0p reload the parameters in qsort, 0_1 by ccv1 differs in 10 blocks).
+Result: the libc part of ex2.13recover is identical; 4 instruction blocks of the own code (ccv0p -O) differ (`eq(argv[1], "-r")`, an index form, `sub`/`add` of #1D18). ex and ex2.13preserve unchanged.

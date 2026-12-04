@@ -60,6 +60,8 @@
 #   libc-v17.a lp, lp_ban (11/22/82): libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, ffltioc 0_1 in place of the v7 members,
 #              ctime 0_3 (cut from lp as .s) behind cuexit, strncpy 0_1 behind strcpy; every library of the time would lose a
 #              user (libc-v11: cat, mkstr, echo), so a new one (owner 2026-12-01)
+#   libc-v18.a ex2.13recover (10/82): the members of its libc part only; cuexit, ctime 0_2, getenv in this order (libc-v11 has getenv in front of
+#              cuexit for ex, v1 has no ctime 0_2 and getenv in front of tolower/toupper: host/recon/libcplace.py; owner 2026-12-04)
 #
 #   make        (needs ../libc made, and ccv1, ccv0, ccv0p)
 #   make clean
@@ -73,7 +75,7 @@ CCV0P = ccv0p
 CAS = cas
 AR = ar
 
-LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-v6.a ../libc-v7.a ../libc-v8.a ../libc-v9.a ../libc-v10.a ../libc-v11.a ../libc-v12.a ../libc-v13.a ../libc-v14.a ../libc-v15.a ../libc-v16.a ../libc-v17.a
+LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-v6.a ../libc-v7.a ../libc-v8.a ../libc-v9.a ../libc-v10.a ../libc-v11.a ../libc-v12.a ../libc-v13.a ../libc-v14.a ../libc-v15.a ../libc-v16.a ../libc-v17.a ../libc-v18.a
 
 all: $(LIBS)
 
@@ -315,6 +317,16 @@ LIBv17 = popen/0_1.o fgets/0_2.o fputs/0_1.o fltioc/0_1.o fseek/0_2.o ftell/0_2.
 # ccv0p
 ../libc-v17.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv17)
+
+# ex2.13recover (10/82): ccv0p; the stdio group, cuexit < ctime < getenv, qsort behind isatty
+LIBv18 = rdwr/0_3.o fopen/0_1.o printf/0_3.o doprnt/0_7.o ffltioc/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
+	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_2.o getenv/0_1.o perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o malloc/0_3.o \
+	 errlst/0_1.o isatty/0_1.o qsort/0_4.o stty/0_1.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strlen/0_2.o \
+	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/fstat.o \
+	 ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/read.o ../libc/build/nonseg/unlink.o \
+	 ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+../libc-v18.a: objs
+	sh mklib.sh $@ $(AR) $(LIBv18)
 
 # the modules: each directory makes its objects with its own Makefile
 objs:

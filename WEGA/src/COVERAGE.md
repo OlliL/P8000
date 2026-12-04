@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 190 | 0 | 0 | 0 | 7 |
+| [usr/lib](#usr-lib) | 197 | 190 | 1 | 0 | 0 | 6 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1071 | 0 | 6 | 63 | 57 |
+| **all** | 1197 | 1071 | 1 | 6 | 63 | 56 |
 
 <a id="root"></a>
 ## root
@@ -460,7 +460,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/diffh` | binary E707 | `src/cmd/diffh.c` | exact | ccv1 | libc-v4.a |
 | `usr/lib/ex2.13preserve` | binary E707 | `src/?` | exact | - | - |
-| `usr/lib/ex2.13recover` | binary E707 | - | todo | D12 old, D1 tight | - |
+| `usr/lib/ex2.13recover` | binary E707 | `src/cmd/ex/exrecover.c` | partial | ccv0p | libc-v18.a |
 | `usr/lib/font/ftB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
 | `usr/lib/font/ftBC` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
 | `usr/lib/font/ftC` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |

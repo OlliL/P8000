@@ -20,6 +20,7 @@
 CC = cc
 CCV0 = ccv0
 CCV0A = ccv0a
+CCV0P = ccv0p
 LD = ld
 PREFIX = /
 STRIP = strip
@@ -32,6 +33,7 @@ CRT = ../../lib/libc/nonseg/crt
 CRT0MODE =
 TERMLIB = ../../lib/libtermlib-v1.a
 LIBC_V11 = ../../lib/libc-v11.a
+LIBC_V18 = ../../lib/libc-v18.a
 OLDV7 = -I../../head/oldv7
 SRCS = ex ex_addr ex_cmds ex_cmds2 ex_cmdsub ex_data ex_get ex_io ex_put ex_re ex_set ex_subr ex_temp ex_tty ex_unix ex_v ex_vadj ex_vget \
 	ex_vmain ex_voper ex_vops ex_vops2 ex_vops3 ex_vput ex_vwind printf
@@ -39,7 +41,7 @@ CFILES = ex.c ex_addr.c ex_cmds.c ex_cmds2.c ex_cmdsub.c ex_data.c ex_get.c ex_i
 	ex_temp.c ex_tty.c ex_unix.c ex_v.c ex_vadj.c ex_vget.c ex_vmain.c ex_voper.c ex_vops.c ex_vops2.c ex_vops3.c ex_vput.c ex_vwind.c printf.c
 HFILES = ex.h ex_argv.h ex_re.h ex_temp.h ex_tty.h ex_tune.h ex_vars.h ex_vis.h
 
-all: ex ex$(VERSION)strings ex$(VERSION)preserve
+all: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 
 mkstr: ../mkstr.c
 	$(CC) -O $(SHIP) -o mkstr ../mkstr.c
@@ -100,7 +102,21 @@ crt0-ex$(VERSION)preserve.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-ex$(VERSION)preserve.o: crt0-ex$(VERSION)preserve.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0) -c crt0-ex$(VERSION)preserve.s; fi
 
-install: ex ex$(VERSION)strings ex$(VERSION)preserve
+# ex2.13recover: exrecover.c of Plexus with the WEGA sccsid, ccv0p -O (nearest, host/increments/168-usr-lib.md), libc-v18
+ex$(VERSION)recover: crt0-ex$(VERSION)recover.o exrecover.o $(LIBC_V18)
+	$(LD) -e start -o $@ crt0-ex$(VERSION)recover.o exrecover.o $(LIBC_V18)
+
+exrecover.o: exrecover.c
+	$(CCV0P) -O $(SHIP) $(OLDV7) -S exrecover.c
+	$(CCV0P) -c exrecover.s ; rm -f exrecover.s
+
+crt0-ex$(VERSION)recover.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh ex$(VERSION)recover > $@
+
+crt0-ex$(VERSION)recover.o: crt0-ex$(VERSION)recover.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0P) -c crt0-ex$(VERSION)recover.s; fi
+
+install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 	mkdir -p $(PREFIX)/bin $(PREFIX)/lib
 	cp ex $(PREFIX)/bin/ex ; $(STRIP) $(PREFIX)/bin/ex
 	rm -f $(PREFIX)/bin/edit $(PREFIX)/bin/vi $(PREFIX)/bin/view
@@ -108,6 +124,7 @@ install: ex ex$(VERSION)strings ex$(VERSION)preserve
 	cp ex$(VERSION)strings $(PREFIX)/lib/ex$(VERSION)strings ; chmod 644 $(PREFIX)/lib/ex$(VERSION)strings
 	mkdir -p $(PREFIX)/usr/lib
 	cp ex$(VERSION)preserve $(PREFIX)/usr/lib/ex$(VERSION)preserve ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)preserve ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)preserve
+	cp ex$(VERSION)recover $(PREFIX)/usr/lib/ex$(VERSION)recover ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)recover ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)recover
 
 clean:
 	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s ex$(VERSION)preserve crt0-ex$(VERSION)preserve.s expreserve.s
