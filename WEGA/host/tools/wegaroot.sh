@@ -4,7 +4,7 @@
 # Linux: the root as it is (WEGA_ROOT, WEGA, or ../tmp/wega31_root of the repository).
 # macOS: the file system of the checkout is case-insensitive, the copy of the root lost the files whose names differ only in
 # case (getty and GETTY, init and INIT: two names of one i-node, the Makefile links them). A copy on the case-sensitive work
-# volume (host/tools/macvol.sh) gets them from the floppy w31root4 (host/tools/wegafs.py), the second name as a hard link of
+# volume (host/tools/macvol.sh; copied with ditto, which keeps the hard links) gets them from the floppy w31root4 (host/tools/wegafs.py), the second name as a hard link of
 # the first. It is made once and made again when the root of the checkout is newer.
 HERE=`cd "\`dirname "$0"\`" && pwd`
 W=${WEGA_ROOT:-${WEGA:-$HERE/../../../tmp/wega31_root}}
@@ -25,7 +25,7 @@ if [ -f $D/.complete ] && [ -z "`find $W -newer $D/.complete 2>/dev/null | head 
 fi
 echo "wegaroot: making the complete root $D" >&2
 rm -rf $D $D.disk
-cp -pR $W $D || exit 1
+ditto $W $D || exit 1	# ditto keeps the hard links (ex, vi, view, edit ...; cp -pR on macOS makes copies)
 if [ ! -e $D/etc/getty ] || [ ! -e $D/etc/init ]; then
 	FL=$W/../wega31_disks/w31root4.raw
 	[ -f $FL ] || { echo "wegaroot: $FL is missing (getty, init)" >&2; exit 1; }
