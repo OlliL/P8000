@@ -3,7 +3,7 @@
 
 /*******
  *	char *
- *	index(str, c)	return pointer to character c
+ *	uucpindex(str, c)	return pointer to character c
  *	char c, *str;
  *
  *	return codes:
@@ -12,7 +12,7 @@
  */
 
 char *
-index(str, c)
+uucpindex(str, c)
 char c, *str;
 {
 	for (; *str != '\0'; str++) {

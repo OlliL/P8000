@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <sys/pk.p>
 #include <sys/param.h>
-#include <sys/pk.h>
+#include "pk.h"
 #include <sys/buf.h>
 #include <setret.h>
 #include <signal.h>
@@ -92,7 +92,7 @@ int pksizes[] = {
 	1, 32, 64, 128, 256, 512, 1024, 2048, 4096, 1
 };
 
-#define GETRIES 5
+#define GETRIES 8
 /*
  * Pseudo-dma byte collection.
  */

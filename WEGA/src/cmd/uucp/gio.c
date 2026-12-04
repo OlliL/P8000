@@ -1,7 +1,7 @@
 #define USER 1
 #include <sys/pk.p>
 #include <sys/param.h>
-#include <sys/pk.h>
+#include "pk.h"
 #include <sys/buf.h>
 #include <setret.h>
 #include "uucp.h"
@@ -91,8 +91,9 @@ int fn;
 
 	if(setret(Failbuf))
 		return(FAIL);
-	while (Pkdrvon && (ret = read(fn, str, 1)) == 1 && *str != 0x10)
-		;
+	if (Pkdrvon)
+		while ((ret = read(fn, str, 1)) == 1 && *str != 0x10)
+			;
 	do {
 		if (Pkdrvon) {
 			len = read(fn, str, PACKSIZE);
@@ -162,8 +163,9 @@ int fn;
 		return(FAIL);
 	bytes = 0L;
 	time(&t1);
-	while (Pkdrvon && (ret = read(fn, dlep, 1)) == 1 && *dlep != 0x10)
-		;
+	if (Pkdrvon)
+		while ((ret = read(fn, dlep, 1)) == 1 && *dlep != 0x10)
+			;
 	for (;;) {
 		len = grdblk(bufr, BUFSIZ, fn);
 		if (len < 0) {

@@ -95,7 +95,7 @@ rdpth(u)
 struct userpath *u;
 {
 	char buf[BUFSIZ + 1], *pbuf[BUFSIZ + 1], *pc, **cp;
-	extern char *calloc(), *index();
+	extern char *calloc(), *uucpindex();
 	FILE *uf;
 
 	if ((uf = fopen(USERFILE, "r")) == NULL) {
@@ -119,7 +119,7 @@ struct userpath *u;
 		strcpy(pc, buf);
 		nargs = getargs(pc, pbuf);
 		u->us_lname = pbuf[0];
-		pc = index(u->us_lname, ',');
+		pc = uucpindex(u->us_lname, ',');
 		if (pc != NULL)
 			*pc++ = '\0';
 		else

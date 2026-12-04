@@ -3,7 +3,6 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 
-static char SiD[] = "@(#)anlwrk	2.1";
 
 
 #define LLEN 20

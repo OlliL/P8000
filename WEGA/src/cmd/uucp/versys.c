@@ -18,7 +18,7 @@ char *name;
 	char line[300];
 	char s1[SNAMESIZE + 1];
 	char myname[SNAMESIZE + 1];
-	char *index();
+	char *uucpindex();
 
 	sprintf(myname, "%.7s", Myname);
 	sprintf(s1, "%.7s", name);
@@ -30,7 +30,7 @@ char *name;
 			continue;
 	
 		while (fgets(line, 300, fp) != NULL) {
-			*(index(line, ' ')) = '\0';
+			*(uucpindex(line, ' ')) = '\0';
 			line[7] = '\0';
 			if (strcmp(s1, line) == SAME) {
 				fclose(fp);

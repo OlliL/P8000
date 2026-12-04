@@ -5,7 +5,6 @@
 #include <signal.h>
 #include <setret.h>
 
-static char SiD[] = "@(#)cntrl	2.7";
 
 
 struct Proto {
@@ -30,6 +29,7 @@ struct Proto Ptbl[]={
 	'\0'
 };
 
+ret_buf Stbuf;
 int (*Rdmsg)()=imsg, (*Rddata)();
 int (*Wrmsg)()=omsg, (*Wrdata)();
 int (*Turnon)(), (*Turnoff)();
@@ -108,7 +108,7 @@ char *wkpre;
 	struct stat stbuf;
 	char filename[MAXFULLNAME], wrktype, *wrkvec[20];
 	extern (*Rdmsg)(), (*Wrmsg)();
-	extern char *index(), *lastpart();
+	extern char *uucpindex(), *lastpart();
 	int status = 1, i;
 	int mailopt;
 	int ret;
@@ -125,7 +125,7 @@ top:
 			goto process;
 		}
 		wrktype = W_TYPE[0];
-		mailopt = index(W_OPTNS, 'm') != NULL;
+		mailopt = uucpindex(W_OPTNS, 'm') != NULL;
 
 		DEBUG(4, "wrktype %c, ", wrktype);
 		if (wrktype == XUUCP) {
@@ -163,7 +163,7 @@ top:
 
 			strcpy(Dfile, W_DFILE);
 			fp = NULL;
-			if (index(W_OPTNS, 'c') == NULL)
+			if (uucpindex(W_OPTNS, 'c') == NULL)
 				fp = fopen(Dfile, "r");
 			if (fp == NULL &&
 			   (fp = fopen(filename, "r")) == NULL) {
@@ -179,7 +179,7 @@ top:
 			strcpy(filename, W_FILE2);
 			expfile(filename);
 			if (chkpth(User, "", filename)
-			 || chkperm(filename, User, index(W_OPTNS, 'd'))) {
+			 || chkperm(filename, User, uucpindex(W_OPTNS, 'd'))) {
 				/*  access denied  */
 				logent("DENIED", "ACCESS");
 				lnotify(User, filename, "access denied");
@@ -255,8 +255,8 @@ process:
 		/*  slave part  */
 		i = getargs(msg, wrkvec);
 		strcpy(filename, W_FILE1);
-		if (index(filename, ';') != NULL
-		  || index(W_FILE2, ';') != NULL
+		if (uucpindex(filename, ';') != NULL
+		  || uucpindex(W_FILE2, ';') != NULL
 		  || i < 3) {
 			WMESG(XUUCP, NO);
 			goto top;
@@ -323,7 +323,7 @@ process:
 		strcpy(filename, W_FILE2);
 		expfile(filename);
 		if (chkpth("", Rmtname, filename)
-		 || chkperm(filename, Loginuser, index(W_OPTNS, 'd'))) {
+		 || chkperm(filename, Loginuser, uucpindex(W_OPTNS, 'd'))) {
 			WMESG(SNDFILE, EM_RMTACC);
 			logent("DENIED", "PERMISSION");
 			goto top;
@@ -575,7 +575,6 @@ char *user, *file, *mesg;
  *		FAIL - can't find common or open failed
  */
 
-ret_buf Stbuf;
 int stalarm();
 
 startup(role)
@@ -648,10 +647,10 @@ fptcl(str)
 char *str;
 {
 	struct Proto *p;
-	extern char *index();
+	extern char *uucpindex();
 
 	for (p = Ptbl; p->P_id != '\0'; p++) {
-		if (index(str, p->P_id) != NULL) {
+		if (uucpindex(str, p->P_id) != NULL) {
 			return(p->P_id);
 		}
 	}

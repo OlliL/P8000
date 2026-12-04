@@ -5,8 +5,6 @@
 #include <sgtty.h>
 #include <setret.h>
 
-char Scico[] = "@(#)cico	2.2";
-
 ret_buf Sjbuf;
 	/*  call fail text  */
 char *Stattext[] = {
@@ -27,12 +25,13 @@ char *ttyname();
 int Stattype[] = {0, 0, 0, 0,
 	SS_NODEVICE, SS_FAIL, SS_FAIL, SS_BADSEQ
 	};
+char Tzdef[] = "TZ=MEZ-1";
 
 
 int Errorrate = 0;
 struct sgttyb Savettyb;
 int tspeed;
-char tname[16];
+char tname[50];
 extern int Initflg;
 
 /*******
@@ -163,7 +162,7 @@ char *argv[];
 		if (tzf)
 			envp[k] = tz;
 		else
-			envp[k] = "TZ=MEZ-1";
+			envp[k] = Tzdef;
 		k++;
 		envp[k] = NULL;
 		environ = envp;

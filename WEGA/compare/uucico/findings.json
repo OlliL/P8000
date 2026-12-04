@@ -15,7 +15,7 @@
    "file": "cico.c",
    "orig": "0x002a",
    "size_orig": 2822,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -25,7 +25,7 @@
    "file": "cico.c",
    "orig": "0x0b30",
    "size_orig": 504,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -50,7 +50,7 @@
    "file": "cico.c",
    "orig": "0x0d28",
    "size_orig": 52,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -58,7 +58,7 @@
    "file": "cico.c",
    "orig": "0x0d5c",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -66,7 +66,7 @@
    "file": "cico.c",
    "orig": "0x0d62",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -74,7 +74,7 @@
    "file": "cico.c",
    "orig": "0x0d68",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -82,7 +82,7 @@
    "file": "cico.c",
    "orig": "0x0d6e",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -90,7 +90,7 @@
    "file": "cico.c",
    "orig": "0x0d74",
    "size_orig": 32,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -98,7 +98,7 @@
    "file": "cico.c",
    "orig": "0x0d94",
    "size_orig": 106,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -109,7 +109,7 @@
    "file": "cico.c",
    "orig": "0x0dfe",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -117,7 +117,7 @@
    "file": "cico.c",
    "orig": "0x0e0a",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -129,7 +129,7 @@
    "file": "cntrl.c",
    "orig": "0x0e32",
    "size_orig": 3704,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -140,7 +140,7 @@
    "file": "cntrl.c",
    "orig": "0x1caa",
    "size_orig": 220,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32",
@@ -151,7 +151,7 @@
    "file": "cntrl.c",
    "orig": "0x1d86",
    "size_orig": 84,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32",
@@ -162,7 +162,7 @@
    "file": "cntrl.c",
    "orig": "0x1dda",
    "size_orig": 124,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -170,7 +170,7 @@
    "file": "cntrl.c",
    "orig": "0x1e56",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -180,7 +180,7 @@
    "file": "cntrl.c",
    "orig": "0x1e88",
    "size_orig": 270,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -191,7 +191,7 @@
    "file": "cntrl.c",
    "orig": "0x1fa2",
    "size_orig": 62,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1e88"
@@ -201,7 +201,7 @@
    "file": "cntrl.c",
    "orig": "0x1fe0",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1e88"
@@ -211,7 +211,7 @@
    "file": "cntrl.c",
    "orig": "0x2010",
    "size_orig": 168,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1e88"
@@ -221,7 +221,7 @@
    "file": "cntrl.c",
    "orig": "0x20b8",
    "size_orig": 88,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -229,7 +229,7 @@
    "file": "cntrl.c",
    "orig": "0x2110",
    "size_orig": 28,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -239,7 +239,7 @@
    "file": "conn.c",
    "orig": "0x212c",
    "size_orig": 210,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -250,7 +250,7 @@
    "file": "conn.c",
    "orig": "0x21fe",
    "size_orig": 22,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2214"
@@ -260,7 +260,7 @@
    "file": "conn.c",
    "orig": "0x2214",
    "size_orig": 412,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x212c"
@@ -270,7 +270,7 @@
    "file": "conn.c",
    "orig": "0x23b0",
    "size_orig": 160,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x25aa",
@@ -281,7 +281,7 @@
    "file": "conn.c",
    "orig": "0x2450",
    "size_orig": 100,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x212c"
@@ -291,7 +291,7 @@
    "file": "conn.c",
    "orig": "0x24b4",
    "size_orig": 246,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2450"
@@ -301,7 +301,7 @@
    "file": "conn.c",
    "orig": "0x25aa",
    "size_orig": 800,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x24b4"
@@ -311,7 +311,7 @@
    "file": "conn.c",
    "orig": "0x28ca",
    "size_orig": 28,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -323,7 +323,7 @@
    "file": "conn.c",
    "orig": "0x28e6",
    "size_orig": 356,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2450"
@@ -333,7 +333,7 @@
    "file": "conn.c",
    "orig": "0x2a4a",
    "size_orig": 214,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x212c"
@@ -343,7 +343,7 @@
    "file": "conn.c",
    "orig": "0x2b20",
    "size_orig": 380,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x212c"
@@ -353,7 +353,7 @@
    "file": "conn.c",
    "orig": "0x2c9c",
    "size_orig": 310,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x25aa",
@@ -364,7 +364,7 @@
    "file": "conn.c",
    "orig": "0x2dd2",
    "size_orig": 334,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2b20"
@@ -374,7 +374,7 @@
    "file": "conn.c",
    "orig": "0x2f20",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -382,7 +382,7 @@
    "file": "conn.c",
    "orig": "0x2f2c",
    "size_orig": 304,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2b20"
@@ -392,7 +392,7 @@
    "file": "conn.c",
    "orig": "0x305c",
    "size_orig": 292,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2f2c"
@@ -402,7 +402,7 @@
    "file": "conn.c",
    "orig": "0x3180",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2dd2"
@@ -412,7 +412,7 @@
    "file": "conn.c",
    "orig": "0x31ac",
    "size_orig": 268,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2a4a"
@@ -422,7 +422,7 @@
    "file": "pk0.c",
    "orig": "0x33da",
    "size_orig": 358,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -430,7 +430,7 @@
    "file": "pk0.c",
    "orig": "0x3540",
    "size_orig": 898,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -438,7 +438,7 @@
    "file": "pk0.c",
    "orig": "0x38c2",
    "size_orig": 396,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -446,7 +446,7 @@
    "file": "pk0.c",
    "orig": "0x3a4e",
    "size_orig": 518,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -454,7 +454,7 @@
    "file": "pk0.c",
    "orig": "0x3c54",
    "size_orig": 106,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -462,7 +462,7 @@
    "file": "pk0.c",
    "orig": "0x3cbe",
    "size_orig": 416,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -470,7 +470,7 @@
    "file": "pk0.c",
    "orig": "0x3e5e",
    "size_orig": 360,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -478,7 +478,7 @@
    "file": "pk0.c",
    "orig": "0x3fc6",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -486,7 +486,7 @@
    "file": "pk0.c",
    "orig": "0x3fe8",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -494,7 +494,7 @@
    "file": "pk0.c",
    "orig": "0x4032",
    "size_orig": 36,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -502,7 +502,7 @@
    "file": "pk0.c",
    "orig": "0x4056",
    "size_orig": 24,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -510,7 +510,7 @@
    "file": "pk0.c",
    "orig": "0x406e",
    "size_orig": 26,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -518,7 +518,7 @@
    "file": "pk1.c",
    "orig": "0x4088",
    "size_orig": 324,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -526,7 +526,7 @@
    "file": "pk1.c",
    "orig": "0x41cc",
    "size_orig": 794,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -534,7 +534,7 @@
    "file": "pk1.c",
    "orig": "0x44e6",
    "size_orig": 210,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -542,7 +542,7 @@
    "file": "pk1.c",
    "orig": "0x45b8",
    "size_orig": 8,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -550,7 +550,7 @@
    "file": "pk1.c",
    "orig": "0x45c0",
    "size_orig": 470,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -558,7 +558,7 @@
    "file": "pk1.c",
    "orig": "0x4796",
    "size_orig": 80,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -566,7 +566,7 @@
    "file": "pk1.c",
    "orig": "0x47e6",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -574,7 +574,7 @@
    "file": "pk1.c",
    "orig": "0x47f2",
    "size_orig": 184,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -582,7 +582,7 @@
    "file": "pk1.c",
    "orig": "0x48aa",
    "size_orig": 86,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -590,7 +590,7 @@
    "file": "gio.c",
    "orig": "0x4900",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -598,7 +598,7 @@
    "file": "gio.c",
    "orig": "0x490c",
    "size_orig": 138,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -606,7 +606,7 @@
    "file": "gio.c",
    "orig": "0x4996",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -614,7 +614,7 @@
    "file": "gio.c",
    "orig": "0x49c8",
    "size_orig": 202,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -622,7 +622,7 @@
    "file": "gio.c",
    "orig": "0x4a92",
    "size_orig": 174,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -630,7 +630,7 @@
    "file": "gio.c",
    "orig": "0x4b40",
    "size_orig": 260,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -638,7 +638,7 @@
    "file": "gio.c",
    "orig": "0x4c44",
    "size_orig": 228,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -646,7 +646,7 @@
    "file": "gio.c",
    "orig": "0x4d28",
    "size_orig": 272,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -654,7 +654,7 @@
    "file": "gio.c",
    "orig": "0x4e38",
    "size_orig": 54,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -662,7 +662,7 @@
    "file": "anyread.c",
    "orig": "0x4e6e",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -672,7 +672,7 @@
    "file": "sdmail.c",
    "orig": "0x4e96",
    "size_orig": 88,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -680,7 +680,7 @@
    "file": "sdmail.c",
    "orig": "0x4eee",
    "size_orig": 70,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1e56"
@@ -690,7 +690,7 @@
    "file": "pkon.c",
    "orig": "0x4f34",
    "size_orig": 2,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -698,7 +698,7 @@
    "file": "pkon.c",
    "orig": "0x4f36",
    "size_orig": 2,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -706,7 +706,7 @@
    "file": "cpmv.c",
    "orig": "0x4f38",
    "size_orig": 242,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -714,7 +714,7 @@
    "file": "cpmv.c",
    "orig": "0x502a",
    "size_orig": 64,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -722,7 +722,7 @@
    "file": "expfile.c",
    "orig": "0x506a",
    "size_orig": 182,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -732,7 +732,7 @@
    "file": "expfile.c",
    "orig": "0x5120",
    "size_orig": 52,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5154"
@@ -742,7 +742,7 @@
    "file": "expfile.c",
    "orig": "0x5154",
    "size_orig": 152,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6070"
@@ -752,7 +752,7 @@
    "file": "gename.c",
    "orig": "0x51ec",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -763,7 +763,7 @@
    "file": "gename.c",
    "orig": "0x5234",
    "size_orig": 304,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x51ec"
@@ -773,7 +773,7 @@
    "file": "getpwinfo.c",
    "orig": "0x5364",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -784,7 +784,7 @@
    "file": "getpwinfo.c",
    "orig": "0x53ac",
    "size_orig": 70,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x506a",
@@ -795,7 +795,7 @@
    "file": "index.c",
    "orig": "0x53f2",
    "size_orig": 36,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32",
@@ -809,7 +809,7 @@
    "file": "lastpart.c",
    "orig": "0x5416",
    "size_orig": 54,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5cf0",
@@ -820,7 +820,7 @@
    "file": "prefix.c",
    "orig": "0x544c",
    "size_orig": 54,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2450",
@@ -838,7 +838,7 @@
    "file": "shio.c",
    "orig": "0x5482",
    "size_orig": 330,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5154"
@@ -848,7 +848,7 @@
    "file": "ulockf.c",
    "orig": "0x55cc",
    "size_orig": 156,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -865,7 +865,7 @@
    "file": "ulockf.c",
    "orig": "0x5668",
    "size_orig": 206,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x55cc"
@@ -875,7 +875,7 @@
    "file": "ulockf.c",
    "orig": "0x5736",
    "size_orig": 110,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -894,7 +894,7 @@
    "file": "ulockf.c",
    "orig": "0x57a4",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -902,7 +902,7 @@
    "file": "ulockf.c",
    "orig": "0x57d2",
    "size_orig": 30,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -910,7 +910,7 @@
    "file": "ulockf.c",
    "orig": "0x57f0",
    "size_orig": 98,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x55cc"
@@ -920,7 +920,7 @@
    "file": "ulockf.c",
    "orig": "0x5852",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x25aa"
@@ -930,7 +930,7 @@
    "file": "ulockf.c",
    "orig": "0x5878",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -942,7 +942,7 @@
    "file": "ulockf.c",
    "orig": "0x58b2",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -952,7 +952,7 @@
    "file": "xqt.c",
    "orig": "0x58fa",
    "size_orig": 158,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -964,7 +964,7 @@
    "file": "xqt.c",
    "orig": "0x5998",
    "size_orig": 112,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0b30"
@@ -974,7 +974,7 @@
    "file": "xqt.c",
    "orig": "0x5a08",
    "size_orig": 156,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -982,7 +982,7 @@
    "file": "anlwrk.c",
    "orig": "0x5aa4",
    "size_orig": 104,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5bc6"
@@ -992,7 +992,7 @@
    "file": "anlwrk.c",
    "orig": "0x5b0c",
    "size_orig": 186,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1004,7 +1004,7 @@
    "file": "anlwrk.c",
    "orig": "0x5bc6",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -1014,7 +1014,7 @@
    "file": "anlwrk.c",
    "orig": "0x5c00",
    "size_orig": 220,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5b0c"
@@ -1024,7 +1024,7 @@
    "file": "anlwrk.c",
    "orig": "0x5cdc",
    "size_orig": 20,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -1032,7 +1032,7 @@
    "file": "chkpth.c",
    "orig": "0x5cf0",
    "size_orig": 364,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -1042,7 +1042,7 @@
    "file": "chkpth.c",
    "orig": "0x5e5c",
    "size_orig": 394,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5cf0",
@@ -1053,7 +1053,7 @@
    "file": "chkpth.c",
    "orig": "0x5fe6",
    "size_orig": 138,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1064,7 +1064,7 @@
    "file": "chkpth.c",
    "orig": "0x6070",
    "size_orig": 180,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e32"
@@ -1074,7 +1074,7 @@
    "file": "getargs.c",
    "orig": "0x6124",
    "size_orig": 132,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2214",
@@ -1087,7 +1087,7 @@
    "file": "gnamef.c",
    "orig": "0x61a8",
    "size_orig": 102,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5c00",
@@ -1098,7 +1098,7 @@
    "file": "gnsys.c",
    "orig": "0x620e",
    "size_orig": 380,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1109,7 +1109,7 @@
    "file": "gnsys.c",
    "orig": "0x638a",
    "size_orig": 134,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x620e"
@@ -1119,7 +1119,7 @@
    "file": "gnxseq.c",
    "orig": "0x6410",
    "size_orig": 434,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1130,7 +1130,7 @@
    "file": "gnxseq.c",
    "orig": "0x65c2",
    "size_orig": 94,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1141,7 +1141,7 @@
    "file": "gnxseq.c",
    "orig": "0x6620",
    "size_orig": 18,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1152,7 +1152,7 @@
    "file": "imsg.c",
    "orig": "0x6632",
    "size_orig": 280,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1163,7 +1163,7 @@
    "file": "imsg.c",
    "orig": "0x674a",
    "size_orig": 112,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1174,7 +1174,7 @@
    "file": "logent.c",
    "orig": "0x67ba",
    "size_orig": 220,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1194,7 +1194,7 @@
    "file": "logent.c",
    "orig": "0x6896",
    "size_orig": 146,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x67ba"
@@ -1204,7 +1204,7 @@
    "file": "logent.c",
    "orig": "0x6928",
    "size_orig": 28,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0b30"
@@ -1214,7 +1214,7 @@
    "file": "logent.c",
    "orig": "0x6944",
    "size_orig": 144,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -1222,7 +1222,7 @@
    "file": "sysacct.c",
    "orig": "0x69d4",
    "size_orig": 10,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -1230,7 +1230,7 @@
    "file": "systat.c",
    "orig": "0x69de",
    "size_orig": 260,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1241,7 +1241,7 @@
    "file": "systat.c",
    "orig": "0x6ae2",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1252,7 +1252,7 @@
    "file": "systat.c",
    "orig": "0x6b0e",
    "size_orig": 290,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1264,7 +1264,7 @@
    "file": "uucpname.c",
    "orig": "0x6c30",
    "size_orig": 82,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -1275,7 +1275,7 @@
    "file": "conn.c",
    "orig": "0x32b8",
    "size_orig": 290,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x28e6"
@@ -1285,7 +1285,7 @@
    "file": "cntrl.c",
    "orig": "0x1f96",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   }

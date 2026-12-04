@@ -95,13 +95,13 @@ cntrl.o: cntrl.c
 conn.o: conn.c
 	$(CC) $(CFLAGS) -c conn.c
 
-pk0.o: pk0.c
+pk0.o: pk0.c pk.h
 	$(CC) $(CFLAGS) -c pk0.c
 
-pk1.o: pk1.c
+pk1.o: pk1.c pk.h
 	$(CC) $(CFLAGS) -c pk1.c
 
-gio.o: gio.c
+gio.o: gio.c pk.h
 	$(CC) $(CFLAGS) -c gio.c
 
 pkon.o: pkon.c

@@ -22,7 +22,7 @@ char *argv[];
 	int ret;
 	char *sysfile1, *sysfile2, *cp;
 	char file1[MAXFULLNAME], file2[MAXFULLNAME];
-	extern char *index();
+	extern char *uucpindex();
 
 	uucpname(Myname);
 	Optns[0] = '-';
@@ -81,7 +81,7 @@ char *argv[];
 
 
 	/*  set up "to" system and file names  */
-	if ((cp = index(argv[argc - 1], '!')) != NULL) {
+	if ((cp = uucpindex(argv[argc - 1], '!')) != NULL) {
 		sysfile2 = argv[argc - 1];
 		*cp = '\0';
 		if (*sysfile2 == '\0')
@@ -104,7 +104,7 @@ char *argv[];
 
 	/*  do each from argument  */
 	while (argc > 2) {
-		if ((cp = index(argv[1], '!')) != NULL) {
+		if ((cp = uucpindex(argv[1], '!')) != NULL) {
 			sysfile1 = argv[1];
 			*cp = '\0';
 			if (strlen(sysfile1) > 7)
@@ -159,7 +159,7 @@ char *s1, *f1, *s2, *f2;
 	char dfile[NAMESIZE];
 	char file1[MAXFULLNAME], file2[MAXFULLNAME];
 	FILE *cfp;
-	extern char *index();
+	extern char *uucpindex();
 	extern FILE *gtcfile();
 
 	type = 0;
@@ -170,9 +170,9 @@ char *s1, *f1, *s2, *f2;
 	if (strcmp(s2, Myname) != SAME)
 		type += 2;
 	if (type & 01)
-		if ((index(file1, '*') != NULL
-		  || index(file1, '?') != NULL
-		  || index(file1, '[') != NULL))
+		if ((uucpindex(file1, '*') != NULL
+		  || uucpindex(file1, '?') != NULL
+		  || uucpindex(file1, '[') != NULL))
 			type = 4;
 
 	switch (type) {

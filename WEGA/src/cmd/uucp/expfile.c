@@ -80,7 +80,7 @@ char *name;
 
 	for (p = dir + 1;; p++) {
 		strcpy(dir, name);
-		if ((p = index(p, '/')) == NULL)
+		if ((p = uucpindex(p, '/')) == NULL)
 			return(0);
 		*p = '\0';
 		if (isdir(dir))

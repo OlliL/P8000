@@ -8,7 +8,6 @@
 #include <sys/types.h>
 #include <time.h>
 
-static char SiD[] = "@(#)conn	2.1";
 
 #ifdef DATAKIT
 #include <dk.h>
@@ -23,7 +22,6 @@ static char SiD[] = "@(#)conn	2.1";
 #define F_LOGIN 5
 
 ret_buf Sjbuf;
-char dcname[20];
 extern int tspeed;
 extern char tname[];
 int alarmtr();
@@ -97,6 +95,7 @@ struct Codes {
 	} Dialcodes [MAXCODE];
 
 char Codebuff[MAXCCH];
+char dcname[20];
 int Dcfull = 0;
 
 
@@ -399,6 +398,7 @@ char *flds[];
 		ret = -2;
 		logent("INIT-timed out", "FAILED");
 		return(FAIL);
+		logent("INIT", "FAILED");
 	}
 	signal(SIGALRM, alarmtr);
 	alarm(10);
@@ -515,7 +515,7 @@ char *flds[];
 int nf, fn;
 {
 	char *want, *altern;
-	extern char *index();
+	extern char *uucpindex();
 	int k, ok;
 
 	ASSERT(nf > 4, "TOO FEW LOG FIELDS %d", nf);
@@ -523,7 +523,7 @@ int nf, fn;
 		want = flds[k];
 		ok = FAIL;
 		while (ok != 0) {
-			altern = index(want, '-');
+			altern = uucpindex(want, '-');
 			if (altern != NULL)
 				*altern++ = '\0';
 			DEBUG(4, "wanted %s ", want);
@@ -537,7 +537,7 @@ int nf, fn;
 				logent("LOGIN", "FAILED");
 				return(FAIL);
 			}
-			want = index(altern, '-');
+			want = uucpindex(altern, '-');
 			if (want != NULL)
 				*want++ = '\0';
 			DEBUG(4, "send %s\n", altern);
@@ -553,8 +553,10 @@ int nf, fn;
 struct sg_spds {int sp_val, sp_name;} spds[] = {
 	{ 300,  B300},
 	{1200, B1200},
+	{2400, B2400},
 	{4800, B4800},
 	{9600, B9600},
+	{19200, B19200},
 	{0, 0} };
 
 /***
@@ -580,7 +582,7 @@ int tty, spwant;
 	ttbuf.sg_flags =(ANYP|RAW);
 	ttbuf.sg_ispeed = ttbuf.sg_ospeed = speed;
 	DEBUG(4, "Speed: want %d ", spwant);
-	DEBUG(4, "use %o ", speed);
+	DEBUG(4, "use %d ", speed);
 	DEBUG(4, "ps %d\n", ps-spds);
 	ret = ioctl(tty, TIOCSETP, &ttbuf);
 	ASSERT(ret >= 0, "RETURN FROM STTY %d", ret);

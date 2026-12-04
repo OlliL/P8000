@@ -35,7 +35,7 @@ char *s, *prm;
 
 	/* look for quoted argument */
 	if (*s == LQUOTE) {
-		if ((c = index(s + 1, RQUOTE)) != NULL) {
+		if ((c = uucpindex(s + 1, RQUOTE)) != NULL) {
 			c++;
 			while (c != s)
 				*prm++ = *s++;
@@ -70,7 +70,7 @@ char *name, *sys, *rest;
 	int i;
 
 	if (*name == LQUOTE) {
-		if ((c = index(name + 1, RQUOTE)) != NULL) {
+		if ((c = uucpindex(name + 1, RQUOTE)) != NULL) {
 		/* strip off quotes */
 			name++;
 			while (c != name)
@@ -81,7 +81,7 @@ char *name, *sys, *rest;
 		}
 	}
 
-	if ((c = index(name, '!')) == NULL) {
+	if ((c = uucpindex(name, '!')) == NULL) {
 		strcpy(rest, name);
 		*sys = '\0';
 		return(NOSYSPART);

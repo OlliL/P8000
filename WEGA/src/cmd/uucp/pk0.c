@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <sys/pk.p>
 #include <sys/param.h>
-#include <sys/pk.h>
+#include "pk.h"
 #include <sys/buf.h>
 
 /*

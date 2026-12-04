@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 191 | 1 | 0 | 0 | 5 |
+| [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1072 | 1 | 6 | 63 | 55 |
+| **all** | 1197 | 1073 | 0 | 6 | 63 | 55 |
 
 <a id="root"></a>
 ## root
@@ -612,7 +612,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/uucp/L.sys` | text | `src/cmd/uucp` | exact | cc | - |
 | `usr/lib/uucp/SQFILE` | text | `src/cmd/uucp` | exact | cc | - |
 | `usr/lib/uucp/USERFILE` | text | `src/cmd/uucp` | exact | cc | - |
-| `usr/lib/uucp/uucico` | binary E707 | `src/cmd/uucp` | partial | cc | libc.a |
+| `usr/lib/uucp/uucico` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uuclean` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uusetty` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uuxqt` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
