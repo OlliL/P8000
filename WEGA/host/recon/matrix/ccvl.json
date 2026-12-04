@@ -1,5 +1,5 @@
 {
- "commit": "4072b747",
+ "commit": "522310ab",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/nonseg/__callex.o": {
@@ -532,7 +532,7 @@
     "src/cmd/cc/codgen/oldcc.h:36"
    ],
    "same_binary": false,
-   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
+   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
   },
   "OLD_D53": {
    "builds": [
@@ -543,7 +543,7 @@
     "src/cmd/cc/codgen/oldcc.h:34"
    ],
    "same_binary": false,
-   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
+   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
   },
   "OLD_D57": {
    "builds": [
@@ -554,7 +554,7 @@
     "src/cmd/cc/codgen/oldcc.h:35"
    ],
    "same_binary": false,
-   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
+   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
   }
  },
  "version": "ccvl"

@@ -3032,3 +3032,31 @@ Matrix: OLD_DNR marked "does not build alone" (matrixrun.py NOROOM); matrix time
   ccv1j (frames, ?: layout right) with the getc of oldv7 as `#define`: 9 places differ, `extsb r4` of the original against `subb rh4,rh4`
   (`*ptr++ & 0377` on a char); five source forms of the cast/mask did not change it. A change of the pass is for the owner.
   0_3.s stays (owner rule: .s only where no C source gives the object); 0_5 is not 0_3.c's object (v0, 0_1.c), so 0_5.s stays and 0_1.c stays for 0_1.o, 0_4.o.
+
+## 2026-12-04 lint1: chkstr, yylex, ispow2, lprt exact from source forms (12 blocks -> opact, 3 bytes)
+- chkstr (trees.c): comjump keeps the earlier of two equal tails, so the return of 1 stayed in front of the loop and the dispatch of the
+  switch moved the body behind its first compare. With `goto yes` in the three places and `yes: return(1);` behind the last `return(0)` the
+  copy of 1 is the last one, the return of 0 moves behind the call of uerror (codemove, D20), the layout is the original (3 forms).
+  Traced with the popt of v1 built with -DTRACE (OLD_D20 OLD_D52): build/nonsegv1 in a copy, input the raw `-S` of the function.
+- ispow2 (optim.c), yylex (scan.c): `(c&(c-1)) != 0` and `(lastcon & ~0177777L) != 0` (an explicit compare of the long with 0: the `&` stays
+  in its pair, no copy through rr4; the test without compare copies). No driver gave it (ccv1c, ccv1j, ccv1l, ccv1r, ccvl, ccvm, ccvq, ccvz, ccv0*).
+- lprt (lint.c): an unreferenced label in front of `lnp->flgs = ...` (codgen forgets the lnp that r2 holds: value in r2, lnp in r3; as OLD_D3K,
+  2026-11-03). `while (0);` the same. The form is a guess.
+- opact (trees.c, 3 bytes, open): `(!(mt1&MSTR)) & (!(mt2&MSTR))`: the original has the value of the second `!` in r2 too (`and r2,r2`, the
+  first value lost; ours r3, `and r2,r3`). Tried without change: `&&`, operands swapped, `== 0` forms, nested if, `& 1`, `!` without
+  parentheses, unreferenced labels in front of the statement; a label inside the operand is a syntax error. Only one witness: a change of codgen needs the owner.
+
+### 2026-12-04 lint1 opact: more source forms, no change
+Further forms, all without the original's `and r2,r2` (the second `!` stays in r3): `*` for `&`, `!(a|b)`, `!((a|b)&M)`, `?1:0` operands,
+`&&`, `& 1` / `&& 1`, `!` without parentheses, `(int)` casts, `+ ... == 2`, `(...) != 0`, `== 1`, a comma operand, `1-!!(..)`,
+`!!(..)^1`, `else`/`{}` forms. Raw code (no -O) already differs: the original frees the register of the first `!` value before the
+second is built (both `!` values in r2, the first one is lost), ccv1 keeps it busy (r3). The `!` is built by codgen
+(reader3.c: `case NOT`: `cbranch`, `CCODES`, `order(p, INTAREG)`), popt is not involved. One witness only: a change of codgen needs
+the owner's permission and an exception for the single witness.
+
+### 2026-12-04 lint1 opact: switch OLD_D3N (codgen v1)
+Owner's order: a switch (one witness, exception by the owner). Trace (a debug print of allo/rbusy/rsreturn in a copy of codgen v1, run on the raw `-S`
+of trees.c): both `!` values are CCODES results, the first in r2 with busy 1, the second takes r3; in the original the register of the first is free
+again. No such state in ccv1 for the same pattern with memory operands (lint1 fldcon `!hflag & !pflag`: r2, r3, exact), only when the `!` holds a `bit` of
+a register variable. OLD_D3N (order3.c, setbin, before the right operand of `&` is ordered): `AND` with right operand `NOT` of `AND` of a register
+variable, left a REG: `rfree` of the left register. Result: lint1 0 differing bytes. v0, v0p, v1j/l/r/c unchanged (only the nonsegv1 rule has the switch).

@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 31 | 0 | 6 | 62 | 46 |
-| [usr/lib](#usr-lib) | 197 | 189 | 1 | 0 | 0 | 7 |
+| [usr/lib](#usr-lib) | 197 | 190 | 0 | 0 | 0 | 7 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1070 | 1 | 6 | 63 | 57 |
+| **all** | 1197 | 1071 | 0 | 6 | 63 | 57 |
 
 <a id="root"></a>
 ## root
@@ -515,7 +515,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/libscreen.a` | archive | `src/lib/libscreen` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libtermlib.a` | archive | `src/lib/libtermlib` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libu8000.a` | archive | `src/lib/libu8000` | exact | ccv1 | n/a (archive) |
-| `usr/lib/lint1` | binary E711 | `src/cmd/lint` | partial | - | - |
+| `usr/lib/lint1` | binary E711 | `src/cmd/lint` | exact | ccv1 | libc-v9.a |
 | `usr/lib/lint2` | binary E711 | `src/cmd/lint` | exact | ccv1 | libc-v9.a |
 | `usr/lib/llib-lc` | text | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-lc.ln` | data | `src/cmd/lint` | exact | - | - |

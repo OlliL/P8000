@@ -442,6 +442,7 @@ lprt( p, down, uses ) register NODE *p; {
 			if( uses & VALADDR ) q->sflags |= (SREF|SSET);
 			if( p->tn.lval == 0 ){
 				lnp->lid = id;
+				flgs:
 				lnp->flgs = (uses&VALADDR)?0:((uses&VALSET)?VALSET:VALUSED);
 				if( ++lnp >= &lnames[LNAMES] ) --lnp;
 				}

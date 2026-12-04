@@ -171,7 +171,7 @@ optim(p) register NODE *p; {
 
 ispow2( c ) CONSZ c; {
 	register i;
-	if( c <= 0 || (c&(c-1)) ) return(-1);
+	if( c <= 0 || (c&(c-1)) != 0 ) return(-1);
 	for( i=0; c>1; ++i) c >>= 1;
 	return(i);
 	}

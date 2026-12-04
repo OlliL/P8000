@@ -433,6 +433,12 @@ All in codgen.
 
 - v1 `OLD_D3` (cbranch): at the join label of `&&` and `||` the shipped codgen gives the idle registers back, the old one keeps
   them with their contents. ld init_entry, dseek.
+- v1 `OLD_D3N` (codgen only; order3.c, setbin, 2026-12-04): in `(!(a & m)) & (!(b & m))` with `a` and `b` register variables
+  the register of the value of the first `!` is given back before the second `!` is built: both values go to r2, `and r2,r2`
+  (the first value is lost: a bug of the old codgen). Witness: lint1 opact (`(!( mt1 & MSTR ) ) & (!( mt2 & MSTR ) )`, one
+  witness, an exception of the owner); counter-witness lint1 fldcon (`!hflag & !pflag`, `test` of memory: r2 and r3 as without
+  the switch). The mechanism of the old codgen is not known; the condition (right operand a `!` of `&` with a register
+  variable, left operand a value in a register) is the narrowest that separates the two.
 - v1 `OLD_D3B` (codgen only, not scodgen; reader3.c, the default case of cbranch, 2026-11-28): when the whole condition of a
   statement `if` (the CBRANCH node, not a condition inside `&&`, `||`, `!` or `?:`) is `&` of an operand without a
   conversion (an int tested in memory: `bit 10(r2),#15`), the registers that hold a copy of a parameter outside the

@@ -559,6 +559,11 @@ setbin(p)
 			OFFSTARA(r);
 			return 1;
 		}
+#ifdef OLD_D3N
+		/* v1: the first value of (!(a & m)) & (!(b & m)) of register variables is not kept busy while the second is built (lint1 opact) */
+		if (p->in.op == AND && r->in.op == NOT && r->in.left->in.op == AND && r->in.left->in.left->in.op == REG && l->in.op == REG)
+			rfree(l->tn.rval, l->in.type);
+#endif
 		order(r, INAREG|INTAREG|INBREG|INTBREG|INTEMP);	/* anything goes on rhs */
 		return 1;
 	}

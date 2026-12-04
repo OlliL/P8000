@@ -518,7 +518,7 @@ yylex(){
 			hexlong:
 				/* criterion for longness for hex and octal constants is that it
 				   fit within 0177777 */
-				if( lastcon & ~0177777L ) yylval.intval = 1;
+				if( (lastcon & ~0177777L) != 0 ) yylval.intval = 1;
 				else yylval.intval = 0;
 
 				goto islong;

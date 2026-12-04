@@ -110,7 +110,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] lp_ban (17082, E711) -- exact (2026-12-02): backend.c -DBANNER, ccv0p, libc-v17
 - [x] lint2 (19094, E711) -- exact (2026-12-02): System III lint pass 2, ccv1, libc-v9; chkcompat: the multiply-declared test as `if( !(q->decflag&LDI) ) ; else if( ... )`
 - [ ] uucp/uucico (51186, E707) -- started (2026-12-02): base 3BSD (cico conn cntrl pk0 pk1 gio pkon anlwrk gnsys gnxseq imsg sysacct systat + the modules of uux, the order of the 3BSD makefile; setret.h for setjmp.h), shipped cc, /lib/libc.a; masked equal but 28 functions: main (2822 against 2392), cleanup, timeout, startup, gdial, direct, login, expect, sendthem, genbrk, a new function at 0x32b8 (290; stty: "RETURN FROM STTY", uusetty), pkcntl, pkaccept, pkread, pkwrite, pkoutput, pkclose, pkgetpack, pkdata, pkcget, gwrmsg, grdmsg, gwrdata, grddata, grdblk, cmtseq, imsg, callok; two new 12-byte functions (0xdfe, 0x1f96). The pk0/pk1/gio of System III fit worse than those of 3BSD
-- [x] lint1 (63820, E711) -- open (2026-12-02), to exact: ccv1 (12 blocks in chkstr, opact, yylex, ispow2, lprt): block order and scratch registers (long temporaries through rr4): phase B
+- [x] lint1 (63820, E711) -- exact (2026-12-04): chkstr, yylex, ispow2, lprt by source forms (odd ones, compare/lint1/findings.json); opact by the switch OLD_D3N (codgen v1, one witness, owner exception)
 
 ## Decisions
 

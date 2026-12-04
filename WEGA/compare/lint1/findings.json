@@ -44,12 +44,12 @@
    "file": "mip/trees.c",
    "orig": "0x09ce",
    "size_orig": 216,
-   "status": "open",
+   "status": "exact",
    "callers": [],
-   "note": "ccv1: the blocks of the loop and of `return(0)` lie otherwise (the original shares `sub r2,r2` behind the uerror call; both case compares jump to the body); tried: default: break / continue, the case order. Phase B (popt block order).",
+   "note": "odd form: the three returns of 1 are `goto yes` to a `return(1)` behind the last `return(0)` (the return of 0 then moves behind the call of uerror, the copy of 1 stays last); a guess",
    "symptoms": [
-    "S-SWITCH",
-    "S-COMP-VERSION"
+    "S-POPT-MOVE",
+    "S-TAIL"
    ]
   },
   "conval": {
@@ -209,12 +209,12 @@
    "file": "mip/trees.c",
    "orig": "0x1748",
    "size_orig": 530,
-   "status": "open",
+   "status": "exact",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "ccv1: the constants 1 and 0 of a value of `&&`/`||` in r2 in the original, r3 in ours (S-REG-SCRATCH). Phase B.",
+   "note": "ccv1: `(!(mt1 & MSTR)) & (!(mt2 & MSTR))` has both `!` values in r2 in the original (`and r2,r2`, the first value lost). No source form gives it (about 30 tried: &&, operand order, == 0, nested if, & 1, labels, casts, comma, 1-!!x, |, ?:). Switch OLD_D3N (codgen v1, order3.c setbin; one witness, owner exception 2026-12-04); counter-witness fldcon (`!hflag & !pflag`).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -608,15 +608,14 @@
    "file": "mip/scan.c",
    "orig": "0x44c6",
    "size_orig": 2072,
-   "status": "open",
+   "status": "exact",
    "callers": [
     "0x5aa2"
    ],
-   "note": "ccv1: a long masked and tested (`ldk r3,#0; testl rr2` in place of a copy through rr4): the long temporary of codgen. Phase B (cluster with ispow2).",
    "symptoms": [
-    "S-REG-SCRATCH",
-    "S-COMP-VERSION"
-   ]
+    "S-EXPR-BIT"
+   ],
+   "note": "odd form: `(lastcon & ~0177777L) != 0` (the explicit compare keeps the `&` of the long in its pair)"
   },
   "lxres": {
    "file": "mip/scan.c",
@@ -769,13 +768,12 @@
    "file": "mip/optim.c",
    "orig": "0x576a",
    "size_orig": 80,
-   "status": "open",
+   "status": "exact",
    "callers": [],
-   "note": "ccv1: `c & (c-1)` of a long: the original ands rr2 with rr6 in place, ours copies through rr4 (as yylex). Phase B.",
    "symptoms": [
-    "S-REG-SCRATCH",
-    "S-COMP-VERSION"
-   ]
+    "S-EXPR-BIT"
+   ],
+   "note": "odd form: `(c&(c-1)) != 0` (the explicit compare keeps the `&` of the long in its pair)"
   },
   "nncon": {
    "file": "mip/optim.c",
@@ -1030,9 +1028,9 @@
    "file": "lint.c",
    "orig": "0x751a",
    "size_orig": 1026,
-   "status": "open",
+   "status": "exact",
    "callers": [],
-   "note": "ccv1: two scratch registers swapped (r2/r3) around a store through a pointer of the header buffer. Phase B.",
+   "note": "odd form: an unreferenced label `flgs:` in front of `lnp->flgs = ...` (codgen forgets lnp in r2; the value takes r2, lnp r3); a guess",
    "symptoms": [
     "S-REG-SCRATCH"
    ]

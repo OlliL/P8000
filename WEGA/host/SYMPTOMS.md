@@ -198,7 +198,12 @@ Remedy, in this order:
      `if (*p) { ... } else break;` for `if (*p == 0) break;` keeps p known in r2 (backend dostty). Try both directions;
      the neighbour version (v1c: D2CT, D3H) shows the same picture in one function but breaks others.
      A label in front of the statement frees the registers too (acctdusg makdlst: `goto set; ... set: dl = dp;`,
-     `while (0);` the same).
+     `while (0);` the same; lint1 lprt: `lnp->lid = id; flgs: lnp->flgs = (uses&VALADDR)?0:...;` an unreferenced label
+     makes codgen forget that r2 holds lnp: the value of the `?:` takes r2 and lnp is loaded again into r3, as the
+     original has it; `lnp[0].flgs` and `(*lnp).flgs` change nothing).
+     Solved only by the switch OLD_D3N (lint1 opact): `if ((!(a & M)) & (!(b & M)))` has the value of the second `!` in r2 as the first
+     in the original (`and r2,r2`, the first value lost), r3 and `and r2,r3` in ccv1; tried without change: `&&`, operands
+     swapped, `== 0` forms, nested ifs, `& 1`, `!` without parentheses, an unreferenced label in front of the statement.
   9. Float registers, consecutive stores to members of one global (v1j): `tb.ta_cpu[0] = ub[i].ut_cpu[0];
      tb.ta_cpu[1] = ...; tb.ta_kcore[0] = ...` take f0, f1, f2, f3 in the original, f0, f1, f0, f1 here: the store to a
      NAME made codgen forget every register that held that name (symuse), also an idle float register that held another
@@ -291,6 +296,10 @@ Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `b
   ((ch = *s) & 0x80)` avoids a copy (sld unpack_run); `cursym.sseg << 8` without a mask, `if ((w12 = ...) & 0xff00)`,
   `if (!(a & b & c))` give the `and` forms (sld load2td); `!c & 0x20` (a precedence bug of the original) gives `ldk 1/0;
   bit` (sld warn_sym_redef).
+  Also: a long `&` as the condition of an `if` is copied through a new pair in ccv1 (`ldl rr4,rr2; and r4,r6; and r5,r7;
+  ldl rr2,rr4; testl rr4`), the original ands in place (`and r2,r6; and r3,r7; testl rr2`, `ldl rr2,lastcon; ldk r3,#0;
+  testl rr2`): write the comparison, `if (c <= 0 || (c & (c - 1)) != 0)`, `if ((lastcon & ~0177777L) != 0)` (lint1 ispow2,
+  yylex; no driver gives it, 12 drivers measured).
 Examples (7, generated): chkin copyfile, chkout wfprintf, codgen mapregs, codgen symreg, gopt sameopnd, scodgen mapregs,
 
 ### S-EXPR-ORDER  the operands, the address arithmetic or the stores in another order
@@ -400,7 +409,18 @@ Remedy, in this order:
   11. Two error blocks `fprintf(...); exit(-1);` in a row are merged (xjump/comjump: the second jumps into the tail of the
      first, `exit(-1)` shares the `call exit` of `exit(0)`) only when written as `if {A; exit(-1);} else {...; if (k) {B;
      exit(-1);} else exit(0);}`; a `return;` after `exit(-1)` in the other error blocks keeps them separate (dqueuer main).
-Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`).
+  13. comjump keeps the EARLIER of two equal tails (the later copy becomes a jump into it), so a `return (1);` written in
+     several places stays at the first one, in front of the loop, and the other blocks move around it. To get the copy at the
+     END of the function (the original has `ldk r2,#1` falling into the epilogue, the other returns jump to it), write the
+     early ones as `goto yes;` and put `yes: return (1);` behind the last `return (0);`: the return of 0 then moves up
+     behind the call that jumps to it (codemove, D20: a block of one instruction that runs into the exit stays only when
+     it has no jump of its own) and the dispatch of a switch inside the loop stays in front of the case bodies (lint1
+     chkstr: 12 -> 8 blocks with this one form, the case dispatch and the return of 0 at once).
+Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1: build popt of v1 with `-DTRACE -DOLD_D20
+  -DOLD_D52` in a copy of src/cmd/cc/popt/build/nonsegv1 (CFLAGS as in src/cmd/cc/popt/Makefile, a `head` link for
+  `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
+  A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
+  silently takes the stdio.h of the WEGA root, scan.c then differs everywhere).
 Examples (38, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
