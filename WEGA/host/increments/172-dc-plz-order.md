@@ -15,6 +15,8 @@ proof that one of them keeps the order of its declarations.
 
 - dc.h as in System III (no WEGA arrangement of the commons), `$(PLZ)` in dc/Makefile, /bin/dc byte-identical (checkall);
   or the measurement that excludes the PLZ order, recorded in OLDCC_LOG.md, and dc.h stays as it is.
+- ex2.13recover: exrecbss.c gone (it lists the commons up to nb and pkill only), `$(PLZ)` alone gives the order, or the
+  measurement that excludes it (pkill must lie behind nb: 7 bytes of nb differ without exrecbss.c, 2026-12-04).
 - ex: exbss.c gone, `-H` in the rules of ex/Makefile (the CCV0A lines), /bin/ex and its links byte-identical; or the
   measurement that excludes it, and exbss.c stays.
 
@@ -57,3 +59,6 @@ proof that one of them keeps the order of its declarations.
 
 - 2026-11-29: created from 166.
 - 2026-11-29: ex added (owner): found with exbss.c while 166 unified the bss lists, PLZ model 250 of 280.
+- 2026-12-04: ex2.13recover added (owner): with -H all blocks are exact and 7 bytes (nb) differ because pkill (ex.h) lies in front of nb
+  (slot 941 displaced); no source form moves it. src/cmd/ex/exrecbss.c (commons up to nb, then pkill, in the order of the
+  original) is the stopgap like exbss.c. Analyse again with all witnesses; then exrecbss.c goes or stays.

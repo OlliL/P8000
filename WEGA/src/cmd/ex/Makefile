@@ -104,8 +104,11 @@ crt0-ex$(VERSION)preserve.o: crt0-ex$(VERSION)preserve.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0) -c crt0-ex$(VERSION)preserve.s; fi
 
 # ex2.13recover: exrecover.c of Plexus with the WEGA sccsid, ccv0p -O (nearest, host/increments/168-usr-lib.md), libc-v18
-ex$(VERSION)recover: crt0-ex$(VERSION)recover.o exrecover.o $(LIBC_V18)
-	$(LD) -e start -o $@ crt0-ex$(VERSION)recover.o exrecover.o $(LIBC_V18)
+ex$(VERSION)recover: crt0-ex$(VERSION)recover.o exrecbss.o exrecover.o $(LIBC_V18)
+	$(LD) -e start -o $@ crt0-ex$(VERSION)recover.o exrecbss.o exrecover.o $(LIBC_V18)
+
+exrecbss.o: exrecbss.c
+	$(CCV0A) $(SHIP) -c exrecbss.c
 
 exrecover.o: exrecover.c
 	$(CCV0P) -O $(SHIP) $(OLDV7) -S exrecover.c

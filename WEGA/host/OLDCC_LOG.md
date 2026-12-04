@@ -3085,3 +3085,7 @@ With `int cntch;` declared after the includes (first mention behind `SF` of ex_t
 host/recon/asorder.py, 0 violations of the 31 addresses of the code) 7 bytes differ: the 7 references to `nb`, 4 bytes (the original has `nb` at 0x3496, ours 0x349a): `char *pkill[2]` (ex.h)
 lies in front of nb in ours (slot 941, displaced) and in the original behind the termcap names at the end (before cntch). No single move of the first mention of any common
 gives it (every name, every place, with and without cntch moved), pkill would need the chain 894 .. 1975 occupied. Open.
+
+2026-12-04 (owner): ex2.13recover byte-identical with src/cmd/ex/exrecbss.c (like exbss.c of ex): linked first behind crt0 it lists the commons up to `nb` and then `pkill` in the
+order of the original (sizes from the declarations), so pkill lies behind nb; with it 0 bytes differ (before: 7, the references to nb), checkall -b ALL OK, recover removed from OPEN
+in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172 analyses the order again with all witnesses.
