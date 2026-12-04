@@ -3066,3 +3066,22 @@ Owner's order after the analysis of ex (host/recon/libcplace.py): ex cannot leav
 link tolower 0_2 alone: `_tolower` multiply defined; six v1 users have `cuexit < getenv`, ex the other way). A new libc-v18 (src/lib/oldlibc/Makefile, LIBv18): the members of the
 original's libc part, `cuexit < ctime 0_2 < getenv`; qsort 0_4 (qsort 0_1.c by ccv0 -O; 0_2 and 0_3 by ccv0p reload the parameters in qsort, 0_1 by ccv1 differs in 10 blocks).
 Result: the libc part of ex2.13recover is identical; 4 instruction blocks of the own code (ccv0p -O) differ (`eq(argv[1], "-r")`, an index form, `sub`/`add` of #1D18). ex and ex2.13preserve unchanged.
+
+### 2026-12-04 ex2.13recover: source forms (ccv0p -O)
+Three of four blocks are closed by the source: (1) `eq(argv[1], "-r")` (ex.h: `(a) && (b) && strcmp`): ccv0 and ccv0p drop the whole `&& strcmp ...` behind the constant string
+(`cp 2(r2),#0` and nothing, the program would do nothing for `-r`); `argv[1] && ("-r", 1) && strcmp(argv[1], "-r") == 0` gives the original's `test 2(r2); jr eq` and the two
+strings "-r" of its data. (2) index form: `(long) blocks[b] * BUFSIZ` gives `ld r4,r13; add r4,r13`, the original's `ld r2,r13; add r2,r13; ld r4,..(r2)` comes with
+`(long) *(blocks + b) * BUFSIZ` (the forms `BUFSIZ * (long) ...`, `b[blocks]`, `* 512L`, `(long) BUFSIZ` give r4). (3) the sccsid line was missing (data 1678 against 1730).
+Open block `fl = fp - count + NENTRY - 1;` (enter): original `ld r3,r5; mult rr2,#152; sub r3,#7448; ld r2,r7; sub r2,r3`, ccv0p `ld r2,r7; sub r2,r3; add r2,#7448`
+(ccv0: the original's form, but it reloads parameters elsewhere; ccv1 and cc: `sub r7,r3; add r7,#7448`). 16 source forms tried, none gives it:
+`fp - (count - NENTRY + 1)`, `fp - (count - (NENTRY - 1))`, `fp - (count - NENTRY) - 1`, `fp - (count + 1 - NENTRY)`, `fp - (count + (1 - NENTRY))` (all: `sub r2,#49` before the mult),
+`fp + NENTRY - 1 - count` (lda r2,7448(r7)), `&fp[NENTRY - 1 - count]`, `-count + fp + NENTRY - 1`, two statements, `+ 49`, `(NENTRY - 1)`, `(1)`, `(int)`, `fp - count - 1 + NENTRY`.
+
+### 2026-12-04 ex2.13recover: the last own-code block and the bss order (SYMPTOMS.md S-EXPR-ORDER item 2, S-DATA-BSS)
+`fl = fp - count + NENTRY - 1;` (enter): the address as one expression in bytes, `(struct svfile *)((char *)fp - (count * sizeof *fp - (NENTRY - 1) * sizeof *fp))`,
+gives the original's `mult rr2,#152; sub r3,#7448; ld r2,r7; sub r2,r3` with ccv0p (`- count * sizeof *fp + 7448` and the all-`sizeof` sum give the old form). All
+instruction blocks are exact now. What is left is the bss order: the original has the PLZ order (`$(PLZ)` = -:a-H in the -c step; plain: 264 bytes differ, with -H 124).
+With `int cntch;` declared after the includes (first mention behind `SF` of ex_tty.h and before the label L277: cntch takes the slot 2033, not the wrapped slot 88; the model
+host/recon/asorder.py, 0 violations of the 31 addresses of the code) 7 bytes differ: the 7 references to `nb`, 4 bytes (the original has `nb` at 0x3496, ours 0x349a): `char *pkill[2]` (ex.h)
+lies in front of nb in ours (slot 941, displaced) and in the original behind the termcap names at the end (before cntch). No single move of the first mention of any common
+gives it (every name, every place, with and without cntch moved), pkill would need the chain 894 .. 1975 occupied. Open.

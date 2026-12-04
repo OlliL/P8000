@@ -1,4 +1,5 @@
 /* Copyright (c) 1979 Regents of the University of California */
+static char sccsid[] = "@[$]exrecover.c\t1.1  10/29/82 14:45:46 - 87wega3.2";
 #include "ex.h"
 #include "ex_temp.h"
 #include "ex_tty.h"
@@ -10,6 +11,8 @@
 
 #include <stdio.h>
 #include <sys/dir.h>
+
+int	cntch;
 
 /*
  * Ex recovery program
@@ -71,7 +74,7 @@ main(argc, argv)
 	/*
 	 * If given only a -r argument, then list the saved files.
 	 */
-	if (argc == 2 && eq(argv[1], "-r")) {
+	if (argc == 2 && argv[1] && ("-r", 1) && strcmp(argv[1], "-r") == 0) {
 		listfiles(mydir);
 		exit(0);
 	}
@@ -113,7 +116,7 @@ main(argc, argv)
 	 */
 	b = 0;
 	while (H.Flines > 0) {
-		ignorl(lseek(tfile, (long) blocks[b] * BUFSIZ, 0));
+		ignorl(lseek(tfile, (long) *(blocks + b) * BUFSIZ, 0));
 		i = H.Flines < BUFSIZ / sizeof (line) ?
 			H.Flines * sizeof (line) : BUFSIZ;
 		if (read(tfile, (char *) dot, i) != i) {
@@ -315,7 +318,7 @@ enter(fp, fname, count)
 		 *
 		 * (I wonder if this code has ever run?)
 		 */
-		fl = fp - count + NENTRY - 1;
+		fl = (struct svfile *)((char *)fp - (count * sizeof *fp - (NENTRY - 1) * sizeof *fp));
 		curtime = fl->sf_time;
 		for (f = fl; --f > fp-count; )
 			if (f->sf_time < curtime)

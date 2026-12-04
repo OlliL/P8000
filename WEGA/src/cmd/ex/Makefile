@@ -21,6 +21,7 @@ CC = cc
 CCV0 = ccv0
 CCV0A = ccv0a
 CCV0P = ccv0p
+PLZ = -:a-H
 LD = ld
 PREFIX = /
 STRIP = strip
@@ -108,7 +109,7 @@ ex$(VERSION)recover: crt0-ex$(VERSION)recover.o exrecover.o $(LIBC_V18)
 
 exrecover.o: exrecover.c
 	$(CCV0P) -O $(SHIP) $(OLDV7) -S exrecover.c
-	$(CCV0P) -c exrecover.s ; rm -f exrecover.s
+	$(CCV0P) $(PLZ) -c exrecover.s ; rm -f exrecover.s
 
 crt0-ex$(VERSION)recover.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ex$(VERSION)recover > $@
