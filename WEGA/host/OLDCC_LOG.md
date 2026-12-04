@@ -3019,3 +3019,16 @@ Measured with a patched ld (text sum): fd667285 63762 with / 65362 without DNR; 
 ld writes tsize as (tsize+255)&0xff00: above 65280 the header text is 0 (sg_code 0) and the program hangs (all 62 sccvc modules,
 60 s timeout). The DNR-less variant hung before the d3k/REG commits too. `d3kforget` (reader3.c) merges two loops (-68 bytes).
 Matrix: OLD_DNR marked "does not build alone" (matrixrun.py NOROOM); matrix timeout 60 s (MATRIX_TIMEOUT); all tables regenerated.
+- `OLD_D3AR` (2026-12-04, v0, v0a): atrun main. Cause: `argplace` (order3.c) sends an argument with su > 1 through INTEMP when
+  `regs < 1`; after `&year`, `&day`, `&tt` the three pairs are taken, so `&uniq` went through a temporary (frame 0x50 against
+  0x4e; the original `lda r2,%2A(r15)` directly). No source form found (casts, arrays, structure, &a[i]). Measured: v0 codgen
+  without the clause: atrun main exact. bench of v0 unchanged (146/162, 232 lines). In v0p it costs one cparse function
+  (model 178/1), so the switch is set in v0 and v0a only (block of OLD_D3K2). One witness (owner: switch with one witness).
+- doscan 0_5 innum (2026-12-04, atrun): the original keeps ptr, type, len, iop, eofptr known in r7..r2 behind the `||` label
+  (`ld r4,r3; ld r3,r2`); v0 with `OLD_D3K2` reloads r5, r4, r3 from the frame. v0 without OLD_D3K2: exact (the rest of the
+  member and atrun unchanged); v0p without OLD_D3AW: `ld r0,r7` in front of `ld r7,@r7`, not equal. atrun itself is exact with
+  OLD_D3K2. No driver has that combination: doscan 0_5.s (codgen of v0 without OLD_D3K2; owner 2026-12-04, as 0_3.s). The
+  The source 0_3.c (0_1 with the hex test of innum as goto, `++nreg == 5`) removed: no driver builds 0_3.o from it. Closest:
+  ccv1j (frames, ?: layout right) with the getc of oldv7 as `#define`: 9 places differ, `extsb r4` of the original against `subb rh4,rh4`
+  (`*ptr++ & 0377` on a char); five source forms of the cast/mask did not change it. A change of the pass is for the owner.
+  0_3.s stays (owner rule: .s only where no C source gives the object); 0_5 is not 0_3.c's object (v0, 0_1.c), so 0_5.s stays and 0_1.c stays for 0_1.o, 0_4.o.

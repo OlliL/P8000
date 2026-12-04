@@ -85,7 +85,7 @@ stamp() {
 }
 
 # not byte-identical yet: reported, not counted (compare/NAME/findings.json)
-OPEN='usr/lib/lint1 usr/lib/atrun'
+OPEN='usr/lib/lint1'
 
 # the snapshot, made once: the files known to git (or the tree of the git commit CHECK_PATCH), the patch CHECK_PATCH applied
 snapshot() {

@@ -1,4 +1,4 @@
-/* doscan 0_3: the output of the codgen of v1l with OLD_D1R for 0_3.c (ccv1l -O -I../../../head/oldv7 -S); see 0_3.c */
+/* doscan 0_3 (libc-v13, shut 11/82): the output of the codgen of v1l with OLD_D1R (ccv1l -O -I../../../head/oldv7 -S) for doscan.c with the hex digit test of innum as a goto form and ++nreg == 5 (the diff to 0_1.c: git history, 0_3.c); no driver builds it, see host/OLDCC_LOG.md 2026-12-04 */
 
 fp		:= r15;
 sp		:= r15;

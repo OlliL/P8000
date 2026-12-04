@@ -31,53 +31,45 @@
    "file": "atrun.c",
    "orig": "0x0042",
    "size_orig": 378,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "open: the sixth argument of sscanf (&uniq, r2) goes through a temporary of the frame in every compiler (codgen argplace: an argument with su 2 when the three register pairs are taken: regs < 1), so the frame is 0x50 against 0x4e; the original loads it directly (lda r2 behind r3). No source form found (casts, arrays, structure, &a[i]): phase B. close(fp) of a FILE pointer is a bug of the original, kept. The bss word behind nowyear (uniqno) is a guessed name: no code uses it.",
-   "symptoms": [
-    "S-FRAME-TEMP",
-    "S-FRAME-SIZE",
-    "S-EXPR-CALL"
-   ]
+   "note": "kept bug of the original: close(fp) of a FILE pointer; the bss word behind nowyear (uniqno) is a guessed name: no code uses it"
   },
   "makenowtime": {
    "file": "atrun.c",
    "orig": "0x01bc",
    "size_orig": 64,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
-   ],
-   "note": "equal in the masked comparison; the addresses of the data move with the 14 bytes of main and innum"
+   ]
   },
   "updatetime": {
    "file": "atrun.c",
    "orig": "0x01fc",
    "size_orig": 64,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
-   ],
-   "note": "equal in the masked comparison; the addresses of the data move with the 14 bytes of main and innum"
+   ]
   },
   "run": {
    "file": "atrun.c",
    "orig": "0x023c",
    "size_orig": 296,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
-   ],
-   "note": "equal in the masked comparison; the addresses of the data move with the 14 bytes of main and innum"
+   ]
   }
  }
 }

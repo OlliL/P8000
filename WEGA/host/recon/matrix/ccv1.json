@@ -1,5 +1,5 @@
 {
- "commit": "96703ba7",
+ "commit": "4072b747",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcon1.o": {
@@ -4092,7 +4092,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   },
   "OLD_D3B": {
    "builds": [
@@ -4103,7 +4103,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   },
   "OLD_D52": {
    "builds": [
@@ -4125,7 +4125,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   },
   "OLD_D61": {
    "builds": [
@@ -4136,7 +4136,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   },
   "OLD_D62": {
    "builds": [
@@ -4147,7 +4147,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   },
   "OLD_D8L": {
    "builds": [

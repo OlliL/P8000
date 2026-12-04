@@ -1067,7 +1067,11 @@ argplace()
 	nleft = 8;
 	fleft = 4;
 	for (; (q = argl[nargs].node) != 0; nargs++) {
-		if (nleft < q->in.su || fleft < q->in.fsu || (regs < 1 && q->in.su > 1)) {
+		if (nleft < q->in.su || fleft < q->in.fsu
+#ifndef OLD_D3AR
+		    || (regs < 1 && q->in.su > 1)
+#endif
+		    ) {
 			order(q, INTEMP);
 			continue;
 		}

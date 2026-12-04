@@ -471,7 +471,13 @@ All in codgen.
   ex and of the libc doprnt 0_3, 0_5, 0_7 (stkap stored at the entry, taken from r5 in the else branch); libc fseek 0_2
   (offset, a long second parameter, stays known: the boundary is the first two parameters, not the pair rr6); the
   bench 135 -> 137. (guess) A table of two places for the parameters known at a jump. v0p keeps the fourth parameter of
-  codgen notoff (an unused pointer) without a frame home.
+  codgen notoff (an unused pointer) without a frame home. The libc member doscan 0_5 (atrun) needs v0 without it (innum
+  keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/lib/oldlibc/doscan/0_5.s`
+  (owner 2026-12-04).
+- v0, v0a (not v0p) `OLD_D3AR` (argplace): an argument that needs a scratch pair (su > 1) is evaluated in its place also when
+  the three register pairs are taken (`regs < 1`); without the switch it goes through a temporary of the frame. Witness: atrun
+  main (`sscanf(file, "%2d.%3d.%4d.%2d", &year, &day, &tt, &uniq)`: `lda r2` directly, frame 0x4e). One witness only (owner
+  2026-12-04). Not in v0p: with it the cparse model loses one function. The bench of v0 is the same (146 of 162, 232 lines).
 - v0p `OLD_D3J`: at a label that jumps have named, only the parameters known at all those jumps stay known; when the record in
   front of the label is a jump, the parameters known at the jumps come back (tfree1, rmconv); every record counts, also the
   end of a block `]` (vc gopt prquad `if (q == 0) { printf(..); return; }`: `B ] L`, q reloaded from the frame); of

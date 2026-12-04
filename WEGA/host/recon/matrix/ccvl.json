@@ -1,5 +1,5 @@
 {
- "commit": "96703ba7",
+ "commit": "4072b747",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/nonseg/__callex.o": {
@@ -118,6 +118,11 @@
    "OLD_D57": {}
   },
   "src/lib/libc/build/nonseg/filbuf.o": {
+   "OLD_D24": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
+  "src/lib/libc/build/nonseg/findiop.o": {
    "OLD_D24": {},
    "OLD_D53": {},
    "OLD_D57": {}
@@ -486,11 +491,6 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
-  "src/lib/oldlibc/findiop/0_3.o": {
-   "OLD_D24": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
   "src/lib/oldlibc/length/0_4.o": {
    "OLD_D24": {},
    "OLD_D53": {},
@@ -532,7 +532,7 @@
     "src/cmd/cc/codgen/oldcc.h:36"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   },
   "OLD_D53": {
    "builds": [
@@ -543,7 +543,7 @@
     "src/cmd/cc/codgen/oldcc.h:34"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   },
   "OLD_D57": {
    "builds": [
@@ -554,7 +554,7 @@
     "src/cmd/cc/codgen/oldcc.h:35"
    ],
    "same_binary": false,
-   "sources": "37be4f6697abe2a461675b12112fc2abf365e1da"
+   "sources": "00672551861248d09ddf2559edee71adad3ad36b"
   }
  },
  "version": "ccvl"

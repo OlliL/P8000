@@ -132,6 +132,7 @@
 #if defined(OLD_V0) && !defined(OLD_V0P)
 /* v0 and v0a, not v0p (codgen notoff keeps its fourth parameter, an unused pointer) */
 #define OLD_D3K2	/* at a label and behind && and || only the first two parameters stay known (d3klabel, cbranch) */
+#define OLD_D3AR	/* an argument that needs a scratch register is evaluated in its place also when the three register pairs are taken (argplace) */
 #define OLD_D3J		/* at a label named by jumps only the parameters known at all of them; behind a jump those of its one jump */
 #endif
 
