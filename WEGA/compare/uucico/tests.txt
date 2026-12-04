@@ -1,0 +1,13 @@
+# The cases of the corpus of uucico (compare/uucico/corpus.py); the format: host/recon/casefile.py. src =
+# src/cmd/uucp/cico.c and the modules. No device here, so only the paths of a master without a call.
+
+== unknown-flag
+# src: an unknown flag: "unknown flag -z" on stdout, then the master loop (-r1; without it the slave reads the line)
+-- case
+step: /usr/lib/uucp/uucico -r1 -z -sunknownsys
+expect: output contains "unknown flag -z"
+
+== bad-system
+# src: -s with a system not in L.sys: gnsys finds none, nothing is called
+-- case
+step: /usr/lib/uucp/uucico -r1 -snosuchsys

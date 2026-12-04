@@ -62,7 +62,7 @@ cleanup(FAIL);};
 #define SLAVE 0
 #define MAXFULLNAME 100
 #define MAXMSGTIME 45
-#define MAXCHARTIME 15
+#define MAXCHARTIME 20
 #define NAMESIZE 15
 #define EOTMSG "\004\n\004\n"
 #define CALLBACK 1
@@ -91,7 +91,7 @@ cleanup(FAIL);};
 #define SS_BADSEQ	5
 
 	/*  fail/retry parameters  */
-#define RETRYTIME 3300L
+#define RETRYTIME 0
 #define INPROGTIME 7200L
 #define MAXRECALLS 10
 

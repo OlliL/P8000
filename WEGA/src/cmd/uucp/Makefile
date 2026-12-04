@@ -11,7 +11,7 @@ CC = cc
 CFLAGS = -O
 STRIP = strip
 
-all: uuname uulog uux uusend uucp uuclean uusetty uuxqt
+all: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 
 uuname: uuname.o uucpname.o
 	$(CC) -o uuname uuname.o uucpname.o
@@ -77,6 +77,54 @@ setty.o: setty.c uucp.h uucpdefs.h
 sdmail.o: sdmail.c uucp.h
 	$(CC) $(CFLAGS) -c sdmail.c
 
+# uucico: the modules of the 3BSD makefile, in its order (setret.h for setjmp.h)
+UUCICOO = cico.o cntrl.o conn.o pk0.o pk1.o gio.o anyread.o sdmail.o pkon.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o \
+	anlwrk.o chkpth.o getargs.o gnamef.o gnsys.o gnxseq.o imsg.o logent.o sysacct.o systat.o uucpname.o
+
+uucico: $(UUCICOO)
+	$(CC) -o uucico $(UUCICOO)
+
+cico.o cntrl.o conn.o pk0.o pk1.o gio.o pkon.o anlwrk.o gnsys.o gnxseq.o imsg.o sysacct.o systat.o: uucp.h uucpdefs.h
+
+cico.o: cico.c
+	$(CC) $(CFLAGS) -c cico.c
+
+cntrl.o: cntrl.c
+	$(CC) $(CFLAGS) -c cntrl.c
+
+conn.o: conn.c
+	$(CC) $(CFLAGS) -c conn.c
+
+pk0.o: pk0.c
+	$(CC) $(CFLAGS) -c pk0.c
+
+pk1.o: pk1.c
+	$(CC) $(CFLAGS) -c pk1.c
+
+gio.o: gio.c
+	$(CC) $(CFLAGS) -c gio.c
+
+pkon.o: pkon.c
+	$(CC) $(CFLAGS) -c pkon.c
+
+anlwrk.o: anlwrk.c
+	$(CC) $(CFLAGS) -c anlwrk.c
+
+gnsys.o: gnsys.c
+	$(CC) $(CFLAGS) -c gnsys.c
+
+gnxseq.o: gnxseq.c
+	$(CC) $(CFLAGS) -c gnxseq.c
+
+imsg.o: imsg.c
+	$(CC) $(CFLAGS) -c imsg.c
+
+sysacct.o: sysacct.c
+	$(CC) $(CFLAGS) -c sysacct.c
+
+systat.o: systat.c
+	$(CC) $(CFLAGS) -c systat.c
+
 uusend: uusend.o
 	$(CC) -o uusend uusend.o
 
@@ -134,7 +182,7 @@ uuname.o: uuname.c uucp.h
 uucpname.o: uucpname.c uucp.h
 	$(CC) $(CFLAGS) -c uucpname.c
 
-install: uuname uulog uux uusend uucp uuclean uusetty uuxqt
+install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 	cp uucp $(PREFIX)/bin/uucp ; $(STRIP) $(PREFIX)/bin/uucp ; chmod 555 $(PREFIX)/bin/uucp
 	cp uusend $(PREFIX)/bin/uusend ; $(STRIP) $(PREFIX)/bin/uusend ; chmod 555 $(PREFIX)/bin/uusend
 	cp uux $(PREFIX)/bin/uux ; $(STRIP) $(PREFIX)/bin/uux ; chmod 555 $(PREFIX)/bin/uux
@@ -144,6 +192,7 @@ install: uuname uulog uux uusend uucp uuclean uusetty uuxqt
 	cp uuclean $(PREFIX)/usr/lib/uucp/uuclean ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuclean ; chmod 544 $(PREFIX)/usr/lib/uucp/uuclean
 	cp uusetty $(PREFIX)/usr/lib/uucp/uusetty ; chmod 554 $(PREFIX)/usr/lib/uucp/uusetty
 	cp uuxqt $(PREFIX)/usr/lib/uucp/uuxqt ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuxqt ; chmod 555 $(PREFIX)/usr/lib/uucp/uuxqt
+	cp uucico $(PREFIX)/usr/lib/uucp/uucico ; $(STRIP) $(PREFIX)/usr/lib/uucp/uucico ; chmod 555 $(PREFIX)/usr/lib/uucp/uucico
 	rm -f $(PREFIX)/usr/lib/uucp/L-cmd ; cp L-cmd $(PREFIX)/usr/lib/uucp/L-cmd ; chmod 400 $(PREFIX)/usr/lib/uucp/L-cmd
 	rm -f $(PREFIX)/usr/lib/uucp/L-devices ; cp L-devices $(PREFIX)/usr/lib/uucp/L-devices ; chmod 400 $(PREFIX)/usr/lib/uucp/L-devices
 	rm -f $(PREFIX)/usr/lib/uucp/L.sys ; cp L.sys $(PREFIX)/usr/lib/uucp/L.sys ; chmod 400 $(PREFIX)/usr/lib/uucp/L.sys
@@ -153,6 +202,6 @@ install: uuname uulog uux uusend uucp uuclean uusetty uuxqt
 	cp remotelines $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 
 clean:
-	rm -f uuname uulog uux uusend uucp uuclean uusetty uuxqt *.o
+	rm -f uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico *.o
 
 .PHONY: all install clean
