@@ -40,7 +40,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3)
 
 ### sys3 (62: a file of the name in tmp/sys3)
-- [ ] reset (364, E707)
+- [ ] reset (364, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
 - [ ] line (400, E707)
 - [ ] tabs (3536, E707)
 - [ ] cut (3596, E707)
