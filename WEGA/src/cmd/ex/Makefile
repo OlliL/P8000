@@ -131,6 +131,6 @@ install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 	cp ex$(VERSION)recover $(PREFIX)/usr/lib/ex$(VERSION)recover ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)recover ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)recover
 
 clean:
-	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s ex$(VERSION)preserve crt0-ex$(VERSION)preserve.s expreserve.s
+	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s ex$(VERSION)preserve crt0-ex$(VERSION)preserve.s expreserve.s ex$(VERSION)recover crt0-ex$(VERSION)recover.s exrecover.s
 
 .PHONY: all install clean
