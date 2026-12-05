@@ -1,0 +1,131 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/tsort",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "tsort.c",
+   "orig": "0x0042",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "present": {
+   "file": "tsort.c",
+   "orig": "0x013c",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "anypred": {
+   "file": "tsort.c",
+   "orig": "0x016a",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "index": {
+   "file": "tsort.c",
+   "orig": "0x019a",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmp": {
+   "file": "tsort.c",
+   "orig": "0x0222",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x019a"
+   ]
+  },
+  "error": {
+   "file": "tsort.c",
+   "orig": "0x0242",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x019a",
+    "0x0272"
+   ]
+  },
+  "note": {
+   "file": "tsort.c",
+   "orig": "0x0256",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0242",
+    "0x0272",
+    "0x02d2"
+   ]
+  },
+  "findloop": {
+   "file": "tsort.c",
+   "orig": "0x0272",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "mark": {
+   "file": "tsort.c",
+   "orig": "0x02d2",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0272",
+    "0x02d2"
+   ]
+  }
+ }
+}

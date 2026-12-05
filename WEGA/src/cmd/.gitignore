@@ -331,5 +331,6 @@
 /checkcw
 /fgrep
 /id
+/tsort
 /whatis
 /grpck

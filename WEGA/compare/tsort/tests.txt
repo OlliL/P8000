@@ -1,0 +1,72 @@
+# The cases of the corpus of tsort (compare/tsort/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/tsort.1, src = src/cmd/tsort.c. Exit 0 (main ends without exit: RC_UNDEFINED), 1 on an
+# error.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== chain
+# man: pairs a b: a comes before b
+a b
+b c
+-- case
+step: tsort t.in
+expect: output is 'a\nb\nc\n'
+
+== node-only
+# man: an identical pair only names a node
+x x
+-- case
+step: tsort t.in
+expect: output is 'x\n'
+
+== several-per-line
+# man: the pairs may stand several on a line
+a b b c
+-- case
+step: tsort t.in
+expect: output is 'a\nb\nc\n'
+
+== stdin
+# man: without a file the standard input
+a b
+-- case
+step: tsort
+stdin: t.in
+expect: output is 'a\nb\n'
+
+== branches
+# src: two items after one
+a b
+a c
+-- case
+step: tsort t.in
+expect: output is 'a\nb\nc\n'
+
+== cycle
+# src: a cycle is reported on the standard error
+a b
+b a
+-- case
+step: tsort t.in
+expect: output contains 'tsort: cycle in data'
+
+== empty
+# src: no input
+-- case
+step: tsort t.in
+expect: output is ''
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== odd-data
+# src: an odd number of items
+a b c
+-- case
+step: tsort t.in
+expect: output contains 'tsort: odd data'
+
+== cannot-open
+# src: the file cannot be opened
+-- case
+step: tsort nosuch
+expect: output contains 'tsort: cannot open nosuch'

@@ -274,6 +274,7 @@ cb
 checkcw
 fgrep
 id
+tsort
 tabs
 line
 reset
