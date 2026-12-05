@@ -232,6 +232,7 @@ lint1
 xstr
 units
 news
+cref
 cut
 tabs
 line

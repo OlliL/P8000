@@ -148,6 +148,7 @@
 /cref/mtab
 /cref/upost
 /cref/crpost
+/cref/cref
 /cref/*.o
 /cref/crt0-*.s
 /ex/ex2.13strings

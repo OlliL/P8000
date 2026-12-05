@@ -1333,6 +1333,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/usr/bin/reset` | main ends without exit: the status is the return of the second ioctl (255 when fd 2 is no terminal) | kept | compare/reset/findings.json |
 | `/usr/bin/xstr` | an unknown option letter prints the usage and goes on (no exit): the next letters and the names are worked as given | kept | compare/xstr/findings.json |
 | `/usr/bin/news` | the pause of WEGA after 22 lines reads stdin into a `char` until a newline: at the end of stdin getchar gives EOF, as a char never a newline, and the loop does not end (news without a terminal, more than 22 lines); `setbuf(stdout, NULL)` leaves the array `stdbuf` unused | kept | compare/news/findings.json |
+| `/usr/bin/cref` | the usage still names -a, -c, -e, which WEGA removed ("Unrecognized flag"); main ends with `exit()` without an argument: the status is what r7 holds (10 after a list, measured) | kept | compare/cref/findings.json |
 
 ## Quirks fixed in the shipped build
 

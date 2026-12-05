@@ -1,0 +1,179 @@
+# The cases of the corpus of cref (compare/cref/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/cref.1, src = src/cmd/cref/dr.c, put.c, acts.c. The files a.c and b.c of a case are
+# the C sources; cref writes the list on stdout.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== one-file
+# man: four columns: symbol, file, current symbol (the function), the text; sorted by column 1; C keywords ignored
+-- a.c
+int count;
+main(argc, argv)
+char **argv;
+{
+	int i;
+	for (i = 0; i < argc; i++)
+		count += strlen(argv[i]);
+	return count;
+}
+-- case
+step: cref a.c
+
+== two-files
+# man: several files: column 2 names the file
+-- a.c
+extern int shared;
+f() { return shared + g(); }
+-- b.c
+int shared = 3;
+g() { return shared * 2; }
+-- case
+step: cref a.c b.c
+
+== orders
+# man: -1 -2 -3: sorted by column 1, 2 or 3
+-- a.c
+int alpha;
+zeta() { alpha = beta(); }
+beta() { return alpha; }
+-- b.c
+gamma() { return beta() + alpha; }
+-- case
+step: cref -1 a.c b.c
+step: cref -2 a.c b.c
+step: cref -3 a.c b.c
+
+== l-n-s
+# man: -l line numbers in column 3, -n no context, -s the current symbol (default)
+-- a.c
+int x;
+
+f()
+{
+	x = 1;
+	return x;
+}
+-- case
+step: cref -l a.c
+step: cref -n a.c
+step: cref -s a.c
+step: cref -ln a.c
+
+== u
+# man: -u: only the symbols that occur once
+-- a.c
+int once;
+int twice;
+f() { twice = twice + 1; }
+-- case
+step: cref -u a.c
+
+== x
+# man: -x: only the external symbols of C
+-- a.c
+int ext;
+static int loc;
+f() { int auto1; auto1 = ext + loc; return auto1; }
+-- case
+step: cref -x a.c
+
+== ignore-only
+# man: -i an ignore file, -o an only file (one symbol per line); only one of them
+-- a.c
+int keep;
+int drop;
+f() { keep = drop; }
+-- ig
+drop
+-- on
+keep
+-- case
+step: cref -i ig a.c
+step: cref -o on a.c
+step: cref -i ig -o on a.c
+
+== t
+# man: -t: the next argument is the intermediate file instead of /tmp/crt??
+-- a.c
+int v;
+f() { v = 1; }
+-- case
+step: cref -t inter a.c
+step: ls
+
+== long-names
+# man (limits): a name of 8 characters or more gets a DEL after every eighth character in the intermediate file
+-- a.c
+int verylongname1;
+int verylongname2;
+anotherlongfunction() { verylongname1 = verylongname2; }
+-- case
+step: cref a.c
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== usage
+# src: no file: the usage
+-- case
+step: cref
+expect: output contains 'Usage: cref'
+
+== removed-flags
+# src (WEGA): -a, -c, -e are gone: Unrecognized flag (the usage still names them)
+-- a.c
+int v;
+-- case
+step: cref -a a.c
+step: cref -c a.c
+step: cref -e a.c
+step: cref -q a.c
+
+== no-file
+# src: a file that cannot be opened
+-- case
+step: cref nosuch.c
+
+== bad-ignore
+# src: an ignore or only file that cannot be opened
+-- a.c
+int v;
+-- case
+step: cref -i nosuch a.c
+step: cref -o nosuch a.c
+
+== preprocessor
+# src: # lines (include, define), strings, character constants and comments
+-- a.c
+#include <stdio.h>
+#define MAX 10
+/* comment with words */
+char *s = "string with words";
+int c = 'q';
+f() { return MAX + c; }
+-- case
+step: cref a.c
+
+== structs
+# src: struct members, declarations, labels
+-- a.c
+struct pt { int px, py; } origin;
+f(p) struct pt *p;
+{
+again:	p->px = origin.py;
+	if (p->px) goto again;
+}
+-- case
+step: cref a.c
+step: cref -x a.c
+
+== long-line
+# src: a line of 131 characters or more: Line too long
+-- case
+host: awk 'BEGIN{printf "int "; for(i=0;i<140;i++) printf "a"; printf ";\n"}' > a.c
+step: cref a.c
+
+== illegal-char
+# src: a character the table does not know: Illegal character
+-- case
+host: printf 'int a;\001\nint b;\n' > a.c
+step: cref a.c

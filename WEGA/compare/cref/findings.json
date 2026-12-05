@@ -1,0 +1,315 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/usr/bin/cref",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "dr.c",
+   "orig": "0x0042",
+   "size_orig": 600,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA: cflag = 1 behind the options (C is the only language: -a, -c, -e are gone, the usage still names them); the temporary files /tmp/crtNa (index 9 instead of 13); ctab and cign by default"
+  },
+  "driver": {
+   "file": "dr.c",
+   "orig": "0x029a",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "init": {
+   "file": "dr.c",
+   "orig": "0x035c",
+   "size_orig": 638,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "error": {
+   "file": "dr.c",
+   "orig": "0x05da",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "dexit": {
+   "file": "dr.c",
+   "orig": "0x05f0",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x029a",
+    "0x035c",
+    "0x062c",
+    "0x06be",
+    "0x07e0",
+    "0x11fe"
+   ]
+  },
+  "callsys": {
+   "file": "dr.c",
+   "orig": "0x062c",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "flags": {
+   "file": "dr.c",
+   "orig": "0x06be",
+   "size_orig": 290,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "WEGA: the cases a, c, e removed (an unrecognized flag now, quirk, KNOWLEDGE.md)"
+  },
+  "compile": {
+   "file": "dr.c",
+   "orig": "0x07e0",
+   "size_orig": 292,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x035c"
+   ]
+  },
+  "put": {
+   "file": "put.c",
+   "orig": "0x0904",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "flsh": {
+   "file": "put.c",
+   "orig": "0x09d6",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "coll": {
+   "file": "acts.c",
+   "orig": "0x0a3c",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "save": {
+   "file": "acts.c",
+   "orig": "0x0a58",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0abc": {
+   "file": "acts.c",
+   "orig": "0x0abc",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "part_of": "save"
+  },
+  "sav1": {
+   "file": "acts.c",
+   "orig": "0x0ac0",
+   "size_orig": 404,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "out": {
+   "file": "acts.c",
+   "orig": "0x0c54",
+   "size_orig": 636,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "asym": {
+   "file": "acts.c",
+   "orig": "0x0ed0",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "asw": {
+   "file": "acts.c",
+   "orig": "0x0f64",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "csw": {
+   "file": "acts.c",
+   "orig": "0x100c",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "incl": {
+   "file": "acts.c",
+   "orig": "0x10ae",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "decl": {
+   "file": "acts.c",
+   "orig": "0x10d2",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f10ec": {
+   "file": "acts.c",
+   "orig": "0x10ec",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "part_of": "decl"
+  },
+  "csym": {
+   "file": "acts.c",
+   "orig": "0x1110",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "dfile": {
+   "file": "acts.c",
+   "orig": "0x11b0",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "sk2": {
+   "file": "acts.c",
+   "orig": "0x11e2",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "sk": {
+   "file": "acts.c",
+   "orig": "0x11ea",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "tabs": {
+   "file": "acts.c",
+   "orig": "0x11f0",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "search": {
+   "file": "acts.c",
+   "orig": "0x11fe",
+   "size_orig": 508,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e0"
+   ]
+  },
+  "conf": {
+   "file": "acts.c",
+   "orig": "0x13fa",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "comp": {
+   "file": "acts.c",
+   "orig": "0x146e",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x11fe"
+   ]
+  },
+  "semi": {
+   "file": "acts.c",
+   "orig": "0x14a0",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "wspace": {
+   "file": "acts.c",
+   "orig": "0x14e4",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ }
+}
