@@ -1,0 +1,106 @@
+# The cases of the corpus of uniq (compare/uniq/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/uniq.1, src = src/cmd/uniq.c. Exit 0, 1 on a message.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== plain
+# man: adjacent repeated lines are written once
+a
+a
+b
+a
+-- case
+step: uniq t.in
+expect: output is 'a\nb\na\n'
+
+== unique-only
+# man: -u only the lines that are not repeated
+a
+a
+b
+-- case
+step: uniq -u t.in
+expect: output is 'b\n'
+
+== repeated-only
+# man: -d one copy of the repeated lines only
+a
+a
+b
+-- case
+step: uniq -d t.in
+expect: output is 'a\n'
+
+== count
+# man: -c the count in front of each line
+a
+a
+b
+-- case
+step: uniq -c t.in
+expect: output is '   2 a\n   1 b\n'
+
+== skip-fields
+# man: -n the first n fields are ignored
+1 a
+2 a
+3 b
+-- case
+step: uniq -1 t.in
+expect: output is '1 a\n3 b\n'
+
+== skip-chars
+# man: +n the first n characters are ignored
+xa
+ya
+zb
+-- case
+step: uniq +1 t.in
+expect: output is 'xa\nzb\n'
+
+== fields-and-chars
+# man: fields are skipped before characters (the blank in front of a field counts as a character)
+1 xa
+2 ya
+-- case
+step: uniq -1 +2 t.in
+expect: output is '1 xa\n'
+
+== stdin
+# man: without a file the standard input
+a
+a
+-- case
+step: uniq
+stdin: t.in
+expect: output is 'a\n'
+
+== output-file
+# man: the second name is the output file
+a
+a
+-- case
+step: uniq t.in out
+step: cat out
+expect: output is 'a\n'
+
+== empty
+# src: an empty file
+-- case
+step: uniq t.in
+expect: output is ''
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== cannot-open
+# src: the input cannot be opened
+-- case
+step: uniq nosuch
+expect: output contains 'cannot open nosuch'
+
+== cannot-create
+# src: the output cannot be created
+a
+-- case
+step: uniq t.in nodir/out
+expect: output contains 'cannot create nodir/out'

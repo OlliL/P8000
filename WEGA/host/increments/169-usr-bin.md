@@ -117,7 +117,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] fgrep (8954, E707) -- exact: System III fgrep.c with the -e test of WEGA in main, ccvm, the shipped libc; corpus 19/19
 - [x] id (9030, E707) -- exact: System III id.c, ccv1, oldv7, libc-v6 (getgid, getegid, geteuid added); corpus 3/3
 - [x] tsort (9264, E707) -- exact: System III tsort.c, ccvm, the shipped libc (its own index); corpus 9/9
-- [ ] uniq (9320, E707)
+- [x] uniq (9320, E707) -- exact: System III uniq.c, ccvm, the shipped libc; corpus 12/12
 - [ ] ptx (9566, E707)
 - [ ] pack (9888, E707)
 - [ ] man (9894, E707)

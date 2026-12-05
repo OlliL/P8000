@@ -332,5 +332,6 @@
 /fgrep
 /id
 /tsort
+/uniq
 /whatis
 /grpck

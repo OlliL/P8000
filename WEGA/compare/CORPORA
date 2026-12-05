@@ -275,6 +275,7 @@ checkcw
 fgrep
 id
 tsort
+uniq
 tabs
 line
 reset
