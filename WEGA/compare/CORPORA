@@ -244,6 +244,7 @@ code
 wc
 logname
 banner
+unpack
 tabs
 line
 reset

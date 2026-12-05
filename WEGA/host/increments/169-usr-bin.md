@@ -87,7 +87,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   corpus 4/4, findings.json, SYSIII.md (2026-12-05)
 - [x] banner (5242, E707) -- exact: ccv0, libc-v1; source form p->alpha[0][i*pposs+j]; corpus 6/6, findings.json,
   SYSIII.md (2026-12-05)
-- [ ] unpack (5302, E707)
+- [x] unpack (5302, E707) -- exact: ccv0p, $(PLZ), libc-v1 (utime added); setret and env[9] as pcat; corpus 9/9,
+  findings.json, SYSIII.md (2026-12-05)
 - [ ] mesg (5368, E707)
 - [ ] split (5372, E707)
 - [ ] spellin (5404, E707)
