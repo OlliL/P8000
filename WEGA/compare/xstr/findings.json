@@ -1,0 +1,221 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p",
+ "binary": "/usr/bin/xstr",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "xstr.c",
+   "orig": "0x0042",
+   "size_orig": 346,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "Plexus cmd/plx/xstr.c (UCB, Bill Joy) with the WEGA sccsid, ccv0p -O with $(PLZ) (the bss in PLZ order) and src/head/oldv7; the own code is byte-identical. The program is open for its library: libc-v11 (with mktemp 0_2 added) has every member, but the original links fgets 0_2 right behind freopen, in front of fseek, and ex2.13preserve (libc-v11 too) needs fgets behind getpwent: no order of libc-v11 serves both (a question for the owner, increment 169)."
+  },
+  "process": {
+   "file": "xstr.c",
+   "orig": "0x019c",
+   "size_orig": 438,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "yankstr": {
+   "file": "xstr.c",
+   "orig": "0x0352",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "octdigit": {
+   "file": "xstr.c",
+   "orig": "0x0424",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "inithash": {
+   "file": "xstr.c",
+   "orig": "0x044a",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "fgetNUL": {
+   "file": "xstr.c",
+   "orig": "0x04a6",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x044a"
+   ]
+  },
+  "xgetc": {
+   "file": "xstr.c",
+   "orig": "0x0510",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x04a6"
+   ]
+  },
+  "hashit": {
+   "file": "xstr.c",
+   "orig": "0x0552",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x044a"
+   ]
+  },
+  "flushsh": {
+   "file": "xstr.c",
+   "orig": "0x05ec",
+   "size_orig": 232,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "found": {
+   "file": "xstr.c",
+   "orig": "0x06d4",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05ec"
+   ]
+  },
+  "prstr": {
+   "file": "xstr.c",
+   "orig": "0x071e",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06d4"
+   ]
+  },
+  "xsdotc": {
+   "file": "xstr.c",
+   "orig": "0x078a",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "savestr": {
+   "file": "xstr.c",
+   "orig": "0x087e",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0552"
+   ]
+  },
+  "Ignore": {
+   "file": "xstr.c",
+   "orig": "0x08ae",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x044a",
+    "0x05ec",
+    "0x078a",
+    "0x093a"
+   ]
+  },
+  "ignorf": {
+   "file": "xstr.c",
+   "orig": "0x08c0",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093a"
+   ]
+  },
+  "lastchr": {
+   "file": "xstr.c",
+   "orig": "0x08d2",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0552"
+   ]
+  },
+  "istail": {
+   "file": "xstr.c",
+   "orig": "0x08f4",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0552"
+   ]
+  },
+  "onintr": {
+   "file": "xstr.c",
+   "orig": "0x093a",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x019c",
+    "0x078a"
+   ]
+  }
+ },
+ "note": "open: the libc order (fgets), see main"
+}

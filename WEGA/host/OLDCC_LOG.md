@@ -3089,3 +3089,11 @@ gives it (every name, every place, with and without cntch moved), pkill would ne
 2026-12-04 (owner): ex2.13recover byte-identical with src/cmd/ex/exrecbss.c (like exbss.c of ex): linked first behind crt0 it lists the commons up to `nb` and then `pkill` in the
 order of the original (sizes from the declarations), so pkill lies behind nb; with it 0 bytes differ (before: 7, the references to nb), checkall -b ALL OK, recover removed from OPEN
 in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172 analyses the order again with all witnesses.
+
+## 2026-12-05 xstr: ccv0p, not ccv0a
+
+- /usr/bin/xstr (xstr.c 1.1 11/01/82, Plexus source with the WEGA sccsid, -I../head/oldv7, libc-v11 plus mktemp 0_2),
+  own code against the original: ccv0a 7 blocks (`ld @r15,r7`, `ldm @r15,..` where the original has `%0000(r15)`: D18A);
+  ccv0 6 blocks (the function at 0x9b6 and reloads `ld r7,%0000(r15)` missing); ccv1 71 blocks; ccv0p byte-identical
+  (the bss with -:a-H, D17). The date-line statement "xstr: hashit exact only with v0a" was measured against v0 only;
+  v0p has OLD_D3AW as well.

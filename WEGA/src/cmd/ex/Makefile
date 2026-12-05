@@ -47,7 +47,7 @@ all: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 mkstr: ../mkstr.c
 	$(CC) -O $(SHIP) -o mkstr ../mkstr.c
 
-# xstr 11/01/82 by v0a (host/OLDCC.md: hashit, found exact only with it); its libc is still open
+# xstr: the tool of this build (its output counts, not its bytes); /usr/bin/xstr is built in ../Makefile (ccv0p)
 xstr: ../xstr.c
 	$(CCV0A) -O $(SHIP) -o xstr ../xstr.c
 

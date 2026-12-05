@@ -229,6 +229,7 @@ makekey
 atrun
 lint2
 lint1
+xstr
 cut
 tabs
 line

@@ -1,3 +1,4 @@
+static char sccsid[] = "@[$]xstr.c\t1.1  11/01/82 08:29:31 - 87wega3.2";
 /* Copyright (c) 1979 Regents of the University of California */
 #include <stdio.h>
 #include <ctype.h>

@@ -1,0 +1,187 @@
+# The cases of the corpus of xstr (compare/xstr/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/xstr.1, src = src/cmd/xstr.c. The files x.c, xs.c and strings are compared (od -c
+# where they hold control characters).
+
+== machine base default
+-- case
+machine: pids
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== c-one
+# man: -c name: the strings become (&xstr[n]), the declaration of xstr is put in front, x.c; the strings into strings
+-- a.c
+main()
+{
+	printf("hello, world\n");
+	puts("second");
+	puts("hello, world\n");
+}
+-- case
+step: xstr -c a.c
+step: cat x.c
+step: od -c strings
+
+== c-two-files
+# man: duplicates and strings already in the data base change nothing; a new one is appended
+-- a.c
+char *a = "alpha";
+char *b = "beta";
+-- b.c
+char *c = "beta";
+char *d = "gamma";
+char *e = "alpha";
+-- case
+step: xstr -c a.c
+step: cp x.c xa.c
+step: xstr -c b.c
+step: cat xa.c x.c
+step: od -c strings
+
+== c-unchanged
+# man: strings is written only when there is a new entry (the second run adds nothing: the same file)
+-- a.c
+char *a = "same";
+-- case
+step: xstr -c a.c
+step: cp strings s1
+step: xstr -c a.c
+step: cmp s1 strings
+expect: exit 0
+
+== xs
+# man: xstr alone: xs.c with the array xstr of all the strings
+-- a.c
+char *a = "one";
+char *b = "two\n";
+-- b.c
+char *c = "three";
+-- case
+step: xstr -c a.c
+step: xstr -c b.c
+step: xstr
+step: cat xs.c
+
+== single-file
+# man: xstr name without -c: x.c and xs.c, the strings file of the directory is not touched
+-- a.c
+main() { puts("single"); puts("file"); puts("single"); }
+-- strings
+untouched
+-- case
+step: xstr a.c
+step: cat x.c xs.c strings
+
+== stdin
+# man: - reads the C text from stdin (cc -E name.c | xstr -c -)
+-- case
+host: printf 'f() { g("from stdin"); }\n' > in.c
+step: xstr -c -
+stdin: in.c
+step: cat x.c
+step: od -c strings
+
+== suffix
+# man (limits): a string that is a suffix of one in the data base shares its place; found first, both are stored
+-- a.c
+char *a = "longer string";
+char *b = "string";
+-- b.c
+char *c = "word";
+char *d = "a word";
+-- case
+step: xstr -c a.c
+step: xstr -c b.c
+step: cat x.c
+step: od -c strings
+
+== v
+# src: -v: found at / new at on stderr
+-- a.c
+char *a = "first";
+char *b = "first";
+char *c = "ta\tb\001\177\200";
+-- case
+step: xstr -v -c a.c
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== escapes
+# src: yankstr: the escapes \n \t \b \r \f \\ \" \' and octal digits; a newline after \ continues the string
+-- a.c
+char *a = "n\nt\tb\br\rf\fq\"s\\'\101\0x\7";
+char *b = "con\
+tinued";
+char *c = "\q";
+-- case
+step: xstr -c a.c
+step: cat x.c
+step: od -c strings
+
+== chars-comments
+# src: character constants and comments are copied, strings in them are not taken
+-- a.c
+/* a "comment" with a string */
+int c = '"';
+int d = '\'';
+char *e = "real";
+/* * / ** "x" */ char *f = "after";
+-- case
+step: xstr -c a.c
+step: cat x.c
+step: od -c strings
+
+== empty-string
+# src: the empty string "" is a string of its own (only its NUL)
+-- a.c
+char *a = "";
+char *b = "x";
+-- case
+step: xstr -c a.c
+step: cat x.c
+step: od -c strings
+
+== no-strings
+# src: a file without strings: x.c is the file behind the declaration
+-- a.c
+int x;
+main() { return x; }
+-- case
+step: xstr -c a.c
+step: cat x.c
+
+== several-names
+# src: several names after -c: each is read in turn into the one x.c
+-- a.c
+char *a = "from a";
+-- b.c
+char *b = "from b";
+-- case
+step: xstr -c a.c b.c
+step: cat x.c
+step: od -c strings
+
+== many
+# src: the hash table and the offsets over 256 and 1024 strings
+-- case
+host: awk 'BEGIN{for(i=0;i<300;i++)printf "char *s%d = \"string number %d\";\n", i, i}' > a.c
+step: xstr -c a.c
+step: xstr
+step: wc x.c xs.c strings
+
+== usage
+# src: an unknown option: the usage, then xstr goes on with the next letter and the names
+-- a.c
+char *a = "after usage";
+-- case
+step: xstr -xc a.c
+expect: output contains 'usage: xstr'
+step: cat x.c
+step: od -c strings
+
+== no-file
+# src: the name that cannot be opened: perror, exit 2
+-- case
+step: xstr -c nosuch.c
+expect: output contains 'nosuch.c'
+expect: exit 2

@@ -171,8 +171,8 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
   functions, ranlib 2, the v0 modules of libc-v1.a 10. mkstr (11/82) has no place the switch touches.
 - Date line (measured 2026-11-23, own code compiled by ccv0 and ccv0a, functions against the originals): with v0 and
   against the switch: cron (07/23/82), join, ptx (07/24/82), banner, sdiff (07/28/82), besides chkout, dc, ranlib; with
-  v0a: ex (crt0 3.1 10/28/82), xstr (11/01/82: hashit, found exact only with it; xgetc reloads its parameter for
-  `_filbuf` as v0a does). echo (08/12/82), cat (10/29/82), mkstr, at, expand (11/01/82) have no place it touches. So
+  the switch: ex (v0a, crt0 3.1 10/28/82), xstr (11/01/82; hashit, and xgetc reloads its parameter for `_filbuf`; the
+  whole own code is byte-identical with ccv0p, which has the switch too; ccv0a writes 7 parameter stores `@r15`, D18A). echo (08/12/82), cat (10/29/82), mkstr, at, expand (11/01/82) have no place it touches. So
   the switch came between 07/28/82 and 10/28/82; no program of the tree in between has such a place. (guess) It came
   with the build that stamps crt0 (3.1): every v0 witness has no crt0 stamp, every v0a witness has one.
 

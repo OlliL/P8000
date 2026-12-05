@@ -33,7 +33,7 @@ corpus (120 pattern); PLZ excepted (increment 170).
 The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (5: a source is in src, nothing built from it yet)
-- [ ] xstr (9794, E707); the source is here: src/cmd/xstr.c
+- [x] xstr (9794, E707); the source is here: src/cmd/xstr.c -- own code exact (ccv0p, $(PLZ), oldv7), open: libc-v11 order of fgets (Decisions)
 - [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c)
 - [ ] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c)
 - [ ] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3)
@@ -199,6 +199,10 @@ Below PWB1/sys/source/sccs4/cmd.
 - rmdel: rmdel.c (an older SCCS than that of System III; PWB1 has no cdc.c); rmdel here is a copy of cdc, so this is at most a hint for cdc
 
 ## Decisions
+
+- open (2026-12-05), xstr: the original links fgets 0_2 right behind freopen (in front of fseek); ex2.13preserve, also
+  libc-v11, needs fgets behind getpwent (a single-pass ld: moving it loses _fgets). Only the library is left. Options:
+  a new libc-vN for xstr (libc-v11 with fgets in front of fseek), or fgets twice in libc-v11 (in front and behind). Owner.
 
 ## Not part of it
 
