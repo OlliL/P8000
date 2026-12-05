@@ -4,7 +4,7 @@ static char sccsid[] = "@[$]tabs.c\t1.2  07/24/82 03:17:40 - 87wega3.2";
  *	set tabs (and margin, if +mn), for terminal type
  */
 
-#include "stdio.h"
+#include <stdio.h>
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>

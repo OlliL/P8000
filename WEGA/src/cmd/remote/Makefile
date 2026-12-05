@@ -69,4 +69,7 @@ install: $(PROGS)
 clean:
 	rm -f *.o crt0-*.s $(PROGS)
 
+# the library of /lib is not made here (the shipped build)
+/lib/libc.a:
+
 .PHONY: all install clean

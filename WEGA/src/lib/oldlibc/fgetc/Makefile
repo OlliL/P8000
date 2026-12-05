@@ -1,0 +1,16 @@
+# oldlibc/fgetc: the modules of the libraries, made by ../Makefile (target objs)
+
+CC = cc
+CCV1 = ccv1
+CCV1L = ccv1l
+CCV1R = ccv1r
+CCV0 = ccv0
+CCV0P = ccv0p
+CAS = cas
+
+objs: 0_1.o
+
+0_1.o: ../../libc/common/stdio/fgetc.c
+	$(CCV0) -O -I../../../head/oldv7 -c ../../libc/common/stdio/fgetc.c ; mv fgetc.o 0_1.o
+
+.PHONY: objs

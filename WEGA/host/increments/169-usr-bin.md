@@ -43,7 +43,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] reset (364, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
 - [ ] line (400, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
 - [ ] tabs (3536, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
-- [ ] cut (3596, E707)
+- [ ] cut (3596, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
 - [ ] paste (4198, E707)
 - [ ] tty (4316, E707)
 - [ ] xargs (4368, E707)
