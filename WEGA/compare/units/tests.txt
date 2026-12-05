@@ -1,0 +1,177 @@
+# The cases of the corpus of units (compare/units/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/units.1, src = src/cmd/units/units.c. stdin (t.in) gives the lines "you have" and
+# "you want" in turn; at its end units prints a newline and exits 0 (src: get, stdin at EOF). The table is
+# /usr/lib/units of the tree unless a case gives its own.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== inch-cm
+# man: the example inch -> cm: * 2.540000e0, / 3.937008e-1
+inch
+cm
+-- case
+step: units
+stdin: t.in
+expect: output contains '2.540000e0'
+expect: exit 0
+
+== kg-force-newton
+# man: 3.5 kg force -> newton: * 3.432327e1
+3.5 kg force
+newton
+-- case
+step: units
+stdin: t.in
+expect: output contains '3.432327e1'
+
+== constants
+# man: pi, c, e, g, force, mole, water, au
+pi
+1
+c
+m/sec
+au
+km
+mole
+1
+2 force
+g
+water
+pascal
+-- case
+step: units
+stdin: t.in
+
+== compound
+# man: compound names (lightyear) and currencies run together
+lightyear
+au
+mile/hour
+km/hr
+-- case
+step: units
+stdin: t.in
+
+== conformability
+# man: only multiplicative conversions; another dimension: conformability and both units
+meter
+sec
+kg
+m2
+-- case
+step: units
+stdin: t.in
+expect: output contains 'conformability'
+
+== prefixes
+# src: the prefixes of the table of units.c (atto .. tera) and the plural s
+kilometer
+centimeters
+microsec
+nanosec
+megabit
+kilobit
+-- case
+step: units
+stdin: t.in
+
+== powers
+# src: a digit after a unit is its power, / divides
+m3
+liter
+m2/sec
+cm2/hr
+3 ft2
+yd2
+-- case
+step: units
+stdin: t.in
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== numbers
+# src: getflt: decimal point, exponent +/-, the quotient |
+1.5e3 m
+km
+2|3 hour
+minute
+.25 mile
+yard
+1e-2 inch
+mm
+-- case
+step: units
+stdin: t.in
+
+== unknown
+# src: cannot recognize NAME; the question is asked again
+furlongx
+furlong
+cubit
+-- case
+step: units
+stdin: t.in
+expect: output contains 'cannot recognize'
+
+== empty-lines
+# src: an empty line is the number 1 (a pure number)
+inch
+
+2 inch
+inch
+-- case
+step: units
+stdin: t.in
+
+== zero
+# src: getflt gives 0: the factor 1 (convr: p->factor == 0. -> 1.0)
+0 meter
+cm
+-- case
+step: units
+stdin: t.in
+
+== own-table
+# src: the table as argument: dimensions *a*, units, a redefinition, comments with /
+-- tab
+/ a small table
+m	*a*
+s	*b*
+km	1000 m
+hr	3600 s
+mph	1.609344 km/hr
+km	2 m
+-- t.in
+mph
+m/s
+-- case
+step: units tab
+stdin: t.in
+expect: output contains 'redefinition km'
+
+== dump
+# src: - in front of the table: the dump of every unit after the table is read
+-- tab
+m	*a*
+s	*b*
+km	1000 m
+hr	3600 s
+-- case
+step: units - tab
+stdin: t.in
+
+== no-table
+# src: a table that cannot be opened: no table, exit 1
+-- case
+step: units nosuch
+stdin: t.in
+expect: output contains 'no table'
+expect: exit 1
+
+== overflow
+# src: underflow or overflow (SIGFPE 8 caught by fperr)
+1e30 m
+1e-30 m
+-- case
+step: units
+stdin: t.in

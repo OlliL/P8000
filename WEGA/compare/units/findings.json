@@ -1,0 +1,155 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1l",
+ "binary": "/usr/bin/units",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "units.c",
+   "orig": "0x0042",
+   "size_orig": 284,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA: the sccsid, /usr/lib/units, printf(\"Initializing the units table\\n\") behind signal(8, fperr). Open: printf(\"\\t/ %e\\n\", 1./f): the original computes the double argument before it loads the format; ccv1j does so, ccv1l loads the format first (cluster K1)"
+  },
+  "units": {
+   "file": "units.c",
+   "orig": "0x015e",
+   "size_orig": 204,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x053e"
+   ]
+  },
+  "pu": {
+   "file": "units.c",
+   "orig": "0x022a",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x015e"
+   ]
+  },
+  "convr": {
+   "file": "units.c",
+   "orig": "0x02ee",
+   "size_orig": 188,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x053e"
+   ],
+   "note": "open: one EPU instruction more in ours after p->factor = getflt() (cluster K2)"
+  },
+  "lookup": {
+   "file": "units.c",
+   "orig": "0x03aa",
+   "size_orig": 366,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "equal": {
+   "file": "units.c",
+   "orig": "0x0518",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0960"
+   ]
+  },
+  "init": {
+   "file": "units.c",
+   "orig": "0x053e",
+   "size_orig": 590,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "WEGA: char c (System III int c); the copy loop of a unit without value counts with t (t or f give the same bytes: a guess); printf of %u instead of %l. Open: one EPU instruction more in ours (fldd before the test of lp->factor != 1.0, cluster K2)"
+  },
+  "getflt": {
+   "file": "units.c",
+   "orig": "0x078c",
+   "size_orig": 346,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x02ee",
+    "0x078c"
+   ],
+   "note": "open: the double of d*10. is loaded into f0 by the original, f1 by ours; return(d/getflt()): the original divides f1 by the result in f0 (fdiv f1,f0), ours spills the result first (cluster K2)"
+  },
+  "get": {
+   "file": "units.c",
+   "orig": "0x08e6",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ee",
+    "0x053e",
+    "0x078c"
+   ],
+   "note": "WEGA: char get() (declared at the top), the end of the input by feof(inp) instead of c == EOF (System III: int, EOF)"
+  },
+  "hash": {
+   "file": "units.c",
+   "orig": "0x0960",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x053e"
+   ]
+  },
+  "fperr": {
+   "file": "units.c",
+   "orig": "0x09dc",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ },
+ "clusters": {
+  "K1": "the order of the arguments of a call with a double: v1j computes the double first (as the original), v1l loads the other argument first; v1l has the frames of the original (one word more in pu, equal, get, hash than v1j). Witness: main. Phase B.",
+  "K2": "the EPU registers and stores around a double result of a call (getflt) and its store into a member: the original uses f0 and no spill. Witnesses: convr, init, getflt. Phase B."
+ },
+ "note": "open: 7 blocks of floating point code (clusters K1, K2); the library: libc-v3 with fltioc 0_4 (cut from units) in front, ungetc, atof, ecvt 0_2, pow10 0_1, strcpy 0_1, ctype_, signal added"
+}

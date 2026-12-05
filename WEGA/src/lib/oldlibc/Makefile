@@ -11,7 +11,8 @@
 #              makekey (07/82: crypt 0_2 behind cuexit, cut from makekey as .s; no other user of v1 links crypt; 2026-12-02)
 #              echo (08/82: putchar 0_1 in front of freopen added; no other v1 user links it; owner 2026-12-03)
 #   libc-v2.a  cpp (12/82), clist
-#   libc-v3.a  size, od, lex (01/83; lex: atoi 0_3, calloc 0_2)
+#   libc-v3.a  size, od, lex (01/83; lex: atoi 0_3, calloc 0_2); units (01/83, open): fltioc 0_4 (cut from units) in front,
+#              ungetc, atof, ecvt 0_2, pow10 0_1 behind ffltioc, strcpy 0_1 behind stty, ctype_ in front of brk, signal behind read
 #   libc-v4.a  strip (01/83), su (02/83; the members of passwd too), nice, time (01/83), ed (01/83: fakcu, strncpy 0_2,
 #              chown, dup, pipe, execlp (in front of execvp) added, mktemp in front of setret),
 #              lp_nf (01/24/83: scanf, doscan 0_1 behind fopen, ungetc behind ffltioc, tolower behind stty added; no v4 user
@@ -108,12 +109,12 @@ LIBv2 = fputs/0_1.o fopen/0_1.o printf/0_5.o doprnt/0_7.o ffltioc/0_1.o filbuf/0
 ../libc-v2.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv2)
 
-LIBv3 = ../libc/build/nonseg/freopen.o fseek/0_3.o rdwr/0_1.o ../libc/build/nonseg/fopen.o printf/0_1.o doprnt/0_1.o ../libc/build/nonseg/ffltioc.o filbuf/0_1.o flsbuf/0_1.o \
+LIBv3 = fltioc/0_4.o ../libc/build/nonseg/freopen.o fseek/0_3.o rdwr/0_1.o ../libc/build/nonseg/fopen.o printf/0_1.o doprnt/0_1.o ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ecvt/0_2.o pow10/0_1.o filbuf/0_1.o flsbuf/0_1.o \
 	 endopen/0_1.o findiop/0_1.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o atoi/0_3.o cnvt/0_1.o \
-	 ../libc/build/nonseg/decimal.o length/0_1.o calloc/0_2.o malloc/0_1.o ../libc/build/nonseg/isatty.o ../libc/build/nonseg/stty.o ../libc/build/nonseg/strcmp.o \
-	 ../libc/build/nonseg/swab.o goodmagic/0_1.o swap/0_1.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o \
+	 ../libc/build/nonseg/decimal.o length/0_1.o calloc/0_2.o malloc/0_1.o ../libc/build/nonseg/isatty.o ../libc/build/nonseg/stty.o strcpy/0_1.o ../libc/build/nonseg/strcmp.o \
+	 ../libc/build/nonseg/swab.o goodmagic/0_1.o swap/0_1.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o \
 	 ../libc/build/nonseg/creat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/open.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/umask.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
 # ccv1 ccv1l
 ../libc-v3.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv3)
