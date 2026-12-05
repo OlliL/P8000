@@ -115,7 +115,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] checkcw (7472, E707) -- exact: System III checkcw.c, ccv1, oldv7, libc-v9; corpus 15/15
 - [x] help (8076, E707) -- exact: System III sccs/src/help.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 6/6
 - [x] fgrep (8954, E707) -- exact: System III fgrep.c with the -e test of WEGA in main, ccvm, the shipped libc; corpus 19/19
-- [ ] id (9030, E707)
+- [x] id (9030, E707) -- exact: System III id.c, ccv1, oldv7, libc-v6 (getgid, getegid, geteuid added); corpus 3/3
 - [ ] tsort (9264, E707)
 - [ ] uniq (9320, E707)
 - [ ] ptx (9566, E707)

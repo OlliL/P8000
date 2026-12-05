@@ -67,7 +67,8 @@
 #              (fseek 0_1, ungetc, setret, dup) went out again, freopen stays (dog); link, unlink went to libc-v1;
 #              icheck (03/11/83, the day of chgrp and chown: atol 0_1 behind atoi, l3 0_2 behind isatty added; the 16
 #              other users stay identical; owner 2026-11-30); datem (03/03/83, the day of date and mount: clrerr behind
-#              flsbuf added; the other users stay identical; owner 2026-11-30)
+#              flsbuf added; the other users stay identical; owner 2026-11-30); id (05/05/83): getgid, getegid in
+#              front of getuid, geteuid behind it (no other v6 user links them; 2026-12-06)
 #   libc-v7.a  cparse, scparse, find (10/83); upkeep (11/22/83: system 0_3 (0_1.c), scanf 0_2, doscan 0_4 (0_1.c with
 #              the stdio.h of oldv7), clrerr 0_1, calloc 0_3 (0_1.c), mktemp 0_2, qsort 0_3 (0_2 without foo2, owner
 #              2026-12-01), tolower 0_2, all ccv0p; abort, access, chown, getpid, unlink; the other users and the old
@@ -233,7 +234,7 @@ LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o
 	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o ../libc/build/nonseg/access.o \
 	 ../libc/build/nonseg/alarm.o ../libc/build/nonseg/strchr.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/brk.o \
 	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
-	 ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fcntl.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o \
+	 ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fcntl.o ../libc/build/nonseg/getgid.o ../libc/build/nonseg/getegid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/geteuid.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o \
 	 ../libc/build/nonseg/ftime.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/link.o \
 	 ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mount.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
 	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/stime.o \

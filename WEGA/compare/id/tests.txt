@@ -1,0 +1,22 @@
+# The cases of the corpus of id (compare/id/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/id.1, src = src/cmd/id.c. main ends without exit (RC_UNDEFINED).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== plain
+# man: uid and gid with their names
+-- case
+step: id
+expect: output contains 'uid='
+
+== gid
+# man: the group follows the user
+-- case
+step: id
+expect: output contains ' gid='
+
+== arguments-ignored
+# src: id takes no arguments; they are ignored
+-- case
+step: id -x foo
+expect: output contains 'uid='
