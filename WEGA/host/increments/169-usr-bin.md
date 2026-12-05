@@ -70,7 +70,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] tabs (3536, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
 - [x] cut (3596, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
 - [x] paste (4198, E707) -- exact: ccv0 (OLD_D5A now in v0, owner), oldv7, libc-v1 (fputs 0_1 in front of fopen); corpus 20/20 (2026-12-05)
-- [ ] tty (4316, E707)
+- [x] tty (4316, E707) -- exact: ccv0, libc-v1 unchanged; corpus 5/5, findings.json, SYSIII.md (2026-12-05)
 - [ ] xargs (4368, E707)
 - [ ] getopt (4900, E707)
 - [ ] cal (4952, E707)

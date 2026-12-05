@@ -1,0 +1,44 @@
+# The cases of the corpus of tty (compare/tty/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/tty.1, src = src/cmd/tty.c. main ends with exit (0 for a terminal, 1 else).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== not-a-tty
+# man: "not a tty" when the standard input is no terminal, exit 1
+-- case
+step: tty
+expect: output is 'not a tty\n'
+expect: exit 1
+
+== silent
+# man: -s: nothing is printed, only the exit status
+-- case
+step: tty -s
+expect: output is ''
+expect: exit 1
+
+== stdin-file
+x
+-- case
+step: tty
+stdin: t.in
+step: tty -s
+stdin: t.in
+
+== console
+# man: the path name of the terminal (machine: console: the standard input of a step is the console)
+-- case
+machine: console
+step: tty -s
+step: tty
+expect: output is '/dev/console\n'
+expect: exit 0
+
+# ---- the arguments (src) -------------------------------------------------------------------------------------------
+
+== other-args
+# src: any other argument, or more than one, prints the name (no usage message)
+-- case
+step: tty -x
+step: tty -s -s
+step: tty a b
