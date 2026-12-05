@@ -7,7 +7,8 @@ apple
 banana
 cherry
 -- case
-step: sh -c 'spellin < t.in > h1; ls -l h1 | cut -c1-40; od -c h1 | grep -v "0  \\\\0" | head -20'
+step: spellin
+stdin: t.in
 
 == add
 apple
@@ -15,7 +16,8 @@ apple
 pear
 plum
 -- case
-step: sh -c 'spellin < t.in > h1; spellin h1 < more > h2; cmp h1 h2; od h2 | head -30'
+step: sh -c 'spellin < t.in > h1; spellin h1 < more > h2; cmp h1 h2'
+step: od h2
 
 == dictionary-table
 # the tables of /usr/dict: hstop from the stop list of the tree

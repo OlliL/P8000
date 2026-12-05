@@ -276,3 +276,5 @@ PLZ: increment 170.
   reads the script lazily; the tests pass).
 - 2026-12-05: checkall b169c failed in make cmds at hyphen only: the run copied the working tree while hyphen was half
   done (putchar not yet in libc-v4); run again on the committed state.
+- 2026-12-05: checkall b169d (up to pwck): one finding, of the corpus: the case new-table of spellin piped ls -l and od
+  into cut, grep and head (the status of the pipe and the date of ls are not stable); now single steps. Everything else ok.
