@@ -69,8 +69,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] line (400, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
 - [x] tabs (3536, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
 - [x] cut (3596, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
-- [x] paste (4198, E707) -- ccv0, oldv7, libc-v1 (fputs 0_1 in front of fopen); open: main 5 bytes, phase B (the address of
-  inptr[i] for _filbuf in r2 in the original, r7 in ccv0: OLD_D2R; S-REG-SCRATCH); corpus 20/20 (2026-12-05)
+- [x] paste (4198, E707) -- exact: ccv0 (OLD_D5A now in v0, owner), oldv7, libc-v1 (fputs 0_1 in front of fopen); corpus 20/20 (2026-12-05)
 - [ ] tty (4316, E707)
 - [ ] xargs (4368, E707)
 - [ ] getopt (4900, E707)
@@ -249,4 +248,4 @@ PLZ: increment 170.
   tmpclash took the second step of a news case (.news_time written again after the first step ended) for a clash
   (fixed: a creat over a file of a finished tree is no clash); cref's status is the low byte of an address (exit()
   without a value) and moves in the shipped build (RC_UNDEFINED); uucp writes the wall clock into LOGFILE (machine:
-  time fixed). paste: own code 5 bytes open (phase B), corpus 20/20.
+  time fixed). paste: own code 5 bytes open, then exact by OLD_D5A in v0 (owner), corpus 20/20.

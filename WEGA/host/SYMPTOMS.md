@@ -178,7 +178,7 @@ Examples (5, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checka
 Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
   weight, D2, parentheses, grouping, &&, ||, nested if, comma, switch value, RKTEMP, r2 busy, stored last, early return,
   else break, empty then, goto, jump out, temp of the switch, float register, f0, f1, f2, f3, flds, float copy,
-  consecutive stores, member of a global, struct member, symuse, D75
+  consecutive stores, member of a global, struct member, symuse, D75, local array element, argument, ld r7,@r2, D5A
 Seen: one instruction or a few take another register; the rest is equal.
 Cause: the register choice of codgen (`OLDCC.md`, D2) and what codgen still knows of a register at that point.
 Remedy, in this order:
@@ -213,6 +213,9 @@ Remedy, in this order:
      NAME made codgen forget every register that held that name (symuse), also an idle float register that held another
      member. No source form changes it; v1j `OLD_D75` (match3.c asg, regs3.c symuse: only the register that holds the
      same member, the same offset, is forgotten; acctprc2 output).
+  10. An argument loaded from an element of a local array (`f(a[i])`, also `_filbuf` of `getc(a[i])`): the original
+     computes the address in r2 and loads into r7 (`add r2,r15; ld r7,@r2`), v0 the address in r7 (`ld r7,@r7`): no source
+     form; `OLD_D5A` (v0, v0a, v0p; paste main, cparse dclargs).
 Examples (36, generated): adb stfind, adb getreg, adb findsym, cas opmatch, cas symtype, cas asmword, chkin readchk,
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)

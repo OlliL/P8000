@@ -531,7 +531,9 @@ All in codgen, fixfld, mapregs, rallo.
 - v0 `OLD_D5S`: an element of a local array with a variable index is (index + offset) + fp, the frame pointer added last (`add
   r2,#%0006; add r2,r15; ld r2,@r2`); not for a constant index.
 - v0 (with `OLD_D5S`, not v0p): an element of a member array is base + (index + offset) (`s->name[i]`: `ld r2,i; inc r2,#6; ld r3,s; add r3,r2`); of a global array of structures (index*size + member + index) + address (`tab[t].n[i]`). ranlib.
-- v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register gets no register preference (dclargs). No source form tried yet.
+- v0, v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register gets no register preference: it is computed in
+  a scratch register and the load goes to the wanted one (dclargs; v0: paste main, `_filbuf(inptr[i])` of getc: `add r2,r15; ld r7,@r2`,
+  without the switch `ld r7,@r7`). No source form gives it (the same in every small test of v0).
 - v0p `OLD_D5G`: an element of a global array of arrays is `(index + index) + address`, the address added last (newsect). Segmented
   (vc): the address first, the index behind it (`_a(r3)`); a constant second index is folded into the address (`lctab[i][1]` as
   `_lctab+4(r3)`; cas ohdrinit, symadjust, also `buf[1]` of a local array as a frame operand: escape).

@@ -1,5 +1,5 @@
 {
- "commit": "522310ab",
+ "commit": "ac5e3f97",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/seg/a64l.o": {
@@ -110,12 +110,6 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
-  "src/lib/libc/build/seg/fopen.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
   "src/lib/libc/build/seg/fputc.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -123,12 +117,6 @@
    "OLD_D57": {}
   },
   "src/lib/libc/build/seg/fputs.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
-  "src/lib/libc/build/seg/freopen.o": {
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D53": {},
@@ -368,12 +356,6 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
-  "src/lib/libc/build/seg/strcmp.o": {
-   "OLD_D24": {},
-   "OLD_D25": {},
-   "OLD_D53": {},
-   "OLD_D57": {}
-  },
   "src/lib/libc/build/seg/strcspn.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -524,6 +506,18 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
+  "src/lib/oldslibc/tmp/fopen.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
+  "src/lib/oldslibc/tmp/freopen.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
   "src/lib/oldslibc/tmp/isatty.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -588,6 +582,12 @@
    "OLD_D53": {},
    "OLD_D57": {}
   },
+  "src/lib/oldslibc/tmp/strcmp.o": {
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {}
+  },
   "src/lib/oldslibc/tmp/strcpy.o": {
    "OLD_D24": {},
    "OLD_D25": {},
@@ -647,7 +647,7 @@
     "src/cmd/cc/codgen/oldcc.h:36"
    ],
    "same_binary": false,
-   "sources": "3c37fb5bd9eb9663b0c7a3a4202214865087fdf3"
+   "sources": "78c10355b285a52079ca2f158d1973b0bf857733"
   },
   "OLD_D25": {
    "builds": [
@@ -669,7 +669,7 @@
     "src/cmd/cc/codgen/oldcc.h:34"
    ],
    "same_binary": false,
-   "sources": "3c37fb5bd9eb9663b0c7a3a4202214865087fdf3"
+   "sources": "78c10355b285a52079ca2f158d1973b0bf857733"
   },
   "OLD_D57": {
    "builds": [
@@ -680,7 +680,7 @@
     "src/cmd/cc/codgen/oldcc.h:35"
    ],
    "same_binary": false,
-   "sources": "3c37fb5bd9eb9663b0c7a3a4202214865087fdf3"
+   "sources": "78c10355b285a52079ca2f158d1973b0bf857733"
   }
  },
  "version": "sccvl"

@@ -1,5 +1,5 @@
 {
- "commit": "522310ab",
+ "commit": "ac5e3f97",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/o1/cat.o": {
@@ -398,6 +398,33 @@
    "OLD_D67S": {},
    "OLD_D8L": {}
   },
+  "src/cmd/units/units.o": {
+   "OLD_D1": {
+    "_convr": 14,
+    "_equal": 2,
+    "_get": 4,
+    "_getflt": 22,
+    "_hash": 4,
+    "_init": 73,
+    "_lookup": 24,
+    "_main": 13,
+    "_units": 11
+   },
+   "OLD_D12": {
+    "(data)": 274
+   },
+   "OLD_D14L": {
+    "_getflt": 53
+   },
+   "OLD_D14Q": {
+    "(error)": 0
+   },
+   "OLD_D3": {},
+   "OLD_D3O": {},
+   "OLD_D67": {},
+   "OLD_D67S": {},
+   "OLD_D8L": {}
+  },
   "src/lib/oldlibc/atoi/0_3.o": {
    "OLD_D1": {
     "_atoi": 2
@@ -543,7 +570,7 @@
     "src/cmd/cc/codgen/oldcc.h:12"
    ],
    "same_binary": false,
-   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
+   "sources": "9dba035079298b6fb760da421cf0756876b50dc2"
   },
   "OLD_D14Q": {
    "builds": [
@@ -554,7 +581,7 @@
     "src/cmd/cc/codgen/oldcc.h:10"
    ],
    "same_binary": false,
-   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
+   "sources": "9dba035079298b6fb760da421cf0756876b50dc2"
   },
   "OLD_D3": {
    "builds": [
@@ -565,7 +592,7 @@
     "src/cmd/cc/codgen/oldcc.h:11"
    ],
    "same_binary": false,
-   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
+   "sources": "9dba035079298b6fb760da421cf0756876b50dc2"
   },
   "OLD_D3O": {
    "builds": [
@@ -576,7 +603,7 @@
     "src/cmd/cc/codgen/oldcc.h:26"
    ],
    "same_binary": false,
-   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
+   "sources": "9dba035079298b6fb760da421cf0756876b50dc2"
   },
   "OLD_D67": {
    "builds": [
@@ -587,7 +614,7 @@
     "src/cmd/cc/codgen/oldcc.h:25"
    ],
    "same_binary": false,
-   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
+   "sources": "9dba035079298b6fb760da421cf0756876b50dc2"
   },
   "OLD_D67S": {
    "builds": [
@@ -598,7 +625,7 @@
     "src/cmd/cc/codgen/oldcc.h:27"
    ],
    "same_binary": false,
-   "sources": "651c12e4727c8a68e3837eee9e455a1a037802fc"
+   "sources": "9dba035079298b6fb760da421cf0756876b50dc2"
   },
   "OLD_D8L": {
    "builds": [

@@ -31,14 +31,15 @@
    "file": "paste.c",
    "orig": "0x0042",
    "size_orig": 1004,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "System III paste.c (Release 1.4) with the WEGA sccsid, ccv0 with the oldv7 stdio.h; 5 bytes left (phase B): the argument of _filbuf in getc(inptr[i]) (0x1c4): the original computes the address of inptr[i] in r2 and loads into r7 (`add r2,r15; ld r7,@r2`), ccv0 computes it in r7 (`ld r7,@r7`, OLD_D2R); the same in every small test of ccv0 (with and without parameters, in a loop); ccv0a, ccv0p, ccv1, ccv1c differ in the whole code; no other original shows the form; quirk: main ends without exit",
+   "note": "System III paste.c (Release 1.4) with the WEGA sccsid, ccv0 with the oldv7 stdio.h. The argument of _filbuf in getc(inptr[i]): the address of inptr[i] in r2, the load into r7 (`add r2,r15; ld r7,@r2`): OLD_D5A of v0 (no source form). Quirks (KNOWLEDGE.md): -s does not reset outbuf between the files; main ends without exit",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
    ]
   },
   "diag": {

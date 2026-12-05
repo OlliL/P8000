@@ -68,7 +68,6 @@
 #define OLD_D65		/* the difference of two address constants of different names is not folded to 0 (optpre) */
 #define OLD_D66		/* the base copied from r0 for a structure copy: the even half of the pair a pair request would take (zzzcode ZS, getreg) */
 #define OLD_D18A	/* OLD_D18 not for the stores of the parameters at offset 0: @fp (regargs; ex) */
-#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
 #endif
 
 #ifdef OLD_V0P
@@ -92,7 +91,6 @@
 #define OLD_D22		/* a double argument, parameter and result in rq4 (r4..r7); a floating compare without rounding */
 #define OLD_D2U		/* the right operand of a long multiplication wants no register (rallo) */
 #define OLD_D2W6	/* a pair asked for when rr2 and rr0 are taken: rr6 before rr4 (getreg) */
-#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
 #endif
 
 #ifdef OLD_V0
@@ -127,6 +125,7 @@
 #ifndef OLD_V0P
 #define OLD_D2QI	/* OLD_D2Q also when the odd partner is idle (given back; chkout getat) */
 #endif
+#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
 #endif
 
 #if defined(OLD_V0) && !defined(OLD_V0P)

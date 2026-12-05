@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 35 | 0 | 6 | 58 | 46 |
+| [usr/bin](#usr-bin) | 145 | 39 | 2 | 2 | 56 | 46 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1077 | 0 | 6 | 59 | 55 |
+| **all** | 1197 | 1081 | 2 | 2 | 57 | 55 |
 
 <a id="root"></a>
 ## root
@@ -292,7 +292,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/comb` | binary E707 | `tmp/sys3/usr/src/cmd/sccs/src/comb.c` | sys3 | D12 old, D1 slots | - |
 | `usr/bin/comm` | binary E707 | `tmp/sys3/usr/src/cmd/comm.c` | sys3 | D12 -, D1 loose | - |
 | `usr/bin/cpio` | binary E707 | `src/cmd/cpio.c` | exact | ccvm | libc.a |
-| `usr/bin/cref` | binary E707 | `src/cmd/cref` | source | cc | - |
+| `usr/bin/cref` | binary E707 | `src/cmd/cref` | exact | cc | libc.a |
 | `usr/bin/crypt` | binary E707 | `tmp/sys3/usr/src/cmd/crypt.c` | sys3 | D12 -, D1 tight | - |
 | `usr/bin/csplit` | binary E707 | `tmp/sys3/usr/src/cmd/csplit.c` | sys3 | D12 new?, D1 loose | - |
 | `usr/bin/ct` | binary E707 | `tmp/sys3/usr/src/cmd/ct.c` | sys3 | D12 old, D1 slots | - |
@@ -350,7 +350,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |
 | `usr/bin/mvt` | text | `src/cmd` | exact | cc | libc.a |
 | `usr/bin/neqn` | binary E711 | - | todo | D12 old, D1 tight | - |
-| `usr/bin/news` | binary E707 | `src/cmd/news` | source | - | - |
+| `usr/bin/news` | binary E707 | `src/cmd/news` | exact | cc | libc.a |
 | `usr/bin/nq` | binary E711 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/nroff` | binary E711 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/nroffv7` | binary E711 | - | todo | D12 new, D1 loose | - |
@@ -358,7 +358,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/objhdr` | binary E707 | - | todo | D12 new?, D1 loose | - |
 | `usr/bin/objsu` | binary E707 | - | todo | D12 old, D1 slots | - |
 | `usr/bin/pack` | binary E707 | `tmp/sys3/usr/src/cmd/pack.c` | sys3 | D12 old?, D1 tight | - |
-| `usr/bin/paste` | binary E707 | `tmp/sys3/usr/src/cmd/paste.c` | sys3 | D12 -, D1 tight | - |
+| `usr/bin/paste` | binary E707 | `src/cmd/paste.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/pcat` | binary E707 | `tmp/sys3/usr/src/cmd/pcat.c` | sys3 | D12 old?, D1 tight | - |
 | `usr/bin/plz` | binary E707 | - | todo | D12 old, D1 loose | - |
 | `usr/bin/plzcg` | binary E711 | `src/cmd/plzcg` | source | - | - |
@@ -394,11 +394,11 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/troffv7` | binary E711 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/true` | text | `src/cmd/true.sh` | exact | - | - |
 | `usr/bin/tsort` | binary E707 | `tmp/sys3/usr/src/cmd/tsort.c` | sys3 | D12 new?, D1 loose | - |
-| `usr/bin/tty` | binary E707 | `tmp/sys3/usr/src/cmd/tty.c` | sys3 | D12 -, D1 tight | - |
+| `usr/bin/tty` | binary E707 | `src/cmd/tty.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/uimage` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/unget` | binary E707 | `tmp/sys3/usr/src/cmd/sccs/src/unget.c` | sys3 | D12 old, D1 slots | - |
 | `usr/bin/uniq` | binary E707 | `tmp/sys3/usr/src/cmd/uniq.c` | sys3 | D12 -, D1 loose | - |
-| `usr/bin/units` | binary E707 | `src/cmd/units` | source | - | - |
+| `usr/bin/units` | binary E707 | `src/cmd/units` | partial | ccv1l | libc-v3.a |
 | `usr/bin/unpack` | binary E707 | `tmp/sys3/usr/src/cmd/unpack.c` | sys3 | D12 old?, D1 tight | - |
 | `usr/bin/users` | binary E707 | - | todo | D12 -, D1 tight | - |
 | `usr/bin/val` | binary E707 | `tmp/sys3/usr/src/cmd/sccs/src/val.c` | sys3 | D12 -, D1 slots | - |
@@ -411,7 +411,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/whois` | binary E707 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/xargs` | binary E707 | `tmp/sys3/usr/src/cmd/xargs.c` | sys3 | D12 old?, D1 slots | - |
 | `usr/bin/xq` | binary E711 | - | todo | D12 new, D1 loose | - |
-| `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | source | cc | libc.a |
+| `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | partial | ccv0p | libc-v11.a |
 | `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | source | - | - |
 | `usr/bin/zmenu` | binary E711 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/zmprint` | binary E711 | - | todo | D12 old, D1 tight | - |
@@ -451,10 +451,10 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/acct/wtmpfix` | binary E707 | `src/cmd/acct` | exact | ccv1j | libc-v10.a |
 | `usr/lib/atrun` | binary E707 | `src/cmd/atrun.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/calprog` | binary E707 | `src/cmd/calprog.c` | exact | ccv0 | libc-v1.a |
-| `usr/lib/cref/cign` | data | `src/cmd/cref` | exact | cc | - |
+| `usr/lib/cref/cign` | data | `src/cmd/cref` | exact | cc | libc.a |
 | `usr/lib/cref/crpost` | binary E707 | `src/cmd/cref` | exact | ccv0 | libc-v1.a |
-| `usr/lib/cref/ctab` | data | `src/cmd/cref` | exact | cc | - |
-| `usr/lib/cref/eign` | text | `src/cmd/cref` | exact | cc | - |
+| `usr/lib/cref/ctab` | data | `src/cmd/cref` | exact | cc | libc.a |
+| `usr/lib/cref/eign` | text | `src/cmd/cref` | exact | cc | libc.a |
 | `usr/lib/cref/upost` | binary E707 | `src/cmd/cref` | exact | ccv0 | libc-v1.a |
 | `usr/lib/crontab` | text | `src/cmd/crontab.sh` | exact | - | - |
 | `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | exact | ccv0 | libc-v1.a |
@@ -543,8 +543,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/me/tbl.me` | text | `src/cmd/me` | exact | - | - |
 | `usr/lib/me/thesis.me` | text | `src/cmd/me` | exact | - | - |
 | `usr/lib/more.help` | text | `src/cmd/more` | exact | ccv1 | libc-v16.a |
-| `usr/lib/news/news` | text | `src/cmd/news` | exact | - | - |
-| `usr/lib/news/wega` | text | `src/cmd/news` | exact | - | - |
+| `usr/lib/news/news` | text | `src/cmd/news` | exact | cc | libc.a |
+| `usr/lib/news/wega` | text | `src/cmd/news` | exact | cc | libc.a |
 | `usr/lib/plzcg.errs` | text | `src/cmd/plzcg` | exact | - | - |
 | `usr/lib/plzcg2` | binary E705 | - | todo | D12 -, D1 loose | - |
 | `usr/lib/plzcg2d` | binary E705 | - | todo | D12 old, D1 - | - |
@@ -606,7 +606,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/tmac/tmac.skeep` | text | `src/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/tmac/tmac.srefs` | text | `src/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/tmac/tmac.v` | text | `src/cmd/text/macros.d` | exact | - | - |
-| `usr/lib/units` | text | `src/cmd/units` | exact | - | - |
+| `usr/lib/units` | text | `src/cmd/units` | exact | ccv1l | libc-v3.a |
 | `usr/lib/uucp/L-cmd` | text | `src/cmd/uucp` | exact | cc | - |
 | `usr/lib/uucp/L-devices` | text | `src/cmd/uucp` | exact | cc | - |
 | `usr/lib/uucp/L.sys` | text | `src/cmd/uucp` | exact | cc | - |
