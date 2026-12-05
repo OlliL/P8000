@@ -1,4 +1,4 @@
-"""Corpus of sccsdiff (host/recon/corpusrun.py): the original script /usr/bin/sccsdiff against src/cmd/sccsdiff.sh, at its place in the tree
+"""Corpus of sccsdiff (host/recon/corpusrun.py): the original script /usr/bin/sccsdiff against src/cmd/sccs/src/sccsdiff, at its place in the tree
 (INSTALLED), on the cases of compare/sccsdiff/tests.txt. sccsdiff compares two versions of SCCS files (get -p, bdiff; with -p through pr). The SCCS files are made in the case by the originals admin, get and delta (the user is root: they need a user in the password file); pr heads its pages with the clock, fixed here."""
 import os
 import re
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'sccsdiff'
 ORIG = 'usr/bin/sccsdiff'
 PROG = 'sccsdiff'
-CANDIDATES = {'wega': 'src/cmd/sccsdiff.sh'}
+CANDIDATES = {'wega': 'src/cmd/sccs/src/sccsdiff'}
 INSTALLED = True
 TIMEOUT = 120
 

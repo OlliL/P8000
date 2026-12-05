@@ -28,7 +28,7 @@
    "callers": []
   },
   "main": {
-   "file": "what.c",
+   "file": "src/what.c",
    "orig": "0x0042",
    "size_orig": 114,
    "status": "exact",
@@ -38,7 +38,7 @@
    ]
   },
   "dowhat": {
-   "file": "what.c",
+   "file": "src/what.c",
    "orig": "0x00b4",
    "size_orig": 106,
    "status": "exact",
@@ -49,7 +49,7 @@
    ]
   },
   "trypat": {
-   "file": "what.c",
+   "file": "src/what.c",
    "orig": "0x011e",
    "size_orig": 264,
    "status": "exact",

@@ -1,7 +1,7 @@
 # The cases of the corpus of sccsdiff (compare/sccsdiff/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions 1.1 "one two" and
 # 1.2 "one TWO three") is made in each case by admin, get -e and delta of the tree. The script starts with "#!sh": the
 # kernel runs the program named there (sh); the emulator does that too (do_exec) since it was seen on the real system (MAME: the call
-# works, with csh it does not). Where an expectation comes from: src = src/cmd/sccsdiff.sh.
+# works, with csh it does not). Where an expectation comes from: src = src/cmd/sccs/src/sccsdiff.
 
 == versions
 -- a
