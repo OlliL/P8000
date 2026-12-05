@@ -102,7 +102,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] pwck (6054, E707) -- exact: ccv0, $(PLZ), libc-v1; corpus 7/7, findings.json, SYSIII.md (2026-12-05)
 - [x] crypt (6148, E707) -- exact: ccv0p, oldv7, libc-v11 with getpass 0_2 (V7 getpass.c) and strncpy 0_1; corpus 5/5,
   findings.json, SYSIII.md (2026-12-05)
-- [ ] checkeq (6314, E707)
+- [x] checkeq (6314, E707) -- exact: ccv1, oldv7, libc-v3 with fgets 0_4 in front of fopen (cut from checkeq: 0_3 with a frame word more, as fltioc 0_4 of units); corpus 15/15
 - [ ] what (6462, E707)
 - [ ] expand (6536, E707)
 - [ ] col (6720, E707)

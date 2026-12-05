@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 55 | 2 | 2 | 40 | 46 |
+| [usr/bin](#usr-bin) | 145 | 56 | 2 | 2 | 39 | 46 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1097 | 2 | 2 | 41 | 55 |
+| **all** | 1197 | 1098 | 2 | 2 | 40 | 55 |
 
 <a id="root"></a>
 ## root
@@ -286,7 +286,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/cb` | binary E707 | `tmp/sys3/usr/src/cmd/cb.c` | sys3 | D12 -, D1 tight | - |
 | `usr/bin/cdc` | binary E707 | - | todo | D12 old, D1 slots | - |
 | `usr/bin/checkcw` | binary E707 | `tmp/sys3/usr/src/cmd/checkcw.c` | sys3 | D12 -, D1 slots | - |
-| `usr/bin/checkeq` | binary E707 | `tmp/sys3/usr/src/cmd/checkeq.c` | sys3 | D12 -, D1 slots | - |
+| `usr/bin/checkeq` | binary E707 | `src/cmd/checkeq.c` | exact | ccv1 | libc-v3.a |
 | `usr/bin/code` | binary E707 | `src/cmd/code.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/col` | binary E707 | `tmp/sys3/usr/src/cmd/col.c` | sys3 | D12 -, D1 tight | - |
 | `usr/bin/comb` | binary E707 | `tmp/sys3/usr/src/cmd/sccs/src/comb.c` | sys3 | D12 old, D1 slots | - |

@@ -37,7 +37,7 @@
 #              __fltuse, so the real fltioc is the first member it takes), ungetc, atof, ecvt 0_2, pow10 0_1, strcpy
 #              0_1, ctype_, signal added (no other v3 user links them; 2026-12-05); the places for units: fltioc 0_4 in
 #              front, ungetc, atof, ecvt 0_2, pow10 0_1 behind ffltioc, strcpy 0_1 behind stty, ctype_ in front of brk,
-#              signal behind read
+#              signal behind read; checkeq (01/83): fgets 0_4 (cut from checkeq: 0_3 with a frame word more, as fltioc 0_4) in front of fopen (no other v3 user links it)
 #   libc-v4.a  strip (01/83), su (02/83; the members of passwd too), nice (01/83: fputs 0_2, execvp 0_2, sleep 0_3,
 #              setret, index, alarm, nice, pause), time (01/83: fork, times 0_1, wait); ed (01/83: fakcu, strncpy 0_2,
 #              chown, dup, pipe, execlp (in front of execvp) added, mktemp in front of setret; checkall unchanged,
@@ -175,7 +175,7 @@ LIBv2 = fputs/0_1.o fopen/0_1.o printf/0_5.o doprnt/0_7.o ffltioc/0_1.o filbuf/0
 ../libc-v2.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv2)
 
-LIBv3 = fltioc/0_4.o ../libc/build/nonseg/freopen.o fseek/0_3.o rdwr/0_1.o ../libc/build/nonseg/fopen.o printf/0_1.o doprnt/0_1.o ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ecvt/0_2.o pow10/0_1.o filbuf/0_1.o flsbuf/0_1.o \
+LIBv3 = fltioc/0_4.o ../libc/build/nonseg/freopen.o fseek/0_3.o rdwr/0_1.o fgets/0_4.o ../libc/build/nonseg/fopen.o printf/0_1.o doprnt/0_1.o ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ecvt/0_2.o pow10/0_1.o filbuf/0_1.o flsbuf/0_1.o \
 	 endopen/0_1.o findiop/0_1.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o atoi/0_3.o cnvt/0_1.o \
 	 ../libc/build/nonseg/decimal.o length/0_1.o calloc/0_2.o malloc/0_1.o ../libc/build/nonseg/isatty.o ../libc/build/nonseg/stty.o strcpy/0_1.o ../libc/build/nonseg/strcmp.o \
 	 ../libc/build/nonseg/swab.o goodmagic/0_1.o swap/0_1.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o \

@@ -1,0 +1,132 @@
+# The cases of the corpus of checkeq (compare/checkeq/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/eqn.1 (checkeq is named there), src = src/cmd/checkeq.c. The exit status is not compared
+# (RC_UNDEFINED: main ends without exit; a file that does not open exits 1, the message is compared).
+
+# ---- the public interface (man page: checkeq reports missing or unbalanced delimiters and .EQ/.EN pairs) ----------
+
+== balanced
+# man: a correct file: only its name
+text
+.EQ
+x sup 2
+.EN
+more text
+-- case
+expect: output is 't.in:\n'
+
+== stdin
+# src: no file argument: the standard input, without a name line
+.EQ
+a
+.EN
+.EN
+-- case
+step: checkeq
+stdin: t.in
+expect: output is '   Spurious EN, line 4\n'
+
+== two-files
+# src: every file in turn, its name first
+.EQ
+-- b.in
+.EN
+-- case
+step: checkeq t.in b.in
+expect: output is 't.in:\n   Unfinished EQ\nb.in:\n   Spurious EN, line 1\n'
+
+== no-file
+# src: a file that does not open: the message on the standard output, exit 1
+-- case
+step: checkeq nosuch t.in
+expect: output is "Can't open nosuch\n"
+
+# ---- the messages of the source ----------------------------------------------------------------------------------
+
+== spurious-eq
+# src: .EQ inside an equation
+.EQ
+.EQ
+.EN
+-- case
+expect: output is 't.in:\n   Spurious EQ, line 2\n'
+
+== unfinished-eq
+.EQ
+a
+-- case
+expect: output is 't.in:\n   Unfinished EQ\n'
+
+== delim
+# src: delim inside an equation sets the delimiters; balanced in-line equations are quiet
+.EQ
+delim $$
+.EN
+a $x$ b
+c $y
+z$ d
+-- case
+expect: output is 't.in:\n   New delims $$, line 2\n   2 line $$, lines 5-6\n'
+
+== delim-strange
+# src: two different delimiter characters
+.EQ
+delim $#
+.EN
+-- case
+expect: output is 't.in:\n   Strange delimiters at line 2\n   New delims $$, line 2\n'
+
+== delim-off
+.EQ
+delim $$
+delim off
+.EN
+-- case
+expect: output is 't.in:\n   New delims $$, line 2\n   Delim off, line 3\n'
+
+== delim-in-eq
+# src: a delimiter inside .EQ/.EN; an unclosed one runs to the next
+.EQ
+delim $$
+.EN
+a $b
+.EQ
+c$
+.EN
+-- case
+expect: output is 't.in:\n   New delims $$, line 2\n   EQ in $$, line 5\n   $$ in EQ, line 6\n   3 line $$, lines 4-6\n'
+
+== unfinished-delim
+.EQ
+delim @@
+.EN
+x @ y
+-- case
+expect: output is 't.in:\n   New delims @@, line 2\n   Unfinished @@\n'
+
+== option-d
+# src: -dX sets the delimiter before the first file
+a %b% c
+d %e
+f
+g% h
+-- case
+step: checkeq -d% t.in
+expect: output is 't.in:\n   3 line %%, lines 2-4\n'
+
+== option-other
+# src: another option is skipped
+.EQ
+.EN
+-- case
+step: checkeq -x t.in
+expect: output is 't.in:\n'
+
+== long-line
+# src: a line of 600 characters and more is read in pieces of 599
+-- case
+host: python3 -c "open('t.in','w').write('.EQ\n' + 'a' * 700 + '\n.EN\n')"
+expect: output is 't.in:\n'
+
+== empty
+-- case
+expect: output is 't.in:\n'
