@@ -1,0 +1,47 @@
+# The cases of the corpus of hyphen (compare/hyphen/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/hyphen.1, src = src/cmd/hyphen.c. hyphen prints the words hyphenated at the end of a
+# line; main ends without exit (the status is not compared).
+
+== one-file
+# man: the hyphenated words of the file, each on a line; with a file name the name first
+a long line with an exam-
+ple of a hyphen-
+ated word, and a-
+nother one
+and some-
+	thing indented
+not hyphen- here
+-- case
+step: hyphen t.in
+
+== stdin
+# man: no file: the standard input
+exam-
+ple
+-- case
+step: hyphen
+stdin: t.in
+
+== several
+fo-
+o
+-- b.in
+ba-
+r
+-- case
+step: hyphen t.in b.in
+
+== edge
+# src: a lone '-' at the end of a line is no word (j == 1); a hyphen inside a word stays
+-
+x
+co-op
+re-
+ entry
+-- case
+step: hyphen t.in
+
+== cannot-open
+# src: "cannot open input file", exit 0 (the files behind are not read)
+-- case
+step: hyphen nofile t.in

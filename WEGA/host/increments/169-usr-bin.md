@@ -97,7 +97,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   built in src/cmd/spell (it makes the hash tables, still identical); corpus 4/4, findings.json, SYSIII.md (2026-12-05)
 - [x] spellout (5536, E707) -- own code exact (as spellin); open: libc order fputs < rdwr against atrun, ranlib (Decisions);
   corpus 5/5, findings.json, SYSIII.md (2026-12-05)
-- [ ] hyphen (5680, E707)
+- [x] hyphen (5680, E707) -- exact: ccv1, libc-v4 with putchar 0_2 (ccv1, oldv7) in front; corpus 5/5, findings.json,
+  SYSIII.md (2026-12-05)
 - [ ] pwck (6054, E707)
 - [ ] crypt (6148, E707)
 - [ ] checkeq (6314, E707)
