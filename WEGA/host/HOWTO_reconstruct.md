@@ -69,7 +69,9 @@ corpus runs.
       them) and tests the order the program needs against the order the users force, transitively (a forced pair is a
       collision; a pair only the Makefile list has the other way round is free); last the SCCS stamps of the users and of
       the program (crt0 and sources, from `host/OLDCC_DATES.md`). The owner decides which library takes the program (a new
-      or extended libc-vN only with the owner).
+      or extended libc-vN only with the owner). What was added or moved for the program, and the users measured unchanged,
+      goes into the comment at the head of `src/lib/oldlibc/Makefile` (the line of its library); `host/LIBC_MEMBERS.md` is
+      generated.
       A member that no source or compiler gives (a frame no compiler makes, a size no version has) is cut from the original
       as assembler (nonsegmented): `WEGA=tmp/wega31_root python3 host/tools/unlink.py SPEC PROG OUTDIR OWNOBJ.o`. Run it on
       a scratch copy of the module directories of `src/lib/oldlibc` (OUTDIR); OWNOBJ.o may be a dummy crt0.o with `noown`.

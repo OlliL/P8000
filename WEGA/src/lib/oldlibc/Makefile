@@ -5,69 +5,132 @@
 # missing, from NAME/0_n.s; the other members are those of ../libc. The order of a library is the order of the members in
 # the original programs, ld takes what is referenced. Version numbers of the modules are invented.
 #
-#   libc-v1.a  dc, ranlib, chmod, pwd, kill, mkdir, sleep, tail, env, nohup, gets, bc (07/82), cron (07/82: puts 0_1 behind fputs, setuid behind read added; owner 2026-11-30),
-#              link, unlink, sync (07/82: fakcu behind cuexit added, the _cleanup of exit for programs without stdio; owner 2026-11-30),
-#              spellprog (07/82: tolower 0_2 alone in place of toupper 0_1, which no other user of v1 calls; owner 2026-12-01)
-#              makekey (07/82: crypt 0_2 behind cuexit, cut from makekey as .s; no other user of v1 links crypt; 2026-12-02)
-#              echo (08/82: putchar 0_1 in front of freopen added; no other v1 user links it; owner 2026-12-03)
+#   libc-v1.a  dc, ranlib, chmod, env, gets, kill, nohup, pwd, sleep, tail, bc (07/82; mkdir partial; pipe for bc);
+#              chkout (getpwuid, getpwent, fgets 0_2, rewind, fdopen 0_2, ctime 0_2, getenv in front of atoi); echo2,
+#              printenv, whereis (07/82); link, unlink, sync (07/82; before libc-v6 and the shipped libc.a): fakcu
+#              behind cuexit added (the _cleanup of exit without stdio; the other users take flsbuf's first and stay
+#              identical; owner 2026-11-30); spellprog /usr/lib/spell (07/82): tolower 0_2 alone in place of toupper
+#              0_1, which no other user calls (owner 2026-12-01); makekey (07/82): crypt 0_2 behind cuexit (cut from
+#              makekey as .s; no other v1 user links crypt; 2026-12-02); atrun /usr/lib/atrun (07/82, open): scanf 0_3
+#              and doscan 0_5 (both ccv0) in front of printf, nice in front of open, setgid in front of setuid (no other
+#              v1 user links them; doscan 0_5 not exact in innum, phase B; 2026-12-02); line /usr/bin/line (07/82); tabs
+#              /usr/bin/tabs (07/82): ttyname 0_3 (ccv0p) behind getenv, fakcu moved behind it (2026-12-05; the other
+#              users: checkall of the batch); cut /usr/bin/cut (07/82): fgetc 0_1 (ccv0) in front of fopen (2026-12-05);
+#              paste /usr/bin/paste (07/82): fputs 0_1 in front of fopen (the other users unchanged, measured
+#              2026-12-05); tty /usr/bin/tty (07/82, as it is); getopt /usr/bin/getopt (07/82): getopt 0_2 (libc's
+#              getopt.c with an unreferenced label in front of the first statement, ccv0, oldv7; also in mesg and
+#              deroff) and fputc 0_2 (ccv0, oldv7) in front of fputs (no other user links them; every user of libc-v1
+#              unchanged, measured 2026-12-05); cal /usr/bin/cal (07/82, as it is); pcat /usr/bin/pcat (07/82, ccv0p, as
+#              it is); code /usr/bin/code (07/82, open: 2 bytes, OLD_D66 for v0); wc /usr/bin/wc (07/82, V7 wc.c, as it
+#              is); banner /usr/bin/banner (07/82, as it is); unpack /usr/bin/unpack (07/82, ccv0p): utime added behind
+#              unlink (no other user links it; every user unchanged, 2026-12-05); mesg /usr/bin/mesg (07/82): strcpy 0_2
+#              moved in front of strchr 0_1, getopt 0_2 built with -:a-H (optarg in front of optopt; getopt unchanged);
+#              every user unchanged (2026-12-05); split /usr/bin/split (07/82, as it is); spellin /usr/bin/spellin
+#              (07/82, as it is); pwck /usr/bin/pwck (07/82, as it is); spellout /usr/bin/spellout (07/82, open: it
+#              needs fputs 0_1 in front of rdwr 0_3, atrun and ranlib need rdwr in front, measured 2026-12-05); cron
+#              (07/82): puts 0_1 behind fputs, setuid behind read added (owner 2026-11-30); echo (08/82): putchar 0_1 in
+#              front of freopen added (no other v1 user links it; owner 2026-12-03)
 #   libc-v2.a  cpp (12/82), clist
-#   libc-v3.a  size, od, lex (01/83; lex: atoi 0_3, calloc 0_2); units (01/83, open): fltioc 0_4 (cut from units) in front,
-#              ungetc, atof, ecvt 0_2, pow10 0_1 behind ffltioc, strcpy 0_1 behind stty, ctype_ in front of brk, signal behind read
-#   libc-v4.a  strip (01/83), su (02/83; the members of passwd too), nice, time (01/83), ed (01/83: fakcu, strncpy 0_2,
-#              chown, dup, pipe, execlp (in front of execvp) added, mktemp in front of setret),
-#              lp_nf (01/24/83: scanf, doscan 0_1 behind fopen, ungetc behind ffltioc, tolower behind stty added; no v4 user
-#              links them; ftell 0_3 behind fseek and fdopen 0_3 behind fopen, both cut from lp_nf as .s; owner 2026-12-01;
-#              fgets in front of fseek and ftell for lp_nf, the pw members stay in front of fgets: 2026-12-02)
+#   libc-v3.a  size (01/83; the members of od added, od not started); lex (01/83: atoi 0_3 (ccv1l) behind cuexit, calloc
+#              0_2 behind length); units (01/83, open): fltioc 0_4 in front (cut from units: units.o references
+#              __fltuse, so the real fltioc is the first member it takes), ungetc, atof, ecvt 0_2, pow10 0_1, strcpy
+#              0_1, ctype_, signal added (no other v3 user links them; 2026-12-05); the places for units: fltioc 0_4 in
+#              front, ungetc, atof, ecvt 0_2, pow10 0_1 behind ffltioc, strcpy 0_1 behind stty, ctype_ in front of brk,
+#              signal behind read
+#   libc-v4.a  strip (01/83), su (02/83; the members of passwd too), nice (01/83: fputs 0_2, execvp 0_2, sleep 0_3,
+#              setret, index, alarm, nice, pause), time (01/83: fork, times 0_1, wait); ed (01/83: fakcu, strncpy 0_2,
+#              chown, dup, pipe, execlp (in front of execvp) added, mktemp in front of setret; checkall unchanged,
+#              2026-11-25); tee (01/83, before: the shipped libc.a; the date of v4, measured byte-identical 2026-11-30);
+#              lp_nf (01/24/83): ftell 0_3 behind fseek, fdopen 0_3, scanf, doscan 0_1 behind fopen, ungetc behind
+#              ffltioc, tolower behind stty added (ftell, fdopen cut from lp_nf as .s; no v4 user links any of them;
+#              owner 2026-12-01); fgets in front of fseek and ftell (the order of lp_nf; the pw members of passwd/su
+#              stay in front of fgets, fseek in front of rdwr for strip: no user loses; 2026-12-02); xargs
+#              /usr/bin/xargs (01/83): fakcu moved behind atoi 0_2 (it was behind sleep 0_3; chroot, devnm, diffh, nice,
+#              passwd, regcmp, strip, su, tee, time, chkwhat, lp_nf, ed unchanged, measured 2026-12-05); logname
+#              /usr/bin/logname (01/83, libPW in front: logname); hyphen /usr/bin/hyphen (01/83): putchar 0_2 (ccv1,
+#              oldv7) added in front (no other user links putchar; all users unchanged, 2026-12-05)
 #   libc-v5.a  codgen, scodgen, popt, spopt
-#   libc-v6.a  rm, mv, cp, ln (05/83 .. 07/83), chgrp, chown, sort, touch (02/83 .. 03/83), uname, test (01/83), tr (05/83), dog (03/83)
-#              ls (02/83: getgrgid 0_1, getpwuid 0_1, rdwr 0_2, calloc 0_2, qsort 0_1, strncat 0_1 added; atoi behind getenv),
-#              df (04/83: nlist 0_1, strncmp, sync added),
-#              (more 03/83 went to libc-v16 on 2026-11-30, its members fseek 0_1, ungetc, setret, dup with it; its orders stay: ctime before getenv, getenv before perror, sleep before ttyname, creat before execl, _exit before fcntl, fstat behind fork: orders no user forced, measured with host/recon/libcplace.py; owner 2026-11-26)
-#              mount (03/83: the stub mount behind lseek added; owner 2026-11-30)
-#              icheck (03/11/83, the day of chgrp and chown: atol 0_1 behind atoi, l3 0_2 behind isatty added; owner 2026-11-30)
-#              datem (03/03/83, the day of date and mount: clrerr behind flsbuf added; owner 2026-11-30)
-#   libc-v7.a  cparse, scparse, find (10/83), upkeep (11/22/83: system 0_3, scanf 0_2, doscan 0_4, clrerr 0_1, abort, calloc 0_3,
-#              mktemp 0_2, qsort 0_3, tolower 0_2 (all ccv0p), access, chown, getpid, unlink added; owner 2026-12-01)
-#   libc-v8.a  cc, scc; fsdb (09/83: fseek, ungetc, filbuf, setbuf, ctime 0_1, getenv 0_2, l3 0_2 (ccv1), setret, read added;
-#              cc and scc stay identical; owner 2026-11-30)
-#              kdb (08/31/83, ccvm as fsdb: perror 0_2 behind abort, errlst 0_2 behind malloc, nlist 0_1 behind isatty,
-#              strncmp behind strcmp added; owner 2026-11-30)
-#   libc-v9.a  lint1 (05/83: strncat 0_1 behind strcat, 2026-12-02), ld (07/83), login (07/83: the members of getpass, getpwnam, fopen, execvp, crypt, ttyname, a64l etc.
-#              added; data 0_1 of ld fits login too); sh (08/83: atol 0_1, setret, dup, execve, fcntl, fork, geteuid,
-#              pipe, profil, times, wait and fakcu behind atol added), csh (08/83: perror 0_2, errlst 0_2,
-#              abort, dup2, _exit, getgid, getuid added; owner 2026-11-26); text (03/83), text_nf (05/83): fseek 0_1, ftell 0_3
-#              behind fgets, fdopen 0_3 behind fopen, ctime 0_1 behind cuexit added (no v9 user links them; owner 2026-12-01)
-#              acctcon1: fltioc 0_3 (cut as .s) and freopen behind getpwent, rdwr 0_2 behind rew, atof, ecvt, pow10
-#              behind ungetc, errlst 0_2 behind malloc (mknod and csh, the users of perror, stay identical); 2026-12-02
-#   libc-v10.a write, rmdir (01/83); the acct programs of 01/04/83 (increment 168): acctdisk (scanf 0_1, doscan 0_3 behind
-#              fopen, ungetc 0_2 behind ffltioc, ctype_ behind isatty, tolower 0_1 behind stty, strncpy 0_3 in front of
-#              strrchr), accton (acct behind access, getuid behind fstat, setuid behind read); owner 2026-12-01
-#              acctwtmp, acctcon2, wtmpfix, fwtmp, acctdusg, acctcms, acctprc2, acctmerg, acctprc1 (01/83): getpwuid, getpwent 0_3,
-#              fltioc 0_2, freopen 0_2, fseek 0_4, fgets 0_3, rew, ftell 0_4 in front of rdwr, atof, ecvt 0_2, pow10 0_1 behind ungetc, ctime 0_4, getenv 0_3, atoi 0_4
-#              behind cuexit, calloc 0_4 behind length, mktemp 0_3, qsort 0_1 behind isatty, strncmp 0_2 in front of strcpy, strncpy
-#              in front of strlen, getpid behind fstat, time behind stat (the new versions cut as .s); 2026-12-02
-#   libc-v11.a mkstr (11/82), cat (10/82), ex (10/82; its members as in libc-v1, but length 0_3)
-#              ex2.13preserve (10/82): getpwuid 0_2, getpwent 0_2, popen 0_2 (popen.c by ccv0), fgets 0_2, fdopen 0_2, atoi 0_1,
-#              chown, dup2 added (no v11 user links them; 2026-12-02)
-#              xstr (11/82, open): mktemp 0_2 in front of setret (no other v11 user links it; 2026-12-05); xstr wants fgets in
-#              front of fseek, ex2.13preserve behind getpwent: kept as for ex2.13preserve
-#              crypt (10/82): getpass 0_2 (V7's getpass.c, ccv0p) in front, strncpy 0_1 behind stty (no other v11 user links
-#              them; cat, mkstr, ex unchanged, xstr as before; 2026-12-05)
-#   libc-v12.a chkin (09/83): the shipped libc.a (../libc) with printf and doprnt 0_4 in their places
-#   libc-v13.a dd (12/82): libc-v10 with open 0_1 (two arguments)
-#              shut (11/24/82: scanf 0_1, doscan 0_3 (0_3.s), ungetc 0_2, setbuf, sleep 0_3, setret, ctype_, tolower 0_1, pause
-#              added; endopen 0_6 (0_3.c by ccv1r) in place of 0_5, which no user of v13 takes; owner 2026-12-01)
-#   libc-v14.a local (02/84): the shipped libc.a (../libc) with _NFILE 40 and data, filbuf, doscan, printf, doprnt, malloc of 1984
-#   libc-v15.a stty (12/83): the shipped libc.a (../libc) with doprnt 0_10 (base and val set to 0 first)
-#   libc-v16.a labelit (02/83), more (03/83), init (07/83): libc-v9 with printf, doprnt 0_2, freopen, fseek 0_1, ctime 0_1,
-#              kill, setpgrp; index, rindex behind strlen; exit before fcntl; ctype_ behind errlst (host/recon/libcgroups.py;
-#              owner 2026-11-30)
-#   libc-v17.a lp, lp_ban (11/22/82): libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, ffltioc 0_1 in place of the v7 members,
-#              ctime 0_3 (cut from lp as .s) behind cuexit, strncpy 0_1 behind strcpy; every library of the time would lose a
-#              user (libc-v11: cat, mkstr, echo), so a new one (owner 2026-12-01)
-#   libc-v18.a ex2.13recover (10/82): the members of its libc part only; cuexit, ctime 0_2, getenv in this order (libc-v11 has getenv in front of
-#              cuexit for ex, v1 has no ctime 0_2 and getenv in front of tolower/toupper: host/recon/libcplace.py; owner 2026-12-04)
-#
+#   libc-v6.a  rm, mv, cp, ln (05/83 .. 07/83), chgrp, chown, sort, touch (02/83 .. 03/83), uname, test (01/83), tr
+#              (05/83), dog (03/83: freopen, setbuf, ttyname 0_2, strcat 0_1, fcntl, fstat); fakcu (for test, which has
+#              no stdio); ls (02/83: getgrgid 0_1, getpwuid 0_1, rdwr 0_2, calloc 0_2, qsort 0_1 (V7: one unused local
+#              in qs1), strncat 0_1 added, atoi behind getenv); df (04/83: nlist 0_1, strncmp, sync added; before in
+#              v9); more (03/83: freopen before fputs, fseek 0_1, ungetc, setret, dup added; ctime before getenv, getenv
+#              before perror, sleep before ttyname, creat before execl, _exit before fcntl, fstat behind fork: orders no
+#              user forced, measured with host/recon/libcplace.py; owner 2026-11-26); mount (03/83: the stub mount
+#              behind lseek added; owner 2026-11-30); more moved to libc-v16 (2026-11-30): the members added only for it
+#              (fseek 0_1, ungetc, setret, dup) went out again, freopen stays (dog); link, unlink went to libc-v1;
+#              icheck (03/11/83, the day of chgrp and chown: atol 0_1 behind atoi, l3 0_2 behind isatty added; the 16
+#              other users stay identical; owner 2026-11-30); datem (03/03/83, the day of date and mount: clrerr behind
+#              flsbuf added; the other users stay identical; owner 2026-11-30)
+#   libc-v7.a  cparse, scparse, find (10/83); upkeep (11/22/83: system 0_3 (0_1.c), scanf 0_2, doscan 0_4 (0_1.c with
+#              the stdio.h of oldv7), clrerr 0_1, calloc 0_3 (0_1.c), mktemp 0_2, qsort 0_3 (0_2 without foo2, owner
+#              2026-12-01), tolower 0_2, all ccv0p; abort, access, chown, getpid, unlink; the other users and the old
+#              cparse passes stay identical; owner 2026-12-01)
+#   libc-v8.a  cc, scc; fsdb (09/83: fseek, ungetc, filbuf, setbuf, ctime 0_1, getenv 0_2, l3 0_2 (ccv1, a new object of
+#              oldlibc/l3), setret, read added at the places of the original; cc and scc stay identical; owner
+#              2026-11-30); kdb (08/31/83, ccvm as fsdb: perror 0_2 behind abort, errlst 0_2 behind malloc, nlist 0_1
+#              behind isatty, strncmp behind strcmp added; cc, scc, fsdb stay identical; owner 2026-11-30)
+#   libc-v9.a  ld (07/83); sh (08/83: atol 0_1 (ccv1), fakcu behind it, setret, dup, execve, fcntl, fork, geteuid, pipe,
+#              profil, times (the long one of ../libc), wait; owner 2026-11-26; ld and login stay identical); csh
+#              (08/83: perror 0_2, errlst 0_2, abort, dup2, _exit, getgid, getuid; owner 2026-11-26); its order
+#              conflicts with v6, its versions do not; login (07/83: getpass, getpwnam, getpwent, fgets, fputs 0_2, rew,
+#              fopen, setbuf, endopen 0_2, findiop 0_1, execlp, execvp 0_2, getenv 0_2, sleep, ttyname 0_2, atoi 0_2,
+#              crypt 0_1, index, strcmp, strlen 0_1, strrchr 0_2, a64l 0_1 and the system calls added; data 0_1 behind
+#              findiop). One archive for ld, login and mv is not possible: mv has strrchr in front of strcmp, login
+#              behind strlen, ld rindex (the same code) in front of tolower. mv, ld and login have the same crt0
+#              (07/26/83 00:05:04: the crt0 of nearly every original says 00:05, made at night, so it gives the day of
+#              the link); text (03/83), text_nf (05/83): fseek 0_1, ftell 0_3 behind fgets, fdopen 0_3 behind fopen,
+#              ctime 0_1 behind cuexit added (no v9 user links them; owner 2026-12-01); acctcon1: fltioc 0_3 (cut as .s)
+#              and freopen behind getpwent, rdwr 0_2 behind rew, atof, ecvt, pow10 behind ungetc, errlst 0_2 behind
+#              malloc (2026-12-02; acctcon1 byte-identical with lib/a1.a of ccv1l and WEGA's pnpsplit,
+#              src/cmd/acct/lib/pnpsplit2.c); lint1 (05/83): strncat 0_1 behind strcat (no other v9 user links it;
+#              2026-12-02); lint2 (05/83) as it is (acctcon1: mknod and csh, the users of perror, stay identical)
+#   libc-v10.a write, rmdir (01/05/83); acctdisk, accton (01/04/83): scanf 0_1, doscan 0_3 behind fopen, ungetc 0_2
+#              behind ffltioc, ctype_ behind isatty, tolower 0_1 behind stty, strncpy 0_3 in front of strrchr, acct
+#              behind access, getuid behind fstat, setuid behind read added; write, rmdir stay byte-identical (owner
+#              2026-12-01: extending a library whose users do not lose comes before a new one); the other acct programs
+#              of 01/83 (acctwtmp, acctcon2, wtmpfix, fwtmp, acctdusg, acctcms, acctprc2, acctmerg, acctprc1,
+#              2026-12-02): the shipped getpwuid, getpwent 0_3, fltioc 0_2, freopen 0_2, fseek 0_4, fgets 0_3, the
+#              shipped rew and ftell 0_4 in front of rdwr, the shipped atof, ecvt 0_2, pow10 0_1 behind ungetc, ctime
+#              0_4, getenv 0_3, atoi 0_4 behind cuexit, calloc 0_4 behind length, mktemp 0_3 and qsort 0_1 behind
+#              isatty, strncmp 0_2 in front of strcpy, strncpy in front of strlen, getpid behind fstat, time behind
+#              stat; the fourteen new versions are cut from the originals as .s; acctwtmp, acctcon2, wtmpfix, fwtmp are
+#              byte-identical with it (src/lib/oldlibc/README.md); write, rmdir, acctdisk, accton stay byte-identical
+#   libc-v11.a cat (10/82), mkstr (11/82), ex (10/82; extended by its 23 members, 2026-11-24); ex2.13preserve (10/82):
+#              getpwuid 0_2, getpwent 0_2, popen 0_2 (popen.c by ccv0 -O: the 0_1 of ccv0p reloads a parameter in
+#              pclose) in front of fgets 0_2, fdopen 0_2 behind fopen, atoi 0_1 behind perror, chown, dup2 added (no v11
+#              user links them; 2026-12-02). ex2.13recover does not fit: it needs cuexit < ctime 0_2 < getenv, ex needs
+#              getenv < cuexit (measured: ex differs with that order); xstr (11/82, open): mktemp 0_2 in front of
+#              setret; the original has fgets 0_2 right behind freopen, ex2.13preserve needs it behind getpwent (no
+#              order of libc-v11 fits both; 2026-12-05); ex: its members as in libc-v1, but length 0_3; crypt (10/82):
+#              getpass 0_2 (V7's getpass.c, ccv0p) in front, strncpy 0_1 behind stty (no other v11 user links them; cat,
+#              mkstr, ex unchanged, xstr as before; 2026-12-05)
+#   libc-v12.a chkin (09/83): the shipped libc.a with printf and doprnt 0_4 in their places (ar r); newgrp (09/83), mail
+#              (11/83)
+#   libc-v13.a dd (12/82): libc-v10 with open 0_1 (two arguments; write and rmdir have the open of three); shut
+#              (11/24/82: scanf 0_1, doscan 0_3 (0_3.s: the codgen of v1l with OLD_D1R), ungetc 0_2, setbuf, sleep 0_3,
+#              setret, ctype_, tolower 0_1, pause added; endopen 0_6 (0_3.c, the source of the programs of 10/82 ..
+#              11/82 (cat, mkstr), by ccv1r) in place of 0_5, which no user of v13 takes; dd stays identical; owner
+#              2026-12-01) (acctdisk and accton went to libc-v10 on 2026-12-01, with strncpy 0_3, acct, getuid, setuid)
+#   libc-v14.a local (02/84): the shipped libc.a with data 0_2, filbuf 0_5 (both _NFILE 40, src/head/oldnfile40), doscan
+#              0_2, printf 0_8, doprnt 0_9, malloc 0_7 in their places (ar r): the members of the libc.a of ZEUS 3.21
+#   libc-v15.a stty (12/83): the shipped libc.a with doprnt 0_10 in its place (ar r): the shipped doprnt.c with base =
+#              0; val.l = 0; after fpn = 0; (two more locals set to 0, a version after 11/83); no other libc-vN has the
+#              members of stty in its versions (printf of the shipped libc.a)
+#   libc-v16.a labelit (02/83), more (03/83), init (07/83): libc-v9 with printf, doprnt 0_2 (labelit), freopen and fseek
+#              0_1 (more), ctime 0_1, the stubs kill and setpgrp, index and rindex behind strlen, exit before fcntl,
+#              ctype_ behind errlst (init); found with host/recon/libcgroups.py (the three are compatible; 17 libraries
+#              are the lower bound), measured byte-identical for all three; it replaces the libc-v16 of labelit alone
+#              and keeps init from a libc-v17 (owner 2026-11-30)
+#   libc-v17.a lp, lp_ban (11/22/82): libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, ffltioc 0_1 in place of the v7
+#              members, ctime 0_3 (cut from lp as .s: the size of ctime/0_1.c by ccv0, other code) behind cuexit,
+#              strncpy 0_1 behind strcpy; every library of the time has a user that would lose (libc-v11: cat, mkstr,
+#              echo), so a new one (owner 2026-12-01)
+#   libc-v18.a ex2.13recover (10/82): the members of its libc part only, cuexit < ctime 0_2 < getenv, qsort 0_4 (qsort
+#              0_1.c by ccv0 -O; the registers of the parameters as in the original) behind isatty. No other library
+#              takes it: libc-v11 has getenv < cuexit (ex), libc-v1 has tolower 0_2 alone (atrun, spell; ex has toupper
+#              0_1 with tolower) and cuexit < getenv (six users); measured with host/recon/libcplace.py and by linking
+#              ex with v1 (_tolower multiply defined; 2026-12-04)
 #   make        (needs ../libc made, and ccv1, ccv0, ccv0p)
 #   make clean
 
