@@ -1,0 +1,81 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/pack",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "input": {
+   "file": "pack.c",
+   "orig": "0x0042",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03a6"
+   ]
+  },
+  "output": {
+   "file": "pack.c",
+   "orig": "0x00b6",
+   "size_orig": 544,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03a6"
+   ]
+  },
+  "heapify": {
+   "file": "pack.c",
+   "orig": "0x02d6",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03a6"
+   ]
+  },
+  "packfile": {
+   "file": "pack.c",
+   "orig": "0x03a6",
+   "size_orig": 722,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0678"
+   ]
+  },
+  "main": {
+   "file": "pack.c",
+   "orig": "0x0678",
+   "size_orig": 666,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  }
+ }
+}

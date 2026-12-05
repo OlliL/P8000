@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 83 | 2 | 2 | 15 | 43 |
+| [usr/bin](#usr-bin) | 145 | 84 | 2 | 2 | 14 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1125 | 2 | 2 | 16 | 52 |
+| **all** | 1197 | 1126 | 2 | 2 | 15 | 52 |
 
 <a id="root"></a>
 ## root
@@ -357,7 +357,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/objdu` | binary E707 | - | todo | D12 new?, D1 loose | - |
 | `usr/bin/objhdr` | binary E707 | - | todo | D12 new?, D1 loose | - |
 | `usr/bin/objsu` | binary E707 | - | todo | D12 old, D1 slots | - |
-| `usr/bin/pack` | binary E707 | `tmp/sys3/usr/src/cmd/pack.c` | sys3 | D12 old?, D1 tight | - |
+| `usr/bin/pack` | binary E707 | `src/cmd/pack.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/paste` | binary E707 | `src/cmd/paste.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/pcat` | binary E707 | `src/cmd/pcat.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/plz` | binary E707 | - | todo | D12 old, D1 loose | - |
