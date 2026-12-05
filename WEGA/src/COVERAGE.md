@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 34 | 0 | 6 | 59 | 46 |
+| [usr/bin](#usr-bin) | 145 | 35 | 0 | 6 | 58 | 46 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1076 | 0 | 6 | 60 | 55 |
+| **all** | 1197 | 1077 | 0 | 6 | 59 | 55 |
 
 <a id="root"></a>
 ## root
@@ -298,7 +298,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/ct` | binary E707 | `tmp/sys3/usr/src/cmd/ct.c` | sys3 | D12 old, D1 slots | - |
 | `usr/bin/ctags` | binary E707 | - | todo | D12 old?, D1 slots | - |
 | `usr/bin/cu` | binary E707 | `tmp/sys3/usr/src/cmd/cu.c` | sys3 | D12 new?, D1 loose | - |
-| `usr/bin/cut` | binary E707 | `tmp/sys3/usr/src/cmd/cut.c` | sys3 | D12 -, D1 tight | - |
+| `usr/bin/cut` | binary E707 | `src/cmd/cut.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/cw` | binary E707 | `tmp/sys3/usr/src/cmd/cw.c` | sys3 | D12 new, D1 loose | - |
 | `usr/bin/cxref` | text | `src/cmd/cxref.sh` | exact | - | - |
 | `usr/bin/daytime` | binary E707 | - | todo | D12 old, D1 tight | - |
