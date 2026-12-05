@@ -1,0 +1,58 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/code",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "code.c",
+   "orig": "0x0042",
+   "size_orig": 316,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ],
+   "note": "WEGA's own program, written from the binary (no System III source); ccv0, oldv7. 2 bytes open: the destination of the structure copy `save = tty` (ldir) is r6 in the original, r1 in ccv0 (v0 takes any word, OLD_D2F: r1 first); v0a OLD_D66 takes the even half of the pair a pair request would take (rr6). Tried without change: `*&save = tty`, a label in front, a register pointer, a test of gtty. A switch for v0 is the owner's decision. The loop runs `for (c = getc(stdin), c &= 0177, i = c & 0177; c != '\\261'; ...)`: the test can never fail (c has seven bits), only DEL ends the loop"
+  },
+  "usage": {
+   "file": "code.c",
+   "orig": "0x017e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "guessed name: fprintf(stderr, \"%s\", s), a newline, exit(-1)"
+  }
+ }
+}

@@ -79,7 +79,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   SYSIII.md (2026-12-05)
 - [x] pcat (5004, E707) -- exact: ccv0p (not ccv0 as setup.py proposed: OLD_D2W6), $(PLZ), libc-v1; setjmp.h -> setret.h,
   env as int[9] (18 bytes, guess on the header of 07/82); corpus 8/8 (.z by the original pack), findings.json, SYSIII.md (2026-12-05)
-- [ ] code (5022, E707)
+- [x] code (5022, E707) -- WEGA's own (no System III source), written from the binary: ccv0, oldv7, libc-v1; open: 2 bytes
+  (structure copy into r6, OLD_D66 of v0a; Decisions); corpus 4/4, findings.json (2026-12-05)
 - [ ] wc (5110, E707)
 - [ ] logname (5198, E707)
 - [ ] banner (5242, E707)
@@ -235,6 +236,9 @@ Below PWB1/sys/source/sccs4/cmd.
 - open (2026-12-05), yacc: (a) the library: a new slibc-vN = slibc-v11 with malloc 0_4 (cut from yacc) in place of
   malloc 0_2 (cas needs 0_2): owner. (c) the rounding of segment 1 in the header: not found yet.
 
+- open (2026-12-05), code: main `save = tty` (struct sgttyb, ldir): the original loads the destination into r6, ccv0 into
+  r1 (OLD_D2F); v0a has OLD_D66 (the even half of the pair a pair request would take). Source forms tried without change
+  (findings.json). OLD_D66 also in v0? Owner.
 - open (2026-12-05), xstr: the original links fgets 0_2 right behind freopen (in front of fseek); ex2.13preserve, also
   libc-v11, needs fgets behind getpwent (a single-pass ld: moving it loses _fgets). Only the library is left. Options:
   a new libc-vN for xstr (libc-v11 with fgets in front of fseek), or fgets twice in libc-v11 (in front and behind). Owner.

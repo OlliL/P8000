@@ -240,6 +240,7 @@ xargs
 getopt
 cal
 pcat
+code
 tabs
 line
 reset

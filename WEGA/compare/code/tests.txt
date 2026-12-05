@@ -1,0 +1,33 @@
+# The cases of the corpus of code (compare/code/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/code.1, src = src/cmd/code.c. The keys come from a file (gtty and stty fail on it, the
+# codes are printed the same); DEL (0177) ends the program.
+
+== printable
+-- k.in
+abcXYZ09!~
+-- case
+step: code
+stdin: k.in
+
+== controls
+# src: <name> (^X) for a control character, <name> ( ) for a white space, <del> at the end
+-- k.in
+	
+ 
+-- case
+step: code
+stdin: k.in
+
+== eighth-bit
+# src: the eighth bit is cleared (c &= 0177): 0xc1 is A
+-- k.in
+Стџ
+-- case
+step: code
+stdin: k.in
+
+== usage
+# src: any argument: "Usage: code" on stderr, exit -1 (255)
+-- case
+step: code x
+expect: exit 255
