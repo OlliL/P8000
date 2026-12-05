@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 32 | 0 | 6 | 61 | 46 |
+| [usr/bin](#usr-bin) | 145 | 34 | 0 | 6 | 59 | 46 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1074 | 0 | 6 | 62 | 55 |
+| **all** | 1197 | 1076 | 0 | 6 | 60 | 55 |
 
 <a id="root"></a>
 ## root
@@ -84,7 +84,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/format` | binary E707 | `src/cmd/format` | exact | cc | libc.a |
 | `bin/fsc` | binary E611 | `src/cmd/fse` | exact | scc | slibc.a |
 | `bin/fse` | binary E607 | `src/cmd/fse` | exact | scc | - |
-| `bin/getfile` | binary E707 | `src/cmd/remote` | exact | ccvm | -lc |
+| `bin/getfile` | binary E707 | `src/cmd/remote` | exact | ccvm | libc.a |
 | `bin/gets` | binary E707 | `src/cmd/gets.c` | exact | ccv0 | libc-v1.a |
 | `bin/getud` | binary E707 | `src/cmd/getud.c` | exact | cc | libc.a |
 | `bin/gld` | binary E607 | `src/cmd/gld.c` | exact | scc | libc.a |
@@ -115,11 +115,11 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/printenv` | binary E707 | `src/cmd/printenv.c` | exact | ccv0 | libc-v1.a |
 | `bin/ps` | binary E607 | `src/cmd/ps` | exact | sccvk | slibc.a |
 | `bin/pstat` | binary E607 | `src/cmd/pstat` | exact | sccvk | slibc.a |
-| `bin/putfile` | binary E707 | `src/cmd/remote` | exact | ccvm | -lc |
+| `bin/putfile` | binary E707 | `src/cmd/remote` | exact | ccvm | libc.a |
 | `bin/putud` | binary E707 | `src/cmd/putud.c` | exact | cc | libc.a |
 | `bin/pwd` | binary E707 | `src/cmd/pwd.c` | exact | ccv0 | libc-v1.a |
 | `bin/regcmp` | binary E707 | `src/cmd/regcmp.c` | exact | ccv1 | libc-v4.a |
-| `bin/remote` | binary E707 | `src/cmd/remote` | exact | ccvm | -lc |
+| `bin/remote` | binary E707 | `src/cmd/remote` | exact | ccvm | libc.a |
 | `bin/rm` | binary E707 | `src/cmd/rm.c` | exact | ccv1 | libc-v6.a |
 | `bin/rmail` | binary E707 | `src/cmd/mail.c` | exact | ccvm | libc-v12.a |
 | `bin/rmdir` | binary E707 | `src/cmd/rmdir.c` | exact | ccv1j | libc-v10.a |
@@ -334,7 +334,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/id` | binary E707 | `tmp/sys3/usr/src/cmd/id.c` | sys3 | D12 mixed, D1 slots | - |
 | `usr/bin/join` | binary E707 | `tmp/sys3/usr/src/cmd/join.c` | sys3 | D12 -, D1 tight | - |
 | `usr/bin/lex` | binary E711 | `src/cmd/lex` | exact | ccv1l | libc-v3.a |
-| `usr/bin/line` | binary E707 | `tmp/sys3/usr/src/cmd/line.c` | sys3 | D12 -, D1 - | - |
+| `usr/bin/line` | binary E707 | `src/cmd/line.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/lint` | text | `src/cmd/lint.sh` | exact | - | - |
 | `usr/bin/logname` | binary E707 | `tmp/sys3/usr/src/cmd/logname.c` | sys3 | D12 -, D1 slots | - |
 | `usr/bin/look` | binary E707 | - | todo | D12 -, D1 slots | - |
@@ -386,7 +386,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/strings` | binary E707 | - | todo | D12 old?, D1 loose | - |
 | `usr/bin/strip` | binary E707 | `src/cmd/strip.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/strprint` | text | `src/cmd/strprint.sh` | exact | - | - |
-| `usr/bin/tabs` | binary E707 | `tmp/sys3/usr/src/cmd/tabs.c` | sys3 | D12 old, D1 - | - |
+| `usr/bin/tabs` | binary E707 | `src/cmd/tabs.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/talk` | binary E707 | - | todo | D12 old?, D1 tight | - |
 | `usr/bin/tbl` | binary E711 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/timex` | binary E707 | `tmp/sys3/usr/src/cmd/sa/timex.c` | sys3 | D12 old, D1 slots | - |

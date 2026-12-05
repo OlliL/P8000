@@ -15,7 +15,7 @@ LD = ld
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = -lc
+LIBC = /lib/libc.a
 LIBC_V14 = ../../lib/libc-v14.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
@@ -27,11 +27,11 @@ PROGS = remote putfile getfile local
 all: $(PROGS)
 
 # remote, putfile, getfile: ccvm (the cparse of 11/18/83), the stdio.h of /usr/include, their own crt0 (crt0.list), libc
-remote: crt0-remote.o remote.o
+remote: crt0-remote.o remote.o $(LIBC)
 	$(LD) -e start -o $@ crt0-remote.o remote.o $(LIBC)
-putfile: crt0-putfile.o putfile.o
+putfile: crt0-putfile.o putfile.o $(LIBC)
 	$(LD) -e start -o $@ crt0-putfile.o putfile.o $(LIBC)
-getfile: crt0-getfile.o getfile.o
+getfile: crt0-getfile.o getfile.o $(LIBC)
 	$(LD) -e start -o $@ crt0-getfile.o getfile.o $(LIBC)
 
 remote.o: remote.c
