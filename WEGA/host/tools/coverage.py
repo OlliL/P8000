@@ -35,6 +35,7 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'bin/cp': 'cmd/mv.c', 'bin/ln': 'cmd/mv.c', 'bin/mv': 'cmd/mv.c', 'bin/pburn': 'cmd/pburn',
           'bin/hd': 'cmd/od.c', 'bin/rmail': 'cmd/mail.c',
           'bin/ex': 'cmd/ex', 'bin/edit': 'cmd/ex', 'bin/vi': 'cmd/ex', 'bin/view': 'cmd/ex',
+          'lib/ex2.13strings': 'cmd/ex', 'usr/lib/ex2.13preserve': 'cmd/ex', 'usr/lib/ex2.13recover': 'cmd/ex',
           'usr/bin/strip': 'cmd/strip.c', 'usr/bin/ranlib': 'cmd/ranlib.c', 'bin/size': 'cmd/size.c',
           'lib/cpp': 'cmd/cc/cpp', 'lib/cparse': 'cmd/cc/cparse', 'lib/scparse': 'cmd/cc/cparse', 'lib/codgen': 'cmd/cc/codgen',
           'lib/scodgen': 'cmd/cc/codgen', 'lib/popt': 'cmd/cc/popt', 'lib/spopt': 'cmd/cc/popt', 'pb.image': 'cmd/BOOT0',
@@ -42,7 +43,8 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'etc/restor': 'cmd/restor.c', 'etc/umfs': 'cmd/mfs.sh', 'etc/mlf': 'cmd/makelost+found.sh',
           'usr/lib/spell': 'cmd/spell'}
 # links made by an install rule (ln): the file whose rule gives compiler and libc
-LINKOF = {'usr/lib/spell': 'spellprog', 'bin/edit': 'ex', 'bin/vi': 'ex', 'bin/view': 'ex', 'etc/chog': 'chmog'}
+LINKOF = {'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 'ex$(VERSION)preserve',
+          'usr/lib/ex2.13recover': 'ex$(VERSION)recover', 'usr/lib/spell': 'spellprog', 'bin/edit': 'ex', 'bin/vi': 'ex', 'bin/view': 'ex', 'etc/chog': 'chmog'}
 
 # Makefile variable -> name of the compiler
 CCNAME = {'CC': 'cc', 'SCC': 'scc', 'CCV0': 'ccv0', 'CCV0A': 'ccv0a', 'CCV1': 'ccv1', 'CCV1R': 'ccv1r', 'CCV1J': 'ccv1j', 'CCV1L': 'ccv1l', 'CCV0P': 'ccv0p', 'CCVM': 'ccvm', 'CCVQ': 'ccvq'}
@@ -152,6 +154,8 @@ def find_source(rel):
         return p if os.path.exists(os.path.join(SRC, p)) else None
     if rel.startswith('usr/lib/font/'):
         return 'cmd/text/roff.d/fonts.d'
+    if rel.startswith('usr/lib/term/'):
+        return 'cmd/text/roff.d/terms.d'
     if rel.startswith('usr/lib/termv7/'):
         return 'cmd/text/roff.d/termv7.d'
     if rel.startswith('usr/man/'):

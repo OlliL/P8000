@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 73 | 3 | 2 | 24 | 43 |
+| [usr/bin](#usr-bin) | 145 | 74 | 2 | 2 | 24 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1115 | 3 | 2 | 25 | 52 |
+| **all** | 1197 | 1116 | 2 | 2 | 25 | 52 |
 
 <a id="root"></a>
 ## root
@@ -245,7 +245,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `lib/cpp` | binary E707 | `src/cmd/cc/cpp` | exact | ccv0p | libc-v2.a |
 | `lib/crt0.o` | binary E711 | `src/lib/libc/nonseg/csu` | exact | as | n/a (object) |
 | `lib/doprnt.o` | binary E711 | `src/lib` | exact | ccv1 | n/a (object) |
-| `lib/ex2.13strings` | text | `src/?` | exact | - | - |
+| `lib/ex2.13strings` | text | `src/cmd/ex` | exact | cc | - |
 | `lib/gopt` | binary E611 | `src/cmd/cc/gopt` | exact | sccvc | slibc-v12.a |
 | `lib/libc.a` | archive | `src/lib/libc` | exact | ccvl | n/a (archive) |
 | `lib/libl.a` | archive | `src/lib/libl` | exact | ccv1 | n/a (archive) |
@@ -411,7 +411,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/whois` | binary E707 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/xargs` | binary E707 | `src/cmd/xargs.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/xq` | binary E711 | - | todo | D12 new, D1 loose | - |
-| `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | partial | ccv0p | libc-v11.a |
+| `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | source | - | - |
 | `usr/bin/zmenu` | binary E711 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/zmprint` | binary E711 | - | todo | D12 old, D1 tight | - |
@@ -459,8 +459,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/crontab` | text | `src/cmd/crontab.sh` | exact | - | - |
 | `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/diffh` | binary E707 | `src/cmd/diffh.c` | exact | ccv1 | libc-v4.a |
-| `usr/lib/ex2.13preserve` | binary E707 | `src/?` | exact | - | - |
-| `usr/lib/ex2.13recover` | binary E707 | `src/?` | exact | - | - |
+| `usr/lib/ex2.13preserve` | binary E707 | `src/cmd/ex` | exact | ccv0 | libc-v11.a |
+| `usr/lib/ex2.13recover` | binary E707 | `src/cmd/ex` | exact | ccv0a, ccv0p | libc-v18.a |
 | `usr/lib/font/ftB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
 | `usr/lib/font/ftBC` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
 | `usr/lib/font/ftC` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
@@ -567,22 +567,22 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/tabset/std` | data | `src/cmd/tabset` | exact | - | - |
 | `usr/lib/tabset/vt100` | data | `src/cmd/tabset` | exact | - | - |
 | `usr/lib/term/tab-12` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
-| `usr/lib/term/tab2631` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tab2631-e` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tab300` | data | `src/?` | exact | - | - |
+| `usr/lib/term/tab2631` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tab2631-e` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tab300` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
 | `usr/lib/term/tab300S` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
 | `usr/lib/term/tab300S-12` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
-| `usr/lib/term/tab37` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tab382` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tab4000A` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tab450` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tab450-12` | data | `src/?` | exact | - | - |
+| `usr/lib/term/tab37` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tab382` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tab4000A` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tab450` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tab450-12` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
 | `usr/lib/term/tab630wp-12` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
-| `usr/lib/term/tab832` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tabX` | data | `src/?` | exact | - | - |
-| `usr/lib/term/taba1` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tablp` | data | `src/?` | exact | - | - |
-| `usr/lib/term/tabtn300` | data | `src/?` | exact | - | - |
+| `usr/lib/term/tab832` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tabX` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/taba1` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tablp` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
+| `usr/lib/term/tabtn300` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |
 | `usr/lib/termv7/tab300` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
 | `usr/lib/termv7/tab300-12` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |
 | `usr/lib/termv7/tab300s` | binary E711 | `src/cmd/text/roff.d/termv7.d` | exact | cc | libc.a |

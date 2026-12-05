@@ -71,7 +71,7 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
   0_1, a module that holds two functions (toupper 0_1: toupper and tolower). An order conflict or a collision of such a
   member is checked first with `nm` of a trial build: grpck needed strchr, not index (2026-12-05).
 - **The table** lists only programs whose COVERAGE row names a libc; the library column can name several libraries
-  (`libtermlib-v1.a, libc-v11.a`); ex stands there as bin/edit (a hard link is one row). A program newer than the table:
+  (`libtermlib-v1.a, libc-v11.a`); ex stands there as bin/edit (a hard link is one row). A row with `src/?` in COVERAGE (coverage.py found no source, e.g. a program built in a subdirectory under another rule name: SOURCE and LINKOF in coverage.py) is missing too, and its constraints with it (ex2.13preserve, 2026-12-05). A program newer than the table:
   the comment at the head of `src/lib/oldlibc/Makefile` (the line of its library) and `place`.
 - **What the walk cannot see**: members without code (data, ctype_, errlst) and very small ones (`__callex`, the
   `_cleanup` of exit) are not in the table and not in an order; a library the analysis proposes is confirmed only by
