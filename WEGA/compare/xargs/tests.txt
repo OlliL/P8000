@@ -1,0 +1,160 @@
+# The cases of the corpus of xargs (compare/xargs/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/xargs.1, src = src/cmd/xargs.c. The arguments come from the standard input (t.in).
+# Every command run is followed by the message of the quirk of lcall (case exit-status) and the exit status 1.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== echo-default
+# man: without a command /bin/echo
+a b c
+d e
+-- case
+step: xargs
+stdin: t.in
+expect: output contains 'a b c d e'
+
+== command
+a b
+c
+-- case
+step: xargs echo X
+stdin: t.in
+
+== quotes
+# man: blanks inside quotes and after a backslash belong to the argument
+'a b' "c d" e\ f
+-- case
+step: xargs -n1 echo
+stdin: t.in
+
+== n-args
+# man: -n: at most n arguments per command
+1 2 3 4 5 6 7
+-- case
+step: xargs -n3 echo
+stdin: t.in
+step: xargs -n1 echo
+stdin: t.in
+
+== l-lines
+# man: -l: one command per n lines (default 1); a line ending in a blank continues
+a b
+c
+d e  
+f
+g
+-- case
+step: xargs -l echo
+stdin: t.in
+step: xargs -l2 echo
+stdin: t.in
+
+== insert
+# man: -i: {} replaced by the line, one command per line
+one
+two
+-- case
+step: xargs -i echo [{}] {}
+stdin: t.in
+step: xargs -i@ echo [@]
+stdin: t.in
+
+== eof-string
+# man: -e: the logical end of file (default _)
+a
+b
+_
+c
+-- case
+step: xargs echo
+stdin: t.in
+step: xargs -eb echo
+stdin: t.in
+step: xargs -e echo
+stdin: t.in
+
+== trace
+# man: -t: the command and its arguments on stderr before it runs
+a b
+-- case
+step: xargs -t echo
+stdin: t.in
+
+== size
+# man: -s: the maximal size of the command line (<= 470)
+aaaa bbbb cccc dddd eeee ffff
+-- case
+step: xargs -s20 echo
+stdin: t.in
+step: xargs -s12 -x echo
+stdin: t.in
+
+== exit-status
+# src: lcall returns -1 after every command (quirk: the test of retcode<<8 reads the flags of the compare before it, ccv1
+# `ldb rh2,rl2; clrb rl2; jr ne`), so every run prints "not executed or returned -1" through ermsg, which walks the stack
+# from &messages (register arguments: the rest of the frame up to a null word), and ends with 1
+a
+-- case
+step: xargs false
+stdin: t.in
+step: xargs nocmd
+stdin: t.in
+step: xargs true
+stdin: t.in
+
+== empty-input
+-- t.in
+-- case
+step: xargs echo X
+stdin: t.in
+
+# ---- the messages (src) --------------------------------------------------------------------------------------------
+
+== bad-l
+-- case
+step: xargs -l0 echo
+stdin: t.in
+
+== bad-n
+-- case
+step: xargs -n0 echo
+stdin: t.in
+
+== bad-s
+-- case
+step: xargs -s471 echo
+stdin: t.in
+step: xargs -s0 echo
+stdin: t.in
+
+== unknown-option
+-- case
+step: xargs -z echo
+stdin: t.in
+
+== too-many-inserts
+x
+-- case
+step: xargs -i echo {} {} {} {} {} {}
+stdin: t.in
+
+== arg-too-long
+# src: an argument longer than the line limit
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+-- case
+step: xargs -s30 echo
+stdin: t.in
+
+== no-tty
+# src: -p: /dev/tty does not open
+a
+-- case
+step: xargs -p echo
+stdin: t.in
+
+== no-arguments
+# src: xargs alone (argv[0] after the shift is NULL: the loop of the flags reads the byte at address 0)
+a
+-- case
+step: xargs
+stdin: t.in

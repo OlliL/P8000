@@ -1,0 +1,179 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/xargs",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "xargs.c",
+   "orig": "0x0042",
+   "size_orig": 846,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III xargs.c 2.1 with the WEGA sccsid 2.2; the only change of WEGA is cat (below)"
+  },
+  "checklen": {
+   "file": "xargs.c",
+   "orig": "0x0390",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0406",
+    "0x0732"
+   ]
+  },
+  "addarg": {
+   "file": "xargs.c",
+   "orig": "0x0406",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "getarg": {
+   "file": "xargs.c",
+   "orig": "0x0438",
+   "size_orig": 350,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ermsg": {
+   "file": "xargs.c",
+   "orig": "0x0596",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0390",
+    "0x068e",
+    "0x0732"
+   ]
+  },
+  "echoargs": {
+   "file": "xargs.c",
+   "orig": "0x05d4",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "insert": {
+   "file": "xargs.c",
+   "orig": "0x068e",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0732"
+   ]
+  },
+  "addibuf": {
+   "file": "xargs.c",
+   "orig": "0x0732",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "getchr": {
+   "file": "xargs.c",
+   "orig": "0x07be",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0438"
+   ]
+  },
+  "lcall": {
+   "file": "xargs.c",
+   "orig": "0x07e0",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "xindex": {
+   "file": "xargs.c",
+   "orig": "0x084a",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x068e"
+   ],
+   "note": "the index of libPW (@(#)xindex 1.1) copied into the source, as in System III"
+  },
+  "cat": {
+   "file": "xargs.c",
+   "orig": "0x08ba",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0406",
+    "0x068e",
+    "0x0732"
+   ],
+   "note": "WEGA: the cat of libPW in its nonsegmented form (src/lib/libPW/cat.c): dest and five sources come in registers, they are copied to regs[5] and _cat walks them, then the stack arguments; the System III cat (`for (sp = &source; ...)`) walks the stack only. Its sccsid @(#)cat 1.1 is not in the original"
+  },
+  "_cat": {
+   "file": "xargs.c",
+   "orig": "0x08ea",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x08ba"
+   ],
+   "note": "see cat"
+  }
+ }
+}
