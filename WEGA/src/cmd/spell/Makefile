@@ -1,7 +1,7 @@
 # spell: the spelling checker of System III (usr/src/cmd/spell), so far the data of /usr/dict: the hash tables of the word lists, made as
 # System III's spell.mk makes them: spellin makes hlist from list, hlista from hlist and american + local, hlistb from hlist and
 # british + local, hstop from stop (spellin is a program of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty
-# on WEGA). The word lists are those of System III, changed until the tables of the WEGA root come out (the tables are bit sets, the
+# on WEGA; the spellin built below, byte-identical with /usr/bin/spellin). The word lists are those of System III, changed until the tables of the WEGA root come out (the tables are bit sets, the
 # model of the hash found the words in them):
 #   list      24000 words: without "network" (hlistb of the WEGA root does not have it)
 #   local     the 16 words of System III's local that both tables have, and Zilog and motwork (not in System III's lists)
@@ -34,7 +34,7 @@ CRT0MODE =
 SPLIT =
 PREFIX = /
 
-all: hlista hlistb hstop spellprog
+all: hlista hlistb hstop spellprog spellin spellout
 
 spellprog: crt0.o spell.o $(LIBC)
 	$(LD) $(SPLIT) -e start -o $@ crt0.o spell.o $(LIBC)
@@ -48,8 +48,20 @@ crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
-spellin: spellin.c spell.h
-	$(CC) -O $(SHIP) -o spellin spellin.c
+# spellin, spellout: /usr/bin/spellin, /usr/bin/spellout (07/82): System III's sources without the version strings
+# notusedVER, notusedVRS (not in the originals) and with the WEGA sccsid, ccv0, libc-v1.a, the old crt0 of each
+spellin: crt0-spellin.o spellin.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ crt0-spellin.o spellin.o $(LIBC)
+spellin.o: spellin.c spell.h
+	$(CCV0) $(PLZ) $(CFLAGS) -c spellin.c
+spellout: crt0-spellout.o spellout.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ crt0-spellout.o spellout.o $(LIBC)
+spellout.o: spellout.c spell.h
+	$(CCV0) $(PLZ) $(CFLAGS) -c spellout.c
+crt0-spellin.s crt0-spellout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
+crt0-spellin.o crt0-spellout.o: crt0-spellin.s crt0-spellout.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 hlist: spellin list
 	$(RUN) ./spellin < list > hlist
@@ -67,11 +79,13 @@ install: all
 	cp spellhist $(PREFIX)/usr/dict/spellhist ; chmod 666 $(PREFIX)/usr/dict/spellhist
 	mkdir -p $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/usr/lib/spell ; cp spellprog $(PREFIX)/usr/lib/spell ; $(STRIP) $(PREFIX)/usr/lib/spell ; chmod 751 $(PREFIX)/usr/lib/spell
+	mkdir -p $(PREFIX)/usr/bin
+	for f in spellin spellout ; do cp $$f $(PREFIX)/usr/bin/$$f ; $(STRIP) $(PREFIX)/usr/bin/$$f ; chmod 751 $(PREFIX)/usr/bin/$$f ; done
 
 # make shipped: LIBC=/lib/libc.a, the library of the guest
 /lib/libc.a:
 
 clean:
-	rm -f spellin hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
+	rm -f spellin spellout spellin.o spellout.o crt0-spellin.s crt0-spellin.o crt0-spellout.s crt0-spellout.o hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
 
 .PHONY: all install clean

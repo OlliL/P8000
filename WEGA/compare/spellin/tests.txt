@@ -1,0 +1,31 @@
+# The cases of the corpus of spellin (compare/spellin/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/spell.1, src = src/cmd/spell/spellin.c. spellin writes a hash table (a bit set) of the
+# words of the standard input to the standard output; with a table as argument the words are added to it.
+
+== new-table
+apple
+banana
+cherry
+-- case
+step: sh -c 'spellin < t.in > h1; ls -l h1 | cut -c1-40; od -c h1 | grep -v "0  \\\\0" | head -20'
+
+== add
+apple
+-- more
+pear
+plum
+-- case
+step: sh -c 'spellin < t.in > h1; spellin h1 < more > h2; cmp h1 h2; od h2 | head -30'
+
+== dictionary-table
+# the tables of /usr/dict: hstop from the stop list of the tree
+-- case
+step: sh -c 'spellin /usr/dict/hstop < /dev/null > h; cmp h /usr/dict/hstop && echo same'
+
+== bad-table
+# src: a table that does not open or is too short: "spellin: cannot initialize hash table", exit 1
+x
+-- case
+step: spellin nofile
+stdin: t.in
+step: sh -c 'echo short > s; spellin s < t.in'

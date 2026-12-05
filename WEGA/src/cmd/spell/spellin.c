@@ -1,14 +1,11 @@
+static char sccsid[] = "@[$]spellin.c\t1.1  07/23/82 22:12:58 - 87wega3.2";
 #include "spell.h"
-
-char notusedVER[] = "@(#)spell.src	1.4";
 
 /* add entries to hash table for use by spell
    preexisting hash table is first argument
    words to be added are standard input
    if no hash table is given, create one from scratch
 */
-char errmsg1[] = "spellin: cannot initialize hash table\n";
-char errmsg2[] = "spellin: trouble writing hash table\n";
 
 main(argc,argv)
 char **argv;
@@ -20,7 +17,7 @@ char **argv;
 	register char *wp;
 
 	if(!prime(argc,argv)) {
-		fwrite(errmsg1, sizeof(*errmsg1), sizeof(errmsg1), stderr);
+		fprintf(stderr, "spellin: cannot initialize hash table\n");
 		exit(1);
 	}
 	while (fgets(word, sizeof(word), stdin)) {
@@ -36,7 +33,7 @@ char **argv;
 	freopen((char *)NULL, "wi", stdout);
 #endif
 	if (fwrite((char *)tab, sizeof(*tab), TABSIZE, stdout) != TABSIZE) {
-		fwrite(errmsg2, sizeof(*errmsg2), sizeof(errmsg2), stderr);
+		fprintf(stderr, "spellin: trouble writing hash table\n");
 		exit(1);
 	}
 	return(0);

@@ -1,0 +1,53 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/spellout",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "prime": {
+   "file": "spell.h",
+   "orig": "0x0042",
+   "size_orig": 188,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00fe"
+   ],
+   "note": "prime() of spell.h (fopen \"ri\", the hash table)"
+  },
+  "main": {
+   "file": "spellout.c",
+   "orig": "0x00fe",
+   "size_orig": 316,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III spellout.c without notusedVRS, the WEGA sccsid; the messages by fprintf(stderr, \"...\"); ccv0, oldv7. The own code is exact; the binary is open: the original links fputs 0_1 in front of rdwr 0_3, libc-v1 has rdwr in front (atrun and ranlib need that order; increment 169, Decisions)"
+  }
+ }
+}

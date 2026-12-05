@@ -1,0 +1,43 @@
+# The cases of the corpus of spellout (compare/spellout/corpus.py); the format: host/recon/casefile.py. Where an
+# expectation comes from: man = src/man/man1/spell.1, src = src/cmd/spell/spellout.c. spellout TABLE: the words of the
+# standard input that are not in the hash table; -d: those that are.
+
+== not-in
+the
+xyzzyq
+house
+qwertzu
+-- case
+step: spellout /usr/dict/hlista
+stdin: t.in
+
+== in
+the
+xyzzyq
+house
+-- case
+step: spellout -d /usr/dict/hlista
+stdin: t.in
+
+== own-table
+apple
+pear
+-- w
+apple
+plum
+pear
+kiwi
+-- case
+step: sh -c 'spellin < t.in > h; spellout h < w; spellout -d h < w'
+
+== arg-count
+# src: no table: "spellout: arg count", exit 1
+-- case
+step: spellout
+expect: exit 1
+step: spellout -d
+
+== bad-table
+-- case
+step: spellout nofile
+expect: exit 1

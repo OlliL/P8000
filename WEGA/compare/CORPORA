@@ -247,6 +247,8 @@ banner
 unpack
 mesg
 split
+spellin
+spellout
 tabs
 line
 reset
