@@ -1,0 +1,63 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/crypt",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "setup": {
+   "file": "crypt.c",
+   "orig": "0x0042",
+   "size_orig": 566,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0278"
+   ]
+  },
+  "main": {
+   "file": "crypt.c",
+   "orig": "0x0278",
+   "size_orig": 206,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III crypt.c with the WEGA sccsid, ccv0p, oldv7 (getchar, putchar); libc-v11 with getpass 0_2 (V7 getpass.c, ccv0p) in front and strncpy 0_1 behind stty"
+  },
+  "getpass": {
+   "file": "../lib/oldlibc/getpass/0_2.c",
+   "orig": "0x0346",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0278"
+   ],
+   "note": "libc-v11 getpass 0_2: V7's getpass.c (sgtty; the standard input when /dev/tty does not open), ccv0p, oldv7"
+  }
+ }
+}

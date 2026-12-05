@@ -100,7 +100,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] hyphen (5680, E707) -- exact: ccv1, libc-v4 with putchar 0_2 (ccv1, oldv7) in front; corpus 5/5, findings.json,
   SYSIII.md (2026-12-05)
 - [x] pwck (6054, E707) -- exact: ccv0, $(PLZ), libc-v1; corpus 7/7, findings.json, SYSIII.md (2026-12-05)
-- [ ] crypt (6148, E707)
+- [x] crypt (6148, E707) -- exact: ccv0p, oldv7, libc-v11 with getpass 0_2 (V7 getpass.c) and strncpy 0_1; corpus 5/5,
+  findings.json, SYSIII.md (2026-12-05)
 - [ ] checkeq (6314, E707)
 - [ ] what (6462, E707)
 - [ ] expand (6536, E707)

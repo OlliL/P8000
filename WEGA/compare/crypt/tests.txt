@@ -1,0 +1,37 @@
+# The cases of the corpus of crypt (compare/crypt/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/crypt.1, src = src/cmd/crypt.c. crypt KEY: the standard input enciphered on the
+# standard output; the same key deciphers (the key is made by /usr/lib/makekey of the tree).
+
+== encrypt
+# man: crypt key < clear > cypher
+Now is the time for all good men
+to come to the aid of their party.
+-- case
+step: crypt secret
+stdin: t.in
+
+== roundtrip
+# man: crypt key < cypher gives the clear text again
+The quick brown fox jumps over the lazy dog.
+-- case
+step: sh -c 'crypt abc < t.in > c; crypt abc < c'
+
+== keys
+# src: only the first 8 characters of the key count
+hello
+-- case
+step: sh -c 'crypt abcdefgh < t.in | od -c | head -3; crypt abcdefghXYZ < t.in | od -c | head -3; crypt x < t.in | od -c | head -3'
+
+== long-input
+# src: the rotors turn over after 256 characters
+-- case
+step: sh -c 'i=0; while [ $i -lt 40 ]; do echo "line $i with some text in it"; i=`expr $i + 1`; done > t.in; crypt k < t.in > c; crypt k < c | tail -2; od -c c | tail -3'
+
+== no-key
+# src: without a key getpass("Enter key:") reads it from /dev/tty, else from the standard input (V7 getpass)
+-- k.in
+mykey
+data
+-- case
+step: crypt
+stdin: k.in
