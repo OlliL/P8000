@@ -11,8 +11,4 @@
 # define PARSER "/usr/lib/yaccpar"
 
 	/* basic size of the Yacc implementation */
-#ifdef vax
 # define HUGE
-#else
-# define MEDIUM
-#endif

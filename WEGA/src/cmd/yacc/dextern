@@ -17,8 +17,8 @@
 # ifdef HUGE
 # define ACTSIZE 12000
 # define MEMSIZE 12000
-# define NSTATES 750
-# define NTERMS 127
+# define NSTATES 1200
+# define NTERMS 200
 # define NPROD 600
 # define NNONTERM 300
 # define TEMPSIZE 1200

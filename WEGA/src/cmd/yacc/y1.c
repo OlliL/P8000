@@ -188,11 +188,44 @@ summary(){ /* output the summary on the tty */
 	}
 
 /* VARARGS1 */
-error(s,a1) char *s; { /* write out error comment */
+error(s,a1) char *s, *a1; { /* write out error comment (WEGA: a1 a pointer; the int and char arguments go to errori, errorc, errorii) */
 	
 	++nerrors;
 	fprintf( stderr, "\n fatal error: ");
 	fprintf( stderr, s,a1);
+	fprintf( stderr, ", line %d\n", lineno );
+	if( !fatfl ) return;
+	summary();
+	exit(1);
+	}
+
+errori(s,a1) char *s; int a1; { /* error with an int argument */
+
+	++nerrors;
+	fprintf( stderr, "\n fatal error: ");
+	fprintf( stderr, s,a1);
+	fprintf( stderr, ", line %d\n", lineno );
+	if( !fatfl ) return;
+	summary();
+	exit(1);
+	}
+
+errorc(s,a1) char *s; char a1; { /* error with a char argument */
+
+	++nerrors;
+	fprintf( stderr, "\n fatal error: ");
+	fprintf( stderr, s,a1);
+	fprintf( stderr, ", line %d\n", lineno );
+	if( !fatfl ) return;
+	summary();
+	exit(1);
+	}
+
+errorii(s,a1,a2) char *s; int a1, a2; { /* error with two int arguments */
+
+	++nerrors;
+	fprintf( stderr, "\n fatal error: ");
+	fprintf( stderr, s,a1,a2);
 	fprintf( stderr, ", line %d\n", lineno );
 	if( !fatfl ) return;
 	summary();
@@ -256,7 +289,7 @@ cpres(){ /* compute an array with the beginnings of  productions yielding given 
 		summary();
 		exit(1);
 		}
-	if( pmem != &pyield[nprod] ) error( "internal Yacc error: pyield %d", pmem-&pyield[nprod] );
+	if( pmem != &pyield[nprod] ) errori( "internal Yacc error: pyield %d", pmem-&pyield[nprod] );
 	}
 
 int indebug = 0;

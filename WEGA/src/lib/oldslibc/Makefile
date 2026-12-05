@@ -215,6 +215,10 @@ endopen/0_3.o: endopen/0_3.s
 malloc/0_3.o: malloc/0_3.s
 	cd malloc ; $(SCCVC) -c 0_3.s
 
+# malloc 0_4 (cut from /usr/bin/yacc: malloc, free, realloc without calloc): in no library yet (increment 169, yacc)
+malloc/0_4.o: malloc/0_4.s
+	cd malloc ; $(CAS) -o 0_4.o -u 0_4.s
+
 chmod/0_3.o: chmod/0_3.s
 	cd chmod ; $(SCCVC) -c 0_3.s
 

@@ -177,7 +177,7 @@ gin(i){
 		nextgp:  ;
 		}
 
-	error( "cannot place goto %d\n", i );
+	errori( "cannot place goto %d\n", i );
 
 	nextgi:  ;
 	}
@@ -221,7 +221,7 @@ stin(i){
 		for( r = q1; r < q2; r += 2 ){
 			if( (s = *r + n + a ) >= &a[ACTSIZE] ) error( "out of space in optimizer a array" );
 			if( s > maxa ) maxa = s;
-			if( *s != 0 && *s != r[1] ) error( "clobber of a array, pos'n %d, by %d", s-a, r[1] );
+			if( *s != 0 && *s != r[1] ) errorii( "clobber of a array, pos'n %d, by %d", s-a, r[1] );
 			*s = r[1];
 			}
 		pa[i] = n;
@@ -231,7 +231,7 @@ stin(i){
 		nextn:  ;
 		}
 
-	error( "Error; failure to place state %d\n", i );
+	errori( "Error; failure to place state %d\n", i );
 
 	}
 

@@ -94,7 +94,7 @@ setup(argc,argv) int argc; char *argv[];
 				error( "Ratfor Yacc is dead: sorry...\n" );
 
 			default:
-				error( "illegal option: %c", *argv[1]);
+				errorc( "illegal option: %c", *argv[1]);
 				}
 			}
 		argv++;
@@ -345,7 +345,7 @@ setup(argc,argv) int argc; char *argv[];
 				levprd[nprod+1] = levprd[nprod] & ~ACTFLAG;
 				levprd[nprod] = ACTFLAG;
 
-				if( ++nprod >= NPROD ) error( "more than %d rules", NPROD );
+				if( ++nprod >= NPROD ) errori( "more than %d rules", NPROD );
 				prdptr[nprod] = p;
 
 				/* make the action appear in the original rule */
@@ -376,7 +376,7 @@ setup(argc,argv) int argc; char *argv[];
 				}
 			}
 
-		if( ++nprod >= NPROD ) error( "more than %d rules", NPROD );
+		if( ++nprod >= NPROD ) errori( "more than %d rules", NPROD );
 		prdptr[nprod] = mem;
 		levprd[nprod]=0;
 
@@ -408,12 +408,12 @@ defin( t, s ) register char  *s; {
 	register val;
 
 	if (t) {
-		if( ++nnonter >= NNONTERM ) error("too many nonterminals, limit %d",NNONTERM);
+		if( ++nnonter >= NNONTERM ) errori("too many nonterminals, limit %d",NNONTERM);
 		nontrst[nnonter].name = cstash(s);
 		return( NTBASE + nnonter );
 		}
 	/* must be a token */
-	if( ++ntokens >= NTERMS ) error("too many terminals, limit %d",NTERMS );
+	if( ++ntokens >= NTERMS ) errori("too many terminals, limit %d",NTERMS );
 	tokset[ntokens].name = cstash(s);
 
 	/* establish value for token */
@@ -782,12 +782,12 @@ case '$':
 
 			j = j*s - offset;
 			if( j > 0 ){
-				error( "Illegal use of $%d", j+offset );
+				errorii( "Illegal use of $%d, off = %d", j+offset, offset );
 				}
 
 			fprintf( faction, "yypvt[-%d]", -j );
 			if( ntypes ){ /* put out the proper tag */
-				if( j+offset <= 0 && tok < 0 ) error( "must specify type of $%d", j+offset );
+				if( j+offset <= 0 && tok < 0 ) errori( "must specify type of $%d", j+offset );
 				if( tok < 0 ) tok = fdtype( prdptr[nprod][j+offset] );
 				fprintf( faction, ".%s", typeset[tok] );
 				}

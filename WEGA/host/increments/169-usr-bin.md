@@ -41,10 +41,22 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   y1.c .. y4.c, dextern, files of System III (= Plexus cmd/yacc; no other yacc of the unix-history-archive fits) with the
   WEGA sccsids in src/cmd/yacc, not built yet. Measured on the original: strings packed (an old scc: sccv1 is the
   candidate, 06/83, S-COMP-VERSION); the limits are HUGE with NTERMS 200 and NSTATES 1200 (yacc -v); a third segment of
-  64000 bytes bss (a stack or table segment: sld -Ms?); error() of y1.c is there four times by the type of its argument
+  64000 bytes bss (the commons of y1.c: our sld makes it the same); error() of y1.c is there four times by the type of its argument
   (0x7e0 a pointer, 0x842 an int, 0x8a4 a char, 0x908 two ints: the segmented pointer is 32 bits), each call of y1..y4
-  must take its variant (names guessed); y2.c: error("Illegal use of $%d, off = %d", ...). Next: scaffold progcfg
-  (SEG, compare/sld the pattern), the four error functions, the call sites, then the Makefile, corpus, install.
+  must take its variant; y2.c: errorii("Illegal use of $%d, off = %d", j+offset, offset). State 2026-12-05 (sccv1 -O
+  with src/head/oldv7; the four error functions error (a1 char *), errori, errorc, errorii, names guessed; HUGE with
+  NTERMS 200, NSTATES 1200): 13 bytes differ from the original, the registers of one && test in setup and of hideprod
+  (S-REG-SCRATCH: grouping and nested if tried, no change: phase B, the register choice of sccv1). Needed besides, each
+  a decision of the owner:
+  (a) the library: slibc-v11 (cas) with malloc 0_4 (cut from yacc, src/lib/oldslibc/malloc/0_4.s: malloc, free,
+      realloc without the calloc of 0_2) gives the library part exactly; cas needs malloc 0_2 there: a new slibc-vN;
+  (b) the start-up code: yacc's scrt0 needs `.comm 4,_environ` (as /lib/scrt0.o has it): the common takes 2:0000 in
+      front of the commons of y1.c; the template scrt0.s.in has none, and with it sld is no longer identical: a
+      per-program switch of mkcrt0.sh (crt0.list) would be needed;
+  (c) the header: the original rounds data+bss of segment 1 to 256 (0xD100), our sld leaves 0xD0A6 (sld itself and cas
+      are rounded by our sld; why not here is not found yet).
+  The setup of the tools: compare/yacc/progcfg.py, findings.json (own_table_seg2: 223 candidates, not named yet).
+  Not done yet: the Makefile, the corpus, the install.
 
 ### sys3 (62: a file of the name in tmp/sys3)
 - [x] reset (364, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
