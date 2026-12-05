@@ -214,6 +214,7 @@ vls	COPR. 1981 87wega3.2.			usr/bin/vls
 vnews	COPR. 1981 87wega3.2.			usr/bin/vnews
 wc	COPR. 1981 87wega3.2.			usr/bin/wc
 what	COPR. 1981 87wega3.2.	3.1	01/26/83 00:05:05	usr/bin/what
+whatis	COPR. 1981 87wega3.2.	3.1	11/01/82 00:05:05	usr/bin/whatis	stamp1
 whoami	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/whoami
 whois	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/whois
 xargs	COPR. 1981 87wega3.2.	3.1	01/24/83 00:05:06	usr/bin/xargs

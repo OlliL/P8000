@@ -106,8 +106,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] what (6462, E707) -- exact: System III sccs/src/what.c in src/cmd/sccs (macros.h: Statbuf in the bss), ccv1, oldv7, libPW (any), libc-v4; corpus 11/11
 - [x] expand (6536, E707) -- exact: 2BSD expand.c (System III has none) with the WEGA sccsid, ccv0 $(PLZ), oldv7, crt0 stamp1, libc-v11; corpus 12/12
 - [x] col (6720, E707) -- exact: System III col.c with the WEGA sccsid, ccv0 $(PLZ), oldv7, libc-v1; emit: label st: (S-REG-RELOAD); corpus 13/13
-- [ ] whatis (7044, E707)
-- [ ] grpck (7050, E707)
+- [x] whatis (7044, E707) -- exact: 2BSD whatis.c (System III has none) with the WEGA sccsid, ccv0 $(PLZ), oldv7, crt0 stamp1, libc-v11 with toupper 0_2 and tolower 0_2 as two modules (ex unchanged); whatis(): label st: (S-REG-RELOAD); corpus 8/8
+- [x] grpck (7050, E707) -- exact: System III grpck.c with the WEGA sccsid, ccv0 $(PLZ), oldv7, libc-v1 with getpwnam 0_2 (ccv0); corpus 11/11
 - [ ] join (7102, E707)
 - [ ] comm (7110, E707)
 - [ ] cb (7190, E707)

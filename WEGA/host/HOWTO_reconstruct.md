@@ -79,7 +79,10 @@ corpus runs.
       user (the number in front), so the order that keeps them all and fits the new program is read off there (programs newer
       than the table: the Makefile comment, libcplace.py); one change, then the build of all users.
       The names libcplace gives are those of the fit: members that are equal with their constants masked (getpwuid and
-      getgrgid 0_1) can stand for each other; the reference of the program decides which one it links. An old version of a
+      getgrgid 0_1, index and strchr) can stand for each other; the reference of the program decides which one it links,
+      so an order conflict that libcplace or the table shows for such a member is checked with `nm` of a trial build first.
+      In `host/LIBC_MEMBERS.md` the library column can name several libraries (`libtermlib-v1.a, libc-v11.a`; ex is there
+      as bin/edit). An old version of a
       libPW member goes to `src/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in
       front of `$(LIBPW)` lands in front of all libPW members. A module directory that holds only what is built is not in
       git and not in the copy of checkall: its rule makes it (`mkdir -p`).

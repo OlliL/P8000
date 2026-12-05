@@ -266,6 +266,8 @@ get
 delta
 expand
 col
+whatis
+grpck
 tabs
 line
 reset

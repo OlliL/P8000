@@ -1,0 +1,51 @@
+# The cases of the corpus of whatis (compare/whatis/corpus.py); the format: host/recon/casefile.py. whatis reads
+# /usr/lib/whatis of the tree (INSTALLED). Where an expectation comes from: man = whatis(1) of Berkeley, src =
+# src/cmd/whatis.c (2BSD). The exit status is not compared (RC_UNDEFINED).
+
+== found
+# man: the line of the name in /usr/lib/whatis
+-- case
+step: /usr/bin/whatis zmprint
+expect: output contains 'zmprint (1)'
+
+== not-found
+# src: a name without a line
+-- case
+step: /usr/bin/whatis nosuchname
+expect: output is 'nosuchname: not found\n'
+
+== two
+# man: several names
+-- case
+step: /usr/bin/whatis alias menu
+expect: output contains 'alias (1C)'
+
+== suffix
+# src: a name with a section suffix (.1) is cut
+-- case
+step: /usr/bin/whatis menu.5
+expect: output contains 'menu (5)'
+
+== path
+# src: a path: the last component
+-- case
+step: /usr/bin/whatis /usr/bin/zmprint
+expect: output contains 'zmprint'
+
+== case
+# src: the comparison ignores the case
+-- case
+step: /usr/bin/whatis ZMPRINT
+expect: output contains 'zmprint (1)'
+
+== usage
+# src: no argument
+-- case
+step: /usr/bin/whatis
+expect: output is '-- stderr\nwhatis name ...\n'
+
+== twice
+# src: a name given twice
+-- case
+step: /usr/bin/whatis menu menu
+expect: output contains 'menu (5)'

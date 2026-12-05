@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 69 | 3 | 2 | 28 | 43 |
+| [usr/bin](#usr-bin) | 145 | 73 | 3 | 2 | 24 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1111 | 3 | 2 | 29 | 52 |
+| **all** | 1197 | 1115 | 3 | 2 | 25 | 52 |
 
 <a id="root"></a>
 ## root
@@ -288,7 +288,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/checkcw` | binary E707 | `tmp/sys3/usr/src/cmd/checkcw.c` | sys3 | D12 -, D1 slots | - |
 | `usr/bin/checkeq` | binary E707 | `src/cmd/checkeq.c` | exact | ccv1 | libc-v3.a |
 | `usr/bin/code` | binary E707 | `src/cmd/code.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/col` | binary E707 | `tmp/sys3/usr/src/cmd/col.c` | sys3 | D12 -, D1 tight | - |
+| `usr/bin/col` | binary E707 | `src/cmd/col.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/comb` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/comm` | binary E707 | `tmp/sys3/usr/src/cmd/comm.c` | sys3 | D12 -, D1 loose | - |
 | `usr/bin/cpio` | binary E707 | `src/cmd/cpio.c` | exact | ccvm | libc.a |
@@ -319,7 +319,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/dosrmdir` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
 | `usr/bin/eqn` | binary E711 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/error` | binary E707 | `tmp/sys3/usr/src/cmd/sh/error.c` | sys3 | D12 old, D1 slots | - |
-| `usr/bin/expand` | binary E707 | `tmp/sys3/usr/src/cmd/sh/expand.c` | sys3 | D12 old, D1 tight | - |
+| `usr/bin/expand` | binary E707 | `src/cmd/expand.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/expr` | binary E707 | `tmp/sys3/usr/src/cmd/expr.c` | sys3 | D12 new?, D1 loose | - |
 | `usr/bin/false` | text | `src/cmd/false.sh` | exact | - | - |
 | `usr/bin/fgrep` | binary E707 | `tmp/sys3/usr/src/cmd/fgrep.c` | sys3 | D12 new?, D1 loose | - |
@@ -327,7 +327,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/get` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v9.a, libPW.a |
 | `usr/bin/getNAME` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/getopt` | binary E707 | `src/cmd/getopt.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/grpck` | binary E707 | `tmp/sys3/usr/src/cmd/grpck.c` | sys3 | D12 old?, D1 tight | - |
+| `usr/bin/grpck` | binary E707 | `src/cmd/grpck.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/head` | binary E707 | - | todo | D12 old?, D1 loose | - |
 | `usr/bin/help` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/hyphen` | binary E707 | `src/cmd/hyphen.c` | exact | ccv1 | libc-v4.a |
@@ -406,7 +406,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/vnews` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/wc` | binary E707 | `src/cmd/wc.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/what` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW.a |
-| `usr/bin/whatis` | binary E707 | `tmp/sys3/usr/src/graf/src/whatis.sh` | sys3 | D12 old, D1 tight | - |
+| `usr/bin/whatis` | binary E707 | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/whoami` | binary E707 | - | todo | D12 -, D1 loose | - |
 | `usr/bin/whois` | binary E707 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/xargs` | binary E707 | `src/cmd/xargs.c` | exact | ccv1 | libc-v4.a |
@@ -616,7 +616,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/uucp/uuclean` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uusetty` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uuxqt` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
-| `usr/lib/whatis` | text | `src/man` | exact | - | - |
+| `usr/lib/whatis` | text | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
 | `usr/lib/yaccpar` | text | `src/cmd/yacc` | exact | - | - |
 
 <a id="usr-sys"></a>

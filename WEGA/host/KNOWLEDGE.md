@@ -1362,6 +1362,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/usr/bin/val` | its own addq, remq, setkeep start at `pkt->p_q`, not `&pkt->p_q`: with an empty queue they read and write through the null pointer, the head of the queue lives at address 0 of the combined I&D space | kept | compare/val/SYSIII.md |
 | `/usr/bin/delta` | `perror("d_file")` on a write error of the d-file, but the delta goes on | kept | compare/delta/SYSIII.md |
 | `/usr/bin/expand` | the tab stops of a list are compared with `tabstops[nstops]`, the slot not yet set (2BSD), so a list that does not ascend is taken; main ends without exit (the corpus does not compare the status) | kept | compare/expand/SYSIII.md |
+| `/usr/bin/grpck` | a group without members (the last field empty) is reported as "Null login name"; the messages go to stderr, usage and "cannot open file" to stdout; main ends without exit (the corpus does not compare the status) | kept | compare/grpck/findings.json |
 
 ## Quirks fixed in the shipped build
 

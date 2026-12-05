@@ -1,0 +1,107 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/whatis",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "whatis.c",
+   "orig": "0x0042",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "whatis": {
+   "file": "whatis.c",
+   "orig": "0x00c2",
+   "size_orig": 176,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "unreferenced label st: in front of the first statement: ccv0 reads argv from its frame home there (OLD_D3K), as the original",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "match": {
+   "file": "whatis.c",
+   "orig": "0x0172",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00c2"
+   ]
+  },
+  "lmatch": {
+   "file": "whatis.c",
+   "orig": "0x0208",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0172"
+   ]
+  },
+  "blklen": {
+   "file": "whatis.c",
+   "orig": "0x0284",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00c2"
+   ]
+  },
+  "trim": {
+   "file": "whatis.c",
+   "orig": "0x029c",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "any": {
+   "file": "whatis.c",
+   "orig": "0x0328",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x029c"
+   ]
+  }
+ }
+}

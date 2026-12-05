@@ -1,0 +1,72 @@
+# The cases of the corpus of grpck (compare/grpck/corpus.py); the format: host/recon/casefile.py. The login names are
+# looked up in /etc/passwd of the tree. Where an expectation comes from: man = /usr/man/man1/grpck.1 (pwck(1M)), src =
+# src/cmd/grpck.c. The exit status is not compared (RC_UNDEFINED).
+
+== good
+# man: a correct file: no output
+system::0:wega
+other::1:wega,bin
+-- case
+expect: output is ''
+
+== empty-list
+# src: a group without members is a null login name (the last field is empty)
+system::0:
+-- case
+expect: output contains 'Null login name'
+
+== fields
+# src: too many or too few fields
+system::0
+other::1:root:x
+-- case
+expect: output contains 'Too many/few fields'
+
+== no-name
+# src: an empty group name
+::5:root
+-- case
+expect: output contains 'No group name'
+
+== bad-name
+# src: characters other than lower case and digits in the name
+gr\001p::5:wega
+-- case
+expect: output contains 'Bad character(s) in group name'
+
+== bad-gid
+# src: a GID with a letter, a GID out of range
+g1::5x:
+g2::70000:
+-- case
+expect: output contains 'Invalid GID'
+
+== null-login
+# src: an empty login name in the list
+g::5:wega,,bin
+-- case
+expect: output contains 'Null login name'
+
+== unknown-login
+# src: a login name not in /etc/passwd
+g::5:nosuchuser
+-- case
+expect: output contains 'Logname not found in password file'
+
+== default-file
+# man: without an argument /etc/group of the tree (its groups have no members: null login names)
+-- case
+step: grpck
+expect: output contains 'adm::4:'
+
+== no-file
+# src: a file that does not open
+-- case
+step: grpck nosuch
+expect: output contains 'cannot open file nosuch'
+
+== usage
+# src: more than one argument
+-- case
+step: grpck a b
+expect: output contains 'usage:'
