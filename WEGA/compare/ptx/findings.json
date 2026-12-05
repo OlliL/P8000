@@ -1,0 +1,182 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/ptx",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "ptx.c",
+   "orig": "0x0042",
+   "size_orig": 1098,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "msg": {
+   "file": "ptx.c",
+   "orig": "0x048c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x04aa"
+   ]
+  },
+  "diag": {
+   "file": "ptx.c",
+   "orig": "0x04aa",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0848"
+   ]
+  },
+  "getline": {
+   "file": "ptx.c",
+   "orig": "0x04bc",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmpline": {
+   "file": "ptx.c",
+   "orig": "0x05a2",
+   "size_orig": 258,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmpword": {
+   "file": "ptx.c",
+   "orig": "0x06a4",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05a2"
+   ]
+  },
+  "putline": {
+   "file": "ptx.c",
+   "orig": "0x070c",
+   "size_orig": 316,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05a2"
+   ]
+  },
+  "getsort": {
+   "file": "ptx.c",
+   "orig": "0x0848",
+   "size_orig": 784,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "rtrim": {
+   "file": "ptx.c",
+   "orig": "0x0b58",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0848"
+   ]
+  },
+  "ltrim": {
+   "file": "ptx.c",
+   "orig": "0x0be2",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0848"
+   ]
+  },
+  "putout": {
+   "file": "ptx.c",
+   "orig": "0x0c6e",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0848"
+   ]
+  },
+  "onintr": {
+   "file": "ptx.c",
+   "orig": "0x0cca",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "hash": {
+   "file": "ptx.c",
+   "orig": "0x0ce0",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x05a2"
+   ]
+  },
+  "storeh": {
+   "file": "ptx.c",
+   "orig": "0x0de8",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

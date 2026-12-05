@@ -1,0 +1,169 @@
+# The cases of the corpus of ptx (compare/ptx/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/ptx.1, src = src/cmd/ptx.c. ptx sorts through /bin/sort in /tmp; exit 0 (main ends
+# without exit: RC_UNDEFINED), 1 on a message.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== default
+# man: every word of a line once in front (the words of /usr/lib/cref/eign of WEGA left out: "the")
+the quick fox
+-- case
+step: ptx t.in
+expect: output contains '.xx "'
+
+== default-ignore
+# src (WEGA): the default ignore file is /usr/lib/cref/eign: "the" is not a key
+the fox
+-- case
+step: ptx t.in
+expect: output contains 'fox'
+
+== ignore-file
+# man: -i file: the words of the file are left out
+alpha beta
+-- ign
+beta
+-- case
+step: ptx -i ign t.in
+expect: output contains 'alpha'
+
+== only-file
+# man: -o file: only the words of the file are keys
+alpha beta gamma
+-- only
+gamma
+-- case
+step: ptx -o only t.in
+expect: output contains 'gamma'
+
+== fold
+# man: -f folds upper and lower case in the sort
+Beta alpha
+-- ign
+-- case
+step: ptx -f -i ign t.in
+expect: output contains 'alpha'
+
+== troff-width
+# man: -t: the line length 100 for the phototypesetter
+alpha beta
+-- ign
+-- case
+step: ptx -t -i ign t.in
+expect: output contains 'alpha'
+
+== width
+# man: -w n: the line length n
+alpha beta gamma delta
+-- ign
+-- case
+step: ptx -w 30 -i ign t.in
+expect: output contains '.xx'
+
+== gap
+# man: -g n: the gap between the parts
+alpha beta
+-- ign
+-- case
+step: ptx -g 5 -i ign t.in
+expect: output contains '.xx'
+
+== reference
+# man: -r: the first word of a line is a reference, kept apart
+ref1 alpha beta
+-- ign
+-- case
+step: ptx -r -i ign t.in
+expect: output contains 'ref1'
+
+== break-chars
+# man: -b file: the characters of the file break words
+alpha-beta
+-- brk
+-
+-- ign
+-- case
+step: ptx -b brk -i ign t.in
+expect: output contains 'beta'
+
+== output-file
+# man: the second name is the output file
+alpha
+-- ign
+-- case
+step: ptx -i ign t.in out
+step: cat out
+expect: output contains 'alpha'
+
+== stdin
+# man: without a file the standard input
+alpha
+-- ign
+-- case
+step: ptx -i ign
+stdin: t.in
+expect: output contains 'alpha'
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== wrong-width
+# src: -w 0
+alpha
+-- case
+step: ptx -w 0 t.in
+expect: output contains 'Wrong width: 0'
+
+== truncated
+# src: a width above 200
+alpha
+-- ign
+-- case
+step: ptx -w 300 -i ign t.in
+expect: output contains 'Lines truncated to 200 chars.'
+
+== only-and-ignore
+# src: -i after -o
+-- ign
+-- case
+step: ptx -o ign -i ign t.in
+expect: output contains 'Only file already given.'
+
+== ignore-and-only
+# src: -o after -i
+-- ign
+-- case
+step: ptx -i ign -o ign t.in
+expect: output contains 'Ignore file already given'
+
+== illegal-argument
+# src: an unknown option goes on
+alpha
+-- ign
+-- case
+step: ptx -z -i ign t.in
+expect: output contains 'Illegal argument: z'
+
+== too-many-names
+# src: three file names
+-- case
+step: ptx a b c
+expect: output contains 'Too many filenames'
+
+== cannot-open-input
+# src: the input cannot be opened
+-- ign
+-- case
+step: ptx -i ign nosuch
+expect: output contains 'Cannot open data:  nosuch'
+
+== cannot-open-ignore
+# src: the ignore file cannot be opened
+-- case
+step: ptx -i nosuch t.in
+expect: output contains 'Cannot open  file nosuch'
+
+== cannot-open-output
+# src: the output file cannot be opened
+-- case
+step: ptx t.in nodir/out
+expect: output contains 'Cannot open output file: nodir/out'
