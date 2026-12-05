@@ -8,6 +8,7 @@ OWN_LIM = 0x2272    # the own code ends here (the last ret of yyparse); fopen of
 ORIG_LIM = 0x10000  # the original is stripped
 OWN_OBJ = r'^(crt0|cpp|cpy)'
 MODULES = ['cpp', 'cpy']
+MODCAS = {'cpp': ['-H']}   # $(PLZ) of the rule of cpp.o (src/cmd/cc/cpp/Makefile): the symbols in PLZ order
 TABLES = []
 D18 = True
 COMBINED = True    # code and data together (strictcmp.py)

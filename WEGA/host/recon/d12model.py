@@ -186,7 +186,8 @@ def main():
             src = [re.sub(r'^(_\w+):$', r'\1::', l) if k + 1 < len(src) and src[k + 1].strip() == '{' else l
                    for k, l in enumerate(src)]
         open(os.path.join(work, m + '_old.s'), 'w').write('\n'.join(rewrite(src)) + '\n')
-        run([CAS, '-u', '-o', m + '.o', m + '_old.s'], work)
+        # MODCAS: options of the old cas per module (-H: the PLZ symbol order, $(PLZ) = -:a-H of a rule; OLDCC.md)
+        run([CAS, '-u'] + list(getattr(CFG, 'MODCAS', {}).get(m, [])) + ['-o', m + '.o', m + '_old.s'], work)
     run(CFG.model_link(work, [m + '.o' for m in CFG.MODULES]), work)
     o = SOut(open(CFG.MODEL_OUT, 'rb').read())
     g = SOut(open(os.path.join(CFG.ROOT, CFG.ORIG_BIN), 'rb').read())
