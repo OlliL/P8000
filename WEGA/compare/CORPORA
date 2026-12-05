@@ -254,6 +254,16 @@ pwck
 crypt
 checkeq
 what
+help
+val
+bdiff
+unget
+comb
+rmchg
+prs
+admin
+get
+delta
 tabs
 line
 reset

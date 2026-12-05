@@ -57,6 +57,7 @@ TERMLIB = ../lib/libtermlib/build/nonseg/libtermlib.a
 LIBC_V12 = ../lib/libc-v12.a
 LIBC_V13 = ../lib/libc-v13.a
 LIBPW = ../lib/libPW/build/nonseg/libPW.a
+LIBPW_V1 = ../lib/libPW-v1.a
 
 PROGS = ar
 
@@ -80,7 +81,7 @@ SHIPFLAGS = -O -DSHIPPED
 # SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
 # line, so every sub-make has it)
 SHIP =
-SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCV1J=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
+SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCV1J=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
 
 shipped:
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(PROGS) $(FILES) $(SIMPLE) $(SHIPCC) LIBC=/lib/libc.a
@@ -106,7 +107,7 @@ shipped:
 		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all '$(SHIPCC)' $$X) || exit 1 ; \
 	done
 
-/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a:
+/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a:
 
 subdirs:
 	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
@@ -563,14 +564,12 @@ dd.o: dd.c
 	$(CCV1R) $(CFLAGS) $(OLDV7) -c dd.c
 dd: crt0-dd.o dd.o $(LIBC_V13)
 	$(LD) -e start -o $@ crt0-dd.o dd.o $(LIBC_V13)
-# regcmp: System III regcmp.c (char %s[] = {, the WEGA sccsid), ccv1; the regcmp of libPW in it is the source of the
+# regcmp: System III regcmp.c (char %s[] = {, the WEGA sccsid), ccv1; libPW-v1.a: its regcmp 0_1 is the source of the
 # libPW member (../lib/libPW/regcmp.c) built by ccv1l, the compiler of lex (host/OLDCC.md, v1l)
 regcmp.o: regcmp.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c regcmp.c
-regcmppw.o: ../lib/libPW/regcmp.c
-	mkdir -p regcmppw.d ; cd regcmppw.d ; $(CCV1L) $(CFLAGS) -c ../../lib/libPW/regcmp.c ; mv regcmp.o ../regcmppw.o
-regcmp: crt0-regcmp.o regcmp.o regcmppw.o $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-regcmp.o regcmp.o regcmppw.o $(LIBPW) $(LIBC_V4)
+regcmp: crt0-regcmp.o regcmp.o $(LIBPW_V1) $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-regcmp.o regcmp.o $(LIBPW_V1) $(LIBC_V4)
 # who: System III who.c with -g (the group) and the WEGA messages, ccvm and libc
 who.o: who.c
 	$(CCVM) $(CFLAGS) -c who.c
@@ -1026,8 +1025,7 @@ install: $(PROGS) $(FILES) $(SIMPLE)
 	cp checkeq $(PREFIX)/usr/bin/checkeq ; $(STRIP) $(PREFIX)/usr/bin/checkeq ; chmod 751 $(PREFIX)/usr/bin/checkeq
 
 clean:
-	rm -f $(PROGS) $(FILES) $(CLEANFILES) $(SIMPLE) regcmppw.o
-	rm -rf regcmppw.d
+	rm -f $(PROGS) $(FILES) $(CLEANFILES) $(SIMPLE)
 	rm -f gld.o egrep.o egrep.c nm.o file.o stty.o ls.o login.o ttytype.o
 	rm -f mv.o rm.o rmdir.o write.o size.o strip.o ranlib.o sum.o pr.o cpio.o clist.o cat.o echo.o cmp.o chmod.o chgrp.o chown.o pwd.o kill.o sleep.o tail.o uname.o tee.o du.o env.o nohup.o gets.o sort.o touch.o grep.o nl.o su.o mkdir.o find.o mkstr.o unlink.o link.o chroot.o clri.o devnm.o dcheck.o setmnt.o update.o cron.o umount.o wall.o mknod.o labelit.o ncheck.o mount.o getty.o gttytype.o mkfs.o init.o fsdb.o fsck.o icheck.o setlp.o kdb.o ttyconfig.o chmog.o datem.o ugetty.o shut.o upkeep.o calprog.o makekey.o atrun.o diff3prog.o diffh.o reset.o line.o tabs.o cut.o xstr.o paste.o tty.o xargs.o getopt.o cal.o pcat.o code.o wc.o logname.o banner.o unpack.o mesg.o split.o hyphen.o pwck.o crypt.o checkeq.o
 	rm -f crt0-sync.o crt0-ar.o crt0-mv.o crt0-rm.o crt0-rmdir.o crt0-write.o crt0-size.o crt0-strip.o crt0-ranlib.o crt0-sum.o crt0-pr.o crt0-cpio.o crt0-clist.o crt0-cat.o crt0-echo.o crt0-cmp.o crt0-chmod.o crt0-chgrp.o crt0-chown.o crt0-pwd.o crt0-kill.o crt0-sleep.o crt0-tail.o crt0-uname.o crt0-tee.o crt0-du.o crt0-env.o crt0-nohup.o crt0-gets.o crt0-sort.o crt0-touch.o crt0-grep.o crt0-nl.o crt0-su.o crt0-mkdir.o crt0-find.o crt0-mkstr.o crt0-unlink.o crt0-link.o crt0-chroot.o crt0-clri.o crt0-devnm.o crt0-dcheck.o crt0-setmnt.o crt0-update.o crt0-cron.o

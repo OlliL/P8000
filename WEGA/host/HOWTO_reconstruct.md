@@ -78,6 +78,11 @@ corpus runs.
       generated. A move of members is derived, not tried: `host/LIBC_MEMBERS.md` gives the position of every member in every
       user (the number in front), so the order that keeps them all and fits the new program is read off there (programs newer
       than the table: the Makefile comment, libcplace.py); one change, then the build of all users.
+      The names libcplace gives are those of the fit: members that are equal with their constants masked (getpwuid and
+      getgrgid 0_1) can stand for each other; the reference of the program decides which one it links. An old version of a
+      libPW member goes to `src/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in
+      front of `$(LIBPW)` lands in front of all libPW members. A module directory that holds only what is built is not in
+      git and not in the copy of checkall: its rule makes it (`mkdir -p`).
       A member that no source or compiler gives (a frame no compiler makes, a size no version has) is cut from the original
       as assembler (nonsegmented): `WEGA=tmp/wega31_root python3 host/tools/unlink.py SPEC PROG OUTDIR OWNOBJ.o`. Run it on
       a scratch copy of the module directories of `src/lib/oldlibc` (OUTDIR); OWNOBJ.o may be a dummy crt0.o with `noown`.

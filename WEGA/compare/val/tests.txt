@@ -1,0 +1,133 @@
+# The cases of the corpus of val (compare/val/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/val.c and lib/. The messages go to stderr; the exit status is compared.
+
+== valid
+# man: a valid file: status 0, no output
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/val s.a
+expect: output is ''
+
+== rsid
+# man: -r a SID that exists
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/val -r1.1 s.a
+expect: output is ''
+
+== rsid-missing
+# man: -r a SID that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/val -r1.9 s.a
+expect: output contains 'nonexistent'
+
+== type
+# man: -y the type flag
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/admin -fttext s.a
+step: /usr/bin/val -ytext s.a
+step: /usr/bin/val -yother s.a
+expect: output contains '-y mismatch'
+
+== module
+# man: -m the module flag
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/val -mb s.a
+expect: output contains '-m mismatch'
+
+== not-sccs
+# man: not an SCCS file
+-- a
+one
+two
+-- case
+step: /usr/bin/val a
+expect: output contains 'file not SCCS'
+
+== missing
+# man: a file that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/val s.x
+expect: output contains "can't open file"
+
+== corrupted
+# man: a corrupted file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+host: chmod 644 s.a
+host: python3 -c "s=open('s.a','rb').read();open('s.a','wb').write(s[:2]+b'00000'+s[7:])"
+step: /usr/bin/val s.a
+expect: output contains 'corrupted'
+
+== stdin
+# man: - reads the arguments from the standard input
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+host: printf 's.a\n-r1.9 s.a\n' > l
+step: /usr/bin/val -
+stdin: l
+
+== no-file
+# src: no file
+-- a
+one
+two
+-- case
+step: /usr/bin/val

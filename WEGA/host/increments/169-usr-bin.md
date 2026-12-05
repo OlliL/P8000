@@ -112,7 +112,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] comm (7110, E707)
 - [ ] cb (7190, E707)
 - [ ] checkcw (7472, E707)
-- [ ] help (8076, E707)
+- [x] help (8076, E707) -- exact: System III sccs/src/help.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 6/6
 - [ ] fgrep (8954, E707)
 - [ ] id (9030, E707)
 - [ ] tsort (9264, E707)
@@ -121,9 +121,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] pack (9888, E707)
 - [ ] man (9894, E707)
 - [ ] sdiff (10064, E707)
-- [ ] val (10436, E707)
+- [x] val (10436, E707) -- exact: System III sccs/src/val.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 10/10
 - [ ] prof (10744, E707)
-- [ ] bdiff (10948, E707)
+- [x] bdiff (10948, E707) -- exact: System III sccs/src/bdiff.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 8/8
 - [ ] expr (11342, E707)
 - [ ] csplit (11834, E707)
 - [ ] timex (13198, E707)
@@ -132,16 +132,16 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] ct (15610, E707)
 - [ ] cu (16606, E707)
 - [ ] deroff (18760, E707)
-- [ ] unget (19352, E707); a copy of sact (rule 3 of 161: ln/cp, no program of its own)
-- [ ] comb (21326, E707)
+- [x] unget (19352, E707) -- exact: System III sccs/src/unget.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; sact is a link of it; corpus 9/9
+- [x] comb (21326, E707) -- exact: System III sccs/src/comb.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 9/9
 - [ ] error (23850, E707)
 - [ ] acctcom (24880, E707)
-- [ ] rmchg (25488, E707); a copy of cdc (rule 3 of 161: ln/cp, no program of its own)
-- [ ] prs (25864, E707)
-- [ ] admin (26502, E707)
+- [x] rmchg (25488, E707) -- exact: System III sccs/src/rmchg.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; cdc and rmdel are links of it; corpus 8/8
+- [x] prs (25864, E707) -- partial: System III sccs/src/prs.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; printflags open (popt keeps the _flsbuf block behind; findings.json); corpus 10/10
+- [x] admin (26502, E707) -- exact: System III sccs/src/admin.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 19/19
 - [ ] lpr (28762, E711)
-- [ ] get (30466, E707)
-- [ ] delta (32524, E707)
+- [x] get (30466, E707) -- exact: System III sccs/src/get.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, the shipped libPW, libc-v9 (07/83); corpus 16/16
+- [x] delta (32524, E707) -- exact: System III sccs/src/delta.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 11/11
 
 ### todo, a possible source in the archive (24: see "Templates in the unix-history-archive" below)
 - [ ] users (5844, E707) -> [3BSD](#3bsd)
@@ -159,7 +159,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] whois (14384, E707) -> [4.1cBSD](#41cbsd)
 - [ ] sed (16734, E707) -> [V7](#v7)
 - [ ] ctags (18462, E707) -> [3BSD](#3bsd)
-- [ ] rmdel (25488, E707); a copy of cdc (rule 3 of 161: ln/cp, no program of its own) -> [PWB1](#pwb1)
+- [x] rmdel (25488, E707) -- exact: a link of rmchg (src/cmd/sccs)
 - [ ] neqn (27314, E711) -> [V7](#v7)
 - [ ] eqn (30016, E711) -> [V7](#v7)
 - [ ] tbl (36424, E711) -> [V7](#v7)
@@ -182,9 +182,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] flow (16192, E707)
 - [ ] zmprint (16796, E711)
 - [ ] str (18082, E707)
-- [ ] sact (19352, E707)
+- [x] sact (19352, E707) -- exact: a link of unget (src/cmd/sccs)
 - [ ] vnews (22772, E707)
-- [ ] cdc (25488, E707)
+- [x] cdc (25488, E707) -- exact: a link of rmchg (src/cmd/sccs)
 - [ ] vls (25886, E707)
 - [ ] xq (27214, E711)
 - [ ] nq (28762, E711); a copy of lpr (rule 3 of 161: ln/cp, no program of its own)

@@ -1,0 +1,142 @@
+# The cases of the corpus of prs (compare/prs/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/prs.c and lib/. The messages go to stderr; the exit status is compared.
+
+== default
+# man: the default data specification
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs s.a
+expect: output contains ':Dt:'
+
+== keywords
+# man: -d with data keywords
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs -d":I: :P: :C:" s.a
+expect: output is '1.2 wega second\n\n'
+
+== rsid
+# man: -r a delta
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs -r1.1 -d":I:" s.a
+expect: output is '1.1\n'
+
+== later
+# man: -l the later deltas, -e the earlier
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs -r1.1 -l -d":I:" s.a
+step: /usr/bin/prs -r1.2 -e -d":I:" s.a
+expect: output contains '1.1'
+
+== all
+# man: -a with the removed deltas
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs -a -d":I: :DT:" s.a
+expect: output contains '1.2 :DT:'
+
+== flags
+# src: printflags (:FL:)
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/admin -fb -fqx -fmm -ftt -fv -fn -fj -fi -fc5 -ff1 -fd1.1 -fl1 s.a
+step: /usr/bin/prs -d":FL:" s.a
+expect: output is ':FL:\n'
+
+== body
+# src: :BD: the body, :GB: the gotten body
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs -d":BD:" s.a
+step: /usr/bin/prs -r1.1 -d":GB:" s.a
+expect: output is ':GB:\n'
+
+== nonexistent
+# src: a SID that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs -r1.7 s.a
+expect: output contains '(prs1)'
+
+== invalid
+# src: an invalid SID
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/prs -r1.0.1 s.a
+expect: output contains '(co8)'
+
+== no-file
+# src: no file
+-- a
+one
+two
+-- case
+step: /usr/bin/prs
+expect: output contains '(cm3)'

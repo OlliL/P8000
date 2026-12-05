@@ -1,0 +1,222 @@
+# The cases of the corpus of get (compare/get/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/get.c and lib/. The messages go to stderr; the exit status is compared.
+
+== get
+# man: the newest version
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get s.a
+host: cat a
+expect: output contains 'three'
+
+== print
+# man: -p to the standard output
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -p s.a
+expect: output contains 'TWO'
+
+== rsid
+# man: -r a version
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -p -r1.1 s.a
+expect: output contains 'two'
+
+== edit
+# man: -e for editing (p-file)
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+host: cat p.a
+expect: output contains '1.2 1.3'
+
+== keywords
+# man: the keywords expanded (%M% %I% %W%)
+-- a
+one
+two
+-- case
+host: python3 -c "open('a','w').write('%M% %I% %W% %Z%\\n')"
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -p s.a
+expect: output contains 'a 1.1'
+
+== no-keywords
+# man: -k leaves the keywords
+-- a
+one
+two
+-- case
+host: python3 -c "open('a','w').write('%M% %I%\\n')"
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -p -k s.a
+expect: output contains '%M%'
+
+== silent
+# man: -s no report
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -s -p s.a
+
+== lines
+# man: -l the l-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -l s.a
+host: cat l.a
+
+== g-and-l
+# src: -g -l (WEGA: the l-file without the g-file)
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -g -l s.a
+host: cat l.a
+
+== module
+# man: -m the SID of each line, -n the module name
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -p -m -n s.a
+expect: output contains '1.2'
+
+== nonexistent
+# src: a SID that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -p -r3.1 s.a
+expect: output contains '(ge5)'
+
+== writable
+# src: a writable g-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+host: touch a; chmod 644 a
+step: /usr/bin/get s.a
+expect: output contains '(ge4)'
+
+== e-and-m
+# src: -e with -m
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e -m s.a
+expect: output contains '(ge3)'
+
+== e-and-n
+# src: -e with -n (WEGA)
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e -n s.a
+expect: output contains '(ge23)'
+
+== edited
+# src: being edited
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/get -e s.a
+expect: output contains '(ge4)'
+
+== no-file
+# src: no file
+-- a
+one
+two
+-- case
+step: /usr/bin/get
+expect: output contains '(cm3)'

@@ -1,0 +1,81 @@
+# The cases of the corpus of bdiff (compare/bdiff/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/bdiff.c and lib/. The messages go to stderr; the exit status is compared.
+
+== diff
+# man: the output of diff
+-- a
+one
+two
+-- case
+host: printf "one\nTWO\nthree\n" > b
+step: /usr/bin/bdiff a b
+expect: output contains '> TWO'
+
+== same
+# man: equal files: no output
+-- a
+one
+two
+-- case
+host: cp a b
+step: /usr/bin/bdiff a b
+expect: output is ''
+
+== segment
+# man: n the segment size
+-- a
+one
+two
+-- case
+host: seq 1 50 > a; seq 1 50 | sed s/7/X/ > b
+step: /usr/bin/bdiff a b 10
+expect: output contains 'X'
+
+== silent
+# man: -s no diagnostics
+-- a
+one
+two
+-- case
+step: /usr/bin/bdiff a nosuch -s
+
+== arg-count
+# src: one argument
+-- a
+one
+two
+-- case
+step: /usr/bin/bdiff a
+expect: output contains '(bd1)'
+
+== both-stdin
+# src: both files -
+-- a
+one
+two
+-- case
+step: /usr/bin/bdiff - -
+expect: output contains '(bd2)'
+
+== limit
+# src: a non-numeric limit
+-- a
+one
+two
+-- case
+host: cp a b
+step: /usr/bin/bdiff a b x
+expect: output contains '(bd4)'
+
+== stdin
+# man: - is the standard input
+-- a
+one
+two
+-- case
+host: printf "one\nthree\n" > b
+step: /usr/bin/bdiff - b
+stdin: a
+expect: output contains '< two'

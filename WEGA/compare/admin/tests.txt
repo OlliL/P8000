@@ -1,0 +1,210 @@
+# The cases of the corpus of admin (compare/admin/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/admin.c and lib/. The messages go to stderr; the exit status is compared.
+
+== new
+# man: -n -i: a new SCCS file from the text
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/prs -d":I:" s.a
+expect: output is '1.1\n'
+
+== new-empty
+# man: -n without -i: an empty file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n s.b
+step: /usr/bin/prs -d":I:" s.b
+expect: output is '1.1\n'
+
+== release
+# man: -r the release of the first delta
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia -r3 s.a
+step: /usr/bin/prs -d":I:" s.a
+expect: output is '3.1\n'
+
+== text
+# man: -t the descriptive text
+-- a
+one
+two
+-- case
+host: printf "about it\n" > t
+step: /usr/bin/admin -n -ia -tt s.a
+host: cat s.a
+expect: output contains 'about it'
+
+== flags
+# man: -f sets flags, -d deletes them
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -fb -fqhello -fmmod -fttyp -fv s.a
+step: /usr/bin/prs -d":Q: :M: :Y:" s.a
+step: /usr/bin/admin -dq s.a
+step: /usr/bin/prs -d":Q:" s.a
+
+== users
+# man: -a adds, -e erases login names
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -aroot -abin s.a
+step: /usr/bin/admin -ebin s.a
+host: cat s.a
+expect: output contains 'root'
+
+== comment
+# man: -y the comment of the first delta
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia -y"first one" s.a
+step: /usr/bin/prs -d":C:" s.a
+expect: output contains 'first one'
+
+== check
+# man: -h checks the structure
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/admin -h s.a
+expect: output is ''
+
+== checksum
+# man: -z recomputes the checksum
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+host: chmod 644 s.a
+host: python3 -c "import re;s=open('s.a','rb').read();open('s.a','wb').write(s[:2]+b'00000'+s[7:])"
+step: /usr/bin/admin -h s.a
+step: /usr/bin/admin -z s.a
+step: /usr/bin/admin -h s.a
+expect: output is ''
+
+== exists
+# src: -n on an existing file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -n s.a
+expect: output contains '(ad19)'
+
+== not-exist
+# src: a file that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -fb s.x
+expect: output contains '(ad20)'
+
+== no-file
+# src: no file argument
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n
+expect: output contains '(cm3)'
+
+== not-sccs
+# src: a name without s.
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia a.b
+expect: output contains '(co1)'
+
+== d-with-n
+# src: -d with -n
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -dq s.a
+expect: output contains '(ad18)'
+
+== bad-flag
+# src: an unknown flag
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -fz s.a
+expect: output contains 'unknown flag'
+
+== twice
+# src: a key letter twice
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -n s.a
+expect: output contains '(cm2)'
+
+== floor
+# src: the floor flag out of range
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -ff0 s.a
+expect: output contains '(ad23)'
+
+== ceiling
+# src: the ceiling flag not numeric
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -fcx s.a
+expect: output contains '(ad24)'
+
+== i-directory
+# src: -i names a directory
+-- a
+one
+two
+-- case
+host: mkdir d
+step: /usr/bin/admin -n -id s.a
+expect: output contains '(ad29)'

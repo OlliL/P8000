@@ -199,6 +199,17 @@
 /zsc/chkout
 /zsc/chkin
 /sccs/what
+/sccs/admin
+/sccs/bdiff
+/sccs/comb
+/sccs/delta
+/sccs/get
+/sccs/help
+/sccs/prs
+/sccs/rmchg
+/sccs/unget
+/sccs/val
+/sccs/lib/comobj.a
 /remote/getfile
 /remote/local
 /remote/putfile

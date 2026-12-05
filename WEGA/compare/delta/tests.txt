@@ -1,0 +1,134 @@
+# The cases of the corpus of delta (compare/delta/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/delta.c and lib/. The messages go to stderr; the exit status is compared.
+
+== delta
+# man: a new delta from the g-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+expect: output contains '1.2'
+
+== no-change
+# man: a delta without changes
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+step: /usr/bin/delta -y"none" s.a
+expect: output contains '0 inserted'
+
+== keep
+# man: -n keeps the g-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'x\n' > a
+step: /usr/bin/delta -n -y"x" s.a
+expect: output contains '1.2'
+
+== silent
+# man: -s no report
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'x\n' > a
+step: /usr/bin/delta -s -y"x" s.a
+expect: output is ''
+
+== diffs
+# man: -p prints the differences
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nthree\n' > a
+step: /usr/bin/delta -p -y"p" s.a
+expect: output contains '< two'
+
+== not-edited
+# src: no p-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/delta -y"x" s.a
+expect: output contains '(ut4)'
+
+== wrong-r
+# src: -r not in the p-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+step: /usr/bin/delta -r1.5 -y"x" s.a
+expect: output contains '(de2)'
+
+== mrs-not-allowed
+# src: -m without the v flag
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+step: /usr/bin/delta -m12 -y"x" s.a
+expect: output contains '(de8)'
+
+== soh
+# src: a line that starts with SOH
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf '\001x\n' > a
+step: /usr/bin/delta -y"x" s.a
+expect: output contains '(de14)'
+
+== no-file
+# src: no file
+-- a
+one
+two
+-- case
+step: /usr/bin/delta
+expect: output contains '(cm3)'
+
+== unknown
+# src: an unknown key letter
+-- a
+one
+two
+-- case
+step: /usr/bin/delta -z s.a
+expect: output contains '(cm1)'

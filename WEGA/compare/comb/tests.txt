@@ -1,0 +1,122 @@
+# The cases of the corpus of comb (compare/comb/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/comb.c and lib/. The messages go to stderr; the exit status is compared.
+
+== all
+# man: a shell procedure that rebuilds the file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/comb s.a
+expect: output contains 'get'
+
+== oldest
+# man: -o, -s
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/comb -o -s s.a
+
+== p-sid
+# man: -p the oldest delta kept
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/comb -p1.1 s.a
+expect: output contains 'admin'
+
+== c-list
+# man: -c the list of deltas kept
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/comb -c1.1,1.2 s.a
+expect: output contains 'delta'
+
+== p-and-c
+# src: -p and -c
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/comb -p1.1 -c1.2 s.a
+expect: output contains '(cb2)'
+
+== no-sid
+# src: -p of a sid that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/comb -p1.5 s.a
+expect: output contains '(cb3)'
+
+== p-file
+# src: the file is being edited
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/comb s.a
+expect: output contains '(cb1)'
+
+== no-file
+# src: no file
+-- a
+one
+two
+-- case
+step: /usr/bin/comb
+expect: output contains '(cm3)'
+
+== unknown
+# src: an unknown key letter
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/comb -z s.a
+expect: output contains '(cm1)'

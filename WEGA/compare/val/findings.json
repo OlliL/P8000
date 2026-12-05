@@ -1,0 +1,303 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/val",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "src/val.c",
+   "orig": "0x0042",
+   "size_orig": 222,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "process": {
+   "file": "src/val.c",
+   "orig": "0x0120",
+   "size_orig": 446,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "validate": {
+   "file": "src/val.c",
+   "orig": "0x02de",
+   "size_orig": 504,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0120"
+   ]
+  },
+  "getdel": {
+   "file": "src/val.c",
+   "orig": "0x04d6",
+   "size_orig": 246,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ac6"
+   ]
+  },
+  "read_to": {
+   "file": "src/val.c",
+   "orig": "0x05cc",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de"
+   ]
+  },
+  "getval": {
+   "file": "src/val.c",
+   "orig": "0x0604",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0120"
+   ]
+  },
+  "report": {
+   "file": "src/val.c",
+   "orig": "0x062c",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0120"
+   ]
+  },
+  "invalid": {
+   "file": "src/val.c",
+   "orig": "0x06de",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de"
+   ]
+  },
+  "get_line": {
+   "file": "src/val.c",
+   "orig": "0x0740",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de",
+    "0x05cc",
+    "0x07e0",
+    "0x0ac6",
+    "0x0b98"
+   ]
+  },
+  "sinit": {
+   "file": "src/val.c",
+   "orig": "0x07ac",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de"
+   ]
+  },
+  "read_mod": {
+   "file": "src/val.c",
+   "orig": "0x07e0",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de"
+   ]
+  },
+  "addq": {
+   "file": "src/val.c",
+   "orig": "0x08b0",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e0"
+   ]
+  },
+  "remq": {
+   "file": "src/val.c",
+   "orig": "0x094c",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e0"
+   ]
+  },
+  "setkeep": {
+   "file": "src/val.c",
+   "orig": "0x099a",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x08b0",
+    "0x094c"
+   ]
+  },
+  "chkix": {
+   "file": "src/val.c",
+   "orig": "0x09f4",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x08b0"
+   ]
+  },
+  "do_delt": {
+   "file": "src/val.c",
+   "orig": "0x0ac6",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de"
+   ]
+  },
+  "getstats": {
+   "file": "src/val.c",
+   "orig": "0x0b98",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ac6"
+   ]
+  },
+  "auxf": {
+   "file": "lib/auxf.c",
+   "orig": "0x0bd0",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de"
+   ]
+  },
+  "imatch": {
+   "file": "../../lib/libPW/imatch.c",
+   "orig": "0x0c4e",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de"
+   ]
+  },
+  "repl": {
+   "file": "../../lib/libPW/repl.c",
+   "orig": "0x0c72",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x02de",
+    "0x04d6"
+   ]
+  },
+  "satoi": {
+   "file": "../../lib/libPW/satoi.c",
+   "orig": "0x0c8c",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de",
+    "0x07e0"
+   ]
+  },
+  "sname": {
+   "file": "../../lib/libPW/sname.c",
+   "orig": "0x0cbe",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02de",
+    "0x0bd0"
+   ]
+  },
+  "trnslat": {
+   "file": "../../lib/libPW/trnslat.c",
+   "orig": "0x0d28",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c72"
+   ]
+  },
+  "cat": {
+   "file": "../../lib/libPW/cat.c",
+   "orig": "0x0d72",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07ac",
+    "0x0bd0"
+   ]
+  },
+  "_cat": {
+   "file": "../../lib/libPW/cat.c",
+   "orig": "0x0da2",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0d72"
+   ]
+  },
+  "zero": {
+   "file": "../../lib/libPW/zero.c",
+   "orig": "0x0e0a",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07ac"
+   ]
+  }
+ }
+}

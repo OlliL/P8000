@@ -1356,6 +1356,11 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/usr/bin/cref` | the usage still names -a, -c, -e, which WEGA removed ("Unrecognized flag"); main ends with `exit()` without an argument: the status is what r7 holds: the address of tmp[4] of the last unlink, its low byte (10 after a list, measured; 210 in the shipped build, which links /lib/crt0.o without the stamp and moves the data), so the corpus has RC_UNDEFINED | kept | compare/cref/findings.json |
 | `/usr/bin/checkeq` | "Can't open" goes to stdout; a line of 600 characters or more is read in pieces (fgets of 599), each counted as a line; main ends without exit (the corpus does not compare the status) | kept | compare/checkeq/findings.json |
 | `/usr/bin/what` | "can't open" carries the number (26) of the SCCS message; main ends without exit (the corpus does not compare the status) | kept | compare/what/findings.json |
+| `/usr/bin/prs` | the two-letter data keywords (`:Dt:`, `:DL:`, `:DT:`, `:FL:`, `:FD:`, `:UN:`, `:GB:` ...) come out as they are, the default data specification too (`:Dt:\t:DL:`); the one-letter ones (`:I:`, `:P:`, `:C:`) are expanded (cause not traced; a guess: a two-character key compared as an int, the byte order of the PDP-11) | kept | compare/prs (default, all, flags, body) |
+| SCCS comobj `rdmod.c` (admin, comb, delta, get, prs, rmchg, unget) | chkix stops both its loops at `head->q_next`, the head node itself, so it returns 0 behind `apply` (no include/exclude messages); remq frees the head when `prev->q_next == pkt->p_q` | kept | src/cmd/sccs/lib/Makefile |
+| SCCS comobj `pf_ab.c` (delta, get, rmchg, unget) | frees the copy of the p-file line at its end, while `pf_ilist` and `pf_elist` point into it (read after the free; the allocator of libPW does not reuse it at once) | kept | src/cmd/sccs/lib/Makefile |
+| `/usr/bin/val` | its own addq, remq, setkeep start at `pkt->p_q`, not `&pkt->p_q`: with an empty queue they read and write through the null pointer, the head of the queue lives at address 0 of the combined I&D space | kept | compare/val/SYSIII.md |
+| `/usr/bin/delta` | `perror("d_file")` on a write error of the d-file, but the delta goes on | kept | compare/delta/SYSIII.md |
 
 ## Quirks fixed in the shipped build
 

@@ -1,0 +1,112 @@
+# The cases of the corpus of rmchg (compare/rmchg/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/rmchg.c (rmdel, cdc) and lib/. The messages go to stderr; the exit status is compared.
+
+== rmdel
+# man: rmdel removes the newest delta
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/rmdel -r1.2 s.a
+host: cat s.a
+expect: output contains 'd R 1.2'
+
+== cdc
+# man: cdc changes the comment
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/cdc -r1.2 -y"new comment" s.a
+step: /usr/bin/prs -r1.2 -d":C:" s.a
+expect: output contains 'new comment'
+
+== rmchg
+# src: the name rmchg: bad invocation
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/rmchg -r1.2 s.a
+
+== not-leaf
+# src: rmdel of a delta that is not a leaf
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/rmdel -r1.1 s.a
+expect: output contains '(rc5)'
+
+== missing-r
+# src: no -r
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/rmdel s.a
+expect: output contains '(rc1)'
+
+== nonexistent
+# src: a SID that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/rmdel -r1.7 s.a
+expect: output contains '(rc3)'
+
+== edited
+# src: the delta is being edited
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/rmdel -r1.2 s.a
+
+== no-file
+# src: no file
+-- a
+one
+two
+-- case
+step: /usr/bin/rmdel -r1.1
+expect: output contains '(cm3)'

@@ -1,5 +1,5 @@
 {
- "commit": "098eb3ba",
+ "commit": "11a40ab8",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/o1/cat.o": {
@@ -366,20 +366,14 @@
    "OLD_D67S": {},
    "OLD_D8L": {}
   },
-  "src/cmd/regcmppw.o": {
+  "src/cmd/sccs/lib/auxf.o": {
    "OLD_D1": {
-    "_regcmp": 75
+    "_auxf": 4
    },
    "OLD_D12": {},
-   "OLD_D14L": {
-    "_regcmp": 162
-   },
-   "OLD_D14Q": {
-    "(error)": 0
-   },
-   "OLD_D3": {
-    "_regcmp": 2
-   },
+   "OLD_D14L": {},
+   "OLD_D14Q": {},
+   "OLD_D3": {},
    "OLD_D3O": {},
    "OLD_D67": {},
    "OLD_D67S": {},
@@ -420,6 +414,25 @@
     "(error)": 0
    },
    "OLD_D3": {},
+   "OLD_D3O": {},
+   "OLD_D67": {},
+   "OLD_D67S": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibPW/regcmp/0_1.o": {
+   "OLD_D1": {
+    "_regcmp": 75
+   },
+   "OLD_D12": {},
+   "OLD_D14L": {
+    "_regcmp": 162
+   },
+   "OLD_D14Q": {
+    "(error)": 0
+   },
+   "OLD_D3": {
+    "_regcmp": 2
+   },
    "OLD_D3O": {},
    "OLD_D67": {},
    "OLD_D67S": {},

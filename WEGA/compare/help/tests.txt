@@ -1,0 +1,39 @@
+# The cases of the corpus of help (compare/help/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/cmd/sccs/src/help.c and lib/. The messages go to stderr; the exit status is compared.
+
+== cmds
+# man: a command name: its usage from cmds
+-- case
+step: /usr/bin/help get
+expect: output contains 'get [-r<SID>]'
+
+== message
+# man: a message code: its explanation
+-- case
+step: /usr/bin/help cm3
+expect: output contains 'cm3'
+
+== default
+# src: a numeric code: the default file
+-- case
+step: /usr/bin/help 1
+
+== not-found
+# src: an unknown code
+-- case
+step: /usr/bin/help zz99
+expect: output contains '(he1)'
+
+== too-long
+# src: an argument of more than 50 characters
+-- case
+step: /usr/bin/help xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+expect: output contains '(he2)'
+
+== two
+# man: several arguments
+-- case
+step: /usr/bin/help ge4 ut4
+expect: output contains 'ge4'
