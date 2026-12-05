@@ -11,7 +11,8 @@ corpus (120 pattern); PLZ excepted (increment 170).
 
 ## Done when
 
-- Every entry of the list below ticked (exact, or its state in `findings.json`); COVERAGE shows `usr/bin` without
+- Every entry of the list below ticked; an entry is ticked only when its program is exact (a partial one stays
+  unticked, its state in the entry and in `findings.json`); COVERAGE shows `usr/bin` without
   `source`, `sys3`, `todo` except PLZ.
 - checkall ALL OK on the last commit; `src/COVERAGE.md` regenerated.
 
@@ -34,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (5: a source is in src, nothing built from it yet)
 - [x] xstr (9794, E707); the source is here: src/cmd/xstr.c -- byte-identical (ccv0p, $(PLZ), oldv7, libc-v11 with fseek/ftell behind fgets, 2026-12-05)
-- [x] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code; v1l + OLD_D62 + OLD_D69 (of v1j) leave 3, all in getflt (compare/units/SWITCH_CANDIDATES.md; Decisions)
+- [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code; v1l + OLD_D62 + OLD_D69 (of v1j) leave 3, all in getflt (compare/units/SWITCH_CANDIDATES.md; Decisions)
 - [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [x] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3) -- exact: dr.c, put.c, acts.c with the WEGA changes, the shipped cc and libc.a
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
@@ -137,7 +138,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] error (23850, E707)
 - [ ] acctcom (24880, E707)
 - [x] rmchg (25488, E707) -- exact: System III sccs/src/rmchg.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; cdc and rmdel are links of it; corpus 8/8
-- [x] prs (25864, E707) -- partial: System III sccs/src/prs.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; printflags open (popt keeps the _flsbuf block behind; findings.json); corpus 10/10
+- [ ] prs (25864, E707) -- partial: System III sccs/src/prs.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; printflags open (popt keeps the _flsbuf block behind; findings.json); corpus 10/10
 - [x] admin (26502, E707) -- exact: System III sccs/src/admin.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 19/19
 - [ ] lpr (28762, E711)
 - [x] get (30466, E707) -- exact: System III sccs/src/get.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, the shipped libPW, libc-v9 (07/83); corpus 16/16
