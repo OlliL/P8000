@@ -10,7 +10,7 @@ ORIG is the path below the WEGA root (default bin/NAME; WEGA=dir names the root)
      shipped cc; the main session decides between them;
   4. stripped or not (the header);
   5. compare/NAME/progcfg.py (kept when it exists), the inventory (inventory.py), the end of the own code OWN_LIM and the
-     library (the walk of whichlibc.py from the start of the text, per library: the libc starts at its first member of at
+     library (the walk of libc.py walk from the start of the text, per library: the libc starts at its first member of at
      least 32 bytes and the members right before it; the best library covers the most bytes from there; its gaps are modules
      of another version or of another library, for the main session), compare/NAME/findings.json (own_table.py) with the candidate compiler.
 Prints a report with the keys of the former agent recon-setup. Writes only src/cmd/NAME.c (or src/cmd/DIR/), compare/NAME/ and
@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W = os.path.normpath(os.path.join(HERE, '..', '..'))
 REPO = os.path.dirname(W)
 sys.path.insert(0, os.path.join(W, 'host', 'tools'))
-import whichlibc  # noqa: E402
+import libc  # noqa: E402  (host/recon/libc.py: the walk of "libc.py walk")
 import zcode  # noqa: E402
 from sout import SOut  # noqa: E402
 
@@ -121,21 +121,21 @@ def compiler(d):
 
 
 def libc_end(path, starts):
-    """(key, OWN_LIM, best library, covered, total, gaps, first member, equally good libraries) by the walk of whichlibc.py"""
-    gc, cg = whichlibc.load(path)
+    """(key, OWN_LIM, best library, covered, total, gaps, first member, equally good libraries) by the walk of libc.py walk"""
+    gc, cg = libc.wl_load(path)
     while cg > 1 and gc[cg - 2:cg] == b'\0\0':                   # E711: the code is padded with zeros to 256 bytes
         cg -= 2
     A = list(zcode.insns(gc, 0, cg, False))
     addr = [a for a, _ in A]
-    NA = [whichlibc.norm(t) for _, t in A]
+    NA = [libc.wl_norm(t) for _, t in A]
     libs = sorted(glob.glob(LIBDIR + '/libc-v*.a')) + [os.path.join(ROOT, 'lib', 'libc.a')]   # the shipped libc (src/lib/libc builds it identical)
     # the termlib (src/lib/libtermlib*.a) is linked before the libc (ex): its members belong to the library part too
-    term = [m for t in sorted(glob.glob(LIBDIR + '/libtermlib*.a')) for m in whichlibc.members(t)]
-    mem = {lib: whichlibc.members(lib) + term for lib in libs}
+    term = [m for t in sorted(glob.glob(LIBDIR + '/libtermlib*.a')) for m in libc.wl_members(t)]
+    mem = {lib: libc.wl_members(lib) + term for lib in libs}
     first = next(k for k, a in enumerate(addr) if a >= 0x10)      # behind the jump of crt0
     res = []
     for lib in libs:
-        _, rows = whichlibc.walk(gc, A, NA, addr, mem[lib], first)
+        _, rows = libc.wl_walk(gc, A, NA, addr, mem[lib], first)
         walk = []                                   # (addr, size, member or None for a gap)
         for r in rows:
             m = re.match(r'# gap ([0-9a-f]+) \.\. (end|[0-9a-f]+)', r)

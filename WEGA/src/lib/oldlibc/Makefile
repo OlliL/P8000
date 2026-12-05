@@ -62,7 +62,7 @@
 #              in qs1), strncat 0_1 added, atoi behind getenv); df (04/83: nlist 0_1, strncmp, sync added; before in
 #              v9); more (03/83: freopen before fputs, fseek 0_1, ungetc, setret, dup added; ctime before getenv, getenv
 #              before perror, sleep before ttyname, creat before execl, _exit before fcntl, fstat behind fork: orders no
-#              user forced, measured with host/recon/libcplace.py; owner 2026-11-26); mount (03/83: the stub mount
+#              user forced, measured with host/recon/libc.py place; owner 2026-11-26); mount (03/83: the stub mount
 #              behind lseek added; owner 2026-11-30); more moved to libc-v16 (2026-11-30): the members added only for it
 #              (fseek 0_1, ungetc, setret, dup) went out again, freopen stays (dog); link, unlink went to libc-v1;
 #              icheck (03/11/83, the day of chgrp and chown: atol 0_1 behind atoi, l3 0_2 behind isatty added; the 16
@@ -129,7 +129,7 @@
 #              members of stty in its versions (printf of the shipped libc.a)
 #   libc-v16.a labelit (02/83), more (03/83), init (07/83): libc-v9 with printf, doprnt 0_2 (labelit), freopen and fseek
 #              0_1 (more), ctime 0_1, the stubs kill and setpgrp, index and rindex behind strlen, exit before fcntl,
-#              ctype_ behind errlst (init); found with host/recon/libcgroups.py (the three are compatible; 17 libraries
+#              ctype_ behind errlst (init); found with host/recon/libc.py groups (the three are compatible; 17 libraries
 #              are the lower bound), measured byte-identical for all three; it replaces the libc-v16 of labelit alone
 #              and keeps init from a libc-v17 (owner 2026-11-30)
 #   libc-v17.a lp, lp_ban (11/22/82): libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, ffltioc 0_1 in place of the v7
@@ -139,7 +139,7 @@
 #   libc-v18.a ex2.13recover (10/82): the members of its libc part only, cuexit < ctime 0_2 < getenv, qsort 0_4 (qsort
 #              0_1.c by ccv0 -O; the registers of the parameters as in the original) behind isatty. No other library
 #              takes it: libc-v11 has getenv < cuexit (ex), libc-v1 has tolower 0_2 alone (atrun, spell; ex has toupper
-#              0_1 with tolower) and cuexit < getenv (six users); measured with host/recon/libcplace.py and by linking
+#              0_1 with tolower) and cuexit < getenv (six users); measured with host/recon/libc.py place and by linking
 #              ex with v1 (_tolower multiply defined; 2026-12-04)
 #   make        (needs ../libc made, and ccv1, ccv0, ccv0p)
 #   make clean

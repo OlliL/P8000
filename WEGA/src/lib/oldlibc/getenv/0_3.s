@@ -1,4 +1,4 @@
-/* getenv 0_3: cut from /usr/lib/acct/wtmpfix by host/tools/unlink.py; in no other version */
+/* getenv 0_3: cut from /usr/lib/acct/wtmpfix by host/recon/libc.py cut; in no other version */
 	.extern	_environ
 	.psec
 	.code

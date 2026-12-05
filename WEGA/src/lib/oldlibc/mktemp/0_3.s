@@ -1,4 +1,4 @@
-/* mktemp 0_3: cut from /usr/lib/acct/wtmpfix by host/tools/unlink.py; in no other version */
+/* mktemp 0_3: cut from /usr/lib/acct/wtmpfix by host/recon/libc.py cut; in no other version */
 	.extern	_access, _getpid
 	.psec
 	.code

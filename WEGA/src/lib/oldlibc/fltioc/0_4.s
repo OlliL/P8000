@@ -1,4 +1,4 @@
-/* fltioc 0_4: cut from /usr/bin/units by host/tools/unlink.py; fltioc 0_2 with a frame word more in every function */
+/* fltioc 0_4: cut from /usr/bin/units by host/recon/libc.py cut; fltioc 0_2 with a frame word more in every function */
 	.extern	__cnvt, __ctype, __filbuf, _atof, _ecvt, _strcpy, _ungetc
 	.psec
 	.code

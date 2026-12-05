@@ -17,7 +17,6 @@ import progcfg
 CFG = progcfg.load()
 sys.path.insert(0, progcfg.TOOLS)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import unlink_seg as U  # noqa: E402
 import z8k  # noqa: E402
 from sout import SOut  # noqa: E402
 import fnc  # noqa: E402
@@ -49,7 +48,7 @@ def main():
         e = data.find(b'\0', o)
         return data[o:e if e >= 0 else o + 40][:50].decode('latin-1').replace('\n', '\\n').replace('\t', '\\t')
     lines, calls, strings = [], [], []
-    for pc, i in U.decode_range(img[off:off + n], sg, lo, hi):
+    for pc, i in z8k.decode_range(img[off:off + n], sg, lo, hi):
         t = z8k.text(i).replace('<<63>>', '').replace('|', '')
         m = re.match(r'(call|calr)\t(?:<<(\d)>>)?%([0-9A-F]+)$', t)
         if m:

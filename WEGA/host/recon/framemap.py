@@ -21,7 +21,6 @@ import re
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 from sout import SOut
-import unlink_seg as U
 import z8k
 
 o = SOut(open(sys.argv[1], 'rb').read()); n = SOut(open(sys.argv[2], 'rb').read()); g = SOut(open(sys.argv[3], 'rb').read())
@@ -40,8 +39,8 @@ for sg, (base, size) in segs.items():
         if only and name != only:
             continue
         try:
-            A = [z8k.text(i) for pc, i in U.decode_range(oi[base:base + size], sg, lo, hi)]
-            B = [z8k.text(i) for pc, i in U.decode_range(ni[base:base + size], sg, lo, hi)]
+            A = [z8k.text(i) for pc, i in z8k.decode_range(oi[base:base + size], sg, lo, hi)]
+            B = [z8k.text(i) for pc, i in z8k.decode_range(ni[base:base + size], sg, lo, hi)]
         except ValueError:
             continue
         if A == B:

@@ -117,6 +117,7 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
 
 ## Compare
 
+- `host/recon/libc.py` the work with the libc of the old programs (which library, members, cut, fit, the tables): `host/recon/README.md`, "Work with the libc".
 - `host/tools/cmpins.py` compares code instruction by instruction, `host/tools/sdis.py` disassembles,
   `host/tools/war.py` reads archives, `host/tools/epu.py` EPU formats.
 - Nearest-version method: find the nearest git version of a source (history on GitHub master:

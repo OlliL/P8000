@@ -11,7 +11,7 @@ import threading
 
 NAME = 'ld'
 ORIG = 'bin/ld'
-OWN_LIM = 0x2c4c    # the own code of /bin/ld ends here; shipped libc members follow (libcver.py)
+OWN_LIM = 0x2c4c    # the own code of /bin/ld ends here; shipped libc members follow (host/recon/libc.py members)
 ORIG_LIM = 0x10000  # the original is stripped
 OWN_OBJ = r'^(crt0|copyname|printname|symbols|ld)'
 CC = '/bin/cc'

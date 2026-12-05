@@ -2,7 +2,7 @@
 """own_table.py INVENTORY.json - the first findings.json of a program (configuration: progcfg.py).
 
 Reads the inventory JSON (inventory.py) and enters every function start of the own code (0 .. progcfg OWN_LIM; the libc
-follows, see host/tools/whichlibc.py) in findings.json of the tools directory: name f<entry> until it is named (rename.py),
+follows, see host/recon/libc.py walk) in findings.json of the tools directory: name f<entry> until it is named (rename.py),
 orig, size_orig (to the next start), status open, kind (proven: a call target; candidate: a start after ret or a jump),
 callers. Functions already in findings.json (by orig) are kept as they are.
 """

@@ -759,3 +759,44 @@ def text(ins):
     ops = [op_text(o, ins) for o in ins.ops]
     ops = [x for x in ops if x != ""]
     return ins.mn + ("\t" + ",".join(ops) if ops else "")
+
+
+# ---- helpers for whole programs (used by host/recon/libc.py, odis.py, crt0list.py and others) ----
+
+def decode_range(code, seg, a, b):
+    """[(pc, insn)] of code from a to b; b must be an instruction boundary"""
+    buf = Buf(code, 0)
+    out, pc = [], a
+    while pc < b:
+        i = decode(buf, pc, seg)
+        if i is None:
+            raise ValueError('undecodable word at %x' % pc)
+        out.append((pc, i))
+        pc = i.end
+    if pc != b:
+        raise ValueError('range end %x is not an instruction boundary (ends at %x)' % (b, pc))
+    return out
+
+
+def decode_image(image, tsz, seg=False):
+    """[(pc, text)] of the text of image (tsz bytes); an undecodable word is ".word" """
+    buf = Buf(image[:tsz], 0)
+    out, pc = [], 0
+    while pc < tsz:
+        i = decode(buf, pc, seg)
+        if not i:
+            out.append((pc, ".word"))
+            pc += 2
+            continue
+        out.append((pc, text(i)))
+        pc = i.end
+    return out
+
+
+def norm_text(t):
+    """an instruction text with its addresses masked (A), small immediates kept"""
+    import re
+    t = re.sub(r"%[0-9A-F]{4}\((r(?!15\b)\w+)\)", r"A(\1)", t)
+    t = re.sub(r"#%([0-9A-F]{4})", lambda m: "#%" + m.group(1) if int(m.group(1), 16) < 0x100 else "#A", t)
+    t = re.sub(r"(?<![#\w])%[0-9A-F]{4}(?!\()", "A", t)
+    return re.sub(r"\s+", " ", t)

@@ -9,7 +9,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
-import libcver as L  # noqa: E402
+import z8k  # noqa: E402
+from sout import load_program  # noqa: E402
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else paths.WEGA_ROOT
 for d in ('bin', 'usr/bin', 'etc', 'lib', 'usr/lib'):
@@ -21,7 +22,7 @@ for d in ('bin', 'usr/bin', 'etc', 'lib', 'usr/lib'):
         if not os.path.isfile(p) or os.path.getsize(p) > 400000:
             continue
         try:
-            s, po, ro = L.load_program(p)
+            s, po, ro = load_program(p)
         except Exception:
             continue
         hits = []

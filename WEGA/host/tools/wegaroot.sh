@@ -1,6 +1,6 @@
 #!/bin/sh
 # Prints the path of a complete root of WEGA 3.1 for this host (the one place that knows how to get it; checkall.sh,
-# libcmatrix.py and everything else that needs the whole root call this).
+# "libc.py table" and everything else that needs the whole root call this).
 # Linux: the root as it is (WEGA_ROOT, WEGA, or ../tmp/wega31_root of the repository).
 # macOS: the file system of the checkout is case-insensitive: getty and GETTY, init and INIT (two names of one i-node, the
 # Makefile links them) are one name there, so the root of the checkout holds getty and init only (restored once from the floppy

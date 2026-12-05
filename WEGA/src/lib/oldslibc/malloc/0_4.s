@@ -1,4 +1,4 @@
-/* malloc 0_4: cut from /usr/bin/yacc by host/tools/unlink_seg.py (malloc, free, realloc; no calloc), data as in 0_3 */
+/* malloc 0_4: cut from /usr/bin/yacc by host/recon/libc.py cut -s (malloc, free, realloc; no calloc), data as in 0_3 */
 	.seg
 	.extern	_stkseg
 	.extern	_ssgbrk

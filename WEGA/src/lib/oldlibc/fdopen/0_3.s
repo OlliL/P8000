@@ -1,4 +1,4 @@
-/* fdopen 0_3: cut from /usr/lib/lp_nf (backend.c 2.6 01/24/83) by host/tools/unlink.py (git b0d50b5f^); no compiler and no source form gives it */
+/* fdopen 0_3: cut from /usr/lib/lp_nf (backend.c 2.6 01/24/83) by host/recon/libc.py cut (git b0d50b5f^); no compiler and no source form gives it */
 	.extern	__findiop, _lseek
 	.psec
 	.code

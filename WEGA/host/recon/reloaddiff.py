@@ -7,10 +7,11 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 sys.path.insert(0, HERE)
-import libcver as L
+import z8k  # noqa: E402
+from sout import load_program  # noqa: E402
 import paramreload as P
 from sout import SOut
-s, prog, raw = L.load_program(sys.argv[1])
+s, prog, raw = load_program(sys.argv[1])
 texts = [t for p, t in prog]
 idx = {}
 for i in range(len(texts) - 2):
@@ -18,15 +19,15 @@ for i in range(len(texts) - 2):
 def events(fn):
     out = []
     P.analyse(fn, out, '')
-    return [(e[0], e[4], L.norm(e[6])) for e in out if e[0] == 'R']
+    return [(e[0], e[4], z8k.norm_text(e[6])) for e in out if e[0] == 'R']
 for f in sys.argv[2:]:
     o = SOut(open(f, 'rb').read())
     img = bytearray(o.image)
     code = o.segs[0]["code"]
-    rawo = L.decode(bytes(img), code, False)
+    rawo = z8k.decode_image(bytes(img), code, False)
     for a in range(0, len(o.reloc) - 1, 2):
         if o.reloc[a] or o.reloc[a + 1]: img[a:a + 2] = b"\xff\xff"
-    ins = [(p, L.norm(t)) for p, t in L.decode(bytes(img), code, False)]
+    ins = [(p, z8k.norm_text(t)) for p, t in z8k.decode_image(bytes(img), code, False)]
     syms = sorted({(y.get('value', 0), y['name']) for y in o.symbols if (y['type'] & 0x1f) == 2 and y.get('value', 0) < code})
     for k, (v, n) in enumerate(syms):
         e = syms[k + 1][0] if k + 1 < len(syms) else code

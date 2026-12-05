@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""datafix.py - make pointer words in the data section of a cut module (unlink.py output) symbolic.
+"""datafix.py - make pointer words in the data section of a cut module ("libc.py cut" output) symbolic.
 
 Usage: datafix.py MODULE.s DSTART WORD=TARGET ...
 
-  MODULE.s  output of unlink.py; its data section (from the first .data line) is rewritten
+  MODULE.s  output of "libc.py cut"; its data section (from the first .data line) is rewritten
   DSTART    address of the module's data in the program (hex), the D labels count from it
   WORD      address of a pointer word in the program (hex), or a range FIRST-LAST (every second byte)
   TARGET    'data': the word points into the module's data, it becomes .addr D<offset> (the label is added);
             any other text is a symbol name (.addr NAME, an external for the module, e.g. _end or a common)
 
-unlink.py writes jump tables of its own code as labels, but other words of the data stay raw bytes; a raw pointer
+"libc.py cut" writes jump tables of its own code as labels, but other words of the data stay raw bytes; a raw pointer
 breaks when the module is linked at another address (sys_errlist, the buffer pointers of _iob, the initial break).
 The module must assemble to the same bytes at its original address: check with cas and a comparison afterwards.
 """

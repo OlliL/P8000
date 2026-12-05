@@ -60,13 +60,14 @@ corpus runs.
    4. **compare/NAME/.** `progcfg.py` (NAME, ORIG, OWN_LIM, ORIG_LIM when stripped, CC; for a segmented program SEG and CC by
       hand, `compare/sld` is the pattern), the inventory (`inventory.py`, kept in `tmp/tmp/NAME/inv.json`) and the first
       `findings.json` (`own_table.py`: every function start `f<entry>` with orig, size_orig, status open). Names later with `rename.py`.
-   5. **Library and OWN_LIM.** The walk of `host/tools/whichlibc.py` over every `src/lib/libc-vN.a` and the shipped `/lib/libc.a`: the libc
+   5. **Library and OWN_LIM.** The work with the libc and its tool `host/recon/libc.py` (walk, place, cut, fit, table,
+      groups) are described in `host/recon/README.md`, chapter "Work with the libc"; the rules here. The walk of `host/recon/libc.py walk` over every `src/lib/libc-vN.a` and the shipped `/lib/libc.a`: the libc
       starts at the first member of at least 32 bytes (with the members right before it); the best library covers the most
       bytes from there (its fit masks every constant, frames too: a member is exact only after a byte comparison, KNOWLEDGE.md "oldlibc"). No gap: that library is LIBC; when several cover it alike (a small program), the one of a program of the same date.
       OWN_LIM of the report can lie behind small members (`__callex`, `exit`, `_cleanup` of etc/update): `nm -n` of the
       build shows the first member, progcfg.py gets it. A gap is a module of another version, or a program of another library: the
       decision is made by measuring. `ld` takes from an archive what is referenced, in its order. `crt0.list` must have the program.
-      When the walk leaves gaps (no libc-vN fits as it is), the manual assignment: `python3 host/recon/libcplace.py PROG [START]`
+      When the walk leaves gaps (no libc-vN fits as it is), the manual assignment: `python3 host/recon/libc.py place PROG [START]`
       (nonsegmented; `make -C src/lib/oldlibc` first). It names the members the program needs with every version that fits,
       then per libc-vN the members it has in another version (a collision) and those it lacks; for the libraries without
       collision it walks the original binaries of their users (the programs of `src/cmd` that link them; `-u vN=a,b` sets
@@ -77,21 +78,21 @@ corpus runs.
       goes into the comment at the head of `src/lib/oldlibc/Makefile` (the line of its library); `host/LIBC_MEMBERS.md` is
       generated. A move of members is derived, not tried: `host/LIBC_MEMBERS.md` gives the position of every member in every
       user (the number in front), so the order that keeps them all and fits the new program is read off there (programs newer
-      than the table: the Makefile comment, libcplace.py); one change, then the build of all users.
-      The names libcplace gives are those of the fit: members that are equal with their constants masked (getpwuid and
+      than the table: the Makefile comment, libc.py place); one change, then the build of all users.
+      The names `libc.py place` gives are those of the fit: members that are equal with their constants masked (getpwuid and
       getgrgid 0_1, index and strchr) can stand for each other; the reference of the program decides which one it links,
-      so an order conflict that libcplace or the table shows for such a member is checked with `nm` of a trial build first.
+      so an order conflict that `place` or the table shows for such a member is checked with `nm` of a trial build first.
       In `host/LIBC_MEMBERS.md` the library column can name several libraries (`libtermlib-v1.a, libc-v11.a`; ex is there
       as bin/edit). An old version of a
       libPW member goes to `src/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in
       front of `$(LIBPW)` lands in front of all libPW members. A module directory that holds only what is built is not in
       git and not in the copy of checkall: its rule makes it (`mkdir -p`).
       A member that no source or compiler gives (a frame no compiler makes, a size no version has) is cut from the original
-      as assembler (nonsegmented): `WEGA=tmp/wega31_root python3 host/tools/unlink.py SPEC PROG OUTDIR OWNOBJ.o`. Run it on
+      as assembler (nonsegmented): `WEGA=tmp/wega31_root python3 host/recon/libc.py cut SPEC PROG OUTDIR OWNOBJ.o`. Run it on
       a scratch copy of the module directories of `src/lib/oldlibc` (OUTDIR); OWNOBJ.o may be a dummy crt0.o with `noown`.
       SPEC, one line per module in link order: `NAME old START END DATASIZE [dstart=HEX] [text:SYM=HEX ...] [SYM=HEX ...]
       [comm:SYM=HEX:SIZE ...]` (addresses of the original, hex), plus `noown` and `tsym SYM=HEX` for the text names the module
-      calls (e.g. `tsym _getenv=2664`); the docstring of `unlink.py` has the full format. It writes `NAME/0_<n>.s` (cas syntax).
+      calls (e.g. `tsym _getenv=2664`); the docstring of `libc.py cut` has the full format. It writes `NAME/0_<n>.s` (cas syntax).
       Pointer words in the data stay raw bytes: make them `.addr` (`host/tools/datafix.py MODULE.s DSTART WORD=data|SYM ...`,
       or by hand with a `D<offset>` label, ctime/0_3: `_tzname`). Check: `cas -u` the module and compare its bytes with the
       original at the same address (`host/tools/sout.py`, `SOut`): only relocation words may differ. Then the module gets a
@@ -114,7 +115,7 @@ corpus runs.
 4. **Corpus**. The bytes do not prove a draft while it is open. The original and ours run under the emulator on the same cases; outputs, messages, exit codes and the files left behind are compared: `compare/NAME/corpus.py` and `compare/NAME/cases/` or the blocks of `compare/NAME/tests.txt` (`host/recon/casefile.py`; dc, rm, mv, tar, sum are patterns: every case with an expectation from the man page or the source) (the case format: head comment of `host/recon/corpusrun.py`; `--show` runs the original alone; the C sources as inputs: `host/recon/corpusc.py`; design: `host/increments/110-corpus-architecture.md`), run by `host/tools/corpus.sh NAME` (`CORPUS_BIN_WEGA=FILE`: a build outside the tree); a line in `compare/CORPORA`, placed by the TIME line of its run (the list is sorted by time), lets checkall run it. The case format, its special cases (files a program writes into the tree, daemons) and the troubleshooting: `compare/README.md`. Run it after each batch, and at the end of the program against the byte-identical build: `cmp` and the local corpus run are the proof of a program; `checkall` runs the corpus again on `make shipped` (the shipped cc, `-DSHIPPED`), so what it can still find is a defect of the shipped build (step 5). A quirk of the original that makes a case fail there (mostly a read of what the original leaves undefined: a null pointer, the frame, a buffer) is fixed in the source under `#ifdef SHIPPED`, entered in `KNOWLEDGE.md`, "Quirks fixed in the shipped build", and the case gets a `fixed:` line (or `fixed()` in corpus.py; the head comment of corpusrun.py); the cause first, per corpus.
 5. **Handoff or done.** `IDENTICAL`: the install target lets `checkall` compare it; no `make clean` before it: checkall copies the working tree with `git ls-files -co --exclude-standard`, so what `.gitignore` names (programs, `*.o`, `crt0-*.s`) stays out; only a file neither tracked nor ignored goes along (`git status` shows it); `make clean` in `src/cmd` also removes the `crt0.o` of the passes that the matrix needs. When `cmp` is equal: the functions of `findings.json` get their names (`f<entry>` -> the name: `nm -n` of the unstripped build, or `rename.py` where the sources must change too; the start-up code has status `crt0`) and status `exact`; `findings.py NAME` writes `FINDINGS.md`, which lists only the open and masked functions and the exact ones with a note (odd forms, guessed names, dead code, a kept bug); `findings.json` keeps every function. `src/COVERAGE.md` comes with the checkall of the batch (below): `WEGA=<WEGA_ROOT> CHECK_NAME=cov sh host/tools/checkall.sh -b` (build and install only, the install tree stays in /tmp/wega_check.cov/install), `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`. Not identical: the program in `OPEN` of `host/tools/checkall.sh`, the open functions and their clusters in `findings.json` (the compiler, what was tried), COVERAGE shows it `partial`. Either way: `cmp` and the local corpus run (`host/tools/corpus.sh NAME`) pass, report, commit. **checkall after a batch** (owner 2026-11-30): a full run takes hours, so it comes after about five programs, not after each; besides `cmp` it adds the install tree of all programs, the shipped build with its corpus runs and every other corpus. A program that changes no compiler, library, emulator or runner can only show a defect of its shipped build there (a quirk fixed under `#ifdef SHIPPED`, step 4). A change of a compiler, a library, the emulator, the corpus runner or a shared tool needs checkall at once, before the next program. COVERAGE and its commit go with the checkall of the batch. After a change of a compiler or a library the generated tables come before the commit, made by
       whoever made the change: `checkall.sh -b` (it is enough for that test), then `oldcc.sh matrix log`, `oldcc.sh matrix
-      VERSION` and `matrix check` (compiler, Evidence rules), `python3 host/recon/libcmatrix.py` (`host/LIBC_MEMBERS.md`) and
+      VERSION` and `matrix check` (compiler, Evidence rules), `python3 host/recon/libc.py table` (`host/LIBC_MEMBERS.md`) and
       `coverage.py`. `host/tools/checkall.sh` is not edited while a run goes (bash reads the script piece by piece: a later
       line runs garbled); OPEN changes before the start or after the end.
 

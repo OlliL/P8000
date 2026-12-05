@@ -14,7 +14,7 @@ CAS = cas
 AR = ar
 
 LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a
-# slibc-v11.a: cas; NAME/0_2.s are cut from /bin/cas (host/tools/oldslibc_cas.py), the other members are those of /lib/slibc.a.
+# slibc-v11.a: cas; NAME/0_2.s are cut from /bin/cas (host/recon/libc.py cut -s), the other members are those of /lib/slibc.a.
 # The members were made by the shipped assembler (bit 31 of an address constant clear, not as the modules of cas itself): the
 # 0_2.s go through $(CAS), not through the assembler of sccvc. errlst is ../libc/common/gen/errlst.c by sccvc (the strings behind
 # both tables, the data order of the old compiler), assembled by $(CAS) too.
@@ -111,7 +111,7 @@ errlst/0_2.o: errlst/0_2.c
 	cd errlst ; $(CAS) -o 0_2.o -u 0_2.s
 
 # slibc-v12.a: gopt. v12/NAME.o: the shipped source by sccvc (-DSEG, the old stdio.h char *_ptr); NAME/0_3.s cut from /lib/gopt
-# (host/tools/oldslibc_gopt.py), assembled by sccvc (the assembler of vc: bit 31 in the address constants, as /lib/gopt);
+# (host/recon/libc.py cut -s), assembled by sccvc (the assembler of vc: bit 31 in the address constants, as /lib/gopt);
 # v12/data.o by sccvc (_iob, _lastbuf with bit 31); flsbuf/0_3.c: the old fclose; the others are the members of /lib/slibc.a.
 LIBv12 = fseek/0_3.o ftell/0_3.o v12/rdwr.o v12/fopen.o v12/getw.o fltioc/0_3.o \
 	v12/scanf.o doscan/0_3.o printf/0_3.o doprnt/0_3.o v12/ungetc.o tmp/atof.o \

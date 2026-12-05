@@ -1,4 +1,4 @@
-/* crypt 0_2: cut from /usr/lib/makekey by host/tools/unlink.py; in no other version */
+/* crypt 0_2: cut from /usr/lib/makekey by host/recon/libc.py cut; in no other version */
 	.psec
 	.code
 _setkey::

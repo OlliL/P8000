@@ -1,4 +1,4 @@
-/* strncmp 0_2: cut from /usr/lib/acct/acctdusg by host/tools/unlink.py; in no other version */
+/* strncmp 0_2: cut from /usr/lib/acct/acctdusg by host/recon/libc.py cut; in no other version */
 	.psec
 	.code
 _strncmp::

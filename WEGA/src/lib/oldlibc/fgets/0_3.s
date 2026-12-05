@@ -1,4 +1,4 @@
-/* fgets 0_3: cut from /usr/lib/acct/fwtmp by host/tools/unlink.py; in no other version */
+/* fgets 0_3: cut from /usr/lib/acct/fwtmp by host/recon/libc.py cut; in no other version */
 	.extern	__filbuf
 	.psec
 	.code

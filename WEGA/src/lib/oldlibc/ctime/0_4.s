@@ -1,4 +1,4 @@
-/* ctime 0_4: cut from /usr/lib/acct/wtmpfix by host/tools/unlink.py; _tzname made symbolic (datafix.py); in no other version */
+/* ctime 0_4: cut from /usr/lib/acct/wtmpfix by host/recon/libc.py cut; _tzname made symbolic (datafix.py); in no other version */
 	.comm	26, _cbuf
 	.extern	_getenv
 	.psec

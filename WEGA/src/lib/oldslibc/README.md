@@ -16,8 +16,8 @@ The version numbers are invented (`0_1`: sld, `0_2`: cas); the same bytes have t
 | `slibc-v9.a` | sld (07/83) | printf 0_1, doprnt 0_1 (another revision than the shipped member) |
 | `slibc-v11.a` | cas | fseek rdwr printf doprnt filbuf flsbuf endopen findiop perror cnvt length malloc mktemp strcpy strncpy strlen (0_2), errlst 0_2 |
 
-How the modules were found and cut: `host/tools/oldslibc_cut.py` (sld; the data of printf and doprnt:
-`host/tools/oldslibc_doprnt_data.py`), `host/tools/oldslibc_cas.py` (cas, text and data verified against `/bin/cas`); every other
+How the modules were found and cut: `host/recon/libc.py cut -s` (sld; the data of printf and doprnt:
+`host/recon/libc.py cut -d`), `host/recon/libc.py cut -s` (cas, text and data verified against `/bin/cas`); every other
 module of the two programs is equal to the member of `/lib/slibc.a`. The libc part of sld and its link order:
 `host/KNOWLEDGE.md`, "sld: cut of the original"; the library of cas: `host/OLDCC.md`, "The old scc of cas".
 

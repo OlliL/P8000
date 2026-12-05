@@ -8,7 +8,6 @@ import progcfg  # noqa: E402
 CFG = progcfg.load()
 sys.path.insert(0, progcfg.TOOLS)
 from sout import SOut  # noqa: E402
-import unlink_seg as U  # noqa: E402
 import z8k  # noqa: E402
 
 
@@ -25,7 +24,7 @@ def main():
             sg, lo = sys.argv[1].split(':')
             sg, lo, hi = int(sg), int(lo, 16), int(sys.argv[2], 16)
         off, n = cs[sg]
-        for pc, i in U.decode_range(bytes(a.image[off:off + n]), sg, lo, hi):
+        for pc, i in z8k.decode_range(bytes(a.image[off:off + n]), sg, lo, hi):
             print('%d:%04x %s' % (sg, pc, z8k.text(i)))
         return
     if len(sys.argv) == 2:
@@ -34,7 +33,7 @@ def main():
         hi = lo + f['size_orig']
     else:
         lo, hi = int(sys.argv[1], 16), int(sys.argv[2], 16)
-    for pc, i in U.decode_range(prog, CFG.SEG, lo, hi):
+    for pc, i in z8k.decode_range(prog, CFG.SEG, lo, hi):
         print('%04x %s' % (pc, z8k.text(i)))
 
 

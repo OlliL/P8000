@@ -140,3 +140,13 @@ def main(argv):
 
 if __name__ == "__main__":
     main(sys.argv[1:])
+
+
+def load_program(path):
+    """(SOut, [(pc, masked text)], [text]) of the code of a linked program"""
+    import z8k
+    s = SOut(open(path, "rb").read())
+    g = s.segs[0]
+    seg = (s.magic >> 8) == 0xE6
+    ins = z8k.decode_image(s.image, g["code"], seg)
+    return s, [(p, z8k.norm_text(t)) for p, t in ins], [t for p, t in ins]

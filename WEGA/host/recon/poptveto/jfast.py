@@ -13,7 +13,6 @@ import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.a
 W = paths.REPO
 sys.path.insert(0, W + '/host/tools'); sys.path.insert(0, W + '/host/recon')
 from sout import SOut  # noqa: E402
-import unlink_seg as U  # noqa: E402
 import z8k  # noqa: E402
 EMU = W + '/host/z8k-emu/z8k-emu'; CAS = W + '/host/cas/cas'
 TGT = re.compile(r'%([0-9A-Fa-f]{3,8})\b')
@@ -44,7 +43,7 @@ def ref(func, lo, hi):
     cfg = progcfg.load()
     a = SOut(open(os.path.join(cfg.ROOT, cfg.ORIG_BIN), 'rb').read())
     prog = bytes(a.image[0:a.segs[0]['code']])
-    lines = norm(U.decode_range(prog, cfg.SEG, lo, hi), lo, hi)
+    lines = norm(z8k.decode_range(prog, cfg.SEG, lo, hi), lo, hi)
     open(W + '/compare/cas/%s_orig.txt' % func, 'w').write('\n'.join(lines) + '\n')
     print(len(lines), 'lines')
 
@@ -66,7 +65,7 @@ def ours(spopt, raw, func='jpr', verbose=False):
     syms = sorted((s['value'], s['name']) for s in a.symidx.values() if s['type'] == 34)
     lo = [v for v, n in syms if n == '_' + func][0]
     hi = min([v for v, n in syms if v > lo] + [len(code)])
-    mine = norm(U.decode_range(code, True, lo, hi), lo, hi)
+    mine = norm(z8k.decode_range(code, True, lo, hi), lo, hi)
     orig = open(W + '/compare/cas/%s_orig.txt' % func).read().split('\n')[:-1]
     m = lambda L: [re.sub(r'@[0-9a-f]+', 'CODE', x) for x in L]
     diff = [l for l in difflib.unified_diff(m(orig), m(mine), 'orig', 'ours', n=3, lineterm='')]

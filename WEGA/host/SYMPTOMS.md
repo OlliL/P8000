@@ -601,19 +601,19 @@ Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, 
 ## Library and link
 
 ### S-LIB-MEMBER  a libc function differs, or the library code is at other addresses
-Keywords: libc, library, member, libc-vN, oldlibc, whichlibc, libcplace, printf, doprnt, _doprnt, link order, gap,
+Keywords: libc, library, member, libc-vN, oldlibc, libc.py, walk, place, printf, doprnt, _doprnt, link order, gap,
   common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes
 Seen: the own code exact, the library part not; a member missing or one too many.
 Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `src/lib/oldlibc`); ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
-Remedy: `host/tools/whichlibc.py`, `host/recon/libcplace.py PROG`; the printf/_doprnt of the program's own time (ls, csh,
+Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_doprnt of the program's own time (ls, csh,
   adb have their own).
   Also: A call target differs: the C name of the callee (`fegcvt` against `_fegcvt`, adb doprnt).
   Also: The member sizes of the library fill the address gaps of the original exactly (`compare/sld/libc_names.txt`);
   ld takes members in archive order, so a real library (`src/lib/oldlibc`) also gives the original order of the members.
   Also (segmented, oldslibc): a member of a library cut from another program can carry its neighbours: malloc 0_2
   (from cas) has calloc and cfree in front, so a program without calloc gets 108 bytes too many; the original's own
-  version is cut with `host/tools/unlink_seg.py` (verify: 0 differing words) and its data addresses become D labels
+  version is cut with `host/recon/libc.py cut -s` (verify: 0 differing words) and its data addresses become D labels
   with the data block of the member (malloc 0_4 from yacc, 2026-12-05). A program longer than the original by a whole
   member: look for that member in the original first (it may be missing there, the code segment padded with zeros to 256).
   Also: the floating point output: codgen writes `.extern __fltuse` for a module that uses floats, so the real fltioc

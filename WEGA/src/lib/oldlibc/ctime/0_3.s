@@ -1,4 +1,4 @@
-/* ctime 0_3: cut from /usr/lib/lp (backend.c 2.5 11/22/82) by host/tools/unlink.py (git b0d50b5f^), _tzname made symbolic; the size of ctime/0_1.c by ccv0, but other code */
+/* ctime 0_3: cut from /usr/lib/lp (backend.c 2.5 11/22/82) by host/recon/libc.py cut (git b0d50b5f^), _tzname made symbolic; the size of ctime/0_1.c by ccv0, but other code */
 	.comm	26, _cbuf
 	.extern	_getenv
 	.psec

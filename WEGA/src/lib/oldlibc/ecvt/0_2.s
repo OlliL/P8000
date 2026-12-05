@@ -1,4 +1,4 @@
-/* ecvt 0_2: cut from /usr/lib/acct/acctcon2 by host/tools/unlink.py; in no other version */
+/* ecvt 0_2: cut from /usr/lib/acct/acctcon2 by host/recon/libc.py cut; in no other version */
 	.extern	__pow10
 	.psec
 	.code

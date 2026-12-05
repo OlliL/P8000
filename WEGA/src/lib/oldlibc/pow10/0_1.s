@@ -1,4 +1,4 @@
-/* pow10 0_1: cut from /usr/lib/acct/acctcon2 by host/tools/unlink.py; in no other version */
+/* pow10 0_1: cut from /usr/lib/acct/acctcon2 by host/recon/libc.py cut; in no other version */
 	.psec
 	.code
 __pow10::

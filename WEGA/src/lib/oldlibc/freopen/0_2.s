@@ -1,4 +1,4 @@
-/* freopen 0_2: cut from /usr/lib/acct/acctcms by host/tools/unlink.py; in no other version */
+/* freopen 0_2: cut from /usr/lib/acct/acctcms by host/recon/libc.py cut; in no other version */
 	.extern	__endopen, _fclose
 	.psec
 	.code

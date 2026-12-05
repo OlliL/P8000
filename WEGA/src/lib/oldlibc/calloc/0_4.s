@@ -1,4 +1,4 @@
-/* calloc 0_4: cut from /usr/lib/acct/wtmpfix by host/tools/unlink.py; in no other version */
+/* calloc 0_4: cut from /usr/lib/acct/wtmpfix by host/recon/libc.py cut; in no other version */
 	.extern	_free, _malloc
 	.psec
 	.code

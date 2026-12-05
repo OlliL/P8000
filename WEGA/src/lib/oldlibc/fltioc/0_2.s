@@ -1,4 +1,4 @@
-/* fltioc 0_2: cut from /usr/lib/acct/acctcon2 by host/tools/unlink.py; in no other version */
+/* fltioc 0_2: cut from /usr/lib/acct/acctcon2 by host/recon/libc.py cut; in no other version */
 	.extern	__cnvt, __ctype, __filbuf, _atof, _ecvt, _strcpy, _ungetc
 	.psec
 	.code

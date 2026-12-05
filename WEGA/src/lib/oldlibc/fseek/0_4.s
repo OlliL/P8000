@@ -1,4 +1,4 @@
-/* fseek 0_4: cut from /usr/lib/acct/acctwtmp by host/tools/unlink.py; in no other version */
+/* fseek 0_4: cut from /usr/lib/acct/acctwtmp by host/recon/libc.py cut; in no other version */
 	.extern	_fflush, _lseek
 	.psec
 	.code

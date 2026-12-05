@@ -10,7 +10,8 @@ on some path before it. Used to find the rule of OLD_D3K2 (host/OLDCC_LOG.md, OL
 import sys, re
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
-import libcver as L
+import z8k  # noqa: E402
+from sout import load_program  # noqa: E402
 
 REGW = {}  # register name -> set of word registers it covers
 for i in range(16):
@@ -187,7 +188,7 @@ def blockstart(fn, pred, i):
 
 
 def run(path):
-    s, prog, raw = L.load_program(path)
+    s, prog, raw = load_program(path)
     ins = [(p, r) for (p, t), r in zip(prog, raw)]
     out = []
     for fn in functions(ins):

@@ -1,4 +1,4 @@
-/* fgets 0_4: cut from /usr/bin/checkeq by host/tools/unlink.py (0_3 with a frame word more); in no other version */
+/* fgets 0_4: cut from /usr/bin/checkeq by host/recon/libc.py cut (0_3 with a frame word more); in no other version */
 	.extern	__filbuf
 	.psec
 	.code

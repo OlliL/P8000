@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sout import SOut  # noqa: E402
-import libcver  # noqa: E402
+import z8k  # noqa: E402
 
 STAMP = re.compile(rb"^\x00\x00@\[\$\]crt0\.s\t\tRev : (\S+)\t(\d\d/\d\d/\d\d \d\d:\d\d:\d\d)\x00")
 STAMP_S = re.compile(rb"^\x00\x00@\[\$\]scrt0\.s\t\tRev : (\S+)\t(\d\d/\d\d/\d\d \d\d:\d\d:\d\d)\x00")
@@ -64,7 +64,7 @@ def scan(tree, verbose=False):
                 other.append(p)
                 why[p] = "no jump over a text at the start"
                 continue
-            body = [libcver.norm(t) for pc, t in libcver.decode(img[0x18:0x40], 0x28)]
+            body = [z8k.norm_text(t) for pc, t in z8k.decode_image(img[0x18:0x40], 0x28)]
             if ref is None:
                 ref = body
             if body[:12] != ref[:12]:
