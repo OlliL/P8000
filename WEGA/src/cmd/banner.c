@@ -189,7 +189,7 @@ struct bann *p;
 	int i,j;
 	for(i=0;i<nlines;i++){
 	  for(j=0;j<pospch;j++){
-	    if(((c[i]<<j)&msk)!=0)p->alpha[0][i*pposs+j] = plot;
+	    if(((c[i]<<j)&msk)!=0)p->alpha[i][j] = plot;
 	  }
 	}
 	return(0);
@@ -202,7 +202,7 @@ struct bann *p;
 	int i,j;
 	for(i=0;i<nlines;i++)
 	  for(j=0;j<pposs-1;j++)
-	    p->alpha[0][i*pposs+j] = c;
+	    p->alpha[i][j] = c;
 }
 
 banprt(ptr)
@@ -210,10 +210,10 @@ struct bann *ptr;
 {
 	int i,j;
 	for(i=0;i<nlines;i++){
-	  ptr->alpha[0][i*pposs+pposs-1]='\0';
+	  ptr->alpha[i][pposs-1]='\0';
 	  for(j=pposs-2;j>=0;j--){
-	    if(ptr->alpha[0][i*pposs+j]!=blank)break;
-	    ptr->alpha[0][i*pposs+j]='\0';
+	    if(ptr->alpha[i][j]!=blank)break;
+	    ptr->alpha[i][j]='\0';
 	  }
 	printf("%s\n",ptr->alpha[i]);
 	}

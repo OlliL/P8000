@@ -448,6 +448,14 @@ allocreg(p, cookie)
 #endif
 	}
 #endif
+#if defined(OLD_D2M) && !defined(SEG)
+	/* v0: a word factor loaded through an even index register (tab(r2)): the pair of that register (join output:
+	   ld r3,_olistf(r2); mult rr2,#40) */
+	if (r == -1 && cls == RCPAIR && want == -1 && p->in.op == MUL && p->in.left->in.op == OREG &&
+	    szty(p->in.left->in.type) == 1 && p->in.left->tn.rval < R8 && !(p->in.left->tn.rval & 1) &&
+	    d2qfree(p->in.left->tn.rval))
+		r = d2pair(p->in.left->tn.rval, p->in.left->tn.rval, p, (NODE *)0);
+#endif
 #ifdef OLD_D2Q
 	if (r == -1 && cls == RCPAIR && (p->in.op == UNARY MUL || p->in.op == OREG)) {
 		register NODE *q = getlr(p, 'L');	/* a long through a pointer: the pair of its even register */

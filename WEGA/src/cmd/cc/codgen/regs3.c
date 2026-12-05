@@ -289,6 +289,19 @@ fixfld(p)
 		return;
 	}
 #endif
+#if defined(OLD_D5G) && !defined(SEG)
+	/* v0, v0p: an element of an array of arrays behind a pointer (p->a[i][j]): pointer + (row + column), the sum
+	   computed first, a constant column too (banner banfil, banset, banprt) */
+	if (subsr && a->in.op == PLUS && a->in.left->in.op == NAME && a->in.right->in.op != ICON) {
+		m = a->in.left;
+		a->in.left = a->in.right;
+		a->in.right = p->in.right;
+		a->in.type = p->in.right->in.type;
+		p->in.left = m;
+		p->in.right = a;
+		return;
+	}
+#endif
 #if defined(OLD_D5G) && defined(SEG)
 	/* vc: a constant second index of a global array of arrays is folded into the address (_lctab+4(r3)) */
 	if (subsr && a->in.op == PLUS && p->in.right->in.op == ICON && !p->in.right->in.sname &&
@@ -307,7 +320,8 @@ fixfld(p)
 	}
 #endif
 #ifdef OLD_D5G
-	/* v0p: an element of a global array of arrays is (index + index) + address, the address added last */
+	/* an element of a global array of arrays: (column + row) + address, the address added last; OLD_D5GR: (row +
+	   column) + address */
 	if (subsr && a->in.op == PLUS && (a->in.left->in.op == UNARY AND || (a->in.left->in.op == ICON && a->in.left->in.sname)) &&
 	    p->in.right->in.op != ICON) {
 		m = a->in.left;
@@ -322,6 +336,13 @@ fixfld(p)
 #else
 		p->in.left = a;
 		p->in.right = m;
+#ifdef OLD_D5GR
+		/* v0: the outer index first, (row + column) + address (cb, join); without it (v0p) (column + row): popt
+		   memreg computes &regs[TL + i][len] + 1 in r2 and copies it to r7 */
+		m = a->in.left;
+		a->in.left = a->in.right;
+		a->in.right = m;
+#endif
 #endif
 		return;
 	}

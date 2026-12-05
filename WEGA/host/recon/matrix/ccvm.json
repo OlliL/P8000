@@ -1,5 +1,5 @@
 {
- "commit": "098eb3ba",
+ "commit": "1235059a",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -11,6 +11,11 @@
   },
   "src/cmd/cmp.o": {
    "OLD_D1S": {}
+  },
+  "src/cmd/comm.o": {
+   "OLD_D1S": {
+    "_compare": 2
+   }
   },
   "src/cmd/cpio.o": {
    "OLD_D1S": {

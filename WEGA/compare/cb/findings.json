@@ -1,0 +1,118 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/cb",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "cb.c",
+   "orig": "0x0042",
+   "size_orig": 1622,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "ptabs": {
+   "file": "cb.c",
+   "orig": "0x0698",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getch": {
+   "file": "cb.c",
+   "orig": "0x06ba",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "puts": {
+   "file": "cb.c",
+   "orig": "0x0722",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "cb has its own puts(): ld warns \"symbol redefined in archive\"; the libc puts is not linked (System III as well)"
+  },
+  "lookup": {
+   "file": "cb.c",
+   "orig": "0x077c",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "mygets": {
+   "file": "cb.c",
+   "orig": "0x0828",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "gotelse": {
+   "file": "cb.c",
+   "orig": "0x08a8",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getnl": {
+   "file": "cb.c",
+   "orig": "0x0904",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getnl_tail": {
+   "file": "cb.c",
+   "orig": "0x0996",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "the 4 bytes behind getnl belong to it (the walk of the inventory splits them off)"
+  },
+  "comment": {
+   "file": "cb.c",
+   "orig": "0x099a",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ }
+}

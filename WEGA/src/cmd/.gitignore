@@ -325,5 +325,8 @@
 /checkeq
 /expand
 /col
+/join
+/comm
+/cb
 /whatis
 /grpck

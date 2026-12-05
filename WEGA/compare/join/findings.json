@@ -52,13 +52,13 @@
    "file": "join.c",
    "orig": "0x0550",
    "size_orig": 330,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "temp = ppi[olistf[i]][olist[i]]: the original loads olistf[i] into r3, mult rr2,#40, adds olist[i]*2 and loads with ppi as displacement (ld r2,_ppi(r3)); ccv0 gives olist[i]*2 first, olistf[i] in r1, mult rr0, add #_ppi, ld @r1. The form *(char **)((char *)ppi + (olistf[i]*40 + olist[i]*2)) gives the order and the displacement, but still r1/rr0 for the product; about 15 forms (row forms, &ppi[0][0], casts, label st:, operand order) and the compilers ccv0a, ccv0p, ccv1, ccv1r, ccv1l, ccv1j measured (ccv0: 1 block, the others 7 to 70). The register is allocreg (OLD_D2M, OLD_D2MO): owner.",
+   "note": "temp = ppi[olistf[i]][olist[i]] as in System III: (row + column) + ppi with the product in rr2 (ld r3,_olistf(r2); mult rr2,#40) needs OLD_D5G with OLD_D5GR (v0) and OLD_D2M for a factor loaded through an even index register (2026-12-05).",
    "symptoms": [
     "S-EXPR-ORDER",
     "S-REG-SCRATCH"

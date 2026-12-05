@@ -79,7 +79,6 @@
 #endif
 #define OLD_D23		/* a zero addend stays: x + 0 (optim) */
 #define OLD_D2X		/* a long result of a binary operator (not a shift) into the pair of its left operand first */
-#define OLD_D5G		/* an element of a global array of arrays: (index + index) + address (fixfld) */
 #define OLD_D3AW	/* before the arguments of a call forget the register of a parameter, only for a parameter that is a whole argument or an address in it (argplace) */
 #define OLD_D2A		/* the value of a long assignment copied into a new pair, which keeps the name (match) */
 #define OLD_D2PT	/* OLD_D2P takes the registers of a TEMP (the value of a switch) too */
@@ -125,10 +124,12 @@
 #define OLD_D2QI	/* OLD_D2Q also when the odd partner is idle (given back; chkout getat) */
 #endif
 #define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
+#define OLD_D5G		/* an element of a global array of arrays: (column + row) + address, the address last; behind a pointer: pointer + (row + column) (fixfld) */
 #endif
 
 #if defined(OLD_V0) && !defined(OLD_V0P)
 /* v0 and v0a, not v0p (codgen notoff keeps its fourth parameter, an unused pointer) */
+#define OLD_D5GR	/* OLD_D5G with the outer index first: (row + column) + address (fixfld; cb, join) */
 #define OLD_D3K2	/* at a label and behind && and || only the first two parameters stay known (d3klabel, cbranch) */
 #define OLD_D3AR	/* an argument that needs a scratch register is evaluated in its place also when the three register pairs are taken (argplace) */
 #define OLD_D3J		/* at a label named by jumps only the parameters known at all of them; behind a jump those of its one jump */

@@ -320,9 +320,12 @@ Seen: the same instructions with the operands swapped; the index added before th
 Cause: the order of the operands in the source (`OLDCC.md`, D19), the address forms of codgen (D5).
 Remedy:
   1. The operand order of the source: `q == defs[*pk]`, `betatbl[x].x1 == betatbl[q].x1` (initreach, srchdflist).
-  2. The address as one expression `(char *)TAB + offset` (cas stalloc ...); `*(int *)((char *)tab + (j * 10 + 8))`
-     (gopt initlive); `(tab + g * 5)[k]` for a row with a variable index; `p->a[0][i*N+j]` for `p->a[i][j]` of a
-     two-dimensional member array: (i*N + j) + p, the base added last (banner banfil, banset, banprt).
+  2. An element of an array of arrays stays in its plain form `a[i][j]`, `p->a[i][j]`: the order of row, column and
+     address is the compiler's, not a source form (OLD_D5G: global (column + row) + address, behind a pointer pointer +
+     (row + column); OLD_D5GR, v0: global (row + column) + address; OLD_D2M: the product in the pair of the index
+     register; banner, cb, join 2026-12-05). Do not bend it (`p->a[0][i*N+j]`, `(tab + g * 5)[k]`, `*(int *)((char *)tab
+     + ...)`): such forms of older work (cas stalloc, gopt initlive) are candidates to be written plainly again.
+     The address as one expression `(char *)TAB + offset` only where the source has a byte offset.
   3. A chain `x = y = z` against two statements (deltmplpdefs, fixtemp, newnode).
   4. The store order is the source order: `p->type` before `p->rval` (cparse conval), `r = t = talloc()`; the chains
      `p->left = l = l->left` against `l = p->left = l->left` (cparse clocal, all 8 combinations measured).

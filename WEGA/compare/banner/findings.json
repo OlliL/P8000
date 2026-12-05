@@ -58,7 +58,7 @@
    "callers": [
     "0x009e"
    ],
-   "note": "Source form: p->alpha[0][i*pposs+j] for p->alpha[i][j] (the original computes (i*85 + j) + p; the two-dimensional form gives (i*85 + p) + j in ccv0); a guess on the spelling, or v0 lacks the member-array form of OLD_D5S for two dimensions",
+   "note": "p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0.",
    "symptoms": [
     "S-EXPR-ORDER"
    ]
@@ -72,7 +72,7 @@
    "callers": [
     "0x009e"
    ],
-   "note": "Source form: p->alpha[0][i*pposs+j] for p->alpha[i][j] (the original computes (i*85 + j) + p; the two-dimensional form gives (i*85 + p) + j in ccv0); a guess on the spelling, or v0 lacks the member-array form of OLD_D5S for two dimensions",
+   "note": "p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0.",
    "symptoms": [
     "S-EXPR-ORDER"
    ]
@@ -87,7 +87,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "Source form: p->alpha[0][i*pposs+j] for p->alpha[i][j] (the original computes (i*85 + j) + p; the two-dimensional form gives (i*85 + p) + j in ccv0); a guess on the spelling, or v0 lacks the member-array form of OLD_D5S for two dimensions",
+   "note": "p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0.",
    "symptoms": [
     "S-EXPR-ORDER"
    ]

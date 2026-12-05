@@ -369,7 +369,8 @@ Where a value goes:
   (not for an auto pair): the pair is free again, so OLD_D2W6 takes rr6 for the next pair and the global is loaded again
   (gopt linkp, dominators, eval, compress, joinblk, srchdflist; neutral on the v0p models, the v0 bench and cas).
 - v0 `OLD_D2M` (allocreg): a word multiplied through a pair uses the pair of its even register when the odd half is free
-  (adddef `ld r3,r2; mult rr2,#%0006`); a word divided too when it is a name found in its register (gopt affsize
+  (adddef `ld r3,r2; mult rr2,#%0006`); a factor loaded through an even index register the pair of that register, not
+  segmented (join output `ld r3,_olistf(r2); mult rr2,#%0028`); a word divided too when it is a name found in its register (gopt affsize
   `matw = affdim / 16 + 1`: `ld r3,r2; exts rr2; div rr2`), not a computed value (codgen tagfind `(lo + hi) / 2`). `OLD_D2MO`: for an odd left register the pair below it when the even half is
   free or idle (dclstruct, dc `mult rr2,%5F24`), not for a register that holds a parameter (it is copied first: gopt
   canshare, setedges, testbit). Also for an odd register wanted for the whole argument (`want`, an argument has MUSTDO): upkeep finish `write(fd, ..., n * sizeof(*ep))` as `mult rr2,#22; ld r5,r3`. About 20 source forms did not change it.
@@ -534,9 +535,14 @@ All in codgen, fixfld, mapregs, rallo.
 - v0, v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register gets no register preference: it is computed in
   a scratch register and the load goes to the wanted one (dclargs; v0: paste main, `_filbuf(inptr[i])` of getc: `add r2,r15; ld r7,@r2`,
   without the switch `ld r7,@r7`). No source form gives it (the same in every small test of v0).
-- v0p `OLD_D5G`: an element of a global array of arrays is `(index + index) + address`, the address added last (newsect). Segmented
-  (vc): the address first, the index behind it (`_a(r3)`); a constant second index is folded into the address (`lctab[i][1]` as
+- v0, v0a, v0p `OLD_D5G`: an element of a global array of arrays is `(column + row) + address`, the address added last
+  (newsect, popt memreg); behind a pointer (`p->a[i][j]`) `pointer + (row + column)`, the sum first, a constant column too
+  (banner banfil, banset, banprt: `ld r3,i; mult rr2,#85; add r3,j; ld r2,p; add r2,r3`). Segmented (vc): the address
+  first, the index behind it (`_a(r3)`); a constant second index is folded into the address (`lctab[i][1]` as
   `_lctab+4(r3)`; cas ohdrinit, symadjust, also `buf[1]` of a local array as a frame operand: escape).
+- v0, v0a `OLD_D5GR`: OLD_D5G with the row first, `(row + column) + address` (cb: `ld r3,row; mult rr2,#20; add
+  r3,r2; ld _spflg(r3)`; join output). Not in v0p: popt memreg then computes `&regs[TL + i][len] + 1` in r7 where the
+  original has r2 and a copy (`regs[TL + i] + len + 1`, `[len + 1]` tried, 2026-12-05).
 - v0 `OLD_D5T` (v0p until 2026-11-23, its witness popt; mkdir moved it to v0): the STREF form of OLD_D5S: a member of an element of a
   local array of structures is `(index + offset + member) + fp`; as an address wanted in a given register it gets no preference
   (popt procopt; mkdir: the address of the address form of OLD_D5S computed in r2, then `ld r7,r2`). No source form tried yet.

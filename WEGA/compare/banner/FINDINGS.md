@@ -13,6 +13,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | System III banner.c with the WEGA sccsid, ccv0; quirk: a character with the eighth bit set indexes ctbl[c] with a negative char (the bytes in front of the table) |
-| banfil | 0x0104 | Source form: p->alpha[0][i*pposs+j] for p->alpha[i][j] (the original computes (i*85 + j) + p; the two-dimensional form gives (i*85 + p) + j in ccv0); a guess on the spelling, or v0 lacks the member-array form of OLD_D5S for two dimensions |
-| banset | 0x0166 | Source form: p->alpha[0][i*pposs+j] for p->alpha[i][j] (the original computes (i*85 + j) + p; the two-dimensional form gives (i*85 + p) + j in ccv0); a guess on the spelling, or v0 lacks the member-array form of OLD_D5S for two dimensions |
-| banprt | 0x01a8 | Source form: p->alpha[0][i*pposs+j] for p->alpha[i][j] (the original computes (i*85 + j) + p; the two-dimensional form gives (i*85 + p) + j in ccv0); a guess on the spelling, or v0 lacks the member-array form of OLD_D5S for two dimensions |
+| banfil | 0x0104 | p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0. |
+| banset | 0x0166 | p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0. |
+| banprt | 0x01a8 | p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0. |

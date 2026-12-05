@@ -3127,3 +3127,16 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
   a test of gtty). In the block of OLD_V0 (v0, v0a, v0p, vc): code exact, the bench of v0 unchanged (159 of 169, 100 lines,
   with and without), the popt model 73/73, the cparse model 179 -> 177 (v0p). So in the block `OLD_V0 && !OLD_V0P` (v0,
   v0a, as OLD_D3AR): cparse 179 again, code exact; checkall -b, matrix of ccv0 and ccv0a, LIBC_MEMBERS and COVERAGE regenerated.
+
+## 2026-12-05: arrays of arrays (banner, cb, join)
+
+- banner (p->alpha[i][j]), cb (spflg[..][..]) and join (ppi[olistf[i]][olist[i]]), all ccv0 of 07/82, showed one form:
+  the row product first, then the column, the base last (as the displacement for a global). The source forms that had
+  made banner exact (`p->alpha[0][i*pposs+j]`) and 15 forms in join did not give it in cb and join.
+- OLD_D5G moved from v0p to v0 (v0, v0a, v0p) and extended by the pointer base; OLD_D5GR new (v0, v0a): the row first.
+  OLD_D2M extended: a word factor loaded through an even index register takes the pair of that register (join).
+- With OLD_D5GR in v0p popt memreg loses (r7 in place of r2 and a copy); `regs[TL + i] + len + 1`, `&regs[TL + i][len +
+  1]`, `&regs[TL + i][len] + 1` tried: none. So OLD_D5GR is not in v0p.
+- banner back to `p->alpha[i][j]` of System III; join and cb exact; checkall ALL OK (1119 files, none lost); v0p models
+  cparse 179, codgen 209, popt 73 strictly equal; bench of v0 163 of 169, 57 lines (before 159, 100).
+

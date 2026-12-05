@@ -86,7 +86,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   findings.json, SYSIII.md (2026-12-05)
 - [x] logname (5198, E707) -- exact: System III logname.c + WEGA's "LOGNAME not set", ccv1, libPW (logname), libc-v4;
   corpus 4/4, findings.json, SYSIII.md (2026-12-05)
-- [x] banner (5242, E707) -- exact: ccv0, libc-v1; source form p->alpha[0][i*pposs+j]; corpus 6/6, findings.json,
+- [x] banner (5242, E707) -- exact: System III banner.c, ccv0 (OLD_D5G for p->alpha[i][j]), libc-v1; corpus 6/6, findings.json,
   SYSIII.md (2026-12-05)
 - [x] unpack (5302, E707) -- exact: ccv0p, $(PLZ), libc-v1 (utime added); setret and env[9] as pcat; corpus 9/9,
   findings.json, SYSIII.md (2026-12-05)
@@ -109,9 +109,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] col (6720, E707) -- exact: System III col.c with the WEGA sccsid, ccv0 $(PLZ), oldv7, libc-v1; emit: label st: (S-REG-RELOAD); corpus 13/13
 - [x] whatis (7044, E707) -- exact: 2BSD whatis.c (System III has none) with the WEGA sccsid, ccv0 $(PLZ), oldv7, crt0 stamp1, libc-v11 with toupper 0_2 and tolower 0_2 as two modules (ex unchanged); whatis(): label st: (S-REG-RELOAD); corpus 8/8
 - [x] grpck (7050, E707) -- exact: System III grpck.c with the WEGA sccsid, ccv0 $(PLZ), oldv7, libc-v1 with getpwnam 0_2 (ccv0); corpus 11/11
-- [ ] join (7102, E707) -- partial: System III join.c, ccv0 ($(PLZ), oldv7), libc-v1; output: ppi[olistf[i]][olist[i]] has the product in rr0 and the base as a constant (original: rr2, the base as displacement), the line in the System III form (owner 2026-12-05); corpus 16/16
+- [x] join (7102, E707) -- exact: System III join.c, ccv0 ($(PLZ), oldv7; OLD_D5G, OLD_D5GR, OLD_D2M for ppi[olistf[i]][olist[i]]), libc-v1; corpus 16/16
 - [x] comm (7110, E707) -- exact: System III comm.c, ccvm, the shipped libc; corpus 14/14
-- [ ] cb (7190, E707)
+- [x] cb (7190, E707) -- exact: System III cb.c, ccv0 ($(PLZ), oldv7; OLD_D5G, OLD_D5GR for spflg[..][..]), libc-v1 (its own puts); corpus 14/14
 - [ ] checkcw (7472, E707)
 - [x] help (8076, E707) -- exact: System III sccs/src/help.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 6/6
 - [ ] fgrep (8954, E707)
@@ -277,3 +277,6 @@ PLZ: increment 170.
   done (putchar not yet in libc-v4); run again on the committed state.
 - 2026-12-05: checkall b169d (up to pwck): one finding, of the corpus: the case new-table of spellin piped ls -l and od
   into cut, grep and head (the status of the pipe and the date of ls are not stable); now single steps. Everything else ok.
+- done (2026-12-05), codgen: arrays of arrays (banner, cb, join): OLD_D5G in v0 (also behind a pointer), OLD_D5GR new (v0,
+  v0a: the row first), OLD_D2M for a factor loaded through an even index register
+  (OLDCC.md, OLDCC_LOG.md); SYMPTOMS S-EXPR-ORDER remedy 2: no bent forms for an array of arrays.

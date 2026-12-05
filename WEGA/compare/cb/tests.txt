@@ -1,0 +1,117 @@
+# The cases of the corpus of cb (compare/cb/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/cb.1, src = src/cmd/cb.c. cb reads the file named or the standard input; exit 2 on a
+# message; main ends without exit (RC_UNDEFINED).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== man-example
+# man: main() { printf("Guten Tag\n"); } is split into lines
+main() { printf("Guten Tag\n"); }
+-- case
+step: cb
+stdin: t.in
+expect: output contains 'printf("Guten Tag'
+
+== file-argument
+# src: the file named as the argument
+main() { return(0); }
+-- case
+step: cb t.in
+expect: output contains 'return(0);'
+
+== nested-blocks
+# src: { and } open and close a level (tabs)
+f(){if(a){b();}else{c();}}
+-- case
+step: cb
+stdin: t.in
+expect: output contains 'if(a){'
+
+== switch-case
+# src: case and default labels
+f(){switch(x){case 1:a();break;default:b();}}
+-- case
+step: cb
+stdin: t.in
+expect: output contains 'case 1:'
+
+== strings-chars
+# src: strings and character constants are copied unchanged
+f(){a("{;}");b(';');}
+-- case
+step: cb
+stdin: t.in
+expect: output contains '"{;}"'
+
+== comment
+# src: comments are copied
+/* a { comment ; */
+f(){}
+-- case
+step: cb
+stdin: t.in
+expect: output contains '/* a { comment ; */'
+
+== preprocessor
+# src: a line starting with # is kept
+\043define X 1
+f(){x=X;}
+-- case
+step: cb
+stdin: t.in
+expect: output contains '#define X 1'
+
+== for-semicolons
+# src: the semicolons inside the parentheses of for
+f(){for(i=0;i<n;i++)a();}
+-- case
+step: cb
+stdin: t.in
+expect: output contains 'for(i=0;i<n;i++)'
+
+== question-colon
+# src: ?: is no label
+f(){x=a?b:c;}
+-- case
+step: cb
+stdin: t.in
+expect: output contains 'x=a?b:c;'
+
+== else-if
+# src: else if stays on one line
+f(){if(a)b();else if(c)d();else e();}
+-- case
+step: cb
+stdin: t.in
+expect: output contains 'else if'
+
+== struct-init
+# src: an initializer in braces
+int a[] = {1,2,3};
+-- case
+step: cb
+stdin: t.in
+expect: output contains '1,2,3'
+
+== backslash
+# src: a backslash escape in a string
+f(){a("\"");}
+-- case
+step: cb
+stdin: t.in
+expect: output contains 'a("'
+
+== empty
+# src: empty input
+-- case
+step: cb
+stdin: t.in
+expect: output is ''
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== cannot-open
+# src: the file cannot be opened
+-- case
+step: cb nosuch
+expect: output contains 'cb: cannot open nosuch'

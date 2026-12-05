@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 74 | 2 | 2 | 24 | 43 |
+| [usr/bin](#usr-bin) | 145 | 77 | 2 | 2 | 21 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1116 | 2 | 2 | 25 | 52 |
+| **all** | 1197 | 1119 | 2 | 2 | 22 | 52 |
 
 <a id="root"></a>
 ## root
@@ -283,14 +283,14 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/bdiff` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/cal` | binary E707 | `src/cmd/cal.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/calendar` | text | `src/cmd/calendar.sh` | exact | - | - |
-| `usr/bin/cb` | binary E707 | `tmp/sys3/usr/src/cmd/cb.c` | sys3 | D12 -, D1 tight | - |
+| `usr/bin/cb` | binary E707 | `src/cmd/cb.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/cdc` | binary E707 | `src/cmd/sccs` | exact | - | - |
 | `usr/bin/checkcw` | binary E707 | `tmp/sys3/usr/src/cmd/checkcw.c` | sys3 | D12 -, D1 slots | - |
 | `usr/bin/checkeq` | binary E707 | `src/cmd/checkeq.c` | exact | ccv1 | libc-v3.a |
 | `usr/bin/code` | binary E707 | `src/cmd/code.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/col` | binary E707 | `src/cmd/col.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/comb` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
-| `usr/bin/comm` | binary E707 | `tmp/sys3/usr/src/cmd/comm.c` | sys3 | D12 -, D1 loose | - |
+| `usr/bin/comm` | binary E707 | `src/cmd/comm.c` | exact | ccvm | libc.a |
 | `usr/bin/cpio` | binary E707 | `src/cmd/cpio.c` | exact | ccvm | libc.a |
 | `usr/bin/cref` | binary E707 | `src/cmd/cref` | exact | cc | libc.a |
 | `usr/bin/crypt` | binary E707 | `src/cmd/crypt.c` | exact | ccv0p | libc-v11.a |
@@ -332,7 +332,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/help` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/hyphen` | binary E707 | `src/cmd/hyphen.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/id` | binary E707 | `tmp/sys3/usr/src/cmd/id.c` | sys3 | D12 mixed, D1 slots | - |
-| `usr/bin/join` | binary E707 | `tmp/sys3/usr/src/cmd/join.c` | sys3 | D12 -, D1 tight | - |
+| `usr/bin/join` | binary E707 | `src/cmd/join.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/lex` | binary E711 | `src/cmd/lex` | exact | ccv1l | libc-v3.a |
 | `usr/bin/line` | binary E707 | `src/cmd/line.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/lint` | text | `src/cmd/lint.sh` | exact | - | - |
@@ -491,7 +491,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/font/ftXM` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
 | `usr/lib/help/ad` | text | `src/cmd/sccs/help.d` | exact | - | - |
 | `usr/lib/help/bd` | text | `src/cmd/bd.c` | exact | cc | libc.a |
-| `usr/lib/help/cb` | text | `src/cmd/sccs/help.d` | exact | - | - |
+| `usr/lib/help/cb` | text | `src/cmd/cb.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/help/cm` | text | `src/cmd/sccs/help.d` | exact | - | - |
 | `usr/lib/help/cmds` | text | `src/cmd/sccs/help.d` | exact | - | - |
 | `usr/lib/help/co` | text | `src/cmd/sccs/help.d` | exact | - | - |
