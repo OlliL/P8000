@@ -1,0 +1,67 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/paste",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "paste.c",
+   "orig": "0x0042",
+   "size_orig": 1004,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III paste.c (Release 1.4) with the WEGA sccsid, ccv0 with the oldv7 stdio.h; 5 bytes left (phase B): the argument of _filbuf in getc(inptr[i]) (0x1c4): the original computes the address of inptr[i] in r2 and loads into r7 (`add r2,r15; ld r7,@r2`), ccv0 computes it in r7 (`ld r7,@r7`, OLD_D2R); the same in every small test of ccv0 (with and without parameters, in a loop); ccv0a, ccv0p, ccv1, ccv1c differ in the whole code; no other original shows the form; quirk: main ends without exit",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "diag": {
+   "file": "paste.c",
+   "orig": "0x042e",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "move": {
+   "file": "paste.c",
+   "orig": "0x046a",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

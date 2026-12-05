@@ -1,0 +1,196 @@
+# The cases of the corpus of paste (compare/paste/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/paste.1, src = src/cmd/paste.c. The exit status is not compared (RC_UNDEFINED: main
+# ends without exit; diag exits 1, the messages are compared).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== one-file
+# man: one file is copied
+a
+b
+-- case
+step: paste t.in
+expect: output is 'a\nb\n'
+
+== two-files
+# man: the lines of the files side by side, separated by a tab
+a
+b
+c
+-- b.in
+1
+2
+-- case
+step: paste t.in b.in
+expect: output is 'a\t1\nb\t2\nc\t\n'
+
+== three-files
+a
+b
+-- b.in
+1
+2
+3
+-- c.in
+X
+-- case
+step: paste t.in b.in c.in
+
+== delim-list
+# man: -d: the delimiters of the list, used in turn
+a
+b
+-- b.in
+1
+2
+-- c.in
+X
+Y
+-- case
+step: paste -d:+ t.in b.in c.in
+expect: output is 'a:1+X\nb:2+Y\n'
+
+== delim-escapes
+# man: \n, \t, \\, \0 (empty string) in the list
+a
+b
+-- b.in
+1
+2
+-- c.in
+X
+Y
+-- case
+step: paste -d\\0 t.in b.in c.in
+step: paste -d\\t t.in b.in
+step: paste -d\\n t.in b.in
+step: paste -d\\\\ t.in b.in
+step: paste -d\\x t.in b.in
+
+== serial
+# man: -s: the lines of one file after another; quirk (src): outbuf, j and the glue are not reset between the files, so
+# the line of the first file is written again in front of the second, which begins with a delimiter
+a
+b
+c
+-- b.in
+1
+2
+-- case
+step: paste -s t.in b.in
+expect: output is 'a\tb\tc\na\tb\tc\n\t1\t2\n'
+
+== serial-delim
+a
+b
+c
+d
+-- case
+step: paste -s -d,: t.in
+step: paste -s -d\\0 t.in
+step: paste -sd, t.in
+
+== serial-no-newline
+# src: a last line without newline gets one (-s)
+-- x.in
+abc
+-- case
+step: sh -c 'echo "a\c" > n.in; paste -s n.in; paste -s t.in n.in'
+
+== stdin
+# man: - is the standard input
+a
+b
+-- s.in
+1
+2
+-- case
+step: paste t.in -
+stdin: s.in
+step: paste - t.in
+stdin: s.in
+step: paste -s -
+stdin: s.in
+
+== columns
+# man: ls | paste - - - -
+1
+2
+3
+4
+5
+6
+7
+-- case
+step: paste - - -
+stdin: t.in
+
+== empty-lines
+a
+
+c
+-- b.in
+
+2
+
+-- case
+step: paste t.in b.in
+step: paste -s t.in b.in
+
+== no-newline-at-end
+# src: a last line without newline (parallel)
+-- case
+step: sh -c 'echo "a\c" > n.in; echo b > m.in; paste n.in m.in; paste m.in n.in'
+
+== twelve-files
+# src: MAXOPNF 12 files
+1
+2
+-- case
+step: paste t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in
+
+== many-delims
+# src: the list of delimiters up to 512 characters, used in turn
+a
+-- case
+step: paste -dabcdefghijklmnopqrstuvwxyz t.in t.in t.in t.in t.in
+
+# ---- the messages --------------------------------------------------------------------------------------------------
+
+== usage
+# src: an unknown option: the usage, without a newline
+-- case
+step: paste -x t.in
+
+== no-delimiters
+# src: -d without a list
+-- case
+step: paste -d t.in
+
+== cannot-open
+# src: "paste : FILE : cannot open"
+-- case
+step: paste nofile
+step: paste t.in nofile
+step: paste -s t.in nofile
+
+== too-many-files
+# src: more than 12 files (not -s)
+1
+-- case
+step: paste t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in
+step: paste -s t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in t.in
+
+== line-too-long
+# src: a line of more than 510 characters (not -s): "line too long", exit 1; -s cuts the line into parts
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- case
+step: paste t.in
+step: paste -s t.in
+
+== no-files
+# src: no file: nothing (parallel: the line is built before outbuf, quirk), -s nothing
+-- case
+step: paste
+step: paste -s
+step: paste -d,
