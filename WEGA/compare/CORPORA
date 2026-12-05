@@ -245,6 +245,7 @@ wc
 logname
 banner
 unpack
+mesg
 tabs
 line
 reset

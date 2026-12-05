@@ -89,7 +89,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   SYSIII.md (2026-12-05)
 - [x] unpack (5302, E707) -- exact: ccv0p, $(PLZ), libc-v1 (utime added); setret and env[9] as pcat; corpus 9/9,
   findings.json, SYSIII.md (2026-12-05)
-- [ ] mesg (5368, E707)
+- [x] mesg (5368, E707) -- exact: ccv0, libc-v1 (strcpy in front of strchr; getopt 0_2 with -:a-H); corpus 5/5 (console),
+  findings.json, SYSIII.md (2026-12-05)
 - [ ] split (5372, E707)
 - [ ] spellin (5404, E707)
 - [ ] spellout (5536, E707)

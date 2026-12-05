@@ -1,0 +1,44 @@
+# The cases of the corpus of mesg (compare/mesg/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/mesg.1, src = src/cmd/mesg.c. The terminal is the console of the machine (machine:
+# console: ttyname of the standard input is /dev/console); the exit status is 0 for y, 1 for n, 2 for an error.
+
+== state
+# man: without an argument: "is y" or "is n"
+-- case
+machine: console
+step: mesg
+step: ls -l /dev/console
+
+== n-then-y
+# man: -n forbids messages (mode 0600), -y allows them (0622)
+-- case
+machine: console
+step: mesg -n
+step: mesg
+step: ls -l /dev/console
+step: mesg -y
+step: mesg
+expect: exit 0
+
+== old-form
+# src: "added for temporary compat.": mesg n, mesg y without the minus
+-- case
+machine: console
+step: mesg n
+step: mesg
+step: mesg y
+step: mesg
+
+== usage
+# src: an unknown option or word: "mesg: usage: mesg [-y] [-n]", exit 2
+-- case
+machine: console
+step: mesg -x
+step: mesg x
+expect: exit 2
+
+== no-terminal
+# src: no terminal on 0, 1, 2: ttyname is NULL, stat(NULL): "mesg: cannot stat", exit 2
+-- case
+step: mesg
+stdin: t.in
