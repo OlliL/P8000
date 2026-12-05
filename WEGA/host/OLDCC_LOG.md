@@ -3097,3 +3097,15 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
   ccv0 6 blocks (the function at 0x9b6 and reloads `ld r7,%0000(r15)` missing); ccv1 71 blocks; ccv0p byte-identical
   (the bss with -:a-H, D17). The date-line statement "xstr: hashit exact only with v0a" was measured against v0 only;
   v0p has OLD_D3AW as well.
+
+## 2026-12-05 units: v1l with D62 and D69
+
+- /usr/bin/units (crt0 01/14/83, v1l) has 7 blocks of floating point code against the original. The v1l codgen built in a
+  copy with v1j switches added (link line of stage1: s1p, s1d, s1f, /lib/libc.a; measured one switch at a time): OLD_D62
+  makes convr and init exact (no rounding fld dbl before a compare with memory), OLD_D69 makes main exact (the double
+  argument of printf first); OLD_D75, D70, D73, D74 change nothing. With both, 3 blocks left in getflt: `d*10.` with the
+  left side first into f0, `d/getflt()` without a spill of the call result; source forms tried without effect: `d*10`,
+  `10.*d`, `(c-'0')`, `d /= getflt()`, `e = getflt(); return(d/e)`, `d/(e = getflt())`. Not in the tree: a change of v1l
+  is the owner's (compare/units/SWITCH_CANDIDATES.md).
+- On the way: a helper that wrote oldcc.h from a base copy kept the switches of earlier tries (a replace that matched
+  nothing); the first "plain v1l gives 3 blocks" was that error, not a stale OLDROOT.
