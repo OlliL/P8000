@@ -272,6 +272,7 @@ join
 comm
 cb
 checkcw
+fgrep
 tabs
 line
 reset

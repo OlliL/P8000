@@ -1,0 +1,159 @@
+# The cases of the corpus of fgrep (compare/fgrep/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/grep.1 (fgrep), src = src/cmd/fgrep.c. Exit 0 with matches, 1 without, 2 on an error.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== one-string
+# man: the lines that contain the string
+apple
+banana
+pineapple
+-- case
+step: fgrep apple t.in
+expect: output is 'apple\npineapple\n'
+
+== no-match
+# man: exit 1 without a match
+apple
+-- case
+step: fgrep cherry t.in
+expect: output is ''
+
+== count
+# man: -c only the count of the lines
+a
+b
+a
+-- case
+step: fgrep -c a t.in
+expect: output is '2\n'
+
+== invert
+# man: -v the lines that do not match
+a
+b
+-- case
+step: fgrep -v a t.in
+expect: output is 'b\n'
+
+== exact-line
+# man: -x only lines matched as a whole
+abc
+ab
+-- case
+step: fgrep -x ab t.in
+expect: output is 'ab\n'
+
+== line-numbers
+# man: -n the line number in front
+x
+a
+-- case
+step: fgrep -n a t.in
+expect: output is '2:a\n'
+
+== block-number
+# man: -b the block number in front
+a
+-- case
+step: fgrep -b a t.in
+expect: output is '0:a\n'
+
+== list-files
+# man: -l only the names of the files with a match
+a
+-- b.in
+b
+-- case
+step: fgrep -l a t.in b.in
+expect: output is 't.in\n'
+
+== two-files
+# src: with more than one file the name in front of each line
+a
+-- b.in
+a
+-- case
+step: fgrep a t.in b.in
+expect: output is 't.in:a\nb.in:a\n'
+
+== count-two-files
+# src: -c with two files: name:count
+a
+-- b.in
+b
+-- case
+step: fgrep -c a t.in b.in
+expect: output is 't.in:1\nb.in:0\n'
+
+== expression-e
+# man: -e exp, for a string starting with -
+-x
+y
+-- case
+step: fgrep -e -x t.in
+expect: output is '-x\n'
+
+== expression-e-stdin
+# src (WEGA): -e exp without a file reads the standard input (System III printed the usage)
+a
+b
+-- case
+step: fgrep -e b
+stdin: t.in
+expect: output is 'b\n'
+
+== file-f
+# man: -f file: the strings from the file
+a
+b
+c
+-- words
+a
+c
+-- case
+step: fgrep -f words t.in
+expect: output is 'a\nc\n'
+
+== stdin
+# man: without a file the standard input
+a
+b
+-- case
+step: fgrep b
+stdin: t.in
+expect: output is 'b\n'
+
+== list-stdin
+# src: -l without a file exits 1 at once
+a
+-- case
+step: fgrep -l a
+stdin: t.in
+expect: output is ''
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== usage
+# src: no string
+-- case
+step: fgrep
+expect: output contains 'usage: fgrep [ -bclnvx ] [ -e exp ] [ -f file ] [ strings ] [ file ] ...'
+
+== bad-option
+# src: an unknown option
+-- case
+step: fgrep -z a t.in
+expect: output contains 'usage: fgrep'
+
+== cant-open
+# src: a file that cannot be opened (exit 2)
+-- case
+step: fgrep a nosuch
+expect: output contains "fgrep: can't open nosuch"
+
+== cant-open-f
+# src: -f with a file that cannot be opened
+-- case
+step: fgrep -f nosuch t.in
+expect: output contains "fgrep: can't open nosuch"
