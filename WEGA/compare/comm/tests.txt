@@ -1,0 +1,141 @@
+# The cases of the corpus of comm (compare/comm/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/comm.1, src = src/cmd/comm.c. comm exits 0, 2 on a message.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== three-columns
+# man: lines only in file1, only in file2 (one tab), in both (two tabs)
+a
+b
+d
+-- b.in
+b
+c
+d
+-- case
+step: comm t.in b.in
+expect: output is 'a\n\t\tb\n\tc\n\t\td\n'
+
+== suppress-1
+# man: -1 suppresses column 1
+a
+b
+-- b.in
+b
+c
+-- case
+step: comm -1 t.in b.in
+expect: output is '\tb\nc\n'
+
+== suppress-2
+# man: -2 suppresses column 2
+a
+b
+-- b.in
+b
+c
+-- case
+step: comm -2 t.in b.in
+expect: output is 'a\n\tb\n'
+
+== suppress-3
+# man: -3 suppresses column 3
+a
+b
+-- b.in
+b
+c
+-- case
+step: comm -3 t.in b.in
+expect: output is 'a\n\tc\n'
+
+== suppress-12
+# man: -12 prints only the common lines
+a
+b
+-- b.in
+b
+c
+-- case
+step: comm -12 t.in b.in
+expect: output is 'b\n'
+
+== suppress-23
+# man: -23 prints only the lines of file1 alone
+a
+b
+-- b.in
+b
+c
+-- case
+step: comm -23 t.in b.in
+expect: output is 'a\n'
+
+== suppress-123
+# src: -123 prints nothing
+a
+-- b.in
+b
+-- case
+step: comm -123 t.in b.in
+expect: output is ''
+
+== stdin
+# man: the file name - is the standard input
+a
+b
+-- b.in
+b
+-- case
+step: comm - b.in
+stdin: t.in
+expect: output is 'a\n\t\tb\n'
+
+== file1-longer
+# src: the rest of file1 after the end of file2
+a
+x
+y
+-- b.in
+a
+-- case
+step: comm t.in b.in
+expect: output is '\t\ta\nx\ny\n'
+
+== file2-longer
+# src: the rest of file2 after the end of file1
+a
+-- b.in
+a
+x
+y
+-- case
+step: comm t.in b.in
+expect: output is '\t\ta\n\tx\n\ty\n'
+
+== empty
+# src: both files empty
+-- b.in
+-- case
+step: comm t.in b.in
+expect: output is ''
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== bad-option
+# src: an unknown option letter
+-- case
+step: comm -4 t.in t.in
+expect: output contains 'usage: comm [ - [123] ] file1 file2'
+
+== usage
+# src: not two file names
+-- case
+step: comm t.in
+expect: output contains 'usage: comm [ - [123] ] file1 file2'
+
+== cannot-open
+# src: a file that cannot be opened
+-- case
+step: comm t.in nosuch
+expect: output contains 'comm: cannot open nosuch'
