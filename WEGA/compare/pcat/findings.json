@@ -1,0 +1,81 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p",
+ "binary": "/usr/bin/pcat",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "getdict": {
+   "file": "pcat.c",
+   "orig": "0x0042",
+   "size_orig": 384,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0308"
+   ],
+   "note": "ccv0p (OLD_D2W6: the int widened for origsize*256 + byte goes to rr6, ccv0 takes rr4); $(PLZ) for the order of the bss",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-DATA-BSS"
+   ]
+  },
+  "decode": {
+   "file": "pcat.c",
+   "orig": "0x01c2",
+   "size_orig": 326,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "main": {
+   "file": "pcat.c",
+   "orig": "0x0308",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III pcat.c with the WEGA sccsid; main returns fcount (the number of failures); the old-style unpacking (COMPATABILITY, pdp11) is not compiled, so env, setret and longret are not used, env still takes 18 bytes of the bss (int env[9]: the nine words setret stores; ret_buf of setret.h has ten, a guess about the header of 07/82)"
+  },
+  "eprintf": {
+   "file": "pcat.c",
+   "orig": "0x0422",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01c2",
+    "0x0308"
+   ]
+  }
+ }
+}

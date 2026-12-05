@@ -77,7 +77,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   corpus 11/11, findings.json, SYSIII.md (2026-12-05)
 - [x] cal (4952, E707) -- exact: ccv0, libc-v1; jan1 source form (yr for y in two places); corpus 8/8, findings.json,
   SYSIII.md (2026-12-05)
-- [ ] pcat (5004, E707)
+- [x] pcat (5004, E707) -- exact: ccv0p (not ccv0 as setup.py proposed: OLD_D2W6), $(PLZ), libc-v1; setjmp.h -> setret.h,
+  env as int[9] (18 bytes, guess on the header of 07/82); corpus 8/8 (.z by the original pack), findings.json, SYSIII.md (2026-12-05)
 - [ ] code (5022, E707)
 - [ ] wc (5110, E707)
 - [ ] logname (5198, E707)
