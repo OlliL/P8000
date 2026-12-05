@@ -15,6 +15,8 @@ ORIG = 'usr/bin/cref'
 PROG = 'cref'
 CANDIDATES = {'wega': 'src/cmd/cref/cref'}
 TIMEOUT = 120
+RC_UNDEFINED = True	# main and dexit end with exit() without a value: the status is the low byte of the address of tmp[4]
+			# (r7), so it moves with the data (the shipped build links /lib/crt0.o without the stamp: 210 against 10)
 
 
 def generate(g):

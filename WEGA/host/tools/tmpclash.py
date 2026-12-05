@@ -62,7 +62,8 @@ def main():
             if not path.startswith('/tmp/'):
                 continue
             path = tmpdir.get(tr, '') + path
-            if path in live and live[path][0] != tr:
+            # a file that a finished tree left (a later step of a case writes it again) is no clash
+            if path in live and live[path][0] != tr and life[live[path][0]][1] >= t:
                 o, ot = live[path]
                 print('clash creat %s: tree %d at %.6f, held by tree %d since %.6f' % (path, tr[0], t, o[0], ot))
                 clashes += 1

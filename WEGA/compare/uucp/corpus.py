@@ -18,4 +18,4 @@ ROOT_WRITES = ['usr/spool/uucp/']	# what the program writes into the tree: the l
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uucp', prefix=['machine: pids'])
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uucp', prefix=['machine: pids', 'machine: time 600000000'])
