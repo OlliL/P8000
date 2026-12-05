@@ -1,0 +1,125 @@
+# The cases of the corpus of news (compare/news/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/news.1, src = src/cmd/news/news.c. The items are those of /usr/lib/news of the tree
+# (news: 14 lines, wega: 9 lines). HOME is /tmp (news reads it after its chdir to /usr/lib/news), where news keeps .news_time. stdin (t.in) answers
+# the pause of WEGA after 22 lines ("<CR> to continue", src: more): every step has it, at the end of stdin the pause
+# would not end (KNOWLEDGE.md, quirks).
+
+== machine base default
+-- case
+machine: time 436000000
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== first
+# man: without arguments every current item, the newest first, each with a header; .news_time is made
+-- t.in
+ok
+ok
+ok
+-- case
+env: HOME=/tmp
+step: news
+stdin: t.in
+expect: output contains '<CR> to continue'
+step: ls -l /tmp/.news_time
+
+== second
+# man: the stored time: a second call has no current item
+-- t.in
+ok
+ok
+ok
+-- case
+env: HOME=/tmp
+step: news
+stdin: t.in
+step: news
+stdin: t.in
+expect: output is ''
+
+== a
+# man: -a: all items, the stored time is not changed (no .news_time)
+-- t.in
+ok
+ok
+ok
+-- case
+env: HOME=/tmp
+step: news -a
+stdin: t.in
+step: ls -l /tmp/.news_time
+
+== n
+# man: -n: the names of the current items only
+-- t.in
+ok
+ok
+ok
+-- case
+env: HOME=/tmp
+step: news -n
+stdin: t.in
+step: news -n
+stdin: t.in
+step: news
+stdin: t.in
+step: news -n
+stdin: t.in
+
+== s
+# man: -s: the number of current items
+-- t.in
+ok
+ok
+ok
+-- case
+env: HOME=/tmp
+step: news -s
+stdin: t.in
+step: news
+stdin: t.in
+step: news -s
+stdin: t.in
+
+== named
+# man: other arguments are items, printed by name
+-- t.in
+ok
+ok
+ok
+-- case
+env: HOME=/tmp
+step: news wega
+stdin: t.in
+step: news wega news
+stdin: t.in
+step: news nosuch
+stdin: t.in
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== bad-option
+# src: an option other than -a -n -s: news: bad option, exit 1
+-- t.in
+ok
+ok
+ok
+-- case
+env: HOME=/tmp
+step: news -ax
+stdin: t.in
+step: news -
+stdin: t.in
+step: news -x
+stdin: t.in
+expect: output contains 'bad option'
+expect: exit 1
+
+== pause
+# src: more: after 22 lines a bell, "<CR> to continue", then everything up to a newline is read from stdin
+-- t.in
+abc
+-- case
+env: HOME=/tmp
+step: news -a
+stdin: t.in

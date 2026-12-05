@@ -1,0 +1,127 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/usr/bin/news",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "news.c",
+   "orig": "0x0042",
+   "size_orig": 206,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA: setbuf(stdout, NULL) (the array stdbuf stays, unused); /usr/lib/news; setret/longret for setjmp/longjmp"
+  },
+  "read_dir": {
+   "file": "news.c",
+   "orig": "0x0110",
+   "size_orig": 472,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "initialize": {
+   "file": "news.c",
+   "orig": "0x02e8",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "all_news": {
+   "file": "news.c",
+   "orig": "0x0332",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "print_item": {
+   "file": "news.c",
+   "orig": "0x035e",
+   "size_orig": 712,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "late_news": {
+   "file": "news.c",
+   "orig": "0x0626",
+   "size_orig": 274,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "notify": {
+   "file": "news.c",
+   "orig": "0x0738",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "count": {
+   "file": "news.c",
+   "orig": "0x0796",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "onintr": {
+   "file": "news.c",
+   "orig": "0x07f4",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "more": {
+   "file": "news.c",
+   "orig": "0x0806",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA's own (not in System III): the pause after 22 lines (bell, \"<CR> to continue\", stdin read up to a newline); the names more and lines are guesses; char c: at the end of stdin the loop does not end (quirk, KNOWLEDGE.md)"
+  }
+ }
+}

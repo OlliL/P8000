@@ -35,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 ### source (5: a source is in src, nothing built from it yet)
 - [x] xstr (9794, E707); the source is here: src/cmd/xstr.c -- own code exact (ccv0p, $(PLZ), oldv7), open: libc-v11 order of fgets (Decisions)
 - [x] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code (clusters K1, K2, phase B)
-- [ ] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c)
+- [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [ ] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3)
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3)
 

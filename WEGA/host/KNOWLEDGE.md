@@ -1332,6 +1332,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/usr/bin/tabs` | `getenv("TERM", "")` (a second argument); with TERM unset termadj gives the null pointer to strcmp: it compares the code at address 0 with the table and finds the default entry (measured: the same output as TERM empty) | kept | compare/tabs/findings.json |
 | `/usr/bin/reset` | main ends without exit: the status is the return of the second ioctl (255 when fd 2 is no terminal) | kept | compare/reset/findings.json |
 | `/usr/bin/xstr` | an unknown option letter prints the usage and goes on (no exit): the next letters and the names are worked as given | kept | compare/xstr/findings.json |
+| `/usr/bin/news` | the pause of WEGA after 22 lines reads stdin into a `char` until a newline: at the end of stdin getchar gives EOF, as a char never a newline, and the loop does not end (news without a terminal, more than 22 lines); `setbuf(stdout, NULL)` leaves the array `stdbuf` unused | kept | compare/news/findings.json |
 
 ## Quirks fixed in the shipped build
 
