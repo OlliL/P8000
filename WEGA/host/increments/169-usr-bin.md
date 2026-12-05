@@ -73,7 +73,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] tty (4316, E707) -- exact: ccv0, libc-v1 unchanged; corpus 5/5, findings.json, SYSIII.md (2026-12-05)
 - [x] xargs (4368, E707) -- exact: ccv1, libc-v4 (fakcu behind atoi); WEGA's cat of libPW (register arguments); quirk: lcall
   always -1 (clrb sets no flags); corpus 19/19, findings.json, SYSIII.md (2026-12-05)
-- [ ] getopt (4900, E707)
+- [x] getopt (4900, E707) -- exact: ccv0, libc-v1 with getopt 0_2 (label form, ccv0) and fputc 0_2 (ccv0) in front of fputs;
+  corpus 11/11, findings.json, SYSIII.md (2026-12-05)
 - [ ] cal (4952, E707)
 - [ ] pcat (5004, E707)
 - [ ] code (5022, E707)

@@ -1,0 +1,70 @@
+# The cases of the corpus of getopt (compare/getopt/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/getopt.1, src = src/cmd/getopt.c and getopt(3) (src/lib/oldlibc/getopt/0_2.c).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== flags
+# man: the options in the canonical form, then -- and the rest
+-- case
+step: getopt abo: -a -b file
+expect: output is '-a -b -- file \n'
+
+== grouped
+# man: -ab is -a -b
+-- case
+step: getopt abo: -ab x y
+
+== arg-attached
+# man: an option with an argument: -ofile and -o file
+-- case
+step: getopt abo: -ofile x
+step: getopt abo: -o file x
+step: getopt abo: -bofile
+
+== double-dash
+# man / getopt(3): -- ends the options
+-- case
+step: getopt ab -a -- -b c
+step: getopt ab -- -a
+
+== no-options
+-- case
+step: getopt ab x y z
+step: getopt ab
+
+== operand-stops
+# getopt(3): the first operand ends the options; a lone - is an operand
+-- case
+step: getopt ab x -a
+step: getopt ab -a - -b
+
+# ---- the messages --------------------------------------------------------------------------------------------------
+
+== usage
+# src: fewer than one argument: the usage, exit 2
+-- case
+step: getopt
+expect: exit 2
+
+== illegal
+# getopt(3): "ARGV0: illegal option -- x" on stderr; getopt exits 2
+-- case
+step: getopt ab -x
+expect: exit 2
+step: getopt ab -ax -b
+
+== colon-option
+# getopt(3): ':' is no option
+-- case
+step: getopt a:b -:
+
+== missing-arg
+# getopt(3): "option requires an argument -- o"
+-- case
+step: getopt abo: -a -o
+expect: exit 2
+
+== many
+# src: outstr[256]: the output line of many options
+-- case
+step: getopt abcdefgh -a -b -c -d -e -f -g -h -abcdefgh x y z

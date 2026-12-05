@@ -237,6 +237,7 @@ cut
 paste
 tty
 xargs
+getopt
 tabs
 line
 reset
