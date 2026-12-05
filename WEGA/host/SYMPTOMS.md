@@ -321,7 +321,8 @@ Cause: the order of the operands in the source (`OLDCC.md`, D19), the address fo
 Remedy:
   1. The operand order of the source: `q == defs[*pk]`, `betatbl[x].x1 == betatbl[q].x1` (initreach, srchdflist).
   2. The address as one expression `(char *)TAB + offset` (cas stalloc ...); `*(int *)((char *)tab + (j * 10 + 8))`
-     (gopt initlive); `(tab + g * 5)[k]` for a row with a variable index.
+     (gopt initlive); `(tab + g * 5)[k]` for a row with a variable index; `p->a[0][i*N+j]` for `p->a[i][j]` of a
+     two-dimensional member array: (i*N + j) + p, the base added last (banner banfil, banset, banprt).
   3. A chain `x = y = z` against two statements (deltmplpdefs, fixtemp, newnode).
   4. The store order is the source order: `p->type` before `p->rval` (cparse conval), `r = t = talloc()`; the chains
      `p->left = l = l->left` against `l = p->left = l->left` (cparse clocal, all 8 combinations measured).

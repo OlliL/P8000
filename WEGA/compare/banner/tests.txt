@@ -1,0 +1,36 @@
+# The cases of the corpus of banner (compare/banner/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/banner.1, src = src/cmd/banner.c.
+
+== word
+# man: each argument in large letters, at most 10 characters
+-- case
+step: banner ABC
+
+== several
+-- case
+step: banner Hi there
+step: banner "a b"
+
+== charset
+# src: every printable character of the table
+-- case
+step: banner '!"#$%&()*+'
+step: banner ',-./012345'
+step: banner '6789:;<=>?'
+step: banner '@[\]^_`{|}~'
+step: banner abcdefghij
+
+== long
+# man: up to 10 characters; src: more are cut
+-- case
+step: banner abcdefghijklmn
+
+== empty
+-- case
+step: banner ""
+
+== usage
+# src: no argument: the usage, exit 1
+-- case
+step: banner
+expect: exit 1

@@ -85,7 +85,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   findings.json, SYSIII.md (2026-12-05)
 - [x] logname (5198, E707) -- exact: System III logname.c + WEGA's "LOGNAME not set", ccv1, libPW (logname), libc-v4;
   corpus 4/4, findings.json, SYSIII.md (2026-12-05)
-- [ ] banner (5242, E707)
+- [x] banner (5242, E707) -- exact: ccv0, libc-v1; source form p->alpha[0][i*pposs+j]; corpus 6/6, findings.json,
+  SYSIII.md (2026-12-05)
 - [ ] unpack (5302, E707)
 - [ ] mesg (5368, E707)
 - [ ] split (5372, E707)
