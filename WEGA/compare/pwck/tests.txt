@@ -1,0 +1,52 @@
+# The cases of the corpus of pwck (compare/pwck/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/pwck.1, src = src/cmd/pwck.c. The findings go to stderr (the line, then the message),
+# the status is the count of bad lines (code).
+
+== tree
+# man: without an argument /etc/passwd of the tree
+-- case
+step: pwck
+
+== good
+root:x:0:1:Admin:/:/bin/sh
+bin:x:2:2::/bin:
+-- case
+step: pwck t.in
+
+== fields
+# src: too many or too few fields
+a:x:1:1:x:/
+b:x:1:1:x:/:/bin/sh:z
+-- case
+step: pwck t.in
+
+== logname
+# src: bad characters, first char not lower case, empty, too long
+Ab:x:1:1::/:
+a.b:x:1:1::/:
+:x:1:1::/:
+abcdefghij:x:1:1::/:
+-- case
+step: pwck t.in
+
+== ids
+# src: invalid UID, GID (not digits, too large)
+a:x:x1:1::/:
+b:x:70000:1::/:
+c:x:1:-1::/:
+d:x:1:300::/:
+-- case
+step: pwck t.in
+
+== dirs
+# src: login directory not found or null, optional shell not found
+a:x:1:1::/nodir:
+b:x:1:1:::
+c:x:1:1::/:/bin/noshell
+-- case
+step: pwck t.in
+
+== cannot-open
+-- case
+step: pwck nofile
+expect: exit 1

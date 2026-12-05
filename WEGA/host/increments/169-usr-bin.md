@@ -99,7 +99,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   corpus 5/5, findings.json, SYSIII.md (2026-12-05)
 - [x] hyphen (5680, E707) -- exact: ccv1, libc-v4 with putchar 0_2 (ccv1, oldv7) in front; corpus 5/5, findings.json,
   SYSIII.md (2026-12-05)
-- [ ] pwck (6054, E707)
+- [x] pwck (6054, E707) -- exact: ccv0, $(PLZ), libc-v1; corpus 7/7, findings.json, SYSIII.md (2026-12-05)
 - [ ] crypt (6148, E707)
 - [ ] checkeq (6314, E707)
 - [ ] what (6462, E707)
@@ -273,3 +273,5 @@ PLZ: increment 170.
   of xargs compares the garbage of ermsg (the frame behind its first string), which moves in the shipped build (cut by
   after_step of compare/xargs/corpus.py); "z8k-emu tests" failed because checkall.sh was edited during the run (bash
   reads the script lazily; the tests pass).
+- 2026-12-05: checkall b169c failed in make cmds at hyphen only: the run copied the working tree while hyphen was half
+  done (putchar not yet in libc-v4); run again on the committed state.
