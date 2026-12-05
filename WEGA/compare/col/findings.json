@@ -1,0 +1,99 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/col",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "col.c",
+   "orig": "0x0042",
+   "size_orig": 678,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "outc": {
+   "file": "col.c",
+   "orig": "0x02e8",
+   "size_orig": 222,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "store": {
+   "file": "col.c",
+   "orig": "0x03c6",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "fetch": {
+   "file": "col.c",
+   "orig": "0x0446",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "emit": {
+   "file": "col.c",
+   "orig": "0x049c",
+   "size_orig": 628,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "unreferenced label st: in front of the first statement: ccv0 reads s from its frame home there (OLD_D3K), as the original",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "incr": {
+   "file": "col.c",
+   "orig": "0x0710",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "decr": {
+   "file": "col.c",
+   "orig": "0x078c",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ }
+}

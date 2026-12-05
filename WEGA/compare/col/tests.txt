@@ -1,0 +1,104 @@
+# The cases of the corpus of col (compare/col/corpus.py); the format: host/recon/casefile.py. col reads the standard
+# input (the default step is col with t.in as its input: every case has "stdin: t.in"). Where an expectation comes from:
+# man = /usr/man/man1/col.1, src = src/cmd/col.c. The exit status is not compared (RC_UNDEFINED).
+
+== plain
+# man: text without motions passes
+one
+two
+-- case
+step: col
+stdin: t.in
+expect: output is 'one\ntwo\n'
+
+== reverse-line
+# man: ESC-7 moves up a line: the line is overlaid
+abc
+\0337X
+-- case
+step: col
+stdin: t.in
+expect: output contains 'X'
+
+== half-lines
+# man: ESC-9 forward half, ESC-8 reverse half line
+a\0339b\0338c
+-- case
+step: col
+stdin: t.in
+expect: output contains 'a'
+
+== half-f
+# man: -f keeps forward half line feeds
+a\0339b
+-- case
+step: col -f
+stdin: t.in
+expect: output contains '9'
+
+== backspace
+# src: overstrike with backspace
+a\010_b
+-- case
+step: col
+stdin: t.in
+expect: output contains 'a'
+
+== backspace-b
+# man: -b: no backspaces, the last character wins
+a\010_b
+-- case
+step: col -b
+stdin: t.in
+expect: output is '_b\n'
+
+== tabs
+# man: blanks become tabs, -x keeps blanks
+a              b
+-- case
+step: col
+stdin: t.in
+expect: output contains '       b'
+
+== tabs-x
+a              b
+-- case
+step: col -x
+stdin: t.in
+expect: output is 'a              b\n'
+
+== shift
+# src: SO and SI pass, the characters between are kept apart
+a\016b\017c
+-- case
+step: col
+stdin: t.in
+expect: output contains 'b'
+
+== unknown-esc
+# man: other escapes are dropped; -p passes them
+a\033Qb
+-- case
+step: col -p
+stdin: t.in
+expect: output contains 'Qb'
+
+== bad-option
+# src: an unknown option letter
+-- case
+step: col -z
+expect: output contains 'bad option letter z'
+
+== bad-arg
+# src: an argument that is not an option
+-- case
+step: col file
+expect: output contains 'bad option file'
+
+== cr
+# src: a carriage return goes back to column 0
+abc\015X
+-- case
+step: col
+stdin: t.in
+expect: output contains 'X'

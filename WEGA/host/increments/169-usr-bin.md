@@ -105,7 +105,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] checkeq (6314, E707) -- exact: ccv1, oldv7, libc-v3 with fgets 0_4 in front of fopen (cut from checkeq: 0_3 with a frame word more, as fltioc 0_4 of units); corpus 15/15
 - [x] what (6462, E707) -- exact: System III sccs/src/what.c in src/cmd/sccs (macros.h: Statbuf in the bss), ccv1, oldv7, libPW (any), libc-v4; corpus 11/11
 - [x] expand (6536, E707) -- exact: 2BSD expand.c (System III has none) with the WEGA sccsid, ccv0 $(PLZ), oldv7, crt0 stamp1, libc-v11; corpus 12/12
-- [ ] col (6720, E707)
+- [x] col (6720, E707) -- exact: System III col.c with the WEGA sccsid, ccv0 $(PLZ), oldv7, libc-v1; emit: label st: (S-REG-RELOAD); corpus 13/13
 - [ ] whatis (7044, E707)
 - [ ] grpck (7050, E707)
 - [ ] join (7102, E707)
