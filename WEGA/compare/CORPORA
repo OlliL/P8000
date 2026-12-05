@@ -264,6 +264,7 @@ prs
 admin
 get
 delta
+expand
 tabs
 line
 reset

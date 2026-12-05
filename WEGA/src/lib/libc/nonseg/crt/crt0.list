@@ -143,6 +143,7 @@ delta	COPR. 1981 87wega3.2.	3.1	01/26/83 00:05:05	usr/bin/delta
 deroff	COPR. 1981 87wega3.2.			usr/bin/deroff
 eqn	COPR. 1981 87wega3.2.			usr/bin/eqn
 error	COPR. 1981 87wega3.2.	3.1	02/04/83 00:05:11	usr/bin/error
+expand	COPR. 1981 87wega3.2.	3.1	11/01/82 00:05:05	usr/bin/expand	stamp1
 expr	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/expr
 fgrep	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/fgrep
 flow	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/flow

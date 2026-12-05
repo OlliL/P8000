@@ -1,0 +1,85 @@
+# The cases of the corpus of expand (compare/expand/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = expand(1) of Berkeley (WEGA has no page), src = src/cmd/expand.c (2BSD). The exit status is not compared.
+
+== default
+# man: tabs to spaces, stops every 8 columns
+a	b
+	c
+-- case
+expect: output is 'a       b\n        c\n'
+
+== one-stop
+# man: -n: stops every n columns
+a	b	c
+-- case
+step: expand -4 t.in
+expect: output is 'a   b   c\n'
+
+== list
+# man: -n1,n2: the stops in the list, behind the last one a blank
+a	b	c	d
+-- case
+step: expand -3,6 t.in
+expect: output is 'a  b  c d\n'
+
+== backspace
+# src: a backspace moves the column back
+ab\010c	d
+-- case
+expect: output contains 'd'
+
+== not-ascending
+# src: 2BSD compares with tabstops[nstops], not the stop before: a list that does not ascend is taken
+a	b	c
+-- case
+step: expand -6,3 t.in
+expect: output contains 'a'
+
+== bad-zero
+# src: a stop 0
+a
+-- case
+step: expand -0 t.in
+expect: output is '-- stderr\nBad tab stop spec\n'
+
+== bad-large
+# src: a stop above 256
+a
+-- case
+step: expand -300 t.in
+expect: output is '-- stderr\nBad tab stop spec\n'
+
+== bad-char
+# src: a separator other than a comma
+a
+-- case
+step: expand -4:8 t.in
+expect: output is '-- stderr\nBad tab stop spec\n'
+
+== stdin
+# man: no file: the standard input
+x	y
+-- case
+step: expand
+stdin: t.in
+expect: output is 'x       y\n'
+
+== two-files
+a	b
+-- b.in
+c	d
+-- case
+step: expand t.in b.in
+expect: output is 'a       b\nc       d\n'
+
+== no-file
+# src: a file that does not open: perror, the next file
+a
+-- case
+step: expand nosuch t.in
+expect: output contains 'nosuch'
+
+== empty
+-- case
+host: touch t.in
+expect: output is ''
