@@ -37,7 +37,14 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code (clusters K1, K2, phase B)
 - [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [x] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3) -- exact: dr.c, put.c, acts.c with the WEGA changes, the shipped cc and libc.a
-- [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3)
+- [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
+  y1.c .. y4.c, dextern, files of System III (= Plexus cmd/yacc; no other yacc of the unix-history-archive fits) with the
+  WEGA sccsids in src/cmd/yacc, not built yet. Measured on the original: strings packed (an old scc: sccv1 is the
+  candidate, 06/83, S-COMP-VERSION); the limits are HUGE with NTERMS 200 and NSTATES 1200 (yacc -v); a third segment of
+  64000 bytes bss (a stack or table segment: sld -Ms?); error() of y1.c is there four times by the type of its argument
+  (0x7e0 a pointer, 0x842 an int, 0x8a4 a char, 0x908 two ints: the segmented pointer is 32 bits), each call of y1..y4
+  must take its variant (names guessed); y2.c: error("Illegal use of $%d, off = %d", ...). Next: scaffold progcfg
+  (SEG, compare/sld the pattern), the four error functions, the call sites, then the Makefile, corpus, install.
 
 ### sys3 (62: a file of the name in tmp/sys3)
 - [x] reset (364, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
