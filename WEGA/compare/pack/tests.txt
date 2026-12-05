@@ -238,6 +238,14 @@ short
 step: pack t.in
 expect: output contains ': no saving - file unchanged'
 
+== trivial
+# src: a file of one distinct byte only (packfile: diffbytes == 1); made by dd without the newline of t.in
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+-- case
+step: dd if=t.in of=u bs=100 count=1
+step: pack u
+expect: output contains ': trivial file - file unchanged'
+
 # ---- the messages ------------------------------------------------------------------------------------------------
 
 == already-packed
