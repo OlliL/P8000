@@ -2445,7 +2445,7 @@
    "OLD_D6T": {},
    "OLD_D8L": {}
   },
-  "src/cmd/sccs/chkout-common.o": {
+  "src/cmd/zsc/chkout-common.o": {
    "OLD_CAS": {},
    "OLD_D10": {},
    "OLD_D12": {
@@ -2550,7 +2550,7 @@
    },
    "OLD_D8L": {}
   },
-  "src/cmd/sccs/chkout.o": {
+  "src/cmd/zsc/chkout.o": {
    "OLD_CAS": {},
    "OLD_D10": {},
    "OLD_D12": {

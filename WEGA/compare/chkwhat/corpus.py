@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'chkwhat'
 ORIG = 'bin/chkwhat'
 PROG = 'chkwhat'
-CANDIDATES = {'wega': 'src/cmd/sccs/chkwhat'}
+CANDIDATES = {'wega': 'src/cmd/zsc/chkwhat'}
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10
 

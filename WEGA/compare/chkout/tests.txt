@@ -1,6 +1,6 @@
 # The cases of the corpus of chkout (compare/chkout/corpus.py); the format: host/recon/casefile.py (the default file is
 # a+, the default step chkout -p a). Every file of a case ends with a newline (casefile).
-# Where an expectation comes from: man = /usr/man/man1/chkout.1 and /usr/man/man5/qcv.5, src = src/cmd/sccs/chkout.c and
+# Where an expectation comes from: man = /usr/man/man1/chkout.1 and /usr/man/man5/qcv.5, src = src/cmd/zsc/chkout.c and
 # common.c. A chkfile: &R a release, &H the version (who and when), &C comments, the lines of diff -f, &D its end.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

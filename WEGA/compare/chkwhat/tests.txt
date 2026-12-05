@@ -1,6 +1,6 @@
 # The cases of the corpus of chkwhat (compare/chkwhat/corpus.py); the format: host/recon/casefile.py (the default file is
 # a, the default step chkwhat a). Every file of a case ends with a newline (casefile).
-# Where an expectation comes from: man = /usr/man/man1/chkwhat.1, src = src/cmd/sccs/chkwhat.c. The messages go to the
+# Where an expectation comes from: man = /usr/man/man1/chkwhat.1, src = src/cmd/zsc/chkwhat.c. The messages go to the
 # standard error (compared, not in the expectations).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 {
- "commit": "098eb3ba",
+ "commit": "538933dd",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcon1.o": {
@@ -86,6 +86,23 @@
    "OLD_D20": {},
    "OLD_D3": {
     "_bsopt": 3
+   },
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/checkeq.o": {
+   "OLD_D1": {},
+   "OLD_D12": {
+    "(data)": 159
+   },
+   "OLD_D20": {},
+   "OLD_D3": {
+    "_main": 11
    },
    "OLD_D3B": {},
    "OLD_D3N": {},
@@ -1546,10 +1563,14 @@
    "OLD_D62": {},
    "OLD_D8L": {}
   },
-  "src/cmd/sccs/chkwhat.o": {
-   "OLD_D1": {},
+  "src/cmd/sccs/what.o": {
+   "OLD_D1": {
+    "_dowhat": 4,
+    "_main": 4,
+    "_trypat": 4
+   },
    "OLD_D12": {
-    "(data)": 3
+    "(data)": 4
    },
    "OLD_D20": {},
    "OLD_D3": {},
@@ -2228,6 +2249,21 @@
    "OLD_D8L": {
     "_echoargs": 3
    }
+  },
+  "src/cmd/zsc/chkwhat.o": {
+   "OLD_D1": {},
+   "OLD_D12": {
+    "(data)": 3
+   },
+   "OLD_D20": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/nonseg/any.o": {
    "OLD_D1": {},

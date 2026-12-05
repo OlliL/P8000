@@ -1,6 +1,6 @@
 # The cases of the corpus of chkin (compare/chkin/corpus.py); the format: host/recon/casefile.py (the default file is a,
 # the default step chkin -c note a). Every file of a case ends with a newline (casefile).
-# Where an expectation comes from: man = /usr/man/man1/chkin.1 and /usr/man/man5/qcv.5, src = src/cmd/sccs/chkin.c and
+# Where an expectation comes from: man = /usr/man/man1/chkin.1 and /usr/man/man5/qcv.5, src = src/cmd/zsc/chkin.c and
 # common.c. The clock of the guest is fixed (time:), the &H line holds it.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

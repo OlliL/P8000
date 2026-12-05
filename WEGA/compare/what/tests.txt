@@ -1,0 +1,82 @@
+# The cases of the corpus of what (compare/what/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = /usr/man/man1/what.1, src = src/cmd/sccs/what.c. The exit status is not compared (RC_UNDEFINED: main
+# ends without exit).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== one-file
+# man: the file name, then every string after @(#) up to ", >, newline, \ or NUL, behind a tab
+text @(#)what.c 6.6 more
+-- case
+expect: output is 't.in:\n\twhat.c 6.6 more\n'
+
+== terminators
+# src: the string ends at ", \, >, newline or NUL
+@(#)a"b
+@(#)c\d
+@(#)e>f
+@(#)g\000h
+-- case
+expect: output is 't.in:\n\ta\n\tc\n\te\n\tg\n'
+
+== two-files
+@(#)first
+-- b.in
+x@(#)second y
+-- case
+step: what t.in b.in
+expect: output is 't.in:\n\tfirst\nb.in:\n\tsecond y\n'
+
+== stdin
+# src: no argument: the standard input, without a name line
+@(#)in
+-- case
+step: what
+stdin: t.in
+expect: output is '\tin\n'
+
+== no-file
+# src: a file that does not open: the message on stderr, the next file is read
+@(#)ok
+-- case
+step: what nosuch t.in
+expect: output is "t.in:\n\tok\n-- stderr\ncan't open nosuch (26)\n"
+
+== none
+# man: no pattern: only the name
+plain text
+-- case
+expect: output is 't.in:\n'
+
+# ---- the paths of the source -------------------------------------------------------------------------------------
+
+== old-pattern
+# src: the old pattern ~|^` too
+a~|^`old id
+-- case
+expect: output is 't.in:\n\told id\n'
+
+== partial
+# src: a broken pattern: the character that did not match is read again
+@(@(#)x
+@(#
+~|^~|^`y
+-- case
+expect: output is 't.in:\n\tx\n\ty\n'
+
+== at-end
+# src: the pattern at the end of the file
+-- case
+host: printf 'a@(#' > t.in
+expect: output is 't.in:\n'
+
+== empty-id
+@(#)
+-- case
+expect: output is 't.in:\n\t\n'
+
+== binary
+# man: the use: the identification strings of an object file (bytes with NUL around them)
+-- case
+host: python3 -c "open('t.in','wb').write(b'\\x07\\xe7\\x00\\x00@(#)prog.c 1.1\\x00\\xff@(#)lib 2.0\\x00')"
+expect: output is 't.in:\n\tprog.c 1.1\n\tlib 2.0\n'

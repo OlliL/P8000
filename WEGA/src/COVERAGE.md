@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 56 | 2 | 2 | 39 | 46 |
+| [usr/bin](#usr-bin) | 145 | 57 | 2 | 2 | 38 | 46 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1098 | 2 | 2 | 40 | 55 |
+| **all** | 1197 | 1099 | 2 | 2 | 39 | 55 |
 
 <a id="root"></a>
 ## root
@@ -55,9 +55,9 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/cc` | binary E707 | `src/cmd/cc` | exact | cc | libc-v8.a |
 | `bin/chgrp` | binary E707 | `src/cmd/chgrp.c` | exact | ccv1 | libc-v6.a |
 | `bin/chkdiff` | text | `src/cmd/chkdiff.sh` | exact | - | - |
-| `bin/chkin` | binary E707 | `src/cmd/sccs` | exact | cc | libc-v12.a |
-| `bin/chkout` | binary E707 | `src/cmd/sccs` | exact | ccv0 | libc-v1.a |
-| `bin/chkwhat` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a |
+| `bin/chkin` | binary E707 | `src/cmd/zsc` | exact | cc | libc-v12.a |
+| `bin/chkout` | binary E707 | `src/cmd/zsc` | exact | ccv0 | libc-v1.a |
+| `bin/chkwhat` | binary E707 | `src/cmd/zsc` | exact | ccv1 | libc-v4.a |
 | `bin/chmod` | binary E707 | `src/cmd/chmod.c` | exact | ccv0 | libc-v1.a |
 | `bin/chown` | binary E707 | `src/cmd/chown.c` | exact | ccv1 | libc-v6.a |
 | `bin/cmp` | binary E707 | `src/cmd/cmp.c` | exact | ccvm | libc.a |
@@ -405,7 +405,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/vls` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/vnews` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/wc` | binary E707 | `src/cmd/wc.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/what` | binary E707 | `tmp/sys3/usr/src/cmd/sccs/src/what.c` | sys3 | D12 -, D1 slots | - |
+| `usr/bin/what` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW.a |
 | `usr/bin/whatis` | binary E707 | `tmp/sys3/usr/src/graf/src/whatis.sh` | sys3 | D12 old, D1 tight | - |
 | `usr/bin/whoami` | binary E707 | - | todo | D12 -, D1 loose | - |
 | `usr/bin/whois` | binary E707 | - | todo | D12 new, D1 loose | - |

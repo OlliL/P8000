@@ -55,7 +55,7 @@
 /echo
 /find
 /bcmp
-/sccs/chkwhat
+/zsc/chkwhat
 /bd
 /gld
 /getud
@@ -196,8 +196,9 @@
 /text/roff.d/terms.d/tabX
 /text/roff.d/terms.d/tables
 /cc/gopt/gopt
-/sccs/chkout
-/sccs/chkin
+/zsc/chkout
+/zsc/chkin
+/sccs/what
 /remote/getfile
 /remote/local
 /remote/putfile
