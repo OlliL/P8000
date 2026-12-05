@@ -1,0 +1,89 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/cal",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "cal.c",
+   "orig": "0x0042",
+   "size_orig": 420,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III cal.c with the WEGA sccsid, ccv0; quirk: after \"Bad argument\" main ends without exit"
+  },
+  "number": {
+   "file": "cal.c",
+   "orig": "0x01e6",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "pstr": {
+   "file": "cal.c",
+   "orig": "0x0224",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cal": {
+   "file": "cal.c",
+   "orig": "0x0282",
+   "size_orig": 238,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "jan1": {
+   "file": "cal.c",
+   "orig": "0x0370",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0282"
+   ],
+   "note": "Source form: the test `yr > 1800` and `(yr-1701)/100` take the parameter, `(y-1601)/400` the register copy (the original compares r7; with y throughout ccv0 takes r4); a change of WEGA or a form of the time, not to tell apart",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  }
+ }
+}

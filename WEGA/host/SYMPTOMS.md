@@ -165,6 +165,8 @@ Remedy:
      it uses r7 and saves nothing: not `register` (cparse cisreg).
   6. A list walked through a register copy declared first, `for (j = 0, p = q; ...)` with q a plain parameter: the
      prologue stores all parameters by ldm and procopt renames p (cas opmatch).
+  7. In a leaf function with `register y; y = yr;` (procopt: y in r4) the original uses r7 in a few places: there the
+     source names the parameter, not its copy (cal jan1: `if(yr > 1800) d -= (yr-1701)/100;`, `cp r7,#%0708`).
 Examples (11, generated): cas opmatch, cas putrow, cas pstlook, cas ohdrinit, codgen tsuffix, gopt initopts, gopt
 
 ### S-REG-ARGS  the arguments are in other registers or spill slots

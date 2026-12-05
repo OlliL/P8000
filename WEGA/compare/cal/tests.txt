@@ -1,0 +1,61 @@
+# The cases of the corpus of cal (compare/cal/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/cal.1, src = src/cmd/cal.c. The exit status is not compared (RC_UNDEFINED: after "Bad
+# argument" main ends without exit).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== year
+# man: cal year: the calendar of the year
+-- case
+step: cal 1983
+
+== month
+# man: cal month year
+-- case
+step: cal 12 1983
+step: cal 1 2000
+step: cal 2 1900
+
+== changeover
+# man: September 1752: the change to the Gregorian calendar (11 days dropped)
+-- case
+step: cal 9 1752
+step: cal 1752
+
+== early
+# man: the year 1 .. 9999; cal 83 is the year 83, not 1983
+-- case
+step: cal 83
+step: cal 1 1
+step: cal 12 9999
+
+== leap
+-- case
+step: cal 2 1600
+step: cal 2 1700
+step: cal 2 1800
+step: cal 2 1984
+
+# ---- the messages (src) --------------------------------------------------------------------------------------------
+
+== usage
+# src: no argument: the usage on stdout, exit 0
+-- case
+step: cal
+expect: output is 'usage: cal [month] year\n'
+
+== bad-arguments
+# src: "Bad argument": a month outside 1..12, a year outside 1..9999, a non-digit (number returns 0)
+-- case
+step: cal 13 1983
+step: cal 0 1983
+step: cal 1 0
+step: cal 1 10000
+step: cal 1x 1983
+step: cal 19a3
+step: cal 10000
+
+== extra-args
+# src: more than two arguments: the first two count
+-- case
+step: cal 3 1983 x y
