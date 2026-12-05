@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: the sccsid, /usr/lib/units, printf(\"Initializing the units table\\n\") behind signal(8, fperr). Open: the double argument first: OLD_D69 of v1j (SWITCH_CANDIDATES.md K1)"
+   "note": "WEGA: the sccsid, /usr/lib/units, printf(\"Initializing the units table\\n\") behind signal(8, fperr). Open: the double argument first: OLD_D69 of v1j (SWITCH_CANDIDATES.md K1)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
   },
   "units": {
    "file": "units.c",
@@ -71,7 +74,10 @@
     "0x0042",
     "0x053e"
    ],
-   "note": "open: the rounding fld dbl before the compare with 0.: OLD_D62 (SWITCH_CANDIDATES.md K2a)"
+   "note": "open: the rounding fld dbl before the compare with 0.: OLD_D62 (SWITCH_CANDIDATES.md K2a)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
   },
   "lookup": {
    "file": "units.c",
@@ -101,7 +107,10 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA: char c (System III int c); the copy loop of a unit without value counts with t (t or f give the same bytes: a guess); printf of %u instead of %l. Open: the rounding fld dbl before the compare with 1.0: OLD_D62 (SWITCH_CANDIDATES.md K2a)"
+   "note": "WEGA: char c (System III int c); the copy loop of a unit without value counts with t (t or f give the same bytes: a guess); printf of %u instead of %l. Open: the rounding fld dbl before the compare with 1.0: OLD_D62 (SWITCH_CANDIDATES.md K2a)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
   },
   "getflt": {
    "file": "units.c",
@@ -113,7 +122,10 @@
     "0x02ee",
     "0x078c"
    ],
-   "note": "open: d*10. left side first into f0, the result of getflt() kept in f0 for d/getflt(); no switch of v1j and no source form found (SWITCH_CANDIDATES.md K2b)"
+   "note": "open: d*10. left side first into f0, the result of getflt() kept in f0 for d/getflt(); no switch of v1j and no source form found (SWITCH_CANDIDATES.md K2b)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
   },
   "get": {
    "file": "units.c",
@@ -126,7 +138,10 @@
     "0x053e",
     "0x078c"
    ],
-   "note": "WEGA: char get() (declared at the top), the end of the input by feof(inp) instead of c == EOF (System III: int, EOF)"
+   "note": "WEGA: char get() (declared at the top), the end of the input by feof(inp) instead of c == EOF (System III: int, EOF)",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
   },
   "hash": {
    "file": "units.c",

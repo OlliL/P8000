@@ -462,6 +462,11 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   Template `src/lib/libc/nonseg/crt/scrt0.s.in` (ENVSEG, REVNUM, STAMPTIME); it assembles to these 62 bytes, and the stamp line equals
   the one in the program (sld and ps checked). Rows in `crt0.list` with template `scrt0`; `host/tools/crt0list.py` finds them.
   The SCCS list of the library (`Library.SC` in `lib/slibc.a`) carries the stamp 09/12/83 00:05:11 for scrt0.s (not a program).
+  `_environ` (2026-12-05): `/lib/scrt0.o` declares it as a common of 4 bytes (`nm`: `0004 C _environ`), and sld allocates the
+  commons in the order of first mention: scrt0 comes first, so `_environ` takes offset 0 of the commons segment (ENVSEG),
+  where the code stores it (`ldl <<ENVSEG>>%0000,rr2`). The template has `.comm 4,_environ` since then: yacc needs it (all of
+  its segment 2 was 4 bytes low without it); sld had the 4 bytes as `long spare0` in copyname.c (removed; the host copy
+  of sld keeps no such variable either: its corpus [host] is unchanged), ps and pstat (ENVSEG 0) stay identical.
   starts. The start code 0x18 is not `/lib/scrt0.o`: `scrt0.o` (code 66 bytes) has the word pair `5df8 0000` after its first
   word, which sld lacks; the stack operands are 0x7f04/0x7f06 in sld and 0x0004/0x0006 in scrt0.o (relocated words of the
   stack segment, so the values may differ at link time: guess, not checked).
@@ -701,6 +706,11 @@ Validation:
   table, relocated operands as symbol+addend, synthetic labels for internal
   branch targets, `-l` adds addresses and code words. Output close to the
   code generator's cas syntax, e.g. `ldm _stkseg+2(r15),r10,#4`.
+- `sdis.py -l` of a segmented program lists every segment one after the other, each from its own offset 0: the data
+  segment follows the code under the same addresses (`// segment table entry N`). A script that reads the listing by address
+  must stop at the second entry (`host/recon/seglstcmp.py` does), else the data words overwrite the code (2026-12-05).
+- `host/recon/seglstcmp.py`: per-function masked comparison of a segmented program with one code segment (our build
+  matched to the original's function starts by its first instructions); used for yacc.
 
 ## Observations from disassembly
 

@@ -34,7 +34,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (5: a source is in src, nothing built from it yet)
 - [x] xstr (9794, E707); the source is here: src/cmd/xstr.c -- own code exact (ccv0p, $(PLZ), oldv7), open: libc-v11 order of fgets (Decisions)
-- [x] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code (clusters K1, K2, phase B)
+- [x] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code; v1l + OLD_D62 + OLD_D69 (of v1j) leave 3, all in getflt (compare/units/SWITCH_CANDIDATES.md; Decisions)
 - [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [x] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3) -- exact: dr.c, put.c, acts.c with the WEGA changes, the shipped cc and libc.a
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
@@ -50,11 +50,17 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   a decision of the owner:
   (a) the library: slibc-v11 (cas) with malloc 0_4 (cut from yacc, src/lib/oldslibc/malloc/0_4.s: malloc, free,
       realloc without the calloc of 0_2) gives the library part exactly; cas needs malloc 0_2 there: a new slibc-vN;
-  (b) the start-up code: yacc's scrt0 needs `.comm 4,_environ` (as /lib/scrt0.o has it): the common takes 2:0000 in
-      front of the commons of y1.c; the template scrt0.s.in has none, and with it sld is no longer identical: a
-      per-program switch of mkcrt0.sh (crt0.list) would be needed;
+  (b) solved: the template scrt0.s.in has `.comm 4,_environ` (as /lib/scrt0.o); sld's `long spare0` was that common
+      (removed); sld, ps, pstat identical, the host corpus of sld 92 of 92 (KNOWLEDGE.md, start-up code);
   (c) the header: the original rounds data+bss of segment 1 to 256 (0xD100), our sld leaves 0xD0A6 (sld itself and cas
-      are rounded by our sld; why not here is not found yet).
+      are rounded by our sld; why not here is not found yet: segment 2 is 64000 in both, every variable of segment 1
+      is at its address, nothing references the 90 bytes; sld ld.c rounds a size only for a -M..t option).
+  How it was measured (to go on): build in src/cmd/yacc: `sh ../../lib/libc/nonseg/crt/mkcrt0.sh yacc > scrt0.s; cas -u
+  -o scrt0.o scrt0.s; sccv1 -O -I../../head/oldv7 -c y1.c ... y4.c; sld -i -z -e start scrt0.o y1.o y2.o y3.o y4.o LIB -o
+  yacc` with LIB = an archive of the LIBv11 list of src/lib/oldslibc/Makefile with malloc/0_4.o for malloc/0_2.o
+  (`sh mklib.sh ../test.a ar LIST` in src/lib/oldslibc); compare: `sdis.py -l` of both stripped files, `nm -n yacc`,
+  `host/recon/seglstcmp.py ORIG.lst NEW.lst NEW.nm compare/yacc/findings.json [-v FUNC]`; the 13 bytes by a byte compare
+  of the images (host/tools/sout.py SOut.image).
   The setup of the tools: compare/yacc/progcfg.py, findings.json (own_table_seg2: 223 candidates, not named yet).
   Not done yet: the Makefile, the corpus, the install.
 
@@ -218,6 +224,12 @@ Below PWB1/sys/source/sccs4/cmd.
 - rmdel: rmdel.c (an older SCCS than that of System III; PWB1 has no cdc.c); rmdel here is a copy of cdc, so this is at most a hint for cdc
 
 ## Decisions
+
+- open (2026-12-05), units: v1l (the compiler of its day, lex) with OLD_D62 and OLD_D69 of v1j makes main, convr, init
+  exact (measured one by one in a copy of the codgen; compare/units/SWITCH_CANDIDATES.md, OLDCC_LOG.md). Take them
+  into v1l? (`oldcc.sh matrix ccv1l` and checkall then.) getflt stays open in any case.
+- open (2026-12-05), yacc: (a) the library: a new slibc-vN = slibc-v11 with malloc 0_4 (cut from yacc) in place of
+  malloc 0_2 (cas needs 0_2): owner. (c) the rounding of segment 1 in the header: not found yet.
 
 - open (2026-12-05), xstr: the original links fgets 0_2 right behind freopen (in front of fseek); ex2.13preserve, also
   libc-v11, needs fgets behind getpwent (a single-pass ld: moving it loses _fgets). Only the library is left. Options:

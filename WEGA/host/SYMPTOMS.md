@@ -38,6 +38,10 @@ Remedy:
   1. The version whose time the date of the program lies in (`OLDCC_DATES.md`), then its neighbours; measure all of them.
   2. The stdio.h of the time (`src/head/oldv7`: `char *_ptr`, the V7 getc/putc).
   3. A program of the shipped compiler with an old libc: the libc first (S-LIB-MEMBER).
+  Also: segmented (yacc 06/83): sccv1 gives the packed strings and the code length; the getc/putc functions (setup,
+  gettok, cpyact, cpycode, cpyunion, skipcom) became equal only with the old stdio.h (`-I src/head/oldv7`). Under the
+  emulator an absolute host path in -I is not seen (only ROOT and the working directory): copy the header directory
+  next to the source when compiling elsewhere.
 Examples (6, generated): dd match, file english, od putn, ps getmmu, regcmp regcmp, sh await
 
 ### S-COMP-SWITCH  a difference that no source form gives
@@ -548,6 +552,10 @@ Remedy:
      `static char nullstr[]` declared behind the function that uses it (doprnt).
   6. The shipped scc puts the strings of a function in front of the data that follow, the old one at the end of the
      module (cas parser.c, yacc output).
+  7. The same literal several times in one module, each in a function of its own with the same body: the original has
+     copies of a function (yacc: "\n fatal error: " four times: error() of System III split by the type of the
+     argument, pointer, int, char, two ints, because a pointer is 32 bits in the segmented model); the callers choose
+     the copy by their argument (count the calls of each copy against the source).
 Examples (5, generated): chkin main, chkout main, chkwhat main, dd chkres, gopt setsym
 
 ### S-DATA-BSS  the globals lie at other addresses
@@ -576,6 +584,11 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   whereis, bc, chmod, clri, sum, cron); `host/recon/asorder.py FILE.s NAMES` tells the order a source gives. A program whose
   bss is not the PLZ order in any layout (more increasing runs of slots than modules: ranlib, chkout, clist, cparse,
   codgen, popt) keeps the declarations in the order of the original, without `-H`.
+  Also: every variable of the commons segment (segmented: segment 2) 4 bytes lower than in the original, the rest equal:
+  the original has the common `_environ` (4 bytes, `/lib/scrt0.o`) first there, where the start-up code stores the
+  environment (`ldl <<2>>%0000,rr2`); the scrt0 template has `.comm 4,_environ` since 2026-12-05 (yacc; sld had it as
+  `spare0`, ps and pstat stay identical). A segment whose data+bss end is not a multiple of 256 where the original's is
+  (yacc segment 1: 0xD0A6 against 0xD100): not solved (sld rounds a size only for -M..t; increment 169).
 Examples (8, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, mkstr f0042, more
 
 <a id="library-and-link"></a>
@@ -592,6 +605,13 @@ Remedy: `host/tools/whichlibc.py`, `host/recon/libcplace.py PROG`; the printf/_d
   Also: A call target differs: the C name of the callee (`fegcvt` against `_fegcvt`, adb doprnt).
   Also: The member sizes of the library fill the address gaps of the original exactly (`compare/sld/libc_names.txt`);
   ld takes members in archive order, so a real library (`src/lib/oldlibc`) also gives the original order of the members.
+  Also (segmented, oldslibc): a member of a library cut from another program can carry its neighbours: malloc 0_2
+  (from cas) has calloc and cfree in front, so a program without calloc gets 108 bytes too many; the original's own
+  version is cut with `host/tools/unlink_seg.py` (verify: 0 differing words) and its data addresses become D labels
+  with the data block of the member (malloc 0_4 from yacc, 2026-12-05). A program longer than the original by a whole
+  member: look for that member in the original first (it may be missing there, the code segment padded with zeros to 256).
+  Also: the floating point output: codgen writes `.extern __fltuse` for a module that uses floats, so the real fltioc
+  must stand in front of the members that reference the dummy (units: fltioc 0_4 first in libc-v3).
 Examples (12, generated): adb printf, adb doprnt, adb acnvt, ex printf, ex _align, gopt f4_0000, gopt nullfn, mkstr
 
 <a id="the-original-itself"></a>

@@ -3109,3 +3109,11 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
   is the owner's (compare/units/SWITCH_CANDIDATES.md).
 - On the way: a helper that wrote oldcc.h from a base copy kept the switches of earlier tries (a replace that matched
   nothing); the first "plain v1l gives 3 blocks" was that error, not a stale OLDROOT.
+
+## 2026-12-05 yacc (segmented, 06/83): sccv1
+
+- /usr/bin/yacc (y1.c .. y4.c 06/03/83, scrt0 07/21/83): sccv1 -O and scc -O both give the code length of the original
+  (28928); the strings are packed only with sccv1 (S-COMP-VERSION). With the stdio.h of the guest 44 of 52 own
+  functions are masked equal (the getc/putc ones differ), with src/head/oldv7 50 of 52: setup (the registers r6/r7
+  against r2/r6 after `mult rr6` in an && test) and hideprod (rr2/r4 against rr4/r2) stay. Tried in setup without
+  effect: `ntypes && (!(..) && ..)`, `(ntypes && !(..)) && ..`, a nested if. Not traced; phase B (sccv1 register choice).

@@ -2,6 +2,7 @@
 	.extern	_stkseg
 	.extern	_main
 	.extern	__callex
+	.comm	4,_environ
 	.psec
 	.code
 start::

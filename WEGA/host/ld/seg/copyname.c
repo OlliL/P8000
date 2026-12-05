@@ -23,7 +23,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]copyname.c\t3.1  10/27/83 12
  * variables of the segment with the large tables first, then those of the segment of the data (tools/order_vars.py sorts them).
  */
 /* the global variables of sld */
-int32_t spare0;
+/* 2:0000 is _environ in the WEGA build (the common of the start-up code scrt0.s.in); no variable here */
 struct page page[2];
 struct page fpage;
 struct stream text;

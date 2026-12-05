@@ -13,7 +13,7 @@ static char sccsid[] = "@[$]copyname.c\t3.1  10/27/83 12:14:19 - 87wega3.2";
  * variables of the segment with the large tables first, then those of the segment of the data (tools/order_vars.py sorts them).
  */
 /* the global variables of sld */
-long spare0;
+/* 2:0000 is _environ, the common of the start-up code (scrt0.s.in) */
 struct page page[2];
 struct pghdr fpage;
 struct stream text;
