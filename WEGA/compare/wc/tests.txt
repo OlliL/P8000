@@ -1,0 +1,75 @@
+# The cases of the corpus of wc (compare/wc/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/wc.1, src = src/cmd/wc.c (V7).
+
+== default
+# man: lines, words, characters
+one two three
+four  five
+
+six
+-- case
+step: wc t.in
+expect: output is '      4      6      30 t.in\n'
+
+== options
+# man: -l -w -c in any combination and order; src: "%7ld " behind the words
+a b c
+d
+-- case
+step: wc -l t.in
+step: wc -w t.in
+step: wc -c t.in
+step: wc -cwl t.in
+step: wc -wc t.in
+
+== stdin
+# man: no name: the standard input, no name in the output
+x y
+-- case
+step: wc
+stdin: t.in
+step: wc -l
+stdin: t.in
+
+== several
+# man: a total line for more than one file
+a b
+-- b.in
+c
+d e f
+-- case
+step: wc t.in b.in
+step: wc -l t.in b.in t.in
+
+== words
+# src: a word is a run of printable characters (' ' < c < 0177); control characters are neither word nor separator
+-- k.in
+a	b  cde
+-- case
+step: wc k.in
+
+== no-newline
+-- k.in
+abc def
+-- case
+step: wc k.in
+
+== empty
+-- k.in
+-- case
+step: wc k.in
+
+== cannot-open
+# src: "wc: can't open NAME", the others are counted; exit 0 (quirk)
+a
+-- case
+step: wc nofile t.in
+expect: exit 0
+step: wc nofile
+
+== unknown-option
+# src: an unknown letter is ignored, - alone prints nothing but the name
+a
+-- case
+step: wc -x t.in
+step: wc - t.in

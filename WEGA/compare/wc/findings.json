@@ -1,0 +1,54 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/wc",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "wc.c",
+   "orig": "0x0042",
+   "size_orig": 470,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "V7 wc.c (stdio: fopen, getc), not the System III wc.c (open, read, the usage of wcp); ccv0 with the oldv7 stdio.h; the WEGA sccsid. Quirks: exit(0) also after a file that does not open; fclose(fp) also on a file that did not open (fp NULL)"
+  },
+  "wcp": {
+   "file": "wc.c",
+   "orig": "0x0218",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "V7: \"%7ld \" for the words (a blank behind them), an unknown letter of the option is ignored"
+  }
+ }
+}

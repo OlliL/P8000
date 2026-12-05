@@ -241,6 +241,7 @@ getopt
 cal
 pcat
 code
+wc
 tabs
 line
 reset
