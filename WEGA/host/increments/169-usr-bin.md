@@ -93,8 +93,10 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   findings.json, SYSIII.md (2026-12-05)
 - [x] split (5372, E707) -- exact: WEGA's split written from the binary on System III (-c, long count, Bad key character,
   zz append), ccv0, oldv7, $(PLZ), libc-v1; corpus 10/10, findings.json, SYSIII.md (2026-12-05)
-- [ ] spellin (5404, E707)
-- [ ] spellout (5536, E707)
+- [x] spellin (5404, E707) -- exact: System III spellin.c (no notusedVER, fprintf of the messages), ccv0, oldv7, libc-v1,
+  built in src/cmd/spell (it makes the hash tables, still identical); corpus 4/4, findings.json, SYSIII.md (2026-12-05)
+- [x] spellout (5536, E707) -- own code exact (as spellin); open: libc order fputs < rdwr against atrun, ranlib (Decisions);
+  corpus 5/5, findings.json, SYSIII.md (2026-12-05)
 - [ ] hyphen (5680, E707)
 - [ ] pwck (6054, E707)
 - [ ] crypt (6148, E707)
@@ -242,6 +244,9 @@ Below PWB1/sys/source/sccs4/cmd.
 - open (2026-12-05), yacc: (a) the library: a new slibc-vN = slibc-v11 with malloc 0_4 (cut from yacc) in place of
   malloc 0_2 (cas needs 0_2): owner. (c) the rounding of segment 1 in the header: not found yet.
 
+- open (2026-12-05), spellout: the original links fputs 0_1 in front of rdwr 0_3 (fread/fwrite); libc-v1 has rdwr in front,
+  and atrun and ranlib need that order (moving rdwr behind fputs: spellout exact, atrun and ranlib differ; measured). A
+  libc-vN for spellout, or rdwr twice in libc-v1? Owner.
 - open (2026-12-05), code: main `save = tty` (struct sgttyb, ldir): the original loads the destination into r6, ccv0 into
   r1 (OLD_D2F); v0a has OLD_D66 (the even half of the pair a pair request would take). Source forms tried without change
   (findings.json). OLD_D66 also in v0? Owner.
@@ -263,3 +268,7 @@ PLZ: increment 170.
   (fixed: a creat over a file of a finished tree is no clash); cref's status is the low byte of an address (exit()
   without a value) and moves in the shipped build (RC_UNDEFINED); uucp writes the wall clock into LOGFILE (machine:
   time fixed). paste: own code 5 bytes open, then exact by OLD_D5A in v0 (owner), corpus 20/20.
+- 2026-12-05: checkall b169b (tty, xargs, getopt, cal, pcat; libc-v1, libc-v4): two findings, none of the build: the corpus
+  of xargs compares the garbage of ermsg (the frame behind its first string), which moves in the shipped build (cut by
+  after_step of compare/xargs/corpus.py); "z8k-emu tests" failed because checkall.sh was edited during the run (bash
+  reads the script lazily; the tests pass).
