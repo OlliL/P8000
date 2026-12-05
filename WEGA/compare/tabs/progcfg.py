@@ -3,4 +3,4 @@ NAME = 'tabs'
 ORIG = 'usr/bin/tabs'
 OWN_LIM = 0x07f2    # the own code: crt0 and the program; the first libc function (__callex) starts here
 ORIG_LIM = 0x10000  # the original is stripped
-CC = '/bin/cc'      # the candidate of the dating (D1 -); old compilers under WEGA_ROOT=$OLDROOT
+CC = '/bin/ccv0'    # tabs.c 1.2 07/24/82: ccv0, libc-v1

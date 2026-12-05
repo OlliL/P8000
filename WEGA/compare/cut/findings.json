@@ -1,0 +1,65 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/cut",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "cut.c",
+   "orig": "0x0042",
+   "size_orig": 902,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III cut.c (Release 1.5) with the WEGA sccsid; quirks of the original (KNOWLEDGE.md): the flags endflag, supflag, cflag, fflag, backflag and sel[] are autos without initialisation (zero only on the fresh stack of a process); -f copies every character of a field into outbuf[512] without a bound (a field longer than 512 runs over the frame); a last line without newline is dropped; write(2, \"Cannot open :\", 14) writes the NUL; main ends without exit"
+  },
+  "diag": {
+   "file": "cut.c",
+   "orig": "0x03c8",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x03fc"
+   ]
+  },
+  "diagl": {
+   "file": "cut.c",
+   "orig": "0x03fc",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

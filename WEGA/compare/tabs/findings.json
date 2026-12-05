@@ -3,45 +3,46 @@
  "compiler": "ccv0",
  "binary": "/usr/bin/tabs",
  "functions": {
-  "f0000": {
-   "file": "",
+  "start": {
+   "file": "crt0.s",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
   "f0010": {
-   "file": "",
+   "file": "crt0.s",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
   "f0018": {
-   "file": "",
+   "file": "crt0.s",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "tabs.c",
    "orig": "0x0042",
    "size_orig": 290,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
-   ]
+   ],
+   "note": "System III tabs.c with the WEGA sccsid; getenv(\"TERM\", \"\") with a second argument; without TERM termadj compares a null pointer (the code at address 0) with the table: the default entry (measured, KNOWLEDGE.md)"
   },
-  "f0164": {
-   "file": "",
+  "scantab": {
+   "file": "tabs.c",
    "orig": "0x0164",
    "size_orig": 96,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -49,11 +50,11 @@
     "0x02cc"
    ]
   },
-  "f01c4": {
-   "file": "",
+  "repetab": {
+   "file": "tabs.c",
    "orig": "0x01c4",
    "size_orig": 110,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -61,63 +62,63 @@
     "0x0164"
    ]
   },
-  "f0232": {
-   "file": "",
+  "arbitab": {
+   "file": "tabs.c",
    "orig": "0x0232",
    "size_orig": 154,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0164"
    ]
   },
-  "f02cc": {
-   "file": "",
+  "filetab": {
+   "file": "tabs.c",
    "orig": "0x02cc",
    "size_orig": 390,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0164"
    ]
   },
-  "f0452": {
-   "file": "",
+  "termadj": {
+   "file": "tabs.c",
    "orig": "0x0452",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f0482": {
-   "file": "",
+  "settabs": {
+   "file": "tabs.c",
    "orig": "0x0482",
    "size_orig": 504,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ]
   },
-  "f067a": {
-   "file": "",
+  "cleartabs": {
+   "file": "tabs.c",
    "orig": "0x067a",
    "size_orig": 102,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0482"
    ]
   },
-  "f06e0": {
-   "file": "",
+  "getnum": {
+   "file": "tabs.c",
    "orig": "0x06e0",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -126,11 +127,11 @@
     "0x0232"
    ]
   },
-  "f0728": {
-   "file": "",
+  "error": {
+   "file": "tabs.c",
    "orig": "0x0728",
    "size_orig": 56,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0164",
@@ -138,11 +139,11 @@
     "0x02cc"
    ]
   },
-  "f0760": {
-   "file": "",
+  "endup": {
+   "file": "tabs.c",
    "orig": "0x0760",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -150,11 +151,11 @@
     "0x0728"
    ]
   },
-  "f078e": {
-   "file": "",
+  "stdtab": {
+   "file": "tabs.c",
    "orig": "0x078e",
    "size_orig": 100,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0164"

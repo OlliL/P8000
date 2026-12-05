@@ -1,0 +1,98 @@
+# The cases of the corpus of line (compare/line/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/line.1, src = src/cmd/line.c.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== one
+# man: copies one line (up to the newline) from stdin to stdout, exit 0
+hello world
+-- case
+step: line
+stdin: t.in
+-- expect
+hello world
+-- case
+expect: exit 0
+
+== first-of-several
+# man: only the first line; the rest stays unread
+first
+second
+third
+-- case
+step: line
+stdin: t.in
+expect: output is 'first\n'
+expect: exit 0
+
+== eof-empty
+# man: at EOF exit 1, the EOF replaced by a newline
+-- case
+step: line
+stdin: t.in
+expect: output is '\n'
+expect: exit 1
+
+== eof-no-newline
+# man: a last line without newline: written with a newline, exit 1
+-- case
+host: printf 'no newline' > t.in
+step: line
+stdin: t.in
+expect: output is 'no newline\n'
+expect: exit 1
+
+== empty-line
+# src: an empty first line: only the newline, exit 0
+-- case
+host: printf '\nsecond\n' > t.in
+step: line
+stdin: t.in
+expect: output is '\n'
+expect: exit 0
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== long-512
+# src: LSIZE 512: a full buffer is written before the next character; 512, 513 and 1500 characters
+-- case
+host: awk 'BEGIN{for(i=0;i<512;i++)printf "a"; printf "\n"}' > a
+host: awk 'BEGIN{for(i=0;i<513;i++)printf "b"; printf "\n"}' > b
+host: awk 'BEGIN{for(i=0;i<1500;i++)printf "%c", 97+i%26; printf "\n"}' > c
+step: line
+stdin: a
+step: line
+stdin: b
+step: line
+stdin: c
+
+== long-eof
+# src: a long line without newline: the buffers, then the newline, exit 1
+-- case
+host: awk 'BEGIN{for(i=0;i<1030;i++)printf "x"}' > t.in
+step: line
+stdin: t.in
+expect: exit 1
+
+== binary
+# src: every byte value up to the newline is copied; char c is compared with nl only
+-- case
+host: awk 'BEGIN{for(i=0;i<256;i++) if(i!=10) printf "%c", i; printf "\n"}' > t.in
+step: line
+stdin: t.in
+
+== byte-0377
+# src: register char c: the byte 0377 is not EOF (readc gives EOF as nl)
+-- case
+host: printf 'a\377b\nrest\n' > t.in
+step: line
+stdin: t.in
+expect: exit 0
+
+== args-ignored
+# src: main takes no arguments
+one line
+-- case
+step: line foo bar
+stdin: t.in
+expect: output is 'one line\n'

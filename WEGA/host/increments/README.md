@@ -36,7 +36,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 166 | [The bss order of the old compilers: the symbol order of their assembler](166-bss-order-old-assembler.md) | done |
 | 167 | [The programs of /etc](167-etc.md) | done 2026-12-01 (part of 160) |
 | 168 | [The programs of /usr/lib](168-usr-lib.md) | done 2026-12-04 (part of 160) |
-| 169 | [The programs of /usr/bin](169-usr-bin.md) | planned (part of 160) |
+| 169 | [The programs of /usr/bin](169-usr-bin.md) | active (part of 160) |
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | open |
 | 172 | [dc and ex: the PLZ order and the names the table lacks](172-dc-plz-order.md) | planned (after 170 and 160) |
 | 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | planned |

@@ -1,0 +1,55 @@
+# The cases of the corpus of reset (compare/reset/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/reset.1, src = src/cmd/reset.c. Every step on the console (machine: console keep):
+# stty spoils the modes, reset sets the defaults (ioctl TCGETA and TCSETA on fd 2), stty -g and stty -a print them.
+
+== machine base default
+-- case
+machine: console keep
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== from-start
+# man: the modes of the login; erase CTRL-h, kill CTRL-x
+-- case
+step: /bin/stty -g
+step: reset
+step: /bin/stty -g
+step: /bin/stty -a
+
+== from-raw
+# man: back from an unusable state (raw, -echo, nl)
+-- case
+step: /bin/stty raw -echo -icrnl -onlcr
+step: /bin/stty -g
+step: reset
+step: /bin/stty -g
+
+== control-chars
+# man: erase and kill; src: quit, intr, eof, eol too
+-- case
+step: /bin/stty erase x kill y intr z quit w
+step: reset
+step: /bin/stty -a
+
+== speed-kept
+# src: c_cflag &= CBAUD: the speed stays, the rest of the control modes is set
+-- case
+step: /bin/stty 300 cs7 parenb -cread
+step: reset
+step: /bin/stty -g
+
+== args-ignored
+# src: main takes no arguments
+-- case
+step: /bin/stty raw
+step: reset foo
+step: /bin/stty -g
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== no-tty
+# src: fd 2 no terminal: the ioctls fail, nothing is said (main returns without exit)
+-- case
+machine: use none
+step: reset
+expect: output is ''

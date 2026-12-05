@@ -229,3 +229,7 @@ makekey
 atrun
 lint2
 lint1
+cut
+tabs
+line
+reset

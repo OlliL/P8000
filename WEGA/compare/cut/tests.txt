@@ -1,0 +1,264 @@
+# The cases of the corpus of cut (compare/cut/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/cut.1, src = src/cmd/cut.c. The exit status of a run to the end is not compared
+# (RC_UNDEFINED: main ends without exit); diag exits 2.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== c-range
+# man: -c1-72: the characters of the list
+abcdefghij
+0123456789
+-- case
+step: cut -c1-3 t.in
+expect: output is 'abc\n012\n'
+
+== c-list
+# man: -c1,4,7
+abcdefghij
+-- case
+step: cut -c1,4,7 t.in
+expect: output is 'adg\n'
+
+== c-mixed
+# man: 1-3,8
+abcdefghij
+-- case
+step: cut -c1-3,8 t.in
+
+== c-head
+# man: -5,10 is 1-5,10
+abcdefghijkl
+-- case
+step: cut -c-5,10 t.in
+expect: output is 'abcdej\n'
+
+== c-tail
+# man: 3- is the third to the last
+abcdefghij
+short
+-- case
+step: cut -c3- t.in
+
+== c-short-line
+# man: no error when a line has fewer fields than the list
+ab
+abcdefgh
+
+-- case
+step: cut -c2,5,7 t.in
+
+== f-tab
+# man: -f with the default delimiter tab
+-- case
+host: printf 'a\tb\tc\td\n1\t2\t3\t4\n' > t.in
+step: cut -f2,4 t.in
+
+== f-delim
+# man: -d: the delimiter; the example cut -d: -f1,3 /etc/passwd
+-- case
+step: cut -d: -f1,3 /etc/passwd
+
+== f-space
+# man: -d" " (the who am i example); several options in one word too
+oliver   tty1     Jan  1 10:00
+root console Jan  1 09:00
+-- case
+step: cut -f1 '-d ' t.in
+step: cut '-d ' -f1 t.in
+
+== f-pass
+# man: lines without a delimiter pass unchanged, -s suppresses them
+title line
+a:b:c
+x:y
+-- case
+step: cut -d: -f2 t.in
+step: cut -s -d: -f2 t.in
+step: cut -sd: -f2 t.in
+
+== f-range
+# man: field ranges, 3- and -2
+a:b:c:d:e
+1:2:3
+-- case
+step: cut -d: -f3- t.in
+step: cut -d: -f-2 t.in
+step: cut -d: -f2-3,5 t.in
+
+== stdin
+# man: without files stdin is read
+abc:def
+-- case
+step: cut -d: -f2
+stdin: t.in
+
+== several-files
+# man: several files one after the other
+-- a
+one:1
+-- b
+two:2
+-- case
+step: cut -d: -f1 a b
+
+== msg-no-option
+# man: neither -c nor -f: bad list for c/f option
+abc
+-- case
+step: cut t.in
+expect: output contains 'bad list for c/f option'
+
+== msg-bad-list
+# man: a wrong list: bad list for c/f option (a letter, a double -, a descending range)
+abc
+-- case
+step: cut -c1x t.in
+step: cut -c1--3 t.in
+step: cut -c5-2 t.in
+step: cut -f1,a t.in
+expect: output contains 'bad list for c/f option'
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== msg-usage
+# src: an unknown option letter
+abc
+-- case
+step: cut -x t.in
+expect: output contains 'Usage: cut'
+
+== msg-no-delimiter
+# src: -d at the end of the word
+abc
+-- case
+step: cut -f1 -d t.in
+expect: output contains 'no delimiter'
+
+== msg-no-fields
+# src: a list that selects nothing (0)
+abc
+-- case
+step: cut -c0 t.in
+expect: output contains 'no fields'
+
+== msg-too-big
+# src: a number of NFIELDS (512) or more
+abc
+-- case
+step: cut -c512 t.in
+step: cut -c600- t.in
+expect: output contains 'bad list'
+
+== msg-cannot-open
+# src: write(2, "Cannot open :", 14) writes the NUL too, then the name
+-- case
+step: cut -c1 nosuch
+expect: output contains 'Cannot open'
+
+== msg-line-too-long
+# src: count == NFIELDS-1: line too long (-c counts every character)
+-- case
+host: awk 'BEGIN{for(i=0;i<600;i++)printf "a"; printf "\n"}' > t.in
+step: cut -c1-3 t.in
+expect: output contains 'line too long'
+
+== f-many-fields
+# src: -f counts the delimiters: 510 fields pass, 511 do not
+-- case
+host: awk 'BEGIN{for(i=0;i<509;i++)printf "%d:", i; printf "e\n"}' > a
+host: awk 'BEGIN{for(i=0;i<520;i++)printf "%d:", i; printf "e\n"}' > b
+step: cut -d: -f1,500- a
+step: cut -d: -f1 b
+
+== long-f-line
+# src: -f: a long line with few fields is no error (count counts fields)
+-- case
+host: awk 'BEGIN{for(i=0;i<700;i++)printf "a"; printf ":b\n"}' > t.in
+step: cut -d: -f2 t.in
+
+== backspace
+# src (Release 1.5): -c: a single backspace takes back a position (nroff overstrike)
+-- case
+host: printf 'a\bab\bbcdef\n_\bx_\byz\n' > t.in
+step: cut -c1-3 t.in
+step: cut -c2 t.in
+
+== backspace-double
+# src: two adjacent backspaces with -c
+-- case
+host: printf 'ab\b\bcd\n' > t.in
+step: cut -c1 t.in
+expect: output contains 'multiple adjacent backspaces'
+
+== backspace-f
+# src: -f: a backspace is an ordinary character
+-- case
+host: printf 'a\bb:c\b\bd\n' > t.in
+step: cut -d: -f1,2 t.in
+
+== no-newline-last
+# src: a last line without newline is dropped (endflag at EOF)
+-- case
+host: printf 'abc\ndef' > t.in
+step: cut -c1-2 t.in
+expect: output is 'ab\n'
+
+== trailing-delimiter
+# src: a trailing delimiter of the selection is suppressed
+a:b:c
+-- case
+step: cut -d: -f1,2 t.in
+step: cut -d: -f1,3 t.in
+step: cut -d: -f2- t.in
+
+== empty-fields
+# src: empty fields, delimiters at the start and the end
+:a::b:
+-- case
+step: cut -d: -f1,2,3 t.in
+step: cut -d: -f4- t.in
+
+== empty-lines
+# src: empty lines with -c and -f, -s
+a:b
+
+c
+-- case
+step: cut -c1 t.in
+step: cut -d: -f2 t.in
+step: cut -s -d: -f2 t.in
+
+== empty-input
+# src: an empty file
+-- case
+step: cut -c1 t.in
+expect: output is ''
+
+== delim-special
+# src: other delimiters, a delimiter of the list (-d,) and of the digits
+-- case
+host: printf 'a,b,c\n1-2-3\na9b9c\n' > t.in
+step: cut -d, -f2 t.in
+step: cut -d- -f2-3 t.in
+step: cut -d9 -f1,3 t.in
+
+== c-and-f
+# src: both -c and -f: the first one parses the list, the other only sets its flag
+abc:def
+-- case
+step: cut -c1-2 -f2 -d: t.in
+step: cut -d: -f2 -c1 t.in
+
+== list-repeat
+# src: lists out of order and overlapping, the last range open
+abcdefghij
+-- case
+step: cut -c5,1-3,2 t.in
+step: cut -c8-,1 t.in
+step: cut -c1,,3 t.in
+
+== binary
+# src: high bytes and NUL: puts stops at a NUL
+-- case
+host: printf 'a\377b\000c\200d\n' > t.in
+step: cut -c1-6 t.in

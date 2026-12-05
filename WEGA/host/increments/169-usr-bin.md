@@ -2,7 +2,7 @@
 
 ## Status
 
-planned (part of 160; after 168)
+active (part of 160)
 
 ## Goal
 
@@ -40,10 +40,10 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3)
 
 ### sys3 (62: a file of the name in tmp/sys3)
-- [ ] reset (364, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
-- [ ] line (400, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
-- [ ] tabs (3536, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
-- [ ] cut (3596, E707) -- open (it is exact! but corpus missing, findings.json and so on!)
+- [x] reset (364, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
+- [x] line (400, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
+- [x] tabs (3536, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
+- [x] cut (3596, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)
 - [ ] paste (4198, E707)
 - [ ] tty (4316, E707)
 - [ ] xargs (4368, E707)
@@ -205,3 +205,7 @@ Below PWB1/sys/source/sccs4/cmd.
 PLZ: increment 170.
 
 ## Log
+
+- 2026-12-05: reset, line, tabs, cut (exact by the owner): findings.json (names from nm, status exact), progcfg.py
+  (OWN_LIM, CC), corpus (tests.txt; identical against the build and the shipped build), SYSIII.md, quirks in KNOWLEDGE.md.
+  checkall of the batch still to run.

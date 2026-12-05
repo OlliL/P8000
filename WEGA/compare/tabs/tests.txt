@@ -1,0 +1,195 @@
+# The cases of the corpus of tabs (compare/tabs/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/tabs.1, src = src/cmd/tabs.c. stdout is the output of the step, no terminal,
+# so tabs neither changes nor chmods a tty (src: ioctl TCGETA fails); the escape sequences are compared as bytes.
+# TERM is set in every case: without it getenv gives a null pointer that termadj compares (src).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== default
+# man: no tabspec: -8, the WEGA standard tabs
+-- case
+env: TERM=
+step: tabs
+
+== preset-codes
+# man: the preset codes -a -a2 -c -c2 -c3 -f -p -s
+-- case
+env: TERM=
+step: tabs -a
+step: tabs -a2
+step: tabs -c
+step: tabs -c2
+step: tabs -c3
+step: tabs -f
+step: tabs -p
+step: tabs -s
+
+== repetitive
+# man: -n: tabs at 1+n, 1+2n, ...; -0 no tabs; -1 and -20
+-- case
+env: TERM=
+step: tabs -4
+step: tabs -0
+step: tabs -1
+step: tabs -20
+
+== arbitrary
+# man: n1,n2,...: absolute and +increments; 1,10,20,30 = 1,10,+10,+10
+-- case
+env: TERM=
+step: tabs 1,10,20,30
+step: tabs 1,10,+10,+10
+step: tabs 5
+step: tabs 3,+3,+3,+3,+3,+3,+3
+
+== arbitrary-40
+# man: up to 40 numbers
+-- case
+env: TERM=
+step: tabs 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85
+
+== file
+# man: --file: the format line of the first line of the file
+-- f1
+<:t-c2 m6 s66 d:>
+COBOL text
+-- f2
+<:t5,10,15:>
+-- f3
+no format line
+-- case
+env: TERM=
+step: tabs --f1
+step: tabs --f2
+step: tabs --f3
+
+== terminal-types
+# man: -Ttype, default $TERM; an unknown type: the standard sequence
+-- case
+env: TERM=
+step: tabs -T2645 -8
+step: tabs -Thp
+step: tabs -T2640
+step: tabs -T300
+step: tabs -T300s-12
+step: tabs -T40-2
+step: tabs -T43
+step: tabs -T1620-12
+step: tabs -Tvt100
+step: tabs -Ttn1200
+
+== term-env
+# man: the type from $TERM
+-- case
+env: TERM=hp
+step: tabs -4
+
+== margin
+# man: +mn: the margin; +m alone 10; +m0; per terminal kind (src: GMG, TMG, DMG, FMG, TRMG)
+-- case
+env: TERM=
+step: tabs +m -T300s
+step: tabs +m0 -T300s
+step: tabs +m5 -T300s-12
+step: tabs +m3 -Ttn300
+step: tabs +m3 -T450
+step: tabs +m7 -T1620
+step: tabs +m4 -T43
+step: tabs +m2 -T4000a
+step: tabs +m -Thp
+step: tabs +m
+
+== last-flag-wins
+# man: a flag given more than once: the last value
+-- case
+env: TERM=
+step: tabs -4 -T300 -8 -Thp
+step: tabs +m2 +m4 -T450
+
+== msg-illegal-tabs
+# man: illegal tabs: not ascending, beyond NCOLS 158
+-- case
+env: TERM=
+step: tabs 10,5
+expect: output contains 'illegal tabs'
+step: tabs 1,200
+expect: output contains 'illegal tabs'
+
+== msg-illegal-increment
+# man: illegal increment: +0 or no number
+-- case
+env: TERM=
+step: tabs 1,+0
+expect: output contains 'illegal increment'
+step: tabs 1,+
+expect: output contains 'illegal increment'
+
+== msg-unknown-code
+# man: unknown tab code
+-- case
+env: TERM=
+step: tabs -x
+expect: output contains 'unknown tab code'
+expect: exit 1
+
+== msg-cannot-open
+# man: can't open (--file)
+-- case
+env: TERM=
+step: tabs --nosuch
+expect: output contains "can't open"
+
+== msg-file-indirection
+# man: file indirection: the spec of the file names a file
+-- f1
+<:t--f2:>
+-- case
+env: TERM=
+step: tabs --f1
+expect: output contains 'file indirection'
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== many-repetitive
+# src: repetab stops at NTABS-2; maxtab of the terminal limits the setting (80, 118, 132, 158)
+-- case
+env: TERM=
+step: tabs -2 -T158
+step: tabs -2 -T2645
+step: tabs -2 -Ttn300
+step: tabs -3 -T1620-12
+
+== file-forms
+# src: the states of filetab: blanks, other fields before t, no t field, a line beyond CARDSIZ
+-- f1
+x <: m5 t-4 :>
+-- f2
+<: s20 :>
+-- f3
+<:t-f:>
+-- f4
+<:t1,9,17:> rest
+-- f5
+<:t-a2:>
+-- case
+env: TERM=
+step: tabs --f1
+step: tabs --f2
+step: tabs --f3
+step: tabs --f4
+step: tabs --f5
+
+== empty-file
+# src: an empty file: -8
+-- case
+env: TERM=
+host: : > e
+step: tabs --e
+
+== other-args
+# src: + with another letter is ignored; - followed by a letter that is no code
+-- case
+env: TERM=
+step: tabs +x -4
+step: tabs -a3
+expect: output contains 'unknown tab code'
