@@ -91,7 +91,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   findings.json, SYSIII.md (2026-12-05)
 - [x] mesg (5368, E707) -- exact: ccv0, libc-v1 (strcpy in front of strchr; getopt 0_2 with -:a-H); corpus 5/5 (console),
   findings.json, SYSIII.md (2026-12-05)
-- [ ] split (5372, E707)
+- [x] split (5372, E707) -- exact: WEGA's split written from the binary on System III (-c, long count, Bad key character,
+  zz append), ccv0, oldv7, $(PLZ), libc-v1; corpus 10/10, findings.json, SYSIII.md (2026-12-05)
 - [ ] spellin (5404, E707)
 - [ ] spellout (5536, E707)
 - [ ] hyphen (5680, E707)

@@ -246,6 +246,7 @@ logname
 banner
 unpack
 mesg
+split
 tabs
 line
 reset
