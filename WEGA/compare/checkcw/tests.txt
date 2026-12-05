@@ -1,0 +1,122 @@
+# The cases of the corpus of checkcw (compare/checkcw/corpus.py); the format: host/recon/casefile.py. Where an
+# expectation comes from: man = src/man/man1/cw.1 (checkcw), src = src/cmd/checkcw.c. main ends without exit
+# (RC_UNDEFINED); usage and error exit 1.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== balanced
+# man: lines with balanced delimiters are not printed
+a <x> b
+-- case
+step: checkcw -l< -r> t.in
+expect: output is ''
+
+== unbalanced
+# man: a line with unbalanced delimiters is printed
+a <x b
+c <y> d
+-- case
+step: checkcw -l< -r> t.in
+expect: output is 'a <x b\n'
+
+== separate-args
+# src: -l x and -r y as separate arguments
+a [x b
+-- case
+step: checkcw -l [ -r ] t.in
+expect: output is 'a [x b\n'
+
+== same-delims
+# src: left and right equal: an odd count is unbalanced
+a "x b
+c "y" d
+-- case
+step: checkcw -l\" -r\" t.in
+expect: output is 'a "x b\n'
+
+== multichar
+# src: delimiters of several characters
+a \\fBx b
+c \\fBy\\fR d
+-- case
+step: checkcw -l\\fB -r\\fR t.in
+expect: output contains 'x b'
+
+== cw-cn-pair
+# man: no delimiter check between .CW and .CN
+.CW
+a <x b
+.CN
+-- case
+step: checkcw -l< -r> t.in
+expect: output is ''
+
+== missing-cn
+# man: a second .CW before .CN
+.CW
+x
+.CW
+y
+.CN
+-- case
+step: checkcw -l< -r> t.in
+expect: output contains 'Missing CN CW1 = t.in: 1 CW2 = t.in: 3'
+
+== missing-cw
+# man: .CN without .CW
+.CN
+-- case
+step: checkcw -l< -r> t.in
+expect: output contains 'Missing CW  CN = t.in:1'
+
+== missing-cn-eof
+# src: .CW still open at the end
+.CW
+x
+-- case
+step: checkcw -l< -r> t.in
+expect: output contains 'Missing CN at EOF, CW in t.in :1'
+
+== cw-delims
+# src: .CW, .CN and .CD lines take new delimiters (getdelim)
+.CD -l( -r)
+a (x b
+-- case
+step: checkcw -l< -r> t.in
+expect: output contains 'a (x b'
+
+== two-files
+# src: several files; .CW in one file, .CN in the next
+.CW
+-- b.in
+.CN
+-- case
+step: checkcw -l< -r> t.in b.in
+expect: output is ''
+
+== no-delims
+# src: without -l and -r only the .CW .CN pairs are checked
+a <x b
+-- case
+step: checkcw t.in
+expect: output is ''
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== usage
+# src: no argument
+-- case
+step: checkcw
+expect: output contains 'prints lines with unbalanced delimiters'
+
+== illegal-argument
+# src: an unknown option
+-- case
+step: checkcw -x t.in
+expect: output contains 'Illegal argument :x'
+
+== cannot-open
+# src: a file that cannot be opened
+-- case
+step: checkcw -l< -r> nosuch
+expect: output contains 'Cannot open nosuch'

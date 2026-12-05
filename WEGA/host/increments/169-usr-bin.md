@@ -112,7 +112,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] join (7102, E707) -- exact: System III join.c, ccv0 ($(PLZ), oldv7; OLD_D5G, OLD_D5GR, OLD_D2M for ppi[olistf[i]][olist[i]]), libc-v1; corpus 16/16
 - [x] comm (7110, E707) -- exact: System III comm.c, ccvm, the shipped libc; corpus 14/14
 - [x] cb (7190, E707) -- exact: System III cb.c, ccv0 ($(PLZ), oldv7; OLD_D5G, OLD_D5GR for spflg[..][..]), libc-v1 (its own puts); corpus 14/14
-- [ ] checkcw (7472, E707)
+- [x] checkcw (7472, E707) -- exact: System III checkcw.c, ccv1, oldv7, libc-v9; corpus 15/15
 - [x] help (8076, E707) -- exact: System III sccs/src/help.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 6/6
 - [ ] fgrep (8954, E707)
 - [ ] id (9030, E707)

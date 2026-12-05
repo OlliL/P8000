@@ -271,6 +271,7 @@ grpck
 join
 comm
 cb
+checkcw
 tabs
 line
 reset
