@@ -21,15 +21,16 @@
 #              getopt.c with an unreferenced label in front of the first statement, ccv0, oldv7; also in mesg and
 #              deroff) and fputc 0_2 (ccv0, oldv7) in front of fputs (no other user links them; every user of libc-v1
 #              unchanged, measured 2026-12-05); cal /usr/bin/cal (07/82, as it is); pcat /usr/bin/pcat (07/82, ccv0p, as
-#              it is); code /usr/bin/code (07/82, open: 2 bytes, OLD_D66 for v0); wc /usr/bin/wc (07/82, V7 wc.c, as it
-#              is); banner /usr/bin/banner (07/82, as it is); unpack /usr/bin/unpack (07/82, ccv0p): utime added behind
-#              unlink (no other user links it; every user unchanged, 2026-12-05); mesg /usr/bin/mesg (07/82): strcpy 0_2
-#              moved in front of strchr 0_1, getopt 0_2 built with -:a-H (optarg in front of optopt; getopt unchanged);
-#              every user unchanged (2026-12-05); split /usr/bin/split (07/82, as it is); spellin /usr/bin/spellin
-#              (07/82, as it is); pwck /usr/bin/pwck (07/82, as it is); spellout /usr/bin/spellout (07/82, open: it
-#              needs fputs 0_1 in front of rdwr 0_3, atrun and ranlib need rdwr in front, measured 2026-12-05); cron
-#              (07/82): puts 0_1 behind fputs, setuid behind read added (owner 2026-11-30); echo (08/82): putchar 0_1 in
-#              front of freopen added (no other v1 user links it; owner 2026-12-03)
+#              it is); code /usr/bin/code (07/82, as it is); wc /usr/bin/wc (07/82, V7 wc.c, as it is); banner
+#              /usr/bin/banner (07/82, as it is); unpack /usr/bin/unpack (07/82, ccv0p): utime added behind unlink (no
+#              other user links it; every user unchanged, 2026-12-05); mesg /usr/bin/mesg (07/82): strcpy 0_2 moved in
+#              front of strchr 0_1, getopt 0_2 built with -:a-H (optarg in front of optopt; getopt unchanged); every
+#              user unchanged (2026-12-05); split /usr/bin/split (07/82, as it is); spellin /usr/bin/spellin (07/82, as
+#              it is); pwck /usr/bin/pwck (07/82, as it is); spellout /usr/bin/spellout (07/82): getopt 0_2, fputc 0_2,
+#              fputs 0_1 moved in front of rdwr 0_3 (fputs < rdwr; readsym < rdwr < system < fopen of ranlib and atrun
+#              kept, LIBC_MEMBERS.md; every user unchanged, 2026-12-05); cron (07/82): puts 0_1 behind fputs, setuid
+#              behind read added (owner 2026-11-30); echo (08/82): putchar 0_1 in front of freopen added (no other v1
+#              user links it; owner 2026-12-03)
 #   libc-v2.a  cpp (12/82), clist
 #   libc-v3.a  size (01/83; the members of od added, od not started); lex (01/83: atoi 0_3 (ccv1l) behind cuexit, calloc
 #              0_2 behind length); units (01/83, open): fltioc 0_4 in front (cut from units: units.o references
@@ -147,7 +148,7 @@ LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-
 
 all: $(LIBS)
 
-LIBv1 = putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o rew/0_1.o readsym/0_1.o rdwr/0_3.o system/0_1.o fgetc/0_1.o getopt/0_2.o fputc/0_2.o fputs/0_1.o fopen/0_1.o fdopen/0_2.o puts/0_1.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
+LIBv1 = putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o rew/0_1.o readsym/0_1.o getopt/0_2.o fputc/0_2.o fputs/0_1.o rdwr/0_3.o system/0_1.o fgetc/0_1.o fopen/0_1.o fdopen/0_2.o puts/0_1.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
 	 ../libc/build/nonseg/ffltioc.o ungetc/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
 	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o crypt/0_2.o ../libc/build/nonseg/abort.o ctime/0_2.o \
 	 abs/0_1.o execvp/0_1.o getenv/0_1.o ttyname/0_3.o ../libc/build/nonseg/fakcu.o atoi/0_1.o sleep/0_1.o atol/0_2.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_2.o malloc/0_3.o errlst/0_2.o isatty/0_1.o \

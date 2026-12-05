@@ -902,11 +902,12 @@ becomes is then no copy of the left one), optpost gives it 0 again. Witness: ex 
 
 ### D66 The base register of a structure copy
 
-v0a `OLD_D66` (codgen, zzzcode ZS of local3.c, getreg): a structure copy of more than 4 bytes (ldir) whose destination address
-is in r0 copies it to another word register (r0 is no base, notoff). v0 takes it as any word (getreg, OLD_D2F: r1 first);
-the compiler of ex takes the even half of the pair a pair request would take (OLD_D2W6: rr6 before rr4), not a free word:
+v0, v0a (not v0p) `OLD_D66` (codgen, zzzcode ZS of local3.c, getreg): a structure copy of more than 4 bytes (ldir) whose destination address
+is in r0 copies it to another word register (r0 is no base, notoff). Without it any word is taken (getreg, OLD_D2F: r1 first);
+the compiler takes the even half of the pair a pair request would take (OLD_D2W6: rr6 before rr4), not a free word:
 setty `ld r4,r0` (r1, r6 and rr4 free), gTTY `ld r6,r0` (r1, rr4, rr6 free). Two witnesses, both in ex_put.c
-(`nttyc = ottyc`); ccv1 and the shipped cc do not load the destination into r0. ex 361 -> 363 of 394, none lost.
+(`nttyc = ottyc`); ccv1 and the shipped cc do not load the destination into r0. ex 361 -> 363 of 394, none lost. v0 too (2026-12-05):
+code main `save = tty` (struct sgttyb: `lda r6,%000A(r15)`, r1 without); not in v0p: the cparse model loses 2 functions.
 
 ### D67 An idle parameter word goes back before a word is taken
 

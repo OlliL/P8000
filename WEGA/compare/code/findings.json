@@ -31,7 +31,7 @@
    "file": "code.c",
    "orig": "0x0042",
    "size_orig": 316,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -40,7 +40,7 @@
     "S-REG-SCRATCH",
     "S-COMP-SWITCH"
    ],
-   "note": "WEGA's own program, written from the binary (no System III source); ccv0, oldv7. 2 bytes open: the destination of the structure copy `save = tty` (ldir) is r6 in the original, r1 in ccv0 (v0 takes any word, OLD_D2F: r1 first); v0a OLD_D66 takes the even half of the pair a pair request would take (rr6). Tried without change: `*&save = tty`, a label in front, a register pointer, a test of gtty. A switch for v0 is the owner's decision. The loop runs `for (c = getc(stdin), c &= 0177, i = c & 0177; c != '\\261'; ...)`: the test can never fail (c has seven bits), only DEL ends the loop"
+   "note": "WEGA's own program, written from the binary (no System III source); ccv0, oldv7. The destination of the structure copy `save = tty` (ldir) is r6 as in the original by OLD_D66 (v0 since 2026-12-05; without it r1, OLD_D2F); no source form gives it. The loop runs `for (c = getc(stdin), c &= 0177, i = c & 0177; c != '\\261'; ...)`: the test can never fail (c has seven bits), only DEL ends the loop"
   },
   "usage": {
    "file": "code.c",

@@ -1,5 +1,5 @@
 {
- "commit": "ac5e3f97",
+ "commit": "098eb3ba",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/seg/a64l.o": {
@@ -647,7 +647,7 @@
     "src/cmd/cc/codgen/oldcc.h:36"
    ],
    "same_binary": false,
-   "sources": "78c10355b285a52079ca2f158d1973b0bf857733"
+   "sources": "4912b4a451c0daa40f1f1c9af25d6929534ecf23"
   },
   "OLD_D25": {
    "builds": [
@@ -669,7 +669,7 @@
     "src/cmd/cc/codgen/oldcc.h:34"
    ],
    "same_binary": false,
-   "sources": "78c10355b285a52079ca2f158d1973b0bf857733"
+   "sources": "4912b4a451c0daa40f1f1c9af25d6929534ecf23"
   },
   "OLD_D57": {
    "builds": [
@@ -680,7 +680,7 @@
     "src/cmd/cc/codgen/oldcc.h:35"
    ],
    "same_binary": false,
-   "sources": "78c10355b285a52079ca2f158d1973b0bf857733"
+   "sources": "4912b4a451c0daa40f1f1c9af25d6929534ecf23"
   }
  },
  "version": "sccvl"

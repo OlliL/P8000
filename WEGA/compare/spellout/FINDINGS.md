@@ -13,4 +13,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | prime | 0x0042 | prime() of spell.h (fopen "ri", the hash table) |
-| main | 0x00fe | System III spellout.c without notusedVRS, the WEGA sccsid; the messages by fprintf(stderr, "..."); ccv0, oldv7. The own code is exact; the binary is open: the original links fputs 0_1 in front of rdwr 0_3, libc-v1 has rdwr in front (atrun and ranlib need that order; increment 169, Decisions) |
+| main | 0x00fe | System III spellout.c without notusedVRS, the WEGA sccsid; the messages by fprintf(stderr, "..."); ccv0, oldv7, libc-v1 (getopt, fputc, fputs moved in front of rdwr: spellout has fputs < rdwr) |

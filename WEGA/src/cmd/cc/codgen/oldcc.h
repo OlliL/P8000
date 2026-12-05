@@ -66,7 +66,6 @@
 #define OLD_D3AC	/* an int parameter converted to a char is taken from its frame home (its low byte; delay) */
 #define OLD_D2NS	/* a word stored to a global is not remembered in its register (rnassign) */
 #define OLD_D65		/* the difference of two address constants of different names is not folded to 0 (optpre) */
-#define OLD_D66		/* the base copied from r0 for a structure copy: the even half of the pair a pair request would take (zzzcode ZS, getreg) */
 #define OLD_D18A	/* OLD_D18 not for the stores of the parameters at offset 0: @fp (regargs; ex) */
 #endif
 
@@ -133,6 +132,7 @@
 #define OLD_D3K2	/* at a label and behind && and || only the first two parameters stay known (d3klabel, cbranch) */
 #define OLD_D3AR	/* an argument that needs a scratch register is evaluated in its place also when the three register pairs are taken (argplace) */
 #define OLD_D3J		/* at a label named by jumps only the parameters known at all of them; behind a jump those of its one jump */
+#define OLD_D66		/* the base copied from r0 for a structure copy: the even half of the pair a pair request would take (zzzcode ZS, getreg) */
 #endif
 
 /* d2qfree (allo3.c) serves OLD_D2Q and OLD_D2M */

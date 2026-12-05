@@ -79,8 +79,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   SYSIII.md (2026-12-05)
 - [x] pcat (5004, E707) -- exact: ccv0p (not ccv0 as setup.py proposed: OLD_D2W6), $(PLZ), libc-v1; setjmp.h -> setret.h,
   env as int[9] (18 bytes, guess on the header of 07/82); corpus 8/8 (.z by the original pack), findings.json, SYSIII.md (2026-12-05)
-- [x] code (5022, E707) -- WEGA's own (no System III source), written from the binary: ccv0, oldv7, libc-v1; open: 2 bytes
-  (structure copy into r6, OLD_D66 of v0a; Decisions); corpus 4/4, findings.json (2026-12-05)
+- [x] code (5022, E707) -- exact: WEGA's own (no System III source), written from the binary: ccv0 (OLD_D66 now in v0, owner),
+  oldv7, libc-v1; corpus 4/4, findings.json (2026-12-05)
 - [x] wc (5110, E707) -- exact: V7 wc.c (not System III: stdio, "can't open"), ccv0, oldv7, libc-v1; corpus 9/9,
   findings.json, SYSIII.md (2026-12-05)
 - [x] logname (5198, E707) -- exact: System III logname.c + WEGA's "LOGNAME not set", ccv1, libPW (logname), libc-v4;
@@ -95,8 +95,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   zz append), ccv0, oldv7, $(PLZ), libc-v1; corpus 10/10, findings.json, SYSIII.md (2026-12-05)
 - [x] spellin (5404, E707) -- exact: System III spellin.c (no notusedVER, fprintf of the messages), ccv0, oldv7, libc-v1,
   built in src/cmd/spell (it makes the hash tables, still identical); corpus 4/4, findings.json, SYSIII.md (2026-12-05)
-- [x] spellout (5536, E707) -- own code exact (as spellin); open: libc order fputs < rdwr against atrun, ranlib (Decisions);
-  corpus 5/5, findings.json, SYSIII.md (2026-12-05)
+- [x] spellout (5536, E707) -- exact: ccv0, oldv7, libc-v1 (getopt, fputc, fputs moved in front of rdwr); corpus 5/5,
+  findings.json, SYSIII.md (2026-12-05)
 - [x] hyphen (5680, E707) -- exact: ccv1, libc-v4 with putchar 0_2 (ccv1, oldv7) in front; corpus 5/5, findings.json,
   SYSIII.md (2026-12-05)
 - [x] pwck (6054, E707) -- exact: ccv0, $(PLZ), libc-v1; corpus 7/7, findings.json, SYSIII.md (2026-12-05)
@@ -246,12 +246,9 @@ Below PWB1/sys/source/sccs4/cmd.
 - open (2026-12-05), yacc: (a) the library: a new slibc-vN = slibc-v11 with malloc 0_4 (cut from yacc) in place of
   malloc 0_2 (cas needs 0_2): owner. (c) the rounding of segment 1 in the header: not found yet.
 
-- open (2026-12-05), spellout: the original links fputs 0_1 in front of rdwr 0_3 (fread/fwrite); libc-v1 has rdwr in front,
-  and atrun and ranlib need that order (moving rdwr behind fputs: spellout exact, atrun and ranlib differ; measured). A
-  libc-vN for spellout, or rdwr twice in libc-v1? Owner.
-- open (2026-12-05), code: main `save = tty` (struct sgttyb, ldir): the original loads the destination into r6, ccv0 into
-  r1 (OLD_D2F); v0a has OLD_D66 (the even half of the pair a pair request would take). Source forms tried without change
-  (findings.json). OLD_D66 also in v0? Owner.
+- done (2026-12-05), spellout: getopt 0_2, fputc 0_2, fputs 0_1 moved in front of rdwr 0_3 in libc-v1 (readsym < rdwr <
+  system < fopen of ranlib and atrun kept; LIBC_MEMBERS.md); every user of libc-v1 unchanged.
+- done (2026-12-05), code: OLD_D66 moved into v0 (owner); in the block of v0 and v0a only (v0p loses 2 cparse functions).
 - open (2026-12-05), xstr: the original links fgets 0_2 right behind freopen (in front of fseek); ex2.13preserve, also
   libc-v11, needs fgets behind getpwent (a single-pass ld: moving it loses _fgets). Only the library is left. Options:
   a new libc-vN for xstr (libc-v11 with fgets in front of fseek), or fgets twice in libc-v11 (in front and behind). Owner.

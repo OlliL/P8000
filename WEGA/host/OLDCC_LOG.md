@@ -3122,3 +3122,8 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
   original, `... ld r7,@r7` in v0 (OLD_D2R). Small tests of v0 (with and without parameters, in a loop) all gave r7; ccv0a,
   ccv0p, ccv1, ccv1c differ in the whole code. OLD_D5A, so far v0a and v0p (dclargs), moved to the common block of v0:
   paste byte-identical; matrix, COVERAGE.md and LIBC_MEMBERS.md generated again by the owner (ccv0: one function, paste main).
+- 2026-12-05, OLD_D66 in v0 (owner: move it from the block of v0a): /usr/bin/code (WEGA's own, ccv0) had 2 bytes left in main,
+  the destination of `save = tty` (ldir) in r1 against r6; source forms without change (`*&save`, a label, a register pointer,
+  a test of gtty). In the block of OLD_V0 (v0, v0a, v0p, vc): code exact, the bench of v0 unchanged (159 of 169, 100 lines,
+  with and without), the popt model 73/73, the cparse model 179 -> 177 (v0p). So in the block `OLD_V0 && !OLD_V0P` (v0,
+  v0a, as OLD_D3AR): cparse 179 again, code exact; checkall -b, matrix of ccv0 and ccv0a, LIBC_MEMBERS and COVERAGE regenerated.
