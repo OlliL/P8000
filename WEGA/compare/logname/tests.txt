@@ -1,0 +1,27 @@
+# The cases of the corpus of logname (compare/logname/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/logname.1, src = src/cmd/logname.c.
+
+== set
+# man: the login name from the environment variable LOGNAME
+-- case
+env: LOGNAME=oliver
+step: logname
+expect: output is 'oliver\n'
+expect: exit 0
+
+== empty
+-- case
+env: LOGNAME=
+step: logname
+
+== unset
+# src (WEGA): "LOGNAME not set" on stderr, exit 1
+-- case
+step: logname
+expect: exit 1
+
+== arguments
+# src: arguments are ignored
+-- case
+env: LOGNAME=x
+step: logname a b
