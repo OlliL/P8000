@@ -1,0 +1,157 @@
+# The cases of the corpus of join (compare/join/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/join.1, src = src/cmd/join.c. main returns 0; error exits 1 with "join: " and the
+# message.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== plain
+# man: the join field, then the rest of the line of file1, then the rest of file2, separated by a blank
+a 1
+b 2
+c 3
+-- b.in
+a x
+c y
+-- case
+step: join t.in b.in
+expect: output is 'a 1 x\nc 3 y\n'
+
+== unpaired-a1
+# man: -a1 also prints the unpaired lines of file1
+a 1
+b 2
+-- b.in
+a x
+-- case
+step: join -a1 t.in b.in
+expect: output is 'a 1 x\nb 2\n'
+
+== unpaired-a2
+# man: -a2 also prints the unpaired lines of file2
+a 1
+-- b.in
+a x
+c y
+-- case
+step: join -a2 t.in b.in
+expect: output is 'a 1 x\nc y\n'
+
+== unpaired-a
+# src: -a without a number is both
+a 1
+b 2
+-- b.in
+a x
+c y
+-- case
+step: join -a t.in b.in
+expect: output is 'a 1 x\nb 2\nc y\n'
+
+== field-j1-j2
+# man: -j1 n, -j2 m: the join fields of the two files
+1 a
+2 b
+-- b.in
+x a
+y b
+-- case
+step: join -j1 2 -j2 2 t.in b.in
+expect: output is 'a 1 x\nb 2 y\n'
+
+== field-j
+# src: -j n is the field of both files
+1 a
+-- b.in
+2 a
+-- case
+step: join -j 2 t.in b.in
+expect: output is 'a 1 2\n'
+
+== olist
+# man: -o list of file.field
+a 1 p
+b 2 q
+-- b.in
+a x
+b y
+-- case
+step: join -o 2.2 1.3 1.1 t.in b.in
+expect: output is 'x p a\ny q b\n'
+
+== olist-empty
+# man: -e s replaces empty output fields (a field that is not there)
+a 1
+b 2
+-- b.in
+a x
+-- case
+step: join -a1 -e NONE -o 1.1 2.2 t.in b.in
+expect: output is 'a x\nb NONE\n'
+
+== tab-char
+# man: -tc: c is the separator of input and output
+a:1
+b:2
+-- b.in
+a:x
+b:y
+-- case
+step: join -t: t.in b.in
+expect: output is 'a:1:x\nb:2:y\n'
+
+== blanks-tabs
+# man: without -t blanks and tabs separate the fields
+a	1
+-- b.in
+a  x
+-- case
+step: join t.in b.in
+expect: output contains 'a'
+
+== many-to-many
+# man: every pair of lines with the same join field
+a 1
+a 2
+-- b.in
+a x
+a y
+-- case
+step: join t.in b.in
+expect: output is 'a 1 x\na 1 y\na 2 x\na 2 y\n'
+
+== stdin-file1
+# man: file1 - is the standard input
+a 1
+-- b.in
+a x
+-- case
+step: join - b.in
+stdin: t.in
+expect: output is 'a 1 x\n'
+
+== empty-files
+# src: nothing to join
+-- b.in
+-- case
+step: join t.in b.in
+expect: output is ''
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== usage
+# src: not two file names
+-- case
+step: join t.in
+expect: output contains 'usage: join [-j1 x -j2 y] [-o list] file1 file2'
+
+== cant-open-1
+# src: file1 cannot be opened
+-- case
+step: join nosuch t.in
+expect: output contains "can't open nosuch"
+
+== cant-open-2
+# src: file2 cannot be opened
+-- case
+step: join t.in nosuch
+expect: output contains "can't open nosuch"
