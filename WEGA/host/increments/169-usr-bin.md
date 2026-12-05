@@ -83,7 +83,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   (structure copy into r6, OLD_D66 of v0a; Decisions); corpus 4/4, findings.json (2026-12-05)
 - [x] wc (5110, E707) -- exact: V7 wc.c (not System III: stdio, "can't open"), ccv0, oldv7, libc-v1; corpus 9/9,
   findings.json, SYSIII.md (2026-12-05)
-- [ ] logname (5198, E707)
+- [x] logname (5198, E707) -- exact: System III logname.c + WEGA's "LOGNAME not set", ccv1, libPW (logname), libc-v4;
+  corpus 4/4, findings.json, SYSIII.md (2026-12-05)
 - [ ] banner (5242, E707)
 - [ ] unpack (5302, E707)
 - [ ] mesg (5368, E707)
