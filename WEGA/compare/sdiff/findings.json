@@ -1,0 +1,152 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/sdiff",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "sdiff.c",
+   "orig": "0x0042",
+   "size_orig": 1394,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "the code exact; the bss of the original has _odes behind _diffcmd (PLZ slot 518, ours 471): a name the table of as lacks (increment 172)"
+  },
+  "putline": {
+   "file": "sdiff.c",
+   "orig": "0x05b4",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmd": {
+   "file": "sdiff.c",
+   "orig": "0x064c",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "getlen": {
+   "file": "sdiff.c",
+   "orig": "0x06e6",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05b4",
+    "0x064c",
+    "0x08ca"
+   ]
+  },
+  "putmid": {
+   "file": "sdiff.c",
+   "orig": "0x0746",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "error": {
+   "file": "sdiff.c",
+   "orig": "0x085c",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05b4",
+    "0x064c"
+   ]
+  },
+  "onintr": {
+   "file": "sdiff.c",
+   "orig": "0x08ca",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05b4",
+    "0x064c"
+   ]
+  },
+  "remove": {
+   "file": "sdiff.c",
+   "orig": "0x0904",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0bd6"
+   ]
+  },
+  "cmdin": {
+   "file": "sdiff.c",
+   "orig": "0x095e",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "cpp": {
+   "file": "sdiff.c",
+   "orig": "0x0968",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0904"
+   ]
+  },
+  "edit": {
+   "file": "sdiff.c",
+   "orig": "0x0994",
+   "size_orig": 400,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

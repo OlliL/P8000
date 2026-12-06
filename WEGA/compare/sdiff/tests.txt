@@ -1,0 +1,162 @@
+# The cases of the corpus of sdiff (compare/sdiff/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/sdiff.1, src = src/cmd/sdiff.c. sdiff runs "diff -b" through popen (/bin/sh).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== identical
+# man: identical lines side by side
+a
+b
+-- b.in
+a
+b
+-- case
+step: sdiff t.in b.in
+expect: output contains 'a'
+
+== changed
+# man: | marks lines that differ
+a
+b
+-- b.in
+a
+c
+-- case
+step: sdiff t.in b.in
+expect: output contains '|'
+
+== left-only
+# man: < marks lines only in the first file
+a
+b
+c
+-- b.in
+a
+c
+-- case
+step: sdiff t.in b.in
+expect: output contains '<'
+
+== right-only
+# man: > marks lines only in the second file
+a
+c
+-- b.in
+a
+b
+c
+-- case
+step: sdiff t.in b.in
+expect: output contains '>'
+
+== silent
+# man: -s does not print identical lines
+a
+b
+-- b.in
+a
+c
+-- case
+step: sdiff -s t.in b.in
+expect: output contains '|'
+
+== leftside
+# man: -l only the left side of identical lines
+a
+b
+-- b.in
+a
+c
+-- case
+step: sdiff -l t.in b.in
+expect: output contains 'a'
+
+== width
+# man: -w n the width of the output
+alpha
+-- b.in
+beta
+-- case
+step: sdiff -w 40 t.in b.in
+expect: output contains '|'
+
+== tabs
+# src: tabs are expanded in the left side
+a	b
+-- b.in
+x	y
+-- case
+step: sdiff t.in b.in
+expect: output contains '|'
+
+== output-left
+# man: -o file: interactive, l takes the left side
+a
+-- b.in
+b
+-- cmds
+l
+-- case
+step: sdiff -o out t.in b.in
+stdin: cmds
+step: cat out
+expect: output contains 'a'
+
+== output-right
+# man: r takes the right side
+a
+-- b.in
+b
+-- cmds
+r
+-- case
+step: sdiff -o out t.in b.in
+stdin: cmds
+step: cat out
+expect: output contains 'b'
+
+== output-quit
+# man: q quits
+a
+-- b.in
+b
+-- cmds
+q
+-- case
+step: sdiff -o out t.in b.in
+stdin: cmds
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== usage
+# src: one file only
+-- case
+step: sdiff t.in
+expect: output contains 'Usage: sdiff [-l] [-s] [-o output] [-w #] file1 file2'
+
+== illegal-argument
+# src: an unknown option
+-- b.in
+-- case
+step: sdiff -x t.in b.in
+expect: output contains 'Illegal argument: x'
+
+== wrong-width
+# src: a width below the minimum
+-- b.in
+-- case
+step: sdiff -w 3 t.in b.in
+expect: output contains 'Wrong line length'
+
+== cannot-open-1
+# src: the first file cannot be opened
+-- b.in
+-- case
+step: sdiff nosuch b.in
+expect: output contains 'Cannot open: nosuch'
+
+== cannot-open-2
+# src: the second file cannot be opened
+-- case
+step: sdiff t.in nosuch
+expect: output contains 'Cannot open: nosuch'

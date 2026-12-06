@@ -40,6 +40,12 @@ proof that one of them keeps the order of its declarations.
   293) lies between `_io` (192) and `_SO` (212) in the original, `_firstln` (612), `_TI` (717), `_initev`, `_AL`, `_UL`,
   `_Command` and others; about 30 places of the table that the original had taken or free otherwise. The data for
   step 1, together with dc. A guess to check first: the strings of xstr and the labels differ from the original.
+- sdiff (v0, 07/82; 2026-12-06): with the System III source and -H the code is exact and every common but one in place:
+  `_odes` (hash 377; 377 AND, 424 F0 taken) takes slot 471, in front of `_diffdes` (512); the original has it behind
+  `_diffcmd` (513) and in front of `_diffbuf` (531): slot 518, which needs slot 471 taken when `_odes` is entered (the
+  .comm of odes is name 26 of the .s). Not the name on 471: any identifier of sdiff.c, a libc name, an identifier of the
+  System III sources (searched), any place of the .comm of odes further down the .s (simulated). A third witness of the
+  same kind as `_dummy` of dc (500) and the places of ex.
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.
 
@@ -47,7 +53,7 @@ proof that one of them keeps the order of its declarations.
 
 1. When 170 and 160 are done: the conditions of every program with the PLZ order (slots that must be taken or free, as
    for dc and the about 30 places of ex) over all of them; a name of the table takes its slot in every module.
-2. Candidates for slot 500: the names of the PLZ assembler and of plzcg/plzsys (their tables), symbols the compiler of
+2. Candidates for slot 500 (dc) and 471 (sdiff): the names of the PLZ assembler and of plzcg/plzsys (their tables), symbols the compiler of
    1982 wrote and ccv0 does not (labels, strings, names of the functions declared in dc.h).
 3. Then dc.h as in System III with -H and ex without exbss.c with -H, or the old order kept with the reason.
 

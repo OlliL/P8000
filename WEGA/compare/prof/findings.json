@@ -1,0 +1,92 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/prof",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "prof.c",
+   "orig": "0x0042",
+   "size_orig": 1570,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "V7 prof.c with the s.out of WEGA; four places of floating point code differ (EPU): pcl and pch (the original converts lowpc first; tried lowpc + i*scale, (double)lowpc + ..., lowpc + (int)(...)), maxtime = ftime (the original loads ftime again), actime += np->time (one EPU operation more) and the ms/call of the print loop. ccv0p (ccv0: also the registers of bufs)."
+  },
+  "min": {
+   "file": "prof.c",
+   "orig": "0x0664",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "max": {
+   "file": "prof.c",
+   "orig": "0x0674",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "valcmp": {
+   "file": "prof.c",
+   "orig": "0x0684",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "WEGA: a three-way compare of the unsigned values (V7: the difference)"
+  },
+  "timcmp": {
+   "file": "prof.c",
+   "orig": "0x06b2",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "done": {
+   "file": "prof.c",
+   "orig": "0x0702",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

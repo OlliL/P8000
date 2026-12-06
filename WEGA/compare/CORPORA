@@ -279,6 +279,8 @@ uniq
 ptx
 pack
 man
+sdiff
+prof
 tabs
 line
 reset

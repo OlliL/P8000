@@ -1,0 +1,29 @@
+# The cases of the corpus of prof (compare/prof/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: src = src/cmd/prof.c (V7 prof.c with the s.out of WEGA). Only the messages: a real mon.out needs a program
+# built with the profiling start-up (not yet in the corpus).
+
+== no-aout
+# src: the object file cannot be opened
+-- case
+step: prof
+expect: output contains 'a.out: not found'
+
+== named-missing
+# src: the name given cannot be opened
+-- case
+step: prof nosuch
+expect: output contains 'nosuch: not found'
+
+== bad-format
+# src: not an s.out (magic E707 or E711)
+not an object file
+-- case
+step: prof t.in
+expect: output contains 't.in: bad format'
+
+== no-mon-out
+# src: an object without mon.out
+-- case
+step: cp /bin/echo e
+step: prof e
+expect: output contains 'No mon.out'

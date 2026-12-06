@@ -121,9 +121,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] ptx (9566, E707) -- exact: System III ptx.c with DEFLTX /usr/lib/cref/eign, ccv0 ($(PLZ), oldv7), libc-v1 (calloc, mktemp added); corpus 21/21
 - [x] pack (9888, E707) -- exact: System III pack.c with maskshuff in the Z8000 byte order, ccv0p ($(PLZ), oldv7), libc-v1 (fltioc 0_5 cut from pack in front; atof, ecvt, pow10 added); corpus 11/11
 - [ ] man (9894, E707) -- partial: WEGA's own man.c (no source anywhere: compare/man/SOURCE.md), reconstructed from the binary, the shipped cc, libc-v12; every function masked equal but the section loop of manual (popt inverts ours, 4 bytes; findings.json); corpus 8/8
-- [ ] sdiff (10064, E707)
+- [ ] sdiff (10064, E707) -- partial: System III sdiff.c, ccv0 ($(PLZ), oldv7), libc-v1 (popen 0_2 in front, dup2); code exact, _odes at another slot of the PLZ order (a name the table lacks: increment 172); corpus 16/16
 - [x] val (10436, E707) -- exact: System III sccs/src/val.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 10/10
-- [ ] prof (10744, E707)
+- [ ] prof (10744, E707) -- partial: V7 prof.c (not System III) with the s.out of WEGA (s_exec, s_nlist, N_CODE, no address division, valcmp three-way), ccv0p ($(PLZ), oldv7), libc-v1 (fltioc 0_5 in front, qsort 0_4); four floating point places of main open (findings.json); corpus 4/4 (messages only)
 - [x] bdiff (10948, E707) -- exact: System III sccs/src/bdiff.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 8/8
 - [ ] expr (11342, E707)
 - [ ] csplit (11834, E707)

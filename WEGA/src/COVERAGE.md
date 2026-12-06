@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 84 | 2 | 2 | 14 | 43 |
+| [usr/bin](#usr-bin) | 145 | 84 | 5 | 2 | 11 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1126 | 2 | 2 | 15 | 52 |
+| **all** | 1197 | 1126 | 5 | 2 | 12 | 52 |
 
 <a id="root"></a>
 ## root
@@ -341,7 +341,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/lorder` | text | `src/cmd/lorder.sh` | exact | - | - |
 | `usr/bin/lpr` | binary E711 | `tmp/sys3/usr/src/cmd/lpr/lpr.c` | sys3 | D12 new, D1 loose | - |
 | `usr/bin/m4` | binary E707 | `tmp/sys3/usr/src/cmd/m4/m4.c` | sys3 | D12 old, D1 tight | - |
-| `usr/bin/man` | binary E707 | `tmp/sys3/usr/src/cmd/text/shells.d/man.sh` | sys3 | D12 new, D1 loose | - |
+| `usr/bin/man` | binary E707 | `src/cmd/man.c` | partial | cc | libc-v12.a |
 | `usr/bin/mesg` | binary E707 | `src/cmd/mesg.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/mkmenu` | text | `src/cmd/mkmenu.sh` | exact | - | - |
 | `usr/bin/mkstr` | binary E707 | `src/cmd/mkstr.c` | exact | ccv0p | libc-v11.a |
@@ -363,7 +363,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/plz` | binary E707 | - | todo | D12 old, D1 loose | - |
 | `usr/bin/plzcg` | binary E711 | `src/cmd/plzcg` | source | - | - |
 | `usr/bin/plzsys` | binary E711 | - | todo | D12 new?, D1 - | - |
-| `usr/bin/prof` | binary E707 | `tmp/sys3/usr/src/cmd/prof.c` | sys3 | D12 old?, D1 tight | - |
+| `usr/bin/prof` | binary E707 | `src/cmd/prof.c` | partial | ccv0p | libc-v1.a |
 | `usr/bin/prs` | binary E707 | `src/cmd/sccs` | partial | - | - |
 | `usr/bin/ptx` | binary E707 | `src/cmd/ptx.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/pwck` | binary E707 | `src/cmd/pwck.c` | exact | ccv0 | libc-v1.a |
@@ -375,7 +375,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/sact` | binary E707 | `src/cmd/sccs` | exact | - | - |
 | `usr/bin/sccsdiff` | text | `src/cmd/sccs` | exact | - | - |
 | `usr/bin/script` | binary E707 | - | todo | D12 old?, D1 tight | - |
-| `usr/bin/sdiff` | binary E707 | `tmp/sys3/usr/src/cmd/sdiff.c` | sys3 | D12 old?, D1 tight | - |
+| `usr/bin/sdiff` | binary E707 | `src/cmd/sdiff.c` | partial | ccv0 | libc-v1.a |
 | `usr/bin/sed` | binary E707 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/spell` | text | `src/cmd/spell.sh` | exact | - | - |
 | `usr/bin/spellin` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |

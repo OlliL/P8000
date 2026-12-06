@@ -336,5 +336,7 @@
 /ptx
 /pack
 /man
+/sdiff
+/prof
 /whatis
 /grpck
