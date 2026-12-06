@@ -1,5 +1,5 @@
 {
- "commit": "1235059a",
+ "commit": "5b291580",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcms.o": {
@@ -279,13 +279,13 @@
   },
   "src/cmd/acct/lib/cat.o": {
    "OLD_D1": {
-    "_cat": 4
+    "__cat": 12
    },
    "OLD_D12": {},
    "OLD_D14L": {},
    "OLD_D14Q": {},
    "OLD_D1R": {
-    "_cat": 7
+    "_cat": 3
    },
    "OLD_D3": {},
    "OLD_D62": {},
@@ -409,11 +409,11 @@
   },
   "src/cmd/acct/lib/regcmp.o": {
    "OLD_D1": {
-    "_regcmp": 73
+    "_regcmp": 75
    },
    "OLD_D12": {},
    "OLD_D14L": {
-    "_regcmp": 148
+    "_regcmp": 162
    },
    "OLD_D14Q": {
     "(error)": 0
@@ -424,7 +424,9 @@
     "___size": 2,
     "_regcmp": 4
    },
-   "OLD_D3": {},
+   "OLD_D3": {
+    "_regcmp": 2
+   },
    "OLD_D62": {},
    "OLD_D63": {},
    "OLD_D69": {},
@@ -440,9 +442,11 @@
     "___advance": 45,
     "___cclass": 6,
     "___execute": 21,
-    "_regex": 4
+    "__zregex": 4
    },
-   "OLD_D12": {},
+   "OLD_D12": {
+    "(data)": 40
+   },
    "OLD_D14L": {
     "___advance": 121
    },
@@ -456,7 +460,7 @@
     "___getrnge": 2,
     "___xpop": 2,
     "___xpush": 2,
-    "_regex": 4
+    "__zregex": 4
    },
    "OLD_D3": {},
    "OLD_D62": {},
@@ -468,7 +472,7 @@
    "OLD_D74": {},
    "OLD_D75": {},
    "OLD_D8L": {
-    "___advance": 26
+    "___advance": 18
    }
   },
   "src/cmd/acct/lib/substr.o": {

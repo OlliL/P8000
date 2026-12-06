@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 102 | 9 | 2 | 1 | 31 |
+| [usr/bin](#usr-bin) | 145 | 104 | 10 | 2 | 1 | 28 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1144 | 9 | 2 | 2 | 40 |
+| **all** | 1197 | 1146 | 10 | 2 | 2 | 37 |
 
 <a id="root"></a>
 ## root
@@ -296,7 +296,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/crypt` | binary E707 | `src/cmd/crypt.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/csplit` | binary E707 | `src/cmd/csplit.c` | exact | ccvm | libc.a |
 | `usr/bin/ct` | binary E707 | `src/cmd/ct.c` | exact | ccv1 | libc-v9.a |
-| `usr/bin/ctags` | binary E707 | - | todo | D12 old?, D1 slots | - |
+| `usr/bin/ctags` | binary E707 | `src/cmd/ctags` | exact | ccv1 | libc-v9.a |
 | `usr/bin/cu` | binary E707 | `src/cmd/cu.c` | exact | cc | libc-v15.a |
 | `usr/bin/cut` | binary E707 | `src/cmd/cut.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/cw` | binary E707 | `src/cmd/cw.c` | exact | cc | libc-v12.a |
@@ -376,7 +376,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/sccsdiff` | text | `src/cmd/sccs` | exact | - | - |
 | `usr/bin/script` | binary E707 | `src/cmd/script.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/sdiff` | binary E707 | `src/cmd/sdiff.c` | partial | ccv0 | libc-v1.a |
-| `usr/bin/sed` | binary E707 | - | todo | D12 new, D1 loose | - |
+| `usr/bin/sed` | binary E707 | `src/cmd/sed` | exact | ccvm | libc.a |
 | `usr/bin/spell` | text | `src/cmd/spell.sh` | exact | - | - |
 | `usr/bin/spellin` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
 | `usr/bin/spellout` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
@@ -408,7 +408,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/what` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW.a |
 | `usr/bin/whatis` | binary E707 | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/whoami` | binary E707 | `src/cmd/whoami.c` | exact | ccvm | libc.a |
-| `usr/bin/whois` | binary E707 | - | todo | D12 new, D1 loose | - |
+| `usr/bin/whois` | binary E707 | `src/cmd/whois.c` | partial | ccvm | libc.a |
 | `usr/bin/xargs` | binary E707 | `src/cmd/xargs.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/xq` | binary E711 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | exact | ccv0p | libc-v11.a |

@@ -1,5 +1,5 @@
 {
- "commit": "1488116c",
+ "commit": "5b291580",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcom.o": {
@@ -722,6 +722,64 @@
    "OLD_D12": {
     "(data)": 365
    },
+   "OLD_D20": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/ctags/ctags.o": {
+   "OLD_D1": {
+    "_C_funcs": 48,
+    "_add_func": 41,
+    "_add_node": 4,
+    "_init": 2,
+    "_pfnote": 11,
+    "_start_func": 13
+   },
+   "OLD_D12": {
+    "(data)": 278
+   },
+   "OLD_D20": {},
+   "OLD_D3": {
+    "_C_funcs": 3,
+    "_add_func": 51,
+    "_start_func": 18
+   },
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/ctags/ftags.o": {
+   "OLD_D1": {
+    "_yylook": 34
+   },
+   "OLD_D12": {
+    "(data)": 1406
+   },
+   "OLD_D20": {},
+   "OLD_D3": {
+    "_yylook": 13
+   },
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/ctags/yywrap.o": {
+   "OLD_D1": {},
+   "OLD_D12": {},
    "OLD_D20": {},
    "OLD_D3": {},
    "OLD_D3B": {},

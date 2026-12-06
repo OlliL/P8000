@@ -1,5 +1,5 @@
 {
- "commit": "1488116c",
+ "commit": "5b291580",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -164,6 +164,17 @@
   "src/cmd/remote/remote.o": {
    "OLD_D1S": {}
   },
+  "src/cmd/sed/sed0.o": {
+   "OLD_D1S": {
+    "_fcomp": 36
+   }
+  },
+  "src/cmd/sed/sed1.o": {
+   "OLD_D1S": {
+    "_dosub": 10,
+    "_match": 4
+   }
+  },
   "src/cmd/sh/service.o": {
    "OLD_D1S": {
     "_await": 10,
@@ -196,6 +207,12 @@
   },
   "src/cmd/whoami.o": {
    "OLD_D1S": {}
+  },
+  "src/cmd/whois.o": {
+   "OLD_D1S": {
+    "_setstr": 4,
+    "_update": 20
+   }
   }
  },
  "switches": {
