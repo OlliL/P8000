@@ -1,0 +1,98 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/at",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "at.c",
+   "orig": "0x0042",
+   "size_orig": 1014,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA: a first line that starts with # is copied and switches the environment to csh (setenv NAME 'VALUE'); chmod(fname, 0440) at the end; int i and int csh declared in front of and behind the V7 locals (the frame offsets)"
+  },
+  "makeutime": {
+   "file": "at.c",
+   "orig": "0x0438",
+   "size_orig": 340,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "makeuday": {
+   "file": "at.c",
+   "orig": "0x058c",
+   "size_orig": 476,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "unreferenced label nw: in front of now = ...: ccv0 forgets that r2 holds detail, the product takes rr2 and detail is loaded again, as the original (as whatis, getNAME, apropos of 11/01/82)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD"
+   ]
+  },
+  "prefix": {
+   "file": "at.c",
+   "orig": "0x0768",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x058c"
+   ]
+  },
+  "filename": {
+   "file": "at.c",
+   "orig": "0x07bc",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "onintr": {
+   "file": "at.c",
+   "orig": "0x081a",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ }
+}

@@ -124,14 +124,16 @@
 #   libc-v11.a cat (10/82), mkstr (11/82), ex (10/82; extended by its 23 members, 2026-11-24); ex2.13preserve (10/82):
 #              getpwuid 0_2, getpwent 0_2, popen 0_2 (popen.c by ccv0 -O: the 0_1 of ccv0p reloads a parameter in
 #              pclose) in front of fgets 0_2, fdopen 0_2 behind fopen, atoi 0_1 behind perror, chown, dup2 added (no v11
-#              user links them; 2026-12-02). ex2.13recover does not fit: it needs cuexit < ctime 0_2 < getenv, ex needs
-#              getenv < cuexit (measured: ex differs with that order); xstr (11/82): mktemp 0_2 in front of setret,
+#              user links them; 2026-12-02). ex2.13recover does not fit: it links __callex in front of rdwr
+#              (libc.py place; ex links no cuexit, so cuexit < getenv is no conflict, see at below); xstr (11/82): mktemp 0_2 in front of setret,
 #              fseek 0_2 and ftell 0_1 behind fgets 0_2 (xstr: freopen < fgets < fseek, ex2.13preserve: getpwent <
 #              popen < fgets; libc.py groups -u over all v11 users gives this order; 2026-12-05); ex: its members as in libc-v1, but length 0_3; crypt (10/82):
 #              getpass 0_2 (V7's getpass.c, ccv0p) in front, strncpy 0_1 behind stty (no other v11 user links them; cat,
 #              mkstr, ex unchanged, xstr as before; 2026-12-05); whatis (11/82): toupper 0_2 (toupper.c alone, ccv0)
 #              and tolower 0_2 as two modules in place of toupper 0_1 (toupper and tolower in one): ex calls both, so it
 #              takes both in the same order and stays identical (2026-12-05)
+#              at (11/82): cuexit moved in front of getenv, ctime 0_2 between them, chmod behind brk (ex links
+#              __callex, getenv, sleep and no cuexit, ctime, chmod; the other users link no getenv; 2026-12-06)
 #   libc-v12.a chkin (09/83): the shipped libc.a with printf and doprnt 0_4 in their places (ar r); newgrp (09/83), mail
 #              (11/83)
 #   libc-v13.a dd (12/82): libc-v10 with open 0_1 (two arguments; write and rmdir have the open of three); shut
@@ -158,7 +160,7 @@
 #              echo), so a new one (owner 2026-12-01)
 #   libc-v18.a ex2.13recover (10/82): the members of its libc part only, cuexit < ctime 0_2 < getenv, qsort 0_4 (qsort
 #              0_1.c by ccv0 -O; the registers of the parameters as in the original) behind isatty. No other library
-#              takes it: libc-v11 has getenv < cuexit (ex), libc-v1 has tolower 0_2 alone (atrun, spell; ex has toupper
+#              takes it: libc-v11 has __callex behind findiop, libc-v1 has tolower 0_2 alone (atrun, spell; ex has toupper
 #              0_1 with tolower) and cuexit < getenv (six users); measured with host/recon/libc.py place and by linking
 #              ex with v1 (_tolower multiply defined; 2026-12-04)
 #   make        (needs ../libc made, and ccv1, ccv0, ccv0p)
@@ -337,10 +339,10 @@ LIBv13 = rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o doprnt/0_8
 	sh mklib.sh $@ $(AR) $(LIBv13)
 
 LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o popen/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o rew/0_1.o rdwr/0_3.o fopen/0_1.o fdopen/0_2.o printf/0_3.o doprnt/0_7.o ffltioc/0_1.o \
-	 ungetc/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o ../libc/build/nonseg/__callex.o getenv/0_1.o sleep/0_1.o ../libc/build/nonseg/cuexit.o \
+	 ungetc/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_2.o getenv/0_1.o sleep/0_1.o  \
 	 perror/0_3.o atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o calloc/0_1.o malloc/0_3.o errlst/0_1.o isatty/0_1.o mktemp/0_2.o ../libc/build/nonseg/setret.o stty/0_1.o strncpy/0_1.o \
 	 swab/0_1.o toupper/0_2.o tolower/0_2.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strlen/0_2.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o \
-	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o \
+	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o \
 	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o \
 	 ../libc/build/nonseg/read.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
 # ccv0 (putchar, perror, rew, calloc)

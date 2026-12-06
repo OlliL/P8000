@@ -118,6 +118,7 @@ acctcom	COPR. 1981 87wega3.2.	3.1	01/24/83 00:05:06	usr/bin/acctcom
 admin	COPR. 1981 87wega3.2.	3.1	01/26/83 00:05:05	usr/bin/admin
 awk	COPR. 1981 87wega3.2.	3.1	03/11/83 00:05:05	usr/bin/awk
 apropos	COPR. 1981 87wega3.2.	3.1	11/01/82 00:05:05	usr/bin/apropos	stamp1
+at	COPR. 1981 87wega3.2.	3.1	11/01/82 00:05:05	usr/bin/at	stamp1
 banner	COPR. 1981 87wega3.2.			usr/bin/banner
 bcheck	COPR. 1981 87wega3.2.	3.1	03/06/83 00:05:05	usr/bin/bcheck
 bdiff	COPR. 1981 87wega3.2.	3.1	01/26/83 00:05:05	usr/bin/bdiff

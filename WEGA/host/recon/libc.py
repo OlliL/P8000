@@ -517,8 +517,26 @@ def pl_users(lib):
                 m = re.match(r'^([\w.-]+)\s*:[^=]*$', line)
                 if m and pat.search(line):
                     out.add(m.group(1))
-        elif re.search(r'^\s*LIBC\s*=\s*\S*libc-v%s\.a\s*$' % n, txt, re.M):
-            out.add(os.path.basename(d))
+        else:
+            if re.search(r'^\s*LIBC\s*=\s*\S*libc-v%s\.a\s*$' % n, txt, re.M):
+                out.add(os.path.basename(d))
+            # a variable of its own (ex: LIBC_V11 = ../../lib/libc-v11.a, LIBC_V18 = ...): the targets of the rules
+            # that name it are the users; simple variables of the Makefile (ex$(VERSION)recover) are expanded
+            simple = dict(re.findall(r'^\s*(\w+)\s*=\s*(\S*)\s*$', txt, re.M))
+            libvars = [v for v, val in simple.items() if re.search(r'(^|/)libc-v%s\.a$' % n, val)]
+            use = re.compile(r'\$\((%s)\)|(^|[\s/])libc-v%s\.a' % ('|'.join(libvars) or '_none_', n))
+            target = None
+            for line in txt.split('\n'):
+                m = re.match(r'^([\w.$()-]+)\s*:[^=]*$', line)
+                if m:
+                    target = re.sub(r'\$\((\w+)\)', lambda x: simple.get(x.group(1), x.group(0)), m.group(1))
+                    hit = use.search(line.split(':', 1)[1])
+                elif target and line.startswith('\t'):      # the commands of the rule (remote: local links $(LIBC_V14))
+                    hit = use.search(line)
+                else:
+                    target, hit = None, None
+                if hit and target and '$' not in target:
+                    out.add(target)
     return sorted(out)
 
 

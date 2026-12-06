@@ -1,0 +1,129 @@
+# The cases of the corpus of at (compare/at/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/man/man1/at.1, src = src/cmd/at.c (V7 with the changes of WEGA: a first line # makes a csh script, the
+# environment then as setenv, the memo file 0440 at the end). The clock: Thu Jan 5 1989 05:40 (EST). The memo file is
+# /usr/spool/at/yy.ddd.hhhh.uu in the layer over the tree; host shows it.
+
+== sh-script
+# man: a script of the Bourne shell: cd, the environment as NAME=VALUE, the script
+-- job
+echo hello
+-- case
+step: at 2300 job
+host: for f in $Z8K_OVERLAY/usr/spool/at/*; do echo "== ${f##*/}"; sed "s|^cd /.*|cd CASEDIR|" $f; done
+
+== csh-script
+# man: a script of the C shell (first line #): the environment as setenv NAME 'VALUE'
+-- job
+\043csh
+echo hello
+-- case
+step: at 2300 job
+host: for f in $Z8K_OVERLAY/usr/spool/at/*; do echo "== ${f##*/}"; sed "s|^cd /.*|cd CASEDIR|" $f; done
+
+== stdin
+# src: no file: the standard input
+-- job
+date
+-- case
+step: at 1000
+stdin: job
+host: ls $Z8K_OVERLAY/usr/spool/at
+
+== tomorrow
+# src: a time that has passed today: tomorrow
+-- job
+x
+-- case
+step: at 0100 job
+host: ls $Z8K_OVERLAY/usr/spool/at
+
+== ampm
+# man: 8pm, noon, midnight
+-- job
+x
+-- case
+step: at 8pm job
+step: at noon job
+step: at midnight job
+host: ls $Z8K_OVERLAY/usr/spool/at
+
+== colon
+# man: 10:30
+-- job
+x
+-- case
+step: at 10:30 job
+host: ls $Z8K_OVERLAY/usr/spool/at
+
+== month
+# man: a month and a day
+-- job
+x
+-- case
+step: at 2300 feb 3 job
+host: ls $Z8K_OVERLAY/usr/spool/at
+
+== weekday
+# man: a day of the week, also with week
+-- job
+x
+-- case
+step: at 2300 fri job
+step: at 2300 mon week job
+host: ls $Z8K_OVERLAY/usr/spool/at
+
+== mode
+# src: the memo file ends with mode 0440
+-- job
+x
+-- case
+step: at 2300 job
+host: ls -l $Z8K_OVERLAY/usr/spool/at | cut -c1-10
+
+== arg-count
+# src: no time
+-- case
+step: at
+expect: output contains 'at: arg count'
+expect: exit 1
+
+== bad-time
+-- job
+x
+-- case
+step: at 2500 job
+expect: output contains 'at: time out of range'
+
+== bad-format
+-- job
+x
+-- case
+step: at 12x job
+
+== bad-minute
+-- job
+x
+-- case
+step: at 10:7 job
+
+== ambiguous-month
+-- job
+x
+-- case
+step: at 1000 ju 3 job
+expect: output contains 'at: ambiguous month'
+
+== illegal-day
+# src: day 40 of january is taken (no message: the test of the day does not fire here)
+-- job
+x
+-- case
+step: at 1000 jan 40 job
+host: ls $Z8K_OVERLAY/usr/spool/at
+
+== no-input
+# src: a file that cannot be opened
+-- case
+step: at 1000 nosuch
+expect: output contains 'at: cannot open input: nosuch'
+expect: exit 1
