@@ -25,16 +25,37 @@
 #define PLUS	02
 #define MINUS	16
 
-int	*__sp_;
+#ifndef SEG
+#define	PINT	int
+#define	NREGS	6
+#else
+#define	PINT	long
+#define	NREGS	3
+#endif
+
+PINT	*__sp_;
+PINT	__rpop();
+char	*malloc();
 char	*__stmax;
 int	__i_size;
 char *
 regcmp(cs1,cs2,cs3,cs4,cs5,cs6,cs7,cs8,cs9,cs10) 
 char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 {
+#ifndef SEG
+	char *regs[6];
+#else
+	struct { char *r0, *r1, *r2; } regs;
+#endif
+#ifndef SEG
+#define	REGS	(PINT *)regs
+#else
+#define	REGS	(PINT *)&regs
+#endif
+	register int n, f;
 	register c;
 	register char *ep, *sp;
-	int *adx;
+	PINT *adx;
 	int i,cflg;
 	char *lastep, *sep, *eptr;
 	char bracket[NBRA], *bracketp;
@@ -42,16 +63,42 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 	int cclcnt;
 	char stack[SSIZE];
 
-	__sp_ = (int *)stack;
+	__sp_ = (PINT *)stack;
 	*__sp_ = -1;
 	__stmax = &stack[SSIZE];
 
-	adx = (int *)&cs1;
+#ifndef SEG
+	regs[0] = cs1;
+	regs[1] = cs2;
+	regs[2] = cs3;
+	regs[3] = cs4;
+	regs[4] = cs5;
+	regs[5] = cs6;
+#else
+	regs.r0 = cs1;
+	regs.r1 = cs2;
+	regs.r2 = cs3;
+#endif
+	adx = REGS;
 	i = nbra = ngrp = 0;
-	while(*adx)  i += __size(*adx++);
-	adx = (int *)&cs1;
+	n = f = 0;
+	while(*adx) {
+		i += __size(*adx++);
+		if (++n > NREGS && !f) {
+			f = 1;
+#ifndef SEG
+			adx = (PINT *)&regs[5];
+#else
+			adx = (PINT *)&cs4;
+#endif
+		}
+	}
+	n = f = 0;
+	adx = REGS;
 	sp = (char *)*adx++;
-	sep = ep = (char *)malloc(2*i+SLOP);
+	n++;
+	if((sep = ep = (char *)malloc(2*i+SLOP)) == (char *)0)
+		return(0);
 	bracketp = bracket;
 	if ((c = *sp++) == EOF) goto cerror;
 	if (c=='^') {
@@ -65,6 +112,14 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 		if ((c = *sp++) == EOF) {
 			if (*adx) {
 				sp = (char *)*adx++;
+				if (++n > NREGS && !f) {
+					f = 1;
+#ifndef SEG
+					adx = (PINT *)&regs[5];
+#else
+					adx = (PINT *)&cs4;
+#endif
+				}
 				continue;
 			}
 			*ep++ = CEOF;
@@ -215,12 +270,12 @@ __size(strg) char *strg;
 	while(*strg++) i++;
 	return(i);
 }
-__rpop() {
+PINT __rpop() {
 	return (*__sp_ == -1)?0:*__sp_--;
 }
 __rpush(ptr) char *ptr;
 {
-	if (++__sp_ > (int *)__stmax) return(0);
-	*__sp_ = (int)ptr;
+	if (++__sp_ > (PINT *)__stmax) return(0);
+	*__sp_ = (PINT)ptr;
 	return(1);
 }

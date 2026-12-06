@@ -1,4 +1,3 @@
-static char Sccsid[]="@(#)substr	3.1";
 /*
 	Place the `len' length substring of `as' starting at `as[origin]'
 	in `aresult'.

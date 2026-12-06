@@ -62,6 +62,8 @@
 #              fseek, rew in front of rdwr, getlogin and perror 0_2 in front of sleep 0_3 (passwd: getlogin < perror); gets 0_1 behind ungetc, abort behind sleep,
 #              getgid in front of getpid, kill behind ioctl added (the order from host/LIBC_MEMBERS.md: no v4 user forces
 #              another; 2026-12-05)
+#              acctcom /usr/bin/acctcom (01/83): getgrnam 0_1, getgrent 0_1 in front of getpwnam, fltioc 0_3 and freopen
+#              behind getpwent, atof, ecvt 0_2, pow10 0_1 behind ungetc (no other v4 user links them; 2026-12-06)
 #   libc-v5.a  codgen, scodgen, popt, spopt
 #   libc-v6.a  rm, mv, cp, ln (05/83 .. 07/83), chgrp, chown, sort, touch (02/83 .. 03/83), uname, test (01/83), tr
 #              (05/83), dog (03/83: freopen, setbuf, ttyname 0_2, strcat 0_1, fcntl, fstat); fakcu (for test, which has
@@ -207,9 +209,9 @@ LIBv3 = fltioc/0_4.o ../libc/build/nonseg/freopen.o fseek/0_3.o rdwr/0_1.o fgets
 ../libc-v3.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv3)
 
-LIBv4 = putchar/0_2.o cuserid/0_1.o getpass/0_1.o putpwent/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o \
+LIBv4 = putchar/0_2.o cuserid/0_1.o getpass/0_1.o putpwent/0_1.o getgrnam/0_1.o getgrent/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o fltioc/0_3.o ../libc/build/nonseg/freopen.o \
 	 fgets/0_1.o fputs/0_2.o fseek/0_1.o ftell/0_3.o ../libc/build/nonseg/rew.o rdwr/0_2.o ../libc/build/nonseg/fopen.o fdopen/0_3.o ../libc/build/nonseg/scanf.o doscan/0_1.o printf/0_2.o doprnt/0_2.o \
-	 ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o gets/0_1.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o \
+	 ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ecvt/0_2.o pow10/0_1.o gets/0_1.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o \
 	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ../libc/build/nonseg/execlp.o execvp/0_2.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o sleep/0_3.o ../libc/build/nonseg/abort.o \
 	 ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o ../libc/build/nonseg/fakcu.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
 	 length/0_1.o crypt/0_1.o malloc/0_2.o errlst/0_2.o ../libc/build/nonseg/isatty.o mktemp/0_1.o ../libc/build/nonseg/setret.o \

@@ -23,8 +23,9 @@ PREFIX = /
 ACCTLIB = lib/a.a
 ACCTLIB1 = lib/a1.a
 LIBC_V9 = ../../lib/libc-v9.a
+LIBC_V4 = ../../lib/libc-v4.a
 
-all: acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1
+all: acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 acctcom
 
 acctdisk: crt0-acctdisk.o acctdisk.o $(LIBC)
 	$(LD) -e start -o $@ crt0-acctdisk.o acctdisk.o $(LIBC)
@@ -170,6 +171,18 @@ crt0-acctcon1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-acctcon1.o: crt0-acctcon1.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctcon1.s; fi
 
+acctcom: crt0-acctcom.o acctcom.o $(ACCTLIB1) $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-acctcom.o acctcom.o $(ACCTLIB1) $(LIBC_V4)
+
+acctcom.o: acctcom.c acctdef.h
+	$(CCV1) $(CFLAGS) -c acctcom.c
+
+crt0-acctcom.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh acctcom > $@
+
+crt0-acctcom.o: crt0-acctcom.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctcom.s; fi
+
 $(ACCTLIB): lib/pnpsplit.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintodev.c lib/namtouid.c lib/tmless.c lib/tmsecs.c lib/uidtonam.c lib/substr.c lib/cat.c lib/regex.c lib/regcmp.c acctdef.h
 	cd lib ; $(MAKE) a.a CCV0='$(CCV0)' CCV1J='$(CCV1J)'
 
@@ -180,7 +193,7 @@ $(ACCTLIB1): lib/pnpsplit2.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintode
 /lib/libc.a:
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/acct
+	mkdir -p $(PREFIX)/usr/lib/acct $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/lib/acct/acctdisk ; cp acctdisk $(PREFIX)/usr/lib/acct/acctdisk ; $(STRIP) $(PREFIX)/usr/lib/acct/acctdisk ; chmod 750 $(PREFIX)/usr/lib/acct/acctdisk
 	rm -f $(PREFIX)/usr/lib/acct/accton ; cp accton $(PREFIX)/usr/lib/acct/accton ; $(STRIP) $(PREFIX)/usr/lib/acct/accton ; chmod 4750 $(PREFIX)/usr/lib/acct/accton
 	rm -f $(PREFIX)/usr/lib/acct/acctwtmp ; cp acctwtmp $(PREFIX)/usr/lib/acct/acctwtmp ; $(STRIP) $(PREFIX)/usr/lib/acct/acctwtmp ; chmod 750 $(PREFIX)/usr/lib/acct/acctwtmp
@@ -192,13 +205,14 @@ install: all
 	rm -f $(PREFIX)/usr/lib/acct/acctprc2 ; cp acctprc2 $(PREFIX)/usr/lib/acct/acctprc2 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctprc2 ; chmod 750 $(PREFIX)/usr/lib/acct/acctprc2
 	rm -f $(PREFIX)/usr/lib/acct/acctmerg ; cp acctmerg $(PREFIX)/usr/lib/acct/acctmerg ; $(STRIP) $(PREFIX)/usr/lib/acct/acctmerg ; chmod 750 $(PREFIX)/usr/lib/acct/acctmerg
 	rm -f $(PREFIX)/usr/lib/acct/acctprc1 ; cp acctprc1 $(PREFIX)/usr/lib/acct/acctprc1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctprc1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctprc1
+	rm -f $(PREFIX)/usr/bin/acctcom ; cp acctcom $(PREFIX)/usr/bin/acctcom ; $(STRIP) $(PREFIX)/usr/bin/acctcom ; chmod 750 $(PREFIX)/usr/bin/acctcom
 	rm -f $(PREFIX)/usr/lib/acct/acctcon1 ; cp acctcon1 $(PREFIX)/usr/lib/acct/acctcon1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctcon1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctcon1
 	for f in chargefee ckpacct dodisk lastlogin monacct nulladm prctmp prdaily prtacct remove runacct sdisk shutacct startup turnacct ; do rm -f $(PREFIX)/usr/lib/acct/$$f ; cp $$f.sh $(PREFIX)/usr/lib/acct/$$f ; chmod 750 $(PREFIX)/usr/lib/acct/$$f ; done
 	mkdir -p $(PREFIX)/usr/lib/acct
 	rm -f $(PREFIX)/usr/lib/acct/holidays ; cp holidays $(PREFIX)/usr/lib/acct/holidays ; chmod 750 $(PREFIX)/usr/lib/acct/holidays
 
 clean:
-	rm -f acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 *.o crt0-*.s
+	rm -f acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 acctcom *.o crt0-*.s
 	cd lib ; $(MAKE) clean
 
 .PHONY: all install clean

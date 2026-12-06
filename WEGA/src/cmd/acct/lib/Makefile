@@ -2,7 +2,9 @@
 # of each module measured in the originals (acctmerg, acctprc1, acctcms): copyn, tmless, tmsecs ccv0, expand, pnpsplit,
 # uidtonam ccv1j (the compiler of 01/04/83); the others are in no program of 01/83 (ccv1j). a1.a: the library of acctcon1 (03/83), every module by ccv1l
 # (measured: copyn, lintodev, namtouid, tmless, tmsecs, pnpsplit2); pnpsplit2.c is WEGA's pnpsplit of 03/83 (it reads
-# /usr/lib/acct/holidays), drafted from acctcon1
+# /usr/lib/acct/holidays), drafted from acctcon1. cat.c, regex.c, regcmp.c, substr.c are WEGA's of libPW (the Z8000 forms with
+# _cat and _zregex; System III's acct/lib had copies of the older libPW), regex.c as of 01/83 with two debug printf in
+# _zregex (measured in acctcom of 01/83, which links a1.a; no other accounting program links them)
 
 CCV0 = ccv0
 CCV1L = ccv1l

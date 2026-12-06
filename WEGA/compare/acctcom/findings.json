@@ -1,0 +1,381 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/acctcom",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "acctcom.c",
+   "orig": "0x0042",
+   "size_orig": 790,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA: getgrnam (System III calls the undefined getgrname for -g name)."
+  },
+  "dofile": {
+   "file": "acctcom.c",
+   "orig": "0x0358",
+   "size_orig": 730,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "catch2": {
+   "file": "acctcom.c",
+   "orig": "0x0632",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "aread": {
+   "file": "acctcom.c",
+   "orig": "0x0638",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "printhd": {
+   "file": "acctcom.c",
+   "orig": "0x06ae",
+   "size_orig": 242,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ps": {
+   "file": "acctcom.c",
+   "orig": "0x07a0",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "println": {
+   "file": "acctcom.c",
+   "orig": "0x07b4",
+   "size_orig": 454,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "lookname": {
+   "file": "acctcom.c",
+   "orig": "0x097a",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "pf": {
+   "file": "acctcom.c",
+   "orig": "0x098a",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "namtouid": {
+   "file": "acctcom.c",
+   "orig": "0x09a4",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "convday": {
+   "file": "acctcom.c",
+   "orig": "0x09d0",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "convtime": {
+   "file": "acctcom.c",
+   "orig": "0x0a76",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "cmatch": {
+   "file": "acctcom.c",
+   "orig": "0x0b28",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "cmset": {
+   "file": "acctcom.c",
+   "orig": "0x0b7e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "doexit": {
+   "file": "acctcom.c",
+   "orig": "0x0bac",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "isdevnull": {
+   "file": "acctcom.c",
+   "orig": "0x0cd6",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "devtolin": {
+   "file": "lib/devtolin.c",
+   "orig": "0x0d2a",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "expand": {
+   "file": "lib/expand.c",
+   "orig": "0x0de0",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "lintodev": {
+   "file": "lib/lintodev.c",
+   "orig": "0x0e22",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "tmless": {
+   "file": "lib/tmless.c",
+   "orig": "0x0e66",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "tmsecs": {
+   "file": "lib/tmsecs.c",
+   "orig": "0x0ea0",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "uidtonam": {
+   "file": "lib/uidtonam.c",
+   "orig": "0x0ee2",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "substr": {
+   "file": "lib/substr.c",
+   "orig": "0x0f54",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "cat": {
+   "file": "libPW/cat.c",
+   "orig": "0x0f98",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "_cat": {
+   "file": "libPW/cat.c",
+   "orig": "0x0fc8",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "regex": {
+   "file": "libPW/regex.c",
+   "orig": "0x1030",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "_zregex": {
+   "file": "libPW/regex.c",
+   "orig": "0x1058",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "__execute": {
+   "file": "libPW/regex.c",
+   "orig": "0x1168",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "__advance": {
+   "file": "libPW/regex.c",
+   "orig": "0x121e",
+   "size_orig": 952,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home (S-REG-RELOAD remedy 6).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "__cclass": {
+   "file": "libPW/regex.c",
+   "orig": "0x15d6",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "aset not declared (int, as System III): set = (char *)aset reloads it."
+  },
+  "__xpush": {
+   "file": "libPW/regcmp.c",
+   "orig": "0x1654",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "__xpop": {
+   "file": "libPW/regcmp.c",
+   "orig": "0x169e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "__getrnge": {
+   "file": "libPW/regex.c",
+   "orig": "0x16e8",
+   "size_orig": 70,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open (codgen): after *k++ (inc of the home of k) the original tests *k == -1 through the stale r5 (the old k: k[0], not k[1]); ccv1l reloads k from its home. ccv1, ccv1j, ccv1r, cc, ccvm do not give it either. A v1 compiler of 01/83 that keeps the name of a parameter in its register after an inc of its frame place: a switch (owner).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "regcmp": {
+   "file": "libPW/regcmp.c",
+   "orig": "0x172e",
+   "size_orig": 1178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "__size": {
+   "file": "libPW/regcmp.c",
+   "orig": "0x1bc8",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "__rpop": {
+   "file": "libPW/regcmp.c",
+   "orig": "0x1bec",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "__rpush": {
+   "file": "libPW/regcmp.c",
+   "orig": "0x1c0e",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getgrnam": {
+   "file": "acctcom.c",
+   "orig": "0x1c34",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "setgrent": {
+   "file": "acctcom.c",
+   "orig": "0x1c68",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "endgrent": {
+   "file": "acctcom.c",
+   "orig": "0x1c8a",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getgrent": {
+   "file": "acctcom.c",
+   "orig": "0x1c9e",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getpwnam": {
+   "file": "acctcom.c",
+   "orig": "0x1cc2",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ }
+}
