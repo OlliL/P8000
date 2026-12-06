@@ -134,10 +134,10 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] m4 (14070, E707) -- partial: V7 m4.c and m4y.y (System III has the later m4) in src/cmd/m4/, the WEGA sccsids, wega for unix; ccv0 ($(PLZ), oldv7), libc-v1; lookup (str from its frame home) and yyparse (rr2: OLD_D2PO of v0p) open, codgen (findings.json); corpus 33/33
 - [x] ct (15610, E707) -- exact: System III ct.c with the Hayes characters in legal[], Lbuf[128], setret.h; ccv1, oldv7, libc-v9 (getgrgid, getgrent, getopt, fputc, strchr, setpgrp added, gets in front of ungetc); corpus 9/9
 - [x] cu (16606, E707) -- exact: Plexus cu.c (System III with the ddt traces) with the changes of WEGA 3.6 (legal[] of a Hayes modem, sflag, the lock file with login and tty, K numbers dialled over the line, CSTOPB, CS8, TCSETAF in die), -Dddt, the shipped cc, libc-v15; corpus 15/15
-- [ ] deroff (18760, E707)
+- [x] deroff (18760, E707) -- exact: System III deroff.c with the WEGA sccsid (xxxvers kept), ccv0 ($(PLZ), oldv7), libc-v1 (puts behind ffltioc, strchr behind strlen); corpus 20/20
 - [x] unget (19352, E707) -- exact: System III sccs/src/unget.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; sact is a link of it; corpus 9/9
 - [x] comb (21326, E707) -- exact: System III sccs/src/comb.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 9/9
-- [ ] error (23850, E707)
+- [ ] error (23850, E707) -- partial: the error of 4BSD (System III has none) in src/cmd/error/ with richieccom of 4.1cBSD and unquote of WEGA, the WEGA sccsids; ccv1 (errorsubr.c ccv1l), oldv7; libc-v16 with getpwuid, rdwr, getlogin, ttyslot, qsort, freopen in front of fgets; every function exact, open: index in front of strcat (init needs it behind strlen): a library of its own? (owner); corpus 16/16
 - [ ] acctcom (24880, E707)
 - [x] rmchg (25488, E707) -- exact: System III sccs/src/rmchg.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; cdc and rmdel are links of it; corpus 8/8
 - [ ] prs (25864, E707) -- partial: System III sccs/src/prs.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; printflags open (popt keeps the _flsbuf block behind; findings.json); corpus 10/10
@@ -243,6 +243,8 @@ Below PWB1/sys/source/sccs4/cmd.
 
 ## Decisions
 
+- done (2026-12-06), error: no libc of its own (owner): error stays partial on libc-v16 (index behind strlen as
+  init needs it; error's original has it in front of strcat).
 - open (2026-12-05), units: v1l (the compiler of its day, lex) with OLD_D62 and OLD_D69 of v1j makes main, convr, init
   exact (measured one by one in a copy of the codgen; compare/units/SWITCH_CANDIDATES.md, OLDCC_LOG.md). Take them
   into v1l? (`oldcc.sh matrix ccv1l` and checkall then.) getflt stays open in any case.

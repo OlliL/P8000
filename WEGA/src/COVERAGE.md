@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 90 | 6 | 2 | 4 | 43 |
+| [usr/bin](#usr-bin) | 145 | 91 | 7 | 2 | 2 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1132 | 6 | 2 | 5 | 52 |
+| **all** | 1197 | 1133 | 7 | 2 | 3 | 52 |
 
 <a id="root"></a>
 ## root
@@ -303,7 +303,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/cxref` | text | `src/cmd/cxref.sh` | exact | - | - |
 | `usr/bin/daytime` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/delta` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
-| `usr/bin/deroff` | binary E707 | `tmp/sys3/usr/src/cmd/deroff.c` | sys3 | D12 -, D1 tight | - |
+| `usr/bin/deroff` | binary E707 | `src/cmd/deroff.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/dfilter` | binary E707 | - | todo | D12 -, D1 loose | - |
 | `usr/bin/diff3` | text | `src/cmd/diff3.sh` | exact | - | - |
 | `usr/bin/diffmk` | text | `src/cmd/diffmk.sh` | exact | - | - |
@@ -318,7 +318,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/dosrm` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
 | `usr/bin/dosrmdir` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
 | `usr/bin/eqn` | binary E711 | - | todo | D12 old, D1 tight | - |
-| `usr/bin/error` | binary E707 | `tmp/sys3/usr/src/cmd/sh/error.c` | sys3 | D12 old, D1 slots | - |
+| `usr/bin/error` | binary E707 | `src/cmd/error` | partial | ccv1 | libc-v16.a |
 | `usr/bin/expand` | binary E707 | `src/cmd/expand.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/expr` | binary E707 | `src/cmd/expr.y` | exact | ccvm | libc.a |
 | `usr/bin/false` | text | `src/cmd/false.sh` | exact | - | - |

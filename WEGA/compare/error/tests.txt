@@ -1,0 +1,191 @@
+# The cases of the corpus of error (compare/error/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/error.1, src = src/cmd/error/*.c (4BSD error, richieccom of 4.1cBSD, unquote of WEGA).
+# error reads the messages of compilers (a file or the standard input), sorts them by file and line and inserts them
+# as comments into the sources; /dev/tty is the console of the machine (the queries).
+
+== machine con default
+-- case
+machine: console
+
+== summary
+# man: -s the summary of the classes; -n touches no file
+-- errs
+x.c, line 2: syntax error
+x.c:4: richie error
+Make: Don't know how to make foo. Stop.
+some random text
+-- x.c
+int a;
+int b;
+int c;
+int d;
+int e;
+-- case
+step: error -n -s errs
+expect: output contains '3 Errors are not specific to any file.'
+expect: output contains '1 Errors are true errors, and can be inserted into the files.'
+expect: output contains "You didn't touch any files."
+
+== show
+# man: -S shows the errors as they are classified
+-- errs
+x.c, line 2: syntax error
+x.c:4: richie error
+-- x.c
+int a;
+int b;
+int c;
+int d;
+-- case
+step: error -n -S errs
+expect: output contains 'Error 0, (true error) [cc], text = "x.c 4 richie error"'
+
+== touch
+# man: the errors are inserted into the file in front of their lines
+-- errs
+x.c:2: first error
+x.c:4: second error
+-- x.c
+int a;
+int b;
+int c;
+int d;
+-- case
+step: error errs
+expect: output contains 'You touched file(s): "x.c"'
+expect: file x.c contains 'first error'
+
+== touch-no-file
+# src: an error for a file that is not there
+-- errs
+y.c:2: no such file
+-- case
+step: error errs
+
+== pcc-quoted
+# src (WEGA): unquote takes the quotes off the first word, so the pcc form "x.c", line 3: is no longer found by ccom
+# (quirk): a non specific error
+-- errs
+"x.c", line 3: warning: unused
+-- x.c
+int a;
+int b;
+int c;
+-- case
+step: error -n -s errs
+expect: output contains '1 Errors are not specific to any file.'
+
+== richie-quoted
+# src (WEGA): "x.c":3: is x.c:3: after unquote, a C error of richieccom
+-- errs
+"x.c":3: quoted name
+-- x.c
+int a;
+int b;
+int c;
+-- case
+step: error -n -S errs
+expect: output contains 'text = "x.c 3 quoted name"'
+
+== cpp
+# src: a message of cpp (# line "file": text): this one stays non specific in the original and the build
+-- errs
+\043 2 "x.c": cpp error
+-- x.c
+int a;
+int b;
+-- case
+step: error -n -S errs
+
+== lint
+# src: the forms of lint
+-- errs
+x.c(2): warning: a set but not used
+f value used inconsistently	x.c(1)  ::  y.c(2)
+g defined( x.c(3) ), but never used
+-- x.c
+int a;
+int b;
+int c;
+-- y.c
+int y;
+int z;
+-- case
+step: error -n -S errs
+
+== f77
+# src: the messages of f77
+-- errs
+Error on line 2 of x.f: syntax error
+Warning on line 3 of x.f: unused
+-- x.f
+      a=1
+      b=2
+      c=3
+-- case
+step: error -n -S errs
+
+== make
+# src: the messages of make
+-- errs
+Make: Don't know how to make foo.  Stop.
+*** Error code 1
+-- case
+step: error -n -S errs
+
+== suffix
+# man: -t: only files with these suffixes are touched
+-- errs
+x.c:1: in c
+x.h:1: in h
+-- x.c
+int a;
+-- x.h
+int b;
+-- case
+step: error -t .h errs
+expect: file x.h contains 'in h'
+
+== ignore
+# man: -I: a file of function names whose lint errors are ignored
+-- errs
+x.c(1): warning: foo unused
+-- ign
+foo
+-- x.c
+int a;
+-- case
+step: error -n -s -I ign errs
+
+== stdin
+# man: without a file the standard input
+-- errs
+x.c:2: from stdin
+-- x.c
+int a;
+int b;
+-- case
+step: error -n -s
+stdin: errs
+expect: output contains '1 Errors are true errors'
+
+== unknown-flag
+# src: an unknown flag is reported and skipped
+-- case
+step: error -n -z nosuch
+expect: output contains 'error: -z: Unknown flag'
+expect: exit 4
+
+== too-many
+# src: more than one file
+-- case
+step: error a b c
+expect: output contains 'error: Only takes 0 or 1 arguments'
+expect: exit 3
+
+== no-file
+# src: the file of errors cannot be opened
+-- case
+step: error nosuch
+expect: output contains 'error: nosuch: No such file or directory for reading errors.'
+expect: exit 4

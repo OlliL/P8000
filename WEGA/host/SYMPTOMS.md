@@ -468,6 +468,9 @@ Remedy:
      with `return;` behind the loop: no jump stands in front of the loop head, so popt inverts the loop where the
      block of the loop end lands instead of moving the loop head (codemove); the explicit return gives that block an
      end jump, so it moves behind the first jumps of the switch (upkeep change).
+  12. No form of the file turns it: the neighbour compiler for that one file (error errorsubr.c by ccv1l: substitute's
+     `while (*cp)` keeps its test at the top, every other function of the file is the same by ccv1 and ccv1l; as auxf
+     of the SCCS block by ccv1l).
 Examples (39, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise

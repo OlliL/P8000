@@ -1,0 +1,197 @@
+# The cases of the corpus of deroff (compare/deroff/corpus.py); the format: host/recon/casefile.py. Where an
+# expectation comes from: man = src/man/man1/deroff.1, src = src/cmd/deroff.c (System III). The input is t.in.
+
+== requests
+# man: the requests and macro calls go, the text stays
+.TH TEST 1
+.SH NAME
+test \- a page
+.PP
+Some \fBbold\fP and \fIitalic\fR text.
+.br
+More text.
+-- case
+step: deroff t.in
+expect: output contains 'More text.'
+
+== escapes
+# man: backslash constructions go: fonts, sizes, strings, specials, numbers, motions
+A \s+2big\s0 word, a \*(Tm string, an \(em dash, \n(PN number, \h'1i'motion, \v'-1v'up, \w'x'width
+\ka mark, \e escape, \& zero, \- minus, \0 digit space, \| thin
+-- case
+step: deroff t.in
+
+== words
+# man: -w one word per line
+The quick brown fox, jumps over the lazy dog's back.
+It's done -- 42 times; x-ray.
+-- case
+step: deroff -w t.in
+expect: output contains "dog's"
+
+== eqn
+# man: the lines between .EQ and .EN go
+before
+.EQ
+x sup 2 + y sub 1
+.EN
+after
+-- case
+step: deroff t.in
+
+== eqn-delim
+# man: delim of eqn: the text between the delimiters goes
+.EQ
+delim $$
+.EN
+a $x sup 2$ b $y$ c
+-- case
+step: deroff t.in
+expect: output is 'a   b   c\n'
+
+== tbl
+# man: tbl: the format lines go, the data stay (tabs)
+.TS
+tab(:);
+l l.
+one:two
+three:four
+.TE
+end
+-- case
+step: deroff t.in
+
+== macro-def
+# src: the text of a macro definition goes (.de ... ..)
+.de XX
+macro text
+..
+text
+.XX
+-- case
+step: deroff t.in
+
+== ignore
+# src: .ig ... ..
+.ig
+ignored text
+..
+kept
+-- case
+step: deroff t.in
+
+== mm
+# man: -mm: the mm macros, only the sentences
+.H 1 "Heading One"
+.P
+A paragraph of text.
+.BL
+.LI
+an item
+.LE
+.DS
+display text
+.DE
+.FS
+footnote
+.FE
+end.
+-- case
+step: deroff -mm t.in
+
+== ms
+# man: -ms: the ms macros
+.NH
+Section
+.PP
+Text of ms.
+.KS
+keep
+.KE
+.DS
+display
+.DE
+-- case
+step: deroff -ms t.in
+
+== ml
+# man: -ml: also the lists of mm
+.BL
+.LI
+item one
+.LI
+item two
+.LE
+text
+-- case
+step: deroff -ml t.in
+
+== mm-words
+# man: -w with -mm
+.P
+One two, three.
+-- case
+step: deroff -w -mm t.in
+
+== so
+# man: .so and .nx follow the named file
+first
+.so inc
+last
+-- inc
+included
+-- case
+step: deroff t.in
+expect: output is 'first\nincluded\nlast\n'
+
+== nx
+# src: .nx goes on with the named file
+first
+.nx next
+not seen
+-- next
+the next file
+-- case
+step: deroff t.in
+
+== so-missing
+# src: opn: a .so file that cannot be opened
+.so nosuch
+-- case
+step: deroff t.in
+expect: output contains 'Deroff: Cannot open file nosuch'
+
+== files
+# man: several files
+-- a
+.PP
+file a
+-- b
+file b
+-- case
+step: deroff a b
+
+== stdin
+# man: no file: the standard input
+.B bold
+-- case
+step: deroff
+stdin: t.in
+
+== cannot-open
+# src: a file of the command line
+-- case
+step: deroff nosuch
+expect: output contains 'Deroff: Cannot open file nosuch'
+
+== bad-macro
+# src: -m with another letter
+-- case
+step: deroff -mx t.in
+expect: output contains 'usage: deroff [ -w ] [ -m (m s l) ] [ file ] ...'
+
+== bad-option
+# src: an unknown option
+-- case
+step: deroff -z t.in
+expect: output contains 'usage: deroff'

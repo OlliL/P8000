@@ -101,6 +101,7 @@
 /bc/bc.c
 /m4/m4
 /m4/m4y.c
+/error/error
 /dc/dc
 /queuer/dqueuer
 /make/make
@@ -347,5 +348,6 @@
 /cw
 /ct
 /cu
+/deroff
 /whatis
 /grpck

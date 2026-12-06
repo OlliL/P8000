@@ -1,0 +1,642 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/error",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "getignored": {
+   "file": "errorfilter.c",
+   "orig": "0x0042",
+   "size_orig": 322,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a"
+   ]
+  },
+  "lexsort": {
+   "file": "errorfilter.c",
+   "orig": "0x0184",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "search_ignore": {
+   "file": "errorfilter.c",
+   "orig": "0x0198",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x020c"
+   ]
+  },
+  "discardit": {
+   "file": "errorfilter.c",
+   "orig": "0x020c",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03c6"
+   ]
+  },
+  "eaterrors": {
+   "file": "errorinput.c",
+   "orig": "0x02e4",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a"
+   ]
+  },
+  "erroradd": {
+   "file": "errorinput.c",
+   "orig": "0x03c6",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4",
+    "0x08ce",
+    "0x1200"
+   ]
+  },
+  "onelong": {
+   "file": "errorinput.c",
+   "orig": "0x04be",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "cpp": {
+   "file": "errorinput.c",
+   "orig": "0x05ca",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "ccom": {
+   "file": "errorinput.c",
+   "orig": "0x0646",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "richieccom": {
+   "file": "errorinput.c",
+   "orig": "0x075c",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ],
+   "note": "WEGA: richieccom of 4.1cBSD (errorinput.c 1.7) behind ccom of 4BSD, called in eaterrors behind ccom; reg as register."
+  },
+  "lint0": {
+   "file": "errorinput.c",
+   "orig": "0x080e",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "lint1": {
+   "file": "errorinput.c",
+   "orig": "0x08ce",
+   "size_orig": 234,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "lint2": {
+   "file": "errorinput.c",
+   "orig": "0x09b8",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "lint3": {
+   "file": "errorinput.c",
+   "orig": "0x0a48",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "f77": {
+   "file": "errorinput.c",
+   "orig": "0x0a82",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "make": {
+   "file": "errorinput.c",
+   "orig": "0x0b3a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "ri": {
+   "file": "errorinput.c",
+   "orig": "0x0b74",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "catchall": {
+   "file": "errorinput.c",
+   "orig": "0x0c0a",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "unquote": {
+   "file": "errorinput.c",
+   "orig": "0x0c16",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ],
+   "note": "WEGA's own (the name is a guess): a line that starts with a quoted word loses the quotes; eaterrors calls it on each line first. Quirk: the pcc form \"x.c\", line 3: becomes x.c, line 3: and ccom no longer finds it.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "main": {
+   "file": "errormain.c",
+   "orig": "0x0c4a",
+   "size_orig": 950,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "try": {
+   "file": "errormain.c",
+   "orig": "0x1000",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a"
+   ]
+  },
+  "errorsort": {
+   "file": "errormain.c",
+   "orig": "0x1070",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "alldigits": {
+   "file": "errorpi.c",
+   "orig": "0x10fe",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x115e",
+    "0x1200"
+   ]
+  },
+  "instringset": {
+   "file": "errorpi.c",
+   "orig": "0x112e",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x115e",
+    "0x1200"
+   ]
+  },
+  "isdateformat": {
+   "file": "errorpi.c",
+   "orig": "0x115e",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1200"
+   ]
+  },
+  "piptr": {
+   "file": "errorpi.c",
+   "orig": "0x11b6",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1200"
+   ]
+  },
+  "pi": {
+   "file": "errorpi.c",
+   "orig": "0x1200",
+   "size_orig": 1638,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "arrayify": {
+   "file": "errorsubr.c",
+   "orig": "0x1866",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "error": {
+   "file": "errorsubr.c",
+   "orig": "0x18c8",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1918",
+    "0x1c62"
+   ]
+  },
+  "Calloc": {
+   "file": "errorsubr.c",
+   "orig": "0x1918",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x03c6",
+    "0x04be",
+    "0x1866",
+    "0x1940",
+    "0x1c62",
+    "0x1d90",
+    "0x1df2",
+    "0x20ae"
+   ]
+  },
+  "strsave": {
+   "file": "errorsubr.c",
+   "orig": "0x1940",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1200",
+    "0x1a46",
+    "0x1c62"
+   ]
+  },
+  "position": {
+   "file": "errorsubr.c",
+   "orig": "0x1970",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1200"
+   ]
+  },
+  "substitute": {
+   "file": "errorsubr.c",
+   "orig": "0x1996",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x04be",
+    "0x1200"
+   ],
+   "note": "errorsubr.c by ccv1l: only there the loop keeps its test at the top (ccv1 inverts it); for, while with continue, goto, for(;;) with break, return in the loop: the same by ccv1.",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "lastchar": {
+   "file": "errorsubr.c",
+   "orig": "0x19c6",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x020c",
+    "0x04be",
+    "0x05ca",
+    "0x0646",
+    "0x075c",
+    "0x080e",
+    "0x09b8",
+    "0x0a82",
+    "0x1200"
+   ]
+  },
+  "firstchar": {
+   "file": "errorsubr.c",
+   "orig": "0x19ec",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05ca",
+    "0x0646"
+   ]
+  },
+  "next_lastchar": {
+   "file": "errorsubr.c",
+   "orig": "0x19fa",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0646",
+    "0x080e"
+   ]
+  },
+  "clob_last": {
+   "file": "errorsubr.c",
+   "orig": "0x1a20",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x020c",
+    "0x05ca",
+    "0x0646",
+    "0x075c",
+    "0x080e",
+    "0x0a82",
+    "0x1200"
+   ]
+  },
+  "persperdexplode": {
+   "file": "errorsubr.c",
+   "orig": "0x1a46",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x080e",
+    "0x08ce",
+    "0x09b8"
+   ]
+  },
+  "qpersperdexplode": {
+   "file": "errorsubr.c",
+   "orig": "0x1ae2",
+   "size_orig": 170,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "printerrors": {
+   "file": "errorsubr.c",
+   "orig": "0x1b8c",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a"
+   ]
+  },
+  "wordvprint": {
+   "file": "errorsubr.c",
+   "orig": "0x1c10",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1000",
+    "0x1b8c",
+    "0x2550",
+    "0x265e"
+   ]
+  },
+  "wordvbuild": {
+   "file": "errorsubr.c",
+   "orig": "0x1c62",
+   "size_orig": 232,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02e4"
+   ]
+  },
+  "wordvcmp": {
+   "file": "errorsubr.c",
+   "orig": "0x1d4a",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a48",
+    "0x0a82",
+    "0x0b3a",
+    "0x1200"
+   ]
+  },
+  "wordvsplice": {
+   "file": "errorinput.c",
+   "orig": "0x1d90",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x075c",
+    "0x080e",
+    "0x08ce",
+    "0x09b8",
+    "0x0a82",
+    "0x1200"
+   ]
+  },
+  "findfiles": {
+   "file": "errortouch.c",
+   "orig": "0x1df2",
+   "size_orig": 406,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a"
+   ]
+  },
+  "filenames": {
+   "file": "errortouch.c",
+   "orig": "0x1f88",
+   "size_orig": 294,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a"
+   ]
+  },
+  "touchfiles": {
+   "file": "errortouch.c",
+   "orig": "0x20ae",
+   "size_orig": 810,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a"
+   ]
+  },
+  "oktotouch": {
+   "file": "errortouch.c",
+   "orig": "0x23d8",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x20ae"
+   ]
+  },
+  "edit": {
+   "file": "errortouch.c",
+   "orig": "0x249a",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x20ae"
+   ]
+  },
+  "insert": {
+   "file": "errortouch.c",
+   "orig": "0x2510",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x20ae"
+   ]
+  },
+  "text": {
+   "file": "errortouch.c",
+   "orig": "0x2550",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x20ae"
+   ]
+  },
+  "writetouched": {
+   "file": "errortouch.c",
+   "orig": "0x25d4",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x20ae"
+   ]
+  },
+  "onintr": {
+   "file": "errortouch.c",
+   "orig": "0x2638",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "errorprint": {
+   "file": "errortouch.c",
+   "orig": "0x265e",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1f88",
+    "0x20ae"
+   ]
+  },
+  "inquire": {
+   "file": "errortouch.c",
+   "orig": "0x26f2",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c4a",
+    "0x20ae"
+   ]
+  },
+  "probethisfile": {
+   "file": "errortouch.c",
+   "orig": "0x2772",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x20ae"
+   ]
+  }
+ }
+}

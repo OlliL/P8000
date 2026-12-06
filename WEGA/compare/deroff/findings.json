@@ -1,0 +1,261 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/deroff",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "deroff.c",
+   "orig": "0x0042",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "skeqn": {
+   "file": "deroff.c",
+   "orig": "0x0158",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0272",
+    "0x0320",
+    "0x04ec",
+    "0x0562",
+    "0x093e",
+    "0x199c",
+    "0x1c16",
+    "0x1f7e",
+    "0x2052",
+    "0x246c",
+    "0x29d6",
+    "0x2e4c"
+   ]
+  },
+  "opn": {
+   "file": "deroff.c",
+   "orig": "0x023a",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "eof": {
+   "file": "deroff.c",
+   "orig": "0x0246",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0272",
+    "0x093e"
+   ]
+  },
+  "getfname": {
+   "file": "deroff.c",
+   "orig": "0x0272",
+   "size_orig": 174,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0158",
+    "0x0272",
+    "0x0320",
+    "0x04ec",
+    "0x0562",
+    "0x093e",
+    "0x199c",
+    "0x1c16",
+    "0x1f7e",
+    "0x2052",
+    "0x246c",
+    "0x29d6",
+    "0x2e4c"
+   ]
+  },
+  "fatal": {
+   "file": "deroff.c",
+   "orig": "0x0320",
+   "size_orig": 416,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093e"
+   ]
+  },
+  "work": {
+   "file": "deroff.c",
+   "orig": "0x04c0",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0246",
+    "0x2e02"
+   ]
+  },
+  "regline": {
+   "file": "deroff.c",
+   "orig": "0x04ec",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "putmac": {
+   "file": "deroff.c",
+   "orig": "0x0562",
+   "size_orig": 460,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x04ec",
+    "0x093e"
+   ]
+  },
+  "putwords": {
+   "file": "deroff.c",
+   "orig": "0x072e",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562"
+   ]
+  },
+  "comline": {
+   "file": "deroff.c",
+   "orig": "0x0836",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562"
+   ]
+  },
+  "macro": {
+   "file": "deroff.c",
+   "orig": "0x093e",
+   "size_orig": 4190,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x04ec"
+   ]
+  },
+  "sdis": {
+   "file": "deroff.c",
+   "orig": "0x199c",
+   "size_orig": 634,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093e"
+   ]
+  },
+  "tbl": {
+   "file": "deroff.c",
+   "orig": "0x1c16",
+   "size_orig": 872,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093e"
+   ]
+  },
+  "stbl": {
+   "file": "deroff.c",
+   "orig": "0x1f7e",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093e"
+   ]
+  },
+  "eqn": {
+   "file": "deroff.c",
+   "orig": "0x2052",
+   "size_orig": 1050,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093e"
+   ]
+  },
+  "backsl": {
+   "file": "deroff.c",
+   "orig": "0x246c",
+   "size_orig": 1386,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093e",
+    "0x1c16"
+   ]
+  },
+  "copys": {
+   "file": "deroff.c",
+   "orig": "0x29d6",
+   "size_orig": 1068,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562"
+   ]
+  },
+  "sce": {
+   "file": "deroff.c",
+   "orig": "0x2e02",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0320"
+   ]
+  },
+  "getopt": {
+   "file": "deroff.c",
+   "orig": "0x2e4c",
+   "size_orig": 1104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x093e"
+   ]
+  }
+ }
+}
