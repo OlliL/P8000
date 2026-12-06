@@ -1,0 +1,99 @@
+# The cases of the corpus of daytime (compare/daytime/corpus.py); the format: host/recon/casefile.py. Every case has the
+# guest clock at 600000000. Where an expectation comes from: man = src/man/man1/daytime.1, src = src/cmd/daytime.c (2BSD
+# with the twelve quadrants of WEGA: the minutes are rounded to five, (min+3)/5).
+
+== clock
+# man: the time of the clock in words, rounded to five minutes
+-- case
+step: daytime
+
+== one-argument
+# src: one argument is not enough: the clock
+-- case
+step: daytime 3
+
+== oclock
+# src: two arguments are the hour and the minute; a full hour: "o' clock" behind the hour
+-- case
+step: daytime 3 0
+expect: output is "Three o' clock\n"
+expect: exit 0
+
+== five-after
+# man: the example, five after four
+-- case
+step: daytime 4 4
+expect: output is 'Five after four\n'
+
+== ten-after
+# src: (7+3)/5 = 2
+-- case
+step: daytime 3 7
+expect: output is 'Ten after three\n'
+
+== quarter-past
+-- case
+step: daytime 9 15
+expect: output is 'Quarter past nine\n'
+
+== twenty-after
+# src: the numbers 20 and 25 are digits
+-- case
+step: daytime 9 20
+expect: output is '20 after nine\n'
+
+== half-past
+-- case
+step: daytime 9 30
+expect: output is 'Half past nine\n'
+
+== til
+# src: from 35 minutes on the next hour; the afternoon counts from 1 again
+-- case
+step: daytime 15 33
+expect: output is "25 'til four\n"
+
+== quarter-til
+-- case
+step: daytime 6 45
+expect: output is "Quarter 'til seven\n"
+
+== five-til
+-- case
+step: daytime 6 54
+expect: output is "5 'til seven\n"
+
+== round-up
+# src: 58 minutes give the next full hour
+-- case
+step: daytime 3 58
+expect: output is "Four o' clock\n"
+
+== midnight
+# src: midnight and noon without "o' clock"
+-- case
+step: daytime 0 0
+expect: output is 'Midnight\n'
+
+== noon
+-- case
+step: daytime 12 1
+expect: output is 'Noon\n'
+
+== to-midnight
+# src: 23:50 is ten 'til midnight (hour 24 is 0)
+-- case
+step: daytime 23 50
+expect: output is "10 'til midnight\n"
+
+== late
+# src: 23:58 rounds to midnight
+-- case
+step: daytime 23 58
+expect: output is 'Midnight\n'
+
+== hour-over
+# src: an hour of 24 and more is midnight
+-- case
+step: daytime 30 0
+expect: output is 'Midnight\n'

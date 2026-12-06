@@ -1,0 +1,45 @@
+# The cases of the corpus of apropos (compare/apropos/corpus.py); the format: host/recon/casefile.py. apropos reads
+# /usr/lib/whatis of the tree (INSTALLED). Where an expectation comes from: man = src/man/man1/apropos.1, src =
+# src/cmd/apropos.c (3BSD, "appropriate" spelt right).
+
+== found
+# man: every line of /usr/lib/whatis that contains the word
+-- case
+step: /usr/bin/apropos zmprint
+expect: output contains 'zmprint (1)'
+expect: exit 0
+
+== substring
+# man: the word may be part of a longer one
+-- case
+step: /usr/bin/apropos menue
+expect: output contains 'menu (5)'
+
+== case
+# src: lmatch ignores the case of letters
+-- case
+step: /usr/bin/apropos ZMPRINT
+
+== nothing
+# src: a word in no line
+-- case
+step: /usr/bin/apropos qqqxyz
+expect: output is 'qqqxyz: nothing appropriate\n'
+expect: exit 0
+
+== two
+# src: several words: each line once, the words without a line at the end
+-- case
+step: /usr/bin/apropos alias qqqxyz zmprint
+
+== same-line
+# src: two words of one line: the line once
+-- case
+step: /usr/bin/apropos zmprint Menuedoku
+
+== usage
+# src: no word
+-- case
+step: /usr/bin/apropos
+expect: output is '-- stderr\napropos word ...\n'
+expect: exit 1

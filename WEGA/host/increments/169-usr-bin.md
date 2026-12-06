@@ -148,11 +148,11 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### todo, a possible source in the archive (24: see "Templates in the unix-history-archive" below)
 - [x] users (5844, E707) -> [3BSD](#3bsd) -- exact: 4BSD users.c (not 3BSD: temp[NMAX] = 0 in putline) with the WEGA sccsid in place of the Berkeley one, ccv0 ($(PLZ), oldv7), libc-v1; corpus 5/5
-- [ ] daytime (5940, E707) -> [2BSD](#2bsd)
-- [ ] getNAME (6196, E707) -> [3BSD](#3bsd)
-- [ ] talk (6766, E707) -> [4.2BSD](#42bsd)
-- [ ] apropos (6808, E707) -> [3BSD](#3bsd)
-- [ ] whoami (7412, E707) -> [2BSD](#2bsd)
+- [x] daytime (5940, E707) -> [2BSD](#2bsd) -- exact: 2BSD daytime.c (System III has none) with the WEGA sccsid, twelve quadrants of five minutes ((min+3)/5), `int *t` behind tv; ccv0 ($(PLZ), oldv7), libc-v1; corpus 17/17
+- [x] getNAME (6196, E707) -> [3BSD](#3bsd) -- exact: 2.9BSD getNAME.c (no -t; not 3BSD) with the WEGA sccsid, ccv0 ($(PLZ), oldv7), crt0 stamp1 (new in crt0.list), libc-v11; getfrom: label st: (S-REG-RELOAD, as whatis); corpus 11/11
+- [x] talk (6766, E707) -> [4.2BSD](#42bsd) -- exact: not the talk of 4.2BSD: V7 write.c with the WEGA sccsid and a handshake (Please wait, CBREAK, ready, one character, ^D, ESC; the ! escape gone, ex dead), ttybuf/oflags guessed by the PLZ bss order; ccv0 ($(PLZ), oldv7), libc-v1; corpus 13/13
+- [x] apropos (6808, E707) -> [3BSD](#3bsd) -- exact: 3BSD apropos.c with the WEGA sccsid, "appropriate"; ccv0 ($(PLZ), oldv7), crt0 stamp1 (new in crt0.list), libc-v11; apropos(): label st: (S-REG-RELOAD, as whatis); corpus 7/7
+- [x] whoami (7412, E707) -> [2BSD](#2bsd) -- exact: 4BSD whoami.c with the WEGA sccsid, uid in a variable, "/etc/passwd file is corrupt"; ccvm, -lc; corpus 5/5
 - [ ] head (7750, E707) -> [3BSD](#3bsd)
 - [ ] look (7798, E707) -> [V7](#v7)
 - [ ] script (9028, E707) -> [3BSD](#3bsd)
@@ -235,7 +235,7 @@ Below 2BSD/src.
 - whois: usr/src/ucb/netser/misc/whois.c; also 2.9BSD (usr/net/local/whois.c), 4.2BSD (usr/src/ucb/whois.c), 2.11BSD
 
 #### 4.2BSD
-- talk: usr/src/ucb/talk (talk.c); also 2.11BSD
+- talk: usr/src/ucb/talk (talk.c); also 2.11BSD; the WEGA talk is V7 write (usr/src/cmd/write.c) with a handshake, not this one
 
 #### PWB1
 Below PWB1/sys/source/sccs4/cmd.

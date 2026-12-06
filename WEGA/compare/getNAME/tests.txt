@@ -1,0 +1,109 @@
+# The cases of the corpus of getNAME (compare/getNAME/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/getname.1, src = src/cmd/getNAME.c (2.9BSD: no -t).
+
+== page
+# man: the head line .TH and the lines of the section NAME, joined by a blank
+-- ls.1
+.TH LS 1
+.SH NAME
+ls \- list
+contents of directory
+.SH SYNOPSIS
+ls [ name ]
+-- case
+step: getNAME ls.1
+expect: output is '.TH LS 1\tls \\- list contents of directory\n'
+expect: exit 0
+
+== lower-case
+# src: .th and .sh in lower case too
+-- a.1
+.th A 1
+.sh NAME
+a \- the first
+.sh DESCRIPTION
+-- case
+step: getNAME a.1
+
+== other-macros
+# src: lines with a dot in front of .TH are skipped, a dot line other than .SH inside NAME is taken
+-- b.1
+.\" a comment
+.ds x y
+.TH B 1 WEGA
+.SH NAME
+.B b
+\- bold
+.SH X
+-- case
+step: getNAME b.1
+
+== end-of-file
+# src: the section NAME up to the end of the file
+-- c.1
+.TH C 1
+.SH NAME
+c \- last
+-- case
+step: getNAME c.1
+
+== no-th
+# src: no .TH: nothing
+-- d.1
+.SH NAME
+d \- none
+-- case
+step: getNAME d.1
+expect: output is ''
+
+== no-sh
+# src: .TH, no .SH: nothing
+-- e.1
+.TH E 1
+text
+-- case
+step: getNAME e.1
+expect: output is ''
+
+== several
+# src: several files one after the other
+-- ls.1
+.TH LS 1
+.SH NAME
+ls \- list
+.SH SYNOPSIS
+-- c.1
+.TH C 1
+.SH NAME
+c \- last
+-- case
+step: getNAME ls.1 c.1
+
+== missing
+# src: a file that cannot be opened: perror, status 1
+-- case
+step: getNAME nosuch
+expect: output contains 'nosuch: '
+expect: exit 1
+
+== t-flag
+# src: 2.9BSD has no -t: it is a file name
+-- c.1
+.TH C 1
+.SH NAME
+c \- last
+-- case
+step: getNAME -t c.1
+expect: exit 1
+
+== none
+# src: no argument: nothing
+-- case
+step: getNAME
+expect: output is ''
+expect: exit 0
+
+== page-of-tree
+# a page of the tree
+-- case
+step: getNAME /usr/man/man1/getname.1

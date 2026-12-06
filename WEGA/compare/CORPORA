@@ -292,6 +292,11 @@ deroff
 error
 acctcom
 users
+daytime
+getNAME
+talk
+apropos
+whoami
 tabs
 line
 reset

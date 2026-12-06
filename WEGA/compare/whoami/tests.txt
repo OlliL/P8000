@@ -1,0 +1,38 @@
+# The cases of the corpus of whoami (compare/whoami/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/whoami.1, src = src/cmd/whoami.c (4BSD with the message of WEGA). The users are those of
+# /etc/passwd of the tree.
+
+== root
+# man: the name of the user of the real user id
+-- case
+machine: user 0 0
+step: whoami
+expect: output is 'wega\n'
+expect: exit 0
+
+== bin
+-- case
+machine: user 3 0
+step: whoami
+expect: output is 'bin\n'
+
+== local
+-- case
+machine: user 10 1
+step: whoami
+expect: output is 'local\n'
+
+== unknown
+# src: a user id without a line in /etc/passwd
+-- case
+machine: user 4711 10
+step: whoami
+expect: output is '/etc/passwd file is corrupt\n'
+expect: exit 1
+
+== arguments
+# src: arguments are ignored
+-- case
+machine: user 3 0
+step: whoami a b
+expect: output is 'bin\n'

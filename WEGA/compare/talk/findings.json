@@ -1,0 +1,81 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/talk",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "talk.c",
+   "orig": "0x0042",
+   "size_orig": 816,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "the names ttybuf and oflags are guessed: ttybuf (also sgbuf, ttymode) gives the bss order of the PLZ assembler (asorder.py), ttyb does not"
+  },
+  "timout": {
+   "file": "talk.c",
+   "orig": "0x0372",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "eof": {
+   "file": "talk.c",
+   "orig": "0x0382",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ex": {
+   "file": "talk.c",
+   "orig": "0x03a0",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "dead code: the shell escape of V7 write is no longer called (the loop reads one character)"
+  },
+  "sigs": {
+   "file": "talk.c",
+   "orig": "0x0406",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

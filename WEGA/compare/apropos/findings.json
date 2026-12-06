@@ -1,0 +1,93 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/apropos",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "apropos.c",
+   "orig": "0x0042",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "apropos": {
+   "file": "apropos.c",
+   "orig": "0x00a8",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "label st: unreferenced, in front of calloc: argv is loaded again from the frame (S-REG-RELOAD, as whatis)"
+  },
+  "match": {
+   "file": "apropos.c",
+   "orig": "0x015e",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00a8"
+   ]
+  },
+  "amatch": {
+   "file": "apropos.c",
+   "orig": "0x0192",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x015e"
+   ]
+  },
+  "lmatch": {
+   "file": "apropos.c",
+   "orig": "0x01ce",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0192"
+   ]
+  },
+  "blklen": {
+   "file": "apropos.c",
+   "orig": "0x024a",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00a8"
+   ]
+  }
+ }
+}

@@ -1,0 +1,146 @@
+# The cases of the corpus of talk (compare/talk/corpus.py); the format: host/recon/casefile.py. Every case has the guest
+# clock at 600000000. /etc/utmp is made by the case in the layer over the tree (host/tools/mkutmp.py: LINE:NAME), the
+# terminals of the other users are image files (device: ttyN image:tN), the own terminal is the console (machine: console).
+# Where an expectation comes from: man = src/man/man1/talk.1, src = src/cmd/talk.c (V7 write with the handshake of WEGA:
+# "Please wait .... ", three bells, "ready", one character at a time, ^D and ESC).
+
+== message
+# src: the head "Message from NAME TTY..." and three bells on the other terminal, "ready" here, EOF at the end
+-- hi
+hello there
+-- case
+machine: console
+host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
+machine: device tty2 image:t2
+step: talk bob
+stdin: hi
+host: cat -v t2
+expect: exit 0
+expect: output contains 'Please wait .... ready'
+expect: output contains 'Message from me console...'
+expect: output contains '^G^G^Ghello there'
+expect: output contains 'EOF'
+
+== control-d
+# src: ^D ends like the end of the input
+-- hi
+one\004two
+-- case
+machine: console
+host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
+machine: device tty2 image:t2
+step: talk bob
+stdin: hi
+host: cat -v t2
+
+== escape
+# src: ESC sends a newline to the other side, " \n<" here and the character >
+-- hi
+over\033and out
+-- case
+machine: console
+host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
+machine: device tty2 image:t2
+step: talk bob
+stdin: hi
+host: cat -v t2
+
+== no-shell-escape
+# src: a line with ! is sent as it is (the shell escape of write is gone)
+-- hi
+!echo x
+-- case
+machine: console
+host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
+machine: device tty2 image:t2
+step: talk bob
+stdin: hi
+host: cat -v t2
+expect: output contains '!echo x'
+
+== name-unknown
+# src: the own name comes from utmp; without an entry it is ???
+-- hi
+hi
+-- case
+machine: console
+host: : > t2; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp tty2:bob
+machine: device tty2 image:t2
+step: talk bob
+stdin: hi
+host: cat -v t2
+expect: output contains 'Message from ??? console...'
+
+== tty-given
+# src: the terminal on the command line
+-- hi
+hi
+-- case
+machine: console
+host: : > t2; : > t3; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob tty3:bob
+machine: device tty2 image:t2
+machine: device tty3 image:t3
+step: talk bob tty3
+stdin: hi
+host: cat -v t3
+
+== twice
+# src: logged in twice: the message and the first terminal
+-- hi
+hi
+-- case
+machine: console
+host: : > t2; : > t3; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob tty3:bob
+machine: device tty2 image:t2
+machine: device tty3 image:t3
+step: talk bob
+stdin: hi
+host: cat -v t2
+expect: output contains 'bob logged more than once'
+
+== usage
+# src: no user: usage on the standard output, status 1
+-- case
+step: talk
+expect: exit 1
+expect: output is 'Please wait .... usage: write user [ttyname]\n'
+
+== not-logged-in
+-- case
+machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
+step: talk alice
+expect: exit 1
+expect: output contains 'alice not logged in.'
+
+== no-utmp
+# src: without /etc/utmp: the message, then "not logged in"
+-- case
+machine: console
+step: talk bob
+expect: exit 1
+expect: output contains 'cannot open /etc/utmp'
+
+== no-terminal
+# src: without a terminal (ttyname of 2 gives nothing): the message
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp tty2:bob
+step: talk bob
+expect: exit 1
+
+== no-such-tty
+# src: a terminal that is not there
+-- case
+machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
+step: talk bob tty9
+expect: exit 1
+expect: output contains 'No such tty'
+
+== not-on-tty
+# src: the user is not on the terminal given; the terminal is there
+-- case
+machine: console
+host: : > t3; mkdir -p $Z8K_OVERLAY/etc && python3 $WEGA_HOST/tools/mkutmp.py $Z8K_OVERLAY/etc/utmp console:me tty2:bob
+machine: device tty3 image:t3
+step: talk bob tty3
