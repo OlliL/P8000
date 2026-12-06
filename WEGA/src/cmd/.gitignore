@@ -99,6 +99,8 @@
 /cc/cpp/shipped/
 /bc/bc
 /bc/bc.c
+/m4/m4
+/m4/m4y.c
 /dc/dc
 /queuer/dqueuer
 /make/make
@@ -343,5 +345,7 @@
 /csplit
 /timex
 /cw
+/ct
+/cu
 /whatis
 /grpck

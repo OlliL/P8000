@@ -1,0 +1,265 @@
+# The cases of the corpus of m4 (compare/m4/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/man/man1/m4.1, src = src/cmd/m4/m4.c, m4y.y (V7 m4 with the WEGA name wega). The input is t.in.
+
+# ---- the built-in macros (man page) -------------------------------------------------------------------------------
+
+== define
+# man: define(name, text) and the call with arguments $1 $2
+define(hello, `Hello $1 and $2')dnl
+hello(you, me)
+-- case
+step: m4 t.in
+expect: output is 'Hello you and me\n'
+
+== define-args
+# man: $0 is the name, missing arguments are empty
+define(x, `[$1|$2|$3]')dnl
+x(a) x
+-- case
+step: m4 t.in
+
+== pushback-overflow
+# src: $0 in the text calls the macro again: the pushback buffer overflows
+define(x, `[$0]')dnl
+x
+-- case
+step: m4 t.in
+expect: output contains 'm4: pushback overflow'
+expect: exit 1
+
+== undefine
+# man: undefine removes a name
+define(a, b)dnl
+a undefine(`a')a
+-- case
+step: m4 t.in
+expect: output is 'b a\n'
+
+== ifdef
+# man: ifdef(name, yes, no)
+define(a, 1)dnl
+ifdef(`a', yes, no) ifdef(`b', yes, no)
+-- case
+step: m4 t.in
+expect: output is 'yes no\n'
+
+== wega
+# src: the predefined name wega (V7: unix), defined as empty: the word wega of the text vanishes too
+ifdef(`wega', on wega, not wega) ifdef(`unix', unix, no unix)
+-- case
+step: m4 t.in
+expect: output is 'on  no unix\n'
+
+== ifelse
+# man: ifelse(a, b, c, d): c when a and b are equal, else d; more arguments in threes
+ifelse(x, x, same, other) ifelse(x, y, same, other) ifelse(a, b, 1, c, c, 2, 3)
+-- case
+step: m4 t.in
+expect: output is 'same other 2\n'
+
+== quotes
+# man: the quotes delay the evaluation; changequote
+define(a, b)dnl
+`a' a
+changequote([, ])dnl
+[a] `a'
+-- case
+step: m4 t.in
+
+== changequote-default
+# src: changequote without arguments restores ` and '
+changequote([, ])dnl
+changequote dnl
+`x'
+-- case
+step: m4 t.in
+
+== incr
+# man: incr adds 1
+incr(41) incr(-1)
+-- case
+step: m4 t.in
+expect: output is '42 0\n'
+
+== eval
+# man: eval of an integer expression: + - * / % **, comparisons, ! & |
+eval(1+2*3) eval((1+2)*3) eval(2**10) eval(7/2) eval(7%3) eval(-5)
+eval(3>2) eval(3<2) eval(3==3) eval(3!=3) eval(1>=1) eval(1<=0) eval(!0) eval(1&0) eval(1|0)
+-- case
+step: m4 t.in
+
+== eval-invalid
+# src: yyerror of the expression grammar
+eval(1+)
+-- case
+step: m4 t.in
+expect: output contains 'm4: invalid expression in eval: 1+'
+
+== len
+# man: len gives the length
+len(abcdef) len()
+-- case
+step: m4 t.in
+expect: output is '6 0\n'
+
+== substr
+# man: substr(s, i, n), from 0
+substr(abcdef, 2, 3) substr(abcdef, 2) substr(abc, 5)
+-- case
+step: m4 t.in
+
+== index
+# man: index(s, t): the position of t in s, -1 when absent
+index(abcdef, cd) index(abcdef, x)
+-- case
+step: m4 t.in
+expect: output is '2 -1\n'
+
+== translit
+# man: translit(s, from, to); characters of from without a partner are deleted
+translit(hello, lo, LX) translit(hello, l)
+-- case
+step: m4 t.in
+
+== dnl
+# man: dnl deletes up to the newline
+a dnl this goes
+b
+-- case
+step: m4 t.in
+expect: output is 'a b\n'
+
+== divert
+# man: divert(n) collects into a diversion, undivert puts it back, divnum the current number
+divert(1)dnl
+one
+divert(2)dnl
+two
+divert(0)dnl
+zero divnum
+undivert(2)dnl
+undivert
+-- case
+step: m4 t.in
+
+== divert-end
+# man: the diversions are put out at the end in order; -1 throws away
+divert(2)dnl
+two
+divert(1)dnl
+one
+divert(-1)dnl
+gone
+divert(0)dnl
+zero
+-- case
+step: m4 t.in
+
+== include
+# man: include(file)
+before
+include(inc.m4)dnl
+after
+-- inc.m4
+inside
+-- case
+step: m4 t.in
+
+== include-missing
+# src: include of a file that is not there
+include(nosuch)
+-- case
+step: m4 t.in
+expect: output contains 'm4: file not found: nosuch'
+
+== sinclude
+# man: sinclude says nothing when the file is missing
+a sinclude(nosuch)b
+-- case
+step: m4 t.in
+expect: output is 'a b\n'
+
+== syscmd
+# man: syscmd runs a command of the system
+syscmd(echo from sh)dnl
+-- case
+step: m4 t.in
+expect: output contains 'from sh'
+
+== maketemp
+# man: maketemp fills in the process id (machine: pids, the step is process 100)
+maketemp(abcXXXXX)
+-- case
+machine: pids
+step: m4 t.in
+expect: output is 'abc00100\n'
+
+== errprint
+# man: errprint writes on stderr
+errprint(to stderr
+)dnl
+-- case
+step: m4 t.in
+expect: output contains 'to stderr'
+
+== dumpdef
+# man: dumpdef prints the definitions
+define(a, `x y')dnl
+dumpdef(`a', `b')dnl
+-- case
+step: m4 t.in
+
+== shift
+# src: shift is not implemented in this m4
+shift(a, b)
+-- case
+step: m4 t.in
+expect: output contains 'm4: shift not yet implemented'
+
+== recursive
+# src: a name defined as itself
+define(a, a)dnl
+a
+-- case
+step: m4 t.in
+expect: output contains 'm4: a defined as itself'
+
+== eof-in-string
+# src: a quote that is not closed
+`abc
+-- case
+step: m4 t.in
+expect: output contains 'm4: EOF in string'
+
+== eof-in-call
+# src: the end of the input inside the arguments of a call
+define(a, b)dnl
+a(x,
+-- case
+step: m4 t.in
+expect: output contains 'm4: unexpected EOF'
+
+== files
+# man: several files one after the other, - the standard input
+-- a
+first
+-- b
+third
+-- in2
+second
+-- case
+step: m4 a - b
+stdin: in2
+
+== stdin
+# man: no file: the standard input
+define(a, b)a
+-- case
+step: m4
+stdin: t.in
+
+== file-missing
+# src: a file of the command line that is not there
+-- case
+step: m4 nosuch
+expect: output contains 'm4: file not found: nosuch'

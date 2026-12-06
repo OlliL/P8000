@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 88 | 5 | 2 | 7 | 43 |
+| [usr/bin](#usr-bin) | 145 | 90 | 6 | 2 | 4 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1130 | 5 | 2 | 8 | 52 |
+| **all** | 1197 | 1132 | 6 | 2 | 5 | 52 |
 
 <a id="root"></a>
 ## root
@@ -295,9 +295,9 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/cref` | binary E707 | `src/cmd/cref` | exact | cc | libc.a |
 | `usr/bin/crypt` | binary E707 | `src/cmd/crypt.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/csplit` | binary E707 | `src/cmd/csplit.c` | exact | ccvm | libc.a |
-| `usr/bin/ct` | binary E707 | `tmp/sys3/usr/src/cmd/ct.c` | sys3 | D12 old, D1 slots | - |
+| `usr/bin/ct` | binary E707 | `src/cmd/ct.c` | exact | ccv1 | libc-v9.a |
 | `usr/bin/ctags` | binary E707 | - | todo | D12 old?, D1 slots | - |
-| `usr/bin/cu` | binary E707 | `tmp/sys3/usr/src/cmd/cu.c` | sys3 | D12 new?, D1 loose | - |
+| `usr/bin/cu` | binary E707 | `src/cmd/cu.c` | exact | cc | libc-v15.a |
 | `usr/bin/cut` | binary E707 | `src/cmd/cut.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/cw` | binary E707 | `src/cmd/cw.c` | exact | cc | libc-v12.a |
 | `usr/bin/cxref` | text | `src/cmd/cxref.sh` | exact | - | - |
@@ -340,7 +340,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/look` | binary E707 | - | todo | D12 -, D1 slots | - |
 | `usr/bin/lorder` | text | `src/cmd/lorder.sh` | exact | - | - |
 | `usr/bin/lpr` | binary E711 | `tmp/sys3/usr/src/cmd/lpr/lpr.c` | sys3 | D12 new, D1 loose | - |
-| `usr/bin/m4` | binary E707 | `tmp/sys3/usr/src/cmd/m4/m4.c` | sys3 | D12 old, D1 tight | - |
+| `usr/bin/m4` | binary E707 | `src/cmd/m4` | partial | ccv0 | libc-v1.a |
 | `usr/bin/man` | binary E707 | `src/cmd/man.c` | partial | cc | libc-v12.a |
 | `usr/bin/mesg` | binary E707 | `src/cmd/mesg.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/mkmenu` | text | `src/cmd/mkmenu.sh` | exact | - | - |

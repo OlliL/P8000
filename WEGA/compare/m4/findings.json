@@ -1,0 +1,461 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/m4",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "m4.c",
+   "orig": "0x0042",
+   "size_orig": 2082,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "catchsig": {
+   "file": "m4.c",
+   "orig": "0x0864",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "delexit": {
+   "file": "m4.c",
+   "orig": "0x086c",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x094e",
+    "0x09d6",
+    "0x0d70",
+    "0x0f90"
+   ]
+  },
+  "puttok": {
+   "file": "m4.c",
+   "orig": "0x094e",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "pbstr": {
+   "file": "m4.c",
+   "orig": "0x09d6",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20",
+    "0x0dcc",
+    "0x101e",
+    "0x11ec",
+    "0x128e"
+   ]
+  },
+  "expand": {
+   "file": "m4.c",
+   "orig": "0x0a20",
+   "size_orig": 434,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "lookup": {
+   "file": "m4.c",
+   "orig": "0x0bd2",
+   "size_orig": 102,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0c38",
+    "0x0cb2",
+    "0x0dcc",
+    "0x0e88"
+   ],
+   "note": "open: the original loads str from its frame home for s1 = str (ld r1,0(r15)), ccv0 takes r7 (2 bytes). The source is V7's; ccv0a, ccv0p, ccv1r do not give it. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "install": {
+   "file": "m4.c",
+   "orig": "0x0c38",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0d70"
+   ]
+  },
+  "doundef": {
+   "file": "m4.c",
+   "orig": "0x0cb2",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "copy": {
+   "file": "m4.c",
+   "orig": "0x0d20",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c38"
+   ]
+  },
+  "dodef": {
+   "file": "m4.c",
+   "orig": "0x0d70",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doifdef": {
+   "file": "m4.c",
+   "orig": "0x0dcc",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "dolen": {
+   "file": "m4.c",
+   "orig": "0x0e0a",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "docq": {
+   "file": "m4.c",
+   "orig": "0x0e28",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doshift": {
+   "file": "m4.c",
+   "orig": "0x0e72",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "dodump": {
+   "file": "m4.c",
+   "orig": "0x0e88",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doerrp": {
+   "file": "m4.c",
+   "orig": "0x0f08",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doeval": {
+   "file": "m4.c",
+   "orig": "0x0f52",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doincl": {
+   "file": "m4.c",
+   "orig": "0x0f90",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "dosyscmd": {
+   "file": "m4.c",
+   "orig": "0x1006",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "domake": {
+   "file": "m4.c",
+   "orig": "0x101e",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doincr": {
+   "file": "m4.c",
+   "orig": "0x103e",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "putnum": {
+   "file": "m4.c",
+   "orig": "0x1062",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e0a",
+    "0x0f52",
+    "0x103e",
+    "0x1174",
+    "0x1500"
+   ]
+  },
+  "dosubstr": {
+   "file": "m4.c",
+   "orig": "0x10dc",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doindex": {
+   "file": "m4.c",
+   "orig": "0x1174",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "strindex": {
+   "file": "m4.c",
+   "orig": "0x119e",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1174"
+   ]
+  },
+  "dotransl": {
+   "file": "m4.c",
+   "orig": "0x11ec",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doif": {
+   "file": "m4.c",
+   "orig": "0x128e",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "dodiv": {
+   "file": "m4.c",
+   "orig": "0x12dc",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "doundiv": {
+   "file": "m4.c",
+   "orig": "0x1356",
+   "size_orig": 426,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "dodivnum": {
+   "file": "m4.c",
+   "orig": "0x1500",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "dodnl": {
+   "file": "m4.c",
+   "orig": "0x1512",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a20"
+   ]
+  },
+  "ctol": {
+   "file": "m4.c",
+   "orig": "0x158a",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x103e",
+    "0x15fa"
+   ]
+  },
+  "ctoi": {
+   "file": "m4.c",
+   "orig": "0x15fa",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x10dc",
+    "0x12dc",
+    "0x1356"
+   ]
+  },
+  "min": {
+   "file": "m4.c",
+   "orig": "0x1608",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x10dc"
+   ]
+  },
+  "max": {
+   "file": "m4.c",
+   "orig": "0x1618",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x10dc"
+   ]
+  },
+  "yylex": {
+   "file": "m4y.y",
+   "orig": "0x1628",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1734"
+   ],
+   "note": "The walker cut it in two (0x1628, 0x166a); one function."
+  },
+  "peek": {
+   "file": "m4y.y",
+   "orig": "0x170a",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "yyerror": {
+   "file": "m4y.y",
+   "orig": "0x172e",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1734"
+   ]
+  },
+  "yyparse": {
+   "file": "m4y.y",
+   "orig": "0x1734",
+   "size_orig": 908,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0f52"
+   ],
+   "note": "open: the first actions behind the switch (evalval = $1, = 0, the || of longs) take rr2 in the original, rr0 by ccv0 (the switch value still idle in r3); ccv0p gives rr2 (OLD_D2PO: the idle odd word is given back when a pair is wanted) but loses peek (the home of the third parameter). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  }
+ }
+}

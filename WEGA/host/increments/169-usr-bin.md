@@ -131,9 +131,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] csplit (11834, E707) -- exact: System III csplit.c with the WEGA sccsid, ccvm, the shipped libc; corpus 27/27
 - [x] timex (13198, E707) -- exact: System III sa/timex.c with nlist.h of WEGA (/wega), disk3, struct iostat of elog.h in the file; ccv1, oldv7, libc-v9; corpus 5/5 (the counters of the machine do not move: increment 175)
 - [x] cw (13272, E707) -- exact: System III cw.c with the WEGA sccsid, the shipped cc, libc-v12; corpus 19/19
-- [ ] m4 (14070, E707)
-- [ ] ct (15610, E707)
-- [ ] cu (16606, E707)
+- [ ] m4 (14070, E707) -- partial: V7 m4.c and m4y.y (System III has the later m4) in src/cmd/m4/, the WEGA sccsids, wega for unix; ccv0 ($(PLZ), oldv7), libc-v1; lookup (str from its frame home) and yyparse (rr2: OLD_D2PO of v0p) open, codgen (findings.json); corpus 33/33
+- [x] ct (15610, E707) -- exact: System III ct.c with the Hayes characters in legal[], Lbuf[128], setret.h; ccv1, oldv7, libc-v9 (getgrgid, getgrent, getopt, fputc, strchr, setpgrp added, gets in front of ungetc); corpus 9/9
+- [x] cu (16606, E707) -- exact: Plexus cu.c (System III with the ddt traces) with the changes of WEGA 3.6 (legal[] of a Hayes modem, sflag, the lock file with login and tty, K numbers dialled over the line, CSTOPB, CS8, TCSETAF in die), -Dddt, the shipped cc, libc-v15; corpus 15/15
 - [ ] deroff (18760, E707)
 - [x] unget (19352, E707) -- exact: System III sccs/src/unget.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; sact is a link of it; corpus 9/9
 - [x] comb (21326, E707) -- exact: System III sccs/src/comb.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 9/9

@@ -285,6 +285,9 @@ expr
 csplit
 timex
 cw
+m4
+ct
+cu
 tabs
 line
 reset

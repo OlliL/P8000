@@ -1,0 +1,113 @@
+# The cases of the corpus of cu (compare/cu/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/man/man1/cu.1, src = src/cmd/cu.c (Plexus cu.c with the changes of WEGA, -Dddt). The L-devices of
+# the WEGA tree has the DIR lines tty4 .. tty7 and no ACU; the emulator has no tty4 (ENXIO): every connection ends at
+# "Connect failed" (the conversation over a line: increment 175, "New devices"). The lock file
+# /usr/spool/uucp/LCK..tty4 is made and removed by the child of die.
+
+== usage
+# src: no telephone number
+-- case
+step: cu
+expect: output contains 'usage: cu [-s speed] [-a acu] [-l line] [ h ] [-o | -e] telno | "dir"'
+expect: exit 1
+
+== bad-telno
+# src: a character that is not in legal[]; display takes the '%' of msg[20] for a format (quirk: '' in place of '%')
+-- case
+step: cu 12x34
+expect: output contains "Only digits, '&', '', ' '(space) or '-'s in telno"
+expect: exit 1
+
+== dir-no-line
+# man: dir needs -l
+-- case
+step: cu dir
+expect: output contains 'usage: cu'
+expect: exit 1
+
+== parity-both
+# src: -e and -o together
+-- case
+step: cu -e -o 123
+expect: output contains 'usage: cu'
+expect: exit 1
+
+== bad-option
+# src: an unknown option
+-- case
+step: cu -x 123
+expect: output contains 'usage: cu'
+expect: exit 1
+
+== dir-line
+# man: -l line dir: the line of L-devices, its speed from there (9600); the open fails in the emulator
+-- case
+step: cu -l tty4 dir
+expect: output contains '/dev/tty4: No such device or address'
+expect: output contains 'Connect failed: line problem'
+expect: exit 6
+
+== dir-line-path
+# src: the line given as /dev/tty4
+-- case
+step: cu -l /dev/tty4 dir
+expect: output contains 'Connect failed: line problem'
+expect: exit 6
+
+== no-line
+# src: a line that L-devices does not have
+-- case
+step: cu -l tty9 dir
+expect: output contains 'Device "tty9" not known'
+expect: exit 8
+
+== no-acu
+# src: a number without an ACU line in L-devices
+-- case
+step: cu 5551234
+expect: output contains 'No line known at 300 baud'
+expect: exit 8
+
+== no-acu-speed
+# man: -s speed
+-- case
+step: cu -s 1200 5551234
+expect: output contains 'No line known at 1200 baud'
+expect: exit 8
+
+== acu-named
+# src: -a acu and no ACU line
+-- case
+step: cu -a acu0 5551234
+expect: output contains 'Device "acu0" not known'
+expect: exit 8
+
+== line-and-acu
+# src: -l and -a together
+-- case
+step: cu -l tty4 -a acu0 5551234
+expect: output contains '"tty4" with "acu0" not known at 300 baud'
+expect: exit 8
+
+== hayes-telno
+# src: the characters of WEGA in a number (blank, ATDK, &, %, comma, /, ?)
+-- case
+step: cu 'ATD 0,1&2%3/4?'
+expect: output contains 'No line known at 300 baud'
+
+== debug
+# src: -d (ddt): the trace of find_dev, connect, die and mode
+-- case
+step: cu -d -l tty4 dir
+expect: output contains 'call find_dev(, tty4, 300)'
+expect: output contains 'L-devices: DIR tty4 tty4 9600'
+expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,9600)'
+expect: output contains 'connect ends with er=6, fd=-1'
+expect: output contains 'Lock-file unlinked'
+expect: exit 6
+
+== speed-kept
+# src (WEGA): -s keeps the speed against the one of L-devices (sflag)
+-- case
+step: cu -d -s 1200 -l tty4 dir
+expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,1200)'

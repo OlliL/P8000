@@ -1,0 +1,63 @@
+# The cases of the corpus of ct (compare/ct/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/man/man1/ct.1, src = src/cmd/ct.c (System III with the dial characters of WEGA). The L-devices of the
+# WEGA tree has no ACU line: every dial ends at "No ... baud dialers"; the dial itself (an ACU device, the lock in
+# /usr/spool/uucp, getty on the line) has no case (increment 175, "New devices").
+
+== usage
+# src: no telephone number
+-- case
+step: ct
+expect: output contains 'Usage:  ct [-h] [-v] [-wn] [-s speed] telno'
+expect: exit 1
+
+== usage-two
+# src: two numbers
+-- case
+step: ct 123 456
+expect: output contains 'Usage:  ct'
+expect: exit 1
+
+== bad-option
+# src: an unknown option: getopt's message and the usage
+-- case
+step: ct -x 123
+expect: output contains 'Usage:  ct'
+expect: exit 1
+
+== too-long
+# src: a number of 31 characters or more
+-- case
+step: ct 1234567890123456789012345678901
+expect: output contains 'ct: phone number too long'
+expect: exit 1
+
+== bad-number
+# src: a character that is not in legal[]
+-- case
+step: ct 12x34
+expect: output contains 'ct: bad phone number'
+expect: exit 1
+
+== hayes-characters
+# src: the characters of WEGA (ATD , & % / ? and the blank) are legal: the dial goes on to the dialers
+-- case
+step: ct 'ATD 0,123&%/?'
+expect: output contains 'No 300 baud dialers on this system'
+
+== no-dialer
+# src: no ACU line of the speed in L-devices
+-- case
+step: ct 5551234
+expect: output contains 'No 300 baud dialers on this system'
+
+== speed
+# man: -s speed
+-- case
+step: ct -s 1200 5551234
+expect: output contains 'No 1200 baud dialers on this system'
+
+== options
+# man: -h -v -w5 are taken
+-- case
+step: ct -h -v -w5 5551234
+expect: output contains 'No 300 baud dialers on this system'
