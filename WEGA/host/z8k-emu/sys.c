@@ -6,6 +6,7 @@ static uint32_t a_long(Args *a);
 static int sc_long(Z8K *c, uint32_t v);
 static int sc_res(Z8K *c, long v);
 static int sys_call_impl(Z8K *c, unsigned n);
+static void sc_trace_open(const char *gp, const char *hp);
 
 /* ---------------------------------------------------------------- memory */
 
@@ -165,6 +166,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		p = a_ptr(&a); i = a_int(&a);
 		gstr(c, p, gp, sizeof gp);
 		hp = hostpath(gp, hb, sizeof hb);
+		sc_trace_open(gp, hp);
 		if ((k = dev_open_file(hp, i)) != -2)	/* a special file: its device through the switch */
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		if (((i & 3) != 0 || (i & 01400)) && !(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))	/* writing: the layer, not ROOT */
@@ -563,22 +565,40 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	}
 }
 
-/* optional system call trace: Z8K_SC_TRACE=1 */
+/* optional system call trace: Z8K_SC_TRACE=FILE (appended; every line with the host pid, the processes of a run share
+   the file): the call with r0-r3 and its result as two whole lines, open also with the guest and the host path */
+static int sc_tr = -1;
+static FILE *sc_tf;
+
+static int sc_trace_on(void)
+{
+	if (sc_tr < 0) {
+		const char *p = getenv("Z8K_SC_TRACE");
+		sc_tr = p != NULL && *p;
+		if (sc_tr) sc_tf = fopen(p, "a");	/* a host file: the guest may close fd 2 */
+		if (sc_tr && !sc_tf) sc_tr = 0;
+	}
+	return sc_tr;
+}
+
+static void sc_trace_open(const char *gp, const char *hp)
+{
+	if (!sc_trace_on()) return;
+	fprintf(sc_tf, "%d open %s -> %s\n", (int)getpid(), gp, hp ? hp : "(null)");
+	fflush(sc_tf);
+}
+
 int sys_call(Z8K *c, unsigned n)
 {
-	static int tr = -1;
-	static FILE *tf;
 	int rc;
-	if (tr < 0) {
-		const char *p = getenv("Z8K_SC_TRACE");
-		tr = p != NULL;
-		if (tr) tf = fopen(p, "a");	/* a host file: the guest may close fd 2 */
-		if (tr && !tf) tr = 0;
+	if (sc_trace_on()) {
+		fprintf(sc_tf, "%d sc %u r0-3=%04x %04x %04x %04x\n", (int)getpid(), n, c->r[0], c->r[1], c->r[2], c->r[3]);
+		fflush(sc_tf);
 	}
-	if (tr) fprintf(tf, "sc %u r0-3=%04x %04x %04x %04x", n, c->r[0], c->r[1], c->r[2], c->r[3]);
-	if (tr) fflush(tf);
 	rc = sys_call_impl(c, n);
-	if (tr) fprintf(tf, " -> r4=%04x r5=%04x%s\n", c->r[4], c->r[5], (c->fl & F_C) ? " ERR" : "");
-	if (tr) fflush(tf);
+	if (sc_trace_on()) {
+		fprintf(sc_tf, "%d -> %u r4=%04x r5=%04x%s\n", (int)getpid(), n, c->r[4], c->r[5], (c->fl & F_C) ? " ERR" : "");
+		fflush(sc_tf);
+	}
 	return rc;
 }

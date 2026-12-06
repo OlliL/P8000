@@ -59,7 +59,7 @@ kernel does.
 | `Z8K_NOCASEWARN=1` | macOS: no warning when the guest /tmp or the working directory is on a case-insensitive volume (the default one: `cc.N.s` and `cc.N.S` of the cc driver are one file there, codgen then stops with "local ascii table overflow"; use `Z8K_TMPDIR` on a case-sensitive volume, `host/tools/macvol.sh`) |
 | `Z8K_ROOTLOG=FILE` | every guest path looked up below ROOT (not /tmp, /dev) is appended to FILE: the files of the tree a run depends on |
 | `Z8K_WEGAFS=PATH` | the path of `host/tools/wegafs.py` (mount unpacks a file system image with it) |
-| `Z8K_SC_TRACE=FILE` | every system call (number, r0-r3, result) appended to FILE |
+| `Z8K_SC_TRACE=FILE` | every system call (host pid, number, r0-r3, result) and the host path of each open appended to FILE (the processes of a run share it; corpora: `CORPUS_SC_TRACE=NAME,...`, the file `CASE.sctrace` beside the case directory) |
 | `Z8K_EXEC_TRACE=1` | every exec (path and arguments) on stderr |
 | `Z8K_TMPLOG=FILE` | the process numbers, programs and what they do below /tmp, one line each (clashes of temporary names) |
 

@@ -691,6 +691,15 @@ directories (`CORPUS_TMP/corpusrun/NAME/wega/CASE.0`) and look at the files.
 **`DIFF NAME: UNSTABLE original: …`** – the original gave two different results. Something is not deterministic
 (see the table in section 11). Such a case is never stored.
 
+**A case fails only in checkall** – checkall runs the corpora on `make shipped` (the shipped libc and libPW, `-DSHIPPED`),
+cold with `CORPUS_NOCACHE=1`: run the case by hand against that build (`CORPUS_BIN_WEGA=/tmp/wega_check.NAME/shipped/WEGA/src/cmd/...`,
+`--nocache`; a relink by hand needs `Z8K_OVERLAY=/tmp/wega_check.NAME/shiplayer`, else /usr/lib and /lib of WEGA are
+linked). `CORPUS_SC_TRACE=NAME,...` writes the system calls of every process of the cases of these corpora beside each
+case directory (`CASE.0.sctrace`: host pid, call, r0-r3, result, the host path of each open). Found so far: a device
+the case lacks (/dev/tty without `machine: console`: ENXIO), reads of what the original leaves undefined, a libc
+of the shipped build that differs from the original's (KNOWLEDGE.md, "Quirks fixed in the shipped build"), times(2)
+of the host (mask it in `after_step`).
+
 **`NAME: /path (wega) not built`** – the candidate binary does not exist. Build it, or name one with
 `CORPUS_BIN_WEGA`.
 

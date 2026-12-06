@@ -940,6 +940,12 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     env['Z8K_WRITELOG'] = rd + '.writelog'	# what the steps change in the tree (in the layer): held against ROOT_WRITES
     if os.path.exists(rd + '.writelog'):
         os.remove(rd + '.writelog')
+    # CORPUS_SC_TRACE=NAME,...: the system calls of every process of the cases of these corpora (z8k-emu Z8K_SC_TRACE,
+    # lines with the host pid) beside the case directory, rd.sctrace; for a case that fails only under load (checkall)
+    if getattr(cfg, 'NAME', None) in os.environ.get('CORPUS_SC_TRACE', '').split(','):
+        env['Z8K_SC_TRACE'] = rd + '.sctrace'
+        if os.path.exists(rd + '.sctrace'):
+            os.remove(rd + '.sctrace')
     wpos, undecl = 0, set()
     pre = layer_names(overlay)	# what the case has put into the layer before a step
     if mline(case, 'user') is not None and side != 'orig':	# the user model: the candidate belongs to root as the original in

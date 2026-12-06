@@ -29,10 +29,13 @@ step: sh -c 'crypt abcdefgh < t.in | od -c | head -3; crypt abcdefghXYZ < t.in |
 step: sh -c 'i=0; while [ $i -lt 40 ]; do echo "line $i with some text in it"; i=`expr $i + 1`; done > t.in; crypt k < t.in > c; crypt k < c | tail -2; od -c c | tail -3; exit 0'
 
 == no-key
-# src: without a key getpass("Enter key:") reads it from /dev/tty, else from the standard input (V7 getpass)
+# src: without a key getpass("Enter key:") reads it from /dev/tty, else from the standard input (V7 getpass); the
+# console makes /dev/tty the standard input: without it /dev/tty does not open (ENXIO), and the getpass of the shipped
+# libc (2.3 09/12/83) returns 0 there instead of reading the standard input
 -- k.in
 mykey
 data
 -- case
+machine: console
 step: crypt
 stdin: k.in
