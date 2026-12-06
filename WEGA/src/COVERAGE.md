@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 85 | 5 | 2 | 10 | 43 |
+| [usr/bin](#usr-bin) | 145 | 88 | 5 | 2 | 7 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1127 | 5 | 2 | 11 | 52 |
+| **all** | 1197 | 1130 | 5 | 2 | 8 | 52 |
 
 <a id="root"></a>
 ## root
@@ -294,12 +294,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/cpio` | binary E707 | `src/cmd/cpio.c` | exact | ccvm | libc.a |
 | `usr/bin/cref` | binary E707 | `src/cmd/cref` | exact | cc | libc.a |
 | `usr/bin/crypt` | binary E707 | `src/cmd/crypt.c` | exact | ccv0p | libc-v11.a |
-| `usr/bin/csplit` | binary E707 | `tmp/sys3/usr/src/cmd/csplit.c` | sys3 | D12 new?, D1 loose | - |
+| `usr/bin/csplit` | binary E707 | `src/cmd/csplit.c` | exact | ccvm | libc.a |
 | `usr/bin/ct` | binary E707 | `tmp/sys3/usr/src/cmd/ct.c` | sys3 | D12 old, D1 slots | - |
 | `usr/bin/ctags` | binary E707 | - | todo | D12 old?, D1 slots | - |
 | `usr/bin/cu` | binary E707 | `tmp/sys3/usr/src/cmd/cu.c` | sys3 | D12 new?, D1 loose | - |
 | `usr/bin/cut` | binary E707 | `src/cmd/cut.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/cw` | binary E707 | `tmp/sys3/usr/src/cmd/cw.c` | sys3 | D12 new, D1 loose | - |
+| `usr/bin/cw` | binary E707 | `src/cmd/cw.c` | exact | cc | libc-v12.a |
 | `usr/bin/cxref` | text | `src/cmd/cxref.sh` | exact | - | - |
 | `usr/bin/daytime` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/delta` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
@@ -389,7 +389,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/tabs` | binary E707 | `src/cmd/tabs.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/talk` | binary E707 | - | todo | D12 old?, D1 tight | - |
 | `usr/bin/tbl` | binary E711 | - | todo | D12 new, D1 loose | - |
-| `usr/bin/timex` | binary E707 | `tmp/sys3/usr/src/cmd/sa/timex.c` | sys3 | D12 old, D1 slots | - |
+| `usr/bin/timex` | binary E707 | `src/cmd/timex.c` | exact | ccv1 | libc-v9.a |
 | `usr/bin/troff` | binary E711 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/troffv7` | binary E711 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/true` | text | `src/cmd/true.sh` | exact | - | - |

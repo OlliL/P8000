@@ -128,9 +128,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] expr (11342, E707) -- exact: V7 expr.y (System III has a hand parser) with a %union (A_STRING on a %token <s> line of
   its own), operators[], LEQ fixed, the unused char *ltoa(); of System III (the ccvm word in compile, not advance),
   yacc, ccvm, the shipped libc; corpus 43/43
-- [ ] csplit (11834, E707)
-- [ ] timex (13198, E707)
-- [ ] cw (13272, E707)
+- [x] csplit (11834, E707) -- exact: System III csplit.c with the WEGA sccsid, ccvm, the shipped libc; corpus 27/27
+- [x] timex (13198, E707) -- exact: System III sa/timex.c with nlist.h of WEGA (/wega), disk3, struct iostat of elog.h in the file; ccv1, oldv7, libc-v9; corpus 5/5 (the counters of the machine do not move: increment 175)
+- [x] cw (13272, E707) -- exact: System III cw.c with the WEGA sccsid, the shipped cc, libc-v12; corpus 19/19
 - [ ] m4 (14070, E707)
 - [ ] ct (15610, E707)
 - [ ] cu (16606, E707)

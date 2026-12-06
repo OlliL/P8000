@@ -1,0 +1,48 @@
+# The cases of the corpus of timex (compare/timex/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/timex.1, src = src/cmd/timex.c (System III sa/timex.c with the changes of WEGA). The
+# report goes to stderr; the counters come from _sysinfo and _hpstat of /wega through /dev/kmem of the machine (kernel
+# segment 3). The machine's counters do not move while the command runs (increment 175): every difference is 0, the
+# percentages 0/0 (NAN), only the corrections of timex itself show (chars read -192, syscall -12).
+
+== machine timex default
+-- case
+machine: segment 3 base=0x200
+
+== report
+# man: the command runs, then real, user, sys and the system activity on stderr
+-- case
+step: timex /bin/echo hi
+expect: output contains 'hi'
+expect: output contains 'real'
+expect: output contains 'disk3 I/O'
+expect: output contains '-192'
+expect: output contains '-12'
+expect: exit 0
+
+== no-command
+# src: without a command timex reads the counters and exits 0, no report
+-- case
+step: timex
+expect: output is ''
+expect: exit 0
+
+== exit-status
+# src: the exit status of the command is timex's
+-- case
+step: timex /bin/sh -c 'exit 3'
+expect: output contains 'dirblk'
+expect: exit 3
+
+== not-found
+# src: execvp fails in the child: the name and sys_errlist[errno]; the parent reports as well
+-- case
+step: timex nosuchcmd
+expect: output contains 'nosuchcmd: No such file or directory'
+expect: exit 1
+
+== abnormal
+# src: a command ended by a signal
+-- case
+step: timex /bin/sh -c 'kill -9 $$'
+expect: output contains 'Command terminated abnormally.'
+

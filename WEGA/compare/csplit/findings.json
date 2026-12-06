@@ -1,0 +1,199 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/csplit",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "compile": {
+   "file": "csplit.c",
+   "orig": "0x0042",
+   "size_orig": 1078,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "step": {
+   "file": "csplit.c",
+   "orig": "0x0478",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "advance": {
+   "file": "csplit.c",
+   "orig": "0x04e2",
+   "size_orig": 704,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getrnge": {
+   "file": "csplit.c",
+   "orig": "0x07a2",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ecmp": {
+   "file": "csplit.c",
+   "orig": "0x07dc",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "csplit.c",
+   "orig": "0x0812",
+   "size_orig": 394,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "atol": {
+   "file": "csplit.c",
+   "orig": "0x099c",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c6e"
+   ]
+  },
+  "closefile": {
+   "file": "csplit.c",
+   "orig": "0x0a26",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a6c",
+    "0x0e1e"
+   ]
+  },
+  "fatal": {
+   "file": "csplit.c",
+   "orig": "0x0a6c",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0812",
+    "0x0bac",
+    "0x0c6e",
+    "0x0e1e"
+   ]
+  },
+  "findline": {
+   "file": "csplit.c",
+   "orig": "0x0ae6",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "flush": {
+   "file": "csplit.c",
+   "orig": "0x0b98",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e1e"
+   ]
+  },
+  "getfile": {
+   "file": "csplit.c",
+   "orig": "0x0bac",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e1e"
+   ]
+  },
+  "getline": {
+   "file": "csplit.c",
+   "orig": "0x0c40",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e1e"
+   ]
+  },
+  "line_arg": {
+   "file": "csplit.c",
+   "orig": "0x0c6e",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0812"
+   ]
+  },
+  "num_arg": {
+   "file": "csplit.c",
+   "orig": "0x0c94",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "re_arg": {
+   "file": "csplit.c",
+   "orig": "0x0d8c",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "sig": {
+   "file": "csplit.c",
+   "orig": "0x0e08",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "to_line": {
+   "file": "csplit.c",
+   "orig": "0x0e1e",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0812",
+    "0x0c6e"
+   ]
+  }
+ }
+}

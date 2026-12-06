@@ -1,0 +1,733 @@
+# The cases of the corpus of csplit (compare/csplit/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/csplit.1, src = src/cmd/csplit.c (System III). t.in is the lines 1 to 20 (51 bytes); the
+# pieces are the files of the case directory. Exit 0, 1 on an error (the pieces made so far removed, kept with -k).
+
+== lines
+# man: split before the line numbers 5 and 12: xx00 xx01 xx02, their sizes on stdout
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5 12
+expect: output is '8\n16\n27\n'
+expect: file xx01 contains '5\n6\n'
+
+== regexp
+# man: /re/ splits before the line that matches
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in /7/ /15/
+expect: output is '12\n21\n18\n'
+expect: file xx01 contains '7\n8\n'
+
+== skip-prefix
+# man: %re% skips to the line (no file); -f the prefix
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit -f p t.in /7/ %15%
+expect: output is '12\n18\n'
+expect: file p01 contains '15\n'
+expect: missing p02
+
+== repeat-lines
+# man: {n} repeats a line number argument
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5 '{3}'
+expect: output is '8\n10\n15\n15\n3\n'
+
+== repeat-regexp
+# man: {n} repeats a regular expression
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in /1/ '{2}'
+expect: exit 0
+
+== repeat-out-of-range
+# man: a repeat past the end: the pieces are removed
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5 '{9}'
+expect: output contains '{9} - out of range'
+expect: missing xx00
+expect: exit 1
+
+== silent
+# man: -s prints no sizes
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit -s t.in 5
+expect: output is ''
+expect: file xx01 contains '20\n'
+
+== keep
+# man: -k keeps the pieces after an error
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit -k t.in 5 30
+expect: output contains '30 - out of range'
+expect: file xx00 contains '1\n'
+expect: exit 1
+
+== no-keep
+# man: without -k the pieces are removed after an error
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5 30
+expect: output contains '30 - out of range'
+expect: missing xx00
+expect: exit 1
+
+== offset
+# man: /re/+n and /re/-n move the split
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in /7/+2 /15/-1
+expect: output is '16\n14\n21\n'
+
+== regexp-no-match
+# src: an expression that matches no line
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in /x/
+expect: output contains '/x/ - out of range'
+expect: exit 1
+
+== backwards
+# src: a line number in front of the current line
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 7 5
+expect: output contains '5 - out of range'
+expect: exit 1
+
+== line-zero
+# src: line 0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 0
+expect: output contains '0 - out of range'
+expect: exit 1
+
+== stdin
+# src: no standard input: "-" is an empty option string, then no argument behind the file: the usage
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit - 5
+stdin: t.in
+expect: output contains 'Usage: csplit'
+expect: exit 1
+
+== illegal-repeat
+# src: num_arg: not a number
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5 '{x}'
+expect: output contains 'Illegal repeat count: {x}'
+expect: exit 1
+
+== missing-brace
+# src: num_arg: no }
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5 '{3'
+expect: output contains "{3: missing '}'"
+expect: exit 1
+
+== repeat-too-large
+# src: num_arg: more than 11 digits
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5 '{123456789012}'
+expect: output contains 'Repeat count too large'
+expect: exit 1
+
+== no-operation
+# src: a repeat as the first argument
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in '{2}'
+expect: output contains 'No operation for {2}'
+expect: exit 1
+
+== missing-delimiter
+# src: /re without the closing /
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in /7
+expect: output contains '/7: missing delimiter'
+expect: exit 1
+
+== illegal-offset
+# src: /re/ followed by no number
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in /7/x
+expect: output contains '/7/x: illegal offset'
+expect: exit 1
+
+== bad-line-number
+# src: line_arg: not a number
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in 5x
+expect: output contains '5x: bad line number'
+expect: exit 1
+
+== illegal-re
+# src: ERROR() of regexp.h
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in '/[/'
+expect: output contains '/[/: Illegal Regular Expression'
+expect: exit 1
+
+== open-group
+# src: an open \( is no error of the compile of regexp.h (quirk): the expression matches nothing
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in '/\(/'
+expect: output is '0\n51\n'
+
+== usage
+# src: no argument behind the file
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit t.in
+expect: output contains 'Usage: csplit [-s] [-k] [-f prefix] file args ...'
+expect: exit 1
+
+== illegal-option
+# src: an unknown option
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit -x t.in 5
+expect: output contains 'illegal option string: -x'
+expect: exit 1
+
+== cannot-open
+# src: the file cannot be opened
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit nosuch 5
+expect: output contains 'Cannot open nosuch'
+expect: exit 1
+
+== prefix-too-long
+# src: a prefix that leaves no room for the number
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+-- case
+step: csplit -f abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij t.in 5
+expect: output contains 'too long'
+expect: exit 1

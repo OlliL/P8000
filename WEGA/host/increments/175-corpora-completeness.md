@@ -131,6 +131,13 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 |---|---|---|---|
 | a mon.out to read: the header (lowpc, highpc, ncount), the call counts (`struct cnt`), the histogram of the pc samples (mon.out(5)) | not measured; the corpus has no mon.out: `compare/prof` has only the messages (a.out not found, bad format, No mon.out) | prof: the table (name, %time, cumsecs, #call, ms/call), -l (by value), -a (local symbols), the range `-low -high`, "No time accumulated", "no symbols" | one of two ways, to decide in this increment: (a) a mon.out written by the case itself, built after mon.out(5) and monitor(3) (a file of the corpus, with the symbols of an a.out of the case); or (b) a test program compiled with `cc -p` (the start-up `mcrt0.o`, `src/lib/mcrt0.s`, with monitor and the call counting of the compiler) and run under the emulator, which then writes mon.out at exit. For (b) the emulator needs the profil system call (the pc samples by the clock); without it the histogram is empty and only the call counts are real |
 
+### timex: the counters of the kernel (entered 2026-12-06)
+
+| Feature | Emulator today (measured 2026-12-06) | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| `_sysinfo` (cpu and wait ticks, reads, writes, swaps, syscalls, iget, namei, ...) and `_hpstat` (the I/O counts per disk) of /wega that change while a command runs | the machine of a case has the symbols, /dev/kmem reads them, but nothing counts: every difference is 0, the percentages 0/0 print as NAN | timex: the report with real values (cpu idle/user/sys, cached reads, disk0..3 I/O); the cases check only that it is printed | the kernel counters kept by the emulator (at least syscall, readch, writech, the cpu ticks), or a machine line that sets other values for the second read |
+| /dev/kmem missing | `machine: use none` still has /dev/kmem | timex: "Can't read /dev/kmem" has no case | a case without /dev/kmem, if wanted |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of

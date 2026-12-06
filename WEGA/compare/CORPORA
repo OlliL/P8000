@@ -282,6 +282,9 @@ man
 sdiff
 prof
 expr
+csplit
+timex
+cw
 tabs
 line
 reset

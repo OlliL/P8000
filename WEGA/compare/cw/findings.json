@@ -1,0 +1,157 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/usr/bin/cw",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "cw.c",
+   "orig": "0x0042",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "option": {
+   "file": "cw.c",
+   "orig": "0x0116",
+   "size_orig": 242,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "conv": {
+   "file": "cw.c",
+   "orig": "0x0208",
+   "size_orig": 718,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "convcw": {
+   "file": "cw.c",
+   "orig": "0x04d6",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "convcn": {
+   "file": "cw.c",
+   "orig": "0x057a",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "convcd": {
+   "file": "cw.c",
+   "orig": "0x0622",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "convcp": {
+   "file": "cw.c",
+   "orig": "0x0696",
+   "size_orig": 1096,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "convdot": {
+   "file": "cw.c",
+   "orig": "0x0ade",
+   "size_orig": 652,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "convc": {
+   "file": "cw.c",
+   "orig": "0x0d6a",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0208"
+   ]
+  },
+  "ckdel": {
+   "file": "cw.c",
+   "orig": "0x0e32",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0d6a"
+   ]
+  },
+  "convesc": {
+   "file": "cw.c",
+   "orig": "0x0ed6",
+   "size_orig": 584,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "isdel": {
+   "file": "cw.c",
+   "orig": "0x111e",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e32"
+   ]
+  },
+  "convarg": {
+   "file": "cw.c",
+   "orig": "0x11d6",
+   "size_orig": 412,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "rdbuf": {
+   "file": "cw.c",
+   "orig": "0x1372",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ }
+}

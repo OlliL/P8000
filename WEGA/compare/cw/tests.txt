@@ -1,0 +1,165 @@
+# The cases of the corpus of cw (compare/cw/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/man/man1/cw.1, src = src/cmd/cw.c (System III). cw writes troff input: .fp of the constant-width font,
+# the text between .CW and .CN (or the delimiters of -l and -r) in that font, its special characters escaped.
+
+== plain
+# man: text outside .CW/.CN is copied; the .fp line first
+a b c
+-- case
+step: cw t.in
+expect: output is '.fp 3 CW\na b c\n'
+
+
+== cw-cn
+# man: the lines between .CW and .CN in the font 3
+x
+.CW
+int a;
+.CN
+y
+-- case
+step: cw t.in
+expect: output contains '.cs 3 24'
+
+
+== delimiters
+# man: -l and -r: the text between them in constant width
+a <bold> b
+-- case
+step: cw -l< -r> t.in
+expect: output contains 'f3bold'
+
+
+== delimiters-two
+# src: at most two characters of a delimiter
+a <<x>> b <<<y>>> c
+-- case
+step: cw -l<<< -r>>> t.in
+
+== font
+# man: -fn: another font position
+.CW
+a
+.CN
+-- case
+step: cw -f2 t.in
+expect: output contains '.fp 2 CW'
+
+
+== font-not-digit
+# src: -f with no digit: font 3
+.CW
+a
+.CN
+-- case
+step: cw -fx t.in
+expect: output contains '.fp 3 CW'
+
+
+== transparent
+# man: +t (the default, tflag 1): the special characters as troff names
+.CW
+a\b{c
+.sp
+.CN
+-- case
+step: cw +t t.in
+
+== special
+# src: the table of the characters: { } ~ and the others as troff names
+.CW
+a{b}~c|d-e_f'g`h\i^j
+.CN
+-- case
+step: cw t.in
+expect: output contains '(Flb'
+
+
+== tabs
+# src: tabs in constant width
+.CW
+	a	b
+.CN
+-- case
+step: cw t.in
+
+== cd-line
+# man: .CD sets the options in the text
+.CD -l< -r>
+a <b> c
+-- case
+step: cw t.in
+
+== cd-font
+# src: .CD -f inside: fflag
+.CW
+.CD -f5
+a
+.CN
+-- case
+step: cw t.in
+expect: output contains '.fp 5 CW'
+
+
+== debug
+# src: -d prints the delimiters and the font on stderr
+-- case
+step: cw -d -l< -r> t.in
+expect: output contains 'ldel = <, rdel = >, font = 3, tflag = 1'
+
+
+== stdin
+# src: no file: the standard input
+.CW
+a
+.CN
+-- case
+step: cw
+stdin: t.in
+
+== two-files
+# src: several files one after the other
+-- a
+.CW
+a
+.CN
+-- b
+b
+-- case
+step: cw a b
+
+== cannot-open
+# src: a file that cannot be opened
+-- case
+step: cw nosuch
+expect: output contains "cw: can't open nosuch"
+expect: exit 1
+
+== unknown-option
+# src: an unknown option is ignored
+x
+-- case
+step: cw -z t.in
+expect: exit 0
+
+== unclosed
+# src: .CW without .CN at the end of the file
+.CW
+a
+-- case
+step: cw t.in
+
+== unclosed-delimiter
+# src: a left delimiter without the right one
+a <b c
+-- case
+step: cw -l< -r> t.in
+
+== no-transparent
+# man: -t (tflag 0): the escape character passes, a request inside .CW in the font of the text
+.CW
+a\b{c
+.sp
+.CN
+-- case
+step: cw -t t.in

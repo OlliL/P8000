@@ -284,5 +284,5 @@ stays; `saved/` there holds the outputs of the first runs.
   first function (an unused `<sys/dir.h>` now; `extern int optind; char *strcat(), *strcpy();` fits too).
 - slibc calloc (segmented, malloc.c 3.3 09/12/83, built by vl, not of 11/83): whether the same rule held in the scparse of
   09/83 (`int spare` now).
-- comm, csplit, tsort, uniq (not in the tree yet): to be built by ccvm.
+- comm, csplit, tsort, uniq: built by ccvm and byte-identical (increment 169, 2026-12-06; csplit with its WEGA sccsid, as predicted).
 - The v1 words of ld (main, endload, slookup, pslookup, index16): the place of a register declaration (section "v1").
