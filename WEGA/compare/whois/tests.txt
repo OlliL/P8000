@@ -1,0 +1,148 @@
+# The cases of the corpus of whois (compare/whois/corpus.py); the format: host/recon/casefile.py. man = whois(1), whois(5)
+# (usr/man), bin = the messages and paths of /usr/bin/whois (no source: src/cmd/whois.c is written from it). The data base of
+# most cases: three users; the fields are login name, actual name, office phone, home phone, group, misc.
+
+== usage
+# bin: no argument: the usage on three lines, exit -1
+-- case
+step: whois
+expect: output contains 'Usage: whois [ [ -m ] [ -a name ] name ]'
+
+== login
+# man: whois hugo: the entry of the login name, field by field
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\nanna:Anna Berg:731:4711:staff:night shift\n' > $Z8K_OVERLAY/etc/whois
+step: whois hugo
+step: whois anna wega
+expect: output contains 'Hugo Emmelmann'
+
+== upper
+# man: the names are compared in lower case
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois HUGO
+step: whois -a 'hugo emmelmann'
+
+== unknown
+# bin: "%s: No such user"; the other names are still looked up
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois nobody hugo
+expect: output contains 'nobody: No such user'
+
+== patterns
+# man: shell metacharacters in the name: every entry that matches (*, ?, [...], ranges with -)
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\nanna:Anna Berg:731:4711:staff:\nhans:Hans Kunz::::\n' > $Z8K_OVERLAY/etc/whois
+step: whois 'h*'
+step: whois '?nna'
+step: whois '[a-h]*'
+step: whois '[wx]ega'
+step: whois '*'
+step: whois 'z*'
+
+== bracket
+# bin: "Missing ]" (a [ without its end), on the standard output
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois '[hx'
+
+== actual
+# man: -a: the entry by the actual name, also with metacharacters
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\nanna:Anna Berg:731:4711:staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois -a 'Hugo Emmelmann'
+step: whois -a '*hu*'
+step: whois -a 'Nobody'
+
+== flags
+# bin: "Usage: whois -a name", "Usage: whois -m", "-%c: unknown flag"
+-- case
+step: whois -a
+step: whois -a x y
+step: whois -m x
+step: whois -x
+
+== no-base
+# bin: "Cannot open the database file" (no /etc/whois)
+-- case
+host: rm -f $Z8K_OVERLAY/etc/whois
+step: whois wega
+step: whois -a wega
+
+== blank-line
+# bin: "blank line encountered - not allowed" (a data base line that is empty)
+-- case
+host: printf 'wega:Super User:100:::\n\nhugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois hugo
+
+== continued
+# bin: a line of the data base continued by a backslash at its end; trailing blanks of a field line are cut
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo \\\nEmmelmann:730::staff:   \nanna:Anna:1:::\n' > $Z8K_OVERLAY/etc/whois
+step: whois hugo anna
+
+== local
+# bin: /etc/local: "whoisfile PATH" names another data base, "lock PATH" another lock file
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc/w2; printf 'zora:Zora Z:1:::\n' > $Z8K_OVERLAY/etc/w2/base; printf 'whoisfile /etc/w2/base\nlock /etc/w2/lck\n' > $Z8K_OVERLAY/etc/local
+step: whois zora
+step: whois wega
+
+== modify
+# man: -m: the entry of the caller (root: wega), OK? n, a field by an abbreviation ("o" for Office), its new value, OK? y;
+# /etc/whois is written anew, the old one is /etc/owhois
+-- in
+n
+o
+1234
+y
+-- case
+host: printf 'wega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois -m
+stdin: in
+host: cat $Z8K_OVERLAY/etc/whois; cat $Z8K_OVERLAY/etc/owhois; ls $Z8K_OVERLAY/etc | grep -c 'whois\.\|passwd\.tmp'
+expect: output contains 'wega:Super User:1234:::'
+
+== modify-fields
+# bin: "You cannot modify the login name field", "%s: not a valid field", "Huh??", an empty value, Misc with blanks
+-- in
+maybe
+n
+login
+x
+misc
+  at  home  
+n
+group
+
+y
+-- case
+host: printf 'wega:Super User:100::adm:old\n' > $Z8K_OVERLAY/etc/whois
+step: whois -m
+stdin: in
+host: cat $Z8K_OVERLAY/etc/whois
+
+== modify-new
+# bin: the caller is not in the data base: "You don't exist in the whois database", "Would you like to be added", yes
+-- in
+yes
+n
+actual
+The Admin
+yes
+-- case
+host: printf 'hugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois -m
+stdin: in
+host: cat $Z8K_OVERLAY/etc/whois
+
+== modify-no
+# bin: not added: "No action taken", exit -1, nothing written
+-- in
+no
+-- case
+host: printf 'hugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+step: whois -m
+stdin: in
+host: cat $Z8K_OVERLAY/etc/whois; ls $Z8K_OVERLAY/etc | grep -c 'whois\.\|passwd\.tmp'

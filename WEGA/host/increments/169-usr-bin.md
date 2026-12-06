@@ -159,7 +159,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] strings (9476, E707) -> [3BSD](#3bsd) -- exact: 3BSD strings.c for s.out (s_exec and two segt, N_MAGIC1/3/4, `sep = ... == N_MAGIC3 ? 0 : 0`: always segment 0) with the WEGA sccsid; ccvm, -lc; corpus 13/13
 - [x] at (10094, E707) -> [V7](#v7) -- exact: V7 at.c with the WEGA sccsid and changes (first line # makes a csh script: setenv; the memo file 0440 at the end); makeuday: label nw: (S-REG-SCRATCH); ccv0 ($(PLZ), oldv7), crt0 stamp1 (new in crt0.list), libc-v11 with cuexit < ctime 0_2 < getenv and chmod (ex links no cuexit: no conflict); corpus 16/16
 - [ ] quot (14180, E707) -> [V7](#v7) -- partial: V7 quot.c with the WEGA sccsid and changes (getopt, NUID 1000 by uid, /etc/mnttab with getnmount of df, messages on stderr); ccvm, -lc; every function but main exact; open: main's popt layout (no source form; a switch of popt? owner) and 2 unreferenced bytes of bss behind nfiles; corpus 9/9
-- [ ] whois (14384, E707) -> [4.1cBSD](#41cbsd)
+- [ ] whois (14384, E707) -> [4.1cBSD](#41cbsd) -- partial: not the network whois of BSD and no source anywhere (sys3, plexus, the archive): written from the binary (whois.c 2.5 11/18/83, 30 functions, the names guessed); ccvm, -lc (/lib/libc.a, no gap), crt0 3.2 11/18/83; 23 of 30 functions equal masked, the data equal; open: vm frame words (init, setfield, update: a count of entries in front; oldname, find, setstr) and one extsb in gmatch; corpus 14/16 (the two cases read what the original leaves undefined)
 - [ ] sed (16734, E707) -> [V7](#v7)
 - [ ] ctags (18462, E707) -> [3BSD](#3bsd)
 - [x] rmdel (25488, E707) -- exact: a link of rmchg (src/cmd/sccs)
