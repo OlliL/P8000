@@ -1,0 +1,136 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/quot",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "quot.c",
+   "orig": "0x0042",
+   "size_orig": 634,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "open: the layout of popt differs: the original keeps the last loop (the remaining arguments) with its test on top behind the test of the mnttab loop, moves the return (0) behind the exit (1) of the usage and puts the body of the mnttab loop at the end; ccvm inverts the last loop and keeps the body inline (every form of the loops tried by script gives the same layout: for, while, for (;;) with break or return, continue against an if block, ++ in front or behind, exit (0) at the end; ccvq, ccvl, ccvz, cc as well). The message of a missing /etc/mnttab names df (taken over with getnmount of df; kept). Besides: the bss of the original has an unreferenced word behind nfiles (2 bytes), then optarg, optopt",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-QUIRK"
+   ]
+  },
+  "check": {
+   "file": "quot.c",
+   "orig": "0x02bc",
+   "size_orig": 294,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "acct": {
+   "file": "quot.c",
+   "orig": "0x03e2",
+   "size_orig": 496,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02bc"
+   ]
+  },
+  "bread": {
+   "file": "quot.c",
+   "orig": "0x05d2",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02bc"
+   ]
+  },
+  "qcmp": {
+   "file": "quot.c",
+   "orig": "0x061a",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "report": {
+   "file": "quot.c",
+   "orig": "0x0652",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "copy": {
+   "file": "quot.c",
+   "orig": "0x074e",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "uidindex": {
+   "file": "quot.c",
+   "orig": "0x0796",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x03e2"
+   ],
+   "note": "guessed name: the slot of a uid in du (uid -1 is free); the two tests as two ifs (one || takes r5 in the second test)"
+  },
+  "getnmount": {
+   "file": "quot.c",
+   "orig": "0x07f2",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "getnmount of df with close(kfd) in front of the return; tests mp, not the result of calloc (as df; kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  }
+ }
+}

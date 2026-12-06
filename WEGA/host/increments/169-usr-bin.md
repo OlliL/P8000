@@ -158,7 +158,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] script (9028, E707) -> [3BSD](#3bsd) -- exact: 3BSD script.c with the WEGA sccsid and changes (shell from /etc/passwd by getpw, execlp with IGNOREEXIT=1, no nested test, no -n -s, mode 0644); ccv0 ($(PLZ), oldv7), libc-v1 with getpw 0_1 (ccv0), execlp 0_1 (old execlp.s), execvp in front of ctime, rindex 0_2 (ccv0p); an unused `struct sgttyb ttyb` for the 6 bytes of bss between ttn and tty (owner 2026-12-06); corpus 9/9
 - [x] strings (9476, E707) -> [3BSD](#3bsd) -- exact: 3BSD strings.c for s.out (s_exec and two segt, N_MAGIC1/3/4, `sep = ... == N_MAGIC3 ? 0 : 0`: always segment 0) with the WEGA sccsid; ccvm, -lc; corpus 13/13
 - [ ] at (10094, E707) -> [V7](#v7)
-- [ ] quot (14180, E707) -> [V7](#v7)
+- [ ] quot (14180, E707) -> [V7](#v7) -- partial: V7 quot.c with the WEGA sccsid and changes (getopt, NUID 1000 by uid, /etc/mnttab with getnmount of df, messages on stderr); ccvm, -lc; every function but main exact; open: main's popt layout (no source form; a switch of popt? owner) and 2 unreferenced bytes of bss behind nfiles; corpus 9/9
 - [ ] whois (14384, E707) -> [4.1cBSD](#41cbsd)
 - [ ] sed (16734, E707) -> [V7](#v7)
 - [ ] ctags (18462, E707) -> [3BSD](#3bsd)
