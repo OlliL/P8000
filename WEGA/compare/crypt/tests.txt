@@ -23,9 +23,10 @@ hello
 step: sh -c 'crypt abcdefgh < t.in | od -c | head -3; crypt abcdefghXYZ < t.in | od -c | head -3; crypt x < t.in | od -c | head -3'
 
 == long-input
-# src: the rotors turn over after 256 characters
+# src: the rotors turn over after 256 characters (exit 0 at the end: tail ends main without exit, its status is what
+# a register holds and changes with the sizes the reads from the pipe get under load)
 -- case
-step: sh -c 'i=0; while [ $i -lt 40 ]; do echo "line $i with some text in it"; i=`expr $i + 1`; done > t.in; crypt k < t.in > c; crypt k < c | tail -2; od -c c | tail -3'
+step: sh -c 'i=0; while [ $i -lt 40 ]; do echo "line $i with some text in it"; i=`expr $i + 1`; done > t.in; crypt k < t.in > c; crypt k < c | tail -2; od -c c | tail -3; exit 0'
 
 == no-key
 # src: without a key getpass("Enter key:") reads it from /dev/tty, else from the standard input (V7 getpass)
