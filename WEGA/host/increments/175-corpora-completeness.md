@@ -125,6 +125,12 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 | locks by `lkdata` between processes (getlkpid: who holds the lock of a request, a device, the active configuration file) | not measured | dqueuer (sched, dispatch, backmgr, summary -> "RUNNING"), nq, xq | the lock table of the kernel as the programs see it |
 | a backend started by the grandchild (fork, setuid, execv of /usr/lib/lp on /dev/lp) | no /dev/lp (see New devices) | dqueuer backmgr: the printing of a request, the mail to the user | lp or a device with a backend of the machine file |
 
+### prof: a mon.out (entered 2026-12-06, owner)
+
+| Feature | Emulator today | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| a mon.out to read: the header (lowpc, highpc, ncount), the call counts (`struct cnt`), the histogram of the pc samples (mon.out(5)) | not measured; the corpus has no mon.out: `compare/prof` has only the messages (a.out not found, bad format, No mon.out) | prof: the table (name, %time, cumsecs, #call, ms/call), -l (by value), -a (local symbols), the range `-low -high`, "No time accumulated", "no symbols" | one of two ways, to decide in this increment: (a) a mon.out written by the case itself, built after mon.out(5) and monitor(3) (a file of the corpus, with the symbols of an a.out of the case); or (b) a test program compiled with `cc -p` (the start-up `mcrt0.o`, `src/lib/mcrt0.s`, with monitor and the call counting of the compiler) and run under the emulator, which then writes mon.out at exit. For (b) the emulator needs the profil system call (the pc samples by the clock); without it the histogram is empty and only the call counts are real |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of
