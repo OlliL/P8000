@@ -1,0 +1,197 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/expr",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "expr.y",
+   "orig": "0x0042",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "yylex": {
+   "file": "expr.y",
+   "orig": "0x005a",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c58"
+   ],
+   "note": "WEGA: operators[i] (V7 writes operator[i], which the old cc rejects; 4BSD fixed it the same way); yylval.s of the %union."
+  },
+  "rel": {
+   "file": "expr.y",
+   "orig": "0x00d8",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA: case LEQ: i = i<=0 (V7 gave i>=0, the same code as GEQ; 4.2BSD fixed it the same way).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "arith": {
+   "file": "expr.y",
+   "orig": "0x018e",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "conj": {
+   "file": "expr.y",
+   "orig": "0x024c",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "substr": {
+   "file": "expr.y",
+   "orig": "0x030c",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "length": {
+   "file": "expr.y",
+   "orig": "0x0368",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "index": {
+   "file": "expr.y",
+   "orig": "0x03a0",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "match": {
+   "file": "expr.y",
+   "orig": "0x040a",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ematch": {
+   "file": "expr.y",
+   "orig": "0x0466",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "errxx": {
+   "file": "expr.y",
+   "orig": "0x04d8",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "compile": {
+   "file": "expr.y",
+   "orig": "0x04e6",
+   "size_orig": 944,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "step": {
+   "file": "expr.y",
+   "orig": "0x0896",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "advance": {
+   "file": "expr.y",
+   "orig": "0x0900",
+   "size_orig": 704,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "ccvm (OLD_D1S): the register word lies in compile, not in advance, only with one more permanent symbol entry in front of main: char *ltoa(); (the declaration of System III expr.c, never used).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "getrnge": {
+   "file": "expr.y",
+   "orig": "0x0bc0",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ecmp": {
+   "file": "expr.y",
+   "orig": "0x0bfa",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "yyerror": {
+   "file": "expr.y",
+   "orig": "0x0c3a",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c58"
+   ]
+  },
+  "yyparse": {
+   "file": "expr.y",
+   "orig": "0x0c58",
+   "size_orig": 840,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "From /usr/lib/yaccpar by yacc. YYSTYPE is a %union { char *s; } (yyval = yypv[1] copied as a struct: lda, ld @); A_STRING on a %token <s> line of its own after SUBSTR LENGTH INDEX NOARG MATCH (the token numbers of op[] and the tables).",
+   "symptoms": [
+    "S-DATA-STRINGS"
+   ]
+  }
+ }
+}

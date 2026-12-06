@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 84 | 5 | 2 | 11 | 43 |
+| [usr/bin](#usr-bin) | 145 | 85 | 5 | 2 | 10 | 43 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1126 | 5 | 2 | 12 | 52 |
+| **all** | 1197 | 1127 | 5 | 2 | 11 | 52 |
 
 <a id="root"></a>
 ## root
@@ -320,7 +320,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/eqn` | binary E711 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/error` | binary E707 | `tmp/sys3/usr/src/cmd/sh/error.c` | sys3 | D12 old, D1 slots | - |
 | `usr/bin/expand` | binary E707 | `src/cmd/expand.c` | exact | ccv0 | libc-v11.a |
-| `usr/bin/expr` | binary E707 | `tmp/sys3/usr/src/cmd/expr.c` | sys3 | D12 new?, D1 loose | - |
+| `usr/bin/expr` | binary E707 | `src/cmd/expr.y` | exact | ccvm | libc.a |
 | `usr/bin/false` | text | `src/cmd/false.sh` | exact | - | - |
 | `usr/bin/fgrep` | binary E707 | `src/cmd/fgrep.c` | exact | ccvm | libc.a |
 | `usr/bin/flow` | binary E707 | - | todo | D12 new, D1 loose | - |

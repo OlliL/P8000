@@ -84,7 +84,9 @@ Remedy:
      register variable that the original saves but never uses: an unused `register` declaration (Plexus and PCC have them).
   2. v1 (OLD_D1): move the `register` declaration to the free word (date main, time main).
   3. vm (ccvm, crt0 11/16/83 or 11/18/83): the count of symbol entries in front of the function, not a spare
-     (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`).
+     (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`). A word in the wrong function (one gains it, another loses it): K extra
+     `extern int` lines at the top (0 .. 40, real builds) give the count; then a declaration of a name the file does not
+     use otherwise (a name used later makes its entry anyway and does not count), e.g. expr `char *ltoa();` of System III.
   4. A frame smaller than ours: one local too many, or one variable used for two purposes in the original.
   5. Frame words that are no variables: a block local shares the word of a temporary outside its block (codgen cbranch
      `int t`), a nested call as an argument takes a temporary (codgen expand `rfind(.., rclass(..))`), a return
@@ -545,8 +547,9 @@ Examples (9, generated): bc xbundle, cparse yylex, cparse sputc, gopt itfind, lo
 ### S-DATA-STRINGS  the strings (or the initialized data) lie in another order
 Keywords: strings, string literals, string pool, data order, data, order of the strings, duplicate, merged, usage[],
   initialized array, sccsid, padding, D12, statement order, SCCS string, module of a function, pointer initialiser,
-  yacc, end of the module
-Seen: the data of a module in another order; one string where we have two; a string at the start of the data.
+  yacc, end of the module, token numbers, %token, %union, YYSTYPE, yypv
+Seen: the data of a module in another order; one string where we have two; a string at the start of the data; the yacc
+  tables and a table of token values differ in a few bytes.
 Cause: the compiler emits the literals of a file in source order and does not merge equal ones (`OLDCC.md`, D12;
   `KNOWLEDGE.md`, sld strings).
 Remedy:
@@ -565,6 +568,9 @@ Remedy:
      copies of a function (yacc: "\n fatal error: " four times: error() of System III split by the type of the
      argument, pointer, int, char, two ints, because a pointer is 32 bits in the segmented model); the callers choose
      the copy by their argument (count the calls of each copy against the source).
+  8. yacc: the token numbers follow the order of the `%token` lines (read them from a table of token values, as expr's
+     `op[]`); a token with a type (`%token <s> A_STRING`) on a line of its own moves to the end. `yyval = yypv[1]` of
+     yyparse as `lda; ld @` (a copy of a struct) instead of one `ld`: YYSTYPE is a `%union` (expr).
 Examples (5, generated): chkin main, chkout main, chkwhat main, dd chkres, gopt setsym
 
 ### S-DATA-BSS  the globals lie at other addresses

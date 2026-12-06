@@ -125,7 +125,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] val (10436, E707) -- exact: System III sccs/src/val.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 10/10
 - [ ] prof (10744, E707) -- partial: V7 prof.c (not System III) with the s.out of WEGA (s_exec, s_nlist, N_CODE, no address division, valcmp three-way), ccv0p ($(PLZ), oldv7), libc-v1 (fltioc 0_5 in front, qsort 0_4); four floating point places of main open (findings.json); corpus 4/4 (messages only)
 - [x] bdiff (10948, E707) -- exact: System III sccs/src/bdiff.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 8/8
-- [ ] expr (11342, E707)
+- [x] expr (11342, E707) -- exact: V7 expr.y (System III has a hand parser) with a %union (A_STRING on a %token <s> line of
+  its own), operators[], LEQ fixed, the unused char *ltoa(); of System III (the ccvm word in compile, not advance),
+  yacc, ccvm, the shipped libc; corpus 43/43
 - [ ] csplit (11834, E707)
 - [ ] timex (13198, E707)
 - [ ] cw (13272, E707)

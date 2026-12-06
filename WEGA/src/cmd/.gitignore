@@ -338,5 +338,7 @@
 /man
 /sdiff
 /prof
+/expr
+/expr.c
 /whatis
 /grpck

@@ -1,0 +1,281 @@
+# The cases of the corpus of expr (compare/expr/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/expr.1, src = src/cmd/expr.y (V7 expr.y with the %union and the fixes of WEGA). Exit 0
+# for a result other than 0 and the empty string, 1 for these, 2 for an error (the message on stderr, no "expr:").
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== or
+# man: expr1 | expr2 gives expr1 when it is neither empty nor 0, else expr2
+-- case
+step: expr x '|' y
+expect: output is 'x\n'
+expect: exit 0
+
+== or-zero
+# man: the first operand 0: the second
+-- case
+step: expr 0 '|' y
+expect: output is 'y\n'
+
+== or-empty
+# man: the first operand empty: the second
+-- case
+step: expr '' '|' y
+expect: output is 'y\n'
+
+== and
+# man: expr1 & expr2 gives expr1 when neither is empty nor 0
+-- case
+step: expr a '&' b
+expect: output is 'a\n'
+
+== and-zero
+# man: else 0 (and exit 1)
+-- case
+step: expr a '&' 0
+expect: output is '0\n'
+expect: exit 1
+
+== add
+# man: + of two integers
+-- case
+step: expr 1 + 2
+expect: output is '3\n'
+
+== sub-negative
+# man: - (a negative result)
+-- case
+step: expr 7 - 10
+expect: output is '-3\n'
+
+== mult
+# man: * (quoted for the shell)
+-- case
+step: expr 6 '*' 7
+expect: output is '42\n'
+
+== div
+# man: / truncates
+-- case
+step: expr 7 / 2
+expect: output is '3\n'
+
+== rem
+# man: %
+-- case
+step: expr 7 % 3
+expect: output is '1\n'
+
+== precedence
+# man: * before +
+-- case
+step: expr 1 + 2 '*' 3
+expect: output is '7\n'
+
+== parens
+# man: ( ) group
+-- case
+step: expr '(' 1 + 2 ')' '*' 3
+expect: output is '9\n'
+
+== eq-numeric
+# man: = compares integers as integers
+-- case
+step: expr 10 = 10
+expect: output is '1\n'
+
+== lt-numeric
+# man: < on integers (10 < 9 is false, as strings it would be true)
+-- case
+step: expr 10 '<' 9
+expect: output is '0\n'
+expect: exit 1
+
+== lt-string
+# man: < on strings (strcmp)
+-- case
+step: expr abc '<' abd
+expect: output is '1\n'
+
+== le
+# src: <= (the V7 text gave i>=0; WEGA: i<=0)
+-- case
+step: expr 5 '<=' 3
+expect: output is '0\n'
+expect: exit 1
+
+== le-equal
+# src: <= of equal numbers
+-- case
+step: expr 3 '<=' 3
+expect: output is '1\n'
+
+== gt
+# man: >
+-- case
+step: expr 5 '>' 3
+expect: output is '1\n'
+
+== ge
+# man: >=
+-- case
+step: expr 2 '>=' 3
+expect: output is '0\n'
+
+== ne
+# man: !=
+-- case
+step: expr a '!=' b
+expect: output is '1\n'
+
+== eq-double
+# src: == is = too
+-- case
+step: expr a == a
+expect: output is '1\n'
+
+== match-count
+# man: : gives the number of characters matched, anchored at the start
+-- case
+step: expr abcde : 'ab.*'
+expect: output is '5\n'
+
+== match-none
+# man: no match: 0
+-- case
+step: expr abcde : 'b'
+expect: output is '0\n'
+expect: exit 1
+
+== match-group
+# man: \( \) gives the matched part
+-- case
+step: expr abcdef : 'a\(.*\)f'
+expect: output is 'bcde\n'
+
+== match-group-none
+# man: \( \) without a match gives the empty string (exit 1)
+-- case
+step: expr abc : 'x\(.\)'
+expect: output is '\n'
+expect: exit 1
+
+== match-range
+# src: \{m\} of the regular expression
+-- case
+step: expr aaa : 'a\{2\}'
+expect: output is '2\n'
+
+== match-keyword
+# src: match string re, the same as :
+-- case
+step: expr match abc 'a.'
+expect: output is '2\n'
+
+== substr
+# man: substr string start length
+-- case
+step: expr substr abcdef 2 3
+expect: output is 'bcd\n'
+
+== length
+# man: length string
+-- case
+step: expr length abcde
+expect: output is '5\n'
+
+== index
+# man: index string chars: the position of the first character of chars
+-- case
+step: expr index abcd dc
+expect: output is '3\n'
+
+== index-none
+# man: none found: 0
+-- case
+step: expr index abcd x
+expect: output is '0\n'
+expect: exit 1
+
+== single
+# src: a single argument is the result
+-- case
+step: expr abc
+expect: output is 'abc\n'
+
+== zero
+# man: the result 0 exits 1
+-- case
+step: expr 0
+expect: output is '0\n'
+expect: exit 1
+
+# ---- the messages and limits of the source -------------------------------------------------------------------
+
+== non-numeric
+# src: arith of a string
+-- case
+step: expr a + 1
+expect: output contains 'non-numeric argument'
+expect: exit 2
+
+== negative-operand
+# src: arith accepts no sign ("[0-9]*$"), so -1 + 2 is an error (V7)
+-- case
+step: expr -1 + 2
+expect: output contains 'non-numeric argument'
+expect: exit 2
+
+== rel-negative-right
+# src: rel compares numerically only when the right operand has no sign: 3 > -5 as strings
+-- case
+step: expr 3 '>' -5
+expect: output is '1\n'
+
+== rel-negative-left
+# src: the left operand may have a sign: -10 < 2 numerically
+-- case
+step: expr -10 '<' 2
+expect: output is '1\n'
+
+== too-many-groups
+# src: ematch: more than one \(
+-- case
+step: expr ab : '\(a\)\(b\)'
+expect: output contains "Too many '\\('s"
+expect: exit 2
+
+== re-error
+# src: errxx: a bad regular expression
+-- case
+step: expr a : '['
+expect: output contains 'RE error'
+expect: exit 2
+
+== re-error-range
+# src: errxx: an open \{
+-- case
+step: expr abc : 'x\{1'
+expect: output contains 'RE error'
+expect: exit 2
+
+== syntax-missing
+# src: yacc: an operator without its right operand
+-- case
+step: expr 1 +
+expect: output contains 'syntax error'
+expect: exit 2
+
+== syntax-none
+# src: no argument at all
+-- case
+step: expr
+expect: output contains 'syntax error'
+expect: exit 2
+
+== syntax-two
+# src: two operands without an operator
+-- case
+step: expr 1 2
+expect: output contains 'syntax error'
+expect: exit 2
