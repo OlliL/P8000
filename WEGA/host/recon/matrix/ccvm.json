@@ -1,5 +1,5 @@
 {
- "commit": "19b1acf8",
+ "commit": "1488116c",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -81,6 +81,11 @@
   "src/cmd/grep.o": {
    "OLD_D1S": {}
   },
+  "src/cmd/head.o": {
+   "OLD_D1S": {
+    "_copyout": 6
+   }
+  },
   "src/cmd/kdb.o": {
    "OLD_D1S": {}
   },
@@ -145,6 +150,11 @@
   "src/cmd/pr.o": {
    "OLD_D1S": {}
   },
+  "src/cmd/quot.o": {
+   "OLD_D1S": {
+    "_report": 9
+   }
+  },
   "src/cmd/remote/getfile.o": {
    "OLD_D1S": {}
   },
@@ -161,6 +171,9 @@
     "_mactrim": 4,
     "_scan": 4
    }
+  },
+  "src/cmd/strings.o": {
+   "OLD_D1S": {}
   },
   "src/cmd/tsort.o": {
    "OLD_D1S": {
@@ -179,6 +192,9 @@
    }
   },
   "src/cmd/who.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/whoami.o": {
    "OLD_D1S": {}
   }
  },

@@ -1,5 +1,5 @@
 {
- "commit": "19b1acf8",
+ "commit": "1488116c",
  "defined_not_used": [],
  "modules": {
   "src/cmd/backend/chrtab.o": {
@@ -10859,6 +10859,62 @@
    "OLD_D4R": {
     "_fread": 22,
     "_fwrite": 11
+   },
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/rindex/0_2.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {},
+   "OLD_D12K": {},
+   "OLD_D13": {},
+   "OLD_D16A": {},
+   "OLD_D18": {
+    "_rindex": 3
+   },
+   "OLD_D1R": {
+    "_rindex": 2
+   },
+   "OLD_D22": {},
+   "OLD_D23": {},
+   "OLD_D2A": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2O": {},
+   "OLD_D2P": {},
+   "OLD_D2PO": {},
+   "OLD_D2PT": {},
+   "OLD_D2Q": {},
+   "OLD_D2QO": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2V": {},
+   "OLD_D2W": {},
+   "OLD_D2W6": {},
+   "OLD_D2X": {},
+   "OLD_D3AW": {},
+   "OLD_D3J": {},
+   "OLD_D3KC": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_rindex": 2
    },
    "OLD_D5A": {},
    "OLD_D5G": {},

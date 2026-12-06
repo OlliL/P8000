@@ -1,5 +1,5 @@
 {
- "commit": "19b1acf8",
+ "commit": "1488116c",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcom.o": {
@@ -1518,6 +1518,27 @@
    },
    "OLD_D20": {},
    "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/look.o": {
+   "OLD_D1": {
+    "_canon": 4,
+    "_getword": 4,
+    "_main": 20
+   },
+   "OLD_D12": {
+    "(data)": 38
+   },
+   "OLD_D20": {},
+   "OLD_D3": {
+    "_canon": 2
+   },
    "OLD_D3B": {},
    "OLD_D3N": {},
    "OLD_D52": {},
@@ -5062,6 +5083,21 @@
   },
   "src/lib/oldlibc/putpwent/0_1.o": {
    "OLD_D1": {},
+   "OLD_D12": {},
+   "OLD_D20": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/lib/oldlibc/puts/0_2.o": {
+   "OLD_D1": {
+    "_puts": 4
+   },
    "OLD_D12": {},
    "OLD_D20": {},
    "OLD_D3": {},
