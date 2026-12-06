@@ -1,0 +1,35 @@
+# The cases of the corpus of users (compare/users/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/users.1, src = src/cmd/users.c (4BSD). A utmp record is 20 bytes: ut_line[8],
+# ut_name[8], ut_time (a long); the records of a case are one line of t.in (its newline is a short last record).
+
+== sorted
+# man: the names of the users in sorted order on one line; an empty name is no user
+console\000root\000\000\000\000\001\002\003\004tty1\000\000\000\000\000\000\000\000\000\000\000\000\001\002\003\004tty2\000\000\000\000olli\000\000\000\000\001\002\003\004tty3\000\000\000\000adm\000\000\000\000\000\001\002\003\004
+-- case
+step: users t.in
+expect: output is 'adm olli root\n'
+
+== eight-characters
+# src: a name of all eight characters (temp[NMAX] = 0 ends it)
+tty4\000\000\000\000abcdefgh\001\002\003\004tty5\000\000\000\000bin\000\000\000\000\000\001\002\003\004
+-- case
+step: users t.in
+expect: output is 'abcdefgh bin\n'
+
+== empty
+# src: no record: an empty line
+-- e
+-- case
+step: users e
+expect: output is '\n'
+
+== default
+# man: without a file /etc/utmp; the tree of the case has none: the message
+-- case
+step: users
+
+== cannot-open
+# src: the file cannot be opened (the message of who; exit(1), not checked: RC_UNDEFINED of corpus.py)
+-- case
+step: users nosuch
+expect: output contains 'who: cannot open utmp'

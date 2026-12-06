@@ -142,12 +142,12 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] rmchg (25488, E707) -- exact: System III sccs/src/rmchg.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; cdc and rmdel are links of it; corpus 8/8
 - [ ] prs (25864, E707) -- partial: System III sccs/src/prs.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; printflags open (popt keeps the _flsbuf block behind; findings.json); corpus 10/10
 - [x] admin (26502, E707) -- exact: System III sccs/src/admin.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 19/19
-- [ ] lpr (28762, E711)
+- [ ] lpr (28762, E711) -- a hard link of /usr/bin/nq (one inode), not System III's lpr: nq of WEGA's queuer (nq.c, acfdigest.c, icom.c, misc.c 11/18/83; ccvm, the shipped libc); nq.c has no known source (to be written from the binary as dqueuer), its three shared modules are in src/cmd/queuer
 - [x] get (30466, E707) -- exact: System III sccs/src/get.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, the shipped libPW, libc-v9 (07/83); corpus 16/16
 - [x] delta (32524, E707) -- exact: System III sccs/src/delta.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 11/11
 
 ### todo, a possible source in the archive (24: see "Templates in the unix-history-archive" below)
-- [ ] users (5844, E707) -> [3BSD](#3bsd)
+- [x] users (5844, E707) -> [3BSD](#3bsd) -- exact: 4BSD users.c (not 3BSD: temp[NMAX] = 0 in putline) with the WEGA sccsid in place of the Berkeley one, ccv0 ($(PLZ), oldv7), libc-v1; corpus 5/5
 - [ ] daytime (5940, E707) -> [2BSD](#2bsd)
 - [ ] getNAME (6196, E707) -> [3BSD](#3bsd)
 - [ ] talk (6766, E707) -> [4.2BSD](#42bsd)
