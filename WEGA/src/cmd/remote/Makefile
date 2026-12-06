@@ -53,13 +53,15 @@ crt0-remote.o crt0-putfile.o crt0-getfile.o: crt0-remote.s crt0-putfile.s crt0-g
 # /lib/libc.a that cc adds behind it (symbol redefined): libc-v14 has already given all of them
 local: local.c
 	$(CCVZ) -O $(SHIP) -o $@ local.c $(LIBC_V14)
-	@echo "Patching local with scratchfilename used in original cc (contains PID)"
-	@dd if=local of=local1 bs=1 count=9007 >/dev/null 2>&1
-	@/bin/echo -n '3998.' >>local1
-	@dd if=local of=local2 bs=1 skip=9012 >/dev/null 2>&1
-	@cat local2 >> local1
-	@mv local1 local
-	@rm local2
+	@if [ -z "$(SHIP)" ]; then \
+		echo "Patching local with scratchfilename used in original cc (contains PID)" ; \
+		dd if=local of=local1 bs=1 count=9007 >/dev/null 2>&1 ; \
+		/bin/echo -n '3998.' >>local1 ; \
+		dd if=local of=local2 bs=1 skip=9012 >/dev/null 2>&1 ; \
+		cat local2 >> local1 ; \
+		mv local1 local ; \
+		rm local2 ; \
+	fi
 
 # local is installed as it is: the original is not stripped
 install: $(PROGS)
