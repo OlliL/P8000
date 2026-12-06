@@ -1,0 +1,55 @@
+# The cases of the corpus of man (compare/man/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/man.1, src = src/cmd/man.c. man reads /usr/man of the root; -w prints the path only,
+# so most cases use it (no nroff, no /tmp/man). main ends without exit (RC_UNDEFINED).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== where
+# man: -w prints the path of the entry
+-- case
+step: man -w ls
+expect: output contains '/usr/man/man1/ls.1'
+
+== where-section
+# man: a section number in front of the name
+-- case
+step: man -w 2 read
+expect: output contains '/usr/man/man2/read.2'
+
+== where-two
+# src: several names
+-- case
+step: man -w cat ls
+expect: output contains 'cat.1'
+
+== where-section-M
+# src: the section M (sections 1, 6, M, 2, 3, 4, 5, 7 in this order without a section)
+-- case
+step: man -w M mount
+expect: output contains '/usr/man/'
+
+== where-search-order
+# src: without a section the first section of 16M23457 that has the entry
+-- case
+step: man -w chmod
+expect: output contains 'man1/chmod.1'
+
+== hard-copy
+# man: -h shows the formatted page with cat (nroff of the root formats it)
+-- case
+step: man -h echo
+expect: output contains 'ECHO'
+
+# ---- the messages ------------------------------------------------------------------------------------------------
+
+== not-found
+# src: no entry in any section
+-- case
+step: man -w nosuchentry
+expect: output contains "Manual entry for nosuchentry doesn't exist"
+
+== not-in-section
+# src: no entry in the section given
+-- case
+step: man -w 5 ls
+expect: output contains "Manual entry for ls doesn't exist in section 5"

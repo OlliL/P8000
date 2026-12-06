@@ -1,0 +1,160 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/usr/bin/man",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "man.c",
+   "orig": "0x0042",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "setsig": {
+   "file": "man.c",
+   "orig": "0x00ee",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x05a2"
+   ]
+  },
+  "ignsig": {
+   "file": "man.c",
+   "orig": "0x011a",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05a2"
+   ]
+  },
+  "cleanup": {
+   "file": "man.c",
+   "orig": "0x0134",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "mkcatdir": {
+   "file": "man.c",
+   "orig": "0x0144",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "options": {
+   "file": "man.c",
+   "orig": "0x01ea",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "for (c = *s++; c; c = *s++) with a switch whose default is the last case (the switch value stays in r2)"
+  },
+  "manual": {
+   "file": "man.c",
+   "orig": "0x02ac",
+   "size_orig": 352,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the loop over the sections (no section given): the original keeps the test at the head of the loop (testb c from the frame; the increment c = *s++ at the bottom, jr to the head; the entry jumps to the increment), ours is inverted by popt (the test behind the increment, testb rl3): 4 bytes. Tried: for (c = *s++; c; c = *s++), the same with c != 0, c != '\\0', *(s - 1), for (c = *s++; ; c = *s++) { if (c == 0) break; ..., while (c = *s++), while ((c = *s++) != 0), for (;;) { if ((c = *s++) == 0) break; ..., c = *s++; while (c) { ...; c = *s++; }, the section case behind the loop. popt (z21.c) inverts when the conditional jump at the head goes to the label right behind the back jump.",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "findpage": {
+   "file": "man.c",
+   "orig": "0x040c",
+   "size_orig": 406,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ac"
+   ]
+  },
+  "showcat": {
+   "file": "man.c",
+   "orig": "0x05a2",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ac"
+   ]
+  },
+  "mkcmd": {
+   "file": "man.c",
+   "orig": "0x0664",
+   "size_orig": 516,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ac",
+    "0x05a2"
+   ]
+  },
+  "mkpipes": {
+   "file": "man.c",
+   "orig": "0x0868",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ac",
+    "0x05a2"
+   ]
+  },
+  "runcmd": {
+   "file": "man.c",
+   "orig": "0x08d6",
+   "size_orig": 308,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ac",
+    "0x05a2",
+    "0x08d6"
+   ]
+  }
+ }
+}
