@@ -105,7 +105,8 @@ host: cat $Z8K_OVERLAY/etc/whois; cat $Z8K_OVERLAY/etc/owhois; ls $Z8K_OVERLAY/e
 expect: output contains 'wega:Super User:1234:::'
 
 == modify-fields
-# bin: "You cannot modify the login name field", "%s: not a valid field", "Huh??", an empty value, Misc with blanks
+# bin: "You cannot modify the login name field", "%s: not a valid field" (the original prints it without its argument:
+# fixed under -DSHIPPED, KNOWLEDGE.md), "Huh??", an empty value, Misc with blanks
 -- in
 maybe
 n
@@ -122,6 +123,7 @@ host: printf 'wega:Super User:100::adm:old\n' > $Z8K_OVERLAY/etc/whois
 step: whois -m
 stdin: in
 host: cat $Z8K_OVERLAY/etc/whois
+fixed: output '@\264ga: not a valid field' 'x: not a valid field'
 
 == modify-new
 # bin: the caller is not in the data base: "You don't exist in the whois database", "Would you like to be added", yes

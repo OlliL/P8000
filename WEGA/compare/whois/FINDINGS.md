@@ -14,7 +14,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 | hasmeta | 0x00e2 |  | the parameter stays in its frame word and is copied into a register local (q = s) |
 | copy | 0x010c |  |  |
 | cpfile | 0x012a |  | quirk: the message of an output error passes the FILE pointer for %s |
-| modify | 0x021c |  | the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: "%s: not a valid field" and "%s: ambiguous field name" are printed without an argument (the %s prints what r6 holds); a caller without a passwd line only gets "The password file says you don't exist" (no newline) and goes on; at the end of the standard input the loop asks "OK?" for ever |
+| modify | 0x021c |  | the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: "%s: not a valid field" and "%s: ambiguous field name" are printed without an argument (the %s prints what r6 holds; fixed under -DSHIPPED: the word typed, KNOWLEDGE.md); a caller without a passwd line only gets "The password file says you don't exist" (no newline) and goes on; at the end of the standard input the loop asks "OK?" for ever |
 | init | 0x0434 |  | open (vm words, OLDCC.md, "vm"): ccvm gives this function's register locals other unused frame words than the original; which ones depends on the symbol entries made before it. Real builds with N extra `extern int` lines at the top: N = 8 fixes init and setfield, 11 more in front of update fix update; no plain form with that many entries found yet |
 | dirname | 0x0538 |  |  |
 | prentry | 0x05ae |  |  |

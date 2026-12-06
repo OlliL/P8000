@@ -92,7 +92,7 @@
    "callers": [
     "0x0b42"
    ],
-   "note": "the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: \"%s: not a valid field\" and \"%s: ambiguous field name\" are printed without an argument (the %s prints what r6 holds); a caller without a passwd line only gets \"The password file says you don't exist\" (no newline) and goes on; at the end of the standard input the loop asks \"OK?\" for ever",
+   "note": "the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: \"%s: not a valid field\" and \"%s: ambiguous field name\" are printed without an argument (the %s prints what r6 holds; fixed under -DSHIPPED: the word typed, KNOWLEDGE.md); a caller without a passwd line only gets \"The password file says you don't exist\" (no newline) and goes on; at the end of the standard input the loop asks \"OK?\" for ever",
    "symptoms": [
     "S-POPT-MOVE",
     "S-QUIRK"

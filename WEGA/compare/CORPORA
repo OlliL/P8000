@@ -297,6 +297,7 @@ getNAME
 talk
 apropos
 whoami
+ctags
 whois
 sed
 head

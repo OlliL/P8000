@@ -173,16 +173,27 @@ modify()
 			if (getline(&line, stdin) == 0)
 				continue;
 			n = which(line, fields);
+#ifdef SHIPPED
+			/* the original prints these without the argument: %s is what r6 holds */
+			if (n == -1)
+				printf("%s: not a valid field\n", line);
+			else if (n == -2)
+				printf("%s: ambiguous field name\n", line);
+#endif
 			cfree(line);
 			switch (n) {
 			case -1:
+#ifndef SHIPPED
 				printf("%s: not a valid field\n");
+#endif
 				break;
 			case LOGIN:
 				warning('s', "You cannot modify the login name field");
 				break;
 			case -2:
+#ifndef SHIPPED
 				printf("%s: ambiguous field name\n");
+#endif
 				break;
 			default:
 				printf("\n%-20s", fields[n]);

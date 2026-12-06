@@ -1,0 +1,125 @@
+# The cases of the corpus of ctags (compare/ctags/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/ctags.1,
+# src = src/cmd/ctags/ctags.c (3BSD), ftags.lex (the Fortran and Ratfor files: names ending in .f or .r). The output is the
+# file tags: name, file, the search pattern ?^line$? (the line up to 50 characters, ? ends it).
+
+== c
+# man: the functions of C files, sorted; main gets the name M and the file name without .c
+-- a.c
+#include <stdio.h>
+int	count;
+static char *
+lookup(name)
+char *name;
+{
+	return (name);
+}
+main(argc, argv)
+{
+	exit(compute(1));
+}
+compute(x)
+	int x;
+{ return x; }
+#define	MAX(a, b)	((a) > (b) ? (a) : (b))
+struct s { int a; } f2() { }
+-- case
+step: ctags a.c
+host: cat tags
+
+== several
+# man: several files; a name in two files: a warning, both entries; twice in one file: the second is ignored
+-- a.c
+foo()
+{
+}
+bar()
+{
+}
+foo()
+{
+}
+-- b.c
+foo(x)
+{
+}
+-- case
+step: ctags a.c b.c
+host: cat tags
+step: ctags -w a.c b.c
+host: cat tags
+
+== append
+# man: -a appends to tags; -u updates the entries of the files named (mv, fgrep, sort by system)
+-- a.c
+alpha()
+{
+}
+-- b.c
+beta()
+{
+}
+-- case
+step: ctags a.c
+step: ctags -a b.c
+host: cat tags
+host: printf 'gamma()\n{\n}\n' > a.c
+step: ctags -u a.c
+host: cat tags
+
+== usage
+# src: no file, a bad flag; a file that does not open (perror, the others go on)
+-- a.c
+f()
+{
+}
+-- case
+step: ctags
+step: ctags -x a.c
+step: ctags nosuch.c a.c
+host: cat tags
+
+== fortran
+# src (ftags.lex): program, subroutine, function and the typed functions (integer, real, complex, character, logical with
+# *n of one to three digits, double precision with one blank at most), upper or lower case, blanks in front and behind
+-- a.f
+      PROGRAM MAIN
+      subroutine sub1(a, b)
+      SUBROUTINE SUB2
+      function fun1(x)
+      INTEGER FUNCTION IFUN(X)
+      integer*4 function ifun4(x)
+      real*8   function rfun(x)
+      COMPLEX FUNCTION CFUN(Z)
+      character*16 function cfun16(s)
+      LOGICAL*1 FUNCTION LFUN()
+      double precision function dfun(x)
+      DOUBLEPRECISION FUNCTION DFUN2(X)
+      call sub1(1, 2)
+      x = fun1(2.0)
+      end
+-- case
+step: ctags a.f
+host: cat tags
+
+== ratfor
+# src: a name ending in .r is scanned as Fortran too; other names as C
+-- a.r
+	subroutine rsub(x)
+	function rfun(x)
+-- b.for
+      subroutine nothere
+-- case
+step: ctags a.r b.for
+host: cat tags
+
+== fortran-odd
+# src (ftags.lex): a keyword without a name on its line: the scanner waits for the name on the next line (the newline is
+# put out on the standard output); mixed case is no keyword; a line longer than the buffer: "Warning: string too long"
+-- a.f
+      subroutine
+     &  late(x)
+      Subroutine mixed
+      subroutine longname(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)
+-- case
+step: ctags a.f
+host: cat tags

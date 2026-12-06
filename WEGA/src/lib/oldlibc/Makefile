@@ -110,6 +110,8 @@
 #              setgid added, gets 0_1 moved in front of ungetc (no v9 user forces that order; 2026-12-06)
 #              look /usr/bin/look (04/83): puts 0_2 (puts.c of ../libc by ccv1; 0_1 is ccv0p) behind ffltioc added
 #              (no other v9 user links puts; 2026-12-06)
+#              ctags /usr/bin/ctags (03/83): system 0_2 behind rdwr 0_2 (in front of fopen) added (no other v9 user
+#              links system; 2026-12-06)
 #   libc-v10.a write, rmdir (01/05/83); acctdisk, accton (01/04/83): scanf 0_1, doscan 0_3 behind fopen, ungetc 0_2
 #              behind ffltioc, ctype_ behind isatty, tolower 0_1 behind stty, strncpy 0_3 in front of strrchr, acct
 #              behind access, getuid behind fstat, setuid behind read added; write, rmdir stay byte-identical (owner
@@ -295,7 +297,7 @@ LIBv8 = ../libc/build/nonseg/freopen.o ../libc/build/nonseg/fopen.o ../libc/buil
 ../libc-v8.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv8)
 
-LIBv9 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwent/0_1.o getopt/0_1.o fputc/0_1.o fltioc/0_3.o ../libc/build/nonseg/freopen.o fgets/0_1.o fputs/0_2.o fseek/0_1.o ftell/0_3.o ../libc/build/nonseg/rew.o rdwr/0_2.o ../libc/build/nonseg/fopen.o fdopen/0_3.o \
+LIBv9 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwent/0_1.o getopt/0_1.o fputc/0_1.o fltioc/0_3.o ../libc/build/nonseg/freopen.o fgets/0_1.o fputs/0_2.o fseek/0_1.o ftell/0_3.o ../libc/build/nonseg/rew.o rdwr/0_2.o system/0_2.o ../libc/build/nonseg/fopen.o fdopen/0_3.o \
 	 ../libc/build/nonseg/scanf.o doscan/0_1.o printf/0_6.o doprnt/0_6.o ../libc/build/nonseg/ffltioc.o puts/0_2.o gets/0_1.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ../libc/build/nonseg/ecvt.o ../libc/build/nonseg/pow10.o \
 	 filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o data/0_1.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o \
 	 ../libc/build/nonseg/execlp.o execvp/0_2.o getenv/0_2.o perror/0_2.o ../libc/build/nonseg/sleep.o ../libc/build/nonseg/abort.o ttyname/0_2.o atoi/0_2.o atol/0_1.o ../libc/build/nonseg/fakcu.o cnvt/0_1.o \

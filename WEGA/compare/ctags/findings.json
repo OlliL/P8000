@@ -1,0 +1,238 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/ctags",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "ctags.c",
+   "orig": "0x0042",
+   "size_orig": 358,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "3BSD main with the changes of Zilog: \"Usage: ctags [-awu]\", the fgrep line of -u without blanks (as 4BSD), fclose and \"mv %s OTAGS ; sort OTAGS > %s ; rm OTAGS\" for -u at the end"
+  },
+  "init": {
+   "file": "ctags.c",
+   "orig": "0x01a8",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "find_funcs": {
+   "file": "ctags.c",
+   "orig": "0x023a",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "3BSD find_funcs with the Fortran branch (isfortran: F_funcs, else C_funcs); the names of isfortran, F_funcs, pfnote guessed (4BSD has pfnote)"
+  },
+  "isfortran": {
+   "file": "ctags.c",
+   "orig": "0x029e",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x023a"
+   ]
+  },
+  "F_funcs": {
+   "file": "ctags.c",
+   "orig": "0x02f4",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x023a"
+   ]
+  },
+  "pfnote": {
+   "file": "ctags.c",
+   "orig": "0x0302",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "quirk: the pattern is copied twice (strcpy, then a loop that copies it again to find its end for the $)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "C_funcs": {
+   "file": "ctags.c",
+   "orig": "0x03d4",
+   "size_orig": 790,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x023a"
+   ]
+  },
+  "start_func": {
+   "file": "ctags.c",
+   "orig": "0x06ea",
+   "size_orig": 418,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03d4"
+   ]
+  },
+  "add_func": {
+   "file": "ctags.c",
+   "orig": "0x088c",
+   "size_orig": 540,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03d4"
+   ],
+   "note": "the message of a failed calloc goes to stderr as \"ctags: too many functions to sort\" (3BSD: printf)"
+  },
+  "free_tree": {
+   "file": "ctags.c",
+   "orig": "0x0aa8",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x088c",
+    "0x0aa8"
+   ]
+  },
+  "add_node": {
+   "file": "ctags.c",
+   "orig": "0x0ad8",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x088c",
+    "0x0ad8"
+   ]
+  },
+  "put_funcs": {
+   "file": "ctags.c",
+   "orig": "0x0bd0",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x088c",
+    "0x0bd0"
+   ]
+  },
+  "yylex": {
+   "file": "ftags.lex",
+   "orig": "0x0c2c",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02f4"
+   ],
+   "note": "ftags.lex written from the lex tables of the binary (the DFA decoded and compared state by state, 283 states); the BEGIN FUNC in front of the rules shares its code with the end of the last action. Quirk: a keyword line without a name leaves the scanner in NAME: the newline is not matched (lex puts it out on stdout) and the name comes from the next line, the pattern joins both lines",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "append": {
+   "file": "ftags.lex",
+   "orig": "0x0ce4",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "names of ftags.lex guessed (fline: line is the buffer of ctags.c, whose `char line[4096]` lies in the bss)"
+  },
+  "yylook": {
+   "file": "ftags.lex",
+   "orig": "0x0d5e",
+   "size_orig": 994,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c2c"
+   ]
+  },
+  "yyback": {
+   "file": "ftags.lex",
+   "orig": "0x1140",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0d5e"
+   ]
+  },
+  "yyinput": {
+   "file": "ftags.lex",
+   "orig": "0x1168",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "yyoutput": {
+   "file": "ftags.lex",
+   "orig": "0x11d4",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "yyunput": {
+   "file": "ftags.lex",
+   "orig": "0x1210",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "yywrap": {
+   "file": "yywrap.c",
+   "orig": "0x1234",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ }
+}

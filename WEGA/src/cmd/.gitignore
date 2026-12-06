@@ -126,6 +126,8 @@
 /pburn/*/pburn
 /cc/popt/build/*/popt
 /cc/popt/build/*/spopt
+/ctags/ctags
+/ctags/ftags.c
 /sed/sed
 /units/units
 /sld/sld

@@ -10,8 +10,8 @@ th=`cd \`dirname $0\` && pwd`
 printf '#!/bin/sh\nGUESTENV_HERE=%s\n. %s/guestenv.sh\nexec %s "$@"\n' $th $th $emu > $d/emu
 chmod +x $d/emu
 emu=`cd $d && pwd`/emu
-for t in cc scc cas as ld sld gld ar yacc chkout; do
-	case $t in yacc) g=/usr/bin/$t ;; *) g=/bin/$t ;; esac
+for t in cc scc cas as ld sld gld ar yacc lex chkout; do
+	case $t in yacc|lex) g=/usr/bin/$t ;; *) g=/bin/$t ;; esac
 	case $t in
 	# chkout writes the time of the checkout into ver.c ($D$): the kernel's date as in the shipped wega, 10.03.1989 09:57:01 (guest zone EST)
 	# (the clock of a machine of its own: z8k-emu Z8K_MACHINE, a description with "time"; nothing is written there)
