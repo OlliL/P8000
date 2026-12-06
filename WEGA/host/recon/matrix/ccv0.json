@@ -1,5 +1,5 @@
 {
- "commit": "1235059a",
+ "commit": "19b1acf8",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/copyn.o": {
@@ -1552,6 +1552,108 @@
    "OLD_D6T": {},
    "OLD_D8L": {}
   },
+  "src/cmd/deroff.o": {
+   "OLD_CAS": {
+    "_comline": 314
+   },
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 106
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_fatal": 1,
+    "_main": 19,
+    "_putmac": 22,
+    "_putwords": 23,
+    "_regline": 28,
+    "_sdis": 66
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_comline": 263,
+    "_eof": 3,
+    "_opn": 4,
+    "_skeqn": 20
+   },
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_backsl": 97,
+    "_eqn": 68,
+    "_macro": 47,
+    "_main": 4,
+    "_regline": 6
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_backsl": 50,
+    "_comline": 200,
+    "_eof": 17,
+    "_eqn": 65,
+    "_getfname": 15,
+    "_macro": 30,
+    "_main": 6,
+    "_putmac": 24,
+    "_putwords": 13,
+    "_regline": 15,
+    "_sce": 50,
+    "_sdis": 35,
+    "_skeqn": 15,
+    "_stbl": 50,
+    "_tbl": 10,
+    "_work": 5
+   },
+   "OLD_D2T": {
+    "_backsl": 95,
+    "_main": 4
+   },
+   "OLD_D2W": {
+    "_copys": 3,
+    "_putmac": 8,
+    "_putwords": 4
+   },
+   "OLD_D3AR": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_copys": 5,
+    "_opn": 6,
+    "_putmac": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
+   "OLD_D6C": {
+    "(data)": 93,
+    "_comline": 35,
+    "_main": 34,
+    "_sdis": 13,
+    "_stbl": 5
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_backsl": 2
+   },
+   "OLD_D6S": {},
+   "OLD_D6T": {
+    "_backsl": 74
+   },
+   "OLD_D8L": {}
+  },
   "src/cmd/diff3prog.o": {
    "OLD_CAS": {},
    "OLD_D10": {},
@@ -2406,6 +2508,237 @@
    "OLD_D6T": {},
    "OLD_D8L": {}
   },
+  "src/cmd/m4/m4.o": {
+   "OLD_CAS": {
+    "_expand": 99,
+    "_main": 105
+   },
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 280
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_ctoi": 1,
+    "_delexit": 12,
+    "_dodef": 5,
+    "_dodiv": 8,
+    "_dodivnum": 1,
+    "_dodnl": 7,
+    "_dodump": 8,
+    "_doeval": 4,
+    "_doif": 7,
+    "_doifdef": 5,
+    "_doincl": 6,
+    "_doincr": 2,
+    "_doindex": 2,
+    "_dolen": 1,
+    "_domake": 2,
+    "_doshift": 1,
+    "_dosubstr": 6,
+    "_dosyscmd": 2,
+    "_dotransl": 16,
+    "_doundef": 7,
+    "_doundiv": 25,
+    "_expand": 46,
+    "_install": 4,
+    "_lookup": 8,
+    "_main": 83,
+    "_pbstr": 6,
+    "_putnum": 6,
+    "_puttok": 11,
+    "_strindex": 8
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_ctoi": 2,
+    "_ctol": 4,
+    "_install": 4,
+    "_lookup": 2,
+    "_max": 2,
+    "_min": 2,
+    "_strindex": 4
+   },
+   "OLD_D2C": {
+    "_ctoi": 1,
+    "_dodef": 7,
+    "_doifdef": 6,
+    "_doincl": 7,
+    "_doincr": 3,
+    "_doindex": 3,
+    "_dolen": 2,
+    "_domake": 3,
+    "_dosubstr": 6,
+    "_dosyscmd": 3,
+    "_dotransl": 17,
+    "_doundef": 8,
+    "_expand": 105,
+    "_install": 4
+   },
+   "OLD_D2F": {
+    "_putnum": 2
+   },
+   "OLD_D2G": {
+    "_docq": 2
+   },
+   "OLD_D2L": {
+    "_docq": 2,
+    "_dodiv": 3
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_delexit": 9,
+    "_docq": 22,
+    "_dodef": 16,
+    "_dodnl": 18,
+    "_dodump": 7,
+    "_doerrp": 16,
+    "_doeval": 4,
+    "_doifdef": 9,
+    "_doincl": 11,
+    "_doincr": 3,
+    "_doindex": 5,
+    "_dolen": 2,
+    "_domake": 3,
+    "_dosubstr": 10,
+    "_dosyscmd": 3,
+    "_dotransl": 18,
+    "_doundef": 8,
+    "_doundiv": 46,
+    "_lookup": 4,
+    "_main": 203,
+    "_puttok": 13,
+    "_strindex": 4
+   },
+   "OLD_D2T": {
+    "_docq": 2
+   },
+   "OLD_D2W": {
+    "_copy": 3,
+    "_doindex": 4,
+    "_dolen": 4,
+    "_puttok": 4
+   },
+   "OLD_D3AR": {
+    "_doerrp": 8
+   },
+   "OLD_D3J": {
+    "_dodef": 4,
+    "_expand": 104
+   },
+   "OLD_D3K2": {},
+   "OLD_D3P": {
+    "_max": 4,
+    "_min": 4
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {
+    "_copy": 5,
+    "_ctol": 8,
+    "_dodiv": 4,
+    "_doif": 4,
+    "_expand": 4,
+    "_pbstr": 4
+   },
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/m4/m4y.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 97
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_peek": 3
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_peek": 2,
+    "_yylex": 21,
+    "_yyparse": 4
+   },
+   "OLD_D2C": {},
+   "OLD_D2F": {
+    "_peek": 2
+   },
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_yylex": 17,
+    "_yyparse": 104
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {
+    "_yylex": 2
+   },
+   "OLD_D2P": {
+    "_yyparse": 48
+   },
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_peek": 3,
+    "_yylex": 23,
+    "_yyparse": 60
+   },
+   "OLD_D2T": {
+    "_yylex": 19,
+    "_yyparse": 63
+   },
+   "OLD_D2W": {
+    "_yylex": 4,
+    "_yyparse": 15
+   },
+   "OLD_D3AR": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {
+    "_peek": 3
+   },
+   "OLD_D3P": {
+    "_peek": 4
+   },
+   "OLD_D4O": {
+    "_peek": 1
+   },
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_yylex": 2
+   },
+   "OLD_D6S": {},
+   "OLD_D6T": {
+    "_yylex": 16
+   },
+   "OLD_D8L": {}
+  },
   "src/cmd/makekey.o": {
    "OLD_CAS": {},
    "OLD_D10": {},
@@ -2724,6 +3057,111 @@
    "OLD_D6T": {},
    "OLD_D8L": {}
   },
+  "src/cmd/ptx.o": {
+   "OLD_CAS": {
+    "_cmpline": 11,
+    "_getsort": 21,
+    "_main": 23
+   },
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 276
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_cmpline": 18,
+    "_cmpword": 8,
+    "_diag": 1,
+    "_hash": 11,
+    "_ltrim": 9,
+    "_msg": 1,
+    "_putline": 15,
+    "_putout": 5,
+    "_rtrim": 9,
+    "_storeh": 8
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {
+    "_getsort": 23
+   },
+   "OLD_D1R": {
+    "_cmpword": 2,
+    "_getline": 4,
+    "_hash": 2,
+    "_ltrim": 2,
+    "_rtrim": 2,
+    "_storeh": 2
+   },
+   "OLD_D2C": {
+    "_diag": 2
+   },
+   "OLD_D2F": {
+    "_getsort": 6,
+    "_ltrim": 3,
+    "_rtrim": 2
+   },
+   "OLD_D2G": {
+    "_main": 3
+   },
+   "OLD_D2L": {
+    "_getline": 5,
+    "_getsort": 10,
+    "_hash": 13,
+    "_main": 64
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {
+    "_main": 3
+   },
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_cmpline": 20,
+    "_cmpword": 6,
+    "_getline": 18,
+    "_getsort": 17,
+    "_hash": 12,
+    "_ltrim": 9,
+    "_main": 64,
+    "_putline": 44,
+    "_putout": 11,
+    "_rtrim": 9
+   },
+   "OLD_D2T": {
+    "_getline": 5,
+    "_getsort": 10,
+    "_main": 64
+   },
+   "OLD_D2W": {
+    "_getsort": 4,
+    "_putline": 8,
+    "_putout": 4
+   },
+   "OLD_D3AR": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
+   "OLD_D6C": {
+    "(data)": 242,
+    "_getsort": 68
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
   "src/cmd/pwck.o": {
    "OLD_CAS": {},
    "OLD_D10": {},
@@ -2890,6 +3328,101 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/sdiff.o": {
+   "OLD_CAS": {
+    "_main": 56
+   },
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 303
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_cmd": 16,
+    "_cpp": 4,
+    "_edit": 5,
+    "_error": 3,
+    "_filename": 19,
+    "_getlen": 9,
+    "_main": 60,
+    "_putline": 5,
+    "_putmid": 2
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_cmd": 2,
+    "_filename": 4,
+    "_getlen": 2
+   },
+   "OLD_D2C": {
+    "_cmd": 21,
+    "_cpp": 4
+   },
+   "OLD_D2F": {
+    "_cmd": 8,
+    "_edit": 5,
+    "_putline": 3
+   },
+   "OLD_D2G": {
+    "_main": 58
+   },
+   "OLD_D2L": {
+    "_cmd": 4,
+    "_cmdin": 24,
+    "_main": 65
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_cmd": 36,
+    "_cmdin": 18,
+    "_filename": 21,
+    "_getlen": 3,
+    "_main": 57,
+    "_putline": 11
+   },
+   "OLD_D2T": {
+    "_cmdin": 26,
+    "_main": 65
+   },
+   "OLD_D2W": {
+    "_filename": 6,
+    "_main": 4,
+    "_putline": 4
+   },
+   "OLD_D3AR": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
+   "OLD_D6C": {
+    "(data)": 282,
+    "_error": 1,
+    "_main": 310
+   },
+   "OLD_D6D": {},
+   "OLD_D6R": {
+    "_cmdin": 2
+   },
+   "OLD_D6S": {},
+   "OLD_D6T": {
+    "_cmdin": 13
+   },
    "OLD_D8L": {}
   },
   "src/cmd/sleep.o": {
@@ -3629,6 +4162,61 @@
    "OLD_D2QI": {},
    "OLD_D2R": {
     "_main": 2
+   },
+   "OLD_D2T": {},
+   "OLD_D2W": {},
+   "OLD_D3AR": {},
+   "OLD_D3J": {},
+   "OLD_D3K2": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/users.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 20
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_main": 6,
+    "_scmp": 1,
+    "_summary": 5
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_scmp": 2
+   },
+   "OLD_D2C": {
+    "_scmp": 4
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2P": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {
+    "_putline": 2,
+    "_scmp": 4
    },
    "OLD_D2T": {},
    "OLD_D2W": {},

@@ -1,5 +1,5 @@
 {
- "commit": "1235059a",
+ "commit": "19b1acf8",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -23,6 +23,12 @@
     "_missdir": 4
    }
   },
+  "src/cmd/csplit.o": {
+   "OLD_D1S": {
+    "_fatal": 4,
+    "_re_arg": 8
+   }
+  },
   "src/cmd/diff.o": {
    "OLD_D1S": {
     "_equiv": 2,
@@ -40,6 +46,15 @@
     "_notin": 2,
     "_yyparse": 4
    }
+  },
+  "src/cmd/expr.o": {
+   "OLD_D1S": {
+    "_compile": 51,
+    "_step": 4
+   }
+  },
+  "src/cmd/fgrep.o": {
+   "OLD_D1S": {}
   },
   "src/cmd/fsck.o": {
    "OLD_D1S": {
@@ -147,10 +162,20 @@
     "_scan": 4
    }
   },
+  "src/cmd/tsort.o": {
+   "OLD_D1S": {
+    "_findloop": 4
+   }
+  },
   "src/cmd/ttyconfig.o": {
    "OLD_D1S": {
     "_lookup": 7,
     "_readdev": 8
+   }
+  },
+  "src/cmd/uniq.o": {
+   "OLD_D1S": {
+    "_skip": 2
    }
   },
   "src/cmd/who.o": {

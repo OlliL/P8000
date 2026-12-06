@@ -1,10 +1,10 @@
 {
- "commit": "1235059a",
+ "commit": "19b1acf8",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/o1/cat.o": {
    "OLD_D1": {
-    "_cat": 7
+    "__cat": 12
    },
    "OLD_D12": {},
    "OLD_D14L": {},
@@ -101,16 +101,18 @@
   },
   "src/cmd/acct/lib/o1/regcmp.o": {
    "OLD_D1": {
-    "_regcmp": 73
+    "_regcmp": 75
    },
    "OLD_D12": {},
    "OLD_D14L": {
-    "_regcmp": 148
+    "_regcmp": 162
    },
    "OLD_D14Q": {
     "(error)": 0
    },
-   "OLD_D3": {},
+   "OLD_D3": {
+    "_regcmp": 2
+   },
    "OLD_D3O": {},
    "OLD_D67": {},
    "OLD_D67S": {},
@@ -121,9 +123,11 @@
     "___advance": 45,
     "___cclass": 19,
     "___execute": 21,
-    "_regex": 4
+    "__zregex": 4
    },
-   "OLD_D12": {},
+   "OLD_D12": {
+    "(data)": 40
+   },
    "OLD_D14L": {
     "___advance": 121
    },
@@ -135,7 +139,7 @@
    "OLD_D67": {},
    "OLD_D67S": {},
    "OLD_D8L": {
-    "___advance": 26
+    "___advance": 18
    }
   },
   "src/cmd/acct/lib/o1/substr.o": {
@@ -178,6 +182,29 @@
     "_uidtonam": 4
    },
    "OLD_D12": {},
+   "OLD_D14L": {},
+   "OLD_D14Q": {},
+   "OLD_D3": {},
+   "OLD_D3O": {},
+   "OLD_D67": {},
+   "OLD_D67S": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/error/errorsubr.o": {
+   "OLD_D1": {
+    "_arrayify": 8,
+    "_persperdexplode": 8,
+    "_position": 2,
+    "_printerrors": 4,
+    "_qpersperdexplode": 8,
+    "_substitute": 4,
+    "_wordvbuild": 36,
+    "_wordvcmp": 5,
+    "_wordvsplice": 10
+   },
+   "OLD_D12": {
+    "(data)": 96
+   },
    "OLD_D14L": {},
    "OLD_D14Q": {},
    "OLD_D3": {},

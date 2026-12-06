@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 91 | 8 | 2 | 1 | 43 |
+| [usr/bin](#usr-bin) | 145 | 92 | 8 | 2 | 1 | 42 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1133 | 8 | 2 | 2 | 52 |
+| **all** | 1197 | 1134 | 8 | 2 | 2 | 51 |
 
 <a id="root"></a>
 ## root
@@ -400,7 +400,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/uniq` | binary E707 | `src/cmd/uniq.c` | exact | ccvm | libc.a |
 | `usr/bin/units` | binary E707 | `src/cmd/units` | partial | ccv1l | libc-v3.a |
 | `usr/bin/unpack` | binary E707 | `src/cmd/unpack.c` | exact | ccv0p | libc-v1.a |
-| `usr/bin/users` | binary E707 | - | todo | D12 -, D1 tight | - |
+| `usr/bin/users` | binary E707 | `src/cmd/users.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/val` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/vls` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/vnews` | binary E707 | - | todo | D12 old, D1 tight | - |

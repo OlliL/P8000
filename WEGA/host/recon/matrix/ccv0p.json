@@ -1,5 +1,5 @@
 {
- "commit": "1235059a",
+ "commit": "19b1acf8",
  "defined_not_used": [],
  "modules": {
   "src/cmd/backend/chrtab.o": {
@@ -8420,6 +8420,103 @@
    },
    "OLD_D8L": {}
   },
+  "src/cmd/pack.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {
+    "_output": 24,
+    "_packfile": 26
+   },
+   "OLD_D12": {
+    "(data)": 255
+   },
+   "OLD_D12K": {},
+   "OLD_D13": {},
+   "OLD_D16A": {},
+   "OLD_D18": {
+    "_heapify": 6,
+    "_input": 8
+   },
+   "OLD_D1R": {
+    "_input": 4,
+    "_main": 4,
+    "_output": 4
+   },
+   "OLD_D22": {
+    "_main": 63
+   },
+   "OLD_D23": {},
+   "OLD_D2A": {},
+   "OLD_D2C": {},
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_packfile": 24
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {
+    "_heapify": 7,
+    "_packfile": 4
+   },
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2O": {
+    "_heapify": 2
+   },
+   "OLD_D2P": {
+    "_heapify": 4,
+    "_output": 3,
+    "_packfile": 48
+   },
+   "OLD_D2PO": {
+    "_packfile": 9
+   },
+   "OLD_D2PT": {},
+   "OLD_D2Q": {
+    "_heapify": 2,
+    "_output": 3,
+    "_packfile": 7
+   },
+   "OLD_D2QO": {},
+   "OLD_D2R": {
+    "_heapify": 7,
+    "_main": 27,
+    "_output": 28,
+    "_packfile": 11
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {
+    "_packfile": 5
+   },
+   "OLD_D2V": {
+    "_main": 9
+   },
+   "OLD_D2W": {
+    "_heapify": 17,
+    "_input": 5,
+    "_output": 6,
+    "_packfile": 39
+   },
+   "OLD_D2W6": {
+    "_heapify": 2
+   },
+   "OLD_D2X": {},
+   "OLD_D3AW": {},
+   "OLD_D3J": {},
+   "OLD_D3KC": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
   "src/cmd/pcat.o": {
    "OLD_CAS": {},
    "OLD_D10": {
@@ -8489,6 +8586,93 @@
    "OLD_D5A": {},
    "OLD_D5G": {},
    "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/prof.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 111
+   },
+   "OLD_D12K": {},
+   "OLD_D13": {},
+   "OLD_D16A": {},
+   "OLD_D18": {},
+   "OLD_D1R": {
+    "_max": 2,
+    "_min": 2,
+    "_timcmp": 2,
+    "_valcmp": 2
+   },
+   "OLD_D22": {
+    "_main": 91,
+    "_timcmp": 6
+   },
+   "OLD_D23": {},
+   "OLD_D2A": {},
+   "OLD_D2C": {
+    "_timcmp": 2
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_main": 2
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {
+    "_main": 16
+   },
+   "OLD_D2MO": {},
+   "OLD_D2N": {
+    "_main": 4
+   },
+   "OLD_D2O": {},
+   "OLD_D2P": {
+    "_main": 8
+   },
+   "OLD_D2PO": {},
+   "OLD_D2PT": {},
+   "OLD_D2Q": {
+    "_main": 7
+   },
+   "OLD_D2QO": {},
+   "OLD_D2R": {
+    "_main": 86,
+    "_timcmp": 2,
+    "_valcmp": 4
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {},
+   "OLD_D2V": {},
+   "OLD_D2W": {
+    "_main": 44
+   },
+   "OLD_D2W6": {
+    "_main": 3
+   },
+   "OLD_D2X": {},
+   "OLD_D3AW": {},
+   "OLD_D3J": {},
+   "OLD_D3KC": {
+    "_main": 12
+   },
+   "OLD_D3P": {
+    "_max": 4,
+    "_min": 4
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5S": {
+    "_main": 27
+   },
    "OLD_D5T": {},
    "OLD_D6C": {},
    "OLD_D6D": {},
