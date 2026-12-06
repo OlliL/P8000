@@ -1,0 +1,269 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/sed",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "sed0.c",
+   "orig": "0x0042",
+   "size_orig": 466,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "fcomp": {
+   "file": "sed0.c",
+   "orig": "0x0214",
+   "size_orig": 2634,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "`int rline(), cmp();` in front of main (two forward declarations of functions fcomp calls first): the two entries give the frame words of ccvm (OLDCC.md, vm); a guess among equivalent forms with two entries",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
+  },
+  "compsub": {
+   "file": "sed0.c",
+   "orig": "0x0c5e",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "rline": {
+   "file": "sed0.c",
+   "orig": "0x0cc4",
+   "size_orig": 314,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0214"
+   ]
+  },
+  "address": {
+   "file": "sed0.c",
+   "orig": "0x0dfe",
+   "size_orig": 276,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0214"
+   ]
+  },
+  "cmp": {
+   "file": "sed0.c",
+   "orig": "0x0f12",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "text": {
+   "file": "sed0.c",
+   "orig": "0x0f38",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "search": {
+   "file": "sed0.c",
+   "orig": "0x0f6e",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "dechain": {
+   "file": "sed0.c",
+   "orig": "0x0fa4",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ycomp": {
+   "file": "sed0.c",
+   "orig": "0x102c",
+   "size_orig": 242,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "compile": {
+   "file": "sed1.c",
+   "orig": "0x111e",
+   "size_orig": 960,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2356"
+   ]
+  },
+  "step": {
+   "file": "sed1.c",
+   "orig": "0x14de",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1a68"
+   ]
+  },
+  "advance": {
+   "file": "sed1.c",
+   "orig": "0x1548",
+   "size_orig": 704,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x14de"
+   ]
+  },
+  "getrnge": {
+   "file": "sed1.c",
+   "orig": "0x1808",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ecmp": {
+   "file": "sed1.c",
+   "orig": "0x1842",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "execute": {
+   "file": "sed1.c",
+   "orig": "0x1878",
+   "size_orig": 496,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
+  },
+  "match": {
+   "file": "sed1.c",
+   "orig": "0x1a68",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1878"
+   ]
+  },
+  "substitute": {
+   "file": "sed1.c",
+   "orig": "0x1acc",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "dosub": {
+   "file": "sed1.c",
+   "orig": "0x1b2c",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
+  },
+  "place": {
+   "file": "sed1.c",
+   "orig": "0x1c30",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "command": {
+   "file": "sed1.c",
+   "orig": "0x1c6e",
+   "size_orig": 1574,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1878"
+   ]
+  },
+  "gline": {
+   "file": "sed1.c",
+   "orig": "0x2294",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1878"
+   ]
+  },
+  "comple": {
+   "file": "sed0.c",
+   "orig": "0x2356",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0dfe"
+   ]
+  },
+  "arout": {
+   "file": "sed1.c",
+   "orig": "0x2392",
+   "size_orig": 306,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1878"
+   ]
+  }
+ }
+}

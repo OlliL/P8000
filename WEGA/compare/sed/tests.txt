@@ -1,0 +1,124 @@
+# The cases of the corpus of sed (compare/sed/corpus.py); the format: host/recon/casefile.py. man = src/man/man1/sed.1 (the WEGA
+# page, usr/man/man1/sed.1), src = src/cmd/sed/sed0.c, sed1.c. Most cases edit t.in (the block of the case) or the standard input.
+
+== subst
+# man: s/re/repl/flags: the first match, g all of them, p prints, w file; & is the match, \1 a part
+the cat sat on the mat
+one two three
+-- case
+step: sed s/at/AT/ t.in
+step: sed s/at/AT/g t.in
+step: sed -n s/two/2/p t.in
+step: sed 's/\(o[a-z]*\) \(t[a-z]*\)/\2 \1/' t.in
+step: sed 's/[a-z]*/<&>/g' t.in
+step: sed 's/a/X/w out' t.in
+host: cat out
+
+== address
+# man: a number, $, /re/, two addresses; ! takes the lines not selected
+1
+2
+3
+4
+5
+6
+-- case
+step: sed -n 3p t.in
+step: sed -n '$p' t.in
+step: sed -n '/4/,$p' t.in
+step: sed -n '2,4!p' t.in
+step: sed '2,/5/d' t.in
+step: sed -n '4,2p' t.in
+
+== text
+# man: a\ i\ c\ text, with lines continued by a backslash and a leading blank kept by a backslash
+alpha
+beta
+gamma
+-- script
+2a\
+after two\
+\  indented
+/gamma/i\
+before gamma
+1c\
+changed
+-- case
+step: sed -f script t.in
+
+== hold
+# man: h H g G x, D N P, = l q
+a
+b
+c
+-- case
+step: sed -n 'H;${g;p}' t.in
+step: sed '1!G;h;$!d' t.in
+step: sed -n '$=' t.in
+step: sed 'N;P;D' t.in
+step: sed 2q t.in
+step: sed -n 'x;p' t.in
+
+== list
+# man: l lists the pattern space, non-printing characters in octal, long lines folded
+-- case
+host: printf 'tab\there\001x\nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n' > l.in
+step: sed -n l l.in
+
+== branch
+# man: : label, b label, t label (since the last line was read or the last t)
+aaa
+bab
+ccc
+-- case
+step: sed -e :x -e s/a/A/ -e tx t.in
+step: sed -e '/b/b end' -e 's/./Z/' -e ':end' t.in
+step: sed -n '/c/{p;p;}' t.in
+
+== y
+# man: y/string1/string2/: each character replaced by its partner
+hello world
+-- case
+step: sed y/lo/01/ t.in
+step: sed y/abc/de/ t.in
+
+== rw
+# man: r rfile is put out before the next input line is read; w wfile; up to 10 wfiles
+one
+two
+-- case
+host: printf 'inserted\n' > r.txt
+step: sed '1r r.txt' t.in
+step: sed '/two/r nosuch' t.in
+step: sed -n 'w o1' t.in
+host: cat o1
+
+== options
+# man: -e several times, -f, -n, several files, the standard input
+x
+-- case
+host: printf 's/x/y/\n' > sc
+step: sed -e s/x/a/ -e s/a/b/ t.in
+step: sed -f sc t.in t.in
+step: sed -n p
+stdin: t.in
+step: sed -n '$=' t.in t.in t.in
+
+== errors
+# src: the messages of the compiler of the script, exit 2 (or 1)
+-- case
+step: sed
+step: sed -x p
+step: sed 's/a/b'
+step: sed 'k'
+step: sed '1,2='
+step: sed '1,2:x'
+step: sed 'b nowhere'
+step: sed '}'
+step: sed '{p'
+step: sed -f nosuchfile
+step: sed 's/\(a/b/'
+step: sed 'y/ab/c/'
+step: sed '//p'
+step: sed ':a' -e ':a'
+step: sed p nosuchinput
