@@ -19,4 +19,5 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
+| doshift | 0x0e72 | prints "m4: shift not yet implemented" (V7; kept) |
 | yylex | 0x1628 | The walker cut it in two (0x1628, 0x166a); one function. |

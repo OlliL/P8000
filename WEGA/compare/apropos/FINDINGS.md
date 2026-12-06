@@ -12,4 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| apropos | 0x00a8 | label st: unreferenced, in front of calloc: argv is loaded again from the frame (S-REG-RELOAD, as whatis) |
+| apropos | 0x00a8 | unreferenced label st: in front of calloc: ccv0 reads argv from its frame home there, as the original (as whatis) |

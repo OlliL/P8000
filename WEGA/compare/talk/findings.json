@@ -36,7 +36,11 @@
    "callers": [
     "0x0000"
    ],
-   "note": "the names ttybuf and oflags are guessed: ttybuf (also sgbuf, ttymode) gives the bss order of the PLZ assembler (asorder.py), ttyb does not"
+   "note": "the names ttybuf and oflags are guessed: ttybuf (also sgbuf, ttymode) gives the bss order of the PLZ assembler (asorder.py), ttyb does not; the usage names write; the terminal mode is put back only by eof, not on the exits of a timeout or a refused terminal (kept)",
+   "symptoms": [
+    "S-DATA-BSS",
+    "S-QUIRK"
+   ]
   },
   "timout": {
    "file": "talk.c",

@@ -1,0 +1,91 @@
+# The cases of the corpus of strings (compare/strings/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/man/man1/strings.1, src = src/cmd/strings.c (3BSD for s.out: N_MAGIC1, N_MAGIC3, N_MAGIC4; the
+# code is skipped, the data of segment 0 searched, also for separate I&D: `? 0 : 0`). The exit status is not compared.
+
+== text
+# man: the strings of 4 and more characters of a file that is no object
+-- f
+\001\002hello world\003\004ab\005longer one
+-- case
+step: strings f
+expect: output is 'hello world\nlonger one\n'
+
+== object
+# man: of an object file only the data
+-- case
+step: strings /usr/bin/whoami
+
+== object-all
+# man: - : the whole file
+-- case
+step: strings - /usr/bin/whoami
+
+== offset
+# man: -o: the offset in front of each string
+-- case
+step: strings -o /usr/bin/whoami
+
+== length
+# man: -N: the minimal length
+-- f
+ab\001abc\001abcdef\001abcdefghij
+-- case
+step: strings -6 f
+expect: output is 'abcdef\nabcdefghij\n'
+
+== length-two-digits
+-- f
+abcdefghij\001abcdefghijkl
+-- case
+step: strings -11 f
+expect: output is 'abcdefghijkl\n'
+
+== separate
+# src: a file with separate I&D (E711): the data of segment 0 (the code), not segment 1 (`? 0 : 0`)
+-- case
+step: strings /usr/bin/neqn
+
+== newline
+# src: a newline ends a string and is not printed; a form feed is no dirt
+-- f
+line one\012line two\014with ff
+-- case
+step: strings f
+
+== high
+# src: characters above 0200 are dirt
+-- f
+abcd\201efgh
+-- case
+step: strings f
+expect: output is 'abcd\nefgh\n'
+
+== stdin
+# man: no file: the standard input
+-- f
+\001standard input text\002
+-- case
+step: strings
+stdin: f
+expect: output is 'standard input text\n'
+
+== usage
+# src: a flag that is no digit, o or a
+-- case
+step: strings -x f
+expect: output contains 'Usage: strings [ - ] [ -o ] [ -# ] [ file ... ]'
+
+== missing
+# src: a file that cannot be opened: perror
+-- case
+step: strings nosuch
+expect: output contains 'nosuch'
+
+== two-files
+-- a
+\001first file\001
+-- b
+\001second file\001
+-- case
+step: strings a b
+expect: output is 'first file\nsecond file\n'

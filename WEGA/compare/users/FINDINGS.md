@@ -12,3 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
+| main | 0x0042 | main ends without exit (4BSD): the status is a register left over |

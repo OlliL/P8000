@@ -55,7 +55,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: case LEQ: i = i<=0 (V7 gave i>=0, the same code as GEQ; 4.2BSD fixed it the same way).",
+   "note": "WEGA: case LEQ: i = i<=0 (V7 gave i>=0, the same code as GEQ; 4.2BSD fixed it the same way); the long difference of atol is stored in an int (kept)",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -130,7 +130,11 @@
    "size_orig": 944,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "note": "an open \\( at the end is no RE error: compile does not check it, braelist[0] stays 0 and ematch calls strncpy with the count 0 - p (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "step": {
    "file": "expr.y",

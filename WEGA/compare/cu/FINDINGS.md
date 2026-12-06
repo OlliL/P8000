@@ -12,6 +12,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | WEGA: legal[] for the telno test and the argument of msg[20]; sflag set by -s; the lock file gets getlogin() and ttyname(0)+5. The names legal and sflag are guesses. |
+| main | 0x0042 | WEGA: legal[] for the telno test and the argument of msg[20]; sflag set by -s; the lock file gets getlogin() and ttyname(0)+5. The names legal and sflag are guesses; msg[20] goes to display as the format: its %' takes legal as the argument, the message reads '' in place of '%' (kept) |
 | connect | 0x0f1e | WEGA: CSTOPB, CS8 and PARODD cleared, no DIALER program, a number starting with K dialled over the line. |
 | find_dev | 0x12e0 | WEGA: buf[128], the trace of each L-devices line, cua from the line name, the speed of L-devices only without -s (sflag). |

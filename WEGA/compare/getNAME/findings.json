@@ -47,7 +47,11 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "label st: unreferenced, in front of freopen: the parameter name is loaded again from the frame (S-REG-RELOAD, as whatis and apropos of 11/01/82)"
+   "note": "unreferenced label st: in front of freopen: ccv0 reads the parameter name from its frame home there, as the original (as whatis and apropos of 11/01/82); the first .SH behind .TH is taken as the section NAME, whatever its name (kept)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-QUIRK"
+   ]
   },
   "trimln": {
    "file": "getNAME.c",

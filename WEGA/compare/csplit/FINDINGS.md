@@ -12,3 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
+| compile | 0x0042 | an open \( at the end is no RE error (<regexp.h> does not check it): /\(/ matches nothing (kept) |

@@ -1,0 +1,83 @@
+# The cases of the corpus of script (compare/script/corpus.py); the format: host/recon/casefile.py. Every case has the guest
+# clock at 600000000. Where an expectation comes from: man = src/man/man1/script.1, src = src/cmd/script.c (3BSD with the
+# changes of WEGA: the shell is the last component of the shell of the user in /etc/passwd, found by execlp in PATH, with
+# IGNOREEXIT=1 in its environment; -S names it; no -n, -s and no test of a nested script).
+
+== exists
+# src: a file that is there: the message; done() makes it mode 664
+-- f
+old
+-- case
+step: script f
+expect: output contains 'File f already exists.'
+
+== bad-flag
+# src: an unknown flag: the message, the flag is ignored
+-- f
+old
+-- case
+step: script -x f
+expect: output contains 'Bad flag -x - ignored'
+
+== no-n
+# src: -n of 3BSD is gone: a bad flag
+-- f
+old
+-- case
+step: script -n f
+
+== session
+# man: the conversation with the shell (-S sh) into the file; the head and the end with the date
+-- in
+echo hello
+-- case
+step: script -S sh t
+stdin: in
+host: cat t
+
+== quiet
+# man: -q: no head, no end
+-- in
+echo quiet
+-- case
+step: script -q -S sh t
+stdin: in
+host: cat t
+
+== append
+# man: -a appends to the file
+-- t
+before
+-- in
+echo more
+-- case
+step: script -a -q -S sh t
+stdin: in
+host: cat t
+
+== passwd-shell
+# src: without -S the shell of the user in /etc/passwd (wega: /bin/csh, run as csh from PATH)
+-- in
+echo from csh
+-- case
+step: script -q t
+stdin: in
+host: cat t
+
+== default-name
+# src: no file: typescript
+-- in
+echo x
+-- case
+step: script -q -S sh
+stdin: in
+host: cat typescript
+
+== environment
+# src: the shell sees IGNOREEXIT=1
+-- in
+env
+-- case
+step: script -q -S sh t
+stdin: in
+host: grep IGNOREEXIT t

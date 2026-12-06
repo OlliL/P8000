@@ -12,4 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | int *t declared behind tv[2] (the frame order of the original) |
+| main | 0x0042 | int *t declared behind tv[2] (the frame order of the original); a negative hour of the arguments indexes in front of hourNames; *hs = raise(*hs) writes into the string of the table (kept) |

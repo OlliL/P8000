@@ -1,0 +1,153 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/script",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "getshell": {
+   "file": "script.c",
+   "orig": "0x0042",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078"
+   ],
+   "note": "guessed name; the loop `i <= 5` (the compare of the original)"
+  },
+  "main": {
+   "file": "script.c",
+   "orig": "0x0078",
+   "size_orig": 494,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "tty is never set (the ttyname test of 3BSD is gone; the string of its message stays, the test `tty < 0` of an unsigned pointer is dropped by the compiler); retval and env are guessed names (the bss order of the PLZ assembler, asorder.py); struct sgttyb ttyb is not used: the 6 bytes of bss between ttn and tty of the original, the name by the PLZ order (tbuf, temp fit too); fixtty and done chmod the null tty (kept)",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-DATA-BSS",
+    "S-QUIRK"
+   ]
+  },
+  "doinput": {
+   "file": "script.c",
+   "orig": "0x0266",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078"
+   ]
+  },
+  "dooutput": {
+   "file": "script.c",
+   "orig": "0x02f8",
+   "size_orig": 222,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078"
+   ]
+  },
+  "doshell": {
+   "file": "script.c",
+   "orig": "0x03d6",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078"
+   ]
+  },
+  "fixtty": {
+   "file": "script.c",
+   "orig": "0x0450",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078"
+   ]
+  },
+  "flsh": {
+   "file": "script.c",
+   "orig": "0x0474",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fail": {
+   "file": "script.c",
+   "orig": "0x0480",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078",
+    "0x03d6"
+   ]
+  },
+  "done": {
+   "file": "script.c",
+   "orig": "0x0494",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078",
+    "0x0266",
+    "0x0480",
+    "0x04b4"
+   ]
+  },
+  "check": {
+   "file": "script.c",
+   "orig": "0x04b4",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0078",
+    "0x0266",
+    "0x02f8"
+   ]
+  },
+  "newenv": {
+   "file": "script.c",
+   "orig": "0x04dc",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03d6"
+   ],
+   "note": "guessed name"
+  }
+ }
+}

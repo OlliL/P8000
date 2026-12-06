@@ -195,6 +195,10 @@
    "kind": "proven",
    "callers": [
     "0x0a20"
+   ],
+   "note": "prints \"m4: shift not yet implemented\" (V7; kept)",
+   "symptoms": [
+    "S-QUIRK"
    ]
   },
   "dodump": {

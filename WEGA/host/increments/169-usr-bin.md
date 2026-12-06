@@ -153,10 +153,10 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] talk (6766, E707) -> [4.2BSD](#42bsd) -- exact: not the talk of 4.2BSD: V7 write.c with the WEGA sccsid and a handshake (Please wait, CBREAK, ready, one character, ^D, ESC; the ! escape gone, ex dead), ttybuf/oflags guessed by the PLZ bss order; ccv0 ($(PLZ), oldv7), libc-v1; corpus 13/13
 - [x] apropos (6808, E707) -> [3BSD](#3bsd) -- exact: 3BSD apropos.c with the WEGA sccsid, "appropriate"; ccv0 ($(PLZ), oldv7), crt0 stamp1 (new in crt0.list), libc-v11; apropos(): label st: (S-REG-RELOAD, as whatis); corpus 7/7
 - [x] whoami (7412, E707) -> [2BSD](#2bsd) -- exact: 4BSD whoami.c with the WEGA sccsid, uid in a variable, "/etc/passwd file is corrupt"; ccvm, -lc; corpus 5/5
-- [ ] head (7750, E707) -> [3BSD](#3bsd)
-- [ ] look (7798, E707) -> [V7](#v7)
-- [ ] script (9028, E707) -> [3BSD](#3bsd)
-- [ ] strings (9476, E707) -> [3BSD](#3bsd)
+- [x] head (7750, E707) -> [3BSD](#3bsd) -- exact: 3BSD head.c with the WEGA sccsid, ccvm, -lc; corpus 11/11
+- [x] look (7798, E707) -> [V7](#v7) -- exact: V7 look.c with the WEGA sccsid and changes (binary search with fold, the last loop with the options and an end by the first letter; ofold, odict, c1, c2 guessed); ccv1, oldv7, libc-v9 with puts 0_2 (ccv1) behind ffltioc; corpus 13/13
+- [x] script (9028, E707) -> [3BSD](#3bsd) -- exact: 3BSD script.c with the WEGA sccsid and changes (shell from /etc/passwd by getpw, execlp with IGNOREEXIT=1, no nested test, no -n -s, mode 0644); ccv0 ($(PLZ), oldv7), libc-v1 with getpw 0_1 (ccv0), execlp 0_1 (old execlp.s), execvp in front of ctime, rindex 0_2 (ccv0p); an unused `struct sgttyb ttyb` for the 6 bytes of bss between ttn and tty (owner 2026-12-06); corpus 9/9
+- [x] strings (9476, E707) -> [3BSD](#3bsd) -- exact: 3BSD strings.c for s.out (s_exec and two segt, N_MAGIC1/3/4, `sep = ... == N_MAGIC3 ? 0 : 0`: always segment 0) with the WEGA sccsid; ccvm, -lc; corpus 13/13
 - [ ] at (10094, E707) -> [V7](#v7)
 - [ ] quot (14180, E707) -> [V7](#v7)
 - [ ] whois (14384, E707) -> [4.1cBSD](#41cbsd)

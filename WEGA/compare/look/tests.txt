@@ -1,0 +1,111 @@
+# The cases of the corpus of look (compare/look/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/man/man1/look.1, src = src/cmd/look.c (V7 with the changes of WEGA: the binary search with -f alone,
+# the last loop with the options of the command line and an end by the first letter). The exit status is not compared
+# (RC_UNDEFINED: main ends with return).
+
+== dict
+# man: one word: the lines of /usr/dict/words that begin with it, -d and -f taken
+-- case
+step: look Strom
+
+== dict-lower
+# src: -f: upper and lower case are the same
+-- case
+step: look strom
+
+== dict-none
+# src: a word that is not there
+-- case
+step: look Qqqq
+expect: output is ''
+
+== file
+# man: a file: the sorted lines that begin with the word
+-- f
+apple
+banana
+band
+bandit
+can
+-- case
+step: look ban f
+expect: output is 'banana\nband\nbandit\n'
+
+== file-case
+# src: with a file no -f: the case counts in the last loop
+-- f
+Band
+band
+bandit
+can
+-- case
+step: look band f
+
+== file-fold
+# man: -f folds the case
+-- f
+Band
+band
+bandit
+can
+-- case
+step: look -f band f
+
+== file-dict
+# man: -d: only letters, digits, blanks and tabs are compared
+-- f
+a-b
+ab
+abc
+b
+-- case
+step: look -d ab f
+
+== tab
+# man: -tc: the character c ends the key in the lines
+-- f
+key:one
+keyed:two
+other:x
+-- case
+step: look -t: key f
+
+== first
+# src: the first line of the file
+-- f
+aaa
+bbb
+ccc
+-- case
+step: look aaa f
+expect: output is 'aaa\n'
+
+== last
+# src: the last line of the file
+-- f
+aaa
+bbb
+ccc
+-- case
+step: look ccc f
+expect: output is 'ccc\n'
+
+== missing
+# src: a file that cannot be opened: the message, exit(2) (not compared)
+-- case
+step: look a nosuch
+expect: output contains "look: can't open nosuch"
+
+== no-word
+# src: no word: nothing
+-- case
+step: look
+expect: output is ''
+
+== options-only
+# src: unknown option letters are ignored
+-- f
+xa
+xb
+-- case
+step: look -zq xa f

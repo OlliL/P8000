@@ -47,7 +47,10 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "label st: unreferenced, in front of calloc: argv is loaded again from the frame (S-REG-RELOAD, as whatis)"
+   "note": "unreferenced label st: in front of calloc: ccv0 reads argv from its frame home there, as the original (as whatis)",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
   },
   "match": {
    "file": "apropos.c",

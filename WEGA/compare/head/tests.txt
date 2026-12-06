@@ -1,0 +1,109 @@
+# The cases of the corpus of head (compare/head/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/man/man1/head.1, src = src/cmd/head.c (3BSD). The exit status is not compared (RC_UNDEFINED).
+
+== default
+# man: the first ten lines
+-- f
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+-- case
+step: head f
+expect: output is '1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n'
+
+== count
+# man: -N gives N lines
+-- f
+a
+b
+c
+d
+-- case
+step: head -2 f
+expect: output is 'a\nb\n'
+
+== short
+# src: a file shorter than the count
+-- f
+only
+-- case
+step: head -5 f
+expect: output is 'only\n'
+
+== two-files
+# man: several files: a head line ==> NAME <== in front of each, a blank line between them
+-- a
+a1
+a2
+-- b
+b1
+-- case
+step: head -1 a b
+
+== count-between
+# src: a count between the files holds for the following ones
+-- a
+a1
+a2
+a3
+-- b
+b1
+b2
+b3
+-- case
+step: head -1 a -2 b
+
+== stdin
+# man: no file: the standard input
+-- f
+x
+y
+z
+-- case
+step: head -2
+stdin: f
+expect: output is 'x\ny\n'
+
+== zero
+# src: -0: nothing
+-- f
+x
+-- case
+step: head -0 f
+expect: output is ''
+
+== bad-number
+# src: getnum: a count that is no number
+-- f
+x
+-- case
+step: head -1x f
+expect: output contains 'Badly formed number'
+
+== minus-only
+# src: a lone - is the count 0
+-- f
+x
+-- case
+step: head - f
+
+== missing
+# src: a file that cannot be opened: perror and exit(1) (the status is not compared)
+-- case
+step: head nosuch
+expect: output contains 'nosuch'
+
+== long-line
+# src: a line longer than BUFSIZ is read in pieces, each counted as a line
+-- case
+host: python3 -c "print('a' * 600); print('b')" > f
+step: head -1 f

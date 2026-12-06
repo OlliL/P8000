@@ -33,7 +33,11 @@
    "size_orig": 1078,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "note": "an open \\( at the end is no RE error (<regexp.h> does not check it): /\\(/ matches nothing (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "step": {
    "file": "csplit.c",

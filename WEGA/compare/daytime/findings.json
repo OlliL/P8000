@@ -36,7 +36,11 @@
    "callers": [
     "0x0000"
    ],
-   "note": "int *t declared behind tv[2] (the frame order of the original)"
+   "note": "int *t declared behind tv[2] (the frame order of the original); a negative hour of the arguments indexes in front of hourNames; *hs = raise(*hs) writes into the string of the table (kept)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-QUIRK"
+   ]
   },
   "raise": {
    "file": "daytime.c",

@@ -12,4 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| getfrom | 0x0074 | label st: unreferenced, in front of freopen: the parameter name is loaded again from the frame (S-REG-RELOAD, as whatis and apropos of 11/01/82) |
+| getfrom | 0x0074 | unreferenced label st: in front of freopen: ccv0 reads the parameter name from its frame home there, as the original (as whatis and apropos of 11/01/82); the first .SH behind .TH is taken as the section NAME, whatever its name (kept) |

@@ -20,5 +20,5 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | WEGA: getgrnam (System III calls the undefined getgrname for -g name). |
 | _zregex | 0x1058 | WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop. |
-| __advance | 0x121e | WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home (S-REG-RELOAD remedy 6). |
+| __advance | 0x121e | WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home. |
 | __cclass | 0x15d6 | aset not declared (int, as System III): set = (char *)aset reloads it. |

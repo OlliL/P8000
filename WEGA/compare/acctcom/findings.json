@@ -263,7 +263,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home (S-REG-RELOAD remedy 6).",
+   "note": "WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home.",
    "symptoms": [
     "S-REG-RELOAD"
    ]

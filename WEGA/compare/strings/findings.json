@@ -1,0 +1,78 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/strings",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "strings.c",
+   "orig": "0x0042",
+   "size_orig": 420,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "sep = header.hdr.s_magic == N_MAGIC3 ? 0 : 0: the original makes the compare and stores 0, a separate I&D file is searched in the data of segment 0; the struct of header and the name sep are guessed; main ends without exit",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
+  },
+  "find": {
+   "file": "strings.c",
+   "orig": "0x01e6",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "dirt": {
+   "file": "strings.c",
+   "orig": "0x02da",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e6"
+   ]
+  },
+  "ismagic": {
+   "file": "strings.c",
+   "orig": "0x0316",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ }
+}

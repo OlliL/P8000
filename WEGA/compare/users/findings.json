@@ -35,7 +35,8 @@
    "kind": "proven",
    "callers": [
     "0x0000"
-   ]
+   ],
+   "note": "main ends without exit (4BSD): the status is a register left over"
   },
   "putline": {
    "file": "users.c",

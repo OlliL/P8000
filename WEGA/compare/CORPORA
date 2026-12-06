@@ -297,6 +297,10 @@ getNAME
 talk
 apropos
 whoami
+head
+look
+script
+strings
 tabs
 line
 reset

@@ -36,7 +36,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: legal[] for the telno test and the argument of msg[20]; sflag set by -s; the lock file gets getlogin() and ttyname(0)+5. The names legal and sflag are guesses."
+   "note": "WEGA: legal[] for the telno test and the argument of msg[20]; sflag set by -s; the lock file gets getlogin() and ttyname(0)+5. The names legal and sflag are guesses; msg[20] goes to display as the format: its %' takes legal as the argument, the message reads '' in place of '%' (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "transmit": {
    "file": "cu.c",
