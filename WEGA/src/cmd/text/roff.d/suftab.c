@@ -1,3 +1,4 @@
+static char sccsid[] = "@[$]suftab.c\t2.1  07/08/83 11:38:44 - 87wega3.2";
 /*
  * Suffix table
  */

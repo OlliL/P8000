@@ -1,0 +1,372 @@
+# The cases of the corpus of nroff (compare/nroff/corpus.py); the format: host/recon/casefile.py. src = src/cmd/text/roff.d.
+# Each case runs nroff on t.in (the block of the case). No case uses the date registers or the process id.
+
+== fill
+# filling and adjusting, .br .sp .ce .nf .fi .ad .na
+This is a paragraph of text that is long enough to be filled over more than one
+output line, so that the adjusting of the words shows in the output of the program.
+.br
+A break.
+.sp 2
+.ce 2
+centred one
+centred two
+.nf
+no fill
+   keeps   blanks
+.fi
+.na
+Not adjusted text that is again long enough to run over the end of the line and so shows the ragged right margin.
+.ad r
+Right adjusted text that is again long enough to run over the end of the line length of the page.
+.ad c
+Centre adjusted text that is again long enough to run over the end of the line length of the page.
+.ad b
+-- case
+step: nroff t.in
+step: nroff < t.in
+
+== page
+# .ll .in .ti .po .pl .bp .ne .ls .pn .lt .tl
+.pl 20
+.ll 40
+.po 5
+.in 4
+.ti -4
+A hanging paragraph that is filled to a line length of forty and so takes some lines of the page here.
+.ls 2
+Double spaced lines of text that take more room on the short page and so reach the next one soon enough.
+.ls 1
+.ne 30
+.lt 30
+.tl 'left'centre'right'
+.pn 7
+.bp
+.tl 'page %''end'
+Last.
+-- case
+step: nroff t.in
+
+== macros
+# .de .am .ds .as .rm .rn, arguments, .nr with formats and auto increment, .af
+.de XX
+arg1=\\$1 arg2=\\$2 n=\\n(.$
+..
+.XX a b
+.XX "one two" three four
+.am XX
+appended
+..
+.XX
+.ds S a string
+.as S " and more
+\*S
+.rn XX YY
+.YY x
+.rm YY
+.nr a 5 2
+\na \n+a \n+a \n-a
+.af a i
+\na
+.af a I
+\na
+.af a A
+\na
+.af a 001
+\na
+.nr b \na*3+1
+\nb
+.nr c (4+2)*3/2%5
+\nc
+-- case
+step: nroff t.in
+
+== cond
+# .if .ie .el with numbers, strings, o e n t, the block braces
+.if 1 one
+.if 0 zero
+.if !0 notzero
+.if 'a'a' same
+.if 'a'b' differ
+.if n nroff
+.if t troff
+.if o odd
+.if e even
+.ie 2>1 \{\
+yes
+more\}
+.el no
+.ie 2<1 yes
+.el \{\
+no
+more\}
+.nr x 3
+.if \nx=3 three
+.if \nx>2&\nx<4 between
+.if \nx<2:\nx>2 either
+-- case
+step: nroff t.in
+
+== divert
+# .di .da, the registers dn dl, .wh .ch .dt traps, .it, .em
+.pl 30
+.de HD
+'sp 1
+.tl ''head''
+'sp 1
+..
+.de FT
+'sp 1
+.tl ''foot %''
+'bp
+..
+.wh 0 HD
+.wh -4 FT
+.di DV
+diverted line one
+.br
+diverted line two
+.br
+.di
+size \n(dn \n(dl
+.DV
+.da DV
+appended
+.br
+.da
+.DV
+.it 2 IT
+.de IT
+input trap
+..
+one
+two
+three
+.de EM
+the end macro
+..
+.em EM
+.ch FT -6
+filler text
+.sp 20
+more filler text
+-- case
+step: nroff t.in
+
+== tabs
+# .ta .tc .lc .fc, tabs and leaders
+.nf
+.ta 10 20 30
+a\011b\011c\011d
+.ta 10R 20C 30L
+a\011b\011c\011d
+.tc .
+a\011b
+.tc
+.lc -
+a\001b
+.fc # ^
+#left^centre^right#
+.fc
+-- case
+step: nroff t.in
+
+== chars
+# .tr .ul .cu .bd .cc .c2 .ec .eo, escapes \e \& \% \- \| \^ \0 \h \v \u \d \l \L \o \z \k \w \c
+.tr ab
+abab
+.tr aabb
+.ul
+underlined words here
+.cu 1
+continuous underline here
+.cc +
++br
+.cc
+.c2 !
+!br
+.c2
+x\ey \&. hy\%phen a\-b a\|b a\^b a\0b
+a\h'5'b a\v'1'b\v'-1' a\ub\d
+\l'10' \l'10-'
+\o'a_' \zab
+\w'abc' \kxabc\nx
+line \c
+joined
+.eo
+\n(.l
+.ec
+\n(.l
+.ec %
+%n(.l
+.ec
+-- case
+step: nroff t.in
+
+== hyphen
+# .hy .nh .hc .hw, the suffix and digram tables
+.ll 20
+.hy 1
+representation international communication characteristically hyphenation
+.br
+.hw ex-traor-di-nary
+extraordinary extraordinary extraordinary
+.br
+.hc ^
+manu^script manu^script manu^script
+.br
+.nh
+representation international communication
+.br
+.hy 14
+establishment considerable alternatively
+-- case
+step: nroff t.in
+
+== env
+# .ev, .mk .rt, .sv .os, .ns .rs, .vs, .nm .nn, .mc
+.pl 40
+.ev 1
+.ll 30
+.in 5
+In environment one the line length is thirty and the indent is five places wide.
+.br
+.ev
+Back in environment zero with the old line length.
+.br
+.mk
+one
+.rt
+two
+.br
+.sv 3
+.os
+.ns
+.sp 5
+after no space
+.rs
+.sp 1
+.nm 1 2 1 3
+numbered line
+.br
+numbered line
+.br
+.nn 1
+not numbered
+.br
+numbered line
+.br
+.nm
+.mc |
+a line with a margin character
+.br
+.mc
+-- case
+step: nroff t.in
+
+== files
+# .so .nx .tm .ig .ex, several files
+.so inc.in
+before
+.ig
+ignored
+..
+.tm a message to the terminal
+.nx next.in
+never
+-- inc.in
+from the included file
+.br
+-- next.in
+from the next file
+.br
+.ex
+never
+-- case
+step: nroff t.in
+step: nroff t.in inc.in
+step: nroff nofile
+step: nroff t.in nofile
+
+== options
+# src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
+# (no case for "Too many page numbers", a -o list of more than 20: it ends with the mode 0 for the current directory,
+# host/KNOWLEDGE.md quirks; host/increments/175-corpora-completeness.md)
+.pl 10
+page \n% reg \na
+.bp
+page \n% reg \na
+.bp
+page \n% reg \na
+.bp
+page \n% reg \na
+-- case
+step: nroff -o2 t.in
+step: nroff -o1,3-4 t.in
+step: nroff -o-2 t.in
+step: nroff -o3- t.in
+step: nroff +3 t.in
+step: nroff -n5 t.in
+step: nroff -ra7 t.in
+step: nroff -mnofile t.in
+
+== errors
+# src: if-else overflow, Cannot divert (nested too deep is not reached), a request with a missing file
+.el orphan
+.so nofile
+.nx
+text
+-- case
+step: nroff t.in
+
+== terminals
+# src: n1.c -T name (the tables of /usr/lib/termv7), -e, -h, -z; n10.c Cannot open the table
+.ll 30
+Some text with \fIitalic\fP and \fBbold\fP words, a\u1\d and b\d2\u half lines.
+.br
+a\011b\011c
+.ul
+underlined
+-- case
+step: nroff -T300 t.in
+step: nroff -T300s t.in
+step: nroff -T450 t.in
+step: nroff -T300-12 t.in
+step: nroff -Tlp t.in
+step: nroff -Ttn300 t.in
+step: nroff -T832 t.in
+step: nroff -Ta1 t.in
+step: nroff -T37 t.in
+step: nroff -e t.in
+step: nroff -h t.in
+step: nroff -z t.in
+step: nroff -Tnone t.in
+
+== tmac
+# src: -m name reads /usr/lib/tmac/tmac.name: the macro packages of the system
+.TH TEST 1
+.SH NAME
+test \- a manual page
+.SH SYNOPSIS
+.B test
+[
+.I file
+]
+.SH DESCRIPTION
+A short text for the macros of the manual.
+-- case
+step: nroff -man t.in
+
+== ifelse
+# System III only: .ie and .el (V7 has no else), and -h (tabs in place of blanks in the output); src: n5.c caseie, caseel
+.nr x 3
+.ie \nx>2 big
+.el small
+.ie \nx<2 big2
+.el small2
+.in 16
+.nf
+indented		by tabs and blanks
+-- case
+step: nroff t.in
+step: nroff -h t.in

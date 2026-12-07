@@ -196,6 +196,9 @@
 /text/macros.d/mmt
 /text/macros.d/vmca
 /text/roff.d/suftab
+/text/roff.d/nroff
+/text/roff.d/bldtab
+/text/roff.d/*.dt
 /text/roff.d/terms.d/tab2631
 /text/roff.d/terms.d/tab2631-c
 /text/roff.d/terms.d/tab2631-e

@@ -171,7 +171,12 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] troff (42600, E711) -> [V7](#v7) -- partial: V7 troff with the WEGA sccsids 1.1 07/26/82 in src/cmd/text/troff.d (the build before troffv7: setret, main without register i, j, casefp with struct s_exec already there); ccv0 ($(PLZ), oldv7; since the fix of codgen of 2026-12-07 for a parameter worked on in its own register), libc-v1, ld -i; labels for parameters from their frame homes (mesg, findr, hseg, setfield, roman, abc, getcw), ptps written as the original computes (quirk); 218 of 229 functions equal masked; open: 11 functions (codgen: register choices; owner) and the order of the commons (bss 7170 for 7168; increment 172); corpus 13/13; the shipped build has dilook in steps under SHIPPED (the shipped cc, as ccv1 and later, loses the column index of
   `t[..][(j = ..)/2]`; nroffv7 and troffv7 keep that fault of their ccvm: KNOWLEDGE.md, /lib/codgen)
 - [ ] awk (50302, E711) -> [V7](#v7)
-- [ ] nroff (55202, E711) -> [V7](#v7)
+- [ ] nroff (55202, E711) -> [V7](#v7) -- partial: not V7 but the nroff of System III (nroff: 1.115) with the WEGA
+  sccsids 2.1 07/08/83 in src/cmd/text/roff.d (setret, a printf in main, suftab.o linked as dead data); ccvm, libc-v9 with abs
+  added (owner 2026-12-07), crt0 3.2 07/08/83; 182 of 223 functions equal masked; open: the v_* registers (HASH of a
+  constant at run time in the original, every compiler of the tree folds it, and wrongly: \n% reads another register),
+  scratch registers behind labels, register slots of ccvm (clusters K1..K3 in findings.json; phase B, owner); corpus 15/15
+  shipped (HASH with a long mask under SHIPPED), 14/15 byte-near (options: K1)
 
 ### todo, no source found (20: not in System III, not in the archive by name)
 - [ ] SEND (5194, E707)

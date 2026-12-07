@@ -110,18 +110,19 @@ Remedy:
      (guess); spare words that match the number of register locals point to D1 (v1) or D1S (vm; sld, kernel lock.c).
   7. The segmented copy of a member shows the type of a spare (a pointer takes 4 bytes there) where the nonsegmented
      one cannot tell (libc ctime).
-Examples (91, generated): acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, cas asmrel, chkout putline, codgen
+Examples (96, generated): acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, cas asmrel, chkout putline, codgen
   p2init, codgen oreg2, codgen readsyms, codgen eread, codgen cbgen, cparse defid, cparse psavel, cparse argdebug,
   cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce, cparse lookup, csh echo, date main, datem date, datem
   tim, expr advance, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt
   pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt
-  indupdate, gpasswd catlist, gpasswd main, ld index16, make eqstr, passwd main, popt findcopy, popt adrlen, popt regof,
-  ps access, scodgen p2init, scodgen oreg2, scodgen readsyms, scodgen eread, scodgen cbgen, scparse defid, scparse
-  psavel, scparse argdebug, scparse buildtree, scparse efcode, scparse ncopy, scparse tyreduce, scparse lookup, sed
-  fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld table16_entry, sld flush, sld
-  list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld
-  pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, whois newuser, whois init, whois
-  lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+  indupdate, gpasswd catlist, gpasswd main, ld index16, make eqstr, nroff control, nroff getrq, nroff getch0, nroff
+  caseunix, nroff caserr, passwd main, popt findcopy, popt adrlen, popt regof, ps access, scodgen p2init, scodgen oreg2,
+  scodgen readsyms, scodgen eread, scodgen cbgen, scparse defid, scparse psavel, scparse argdebug, scparse buildtree,
+  scparse efcode, scparse ncopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3,
+  shut broadcast, sld lookloc, sld table16_entry, sld flush, sld list_move_after, sld swab12, sld index16, sld load2arg,
+  sld load2, sld load2td, sld readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig
+  main, ttyconfig readdev, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois
+  setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -251,15 +252,16 @@ Remedy, in this order:
   10. An argument loaded from an element of a local array (`f(a[i])`, also `_filbuf` of `getc(a[i])`): the original
      computes the address in r2 and loads into r7 (`add r2,r15; ld r7,@r2`), v0 the address in r7 (`ld r7,@r7`): no source
      form; `OLD_D5A` (v0, v0a, v0p; paste main, cparse dclargs).
-Examples (64, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
+Examples (74, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
   makeuday, cas opmatch, cas symtype, cas asmword, chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout
   getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn shift2, gopt asgfold, gopt clrmat, gopt tmpsearch,
   gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt
   solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt mkconstopnd, gopt
   nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf setopt, m4 yyparse,
-  paste main, scodgen sortsyms, scodgen mapnm, sld lay_out, text setopt, text dostty, text_nf setopt, text_nf dostty,
-  troff mesg, troff caseso, troff casedi, troff atoi1, troff quant, troff donum, troff chkpn, troff setov, yacc setup,
-  yacc hideprod
+  nroff main, nroff decml, nroff atoi0, nroff movword, nroff gettch, nroff setline, nroff setov, nroff setbra, nroff
+  setvline, nroff ptout1, paste main, scodgen sortsyms, scodgen mapnm, sld lay_out, text setopt, text dostty, text_nf
+  setopt, text_nf dostty, troff mesg, troff caseso, troff casedi, troff atoi1, troff quant, troff donum, troff chkpn,
+  troff setov, yacc setup, yacc hideprod
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
 Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, goto label,
@@ -325,11 +327,14 @@ Remedy:
      fold ICON K - ICON K; a test codgen without the x-x rule for ICONs gives setstat, not the register pair of
      `(long)OFF(s, first) + off` (`OLDCC_LOG.md`, 2026-12-01). With `OLD_D68` and the offset on the right of the
      long addend (`off + (long)OFF(s, first)`) every place is exact.
-Examples (36, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse defid, cparse
+Examples (63, generated): cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse defid, cparse
   optim, dqueuer backmgr, dqueuer summary, dqueuer setstat, eqn diacrit, eqn eqnbox, eqn fromto, eqn putout, eqn matrix,
   eqn boverb, eqn lpile, eqn bshiftb, ex dosub, fsdb bcomp, gopt vnumber, login utscan, more re_exec, neqn diacrit, neqn
-  eqnbox, neqn fromto, neqn putout, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, ps prcom, scodgen usable, scodgen
-  optim, scparse defid, scparse optim
+  eqnbox, neqn fromto, neqn putout, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, nroff init2, nroff cvtime, nroff
+  getch, nroff flushi, nroff done1, nroff casedi, nroff casetl, nroff hseg, nroff setn, nroff atoi1, nroff casepl, nroff
+  casepn, nroff casebp, nroff casesp, nroff casert, nroff caseif, nroff cmpstr, nroff casemk, nroff casenm, nroff setwd,
+  nroff tbreak, nroff donum, nroff text, nroff newline, nroff findt1, nroff eject, nroff setfield, ps prcom, scodgen
+  usable, scodgen optim, scparse defid, scparse optim
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
