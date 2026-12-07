@@ -1,10 +1,10 @@
 # text: the text subsystem of System III (usr/src/cmd/text): the macro packages (macros.d), the terminal driving
-# tables (roff.d/terms.d) and neqn, eqn and tbl (neqn.d, eqn.d, tbl.d). The files are the ones of the WEGA root, except where System III makes them from sources (the tables).
+# tables (roff.d/terms.d) and neqn, eqn, tbl, nroffv7 and troffv7 (neqn.d, eqn.d, tbl.d, roffv7.d). The files are the ones of the WEGA root, except where System III makes them from sources (the tables).
 #
 #   make install PREFIX=dir    install below dir/usr/lib and dir/usr/bin
 
 PREFIX = /
-SUBDIRS = macros.d roff.d shells.d neqn.d eqn.d tbl.d
+SUBDIRS = macros.d roff.d shells.d neqn.d eqn.d tbl.d roffv7.d
 
 all:
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done

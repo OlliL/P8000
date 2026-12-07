@@ -1,0 +1,2668 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/troffv7",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "tn1.c",
+   "orig": "0x0042",
+   "size_orig": 856,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "`int i, j;` where V7 has `register i, j;` (setret keeps no register variables)",
+   "symptoms": []
+  },
+  "catch": {
+   "file": "n1.c",
+   "orig": "0x039a",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "reached through signal only",
+   "symptoms": []
+  },
+  "fpecatch": {
+   "file": "tn1.c",
+   "orig": "0x03a2",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "kcatch": {
+   "file": "tn1.c",
+   "orig": "0x03b4",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "acctg": {
+   "file": "tn1.c",
+   "orig": "0x03c4",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03e6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "init1": {
+   "file": "tn1.c",
+   "orig": "0x03e6",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "init2": {
+   "file": "tn1.c",
+   "orig": "0x046c",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "cvtime": {
+   "file": "tn1.c",
+   "orig": "0x0560",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x046c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "cnum": {
+   "file": "tn1.c",
+   "orig": "0x0604",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mesg": {
+   "file": "tn1.c",
+   "orig": "0x0626",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x046c",
+    "0x1502"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "prstrfl": {
+   "file": "tn1.c",
+   "orig": "0x065e",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1dd2",
+    "0x1ea0",
+    "0x26be",
+    "0x5350",
+    "0x53fc",
+    "0x5c06"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "prstr": {
+   "file": "tn1.c",
+   "orig": "0x0670",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03e6",
+    "0x046c",
+    "0x065e",
+    "0x0bee",
+    "0x1320",
+    "0x14b0",
+    "0x1ac8",
+    "0x1c50",
+    "0x674c",
+    "0x6fce",
+    "0x714c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "control": {
+   "file": "tn1.c",
+   "orig": "0x06a4",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x139a",
+    "0x530e",
+    "0x53fc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getrq": {
+   "file": "tn1.c",
+   "orig": "0x071a",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getch": {
+   "file": "tn1.c",
+   "orig": "0x0746",
+   "size_orig": 784,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0d9c",
+    "0x0de4",
+    "0x18c0",
+    "0x1ea0",
+    "0x2a0c",
+    "0x2bee",
+    "0x2c1a",
+    "0x2f96",
+    "0x50ce",
+    "0x5224",
+    "0x5a54",
+    "0x674c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getch0": {
+   "file": "tn1.c",
+   "orig": "0x0a56",
+   "size_orig": 408,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0746",
+    "0x10f0",
+    "0x4a04",
+    "0x674c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "nextfile": {
+   "file": "tn1.c",
+   "orig": "0x0bee",
+   "size_orig": 214,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a56"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "popf": {
+   "file": "tn1.c",
+   "orig": "0x0cc4",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0bee"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "flushi": {
+   "file": "tn1.c",
+   "orig": "0x0d9c",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x06a4",
+    "0x5224",
+    "0x5a54"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getach": {
+   "file": "tn1.c",
+   "orig": "0x0de4",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x071a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "casenx": {
+   "file": "tn1.c",
+   "orig": "0x0e28",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getname": {
+   "file": "tn1.c",
+   "orig": "0x0e5e",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseso": {
+   "file": "tn1.c",
+   "orig": "0x0eaa",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casecf": {
+   "file": "tn1.c",
+   "orig": "0x0f7c",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getpn": {
+   "file": "tn1.c",
+   "orig": "0x101e",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setrpt": {
+   "file": "tn1.c",
+   "orig": "0x10f0",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0746"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pchar": {
+   "file": "tn2.c",
+   "orig": "0x1134",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x4de6",
+    "0x59f8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pchar1": {
+   "file": "tn2.c",
+   "orig": "0x11ea",
+   "size_orig": 240,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1134",
+    "0x53fc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "oput": {
+   "file": "tn2.c",
+   "orig": "0x12da",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x11ea",
+    "0x14b0",
+    "0x6a38",
+    "0x6c9c",
+    "0x6f2e",
+    "0x6fce",
+    "0x70a6",
+    "0x714c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "oputs": {
+   "file": "tn2.c",
+   "orig": "0x12fe",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "flusho": {
+   "file": "tn2.c",
+   "orig": "0x1320",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x065e",
+    "0x12da",
+    "0x145e",
+    "0x14b0",
+    "0x56a4",
+    "0x6c9c",
+    "0x70a6",
+    "0x714c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "done": {
+   "file": "tn2.c",
+   "orig": "0x139a",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a56",
+    "0x0bee",
+    "0x1554"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "done1": {
+   "file": "tn2.c",
+   "orig": "0x145e",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x139a",
+    "0x53fc",
+    "0x56a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "done2": {
+   "file": "tn2.c",
+   "orig": "0x14b0",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x145e",
+    "0x1ac8",
+    "0x1c50",
+    "0x26be",
+    "0x53fc",
+    "0x6fce"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "done3": {
+   "file": "tn2.c",
+   "orig": "0x1502",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x046c",
+    "0x139a",
+    "0x145e",
+    "0x14b0"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "edone": {
+   "file": "tn2.c",
+   "orig": "0x1554",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1dd2",
+    "0x1ea0",
+    "0x26be"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "report": {
+   "file": "tn2.c",
+   "orig": "0x1574",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1502",
+    "0x714c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "caseig": {
+   "file": "tn3.c",
+   "orig": "0x15b2",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casern": {
+   "file": "tn3.c",
+   "orig": "0x15d2",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caserm": {
+   "file": "tn3.c",
+   "orig": "0x163c",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseas": {
+   "file": "tn3.c",
+   "orig": "0x1662",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseds": {
+   "file": "tn3.c",
+   "orig": "0x166a",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseam": {
+   "file": "tn3.c",
+   "orig": "0x1672",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casede": {
+   "file": "tn3.c",
+   "orig": "0x167a",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "findmn": {
+   "file": "tn3.c",
+   "orig": "0x171a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "clrmn": {
+   "file": "tn3.c",
+   "orig": "0x1754",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "finds": {
+   "file": "tn3.c",
+   "orig": "0x1796",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "skip": {
+   "file": "tn3.c",
+   "orig": "0x18c0",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1ea0",
+    "0x3606"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "copyb": {
+   "file": "tn3.c",
+   "orig": "0x18e6",
+   "size_orig": 240,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "copys": {
+   "file": "tn3.c",
+   "orig": "0x19d6",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "alloc": {
+   "file": "tn3.c",
+   "orig": "0x1a16",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1ac8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ffree": {
+   "file": "tn3.c",
+   "orig": "0x1a62",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "boff": {
+   "file": "tn3.c",
+   "orig": "0x1aa6",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1a16"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wbt": {
+   "file": "tn3.c",
+   "orig": "0x1aba",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x139a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wbf": {
+   "file": "tn3.c",
+   "orig": "0x1ac8",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x11ea",
+    "0x1aba"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wbfl": {
+   "file": "tn3.c",
+   "orig": "0x1b66",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1aba",
+    "0x1ac8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "blisti": {
+   "file": "tn3.c",
+   "orig": "0x1bb2",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1ac8",
+    "0x1c50"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "rbf": {
+   "file": "tn3.c",
+   "orig": "0x1bc4",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a56"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "rbf0": {
+   "file": "tn3.c",
+   "orig": "0x1bf6",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1bc4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "incoff": {
+   "file": "tn3.c",
+   "orig": "0x1c50",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1bc4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "popi": {
+   "file": "tn3.c",
+   "orig": "0x1ca4",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1bc4",
+    "0x3b7c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pushi": {
+   "file": "tn3.c",
+   "orig": "0x1d1a",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setbrk": {
+   "file": "tn3.c",
+   "orig": "0x1dd2",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x046c",
+    "0x1d1a",
+    "0x1ea0"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getsn": {
+   "file": "tn3.c",
+   "orig": "0x1e0e",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setstr": {
+   "file": "tn3.c",
+   "orig": "0x1e38",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "collect": {
+   "file": "tn3.c",
+   "orig": "0x1ea0",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "seta": {
+   "file": "tn3.c",
+   "orig": "0x1fee",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseda": {
+   "file": "tn3.c",
+   "orig": "0x202a",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casedi": {
+   "file": "tn3.c",
+   "orig": "0x2032",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casedt": {
+   "file": "tn3.c",
+   "orig": "0x2118",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casetl": {
+   "file": "tn3.c",
+   "orig": "0x2156",
+   "size_orig": 368,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casepc": {
+   "file": "tn3.c",
+   "orig": "0x22c6",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "hseg": {
+   "file": "tn3.c",
+   "orig": "0x22d2",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casepm": {
+   "file": "tn3.c",
+   "orig": "0x2358",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "kvt": {
+   "file": "tn3.c",
+   "orig": "0x2452",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dummy": {
+   "file": "tn3.c",
+   "orig": "0x24ca",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setn": {
+   "file": "tn4.c",
+   "orig": "0x24cc",
+   "size_orig": 462,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setn1": {
+   "file": "tn4.c",
+   "orig": "0x269a",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "findr": {
+   "file": "tn4.c",
+   "orig": "0x26be",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5350"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "fnumb": {
+   "file": "tn4.c",
+   "orig": "0x274c",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5030"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "decml": {
+   "file": "tn4.c",
+   "orig": "0x27c2",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x274c",
+    "0x27c2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "roman": {
+   "file": "tn4.c",
+   "orig": "0x281e",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "roman0": {
+   "file": "tn4.c",
+   "orig": "0x286a",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "abc": {
+   "file": "tn4.c",
+   "orig": "0x2962",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "abc0": {
+   "file": "tn4.c",
+   "orig": "0x298e",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wrc": {
+   "file": "tn4.c",
+   "orig": "0x29de",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "atoi": {
+   "file": "tn4.c",
+   "orig": "0x2a02",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0604",
+    "0x2f96"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "atoi0": {
+   "file": "tn4.c",
+   "orig": "0x2a0c",
+   "size_orig": 482,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2a02",
+    "0x2bee"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ckph": {
+   "file": "tn4.c",
+   "orig": "0x2bee",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2a0c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "atoi1": {
+   "file": "tn4.c",
+   "orig": "0x2c1a",
+   "size_orig": 496,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2bee"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "caserr": {
+   "file": "tn4.c",
+   "orig": "0x2e0a",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casenr": {
+   "file": "tn4.c",
+   "orig": "0x2e72",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseaf": {
+   "file": "tn4.c",
+   "orig": "0x2eda",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "vnumb": {
+   "file": "tn4.c",
+   "orig": "0x2f54",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x3606"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "hnumb": {
+   "file": "tn4.c",
+   "orig": "0x2f72",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "inumb": {
+   "file": "tn4.c",
+   "orig": "0x2f96",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2f54"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "quant": {
+   "file": "tn4.c",
+   "orig": "0x301a",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2f96",
+    "0x5224"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "casead": {
+   "file": "tn5.c",
+   "orig": "0x3076",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casena": {
+   "file": "tn5.c",
+   "orig": "0x30e0",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casefi": {
+   "file": "tn5.c",
+   "orig": "0x30e6",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casenf": {
+   "file": "tn5.c",
+   "orig": "0x30fa",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casers": {
+   "file": "tn5.c",
+   "orig": "0x3104",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casens": {
+   "file": "tn5.c",
+   "orig": "0x310e",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "chget": {
+   "file": "tn5.c",
+   "orig": "0x311e",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casecc": {
+   "file": "tn5.c",
+   "orig": "0x3166",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casec2": {
+   "file": "tn5.c",
+   "orig": "0x3172",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casehc": {
+   "file": "tn5.c",
+   "orig": "0x317e",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casetc": {
+   "file": "tn5.c",
+   "orig": "0x318a",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caselc": {
+   "file": "tn5.c",
+   "orig": "0x3194",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casehy": {
+   "file": "tn5.c",
+   "orig": "0x319e",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casenh": {
+   "file": "tn5.c",
+   "orig": "0x31d4",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "max": {
+   "file": "tn5.c",
+   "orig": "0x31da",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casece": {
+   "file": "tn5.c",
+   "orig": "0x31f0",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casein": {
+   "file": "tn5.c",
+   "orig": "0x322a",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casell": {
+   "file": "tn5.c",
+   "orig": "0x327a",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caselt": {
+   "file": "tn5.c",
+   "orig": "0x32bc",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseti": {
+   "file": "tn5.c",
+   "orig": "0x32f8",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casels": {
+   "file": "tn5.c",
+   "orig": "0x332e",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casepo": {
+   "file": "tn5.c",
+   "orig": "0x3372",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casepl": {
+   "file": "tn5.c",
+   "orig": "0x33c0",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casewh": {
+   "file": "tn5.c",
+   "orig": "0x33fa",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casech": {
+   "file": "tn5.c",
+   "orig": "0x3470",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "findn": {
+   "file": "tn5.c",
+   "orig": "0x34cc",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x53fc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "casepn": {
+   "file": "tn5.c",
+   "orig": "0x3500",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casebp": {
+   "file": "tn5.c",
+   "orig": "0x353c",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casetm": {
+   "file": "tn5.c",
+   "orig": "0x3590",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casesp": {
+   "file": "tn5.c",
+   "orig": "0x3606",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x52ea"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "casert": {
+   "file": "tn5.c",
+   "orig": "0x3698",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseem": {
+   "file": "tn5.c",
+   "orig": "0x36ea",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casefl": {
+   "file": "tn5.c",
+   "orig": "0x36fc",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseev": {
+   "file": "tn5.c",
+   "orig": "0x3706",
+   "size_orig": 236,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseel": {
+   "file": "tn5.c",
+   "orig": "0x37f2",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseie": {
+   "file": "tn5.c",
+   "orig": "0x380c",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseif": {
+   "file": "tn5.c",
+   "orig": "0x3832",
+   "size_orig": 270,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "eatblk": {
+   "file": "tn5.c",
+   "orig": "0x3940",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "cmpstr": {
+   "file": "tn5.c",
+   "orig": "0x398c",
+   "size_orig": 402,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caserd": {
+   "file": "tn5.c",
+   "orig": "0x3b1e",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rdtty": {
+   "file": "tn5.c",
+   "orig": "0x3b7c",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a56"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "caseec": {
+   "file": "tn5.c",
+   "orig": "0x3bda",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseeo": {
+   "file": "tn5.c",
+   "orig": "0x3be6",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseli": {
+   "file": "tn5.c",
+   "orig": "0x3bec",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseta": {
+   "file": "tn5.c",
+   "orig": "0x3c28",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casene": {
+   "file": "tn5.c",
+   "orig": "0x3cc6",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casetr": {
+   "file": "tn5.c",
+   "orig": "0x3d0e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casecu": {
+   "file": "tn5.c",
+   "orig": "0x3d58",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseul": {
+   "file": "tn5.c",
+   "orig": "0x3d60",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseuf": {
+   "file": "tn5.c",
+   "orig": "0x3dc0",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseit": {
+   "file": "tn5.c",
+   "orig": "0x3e10",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casemc": {
+   "file": "tn5.c",
+   "orig": "0x3e52",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casemk": {
+   "file": "tn5.c",
+   "orig": "0x3ea6",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casesv": {
+   "file": "tn5.c",
+   "orig": "0x3efa",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseos": {
+   "file": "tn5.c",
+   "orig": "0x3f2a",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casenm": {
+   "file": "tn5.c",
+   "orig": "0x3f58",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getnm": {
+   "file": "tn5.c",
+   "orig": "0x3fb8",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casenn": {
+   "file": "tn5.c",
+   "orig": "0x3ff2",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseab": {
+   "file": "tn5.c",
+   "orig": "0x4016",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "width": {
+   "file": "t6.c",
+   "orig": "0x4026",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0746",
+    "0x4558",
+    "0x4de6",
+    "0x5030",
+    "0x5350",
+    "0x57d8",
+    "0x5c06",
+    "0x674c",
+    "0x6a6a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getcw": {
+   "file": "t6.c",
+   "orig": "0x40f0",
+   "size_orig": 330,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4026",
+    "0x6c9c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "xbits": {
+   "file": "t6.c",
+   "orig": "0x423a",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4026",
+    "0x6c9c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setch": {
+   "file": "t6.c",
+   "orig": "0x42e0",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "find": {
+   "file": "t6.c",
+   "orig": "0x4320",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casefz": {
+   "file": "t6.c",
+   "orig": "0x437a",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseps": {
+   "file": "t6.c",
+   "orig": "0x449a",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casps1": {
+   "file": "t6.c",
+   "orig": "0x44ce",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "findps": {
+   "file": "t6.c",
+   "orig": "0x4520",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4558",
+    "0x6f2e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mchbits": {
+   "file": "t6.c",
+   "orig": "0x4558",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03e6",
+    "0x530e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getfz": {
+   "file": "t6.c",
+   "orig": "0x461e",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4558"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setps": {
+   "file": "t6.c",
+   "orig": "0x4678",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caseft": {
+   "file": "t6.c",
+   "orig": "0x4720",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setfont": {
+   "file": "t6.c",
+   "orig": "0x472a",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setwd": {
+   "file": "t6.c",
+   "orig": "0x47ba",
+   "size_orig": 328,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "vmot": {
+   "file": "t6.c",
+   "orig": "0x4902",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "hmot": {
+   "file": "t6.c",
+   "orig": "0x4916",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mot": {
+   "file": "t6.c",
+   "orig": "0x4930",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "sethl": {
+   "file": "t6.c",
+   "orig": "0x497c",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "makem": {
+   "file": "t6.c",
+   "orig": "0x49c6",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0746",
+    "0x59f8",
+    "0x674c",
+    "0x6a6a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getlg": {
+   "file": "t6.c",
+   "orig": "0x4a04",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0746"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "caselg": {
+   "file": "t6.c",
+   "orig": "0x4a90",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casefp": {
+   "file": "t6.c",
+   "orig": "0x4aa8",
+   "size_orig": 382,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "WEGA's: `struct s_exec hd` (not used but for its size) and lseek(k, sizeof(hd) + sizeof(int)): 26 where V7 has 16; how the 26 was written is not in the bytes. The font files of /usr/lib/font have their widths at 40 (24 of the header, 16 of the segment table): quirk, KNOWLEDGE.md",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "casecs": {
+   "file": "t6.c",
+   "orig": "0x4c26",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casebd": {
+   "file": "t6.c",
+   "orig": "0x4c86",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casevs": {
+   "file": "t6.c",
+   "orig": "0x4cf8",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casess": {
+   "file": "t6.c",
+   "orig": "0x4d3e",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "xlss": {
+   "file": "t6.c",
+   "orig": "0x4d74",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "tbreak": {
+   "file": "tn7.c",
+   "orig": "0x4de6",
+   "size_orig": 586,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x139a",
+    "0x3606",
+    "0x50ce",
+    "0x5224"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "donum": {
+   "file": "tn7.c",
+   "orig": "0x5030",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4de6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "text": {
+   "file": "tn7.c",
+   "orig": "0x50ce",
+   "size_orig": 342,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "nofill": {
+   "file": "tn7.c",
+   "orig": "0x5224",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x50ce"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "callsp": {
+   "file": "tn7.c",
+   "orig": "0x52ea",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x50ce",
+    "0x5224"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ckul": {
+   "file": "tn7.c",
+   "orig": "0x530e",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x50ce",
+    "0x5224"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "storeline": {
+   "file": "tn7.c",
+   "orig": "0x5350",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5224",
+    "0x57d8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "newline": {
+   "file": "tn7.c",
+   "orig": "0x53fc",
+   "size_orig": 626,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x3606",
+    "0x4de6",
+    "0x50ce",
+    "0x5780"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "findn1": {
+   "file": "tn7.c",
+   "orig": "0x566e",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x53fc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "chkpn": {
+   "file": "tn7.c",
+   "orig": "0x56a4",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x53fc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "findt": {
+   "file": "tn7.c",
+   "orig": "0x56e0",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x53fc",
+    "0x5758",
+    "0x5780"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "findt1": {
+   "file": "tn7.c",
+   "orig": "0x5758",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x3606",
+    "0x57d8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "eject": {
+   "file": "tn7.c",
+   "orig": "0x5780",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x139a",
+    "0x145e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "movword": {
+   "file": "tn7.c",
+   "orig": "0x57d8",
+   "size_orig": 544,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4de6",
+    "0x50ce"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "horiz": {
+   "file": "tn7.c",
+   "orig": "0x59f8",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4de6",
+    "0x5030"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setnel": {
+   "file": "tn7.c",
+   "orig": "0x5a18",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4de6",
+    "0x50ce",
+    "0x5a54"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getword": {
+   "file": "tn7.c",
+   "orig": "0x5a54",
+   "size_orig": 434,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x139a",
+    "0x4de6",
+    "0x50ce"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "storeword": {
+   "file": "tn7.c",
+   "orig": "0x5c06",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5a54"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "hyphen": {
+   "file": "tn8.c",
+   "orig": "0x5c66",
+   "size_orig": 224,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x57d8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "punct": {
+   "file": "tn8.c",
+   "orig": "0x5d46",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5c66"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "alph": {
+   "file": "tn8.c",
+   "orig": "0x5d60",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5c66",
+    "0x5d46",
+    "0x5ede"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "caseht": {
+   "file": "tn8.c",
+   "orig": "0x5d94",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casehw": {
+   "file": "tn8.c",
+   "orig": "0x5db4",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "exword": {
+   "file": "tn8.c",
+   "orig": "0x5e2e",
+   "size_orig": 176,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5c66",
+    "0x5ede"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "suffix": {
+   "file": "tn8.c",
+   "orig": "0x5ede",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5c66"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "maplow": {
+   "file": "tn8.c",
+   "orig": "0x5fda",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5e2e",
+    "0x5ede",
+    "0x6002",
+    "0x613e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "vowel": {
+   "file": "tn8.c",
+   "orig": "0x6002",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x602e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "chkvow": {
+   "file": "tn8.c",
+   "orig": "0x602e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5ede",
+    "0x605c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "digram": {
+   "file": "tn8.c",
+   "orig": "0x605c",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x5c66"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "dilook": {
+   "file": "tn8.c",
+   "orig": "0x613e",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x605c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setz": {
+   "file": "tn9.c",
+   "orig": "0x6196",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setline": {
+   "file": "tn9.c",
+   "orig": "0x61b2",
+   "size_orig": 362,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "eat": {
+   "file": "tn9.c",
+   "orig": "0x631c",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setov": {
+   "file": "tn9.c",
+   "orig": "0x6344",
+   "size_orig": 440,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setbra": {
+   "file": "tn9.c",
+   "orig": "0x64fc",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setvline": {
+   "file": "tn9.c",
+   "orig": "0x65c4",
+   "size_orig": 302,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "casefc": {
+   "file": "tn9.c",
+   "orig": "0x66f2",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setfield": {
+   "file": "tn9.c",
+   "orig": "0x674c",
+   "size_orig": 748,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0746"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ptinit": {
+   "file": "t10.c",
+   "orig": "0x6a38",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x046c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ptout": {
+   "file": "t10.c",
+   "orig": "0x6a6a",
+   "size_orig": 562,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x11ea"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ptout0": {
+   "file": "t10.c",
+   "orig": "0x6c9c",
+   "size_orig": 658,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x6a6a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ptps": {
+   "file": "t10.c",
+   "orig": "0x6f2e",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x6c9c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ptlead": {
+   "file": "t10.c",
+   "orig": "0x6fce",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x145e",
+    "0x14b0",
+    "0x6c9c",
+    "0x714c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ptesc": {
+   "file": "t10.c",
+   "orig": "0x70a6",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x6a38",
+    "0x6c9c",
+    "0x714c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "dostop": {
+   "file": "t10.c",
+   "orig": "0x714c",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x53fc"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

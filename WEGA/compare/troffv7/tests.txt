@@ -1,0 +1,357 @@
+# The cases of the corpus of troffv7 (compare/troffv7/corpus.py); the format: host/recon/casefile.py. src = src/cmd/text/roffv7.d.
+# Each case runs troffv7 on t.in (the block of the case). No case uses the date registers or the process id.
+
+== fill
+# filling and adjusting, .br .sp .ce .nf .fi .ad .na
+This is a paragraph of text that is long enough to be filled over more than one
+output line, so that the adjusting of the words shows in the output of the program.
+.br
+A break.
+.sp 2
+.ce 2
+centred one
+centred two
+.nf
+no fill
+   keeps   blanks
+.fi
+.na
+Not adjusted text that is again long enough to run over the end of the line and so shows the ragged right margin.
+.ad r
+Right adjusted text that is again long enough to run over the end of the line length of the page.
+.ad c
+Centre adjusted text that is again long enough to run over the end of the line length of the page.
+.ad b
+-- case
+step: troffv7 -t t.in
+step: troffv7 -t < t.in
+
+== page
+# .ll .in .ti .po .pl .bp .ne .ls .pn .lt .tl
+.pl 20
+.ll 40
+.po 5
+.in 4
+.ti -4
+A hanging paragraph that is filled to a line length of forty and so takes some lines of the page here.
+.ls 2
+Double spaced lines of text that take more room on the short page and so reach the next one soon enough.
+.ls 1
+.ne 30
+.lt 30
+.tl 'left'centre'right'
+.pn 7
+.bp
+.tl 'page %''end'
+Last.
+-- case
+step: troffv7 -t t.in
+
+== macros
+# .de .am .ds .as .rm .rn, arguments, .nr with formats and auto increment, .af
+.de XX
+arg1=\\$1 arg2=\\$2 n=\\n(.$
+..
+.XX a b
+.XX "one two" three four
+.am XX
+appended
+..
+.XX
+.ds S a string
+.as S " and more
+\*S
+.rn XX YY
+.YY x
+.rm YY
+.nr a 5 2
+\na \n+a \n+a \n-a
+.af a i
+\na
+.af a I
+\na
+.af a A
+\na
+.af a 001
+\na
+.nr b \na*3+1
+\nb
+.nr c (4+2)*3/2%5
+\nc
+-- case
+step: troffv7 -t t.in
+
+== cond
+# .if .ie .el with numbers, strings, o e n t, the block braces
+.if 1 one
+.if 0 zero
+.if !0 notzero
+.if 'a'a' same
+.if 'a'b' differ
+.if n nroff
+.if t troff
+.if o odd
+.if e even
+.ie 2>1 \{\
+yes
+more\}
+.el no
+.ie 2<1 yes
+.el \{\
+no
+more\}
+.nr x 3
+.if \nx=3 three
+.if \nx>2&\nx<4 between
+.if \nx<2:\nx>2 either
+-- case
+step: troffv7 -t t.in
+
+== divert
+# .di .da, the registers dn dl, .wh .ch .dt traps, .it, .em
+.pl 30
+.de HD
+'sp 1
+.tl ''head''
+'sp 1
+..
+.de FT
+'sp 1
+.tl ''foot %''
+'bp
+..
+.wh 0 HD
+.wh -4 FT
+.di DV
+diverted line one
+.br
+diverted line two
+.br
+.di
+size \n(dn \n(dl
+.DV
+.da DV
+appended
+.br
+.da
+.DV
+.it 2 IT
+.de IT
+input trap
+..
+one
+two
+three
+.de EM
+the end macro
+..
+.em EM
+.ch FT -6
+filler text
+.sp 20
+more filler text
+-- case
+step: troffv7 -t t.in
+
+== tabs
+# .ta .tc .lc .fc, tabs and leaders
+.nf
+.ta 10 20 30
+a\011b\011c\011d
+.ta 10R 20C 30L
+a\011b\011c\011d
+.tc .
+a\011b
+.tc
+.lc -
+a\001b
+.fc # ^
+#left^centre^right#
+.fc
+-- case
+step: troffv7 -t t.in
+
+== chars
+# .tr .ul .cu .bd .cc .c2 .ec .eo, escapes \e \& \% \- \| \^ \0 \h \v \u \d \l \L \o \z \k \w \c
+.tr ab
+abab
+.tr aabb
+.ul
+underlined words here
+.cu 1
+continuous underline here
+.cc +
++br
+.cc
+.c2 !
+!br
+.c2
+x\ey \&. hy\%phen a\-b a\|b a\^b a\0b
+a\h'5'b a\v'1'b\v'-1' a\ub\d
+\l'10' \l'10-'
+\o'a_' \zab
+\w'abc' \kxabc\nx
+line \c
+joined
+.eo
+\n(.l
+.ec
+\n(.l
+.ec %
+%n(.l
+.ec
+-- case
+step: troffv7 -t t.in
+
+== hyphen
+# .hy .nh .hc .hw, the suffix and digram tables
+.ll 20
+.hy 1
+representation international communication characteristically hyphenation
+.br
+.hw ex-traor-di-nary
+extraordinary extraordinary extraordinary
+.br
+.hc ^
+manu^script manu^script manu^script
+.br
+.nh
+representation international communication
+.br
+.hy 14
+establishment considerable alternatively
+-- case
+step: troffv7 -t t.in
+
+== env
+# .ev, .mk .rt, .sv .os, .ns .rs, .vs, .nm .nn, .mc
+.pl 40
+.ev 1
+.ll 30
+.in 5
+In environment one the line length is thirty and the indent is five places wide.
+.br
+.ev
+Back in environment zero with the old line length.
+.br
+.mk
+one
+.rt
+two
+.br
+.sv 3
+.os
+.ns
+.sp 5
+after no space
+.rs
+.sp 1
+.nm 1 2 1 3
+numbered line
+.br
+numbered line
+.br
+.nn 1
+not numbered
+.br
+numbered line
+.br
+.nm
+.mc |
+a line with a margin character
+.br
+.mc
+-- case
+step: troffv7 -t t.in
+
+== files
+# .so .nx .tm .ig .ex, several files
+.so inc.in
+before
+.ig
+ignored
+..
+.tm a message to the terminal
+.nx next.in
+never
+-- inc.in
+from the included file
+.br
+-- next.in
+from the next file
+.br
+.ex
+never
+-- case
+step: troffv7 -t t.in
+step: troffv7 -t t.in inc.in
+step: troffv7 -t nofile
+step: troffv7 -t t.in nofile
+
+== options
+# src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
+# (no case for "Too many page numbers", a -o list of more than 20: it ends with the mode 0 for the current directory,
+# host/KNOWLEDGE.md quirks; host/increments/175-corpora-completeness.md)
+.pl 10
+page \n% reg \na
+.bp
+page \n% reg \na
+.bp
+page \n% reg \na
+.bp
+page \n% reg \na
+-- case
+step: troffv7 -t -o2 t.in
+step: troffv7 -t -o1,3-4 t.in
+step: troffv7 -t -o-2 t.in
+step: troffv7 -t -o3- t.in
+step: troffv7 -t +3 t.in
+step: troffv7 -t -n5 t.in
+step: troffv7 -t -ra7 t.in
+step: troffv7 -t -mnofile t.in
+
+== errors
+# src: if-else overflow, Cannot divert (nested too deep is not reached), a request with a missing file
+.el orphan
+.so nofile
+.nx
+text
+-- case
+step: troffv7 -t t.in
+
+== typesetter
+# src: n1.c -a (the ASCII approximation), -t (the codes of the typesetter on the standard output), -z, -f, -pN; t6.c:
+# .ps .ss .cs .bd .ft .fp .lg, \s \f; fp: bad font position, fp: no font name, Cannot open the font
+.ps 12
+.vs 14
+Text in twelve point, \s8small\s0 and \s+2larger\s-2, \fIitalic\fP, \fBbold\fR, \f(BIboth\fP.
+.br
+.ss 20
+wide word spaces here
+.br
+.cs R 20
+constant spacing
+.cs R
+.br
+.bd R 3
+emboldened
+.bd R
+.br
+.lg 0
+fi fl ffi
+.lg
+fi fl ffi
+.br
+.fp 3 H
+.ft 3
+another font
+.br
+.fp 9 H
+.fp 3
+.fp 3 XX
+-- case
+step: troffv7 -a t.in
+step: troffv7 -t t.in
+step: troffv7 -t -f t.in
+step: troffv7 -z t.in
+step: troffv7 -a -p12 t.in

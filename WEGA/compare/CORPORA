@@ -303,6 +303,8 @@ sed
 neqn
 eqn
 tbl
+nroffv7
+troffv7
 head
 look
 script

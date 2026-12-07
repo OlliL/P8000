@@ -132,6 +132,9 @@
 /text/neqn.d/neqn
 /text/eqn.d/eqn
 /text/tbl.d/tbl
+/text/roffv7.d/nroffv7
+/text/roffv7.d/troffv7
+/text/roffv7.d/tobjs
 /text/eqn.d/e.c
 /text/eqn.d/e.def
 /text/neqn.d/e.c

@@ -178,6 +178,20 @@ originals). Not reached, to do here:
 The three fatal cases of `delim` and `define` print `file NAME` with a name read behind the arguments (the environment of
 the case: `PATH=/bin:/usr/bin`, `HOME=/`): the corpus compares it as it comes.
 
+### nroffv7 and troffv7: cases left out (entered 2026-12-07)
+
+`compare/nroffv7/tests.txt` (14 cases) and `compare/troffv7/tests.txt` (13 cases; troffv7 with `-t` or `-a`).
+
+| What | Why it has no case | Needed |
+|---|---|---|
+| "Too many page numbers" (`-o` with more than 20 entries) | the program ends with `chmod("", 0)`: the case directory has mode 0 afterwards and corpusrun cannot remove it (KNOWLEDGE.md quirks) | the runner gives a case directory its mode back before it removes it (and compares the mode as a result) |
+| `-q`, `.rd` (a prompt, the input from the terminal), `-i` (the standard input after the files) | need a terminal (`terminal: console`) | cases with the console model |
+| the date registers (`\n(yr`, `mo`, `dy`, `dw`), `\n($$` | the time and the process id | Z8K_TIME; the pid of the emulator is fixed per case: to measure |
+| troffv7 without `-t`: /dev/cat, "Typesetter busy.", "Waiting for Typesetter.", `-b`, `-w`, `-g`, `-s` (stop between pages), the accounting file /usr/adm/tracct | no typesetter device | a device /dev/cat in the devtab model |
+| `.pi` (pipe the output: "Pipe not created.", "Cannot exec:"), `.!` | not tried | to measure: fork and exec of the case |
+| "Too many string/macro names.", "Out of temp file space.", "Bad storage allocation.", "Cannot divert.", "Exception word list full.", "Zero field width.", "Excessive paper use.", "Cannot create temp file.", "Interrupt" | not tried (limits and signals) | inputs that reach the limits; a signal during the run |
+| `.fp` with a font file: the widths read at offset 26 (KNOWLEDGE.md quirks) | the case typesetter mounts H: original and build alike; the wrong widths are not shown against a right table | a case that shows the widths of a mounted font against the table of the file |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of
