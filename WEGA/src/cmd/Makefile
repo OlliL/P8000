@@ -96,7 +96,7 @@ shipped:
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		cc/cpp|cc/cparse|cc/codgen|cc/popt|cc|dc|ed|bc|m4|comm.d|error|ld|sh|csh|units|sed|ctags|text) X="LIBC=/lib/libc.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \
-		acct) X="LIBC=/lib/libc.a" ;; \
+		acct|problems) X="LIBC=/lib/libc.a" ;; \
 		backend) X="LIBC_V17=/lib/libc.a" ;; \
 		lex) X="LIBC=/lib/libc.a LIBY=/lib/liby.a" ;; \
 		awk) X="LIBC=/lib/libc.a LIBM=/lib/libm.a" ;; \

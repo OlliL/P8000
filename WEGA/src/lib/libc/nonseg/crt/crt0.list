@@ -269,3 +269,4 @@ umount	......1981 87wega3.2.	3.1	03/03/83 00:05:05	etc/umount
 whois	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/whois
 zmenu	-			usr/bin/zmenu	old
 zmprint	-			usr/bin/zmprint	old
+str	COPR. 1981 87wega3.2.	3.2	09/12/83 00:05:03	usr/bin/str

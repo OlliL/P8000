@@ -193,7 +193,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] mmchek (14508, E711) -- exact: System III cmd/text/mmchek (chekl.l, chekmain.c with the WEGA sccsid 1.1 08/19/83) in src/cmd/text/mmchek; lex, the shipped cc, libl, libc-v8, split I/D; corpus 21/21, shipped 21/21 (2026-12-07)
 - [x] flow (16192, E707) -- exact: a binary of Zilog (flow.c 2.3 11/18/83; ZEUS 3.21 has 2.4), no source known: written from the binary in src/cmd/flow.c; ccvm, the shipped libc.a; the register slots of tmprm and mktrace by the unused headers <sys/types.h>, <sys/stat.h> and the static of mktrace behind its register locals (OLDCC_REGSLOTS.md); corpus 18/18 (PID of the cpp temp name masked), shipped 18/18 (2026-12-07)
 - [ ] zmprint (16796, E711) -- partial (6 bytes of main: the switch on the type takes rr0 for the index, the original rr2; as m4 yyparse a codgen question, ccv0p gives it but differs elsewhere): no source known (no SCCS lines), written from the binary in src/cmd/zmenu/zmprint.c beside zmenu.c (a sibling: menopn, atou, getmen as there), the names from its symbol table; ccv0 -:a-H, oldv7 stdio, split I/D, libc-v1 (no curses); crt0.o of kind old, symcut; the symbol table as the original; corpus 9/9, shipped 9/9 (2026-12-07; under SHIPPED ap[2] = 0)
-- [ ] str (18082, E707)
+- [x] str (18082, E707) -- exact: a binary of Zilog (str.c 1.3, getfield.c 1.1, 09/12/83), no source known: written from the binary in src/cmd/problems (beside the files of /usr/lib/problems); the shipped cc, libc-v12, stripped; byte-identical, corpus 6/6, shipped 6/6 (2026-12-07; fixed time and process numbers)
 - [x] sact (19352, E707) -- exact: a link of unget (src/cmd/sccs)
 - [ ] vnews (22772, E707)
 - [x] cdc (25488, E707) -- exact: a link of rmchg (src/cmd/sccs)

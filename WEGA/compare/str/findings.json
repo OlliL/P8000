@@ -1,0 +1,351 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "cc",
+ "binary": "/usr/bin/str",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "crt0_0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "crt0_0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "isopen": {
+   "file": "str.c",
+   "orig": "0x0042",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "not called (dead code): the date of an open line of the summary file into opendate",
+   "symptoms": []
+  },
+  "fatal": {
+   "file": "str.c",
+   "orig": "0x0098",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "main",
+    "init",
+    "options",
+    "listing",
+    "getfield"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "quit": {
+   "file": "str.c",
+   "orig": "0x00c0",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "str.c",
+   "orig": "0x0108",
+   "size_orig": 438,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start"
+   ],
+   "note": "ends without return: the exit status is what r2 holds (12 after a submitted report)",
+   "symptoms": []
+  },
+  "init": {
+   "file": "str.c",
+   "orig": "0x02be",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "putfield": {
+   "file": "str.c",
+   "orig": "0x0386",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "runedit": {
+   "file": "str.c",
+   "orig": "0x03cc",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "passes the char editor[5] to %s (a bug of the original)",
+   "symptoms": []
+  },
+  "report": {
+   "file": "str.c",
+   "orig": "0x043a",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "neweditor": {
+   "file": "str.c",
+   "orig": "0x0536",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "getfield"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "options": {
+   "file": "str.c",
+   "orig": "0x0586",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "init"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "submit": {
+   "file": "str.c",
+   "orig": "0x060c",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "file": {
+   "file": "str.c",
+   "orig": "0x0616",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "flush": {
+   "file": "str.c",
+   "orig": "0x06ba",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getseq": {
+   "file": "str.c",
+   "orig": "0x06fa",
+   "size_orig": 238,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "struct lockblk (sys/lockblk.h) and an unused int behind it (the frame word); fp = freopen(...) and fprintf(fp, ..., ++seq) as two statements",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ]
+  },
+  "restsig": {
+   "file": "str.c",
+   "orig": "0x07e8",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "ignsig": {
+   "file": "str.c",
+   "orig": "0x0808",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "summary": {
+   "file": "str.c",
+   "orig": "0x082e",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "fmttime": {
+   "file": "str.c",
+   "orig": "0x08a8",
+   "size_orig": 214,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "initsum": {
+   "file": "str.c",
+   "orig": "0x097e",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "init"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "edit": {
+   "file": "str.c",
+   "orig": "0x0a0a",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getdate": {
+   "file": "str.c",
+   "orig": "0x0a46",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "parse": {
+   "file": "str.c",
+   "orig": "0x0a88",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "strncmp(keys[i], line, strlen(keys[i])) and strncpy(sum[n], line, strlen(line) - 1): the frame word is the temporary of the call argument, no variable len",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ]
+  },
+  "copyline": {
+   "file": "str.c",
+   "orig": "0x0b60",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "not called (dead code)",
+   "symptoms": []
+  },
+  "listing": {
+   "file": "str.c",
+   "orig": "0x0b96",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "catch": {
+   "file": "str.c",
+   "orig": "0x0bf0",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "init"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "invalid": {
+   "file": "str.c",
+   "orig": "0x0c1c",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "chktype": {
+   "file": "getfield.c",
+   "orig": "0x0cbc",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the help loop as goto skeleton (goto test; loop: ...; test: if (*p) goto loop;)",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "getfield": {
+   "file": "getfield.c",
+   "orig": "0x0d00",
+   "size_orig": 254,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "matchsev": {
+   "file": "getfield.c",
+   "orig": "0x0dfe",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

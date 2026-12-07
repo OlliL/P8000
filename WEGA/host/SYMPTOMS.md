@@ -170,8 +170,8 @@ Remedy:
   9. The value of `&&`/`||` stored by `tcc` into a frame temporary and tested from there (`test @fp; jpr ne`; lex: 36
      places): the compiler v1l (`OLD_D14L`, `OLDCC.md`, v1l). `host/recon/tccscan.py` finds the binaries with this form:
      acctcom, shut, error, units, not built yet (units getflt alone with ccv1l -S has the form of the original: a hint).
-Examples (11, generated): adb frsize, cparse buildtree, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp
-  regcmp, scparse buildtree, sld slookup, sld pslookup, spopt toofar
+Examples (13, generated): adb frsize, cparse buildtree, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp
+  regcmp, scparse buildtree, sld slookup, sld pslookup, spopt toofar, str getseq, str parse
 
 ### S-FRAME-ZERO  `@fp` against `0(fp)` (a frame operand at offset 0)
 Keywords: @fp, 0(fp), ~L1, offset 0, frame operand, lda rN,~L1(fp), ld rN,fp, shrink.sh, D18, D18A
@@ -551,12 +551,12 @@ Remedy:
   12. No form of the file turns it: the neighbour compiler for that one file (error errorsubr.c by ccv1l: substitute's
      `while (*cp)` keeps its test at the top, every other function of the file is the same by ccv1 and ccv1l; as auxf
      of the SCCS block by ccv1l).
-Examples (46, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
+Examples (47, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
   codgen optim, cparse defid, cparse optim, csh main, csh donice, dd match, dqueuer main, dqueuer dispatch, error
   substitute, gopt chkcalls, ld copy, ld put_sym, ld unpack_run, ld cp8c, ld read_entry_hdr, ld load2arg, ld finishout,
   ld load2, ld main, local main, make lookarch, man manual, popt xjump, popt backjmp, quot main, scodgen mainp2, scodgen
   argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse defid, scparse optim, sld unpack_run, sld
-  get_block, sld read_entry_hdr, sld chk_ranlib, spopt xjump, spopt backjmp, upkeep change, zmprint phelp
+  get_block, sld read_entry_hdr, sld chk_ranlib, spopt xjump, spopt backjmp, str chktype, upkeep change, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,

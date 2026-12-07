@@ -1,0 +1,102 @@
+# The cases of the corpus of str (compare/str/corpus.py); the format: host/recon/casefile.py. man = usr/man/manM/str.M,
+# usr/man/man5/strfile.5; src = src/cmd/problems/str.c, getfield.c. The answers come from the file in (stdin), one field a line;
+# the description (the 8th field) ends with DEL; the last answer: s (submit), q or anything else (quit). The input must not end
+# before the type of problem is valid: at the end of the input str asks for it for ever (src).
+
+== submit
+# man: a report of a software problem: every field, the type, the description, s: the report NNN.prob, the sequence number,
+# the line in strfile
+-- in
+Hans Muster
+Strasse 1, Berlin
+030 123456
+Absturz beim Start
+cc
+cc(1)
+major
+Der Compiler
+stuerzt ab.
+s
+-- case
+step: str
+stdin: in
+
+== quit
+# man: q at the end: no report, the temporary file is removed, exit status -1
+-- in
+Name
+Adresse
+Telefon
+Titel
+prog
+docs
+mi
+Beschreibungq
+-- case
+step: str
+stdin: in
+
+== type
+# src: the type of problem: ? lists the types, an invalid answer is repeated with its control characters (^X) and <cr>
+-- in
+Name
+Adresse
+Telefon
+Titel
+prog
+docs
+?
+xy
+
+di
+textq
+-- case
+step: str
+stdin: in
+
+== bang
+# src: !! at the start of a field gives !, ! and another character that character; a field may be empty
+-- in
+!!Name
+!xAdresse
+
+Titel !
+prog
+docs
+s
+!!texts
+-- case
+step: str
+stdin: in
+
+== options
+# src: -c is taken, -l prints the report (not here); another option: "Unknown option", the usage and exit status -13
+-- in
+N
+A
+T
+Ti
+p
+d
+su
+Dq
+-- case
+step: str -c
+stdin: in
+step: str -x
+
+== dtr
+# src: called as dtr: the documentation report (other fields and files); its sequence number file /z/sw_trouble_rpt/seqno.dtr
+# is missing: "no sequence number file"
+-- in
+Name
+Adresse
+Telefon
+Titel
+Handbuch S. 3
+Version 3
+ma
+Fehlers
+-- case
+step: dtr
+stdin: in

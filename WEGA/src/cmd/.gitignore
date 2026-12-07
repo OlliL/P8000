@@ -403,3 +403,5 @@
 /zmenu/zmenu
 /zmenu/symcut
 /zmenu/zmprint
+/problems/str
+/problems/crt0-str.s
