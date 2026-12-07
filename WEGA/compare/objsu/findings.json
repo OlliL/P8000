@@ -1,0 +1,126 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/objsu",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "objsu.c",
+   "orig": "0x0042",
+   "size_orig": 176,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "objsu": {
+   "file": "objsu.c",
+   "orig": "0x00f2",
+   "size_orig": 652,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the name a guess; the offsets as (hdr.s_segt + sizeof hdr) + (stripped ? 1 : 2) * hdr.s_imsize (addl rr4,rr6); quirks: sym is a null pointer, the symbols are read to address 0; a file that cannot be copied back is truncated (fopen \"w\")",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "shortsym": {
+   "file": "objsu.c",
+   "orig": "0x037e",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "longsym": {
+   "file": "objsu.c",
+   "orig": "0x0410",
+   "size_orig": 530,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ],
+   "note": "the name a guess; open: popt moves the block behind the read check (clrb of name[len], nsym, idx, the test of name[1]) behind the last branch (jp eq into it), the original keeps it in place (jr eq,048e) and the then-branch behind it; tried: return(1) in every branch, the read check as if (== n) with the error last, the test inverted (!= '_', else first), an unreferenced label in front of the clrb or of the test, the goto skeleton of the original order (if (!= _) goto nou; ... ok: return(1); nou: ...), ccv1r/l/j/c, ccv0, ccv0p (worse)",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
+  },
+  "updhdr": {
+   "file": "objsu.c",
+   "orig": "0x0622",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ],
+   "note": "the name a guess; frame 2 (an unused word)",
+   "symptoms": []
+  },
+  "updrel": {
+   "file": "objsu.c",
+   "orig": "0x06a8",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "copy": {
+   "file": "objsu.c",
+   "orig": "0x0780",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00f2"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  }
+ }
+}

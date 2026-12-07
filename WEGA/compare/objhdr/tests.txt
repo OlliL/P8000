@@ -1,0 +1,54 @@
+# The cases of the corpus of objhdr (compare/objhdr/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = objhdr.1 of the WEGA root, src = src/cmd/objhdr.c (written from the binary). objhdr [file]: the header
+# and the segment table of an s.out file in hex; without an argument a.out.
+
+== ld
+# man: the example, objhdr /bin/ld (nonsegmented separate I & D)
+-- case
+step: sh -c 'objhdr /bin/ld; echo " status $?"; exit 0'
+
+== segmented
+# src: a segmented program (/bin/sld): the segments with their offsets
+-- case
+step: sh -c 'objhdr /bin/sld; echo " status $?"; exit 0'
+
+== object
+# src: an object file with relocation info (/lib/crt0.o)
+-- case
+step: sh -c 'objhdr /lib/crt0.o; echo " status $?"; exit 0'
+
+== stripped-flag
+# src: the flag word of a stripped program (no relocation info)
+-- case
+step: sh -c 'objhdr /bin/sync; echo " status $?"; exit 0'
+
+== swapped
+# src: a byte swapped header (dd conv=swab): " byte swapped", the segment table swapped back
+-- case
+step: sh -c 'dd if=/bin/sync of=s conv=swab 2>/dev/null; objhdr s; echo " status $?"; exit 0'
+
+== a-out
+# man, src: without an argument the file a.out
+-- case
+step: sh -c 'cp /bin/sync a.out; objhdr; echo " status $?"; exit 0'
+
+== no-a-out
+# src: no a.out: the usage, exit 97
+-- case
+step: sh -c 'objhdr; echo " status $?"; exit 0'
+
+== not-found
+# src: "input file not found", exit 99
+-- case
+step: sh -c 'objhdr nofile; echo " status $?"; exit 0'
+
+== too-many
+# src: more than one argument: the usage, exit 97
+-- case
+step: sh -c 'objhdr a b; echo " status $?"; exit 0'
+
+== not-aout
+# src: "File is not in a.out format", exit 1
+plain text, not an object file
+-- case
+step: sh -c 'objhdr t.in; echo " status $?"; exit 0'

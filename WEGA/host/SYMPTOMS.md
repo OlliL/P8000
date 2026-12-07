@@ -199,16 +199,16 @@ Remedy:
      prologue stores all parameters by ldm and procopt renames p (cas opmatch).
   7. In a leaf function with `register y; y = yr;` (procopt: y in r4) the original uses r7 in a few places: there the
      source names the parameter, not its copy (cal jan1: `if(yr > 1800) d -= (yr-1701)/100;`, `cp r7,#%0708`).
-Examples (19, generated): LOAD rdword, LOAD cksum, LOAD dsum, cal jan1, cas opmatch, cas putrow, cas pstlook, cas
-  ohdrinit, codgen tsuffix, gopt initopts, gopt prgraph, nroffv7 main, popt regof, ps kvtop, scodgen tsuffix, spopt
-  regof, troff main, troffv7 main, whois hasmeta
+Examples (20, generated): LOAD rdword, LOAD cksum, LOAD dsum, cal jan1, cas opmatch, cas putrow, cas pstlook, cas
+  ohdrinit, codgen tsuffix, gopt initopts, gopt prgraph, nroffv7 main, objhdr basename, popt regof, ps kvtop, scodgen
+  tsuffix, spopt regof, troff main, troffv7 main, whois hasmeta
 
 ### S-REG-ARGS  the arguments are in other registers or spill slots
 Keywords: argument, parameter, rr6, rr4, r5, r3, r7, spill, spilled offsets, parameter order, type, long, int, callee
 Seen: the spill of the arguments at other offsets; the caller loads other registers.
 Cause: the first argument in rr6 (r7), the second in rr4 (r5), a word after them in r5 or r3: a wrong parameter order or type.
 Remedy: the order and the types from the callers (mput(stream, data, n)); `long` against `int`; a struct for a mixed record.
-Examples (5, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checkalias, scodgen notoff
+Examples (6, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checkalias, objdu main, scodgen notoff
 
 ### S-REG-SCRATCH  the same code with another scratch register (r2 against r3, rr2 against rr4)
 Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
@@ -422,11 +422,11 @@ Remedy:
   Limit: an assignment operator (`x += e`) takes the address of x first when its need su is larger than that of e
      (codgen setasop `sul > sur`); a float e loaded from memory has su 0, so `ub[i].f += (double)l/c` cannot get the
      right side first by a source form (acctprc2 enter).
-Examples (31, generated): banner banfil, banner banset, banner banprt, cas stalloc, cas italloc, cas namalloc, cas
+Examples (36, generated): banner banfil, banner banset, banner banprt, cas stalloc, cas italloc, cas namalloc, cas
   stabp, cas itabp, cas exprval, cas symadjust, cas jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen
   endline, dqueuer backmgr, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt initreach, gopt
-  clearflags, gopt srchdflist, gopt deltmplpdefs, join output, scodgen argplace, scodgen rsmerge, scodgen endline, whois
-  setfield, whois prefix
+  clearflags, gopt srchdflist, gopt deltmplpdefs, join output, objdu main, objdu dump, objhdr main, objhdr lookup, objsu
+  objsu, scodgen argplace, scodgen rsmerge, scodgen endline, whois setfield, whois prefix
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
@@ -506,12 +506,13 @@ Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
   A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
   silently takes the stdio.h of the WEGA root, scan.c then differs everywhere).
-Examples (48, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
+Examples (49, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
   nextcmd, chmog change, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match, codgen optim,
   cparse defid, cparse optim, cparse oalloc, csh main, csh Dword, csh execute, csh donice, dd match, dqueuer main,
-  dqueuer dispatch, gopt clropt, lint1 chkstr, od putn, popt xjump, popt backjmp, prs printflags, quot main, scodgen
-  mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim, scparse defid, scparse optim,
-  scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp, ttyconfig lookup, upkeep change, whois modify
+  dqueuer dispatch, gopt clropt, lint1 chkstr, objsu longsym, od putn, popt xjump, popt backjmp, prs printflags, quot
+  main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim, scparse defid,
+  scparse optim, scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp, ttyconfig lookup, upkeep change,
+  whois modify
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
 Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test,

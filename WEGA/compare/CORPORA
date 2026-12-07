@@ -320,3 +320,6 @@ reset
 SEND
 LOAD
 dfilter
+objhdr
+objdu
+objsu

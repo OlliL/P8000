@@ -1,0 +1,70 @@
+# The cases of the corpus of objdu (compare/objdu/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = objdu.1 of the WEGA root, src = src/cmd/objdu.c (written from the binary). objdu [-r] [-h] file: the
+# header and the segment table, then the words of the file in hex at their link addresses.
+
+== sync
+# man: a small program (/bin/sync, N_MAGIC1: Text+Data)
+-- case
+step: sh -c 'objdu /bin/sync; echo " status $?"; exit 0'
+
+== header
+# man: -h, the header only
+-- case
+step: sh -c 'objdu -h /bin/ld; echo " status $?"; exit 0'
+
+== separate
+# src: separate I and D (N_MAGIC3): Text...... and Data......
+-- case
+step: sh -c 'objdu /bin/fsc; echo " status $?"; exit 0'
+
+== reloc
+# man: -r, the relocation words of an object file (/lib/crt0.o)
+-- case
+step: sh -c 'objdu -r /lib/crt0.o; echo " status $?"; exit 0'
+
+== reloc-stripped
+# src: -r on a stripped program: a warning
+-- case
+step: sh -c 'objdu -r /bin/sync; echo " status $?"; exit 0'
+
+== segmented-header
+# src: a segmented program, the header and its three segments
+-- case
+step: sh -c 'objdu -h /bin/sld; echo " status $?"; exit 0'
+
+== swapped
+# src: a byte swapped file (dd conv=swab)
+-- case
+step: sh -c 'dd if=/bin/sync of=s conv=swab 2>/dev/null; objdu s; echo " status $?"; exit 0'
+
+== no-file
+# src: without a file the usage, exit 1
+-- case
+step: sh -c 'objdu; echo " status $?"; exit 0'
+
+== bad-option
+# src: an unknown option: the usage (and the message of getopt), exit 1
+-- case
+step: sh -c 'objdu -x f; echo " status $?"; exit 0'
+
+== missing
+# src: "Cannot open", exit 2
+-- case
+step: sh -c 'objdu nofile; echo " status $?"; exit 0'
+
+== not-loadable
+# src: "Not a loadable file", exit 4
+plain text, not an object file
+-- case
+step: sh -c 'objdu t.in; echo " status $?"; exit 0'
+
+== short
+# src: a file of one byte: "Cannot read header", exit 3
+x
+-- case
+step: sh -c 'dd if=t.in of=s bs=1 count=1 2>/dev/null; objdu s; echo " status $?"; exit 0'
+
+== premature-eof
+# src: a header with more text than the file has: "PREMATURE EOF", exit 255
+-- case
+step: sh -c 'dd if=/bin/sync of=s bs=60 count=1 2>/dev/null; objdu s; echo " status $?"; exit 0'

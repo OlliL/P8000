@@ -1,0 +1,67 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/objdu",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "objdu.c",
+   "orig": "0x0042",
+   "size_orig": 1428,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "the offsets are assigned in the arguments of dump (r4, r5: dump(fp, n, off1 = ... ? ... : 0)); the Text+Data branch first (magic != ... && ...); popt merges the equal tails of the branches; quirks: the rest of the header is read behind the magic but swapped from the start of hdr, the segment table goes to (end + 1) & ~1 with the contents of end (address 0), the relocation pass takes off1, off2 of the last segment",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-REG-ARGS"
+   ]
+  },
+  "dump": {
+   "file": "objdu.c",
+   "orig": "0x05d6",
+   "size_orig": 438,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "names set by if/else (stored from each branch); printf(\"  %04x\", w & 0177777) loads w before the format",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  }
+ }
+}

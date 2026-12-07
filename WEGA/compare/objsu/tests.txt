@@ -1,0 +1,34 @@
+# The cases of the corpus of objsu (compare/objsu/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = objsu.1 of the WEGA root, src = src/cmd/objsu.c (written from the binary). objsu file ...: the
+# leading underscore of the names in the symbol table deleted (not of _stkseg), the file rewritten in place.
+
+== object
+# man: an object file (a copy of /lib/crt0.o): the names without their underscore; the symbol table by nm
+-- case
+step: sh -c 'cp /lib/crt0.o f.o; objsu f.o; echo " status $?"; nm f.o; exit 0'
+
+== members
+# src: members of /lib/libc.a with long names (_cleanup, __flsbuf, ...) and relocation words that name symbols
+-- case
+step: sh -c 'ar x /lib/libc.a flsbuf.o getopt.o doprnt.o; objsu flsbuf.o getopt.o doprnt.o; echo " status $?"; nm flsbuf.o getopt.o doprnt.o; od -x flsbuf.o | tail -12; exit 0'
+
+== two-files
+# man: several files in one call
+-- case
+step: sh -c 'cp /lib/crt0.o a.o; cp /lib/mcrt0.o b.o; objsu a.o b.o; echo " status $?"; nm a.o b.o; exit 0'
+
+== usage
+# src: no file: the usage, exit 2
+-- case
+step: sh -c 'objsu; echo " status $?"; exit 0'
+
+== missing
+# src: "Can't open", the status 1 of the last file
+-- case
+step: sh -c 'objsu nofile; echo " status $?"; exit 0'
+
+== not-aout
+# src: "not in correct a.out format"
+plain text, not an object file
+-- case
+step: sh -c 'objsu t.in; echo " status $?"; exit 0'

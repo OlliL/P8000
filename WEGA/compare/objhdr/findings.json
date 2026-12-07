@@ -1,0 +1,93 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/objhdr",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "objhdr.c",
+   "orig": "0x0042",
+   "size_orig": 856,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "the flag word is assigned in the argument of printf (printf(\"flag:\\t%04x\", i = hdr.s_flag): r6 before r7)",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "setup": {
+   "file": "objhdr.c",
+   "orig": "0x039a",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the name a guess; the exit codes 'a' and 'c' (97, 99) as the binary has them",
+   "symptoms": []
+  },
+  "basename": {
+   "file": "objhdr.c",
+   "orig": "0x043a",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x039a"
+   ],
+   "note": "the name a guess; the register parameter s is the result and p walks the string (procopt: s r1, p r4)",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "lookup": {
+   "file": "objhdr.c",
+   "orig": "0x045e",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the name a guess; return(i >= 9 ? -1 : i) (the -1 first)",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  }
+ }
+}
