@@ -1,0 +1,2656 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/troff",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0042": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 854,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0398": {
+   "file": "",
+   "orig": "0x0398",
+   "size_orig": 18,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f03aa": {
+   "file": "",
+   "orig": "0x03aa",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f03ba": {
+   "file": "",
+   "orig": "0x03ba",
+   "size_orig": 34,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03dc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f03dc": {
+   "file": "",
+   "orig": "0x03dc",
+   "size_orig": 136,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0464": {
+   "file": "",
+   "orig": "0x0464",
+   "size_orig": 248,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f055c": {
+   "file": "",
+   "orig": "0x055c",
+   "size_orig": 164,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0464"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0600": {
+   "file": "",
+   "orig": "0x0600",
+   "size_orig": 36,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0624": {
+   "file": "",
+   "orig": "0x0624",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0464",
+    "0x1512"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0660": {
+   "file": "",
+   "orig": "0x0660",
+   "size_orig": 20,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1df8",
+    "0x1ec6",
+    "0x26fa",
+    "0x53d8",
+    "0x5484",
+    "0x5ca0"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0674": {
+   "file": "",
+   "orig": "0x0674",
+   "size_orig": 54,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03dc",
+    "0x0464",
+    "0x0660",
+    "0x0bf8",
+    "0x1326",
+    "0x14be",
+    "0x1aea",
+    "0x1c78",
+    "0x67e6",
+    "0x7060",
+    "0x71e4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f06aa": {
+   "file": "",
+   "orig": "0x06aa",
+   "size_orig": 122,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x13a0",
+    "0x5396",
+    "0x5484"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0724": {
+   "file": "",
+   "orig": "0x0724",
+   "size_orig": 48,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0754": {
+   "file": "",
+   "orig": "0x0754",
+   "size_orig": 780,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0da6",
+    "0x0dee",
+    "0x18e0",
+    "0x1ec6",
+    "0x2a3a",
+    "0x2c12",
+    "0x2c3e",
+    "0x2fb4",
+    "0x5142",
+    "0x52a4",
+    "0x5aee",
+    "0x67e6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0a60": {
+   "file": "",
+   "orig": "0x0a60",
+   "size_orig": 408,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0754",
+    "0x10f4",
+    "0x4a52",
+    "0x67e6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0bf8": {
+   "file": "",
+   "orig": "0x0bf8",
+   "size_orig": 214,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0a60"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0cce": {
+   "file": "",
+   "orig": "0x0cce",
+   "size_orig": 216,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0bf8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0da6": {
+   "file": "",
+   "orig": "0x0da6",
+   "size_orig": 72,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x06aa",
+    "0x52a4",
+    "0x5aee"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0dee": {
+   "file": "",
+   "orig": "0x0dee",
+   "size_orig": 68,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0724"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f0e32": {
+   "file": "",
+   "orig": "0x0e32",
+   "size_orig": 54,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0e68": {
+   "file": "",
+   "orig": "0x0e68",
+   "size_orig": 76,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0eb4": {
+   "file": "",
+   "orig": "0x0eb4",
+   "size_orig": 214,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0f8a": {
+   "file": "",
+   "orig": "0x0f8a",
+   "size_orig": 160,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f102a": {
+   "file": "",
+   "orig": "0x102a",
+   "size_orig": 202,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f10f4": {
+   "file": "",
+   "orig": "0x10f4",
+   "size_orig": 72,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0754"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f113c": {
+   "file": "",
+   "orig": "0x113c",
+   "size_orig": 174,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x4e40",
+    "0x5a92"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f11ea": {
+   "file": "",
+   "orig": "0x11ea",
+   "size_orig": 246,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x113c",
+    "0x5484"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f12e0": {
+   "file": "",
+   "orig": "0x12e0",
+   "size_orig": 36,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x11ea",
+    "0x14be",
+    "0x6ad0",
+    "0x6d34",
+    "0x6fc0",
+    "0x7060",
+    "0x713c",
+    "0x71e4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1304": {
+   "file": "",
+   "orig": "0x1304",
+   "size_orig": 34,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1326": {
+   "file": "",
+   "orig": "0x1326",
+   "size_orig": 122,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0660",
+    "0x12e0",
+    "0x1468",
+    "0x14be",
+    "0x573a",
+    "0x6d34",
+    "0x713c",
+    "0x71e4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f13a0": {
+   "file": "",
+   "orig": "0x13a0",
+   "size_orig": 200,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0a60",
+    "0x0bf8",
+    "0x1568"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1468": {
+   "file": "",
+   "orig": "0x1468",
+   "size_orig": 86,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x13a0",
+    "0x5484",
+    "0x573a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f14be": {
+   "file": "",
+   "orig": "0x14be",
+   "size_orig": 84,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1468",
+    "0x1aea",
+    "0x1c78",
+    "0x26fa",
+    "0x5484",
+    "0x7060"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1512": {
+   "file": "",
+   "orig": "0x1512",
+   "size_orig": 86,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0464",
+    "0x13a0",
+    "0x1468",
+    "0x14be"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1568": {
+   "file": "",
+   "orig": "0x1568",
+   "size_orig": 32,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1df8",
+    "0x1ec6",
+    "0x26fa"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1588": {
+   "file": "",
+   "orig": "0x1588",
+   "size_orig": 62,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1512",
+    "0x71e4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f15c6": {
+   "file": "",
+   "orig": "0x15c6",
+   "size_orig": 36,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f15ea": {
+   "file": "",
+   "orig": "0x15ea",
+   "size_orig": 106,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1654": {
+   "file": "",
+   "orig": "0x1654",
+   "size_orig": 38,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f167a": {
+   "file": "",
+   "orig": "0x167a",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1682": {
+   "file": "",
+   "orig": "0x1682",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f168a": {
+   "file": "",
+   "orig": "0x168a",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1692": {
+   "file": "",
+   "orig": "0x1692",
+   "size_orig": 164,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1736": {
+   "file": "",
+   "orig": "0x1736",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x06aa"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1772": {
+   "file": "",
+   "orig": "0x1772",
+   "size_orig": 68,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f17b6": {
+   "file": "",
+   "orig": "0x17b6",
+   "size_orig": 298,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f18e0": {
+   "file": "",
+   "orig": "0x18e0",
+   "size_orig": 38,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1ec6",
+    "0x3634"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1906": {
+   "file": "",
+   "orig": "0x1906",
+   "size_orig": 240,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f19f6": {
+   "file": "",
+   "orig": "0x19f6",
+   "size_orig": 68,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1a3a": {
+   "file": "",
+   "orig": "0x1a3a",
+   "size_orig": 76,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1aea"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1a86": {
+   "file": "",
+   "orig": "0x1a86",
+   "size_orig": 70,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1acc": {
+   "file": "",
+   "orig": "0x1acc",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1a3a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1adc": {
+   "file": "",
+   "orig": "0x1adc",
+   "size_orig": 14,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x13a0"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1aea": {
+   "file": "",
+   "orig": "0x1aea",
+   "size_orig": 156,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x11ea",
+    "0x1adc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1b86": {
+   "file": "",
+   "orig": "0x1b86",
+   "size_orig": 80,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1adc",
+    "0x1aea"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1bd6": {
+   "file": "",
+   "orig": "0x1bd6",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1aea",
+    "0x1c78"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1be6": {
+   "file": "",
+   "orig": "0x1be6",
+   "size_orig": 50,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0a60"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1c18": {
+   "file": "",
+   "orig": "0x1c18",
+   "size_orig": 96,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1be6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1c78": {
+   "file": "",
+   "orig": "0x1c78",
+   "size_orig": 86,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1be6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1cce": {
+   "file": "",
+   "orig": "0x1cce",
+   "size_orig": 118,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1be6",
+    "0x3bb8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1d44": {
+   "file": "",
+   "orig": "0x1d44",
+   "size_orig": 180,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x06aa"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1df8": {
+   "file": "",
+   "orig": "0x1df8",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0464",
+    "0x1d44",
+    "0x1ec6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f1e34": {
+   "file": "",
+   "orig": "0x1e34",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1e5e": {
+   "file": "",
+   "orig": "0x1e5e",
+   "size_orig": 104,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f1ec6": {
+   "file": "",
+   "orig": "0x1ec6",
+   "size_orig": 338,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x06aa"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2018": {
+   "file": "",
+   "orig": "0x2018",
+   "size_orig": 68,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f205c": {
+   "file": "",
+   "orig": "0x205c",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2064": {
+   "file": "",
+   "orig": "0x2064",
+   "size_orig": 230,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f214a": {
+   "file": "",
+   "orig": "0x214a",
+   "size_orig": 66,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f218c": {
+   "file": "",
+   "orig": "0x218c",
+   "size_orig": 368,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f22fc": {
+   "file": "",
+   "orig": "0x22fc",
+   "size_orig": 12,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2308": {
+   "file": "",
+   "orig": "0x2308",
+   "size_orig": 142,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2396": {
+   "file": "",
+   "orig": "0x2396",
+   "size_orig": 248,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f248e": {
+   "file": "",
+   "orig": "0x248e",
+   "size_orig": 118,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2504": {
+   "file": "",
+   "orig": "0x2504",
+   "size_orig": 2,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2506": {
+   "file": "",
+   "orig": "0x2506",
+   "size_orig": 462,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f26d4": {
+   "file": "",
+   "orig": "0x26d4",
+   "size_orig": 38,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f26fa": {
+   "file": "",
+   "orig": "0x26fa",
+   "size_orig": 146,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x53d8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f278c": {
+   "file": "",
+   "orig": "0x278c",
+   "size_orig": 116,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x509e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2800": {
+   "file": "",
+   "orig": "0x2800",
+   "size_orig": 92,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x278c",
+    "0x2800"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f285c": {
+   "file": "",
+   "orig": "0x285c",
+   "size_orig": 78,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f28aa": {
+   "file": "",
+   "orig": "0x28aa",
+   "size_orig": 236,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2996": {
+   "file": "",
+   "orig": "0x2996",
+   "size_orig": 46,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f29c4": {
+   "file": "",
+   "orig": "0x29c4",
+   "size_orig": 82,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2a16": {
+   "file": "",
+   "orig": "0x2a16",
+   "size_orig": 30,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2a34": {
+   "file": "",
+   "orig": "0x2a34",
+   "size_orig": 6,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0600",
+    "0x2fb4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2a3a": {
+   "file": "",
+   "orig": "0x2a3a",
+   "size_orig": 472,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x2a34",
+    "0x2c12"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2c12": {
+   "file": "",
+   "orig": "0x2c12",
+   "size_orig": 44,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x2a3a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2c3e": {
+   "file": "",
+   "orig": "0x2c3e",
+   "size_orig": 486,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x2c12"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2e24": {
+   "file": "",
+   "orig": "0x2e24",
+   "size_orig": 108,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2e90": {
+   "file": "",
+   "orig": "0x2e90",
+   "size_orig": 104,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2ef8": {
+   "file": "",
+   "orig": "0x2ef8",
+   "size_orig": 122,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2f72": {
+   "file": "",
+   "orig": "0x2f72",
+   "size_orig": 30,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x3634"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2f90": {
+   "file": "",
+   "orig": "0x2f90",
+   "size_orig": 36,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2fb4": {
+   "file": "",
+   "orig": "0x2fb4",
+   "size_orig": 134,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x2f72"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f303a": {
+   "file": "",
+   "orig": "0x303a",
+   "size_orig": 84,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x2fb4",
+    "0x52a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f308e": {
+   "file": "",
+   "orig": "0x308e",
+   "size_orig": 106,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f30f8": {
+   "file": "",
+   "orig": "0x30f8",
+   "size_orig": 6,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f30fe": {
+   "file": "",
+   "orig": "0x30fe",
+   "size_orig": 20,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3112": {
+   "file": "",
+   "orig": "0x3112",
+   "size_orig": 10,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f311c": {
+   "file": "",
+   "orig": "0x311c",
+   "size_orig": 10,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3126": {
+   "file": "",
+   "orig": "0x3126",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3136": {
+   "file": "",
+   "orig": "0x3136",
+   "size_orig": 74,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3180": {
+   "file": "",
+   "orig": "0x3180",
+   "size_orig": 12,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f318c": {
+   "file": "",
+   "orig": "0x318c",
+   "size_orig": 12,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3198": {
+   "file": "",
+   "orig": "0x3198",
+   "size_orig": 12,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f31a4": {
+   "file": "",
+   "orig": "0x31a4",
+   "size_orig": 10,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f31ae": {
+   "file": "",
+   "orig": "0x31ae",
+   "size_orig": 10,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f31b8": {
+   "file": "",
+   "orig": "0x31b8",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f31f2": {
+   "file": "",
+   "orig": "0x31f2",
+   "size_orig": 6,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f31f8": {
+   "file": "",
+   "orig": "0x31f8",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3208": {
+   "file": "",
+   "orig": "0x3208",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3242": {
+   "file": "",
+   "orig": "0x3242",
+   "size_orig": 80,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3292": {
+   "file": "",
+   "orig": "0x3292",
+   "size_orig": 66,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f32d4": {
+   "file": "",
+   "orig": "0x32d4",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3310": {
+   "file": "",
+   "orig": "0x3310",
+   "size_orig": 54,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3346": {
+   "file": "",
+   "orig": "0x3346",
+   "size_orig": 68,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f338a": {
+   "file": "",
+   "orig": "0x338a",
+   "size_orig": 80,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f33da": {
+   "file": "",
+   "orig": "0x33da",
+   "size_orig": 62,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3418": {
+   "file": "",
+   "orig": "0x3418",
+   "size_orig": 122,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3492": {
+   "file": "",
+   "orig": "0x3492",
+   "size_orig": 96,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f34f2": {
+   "file": "",
+   "orig": "0x34f2",
+   "size_orig": 54,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5484"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f3528": {
+   "file": "",
+   "orig": "0x3528",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3564": {
+   "file": "",
+   "orig": "0x3564",
+   "size_orig": 88,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f35bc": {
+   "file": "",
+   "orig": "0x35bc",
+   "size_orig": 120,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3634": {
+   "file": "",
+   "orig": "0x3634",
+   "size_orig": 148,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x536e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f36c8": {
+   "file": "",
+   "orig": "0x36c8",
+   "size_orig": 86,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f371e": {
+   "file": "",
+   "orig": "0x371e",
+   "size_orig": 18,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3730": {
+   "file": "",
+   "orig": "0x3730",
+   "size_orig": 10,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f373a": {
+   "file": "",
+   "orig": "0x373a",
+   "size_orig": 240,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f382a": {
+   "file": "",
+   "orig": "0x382a",
+   "size_orig": 26,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3844": {
+   "file": "",
+   "orig": "0x3844",
+   "size_orig": 38,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f386a": {
+   "file": "",
+   "orig": "0x386a",
+   "size_orig": 270,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3978": {
+   "file": "",
+   "orig": "0x3978",
+   "size_orig": 78,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f39c6": {
+   "file": "",
+   "orig": "0x39c6",
+   "size_orig": 404,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3b5a": {
+   "file": "",
+   "orig": "0x3b5a",
+   "size_orig": 94,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3bb8": {
+   "file": "",
+   "orig": "0x3bb8",
+   "size_orig": 94,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0a60"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f3c16": {
+   "file": "",
+   "orig": "0x3c16",
+   "size_orig": 12,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3c22": {
+   "file": "",
+   "orig": "0x3c22",
+   "size_orig": 6,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3c28": {
+   "file": "",
+   "orig": "0x3c28",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3c64": {
+   "file": "",
+   "orig": "0x3c64",
+   "size_orig": 156,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3d00": {
+   "file": "",
+   "orig": "0x3d00",
+   "size_orig": 76,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3d4c": {
+   "file": "",
+   "orig": "0x3d4c",
+   "size_orig": 78,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3d9a": {
+   "file": "",
+   "orig": "0x3d9a",
+   "size_orig": 8,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3da2": {
+   "file": "",
+   "orig": "0x3da2",
+   "size_orig": 100,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3e06": {
+   "file": "",
+   "orig": "0x3e06",
+   "size_orig": 84,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3e5a": {
+   "file": "",
+   "orig": "0x3e5a",
+   "size_orig": 70,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3ea0": {
+   "file": "",
+   "orig": "0x3ea0",
+   "size_orig": 84,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3ef4": {
+   "file": "",
+   "orig": "0x3ef4",
+   "size_orig": 84,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3f48": {
+   "file": "",
+   "orig": "0x3f48",
+   "size_orig": 52,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3f7c": {
+   "file": "",
+   "orig": "0x3f7c",
+   "size_orig": 50,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f3fae": {
+   "file": "",
+   "orig": "0x3fae",
+   "size_orig": 100,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4012": {
+   "file": "",
+   "orig": "0x4012",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f404e": {
+   "file": "",
+   "orig": "0x404e",
+   "size_orig": 36,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4072": {
+   "file": "",
+   "orig": "0x4072",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4082": {
+   "file": "",
+   "orig": "0x4082",
+   "size_orig": 204,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0754",
+    "0x45b4",
+    "0x4e40",
+    "0x509e",
+    "0x53d8",
+    "0x5870",
+    "0x5ca0",
+    "0x67e6",
+    "0x6b02"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f414e": {
+   "file": "",
+   "orig": "0x414e",
+   "size_orig": 318,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x4082",
+    "0x6d34"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f428c": {
+   "file": "",
+   "orig": "0x428c",
+   "size_orig": 164,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x4082",
+    "0x6d34"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f4330": {
+   "file": "",
+   "orig": "0x4330",
+   "size_orig": 64,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4370": {
+   "file": "",
+   "orig": "0x4370",
+   "size_orig": 94,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f43ce": {
+   "file": "",
+   "orig": "0x43ce",
+   "size_orig": 288,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f44ee": {
+   "file": "",
+   "orig": "0x44ee",
+   "size_orig": 56,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4526": {
+   "file": "",
+   "orig": "0x4526",
+   "size_orig": 84,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f457a": {
+   "file": "",
+   "orig": "0x457a",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x45b4",
+    "0x6fc0"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f45b4": {
+   "file": "",
+   "orig": "0x45b4",
+   "size_orig": 196,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x03dc",
+    "0x5396"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f4678": {
+   "file": "",
+   "orig": "0x4678",
+   "size_orig": 80,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x45b4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f46c8": {
+   "file": "",
+   "orig": "0x46c8",
+   "size_orig": 172,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4774": {
+   "file": "",
+   "orig": "0x4774",
+   "size_orig": 10,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f477e": {
+   "file": "",
+   "orig": "0x477e",
+   "size_orig": 150,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4814": {
+   "file": "",
+   "orig": "0x4814",
+   "size_orig": 328,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f495c": {
+   "file": "",
+   "orig": "0x495c",
+   "size_orig": 16,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f496c": {
+   "file": "",
+   "orig": "0x496c",
+   "size_orig": 22,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4982": {
+   "file": "",
+   "orig": "0x4982",
+   "size_orig": 76,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f49ce": {
+   "file": "",
+   "orig": "0x49ce",
+   "size_orig": 74,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4a18": {
+   "file": "",
+   "orig": "0x4a18",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0754",
+    "0x5a92",
+    "0x67e6",
+    "0x6b02"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f4a52": {
+   "file": "",
+   "orig": "0x4a52",
+   "size_orig": 134,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0754"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f4ad8": {
+   "file": "",
+   "orig": "0x4ad8",
+   "size_orig": 24,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4af0": {
+   "file": "",
+   "orig": "0x4af0",
+   "size_orig": 384,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4c70": {
+   "file": "",
+   "orig": "0x4c70",
+   "size_orig": 100,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4cd4": {
+   "file": "",
+   "orig": "0x4cd4",
+   "size_orig": 118,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4d4a": {
+   "file": "",
+   "orig": "0x4d4a",
+   "size_orig": 74,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4d94": {
+   "file": "",
+   "orig": "0x4d94",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4dce": {
+   "file": "",
+   "orig": "0x4dce",
+   "size_orig": 114,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f4e40": {
+   "file": "",
+   "orig": "0x4e40",
+   "size_orig": 606,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x13a0",
+    "0x3634",
+    "0x5142",
+    "0x52a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f509e": {
+   "file": "",
+   "orig": "0x509e",
+   "size_orig": 164,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x4e40"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5142": {
+   "file": "",
+   "orig": "0x5142",
+   "size_orig": 354,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f52a4": {
+   "file": "",
+   "orig": "0x52a4",
+   "size_orig": 202,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5142"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f536e": {
+   "file": "",
+   "orig": "0x536e",
+   "size_orig": 40,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5142",
+    "0x52a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5396": {
+   "file": "",
+   "orig": "0x5396",
+   "size_orig": 66,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5142",
+    "0x52a4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f53d8": {
+   "file": "",
+   "orig": "0x53d8",
+   "size_orig": 172,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x52a4",
+    "0x5870"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5484": {
+   "file": "",
+   "orig": "0x5484",
+   "size_orig": 638,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x3634",
+    "0x4e40",
+    "0x5142",
+    "0x5818"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5702": {
+   "file": "",
+   "orig": "0x5702",
+   "size_orig": 56,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5484"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f573a": {
+   "file": "",
+   "orig": "0x573a",
+   "size_orig": 62,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5484"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5778": {
+   "file": "",
+   "orig": "0x5778",
+   "size_orig": 120,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5484",
+    "0x57f0",
+    "0x5818"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f57f0": {
+   "file": "",
+   "orig": "0x57f0",
+   "size_orig": 40,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x3634",
+    "0x5870"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5818": {
+   "file": "",
+   "orig": "0x5818",
+   "size_orig": 88,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x13a0",
+    "0x1468"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5870": {
+   "file": "",
+   "orig": "0x5870",
+   "size_orig": 546,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x4e40",
+    "0x5142"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5a92": {
+   "file": "",
+   "orig": "0x5a92",
+   "size_orig": 32,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x4e40",
+    "0x509e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5ab2": {
+   "file": "",
+   "orig": "0x5ab2",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x4e40",
+    "0x5142",
+    "0x5aee"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5aee": {
+   "file": "",
+   "orig": "0x5aee",
+   "size_orig": 434,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x13a0",
+    "0x4e40",
+    "0x5142"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5ca0": {
+   "file": "",
+   "orig": "0x5ca0",
+   "size_orig": 98,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5aee"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5d02": {
+   "file": "",
+   "orig": "0x5d02",
+   "size_orig": 222,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5870"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5de0": {
+   "file": "",
+   "orig": "0x5de0",
+   "size_orig": 26,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5d02"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5dfa": {
+   "file": "",
+   "orig": "0x5dfa",
+   "size_orig": 52,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5d02",
+    "0x5de0",
+    "0x5f7c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5e2e": {
+   "file": "",
+   "orig": "0x5e2e",
+   "size_orig": 32,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f5e4e": {
+   "file": "",
+   "orig": "0x5e4e",
+   "size_orig": 126,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f5ecc": {
+   "file": "",
+   "orig": "0x5ecc",
+   "size_orig": 176,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5d02",
+    "0x5f7c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f5f7c": {
+   "file": "",
+   "orig": "0x5f7c",
+   "size_orig": 250,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5d02"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f6076": {
+   "file": "",
+   "orig": "0x6076",
+   "size_orig": 40,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5ecc",
+    "0x5f7c",
+    "0x609e",
+    "0x61d4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f609e": {
+   "file": "",
+   "orig": "0x609e",
+   "size_orig": 38,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x60c4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f60c4": {
+   "file": "",
+   "orig": "0x60c4",
+   "size_orig": 46,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5f7c",
+    "0x60f2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f60f2": {
+   "file": "",
+   "orig": "0x60f2",
+   "size_orig": 226,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5d02"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f61d4": {
+   "file": "",
+   "orig": "0x61d4",
+   "size_orig": 92,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x60f2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f6230": {
+   "file": "",
+   "orig": "0x6230",
+   "size_orig": 28,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f624c": {
+   "file": "",
+   "orig": "0x624c",
+   "size_orig": 352,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f63ac": {
+   "file": "",
+   "orig": "0x63ac",
+   "size_orig": 42,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f63d6": {
+   "file": "",
+   "orig": "0x63d6",
+   "size_orig": 440,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f658e": {
+   "file": "",
+   "orig": "0x658e",
+   "size_orig": 200,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f6656": {
+   "file": "",
+   "orig": "0x6656",
+   "size_orig": 306,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f6788": {
+   "file": "",
+   "orig": "0x6788",
+   "size_orig": 94,
+   "status": "open",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f67e6": {
+   "file": "",
+   "orig": "0x67e6",
+   "size_orig": 746,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0754"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f6ad0": {
+   "file": "",
+   "orig": "0x6ad0",
+   "size_orig": 50,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0464"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f6b02": {
+   "file": "",
+   "orig": "0x6b02",
+   "size_orig": 562,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x11ea"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f6d34": {
+   "file": "",
+   "orig": "0x6d34",
+   "size_orig": 652,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x6b02"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f6fc0": {
+   "file": "",
+   "orig": "0x6fc0",
+   "size_orig": 160,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x6d34"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f7060": {
+   "file": "",
+   "orig": "0x7060",
+   "size_orig": 220,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x1468",
+    "0x14be",
+    "0x6d34",
+    "0x71e4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f713c": {
+   "file": "",
+   "orig": "0x713c",
+   "size_orig": 168,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x6ad0",
+    "0x6d34",
+    "0x71e4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f71e4": {
+   "file": "",
+   "orig": "0x71e4",
+   "size_orig": 222,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x5484"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

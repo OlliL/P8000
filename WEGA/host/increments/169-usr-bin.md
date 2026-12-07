@@ -168,7 +168,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] tbl (36424, E711) -> [V7](#v7) -- exact: System III text/tbl.d (t..c and 22 files) with the WEGA sccsids of 11/18/83 in src/cmd/text/tbl.d; ccvm, /lib/libc.a, crt0 3.2 11/18/83, ld -i; makeline: `(char)(a == b)` (S-EXPR-BYTE); corpus 15/15
 - [x] nroffv7 (39066, E711) -> [V7](#v7) -- exact: V7 troff (n1.c ... suftab.c) with the WEGA sccsids in src/cmd/text/roffv7.d, -DNROFF -DBIG=511; WEGA's changes: setret for setjmp, BLKBITS 0, main without register i, j, /usr/lib/termv7, ptinit reads the table as an s.out file (compare/nroffv7/SYSIII.md); ccvm, /lib/libc.a, crt0 3.2 09/20/83, ld -i; corpus 14/14
 - [x] troffv7 (42446, E711) -> [V7](#v7) -- exact: the same sources with t6.c, t10.c, tab3.c, without NROFF and BIG, ni.c 1.2; casefp: struct s_exec and an lseek to 26 (quirk: the font tables lie at 40); ccvm, libc-v9, crt0 3.2 09/09/83, ld -i; corpus 13/13
-- [ ] troff (42600, E711) -> [V7](#v7)
+- [ ] troff (42600, E711) -> [V7](#v7) -- started 2026-12-07: V7 troff with the WEGA sccsids 1.1 07/26/82 in src/cmd/text/troff.d (not in the Makefiles yet), ccv0, libc-v1; blocked: ccv0 stops in n7.c storeline (`findr(c>>BYTE)`: "expression causes compiler loop", the first parameter worked on in r7 and passed in r7; OLD_D2C); the original computes in place (`ldb rl7,rh7; extsb r7`)
 - [ ] awk (50302, E711) -> [V7](#v7)
 - [ ] nroff (55202, E711) -> [V7](#v7)
 
