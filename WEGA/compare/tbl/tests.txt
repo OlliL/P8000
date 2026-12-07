@@ -1,5 +1,6 @@
 # The cases of the corpus of tbl (compare/tbl/corpus.py); the format: host/recon/casefile.py. man = src/man/man1/tbl.1 (the WEGA
 # page, usr/man/man1/tbl.1), src = src/cmd/text/tbl.d. Each case runs tbl on t.in (the block of the case); \011 is a tab.
+# The messages of the source no case reaches yet: host/increments/175-corpora-completeness.md, tbl.
 
 == plain
 # man: the text outside .TS/.TE is copied; l r c columns, the data separated by tabs

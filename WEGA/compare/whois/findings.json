@@ -9,7 +9,9 @@
    "size_orig": 16,
    "status": "crt0",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "note": "",
+   "symptoms": []
   },
   "f0010": {
    "file": "crt0.s",
@@ -17,7 +19,9 @@
    "size_orig": 8,
    "status": "crt0",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "note": "",
+   "symptoms": []
   },
   "f0018": {
    "file": "crt0.s",
@@ -25,7 +29,9 @@
    "size_orig": 42,
    "status": "crt0",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "note": "",
+   "symptoms": []
   },
   "newuser": {
    "file": "whois.c",
@@ -67,7 +73,9 @@
     "0x0cee",
     "0x0e42",
     "0x0f0c"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "cpfile": {
    "file": "whois.c",
@@ -121,7 +129,9 @@
    "callers": [
     "0x0434",
     "0x0cee"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "prentry": {
    "file": "whois.c",
@@ -132,7 +142,9 @@
    "callers": [
     "0x021c",
     "0x0d70"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "rdline": {
    "file": "whois.c",
@@ -142,7 +154,9 @@
    "kind": "proven",
    "callers": [
     "0x085c"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "error": {
    "file": "whois.c",
@@ -172,7 +186,8 @@
     "0x12d2",
     "0x1370"
    ],
-   "note": "four parameters (the 4th unused: ldm saves r4..r7)"
+   "note": "four parameters (the 4th unused: ldm saves r4..r7)",
+   "symptoms": []
   },
   "lower": {
    "file": "whois.c",
@@ -233,7 +248,9 @@
    "callers": [
     "0x021c",
     "0x0d70"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "intr": {
    "file": "whois.c",
@@ -241,7 +258,9 @@
    "size_orig": 72,
    "status": "open",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "note": "",
+   "symptoms": []
   },
   "tolow": {
    "file": "whois.c",
@@ -251,7 +270,9 @@
    "kind": "proven",
    "callers": [
     "0x0faa"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "main": {
    "file": "whois.c",
@@ -261,7 +282,9 @@
    "kind": "proven",
    "callers": [
     "0x0000"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "which": {
    "file": "whois.c",
@@ -273,7 +296,9 @@
     "0x0000",
     "0x0042",
     "0x021c"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "oldname": {
    "file": "whois.c",
@@ -312,7 +337,9 @@
    "kind": "proven",
    "callers": [
     "0x0ff2"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "setfield": {
    "file": "whois.c",
@@ -396,7 +423,8 @@
     "0x0b42",
     "0x0d70"
    ],
-   "note": "four parameters (the 4th unused); 's': the second argument is the message, 'S' and 'c': fprintf(stderr, third, second)"
+   "note": "four parameters (the 4th unused); 's': the second argument is the message, 'S' and 'c': fprintf(stderr, third, second)",
+   "symptoms": []
   },
   "gmatch": {
    "file": "whois.c",
@@ -423,7 +451,9 @@
    "kind": "proven",
    "callers": [
     "0x021c"
-   ]
+   ],
+   "note": "",
+   "symptoms": []
   },
   "unlock": {
    "file": "whois.c",

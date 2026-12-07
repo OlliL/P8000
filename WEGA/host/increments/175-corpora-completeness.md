@@ -153,3 +153,25 @@ dump, restor on a tape (mt is not in the installation's /dev: by mknod).
 - No case is left out for an emulator limit that no longer exists.
 - The list of the emulator's missing features is in this file, each either built or recorded as not to be built, with
   the reason.
+
+### tbl: messages of the source without a case (entered 2026-12-07, owner)
+
+Not a gap of the emulator: `compare/tbl/tests.txt` (15 cases) does not reach these messages of `src/cmd/text/tbl.d`; the
+inputs tried (2026-12-07, the original under z8k-emu) end without the message. To do here: find the input from the
+source and add the case.
+
+| Message | Source | Tried, without the message |
+|---|---|---|
+| too many columns in table | t4.c (MAXCOL 30) | a format line of 31 `l` (case many, cols31.in: the table is printed) |
+| tried to widen table in T&, not allowed | t4.c | `l l.` and then `.T&` with `l l l.` (case errors-format, widen.in) |
+| Vertical spanning in first row not allowed | t5.c | `\^` as the first entry of the first data line (case errors-data, vfirst.in) |
+| Wierd.  No data in table. / Wierd.  No real lines in table. | t9.c | a table without data lines, with `.sp` only, with `_` only (case errors-data) |
+| too long spec line | t4.c (FLNLIM) | 400 blanks in a format line |
+| Couldn't get memory, Too many characters in table, no space for characters, no space for vectors | t4.c, tb.c | not tried (the limits of the storage: MAXCHS 2000 per block, calloc) |
+| Too many columns for registers | tr.c | not tried |
+| Too many text block diversions | tg.c | not tried (more text blocks than names) |
+| too much backup | te.c | not tried |
+| couldn't find characters to use for delimiters | tc.c | not tried (a table that uses every candidate character) |
+
+Also without a case: `-TX` only with a boxed table of two lines; the 1403 forms of the double lines and of text blocks.
+
