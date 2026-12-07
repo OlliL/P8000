@@ -1,0 +1,69 @@
+# The cases of the corpus of bcheck (compare/bcheck/corpus.py); the format: host/recon/casefile.py. src = src/cmd/bcheck.c.
+# The C-ISAM files are copies of compare/bcheck/data (corpus.py); answers by -n, -y or the standard input.
+
+== usage
+# src: without arguments the usage and exit status 1; an illegal option is reported and skipped
+-- case
+step: bcheck
+step: bcheck -z
+
+== good
+# src: a sound file: the four checks, the counts of the index nodes and the data records; the name with .dat or .idx
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/good.dat $WEGA_HOST/../compare/bcheck/data/good.idx . ; chmod 644 *.dat *.idx
+step: bcheck -n good
+step: bcheck -n good.dat
+step: bcheck -n good.idx
+
+== list
+# src: -l lists the items of the b-trees (both indexes: long and char keys)
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/good.dat $WEGA_HOST/../compare/bcheck/data/good.idx . ; chmod 644 *.dat *.idx
+step: bcheck -ln good
+
+== index
+# src: -i checks the index file only (the data records from the free list)
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/big.dat $WEGA_HOST/../compare/bcheck/data/big.idx . ; chmod 644 *.dat *.idx
+step: bcheck -in big
+
+== missing
+# src: a file that cannot be opened: "cannot open C-ISAM file", the next file is checked
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/good.dat $WEGA_HOST/../compare/bcheck/data/good.idx . ; chmod 644 *.dat *.idx
+step: bcheck -n fehlt good
+
+== magic
+# src: "bad magic number"
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/magic.dat $WEGA_HOST/../compare/bcheck/data/magic.idx . ; chmod 644 *.dat *.idx
+step: bcheck -n magic
+
+== short
+# src: an index file shorter than its dictionary says: the warning, -n leaves it, -y fixes the size
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/short.dat $WEGA_HOST/../compare/bcheck/data/short.idx . ; chmod 644 *.dat *.idx
+step: bcheck -n short
+step: bcheck -y short
+step: bcheck -n short
+
+== node
+# src: a damaged b-tree node: the index is reported; -y deletes and remakes it
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/node.dat $WEGA_HOST/../compare/bcheck/data/node.idx . ; chmod 644 *.dat *.idx
+step: bcheck -n node
+step: bcheck -y node
+step: bcheck -n node
+
+== record
+# src: a data record that is neither used nor in the free list; the answers from the standard input (x is no answer)
+-- in
+x
+y
+y
+y
+-- case
+host: cp $WEGA_HOST/../compare/bcheck/data/rec.dat $WEGA_HOST/../compare/bcheck/data/rec.idx . ; chmod 644 *.dat *.idx
+step: bcheck rec
+stdin: in
+step: bcheck -n rec

@@ -1,0 +1,1501 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv1",
+ "binary": "/usr/bin/bcheck",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "crt0_0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "crt0_0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "bcheck.c",
+   "orig": "0x0042",
+   "size_orig": 342,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "ends without return: the exit status is what r2 holds (1 after the last printf)",
+   "symptoms": []
+  },
+  "check": {
+   "file": "bcheck.c",
+   "orig": "0x0198",
+   "size_orig": 452,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "main"
+   ],
+   "note": "the block of \"cannot open C-ISAM file\" as if (0) { nofile: ... out: ... ret: return (-1); } in front of the mode: codemove puts it between the arms of nflag ? ISINPUT : ISINOUT as in the original",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
+  },
+  "chkdict": {
+   "file": "bcheck.c",
+   "orig": "0x035c",
+   "size_orig": 848,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "check"
+   ],
+   "note": "open: ldint(dictp) of the magic number takes its second byte by ldb rl4,1(r2) in the original, ours copies dictp to r4 first (ld r4,r2; ldb rl5,1(r4): 2 bytes); ldint(dictp + 6) and the others copy in both. Tried: *dictp, dictp[0], &dictp[0], dictp + 0, the terms swapped, ccv1c (another difference in chktree). The loop of the key descriptor nodes as goto with the return inside the bfread block (top test).",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "chkdata": {
+   "file": "bcheck.c",
+   "orig": "0x06ac",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "chkindex": {
+   "file": "bcheck.c",
+   "orig": "0x07fa",
+   "size_orig": 586,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "chktree": {
+   "file": "bcheck.c",
+   "orig": "0x0a44",
+   "size_orig": 540,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkindex",
+    "chktree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "prtitem": {
+   "file": "bcheck.c",
+   "orig": "0x0c60",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chktree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "chkifree": {
+   "file": "bcheck.c",
+   "orig": "0x0d34",
+   "size_orig": 496,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "chkfree": {
+   "file": "bcheck.c",
+   "orig": "0x0f24",
+   "size_orig": 504,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check"
+   ],
+   "note": "the data record free list: \"Fix data record free list ? yes\" clears idxtmp (the map of the index nodes), not dattmp (a bug of the original)",
+   "symptoms": []
+  },
+  "mkifree": {
+   "file": "bcheck.c",
+   "orig": "0x111c",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mkdfree": {
+   "file": "bcheck.c",
+   "orig": "0x1172",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "delindex": {
+   "file": "bcheck.c",
+   "orig": "0x11c8",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mkindex": {
+   "file": "bcheck.c",
+   "orig": "0x1200",
+   "size_orig": 204,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setbit": {
+   "file": "bcheck.c",
+   "orig": "0x12cc",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkdict",
+    "chkdata",
+    "chkindex",
+    "chktree",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "clrbit": {
+   "file": "bcheck.c",
+   "orig": "0x1312",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkdata"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "tstbit": {
+   "file": "bcheck.c",
+   "orig": "0x135a",
+   "size_orig": 58,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "chktree",
+    "chkifree",
+    "chkfree",
+    "mkifree",
+    "mkdfree"
+   ],
+   "note": "open: the original has no ldk r2,#0 behind the ldl of n for 1 << (n & 7) (setbit and clrbit have it): 2 bytes. Tried: (int)(n & 7), (int)n & 7, the mask inline, without the unused register old, ?: 1 : 0.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "countbits": {
+   "file": "bcheck.c",
+   "orig": "0x1394",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "main",
+    "chkindex",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "orbits": {
+   "file": "bcheck.c",
+   "orig": "0x13ee",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkindex",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "clrbits": {
+   "file": "bcheck.c",
+   "orig": "0x140e",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkdict",
+    "chkindex",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setbits": {
+   "file": "bcheck.c",
+   "orig": "0x1426",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkdata"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bcerr": {
+   "file": "bcheck.c",
+   "orig": "0x1440",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check",
+    "chkdict",
+    "chkdata",
+    "chkindex",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "errorl": {
+   "file": "bcheck.c",
+   "orig": "0x1454",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkindex",
+    "chktree",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "cisamerr": {
+   "file": "bcheck.c",
+   "orig": "0x147a",
+   "size_orig": 370,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "check",
+    "chkdict",
+    "chkdata",
+    "chktree",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ask": {
+   "file": "bcheck.c",
+   "orig": "0x15ec",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "chkdict",
+    "chkindex",
+    "chkifree",
+    "chkfree"
+   ],
+   "note": "the answer loop as goto skeleton (goto test; loop: ...; test: if (fgets(...)) goto loop;)",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "isopen": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x1660",
+   "size_orig": 432,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "iscleanup": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x1810",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isclose": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x1840",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isrelease": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x18a4",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isflush": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x18c6",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isenter": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x18f6",
+   "size_orig": 304,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isexit": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x1a26",
+   "size_orig": 254,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "isuniqueid": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x1b24",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isindexinfo": {
+   "file": "libcisam.a(open.o)",
+   "orig": "0x1b84",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isread": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x1cae",
+   "size_orig": 416,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isstart": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x1e4e",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "kposition": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x1eba",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "iswrite": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x1f8a",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "iswrcurr": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x1fb2",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wrtrecord": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x1fec",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isrewrite": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x2102",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isrewcurr": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x213c",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rewrecord": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x2172",
+   "size_orig": 348,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isdelete": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x22ce",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isdelcurr": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x2302",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "delrecord": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x2330",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getrecord": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x23ca",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getcurrent": {
+   "file": "libcisam.a(read.o)",
+   "orig": "0x2454",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isaudit": {
+   "file": "libcisam.a(audit.o)",
+   "orig": "0x249c",
+   "size_orig": 442,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "audopen": {
+   "file": "libcisam.a(audit.o)",
+   "orig": "0x2656",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "audoutput": {
+   "file": "libcisam.a(audit.o)",
+   "orig": "0x26e8",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btfirst": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x27f8",
+   "size_orig": 174,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btlast": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x28a6",
+   "size_orig": 174,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btcurrent": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x2954",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btsearch": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x29e0",
+   "size_orig": 452,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btnext": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x2ba4",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btprevious": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x2c7e",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btadditem": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x2d56",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btdelitem": {
+   "file": "libcisam.a(btree.o)",
+   "orig": "0x2df6",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btinsert": {
+   "file": "libcisam.a(node.o)",
+   "orig": "0x2e68",
+   "size_orig": 1124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "btremove": {
+   "file": "libcisam.a(node.o)",
+   "orig": "0x32cc",
+   "size_orig": 328,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "itcompare": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x3414",
+   "size_orig": 488,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a44"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "itpack": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x35fc",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "itunpack": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x36b2",
+   "size_orig": 262,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a44"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "itpress": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x37b8",
+   "size_orig": 300,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "itlast": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x38e4",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "itprevious": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x390c",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "itcopy": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x394a",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a44"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "itclear": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x3962",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a44"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "itmake": {
+   "file": "libcisam.a(item.o)",
+   "orig": "0x398c",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "kysearch": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x39de",
+   "size_orig": 482,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07fa"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "kycompare": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x3bc0",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x39de"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "kypack": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x3c22",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "kyunpack": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x3cc4",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x39de"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "kylegal": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x3d9c",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07fa",
+    "0x39de"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "kycopy": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x3e48",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x39de"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "kyadd": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x3e60",
+   "size_orig": 422,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "kydelete": {
+   "file": "libcisam.a(key.o)",
+   "orig": "0x4006",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "islock": {
+   "file": "libcisam.a(lock.o)",
+   "orig": "0x4028",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "isunlock": {
+   "file": "libcisam.a(lock.o)",
+   "orig": "0x404c",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lksemaphore": {
+   "file": "libcisam.a(lock.o)",
+   "orig": "0x4070",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198",
+    "0x1a26"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lkopenlock": {
+   "file": "libcisam.a(lock.o)",
+   "orig": "0x40ec",
+   "size_orig": 204,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lkrecord": {
+   "file": "libcisam.a(lock.o)",
+   "orig": "0x41b8",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lkfile": {
+   "file": "libcisam.a(lock.o)",
+   "orig": "0x4288",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "locking": {
+   "file": "libcisam.a(lock.o)",
+   "orig": "0x4328",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4070",
+    "0x40ec"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "allocopen": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x439e",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "freeopen": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x440c",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "allocfile": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x442e",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "freefile": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x453a",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x440c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "allocrec": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x459c",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4690"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "freerec": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x4690",
+   "size_orig": 324,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x111c",
+    "0x1172",
+    "0x459c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "makefile": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x47d4",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getfileid": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x4830",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x442e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "dataread": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x4872",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06ac"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "datawrite": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x4938",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "datadelete": {
+   "file": "libcisam.a(supp.o)",
+   "orig": "0x49ea",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "bfinit": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4a84",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4c02"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfread": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4adc",
+   "size_orig": 240,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198",
+    "0x035c",
+    "0x06ac",
+    "0x0a44",
+    "0x0d34",
+    "0x0f24",
+    "0x39de",
+    "0x459c",
+    "0x4690"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfgetclr": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4bcc",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4690"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfgetblk": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4c02",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4adc",
+    "0x4bcc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfrelease": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4cae",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x035c",
+    "0x06ac",
+    "0x0a44",
+    "0x0d34",
+    "0x0f24",
+    "0x1a26",
+    "0x39de",
+    "0x459c",
+    "0x4690",
+    "0x4a84",
+    "0x4adc",
+    "0x4cf0",
+    "0x4d0c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfdwrite": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4cf0",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x39de",
+    "0x459c",
+    "0x4690"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfwrite": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4d0c",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4c02",
+    "0x4dcc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfflush": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4dcc",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198",
+    "0x1a26"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bfignor": {
+   "file": "libcisam.a(buf.o)",
+   "orig": "0x4e0a",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x453a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "stcat": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4e56",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x51bc",
+    "0x51dc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "stcmpr": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4e78",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0198"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "stcopy": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4eb2",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x51bc",
+    "0x51dc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "stleng": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4ecc",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4fa4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wdfill": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4ee2",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x3962",
+    "0x439e",
+    "0x442e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wdcopy": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4efc",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x394a",
+    "0x3e48"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "byfill": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4f1a",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x36b2",
+    "0x3962",
+    "0x39de"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bycopy": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4f38",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x36b2",
+    "0x39de"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bycmpr": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4f58",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "error": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4fa4",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4c02",
+    "0x4cae",
+    "0x4e0a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ldlong": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x4fe0",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x035c",
+    "0x06ac",
+    "0x0d34",
+    "0x0f24",
+    "0x36b2",
+    "0x39de",
+    "0x3cc4",
+    "0x459c",
+    "0x4690"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "stlong": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x5042",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x035c",
+    "0x111c",
+    "0x1172",
+    "0x1a26",
+    "0x459c",
+    "0x4690"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ldfloat": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x507a",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "stfloat": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x509a",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lddbl": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x50c4",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "stdbl": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x50e8",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "longmult": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x5112",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x4872"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ckfilname": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x5168",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mkidxname": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x51bc",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x442e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mkdatname": {
+   "file": "libcisam.a(util.o)",
+   "orig": "0x51dc",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x442e"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

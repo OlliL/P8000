@@ -195,13 +195,13 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] zmprint (16796, E711) -- partial (6 bytes of main: the switch on the type takes rr0 for the index, the original rr2; as m4 yyparse a codgen question, ccv0p gives it but differs elsewhere): no source known (no SCCS lines), written from the binary in src/cmd/zmenu/zmprint.c beside zmenu.c (a sibling: menopn, atou, getmen as there), the names from its symbol table; ccv0 -:a-H, oldv7 stdio, split I/D, libc-v1 (no curses); crt0.o of kind old, symcut; the symbol table as the original; corpus 9/9, shipped 9/9 (2026-12-07; under SHIPPED ap[2] = 0)
 - [x] str (18082, E707) -- exact: a binary of Zilog (str.c 1.3, getfield.c 1.1, 09/12/83), no source known: written from the binary in src/cmd/problems (beside the files of /usr/lib/problems); the shipped cc, libc-v12, stripped; byte-identical, corpus 6/6, shipped 6/6 (2026-12-07; fixed time and process numbers)
 - [x] sact (19352, E707) -- exact: a link of unget (src/cmd/sccs)
-- [ ] vnews (22772, E707)
+- [ ] vnews (22772, E707) -- parked (2026-12-07, owner: no new library tonight): vnews.c 1.2 07/26/82, no source known; D12 old, D1 tight (ccv0), libc-v1 from 0x2d20 (termcap first); the curses of libcurses-v1 from 0x1362 (clear .. touchwin) with one member more at 0x19fe (312 bytes, between newwin and printw: overwrite?); before it a libscreen of 07/82 (0x0b7e?..0x1362): neither the shipped /usr/lib/libscreen.a (01/83, ccv1) nor src/lib/libscreen by ccv0 fits: a libscreen-v1 is a new library (owner)
 - [x] cdc (25488, E707) -- exact: a link of rmchg (src/cmd/sccs)
-- [ ] vls (25886, E707)
+- [ ] vls (25886, E707) -- parked (2026-12-07): vls.c 1.2 07/26/82 as vnews (ccv0, libc-v1 from 0x35ae): the same libscreen of 07/82 is a new library (owner)
 - [ ] xq (27214, E711)
 - [ ] nq (28762, E711); a copy of lpr (rule 3 of 161: ln/cp, no program of its own)
 - [ ] zmenu (28998, E711) -- partial (the order of the symbol table, 172): no source known (no SCCS lines), written from the binary in src/cmd/zmenu (beside mkmenu.sh), the names from the symbol table the original keeps; ccv0 -:a-H, the curses of 4BSD/4.1BSD as libcurses-v1.a (src/lib/oldcurses, new), libtermlib-v1, libc-v1 (getlogin 0_2, ttyslot 0_2 of V7, strncat 0_2 added, ttyname and ctype_ moved); linked -X with crt0.o (kind old), the names cut by symcut; image and every symbol entry as the original, the order of the entries open; corpus 16/16, shipped 16/16 (2026-12-07; under SHIPPED: ap[2] = 0 in zmenu, _sprintw of libcurses with `char *` arguments)
-- [ ] bcheck (33048, E707)
+- [ ] bcheck (33048, E707) -- partial (4 bytes: ldint of the magic number in chkdict, the mask of tstbit): the C-ISAM B-tree checker 1.00 of Informix (no SCCS lines, crt0 3.1 03/06/83), no source known: written from the binary in src/cmd/bcheck.c; ccv1, the shipped libcisam (identical from 0x1660), libc-v9 (lkdata, unlk added); corpus 9/9 (C-ISAM files made by compare/bcheck/data/mkisam.c and damaged copies), shipped 9/9 (2026-12-07)
 
 ### Templates in the unix-history-archive (~/git/unix-history-archive), by system
 

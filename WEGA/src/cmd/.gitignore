@@ -400,6 +400,7 @@
 /objsu
 /sprof
 /flow
+/bcheck
 /zmenu/zmenu
 /zmenu/symcut
 /zmenu/zmprint
