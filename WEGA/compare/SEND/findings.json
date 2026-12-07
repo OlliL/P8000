@@ -1,0 +1,172 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/SEND",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "substr": {
+   "file": "SEND.c",
+   "orig": "0x0042",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0268"
+   ],
+   "note": "the name a guess; `l:` (unreferenced label) in front of `if (n > 2)` keeps n in its frame home (cp 2(r15))",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "htoi": {
+   "file": "SEND.c",
+   "orig": "0x0088",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00ea",
+    "0x0148",
+    "0x01b2",
+    "0x0268",
+    "0x0366"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "getn": {
+   "file": "SEND.c",
+   "orig": "0x00ea",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0148",
+    "0x0180",
+    "0x01b2"
+   ],
+   "note": "the name a guess; `l:` (unreferenced label) in front of `if (n > 4)` keeps n in its frame home (cp 0(r15))",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "chksum": {
+   "file": "SEND.c",
+   "orig": "0x0148",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01b2"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "skip": {
+   "file": "SEND.c",
+   "orig": "0x0180",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01b2"
+   ],
+   "note": "the name a guess; reads the four address digits (into the checksum), a / as the second one is an error",
+   "symptoms": []
+  },
+  "getrec": {
+   "file": "SEND.c",
+   "orig": "0x01b2",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0366"
+   ],
+   "note": "the name a guess; c2 is not set when the count is 0 (read only behind the return of 0)",
+   "symptoms": []
+  },
+  "putrec": {
+   "file": "SEND.c",
+   "orig": "0x0268",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0366"
+   ],
+   "note": "the name a guess; the loop bound is n, the length passed to substr is count - i",
+   "symptoms": []
+  },
+  "header": {
+   "file": "SEND.c",
+   "orig": "0x02b2",
+   "size_orig": 180,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0366"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "main": {
+   "file": "SEND.c",
+   "orig": "0x0366",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getch": {
+   "file": "getch.c",
+   "orig": "0x0448",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00ea",
+    "0x01b2"
+   ],
+   "note": "a second module without an SCCS line (getch.c, the name a guess): `call` (not calr) from SEND.c, and its data (hbuf[4], nbuf[6], initialised) lies behind the strings of SEND.c; includes the tail at 0x0466",
+   "symptoms": [
+    "S-DATA-STRINGS"
+   ]
+  }
+ }
+}

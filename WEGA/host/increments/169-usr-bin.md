@@ -183,7 +183,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   shipped (HASH with a long mask under SHIPPED), 14/15 byte-near (options: K1)
 
 ### todo, no source found (20: not in System III, not in the archive by name)
-- [ ] SEND (5194, E707)
+- [x] SEND (5194, E707) -- exact: written from the binary (send.1: the memory of the P8000 emulator as an s.out file) in src/cmd/SEND: SEND.c 1.2 07/23/82 and a second module without an SCCS line (getch.c: `call` from SEND.c, its two buffers behind the strings of SEND.c), ccv0 (oldv7; substr, getn: an unreferenced label, S-REG-RELOAD), libc-v1; corpus 14/14, shipped 14/14 (2026-12-07)
 - [ ] dfilter (8116, E707)
 - [ ] LOAD (8130, E707)
 - [ ] objhdr (8246, E707)

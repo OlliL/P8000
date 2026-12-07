@@ -1,0 +1,98 @@
+# The cases of the corpus of SEND (compare/SEND/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = send.1 of the WEGA root, src = src/cmd/SEND/SEND.c (written from the binary). SEND FILE START END
+# [ENTRY]: records "/AAAA LL CC data CC" on the standard input (hex; LL bytes, CC the sum of the digits & 0377) up to a
+# record with LL 00; answers 0 (ok), 7 (checksum), 9 (error, exit 1), each with \r; FILE an s.out N_MAGIC1 header.
+
+== basic
+# man: SEND file start end entry; three records of 16 bytes and the end record: 0 per record, the image in out
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010100A303132333435363738393A3B3C3D3E3FA8
+/8020100B404142434445464748494A4B4C4D4E4FB8
+/8030000B
+-- case
+step: sh -c 'SEND out 8000 2F 8004 < t.in; echo " status $?"; od -x out; ls -l out | cut -c1-10; exit 0'
+
+== no-entry
+# man: entry defaults to start
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- case
+step: sh -c 'SEND out 8000 0F < t.in; echo " status $?"; od -x out; exit 0'
+
+== checksum
+# src: a wrong checksum of the head or of the data: 7, the record is not written; then the record again
+/8000081120212223242526272C
+/8000081020212223242526272D
+/8000081020212223242526272C
+/00000000
+-- case
+step: sh -c 'SEND out 8000 7 < t.in; echo " status $?"; od -x out; exit 0'
+
+== max-record
+# src: 30 bytes is the longest record
+/40001E13000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1DE1
+/00000000
+-- case
+step: sh -c 'SEND out 4000 1D < t.in; echo " status $?"; od -x out; exit 0'
+
+== too-long
+# src: a record of more than 30 bytes: 9, exit 1; out has the header only
+/40001F14000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1EF0
+-- case
+step: sh -c 'SEND out 4000 1E < t.in; echo " status $?"; od -x out; exit 0'
+
+== lower-case
+# src: hex digits in lower case, in the records and in the arguments
+/8000040cabcdef124e
+/00000000
+-- case
+step: sh -c 'SEND out 8a00 3 8a02 < t.in; echo " status $?"; od -x out; exit 0'
+
+== usage
+# src: fewer than three arguments: 9, exit 1, no file
+-- case
+step: sh -c 'SEND out 8000 < /dev/null; echo " status $?"; ls; exit 0'
+
+== unaligned
+# man: start on a 256-byte boundary; src: else 9, exit 1 after the creat (an empty out)
+/00000000
+-- case
+step: sh -c 'SEND out 8010 10 < t.in; echo " status $?"; ls -l out | cut -c1-10,30-36; exit 0'
+
+== no-slash
+# src: a record not starting with /: 9, exit 1
+80000000
+-- case
+step: sh -c 'SEND out 8000 10 < t.in; echo " status $?"; od -x out; exit 0'
+
+== slash-in-address
+# src: a / as the second digit of the address: 9, exit 1
+/0/000000
+-- case
+step: sh -c 'SEND out 8000 10 < t.in; echo " status $?"; exit 0'
+
+== no-newline
+# src: a record not ended by a newline: 9, exit 1
+/8000040CABCDEF124EX
+-- case
+step: sh -c 'SEND out 8000 3 < t.in; echo " status $?"; od -x out; exit 0'
+
+== eof
+# src: the end of the input before the end record: 9, exit 1 (the records before it are written)
+/8000040CABCDEF124E
+-- case
+step: sh -c 'SEND out 8000 3 < t.in; echo " status $?"; od -x out; exit 0'
+
+== no-create
+# src: a file that cannot be created: 9, exit 1
+-- case
+step: sh -c 'SEND nodir/out 8000 3 < /dev/null; echo " status $?"; exit 0'
+
+== overwrite
+# man: an existing file of the same name is overwritten
+/8000040CABCDEF124E
+/00000000
+-- old
+a file that was there before and is longer than the new one
+-- case
+step: sh -c 'SEND old 8000 3 < t.in; echo " status $?"; od -x old; exit 0'
