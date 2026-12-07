@@ -1,6 +1,9 @@
-# SEND: /usr/bin/SEND, the memory of the P8000 emulator as an s.out file (send.1); no source in WEGA 3.1, System III,
-# Plexus or the unix-history-archive: written from the binary. SEND.c 1.2 07/23/82 and a second module without an SCCS
-# line (getch.c, the name a guess: getch and the two buffers lie behind the strings of SEND.c); ccv0; libc-v1.a (07/82).
+# comm.d: the WEGA-Kommunikationspaket (WEGA-Dienstprogramme A, ch. 4 "COMM"): transfer between WEGA and an in-circuit
+# emulator over V.24 in the standard T format. LOAD (an s.out file into the emulator) and SEND (the memory of the U8000
+# emulator as an s.out file, send.1); U8SEND of the book (the U881/882 emulator) is not in WEGA 3.1.
+# SEND: no source in WEGA 3.1, System III, Plexus or the unix-history-archive: written from the binary. SEND.c 1.2
+# 07/23/82 and a second module without an SCCS line (getch.c, the name a guess: getch and the two buffers lie behind the
+# strings of SEND.c); ccv0; libc-v1.a (07/82).
 #
 #   make              build ./SEND
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)

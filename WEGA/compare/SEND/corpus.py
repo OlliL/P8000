@@ -1,4 +1,4 @@
-"""Corpus of SEND (host/recon/corpusrun.py): the original /usr/bin/SEND against the build (src/cmd/SEND), on the cases of
+"""Corpus of SEND (host/recon/corpusrun.py): the original /usr/bin/SEND against the build (src/cmd/comm.d), on the cases of
 compare/SEND/tests.txt (host/recon/casefile.py): the man page (send.1) and every message of the source (written from the binary)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'SEND'
 ORIG = 'usr/bin/SEND'
 PROG = 'SEND'
-CANDIDATES = {'wega': 'src/cmd/SEND/SEND'}
+CANDIDATES = {'wega': 'src/cmd/comm.d/SEND'}
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/SEND: the candidate lies there in the layer
 

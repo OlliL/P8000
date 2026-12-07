@@ -66,7 +66,7 @@ SIMPLE=		mv rm rmdir write size strip ranlib sum pr cpio clist cat echo cmp chmo
 
 FILES=		getud putud bcmp bd dump dumpdir restor sync tar gld
 CLEANFILES=	sync.o ar.o  getud.o  putud.o  bcmp.o  bd.o
-SUBDIRS=	remote ps pstat csh sh adb doscopy BOOT0 pburn standalone verify copydisk format cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub fse plzcg units news queuer backend problems screen lex sed ctags awk SEND
+SUBDIRS=	remote ps pstat csh sh adb doscopy BOOT0 pburn standalone verify copydisk format cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub fse plzcg units news queuer backend problems screen lex sed ctags awk comm.d
 
 all: $(PROGS) $(FILES) $(SIMPLE) subdirs
 
@@ -94,7 +94,7 @@ shipped:
 		pstat) X="SCC=scc SCCVK=scc LIBC=/lib/slibc.a" ;; \
 		cc/gopt) X="SCC=scc SLD=sld LIBC=/lib/slibc.a" ;; \
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
-		cc/cpp|cc/cparse|cc/codgen|cc/popt|cc|dc|ed|bc|m4|SEND|error|ld|sh|csh|units|sed|ctags|text) X="LIBC=/lib/libc.a" ;; \
+		cc/cpp|cc/cparse|cc/codgen|cc/popt|cc|dc|ed|bc|m4|comm.d|error|ld|sh|csh|units|sed|ctags|text) X="LIBC=/lib/libc.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \
 		acct) X="LIBC=/lib/libc.a" ;; \
 		backend) X="LIBC_V17=/lib/libc.a" ;; \

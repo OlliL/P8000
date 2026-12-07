@@ -1,5 +1,5 @@
 # The cases of the corpus of SEND (compare/SEND/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = send.1 of the WEGA root, src = src/cmd/SEND/SEND.c (written from the binary). SEND FILE START END
+# comes from: man = send.1 of the WEGA root, src = src/cmd/comm.d/SEND.c (written from the binary). SEND FILE START END
 # [ENTRY]: records "/AAAA LL CC data CC" on the standard input (hex; LL bytes, CC the sum of the digits & 0377) up to a
 # record with LL 00; answers 0 (ok), 7 (checksum), 9 (error, exit 1), each with \r; FILE an s.out N_MAGIC1 header.
 
