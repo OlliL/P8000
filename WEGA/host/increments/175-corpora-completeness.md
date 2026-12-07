@@ -138,22 +138,6 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 | `_sysinfo` (cpu and wait ticks, reads, writes, swaps, syscalls, iget, namei, ...) and `_hpstat` (the I/O counts per disk) of /wega that change while a command runs | the machine of a case has the symbols, /dev/kmem reads them, but nothing counts: every difference is 0, the percentages 0/0 print as NAN | timex: the report with real values (cpu idle/user/sys, cached reads, disk0..3 I/O); the cases check only that it is printed | the kernel counters kept by the emulator (at least syscall, readch, writech, the cpu ticks), or a machine line that sets other values for the second read |
 | /dev/kmem missing | `machine: use none` still has /dev/kmem | timex: "Can't read /dev/kmem" has no case | a case without /dev/kmem, if wanted |
 
-### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
-
-Devices that the emulator does not support today are built after 175, as drivers of the architecture of
-`162-kernel-memory-model.md` (layers 1 to 6): further terminals (sio tty0, tty2..tty7 with their own backends, sy
-/dev/tty), lp, mt, rd, cpu2 and usr1..6. Witnesses: write and wall to another user's terminal (write `no-permission`:
-ENXIO without a model), remote on /dev/tty0, login and getty beyond the console, rm with a terminal on stdin (its
-corpus says "the emulator has no terminal", written before the console model: to check here first), tar, cpio,
-dump, restor on a tape (mt is not in the installation's /dev: by mknod).
-
-## Done when
-
-- Every corpus has the cases its man page and source call for, or a recorded reason why not (in its `findings.json`).
-- No case is left out for an emulator limit that no longer exists.
-- The list of the emulator's missing features is in this file, each either built or recorded as not to be built, with
-  the reason.
-
 ### tbl: messages of the source without a case (entered 2026-12-07, owner)
 
 Not a gap of the emulator: `compare/tbl/tests.txt` (15 cases) does not reach these messages of `src/cmd/text/tbl.d`; the
@@ -175,3 +159,18 @@ source and add the case.
 
 Also without a case: `-TX` only with a boxed table of two lines; the 1403 forms of the double lines and of text blocks.
 
+### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
+
+Devices that the emulator does not support today are built after 175, as drivers of the architecture of
+`162-kernel-memory-model.md` (layers 1 to 6): further terminals (sio tty0, tty2..tty7 with their own backends, sy
+/dev/tty), lp, mt, rd, cpu2 and usr1..6. Witnesses: write and wall to another user's terminal (write `no-permission`:
+ENXIO without a model), remote on /dev/tty0, login and getty beyond the console, rm with a terminal on stdin (its
+corpus says "the emulator has no terminal", written before the console model: to check here first), tar, cpio,
+dump, restor on a tape (mt is not in the installation's /dev: by mknod).
+
+## Done when
+
+- Every corpus has the cases its man page and source call for, or a recorded reason why not (in its `findings.json`).
+- No case is left out for an emulator limit that no longer exists.
+- The list of the emulator's missing features is in this file, each either built or recorded as not to be built, with
+  the reason.
