@@ -183,9 +183,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   shipped (HASH with a long mask under SHIPPED), 14/15 byte-near (options: K1)
 
 ### todo, no source found (20: not in System III, not in the archive by name)
-- [x] SEND (5194, E707) -- exact: written from the binary (send.1: the memory of the P8000 emulator as an s.out file) in src/cmd/comm.d (the WEGA-Kommunikationspaket, COMM in Dienstprogramme A ch. 4): SEND.c 1.2 07/23/82 and a second module without an SCCS line (getch.c: `call` from SEND.c, its two buffers behind the strings of SEND.c), ccv0 (oldv7; substr, getn: an unreferenced label, S-REG-RELOAD), libc-v1; corpus 14/14, shipped 14/14 (2026-12-07)
+- [x] SEND (5194, E707) -- exact: written from the binary (send.1: the memory of the P8000 emulator as an s.out file) in src/cmd/comm.d (the WEGA-Kommunikationspaket, COMM in Dienstprogramme A ch. 4; a binary of Zilog, ZEUS 3.21 the same but for the SCCS trailer): SEND.c 1.2 07/23/82 and a second module without an SCCS line (getch.c: `call` from SEND.c, its two buffers behind the strings of SEND.c), ccv0 (oldv7; substr, getn: an unreferenced label, S-REG-RELOAD), libc-v1; corpus 14/14, shipped 14/14 (2026-12-07)
 - [ ] dfilter (8116, E707)
-- [ ] LOAD (8130, E707)
+- [x] LOAD (8130, E707) -- exact: a binary of Zilog (ZEUS 3.21 the same but for the SCCS lines and "Z8000", which WEGA blanked or changed), written from the binary in src/cmd/comm.d beside SEND: LOAD.c (1.3 11/18/83 in ZEUS), the shipped cc, libc.a; crt0 of kind blank (crt0list.py, mkcrt0.sh); the blanked sccsid of malloc.c patched into the linked program (dd, as putud; not in make shipped, owner 2026-12-07); puthex: a label in the if (S-REG-RELOAD), cksum, dsum: register parameters and an unused local (S-REG-VARS, S-FRAME-SIZE); corpus 14/14, shipped 14/14 (2026-12-07)
 - [ ] objhdr (8246, E707)
 - [ ] objsu (9710, E707)
 - [ ] objdu (10212, E707)

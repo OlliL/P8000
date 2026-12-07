@@ -21,6 +21,8 @@ from sout import SOut  # noqa: E402
 import z8k  # noqa: E402
 
 STAMP = re.compile(rb"^\x00\x00@\[\$\]crt0\.s\t\tRev : (\S+)\t(\d\d/\d\d/\d\d \d\d:\d\d:\d\d)\x00")
+# the stamp with the revision and the time overwritten by blanks (LOAD, a binary of Zilog): kind blank
+STAMP_B = re.compile(rb"^\x00\x00@\[\$\]crt0\.s\t\t( {9})\t( {17})\x00")
 STAMP_S = re.compile(rb"^\x00\x00@\[\$\]scrt0\.s\t\tRev : (\S+)\t(\d\d/\d\d/\d\d \d\d:\d\d:\d\d)\x00")
 # start-up code of the segmented programs (src/lib/libc/nonseg/crt/scrt0.s.in): a jump and the text as in crt0, the code
 # starts at 0x18 with dec r15,#4; the byte at 0x3c is the segment of _environ (0x82: segment 2, 0x80: segment 0)
@@ -76,6 +78,11 @@ def scan(tree, verbose=False):
             m = STAMP.match(data)
             if not m and data[:2] == b"\x00\x00" and b"@[$]crt0" not in d:
                 rows.append((f, text.decode("latin-1"), "", "", os.path.relpath(p, tree)))   # start-up code without stamp
+                continue
+            b = STAMP_B.match(data)
+            if not m and b:
+                rows.append((f, text.decode("latin-1"), b.group(1).decode(), b.group(2).decode(), os.path.relpath(p, tree),
+                             "blank"))
                 continue
             if not m:
                 other.append(p)

@@ -7,6 +7,7 @@
 # of the segmented programs and of ps, pstat, yacc; it has no jump and no text). Field 7 is the segment of
 # _environ in the template (scrt0 only: 2 for segmented programs, 0 for ps and pstat). Field 6 stamp1: crt0.s.in with the
 # stamp in front of the word %0000 in the data (an older start-up: mkstr, ex and the others of 11/82, see crt0list.py).
+# Field 6 blank: the stamp without "Rev : ", revision and time as blanks of the list (LOAD, a binary of Zilog patched).
 # The list is made from the original programs by host/tools/crt0list.py. An empty stamp means that the
 # program has no stamp in the data.
 # Fields of crt0.list are separated by a tab; lines with # are comments.
@@ -44,6 +45,10 @@ then
 	# the stamp first, then the word
 	src=`echo "$src" | sed -e '/^	.word	%0000$/d' -e '/STAMPTIME/a\\
 	.word	%0000'`
+fi
+if [ "$kind" = "blank" ]
+then
+	src=`echo "$src" | sed -e 's/"Rev : REVNUM"/"REVNUM"/'`
 fi
 if [ -z "$stamp" ]
 then

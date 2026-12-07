@@ -101,6 +101,7 @@
 /bc/bc.c
 /m4/m4
 /m4/m4y.c
+/comm.d/LOAD
 /comm.d/SEND
 /error/error
 /dc/dc

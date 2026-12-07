@@ -113,6 +113,7 @@ unlink	......1981 87wega3.2.			etc/unlink
 update	......1981 87wega3.2.	3.1	03/31/83 00:05:07	etc/update
 upkeep	......1981 87wega3.2.	3.2	11/22/83 00:05:06	etc/upkeep
 wall	......1981 87wega3.2.			etc/wall
+LOAD	.....               .	         	                 	usr/bin/LOAD	blank
 SEND	..... 1981 87wega3.2.			usr/bin/SEND
 acctcom	COPR. 1981 87wega3.2.	3.1	01/24/83 00:05:06	usr/bin/acctcom
 admin	COPR. 1981 87wega3.2.	3.1	01/26/83 00:05:05	usr/bin/admin

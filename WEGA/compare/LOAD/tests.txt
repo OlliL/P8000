@@ -1,0 +1,447 @@
+# The cases of the corpus of LOAD (compare/LOAD/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = load.1 of the WEGA root, comm = WEGA-Dienstprogramme A ch. 4 (COMM), src = src/cmd/comm.d/LOAD.c
+# (written from the binary). LOAD FILE: 0 and the records "/AAAA LL SS data CC" on the standard output, each answered
+# on the standard input by 0 (ack), 7 (nak: again, at most 10 times) or 9 (abort), each with a newline or \r; a
+# message is 9 and a line //.... The test files are made by SEND (X_MAGIC1) or copied from the tree.
+
+== send-load
+# comm: a module of SEND (X_MAGIC1) back to the emulator: the text in records of 30 bytes, then the end record with the entry
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010100A303132333435363738393A3B3C3D3E3FA8
+/8020000A
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'SEND m 8000 1F 8004 < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+
+== n-magic1
+# man: an N_MAGIC1 program (/bin/sync of the tree): text, data and bss (the bss as records of zeros)
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'cp /bin/sync s; LOAD s < acks; echo " status $?"; exit 0'
+
+== nak
+# comm: 7 sends the record again
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- acks
+7
+7
+0
+0
+-- case
+step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+
+== nak-eleven
+# comm: after the 10th repetition the transfer is aborted (src: //ABORT -7-)
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- acks
+7
+7
+7
+7
+7
+7
+7
+7
+7
+7
+7
+7
+-- case
+step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+
+== abort
+# comm: 9 from the emulator aborts (//ABORT -9-)
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- acks
+9
+-- case
+step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+
+== other-ack
+# comm: an answer other than 0 or 7 (//ABORT -x-)
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- acks
+x
+-- case
+step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+
+== bad-ack-sequence
+# comm: more than one character before the end of the line (//bad ack sequence)
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- acks
+00
+-- case
+step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+
+== ack-cr
+# src: an answer may end with \r
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- a
+0\0150\0150\015
+-- case
+step: sh -c 'SEND m 8000 F < t.in > /dev/null; LOAD m < a; echo " status $?"; exit 0'
+
+== entry-too-low
+# comm: //entry point too low
+/80001009202122232425262728292A2B2C2D2E2F98
+/8010000A
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'SEND m 8000 F 7000 < t.in > /dev/null; LOAD m < acks; echo " status $?"; exit 0'
+
+== no-file
+# comm: //can't open file (null) without an argument
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'LOAD < acks; echo " status $?"; exit 0'
+
+== missing
+# comm: //can't open file NAME
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'LOAD nofile < acks; echo " status $?"; exit 0'
+
+== not-executable
+# comm: //NAME not executable
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'cp /bin/sync s; chmod 644 s; LOAD s < acks; echo " status $?"; exit 0'
+
+== illegal-type
+# comm: //illegal file type (not an s.out)
+plain text
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'chmod 755 t.in; LOAD t.in < acks; echo " status $?"; exit 0'
+
+== not-pure
+# src: a magic goodmagic takes but LOAD not (N_MAGIC3, /bin/fsc is S_MAGIC3: a segmented one is taken)
+-- acks
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+-- case
+step: sh -c 'cp /usr/bin/awk a; LOAD a < acks | od -c | head -3; echo " status $?"; exit 0'

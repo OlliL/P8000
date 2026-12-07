@@ -1,0 +1,213 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "?",
+ "binary": "/usr/bin/LOAD",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 24,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "puthex": {
+   "file": "LOAD.c",
+   "orig": "0x0042",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x025e"
+   ],
+   "note": "the name a guess; `l:` (an unreferenced label) inside `if (digits)` keeps base in its frame home (div rr2,0(r15), ld r5,0(r15)); the test of digits uses r6",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "rdword": {
+   "file": "LOAD.c",
+   "orig": "0x009e",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "the name a guess; never called (dead code); `register int fd` saves r14 and passes r7 on",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "error": {
+   "file": "LOAD.c",
+   "orig": "0x00ba",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00e6",
+    "0x01ac",
+    "0x0306",
+    "0x0462",
+    "0x049e",
+    "0x054e"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "getack": {
+   "file": "LOAD.c",
+   "orig": "0x00e6",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0306"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "cksum": {
+   "file": "LOAD.c",
+   "orig": "0x011e",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x025e"
+   ],
+   "note": "the name a guess; no return: the value of the caller is the sum left in r2 by the last statement of the loop (a kept bug); register a, n (procopt: r1, r5); an unused local x (frame 14)",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
+  },
+  "dsum": {
+   "file": "LOAD.c",
+   "orig": "0x0166",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x025e"
+   ],
+   "note": "the name a guess; `(buf[i] << 0) & 017` as the original (sla r3,#0); register buf, i, sum (procopt: r1, r5; r12 kept); an unused local j (frame 14)",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
+  },
+  "gettype": {
+   "file": "LOAD.c",
+   "orig": "0x01ac",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x054e"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "putrec": {
+   "file": "LOAD.c",
+   "orig": "0x025e",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0306"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "sendrec": {
+   "file": "LOAD.c",
+   "orig": "0x0306",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x054e"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "getsegs": {
+   "file": "LOAD.c",
+   "orig": "0x0352",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x054e"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "check": {
+   "file": "LOAD.c",
+   "orig": "0x0462",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x054e"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "getblk": {
+   "file": "LOAD.c",
+   "orig": "0x049e",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x054e"
+   ],
+   "note": "the name a guess; the message says getrec",
+   "symptoms": []
+  },
+  "clrbuf": {
+   "file": "LOAD.c",
+   "orig": "0x0536",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x054e"
+   ],
+   "note": "the name a guess",
+   "symptoms": []
+  },
+  "main": {
+   "file": "LOAD.c",
+   "orig": "0x054e",
+   "size_orig": 340,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}
