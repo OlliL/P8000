@@ -429,8 +429,9 @@ allocreg(p, cookie)
 			r = d2pair(lr, lr, p, l);
 #ifdef OLD_D2MO
 		/* an odd one in the pair below it when the even half is free or idle; not a parameter (gopt canshare,
-		 * setedges, testbit) */
-		else if (p->in.op == MUL && (lr & 1) && !(l->in.sname && l->in.sname->sclass == PARAM) && d2ofree(lr))
+		 * setedges, testbit); not r1: rr0 is not taken that way, the factor goes into a new pair (eqn, neqn: the
+		 * quotient of div rr0 as ld r3,r1; mult rr2,#3) */
+		else if (p->in.op == MUL && (lr & 1) && lr != 1 && !(l->in.sname && l->in.sname->sclass == PARAM) && d2ofree(lr))
 			r = d2pair(lr, lr - 1, p, l);
 #endif
 #endif

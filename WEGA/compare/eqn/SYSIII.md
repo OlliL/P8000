@@ -23,6 +23,6 @@
 
 ## Open
 
-- Eight functions, all codgen (findings.json): six places of `VERT(n)`, `(((n)+1)/3)*3`, where the original multiplies
-  in a new register pair behind the division (diacrit, funny, setintegral, paren, shift2, text; move of neqn is the
-  same), move (a parameter loaded again behind `?:`) and setsize (`lda r7,1(r7)`, as neqn).
+- Five functions, all codgen (findings.json): funny and shift2 (the pair of a division), paren and move (a parameter
+  in its register or from its frame home), setsize (`lda r7,1(r7)`, as neqn). The product of `VERT(n)`,
+  `(((n)+1)/3)*3`, in a new pair behind `div rr0` is OLD_D2MO of codgen (not for r1; host/OLDCC.md, D2M).

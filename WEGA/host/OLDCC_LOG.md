@@ -3140,3 +3140,16 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
 - banner back to `p->alpha[i][j]` of System III; join and cb exact; checkall ALL OK (1119 files, none lost); v0p models
   cparse 179, codgen 209, popt 73 strictly equal; bench of v0 163 of 169, 57 lines (before 159, 100).
 
+## 2026-12-07: the product of a quotient in r1 (eqn, neqn)
+
+- eqn and neqn (ccv0, 07/82) round with `VERT(n)`, `(((n)+1)/3)*3` in eqn: behind `div rr0,#3` the original copies the
+  quotient (`ld r3,r1; mult rr2,#3`), ccv0 multiplied in rr0 (OLD_D2MO: an odd factor in the pair below it). A quotient
+  in r3 is multiplied in place by both (`div rr2,#3; mult rr2,#3`: bshiftb, upkeep finish). `3*(...)`, no parentheses,
+  casts, a use as an argument, two statements: no source form gives the copy. ccv1 and the shipped cc copy too (other pairs).
+- OLD_D2MO changed (v0, v0a, v0p): not for r1. No switch of its own: no program wants the product in rr0 that way.
+- eqn 50 -> 53 of 58 (diacrit, setintegral, text), neqn 55 -> 56 of 58 (move); checkall -b ALL OK, the open programs of
+  ccv0 (m4, sdiff, prof, units) byte for byte as before.
+- v0p models cparse 179, codgen 209, popt 73 strictly equal; bench of v0 167 of 175, 139 lines, with and without the change.
+- Still open there, register choices no rule explains yet: eqn funny (`div rr6` for ours rr4), shift2 (`(effps2*6)/2` in
+  rr2 and rr0 for ours rr0 and rr4), paren (a parameter compared in r7, ours in its frame home), move (the reverse: a
+  parameter from its home behind `?:`), setsize of both (`lda r7,1(r7)` for `p+1`), neqn integral.

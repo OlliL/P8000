@@ -548,13 +548,11 @@
    "file": "move.c",
    "orig": "0x1ed8",
    "size_orig": 180,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: `a = VERT((amt+49)/50)`: the original keeps the quotient in r1 and multiplies in a new pair (ld r3,r1; mult rr2,#20), ccv0 multiplies in rr0 (lda r2,49(r6); ld r1,r2; mult rr0,#20); `(n) * 20`, the two statements `a = ...; a *= 20` (stores a in between) do not give it. ccv1 and the shipped cc take a new pair too (div rr2; ld r5,r3; mult rr4): the rule of v0 that the mult stays in the pair of the quotient (OLD_D2MO) is not the original's; eqn has it at six places. A codgen question (owner).",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "boverb": {
    "file": "over.c",

@@ -21,7 +21,7 @@
 
 ## Open
 
-- integral, move, setsize: three places of codgen (findings.json), 4 bytes each.
+- integral, setsize: two places of codgen (findings.json), 4 bytes each. (move: OLD_D2MO of codgen, not for r1; host/OLDCC.md.)
 - bss.c (a file of WEGA's reconstruction, included by e.y in front of e.h) lists the commons in the order of the original;
   neqn is built without the `-H` of the old cas. `-H` alone gives that order but for `_yyv` (the original has it behind
   `_lp`) and `_keytbl` (behind `_sp`): increment 172, which removes bss.c again.

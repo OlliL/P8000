@@ -373,7 +373,7 @@ Where a value goes:
   segmented (join output `ld r3,_olistf(r2); mult rr2,#%0028`); a word divided too when it is a name found in its register (gopt affsize
   `matw = affdim / 16 + 1`: `ld r3,r2; exts rr2; div rr2`), not a computed value (codgen tagfind `(lo + hi) / 2`). `OLD_D2MO`: for an odd left register the pair below it when the even half is
   free or idle (dclstruct, dc `mult rr2,%5F24`), not for a register that holds a parameter (it is copied first: gopt
-  canshare, setedges, testbit). Also for an odd register wanted for the whole argument (`want`, an argument has MUSTDO): upkeep finish `write(fd, ..., n * sizeof(*ep))` as `mult rr2,#22; ld r5,r3`. About 20 source forms did not change it.
+  canshare, setedges, testbit). Also for an odd register wanted for the whole argument (`want`, an argument has MUSTDO): upkeep finish `write(fd, ..., n * sizeof(*ep))` as `mult rr2,#22; ld r5,r3`. About 20 source forms did not change it. Not for r1 (2026-12-07): a factor in r1 (the quotient of `div rr0`) is not multiplied in rr0, it is copied into a new pair (eqn, neqn of 07/82, `VERT(n)` as `(((n)+1)/3)*3`: `div rr0,#3; ld r3,r1; mult rr2,#3`; a quotient in r3 stays, `div rr2,#3; mult rr2,#3`). Witnesses: eqn diacrit, setintegral, text, neqn move; no other program of the tree changes (checkall -b).
 - v0p `OLD_D2U` (rallo): the right operand of a long multiplication wants no register (upoff).
 - v0 `OLD_D6R` (gswitch): the count register of cpir is in neither half of rr0.
 - v0p `OLD_D2A` (match): the value of an assignment wanted in a register for a test (cookie INTAREG) is copied into a new pair
