@@ -191,9 +191,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] objdu (10212, E707) -- exact: a binary of Zilog (objdu.c 1.3 11/18/83, ZEUS 3.21 the same), written from the binary in src/cmd/objdu.c; ccvm, the shipped libc.a; the offsets assigned in the arguments of dump, w & 0177777 in the printf (S-EXPR-ORDER); corpus 13/13, shipped 13/13 (2026-12-07)
 - [ ] sprof (10774, E707) -- partial: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same), prof.c for the mon.out of segmon(3) (src/cmd/sprof.c, derived from our prof.c; not an ifdef of it: its own SCCS file, no -v, long segmented values, a table of segment buffers); ccv0p as prof, libc-v1 (the original has doprnt 0_7: open, owner 2026-12-07); open: the three EPU places of prof; corpus 10/10 with a mon.out made by hand (the emulator has no segmon), shipped 10/10 (2026-12-07)
 - [ ] mmchek (14508, E711)
-- [ ] uimage (15302, E707)
 - [ ] flow (16192, E707)
-- [ ] zmprint (16796, E711)
+- [ ] zmprint (16796, E711) -- part of "zmenu" (src/cmd/zmenu - mkmenu.sh must be moved there as well)
 - [ ] str (18082, E707)
 - [x] sact (19352, E707) -- exact: a link of unget (src/cmd/sccs)
 - [ ] vnews (22772, E707)
@@ -201,7 +200,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] vls (25886, E707)
 - [ ] xq (27214, E711)
 - [ ] nq (28762, E711); a copy of lpr (rule 3 of 161: ln/cp, no program of its own)
-- [ ] zmenu (28998, E711)
+- [ ] zmenu (28998, E711) -- part of "zmenu" (src/cmd/zmenu - mkmenu.sh must be moved there as well)
 - [ ] bcheck (33048, E707)
 
 ### Templates in the unix-history-archive (~/git/unix-history-archive), by system
