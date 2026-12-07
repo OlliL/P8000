@@ -257,6 +257,7 @@ cparse	-			lib/cparse
 cpp	-			lib/cpp
 clist	-			lib/clist
 scodgen	-			lib/scodgen
+dfilter	-			usr/bin/dfilter	old
 # segmented start-up code (scrt0.s.in): name, pad, revision, stamp, path, template, segment of _environ
 sld	......1981 87wega3.2.	3.2	10/27/83 00:05:16	bin/sld	scrt0	2
 ps	......1981 87wega3.2.	3.2	11/18/83 00:05:15	bin/ps	scrt0	0

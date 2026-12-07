@@ -1,0 +1,51 @@
+# The cases of the corpus of dfilter (compare/dfilter/corpus.py); the format: host/recon/casefile.py. Where an
+# expectation comes from: man = dfilter.1 of the WEGA root, src = src/cmd/dfilter.c (written from the binary).
+# dfilter [-n]: the standard input with the underlines (_ BS x) and the bold print of nroff (x BS x BS x BS x BS x)
+# as the control sequences of the printer; od -c shows the output.
+
+== default
+# man: K6313/K6314 or EPSON LX86: ESC G / ESC H for bold, ESC -1 / ESC -0 for underline
+plain _\010u_\010n_\010d_\010e_\010r text b\010b\010b\010b\010bo\010o\010o\010o\010ol\010l\010l\010l\010ld end
+-- case
+step: sh -c 'dfilter < t.in | od -c; exit 0'
+
+== k6311
+# man: -1 K6311/K6312 (ESC [1m ESC [3 K ... and ESC [4m)
+plain _\010u_\010n_\010d_\010e_\010r text b\010b\010b\010b\010bo\010o\010o\010o\010ol\010l\010l\010l\010ld end
+-- case
+step: sh -c 'dfilter -1 < t.in | od -c; exit 0'
+
+== as-desired
+# src: -2, the third table (the usage: "as desired")
+plain _\010u_\010n_\010d_\010e_\010r text b\010b\010b\010b\010bo\010o\010o\010o\010ol\010l\010l\010l\010ld end
+-- case
+step: sh -c 'dfilter -2 < t.in | od -c; exit 0'
+
+== switch-modes
+# src: bold straight behind underline and back: the end sequence of the one, the start of the other
+_\010u_\010nb\010b\010b\010b\010bo\010o\010o\010o\010o_\010x
+two lines
+-- case
+step: sh -c 'dfilter < t.in | od -c; exit 0'
+
+== plain
+# src: a text without backspaces goes through as it is
+first line
+second line
+-- case
+step: sh -c 'dfilter < t.in | od -c; exit 0'
+
+== option-zero
+# man: x=0 is the default; src: -0 is a bad option (only 1 and 2 are taken)
+-- case
+step: sh -c 'dfilter -0 < /dev/null; echo " status $?"; exit 0'
+
+== bad-option
+# src: an argument without - is a bad option
+-- case
+step: sh -c 'dfilter x < /dev/null; echo " status $?"; exit 0'
+
+== usage
+# src: more than one argument: the usage (it names "filter")
+-- case
+step: sh -c 'dfilter -1 -2 < /dev/null; echo " status $?"; exit 0'

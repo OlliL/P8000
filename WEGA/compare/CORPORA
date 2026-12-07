@@ -319,3 +319,4 @@ line
 reset
 SEND
 LOAD
+dfilter

@@ -139,9 +139,9 @@ Remedy:
      get(..);`).
   5. The temporaries start behind the declarations of the last block: `case QUEST: { int a1, a2, a3; ... }` (cparse
      buildtree, an odd form).
-Examples (19, generated): chkin header, csh main, date main, daytime main, gopt main, gopt asgop2, gopt operand, gopt
-  eread, gopt addblk, gopt clearflags, gopt betainit, gopt orderbl, gopt chkcalls, gopt setedges, gopt savecolors, gopt
-  nodeno, ps przom, time main, whois gmatch
+Examples (20, generated): chkin header, csh main, date main, daytime main, dfilter main, gopt main, gopt asgop2, gopt
+  operand, gopt eread, gopt addblk, gopt clearflags, gopt betainit, gopt orderbl, gopt chkcalls, gopt setedges, gopt
+  savecolors, gopt nodeno, ps przom, time main, whois gmatch
 
 ### S-FRAME-TEMP  a value goes through a temporary of the frame (or not)
 Keywords: temporary, return temporary, return value, frame temporary, nested call, call value, ld r2 from frame, D1R,
@@ -742,13 +742,13 @@ Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forc
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
-Examples (158, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, cas yylex, cas
+Examples (159, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, cas yylex, cas
   jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen readmems, codgen eread, codgen efcode,
   codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen freereg, codgen rwprint, codgen
   reclaim, codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen parminit, codgen mapregs, codgen
   nxwork, codgen symreg, codgen gswitch, codgen clocal, codgen optim, cparse defid, cparse psavel, cparse buildtree,
-  cparse argregs, cparse optim, cparse oalloc, cpp slookup, cpp subst, csh main, dd main, eqn yyparse, eqn diacrit, eqn
-  eqnbox, eqn fromto, eqn putout, eqn setfile, eqn matrix, eqn boverb, eqn lpile, eqn bshiftb, eqn shift2,
+  cparse argregs, cparse optim, cparse oalloc, cpp slookup, cpp subst, csh main, dd main, dfilter main, eqn yyparse, eqn
+  diacrit, eqn eqnbox, eqn fromto, eqn putout, eqn setfile, eqn matrix, eqn boverb, eqn lpile, eqn bshiftb, eqn shift2,
   ex2.13preserve mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt deledge, gopt tstlbit, ld copy, ld
   put_sym, ld unpack_run, ld cp8c, ld read_entry_hdr, ld index16, ld load2arg, ld chk_ranlib, ld finishout, ld load2, ld
   main, lint2 chkcompat, login main, login utscan, lp main, lp sitefile, lp_ban main, lp_ban sitefile, lp_nf setopt, ls

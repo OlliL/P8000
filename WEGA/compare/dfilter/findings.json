@@ -1,0 +1,45 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "cc",
+ "binary": "/usr/bin/dfilter",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "dfilter.c",
+   "orig": "0x002a",
+   "size_orig": 914,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "the prologue at the end (jp from 0x2a to 0x3b4 and back: no -O); an unused first local (j) puts prev, c, i at 7, 9, 10; `continue` at the end of the `if (mode != 0)` block (the second jp); `goto bad` into the else of the option test; prev is read before it is set (the first character, and at the end of an empty input)",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-FRAME-ORDER"
+   ]
+  },
+  "switchmode": {
+   "file": "dfilter.c",
+   "orig": "0x03bc",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x002a"
+   ],
+   "note": "the prologue at the end (0x474), as main",
+   "symptoms": []
+  }
+ }
+}
