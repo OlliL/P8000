@@ -29,7 +29,7 @@ CRT = ../../lib/libc/nonseg/crt
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
 
-all: zmenu
+all: zmenu zmprint
 
 # linked as cc links (-X) with the start-up file as crt0.o (its name is in the symbol table)
 zmenu: crt0-zmenu.o zmenu.o symcut $(LIBCURSES) $(TERMLIB) $(LIBC)
@@ -37,6 +37,22 @@ zmenu: crt0-zmenu.o zmenu.o symcut $(LIBCURSES) $(TERMLIB) $(LIBC)
 	$(LD) -X -i -e start -o $@ zmenu.t/crt0.o zmenu.o $(LIBCURSES) $(TERMLIB) $(LIBC)
 	rm -rf zmenu.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
+
+# zmprint: as zmenu, without curses
+zmprint: crt0-zmprint.o zmprint.o symcut $(LIBC)
+	mkdir -p zmprint.t ; cp crt0-zmprint.o zmprint.t/crt0.o
+	$(LD) -X -i -e start -o $@ zmprint.t/crt0.o zmprint.o $(LIBC)
+	rm -rf zmprint.t
+	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
+
+crt0-zmprint.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh zmprint > $@
+
+crt0-zmprint.o: crt0-zmprint.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-zmprint.s; fi
+
+zmprint.o: zmprint.c
+	$(CC) $(PLZ) $(CFLAGS) -c zmprint.c
 
 crt0-zmenu.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh zmenu > $@
@@ -53,12 +69,13 @@ zmenu.o: zmenu.c
 # make shipped links with the libraries of the guest: nothing to make on the host
 /lib/libc.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:
 
-install: zmenu
+install: zmenu zmprint
 	mkdir -p $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/zmenu ; cp zmenu $(PREFIX)/usr/bin/zmenu ; chmod 751 $(PREFIX)/usr/bin/zmenu
+	rm -f $(PREFIX)/usr/bin/zmprint ; cp zmprint $(PREFIX)/usr/bin/zmprint ; chmod 751 $(PREFIX)/usr/bin/zmprint
 	rm -f $(PREFIX)/usr/bin/mkmenu ; cp mkmenu.sh $(PREFIX)/usr/bin/mkmenu ; chmod 755 $(PREFIX)/usr/bin/mkmenu
 
 clean:
-	rm -f zmenu zmenu.o crt0-zmenu.s crt0-zmenu.o symcut symcut.o
+	rm -f zmenu zmenu.o crt0-zmenu.s crt0-zmenu.o zmprint zmprint.o crt0-zmprint.s crt0-zmprint.o symcut symcut.o
 
 .PHONY: all install clean

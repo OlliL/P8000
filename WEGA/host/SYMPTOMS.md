@@ -256,7 +256,7 @@ Remedy, in this order:
   10. An argument loaded from an element of a local array (`f(a[i])`, also `_filbuf` of `getc(a[i])`): the original
      computes the address in r2 and loads into r7 (`add r2,r15; ld r7,@r2`), v0 the address in r7 (`ld r7,@r7`): no source
      form; `OLD_D5A` (v0, v0a, v0p; paste main, cparse dclargs).
-Examples (77, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
+Examples (78, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
   makeuday, awk relop, awk assign, awk instat, cas opmatch, cas symtype, cas asmword, chkin readchk, chkin apply, chkout
   wfprintf, chkout readchk, chkout getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn shift2, gopt asgfold,
   gopt clrmat, gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt
@@ -265,7 +265,7 @@ Examples (77, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, ad
   chkcompat, lp_nf setopt, m4 yyparse, nroff main, nroff decml, nroff atoi0, nroff movword, nroff gettch, nroff setline,
   nroff setov, nroff setbra, nroff setvline, nroff ptout1, paste main, scodgen sortsyms, scodgen mapnm, sld lay_out,
   text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff caseso, troff casedi, troff atoi1, troff
-  quant, troff donum, troff chkpn, troff setov, yacc setup, yacc hideprod
+  quant, troff donum, troff chkpn, troff setov, yacc setup, yacc hideprod, zmprint main
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
 Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, goto label,
@@ -510,13 +510,13 @@ Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
   A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
   silently takes the stdio.h of the WEGA root, scan.c then differs everywhere).
-Examples (49, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
+Examples (50, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
   nextcmd, chmog change, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match, codgen optim,
   cparse defid, cparse optim, cparse oalloc, csh main, csh Dword, csh execute, csh donice, dd match, dqueuer main,
   dqueuer dispatch, gopt clropt, lint1 chkstr, objsu longsym, od putn, popt xjump, popt backjmp, prs printflags, quot
   main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim, scparse defid,
   scparse optim, scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp, ttyconfig lookup, upkeep change,
-  whois modify
+  whois modify, zmprint phelp
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
 Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test,
@@ -551,12 +551,12 @@ Remedy:
   12. No form of the file turns it: the neighbour compiler for that one file (error errorsubr.c by ccv1l: substitute's
      `while (*cp)` keeps its test at the top, every other function of the file is the same by ccv1 and ccv1l; as auxf
      of the SCCS block by ccv1l).
-Examples (45, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
+Examples (46, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
   codgen optim, cparse defid, cparse optim, csh main, csh donice, dd match, dqueuer main, dqueuer dispatch, error
   substitute, gopt chkcalls, ld copy, ld put_sym, ld unpack_run, ld cp8c, ld read_entry_hdr, ld load2arg, ld finishout,
   ld load2, ld main, local main, make lookarch, man manual, popt xjump, popt backjmp, quot main, scodgen mainp2, scodgen
   argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse defid, scparse optim, sld unpack_run, sld
-  get_block, sld read_entry_hdr, sld chk_ranlib, spopt xjump, spopt backjmp, upkeep change
+  get_block, sld read_entry_hdr, sld chk_ranlib, spopt xjump, spopt backjmp, upkeep change, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
@@ -582,7 +582,7 @@ Remedy:
      two programs); the table of a switch follows the switch in the data.
   9. A dead `cp r2,#1; jr END` in front of the exit comes from `switch (mode) { case 0: ...; break; case 1: break; }`
      in place of `if (mode == 0) {...}`: the case 1 jump is turned into a plain jump, the compare stays (dqueuer summary).
-Examples (94, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputexpr, cas putins, cas
+Examples (95, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputexpr, cas putins, cas
   putrow, cas yylex, cas symreloc, cas setsym, cas exprreloc, cas p2tag, cas seekout, cas igetexpr, cas sgetnode, cas
   jpr, cas jpput, chkin apply, chkout apply, clist main, codgen mainp2, codgen cbranch, codgen oreg2, codgen upput,
   codgen special, codgen sucomp, codgen lmuldiv, codgen argscan, codgen tshape, codgen match, codgen newnode, codgen
@@ -593,7 +593,7 @@ Examples (94, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas ig
   scodgen mainp2, scodgen cbranch, scodgen oreg2, scodgen zzzcode, scodgen upput, scodgen special, scodgen sucomp,
   scodgen lmuldiv, scodgen argscan, scodgen tshape, scodgen match, scodgen newnode, scodgen regjam, scodgen rsfreeall,
   scodgen nxwork, scodgen clocal, scodgen buildstar, scodgen conval, scparse buildtree, scparse opact, scparse argregs,
-  sld endload, sld ins_block, spopt dest, spopt movedat, uusend main, uusend makedir, whois gmatch
+  sld endload, sld ins_block, spopt dest, spopt movedat, uusend main, uusend makedir, whois gmatch, zmprint main
 
 ### S-IF-LAYOUT  the arms of an if/else stand in another order
 Keywords: if, else, then part, else part, arm, block order, else if, chain, return, nested, condition, negated, D15,

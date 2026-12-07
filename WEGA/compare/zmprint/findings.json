@@ -1,0 +1,111 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/zmprint",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "zmprint.c",
+   "orig": "0x002a",
+   "size_orig": 1200,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "start"
+   ],
+   "note": "open: the switch on sels[j].type (the type column) takes rr2 for the index of sels in the original, rr0 by ccv0 (the switch value busy in r2; 6 bytes: the dispatch and the testb of case 0). An if chain tests memory (no ld r2); (int), +0, *& on the expression the same; ccvm, ccv1 far off; ccv0p gives rr2 but its other forms (inc in a register, the symbol order) differ everywhere: as m4 yyparse, a codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-SWITCH"
+   ]
+  },
+  "phelp": {
+   "file": "zmprint.c",
+   "orig": "0x04da",
+   "size_orig": 882,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "the box of the last page (fill, 'continue') stands in the source before the box of 'more' (the order of the strings), reached by goto out into the return of the empty file; strncat(line, blank, ++n); the original reads no input: the prompts of the boxes are text only",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "menopn": {
+   "file": "zmprint.c",
+   "orig": "0x084c",
+   "size_orig": 310,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "atou": {
+   "file": "zmprint.c",
+   "orig": "0x0982",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "pheader",
+    "getmen"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pheader": {
+   "file": "zmprint.c",
+   "orig": "0x09d4",
+   "size_orig": 1160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "reads ap[2] unset (strncpy of 2 characters) for the hour of ZMTIME=AMPM: under SHIPPED ap[2] = 0",
+   "symptoms": []
+  },
+  "getmen": {
+   "file": "zmprint.c",
+   "orig": "0x0e5c",
+   "size_orig": 418,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mprint": {
+   "file": "zmprint.c",
+   "orig": "0x0ffe",
+   "size_orig": 606,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

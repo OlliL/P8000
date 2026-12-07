@@ -1,0 +1,207 @@
+# The cases of the corpus of zmprint (compare/zmprint/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/mkmenu.1
+# (zmprint), dotmenu.5, menupath.5; src = src/cmd/zmenu/zmprint.c. Every step runs with HOME=. (corpus.py) unless a case
+# sets it; zmprint reads no input: it prints the screen of the menu, the table of its options and the help screens. The date
+# and time of the head are masked (corpus.py).
+
+== simple
+# man: the screen of the menu, the documentation of its options (exit, menu, Bourne shell, C shell, invalid), no help file
+-- .menu
+Firma:System:
+Abteilung:Titel:
+echo eins:1:Eins
+echo $shell:2:Csh
+sub:0:Untermenue
+x:7:Falsch
+:0:Ende
+-- case
+step: zmprint
+
+== help
+# src: the help file in boxes of 17 lines, two boxes to a page, the last box filled ('continue')
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- .menu.hlp
+Hilfezeile 1
+Hilfezeile 2
+Hilfezeile 3
+Hilfezeile 4
+Hilfezeile 5
+Hilfezeile 6
+Hilfezeile 7
+Hilfezeile 8
+Hilfezeile 9
+Hilfezeile 10
+Hilfezeile 11
+Hilfezeile 12
+Hilfezeile 13
+Hilfezeile 14
+Hilfezeile 15
+Hilfezeile 16
+Hilfezeile 17
+Hilfezeile 18
+Hilfezeile 19
+Hilfezeile 20
+Hilfezeile 21
+Hilfezeile 22
+Hilfezeile 23
+Hilfezeile 24
+Hilfezeile 25
+Hilfezeile 26
+Hilfezeile 27
+Hilfezeile 28
+Hilfezeile 29
+Hilfezeile 30
+Hilfezeile 31
+Hilfezeile 32
+Hilfezeile 33
+Hilfezeile 34
+Hilfezeile 35
+Hilfezeile 36
+Hilfezeile 37
+Hilfezeile 38
+Hilfezeile 39
+Hilfezeile 40
+-- case
+step: zmprint
+
+== help17
+# src: a help file of exactly 17 lines and one with a line longer than 80 characters
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- .menu.hlp
+Zeile 1
+Zeile 2
+Zeile 3
+Zeile 4
+Zeile 5
+Zeile 6
+Zeile 7
+Zeile 8
+Zeile 9
+Zeile 10
+Zeile 11
+Zeile 12
+Zeile 13
+Zeile 14
+Zeile 15
+Zeile 16
+Zeile 17
+-- m2
+A:B:
+C:D:
+:0:Ende
+-- m2.hlp
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+kurz
+-- case
+step: zmprint
+step: zmprint m2
+
+== helpempty
+# src: "Help file for this menu is empty."
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- .menu.hlp
+-- case
+step: zmprint
+
+== twocol
+# man: ZMCOLUMNS=TWO: two columns (more than 4 options); more than 16 options: two columns anyway
+-- .menu
+A:B:
+C:D:
+echo a:1:Eins
+echo b:1:Zwei
+echo c:1:Drei
+echo d:1:Vier
+echo e:1:Fuenf
+:0:Ende
+-- m2
+A:B:
+C:D:
+echo 1:1:Option 1
+echo 2:1:Option 2
+echo 3:1:Option 3
+echo 4:1:Option 4
+echo 5:1:Option 5
+echo 6:1:Option 6
+echo 7:1:Option 7
+echo 8:1:Option 8
+echo 9:1:Option 9
+echo 10:1:Option 10
+echo 11:1:Option 11
+echo 12:1:Option 12
+echo 13:1:Option 13
+echo 14:1:Option 14
+echo 15:1:Option 15
+echo 16:1:Option 16
+echo 17:1:Option 17
+echo 18:1:Option 18
+echo 19:1:Option 19
+:0:Ende
+-- case
+step: zmprint
+env: ZMCOLUMNS=TWO
+step: zmprint m2
+
+== variables
+# man: ZMCENTER, ZMPROMPT, ZMTIME=AMPM (the time masked: the form of the head only), the variables without effect here
+-- .menu
+Links:Mitte:
+Unten:Zentriert:
+echo a:1:Eins
+:0:Ende
+-- case
+step: zmprint
+env: ZMCENTER=YES
+env: ZMPROMPT=Wahl: 
+env: ZMTIME=AMPM
+env: ZMSHELL=/bin/sh
+env: ZMINTIGN=YES
+env: ZMHHILITE=YES
+
+== workdir
+# dotmenu: a first line @dir: the home directory of the menu in the documentation and in the head of the help
+-- .menu
+@/usr/tmp
+A:B:
+C:D:
+:0:Ende
+-- .menu.hlp
+Hilfe
+-- case
+step: zmprint
+
+== args
+# man: zmprint file: that menu; more arguments: "argument list too long"; a menu that is missing: "can't open"
+-- other
+A:B:
+C:D:
+:0:Ende
+-- case
+step: zmprint other
+step: zmprint a b
+step: zmprint fehlt
+
+== menupath
+# menupath: without MENUPATH ~/.menupath names the directory of the menus; MENUPATH itself
+-- .menupath
+m
+-- m/.menu
+Aus:Menupath:
+C:D:
+:0:Ende
+-- n/.menu
+Aus:MENUPATH:
+C:D:
+:0:Ende
+-- case
+step: zmprint
+step: zmprint
+env: MENUPATH=n
