@@ -190,7 +190,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] objsu (9710, E707) -- partial: a binary of Zilog (objsu.c 1.3 03/25/83, ZEUS 3.21 the same), written from the binary in src/cmd/objsu.c; ccv1 (oldv7), libc-v9 with goodmagic 0_1 added (owner 2026-12-07); 6 of 7 functions exact, the libc part exact; open: longsym, popt moves the block behind the read check (S-POPT-MOVE, findings.json); corpus 6/6, shipped 6/6 (2026-12-07)
 - [x] objdu (10212, E707) -- exact: a binary of Zilog (objdu.c 1.3 11/18/83, ZEUS 3.21 the same), written from the binary in src/cmd/objdu.c; ccvm, the shipped libc.a; the offsets assigned in the arguments of dump, w & 0177777 in the printf (S-EXPR-ORDER); corpus 13/13, shipped 13/13 (2026-12-07)
 - [ ] sprof (10774, E707) -- partial: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same), prof.c for the mon.out of segmon(3) (src/cmd/sprof.c, derived from our prof.c; not an ifdef of it: its own SCCS file, no -v, long segmented values, a table of segment buffers); ccv0p as prof, libc-v1 (the original has doprnt 0_7: open, owner 2026-12-07); open: the three EPU places of prof; corpus 10/10 with a mon.out made by hand (the emulator has no segmon), shipped 10/10 (2026-12-07)
-- [ ] mmchek (14508, E711)
+- [x] mmchek (14508, E711) -- exact: System III cmd/text/mmchek (chekl.l, chekmain.c with the WEGA sccsid 1.1 08/19/83) in src/cmd/text/mmchek.d; lex, the shipped cc, libl, libc-v8, split I/D; corpus 21/21, shipped 21/21 (2026-12-07)
 - [ ] flow (16192, E707)
 - [ ] zmprint (16796, E711) -- part of "zmenu" (src/cmd/zmenu - mkmenu.sh must be moved there as well)
 - [ ] str (18082, E707)

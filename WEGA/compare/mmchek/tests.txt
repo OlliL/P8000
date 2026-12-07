@@ -1,0 +1,331 @@
+# The cases of the corpus of mmchek (compare/mmchek/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/mmchek.1,
+# src = src/cmd/text/mmchek.d/chekl.l (the rules) and chekmain.c (the files). The default step: mmchek t.in.
+
+== clean
+# man: a document without errors: only the line count
+-- t.in
+.ND "1. Mai 1983"
+.TL
+Ein Titel
+.AF "Firma"
+.AU "Name" NN Ort 1234 5678 9/10
+.TM 1234
+.AS
+Abstract.
+.AE
+.OK Wort
+.MT 1
+.H 1 "Kapitel"
+Text.
+.AL
+.LI
+eins
+.LE
+.SG
+
+== order
+# src: the beginning macros out of order, extra ones, after .MT
+-- t.in
+.TL
+Titel
+.ND heute
+.ND morgen
+.TL
+.AU "A"
+.MT
+.MT
+.TL
+.ND
+.AF x
+.AU y
+.TM 1
+.AS
+.AE
+.OK z
+
+== nomt
+# src: beginning macros without .MT: "Missing .MT ! !"; .MT without .TL and .AU
+-- t.in
+.TL
+Titel
+.AU name
+-- x
+.MT
+-- case
+step: mmchek t.in x
+
+== stdin
+# man: no files: the standard input
+-- case
+step: mmchek
+stdin: t.in
+-- t.in
+.DS
+.DS
+.FS
+.DE
+.H 1
+
+== displays
+# src: .DS, .DF, .FS, .DE, .FE nested and missing
+-- t.in
+.DF
+.FS
+.FE
+.DE
+.DE
+.FE
+.FS
+.DS
+.FS
+.FE
+.SG
+.FE
+'DS
+'DE
+
+== lists
+# src: list macros: nesting, .LI without a list, .LE extra, .LC
+-- t.in
+.LI
+.AL
+.LI
+.BL 5
+.DL
+.RL
+.ML x
+.VL 10
+.LB 1 0 0 0
+.LC 2
+.LC 9
+.LC
+.LC 7 x
+.LE
+.LE
+.LE
+.LE
+.LE
+.H 1
+.AL 1 "lang lang lang lang lang"
+.ML -
+.H 2
+.LE
+
+== listsend
+# src: lists left open at the end of the file
+-- t.in
+.AL A
+.BL
+.VL 20 2
+
+== tables
+# src: .TS, .TS H, .TH, .TE, .T&
+-- t.in
+.TE
+.T&
+.TH
+.TS
+.TS
+.T&
+.TE
+.TS H
+.TH
+.TE
+.DS
+.TS H
+.DE
+.TS H
+.H 1
+.TS
+.H 1
+
+== tablesend
+# src: .TS and .TS H left open at the end
+-- t.in
+.TS H
+x
+.TS
+
+== notes
+# src: .NS, .NE
+-- t.in
+.NE
+.NS
+.NE
+.NS
+.H 1
+.NS
+
+== abstract
+# src: .AS and .AE, with displays, footnotes and .BS in them
+-- t.in
+.AE
+.AS
+.DS
+.DE
+.FS
+.FE
+.BS
+.H 1
+.AS
+.AS
+
+== bs
+# src: .BS and the .BE rule (written as ^{C}.BE: one character more than .BE)
+-- t.in
+.BS
+.BS
+.BE
+..BE
+'xBE
+.BE
+.DS
+.BS
+.DE
+.FS
+.BS
+.FE
+.AS
+.xBE
+.BS
+
+== eqn
+# src: .EQ and .EN, spurious ones, define and delim inside .DS, .H inside EQ
+-- t.in
+.EN
+.EQ
+.EQ
+x sup 2
+.EN
+.DS
+.EQ
+define xx 'yy'
+delim $$
+.EN
+.DE
+.EQ
+.H 1
+.EQ
+
+== delims
+# src: delim in EQ sets the delimiters; text with them, left alone, in EQ, right alone; delim off
+-- t.in
+.EQ
+delim $$
+.EN
+Text $x sup 2$ inline.
+links $ allein
+rechts $ allein
+und $
+noch $ auf einer Zeile
+.EQ
+x $ y
+delim off
+.EN
+nach $ aus
+.EQ
+delim off
+delim @#
+.EN
+ein @ offen
+-- case
+step: mmchek t.in
+
+== delimopen
+# src: a left delimiter left open at a delimiter change and at the end of the file
+-- t.in
+.EQ
+delim $$
+.EN
+offen $ hier
+.EQ
+delim ##
+.EN
+und # offen
+
+== delimnoeq
+# src: delim outside EQ is rejected: other rules see the line
+-- t.in
+delim $$
+ define x
+ delim off
+Text $ x
+
+== quotes
+# src: macros with the control character ' (C is [.'])
+-- t.in
+'TL
+'AU x
+'MT
+'AL
+'LI
+'H 1
+'EQ
+'EN
+'NS
+'NE
+'TS
+'TE
+
+== files
+# man: several files: each one with its name and its own count; a directory is skipped; a missing file
+-- t.in
+.DS
+-- u
+.TS
+.H 1
+-- case
+host: mkdir -p d
+step: mmchek t.in d nichtda u
+
+== empty
+# src: an empty file: 0 lines done
+-- t.in
+-- case
+step: mmchek t.in t.in
+
+== long
+# src: a longer text of mm with a bit of everything
+-- t.in
+.ND "Juli 1983"
+.TL
+Bericht
+.AU "Autor" AA Ort 1 2 3
+.MT 4
+.H 1 "Einleitung"
+.P
+Der Text $a+b$ steht hier.
+.AL
+.LI
+Punkt
+.BL
+.LI
+innen
+.LE
+.LI
+noch
+.H 2 "Weiter"
+.DS
+.EQ
+delim $$
+.EN
+.DE
+.TS
+center;
+l l.
+a	b
+.TE
+.FS
+Fussnote
+.FE
+.NS
+Kopie
+.NE
+.SG
+
+== missing
+# src: a file that cannot be opened: "Can't open"; stat failed, its buffer is the one of the file before (none here)
+-- t.in
+.TS
+-- case
+step: mmchek nichtda t.in nichtda

@@ -1,0 +1,122 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "cc",
+ "binary": "/usr/bin/mmchek",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "yylex": {
+   "file": "chekl.l",
+   "orig": "0x0042",
+   "size_orig": 2332,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0f16"
+   ],
+   "note": "lex output of the System III chekl.l (lex of WEGA), unchanged; yylook, yyback, yyinput, yyoutput, yyunput are the ncform of that lex"
+  },
+  "yywrap": {
+   "file": "chekl.l",
+   "orig": "0x095e",
+   "size_orig": 220,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "yylook": {
+   "file": "chekl.l",
+   "orig": "0x0a3a",
+   "size_orig": 1006,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "yyback": {
+   "file": "chekl.l",
+   "orig": "0x0e28",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a3a"
+   ]
+  },
+  "yyinput": {
+   "file": "chekl.l",
+   "orig": "0x0e50",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "yyoutput": {
+   "file": "chekl.l",
+   "orig": "0x0eb8",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "yyunput": {
+   "file": "chekl.l",
+   "orig": "0x0ef2",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "chekmain.c",
+   "orig": "0x0f16",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III chekmain.c with the WEGA sccsid (@[$]chekmain.c 1.1 08/19/83) in front of xxxvers; System III links -lPW too, which adds nothing"
+  },
+  "yyreject": {
+   "file": "libl.a(reject.o)",
+   "orig": "0x0fb4",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "yyracc": {
+   "file": "libl.a(reject.o)",
+   "orig": "0x106c",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ }
+}
