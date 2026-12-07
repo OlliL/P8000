@@ -85,6 +85,9 @@ flow_graph()
 	   makes eqopnd() take the edge list in a.w4 for a name (usefirst(), reg2.c) */
 	s1.b2 = OANONE;
 	s2.b2 = OANONE;
+	/* s3.w4 stays in the quad as the word behind the pointer that QHREC() puts into c of the BBLOCK; tmpsearch() takes a
+	   BBLOCK for the definition of a temporary when that is the number of it (text/tbl.d/tu.c: clropt(): illegal op1 opnd) */
+	s3.w4 = -1;
 #endif
 	s3.b2 = OANONE;
 	for (i = 0; i < blkno; i++) {

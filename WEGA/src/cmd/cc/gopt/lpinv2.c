@@ -1026,6 +1026,7 @@ found:
 	   the host build read a leftover kind in eqopnd() (usefirst(), reg2.c) and printed T0 for libscreen/mvcursor.c */
 	qa1.b2 = OANONE;
 	qa2.b2 = OANONE;
+	qa3.w4 = -1;	/* as s3.w4 in flow_graph (flow2.c) */
 #endif
 	qa3.b2 = OANONE;
 	if (flag == 1 && lp->b10) {
