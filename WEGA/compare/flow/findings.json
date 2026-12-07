@@ -1,0 +1,273 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/flow",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "flow.c",
+   "orig": "0x0042",
+   "size_orig": 390,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "no source known: every name of flow.c is guessed"
+  },
+  "getargs": {
+   "file": "flow.c",
+   "orig": "0x01c8",
+   "size_orig": 388,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "only the first argument is read as options: \"-c -b\" takes -b as a file (ignored with a warning)"
+  },
+  "readtrace": {
+   "file": "flow.c",
+   "orig": "0x034c",
+   "size_orig": 414,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "if/else chain on line[0] (a switch gives other code); an unused register local in front of n (its register r14 is saved)"
+  },
+  "gencalls": {
+   "file": "flow.c",
+   "orig": "0x04ea",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "gencalled": {
+   "file": "flow.c",
+   "orig": "0x054a",
+   "size_orig": 364,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "genresides": {
+   "file": "flow.c",
+   "orig": "0x06b6",
+   "size_orig": 542,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "last[] is compared before it is set (uninitialized auto)"
+  },
+  "header": {
+   "file": "flow.c",
+   "orig": "0x08d4",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06b6",
+    "0x101a"
+   ]
+  },
+  "entry": {
+   "file": "flow.c",
+   "orig": "0x0998",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06b6",
+    "0x101a"
+   ]
+  },
+  "mktrace": {
+   "file": "flow.c",
+   "orig": "0x09fe",
+   "size_orig": 670,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the static tmpl declared behind the register locals: its entry gives first a frame word (ccvm register slots); the if (!first) {..} else first = 0 form",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "suffix": {
+   "file": "flow.c",
+   "orig": "0x0c9c",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01c8"
+   ],
+   "note": "a register copy s of the parameter name (popt renames the registers of this leaf function)"
+  },
+  "newname": {
+   "file": "flow.c",
+   "orig": "0x0ce0",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01c8",
+    "0x09fe"
+   ]
+  },
+  "fatal": {
+   "file": "flow.c",
+   "orig": "0x0d44",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01c8",
+    "0x034c",
+    "0x04ea",
+    "0x054a",
+    "0x06b6",
+    "0x08d4",
+    "0x0998",
+    "0x09fe",
+    "0x0ce0",
+    "0x0dc2",
+    "0x0e88",
+    "0x101a"
+   ]
+  },
+  "warning": {
+   "file": "flow.c",
+   "orig": "0x0d84",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01c8"
+   ]
+  },
+  "run": {
+   "file": "flow.c",
+   "orig": "0x0dc2",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09fe"
+   ],
+   "note": "the input and output messages are given no file name: fatal(\"'%s':  Cannot open for input\") prints what is left in the argument registers"
+  },
+  "tmpadd": {
+   "file": "flow.c",
+   "orig": "0x0e88",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x034c",
+    "0x04ea",
+    "0x054a",
+    "0x06b6",
+    "0x09fe"
+   ],
+   "note": "calloc(strlen(name) + 1, 1): the length goes through a temporary of codgen at 0xc(r15)"
+  },
+  "tmprm": {
+   "file": "flow.c",
+   "orig": "0x0f2c",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x034c",
+    "0x054a",
+    "0x06b6",
+    "0x09fe",
+    "0x0fec",
+    "0x101a"
+   ],
+   "note": "uses p->next after free(p) when removing \"all\"; the frame (no word for p, q, all) needs the headers <sys/types.h>, <sys/stat.h> in front (ccvm register slots)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "lookup": {
+   "file": "flow.c",
+   "orig": "0x0fbc",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x054a"
+   ],
+   "note": "a register copy p of the parameter list"
+  },
+  "cleanup": {
+   "file": "flow.c",
+   "orig": "0x0fec",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0d44"
+   ]
+  },
+  "format": {
+   "file": "flow.c",
+   "orig": "0x101a",
+   "size_orig": 286,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x04ea",
+    "0x054a"
+   ]
+  }
+ }
+}

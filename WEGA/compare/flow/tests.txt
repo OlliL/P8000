@@ -1,0 +1,143 @@
+# The cases of the corpus of flow (compare/flow/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/flow.1,
+# src = src/cmd/flow.c (written from the binary). flow runs /lib/cpp, /lib/cparse (-f: the trace), sort, tbl, nroff -ms
+# and col of the tree; the tables are the files PREFIX.CALLS, PREFIX.CALLEDBY, PREFIX.RESIDES.
+
+== all
+# man: no options: the three tables; the trace files are removed
+-- a.c
+#include <stdio.h>
+int (*fp)();
+main() { foo(); bar(1); printf("x"); (*fp)(); }
+foo() { bar(2); }
+bar(x) { return x; }
+-- b.c
+helper() { foo(); }
+-- case
+step: flow a.c b.c
+
+== save
+# man: -s keeps the trace files (name.t)
+-- a.c
+main() { f1(); f2(); }
+f1() { f2(); }
+f2() { }
+-- case
+step: flow -s a.c
+host: cat a.t
+
+== calls
+# man: -c only the CALLS table
+-- a.c
+main() { a(); b(); c(); d(); e(); f(); g(); h(); }
+-- case
+step: flow -c a.c
+
+== calledby
+# man: -b only the CALLEDBY table
+-- a.c
+main() { x(); y(); }
+x() { y(); }
+y() { }
+-- case
+step: flow -b a.c
+
+== resides
+# man: -r only the RESIDES table; a file without functions (*nobody)
+-- a.c
+main() { g(); }
+g() { }
+-- e.c
+int x = 1;
+-- case
+step: flow -r a.c e.c
+
+== combined
+# man: -cb, the options in one argument
+-- a.c
+main() { p(); }
+p() { }
+-- case
+step: flow -cb a.c
+
+== prefix
+# man: -o, the next argument is the prefix of the tables
+-- a.c
+main() { q(); }
+-- case
+step: flow -co out a.c
+
+== prefixlong
+# src: the prefix in %5s of the RESIDES command line (a longer one is not cut)
+-- a.c
+main() { q(); }
+-- case
+step: flow -ro langername a.c
+
+== nopfx
+# src: -o without its argument
+-- case
+step: flow -o
+
+== badopt
+# src: an unknown option
+-- case
+step: flow -x a.c
+
+== nofiles
+# src: no files: the usage
+-- case
+step: flow
+step: flow -c
+
+== twoopts
+# src: only the first argument holds options: -b is taken as a file name (not a C or trace file)
+-- a.c
+main() { r(); }
+-- case
+step: flow -c -b a.c
+
+== notc
+# src: a file that is neither .c nor .t is ignored with a warning; a name longer than 14 characters too
+-- a.c
+main() { s(); }
+-- x.txt
+nothing
+-- case
+step: flow x.txt verylongfilename.c a.c
+
+== trace
+# man: a trace file given by hand
+-- t.t
++t.c
+-main
+one
+two
+-one
+two
+-two
+-- case
+step: flow t.t
+
+== tracemissing
+# src: a trace file that cannot be opened
+-- case
+step: flow nichtda.t
+
+== wrap
+# src: more than six entries in a row of a table: the row goes on in the next line
+-- a.c
+main() { f1(); f2(); f3(); f4(); f5(); f6(); f7(); f8(); f9(); f10(); f11(); f12(); f13(); f14(); }
+-- case
+step: flow -c a.c
+
+== syntax
+# src: cparse fails on a syntax error
+-- a.c
+main( { 
+-- case
+step: flow a.c
+
+== missingsrc
+# src: a C file that does not exist: cpp fails
+-- case
+step: flow nichtda.c

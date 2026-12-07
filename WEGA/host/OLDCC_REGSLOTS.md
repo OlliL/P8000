@@ -285,4 +285,7 @@ stays; `saved/` there holds the outputs of the first runs.
 - slibc calloc (segmented, malloc.c 3.3 09/12/83, built by vl, not of 11/83): whether the same rule held in the scparse of
   09/83 (`int spare` now).
 - comm, csplit, tsort, uniq: built by ccvm and byte-identical (increment 169, 2026-12-06; csplit with its WEGA sccsid, as predicted).
+- flow (Zilog, flow.c 2.3 11/18/83, written from the binary): built by ccvm and byte-identical (increment 169, 2026-12-07).
+  tmprm needs 0 words and mktrace 1: K extra entries at the top (K = 4, 6..9, 20..23, 25..32 with the static of mktrace
+  behind its register locals; real builds) fix tmprm; `<sys/types.h>` and `<sys/stat.h>` (unused) give them.
 - The v1 words of ld (main, endload, slookup, pslookup, index16): the place of a register declaration (section "v1").

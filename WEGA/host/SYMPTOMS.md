@@ -102,6 +102,10 @@ Remedy:
      (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`). A word in the wrong function (one gains it, another loses it): K extra
      `extern int` lines at the top (0 .. 40, real builds) give the count; then a declaration of a name the file does not
      use otherwise (a name used later makes its entry anyway and does not count), e.g. expr `char *ltoa();` of System III.
+     Headers the file does not use count too (flow: `<sys/types.h>`, `<sys/stat.h>`; a declaration of calloc, mktemp,
+     strcpy, strcat at the top does not, they are used later). A word that one K gives and another K takes from a
+     function before it: move a declaration in that function (flow mktrace: the `static` behind the register locals
+     gives first its word, no spare); search K and that move together.
   4. A frame smaller than ours: one local too many, or one variable used for two purposes in the original.
   5. Frame words that are no variables: a block local shares the word of a temporary outside its block (codgen cbranch
      `int t`), a nested call as an argument takes a temporary (codgen expand `rfind(.., rclass(..))`), a return
@@ -110,19 +114,19 @@ Remedy:
      (guess); spare words that match the number of register locals point to D1 (v1) or D1S (vm; sld, kernel lock.c).
   7. The segmented copy of a member shows the type of a spare (a pointer takes 4 bytes there) where the nonsegmented
      one cannot tell (libc ctime).
-Examples (99, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (101, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen readsyms, codgen eread, codgen cbgen, cparse
   defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce, cparse lookup,
-  csh echo, date main, datem date, datem tim, expr advance, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt
-  optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt
-  initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld index16, make eqstr, nroff control,
-  nroff getrq, nroff getch0, nroff caseunix, nroff caserr, passwd main, popt findcopy, popt adrlen, popt regof, ps
-  access, scodgen p2init, scodgen oreg2, scodgen readsyms, scodgen eread, scodgen cbgen, scparse defid, scparse psavel,
-  scparse argdebug, scparse buildtree, scparse efcode, scparse ncopy, scparse tyreduce, scparse lookup, sed fcomp, sed
-  execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld table16_entry, sld flush, sld list_move_after,
-  sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld pslookup, spopt findcopy,
-  spopt regof, time main, ttyconfig main, ttyconfig readdev, whois newuser, whois init, whois lower, whois oldname,
-  whois find, whois setfield, whois setstr, whois update
+  csh echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt
+  wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt
+  setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld
+  index16, make eqstr, nroff control, nroff getrq, nroff getch0, nroff caseunix, nroff caserr, passwd main, popt
+  findcopy, popt adrlen, popt regof, ps access, scodgen p2init, scodgen oreg2, scodgen readsyms, scodgen eread, scodgen
+  cbgen, scparse defid, scparse psavel, scparse argdebug, scparse buildtree, scparse efcode, scparse ncopy, scparse
+  tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld
+  table16_entry, sld flush, sld list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld
+  readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, whois
+  newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
