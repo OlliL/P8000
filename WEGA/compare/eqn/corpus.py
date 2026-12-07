@@ -1,0 +1,19 @@
+"""Corpus of eqn (host/recon/corpusrun.py): the original /usr/bin/eqn against the build (src/cmd/text/eqn.d: System III
+eqn with the WEGA sccsids; ccv0, libc-v1), on the cases of compare/eqn/tests.txt (host/recon/casefile.py): the man page
+(eqn.1), every rule of the grammar and every message of the source."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+import casefile  # noqa: E402
+
+NAME = 'eqn'
+ORIG = 'usr/bin/eqn'
+PROG = 'eqn'
+CANDIDATES = {'wega': 'src/cmd/text/eqn.d/eqn'}
+TIMEOUT = 60
+
+
+def generate(g):
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'eqn')

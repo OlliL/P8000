@@ -1,0 +1,353 @@
+# The cases of the corpus of eqn (compare/eqn/corpus.py); the format: host/recon/casefile.py. man = src/man/man1/eqn.1 (the WEGA
+# page, usr/man/man1/eqn.1), src = src/cmd/text/eqn.d. Each case runs eqn on t.in (the block of the case).
+
+== plain
+# man: the text outside .EQ/.EN is copied, an equation is a string definition and a use
+A line of text.
+.EQ
+x = y + z
+.EN
+More text.
+.EQ (1.1)
+a + b
+.EN
+-- case
+step: eqn t.in
+step: eqn < t.in
+
+== subsup
+# man: sub, sup; shift.c bshiftb, shift2, shift
+.EQ
+x sub i
+.EN
+.EQ
+x sup 2
+.EN
+.EQ
+x sub i sup 2
+.EN
+.EQ
+e sup { x sup 2 + y sup 2 } sub k
+.EN
+.EQ
+x sub { i sub j } sup { a sup b }
+.EN
+-- case
+step: eqn t.in
+
+== over
+# man: over, sqrt; over.c boverb, sqrt.c
+.EQ
+a over b
+.EN
+.EQ
+{ a + b } over { c + d sup 2 }
+.EN
+.EQ
+sqrt { a x sup 2 + b x + c }
+.EN
+.EQ
+1 over sqrt { a over b }
+.EN
+-- case
+step: eqn t.in
+
+== fromto
+# man: from, to with sum, int, prod, union, inter and lim; fromto.c, funny.c, integral.c
+.EQ
+sum from i=0 to n x sub i
+.EN
+.EQ
+int from a to b f(x) dx
+.EN
+.EQ
+prod from k to inf y
+.EN
+.EQ
+union from i A sub i
+.EN
+.EQ
+inter to n B
+.EN
+.EQ
+lim from { n -> inf } x sub n = 0
+.EN
+.EQ
+int sub 0 sup 1 x dx
+.EN
+.EQ
+integral sub a f
+.EN
+.EQ
+int sup b g
+.EN
+-- case
+step: eqn t.in
+
+== piles
+# man: pile, lpile, cpile, rpile with above; pile.c lpile
+.EQ
+pile { a above b above c }
+.EN
+.EQ
+lpile { x above yy above zzz }
+.EN
+.EQ
+cpile { x above yy }
+.EN
+.EQ
+rpile { x above yy above zzz above wwww }
+.EN
+.EQ
+A = left [ pile { a above b } ~~ pile { c above d } right ]
+.EN
+-- case
+step: eqn t.in
+
+== matrix
+# man: matrix with lcol, ccol, rcol, col; matrix.c
+.EQ
+matrix { ccol { 1 above 0 } ccol { 0 above 1 } }
+.EN
+.EQ
+matrix { lcol { x sub i above y sub 2 } rcol { 1 above 222 } col { a above b } }
+.EN
+-- case
+step: eqn t.in
+
+== diacrit
+# man: dot, dotdot, hat, tilde, bar, vec, dyad, under; diacrit.c
+.EQ
+x dot = f(t) bar
+.EN
+.EQ
+y dotdot
+.EN
+.EQ
+a hat + b tilde
+.EN
+.EQ
+x vec = y dyad
+.EN
+.EQ
+z under
+.EN
+.EQ
+{ x sup 2 } bar
+.EN
+-- case
+step: eqn t.in
+
+== sizefont
+# man: size n, size +n, size -n, roman, italic, bold, font X, fat, gsize, gfont; size.c, font.c
+.EQ
+size 12 x + size +2 y - size -3 z
+.EN
+.EQ
+roman a + italic b + bold c + font R d + fat e
+.EN
+.EQ
+gsize 14
+x
+.EN
+.EQ
+gfont B
+y
+.EN
+.EQ
+gsize +2
+z
+.EN
+.EQ
+gsize -1
+w
+.EN
+-- case
+step: eqn t.in
+
+== paren
+# man: left and right with ( [ { | c f and nothing; paren.c
+.EQ
+left ( a over b right )
+.EN
+.EQ
+left [ x sup 2 over y right ]
+.EN
+.EQ
+left { pile { a above b above c } right }
+.EN
+.EQ
+left | x right |
+.EN
+.EQ
+left ceiling x right ceiling + left floor y right floor
+.EN
+.EQ
+left ( a over b
+.EN
+.EQ
+left "" pile { a above b above c above d } right nothing
+.EN
+-- case
+step: eqn t.in
+
+== move
+# man: up, down, fwd, back, mark and lineup; move.c, mark.c
+.EQ
+x up 10 y down 20 z fwd 30 w back 40 v
+.EN
+.EQ
+x up 120 y back 7 z
+.EN
+.EQ I
+x mark = y + z
+.EN
+.EQ I
+lineup = w
+.EN
+.EQ
+a lineup b
+.EN
+-- case
+step: eqn t.in
+
+== define
+# man: define, ndefine, tdefine, delim and the in-line equations; lex.c define, delim, io.c inline
+.EQ
+define xx 'x sub 1'
+ndefine yy "y sup 2"
+tdefine zz %never seen%
+delim $$
+.EN
+The term $xx + yy$ is in the line, and $zz over 2$ too.
+.EQ
+xx over yy
+.EN
+.EQ
+delim off
+.EN
+Now $ is a dollar again.
+.EQ
+define xx 'again'
+xx
+.EN
+-- case
+step: eqn t.in
+
+== words
+# src: lookup.c: the names of the Greek letters and the other words of restbl, text.c trans, shim, roman, name4
+.EQ
+alpha + beta + GAMMA + DELTA + omega
+.EN
+.EQ
+a >= b <= c != d == e +- f -> g <- h << i >> j
+.EN
+.EQ
+inf partial half prime approx nothing cdot times del grad
+.EN
+.EQ
+sin x + cos y + log z + exp w + lim + max + min + Re + Im + and + if + for + det
+.EN
+.EQ
+"quoted text" x ~ y ^ z , ... a ,..., b
+.EN
+.EQ
+f(x) = 2x sup 3 - 1.5e sup x ; a' = b* / c
+.EN
+-- case
+step: eqn t.in
+
+== options
+# src: io.c setfile: -dxy the delimiters, -sN the size, -pN the change of the size, -fX the font, -e no .EQ lines, others debug
+The value $a sub b$ here.
+.EQ
+x sup 2 over y
+.EN
+-- case
+step: eqn -d'$$' t.in
+step: eqn -s12 t.in
+step: eqn -p3 t.in
+step: eqn -fB t.in
+step: eqn -e t.in
+step: eqn -x t.in
+step: eqn -d'$$' -s9 -fI t.in
+
+== debug
+# src: every function prints a line with dbg (any other option)
+.EQ
+x sub i sup 2 + a over b + sqrt c
+.EN
+.EQ
+sum from i to n x + pile { a above b } + left ( y right )
+.EN
+.EQ
+matrix { ccol { 1 above 2 } } + x dot + size 9 bold y + fat z + x up 10 y
+.EN
+.EQ
+x mark = int sub 0 sup 1 y
+.EN
+.EQ
+lineup = roman w
+.EN
+-- case
+step: eqn -D t.in
+
+== errors
+# src: syntax error (the line number and the file), missing quote, Include not yet implemented
+.EQ
+x over
+.EN
+.EQ
+a sub
+.EN
+.EQ
+"no end
+.EN
+.EQ
+include "file"
+.EN
+.EQ
+} x {
+.EN
+-- case
+step: eqn t.in
+
+== fatal
+# src: can't open file, Bizarre delimiters, Unterminated definition, Unexpected end of input, the missing .EN
+.EQ
+x
+.EN
+-- delim.in
+.EQ
+delim
+-- undef.in
+.EQ
+define xx 'never ends
+.EN
+-- eof.in
+.EQ
+define
+-- noen.in
+.EQ
+x + y
+-- case
+step: eqn nofile
+step: eqn t.in nofile
+step: eqn delim.in
+step: eqn undef.in
+step: eqn eof.in
+step: eqn noen.in
+
+== files
+# src: several files (the next one at the end of the first), the long input line, the many equations (the string registers are freed)
+.EQ
+a
+.EN
+-- two.in
+text of two
+.EQ
+b sub 2
+.EN
+-- case
+step: eqn t.in two.in
+step: eqn two.in t.in two.in

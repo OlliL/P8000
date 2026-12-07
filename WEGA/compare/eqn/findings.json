@@ -1,0 +1,742 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/eqn",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "yyparse": {
+   "file": "e.y",
+   "orig": "0x0042",
+   "size_orig": 1464,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1036",
+    "0x1226"
+   ],
+   "note": "e.y includes bss.c in front of e.h: the commons of the program in the order of the original, set by hand (as neqn, but ebase behind rfont; increment 172); eqn is built without -H",
+   "symptoms": [
+    "S-DATA-BSS",
+    "S-ODD-FORM"
+   ]
+  },
+  "diacrit": {
+   "file": "diacrit.c",
+   "orig": "0x05fa",
+   "size_orig": 562,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: VERT(n) is (((n)+1)/3)*3: behind the div the original multiplies in a new pair (div rr0,#3; ld r3,r1; mult rr2,#3), ccv0 in the pair of the quotient (mult rr0,#3; OLD_D2MO); ccv1 and the shipped cc take a new pair too (div rr2; ld r5,r3; mult rr4). `3*(...)`, no parentheses, a use as an argument do not change it (neqn move is the same place). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "eqnbox": {
+   "file": "eqnbox.c",
+   "orig": "0x082c",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "setfont": {
+   "file": "font.c",
+   "orig": "0x0948",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "font": {
+   "file": "font.c",
+   "orig": "0x09c2",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "fatbox": {
+   "file": "font.c",
+   "orig": "0x0a6e",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "globfont": {
+   "file": "font.c",
+   "orig": "0x0ac2",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x177e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "fromto": {
+   "file": "fromto.c",
+   "orig": "0x0b28",
+   "size_orig": 654,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "funny": {
+   "file": "funny.c",
+   "orig": "0x0db6",
+   "size_orig": 276,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: VERT(n) is (((n)+1)/3)*3: behind the div the original multiplies in a new pair (div rr0,#3; ld r3,r1; mult rr2,#3), ccv0 in the pair of the quotient (mult rr0,#3; OLD_D2MO); ccv1 and the shipped cc take a new pair too (div rr2; ld r5,r3; mult rr4). `3*(...)`, no parentheses, a use as an argument do not change it (neqn move is the same place). A codgen question (owner). Besides: the division before it (`(ps*6*2)/10`) is done in rr6 by the original, in rr4 by ccv0.",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "integral": {
+   "file": "integral.c",
+   "orig": "0x0eca",
+   "size_orig": 170,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setintegral": {
+   "file": "integral.c",
+   "orig": "0x0f74",
+   "size_orig": 160,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: VERT(n) is (((n)+1)/3)*3: behind the div the original multiplies in a new pair (div rr0,#3; ld r3,r1; mult rr2,#3), ccv0 in the pair of the quotient (mult rr0,#3; OLD_D2MO); ccv1 and the shipped cc take a new pair too (div rr2; ld r5,r3; mult rr4). `3*(...)`, no parentheses, a use as an argument do not change it (neqn move is the same place). A codgen question (owner). Here for `VERT((((ps+4)*12)/10)*6)`: the original copies the quotient for the mult by 6 and for the div by 3 (rr0, rr2, rr0, rr2), ccv0 stays in rr0 and copies once.",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "main": {
+   "file": "io.c",
+   "orig": "0x1014",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "eqnexit": {
+   "file": "io.c",
+   "orig": "0x1028",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1014",
+    "0x15dc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "eqn": {
+   "file": "io.c",
+   "orig": "0x1036",
+   "size_orig": 410,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1014"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getline": {
+   "file": "io.c",
+   "orig": "0x11d0",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1036",
+    "0x1226"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "inline": {
+   "file": "io.c",
+   "orig": "0x1226",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1036"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "putout": {
+   "file": "io.c",
+   "orig": "0x12c2",
+   "size_orig": 306,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "max": {
+   "file": "io.c",
+   "orig": "0x13f4",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "oalloc": {
+   "file": "io.c",
+   "orig": "0x1404",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1226"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ofree": {
+   "file": "io.c",
+   "orig": "0x1444",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1226"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setps": {
+   "file": "io.c",
+   "orig": "0x1452",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x15b4",
+    "0x3350"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "nrwid": {
+   "file": "io.c",
+   "orig": "0x1470",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setfile": {
+   "file": "io.c",
+   "orig": "0x1496",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1036"
+   ],
+   "note": "the label sv: in front of `svargv = argv`: the original loads argv from its frame home behind `svargc = --argc`",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "yyerror": {
+   "file": "io.c",
+   "orig": "0x15b2",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "init": {
+   "file": "io.c",
+   "orig": "0x15b4",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1036",
+    "0x1226"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "error": {
+   "file": "io.c",
+   "orig": "0x15dc",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x11d0",
+    "0x1404",
+    "0x1496",
+    "0x167e",
+    "0x1738",
+    "0x1998",
+    "0x1a7e",
+    "0x1b52",
+    "0x1bd2",
+    "0x1c14",
+    "0x1c20",
+    "0x1c72"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "gtc": {
+   "file": "lex.c",
+   "orig": "0x167e",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1036",
+    "0x11d0",
+    "0x177e",
+    "0x1998",
+    "0x1a7e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pbstr": {
+   "file": "lex.c",
+   "orig": "0x1738",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x177e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "yylex": {
+   "file": "lex.c",
+   "orig": "0x177e",
+   "size_orig": 538,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getstr": {
+   "file": "lex.c",
+   "orig": "0x1998",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ac2",
+    "0x177e",
+    "0x1b52",
+    "0x3350"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "cstr": {
+   "file": "lex.c",
+   "orig": "0x1a7e",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1b52",
+    "0x1c20"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "define": {
+   "file": "lex.c",
+   "orig": "0x1b52",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x177e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "strsave": {
+   "file": "lex.c",
+   "orig": "0x1bd2",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1b52"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "include": {
+   "file": "lex.c",
+   "orig": "0x1c14",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x177e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "delim": {
+   "file": "lex.c",
+   "orig": "0x1c20",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x177e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lookup": {
+   "file": "lookup.c",
+   "orig": "0x1c72",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x177e",
+    "0x1b52",
+    "0x1d24"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "init_tbl": {
+   "file": "lookup.c",
+   "orig": "0x1d24",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1036"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mark": {
+   "file": "mark.c",
+   "orig": "0x1d96",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lineup": {
+   "file": "mark.c",
+   "orig": "0x1dce",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "column": {
+   "file": "matrix.c",
+   "orig": "0x1e06",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "matrix": {
+   "file": "matrix.c",
+   "orig": "0x1e82",
+   "size_orig": 696,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "move": {
+   "file": "move.c",
+   "orig": "0x213a",
+   "size_orig": 214,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: `a = VERT((EFFPS(ps) * 6 * amt) / 100)`: behind the `?:` of EFFPS the original multiplies by amt from its frame home (mult rr2,2(r15)), ccv0 by r6. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "boverb": {
+   "file": "over.c",
+   "orig": "0x2210",
+   "size_orig": 436,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "paren": {
+   "file": "paren.c",
+   "orig": "0x23c4",
+   "size_orig": 950,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: VERT(n) is (((n)+1)/3)*3: behind the div the original multiplies in a new pair (div rr0,#3; ld r3,r1; mult rr2,#3), ccv0 in the pair of the quotient (mult rr0,#3; OLD_D2MO); ccv1 and the shipped cc take a new pair too (div rr2; ld r5,r3; mult rr4). `3*(...)`, no parentheses, a use as an argument do not change it (neqn move is the same place). A codgen question (owner). Besides: `leftc=='{'` is compared in r7 by the original (the parameter still known), ccv0 compares its frame home.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD"
+   ]
+  },
+  "brack": {
+   "file": "paren.c",
+   "orig": "0x277a",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lpile": {
+   "file": "pile.c",
+   "orig": "0x27ba",
+   "size_orig": 962,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "bshiftb": {
+   "file": "shift.c",
+   "orig": "0x2b7c",
+   "size_orig": 802,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "`shval = 0 - VERT(...) - b2` in place of `-VERT(...)` of System III: the original has ld r2,r3; neg r2; add r2,#0 (the zero addend of 0 - x)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "shift": {
+   "file": "shift.c",
+   "orig": "0x2e9e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "shift2": {
+   "file": "shift.c",
+   "orig": "0x2ecc",
+   "size_orig": 934,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: VERT(n) is (((n)+1)/3)*3: behind the div the original multiplies in a new pair (div rr0,#3; ld r3,r1; mult rr2,#3), ccv0 in the pair of the quotient (mult rr0,#3; OLD_D2MO); ccv1 and the shipped cc take a new pair too (div rr2; ld r5,r3; mult rr4). `3*(...)`, no parentheses, a use as an argument do not change it (neqn move is the same place). A codgen question (owner). Here for `d1 = VERT((effps2*6)/2)`: mult rr2, div rr0, div rr2, mult rr2 in the original; mult rr0, div rr4, div rr0, mult rr0 by ccv0. `supsh = 0 - VERT(...) - b3` as in bshiftb (that place fits).",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-ODD-FORM"
+   ]
+  },
+  "setsize": {
+   "file": "size.c",
+   "orig": "0x3272",
+   "size_orig": 90,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: `atoi(p+1)`: the original has lda r7,1(r7), ccv0 inc r7,#1 (4 bytes, twice); as neqn setsize. A codgen question (owner).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "size": {
+   "file": "size.c",
+   "orig": "0x32cc",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "globsize": {
+   "file": "size.c",
+   "orig": "0x3350",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x177e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "sqrt": {
+   "file": "sqrt.c",
+   "orig": "0x33de",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "text": {
+   "file": "text.c",
+   "orig": "0x34f4",
+   "size_orig": 414,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: VERT(n) is (((n)+1)/3)*3: behind the div the original multiplies in a new pair (div rr0,#3; ld r3,r1; mult rr2,#3), ccv0 in the pair of the quotient (mult rr0,#3; OLD_D2MO); ccv1 and the shipped cc take a new pair too (div rr2; ld r5,r3; mult rr4). `3*(...)`, no parentheses, a use as an argument do not change it (neqn move is the same place). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "trans": {
+   "file": "text.c",
+   "orig": "0x3692",
+   "size_orig": 824,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "shim": {
+   "file": "text.c",
+   "orig": "0x39ca",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "roman": {
+   "file": "text.c",
+   "orig": "0x39e8",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "name4": {
+   "file": "text.c",
+   "orig": "0x3a50",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

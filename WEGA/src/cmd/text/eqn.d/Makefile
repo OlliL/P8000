@@ -1,0 +1,56 @@
+# eqn: the program /usr/bin/eqn, the eqn for troff: System III text/eqn.d (e.y and 20 files, 1.1 of 07/23/82) with the
+# WEGA sccsids; yacc -d e.y (y.tab.h is e.def), ccv0, libc-v1.a (07/82); text and data separate (ld -i).
+# The order of the commons: bss.c (included by e.y), not the -H of the old cas (increment 172).
+# See compare/eqn/findings.json.
+#
+#   make                       build ./eqn
+#   make install PREFIX=dir    install dir/usr/bin/eqn (751, stripped)
+#   make clean
+
+CC = ccv0
+CAS = cas
+LD = ld
+YACC = yacc
+CFLAGS = -O -I../../../head/oldv7
+# eqn, not eqn (integral.c); not in CFLAGS: make shipped sets those
+PREFIX = /
+STRIP = strip
+LIBC = ../../../lib/libc-v1.a
+CRT = ../../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+# ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
+OBJS = e.o diacrit.o eqnbox.o font.o fromto.o funny.o glob.o integral.o io.o lex.o lookup.o mark.o matrix.o move.o \
+	over.o paren.o pile.o shift.o size.o sqrt.o text.o
+
+all: eqn
+
+eqn: crt0.o $(OBJS)
+	$(LD) -i -e start -o $@ crt0.o $(OBJS) $(LIBC)
+
+crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh eqn > $@
+
+crt0.o: crt0.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+
+e.c e.def: e.y
+	$(YACC) -d e.y ; mv y.tab.c e.c ; mv y.tab.h e.def
+
+$(OBJS): e.h e.def
+e.o: bss.c
+
+.c.o:
+	$(CC) $(CFLAGS) -c $<
+
+install: eqn
+	mkdir -p $(PREFIX)/usr/bin
+	cp eqn $(PREFIX)/usr/bin/eqn ; $(STRIP) $(PREFIX)/usr/bin/eqn ; chmod 751 $(PREFIX)/usr/bin/eqn
+
+clean:
+	rm -f eqn *.o crt0.s e.c e.def y.tab.c y.tab.h
+
+.PHONY: all install clean
+
+# the library of /lib is not made here (make shipped)
+/lib/libc.a:

@@ -1,4 +1,4 @@
-# 172 dc, ex and neqn: the PLZ order and the names the table lacks
+# 172 dc, ex, neqn and eqn: the PLZ order and the names the table lacks
 
 ## Status
 
@@ -8,8 +8,8 @@ PLZ/SYS included, 170)
 ## Goal
 
 /bin/dc from the System III sources (dc.c split into dc1.c and dc2.c as WEGA has them, dc.h as System III) and /bin/ex
-(edit, vi, view) without exbss.c (the BSD headers define the variables) and /usr/bin/neqn without bss.c, with the old cas
-`-H`, byte-identical; or the proof that one of them keeps the order of its declarations.
+(edit, vi, view) without exbss.c (the BSD headers define the variables) and /usr/bin/neqn and /usr/bin/eqn without bss.c, with the old
+cas `-H`, byte-identical; or the proof that one of them keeps the order of its declarations.
 
 ## Done when
 
@@ -22,6 +22,7 @@ PLZ/SYS included, 170)
 - neqn: src/cmd/text/neqn.d/bss.c and its `#include` in e.y gone, `$(PLZ)` back in neqn.d/Makefile (the rule of the
   objects), the commons of /usr/bin/neqn in place by `-H` alone (`_yyv` behind `_lp`, `_keytbl` behind `_sp`; Known);
   or the measurement that excludes it, and bss.c stays.
+- eqn: the same for src/cmd/text/eqn.d/bss.c (the order of neqn but for `_ebase`, behind `_rfont`).
 
 ## Read first
 
@@ -56,6 +57,8 @@ PLZ/SYS included, 170)
   441, in front of `_sp` (515); the original has it behind `_sp` and in front of `_token` (1505): slot 535, the chain
   347, 394, 441, 488, 535 with `_delim` (hash 347 too) on one of 441 and 488, so the other one is taken as well.
   Taken slots so far: 471 (twice), 500 (dc), 441 or 488.
+  eqn (2026-12-07): the same e.y and the same commons; its order is that of neqn with `_ebase` behind `_rfont`, which `-H`
+  gives there (font, size, integral exact with -H); `_yyv` and `_keytbl` displaced as in neqn.
   Until then bss.c (included by e.y in front of e.h) sets the order and neqn is built without `-H` (owner, 2026-12-07).
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.

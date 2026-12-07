@@ -130,6 +130,9 @@
 /ctags/ftags.c
 /sed/sed
 /text/neqn.d/neqn
+/text/eqn.d/eqn
+/text/eqn.d/e.c
+/text/eqn.d/e.def
 /text/neqn.d/e.c
 /text/neqn.d/e.def
 /units/units
