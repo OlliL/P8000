@@ -422,11 +422,11 @@ Remedy:
   Limit: an assignment operator (`x += e`) takes the address of x first when its need su is larger than that of e
      (codgen setasop `sul > sur`); a float e loaded from memory has su 0, so `ub[i].f += (double)l/c` cannot get the
      right side first by a source form (acctprc2 enter).
-Examples (36, generated): banner banfil, banner banset, banner banprt, cas stalloc, cas italloc, cas namalloc, cas
+Examples (37, generated): banner banfil, banner banset, banner banprt, cas stalloc, cas italloc, cas namalloc, cas
   stabp, cas itabp, cas exprval, cas symadjust, cas jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen
   endline, dqueuer backmgr, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt initreach, gopt
   clearflags, gopt srchdflist, gopt deltmplpdefs, join output, objdu main, objdu dump, objhdr main, objhdr lookup, objsu
-  objsu, scodgen argplace, scodgen rsmerge, scodgen endline, whois setfield, whois prefix
+  objsu, scodgen argplace, scodgen rsmerge, scodgen endline, sprof main, whois setfield, whois prefix
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,

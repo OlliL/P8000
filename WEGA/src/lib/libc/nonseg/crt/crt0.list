@@ -197,6 +197,7 @@ sed	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/sed
 spellin	COPR. 1981 87wega3.2.			usr/bin/spellin
 spellout	COPR. 1981 87wega3.2.			usr/bin/spellout
 split	COPR. 1981 87wega3.2.			usr/bin/split
+sprof	COPR. 1981 87wega3.2.	3.1	11/01/82 00:05:05	usr/bin/sprof	stamp1
 str	COPR. 1981 87wega3.2.	3.2	09/12/83 00:05:03	usr/bin/str
 strings	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/strings
 strip	COPR. 1981 87wega3.2.	3.1	01/24/83 00:05:06	usr/bin/strip

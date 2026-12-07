@@ -1,0 +1,110 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/sprof",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "sprof.c",
+   "orig": "0x0042",
+   "size_orig": 1568,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "prof.c (07/82) for the mon.out of segmon(3): long symbol values (N_CODE|N_SEG), the mon.out header with the number of segments, a table of 10 segment buffers (sbuf: the name a guess, its bss place by the PLZ hash of as; shdr, segh, stab, segp fit too), the time of a tick goes to the first symbol it overlaps (break); no -v, no range options; tv = nl[j].value as a statement of its own (the compare reads it again). Open: three EPU places as in prof (maxtime = ftime loads ftime again, actime += np->time one EPU operation more, the ms/call of the print loop)",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "min": {
+   "file": "sprof.c",
+   "orig": "0x0662",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "as prof",
+   "symptoms": []
+  },
+  "max": {
+   "file": "sprof.c",
+   "orig": "0x0672",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "as prof",
+   "symptoms": []
+  },
+  "valcmp": {
+   "file": "sprof.c",
+   "orig": "0x0682",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "as prof, the values long",
+   "symptoms": []
+  },
+  "timcmp": {
+   "file": "sprof.c",
+   "orig": "0x06b0",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "as prof",
+   "symptoms": []
+  },
+  "done": {
+   "file": "sprof.c",
+   "orig": "0x0700",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "as prof",
+   "symptoms": []
+  }
+ }
+}
