@@ -16,7 +16,7 @@ CFLAGS = -O
 DEFS = -DNROFF
 STRIP = strip
 PREFIX = /
-LIBC_V9 = ../../../lib/libc-v9.a
+LIBC = ../../../lib/libc-v9.a
 CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o)
 CRT0MODE =
@@ -33,7 +33,7 @@ suftab: suftabmake.c suftab.c
 	rm -f suftabmake
 
 nroff: crt0-nroff.o $(NOBJS)
-	$(LD) -i -e start -o $@ crt0-nroff.o $(NOBJS) $(LIBC_V9)
+	$(LD) -i -e start -o $@ crt0-nroff.o $(NOBJS) $(LIBC)
 
 crt0-nroff.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh nroff > $@

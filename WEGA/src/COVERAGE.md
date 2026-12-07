@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 107 | 13 | 2 | 1 | 22 |
+| [usr/bin](#usr-bin) | 145 | 107 | 15 | 2 | 1 | 20 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1149 | 13 | 2 | 2 | 31 |
+| **all** | 1197 | 1149 | 15 | 2 | 2 | 29 |
 
 <a id="root"></a>
 ## root
@@ -276,7 +276,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/admin` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/apropos` | binary E707 | `src/cmd/apropos.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/at` | binary E707 | `src/cmd/at.c` | exact | ccv0 | libc-v11.a |
-| `usr/bin/awk` | binary E711 | - | todo | D12 old, D1 slots | - |
+| `usr/bin/awk` | binary E711 | `src/cmd/awk` | partial | ccv1 | libc-v6.a |
 | `usr/bin/banner` | binary E707 | `src/cmd/banner.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/basename` | text | `src/cmd/basename.sh` | exact | - | - |
 | `usr/bin/bcheck` | binary E707 | - | todo | D12 old, D1 slots | - |
@@ -352,7 +352,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/neqn` | binary E711 | `src/cmd/text/neqn.d` | partial | ccv0 | libc-v1.a |
 | `usr/bin/news` | binary E707 | `src/cmd/news` | exact | cc | libc.a |
 | `usr/bin/nq` | binary E711 | - | todo | D12 new, D1 loose | - |
-| `usr/bin/nroff` | binary E711 | - | todo | D12 new, D1 loose | - |
+| `usr/bin/nroff` | binary E711 | `src/cmd/text/roff.d` | partial | ccvm | libc-v9.a |
 | `usr/bin/nroffv7` | binary E711 | `src/cmd/text/roffv7.d` | exact | ccvm | libc.a |
 | `usr/bin/objdu` | binary E707 | - | todo | D12 new?, D1 loose | - |
 | `usr/bin/objhdr` | binary E707 | - | todo | D12 new?, D1 loose | - |
@@ -563,7 +563,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/slibtermlib.a` | archive | `src/lib/libtermlib` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibu8000.a` | archive | `src/lib/libu8000` | exact | sccv1 | n/a (archive) |
 | `usr/lib/spell` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
-| `usr/lib/suftab` | data | `src/cmd/text/roff.d` | exact | cc | - |
+| `usr/lib/suftab` | data | `src/cmd/text/roff.d` | exact | ccvm | libc-v9.a |
 | `usr/lib/tabset/std` | data | `src/cmd/tabset` | exact | - | - |
 | `usr/lib/tabset/vt100` | data | `src/cmd/tabset` | exact | - | - |
 | `usr/lib/term/tab-12` | data | `src/cmd/text/roff.d/terms.d` | exact | cc | - |

@@ -1,5 +1,5 @@
 {
- "commit": "5b291580",
+ "commit": "382b6532",
  "defined_not_used": [],
  "modules": {
   "src/cmd/dd.o": {
@@ -281,7 +281,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "7834544f93558ca3d383108c38d763a76d5cfb59"
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
   },
   "OLD_D1R": {
    "builds": [
@@ -292,7 +292,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "7834544f93558ca3d383108c38d763a76d5cfb59"
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
   },
   "OLD_D67": {
    "builds": [
@@ -303,7 +303,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "7834544f93558ca3d383108c38d763a76d5cfb59"
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
   },
   "OLD_D8L": {
    "builds": [

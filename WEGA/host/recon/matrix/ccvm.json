@@ -1,5 +1,5 @@
 {
- "commit": "5b291580",
+ "commit": "382b6532",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -184,6 +184,305 @@
    }
   },
   "src/cmd/strings.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roff.d/hytab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roff.d/n1.o": {
+   "OLD_D1S": {
+    "_caseunix": 11,
+    "_control": 5,
+    "_getch0": 6,
+    "_getrq": 4
+   }
+  },
+  "src/cmd/text/roff.d/n10.o": {
+   "OLD_D1S": {
+    "_move": 17,
+    "_ptout1": 19
+   }
+  },
+  "src/cmd/text/roff.d/n2.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roff.d/n3.o": {
+   "OLD_D1S": {
+    "_casedi": 11,
+    "_getsn": 4,
+    "_popi": 4,
+    "_setbrk": 4,
+    "_wbfl": 9
+   }
+  },
+  "src/cmd/text/roff.d/n4.o": {
+   "OLD_D1S": {
+    "_atoi1": 31,
+    "_caseaf": 5,
+    "_casenr": 5,
+    "_inumb": 4,
+    "_quant": 4,
+    "_setaf": 5
+   }
+  },
+  "src/cmd/text/roff.d/n5.o": {
+   "OLD_D1S": {
+    "_casert": 9,
+    "_casetm": 8
+   }
+  },
+  "src/cmd/text/roff.d/n6.o": {
+   "OLD_D1S": {
+    "_casebd": 15
+   }
+  },
+  "src/cmd/text/roff.d/n7.o": {
+   "OLD_D1S": {
+    "_gettch": 4,
+    "_movword": 8
+   }
+  },
+  "src/cmd/text/roff.d/n8.o": {
+   "OLD_D1S": {
+    "_casehw": 18,
+    "_exword": 4,
+    "_suffix": 15
+   }
+  },
+  "src/cmd/text/roff.d/n9.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roff.d/ni.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roff.d/nii.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roff.d/ntab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roff.d/suftab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/hytab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/n1.o": {
+   "OLD_D1S": {
+    "_getch": 6,
+    "_getch0": 4,
+    "_popf": 4
+   }
+  },
+  "src/cmd/text/roffv7.d/n10.o": {
+   "OLD_D1S": {
+    "_move": 17,
+    "_ptout1": 19
+   }
+  },
+  "src/cmd/text/roffv7.d/n2.o": {
+   "OLD_D1S": {
+    "_pchar1": 4
+   }
+  },
+  "src/cmd/text/roffv7.d/n3.o": {
+   "OLD_D1S": {
+    "_casetl": 31,
+    "_hseg": 12,
+    "_popi": 4,
+    "_rbf": 4
+   }
+  },
+  "src/cmd/text/roffv7.d/n4.o": {
+   "OLD_D1S": {
+    "_atoi0": 41,
+    "_atoi1": 33,
+    "_caseaf": 5,
+    "_caserr": 10,
+    "_ckph": 5,
+    "_inumb": 4
+   }
+  },
+  "src/cmd/text/roffv7.d/n5.o": {
+   "OLD_D1S": {
+    "_casels": 5,
+    "_casemc": 5,
+    "_casemk": 9,
+    "_caseti": 5
+   }
+  },
+  "src/cmd/text/roffv7.d/n6.o": {
+   "OLD_D1S": {
+    "_setfont": 4
+   }
+  },
+  "src/cmd/text/roffv7.d/n7.o": {
+   "OLD_D1S": {
+    "_gettch": 4,
+    "_movword": 8
+   }
+  },
+  "src/cmd/text/roffv7.d/n8.o": {
+   "OLD_D1S": {
+    "_digram": 12
+   }
+  },
+  "src/cmd/text/roffv7.d/n9.o": {
+   "OLD_D1S": {
+    "_setfield": 65
+   }
+  },
+  "src/cmd/text/roffv7.d/ni.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/nii.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/ntab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/suftab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/t10.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/t6.o": {
+   "OLD_D1S": {
+    "_casefp": 6,
+    "_getfz": 2,
+    "_getlg": 4,
+    "_setfont": 4,
+    "_setwd": 29
+   }
+  },
+  "src/cmd/text/roffv7.d/tab3.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/thytab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/tn1.o": {
+   "OLD_D1S": {
+    "_cnum": 4,
+    "_getch": 6,
+    "_getname": 4,
+    "_getrq": 4
+   }
+  },
+  "src/cmd/text/roffv7.d/tn2.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/tn3.o": {
+   "OLD_D1S": {
+    "_casedi": 12,
+    "_casetl": 44,
+    "_popi": 4,
+    "_rbf": 4
+   }
+  },
+  "src/cmd/text/roffv7.d/tn4.o": {
+   "OLD_D1S": {
+    "_roman0": 10
+   }
+  },
+  "src/cmd/text/roffv7.d/tn5.o": {
+   "OLD_D1S": {
+    "_casels": 5,
+    "_casemc": 5,
+    "_casemk": 9,
+    "_caseti": 5
+   }
+  },
+  "src/cmd/text/roffv7.d/tn7.o": {
+   "OLD_D1S": {
+    "_findt": 2,
+    "_movword": 8
+   }
+  },
+  "src/cmd/text/roffv7.d/tn8.o": {
+   "OLD_D1S": {
+    "_digram": 12
+   }
+  },
+  "src/cmd/text/roffv7.d/tn9.o": {
+   "OLD_D1S": {
+    "_setbra": 15
+   }
+  },
+  "src/cmd/text/roffv7.d/tni.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/tnii.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/roffv7.d/tsuftab.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t0.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t1.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t2.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t3.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t4.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t5.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t6.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t7.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t8.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/t9.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tb.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tc.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/te.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tf.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tg.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/ti.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tm.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tr.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/ts.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tt.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tu.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/text/tbl.d/tv.o": {
    "OLD_D1S": {}
   },
   "src/cmd/tsort.o": {
