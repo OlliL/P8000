@@ -159,6 +159,25 @@ source and add the case.
 
 Also without a case: `-TX` only with a boxed table of two lines; the 1403 forms of the double lines and of text blocks.
 
+### neqn and eqn: messages of the source without a case (entered 2026-12-07, owner)
+
+Not a gap of the emulator. `compare/neqn/tests.txt` and `compare/eqn/tests.txt` (18 cases each, the same inputs) reach:
+syntax error, missing ", Include not yet implemented, can't open file, Unexpected end of input, token too long, quoted
+string too long, pushback overflow, no eqn strings left, converted token too long (measured 2026-12-07 with the
+originals). Not reached, to do here:
+
+| Message | Source | Tried, without the message |
+|---|---|---|
+| Bizarre delimiters at | lex.c delim | `delim` at the end of the input (Unexpected end of input comes first), `delim x`, `delim`, `delim ""` with a line behind (no message) |
+| Unterminated definition at | lex.c define | a definition without its end quote, with and without a last newline (Unexpected end of input comes first: cstr reports the end itself; perhaps not reachable) |
+| input line too long | io.c inline (MAXLINE 1200) | a text line of 400 in-line equations with `delim $$` |
+| out of space in strsave, out of space in lookup | lex.c, lookup.c | not tried (malloc fails) |
+| funny type %d in funny | funny.c | not reachable from the grammar (the default of the switch) |
+| yacc stack overflow | e.c yyparse | not tried; yyerror prints nothing, only the end of the parse shows |
+
+The three fatal cases of `delim` and `define` print `file NAME` with a name read behind the arguments (the environment of
+the case: `PATH=/bin:/usr/bin`, `HOME=/`): the corpus compares it as it comes.
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of

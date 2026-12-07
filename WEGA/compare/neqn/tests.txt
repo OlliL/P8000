@@ -1,5 +1,6 @@
 # The cases of the corpus of neqn (compare/neqn/corpus.py); the format: host/recon/casefile.py. man = src/man/man1/eqn.1 (the WEGA
 # page, usr/man/man1/eqn.1), src = src/cmd/text/neqn.d. Each case runs neqn on t.in (the block of the case).
+# The messages of the source no case reaches: host/increments/175-corpora-completeness.md, neqn and eqn.
 
 == plain
 # man: the text outside .EQ/.EN is copied, an equation is a string definition and a use
@@ -313,7 +314,8 @@ include "file"
 step: neqn t.in
 
 == fatal
-# src: can't open file, Bizarre delimiters, Unterminated definition, Unexpected end of input, the missing .EN
+# src: can't open file; delim, define without their end (all three end with Unexpected end of input, and the file name
+# of the message is read behind the arguments: the environment), the missing .EN
 .EQ
 x
 .EN
@@ -351,3 +353,33 @@ b sub 2
 -- case
 step: neqn t.in two.in
 step: neqn two.in t.in two.in
+
+== limits
+# src: lex.c token too long, quoted string too long (SSIZE 400), pushback overflow (a definition that names itself);
+# io.c no eqn strings left (a pile of 95), text.c converted token too long (399 dashes become 399 times \(mi)
+.EQ
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+.EN
+-- quoted.in
+.EQ
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+.EN
+-- pushback.in
+.EQ
+define xx 'xx xx'
+xx
+.EN
+-- strings.in
+.EQ
+pile { a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a above a }
+.EN
+-- conv.in
+.EQ
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+.EN
+-- case
+step: neqn t.in
+step: neqn quoted.in
+step: neqn pushback.in
+step: neqn strings.in
+step: neqn conv.in
