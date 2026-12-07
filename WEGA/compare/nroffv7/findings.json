@@ -43,7 +43,9 @@
     "0x0000"
    ],
    "note": "`int i, j;` where V7 has `register i, j;` (setret keeps no register variables)",
-   "symptoms": []
+   "symptoms": [
+    "S-REG-VARS"
+   ]
   },
   "catch": {
    "file": "n1.c",
@@ -2422,8 +2424,10 @@
    "callers": [
     "0x58d2"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "kept bug of the compiler (ccvm): the column index of t[maplow(a)-'a'][(j = maplow(b)-'a')/2] is lost, the row address doubled (KNOWLEDGE.md, /lib/codgen); the shipped build has the same fault",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "setz": {
    "file": "n9.c",

@@ -271,7 +271,15 @@ char t[26][13];
 {
 	register i, j;
 
+#ifdef SHIPPED
+	/* the shipped cc compiles the line of V7 wrongly (the column index is lost, the address doubled; the build of
+	   07/82 has it right): in steps */
+	j = maplow(b)-'a';
+	i = maplow(a)-'a';
+	i = t[i][j/2];
+#else
 	i = t[maplow(a)-'a'][(j = maplow(b)-'a')/2];
+#endif
 	if (!(j & 01))i >>= 4;
 	return(i & 017);
 }

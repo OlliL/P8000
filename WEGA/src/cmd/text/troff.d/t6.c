@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]t6.c\t1.1  07/26/82 13:26:50 - 87wega3.2";
 #include "tdef.h"
+#include <s.out.h>
 extern
 #include "d.h"
 extern
@@ -128,6 +129,7 @@ int i;
 		goto g1;
 	}
 	p = fontab[xfont];
+ft:
 g0:
 	if(!i)k = spacesz;
 	else k = *(p + i) & BMASK;
@@ -493,6 +495,7 @@ caselg(){
 casefp(){
 	register i, j, k;
 	int x;
+	struct s_exec hd;
 
 	skip();
 	if(((i = (getch() & CMASK) - '0' -1) < 0) || (i >3)){prstr("fp: bad font position\n"); return;}
@@ -506,7 +509,7 @@ casefp(){
 		prstr("\n");
 		done(-1);
 	}
-	if(lseek(k,8L * sizeof(int),0) < 0)goto c1;
+	if(lseek(k,(long)(sizeof(hd) + sizeof(int)),0) < 0)goto c1;
 	if(read(k,fontab[i],256-32) != 256-32){
 	c1:
 		prstr("Cannot read ");

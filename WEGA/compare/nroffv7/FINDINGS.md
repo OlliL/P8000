@@ -14,4 +14,5 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | `int i, j;` where V7 has `register i, j;` (setret keeps no register variables) |
 | catch | 0x038a | reached through signal only |
+| dilook | 0x59b4 | kept bug of the compiler (ccvm): the column index of t[maplow(a)-'a'][(j = maplow(b)-'a')/2] is lost, the row address doubled (KNOWLEDGE.md, /lib/codgen); the shipped build has the same fault |
 | ptinit | 0x62b0 | WEGA's: the terminal table is an s.out file: the header read as struct s_exec, the segment table skipped (lseek by s_segt), the size of the strings from s_imsize (V7: an a.out header of 8 ints) |

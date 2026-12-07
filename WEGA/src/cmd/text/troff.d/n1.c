@@ -147,7 +147,7 @@ int argc;
 char **argv;
 {
 	char *p, *q;
-	register i, j;
+	int i, j;
 	extern catch(), fpecatch(), kcatch();
 
 	signal(SIGHUP,catch);
@@ -411,6 +411,7 @@ int f;
 {
 	static int mode;
 
+st:
 	if(!f){
 		stat(ttyp,cbuf);
 		mode = ((struct stat *)(cbuf))->st_mode;

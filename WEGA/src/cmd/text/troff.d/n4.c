@@ -138,6 +138,7 @@ int i;
 	register j;
 	static int numerr;
 
+st:
 	if(i == 0)return(-1);
 	for(j=0;j<NN;j++){
 		if(i == r[j])break;
@@ -191,6 +192,7 @@ int i, (*f)();
 {
 
 	if(!i)return((*f)('0' | nrbits));
+nz:
 	if(nform == 'i')return(roman0(i,f,"ixcmz","vldw"));
 	else return(roman0(i,f,"IXCMZ","VLDW"));
 }
@@ -220,7 +222,9 @@ abc(i,f)
 int i, (*f)();
 {
 	if(!i)return((*f)('0' | nrbits));
-	else return(abc0(i-1,f));
+	else
+nz:
+		return(abc0(i-1,f));
 }
 abc0(i,f)
 int i, (*f)();

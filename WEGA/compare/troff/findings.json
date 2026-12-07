@@ -1,5 +1,5 @@
 {
- "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py). Status here: exact = strictly equal; masked = equal but for the addresses of the bss (the order of the commons is not the original's yet); open = the code differs.",
  "compiler": "ccv0",
  "binary": "/usr/bin/troff",
  "functions": {
@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "crt0",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -17,7 +17,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -27,49 +27,61 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "crt0",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f0042": {
-   "file": "",
+  "main": {
+   "file": "n1.c",
    "orig": "0x0042",
-   "size_orig": 854,
-   "status": "open",
+   "size_orig": 846,
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "",
+   "note": "`int i, j;` where V7 has `register i, j;` (as troffv7)",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "catch": {
+   "file": "n1.c",
+   "orig": "0x0390",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "reached through signal only",
    "symptoms": []
   },
-  "f0398": {
-   "file": "",
+  "fpecatch": {
+   "file": "n1.c",
    "orig": "0x0398",
    "size_orig": 18,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f03aa": {
-   "file": "",
+  "kcatch": {
+   "file": "n1.c",
    "orig": "0x03aa",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f03ba": {
-   "file": "",
+  "acctg": {
+   "file": "n1.c",
    "orig": "0x03ba",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x03dc"
@@ -77,11 +89,11 @@
    "note": "",
    "symptoms": []
   },
-  "f03dc": {
-   "file": "",
+  "init1": {
+   "file": "n1.c",
    "orig": "0x03dc",
    "size_orig": 136,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -90,11 +102,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0464": {
-   "file": "",
+  "init2": {
+   "file": "n1.c",
    "orig": "0x0464",
    "size_orig": 248,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -103,11 +115,11 @@
    "note": "",
    "symptoms": []
   },
-  "f055c": {
-   "file": "",
+  "cvtime": {
+   "file": "n1.c",
    "orig": "0x055c",
    "size_orig": 164,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0464"
@@ -115,11 +127,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0600": {
-   "file": "",
+  "cnum": {
+   "file": "n1.c",
    "orig": "0x0600",
    "size_orig": 36,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -128,8 +140,8 @@
    "note": "",
    "symptoms": []
   },
-  "f0624": {
-   "file": "",
+  "mesg": {
+   "file": "n1.c",
    "orig": "0x0624",
    "size_orig": 60,
    "status": "open",
@@ -138,14 +150,18 @@
     "0x0464",
     "0x1512"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "open: the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static); besides `chmod(ttyp,mode & ~022)`: the original copies mode into r6 and masks there (ld r6,r2; and r6,#), ccv0 masks in r2 and copies. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM",
+    "S-REG-SCRATCH"
+   ]
   },
-  "f0660": {
-   "file": "",
+  "prstrfl": {
+   "file": "n1.c",
    "orig": "0x0660",
    "size_orig": 20,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1df8",
@@ -158,11 +174,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0674": {
-   "file": "",
+  "prstr": {
+   "file": "n1.c",
    "orig": "0x0674",
    "size_orig": 54,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x03dc",
@@ -180,11 +196,11 @@
    "note": "",
    "symptoms": []
   },
-  "f06aa": {
-   "file": "",
+  "control": {
+   "file": "n1.c",
    "orig": "0x06aa",
    "size_orig": 122,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -196,11 +212,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0724": {
-   "file": "",
+  "getrq": {
+   "file": "n1.c",
    "orig": "0x0724",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -209,11 +225,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0754": {
-   "file": "",
+  "getch": {
+   "file": "n1.c",
    "orig": "0x0754",
    "size_orig": 780,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -234,11 +250,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0a60": {
-   "file": "",
+  "getch0": {
+   "file": "n1.c",
    "orig": "0x0a60",
    "size_orig": 408,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0754",
@@ -249,11 +265,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0bf8": {
-   "file": "",
+  "nextfile": {
+   "file": "n1.c",
    "orig": "0x0bf8",
    "size_orig": 214,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0a60"
@@ -261,11 +277,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0cce": {
-   "file": "",
+  "popf": {
+   "file": "n1.c",
    "orig": "0x0cce",
    "size_orig": 216,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0bf8"
@@ -273,11 +289,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0da6": {
-   "file": "",
+  "flushi": {
+   "file": "n1.c",
    "orig": "0x0da6",
    "size_orig": 72,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -289,11 +305,11 @@
    "note": "",
    "symptoms": []
   },
-  "f0dee": {
-   "file": "",
+  "getach": {
+   "file": "n1.c",
    "orig": "0x0dee",
    "size_orig": 68,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0724"
@@ -301,61 +317,63 @@
    "note": "",
    "symptoms": []
   },
-  "f0e32": {
-   "file": "",
+  "casenx": {
+   "file": "n1.c",
    "orig": "0x0e32",
    "size_orig": 54,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f0e68": {
-   "file": "",
+  "getname": {
+   "file": "n1.c",
    "orig": "0x0e68",
    "size_orig": 76,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f0eb4": {
-   "file": "",
+  "caseso": {
+   "file": "n1.c",
    "orig": "0x0eb4",
    "size_orig": 214,
    "status": "open",
    "kind": "candidate",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "open: the long zero for `offset = 0` in rr2 (subl rr2,rr2), ccv0 in rr0. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
-  "f0f8a": {
-   "file": "",
+  "casecf": {
+   "file": "n1.c",
    "orig": "0x0f8a",
    "size_orig": 160,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f102a": {
-   "file": "",
+  "getpn": {
+   "file": "n1.c",
    "orig": "0x102a",
    "size_orig": 202,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f10f4": {
-   "file": "",
+  "setrpt": {
+   "file": "n1.c",
    "orig": "0x10f4",
    "size_orig": 72,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0754"
@@ -363,11 +381,11 @@
    "note": "",
    "symptoms": []
   },
-  "f113c": {
-   "file": "",
+  "pchar": {
+   "file": "n2.c",
    "orig": "0x113c",
    "size_orig": 174,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -378,11 +396,11 @@
    "note": "",
    "symptoms": []
   },
-  "f11ea": {
-   "file": "",
+  "pchar1": {
+   "file": "n2.c",
    "orig": "0x11ea",
    "size_orig": 246,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x113c",
@@ -391,11 +409,11 @@
    "note": "",
    "symptoms": []
   },
-  "f12e0": {
-   "file": "",
+  "oput": {
+   "file": "n2.c",
    "orig": "0x12e0",
    "size_orig": 36,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x11ea",
@@ -410,21 +428,21 @@
    "note": "",
    "symptoms": []
   },
-  "f1304": {
-   "file": "",
+  "oputs": {
+   "file": "n2.c",
    "orig": "0x1304",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1326": {
-   "file": "",
+  "flusho": {
+   "file": "n2.c",
    "orig": "0x1326",
    "size_orig": 122,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0660",
@@ -439,11 +457,11 @@
    "note": "",
    "symptoms": []
   },
-  "f13a0": {
-   "file": "",
+  "done": {
+   "file": "n2.c",
    "orig": "0x13a0",
    "size_orig": 200,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0a60",
@@ -453,11 +471,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1468": {
-   "file": "",
+  "done1": {
+   "file": "n2.c",
    "orig": "0x1468",
    "size_orig": 86,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x13a0",
@@ -467,11 +485,11 @@
    "note": "",
    "symptoms": []
   },
-  "f14be": {
-   "file": "",
+  "done2": {
+   "file": "n2.c",
    "orig": "0x14be",
    "size_orig": 84,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1468",
@@ -484,11 +502,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1512": {
-   "file": "",
+  "done3": {
+   "file": "n2.c",
    "orig": "0x1512",
    "size_orig": 86,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0464",
@@ -499,11 +517,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1568": {
-   "file": "",
+  "edone": {
+   "file": "n2.c",
    "orig": "0x1568",
    "size_orig": 32,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1df8",
@@ -513,11 +531,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1588": {
-   "file": "",
+  "report": {
+   "file": "n2.c",
    "orig": "0x1588",
    "size_orig": 62,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1512",
@@ -526,81 +544,81 @@
    "note": "",
    "symptoms": []
   },
-  "f15c6": {
-   "file": "",
+  "caseig": {
+   "file": "n3.c",
    "orig": "0x15c6",
    "size_orig": 36,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f15ea": {
-   "file": "",
+  "casern": {
+   "file": "n3.c",
    "orig": "0x15ea",
    "size_orig": 106,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1654": {
-   "file": "",
+  "caserm": {
+   "file": "n3.c",
    "orig": "0x1654",
    "size_orig": 38,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f167a": {
-   "file": "",
+  "caseas": {
+   "file": "n3.c",
    "orig": "0x167a",
    "size_orig": 8,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1682": {
-   "file": "",
+  "caseds": {
+   "file": "n3.c",
    "orig": "0x1682",
    "size_orig": 8,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f168a": {
-   "file": "",
+  "caseam": {
+   "file": "n3.c",
    "orig": "0x168a",
    "size_orig": 8,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1692": {
-   "file": "",
+  "casede": {
+   "file": "n3.c",
    "orig": "0x1692",
    "size_orig": 164,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1736": {
-   "file": "",
+  "findmn": {
+   "file": "n3.c",
    "orig": "0x1736",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x06aa"
@@ -608,31 +626,31 @@
    "note": "",
    "symptoms": []
   },
-  "f1772": {
-   "file": "",
+  "clrmn": {
+   "file": "n3.c",
    "orig": "0x1772",
    "size_orig": 68,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f17b6": {
-   "file": "",
+  "finds": {
+   "file": "n3.c",
    "orig": "0x17b6",
    "size_orig": 298,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f18e0": {
-   "file": "",
+  "skip": {
+   "file": "n3.c",
    "orig": "0x18e0",
    "size_orig": 38,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1ec6",
@@ -641,31 +659,31 @@
    "note": "",
    "symptoms": []
   },
-  "f1906": {
-   "file": "",
+  "copyb": {
+   "file": "n3.c",
    "orig": "0x1906",
    "size_orig": 240,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f19f6": {
-   "file": "",
+  "copys": {
+   "file": "n3.c",
    "orig": "0x19f6",
    "size_orig": 68,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1a3a": {
-   "file": "",
+  "alloc": {
+   "file": "n3.c",
    "orig": "0x1a3a",
    "size_orig": 76,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1aea"
@@ -673,21 +691,21 @@
    "note": "",
    "symptoms": []
   },
-  "f1a86": {
-   "file": "",
+  "ffree": {
+   "file": "n3.c",
    "orig": "0x1a86",
    "size_orig": 70,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1acc": {
-   "file": "",
+  "boff": {
+   "file": "n3.c",
    "orig": "0x1acc",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1a3a"
@@ -695,11 +713,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1adc": {
-   "file": "",
+  "wbt": {
+   "file": "n3.c",
    "orig": "0x1adc",
    "size_orig": 14,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x13a0"
@@ -707,11 +725,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1aea": {
-   "file": "",
+  "wbf": {
+   "file": "n3.c",
    "orig": "0x1aea",
    "size_orig": 156,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x11ea",
@@ -720,11 +738,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1b86": {
-   "file": "",
+  "wbfl": {
+   "file": "n3.c",
    "orig": "0x1b86",
    "size_orig": 80,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1adc",
@@ -733,11 +751,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1bd6": {
-   "file": "",
+  "blisti": {
+   "file": "n3.c",
    "orig": "0x1bd6",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1aea",
@@ -746,11 +764,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1be6": {
-   "file": "",
+  "rbf": {
+   "file": "n3.c",
    "orig": "0x1be6",
    "size_orig": 50,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0a60"
@@ -758,11 +776,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1c18": {
-   "file": "",
+  "rbf0": {
+   "file": "n3.c",
    "orig": "0x1c18",
    "size_orig": 96,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -772,11 +790,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1c78": {
-   "file": "",
+  "incoff": {
+   "file": "n3.c",
    "orig": "0x1c78",
    "size_orig": 86,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1be6"
@@ -784,11 +802,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1cce": {
-   "file": "",
+  "popi": {
+   "file": "n3.c",
    "orig": "0x1cce",
    "size_orig": 118,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1be6",
@@ -797,11 +815,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1d44": {
-   "file": "",
+  "pushi": {
+   "file": "n3.c",
    "orig": "0x1d44",
    "size_orig": 180,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x06aa"
@@ -809,11 +827,11 @@
    "note": "",
    "symptoms": []
   },
-  "f1df8": {
-   "file": "",
+  "setbrk": {
+   "file": "n3.c",
    "orig": "0x1df8",
    "size_orig": 60,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0464",
@@ -823,31 +841,31 @@
    "note": "",
    "symptoms": []
   },
-  "f1e34": {
-   "file": "",
+  "getsn": {
+   "file": "n3.c",
    "orig": "0x1e34",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1e5e": {
-   "file": "",
+  "setstr": {
+   "file": "n3.c",
    "orig": "0x1e5e",
    "size_orig": 104,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f1ec6": {
-   "file": "",
+  "collect": {
+   "file": "n3.c",
    "orig": "0x1ec6",
    "size_orig": 338,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x06aa"
@@ -855,143 +873,151 @@
    "note": "",
    "symptoms": []
   },
-  "f2018": {
-   "file": "",
+  "seta": {
+   "file": "n3.c",
    "orig": "0x2018",
    "size_orig": 68,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f205c": {
-   "file": "",
+  "caseda": {
+   "file": "n3.c",
    "orig": "0x205c",
    "size_orig": 8,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2064": {
-   "file": "",
+  "casedi": {
+   "file": "n3.c",
    "orig": "0x2064",
    "size_orig": 230,
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "open: the product in rr2 (ld r3,r2; mult rr2,#), ccv0 in rr0 (ld r1,r2; mult rr0,#). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
-  "f214a": {
-   "file": "",
+  "casedt": {
+   "file": "n3.c",
    "orig": "0x214a",
    "size_orig": 66,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f218c": {
-   "file": "",
+  "casetl": {
+   "file": "n3.c",
    "orig": "0x218c",
    "size_orig": 368,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f22fc": {
-   "file": "",
+  "casepc": {
+   "file": "n3.c",
    "orig": "0x22fc",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2308": {
-   "file": "",
+  "hseg": {
+   "file": "n3.c",
    "orig": "0x2308",
    "size_orig": 142,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "the label st: in front of `if(p)q = p;` (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
-  "f2396": {
-   "file": "",
+  "casepm": {
+   "file": "n3.c",
    "orig": "0x2396",
    "size_orig": 248,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f248e": {
-   "file": "",
+  "kvt": {
+   "file": "n3.c",
    "orig": "0x248e",
    "size_orig": 118,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2504": {
-   "file": "",
+  "dummy": {
+   "file": "n3.c",
    "orig": "0x2504",
    "size_orig": 2,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2506": {
-   "file": "",
+  "setn": {
+   "file": "n4.c",
    "orig": "0x2506",
    "size_orig": 462,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f26d4": {
-   "file": "",
+  "setn1": {
+   "file": "n4.c",
    "orig": "0x26d4",
    "size_orig": 38,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f26fa": {
-   "file": "",
+  "findr": {
+   "file": "n4.c",
    "orig": "0x26fa",
    "size_orig": 146,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x53d8"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
-  "f278c": {
-   "file": "",
+  "fnumb": {
+   "file": "n4.c",
    "orig": "0x278c",
    "size_orig": 116,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x509e"
@@ -999,11 +1025,11 @@
    "note": "",
    "symptoms": []
   },
-  "f2800": {
-   "file": "",
+  "decml": {
+   "file": "n4.c",
    "orig": "0x2800",
    "size_orig": 92,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x278c",
@@ -1012,61 +1038,69 @@
    "note": "",
    "symptoms": []
   },
-  "f285c": {
-   "file": "",
+  "roman": {
+   "file": "n4.c",
    "orig": "0x285c",
    "size_orig": 78,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "the label nz: behind `if(!i)return(...)`: the original loads i and f again for the calls of roman0",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
-  "f28aa": {
-   "file": "",
+  "roman0": {
+   "file": "n4.c",
    "orig": "0x28aa",
    "size_orig": 236,
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "open: behind `if(!i)return(0);` the original loads onesp and fivesp (the third and fourth parameter) from their frame homes and keeps i and f; ccv0 keeps all four (OLD_D3K2 keeps all behind a jump), with a label it loads all four. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
   },
-  "f2996": {
-   "file": "",
+  "abc": {
+   "file": "n4.c",
    "orig": "0x2996",
    "size_orig": 46,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "the label nz: in the else branch: the original loads i and f again for the call of abc0",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
-  "f29c4": {
-   "file": "",
+  "abc0": {
+   "file": "n4.c",
    "orig": "0x29c4",
    "size_orig": 82,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2a16": {
-   "file": "",
+  "wrc": {
+   "file": "n4.c",
    "orig": "0x2a16",
    "size_orig": 30,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2a34": {
-   "file": "",
+  "atoi": {
+   "file": "n4.c",
    "orig": "0x2a34",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0600",
@@ -1075,11 +1109,11 @@
    "note": "",
    "symptoms": []
   },
-  "f2a3a": {
-   "file": "",
+  "atoi0": {
+   "file": "n4.c",
    "orig": "0x2a3a",
    "size_orig": 472,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x2a34",
@@ -1088,11 +1122,11 @@
    "note": "",
    "symptoms": []
   },
-  "f2c12": {
-   "file": "",
+  "ckph": {
+   "file": "n4.c",
    "orig": "0x2c12",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2a3a"
@@ -1100,8 +1134,8 @@
    "note": "",
    "symptoms": []
   },
-  "f2c3e": {
-   "file": "",
+  "atoi1": {
+   "file": "n4.c",
    "orig": "0x2c3e",
    "size_orig": 486,
    "status": "open",
@@ -1109,44 +1143,46 @@
    "callers": [
     "0x2c12"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "open: the long factor in rr2 (ld r3,r13; exts rr2; multl rq4,rr2), ccv0 in rr4. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
-  "f2e24": {
-   "file": "",
+  "caserr": {
+   "file": "n4.c",
    "orig": "0x2e24",
    "size_orig": 108,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2e90": {
-   "file": "",
+  "casenr": {
+   "file": "n4.c",
    "orig": "0x2e90",
    "size_orig": 104,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2ef8": {
-   "file": "",
+  "caseaf": {
+   "file": "n4.c",
    "orig": "0x2ef8",
    "size_orig": 122,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2f72": {
-   "file": "",
+  "vnumb": {
+   "file": "n4.c",
    "orig": "0x2f72",
    "size_orig": 30,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x3634"
@@ -1154,21 +1190,21 @@
    "note": "",
    "symptoms": []
   },
-  "f2f90": {
-   "file": "",
+  "hnumb": {
+   "file": "n4.c",
    "orig": "0x2f90",
    "size_orig": 36,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f2fb4": {
-   "file": "",
+  "inumb": {
+   "file": "n4.c",
    "orig": "0x2fb4",
    "size_orig": 134,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x2f72"
@@ -1176,8 +1212,8 @@
    "note": "",
    "symptoms": []
   },
-  "f303a": {
-   "file": "",
+  "quant": {
+   "file": "n4.c",
    "orig": "0x303a",
    "size_orig": 84,
    "status": "open",
@@ -1186,264 +1222,267 @@
     "0x2fb4",
     "0x52a4"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "open: `n - n%m`-like rounding: the product in rr2 with the parameter kept in r6, ccv0 multiplies in rr6 and loads the parameter again. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD"
+   ]
   },
-  "f308e": {
-   "file": "",
+  "casead": {
+   "file": "n5.c",
    "orig": "0x308e",
    "size_orig": 106,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f30f8": {
-   "file": "",
+  "casena": {
+   "file": "n5.c",
    "orig": "0x30f8",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f30fe": {
-   "file": "",
+  "casefi": {
+   "file": "n5.c",
    "orig": "0x30fe",
    "size_orig": 20,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3112": {
-   "file": "",
+  "casenf": {
+   "file": "n5.c",
    "orig": "0x3112",
    "size_orig": 10,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f311c": {
-   "file": "",
+  "casers": {
+   "file": "n5.c",
    "orig": "0x311c",
    "size_orig": 10,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3126": {
-   "file": "",
+  "casens": {
+   "file": "n5.c",
    "orig": "0x3126",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3136": {
-   "file": "",
+  "chget": {
+   "file": "n5.c",
    "orig": "0x3136",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3180": {
-   "file": "",
+  "casecc": {
+   "file": "n5.c",
    "orig": "0x3180",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f318c": {
-   "file": "",
+  "casec2": {
+   "file": "n5.c",
    "orig": "0x318c",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3198": {
-   "file": "",
+  "casehc": {
+   "file": "n5.c",
    "orig": "0x3198",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f31a4": {
-   "file": "",
+  "casetc": {
+   "file": "n5.c",
    "orig": "0x31a4",
    "size_orig": 10,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f31ae": {
-   "file": "",
+  "caselc": {
+   "file": "n5.c",
    "orig": "0x31ae",
    "size_orig": 10,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f31b8": {
-   "file": "",
+  "casehy": {
+   "file": "n5.c",
    "orig": "0x31b8",
    "size_orig": 58,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f31f2": {
-   "file": "",
+  "casenh": {
+   "file": "n5.c",
    "orig": "0x31f2",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f31f8": {
-   "file": "",
+  "max": {
+   "file": "n5.c",
    "orig": "0x31f8",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3208": {
-   "file": "",
+  "casece": {
+   "file": "n5.c",
    "orig": "0x3208",
    "size_orig": 58,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3242": {
-   "file": "",
+  "casein": {
+   "file": "n5.c",
    "orig": "0x3242",
    "size_orig": 80,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3292": {
-   "file": "",
+  "casell": {
+   "file": "n5.c",
    "orig": "0x3292",
    "size_orig": 66,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f32d4": {
-   "file": "",
+  "caselt": {
+   "file": "n5.c",
    "orig": "0x32d4",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3310": {
-   "file": "",
+  "caseti": {
+   "file": "n5.c",
    "orig": "0x3310",
    "size_orig": 54,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3346": {
-   "file": "",
+  "casels": {
+   "file": "n5.c",
    "orig": "0x3346",
    "size_orig": 68,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f338a": {
-   "file": "",
+  "casepo": {
+   "file": "n5.c",
    "orig": "0x338a",
    "size_orig": 80,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f33da": {
-   "file": "",
+  "casepl": {
+   "file": "n5.c",
    "orig": "0x33da",
    "size_orig": 62,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3418": {
-   "file": "",
+  "casewh": {
+   "file": "n5.c",
    "orig": "0x3418",
    "size_orig": 122,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3492": {
-   "file": "",
+  "casech": {
+   "file": "n5.c",
    "orig": "0x3492",
    "size_orig": 96,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f34f2": {
-   "file": "",
+  "findn": {
+   "file": "n5.c",
    "orig": "0x34f2",
    "size_orig": 54,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5484"
@@ -1451,41 +1490,41 @@
    "note": "",
    "symptoms": []
   },
-  "f3528": {
-   "file": "",
+  "casepn": {
+   "file": "n5.c",
    "orig": "0x3528",
    "size_orig": 60,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3564": {
-   "file": "",
+  "casebp": {
+   "file": "n5.c",
    "orig": "0x3564",
    "size_orig": 88,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f35bc": {
-   "file": "",
+  "casetm": {
+   "file": "n5.c",
    "orig": "0x35bc",
    "size_orig": 120,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3634": {
-   "file": "",
+  "casesp": {
+   "file": "n5.c",
    "orig": "0x3634",
    "size_orig": 148,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x536e"
@@ -1493,111 +1532,111 @@
    "note": "",
    "symptoms": []
   },
-  "f36c8": {
-   "file": "",
+  "casert": {
+   "file": "n5.c",
    "orig": "0x36c8",
    "size_orig": 86,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f371e": {
-   "file": "",
+  "caseem": {
+   "file": "n5.c",
    "orig": "0x371e",
    "size_orig": 18,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3730": {
-   "file": "",
+  "casefl": {
+   "file": "n5.c",
    "orig": "0x3730",
    "size_orig": 10,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f373a": {
-   "file": "",
+  "caseev": {
+   "file": "n5.c",
    "orig": "0x373a",
    "size_orig": 240,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f382a": {
-   "file": "",
+  "caseel": {
+   "file": "n5.c",
    "orig": "0x382a",
    "size_orig": 26,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3844": {
-   "file": "",
+  "caseie": {
+   "file": "n5.c",
    "orig": "0x3844",
    "size_orig": 38,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f386a": {
-   "file": "",
+  "caseif": {
+   "file": "n5.c",
    "orig": "0x386a",
    "size_orig": 270,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3978": {
-   "file": "",
+  "eatblk": {
+   "file": "n5.c",
    "orig": "0x3978",
    "size_orig": 78,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f39c6": {
-   "file": "",
+  "cmpstr": {
+   "file": "n5.c",
    "orig": "0x39c6",
    "size_orig": 404,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3b5a": {
-   "file": "",
+  "caserd": {
+   "file": "n5.c",
    "orig": "0x3b5a",
    "size_orig": 94,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3bb8": {
-   "file": "",
+  "rdtty": {
+   "file": "n5.c",
    "orig": "0x3bb8",
    "size_orig": 94,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0a60"
@@ -1605,191 +1644,191 @@
    "note": "",
    "symptoms": []
   },
-  "f3c16": {
-   "file": "",
+  "caseec": {
+   "file": "n5.c",
    "orig": "0x3c16",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3c22": {
-   "file": "",
+  "caseeo": {
+   "file": "n5.c",
    "orig": "0x3c22",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3c28": {
-   "file": "",
+  "caseli": {
+   "file": "n5.c",
    "orig": "0x3c28",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3c64": {
-   "file": "",
+  "caseta": {
+   "file": "n5.c",
    "orig": "0x3c64",
    "size_orig": 156,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3d00": {
-   "file": "",
+  "casene": {
+   "file": "n5.c",
    "orig": "0x3d00",
    "size_orig": 76,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3d4c": {
-   "file": "",
+  "casetr": {
+   "file": "n5.c",
    "orig": "0x3d4c",
    "size_orig": 78,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3d9a": {
-   "file": "",
+  "casecu": {
+   "file": "n5.c",
    "orig": "0x3d9a",
    "size_orig": 8,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3da2": {
-   "file": "",
+  "caseul": {
+   "file": "n5.c",
    "orig": "0x3da2",
    "size_orig": 100,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3e06": {
-   "file": "",
+  "caseuf": {
+   "file": "n5.c",
    "orig": "0x3e06",
    "size_orig": 84,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3e5a": {
-   "file": "",
+  "caseit": {
+   "file": "n5.c",
    "orig": "0x3e5a",
    "size_orig": 70,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3ea0": {
-   "file": "",
+  "casemc": {
+   "file": "n5.c",
    "orig": "0x3ea0",
    "size_orig": 84,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3ef4": {
-   "file": "",
+  "casemk": {
+   "file": "n5.c",
    "orig": "0x3ef4",
    "size_orig": 84,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3f48": {
-   "file": "",
+  "casesv": {
+   "file": "n5.c",
    "orig": "0x3f48",
    "size_orig": 52,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3f7c": {
-   "file": "",
+  "caseos": {
+   "file": "n5.c",
    "orig": "0x3f7c",
    "size_orig": 50,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f3fae": {
-   "file": "",
+  "casenm": {
+   "file": "n5.c",
    "orig": "0x3fae",
    "size_orig": 100,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4012": {
-   "file": "",
+  "getnm": {
+   "file": "n5.c",
    "orig": "0x4012",
    "size_orig": 60,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f404e": {
-   "file": "",
+  "casenn": {
+   "file": "n5.c",
    "orig": "0x404e",
    "size_orig": 36,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4072": {
-   "file": "",
+  "caseab": {
+   "file": "n5.c",
    "orig": "0x4072",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4082": {
-   "file": "",
+  "width": {
+   "file": "t6.c",
    "orig": "0x4082",
    "size_orig": 204,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0754",
@@ -1805,24 +1844,27 @@
    "note": "",
    "symptoms": []
   },
-  "f414e": {
-   "file": "",
+  "getcw": {
+   "file": "t6.c",
    "orig": "0x414e",
    "size_orig": 318,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x4082",
     "0x6d34"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "the label ft: in front of g0: (the fall through forgets i, so it is not known at g0: the original tests it in its frame home there)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
-  "f428c": {
-   "file": "",
+  "xbits": {
+   "file": "t6.c",
    "orig": "0x428c",
    "size_orig": 164,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x4082",
@@ -1831,61 +1873,61 @@
    "note": "",
    "symptoms": []
   },
-  "f4330": {
-   "file": "",
+  "setch": {
+   "file": "t6.c",
    "orig": "0x4330",
    "size_orig": 64,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4370": {
-   "file": "",
+  "find": {
+   "file": "t6.c",
    "orig": "0x4370",
    "size_orig": 94,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f43ce": {
-   "file": "",
+  "casefz": {
+   "file": "t6.c",
    "orig": "0x43ce",
    "size_orig": 288,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f44ee": {
-   "file": "",
+  "caseps": {
+   "file": "t6.c",
    "orig": "0x44ee",
    "size_orig": 56,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4526": {
-   "file": "",
+  "casps1": {
+   "file": "t6.c",
    "orig": "0x4526",
    "size_orig": 84,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f457a": {
-   "file": "",
+  "findps": {
+   "file": "t6.c",
    "orig": "0x457a",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x45b4",
@@ -1894,11 +1936,11 @@
    "note": "",
    "symptoms": []
   },
-  "f45b4": {
-   "file": "",
+  "mchbits": {
+   "file": "t6.c",
    "orig": "0x45b4",
    "size_orig": 196,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x03dc",
@@ -1907,11 +1949,11 @@
    "note": "",
    "symptoms": []
   },
-  "f4678": {
-   "file": "",
+  "getfz": {
+   "file": "t6.c",
    "orig": "0x4678",
    "size_orig": 80,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x45b4"
@@ -1919,91 +1961,93 @@
    "note": "",
    "symptoms": []
   },
-  "f46c8": {
-   "file": "",
+  "setps": {
+   "file": "t6.c",
    "orig": "0x46c8",
    "size_orig": 172,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4774": {
-   "file": "",
+  "caseft": {
+   "file": "t6.c",
    "orig": "0x4774",
    "size_orig": 10,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f477e": {
-   "file": "",
+  "setfont": {
+   "file": "t6.c",
    "orig": "0x477e",
    "size_orig": 150,
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "open: the original loads a global again in front of sla r2,#2 (ld r2,ADDR), ccv0 keeps it in r2 (4 bytes). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
   },
-  "f4814": {
-   "file": "",
+  "setwd": {
+   "file": "t6.c",
    "orig": "0x4814",
    "size_orig": 328,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f495c": {
-   "file": "",
+  "vmot": {
+   "file": "t6.c",
    "orig": "0x495c",
    "size_orig": 16,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f496c": {
-   "file": "",
+  "hmot": {
+   "file": "t6.c",
    "orig": "0x496c",
    "size_orig": 22,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4982": {
-   "file": "",
+  "mot": {
+   "file": "t6.c",
    "orig": "0x4982",
    "size_orig": 76,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f49ce": {
-   "file": "",
+  "sethl": {
+   "file": "t6.c",
    "orig": "0x49ce",
    "size_orig": 74,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4a18": {
-   "file": "",
+  "makem": {
+   "file": "t6.c",
    "orig": "0x4a18",
    "size_orig": 58,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0754",
@@ -2014,11 +2058,11 @@
    "note": "",
    "symptoms": []
   },
-  "f4a52": {
-   "file": "",
+  "getlg": {
+   "file": "t6.c",
    "orig": "0x4a52",
    "size_orig": 134,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0754"
@@ -2026,81 +2070,83 @@
    "note": "",
    "symptoms": []
   },
-  "f4ad8": {
-   "file": "",
+  "caselg": {
+   "file": "t6.c",
    "orig": "0x4ad8",
    "size_orig": 24,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4af0": {
-   "file": "",
+  "casefp": {
+   "file": "t6.c",
    "orig": "0x4af0",
    "size_orig": 384,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "WEGA's: `struct s_exec hd` and lseek(k, sizeof(hd) + sizeof(int)): 26 where V7 has 16, as troffv7 (quirk: the font tables lie at 40, KNOWLEDGE.md)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
-  "f4c70": {
-   "file": "",
+  "casecs": {
+   "file": "t6.c",
    "orig": "0x4c70",
    "size_orig": 100,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4cd4": {
-   "file": "",
+  "casebd": {
+   "file": "t6.c",
    "orig": "0x4cd4",
    "size_orig": 118,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4d4a": {
-   "file": "",
+  "casevs": {
+   "file": "t6.c",
    "orig": "0x4d4a",
    "size_orig": 74,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4d94": {
-   "file": "",
+  "casess": {
+   "file": "t6.c",
    "orig": "0x4d94",
    "size_orig": 58,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4dce": {
-   "file": "",
+  "xlss": {
+   "file": "t6.c",
    "orig": "0x4dce",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f4e40": {
-   "file": "",
+  "tbreak": {
+   "file": "n7.c",
    "orig": "0x4e40",
    "size_orig": 606,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x13a0",
@@ -2111,8 +2157,8 @@
    "note": "",
    "symptoms": []
   },
-  "f509e": {
-   "file": "",
+  "donum": {
+   "file": "n7.c",
    "orig": "0x509e",
    "size_orig": 164,
    "status": "open",
@@ -2120,14 +2166,16 @@
    "callers": [
     "0x4e40"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "open: the argument `x | MOT`-like: the original copies into r7 and sets the bits there (ld r7,r2; or r7,#), ccv0 in r2 first (as mesg). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
-  "f5142": {
-   "file": "",
+  "text": {
+   "file": "n7.c",
    "orig": "0x5142",
    "size_orig": 354,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -2136,11 +2184,11 @@
    "note": "",
    "symptoms": []
   },
-  "f52a4": {
-   "file": "",
+  "nofill": {
+   "file": "n7.c",
    "orig": "0x52a4",
    "size_orig": 202,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5142"
@@ -2148,11 +2196,11 @@
    "note": "",
    "symptoms": []
   },
-  "f536e": {
-   "file": "",
+  "callsp": {
+   "file": "n7.c",
    "orig": "0x536e",
    "size_orig": 40,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5142",
@@ -2161,11 +2209,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5396": {
-   "file": "",
+  "ckul": {
+   "file": "n7.c",
    "orig": "0x5396",
    "size_orig": 66,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5142",
@@ -2174,11 +2222,11 @@
    "note": "",
    "symptoms": []
   },
-  "f53d8": {
-   "file": "",
+  "storeline": {
+   "file": "n7.c",
    "orig": "0x53d8",
    "size_orig": 172,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x52a4",
@@ -2187,11 +2235,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5484": {
-   "file": "",
+  "newline": {
+   "file": "n7.c",
    "orig": "0x5484",
    "size_orig": 638,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x3634",
@@ -2202,11 +2250,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5702": {
-   "file": "",
+  "findn1": {
+   "file": "n7.c",
    "orig": "0x5702",
    "size_orig": 56,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5484"
@@ -2214,8 +2262,8 @@
    "note": "",
    "symptoms": []
   },
-  "f573a": {
-   "file": "",
+  "chkpn": {
+   "file": "n7.c",
    "orig": "0x573a",
    "size_orig": 62,
    "status": "open",
@@ -2223,14 +2271,16 @@
    "callers": [
     "0x5484"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "open: `pfrom = pto & ~MOT`: the original copies (ld r2,r3; and r2,#), ccv0 masks in r3 (2 bytes). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
-  "f5778": {
-   "file": "",
+  "findt": {
+   "file": "n7.c",
    "orig": "0x5778",
    "size_orig": 120,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5484",
@@ -2240,11 +2290,11 @@
    "note": "",
    "symptoms": []
   },
-  "f57f0": {
-   "file": "",
+  "findt1": {
+   "file": "n7.c",
    "orig": "0x57f0",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x3634",
@@ -2253,11 +2303,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5818": {
-   "file": "",
+  "eject": {
+   "file": "n7.c",
    "orig": "0x5818",
    "size_orig": 88,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -2268,11 +2318,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5870": {
-   "file": "",
+  "movword": {
+   "file": "n7.c",
    "orig": "0x5870",
    "size_orig": 546,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x4e40",
@@ -2281,11 +2331,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5a92": {
-   "file": "",
+  "horiz": {
+   "file": "n7.c",
    "orig": "0x5a92",
    "size_orig": 32,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x4e40",
@@ -2294,11 +2344,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5ab2": {
-   "file": "",
+  "setnel": {
+   "file": "n7.c",
    "orig": "0x5ab2",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4e40",
@@ -2308,11 +2358,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5aee": {
-   "file": "",
+  "getword": {
+   "file": "n7.c",
    "orig": "0x5aee",
    "size_orig": 434,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x13a0",
@@ -2322,11 +2372,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5ca0": {
-   "file": "",
+  "storeword": {
+   "file": "n7.c",
    "orig": "0x5ca0",
    "size_orig": 98,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5aee"
@@ -2334,11 +2384,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5d02": {
-   "file": "",
+  "hyphen": {
+   "file": "n8.c",
    "orig": "0x5d02",
    "size_orig": 222,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5870"
@@ -2346,11 +2396,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5de0": {
-   "file": "",
+  "punct": {
+   "file": "n8.c",
    "orig": "0x5de0",
    "size_orig": 26,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5d02"
@@ -2358,11 +2408,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5dfa": {
-   "file": "",
+  "alph": {
+   "file": "n8.c",
    "orig": "0x5dfa",
    "size_orig": 52,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5d02",
@@ -2372,31 +2422,31 @@
    "note": "",
    "symptoms": []
   },
-  "f5e2e": {
-   "file": "",
+  "caseht": {
+   "file": "n8.c",
    "orig": "0x5e2e",
    "size_orig": 32,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f5e4e": {
-   "file": "",
+  "casehw": {
+   "file": "n8.c",
    "orig": "0x5e4e",
    "size_orig": 126,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f5ecc": {
-   "file": "",
+  "exword": {
+   "file": "n8.c",
    "orig": "0x5ecc",
    "size_orig": 176,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5d02",
@@ -2405,11 +2455,11 @@
    "note": "",
    "symptoms": []
   },
-  "f5f7c": {
-   "file": "",
+  "suffix": {
+   "file": "n8.c",
    "orig": "0x5f7c",
    "size_orig": 250,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5d02"
@@ -2417,11 +2467,11 @@
    "note": "",
    "symptoms": []
   },
-  "f6076": {
-   "file": "",
+  "maplow": {
+   "file": "n8.c",
    "orig": "0x6076",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5ecc",
@@ -2432,11 +2482,11 @@
    "note": "",
    "symptoms": []
   },
-  "f609e": {
-   "file": "",
+  "vowel": {
+   "file": "n8.c",
    "orig": "0x609e",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x60c4"
@@ -2444,11 +2494,11 @@
    "note": "",
    "symptoms": []
   },
-  "f60c4": {
-   "file": "",
+  "chkvow": {
+   "file": "n8.c",
    "orig": "0x60c4",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5f7c",
@@ -2457,11 +2507,11 @@
    "note": "",
    "symptoms": []
   },
-  "f60f2": {
-   "file": "",
+  "digram": {
+   "file": "n8.c",
    "orig": "0x60f2",
    "size_orig": 226,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5d02"
@@ -2469,105 +2519,110 @@
    "note": "",
    "symptoms": []
   },
-  "f61d4": {
-   "file": "",
+  "dilook": {
+   "file": "n8.c",
    "orig": "0x61d4",
    "size_orig": 92,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x60f2"
    ],
-   "note": "",
+   "note": "ccv0 indexes right; the shipped cc loses the column index (KNOWLEDGE.md, /lib/codgen): written in steps under SHIPPED",
    "symptoms": []
   },
-  "f6230": {
-   "file": "",
+  "setz": {
+   "file": "n9.c",
    "orig": "0x6230",
    "size_orig": 28,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f624c": {
-   "file": "",
+  "setline": {
+   "file": "n9.c",
    "orig": "0x624c",
    "size_orig": 352,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f63ac": {
-   "file": "",
+  "eat": {
+   "file": "n9.c",
    "orig": "0x63ac",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f63d6": {
-   "file": "",
+  "setov": {
+   "file": "n9.c",
    "orig": "0x63d6",
    "size_orig": 440,
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "open: the two addresses of a local array element pair in r2 and r3 and the sum in r7, ccv0 takes r7 and r2. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
   },
-  "f658e": {
-   "file": "",
+  "setbra": {
+   "file": "n9.c",
    "orig": "0x658e",
    "size_orig": 200,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f6656": {
-   "file": "",
+  "setvline": {
+   "file": "n9.c",
    "orig": "0x6656",
    "size_orig": 306,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f6788": {
-   "file": "",
+  "casefc": {
+   "file": "n9.c",
    "orig": "0x6788",
    "size_orig": 94,
-   "status": "open",
+   "status": "masked",
    "kind": "candidate",
    "callers": [],
    "note": "",
    "symptoms": []
   },
-  "f67e6": {
-   "file": "",
+  "setfield": {
+   "file": "n9.c",
    "orig": "0x67e6",
    "size_orig": 746,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0754"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
   },
-  "f6ad0": {
-   "file": "",
+  "ptinit": {
+   "file": "t10.c",
    "orig": "0x6ad0",
    "size_orig": 50,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x0464"
@@ -2575,11 +2630,11 @@
    "note": "",
    "symptoms": []
   },
-  "f6b02": {
-   "file": "",
+  "ptout": {
+   "file": "t10.c",
    "orig": "0x6b02",
    "size_orig": 562,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x11ea"
@@ -2587,11 +2642,11 @@
    "note": "",
    "symptoms": []
   },
-  "f6d34": {
-   "file": "",
+  "ptout0": {
+   "file": "t10.c",
    "orig": "0x6d34",
    "size_orig": 652,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x6b02"
@@ -2599,8 +2654,8 @@
    "note": "",
    "symptoms": []
   },
-  "f6fc0": {
-   "file": "",
+  "ptps": {
+   "file": "t10.c",
    "orig": "0x6fc0",
    "size_orig": 160,
    "status": "open",
@@ -2608,14 +2663,17 @@
    "callers": [
     "0x6d34"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "open: `(!(mpts & DBL))^(!(j & 0200))` of V7: the original has for the right operand bit r13,#7; ldk r3,#0; tcc ne,r3: the value of `(j & 0200) != 0`, the reverse of the source (a slip of the compiler of 07/82 or another source; troffv7 of 09/83 has the value of V7). Written `((j & 0200) != 0)` so that the program does what the original does (the corpus); ccv0 gives and/cp/tcc for it, not bit/tcc (8 bytes more); !!, ?:, > 0, a shift, a cast do not give it either. Quirk: KNOWLEDGE.md. A codgen question (owner).",
+   "symptoms": [
+    "S-QUIRK",
+    "S-EXPR-BIT"
+   ]
   },
-  "f7060": {
-   "file": "",
+  "ptlead": {
+   "file": "t10.c",
    "orig": "0x7060",
    "size_orig": 220,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x1468",
@@ -2626,11 +2684,11 @@
    "note": "",
    "symptoms": []
   },
-  "f713c": {
-   "file": "",
+  "ptesc": {
+   "file": "t10.c",
    "orig": "0x713c",
    "size_orig": 168,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x6ad0",
@@ -2640,11 +2698,11 @@
    "note": "",
    "symptoms": []
   },
-  "f71e4": {
-   "file": "",
+  "dostop": {
+   "file": "t10.c",
    "orig": "0x71e4",
    "size_orig": 222,
-   "status": "open",
+   "status": "masked",
    "kind": "proven",
    "callers": [
     "0x5484"
@@ -2652,5 +2710,6 @@
    "note": "",
    "symptoms": []
   }
- }
+ },
+ "note": "V7 troff of 07/26/82, ccv0, libc-v1: 216 of 228 functions equal masked (2026-12-07). Open: 12 functions (codgen: register choices and what is known in a register) and the order of the commons (bss 7170 for 7168: the -H order with several names at other places, one common 2 bytes larger)."
 }

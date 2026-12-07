@@ -59,6 +59,8 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
   Taken slots so far: 471 (twice), 500 (dc), 441 or 488.
   eqn (2026-12-07): the same e.y and the same commons; its order is that of neqn with `_ebase` behind `_rfont`, which `-H`
   gives there (font, size, integral exact with -H); `_yyv` and `_keytbl` displaced as in neqn.
+  troff (v0, 07/26/82; 2026-12-07): with -H most commons in place, several at other slots and the bss 2 bytes larger
+  than the original's (7170 for 7168); the list of the displaced names is not made yet (compare/troff/SYSIII.md).
   Until then bss.c (included by e.y in front of e.h) sets the order and neqn is built without `-H` (owner, 2026-12-07).
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.

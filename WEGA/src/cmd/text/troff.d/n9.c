@@ -237,6 +237,7 @@ int x;
 	static int fbuf[FBUFSZ];
 	int savfc, savtc, savlc;
 
+st:
 	if(x == tabch) rchar = tabc | chbits;
 	else if(x ==  ldrch) rchar = dotc | chbits;
 	temp = npad = ws = 0;

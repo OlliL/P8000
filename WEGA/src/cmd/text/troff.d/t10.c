@@ -236,7 +236,7 @@ ptps(){
 	for(j=0; (i&077) > (k = pstab[j]);j++)if(!k){k=pstab[--j];break;}
 	j = psctab[j];
 	oput((j & ~0200) | 0120);
-	if((!(mpts & DBL))^(!(j & 0200))){
+	if((!(mpts & DBL))^((j & 0200) != 0)){
 		if(j & 0200)k = 55;
 			else k = -55;
 		esc += k;

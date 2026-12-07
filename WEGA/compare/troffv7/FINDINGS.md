@@ -15,3 +15,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | `int i, j;` where V7 has `register i, j;` (setret keeps no register variables) |
 | catch | 0x039a | reached through signal only |
 | casefp | 0x4aa8 | WEGA's: `struct s_exec hd` (not used but for its size) and lseek(k, sizeof(hd) + sizeof(int)): 26 where V7 has 16; how the 26 was written is not in the bytes. The font files of /usr/lib/font have their widths at 40 (24 of the header, 16 of the segment table): quirk, KNOWLEDGE.md |
+| dilook | 0x613e | kept bug of the compiler (ccvm): the column index of t[maplow(a)-'a'][(j = maplow(b)-'a')/2] is lost, the row address doubled (KNOWLEDGE.md, /lib/codgen); the shipped build has the same fault |

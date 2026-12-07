@@ -82,7 +82,7 @@ def write():
         m = HEAD.match(line)
         if m:
             cur = m.group(1)
-        if line.startswith('Examples:') and cur:
+        if line.startswith('Examples') and cur:
             xs = ex.get(cur, [])
             line = 'Examples (%d, generated): %s' % (len(xs), ', '.join(xs)) if xs else 'Examples: (generated) none yet'
         out.append(line)
