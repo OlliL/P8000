@@ -101,6 +101,7 @@ shipped:
 		lex) X="LIBC=/lib/libc.a LIBY=/lib/liby.a" ;; \
 		awk) X="LIBC=/lib/libc.a LIBM=/lib/libm.a" ;; \
 		remote) X="LIBC_V14=" ;; \
+		zmenu) X="LIBC=/lib/libc.a LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \
 		ex) X="CCV0A=cc TERMLIB=/usr/lib/libtermlib.a LIBC_V18=/lib/libc.a" ;; \
 		adb) X="LIBU=/usr/lib/libu8000.a" ;; \
 		*) X="" ;; \

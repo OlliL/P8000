@@ -1,0 +1,335 @@
+# The cases of the corpus of zmenu (compare/zmenu/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/zmenu.1,
+# mkmenu.1, dotmenu.5, menupath.5; src = src/cmd/zmenu/zmenu.c. Every step runs with TERM=p8000-A, HOME=/ and MENUPATH=.
+# (corpus.py) unless a case sets them; the answers come from the file in (stdin); every case ends with an exit option
+# (an option with an empty menu name and type 0): at the end of the input zmenu would read for ever (src). The prompt
+# after a command and the last prompt of the help read one character only (src): an empty line there; every message
+# waits 2 seconds (src): few invalid answers. The date and
+# time of the head are masked (corpus.py).
+
+== simple
+# man: a menu with the head (two lines of two fields), commands for sh (type 1) and the exit option
+-- .menu
+Firma:System:
+Abteilung:Titel:
+echo eins:1:Eins
+echo zwei:1:Zwei
+:0:Ende
+-- in
+0
+
+1
+
+2
+-- case
+step: zmenu
+stdin: in
+
+== csh
+# man: type 2 runs the command by csh
+-- .menu
+Kopf:Zwei:
+Zeile:Drei:
+echo $shell:2:Mit csh
+:0:Ende
+-- in
+0
+
+1
+-- case
+step: zmenu
+stdin: in
+
+== submenu
+# man: an option of type 0 with a menu name: that menu is shown; its exit option ends zmenu
+-- .menu
+Haupt:Menue:
+Zeile:Zwei:
+sub:0:Untermenue
+:0:Ende
+-- sub
+Unter:Menue:
+Zeile:Zwei:
+echo im untermenue:1:Echo
+:0:Ende
+-- in
+0
+0
+
+1
+-- case
+step: zmenu
+stdin: in
+
+== submissing
+# man: "Option not implemented, try again." when the menu of an option cannot be opened
+-- .menu
+Haupt:Menue:
+Zeile:Zwei:
+fehlt:0:Fehlt
+:0:Ende
+-- in
+0
+1
+-- case
+step: zmenu
+stdin: in
+
+== invalid
+# man: "Invalid option, try again." for a number out of range and for a word that is no menu
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- in
+7
+x-y.z
+#
+0
+-- case
+step: zmenu
+stdin: in
+
+== byname
+# src: a menu name typed instead of a number opens that menu
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- zwei
+Zweites:Menue:
+Z:Z:
+echo zwei:1:Zwei
+:0:Raus
+-- in
+zwei
+0
+
+1
+-- case
+step: zmenu
+stdin: in
+
+== help
+# man: '?' shows menuname.hlp page by page (Depress RETURN for more, 'b' to restart, 'x' to exit), then the menu again
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- .menu.hlp
+Zeile 1
+Zeile 2
+Zeile 3
+Zeile 4
+Zeile 5
+Zeile 6
+Zeile 7
+Zeile 8
+Zeile 9
+Zeile 10
+Zeile 11
+Zeile 12
+Zeile 13
+Zeile 14
+Zeile 15
+Zeile 16
+Zeile 17
+Zeile 18
+Zeile 19
+Zeile 20
+-- in
+?
+b
+x
+?
+
+b
+
+
+0
+-- case
+step: zmenu
+stdin: in
+
+== nohelp
+# man: "Help not available for this menu." without menuname.hlp
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- in
+?
+0
+-- case
+step: zmenu
+stdin: in
+
+== shell
+# man: ZMSHELL=/bin/sh: '!' runs the rest of the line by sh; /bin/csh by csh; otherwise '!' is no option
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- insh
+!echo hallo
+
+0
+-- incsh
+!echo $shell
+
+0
+-- innone
+!echo nichts
+0
+-- case
+step: zmenu
+env: ZMSHELL=/bin/sh
+stdin: insh
+step: zmenu
+env: ZMSHELL=/bin/csh
+stdin: incsh
+step: zmenu
+stdin: innone
+
+== variables
+# man: the variables of the environment: messages, port, two columns, centred head, prompt, highlighting, bell
+-- .menu
+Links:Mitte:
+Unten:Zentriert:
+echo a:1:Eins
+echo b:1:Zwei
+echo c:1:Drei
+echo d:1:Vier
+echo e:1:Fuenf
+:0:Ende
+-- in
+9
+?
+0
+
+5
+-- case
+step: zmenu
+env: ZMPORT=Tty
+env: ZMCOLUMNS=TWO
+env: ZMCENTER=YES
+env: ZMPROMPT=Wahl: 
+env: ZMINVERR=Falsch
+env: ZMHLPERR=Keine Hilfe
+env: ZMRETMSG=Weiter mit RETURN
+env: ZMHHILITE=YES
+env: ZMOHILITE=YES
+env: ZMMHILITE=YES
+env: ZMBELL=YES
+stdin: in
+
+== ampm
+# man: ZMTIME=AMPM and ZMAMPM (the time is masked: the form of the head only)
+-- .menu
+A:B:
+C:D:
+:0:Ende
+-- in
+0
+-- case
+step: zmenu
+env: ZMTIME=AMPM
+env: ZMAMPM=vmnm
+stdin: in
+
+== many
+# src: more than 16 options: two columns
+-- .menu
+A:B:
+C:D:
+echo 0:1:Null
+echo 1:1:Eins
+echo 2:1:Zwei
+echo 3:1:Drei
+echo 4:1:Vier
+echo 5:1:Fuenf
+echo 6:1:Sechs
+echo 7:1:Sieben
+echo 8:1:Acht
+echo 9:1:Neun
+echo 10:1:Zehn
+echo 11:1:Elf
+echo 12:1:Zwoelf
+echo 13:1:Dreizehn
+echo 14:1:Vierzehn
+echo 15:1:Fuenfzehn
+echo 16:1:Sechzehn
+:0:Ende
+-- in
+17
+-- case
+step: zmenu
+stdin: in
+
+== workdir
+# dotmenu: a first line @dir: zmenu changes into that directory; a missing one at the start: the message and exit status 1
+-- .menu
+@d
+A:B:
+C:D:
+pwd:1:Wo
+:0:Ende
+-- m2
+@fehlt
+A:B:
+C:D:
+:0:Ende
+-- in
+1
+
+0
+-- case
+host: mkdir -p d
+step: zmenu
+stdin: in
+step: zmenu m2
+stdin: in
+
+== args
+# man: zmenu file: that menu; more arguments: "argument list too long"; a menu that is missing: "can't open"
+-- other
+A:B:
+C:D:
+:0:Ende
+-- in
+0
+-- case
+step: zmenu other
+stdin: in
+step: zmenu a b
+step: zmenu fehlt
+stdin: in
+
+== menupath
+# menupath: without MENUPATH ~/.menupath names the directory of the menus (HOME is the case directory)
+-- .menupath
+m
+-- m/.menu
+Aus:Menupath:
+C:D:
+:0:Ende
+-- in
+0
+-- case
+step: zmenu
+stdin: in
+
+== menupathenv
+# menupath: MENUPATH names the directory of the menus (with or without the closing /)
+-- m/.menu
+Aus:MENUPATH:
+C:D:
+:0:Ende
+-- in
+0
+-- case
+step: zmenu
+env: MENUPATH=m
+stdin: in
+step: zmenu
+env: MENUPATH=m/
+stdin: in

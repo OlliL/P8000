@@ -200,7 +200,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] vls (25886, E707)
 - [ ] xq (27214, E711)
 - [ ] nq (28762, E711); a copy of lpr (rule 3 of 161: ln/cp, no program of its own)
-- [ ] zmenu (28998, E711) -- part of "zmenu" (src/cmd/zmenu, beside mkmenu.sh)
+- [ ] zmenu (28998, E711) -- partial (the order of the symbol table, 172): no source known (no SCCS lines), written from the binary in src/cmd/zmenu (beside mkmenu.sh), the names from the symbol table the original keeps; ccv0 -:a-H, the curses of 4BSD/4.1BSD as libcurses-v1.a (src/lib/oldcurses, new), libtermlib-v1, libc-v1 (getlogin 0_2, ttyslot 0_2 of V7, strncat 0_2 added, ttyname and ctype_ moved); linked -X with crt0.o (kind old), the names cut by symcut; image and every symbol entry as the original, the order of the entries open; corpus 16/16, shipped 16/16 (2026-12-07; under SHIPPED: ap[2] = 0 in zmenu, _sprintw of libcurses with `char *` arguments)
 - [ ] bcheck (33048, E707)
 
 ### Templates in the unix-history-archive (~/git/unix-history-archive), by system

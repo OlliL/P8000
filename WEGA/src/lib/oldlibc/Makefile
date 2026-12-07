@@ -42,6 +42,11 @@
 #              script (07/82): getpw 0_1 (ccv0) in front of rew, execlp 0_1 (the execlp.s before 2.2) and execvp 0_1
 #              in front of ctime, rindex 0_2 (ccv0p) behind index (no other v1 user links getpw, execlp, rindex; nohup
 #              and env, the users of execvp, link no ctime; 2026-12-06)
+#              zmenu, zmprint (no date, ccv0): getlogin 0_2 (ccv0) behind getenv, ttyslot 0_2 (V7, ccv0) behind sleep, ttyname 0_3 and
+#              fakcu moved behind ttyslot (the order of v4, v6, v16; troff has sleep < ttyname, tabs ttyname < fakcu, no
+#              user links ttyname or fakcu with atoi), strncat 0_2 (ccv0) behind strcat (no user links it), ctype_ moved behind stty
+#              (no member between references __ctype, only goodmagic has data and its user ranlib links no ctype_: the
+#              image of every user stays; zmenu's symbol table has it there); owner 2026-12-07
 #   libc-v2.a  cpp (12/82), clist
 #   libc-v3.a  size (01/83; the members of od added, od not started); lex (01/83: atoi 0_3 (ccv1l) behind cuexit, calloc
 #              0_2 behind length); units (01/83, open): fltioc 0_4 in front (cut from units: units.o references
@@ -190,9 +195,9 @@ all: $(LIBS)
 LIBv1 = fltioc/0_5.o popen/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwnam/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o getpw/0_1.o rew/0_1.o readsym/0_1.o getopt/0_2.o fputc/0_2.o fputs/0_1.o rdwr/0_3.o system/0_1.o fgetc/0_1.o fopen/0_1.o fdopen/0_2.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
 	 ../libc/build/nonseg/ffltioc.o puts/0_1.o ungetc/0_1.o ../libc/build/nonseg/atof.o ecvt/0_1.o pow10/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
 	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o crypt/0_2.o ../libc/build/nonseg/abort.o execlp/0_1.o execvp/0_1.o ctime/0_2.o \
-	 abs/0_1.o getenv/0_1.o ttyname/0_3.o ../libc/build/nonseg/fakcu.o atoi/0_1.o sleep/0_1.o atol/0_2.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_2.o calloc/0_1.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o qsort/0_4.o \
-	 l3/0_1.o  ../libc/build/nonseg/setret.o stty/0_1.o swab/0_1.o tolower/0_2.o index/0_1.o rindex/0_2.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strncmp/0_1.o strncpy/0_1.o strlen/0_2.o strchr/0_1.o \
-	 goodmagic/0_2.o swap/0_2.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o \
+	 abs/0_1.o getenv/0_1.o getlogin/0_2.o sleep/0_1.o ttyslot/0_2.o ttyname/0_3.o ../libc/build/nonseg/fakcu.o atoi/0_1.o atol/0_2.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_2.o calloc/0_1.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o qsort/0_4.o \
+	 l3/0_1.o  ../libc/build/nonseg/setret.o stty/0_1.o ../libc/build/nonseg/ctype_.o swab/0_1.o tolower/0_2.o index/0_1.o rindex/0_2.o strcat/0_2.o strncat/0_2.o strcmp/0_1.o strcpy/0_2.o strncmp/0_1.o strncpy/0_1.o strlen/0_2.o strchr/0_1.o \
+	 goodmagic/0_2.o swap/0_2.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o \
 	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o \
 	 ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o \
 	 ../libc/build/nonseg/execv.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o \

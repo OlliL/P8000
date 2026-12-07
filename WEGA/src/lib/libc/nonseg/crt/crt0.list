@@ -267,3 +267,5 @@ xstr	COPR. 1981 87wega3.2.	3.1	11/01/82 00:05:05	usr/bin/xstr	stamp1
 yacc	COPR. 1981 87wega3.2.	3.2	07/21/83 00:05:17	usr/bin/yacc	scrt0	2
 umount	......1981 87wega3.2.	3.1	03/03/83 00:05:05	etc/umount
 whois	COPR. 1981 87wega3.2.	3.2	11/18/83 00:05:06	usr/bin/whois
+zmenu	-			usr/bin/zmenu	old
+zmprint	-			usr/bin/zmprint	old

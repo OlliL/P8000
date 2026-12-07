@@ -23,6 +23,11 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
   objects), the commons of /usr/bin/neqn in place by `-H` alone (`_yyv` behind `_lp`, `_keytbl` behind `_sp`; Known);
   or the measurement that excludes it, and bss.c stays.
 - eqn: the same for src/cmd/text/eqn.d/bss.c (the order of neqn but for `_ebase`, behind `_rfont`).
+- zmenu, zmprint (src/cmd/zmenu): the symbol tables in the order of the original (owner 2026-12-07). Their images are
+  byte-identical and the tables have every entry of the original (names cut to 8 by symcut); the order differs where the
+  members of libc-v1 and libtermlib-v1 list their symbols: the original linked members assembled with `-:a-H`. Build
+  them so (a copy of the libraries for these two, or the libraries themselves when no member has commons that would move
+  the bss of another user: check every member), and the four places of zmenu.o (`_menopn`, `_alpha`, `_fgets`, `_time`).
 
 ## Read first
 
