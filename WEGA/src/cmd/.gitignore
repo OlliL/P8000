@@ -131,6 +131,7 @@
 /sed/sed
 /text/neqn.d/neqn
 /text/eqn.d/eqn
+/text/tbl.d/tbl
 /text/eqn.d/e.c
 /text/eqn.d/e.def
 /text/neqn.d/e.c

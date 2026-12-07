@@ -37,7 +37,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 | prefix | 0x0faa |  | tolow(*a++) != tolow(*b++): the right operand is evaluated first |
 | update | 0x0ff2 |  | quirks: an empty data base gets the entry twice (once before the loop, once as not found); chown(file, 3) without the group (r5 holds it); open (vm words, OLDCC.md, "vm"): ccvm gives this function's register locals other unused frame words than the original; which ones depends on the symbol entries made before it. Real builds with N extra `extern int` lines at the top: N = 8 fixes init and setfield, 11 more in front of update fix update; no plain form with that many entries found yet |
 | warning | 0x1178 |  | four parameters (the 4th unused); 's': the second argument is the message, 'S' and 'c': fprintf(stderr, third, second) |
-| gmatch | 0x11ce |  | the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; "Missing ]" goes to the standard output. Open: case 0 `return (scc == 0)` lacks the extsb behind the tcc of the original |
+| gmatch | 0x11ce |  | the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; "Missing ]" goes to the standard output; case 0 `return ((char)(scc == 0))`: the extsb behind the tcc of the original (as tbl makeline). Equal masked (2026-12-07) |
 | lock | 0x12d2 |  |  |
 | unlock | 0x1370 |  | the parameter is never used; intr and main call it without an argument |
 

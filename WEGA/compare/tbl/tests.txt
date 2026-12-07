@@ -1,0 +1,462 @@
+# The cases of the corpus of tbl (compare/tbl/corpus.py); the format: host/recon/casefile.py. man = src/man/man1/tbl.1 (the WEGA
+# page, usr/man/man1/tbl.1), src = src/cmd/text/tbl.d. Each case runs tbl on t.in (the block of the case); \011 is a tab.
+
+== plain
+# man: the text outside .TS/.TE is copied; l r c columns, the data separated by tabs
+Text before.
+.TS
+l r c.
+left\011right\011centre
+a\011b\011c
+longer entry\01112\011x
+.TE
+Text after.
+-- case
+step: tbl t.in
+step: tbl < t.in
+step: tbl -
+
+== numeric
+# man: n aligns the numbers at the decimal point (or at \&), a is an alphabetic subcolumn
+.TS
+n a.
+1.5\011one
+22.25\011two and more
+333\011three
+.5\011x
+1\&0\011y
+text\011z
+.TE
+-- case
+step: tbl t.in
+
+== span
+# man: s spans horizontally, ^ vertically; several format lines, the last one for the rest
+.TS
+c s s
+l c r
+l n n.
+A title over all
+name\011first\011second
+alpha\0111\0112
+beta\01110\01120
+.TE
+.TS
+l l
+^ l.
+tall\011one
+\011two
+x\011three
+.TE
+-- case
+step: tbl t.in
+
+== options
+# man: center, expand, box, allbox, doublebox, tab(x), linesize(n), delim(xy)
+.TS
+center;
+l l.
+a\011b
+.TE
+.TS
+expand;
+l r.
+a\011b
+.TE
+.TS
+box;
+l l.
+a\011b
+c\011d
+.TE
+.TS
+allbox;
+c c.
+a\011b
+c\011d
+.TE
+.TS
+doublebox, center;
+l l.
+a\011b
+.TE
+.TS
+tab(:);
+l l.
+a:b
+c:d
+.TE
+.TS
+box, linesize(6), tab(/);
+l l.
+a/b
+.TE
+.TS
+delim($$), box;
+l l.
+$x sub 1$\011text
+.TE
+-- case
+step: tbl t.in
+
+== lines
+# man: _ and = as a data line, as an entry, \_ a short line, \Rx repeats; | and || in the format
+.TS
+l | l || r.
+a\011b\011c
+_
+d\011e\011f
+=
+g\011_\011h
+i\011\_\011j
+k\011=\011l
+m\011\Rx\011n
+.TE
+.TS
+box;
+l | c | r
+_ _ _
+l | c | r.
+one\011two\011three
+1\0112\0113
+.TE
+.TS
+l l.
+_
+a\011b
+_
+.TE
+-- case
+step: tbl t.in
+
+== modifiers
+# man: the key letter modifiers: f font, p size, v spacing, w width, e equal width, t top, z zero width, a number for the gap, u
+.TS
+lfB cfI rf(CW).
+bold\011italic\011cw
+.TE
+.TS
+lp8 cp+2 rp-2.
+a\011b\011c
+.TE
+.TS
+lv12 lw(2i) lw10.
+a\011b\011c
+.TE
+.TS
+le ce re.
+a\011bbbbbb\011c
+.TE
+.TS
+lt l
+^ l.
+top\011one
+\011two
+.TE
+.TS
+lz l5 r0 n.
+zero\011gap five\011none\0111.5
+.TE
+.TS
+L R C N A.
+upper\011case\011keys\0111.5\011a
+.TE
+.TS
+lb li lB.
+bold\011italic\011bold
+.TE
+-- case
+step: tbl t.in
+
+== textblock
+# man: T{ ... T} is a text block; several in a line and in a table
+.TS
+l lw(3i).
+key\011T{
+A block of text that is
+set by troff in a diversion.
+T}
+second\011T{
+Another block.
+T}\011
+.TE
+.TS
+box;
+lw(1i) | lw(1i).
+T{
+left block
+T}\011T{
+right block
+T}
+.TE
+-- case
+step: tbl t.in
+
+== tand
+# man: .T& changes the format within a table; troff requests within the data are passed
+.TS
+c s
+l r.
+Title
+a\0111
+.sp
+b\0112
+.T&
+c s
+r l.
+Second title
+3\011c
+.ft B
+4\011d
+.TE
+-- case
+step: tbl t.in
+
+== vspan
+# man: \^ as an entry is a vertical span; the vertical lines of a boxed table with spans
+.TS
+allbox;
+c c c
+l l l.
+a\011b\011c
+tall\011x\011y
+\^\011z\011w
+\^\011\^\011v
+.TE
+.TS
+box;
+c | c s
+^ | c c
+l | n n.
+name\011values
+\011a\011b
+_
+x\0111\0112
+y\01133\01144
+.TE
+-- case
+step: tbl t.in
+
+== macros
+# src: t1.c: -ms and -mm put the macro file in front, -TX is the 1403 mode (no fractional line motions)
+.TS
+box;
+l l.
+a\011b
+_
+c\011d
+.TE
+-- case
+step: tbl -TX t.in
+step: tbl -ms t.in
+step: tbl -mm t.in
+step: tbl -TX -ms t.in
+step: tbl -x t.in
+
+== files
+# src: several files, - is the standard input, a file that is not there
+.TS
+l.
+one
+.TE
+-- two.in
+between
+.TS
+r.
+two
+.TE
+-- case
+step: tbl t.in two.in
+step: tbl two.in - t.in < two.in
+step: tbl nofile
+step: tbl t.in nofile
+
+== errors-options
+# src: t3.c: Misspelled global option, Illegal option
+.TS
+boxes;
+l.
+a
+.TE
+-- ill.in
+.TS
+box foo;
+l.
+a
+.TE
+-- case
+step: tbl t.in
+step: tbl ill.in
+
+== errors-format
+# src: t4.c: the messages of the format lines
+.TS
+l x.
+a
+.TE
+-- nospec.in
+.TS
+.
+a
+.TE
+-- dot.in
+.TS
+l. l
+a
+.TE
+-- widen.in
+.TS
+l l.
+a\011b
+.T&
+l l l.
+a\011b\011c
+.TE
+-- firsts.in
+.TS
+s l.
+a
+.TE
+-- firstv.in
+.TS
+^ l.
+a
+.TE
+-- font.in
+.TS
+lf(ABC) l.
+a
+.TE
+-- psize.in
+.TS
+lp12345 l.
+a
+.TE
+-- psize2.in
+.TS
+lp99 l.
+a
+.TE
+-- vsize.in
+.TS
+lv12345 l.
+a
+.TE
+-- width.in
+.TS
+lw(12345678901234567890123456) l.
+a
+.TE
+-- eof.in
+.TS
+l l
+-- case
+step: tbl t.in
+step: tbl nospec.in
+step: tbl dot.in
+step: tbl widen.in
+step: tbl firsts.in
+step: tbl firstv.in
+step: tbl font.in
+step: tbl psize.in
+step: tbl psize2.in
+step: tbl vsize.in
+step: tbl width.in
+step: tbl eof.in
+
+== errors-data
+# src: t9.c, t5.c, te.c: no data, vertical spanning in the first row, the unexpected end
+.TS
+l.
+.TE
+-- nolines.in
+.TS
+l.
+.sp
+.TE
+-- vfirst.in
+.TS
+l l.
+\^\011a
+b\011c
+.TE
+-- noend.in
+.TS
+l l.
+a\011b
+-- block.in
+.TS
+l l.
+a\011T{
+never ends
+-- case
+step: tbl t.in
+step: tbl nolines.in
+step: tbl vfirst.in
+step: tbl noend.in
+step: tbl block.in
+
+== many
+# src: t4.c too many lines in specification (MAXHEAD 44: 45 format lines), 31 columns (MAXCOL 30), a line of 20 entries
+.TS
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l.
+a
+.TE
+-- cols31.in
+.TS
+l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l.
+a
+.TE
+-- cols20.in
+.TS
+l l l l l l l l l l l l l l l l l l l l.
+1\0112\0113\0114\0115\0116\0117\0118\0119\01110\01111\01112\01113\01114\01115\01116\01117\01118\01119\01120
+.TE
+-- case
+step: tbl t.in
+step: tbl cols31.in
+step: tbl cols20.in

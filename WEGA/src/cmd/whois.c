@@ -779,7 +779,7 @@ register char *s, *p;
 			}
 			return (0);
 		case 0:
-			return (scc == 0);
+			return ((char)(scc == 0));
 		default:
 			if ((c & 0177) != scc)
 				return (0);
