@@ -35,8 +35,11 @@ crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
-e.c e.def: e.y
+# one rule makes both files (a rule with two targets runs twice under make -j)
+e.c: e.y
 	$(YACC) -d e.y ; mv y.tab.c e.c ; mv y.tab.h e.def
+
+e.def: e.c
 
 $(OBJS): e.h e.def
 e.o: bss.c
