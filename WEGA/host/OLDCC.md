@@ -361,6 +361,10 @@ Where a value goes:
   back to the free list with the pair (`ldb rl3,@rr4`: rr4 is free for the next pair; gopt chkfamindvar).
 - v0 `OLD_D2C` (match, allocreg): a name found in a scratch register by fixname is that register, the tree takes it over and
   the register forgets the name (gotscal); not for parameters, and such a copy holds no name.
+  A parameter is taken over only in the register the value is wanted in (match, LTYPE): the node then has no name any
+  more, so an operator works on it in place (troff storeline `findr(c>>BYTE)`: `ldb rl7,rh7; extsb r7`; 2026-12-07:
+  until then the node kept its name, setbin asked for a scratch node again and again and codgen stopped with
+  "expression causes compiler loop").
   So does a scratch register a store goes through (`p->m = x` at offset 0, `*p = x`; segmented the pair and its words): the
   next statement loads the pointer again (vc /lib/gopt addallist, initallist, mkhash, mkdomtree: `ldl rr2,_alast`); the shipped
   codgen keeps the name (only an `inc r3,#n` for a nonzero offset loses it). Neutral on cas, the models and the bench.

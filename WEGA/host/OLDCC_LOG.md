@@ -3153,3 +3153,21 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
 - Still open there, register choices no rule explains yet: eqn funny (`div rr6` for ours rr4), shift2 (`(effps2*6)/2` in
   rr2 and rr0 for ours rr0 and rr4), paren (a parameter compared in r7, ours in its frame home), move (the reverse: a
   parameter from its home behind `?:`), setsize of both (`lda r7,1(r7)` for `p+1`), neqn integral.
+
+## 2026-12-07: a parameter worked on in its own register (troff)
+
+- troff (07/26/82, V7's sources) did not compile with ccv0: n7.c storeline `findr(c>>BYTE)` stopped with "expression
+  causes compiler loop". The smallest case: `d(c,w){ findr(c>>8); }`: the first parameter, changed by an operator and
+  passed as the first argument (r7 into r7). `findr(w>>8)`, `findr(1, c>>8)` compile. ccv0a the same; ccv0p and ccv1
+  compile it (they forget the parameter registers in front of the arguments). Every older build of ccv0 had it.
+- The original: `ldb rl7,rh7; extsb r7; call findr`: the operator works in the register of the parameter.
+- Traced (a print in match, taken out again): RS has only its rewrite template; setbin wants the left operand as a scratch
+  node (istnode: no parameter, OLD_D3K) and orders it; the LTYPE rule of OLD_D2C (a parameter already in the register the
+  value is wanted in is taken as it is: symdrop, MDONE) leaves the node as it was, with its name; setbin asks again.
+- Fix (match3.c, the rule of OLD_D2C with OLD_D3K: v0, v0a, v0p): the node loses its name there (`p->in.sname = 0`): it
+  is the value, no parameter any more. The parameter is loaded again from its frame home behind the call, as before.
+- checkall -b ALL OK; the open programs of ccv0 (m4, sdiff, prof, units, eqn, neqn) byte for byte as before; v0p models
+  cparse 179, codgen 209, popt 73 strictly equal; bench of v0 167 of 175, 139 lines, unchanged.
+- troff with it: every module compiles; 209 of 228 functions equal masked (the rest: the parameters of the first
+  statements from their frame homes, register choices; the data and bss order not looked at yet).
+

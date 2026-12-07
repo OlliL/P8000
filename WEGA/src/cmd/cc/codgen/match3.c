@@ -233,6 +233,9 @@ match(p, cookie)
 		if (p->in.op == REG && (cookie & STAREG) && (rstatus[p->tn.rval] & STAREG) && p->in.type != LONG && p->in.type != ULONG &&
 		    p->in.sname && p->in.sname->sclass == PARAM && (p->in.rall & ~MUSTDO) == p->tn.rval) {
 			symdrop(p->tn.rval);
+			/* the node is the value now, no parameter: an operator works on it in place (troff storeline findr(c>>BYTE):
+			   ldb rl7,rh7; extsb r7; setbin asked for a scratch node again and again: "expression causes compiler loop") */
+			p->in.sname = 0;
 			return MDONE;
 		}
 #endif
