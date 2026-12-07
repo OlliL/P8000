@@ -1,4 +1,4 @@
-# 172 dc and ex: the PLZ order and the names the table lacks
+# 172 dc, ex and neqn: the PLZ order and the names the table lacks
 
 ## Status
 
@@ -8,8 +8,8 @@ PLZ/SYS included, 170)
 ## Goal
 
 /bin/dc from the System III sources (dc.c split into dc1.c and dc2.c as WEGA has them, dc.h as System III) and /bin/ex
-(edit, vi, view) without exbss.c (the BSD headers define the variables) with the old cas `-H`, byte-identical; or the
-proof that one of them keeps the order of its declarations.
+(edit, vi, view) without exbss.c (the BSD headers define the variables) and /usr/bin/neqn without bss.c, with the old cas
+`-H`, byte-identical; or the proof that one of them keeps the order of its declarations.
 
 ## Done when
 
@@ -19,6 +19,9 @@ proof that one of them keeps the order of its declarations.
   measurement that excludes it (pkill must lie behind nb: 7 bytes of nb differ without exrecbss.c, 2026-12-04).
 - ex: exbss.c gone, `-H` in the rules of ex/Makefile (the CCV0A lines), /bin/ex and its links byte-identical; or the
   measurement that excludes it, and exbss.c stays.
+- neqn: src/cmd/text/neqn.d/bss.c and its `#include` in e.y gone, `$(PLZ)` back in neqn.d/Makefile (the rule of the
+  objects), the commons of /usr/bin/neqn in place by `-H` alone (`_yyv` behind `_lp`, `_keytbl` behind `_sp`; Known);
+  or the measurement that excludes it, and bss.c stays.
 
 ## Read first
 
@@ -46,6 +49,14 @@ proof that one of them keeps the order of its declarations.
   .comm of odes is name 26 of the .s). Not the name on 471: any identifier of sdiff.c, a libc name, an identifier of the
   System III sources (searched), any place of the .comm of odes further down the .s (simulated). A third witness of the
   same kind as `_dummy` of dc (500) and the places of ex.
+- neqn (v0, 07/82; 2026-12-07): with -H every common but two in place. `_yyv` of e.o (hash 471, the slot free in the
+  model) takes 471, in front of `_lp` (501); the original has it behind `_lp` and in front of `_dbg` (1160): slot 518,
+  so slot 471 is taken when `_yyv` is entered: the same slot as for `_odes` of sdiff (two programs, two modules, one
+  slot: a name of the table itself, not of the module). `_keytbl` of lex.o (hash 347; 347 RH2, 394 DIV taken) takes
+  441, in front of `_sp` (515); the original has it behind `_sp` and in front of `_token` (1505): slot 535, the chain
+  347, 394, 441, 488, 535 with `_delim` (hash 347 too) on one of 441 and 488, so the other one is taken as well.
+  Taken slots so far: 471 (twice), 500 (dc), 441 or 488.
+  Until then bss.c (included by e.y in front of e.h) sets the order and neqn is built without `-H` (owner, 2026-12-07).
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.
 

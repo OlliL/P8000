@@ -94,7 +94,7 @@ shipped:
 		pstat) X="SCC=scc SCCVK=scc LIBC=/lib/slibc.a" ;; \
 		cc/gopt) X="SCC=scc SLD=sld LIBC=/lib/slibc.a" ;; \
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
-		cc/cpp|cc/cparse|cc/codgen|cc/popt|cc|dc|ed|bc|m4|error|ld|sh|csh|units|sed|ctags) X="LIBC=/lib/libc.a" ;; \
+		cc/cpp|cc/cparse|cc/codgen|cc/popt|cc|dc|ed|bc|m4|error|ld|sh|csh|units|sed|ctags|text) X="LIBC=/lib/libc.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \
 		acct) X="LIBC=/lib/libc.a" ;; \
 		backend) X="LIBC_V17=/lib/libc.a" ;; \

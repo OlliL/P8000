@@ -1,0 +1,733 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/neqn",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "yyparse": {
+   "file": "e.y",
+   "orig": "0x0042",
+   "size_orig": 1452,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e16",
+    "0x1006"
+   ],
+   "note": "e.y includes bss.c in front of e.h: the commons of the program in the order of the original, set by hand (the order of the PLZ assembler, the old cas -H, but for _yyv, which the original has behind _lp, and _keytbl, behind _sp: increment 172); neqn is built without -H",
+   "symptoms": [
+    "S-DATA-BSS",
+    "S-ODD-FORM"
+   ]
+  },
+  "diacrit": {
+   "file": "diacrit.c",
+   "orig": "0x05ee",
+   "size_orig": 296,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "eqnbox": {
+   "file": "eqnbox.c",
+   "orig": "0x0716",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "setfont": {
+   "file": "font.c",
+   "orig": "0x0832",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "font": {
+   "file": "font.c",
+   "orig": "0x0896",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "fatbox": {
+   "file": "font.c",
+   "orig": "0x0938",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "globfont": {
+   "file": "font.c",
+   "orig": "0x098c",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x151c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "fromto": {
+   "file": "fromto.c",
+   "orig": "0x09f2",
+   "size_orig": 654,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "funny": {
+   "file": "funny.c",
+   "orig": "0x0c80",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "integral": {
+   "file": "integral.c",
+   "orig": "0x0d3e",
+   "size_orig": 102,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: behind `p1 != 0 && p2 != 0` the original passes p2 in r5 as it came, ccv0 loads it again from its frame home (ld r5,0(r15), 4 bytes more); typed parameters, `p1 && p2`, the negated ||, braces do not change it; only gotos in place of the && do (not taken). A codgen question (owner).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "setintegral": {
+   "file": "integral.c",
+   "orig": "0x0da4",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "io.c",
+   "orig": "0x0df4",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "eqnexit": {
+   "file": "io.c",
+   "orig": "0x0e08",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0df4",
+    "0x137a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "eqn": {
+   "file": "io.c",
+   "orig": "0x0e16",
+   "size_orig": 410,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0df4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getline": {
+   "file": "io.c",
+   "orig": "0x0fb0",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e16",
+    "0x1006"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "inline": {
+   "file": "io.c",
+   "orig": "0x1006",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e16"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "putout": {
+   "file": "io.c",
+   "orig": "0x10a2",
+   "size_orig": 240,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "max": {
+   "file": "io.c",
+   "orig": "0x1192",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "oalloc": {
+   "file": "io.c",
+   "orig": "0x11a2",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1006"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ofree": {
+   "file": "io.c",
+   "orig": "0x11e2",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1006"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setps": {
+   "file": "io.c",
+   "orig": "0x11f0",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1352",
+    "0x2cb6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "nrwid": {
+   "file": "io.c",
+   "orig": "0x120e",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setfile": {
+   "file": "io.c",
+   "orig": "0x1234",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e16"
+   ],
+   "note": "the label sv: in front of `svargv = argv`: the original loads argv from its frame home behind `svargc = --argc`",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "yyerror": {
+   "file": "io.c",
+   "orig": "0x1350",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "init": {
+   "file": "io.c",
+   "orig": "0x1352",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e16",
+    "0x1006"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "error": {
+   "file": "io.c",
+   "orig": "0x137a",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0fb0",
+    "0x11a2",
+    "0x1234",
+    "0x141c",
+    "0x14d6",
+    "0x1736",
+    "0x181c",
+    "0x18f0",
+    "0x1970",
+    "0x19b2",
+    "0x19be",
+    "0x1a10"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "gtc": {
+   "file": "lex.c",
+   "orig": "0x141c",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e16",
+    "0x0fb0",
+    "0x151c",
+    "0x1736",
+    "0x181c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pbstr": {
+   "file": "lex.c",
+   "orig": "0x14d6",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x151c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "yylex": {
+   "file": "lex.c",
+   "orig": "0x151c",
+   "size_orig": 538,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getstr": {
+   "file": "lex.c",
+   "orig": "0x1736",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x098c",
+    "0x151c",
+    "0x18f0",
+    "0x2cb6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "cstr": {
+   "file": "lex.c",
+   "orig": "0x181c",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x18f0",
+    "0x19be"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "define": {
+   "file": "lex.c",
+   "orig": "0x18f0",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x151c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "strsave": {
+   "file": "lex.c",
+   "orig": "0x1970",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x18f0"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "include": {
+   "file": "lex.c",
+   "orig": "0x19b2",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x151c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "delim": {
+   "file": "lex.c",
+   "orig": "0x19be",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x151c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lookup": {
+   "file": "lookup.c",
+   "orig": "0x1a10",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x151c",
+    "0x18f0",
+    "0x1ac2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "init_tbl": {
+   "file": "lookup.c",
+   "orig": "0x1ac2",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0e16"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mark": {
+   "file": "mark.c",
+   "orig": "0x1b34",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lineup": {
+   "file": "mark.c",
+   "orig": "0x1b6c",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "column": {
+   "file": "matrix.c",
+   "orig": "0x1ba4",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "matrix": {
+   "file": "matrix.c",
+   "orig": "0x1c20",
+   "size_orig": 696,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "move": {
+   "file": "move.c",
+   "orig": "0x1ed8",
+   "size_orig": 180,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: `a = VERT((amt+49)/50)`: the original keeps the quotient in r1 and multiplies in a new pair (ld r3,r1; mult rr2,#20), ccv0 multiplies in rr0 (lda r2,49(r6); ld r1,r2; mult rr0,#20); `(n) * 20`, the two statements `a = ...; a *= 20` (stores a in between) do not give it. A codgen question (owner).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "boverb": {
+   "file": "over.c",
+   "orig": "0x1f8c",
+   "size_orig": 362,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "paren": {
+   "file": "paren.c",
+   "orig": "0x20f6",
+   "size_orig": 880,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "brack": {
+   "file": "paren.c",
+   "orig": "0x2466",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lpile": {
+   "file": "pile.c",
+   "orig": "0x24a6",
+   "size_orig": 896,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "bshiftb": {
+   "file": "shift.c",
+   "orig": "0x2826",
+   "size_orig": 368,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "shift": {
+   "file": "shift.c",
+   "orig": "0x2996",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "shift2": {
+   "file": "shift.c",
+   "orig": "0x29c4",
+   "size_orig": 532,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setsize": {
+   "file": "size.c",
+   "orig": "0x2bd8",
+   "size_orig": 90,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: `atoi(p+1)`: the original has lda r7,1(r7), ccv0 inc r7,#1 (4 bytes, twice); &p[1], 1+p, casts, char p[] give inc, a register p gives lda r7,1(r14). A codgen question (owner).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "size": {
+   "file": "size.c",
+   "orig": "0x2c32",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "globsize": {
+   "file": "size.c",
+   "orig": "0x2cb6",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x151c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "sqrt": {
+   "file": "sqrt.c",
+   "orig": "0x2d44",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ]
+  },
+  "text": {
+   "file": "text.c",
+   "orig": "0x2dde",
+   "size_orig": 378,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trans": {
+   "file": "text.c",
+   "orig": "0x2f58",
+   "size_orig": 804,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "shim": {
+   "file": "text.c",
+   "orig": "0x327c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "roman": {
+   "file": "text.c",
+   "orig": "0x329a",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "name4": {
+   "file": "text.c",
+   "orig": "0x3302",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

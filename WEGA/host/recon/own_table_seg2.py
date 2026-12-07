@@ -60,7 +60,9 @@ def main():
     fj = json.load(open(CFG.FINDINGS)) if os.path.exists(CFG.FINDINGS) else {
         'schema': 'functions: name -> orig (SEG:OFFSET), size_orig (to the next start), status (open, exact), kind (proven: a call '
                   'target; candidate: after an unconditional ret/jump, no jump reaches it), module (a guess unless noted), '
-                  'note (by hand: an odd source form, a guessed name, dead code).',
+                  'note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, '
+                  'what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, '
+                  '["S-EXPR-FOLD", "S-ODD-FORM"]; host/tools/symptoms.py).',
         'compiler': '?', 'binary': '/' + CFG.ORIG_BIN, 'functions': {}}
     have = {f['orig'] for f in fj['functions'].values()}
     for n, (sg, pc) in enumerate(starts):
@@ -70,7 +72,8 @@ def main():
         if key in have:
             continue
         fj['functions']['f%d_%04x' % (sg, pc)] = {'orig': key, 'size_orig': end - pc, 'status': 'open',
-                                                   'kind': 'proven' if (sg, pc) in proven else 'candidate'}
+                                                   'kind': 'proven' if (sg, pc) in proven else 'candidate',
+                                                   'note': '', 'symptoms': []}
     json.dump(fj, open(CFG.FINDINGS, 'w'), indent=1)
     print('%d functions (%d proven)' % (len(fj['functions']), len(proven)))
 

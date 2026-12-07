@@ -256,7 +256,8 @@ Cause: cparse folds a cast of an integer constant to a pointer only in optim (`O
 Remedy:
   1. A pointer cast in the chain keeps the constant: `-(long)(char *)sizeof(x)` (login utscan), `ctob((long)(char *)USIZE)`.
   2. `(rv >> 8) - 1 + 1` keeps the zero addend (usable, OLD_D23).
-  3. `braslist[i & 0177777]` keeps the difference of two arrays (more re_exec); a constant switch
+  3. `braslist[i & 0177777]` keeps the difference of two arrays (more re_exec); `eht[i]-ebase[i & 0177777]` the difference
+     of two array elements at one index, which is folded to 0 as well (neqn, ten places; KNOWLEDGE.md quirks of /bin/cc); a constant switch
      `switch (sizeof(x))` keeps the load of its value (cas igetaddr, putrow).
   4. `t == STRTY ? (int)dimtab[s+1] : 0` (the conversion in the then arm; cparse instk); if/else in place of `?:` for
      constants written to the frame (`ld 8(r15),#1`, `clr`; codgen); `return (a && b)` gives the `ldk r2,#0` of the

@@ -1,10 +1,10 @@
-# text: the nroff/troff support files of System III (usr/src/cmd/text): the macro packages (macros.d) and the terminal driving
-# tables (roff.d/terms.d). The files are the ones of the WEGA root, except where System III makes them from sources (the tables).
+# text: the text subsystem of System III (usr/src/cmd/text): the macro packages (macros.d), the terminal driving
+# tables (roff.d/terms.d) and neqn (neqn.d). The files are the ones of the WEGA root, except where System III makes them from sources (the tables).
 #
-#   make install PREFIX=dir    install below dir/usr/lib
+#   make install PREFIX=dir    install below dir/usr/lib and dir/usr/bin
 
 PREFIX = /
-SUBDIRS = macros.d roff.d shells.d
+SUBDIRS = macros.d roff.d shells.d neqn.d
 
 all:
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done

@@ -4,7 +4,7 @@
 Reads the inventory JSON (inventory.py) and enters every function start of the own code (0 .. progcfg OWN_LIM; the libc
 follows, see host/recon/libc.py walk) in findings.json of the tools directory: name f<entry> until it is named (rename.py),
 orig, size_orig (to the next start), status open, kind (proven: a call target; candidate: a start after ret or a jump),
-callers. Functions already in findings.json (by orig) are kept as they are.
+callers, and the two fields written by hand, empty: note and symptoms (the entries of host/SYMPTOMS.md). Functions already in findings.json (by orig) are kept as they are.
 """
 import json
 import os
@@ -17,7 +17,8 @@ LIBC = CFG.OWN_LIM
 OUT = CFG.FINDINGS
 fj = json.load(open(OUT)) if os.path.exists(OUT) else {
     'schema': 'functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, '
-              'a guessed name, dead code).',
+              'a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the '
+              'entries of host/SYMPTOMS.md the note belongs to, ["S-EXPR-FOLD", "S-ODD-FORM"]; host/tools/symptoms.py).',
     'compiler': '?', 'binary': '/' + CFG.ORIG_BIN, 'functions': {}}
 have = {int(f['orig'], 16) for f in fj['functions'].values()}
 src = sys.argv[1]
@@ -36,7 +37,8 @@ for i, s in enumerate(own):
     e = own[i + 1] if i + 1 < len(own) else LIBC
     fj['functions']['f%04x' % s] = {'file': '', 'orig': '0x%04x' % s, 'size_orig': e - s, 'status': 'open',
                                    'kind': 'proven' if s in proven else 'candidate',
-                                   'callers': ['0x%04x' % c for c in sorted(set(callers.get(s, [])))]}
+                                   'callers': ['0x%04x' % c for c in sorted(set(callers.get(s, [])))],
+                                   'note': '', 'symptoms': []}
     new += 1
 json.dump(fj, open(OUT, 'w'), indent=1)
 open(OUT, 'a').write('\n')

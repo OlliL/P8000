@@ -59,7 +59,7 @@ corpus runs.
       small for D1 and D12, etc/update): the date of its SCCS line names the version, the neighbours are measured.
    4. **compare/NAME/.** `progcfg.py` (NAME, ORIG, OWN_LIM, ORIG_LIM when stripped, CC; for a segmented program SEG and CC by
       hand, `compare/sld` is the pattern), the inventory (`inventory.py`, kept in `tmp/tmp/NAME/inv.json`) and the first
-      `findings.json` (`own_table.py`: every function start `f<entry>` with orig, size_orig, status open). Names later with `rename.py`.
+      `findings.json` (`own_table.py`: every function start `f<entry>` with orig, size_orig, status open, and the two fields written by hand, empty: `"note": ""` and `"symptoms": []`, the entries of `SYMPTOMS.md` the note belongs to, an odd form that fits with `S-ODD-FORM` beside its cause). Names later with `rename.py`.
    5. **Library and OWN_LIM.** The work with the libc and its tool `host/recon/libc.py` (walk, place, cut, fit, table,
       groups) are described in `host/recon/README.md`, chapter "Work with the libc"; the rules here. The walk of `host/recon/libc.py walk` over every `src/lib/libc-vN.a` and the shipped `/lib/libc.a`: the libc
       starts at the first member of at least 32 bytes (with the members right before it); the best library covers the most
