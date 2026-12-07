@@ -170,7 +170,11 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] troffv7 (42446, E711) -> [V7](#v7) -- exact: the same sources with t6.c, t10.c, tab3.c, without NROFF and BIG, ni.c 1.2; casefp: struct s_exec and an lseek to 26 (quirk: the font tables lie at 40); ccvm, libc-v9, crt0 3.2 09/09/83, ld -i; corpus 13/13
 - [ ] troff (42600, E711) -> [V7](#v7) -- partial: V7 troff with the WEGA sccsids 1.1 07/26/82 in src/cmd/text/troff.d (the build before troffv7: setret, main without register i, j, casefp with struct s_exec already there); ccv0 ($(PLZ), oldv7; since the fix of codgen of 2026-12-07 for a parameter worked on in its own register), libc-v1, ld -i; labels for parameters from their frame homes (mesg, findr, hseg, setfield, roman, abc, getcw), ptps written as the original computes (quirk); 218 of 229 functions equal masked; open: 11 functions (codgen: register choices; owner) and the order of the commons (bss 7170 for 7168; increment 172); corpus 13/13; the shipped build has dilook in steps under SHIPPED (the shipped cc, as ccv1 and later, loses the column index of
   `t[..][(j = ..)/2]`; nroffv7 and troffv7 keep that fault of their ccvm: KNOWLEDGE.md, /lib/codgen)
-- [ ] awk (50302, E711) -> [V7](#v7)
+- [ ] awk (50302, E711) -> [V7](#v7) -- partial: V7 awk (not System III's) with the WEGA sccsids 1.1 03/11/83 in src/cmd/awk
+  (getsval prints a whole number with %.20ld), proctab.o in front of awk.g.o; ccv1 (oldv7), libm, libc-v6 with 15 members
+  added, popen 0_3 cut from awk (owner 2026-12-07); sizes equal, 108 of 112 functions equal masked; open: scratch
+  registers in relop, assign, instat and a frame word of cgotofn (clusters K1, K2); corpus 9/9 shipped (usage: the
+  *NR of a null pointer fixed under SHIPPED)
 - [ ] nroff (55202, E711) -> [V7](#v7) -- partial: not V7 but the nroff of System III (nroff: 1.115) with the WEGA
   sccsids 2.1 07/08/83 in src/cmd/text/roff.d (setret, a printf in main, suftab.o linked as dead data); ccvm, libc-v9 with abs
   added (owner 2026-12-07), crt0 3.2 07/08/83; 182 of 223 functions equal masked; open: the v_* registers (HASH of a

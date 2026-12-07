@@ -1,0 +1,111 @@
+# The cases of the corpus of awk (compare/awk/corpus.py); the format: host/recon/casefile.py. man = the awk page of V7
+# (usr/man/man1/awk.1 of WEGA), src = src/cmd/awk (V7 awk). The programs are files (-f) where quoting would be hard.
+
+== fields
+# man: $0 the record, $1 .. the fields, NF, NR; -F sets the field separator; print with a comma uses OFS
+alpha beta gamma
+one two
+x:y:z
+-- case
+step: awk '{print NR, NF, $1}' t.in
+step: awk '{print $NF}' t.in
+step: awk -F: '{print $2}' t.in
+step: awk '{print $2 $1}' t.in
+step: awk 'END {print NR}' t.in
+
+== pattern
+# man: a regular expression, a relation, && || !, a range pattern p1, p2; BEGIN and END
+apple 3
+banana 10
+cherry 7
+date 1
+-- case
+step: awk '/an/' t.in
+step: awk '$2 > 5' t.in
+step: awk '$2 > 5 && $1 ~ /^c/' t.in
+step: awk '!/a/' t.in
+step: awk '/banana/,/cherry/ {print $1}' t.in
+step: awk 'BEGIN {print "start"} END {print "end"}' t.in
+step: awk '$1 < "c"' t.in
+
+== arith
+# man: + - * / %, ++ --, += ..., the built-in functions length, sqrt, log, exp, int; a number printed (getsval:
+# a whole number with %.20ld, else OFMT %.6g)
+3 4
+10 3
+2.5 0
+-- prog
+{ x = $1 + $2; y = $1 * $2; print x, y, $1 - $2, $1 % 3 }
+{ n++; s += $1 }
+END { print n, s, s / n, int(7.9), length("abcd"); print sqrt(16), exp(0), log(1), 1e6, 0.1 + 0.2 }
+-- case
+step: awk -f prog t.in
+
+== strings
+# man: substr, index, split, sprintf, string concatenation, comparison of strings and numbers
+hello world
+-- prog
+{ print substr($1, 2, 3), index($0, "wor"), length }
+{ n = split("a:b:c", arr, ":"); print n, arr[1], arr[3] }
+{ s = sprintf("%5s|%-5s|%d", "ab", "cd", 42); print s }
+{ printf("%s-%s\n", $2, $1) }
+{ if ("10" < "9") print "string compare"; if (10 < 9) print "number"; else print "numeric" }
+-- case
+step: awk -f prog t.in
+
+== control
+# man: if else, while, for, for (i in a), break, continue, next, exit; arrays (one END: a second is a syntax error in V7)
+a 1
+b 2
+a 3
+c 4
+-- prog
+{ sum[$1] += $2 }
+$1 == "c" { next }
+{ i = 0; while (i < 3) { i++; if (i == 2) continue; printf("%d ", i) } print "" }
+END { for (k in sum) n++; print n, sum["a"], sum["b"]; for (i = 0; i < 10; i++) { if (i == 3) break; }; print i; exit; print "not reached" }
+-- case
+step: awk -f prog t.in
+
+== vars
+# man: FS, OFS, ORS, NR, OFMT set in BEGIN; output to a file (>, >>) and to a command (|)
+1,2,3
+4,5,6
+-- prog
+BEGIN { FS = ","; OFS = "-"; ORS = ";\n" }
+{ print $1, $3 }
+{ print $2 > "out" }
+{ print $1 | "cat" }
+-- case
+step: awk -f prog t.in
+host: cat out
+
+== files
+# src: the file arguments, a missing file ("can't open file"), the standard input with no file
+x
+-- case
+step: awk '{print FILENAME, $0}' t.in t.in
+step: awk '{print}' nofile
+stdin: t.in
+step: awk '{print "in:", $0}'
+
+== errors
+# src: "syntax error", "newline in string", "division by zero", an illegal reference to an array, a missing -f file
+x
+-- nl
+{ print "abc
+}
+-- case
+step: awk '{print $1' t.in
+step: awk -f nl t.in
+step: awk '{print 1/0}' t.in
+step: awk '{x[1] = 1; print x}' t.in
+step: awk -f nofile t.in
+
+== usage
+# src main.c: no program; error() prints the record number from *NR, but NR is still the null pointer (syminit comes
+# later): the original reads the bytes at address 0 (host/KNOWLEDGE.md, quirks); the shipped build tests NR first
+x
+-- case
+step: awk
+fixed: output ' record number 3.496018e-310\n' ''

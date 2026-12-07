@@ -303,6 +303,7 @@ sed
 neqn
 eqn
 tbl
+awk
 nroff
 nroffv7
 troffv7

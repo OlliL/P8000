@@ -80,7 +80,10 @@
 #              icheck (03/11/83, the day of chgrp and chown: atol 0_1 behind atoi, l3 0_2 behind isatty added; the 16
 #              other users stay identical; owner 2026-11-30); datem (03/03/83, the day of date and mount: clrerr behind
 #              flsbuf added; the other users stay identical; owner 2026-11-30); id (05/05/83): getgid, getegid in
-#              front of getuid, geteuid behind it (no other v6 user links them; 2026-12-06)
+#              front of getuid, geteuid behind it (no other v6 user links them; 2026-12-06); awk (03/11/83, the day of icheck
+#              and chown: popen 0_3 (cut from awk), fltioc 0_3 in front of rdwr, fdopen 0_3, scanf, doscan 0_1 behind fopen, ungetc, atof, ecvt,
+#              pow10 behind gets, getlogin 0_1 behind getenv, ttyslot 0_1 behind sleep, tolower behind stty, rindex 0_1
+#              behind strlen, dup2 behind creat, pipe behind pause added; owner 2026-12-07)
 #   libc-v7.a  cparse, scparse, find (10/83); upkeep (11/22/83: system 0_3 (0_1.c), scanf 0_2, doscan 0_4 (0_1.c with
 #              the stdio.h of oldv7), clrerr 0_1, calloc 0_3 (0_1.c), mktemp 0_2, qsort 0_3 (0_2 without foo2, owner
 #              2026-12-01), tolower 0_2, all ccv0p; abort, access, chown, getpid, unlink; the other users and the old
@@ -250,18 +253,18 @@ LIBv5 = freopen/0_1.o fseek/0_2.o ftell/0_2.o rdwr/0_3.o fopen/0_1.o printf/0_5.
 ../libc-v5.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv5)
 
-LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o getpwnam/0_1.o getpwent/0_1.o fgets/0_1.o ../libc/build/nonseg/rew.o rdwr/0_2.o \
-	 getopt/0_1.o fputc/0_1.o ../libc/build/nonseg/freopen.o fputs/0_2.o ../libc/build/nonseg/fopen.o printf/0_6.o doprnt/0_6.o \
-	 ../libc/build/nonseg/ffltioc.o gets/0_1.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o ../libc/build/nonseg/clrerr.o endopen/0_2.o findiop/0_1.o \
-	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o getenv/0_2.o perror/0_2.o \
-	 ../libc/build/nonseg/sleep.o ttyname/0_2.o atoi/0_2.o atol/0_1.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
-	 length/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o ../libc/build/nonseg/fakcu.o ../libc/build/nonseg/isatty.o l3/0_2.o nlist/0_1.o qsort/0_1.o ../libc/build/nonseg/stty.o strcat/0_1.o strncat/0_1.o strrchr/0_2.o \
-	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o ../libc/build/nonseg/access.o \
+LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o getpwnam/0_1.o getpwent/0_1.o fgets/0_1.o ../libc/build/nonseg/rew.o popen/0_3.o fltioc/0_3.o rdwr/0_2.o \
+	 getopt/0_1.o fputc/0_1.o ../libc/build/nonseg/freopen.o fputs/0_2.o ../libc/build/nonseg/fopen.o fdopen/0_3.o ../libc/build/nonseg/scanf.o doscan/0_1.o printf/0_6.o doprnt/0_6.o \
+	 ../libc/build/nonseg/ffltioc.o gets/0_1.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ../libc/build/nonseg/ecvt.o ../libc/build/nonseg/pow10.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o ../libc/build/nonseg/clrerr.o endopen/0_2.o findiop/0_1.o \
+	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o \
+	 ../libc/build/nonseg/sleep.o ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o atol/0_1.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
+	 length/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o ../libc/build/nonseg/fakcu.o ../libc/build/nonseg/isatty.o l3/0_2.o nlist/0_1.o qsort/0_1.o ../libc/build/nonseg/stty.o ../libc/build/nonseg/tolower.o strcat/0_1.o strncat/0_1.o strrchr/0_2.o \
+	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o rindex/0_1.o ../libc/build/nonseg/access.o \
 	 ../libc/build/nonseg/alarm.o ../libc/build/nonseg/strchr.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
+	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup2.o \
 	 ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fcntl.o ../libc/build/nonseg/getgid.o ../libc/build/nonseg/getegid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/geteuid.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o \
 	 ../libc/build/nonseg/ftime.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/link.o \
-	 ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mount.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
+	 ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mount.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o \
 	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/stime.o \
 	 ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/uname.o ../libc/build/nonseg/unlink.o \
 	 ../libc/build/nonseg/wait.o ../libc/build/nonseg/utime.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o

@@ -128,6 +128,12 @@
 /cc/popt/build/*/spopt
 /ctags/ctags
 /ctags/ftags.c
+/awk/awk
+/awk/awk.g.c
+/awk/awk.lx.c
+/awk/proctab.c
+/awk/proc
+/awk/proctok.c
 /sed/sed
 /text/neqn.d/neqn
 /text/eqn.d/eqn

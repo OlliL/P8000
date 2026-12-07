@@ -65,7 +65,7 @@ install: all
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) install PREFIX=$(PREFIX) ; cd .. ; done
 
 clean:
-	rm -f suftabmake suftab a.out nroff bldtab nrtab.dt rqtab.dt *.o crt0-nroff.s
+	rm -f suftabmake suftab a.out nroff bldtab nrtab.dt rqtab.dt $(NOBJS) crt0-nroff.o crt0-nroff.s
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) clean ; cd .. ; done
 
 .PHONY: all install clean
