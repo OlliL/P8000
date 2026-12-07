@@ -1,4 +1,4 @@
-# mmchek.d: /usr/bin/mmchek, the mm and eqn checker of the text subsystem (System III usr/src/cmd/text/mmchek: chekl.l,
+# mmchek: /usr/bin/mmchek, the mm and eqn checker of the text subsystem (System III usr/src/cmd/text/mmchek: chekl.l,
 # chekmain.c; mmchek.src 1.1, chekmain.c 1.1 08/19/83); lex, the shipped cc, libl, libc-v8; compare/mmchek/findings.json.
 #
 #   make                       build ./mmchek

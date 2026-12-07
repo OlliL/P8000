@@ -1,5 +1,5 @@
 # The cases of the corpus of mmchek (compare/mmchek/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/mmchek.1,
-# src = src/cmd/text/mmchek.d/chekl.l (the rules) and chekmain.c (the files). The default step: mmchek t.in.
+# src = src/cmd/text/mmchek/chekl.l (the rules) and chekmain.c (the files). The default step: mmchek t.in.
 
 == clean
 # man: a document without errors: only the line count

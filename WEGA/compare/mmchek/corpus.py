@@ -1,4 +1,4 @@
-"""Corpus of mmchek (host/recon/corpusrun.py): the original /usr/bin/mmchek against the build (src/cmd/text/mmchek.d: System III
+"""Corpus of mmchek (host/recon/corpusrun.py): the original /usr/bin/mmchek against the build (src/cmd/text/mmchek: System III
 chekl.l and chekmain.c; lex, the shipped cc, libl, libc-v8), on the cases of compare/mmchek/tests.txt (host/recon/casefile.py):
 the man page (mmchek.1) and every message of chekl.l and chekmain.c."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'mmchek'
 ORIG = 'usr/bin/mmchek'
 PROG = 'mmchek'
-CANDIDATES = {'wega': 'src/cmd/text/mmchek.d/mmchek'}
+CANDIDATES = {'wega': 'src/cmd/text/mmchek/mmchek'}
 TIMEOUT = 60
 
 
