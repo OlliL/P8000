@@ -378,10 +378,16 @@ def check_dskconv(path):
     return None
 
 
-def convert(dskconv, raw, ext):
-    """RAW (720 KB, 80x2x9x512) -> .cqm or .td0 beside it; -> error text or None."""
+def convert(dskconv, raw, ext, fmt="ibm720"):
+    """RAW -> .cqm or .td0 beside it; fmt is a libdsk format name: ibm720 (720 KB floppies) or p8000udos (libdskrc in this
+    directory: 80x2x16x256, the start disk); -> error text or None."""
     out = raw[:-3] + ext
-    r = subprocess.run([dskconv, "-format", "ibm720", raw, out, "-otype", CONV[ext]], capture_output=True, text=True)
+    if os.path.exists(out):
+        os.remove(out)
+    with tempfile.TemporaryDirectory() as home:	# libdsk reads the formats of its user from $HOME/.libdskrc
+        shutil.copy(os.path.join(HERE, "libdskrc"), os.path.join(home, ".libdskrc"))
+        r = subprocess.run([dskconv, "-format", fmt, raw, out, "-otype", CONV[ext]], capture_output=True, text=True,
+                           env=dict(os.environ, HOME=home))
     if r.returncode or not os.path.isfile(out):
         return "%s: dskconv failed: %s" % (os.path.basename(out), (r.stdout + r.stderr).strip())
     return None

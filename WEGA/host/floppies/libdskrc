@@ -1,0 +1,14 @@
+[p8000udos]
+Description=P8000 UDOS 640k
+Sidedness=Alt
+Cylinders=80
+Heads=2
+Sectors=16
+SecBase=1
+SecSize=256
+DataRate=SD
+RWGap=42
+FmtGap=82
+FM=N
+Multitrack=Y
+SkipDeleted=Y

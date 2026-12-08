@@ -200,12 +200,12 @@ class Disk(Image):
                 return da
         return None
 
-    def add_entry(self, name, da):
+    def add_entry(self, name, da, secret=False):
         """the name into the directory (at the end of the last record that has room, else a new record): the address of
         the directory record"""
         d = self.sector(DIR_DESC)
         nb = name.encode('latin-1')
-        ent = bytes([len(nb)]) + nb + bytes(da)
+        ent = bytes([len(nb) | (0x80 if secret else 0)]) + nb + bytes(da)
         for a in self.records(d):
             r = bytearray(self.sector(a))
             i = 0
@@ -218,9 +218,12 @@ class Disk(Image):
                 return a
         raise OSError(0xD3, 'disk full (directory)')
 
-    def write_file(self, name, ftype, rl, data, count, date, filler=b'\x00\xff', props=0, desc_tail=None):
+    def write_file(self, name, ftype, rl, data, count, date, filler=b'\x00\xff', props=0, desc_tail=None,
+                   secret=False, place=None, desc_set=None):
         """a new file (or the old one cleared, as OPEN for OUTPUT does): data are whole records (the caller pads the last
-        one), count the bytes of the last record as the descriptor holds them; desc_tail: descriptor bytes 28H..7FH"""
+        one), count the bytes of the last record as the descriptor holds them; desc_tail: descriptor bytes 28H..7FH;
+        secret: the entry is secret; place: (descriptor, pointer sectors, records) to use instead of allocating (a new
+        file only); desc_set: {offset: bytes} set in the descriptor last"""
         old = self.find(name)
         nrec = len(data) // rl
         run = max(1, rl // SECT)
@@ -230,6 +233,8 @@ class Disk(Image):
             keep = [old, (od[0x80], od[0x81])]
             used -= set(self.file_sectors(old)) - set(keep)
             da, ptrs = keep[0], [keep[1]]
+        elif place:
+            da, ptrs = place[0], list(place[1])
         else:
             hdr = self.alloc(2, 1, used)
             if not hdr:
@@ -237,13 +242,17 @@ class Disk(Image):
             da, ptrs = hdr[0], [hdr[1]]
         used |= {da, ptrs[0]}
         need_ptr = max(1, (nrec + 1 + 124) // 125)
-        if need_ptr > 1:
+        if place:
+            if len(ptrs) != need_ptr or len(place[2]) != nrec:
+                raise OSError(0xD3, 'place does not fit the file')
+            used |= set(ptrs)
+        elif need_ptr > 1:
             more = self.alloc(need_ptr - 1, 1, used)
             if not more:
                 raise OSError(0xD3, 'disk full')
             ptrs += more
             used |= set(more)
-        recs = self.alloc(nrec, run, used)
+        recs = list(place[2]) if place else self.alloc(nrec, run, used)
         if nrec and not recs:
             raise OSError(0xD3, 'disk full')
         for i, a in enumerate(recs):
@@ -264,7 +273,7 @@ class Disk(Image):
         old_desc = self.sector(old) if old is not None else None
         self.save_map(used | set(da for da in [da]) | set(ptrs) |
                       {((s + k) % NSECT, t + (s + k) // NSECT) for s, t in recs for k in range(run)})
-        dirrec = self.add_entry(name, da) if old is None else tuple(old_desc[6:8])
+        dirrec = self.add_entry(name, da, secret) if old is None else tuple(old_desc[6:8])
         d = bytearray(SECT)
         d[6], d[7] = dirrec
         if recs:
@@ -283,6 +292,8 @@ class Disk(Image):
         if desc_tail is not None:
             d[0x28:0x80] = desc_tail
         d[0x80], d[0x81] = ptrs[0]
+        for o, v in (desc_set or {}).items():
+            d[o:o + len(v)] = v
         self.put(da, d)
         return da
 
