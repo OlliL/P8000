@@ -130,7 +130,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] csplit (11834, E707) -- exact: System III csplit.c with the WEGA sccsid, ccvm, the shipped libc; corpus 27/27
 - [x] timex (13198, E707) -- exact: System III sa/timex.c with nlist.h of WEGA (/wega), disk3, struct iostat of elog.h in the file; ccv1, oldv7, libc-v9; corpus 5/5 (the counters of the machine do not move: increment 175)
 - [x] cw (13272, E707) -- exact: System III cw.c with the WEGA sccsid, the shipped cc, libc-v12; corpus 19/19
-- [ ] m4 (14070, E707) -- partial: V7 m4.c and m4y.y (System III has the later m4) in src/cmd/m4/, the WEGA sccsids, wega for unix; ccv0 ($(PLZ), oldv7), libc-v1; lookup (str from its frame home) and yyparse (rr2: OLD_D2PO of v0p) open, codgen (findings.json); corpus 33/33
+- [ ] m4 (14070, E707) -- partial: V7 m4.c and m4y.y (System III has the later m4) in src/cmd/m4/, the WEGA sccsids, wega for unix; ccv0 ($(PLZ), oldv7), libc-v1; yyparse exact by OLD_D2PT in v0 (2026-12-08); lookup (str from its frame home) open, codgen (findings.json); corpus 33/33
 - [x] ct (15610, E707) -- exact: System III ct.c with the Hayes characters in legal[], Lbuf[128], setret.h; ccv1, oldv7, libc-v9 (getgrgid, getgrent, getopt, fputc, strchr, setpgrp added, gets in front of ungetc); corpus 9/9
 - [x] cu (16606, E707) -- exact: Plexus cu.c (System III with the ddt traces) with the changes of WEGA 3.6 (legal[] of a Hayes modem, sflag, the lock file with login and tty, K numbers dialled over the line, CSTOPB, CS8, TCSETAF in die), -Dddt, the shipped cc, libc-v15; corpus 15/15
 - [x] deroff (18760, E707) -- exact: System III deroff.c with the WEGA sccsid (xxxvers kept), ccv0 ($(PLZ), oldv7), libc-v1 (puts behind ffltioc, strchr behind strlen); corpus 20/20
@@ -191,7 +191,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [ ] sprof (10774, E707) -- partial: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same), prof.c for the mon.out of segmon(3) (src/cmd/sprof.c, derived from our prof.c; not an ifdef of it: its own SCCS file, no -v, long segmented values, a table of segment buffers); ccv0p as prof, libc-v11 (owner 2026-12-08: 5 members added, doprnt 0_7 with its ret; the libc part exact); open: the three EPU places of prof; corpus 10/10 with a mon.out made by hand (the emulator has no segmon), shipped 10/10 (2026-12-07)
 - [x] mmchek (14508, E711) -- exact: System III cmd/text/mmchek (chekl.l, chekmain.c with the WEGA sccsid 1.1 08/19/83) in src/cmd/text/mmchek; lex, the shipped cc, libl, libc-v8, split I/D; corpus 21/21, shipped 21/21 (2026-12-07)
 - [x] flow (16192, E707) -- exact: a binary of Zilog (flow.c 2.3 11/18/83; ZEUS 3.21 has 2.4), no source known: written from the binary in src/cmd/flow.c; ccvm, the shipped libc.a; the register slots of tmprm and mktrace by the unused headers <sys/types.h>, <sys/stat.h> and the static of mktrace behind its register locals (OLDCC_REGSLOTS.md); corpus 18/18 (PID of the cpp temp name masked), shipped 18/18 (2026-12-07)
-- [ ] zmprint (16796, E711) -- partial (6 bytes of main: the switch on the type takes rr0 for the index, the original rr2; as m4 yyparse a codgen question, ccv0p gives it but differs elsewhere): no source known (no SCCS lines), written from the binary in src/cmd/zmenu/zmprint.c beside zmenu.c (a sibling: menopn, atou, getmen as there), the names from its symbol table; ccv0 -:a-H, oldv7 stdio, split I/D, libc-v1 (no curses); crt0.o of kind old, symcut; the symbol table as the original; corpus 9/9, shipped 9/9 (2026-12-07; under SHIPPED ap[2] = 0)
+- [ ] zmprint (16796, E711) -- partial (code and data identical since 2026-12-08 by OLD_D2PT in v0, the switch index in rr2; open: the order of the symbol entries, as zmenu, G7): no source known (no SCCS lines), written from the binary in src/cmd/zmenu/zmprint.c beside zmenu.c (a sibling: menopn, atou, getmen as there), the names from its symbol table; ccv0 -:a-H, oldv7 stdio, split I/D, libc-v1 (no curses); crt0.o of kind old, symcut; the names of the symbol table as the original, their order not (G7); corpus 9/9, shipped 9/9 (2026-12-07; under SHIPPED ap[2] = 0)
 - [x] str (18082, E707) -- exact: a binary of Zilog (str.c 1.3, getfield.c 1.1, 09/12/83), no source known: written from the binary in src/cmd/problems (beside the files of /usr/lib/problems); the shipped cc, libc-v12, stripped; byte-identical, corpus 6/6, shipped 6/6 (2026-12-07; fixed time and process numbers)
 - [x] sact (19352, E707) -- exact: a link of unget (src/cmd/sccs)
 - [x] vnews (22772, E707) -- exact (2026-12-08: libscreen-v1 wsavescrn by the v0 switch OLD_D2WS, owner: the copy of the window takes r6 for scrn->_y[i]): vnews.c 1.2 07/26/82, no source known: written from the binary in src/cmd/screen/vnews.c (news.c of System III for read_dir, print_item; sorted by name); ccv0 -:a-H, oldv7 stdio, stripped; owner 2026-12-08 allowed the old library: src/lib/oldscreen makes libscreen-v1.a from the sources of src/lib/libscreen by ccv0 (wsavescrn by OLD_D2WS); libcurses-v1 gained overwrite.o (written from the binary, behind newwin.o; zmenu does not pull it); libc-v1: umask.o behind stat.o, strncmp.o before strcpy.o (no other user of libc-v1 has both; zmenu, zmprint unchanged); corpus 15/15, shipped 15/15 (2 with fixed: the cursor motion of the 4.2BSD curses)
@@ -282,8 +282,8 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   through the shipped popt (tmp/tmp/g2/man/tryS.sh, a popt with a trace of the inversion: tmp/tmp/g2/pt) until the
   layout of the original comes out, then the source form for that input).
 - [ ] G3 a few bytes of codgen register choice in one or two functions:
-  - zmprint (main: the switch index in rr0, the original rr2) and m4 (yyparse, the same: OLD_D2PO of v0p gives it;
-    lookup: str from its frame home): one question, the switch index of ccv0.
+  - [x] zmprint main and m4 yyparse (2026-12-08: the switch index in rr2 by OLD_D2PT in v0; zmprint's symbol order to G7).
+  - m4 lookup: str from its frame home (`ld r1,%0000(r15)`, ccv0 r7; S-REG-RELOAD).
   - [x] vnews and vls (2026-12-08: vls getwd by OLD_D66 narrowed, wsavescrn by the new v0 switch OLD_D2WS).
   - bcheck (ccv1p since 2026-12-08: ldint of the magic number in chkdict, the mask of tstbit, 4 bytes).
   - acctcom (ccv1: __getrnge, the stale k in r5, 2 bytes; a v1 switch, owner).
@@ -294,7 +294,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 - [ ] G6 ccvm frame words: whois (init, setfield, update, oldname, find, setstr: a count of entries in front); the
   register slots of ccvm in nroff (G8) are the same compiler.
 - [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (_odes, a name the table of
-  asorder lacks), zmenu (the order of the symbol entries), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
+  asorder lacks), zmenu and zmprint (the order of the symbol entries), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
   order of the commons); quot done (2026-12-08: an unreferenced int behind nfiles). Worked on with 172; the code of these programs is not touched by it.
 - [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (funny, shift2, paren, move, setsize),
   awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (11 functions), nroff (41 functions: K1..K3). The

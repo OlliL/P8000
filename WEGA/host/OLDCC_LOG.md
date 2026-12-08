@@ -3252,3 +3252,13 @@ v0 too.
 The matrix: OLD_D2W6 in v0 has the witnesses eqn funny, paren, shift2, OLD_D2WS wsavescrn; in v0a neither has one, so
 both are v0 only (`#ifndef OLD_V0A`). vnews and vls built by the new compilers: byte-identical, corpus vnews 15/15 (2 with
 the fixed quirk), vls 17/17; no full checkall (owner).
+
+## 2026-12-08: OLD_D2PT in v0 (zmprint main, m4 yyparse)
+
+zmprint main and m4 yyparse take rr0 for an index beside the TEMP of a switch value in r2 (r3), the original rr2
+(S-REG-SCRATCH remedy 6: the switch value stays busy). Of the v0p switches tried in v0 alone: OLD_D2PO changes neither,
+OLD_D2PT gives both (zmprint: code and data identical; m4: one block left, lookup `ld r1,%0000(r15)`, S-REG-RELOAD).
+checkall -b with the patch ALL OK; the v0 bench unchanged (169 of 175, 128 lines); v0a: no object of ex changes, so v0
+only. The owner took it. zmprint is still not byte-identical: the order of its symbol entries (as zmenu, G7) was
+open already before (the 169 entry said otherwise).
+

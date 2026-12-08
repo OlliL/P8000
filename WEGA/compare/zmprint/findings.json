@@ -15,12 +15,12 @@
    "file": "zmprint.c",
    "orig": "0x002a",
    "size_orig": 1200,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "start"
    ],
-   "note": "open: the switch on sels[j].type (the type column) takes rr2 for the index of sels in the original, rr0 by ccv0 (the switch value busy in r2; 6 bytes: the dispatch and the testb of case 0). An if chain tests memory (no ld r2); (int), +0, *& on the expression the same; ccvm, ccv1 far off; ccv0p gives rr2 but its other forms (inc in a register, the symbol order) differ everywhere: as m4 yyparse, a codgen question (owner).",
+   "note": "the switch on sels[j].type takes rr2 for the index of sels as the original (`ld r3,%0008(r15); mult rr2,#%00A6; ld r2,%0E26(r3)`, also in case 0) by OLD_D2PT in v0 (2026-12-08; before rr0: the TEMP of the switch value busy in r2). Tried before without change: an if chain, (int), +0, *&.",
    "symptoms": [
     "S-REG-SCRATCH",
     "S-SWITCH"

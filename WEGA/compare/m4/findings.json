@@ -451,12 +451,12 @@
    "file": "m4y.y",
    "orig": "0x1734",
    "size_orig": 908,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0f52"
    ],
-   "note": "open: the first actions behind the switch (evalval = $1, = 0, the || of longs) take rr2 in the original, rr0 by ccv0 (the switch value still idle in r3); ccv0p gives rr2 (OLD_D2PO: the idle odd word is given back when a pair is wanted) but loses peek (the home of the third parameter). A codgen question (owner).",
+   "note": "the first actions behind the switch (evalval = $1, = 0, the || of longs) take rr2 as the original by OLD_D2PT in v0 (2026-12-08; before rr0, the switch value idle in r3; OLD_D2PO of v0p does not give it in v0).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]

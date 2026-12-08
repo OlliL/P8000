@@ -369,7 +369,10 @@ Free registers and pairs:
 - v0p, v0 `OLD_D2W6`: when a pair is asked for and rr2 and rr0 are taken, rr6 comes before rr4 (refid, argalloc); only the pair
   request, not the free list. v0 since 2026-12-08: eqn funny, paren, shift2; the v0 bench 167 -> 169 of 175 same, 139 -> 128 lines (pcat
   and unpack getdict `ld r7,r0; exts rr6; addl rr2,rr6`, before rr4); no exact function lost. Not v0a (no witness).
-- v0p `OLD_D2PT`: OLD_D2P also takes the idle registers of a TEMP (conval).
+- v0p, v0 `OLD_D2PT`: OLD_D2P also takes the idle registers of a TEMP (conval). v0 since 2026-12-08: the index of an
+  array of structures in the switch value and the first case takes rr2 beside the idle TEMP of the switch value in r2
+  (zmprint main `switch (sels[j].type)`: `ld r3,%0008(r15); mult rr2,#%00A6; ld r2,%0E26(r3)`; m4 yyparse, the first
+  actions behind the switch); neutral on the v0 bench, every ccv0 program kept (checkall -b). Not v0a: no ex object changes.
 - v0 (not v0a, v0p) `OLD_D2WS` (getreg, d2vfirst; gswitch of lcl3.c): a word request that must split a pair takes rr6
   before rr4 when both are free (the free list orders rr4 before rr6); not inside the dispatch of a nonsegmented switch
   (gswitch sets d2wsw: there rr4 stays first). d2vfirst does not count the free mate of the register asked for: the value

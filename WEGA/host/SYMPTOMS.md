@@ -233,7 +233,9 @@ Remedy, in this order:
   6. The switch value stays busy in r2 across the arms: `switch (lock) { case 0: ...; case ISLOCK: break; default: ...
      }` in place of nested ifs (libcisam isread); the switch temporary (`ld r2,r13` before the dispatch) stays until the
      first call, so a block reached by goto from the cases and placed behind the `break` of another case gets other
-     registers (doprnt conv_int).
+     registers (doprnt conv_int). An index computed beside the switch value (`switch (sels[j].type)`, the first case)
+     takes rr0 with the TEMP in r2, rr2 in the original: no source form (an if chain, (int), +0, *&); v0 `OLD_D2PT`
+     (zmprint main, m4 yyparse).
   7. `... ANDF (off-(base=...) < ... ANDF off >= base)` keeps off in its pair (adb stfind, findsym); `if ((a || b) &&
      c) ... else if` (perror 0_2).
   8. A conditional jump out of the block in place of a nested block or `&&` (v1): the register the condition
