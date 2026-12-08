@@ -285,7 +285,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   - [x] zmprint main and m4 yyparse (2026-12-08: the switch index in rr2 by OLD_D2PT in v0; zmprint's symbol order to G7).
   - [x] m4 lookup (2026-12-08: `st:` in front of the first statement, str from its frame home).
   - [x] vnews and vls (2026-12-08: vls getwd by OLD_D66 narrowed, wsavescrn by the new v0 switch OLD_D2WS).
-  - bcheck (ccv1p since 2026-12-08: ldint of the magic number in chkdict, the mask of tstbit, 4 bytes).
+  - bcheck (ccv1p since 2026-12-08): ldint of the magic number in chkdict (2 bytes); tstbit done (2026-12-08: `n & ~0xfff8`).
   - acctcom (ccv1: __getrnge, the stale k in r5, 2 bytes; a v1 switch, owner).
   - neqn (ccv0: integral, setsize, 4 bytes each).
 - [ ] G4 floating point (EPU code): prof (four places of main), sprof (the same three places, derived from prof), units

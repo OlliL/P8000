@@ -218,7 +218,7 @@
    "file": "bcheck.c",
    "orig": "0x135a",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "chktree",
@@ -227,9 +227,10 @@
     "mkifree",
     "mkdfree"
    ],
-   "note": "open: the original has no ldk r2,#0 behind the ldl of n for 1 << (n & 7) (setbit and clrbit have it): 2 bytes. Tried: (int)(n & 7), (int)n & 7, the mask inline, without the unused register old, ?: 1 : 0.",
+   "note": "odd form: the bit of n & ~0xfff8 (the long mask with the high word 0xffff): the original has no ldk r2,#0 behind the ldl of n (setbit and clrbit, n & 7, have it: the and of the high word with 0, popt ldk). The and of the high word with 0xffff is left out. Tried without change: (int)(n & 7), (int)n & 7, the mask inline, without the unused register old, ?: 1 : 0, n & 7L, (unsigned), (short), (char), 7 & n, ~(~0 << 3); n & 0xffff0007L, ~0xfff8L, ~(long)0xfff8, ~(unsigned)0xfff8 give it too (2026-12-08).",
    "symptoms": [
-    "S-EXPR-ORDER"
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
    ]
   },
   "countbits": {

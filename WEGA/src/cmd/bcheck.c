@@ -719,7 +719,7 @@ long n;
 	register int mask;
 
 	map += n >> 3;
-	mask = 1 << (int)(n & 7);
+	mask = 1 << (n & ~0xfff8);
 	return ((*map & mask) != 0);
 }
 
