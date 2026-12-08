@@ -113,3 +113,8 @@ the tools allow, as CopyQM (`.cqm`) and TeleDisk (`.td0`); byte-identical with t
   differ only in the blocks of those files, the CONTENTS and what follows from them (directory, free list, chain blocks).
 - 2026-12-08: the extractor also keeps the stale entries of the two lists of the super block, the zero blocks, the tail of the
   chain blocks and mode and owner of every i-node (the owner on the floppy is not always the owner of the CONTENTS).
+- 2026-12-08: CopyQM/TeleDisk: libdsk >= 1.5.22 `dskconv -format ibm720 ... -otype copyqm|tele` writes both (Homebrew has only 1.4.2 without
+  dskconv; build from seasip.info). The 14 owner-supplied `.cqm` convert back to the original RAW; the libdsk `.cqm` has the same size and
+  differs only in 8 header bytes (creation time, 2 geometry bytes, 1 checksum byte). The owner keeps the `.cqm` as they are; the RAW is what
+  must be byte-identical. TeleDisk output is reproducible, no originals. `mkfloppies.py --convert cqm,td0 [--dskconv PATH]` writes them
+  beside the RAW images and refuses a dskconv older than 1.5.22.

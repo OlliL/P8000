@@ -124,6 +124,8 @@ def main():
     ap.add_argument("--pack", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--only")
+    ap.add_argument("--convert")
+    ap.add_argument("--dskconv", default="dskconv")
     ap.add_argument("--compare", metavar="IMAGES_DIR")
     args = ap.parse_args()
     args.times = os.path.join(HERE, "times.csv")

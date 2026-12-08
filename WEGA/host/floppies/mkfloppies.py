@@ -25,6 +25,7 @@ the images of the original release byte for byte.
 import argparse
 import csv
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -359,6 +360,33 @@ def pack_file(pack, path):
         return open(z, "rb").read(), ""
 
 
+DSKCONV_MIN = (1, 5, 22)
+CONV = {"cqm": "copyqm", "td0": "tele"}	# extension -> libdsk driver
+
+
+def check_dskconv(path):
+    """The dskconv of libdsk must be at least DSKCONV_MIN (older ones lack the CopyQM and TeleDisk writers); -> error text or None."""
+    try:
+        out = subprocess.run([path, "--version"], capture_output=True, text=True).stdout
+    except OSError as e:
+        return "dskconv %s: %s" % (path, e.strerror)
+    m = re.search(r"libdsk version (\d+)\.(\d+)\.(\d+)", out)
+    if not m:
+        return "dskconv %s: no libdsk version found" % path
+    if tuple(map(int, m.groups())) < DSKCONV_MIN:
+        return "dskconv %s: libdsk %s is too old, %s or newer is needed" % (path, ".".join(m.groups()), ".".join(map(str, DSKCONV_MIN)))
+    return None
+
+
+def convert(dskconv, raw, ext):
+    """RAW (720 KB, 80x2x9x512) -> .cqm or .td0 beside it; -> error text or None."""
+    out = raw[:-3] + ext
+    r = subprocess.run([dskconv, "-format", "ibm720", raw, out, "-otype", CONV[ext]], capture_output=True, text=True)
+    if r.returncode or not os.path.isfile(out):
+        return "%s: dskconv failed: %s" % (os.path.basename(out), (r.stdout + r.stderr).strip())
+    return None
+
+
 def run(args, planner=None):
     """Build the images; planner (optional) has plan(fl) -> dict and extra(fl) -> [(name, data, mode, uid, gid)]."""
     manifest = list(csv.DictReader(open(os.path.join(HERE, "manifest.csv"))))
@@ -367,6 +395,16 @@ def run(args, planner=None):
     os.makedirs(args.out, exist_ok=True)
     boot0 = os.path.join(args.floppies, "boot0.fd")
     missing, notime, errors = [], [], []
+    convs = [e for e in (args.convert or "").split(",") if e]
+    for e in convs:
+        if e not in CONV:
+            print("error: --convert: unknown format %s (cqm, td0)" % e, file=sys.stderr)
+            return 1
+    if convs:
+        err = check_dskconv(args.dskconv)
+        if err:
+            print("error: " + err, file=sys.stderr)
+            return 1
     todo = args.only.split(",") if args.only else FLOPPIES
     for fl in todo:
         rows = [r for r in manifest if r["floppy"] == fl]
@@ -420,6 +458,10 @@ def run(args, planner=None):
         missing += ["%s: does not fit: %s" % (fl, n) for n in nofit]
         with open(os.path.join(args.out, fl + ".raw"), "wb") as f:
             f.write(img)
+        for e in convs:
+            err = convert(args.dskconv, os.path.join(args.out, fl + ".raw"), e)
+            if err:
+                errors.append(err)
     for w in notime:
         print("warning: " + w, file=sys.stderr)
     if not args.times:
@@ -438,6 +480,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--times")
     ap.add_argument("--only")
+    ap.add_argument("--convert", help="also write these formats beside the RAW images: cqm, td0 (comma separated)")
+    ap.add_argument("--dskconv", default="dskconv", help="dskconv of libdsk %s or newer" % ".".join(map(str, DSKCONV_MIN)))
     sys.exit(run(ap.parse_args()))
 
 
