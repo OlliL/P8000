@@ -228,9 +228,7 @@ char *name;
 			showcat(tmp);
 		}
 	} else {
-		for (c = *s++; ; c = *s++) {
-			if (c == 0)
-				break;
+		for (c = *s++; c; c = *s++) {
 			switch (findpage(c, name)) {
 			case -1:
 				continue;
@@ -238,6 +236,7 @@ char *name;
 				if (wflag) {
 					printf("%s", "/usr/man/");
 					printf("%s\n", path);
+					found = 1;
 					break;
 				}
 				mkcmd(path);
@@ -246,12 +245,14 @@ char *name;
 				p++;
 				fprintf(stderr, "%s %s\n", "Reformatting", p);
 				runcmd(ncmd);
-				if (nocat)
-					break;
+				if (!nocat)
+					showcat(tmp);
+				found = 1;
+				break;
 			case 0:
 				showcat(tmp);
+				found = 1;
 			}
-			found = 1;
 		}
 		if (!found)
 			printf("Manual entry for %s doesn't exist\n", name);

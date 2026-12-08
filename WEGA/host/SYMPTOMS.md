@@ -515,21 +515,28 @@ Remedy, in this order:
      it has no jump of its own) and the dispatch of a switch inside the loop stays in front of the case bodies. Its only
      witness, lint1 chkstr, is gone: with the popt without OLD_D20 (ccv1p) the plain returns of System III fit
      (2026-12-08); check the popt of the version before using this form.
+  14. A statement behind a switch that the breaks of the cases share (`found = 1;` of man manual) is the target codemove
+     takes to the FIRST break: the block with it, the increment and the jump back of a loop move there, and the jumps
+     xjump leaves dead behind the merged increment invert the loop. The statement written in each case (behind the
+     -w printfs, behind `if (!nocat) showcat(tmp);` of the default, behind case 0) keeps the loop with its test on top
+     (man manual, 2026-12-08). Method when no form is found: every block order of the raw `cc -S` output through the
+     shipped popt (a script; the orders that come out exact show what the input must have), then source forms by
+     script; a popt with a print at the loop inversion (z21.c, behind `n = 24` the CJP found) shows which jump turns it.
 Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1: build popt of v1 with `-DTRACE -DOLD_D20
   -DOLD_D52` in a copy of src/cmd/cc/popt/build/nonsegv1 (CFLAGS as in src/cmd/cc/popt/Makefile, a `head` link for
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
   A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
   silently takes the stdio.h of the WEGA root, scan.c then differs everywhere).
-Examples (52, generated): adb doprnt, adb runpcs, bcheck check, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas
+Examples (53, generated): adb doprnt, adb runpcs, bcheck check, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas
   lstsync, chkout nextcmd, chmog change, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match,
   codgen optim, cparse defid, cparse optim, cparse oalloc, csh main, csh Dword, csh execute, csh donice, dd match,
-  dqueuer main, dqueuer dispatch, error substitute, gopt clropt, objsu longsym, od putn, popt xjump, popt backjmp, prs
-  printflags, quot main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim,
-  scparse defid, scparse optim, scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp, ttyconfig lookup,
-  upkeep change, vls command, whois modify, zmprint phelp
+  dqueuer main, dqueuer dispatch, error substitute, gopt clropt, man manual, objsu longsym, od putn, popt xjump, popt
+  backjmp, prs printflags, quot main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match,
+  scodgen optim, scparse defid, scparse optim, scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp,
+  ttyconfig lookup, upkeep change, vls command, whois modify, zmprint phelp
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
-Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test,
+Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test, dead jump, xjump, break target,
   continue, back jump, D7, D49, D50, for (;;), while (c) continue, goto done, break label, rotated, without -O
 Seen: `jr test; body; test: ...; jr cc,body` against `jr ncc,end; body; jr top`.
 Cause: the loop layout of the compiler and the loop inversion of popt (`OLDCC.md`, D7, D49, D50).

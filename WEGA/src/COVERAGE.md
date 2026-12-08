@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 122 | 19 | 1 | 0 | 3 |
+| [usr/bin](#usr-bin) | 145 | 123 | 18 | 1 | 0 | 3 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1164 | 19 | 1 | 1 | 12 |
+| **all** | 1197 | 1165 | 18 | 1 | 1 | 12 |
 
 <a id="root"></a>
 ## root
@@ -341,7 +341,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/lorder` | text | `src/cmd/lorder.sh` | exact | - | - |
 | `usr/bin/lpr` | binary E711 | `src/cmd/queuer` | exact | - | - |
 | `usr/bin/m4` | binary E707 | `src/cmd/m4` | partial | ccv0 | libc-v1.a |
-| `usr/bin/man` | binary E707 | `src/cmd/man.c` | partial | cc | libc-v12.a |
+| `usr/bin/man` | binary E707 | `src/cmd/man.c` | exact | cc | libc-v12.a |
 | `usr/bin/mesg` | binary E707 | `src/cmd/mesg.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/mkmenu` | text | `src/cmd/zmenu` | exact | ccv0 | libc-v1.a |
 | `usr/bin/mkstr` | binary E707 | `src/cmd/mkstr.c` | exact | ccv0p | libc-v11.a |

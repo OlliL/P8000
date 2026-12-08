@@ -119,7 +119,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] uniq (9320, E707) -- exact: System III uniq.c, ccvm, the shipped libc; corpus 12/12
 - [x] ptx (9566, E707) -- exact: System III ptx.c with DEFLTX /usr/lib/cref/eign, ccv0 ($(PLZ), oldv7), libc-v1 (calloc, mktemp added); corpus 21/21
 - [x] pack (9888, E707) -- exact: System III pack.c with maskshuff in the Z8000 byte order, ccv0p ($(PLZ), oldv7), libc-v1 (fltioc 0_5 cut from pack in front; atof, ecvt, pow10 added); corpus 11/11
-- [ ] man (9894, E707) -- partial: WEGA's own man.c (no source anywhere: compare/man/SOURCE.md), reconstructed from the binary, the shipped cc, libc-v12; every function masked equal but the section loop of manual (popt inverts ours, 4 bytes; findings.json); corpus 8/8
+- [x] man (9894, E707) -- exact (2026-12-08: manual with found = 1 in each case of the section loop, S-POPT-MOVE remedy 14): WEGA's own man.c (no source anywhere: compare/man/SOURCE.md), reconstructed from the binary, the shipped cc, libc-v12; corpus 8/8
 - [ ] sdiff (10064, E707) -- partial: System III sdiff.c, ccv0 ($(PLZ), oldv7), libc-v1 (popen 0_2 in front, dup2); code exact, _odes at another slot of the PLZ order (a name the table lacks: increment 172); corpus 16/16
 - [x] val (10436, E707) -- exact: System III sccs/src/val.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 10/10
 - [ ] prof (10744, E707) -- partial: V7 prof.c (not System III) with the s.out of WEGA (s_exec, s_nlist, N_CODE, no address division, valcmp three-way), ccv0p ($(PLZ), oldv7), libc-v1 (fltioc 0_5 in front, qsort 0_4); four floating point places of main open (findings.json); corpus 4/4 (messages only)
@@ -273,14 +273,14 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
     ffltioc and has the ret: doprnt 0_7 + the shipped ffltioc are the same bytes for v2, v11, v17, v18) the libc part of
     sprof is exact; its own code keeps the EPU places of G4. Done (owner 2026-12-08): libc-v11 extended, doprnt 0_7 with
     its ret, the shipped ffltioc in v2, v11, v17, v18 (ffltioc/0_1 removed); sprof links libc-v11.
-- [ ] G2 popt layout (the code is right, popt places or inverts a block): prs and objsu exact (2026-12-08: the popt of
+- [x] G2 popt layout (the code is right, popt places or inverts a block): prs and objsu exact (2026-12-08: the popt of
   v1r, driver ccv1p, owner; poptrace.sh measured OLD_D20 of the popt of v1); quot exact (2026-12-08: a source form);
-  open: man (the section loop of manual, 4 bytes). Measured 2026-12-08: man does not change with any popt (v0, v1,
+  man exact (2026-12-08: found = 1 in each case; before: Measured 2026-12-08: man does not change with any popt (v0, v1,
   OLD_D20 alone, OLD_D52 alone); in the first iterate codemove moves the block found = 1, step, jump back to the first
   jump to it (the wflag break) and the loop is inverted before xjump has joined the first c = *s++ with the step; the
   original keeps the loop with its test on top (the entry jumps to the step). Way: the raw codgen output by hand
   through the shipped popt (tmp/tmp/g2/man/tryS.sh, a popt with a trace of the inversion: tmp/tmp/g2/pt) until the
-  layout of the original comes out, then the source form for that input.
+  layout of the original comes out, then the source form for that input).
 - [ ] G3 a few bytes of codgen register choice in one or two functions:
   - zmprint (main: the switch index in rr0, the original rr2) and m4 (yyparse, the same: OLD_D2PO of v0p gives it;
     lookup: str from its frame home): one question, the switch index of ccv0.
