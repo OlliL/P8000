@@ -938,6 +938,9 @@ the compiler takes the even half of the pair a pair request would take (OLD_D2W6
 setty `ld r4,r0` (r1, r6 and rr4 free), gTTY `ld r6,r0` (r1, rr4, rr6 free). Two witnesses, both in ex_put.c
 (`nttyc = ottyc`); ccv1 and the shipped cc do not load the destination into r0. ex 361 -> 363 of 394, none lost. v0 too (2026-12-05):
 code main `save = tty` (struct sgttyb: `lda r6,%000A(r15)`, r1 without); not in v0p: the cparse model loses 2 functions.
+Not when the destination is a register without offset (the copy of a structure argument to the top of the stack,
+`ld r0,r15`): that copy takes any word (r1; vls getwd `cat(name, dir)`, 2026-12-08); vnews read_dir `n_list[j] = temp`
+(`lda r6`) keeps it.
 
 ### D67 An idle parameter word goes back before a word is taken
 

@@ -3202,3 +3202,35 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
   plain forms) and str chktype (while, for) do not change with any of them. str's original keeps `jpr eq,out; jpr body`
   at the bottom, which no popt makes of a while: the goto skeleton itself. The goto skeletons of sld (shipped scc:
   unpack_run, get_block, read_entry_hdr, chk_ranlib and two in ld.c) are plain loops by the shipped scc.
+
+## 2026-12-08: man manual, the loop inverted over dead jumps (shipped popt)
+
+- xjump turns every instruction in front of a jump that equals the one in front of its target into a jump of its own
+  and leaves the original jump behind them, dead. codemove is called for that dead jump right after xjump: its target
+  label (the loop head) is still fallen into from the first copy of the increment, so it is taken as the back jump of
+  a loop and inverted when the label behind it is named by a CJP within 24 nodes. In man manual the block found = 1,
+  increment, jump back had moved to the first break of the switch (-w) before; the label behind the dead jump was the
+  rest of the default (exit L178: the -w block goes in front of the head, as the original), and a second inversion at
+  the break of case 0 (exit: the end of the loop) put the test at the bottom (not in the original).
+- Search: the raw codgen output in 11 blocks, every order of 7 (5040) and of 8 with the head anywhere (35280) through
+  /lib/popt, cas, ld against the original (8 processes, about 35 min): 150 and 1050 exact, all with the default and
+  case 0 in front of the call of the switch, which cparse cannot give (the value of the switch first, cgram1.c case
+  119). Then the source forms by script (32 + 78 + 17): found = 1 in each case gives the original.
+- gopt (cc -O1 .. -O5) is not the compiler of man: -O1 keeps the switch value in the frame, -O2 and higher stop with
+  "register jam".
+
+## 2026-12-08: OLD_D66 not for an argument (vls getwd)
+
+- vls getwd (ccv0): `cat(name, dir)` copies the struct argument to the top of the stack (`ld r0,r15`); the original
+  copies r0 to r1, ours to r6 (OLD_D66: the even half of the pair a pair request would take). A v0 codgen without
+  OLD_D66 (built in scratch, an overlay of /lib/v0/codgen): getwd exact, vnews read_dir and code main 4 lines off (their
+  destination is a local, `lda r6,%..(r15)`). OLD_D66 now leaves out the destination that is a register without offset
+  (zzzcode ZS, the OREG of offset 0): getwd, read_dir, code main exact.
+- vnews and vls wsavescrn (libscreen-v1, ccv0) are not OLD_D66: with r0 .. r3 busy the original takes r6 for the word of
+  `scrn->_y`, v0 takes r4; 13 source forms, every driver (ccv0 .. cc) and the order of the functions give no r6.
+- wsavescrn, register rules for v0 measured against every ccv0 module (both codgens in one build, object by object,
+  `tmp/tmp/g3`): rr6 lighter than rr4 (weights r4 6, r5 7, r6 5, r7 6) 36 objects change, with the pair list kept 35;
+  a word that must split a pair takes rr6 first plus a free word beside a word in use first 95; the split rule plus
+  the mate of the kept address register in d2vfirst 37. Each makes wsavescrn exact; already the split rule alone
+  changes echo, file, cut, at, dc, bc, m4, eqn, troff, chkout ... (they split rr4 in the same state: r0 .. r3 busy, rr4
+  and rr6 free). No rule of v0 gives it; libscreen-v1 is v0 otherwise (ccv0p: 12 more functions off).

@@ -254,13 +254,13 @@
    "file": "vls.c",
    "orig": "0x0de6",
    "size_orig": 390,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "the copy of the struct argument dir for cat(name, dir) takes r1 in the original, r6 here (ld r1,r0; ldir @r1,...: 2 bytes); tried: cat(dir, name) (the call only, or call and definition), cat(...) == 0, a continue behind it",
+   "note": "the copy of the struct argument dir for cat(name, dir) takes r1: OLD_D66 of v0 not for a destination without offset (the top of the stack), 2026-12-08",
    "symptoms": [
     "S-REG-SCRATCH"
    ]

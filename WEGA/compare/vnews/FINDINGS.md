@@ -10,7 +10,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 | Function | Address | Lines | Note |
 |---|---|---|---|
-| wsavescrn | 0x0e40 |  | libscreen-v1: the copy of the window takes r6 for scrn->_y[i] in the original, r4 here (6 bytes); tried: braces, while, a label, *(p + j), parentheses, j before i; ccv0a, ccv0p the same |
+| wsavescrn | 0x0e40 |  | libscreen-v1: the copy of the window takes r6 for scrn->_y[i] in the original, r4 here (6 bytes); tried: braces, while, a label, *(p + j), parentheses, j before i; ccv0a, ccv0p the same; 2026-12-08: no register rule of v0 gives r6 without changing 35 or more exact ccv0 objects (OLDCC_LOG.md, 2026-12-08) |
 
 ## Exact, with a note
 

@@ -21,6 +21,7 @@ char *rhnames[] = { "rh0", "rh1", "rh2", "rh3", "rh4", "rh5", "rh6", "rh7" };
 char *rlnames[] = { "rl0", "rl1", "rl2", "rl3", "rl4", "rl5", "rl6", "rl7" };
 #ifdef OLD_D66
 extern int d66pair;
+int d66arg;
 #endif
 int rstatus[] = {
 	SAREG | STAREG, SAREG | STAREG, SAREG | STAREG, SAREG | STAREG,
@@ -897,7 +898,13 @@ zzzcode(p, c)
 				order(r2, STAREG);
 			if (notoff(r2->in.type, r2->tn.rval))
 				order(r2, STAREG);
+#ifdef OLD_D66
+			d66arg = 0;
+#endif
 			if (u->in.op == OREG && u->tn.lval == 0 && u->in.sname == 0 && u->tn.rval < 0x100) {
+#ifdef OLD_D66
+				d66arg = 1;
+#endif
 				tmp = tcopy(u);
 				u->in.op = REG;
 				if (!ISPTR(u->in.type))
@@ -910,7 +917,8 @@ zzzcode(p, c)
 			}
 			if (notoff(u->in.type, u->tn.rval)) {
 #ifdef OLD_D66
-				d66pair = 1;
+				/* not when the destination is a register without offset (the argument area: vls getwd takes r1) */
+				d66pair = !d66arg;
 #endif
 				order(u, STAREG);
 #ifdef OLD_D66
