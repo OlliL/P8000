@@ -24,6 +24,7 @@ CCV0A = ccv0a
 PLZ = -:a-H
 CCV1 = ccv1
 CCV1R = ccv1r
+CCV1P = ccv1p
 CCV1L = ccv1l
 CCV1J = ccv1j
 CCVM = ccvm
@@ -82,7 +83,7 @@ SHIPFLAGS = -O -DSHIPPED
 # SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
 # line, so every sub-make has it)
 SHIP =
-SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1L=cc CCV1J=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
+SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc CCV0=cc CCV0P=cc CCV1=cc CCV1R=cc CCV1P=cc CCV1L=cc CCV1J=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a SCRT0=/lib/scrt0.o
 
 shipped:
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(PROGS) $(FILES) $(SIMPLE) $(SHIPCC) LIBC=/lib/libc.a
@@ -1076,9 +1077,9 @@ objdu: crt0-objdu.o objdu.o
 	$(LD) -e start -o $@ crt0-objdu.o objdu.o -lc
 
 # objsu: a binary of Zilog (objsu.c 1.3 03/25/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
-# ccv1, libc-v9 with goodmagic 0_1
+# ccv1p (the popt of v1r: 03/83), libc-v9 with goodmagic 0_1
 objsu.o: objsu.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c objsu.c
+	$(CCV1P) $(CFLAGS) $(OLDV7) -c objsu.c
 objsu: crt0-objsu.o objsu.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-objsu.o objsu.o $(LIBC_V9)
 

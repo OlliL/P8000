@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccv1p",
  "binary": "/usr/bin/prs",
  "functions": {
   "start": {
@@ -217,10 +217,10 @@
    "file": "src/prs.c",
    "orig": "0x1298",
    "size_orig": 270,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "popt moves the _flsbuf block of the putchar('\\n') at the end in front of the inline putc (S-POPT-MOVE); the original keeps it behind. Tried: without the return, return in the then and in the else part, the shipped stdio.h (getc elsewhere breaks), other v1 compilers. Open.",
+   "note": "ccv1p: the popt of v1r keeps the _flsbuf block behind the inline putc (with the popt of v1, OLD_D20 moves it in front)",
    "symptoms": [
     "S-POPT-MOVE"
    ]

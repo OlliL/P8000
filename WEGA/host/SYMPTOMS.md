@@ -462,7 +462,7 @@ Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops
 ### S-POPT-MOVE  popt moves a block (or keeps it) other than the original
 Keywords: popt, codemove, block, moved, moved up, moved down, behind, in front of, exit, ret, return, tail, common tail,
   jpr, jump to the next label, goto, label, comjump, xjump, tend, D20, D45, D49, D50, D51, D52, merge, loop inversion,
-  raw code, every popt, return (v), workaround, cold block, error block, goto lib, done(2)
+  raw code, every popt, return (v), workaround, cold block, error block, goto lib, done(2), v1r, v1p, ccv1p, poptrace
 Seen: the same instructions in another order; a block (often a `return`) stands behind the exit in one and in front of
   it in the other; an error block in a gap behind a `break`.
 Cause: codemove of popt moves a block behind a jump to the site of a jump to it (`OLDCC.md`, D20; the old popt: OLD_D20,
@@ -485,7 +485,8 @@ Remedy, in this order:
   8. Method: the raw codgen output (`-S` without -O) through every popt (v0, v0p, shipped, v1 with and without its
      switches): the popt that gives the layout names the pass (od putn, dd match). An odd form found against a popt rule
      can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
-     was narrowed (`OLDCC_LOG.md`, 2026-11-28).
+     was narrowed (`OLDCC_LOG.md`, 2026-11-28). prs printflags and objsu longsym (v1, 01/83 and 03/83): byte-identical
+     with the popt of v1r, the driver ccv1p (`OLDCC.md`, v1p; `host/recon/poptrace.sh` PV=v1, IN=file.s; 2026-12-08).
   9. A cold block at the end of the loop body: `if (s[0] != '-') goto lib; ... lib: call; next: i++` puts the loop head
      and the dispatch behind the entry jump (sld main, endload); popt moves an error block into the gap behind an
      earlier `break` and shares its tail with the other error calls (sld scan_m_opt: a goto stub gives the code but puts

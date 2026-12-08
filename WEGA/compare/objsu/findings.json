@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
- "compiler": "ccv1",
+ "compiler": "ccv1p",
  "binary": "/usr/bin/objsu",
  "functions": {
   "start": {
@@ -76,12 +76,12 @@
    "file": "objsu.c",
    "orig": "0x0410",
    "size_orig": 530,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x00f2"
    ],
-   "note": "the name a guess; open: popt moves the block behind the read check (clrb of name[len], nsym, idx, the test of name[1]) behind the last branch (jp eq into it), the original keeps it in place (jr eq,048e) and the then-branch behind it; tried: return(1) in every branch, the read check as if (== n) with the error last, the test inverted (!= '_', else first), an unreferenced label in front of the clrb or of the test, the goto skeleton of the original order (if (!= _) goto nou; ... ok: return(1); nou: ...), ccv1r/l/j/c, ccv0, ccv0p (worse)",
+   "note": "the name a guess; ccv1p: the popt of v1r keeps the block behind the read check in place (with the popt of v1, OLD_D20 moves it behind the tail that comjump made common)",
    "symptoms": [
     "S-POPT-MOVE"
    ]

@@ -3171,3 +3171,13 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
 - troff with it: every module compiles; 209 of 228 functions equal masked (the rest: the parameters of the first
   statements from their frame homes, register choices; the data and bss order not looked at yet).
 
+
+## 2026-12-08: ccv1p (the passes of v1 with the popt of v1r)
+
+- poptrace.sh learned PV=v1 (the popt of v1 with -DTRACE) and IN=file.s (the raw codgen output of a program outside
+  src/cmd/cc). prs printflags and objsu longsym (169 G2): the raw output of ccv1 through /lib/v1/popt gives our layout
+  (OLD_D20 in codemove moves the block behind the tail that comjump made common), through /lib/v1r/popt the layout of
+  the original; both programs byte-identical with v1 cparse and codgen and the popt of v1r. No driver had that
+  combination (ccv1r, ccv1l, ccv1j: other code generators; objsu by them: other bytes elsewhere): the new driver ccv1p
+  (owner). prs is of 01/26/83, objsu of 03/25/83: popt took OLD_D20, OLD_D52 after 03/83.
+- man (shipped cc) and quot (ccvm) do not change with any popt (v0, v1, v1r): their 4 bytes are a source form.

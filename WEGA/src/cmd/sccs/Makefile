@@ -12,6 +12,8 @@
 #   make clean
 
 CCV1 = ccv1
+# prs (01/26/83): the passes of v1 with the popt of v1r
+CCV1P = ccv1p
 CCV1L = ccv1l
 CAS = cas
 LD = ld
@@ -122,7 +124,7 @@ crt0-prs.o: crt0-prs.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-prs.s; fi
 
 prs.o: src/prs.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/prs.c
+	$(CCV1P) $(CFLAGS) -I../../head -c src/prs.c
 
 rmchg: crt0-rmchg.o rmchg.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-rmchg.o rmchg.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)

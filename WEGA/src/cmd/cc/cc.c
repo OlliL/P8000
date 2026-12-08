@@ -94,6 +94,14 @@ char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1l/codgen";
 char	*popt		= "/lib/v1r/popt";
 #else
+#ifdef OLD_V1P
+/* ccv1p: the passes of v1 with the popt of v1r (without OLD_D20, OLD_D52): prs (01/26/83), objsu (03/25/83); popt took
+   the switches of v1 after 03/83 (host/OLDCC.md, v1p) */
+char	*cparse		= "/lib/v1/cparse";
+char	*gopt		= "/lib/gopt";
+char	*codgen		= "/lib/v1/codgen";
+char	*popt		= "/lib/v1r/popt";
+#else
 #ifdef OLD_V1R
 /* ccv1r (v1r/Makefile): v1 with its own code generator */
 char	*cparse		= "/lib/v1/cparse";
@@ -155,6 +163,7 @@ char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
 char	*popt		= SEG("/lib/popt", "/lib/spopt");
+#endif
 #endif
 #endif
 #endif

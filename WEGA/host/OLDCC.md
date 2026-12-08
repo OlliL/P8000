@@ -9,7 +9,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 ## State
 
 With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
-popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: dd. With v1l: lex, size, od (hd). With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
+popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: dd. With v1p: prs, objsu. With v1l: lex, size, od (hd). With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building
 
@@ -117,6 +117,14 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 - Byte-identical: `/usr/lib/libcisam.a`, `slibcisam.a` (Library.SC 02/11/83); its switches
   under v1 change cp, ln, mv, rm, ld, strip, libl, libPW. Witnesses, counter-witnesses and what
   was tried: `compare/libcisam/COMPILER.md`.
+
+### v1p (01/83 .. 03/83: the passes of v1 with the popt of v1r)
+
+- No switch of its own: cparse and codgen of v1, the popt of v1r (without `OLD_D20`, `OLD_D52`). Driver `ccv1p`, runs
+  `/lib/v1/cparse`, `/lib/v1/codgen`, `/lib/v1r/popt`.
+- Byte-identical: `/usr/bin/prs` (01/26/83), `/usr/bin/objsu` (03/25/83). With the popt of v1 `OLD_D20` moves a block
+  behind the tail that comjump made common (prs printflags, objsu longsym); the originals have no such move: popt took
+  `OLD_D20`, `OLD_D52` after 03/83 (measured with `host/recon/poptrace.sh`, 2026-12-08).
 
 ### v1l (01/14/83, the compiler of lex; the former v1q)
 
