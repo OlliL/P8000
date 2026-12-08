@@ -35,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (5: a source is in src, nothing built from it yet)
 - [x] xstr (9794, E707); the source is here: src/cmd/xstr.c -- byte-identical (ccv0p, $(PLZ), oldv7, libc-v11 with fseek/ftell behind fgets, 2026-12-05)
-- [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code; v1l + OLD_D62 + OLD_D69 (of v1j) leave 3, all in getflt (compare/units/SWITCH_CANDIDATES.md; Decisions)
+- [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- partial: src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code; v1l + OLD_D62 + OLD_D69 (of v1j) leave 3, all in getflt (compare/units/SWITCH_CANDIDATES.md; Decisions)
 - [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [x] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3) -- exact: dr.c, put.c, acts.c with the WEGA changes, the shipped cc and libc.a
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
@@ -62,8 +62,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   (`sh mklib.sh ../test.a ar LIST` in src/lib/oldslibc); compare: `sdis.py -l` of both stripped files, `nm -n yacc`,
   `host/recon/seglstcmp.py ORIG.lst NEW.lst NEW.nm compare/yacc/findings.json [-v FUNC]`; the 13 bytes by a byte compare
   of the images (host/tools/sout.py SOut.image).
-  The setup of the tools: compare/yacc/progcfg.py, findings.json (own_table_seg2: 223 candidates, not named yet).
-  Not done yet: the Makefile, the corpus, the install.
+  The setup of the tools: compare/yacc/progcfg.py, findings.json (the functions named, the blocks of own_table_seg2 as part_of).
 
 ### sys3 (62: a file of the name in tmp/sys3)
 - [x] reset (364, E707) -- exact; corpus, findings.json, SYSIII.md (2026-12-05)

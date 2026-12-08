@@ -69,21 +69,21 @@
    "size_orig": 42,
    "status": "exact",
    "kind": "proven",
-   "file": "?"
+   "file": "y1.c"
   },
   "writem": {
    "orig": "0:046a",
    "size_orig": 254,
    "status": "exact",
    "kind": "proven",
-   "file": "?"
+   "file": "y1.c"
   },
   "symnam": {
    "orig": "0:0568",
    "size_orig": 68,
    "status": "exact",
    "kind": "proven",
-   "file": "?"
+   "file": "y1.c"
   },
   "summary": {
    "orig": "0:05ac",

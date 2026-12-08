@@ -1,0 +1,190 @@
+# The cases of the corpus of yacc (compare/yacc/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/yacc.1;
+# src = src/cmd/yacc/y1.c .. y4.c. The default input t.in is the grammar; the outputs are the files y.tab.c, y.tab.h,
+# y.output of the case directory.
+
+== calc
+# man: a grammar with precedences, %union, %type, actions with $$ and $n; -v and -d
+%{
+int regs[26];
+%}
+%union { int ival; char *sval; }
+%token <ival> NUMBER LETTER
+%type <ival> expr
+%left '|'
+%left '&'
+%left '+' '-'
+%left '*' '/' '%'
+%left UMINUS
+%start list
+%%
+list	:	/* empty */
+	|	list stat '\n'
+	|	list error '\n'
+		{	yyerrok; }
+	;
+stat	:	expr
+		{	printf("%d\n", $1); }
+	|	LETTER '=' expr
+		{	regs[$1] = $3; }
+	;
+expr	:	'(' expr ')'
+		{	$$ = $2; }
+	|	expr '+' expr
+		{	$$ = $1 + $3; }
+	|	expr '-' expr
+		{	$$ = $1 - $3; }
+	|	expr '*' expr
+		{	$$ = $1 * $3; }
+	|	expr '/' expr
+		{	$$ = $1 / $3; }
+	|	expr '%' expr
+		{	$$ = $1 % $3; }
+	|	expr '&' expr
+		{	$$ = $1 & $3; }
+	|	expr '|' expr
+		{	$$ = $1 | $3; }
+	|	'-' expr %prec UMINUS
+		{	$$ = - $2; }
+	|	LETTER
+		{	$$ = regs[$1]; }
+	|	NUMBER
+	;
+%%
+yylex() { return getchar(); }
+-- case
+step: yacc -vd t.in
+
+== plain
+# man: without options only y.tab.c
+%token A B
+%%
+s	:	A s B
+	|	A B
+	;
+-- case
+step: yacc t.in
+
+== conflicts
+# man: shift/reduce and reduce/reduce conflicts are reported, -v describes them
+%token IF ELSE X
+%%
+s	:	IF s
+	|	IF s ELSE s
+	|	X
+	|	t
+	;
+t	:	X
+	;
+-- case
+step: yacc -v t.in
+
+== actions
+# src: $<type>n, $0, an action in the middle of a rule, %{ %} code, comments, strings and characters in actions
+%{
+/* a comment */
+%}
+%union { int i; long l; }
+%token <i> A
+%token <l> B
+%%
+s	:	A { $<i>$ = $1; } B
+		{	char *s = "}"; char c = '}'; /* } */ $<l>$ = $<i>2 + $3 + $<i>0; }
+	;
+-- case
+step: yacc -v t.in
+
+== noopt
+# src: an option that is not there: "illegal option"
+%%
+s	:	'a'
+	;
+-- case
+step: yacc -x t.in
+
+== nofile
+# src: no input file: "cannot open input file"
+-- case
+step: yacc nichtda
+
+== errors
+# src: the messages of the grammar reader
+-- e1
+%token A
+%%
+s	:	A
+	|	b
+	;
+-- e2
+%%
+s	:	'a' { $$ = 1 
+-- e3
+%type <x> s
+%%
+s	:	'a'
+	;
+-- e4
+%union { int i; }
+%token <i> A
+%type <i> s
+%%
+s	:	A { $$ = $3; }
+	;
+-- e5
+%token A
+%token A B C
+%left A
+%left A
+%%
+s	:	A
+	;
+-- e6
+%%
+s	:	'a' %prec t
+	;
+t	:	'b'
+	;
+-- e7
+%%
+s	:	t
+	;
+t	:	t 'a'
+	;
+-- e8
+%start
+%%
+s	:	'a'
+	;
+-- e9
+%{
+int x;
+-- e10
+%union { int i; }
+%token <i> A
+%%
+s	:	A A { $$ = $1; }
+	;
+-- case
+step: yacc e1
+step: yacc e2
+step: yacc e3
+step: yacc e4
+step: yacc e5
+step: yacc e6
+step: yacc e7
+step: yacc e8
+step: yacc e9
+step: yacc e10
+
+== tokens
+# src: literal tokens, \nnn escapes, numbered tokens, the reserved words %left %right %nonassoc %token %type %term %0
+%token A 300 B
+%right '='
+%nonassoc '<'
+%%
+s	:	A '=' s
+	|	B '<' B
+	|	'\n' '\t' '\\' '\''
+	|	'\101'
+	;
+-- case
+step: yacc -v t.in
