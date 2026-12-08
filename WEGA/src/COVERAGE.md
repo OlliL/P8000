@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 118 | 23 | 1 | 0 | 3 |
+| [usr/bin](#usr-bin) | 145 | 119 | 22 | 1 | 0 | 3 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1160 | 23 | 1 | 1 | 12 |
+| **all** | 1197 | 1161 | 22 | 1 | 1 | 12 |
 
 <a id="root"></a>
 ## root
@@ -187,7 +187,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/group` | text | `src/etc/group` | exact | - | - |
 | `etc/halt` | text | `src/cmd/halt.sh` | exact | - | - |
 | `etc/icheck` | binary E707 | `src/cmd/icheck.c` | exact | ccv1 | libc-v6.a |
-| `etc/init` | binary E707 | `src/cmd/init.c` | exact | ccv1 | libc-v16.a |
+| `etc/init` | binary E707 | `src/cmd/init.c` | exact | ccv1 | libc-v9.a |
 | `etc/inittab` | text | `src/etc/inittab` | exact | - | - |
 | `etc/install` | text | `src/cmd/install.sh` | exact | - | - |
 | `etc/kdb` | binary E707 | `src/cmd/kdb.c` | exact | ccvm | libc-v8.a |
@@ -318,7 +318,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/dosrm` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
 | `usr/bin/dosrmdir` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
 | `usr/bin/eqn` | binary E711 | `src/cmd/text/eqn.d` | partial | ccv0 | libc-v1.a |
-| `usr/bin/error` | binary E707 | `src/cmd/error` | partial | ccv1 | libc-v16.a |
+| `usr/bin/error` | binary E707 | `src/cmd/error` | exact | ccv1 | libc-v16.a |
 | `usr/bin/expand` | binary E707 | `src/cmd/expand.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/expr` | binary E707 | `src/cmd/expr.y` | exact | ccvm | libc.a |
 | `usr/bin/false` | text | `src/cmd/false.sh` | exact | - | - |

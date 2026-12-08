@@ -136,7 +136,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] deroff (18760, E707) -- exact: System III deroff.c with the WEGA sccsid (xxxvers kept), ccv0 ($(PLZ), oldv7), libc-v1 (puts behind ffltioc, strchr behind strlen); corpus 20/20
 - [x] unget (19352, E707) -- exact: System III sccs/src/unget.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; sact is a link of it; corpus 9/9
 - [x] comb (21326, E707) -- exact: System III sccs/src/comb.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 9/9
-- [ ] error (23850, E707) -- partial: the error of 4BSD (System III has none) in src/cmd/error/ with richieccom of 4.1cBSD and unquote of WEGA, the WEGA sccsids; ccv1 (errorsubr.c ccv1l), oldv7; libc-v16 with getpwuid, rdwr, getlogin, ttyslot, qsort, freopen in front of fgets; every function exact, open: index in front of strcat (init needs it behind strlen): a library of its own? (owner); corpus 16/16
+- [x] error (23850, E707) -- exact (2026-12-08): the error of 4BSD (System III has none) in src/cmd/error/ with richieccom of 4.1cBSD and unquote of WEGA, the WEGA sccsids; ccv1 (errorsubr.c ccv1l), oldv7; libc-v16 with getpwuid, rdwr, getlogin, ttyslot, qsort, freopen in front of fgets; every function exact; libc-v16 with index behind stty (init, which seemed to need index behind strlen, calls strchr as System III and links libc-v9; owner 2026-12-08); corpus 16/16
 - [ ] acctcom (24880, E707) -- partial: System III acctcom.c with the WEGA sccsid and getgrnam, ccv1, lib/a1.a (cat, regex, regcmp, substr now WEGA's of libPW, regex.c as of 01/83 with debug printf), libc-v4 (7 members added); every function exact but __getrnge (2 bytes: the stale k in r5, a v1 compiler switch, owner); corpus 35/35
 - [x] rmchg (25488, E707) -- exact: System III sccs/src/rmchg.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; cdc and rmdel are links of it; corpus 8/8
 - [ ] prs (25864, E707) -- partial: System III sccs/src/prs.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; printflags open (popt keeps the _flsbuf block behind; findings.json); corpus 10/10
@@ -259,11 +259,10 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 
 - [ ] G1 the library (no reconstruction work left in the open part; per program: another library that fits first,
   `host/recon/libc.py place`/`groups` and LIBC_MEMBERS.md, then the alternatives for the owner):
-  - error (measured 2026-12-08): the conflict is real (error: execvp calls index, linked in front of strcat; init calls
-    index behind strlen). Tried and dropped: init to libc-v9 with index, rindex behind strlen (init identical, but login,
-    csh, nroff need index in front of strlen/strcat and ld rindex in front of strcat: place had called it free, the
-    index/strchr pitfall); init to libc-v6 with index, dup, kill, setpgrp added (init calls strrchr through ttytype.c and
-    needs it behind index; cp, mv, chmog need strrchr 0_2 of v6 in front of strcmp). Open, the owner's.
+  - error: done, exact (owner 2026-12-08). The conflict was not real: init calls strchr (as System III; our init.c had
+    index, equal with the addresses masked), strchr of libc-v9 lies behind strlen as in ct of the same day; init links
+    libc-v9 unchanged, libc-v16 (error, labelit, more of 02/83..03/83) has index behind stty. Dropped on the way: init to
+    libc-v9 with index moved (login, csh, nroff, ld), to libc-v6 (cp, mv, chmog: strrchr).
   - yacc (measured 2026-12-08): malloc 0_4 is in no slibc (v9 shipped, v11 0_2 for cas, v12 0_3 for gopt); every other
     member of yacc is that of slibc-v11. Done (owner 2026-12-08): slibc-v13 = slibc-v11 with malloc 0_4; the libc part is
     exact, 13 bytes left (G5) and the header (c).

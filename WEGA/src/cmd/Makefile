@@ -427,12 +427,12 @@ mkfs.o: mkfs.c
 	$(CC) $(CFLAGS) -c mkfs.c
 mkfs: crt0-mkfs.o mkfs.o
 	$(LD) -e start -o $@ crt0-mkfs.o mkfs.o -lc
-# init: System III init.c as WEGA changed it (2.5 04/14/83) and ttytype.c (as login), termcap of libtermlib, ccv1, libc-v16
-# (libc-v9 with the stubs kill, setpgrp and index behind strlen, which login's v9 does not allow); INIT a link
+# init: System III init.c as WEGA changed it (2.5 04/14/83; strchr as System III, 2026-12-08) and ttytype.c (as login),
+# termcap of libtermlib, ccv1, libc-v9 (the libc of its time: login, ct, text_nf; owner 2026-12-08); INIT a link
 init.o: init.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c init.c
-init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V16)
-	$(LD) -e start -o $@ crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V16)
+init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
 # fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8
 fsdb.o: fsdb.c
 	$(CCVM) $(CFLAGS) -c fsdb.c

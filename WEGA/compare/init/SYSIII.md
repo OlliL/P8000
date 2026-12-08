@@ -14,7 +14,8 @@
   `setsigs` catches `sigs[0]` (SIGINT) and SIGHUP too.
 - RC is `"/etc/rc "` with `" < /dev/console > /dev/console 2>&1"` behind it; RCLIM 3600 (System III 300).
 - `perror("INIT")` before the message when an exec fails (iexec, runrc).
-- `index` instead of `strchr`.
+- `strchr` as in System III (until 2026-12-08 written as `index`: the two members are equal with their addresses
+  masked; only the order of libc-v9, strchr behind strlen as in ct of the same day, tells them apart).
 
-ccv1 and libc-v16 (libc-v9 with kill, setpgrp, index behind strlen, ctype_ behind errlst, shared with labelit and more;
-owner 2026-11-30) give the bytes of the original.
+ccv1 and libc-v9 (the libc of its time: login, ct, text_nf; owner 2026-12-08; until then libc-v16) give the bytes of
+the original.

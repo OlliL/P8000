@@ -322,9 +322,9 @@ readttys()
 		*ifp = '\0';
 
 		itp = lookid(id);
-		if(index(iflags, 'o') || (*icmd == '\0'))
+		if(strchr(iflags, 'o') || (*icmd == '\0'))
 			;
-		else if(index(iflags, 'c'))
+		else if(strchr(iflags, 'c'))
 			itab[itp].in_cmd = fit(icmd);
 		else {
 			ocmd[0] = ':';

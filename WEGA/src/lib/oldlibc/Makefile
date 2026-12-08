@@ -124,6 +124,7 @@
 #              2026-12-07); objsu /usr/bin/objsu (03/83): goodmagic 0_1 in front of swap 0_1 added (no other v9 user links
 #              goodmagic; owner 2026-12-07); bcheck /usr/bin/bcheck (03/83): the system calls lkdata behind kill and unlk
 #              behind unlink added (no other v9 user links them; owner 2026-12-07: an extension without losers)
+#              init /etc/init (07/83; owner 2026-12-08): unchanged (init.c calls strchr, as System III)
 #   libc-v10.a write, rmdir (01/05/83); acctdisk, accton (01/04/83): scanf 0_1, doscan 0_3 behind fopen, ungetc 0_2
 #              behind ffltioc, ctype_ behind isatty, tolower 0_1 behind stty, strncpy 0_3 in front of strrchr, acct
 #              behind access, getuid behind fstat, setuid behind read added; write, rmdir stay byte-identical (owner
@@ -165,14 +166,15 @@
 #   libc-v15.a stty (12/83): the shipped libc.a with doprnt 0_10 in its place (ar r): the shipped doprnt.c with base =
 #              0; val.l = 0; after fpn = 0; (two more locals set to 0, a version after 11/83); no other libc-vN has the
 #              members of stty in its versions (printf of the shipped libc.a)
-#   libc-v16.a labelit (02/83), more (03/83), init (07/83): libc-v9 with printf, doprnt 0_2 (labelit), freopen and fseek
+#   libc-v16.a labelit (02/83), more (03/83), error (02/83); until 2026-12-08 init (07/83): libc-v9 with printf, doprnt 0_2 (labelit), freopen and fseek
 #              0_1 (more), ctime 0_1, the stubs kill and setpgrp, index and rindex behind strlen, exit before fcntl,
 #              ctype_ behind errlst (init); found with host/recon/libc.py groups (the three are compatible; 17 libraries
 #              are the lower bound), measured byte-identical for all three; it replaces the libc-v16 of labelit alone
 #              and keeps init from a libc-v17 (owner 2026-11-30)
 #              error /usr/bin/error (02/83): getpwuid 0_1 behind getpwnam, freopen in front of fgets, rdwr 0_2 behind rew,
 #              getlogin 0_1 behind getenv, ttyslot 0_1 behind sleep, qsort 0_1 behind mktemp (init, labelit, more unchanged;
-#              2026-12-06); error needs index in front of strcat, init behind strlen (open: 169 G1)
+#              2026-12-06); index behind stty, in front of strcat (error; labelit and more link no index): init, which
+#              seemed to need it behind strlen, calls strchr (as System III) and links libc-v9 (owner 2026-12-08)
 #   libc-v17.a lp, lp_ban (11/22/82): libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, the shipped ffltioc in place of the v7
 #              members, ctime 0_3 (cut from lp as .s: the size of ctime/0_1.c by ccv0, other code) behind cuexit,
 #              strncpy 0_1 behind strcpy; every library of the time has a user that would lose (libc-v11: cat, mkstr,
@@ -400,8 +402,8 @@ LIBv16 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o ../libc/buil
 	 ../libc/build/nonseg/sleep.o ttyslot/0_1.o ../libc/build/nonseg/abort.o ttyname/0_2.o atoi/0_2.o atol/0_1.o \
 	 ../libc/build/nonseg/fakcu.o cnvt/0_1.o ../libc/build/nonseg/decimal.o length/0_1.o crypt/0_1.o calloc/0_2.o \
 	 malloc/0_2.o ../libc/build/nonseg/isatty.o nlist/0_1.o mktemp/0_1.o qsort/0_1.o ../libc/build/nonseg/setret.o \
-	 ../libc/build/nonseg/stty.o ../libc/build/nonseg/swab.o ../libc/build/nonseg/tolower.o strcat/0_1.o \
-	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o ../libc/build/nonseg/index.o \
+	 ../libc/build/nonseg/stty.o ../libc/build/nonseg/index.o ../libc/build/nonseg/swab.o ../libc/build/nonseg/tolower.o strcat/0_1.o \
+	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o \
 	 rindex/0_1.o strrchr/0_2.o a64l/0_1.o errlst/0_2.o ../libc/build/nonseg/ctype_.o \
 	 swap/0_1.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
 	 ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chroot.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o \
