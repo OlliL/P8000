@@ -1,0 +1,15 @@
+ne obere Adresse angegeben).
+Die Link-Adresse des Programms oder der Sektion ist
+so ausgerichtet, dass
+die tatsaechliche obere Adresse
+innerhalb der 256 Bytes der angegebenen oberen Adresse liegt;
+der Zwischenraum wird mit Nullen aufgefuellt.
+Die untere Adresse einer Sektion oder eines Programms ist
+immer ein Vielfaches von 256.
+.PD
+.TP
+.BI -u " symbol" 
+In der Symboltabelle wird das Symbol
+als undefiniert eingetragen
+(nuetzlich, wenn ein vollstaendiger
+Verbindungslauf von einer Bibliothek erfolgen soll, da

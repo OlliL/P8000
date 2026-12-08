@@ -1,0 +1,14 @@
+er Textsektion von module3 ist das naechste
+Vielfache von 0x100, das KLEINER als 0xEFC1 ist. Wenn die
+.B -i 
+Option
+NICHT auch angegeben ist, ist Segment 0 standardmaessig Startsegment
+fuer Daten und BSS. Andernfalls ist Segment 1 Startsegment.
+Alle Zwischenraeume zwischen der angegebenen und der
+angepassten oberen Adresse werden mit Nullen aufgefuellt.
+.PP
+\fB-Md43:b0x452 \+ module1 module2 module3 \+\fR
+.br
+besagt: BSS-Sektionen von
+module1, module2 und module3
+(und nur die BSS-Sektionen dieser Module) we

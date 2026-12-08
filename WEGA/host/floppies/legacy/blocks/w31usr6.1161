@@ -1,0 +1,14 @@
+estimmt werden,
+erscheinen die angegebenen Module zweimal:
+einmal innerhalb von \fB+  +\fR als BASISNAME und einmal nach
+\fB+  +\fR als VOLLSTAENDIGER PFADNAME . Der vollstaendige
+Pfadname wird in diesen Beispielen nicht gezeigt -- es wird
+nur der Teil der Kommandozeile gezeigt, der
+zur \fB-M\fR Option gehoert. 
+.PP
+.B -Mt5:t0xEFC1 + module1 module2 module3 +
+besagt:
+die Textsektionen von
+module1, module2 und module3 (und nur die Textsektionen dieser
+Module) werden in Segment 5 plaziert.
+Die obere Adresse d

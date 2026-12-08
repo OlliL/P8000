@@ -1,0 +1,18 @@
+n Segment 6 verschoben und nicht in Segment 13,
+da
+\fB-Mb6\fR
+das BSS-Segment umdefiniert (aufgrund der Regeln ueber die Prioritaet)
+und da gemeinsame Variable auf das BSS-Segment plaziert werden, das
+die hoechste Prioritaet besitzt.
+Damit gemeinsame Symbole in ausgewaehlte Segmente
+plaziert werden koennen, muessen sie zuerst in den
+Bss-Speichertyp konvertiert werden:
+.nf
+.sp
+sld -r -d obj1.o -o obj1
+
+sld -z -i -e start /lib/scrt0.o -Mt11 -Md12 -Mb13  \\
+    obj1 -Mt4 -Md5 -Mb6 obj2.o
+.fi
+.sp
+Die erste Zeil

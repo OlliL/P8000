@@ -1,0 +1,14 @@
+t
+durch darauf folgende \fB-M\fR Optionen aufgehoben.
+.TP 3
+BEACHTE:
+Erfolgt eine Spezifizierung der \fB+ \fIfile \fB+\fR ,
+wird die entsprechende Datei zweimal angegeben:
+innerhalb von \fB+  +\fR nur der BASISNAME und nach 
+\fB+  +\fR der VOLLSTAENDIGE PFADNAME (ausser wenn
+dieser lokal ist). Der Grund dafuer ist, dass der
+VOLLSTAENDIGE PFADNAME bei der Verarbeitung der
+Kommandozeile verwendet wird und der BASISNAME
+von der \fB-M\fR Option verwendet wird. 
+.sp
+   z.B.: \fB+ \fIfile \fB+ \fI/path/path/file\

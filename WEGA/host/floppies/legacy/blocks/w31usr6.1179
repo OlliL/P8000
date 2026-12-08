@@ -1,0 +1,20 @@
+he Spezifikationen haben, die
+nicht die \fB+  +\fR Konstruktion verwenden.
+.TP
+Bemerkung 2:
+Die gegensaetzliche Spezifikation folgt dennoch der Regel,
+dass Basisnamen, die innerhalb von
+\fB+  +\fR
+auftreten, auch als vollstaendiger Pfadname ausserhalb 
+dieser Konstruktion
+auftreten muessen.
+Der Lademodul ist ./a.out.  
+.PD
+.PP
+.nf
+sld -o output -i -z -e start -Mt5 + mod1.o mod2.o +  \\ 
+    -Mt22 mod1.o mod2.o mod3.o -lc
+.fi
+.sp
+Das Beispiel gilt fuer getrennte Befehls- und Datenbereiche und
+bildet die Text

@@ -1,0 +1,23 @@
+ -s
+Die Symboltabelle
+und die Verschiebungsbits werden
+in der Ausgabedatei geloescht (Platzeinsparung).
+.TP
+.BI -t " address"
+.PD 0
+.TP
+.BI -t section " \fIaddress\fR"
+Bemerkung: Die
+.B -t 
+Option bezieht sich nur auf Programme mit einem Segment. Fuer
+Programme mit mehreren Segmenten ist die
+.B -M
+Option zu verwenden.
+.br
+Die obere Adresse
+des Programms oder der Sektion wird auf die
+angegebene hexadezimale, oktale oder dezimale Zahl gesetzt
+(analog zur Option
+.BR -b ,
+nur wird statt einer unteren Adresse
+ei

@@ -1,0 +1,25 @@
+fR 
+.PP
+Es folgen Erlaeuterungen an Bespielen.
+.sp
+      \fB-M\fI<segment #>\fR  z.B.: -M46
+.PP
+.B -M46 
+besagt: die Sektionen fuer alle nach dieser Option bis zum
+naechsten
+.B -M 
+auftretenden Dateien werden in Segment 46 und folgende plaziert.
+.sp
+.nf
+      \fB-M\fI<section><segment #>\fR  z.B.: -Mt18  -Md22  -Mb31 
+.fi
+.PP
+.B -Mt18 
+besagt: alle nach dieser Option bis zum naechsten
+.B -M
+oder
+.B -Mt
+auftretenden Textsektionen werden
+in Segment 18 und folgende plaziert.
+.B -Md22 
+besagt: alle nach dieser 

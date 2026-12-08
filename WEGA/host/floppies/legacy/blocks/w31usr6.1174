@@ -1,0 +1,18 @@
+.sp
+.fi
+Das Beispiel gilt fuer getrennte Befehls- und
+Datenbereiche  und verbindet alle Objektmodule im
+Arbeitsdirectory /z/work,
+wobei der Text in Segment 3, Daten in Segment 4 und BSS in
+Segment 5 plaziert werden.
+Der Lademodul ist ./prog.
+.nf
+.sp
+sld -e start -i -z -Md2 data1.o -Md3 data2.o  \\ 
+    -Mt7 -Md8 -Mb9 /lib/scrt0.o obj1.o obj2.o  \\ 
+    obj3.o -lc
+.sp
+.fi
+Das Beispiel gilt fuer getrennte Befehls- und Datenbereiche
+und laedt den Datenmodul ./data1.o in das Segment 2,
+den Datenmodul ./data2.o 

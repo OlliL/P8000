@@ -1,0 +1,16 @@
+N Vielfaches von 0x100 ist,
+wird die untere Adresse fuer die Textsektion vor dem Laden
+auf das naechste Vielfache von 256 AUFGERUNDET.
+.sp
+.nf
+      \fB-M\fI<section><segment #>\fB<:t\fIoffset>\fB<+ file  ... +>\fR 
+
+  Z.B.: -Mt5:t0xEFC1 + module1  module2  module3 + 
+.sp
+      \fB-M\fI<section><segment #>\fB<:b\fIoffset>\fB<+ file  ... +>\fR 
+
+  Z.B.: -Md43:b0x452 + module1  module2  module3 +        
+.fi
+.PP
+Bemerkung: Wird ein Modul oder werden mehrere Module
+in Segmente plaziert, die vom Programmierer b

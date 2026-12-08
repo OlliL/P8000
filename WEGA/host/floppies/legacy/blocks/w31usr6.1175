@@ -1,0 +1,14 @@
+
+in das Segment 3; die Textsektionen von ./obj1.o, ./obj2.o,
+und ./obj3.o in das Segment 7; die Datensektionen der Module obj1.o, obj2.o
+und obj3.o in Segment 8; die BSS-Sektionen der Module obj1.o, obj2.o
+und obj3.o in Segment 9. Der Lademodul ist ./a.out.
+.sp
+.nf
+sld -i -z -e start -Mt41 -Md42 -Mb43 /lib/scrt0.o  \\ 
+    /z/work/first.o -Mt50 -Md51 -Mb52 + second.o  \\ 
+    third.o fourth.o + /usr/public/second.o  \\ 
+    /z/work/third.o /usr/public/fourth.o  -o prog -lc
+.sp
+.fi
+Das Beispiel gilt fuer get

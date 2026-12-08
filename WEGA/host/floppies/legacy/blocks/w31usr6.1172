@@ -1,0 +1,15 @@
+ 127 zugeordnet.
+Diese Option sollte fuer alle auf dem P8000 lauffaehigen
+Programme gesetzt werden.
+Sie wird nicht fuer Programme verwendet, die in den Emulator eingelesen werden.
+.SH BEISPIELE
+.nf
+sld -X -e start -z /lib/scrt0.o file1.o file2.o file3.o  \\ 
+    -o prog -lc
+.sp
+.fi
+Das Beispiel ist eine Standard-Kommandozeile
+zur Erzeugung eines Lademoduls mit kombiniertem Befehls- und Datenbereich.
+In diesem speziellen Beispiel werden drei
+Objektdateien im
+aktuellen Arbeitsdirectory verbunden, wobei der La

@@ -1,0 +1,12 @@
+e definiert gemeinsame Speicherung in 
+obj1.o als Speicherung vom Typ BSS.
+Nach dieser Definition koennen die ehemals gemeinsamen Variablen in obj1
+in ausgewaehlte Segmente plaziert werden. Enthaelt beispielsweise
+obj1.o eine einzelne gemeinsame
+Variable \fBi\fR,
+wird - gemaess der in der ersten Zeile oben erfolgten Definition von
+\fBi\fR als BSS -
+\fBi\fR in Segment 13 plaziert. Es darf keine Variable
+\fBi\fR in obj2.o auftreten. Tritt eine solche doch dort auf,
+wird eine
+"multiply defined" Fehlermeldung z

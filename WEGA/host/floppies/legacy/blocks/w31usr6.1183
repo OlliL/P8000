@@ -1,0 +1,15 @@
+ Option verwendet werden, um gemeinsame 
+Symbole als BSS zu definieren; darauf folgende
+\fB-M\fR Spezifikationen binden das Symbol an das gewuenschte Segment.
+In diesem Fall ist jedoch darauf zu achten, dass diese Symbole
+nicht in anderen Modulen definiert werden. Geschieht dies,
+wird ein "multiply defined"-Fehler zurueckgegeben.
+.nf
+.sp
+sld -z -i /lib/scrt0.o -e start -Mt11 -Md12 -Mb13  \\   
+    obj1.o -Mt4 -Md5 -Mb6 obj2.o
+.sp
+.fi
+Im Beispiel werden gemeinsame Variable, die in
+obj1.o
+vereinbart werden, i

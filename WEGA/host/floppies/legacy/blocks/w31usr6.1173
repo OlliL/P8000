@@ -1,0 +1,19 @@
+demodul ./prog
+entsteht.
+Die Plazierung von
+\fB/lib/scrt0.o\fR ist nicht kritisch, jedoch die Position
+von \fB-lc\fR.
+.sp
+.nf
+sld -X -e start -z -i /lib/scrt0.o *.o -lc
+.sp
+.fi
+Das Beispiel ist die Standard-Kommandozeile zur
+Erzeugung eines Lademoduls mit der Standardplazierung fuer getrennte
+Befehls- und Datenbereiche.
+Alle Objektdateien
+im aktuellen Arbeitsdirectory werden zur ausfuehrbaren Datei ./a.out verbunden.
+.nf
+.sp
+sld -X -e start -z -i -Mt3 -Md4 -Mb5 /lib/scrt0.o  \\ 
+    /z/work/*.o -o prog -lc

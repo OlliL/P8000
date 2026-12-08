@@ -1,0 +1,10 @@
+rere Module gemeinsame (common) Variable mit
+demselben Namen belegen, ordnet der Linker Speicherplatz fuer
+eine einzelne Variable mit dem gemeinsamen Namen zu und
+weist dieser den groessten vereinbarten Speichertyp zu. 
+Da der Linker erst nach dem Verbinden des letzten Moduls weiss,
+wieviele gemeinsame Variable auftreten, erfolgt die Verschiebung
+gemeinsamer Symbole erst zuletzt. Gemeinsame Symbole
+werden in die oberen BSS-Segmentadressen gebracht.
+Ist die Abbildung dieser Symbole wichtig, kann die
+\fB-d\fR

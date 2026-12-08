@@ -1,0 +1,15 @@
+n von /z2/programme/mod1.o und /z2/programme/mod2.o in
+Segment 2; die Textsektion
+von /z2/programme/mod3.o in Segment 3; die Datensektionen von mod1.o, mod2.o
+und mod3.o
+in Segment 4; die BSS-Sektionen von mod1.o, mod2.o und mod3.o in
+Segment 5. 
+.PD 0
+.TP
+Bemerkung 1:
+Die Textsektionen von
+mod1.o und mod2.o werden zuerst in
+\fB-Mt2\fR und dann in \fB-Mt3\fR plaziert.
+Wie bereits gezeigt, hat die erste Abbildungszuordnung Prioritaet, da
+Spezifikationen innerhalb von
+\fB+  +\fR Prioritaet ueber gegensaetzlic

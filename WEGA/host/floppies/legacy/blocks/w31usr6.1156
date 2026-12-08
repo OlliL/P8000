@@ -1,0 +1,19 @@
+Option bis zum naechsten
+.B -M  
+oder
+.B -Md
+auftretenden Datensektionen sind in Segment 22 zu plazieren.
+.B -Mb31 
+wird fuer BSS-Sektionen gleichermassen behandelt.
+Ist die
+.B -i 
+Option NICHT angegeben, ist Segment 0 fuer die nichtangegebenen
+Sektionen standardmaessig das Startsegment.
+Ansonsten ist das Segment 0 standardmaessig
+das Startsegment
+fuer Text
+und das Segment 1 fuer Daten und BSS.
+.sp
+.nf
+      \fB-M\fI<segment #>\fB<:t\fIoffset\fR>   z.B.:  -M12:t0xE400 
+      \fB-M\fI<segment #>\fB<:t\fIoffs

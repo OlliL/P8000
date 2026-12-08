@@ -1,0 +1,16 @@
+ kann innerhalb von
+\fB+  +\fR auftreten. Der Lademodul ist ./prog.
+.nf
+.sp
+sld -i -z -e start -Mt6 -Md7 -Mb9 /lib/scrt0.o  \\ 
+    /z2/programme/main.o -Mt2 + mod1.o mod2.o +  \\ 
+    -Mt3 -Md4 -Mb5 /z2/programme/mod1.o  \\ 
+    /z2/programme/mod2.o /z2/programme/mod3.o -lc
+.sp
+.fi
+Das Beispiel gilt fuer getrennten Befehls- und 
+Datenbereich und plaziert die Textsektion von
+/z2/programme/main.o in
+Segment 6; die Datensektion von
+main.o in Segment 7; die BSS-Sektion von main.o in Segment 9;
+die Textsektione

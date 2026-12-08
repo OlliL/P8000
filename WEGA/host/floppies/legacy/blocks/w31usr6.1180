@@ -1,0 +1,14 @@
+sektionen von ./mod1.o
+und ./mod2.o auf Sektion 5 ab (auch wieder aufgrund der 
+Regeln ueber die Prioritaet); die Textsektion von ./mod3.o
+wird in Segment 22 plaziert; die Daten- und BSS-Sektionen 
+von mod1.o, mod2.o und mod3.o
+werden in Segment 1 plaziert (Standardsegment fuer
+getrennten Befehls- und Datenbereich). Da sowohl
+mod1.o, mod2.o als auch mod3.o
+im aktuellen Arbeitsdirectory gesucht werden, muss der vollstaendige
+Pfadname
+fuer mod1.o und mod2.o
+nicht ausserhalb von
+\fB+  +\fR angegeben werden
+-- 

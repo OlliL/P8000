@@ -1,0 +1,21 @@
+rden in Segment 43
+plaziert. Die untere Adresse der BSS-Sektionen von module3
+ist das naechste Vielfache von 0x100, das GROESSER als 0x452 ist.
+Wenn die
+.B -i 
+Option NICHT  auch angegeben ist, ist Segment 0 standardmaessig
+Startsegment fuer Text und Daten. Andernfalls ist Segment 0
+standardmaessig Startsegment fuer Text, und Segment 1 fuer
+Daten und BSS.
+.PP
+Hier ein Beispiel:
+.nf
+.sp
+             sld -i -M5 -Mt4 file.c
+.fi
+.PP
+In Kombination mit der
+.B -i 
+Option besagt
+.B -M5 :
+Die Textsektion wird in Se

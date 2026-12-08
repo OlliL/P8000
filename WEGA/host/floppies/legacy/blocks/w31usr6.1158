@@ -1,0 +1,15 @@
+olgende plaziert.
+Wenn der obere Programmspeicher eine Adresse kleiner als
+0xE400 belegt, wird der Zwischenraum mit Nullen aufgefuellt.  
+.PP
+.B -M16:t0xD79B 
+entspricht inhaltlich dem vorhergehenden Beispiel, da aber
+die angegebene obere Adresse KEIN Vielfaches von
+0x100 (256) ist, wird die angegebene obere Adresse
+vor dem Laden
+auf das naechste
+Vielfache von 0x100 (click) ABGERUNDET. Der Zwischenraum
+zwischen der ABGERUNDETEN und tatsaechlichen oberen Adresse
+wird mit Nullen aufgefuellt.
+.PP
+.B -M106:b0x2

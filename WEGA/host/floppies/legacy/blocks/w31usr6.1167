@@ -1,0 +1,23 @@
+ic Number S_MAGIC4, siehe \fBa.out\fR(5)).
+.TP
+.B -r
+In der Ausgabedatei werden Verschiebungsbits erzeugt,
+so dass diese in einem weiteren 
+.B sld
+Lauf verwendet werden kann.
+Dieses Flag hebt die 
+.B -t
+und
+.B -b
+Optionen auf.
+Common-Symbole
+werden nicht endgueltig definiert und 
+Fehlermeldung fuer undefinierte Symbole werden unterdrueckt.
+.TP
+.BI -R segment# 
+Es wird ein Eintrag in der Segmenttabelle
+fuer ein Segment der Laenge Null vorgenommen.
+.I segment# 
+spezifiziert die Segmentnummer (0 - 127).
+.TP
+.B

@@ -1,0 +1,17 @@
+gment 5 gebracht und die
+Daten- und BSS-Sektionen in Segment 6.
+.B -Mt4 
+besagt jedoch:
+Die Textsektion wird in Segment 4 gebracht.
+Es wird deshalb folgende Verfahrensweise benutzt:
+Die Textsektion wird in Segment 4 geschrieben, die Daten- und
+BSS-Sektionen in Segment 6. Aus dieser Tatsache lassen sich
+zwei Regeln ableiten:
+.PD 0
+.IP 1. 3
+Treten mehrere 
+.B -M 
+Spezifikationen auf, die NICHT die
+\fB+  +\fR Konstruktion verwenden, heben
+sie sich gegenseitig ohne Fehler auf,
+wobei die am weitesten rechts steh

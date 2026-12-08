@@ -1,0 +1,14 @@
+ymbole (Platzeinsparung).
+.TP
+.B -X
+Es werden lokale Symbole mit Ausnahme derjenigen, deren Name auf L
+beginnt, gespeichert.
+Diese Option wird vom C-Compiler verwendet, um
+intern erzeugte Marken zu loeschen und dabei
+Symbole, die fuer eine Routine lokal sind, beizubehalten.
+.TP
+.B -z
+Diese Option bringt die standardmaessige Plazierung von
+Sektionen in Segmente fuer das P 8000 auf Grundstellung.
+Die untere Adresse bleibt erhalten (d.h. Segment 0 ist das
+erste zugeordnete Segment), aber dem Stack wird Segment

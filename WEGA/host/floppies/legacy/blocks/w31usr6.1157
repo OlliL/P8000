@@ -1,0 +1,17 @@
+et\fR>   z.B.:  -M16:t0xD79B  
+      \fB-M\fI<segment #>\fB<:b\fIoffset\fR>   z.B.:  -M106:b0x200 
+      \fB-M\fI<segment #>\fB<:b\fIoffset\fR>   z.B.:  -M81:b0x239
+.fi
+.PP
+.B -M12:t0xE400 
+besagt: Ist die
+.B -i 
+Option NICHT angegeben, werden alle Sektionen zwischen
+diesem und dem ersten widersprechenden
+.B -M 
+in Segment 12 plaziert, wobei die obere Adresse
+des Programmspeichers auf
+0xE400 gesetzt ist. Wenn die 
+.B -i 
+Option angegeben IST, wird der Text in Segment 12 und
+Daten und BSS in Segment 13 und f

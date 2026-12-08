@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'pack'
 ORIG = 'usr/bin/pack'
 PROG = 'pack'
-CANDIDATES = {'wega': 'src/cmd/pack'}
+CANDIDATES = {'wega': 'src/cmd/pack', 'host': 'host/pack/pack'}
 TIMEOUT = 60
 
 

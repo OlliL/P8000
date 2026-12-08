@@ -1,0 +1,31 @@
+many" 
+.IX
+Diese Option gibt an, wieviele
+der im Namen eines 
+Symboltabelleneintrags erscheinenden Zeichen 
+von 
+.B sld
+bearbeitet werden. Wenn
+.I many 
+gleich 
+.B l
+ist, verwendet \fBsld\fR den gesamten Long-Name (Standard). Wenn 
+.I many 
+gleich
+.B s
+ist, dann verwendet 
+.B sld
+nur die ersten acht Zeichen.
+.TP
+.BI -o " name"
+Der Name der 
+.B sld
+Ausgabedatei wird auf
+.IR name 
+geaendert.
+Der Lademodul besitzt
+\fBa.out\fR(5) Format.
+.TP
+.B -O
+Das Programm wird als Ueberlagerung (Overlay) interpretiert
+(Mag

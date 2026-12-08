@@ -1,0 +1,15 @@
+ die Symboltabelle
+urspruenglich leer ist und eine unaufgeloeste
+Referenz erforderlich ist, um eine Verbindung der ersten
+Routine zu erzwingen).
+.TP
+.B -w
+Die Warnung bei Symbolumdefinierung wird unterdrueckt.
+Diese Warnung wird bei der Durchsuchung von Archiven erzeugt.
+Wenn ein Archiv einen Modul enthaelt, der ein Symbol definiert, das
+bereits definiert ist, wird eine Symbolumdefinierungs-Warnung
+erzeugt.
+.TP
+.B -x
+Es werden nur externe und globale Symbole in die Symboltabelle eingetragen,
+keine lokalen S

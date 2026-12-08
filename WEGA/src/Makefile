@@ -13,6 +13,7 @@
 #   make cmds             cmd/
 #   make uts              the kernel (uts/)
 #   make install          the shipped programs and libc.a of cmd/ and lib/, stripped as the originals, and the kernel (uts/), below PREFIX
+#   make floppies         what the installation floppies need besides the install tree (boot0.fd), below FLOPPIES (host/floppies)
 #   make clean
 #
 # OLDROOT: where the old compilers go (bin/ccvN, lib/vN/, lib/old/cas). PREFIX: the root of make install.
@@ -20,6 +21,7 @@
 CC = cc
 CAS = cas
 PREFIX = /
+FLOPPIES = /floppies
 OLDROOT = /
 OLDPRINTF  = ../../../../lib/oldlibc/printf/s1p.o ../../../../lib/oldlibc/doprnt/s1d.o ../../../../lib/oldlibc/doprnt/s1f.o
 # the same seen from the passes (cmd/cc/PASS/build/X, one level deeper than the driver cmd/cc/build/X)
@@ -70,6 +72,10 @@ install:
 	cd uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
 	cd etc ; $(MAKE) dirs PREFIX=$(PREFIX)
 
+floppies:
+	mkdir -p $(FLOPPIES)
+	cd cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(FLOPPIES)
+
 clean:
 	cd lib ; $(MAKE) clean
 	cd cmd ; $(MAKE) clean
@@ -77,4 +83,4 @@ clean:
 
 FORCE:
 
-.PHONY: all stage1 lib stage2 cmds uts install clean
+.PHONY: all stage1 lib stage2 cmds uts install floppies clean

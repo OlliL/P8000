@@ -1,0 +1,20 @@
+00 
+besagt: wenn NICHT auch die
+.B -i 
+Option angegeben ist, werden alle
+Optionen
+zwischen diesem und dem naechsten
+widersprechenden
+.B -M 
+in Segment 106 plaziert, wobei die untere Textadresse auf 0x200
+gesetzt wird.
+Wenn die
+.B -i 
+Option angegeben IST,
+wird der Text in Segment 106 beginnend ab 0x200 plaziert,
+und die Daten in Segment 107, beginnend ab 0x0000.
+Bss wird den Daten nachgestellt. 
+.PP
+.B -M81:b0x239 
+entspricht inhaltlich dem vorangehenden Beispiel, da jedoch
+die angegebene untere Adresse KEI

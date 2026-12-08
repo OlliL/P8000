@@ -1,0 +1,19 @@
+nur der Basisname muss nocheinmal angegeben werden.
+Der Lademodul ist ./a.out. 
+.sp
+sld -o DM -M0:b0x5000 *.o
+.sp
+In diesem Beispiel werden alle
+\fB.o\fR Dateien im aktuellen Arbeitsdirectory verbunden
+und in Segment 0 plaziert (z.B. zum Einlesen in den Emulator).
+Die untere Adresse der Textsektion
+ist auf 0x5000 gesetzt; die Einsprungadresse des Lademoduls DM ist
+0x5000. 
+.nf
+.sp
+INKREMENTELLE LINKS
+.sp
+.fi
+Der Compiler bringt nichtinitialisierte Variable in eine
+Speicherklasse "common".
+Wenn zwei oder meh

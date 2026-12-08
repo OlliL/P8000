@@ -1,0 +1,20 @@
+ende der gegensaetzlichen Spezifikationen
+am Ende Prioritaet hat.
+.IP 2.
+Sind Plazierungen von Sektionen
+in Segmente erst einmal wirksam, bleiben sie so lange wirksam, bis
+ein Widerspruch entsteht. Besteht ein Widerspruch zwischen
+\fB+  +\fR Spezifikationen und \fB-M\fR Spezifikationen,
+die \fB+  +\fR nicht benutzen, hebt die \fB+  +\fR Spezifikation
+die andere auf.
+.PD
+.PP
+.nf
+      \fB-Ms\fI<segment #>\fR  Z.B.: -Ms45
+.sp
+.fi
+.B -Ms45 
+besagt: die Stacksektion wird in Segment 45 plaziert.
+.RE
+.TP
+.BI -N "

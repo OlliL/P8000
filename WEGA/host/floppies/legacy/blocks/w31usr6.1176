@@ -1,0 +1,11 @@
+rennte Befehls- und Datenbereiche
+und bildet Text-, Daten- und BSS-Sektionen von
+/z/work/first.o auf die Segmente 41, 42 bzw. 43 ab; die
+Text-, Daten- und BSS-Sektionen von 
+/usr/public/second.o, /z/work/third.o und /usr/public/fourth.o 
+werden in die Segmente 
+50, 51 bzw. 52 plaziert. Entsprechend der Regel ist zu beachten, dass alle
+Basisnamen-Spezifikationen, die innerhalb von
+\fB+  +\fR auftreten, auch ausserhalb von
+\fB+  +\fR als vollstaendige Pfadnamen angegeben sein muessen.
+Nur der Basisname selbst

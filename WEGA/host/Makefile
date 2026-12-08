@@ -5,6 +5,7 @@
 #   tools/     analysis scripts (disassembler, object and archive readers)
 #   cc/        the WEGA cc and scc drivers built for Linux (cross tools)
 #   ar/        the WEGA ar built for Linux (cross tool)
+#   pack/      the WEGA pack (Huffman file packer) built for Linux and macOS (gcc, clang)
 #   binutils/  the WEGA ranlib, strip and size built for Linux (cross tools)
 #   cc/popt/     the WEGA peephole optimizer built for Linux (cross tool)
 #   cc/codgen/   the WEGA code generators codgen and scodgen built for Linux (cross tools)
@@ -40,13 +41,13 @@ OLDROOTABS = $(abspath $(OLDROOT))
 WBIN = $(abspath ../../tmp/wbin)
 WPATH = RUN=wrun PATH=$(WBIN):$$PATH
 
-all: conf cc popt codgen gopt cparse ar binutils cas ld cpp
+all: conf cc popt codgen gopt cparse ar binutils cas ld cpp pack
 
 # cc/cc.conf, cc/scc.conf, ld/ld.conf: local files (not in git), made from the .example files with the paths of tools/paths.sh
 conf:
 	REPO=$(abspath ..) PATHS_MODE=conf sh tools/paths.sh
 
-cc ar binutils cas ld:
+cc ar binutils cas ld pack:
 	$(MAKE) -C $@ all
 
 # the passes of the compiler: below cc/, as in src/cmd/cc (increment 155)
@@ -82,6 +83,7 @@ src: wbin
 clean:
 	$(MAKE) -C cc clean
 	$(MAKE) -C ar clean
+	$(MAKE) -C pack clean
 	$(MAKE) -C binutils clean
 	$(MAKE) -C cc/popt clean
 	$(MAKE) -C cc/codgen clean
@@ -90,4 +92,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: conf libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp
+.PHONY: conf libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

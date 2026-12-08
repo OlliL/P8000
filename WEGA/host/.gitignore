@@ -1,5 +1,6 @@
 __pycache__/
 /ar/ar
+/pack/pack
 /binutils/ranlib
 /binutils/size
 /binutils/strip
