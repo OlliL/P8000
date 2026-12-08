@@ -1,7 +1,105 @@
 {
- "commit": "ac975aeb",
+ "commit": "1b7dd207",
  "defined_not_used": [],
  "modules": {
+  "src/cmd/yacc/y1.o": {
+   "OLD_D1": {
+    "_cempty": 4,
+    "_closure": 17,
+    "_cpfir": 13,
+    "_cpres": 12,
+    "_flset": 11,
+    "_main": 1,
+    "_others": 3,
+    "_prlook": 10,
+    "_putitem": 5,
+    "_setunion": 7,
+    "_stagen": 4,
+    "_state": 67
+   },
+   "OLD_D12": {
+    "(data)": 818
+   },
+   "OLD_D20": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D2CW": {},
+   "OLD_D3": {
+    "_closure": 3,
+    "_putitem": 4
+   },
+   "OLD_D52": {},
+   "OLD_D61": {},
+   "OLD_D62": {}
+  },
+  "src/cmd/yacc/y2.o": {
+   "OLD_D1": {
+    "_defin": 32,
+    "_defout": 13,
+    "_fdtype": 4,
+    "_gettok": 83,
+    "_setup": 7,
+    "_skipcom": 4
+   },
+   "OLD_D12": {
+    "(data)": 1153
+   },
+   "OLD_D20": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D2CW": {},
+   "OLD_D3": {
+    "_setup": 62
+   },
+   "OLD_D52": {},
+   "OLD_D61": {},
+   "OLD_D62": {}
+  },
+  "src/cmd/yacc/y3.o": {
+   "OLD_D1": {
+    "_apack": 12,
+    "_hideprod": 5,
+    "_output": 5,
+    "_warray": 4,
+    "_wrstate": 13
+   },
+   "OLD_D12": {
+    "(data)": 212
+   },
+   "OLD_D20": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D2CW": {},
+   "OLD_D3": {
+    "_go2gen": 15,
+    "_output": 39
+   },
+   "OLD_D52": {},
+   "OLD_D61": {},
+   "OLD_D62": {}
+  },
+  "src/cmd/yacc/y4.o": {
+   "OLD_D1": {
+    "_arout": 4,
+    "_callopt": 36,
+    "_gin": 11,
+    "_gtnm": 4,
+    "_nxti": 4,
+    "_osummary": 8,
+    "_stin": 17
+   },
+   "OLD_D12": {
+    "(data)": 309
+   },
+   "OLD_D20": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D2CW": {},
+   "OLD_D3": {},
+   "OLD_D52": {},
+   "OLD_D61": {},
+   "OLD_D62": {}
+  },
   "src/lib/libPW/build/seg/any.o": {
    "OLD_D1": {},
    "OLD_D12": {},
