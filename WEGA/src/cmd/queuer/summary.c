@@ -1,8 +1,10 @@
 #ifdef NQXQ
 /* the get of 11/18/83 in nq and xq */
 static char sccsid[] = "@[$]summary.c\t2.2  11/18/83 16:21:54 - 87wega3.2";
+#define	TITLE	"\nwega Printer Spooler: (%s) Number of entries: %d\n"
 #else
 static char sccsid[] = "@[$]summary.c\t2.2  09/12/83 22:12:09 - 87wega3.2";
+#define	TITLE	"\nWega Printer Spooler: (%s) Number of entries: %d\n"
 #endif
 
 /*
@@ -72,11 +74,7 @@ char *prog;
 		printf("\nQ:DEV           STATUS  PRIORITY  SELECT DEVICENM   BACKEND/OPTIONS\n");
 		break;
 	case 1:
-#ifdef NQXQ
-		printf("\nwega Printer Spooler: (%s) Number of entries: %d\n",
-#else
-		printf("\nWega Printer Spooler: (%s) Number of entries: %d\n",
-#endif
+		printf(TITLE,
 		    getlkpid(acffd, (long)OFF(h, h_pid), (long)OFF(h, h_lock)) ? "ACTIVE" : "INACTIVE", acf->h_count);
 		printf("\nQ:DEV           STATUS  PRIORITY  FORM    ACTIVE  PAGES DONE  %% DONE\n");
 		break;
