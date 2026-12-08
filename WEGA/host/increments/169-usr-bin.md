@@ -257,7 +257,8 @@ ones last. The goal of every program is exact (owner 2026-12-08: "stays partial"
 is ticked when every program in it is exact.
 Rules as in 161: source forms first (at most about 6 attempts a block), no compiler switch without the owner.
 
-- [ ] G1 the library (no reconstruction work left in the open part; per program: another library that fits first,
+- [x] G1 the library (done 2026-12-08: error exact; the library parts of yacc and sprof exact, the rest of them in G5
+  and G4; no reconstruction work left in the open part; per program: another library that fits first,
   `host/recon/libc.py place`/`groups` and LIBC_MEMBERS.md, then the alternatives for the owner):
   - error: done, exact (owner 2026-12-08). The conflict was not real: init calls strchr (as System III; our init.c had
     index, equal with the addresses masked), strchr of libc-v9 lies behind strlen as in ct of the same day; init links
@@ -274,9 +275,12 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
     its ret, the shipped ffltioc in v2, v11, v17, v18 (ffltioc/0_1 removed); sprof links libc-v11.
 - [ ] G2 popt layout (the code is right, popt places or inverts a block): prs and objsu exact (2026-12-08: the popt of
   v1r, driver ccv1p, owner; poptrace.sh measured OLD_D20 of the popt of v1); quot exact (2026-12-08: a source form);
-  man (the section loop of manual, 4 bytes),
-  prs (printflags: the _flsbuf block behind), objsu (longsym: S-POPT-MOVE), quot (main). One question for all four:
-  which source form makes popt keep the original order (S-POPT-MOVE first); else a popt switch (owner).
+  open: man (the section loop of manual, 4 bytes). Measured 2026-12-08: man does not change with any popt (v0, v1,
+  OLD_D20 alone, OLD_D52 alone); in the first iterate codemove moves the block found = 1, step, jump back to the first
+  jump to it (the wflag break) and the loop is inverted before xjump has joined the first c = *s++ with the step; the
+  original keeps the loop with its test on top (the entry jumps to the step). Way: the raw codgen output by hand
+  through the shipped popt (tmp/tmp/g2/man/tryS.sh, a popt with a trace of the inversion: tmp/tmp/g2/pt) until the
+  layout of the original comes out, then the source form for that input.
 - [ ] G3 a few bytes of codgen register choice in one or two functions:
   - zmprint (main: the switch index in rr0, the original rr2) and m4 (yyparse, the same: OLD_D2PO of v0p gives it;
     lookup: str from its frame home): one question, the switch index of ccv0.
@@ -291,7 +295,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   register slots of ccvm in nroff (G8) are the same compiler.
 - [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (_odes, a name the table of
   asorder lacks), zmenu (the order of the symbol entries), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
-  order of the commons), quot (2 unreferenced bytes of bss behind nfiles). Worked on with 172; the code of these programs is not touched by it.
+  order of the commons); quot done (2026-12-08: an unreferenced int behind nfiles). Worked on with 172; the code of these programs is not touched by it.
 - [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (funny, shift2, paren, move, setsize),
   awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (11 functions), nroff (41 functions: K1..K3). The
   smaller first; what G3 finds is tried here.
