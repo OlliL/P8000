@@ -1,7 +1,7 @@
 # yacc: the parser generator (usr/bin/yacc, segmented) and its skeleton yaccpar (/usr/lib/yaccpar, the file of the WEGA
 # root). yacc: y1.c .. y4.c, dextern, files of System III with the WEGA sccsids; sccv1 -O with the old headers (oldv7),
-# scrt0 of 07/21/83, sld; the library slibc-v11.a (cas's: malloc 0_2 where the original has 0_4, a library of its own is
-# the owner's decision; partial, host/increments/169-usr-bin.md).
+# scrt0 of 07/21/83, sld; the library slibc-v13.a (slibc-v11 with malloc 0_4, owner 2026-12-08; partial,
+# host/increments/169-usr-bin.md).
 #
 #   make                       build ./yacc
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
@@ -11,7 +11,7 @@ SCCFLAGS = -O -I../../head/oldv7
 CAS = cas
 SLD = sld
 SLDFLAGS = -i -z -e start
-SLIBC = ../../lib/slibc-v11.a
+SLIBC = ../../lib/slibc-v13.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
 CRT0MODE =

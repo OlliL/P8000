@@ -381,7 +381,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/spellin` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
 | `usr/bin/spellout` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
 | `usr/bin/split` | binary E707 | `src/cmd/split.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/sprof` | binary E707 | `src/cmd/sprof.c` | partial | ccv0p | libc-v1.a |
+| `usr/bin/sprof` | binary E707 | `src/cmd/sprof.c` | partial | ccv0p | libc-v11.a |
 | `usr/bin/str` | binary E707 | `src/cmd/problems` | exact | cc | libc-v12.a |
 | `usr/bin/strings` | binary E707 | `src/cmd/strings.c` | exact | ccvm | libc.a |
 | `usr/bin/strip` | binary E707 | `src/cmd/strip.c` | exact | ccv1 | libc-v4.a |
@@ -412,7 +412,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/xargs` | binary E707 | `src/cmd/xargs.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/xq` | binary E711 | `src/cmd/queuer` | exact | ccvq | none |
 | `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | exact | ccv0p | libc-v11.a |
-| `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | partial | - | slibc-v11.a |
+| `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | partial | - | slibc-v13.a |
 | `usr/bin/zmenu` | binary E711 | `src/cmd/zmenu` | partial | ccv0 | libcurses-v1.a |
 | `usr/bin/zmprint` | binary E711 | `src/cmd/zmenu` | partial | ccv0 | libc-v1.a |
 
@@ -617,7 +617,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/uucp/uusetty` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uuxqt` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/whatis` | text | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
-| `usr/lib/yaccpar` | text | `src/cmd/yacc` | exact | - | slibc-v11.a |
+| `usr/lib/yaccpar` | text | `src/cmd/yacc` | exact | - | slibc-v13.a |
 
 <a id="usr-sys"></a>
 ## usr/sys

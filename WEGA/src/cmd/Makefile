@@ -1083,11 +1083,11 @@ objsu: crt0-objsu.o objsu.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-objsu.o objsu.o $(LIBC_V9)
 
 # sprof: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same): prof.c for the mon.out of segmon(3) (segmented
-# symbols, a table of segment buffers), no -v; ccv0p as prof; libc-v1 (the original has doprnt 0_7: open, owner 2026-12-07)
+# symbols, a table of segment buffers), no -v; ccv0p as prof; libc-v11 (owner 2026-12-08: the libc of the 11/82 programs)
 sprof.o: sprof.c
 	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c sprof.c
-sprof: crt0-sprof.o sprof.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-sprof.o sprof.o $(LIBC_V1)
+sprof: crt0-sprof.o sprof.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-sprof.o sprof.o $(LIBC_V11)
 # flow: a binary of Zilog (flow.c 2.3 11/18/83; ZEUS 3.21 has flow.c 2.4), no source known: written from the binary;
 # ccvm, the shipped libc
 flow.o: flow.c

@@ -188,7 +188,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] objhdr (8246, E707) -- exact: a binary of Zilog (objhdr.c 1.5 11/18/83; ZEUS 3.21 has a later build of it), written from the binary in src/cmd/objhdr.c; ccvm, the shipped libc.a; basename: the register parameter as the result, lookup: the -1 first, the flag word assigned in the printf (S-REG-VARS, S-EXPR-ORDER); corpus 10/10, shipped 10/10 (2026-12-07)
 - [ ] objsu (9710, E707) -- partial: a binary of Zilog (objsu.c 1.3 03/25/83, ZEUS 3.21 the same), written from the binary in src/cmd/objsu.c; ccv1 (oldv7), libc-v9 with goodmagic 0_1 added (owner 2026-12-07); 6 of 7 functions exact, the libc part exact; open: longsym, popt moves the block behind the read check (S-POPT-MOVE, findings.json); corpus 6/6, shipped 6/6 (2026-12-07)
 - [x] objdu (10212, E707) -- exact: a binary of Zilog (objdu.c 1.3 11/18/83, ZEUS 3.21 the same), written from the binary in src/cmd/objdu.c; ccvm, the shipped libc.a; the offsets assigned in the arguments of dump, w & 0177777 in the printf (S-EXPR-ORDER); corpus 13/13, shipped 13/13 (2026-12-07)
-- [ ] sprof (10774, E707) -- partial: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same), prof.c for the mon.out of segmon(3) (src/cmd/sprof.c, derived from our prof.c; not an ifdef of it: its own SCCS file, no -v, long segmented values, a table of segment buffers); ccv0p as prof, libc-v1 (the original has doprnt 0_7: open, owner 2026-12-07); open: the three EPU places of prof; corpus 10/10 with a mon.out made by hand (the emulator has no segmon), shipped 10/10 (2026-12-07)
+- [ ] sprof (10774, E707) -- partial: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same), prof.c for the mon.out of segmon(3) (src/cmd/sprof.c, derived from our prof.c; not an ifdef of it: its own SCCS file, no -v, long segmented values, a table of segment buffers); ccv0p as prof, libc-v11 (owner 2026-12-08: 5 members added, doprnt 0_7 with its ret; the libc part exact); open: the three EPU places of prof; corpus 10/10 with a mon.out made by hand (the emulator has no segmon), shipped 10/10 (2026-12-07)
 - [x] mmchek (14508, E711) -- exact: System III cmd/text/mmchek (chekl.l, chekmain.c with the WEGA sccsid 1.1 08/19/83) in src/cmd/text/mmchek; lex, the shipped cc, libl, libc-v8, split I/D; corpus 21/21, shipped 21/21 (2026-12-07)
 - [x] flow (16192, E707) -- exact: a binary of Zilog (flow.c 2.3 11/18/83; ZEUS 3.21 has 2.4), no source known: written from the binary in src/cmd/flow.c; ccvm, the shipped libc.a; the register slots of tmprm and mktrace by the unused headers <sys/types.h>, <sys/stat.h> and the static of mktrace behind its register locals (OLDCC_REGSLOTS.md); corpus 18/18 (PID of the cpp temp name masked), shipped 18/18 (2026-12-07)
 - [ ] zmprint (16796, E711) -- partial (6 bytes of main: the switch on the type takes rr0 for the index, the original rr2; as m4 yyparse a codgen question, ccv0p gives it but differs elsewhere): no source known (no SCCS lines), written from the binary in src/cmd/zmenu/zmprint.c beside zmenu.c (a sibling: menopn, atou, getmen as there), the names from its symbol table; ccv0 -:a-H, oldv7 stdio, split I/D, libc-v1 (no curses); crt0.o of kind old, symcut; the symbol table as the original; corpus 9/9, shipped 9/9 (2026-12-07; under SHIPPED ap[2] = 0)
@@ -260,16 +260,19 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 - [ ] G1 the library (no reconstruction work left in the open part; per program: another library that fits first,
   `host/recon/libc.py place`/`groups` and LIBC_MEMBERS.md, then the alternatives for the owner):
   - error (measured 2026-12-08): the conflict is real (error: execvp calls index, linked in front of strcat; init calls
-    index behind strlen). init fits libc-v9 (0 collisions, 0 missing; place): with index and rindex moved behind strlen
-    in v9 (free for every v9 user by place) init is byte-identical; then v16 with index behind stty (in front of strcat)
-    makes error byte-identical (labelit and more link no index). To confirm: checkall (every v9 and v16 user).
+    index behind strlen). Tried and dropped: init to libc-v9 with index, rindex behind strlen (init identical, but login,
+    csh, nroff need index in front of strlen/strcat and ld rindex in front of strcat: place had called it free, the
+    index/strchr pitfall); init to libc-v6 with index, dup, kill, setpgrp added (init calls strrchr through ttytype.c and
+    needs it behind index; cp, mv, chmog need strrchr 0_2 of v6 in front of strcmp). Open, the owner's.
   - yacc (measured 2026-12-08): malloc 0_4 is in no slibc (v9 shipped, v11 0_2 for cas, v12 0_3 for gopt); every other
-    member of yacc is that of slibc-v11. Only a slibc of its own (v11 with malloc 0_4) gives it; then (c) and G5.
+    member of yacc is that of slibc-v11. Done (owner 2026-12-08): slibc-v13 = slibc-v11 with malloc 0_4; the libc part is
+    exact, 13 bytes left (G5) and the header (c).
   - sprof (measured 2026-12-08): libc-v11 (the libc of the 11/01/82 programs apropos, at, getNAME ...; sprof.c is
     11/01/82) has every member but fltioc 0_5, atof, ecvt 0_1, pow10 0_1, qsort 0_4 (no collision). With them added and
     doprnt 0_7 with its final ret (the cut of 2026-11-03 gave that ret to the four-stub ffltioc 0_1; sprof links no
     ffltioc and has the ret: doprnt 0_7 + the shipped ffltioc are the same bytes for v2, v11, v17, v18) the libc part of
-    sprof is exact; its own code keeps the EPU places of G4.
+    sprof is exact; its own code keeps the EPU places of G4. Done (owner 2026-12-08): libc-v11 extended, doprnt 0_7 with
+    its ret, the shipped ffltioc in v2, v11, v17, v18 (ffltioc/0_1 removed); sprof links libc-v11.
 - [ ] G2 popt layout (the code is right, popt places or inverts a block): man (the section loop of manual, 4 bytes),
   prs (printflags: the _flsbuf block behind), objsu (longsym: S-POPT-MOVE), quot (main). One question for all four:
   which source form makes popt keep the original order (S-POPT-MOVE first); else a popt switch (owner).

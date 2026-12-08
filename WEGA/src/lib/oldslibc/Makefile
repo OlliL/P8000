@@ -6,6 +6,7 @@
 #   slibc-v9.a   sld (07/83)
 #   slibc-v11.a  cas
 #   slibc-v12.a  gopt (03/83): the slibc sources by sccvc -O -DSEG with the old stdio.h (v12/NAME.o), the older ones as NAME/0_3.s
+#   slibc-v13.a  yacc (07/83): slibc-v11 with malloc 0_4 (cut from /usr/bin/yacc) in place of 0_2 (cas needs 0_2; owner 2026-12-08)
 #
 #   make        (needs sccvc in OLDROOT for errlst)
 #   make clean
@@ -13,7 +14,7 @@
 CAS = cas
 AR = ar
 
-LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a
+LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a ../slibc-v13.a
 # slibc-v11.a: cas; NAME/0_2.s are cut from /bin/cas (host/recon/libc.py cut -s), the other members are those of /lib/slibc.a.
 # The members were made by the shipped assembler (bit 31 of an address constant clear, not as the modules of cas itself): the
 # 0_2.s go through $(CAS), not through the assembler of sccvc. errlst is ../libc/common/gen/errlst.c by sccvc (the strings behind
@@ -46,6 +47,18 @@ LIBv11 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_
 
 ../slibc-v11.a: tmp/created $(LIBv11)
 	sh -x mklib.sh $@ $(AR) $(LIBv11)
+
+# slibc-v13.a: yacc; the members of slibc-v11 with malloc 0_4
+LIBv13 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_2.o tmp/ungetc.o \
+	 filbuf/0_2.o flsbuf/0_2.o endopen/0_2.o tmp/data.o findiop/0_2.o tmp/__callex.o tmp/cuexit.o \
+	 perror/0_2.o cnvt/0_2.o tmp/decimal.o length/0_2.o malloc/0_4.o errlst/0_2.o tmp/isatty.o \
+	 mktemp/0_2.o tmp/ctype_.o tmp/stty.o tmp/strcmp.o strcpy/0_2.o strncpy/0_2.o strlen/0_2.o \
+	 tmp/access.o tmp/tolower.o tmp/chmod.o tmp/close.o tmp/creat.o tmp/getpid.o tmp/ioctl.o tmp/lseek.o \
+	 tmp/mkseg.o tmp/open.o tmp/read.o tmp/ssgbrk.o tmp/signal.o tmp/umask.o tmp/unlink.o tmp/write.o \
+	 tmp/cerror.o
+
+../slibc-v13.a: tmp/created $(LIBv13)
+	sh -x mklib.sh $@ $(AR) $(LIBv13)
 
 tmp/created:
 	-mkdir -p tmp
@@ -215,7 +228,7 @@ endopen/0_3.o: endopen/0_3.s
 malloc/0_3.o: malloc/0_3.s
 	cd malloc ; $(SCCVC) -c 0_3.s
 
-# malloc 0_4 (cut from /usr/bin/yacc: malloc, free, realloc without calloc): in no library yet (increment 169, yacc)
+# malloc 0_4 (cut from /usr/bin/yacc: malloc, free, realloc without calloc): slibc-v13
 malloc/0_4.o: malloc/0_4.s
 	cd malloc ; $(CAS) -o 0_4.o -u 0_4.s
 

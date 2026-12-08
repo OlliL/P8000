@@ -573,6 +573,7 @@ L0608:
 	ld	r2,%0002(r15)
 	sub	r2,r4
 	inc	r15,#14
+	ret
 	.psec
 	.data
 D0000:
