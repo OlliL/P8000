@@ -249,6 +249,39 @@ Below 2BSD/src.
 Below PWB1/sys/source/sccs4/cmd.
 - rmdel: rmdel.c (an older SCCS than that of System III; PWB1 has no cdc.c); rmdel here is a copy of cdc, so this is at most a hint for cdc
 
+## The partial programs: groups and order (2026-12-08)
+
+The 23 partial entries of the list, grouped by what is open (the entries themselves keep the details). Worked on in
+this order: the cheap and the decisions first, then the groups where one finding helps several programs, the big
+ones last. A group is ticked when every program in it is exact or its rest is written down as the owner's decision.
+Rules as in 161: source forms first (at most about 6 attempts a block), no compiler switch without the owner.
+
+- [ ] G1 decisions of the owner only (no reconstruction work left in the open part):
+  - yacc, library part: a new slibc-vN = slibc-v11 with malloc 0_4 (Decisions); then the header rounding (c) and G5.
+  - sprof: doprnt 0_7 in front (owner 2026-12-07: open); the EPU rest goes with G4.
+  - error: decided (no libc of its own, Decisions): stays partial unless the owner takes it up again.
+- [ ] G2 popt layout (the code is right, popt places or inverts a block): man (the section loop of manual, 4 bytes),
+  prs (printflags: the _flsbuf block behind), objsu (longsym: S-POPT-MOVE), quot (main). One question for all four:
+  which source form makes popt keep the original order (S-POPT-MOVE first); else a popt switch (owner).
+- [ ] G3 a few bytes of codgen register choice in one or two functions:
+  - zmprint (main: the switch index in rr0, the original rr2) and m4 (yyparse, the same: OLD_D2PO of v0p gives it;
+    lookup: str from its frame home): one question, the switch index of ccv0.
+  - vnews and vls (wsavescrn of libscreen-v1: r4 for r6, shared), vls getwd (the copy of a struct argument).
+  - bcheck (ccv1: ldint of the magic number in chkdict, the mask of tstbit, 4 bytes).
+  - acctcom (ccv1: __getrnge, the stale k in r5, 2 bytes; a v1 switch, owner).
+  - neqn (ccv0: integral, setsize, 4 bytes each).
+- [ ] G4 floating point (EPU code): prof (four places of main), sprof (the same three places, derived from prof), units
+  (getflt; main, convr, init by OLD_D62 and OLD_D69 of v1j: the owner's decision in Decisions). prof and sprof together.
+- [ ] G5 sccv1 scratch registers: yacc setup and hideprod (S-REG-SCRATCH, 13 bytes; the only sccv1 program here).
+- [ ] G6 ccvm frame words: whois (init, setfield, update, oldname, find, setstr: a count of entries in front); the
+  register slots of ccvm in nroff (G8) are the same compiler.
+- [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (_odes, a name the table of
+  asorder lacks), zmenu (the order of the symbol entries), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
+  order of the commons), quot (2 unreferenced bytes of bss behind nfiles). Worked on with 172; the code of these programs is not touched by it.
+- [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (funny, shift2, paren, move, setsize),
+  awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (11 functions), nroff (41 functions: K1..K3). The
+  smaller first; what G3 finds is tried here.
+
 ## Decisions
 
 - done (2026-12-06), error: no libc of its own (owner): error stays partial on libc-v16 (index behind strlen as
