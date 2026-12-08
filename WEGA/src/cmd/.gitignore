@@ -404,5 +404,7 @@
 /zmenu/zmenu
 /zmenu/symcut
 /zmenu/zmprint
+/screen/vnews
+/screen/vls
 /problems/str
 /problems/crt0-str.s

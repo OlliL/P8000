@@ -11,7 +11,8 @@
 #   refresh.c  the clear of the screen sets ly, lx, curscr->_curx, curscr->_cury one by one; curscr loses _STANDOUT too
 #   scroll.c   no win->_cury--; a window other than curscr is touched (touchwin)
 #   cr_tty.c   tspace[256] (as 2.9BSD)
-# The order of the archive is the order of the members in zmenu.
+#   overwrite.c that of vnews and vls (07/82): the rectangle common to both windows, as overlay of 4.1cBSD (not in zmenu)
+# The order of the archive is the order of the members in zmenu (overwrite.o: that of vnews).
 #
 #   make        ../libcurses-v1.a
 #   make clean
@@ -21,7 +22,7 @@ CCV0 = ccv0
 PLZ = -:a-H
 AR = ar
 CFLAGS = -O -I../../head/oldv7
-OBJS = clear.o endwin.o initscr.o cr_tty.o delwin.o longname.o newwin.o printw.o addstr.o addch.o clrtoeol.o move.o \
+OBJS = clear.o endwin.o initscr.o cr_tty.o delwin.o longname.o newwin.o overwrite.o printw.o addstr.o addch.o clrtoeol.o move.o \
 	standout.o refresh.o cr_put.o erase.o scroll.o curses.o touchwin.o
 
 all: ../libcurses-v1.a

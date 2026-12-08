@@ -197,17 +197,17 @@ LIBv1 = fltioc/0_5.o popen/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getp
 	 ../libc/build/nonseg/ffltioc.o puts/0_1.o ungetc/0_1.o ../libc/build/nonseg/atof.o ecvt/0_1.o pow10/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
 	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o crypt/0_2.o ../libc/build/nonseg/abort.o execlp/0_1.o execvp/0_1.o ctime/0_2.o \
 	 abs/0_1.o getenv/0_1.o getlogin/0_2.o sleep/0_1.o ttyslot/0_2.o ttyname/0_3.o ../libc/build/nonseg/fakcu.o atoi/0_1.o atol/0_2.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_2.o calloc/0_1.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o qsort/0_4.o \
-	 l3/0_1.o  ../libc/build/nonseg/setret.o stty/0_1.o ../libc/build/nonseg/ctype_.o swab/0_1.o tolower/0_2.o index/0_1.o rindex/0_2.o strcat/0_2.o strncat/0_2.o strcmp/0_1.o strcpy/0_2.o strncmp/0_1.o strncpy/0_1.o strlen/0_2.o strchr/0_1.o \
+	 l3/0_1.o  ../libc/build/nonseg/setret.o stty/0_1.o ../libc/build/nonseg/ctype_.o swab/0_1.o tolower/0_2.o index/0_1.o rindex/0_2.o strcat/0_2.o strncat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strncpy/0_1.o strlen/0_2.o strchr/0_1.o \
 	 goodmagic/0_2.o swap/0_2.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o \
 	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o \
 	 ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o \
 	 ../libc/build/nonseg/execv.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o \
 	 ../libc/build/nonseg/getgid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/kill.o \
 	 ../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mknod.o ../libc/build/nonseg/nice.o open/0_1.o \
-	 ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o ../libc/build/nonseg/setgid.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o \
+	 ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o ../libc/build/nonseg/setgid.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o \
 	 ../libc/build/nonseg/time.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/utime.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o \
 	 ../libc/build/nonseg/cerror.o
-# ccv0 ccv0p
+# ccv0 ccv0p; for vnews (src/cmd/screen): umask.o behind stat.o, strncmp.o before strcpy.o (no other user has both)
 ../libc-v1.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv1)
 

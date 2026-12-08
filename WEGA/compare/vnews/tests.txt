@@ -1,0 +1,191 @@
+# The cases of the corpus of vnews (compare/vnews/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/vnews.1;
+# src = src/cmd/screen/vnews.c, src/lib/libscreen. Every step runs with TERM=p8000-A (corpus.py). The keys are the standard
+# input (in), all on one line: getkey reads with CRMOD off, so \015 is <CR> and the newline at the end of a line is the
+# key j (down); every case ends with :q<CR>, at the end of the input vnews would read for ever (getkey: EOF is DEL).
+# The cursor motion of the old curses (libcurses-v1: no cm here, the output is no terminal) types the line
+# "news" again where the shipped build (the 4.2BSD libcurses) types blanks: fixed: in the cases right, moves (KNOWLEDGE.md).
+# The items of the tree are news and wega (in this order: sorted by name); a case adds items in the layer (host:).
+
+== list
+# man: the names of the items in three columns, :q quits
+-- in
+:q\015
+-- case
+step: vnews
+stdin: in
+
+== noh
+# man: -h, no highlighting of the item under the cursor
+-- in
+:q\015
+-- case
+step: vnews -h
+stdin: in
+
+== usage
+# src: an option other than -h; more than one argument
+-- case
+step: vnews -x
+step: vnews -h -h
+
+== hx
+# src: only the first two characters of the option are looked at: -hx is -h
+-- in
+:q\015
+-- case
+step: vnews -hx
+stdin: in
+
+== show
+# man: l shows the item under the cursor (the first: news); <CR> back to the list
+-- in
+l\015:q\015
+-- case
+step: vnews
+stdin: in
+
+== right
+# man: the space and ^l are l too (src: getkey); w moves to the next item (wega)
+-- in
+w \015 \014\015:q\015
+-- case
+step: vnews
+stdin: in
+fixed: output '\r\nnews                  \n' '\r\n                      \n'
+
+== moves
+# man: f, w forward, b backward, j, k down and up; then the item under the cursor
+-- in
+fbwkbjl\015:q\015
+-- case
+step: vnews
+stdin: in
+fixed: output '\r\nnews                  \n' '\r\n                      \n'
+
+== help
+# man: ?<CR> shows the help file, <CR> back; ? and a backspace give it up
+-- in
+?\015\015?\010:q\015
+-- case
+step: vnews
+stdin: in
+
+== badkey
+# src: a key that is no command: the message "Type ?<CR> for help"; a colon command other than q
+-- in
+xz:x\015:\010:q\015
+-- case
+step: vnews
+stdin: in
+
+== quitcolon
+# src: :q without <CR> is no quit (wcolon: the second key must be <CR>)
+-- in
+:qx:q\015
+-- case
+step: vnews
+stdin: in
+
+== many
+# src: more items than one line holds (three columns of 22, 22, 14), core is not listed (ignore)
+-- in
+:q\015
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/lib/news
+host: for f in alpha beta core gamma delta epsilon zeta eta theta iota kappa; do echo "item $f" > $Z8K_OVERLAY/usr/lib/news/$f; done
+step: vnews
+stdin: in
+
+== page
+# src: an item longer than the screen: "Type ^f for next page", ^f the next page, <CR> after the last; another key
+# than ^f ends the item
+-- long
+line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+line 30
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+-- in
+l\006\006\015lx:q\015
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/lib/news && cp long $Z8K_OVERLAY/usr/lib/news/a1
+step: vnews
+stdin: in
+
+== layout
+# news.c: tabs, backspaces, blanks and a carriage return in an item (the indent of 3)
+-- item
+a\tb\tc
+\040\040x\010\010y
+tab\t\ttwo
+over\010\010\010\010____
+cr\015line
+-- in
+l\015:q\015
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/lib/news && cp item $Z8K_OVERLAY/usr/lib/news/a1
+step: vnews
+stdin: in
+
+== empty
+# src: no items: "No news"
+-- in
+:q\015
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/lib/news && touch $Z8K_OVERLAY/usr/lib/news/.wh.news $Z8K_OVERLAY/usr/lib/news/.wh.wega
+step: vnews
+stdin: in
+
+== unreadable
+# src: an item that cannot be opened: "Cannot open %s"
+-- in
+l:q\015
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/lib/news && echo secret > $Z8K_OVERLAY/usr/lib/news/a1 && chmod 0 $Z8K_OVERLAY/usr/lib/news/a1
+step: vnews
+stdin: in
