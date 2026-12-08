@@ -37,8 +37,9 @@ chekl.c: chekl.l
 .c.o:
 	$(CC) $(CFLAGS) -c $<
 
-# make shipped links with LIBC=/lib/libc.a of the guest (libl is the one of ../../../lib/libl, made as the shipped one): nothing to make on the host
-/lib/libc.a:
+# make shipped links with LIBC=/lib/libc.a and LIBL=/lib/libl.a of the guest (the layer of the shipped libraries: libl of
+# ../../../lib/libl, made as the shipped one): nothing to make on the host
+/lib/libc.a /lib/libl.a:
 
 install: mmchek
 	mkdir -p $(PREFIX)/usr/bin

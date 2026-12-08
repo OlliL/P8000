@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 112 | 17 | 2 | 1 | 13 |
+| [usr/bin](#usr-bin) | 145 | 115 | 22 | 2 | 1 | 5 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1154 | 17 | 2 | 2 | 22 |
+| **all** | 1197 | 1157 | 22 | 2 | 2 | 14 |
 
 <a id="root"></a>
 ## root
@@ -279,7 +279,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/awk` | binary E711 | `src/cmd/awk` | partial | ccv1 | libc-v6.a |
 | `usr/bin/banner` | binary E707 | `src/cmd/banner.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/basename` | text | `src/cmd/basename.sh` | exact | - | - |
-| `usr/bin/bcheck` | binary E707 | - | todo | D12 old, D1 slots | - |
+| `usr/bin/bcheck` | binary E707 | `src/cmd/bcheck.c` | partial | ccv1 | libc-v9.a |
 | `usr/bin/bdiff` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/cal` | binary E707 | `src/cmd/cal.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/calendar` | text | `src/cmd/calendar.sh` | exact | - | - |
@@ -323,7 +323,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/expr` | binary E707 | `src/cmd/expr.y` | exact | ccvm | libc.a |
 | `usr/bin/false` | text | `src/cmd/false.sh` | exact | - | - |
 | `usr/bin/fgrep` | binary E707 | `src/cmd/fgrep.c` | exact | ccvm | libc.a |
-| `usr/bin/flow` | binary E707 | - | todo | D12 new, D1 loose | - |
+| `usr/bin/flow` | binary E707 | `src/cmd/flow.c` | exact | ccvm | libc.a |
 | `usr/bin/get` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v9.a, libPW.a |
 | `usr/bin/getNAME` | binary E707 | `src/cmd/getNAME.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/getopt` | binary E707 | `src/cmd/getopt.c` | exact | ccv0 | libc-v1.a |
@@ -343,10 +343,10 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/m4` | binary E707 | `src/cmd/m4` | partial | ccv0 | libc-v1.a |
 | `usr/bin/man` | binary E707 | `src/cmd/man.c` | partial | cc | libc-v12.a |
 | `usr/bin/mesg` | binary E707 | `src/cmd/mesg.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/mkmenu` | text | `src/cmd/mkmenu.sh` | exact | - | - |
+| `usr/bin/mkmenu` | text | `src/cmd/zmenu` | exact | ccv0 | libc-v1.a |
 | `usr/bin/mkstr` | binary E707 | `src/cmd/mkstr.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/mm` | text | `src/cmd/mm.sh` | exact | - | - |
-| `usr/bin/mmchek` | binary E711 | - | todo | D12 new?, D1 loose | - |
+| `usr/bin/mmchek` | binary E711 | `src/cmd/text/mmchek` | exact | cc | libc-v8.a |
 | `usr/bin/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |
 | `usr/bin/mvt` | text | `src/cmd` | exact | cc | libc.a |
 | `usr/bin/neqn` | binary E711 | `src/cmd/text/neqn.d` | partial | ccv0 | libc-v1.a |
@@ -382,7 +382,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/spellout` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
 | `usr/bin/split` | binary E707 | `src/cmd/split.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/sprof` | binary E707 | `src/cmd/sprof.c` | partial | ccv0p | libc-v1.a |
-| `usr/bin/str` | binary E707 | - | todo | D12 old?, D1 loose | - |
+| `usr/bin/str` | binary E707 | `src/cmd/problems` | exact | cc | libc-v12.a |
 | `usr/bin/strings` | binary E707 | `src/cmd/strings.c` | exact | ccvm | libc.a |
 | `usr/bin/strip` | binary E707 | `src/cmd/strip.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/strprint` | text | `src/cmd/strprint.sh` | exact | - | - |
@@ -402,8 +402,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/unpack` | binary E707 | `src/cmd/unpack.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/users` | binary E707 | `src/cmd/users.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/val` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
-| `usr/bin/vls` | binary E707 | - | todo | D12 old, D1 tight | - |
-| `usr/bin/vnews` | binary E707 | - | todo | D12 old, D1 tight | - |
+| `usr/bin/vls` | binary E707 | `src/cmd/screen` | partial | ccv0 | libcurses-v1.a |
+| `usr/bin/vnews` | binary E707 | `src/cmd/screen` | partial | ccv0 | libcurses-v1.a |
 | `usr/bin/wc` | binary E707 | `src/cmd/wc.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/what` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW.a |
 | `usr/bin/whatis` | binary E707 | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
@@ -413,8 +413,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/xq` | binary E711 | - | todo | D12 new, D1 loose | - |
 | `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | source | - | - |
-| `usr/bin/zmenu` | binary E711 | - | todo | D12 old, D1 tight | - |
-| `usr/bin/zmprint` | binary E711 | - | todo | D12 old, D1 tight | - |
+| `usr/bin/zmenu` | binary E711 | `src/cmd/zmenu` | partial | ccv0 | libcurses-v1.a |
+| `usr/bin/zmprint` | binary E711 | `src/cmd/zmenu` | partial | ccv0 | libc-v1.a |
 
 <a id="usr-lib"></a>
 ## usr/lib
@@ -550,11 +550,11 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/plzcg2d` | binary E705 | - | todo | D12 old, D1 - | - |
 | `usr/lib/plzcg3` | binary E705 | - | todo | D12 -, D1 tight | - |
 | `usr/lib/plzcg3d` | binary E705 | - | todo | D12 old, D1 - | - |
-| `usr/lib/problems/scrb_date` | data | `src/cmd/problems` | exact | - | - |
-| `usr/lib/problems/seqno` | text | `src/cmd/problems` | exact | - | - |
-| `usr/lib/problems/strfile` | data | `src/cmd/problems` | exact | - | - |
-| `usr/lib/screen/vlshelp` | text | `src/cmd/screen` | exact | - | - |
-| `usr/lib/screen/vnewshelp` | text | `src/cmd/screen` | exact | - | - |
+| `usr/lib/problems/scrb_date` | data | `src/cmd/problems` | exact | cc | libc-v12.a |
+| `usr/lib/problems/seqno` | text | `src/cmd/problems` | exact | cc | libc-v12.a |
+| `usr/lib/problems/strfile` | data | `src/cmd/problems` | exact | cc | libc-v12.a |
+| `usr/lib/screen/vlshelp` | text | `src/cmd/screen` | exact | ccv0 | libc-v1.a |
+| `usr/lib/screen/vnewshelp` | text | `src/cmd/screen` | exact | ccv0 | libc-v1.a |
 | `usr/lib/slibPW.a` | archive | `src/lib/libPW` | exact | sccv1 | n/a (archive) |
 | `usr/lib/slibcisam.a` | archive | `src/lib/libcisam` | exact | sccv1c | n/a (archive) |
 | `usr/lib/slibcurses.a` | archive | `src/lib/libcurses` | exact | scc | n/a (archive) |
