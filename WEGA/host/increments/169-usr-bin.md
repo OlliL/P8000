@@ -253,13 +253,23 @@ Below PWB1/sys/source/sccs4/cmd.
 
 The 23 partial entries of the list, grouped by what is open (the entries themselves keep the details). Worked on in
 this order: the cheap and the decisions first, then the groups where one finding helps several programs, the big
-ones last. A group is ticked when every program in it is exact or its rest is written down as the owner's decision.
+ones last. The goal of every program is exact (owner 2026-12-08: "stays partial" was only a state on the way); a group
+is ticked when every program in it is exact.
 Rules as in 161: source forms first (at most about 6 attempts a block), no compiler switch without the owner.
 
-- [ ] G1 decisions of the owner only (no reconstruction work left in the open part):
-  - yacc, library part: a new slibc-vN = slibc-v11 with malloc 0_4 (Decisions); then the header rounding (c) and G5.
-  - sprof: doprnt 0_7 in front (owner 2026-12-07: open); the EPU rest goes with G4.
-  - error: decided (no libc of its own, Decisions): stays partial unless the owner takes it up again.
+- [ ] G1 the library (no reconstruction work left in the open part; per program: another library that fits first,
+  `host/recon/libc.py place`/`groups` and LIBC_MEMBERS.md, then the alternatives for the owner):
+  - error (measured 2026-12-08): the conflict is real (error: execvp calls index, linked in front of strcat; init calls
+    index behind strlen). init fits libc-v9 (0 collisions, 0 missing; place): with index and rindex moved behind strlen
+    in v9 (free for every v9 user by place) init is byte-identical; then v16 with index behind stty (in front of strcat)
+    makes error byte-identical (labelit and more link no index). To confirm: checkall (every v9 and v16 user).
+  - yacc (measured 2026-12-08): malloc 0_4 is in no slibc (v9 shipped, v11 0_2 for cas, v12 0_3 for gopt); every other
+    member of yacc is that of slibc-v11. Only a slibc of its own (v11 with malloc 0_4) gives it; then (c) and G5.
+  - sprof (measured 2026-12-08): libc-v11 (the libc of the 11/01/82 programs apropos, at, getNAME ...; sprof.c is
+    11/01/82) has every member but fltioc 0_5, atof, ecvt 0_1, pow10 0_1, qsort 0_4 (no collision). With them added and
+    doprnt 0_7 with its final ret (the cut of 2026-11-03 gave that ret to the four-stub ffltioc 0_1; sprof links no
+    ffltioc and has the ret: doprnt 0_7 + the shipped ffltioc are the same bytes for v2, v11, v17, v18) the libc part of
+    sprof is exact; its own code keeps the EPU places of G4.
 - [ ] G2 popt layout (the code is right, popt places or inverts a block): man (the section loop of manual, 4 bytes),
   prs (printflags: the _flsbuf block behind), objsu (longsym: S-POPT-MOVE), quot (main). One question for all four:
   which source form makes popt keep the original order (S-POPT-MOVE first); else a popt switch (owner).
@@ -284,7 +294,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 
 ## Decisions
 
-- done (2026-12-06), error: no libc of its own (owner): error stays partial on libc-v16 (index behind strlen as
+- superseded (2026-12-08: exact is the goal, G1), error: no libc of its own (owner 2026-12-06): error stays partial on libc-v16 (index behind strlen as
   init needs it; error's original has it in front of strcat).
 - open (2026-12-05), units: v1l (the compiler of its day, lex) with OLD_D62 and OLD_D69 of v1j makes main, convr, init
   exact (measured one by one in a copy of the codgen; compare/units/SWITCH_CANDIDATES.md, OLDCC_LOG.md). Take them
