@@ -51,12 +51,7 @@
    "file": "copyname.c",
    "orig": "0x0056",
    "size_orig": 152,
-   "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
-   "symptoms": [
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM"
-   ]
+   "status": "exact"
   },
   "swap_pair": {
    "file": "swap.c",
@@ -130,12 +125,7 @@
    "file": "ext.c",
    "orig": "0x06c6",
    "size_orig": 156,
-   "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
-   "symptoms": [
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM"
-   ]
+   "status": "exact"
   },
   "tcreat": {
    "file": "ld.c",
@@ -193,12 +183,7 @@
    "file": "symbols.c",
    "orig": "0x6684",
    "size_orig": 380,
-   "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while.",
-   "symptoms": [
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM"
-   ]
+   "status": "exact"
   },
   "read_words": {
    "file": "ld.c",
@@ -611,10 +596,9 @@
    "orig": "0x6f46",
    "size_orig": 138,
    "status": "exact",
-   "note": "Odd form: loops as goto skeletons (body, test) instead of for/while; label known that no goto names.",
+   "note": "Odd form: label known that no goto names.",
    "symptoms": [
     "S-REG-RELOAD",
-    "S-LOOP-LAYOUT",
     "S-ODD-FORM"
    ]
   },

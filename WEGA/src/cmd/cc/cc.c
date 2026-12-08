@@ -95,8 +95,9 @@ char	*codgen		= "/lib/v1l/codgen";
 char	*popt		= "/lib/v1r/popt";
 #else
 #ifdef OLD_V1P
-/* ccv1p: the passes of v1 with the popt of v1r (without OLD_D20, OLD_D52): prs (01/26/83), objsu (03/25/83); popt took
-   the switches of v1 after 03/83 (host/OLDCC.md, v1p) */
+/* ccv1p: the passes of v1 with the popt of v1r (without OLD_D20, OLD_D52): prs (01/26/83), error (02/04/83), bcheck,
+   objsu (03/83), lint1 and lint2 (05/10/83); libl (02/11/83) and ld (06/27/83) need the popt of v1:
+   no date line (host/OLDCC.md, v1p) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1/codgen";

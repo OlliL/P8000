@@ -26,14 +26,10 @@ int read_entry_hdr()
 		cnt = cursym.sname[0] & 0x7f;
 		cur = (char *)&cursym;
 		end = cursym.sname + cnt;
-		goto test;
-body:
-		k++;
-		mget(cur, 14);
-test:
-		cur += 14;
-		if (cur < end)
-			goto body;
+		while ((cur += 14) < end) {
+			k++;
+			mget(cur, 14);
+		}
 	}
 	return k;
 }
@@ -214,15 +210,10 @@ struct symbol *b;
 	if (p->sname[0] & 0x80) {
 		cnt = (p->sname[0] & 0x7f) - 8;
 		p++;
-		k = 1;
-		goto test;
-body:
-		mput(a, p++, 14);
-		k++;
-		cnt -= 14;
-test:
-		if (cnt > 0)
-			goto body;
+		for (k = 1; cnt > 0; cnt -= 14) {
+			mput(a, p++, 14);
+			k++;
+		}
 		return k;
 	}
 	return 1;

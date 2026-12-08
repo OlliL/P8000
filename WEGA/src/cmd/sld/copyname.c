@@ -138,13 +138,10 @@ char *dst;
 		ch = 14;
 	else
 		ch = 8;
-	goto test;
-body:
-	if ((*d++ = *s) != 0)
-		s++;
-test:
-	if (ch-- != 0)
-		goto body;
+	while (ch-- != 0) {
+		if ((*d++ = *s) != 0)
+			s++;
+	}
 	return n;
 }
 

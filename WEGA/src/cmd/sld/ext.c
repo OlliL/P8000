@@ -18,14 +18,11 @@ int n;
 	if (n > maxblk)
 		error(2, "Too many pass 1 segment table entries --try -Ap option");
 	if (n > nblks) {
-		goto test;
-body:
-		p = blktab[++nblks] = (struct p1seg *) calloc(1, 0x36);
-		if (p == 0)
-			error(2, "malloc unable to allocate enough memory");
-test:
-		if (n > nblks)
-			goto body;
+		while (n > nblks) {
+			p = blktab[++nblks] = (struct p1seg *) calloc(1, 0x36);
+			if (p == 0)
+				error(2, "malloc unable to allocate enough memory");
+		}
 		return p;
 	}
 	return blktab[n];

@@ -6,31 +6,13 @@ Against /bin/ld, built with ccv1. 59 functions: 59 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Open
-
-None.
-
-## Masked
-
-None.
-
 ## Exact, with a note
 
 Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x009c | Odd form: unused local spare for the frame of the original; loops as goto skeletons (body, test) instead of for/while. |
-| load2arg | 0x13ca | Odd form: loops as goto skeletons (body0, test0, body1, test1) instead of for/while. |
-| load2 | 0x1452 | Odd form: loops as goto skeletons (body, test) instead of for/while. |
-| finishout | 0x194a | Odd form: loops as goto skeletons (body1, test1, body2, test2) instead of for/while. |
-| copy | 0x1a12 | Odd form: loops as goto skeletons (body, test) instead of for/while. |
-| unpack_run | 0x22e8 | Odd form: loops as goto skeletons (body, test) instead of for/while. |
-| cp8c | 0x2360 | Odd form: loops as goto skeletons (body0, test0, body1, test1, body2, test2) instead of for/while. |
-| read_entry_hdr | 0x249a | Odd form: loops as goto skeletons (body, test) instead of for/while. |
-| slookup | 0x26ac | Odd form: unused local spare for the frame of the original. |
-| pslookup | 0x26ca | Odd form: unused local spare for the frame of the original. |
-| put_sym | 0x27be | Odd form: loops as goto skeletons (body, test) instead of for/while. |
+| main | 0x009c | Odd form: unused local num for the frame of the original. |
+| slookup | 0x26ac | As Plexus slookup: return(lookup_name()) (its return temporary is the frame word). |
 | chk_ranlib | 0x294e | Odd form: the label known that no goto names and the register variable r without use: they give the registers of the original (r3 for q2, r14 saved but unused). |
-| index16 | 0x2b04 | Odd form: unused local spare for the frame of the original. |
-| endload | 0x45e | Odd form: unused local spare for the frame of the original. |
+| index16 | 0x2b04 | Odd form: unused local spare for the frame of the original (sld index16, built by the shipped scc, has the same word: in the common source, a guess). |

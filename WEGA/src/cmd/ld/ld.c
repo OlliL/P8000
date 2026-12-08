@@ -143,122 +143,118 @@ char **argv;
 	} else
 		noswap++;
 	p = argv + 1;
-	c = 1;
-	goto test;
-body:
-	if (trace)
-		printf("%s:\n", *p);
-	filname = 0;
-	ap = *p++;
-	if (ap[0] == '-') {
-		for (i = 1; ap[i] != 0; i++)
-			switch (ap[i]) {
-			case 'o':
-				c++;
-				if (c >= argc)
-					error(2, "Bad output file");
-				ofilename = *p++;
-				ofilfnd++;
-				break;
-			case 'e':
-			case 'u':
-				c++;
-				if (c >= argc)
-					error(2, "Bad 'use' or 'entry'");
-				sp = slookup(*p++);
-				enter(sp);
-				if (ap[i] == 'e')
-					entrypt = lastsym;
-				break;
-			case 'v':
-				c++;
-				if (c >= argc)
-					error(2, "-v: arg missing");
-				vflag = 1;
-				vscan = vindex;
-				found = 0;
-				while (--vscan >= 0) {
-					if (found)
-						break;
-					found = eq(vnodes[vscan].vname, *p);
-				}
-				if (found) {
-					endload(c, argv);
-					restore(vscan);
-				} else
-					record(c, *p);
-				p++;
-				break;
-			case 'l':
-				i--;
-				save = ap[i];
-				ap[i] = '-';
-				load1arg(ap + i);
-				ap[i] = save;
-				goto next;
-			case 'X':
-				Xflag++;
-				break;
-			case 'S':
-				Sflag++;
-				break;
-			case 'r':
-				rflag++;
-				arflag++;
-				break;
-			case 's':
-				sflag++;
-			case 'x':
-				xflag++;
-				break;
-			case 'd':
-				dflag++;
-				break;
-			case 'i':
-				iflag++;
-				break;
-			case 'O':
-				oflag++;
-				break;
-			case 'T':
-				trace++;
-				break;
-			case 'b':
-			case 't':
-				c++;
-				if (c >= argc)
-					error(2, "-%c: arg missing", ap[i]);
-				if (reg_sect_addr(ap + i, *p))
-					i++;
-				p++;
-				break;
-			case 'w':
-				wflag++;
-				break;
-			case 'N':
-				i++;
+	for (c = 1; c < argc; c++) {
+		if (trace)
+			printf("%s:\n", *p);
+		filname = 0;
+		ap = *p++;
+		if (ap[0] == '-') {
+			for (i = 1; ap[i] != 0; i++)
 				switch (ap[i]) {
+				case 'o':
+					c++;
+					if (c >= argc)
+						error(2, "Bad output file");
+					ofilename = *p++;
+					ofilfnd++;
+					break;
+				case 'e':
+				case 'u':
+					c++;
+					if (c >= argc)
+						error(2, "Bad 'use' or 'entry'");
+					sp = slookup(*p++);
+					enter(sp);
+					if (ap[i] == 'e')
+						entrypt = lastsym;
+					break;
+				case 'v':
+					c++;
+					if (c >= argc)
+						error(2, "-v: arg missing");
+					vflag = 1;
+					vscan = vindex;
+					found = 0;
+					while (--vscan >= 0) {
+						if (found)
+							break;
+						found = eq(vnodes[vscan].vname, *p);
+					}
+					if (found) {
+						endload(c, argv);
+						restore(vscan);
+					} else
+						record(c, *p);
+					p++;
+					break;
 				case 'l':
-					nlflag = 1;
+					i--;
+					save = ap[i];
+					ap[i] = '-';
+					load1arg(ap + i);
+					ap[i] = save;
+					goto next;
+				case 'X':
+					Xflag++;
+					break;
+				case 'S':
+					Sflag++;
+					break;
+				case 'r':
+					rflag++;
+					arflag++;
 					break;
 				case 's':
-					nlflag = 0;
+					sflag++;
+				case 'x':
+					xflag++;
+					break;
+				case 'd':
+					dflag++;
+					break;
+				case 'i':
+					iflag++;
+					break;
+				case 'O':
+					oflag++;
+					break;
+				case 'T':
+					trace++;
+					break;
+				case 'b':
+				case 't':
+					c++;
+					if (c >= argc)
+						error(2, "-%c: arg missing", ap[i]);
+					if (reg_sect_addr(ap + i, *p))
+						i++;
+					p++;
+					break;
+				case 'w':
+					wflag++;
+					break;
+				case 'N':
+					i++;
+					switch (ap[i]) {
+					case 'l':
+						nlflag = 1;
+						break;
+					case 's':
+						nlflag = 0;
+						break;
+					default:
+						error(2, "-N%c: bad argument (l or s)", ap[i]);
+					}
 					break;
 				default:
-					error(2, "-N%c: bad argument (l or s)", ap[i]);
+					error(2, "-%c: bad flag", ap[i]);
+					goto next;
 				}
-				break;
-			default:
-				error(2, "-%c: bad flag", ap[i]);
-				goto next;
-			}
-	} else
-		load1arg(ap);
+		} else
+			load1arg(ap);
 next:
-	c++;
-test:
-	if (c < argc)
-		goto body;
+		;
+	}
 	if (rflag && secspec)
 		fprintf(stderr, "%s: warning, -r option overrides -t, -b\n", pname);
 	endload(argc, argv);
@@ -898,12 +894,8 @@ char *acp;
 
 	cp = acp;
 	if (getfile(cp) == 0) {
-		goto test0;
-body0:
-		cp++;
-test0:
-		if (*cp != 0)
-			goto body0;
+		while (*cp != 0)
+			cp++;
 		for (;;) {
 			if (cp < acp)
 				break;
@@ -915,16 +907,13 @@ test0:
 		load2(0L);
 	} else {
 		lp = libp;
-		goto test1;
-body1:
-		dseek(&text, *lp, 26);
-		mget(&archdr, 26);
-		mkfsym(archdr.aname);
-		load2(*lp + 13);
-		lp++;
-test1:
-		if (*lp != -1)
-			goto body1;
+		while (*lp != -1) {
+			dseek(&text, *lp, 26);
+			mget(&archdr, 26);
+			mkfsym(archdr.aname);
+			load2(*lp + 13);
+			lp++;
+		}
 		lp++;
 		libp = lp;
 	}
@@ -953,54 +942,47 @@ long a;
 	lp = local;
 	a += (unsigned)((hdrsz + segtsz)) >> 1;
 	dseek(&text, a + filhdr.ftsize + filhdr.fdsize, filhdr.ssize);
-	symno = 0;
-	goto test;
-body:
-	n = read_entry_hdr() + 1;
-	symreloc();
-	c = cursym.stype;
-	d = c & 0x1f;
-	if (Sflag) {
-		if (d == 1 || d > 4)
-			goto next;
-	}
-	if (Xflag && d == 0x1e)
-		goto next;
-	if ((c & 0x20) == 0) {
-		if (sflag || xflag)
-			goto next;
-		if (Xflag && cursym.sname[0] == 0x4c)
-			goto next;
-		put_sym(&soutb, &cursym);
-		goto next;
-	}
-	sp = *lookup_name();
-	if (!sp) {
+	for (symno = 0; text.size > 0; symno += n) {
+		n = read_entry_hdr() + 1;
+		symreloc();
+		c = cursym.stype;
+		d = c & 0x1f;
+		if (Sflag) {
+			if (d == 1 || d > 4)
+				continue;
+		}
+		if (Xflag && d == 0x1e)
+			continue;
+		if ((c & 0x20) == 0) {
+			if (sflag || xflag)
+				continue;
+			if (Xflag && cursym.sname[0] == 0x4c)
+				continue;
+			put_sym(&soutb, &cursym);
+			continue;
+		}
+		sp = *lookup_name();
+		if (!sp) {
+			if (put_name(cursym.sname) < 8)
+				--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
+			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
+			error(2, "internal error: symbol not found");
+		}
+		if (cursym.stype == 0x20) {
+			if (lp >= &local[1000])
+				error(2, "Local symbol overflow");
+			lp->locindex = symno;
+			lp->locsymbol = (int)sp;
+			lp++;
+			continue;
+		}
+		if (cursym.stype == sp->stype && cursym.svalue == sp->svalue)
+			continue;
 		if (put_name(cursym.sname) < 8)
 			--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
 		--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
-		error(2, "internal error: symbol not found");
+		error(1, "- Multiply defined");
 	}
-	if (cursym.stype != 0x20)
-		goto other;
-	if (lp >= &local[1000])
-		error(2, "Local symbol overflow");
-	lp->locindex = symno;
-	lp->locsymbol = (int)sp;
-	lp++;
-	goto next;
-other:
-	if (cursym.stype == sp->stype && cursym.svalue == sp->svalue)
-		goto next;
-	if (put_name(cursym.sname) < 8)
-		--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = '\t') : _flsbuf(9, stderr);
-	--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = ' ') : _flsbuf(' ', stderr);
-	error(1, "- Multiply defined");
-next:
-	symno += n;
-test:
-	if (text.size > 0)
-		goto body;
 	dseek(&text, a, filhdr.ftsize);
 	u1 = half(filhdr.fdsize);
 	u2 = half(filhdr.ftsize) + a + u1;
@@ -1133,26 +1115,20 @@ finishout()
 
 	p = (int *)torigin;
 	end = (int *)areas[1].tend;
-	goto test1;
-body1:
-	p++;
-	putw(0, &toutb);
-	if (rflag)
-		putw(0, &routb);
-test1:
-	if (p < end)
-		goto body1;
+	while (p < end) {
+		p++;
+		putw(0, &toutb);
+		if (rflag)
+			putw(0, &routb);
+	}
 	p = (int *)dorigin;
 	end = (int *)areas[2].tend;
-	goto test2;
-body2:
-	p++;
-	putw(0, &tmpoutb);
-	if (rflag)
-		putw(0, &doutb);
-test2:
-	if (p < end)
-		goto body2;
+	while (p < end) {
+		p++;
+		putw(0, &tmpoutb);
+		if (rflag)
+			putw(0, &doutb);
+	}
 	copy(&tmpoutb);
 	if (rflag) {
 		copy(&routb);
@@ -1184,16 +1160,12 @@ struct buf *buf;
 
 	flush(buf);
 	lseek(f = buf->fildes, 0L, 0);
-	goto test;
-body:
-	q = (unsigned char *)tmpoutb.iobuf;
-	do
-		put_int_buf(*q++, &toutb);
-	while (--n);
-test:
-	n = read(f, tmpoutb.iobuf, 256);
-	if (n > 1)
-		goto body;
+	while ((n = read(f, tmpoutb.iobuf, 256)) > 1) {
+		q = (unsigned char *)tmpoutb.iobuf;
+		do
+			put_int_buf(*q++, &toutb);
+		while (--n);
+	}
 	close(f);
 }
 

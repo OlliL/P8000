@@ -47,7 +47,7 @@ LINKOF = {'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 
           'usr/lib/ex2.13recover': 'ex$(VERSION)recover', 'usr/lib/spell': 'spellprog', 'bin/edit': 'ex', 'bin/vi': 'ex', 'bin/view': 'ex', 'etc/chog': 'chmog'}
 
 # Makefile variable -> name of the compiler
-CCNAME = {'CC': 'cc', 'SCC': 'scc', 'CCV0': 'ccv0', 'CCV0A': 'ccv0a', 'CCV1': 'ccv1', 'CCV1R': 'ccv1r', 'CCV1J': 'ccv1j', 'CCV1L': 'ccv1l', 'CCV0P': 'ccv0p', 'CCVM': 'ccvm', 'CCVQ': 'ccvq'}
+CCNAME = {'CC': 'cc', 'SCC': 'scc', 'CCV0': 'ccv0', 'CCV0A': 'ccv0a', 'CCV1': 'ccv1', 'CCV1R': 'ccv1r', 'CCV1J': 'ccv1j', 'CCV1L': 'ccv1l', 'CCV1P': 'ccv1p', 'CCV0P': 'ccv0p', 'CCVM': 'ccvm', 'CCVQ': 'ccvq'}
 
 
 def files(root):

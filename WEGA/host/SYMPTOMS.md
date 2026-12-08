@@ -114,16 +114,16 @@ Remedy:
      (guess); spare words that match the number of register locals point to D1 (v1) or D1S (vm; sld, kernel lock.c).
   7. The segmented copy of a member shows the type of a spare (a pointer takes 4 bytes there) where the nonsegmented
      one cannot tell (libc ctime).
-Examples (101, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (102, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen readsyms, codgen eread, codgen cbgen, cparse
   defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce, cparse lookup,
   csh echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt
   wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt
   setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld
-  index16, make eqstr, nroff control, nroff getrq, nroff getch0, nroff caseunix, nroff caserr, passwd main, popt
-  findcopy, popt adrlen, popt regof, ps access, scodgen p2init, scodgen oreg2, scodgen readsyms, scodgen eread, scodgen
-  cbgen, scparse defid, scparse psavel, scparse argdebug, scparse buildtree, scparse efcode, scparse ncopy, scparse
-  tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld
+  index16, ld main, make eqstr, nroff control, nroff getrq, nroff getch0, nroff caseunix, nroff caserr, passwd main,
+  popt findcopy, popt adrlen, popt regof, ps access, scodgen p2init, scodgen oreg2, scodgen readsyms, scodgen eread,
+  scodgen cbgen, scparse defid, scparse psavel, scparse argdebug, scparse buildtree, scparse efcode, scparse ncopy,
+  scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld
   table16_entry, sld flush, sld list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld
   readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, whois
   newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
@@ -487,6 +487,9 @@ Remedy, in this order:
      can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
      was narrowed (`OLDCC_LOG.md`, 2026-11-28). prs printflags and objsu longsym (v1, 01/83 and 03/83): byte-identical
      with the popt of v1r, the driver ccv1p (`OLDCC.md`, v1p; `host/recon/poptrace.sh` PV=v1, IN=file.s; 2026-12-08).
+     The same for odd forms that were made for ccv1: bcheck chkdict (a plain for with break), error substitute (ccv1l
+     was taken for the file), lint1 chkstr (the three `return( 1 )` of System III) are plain forms by ccv1p; OLD_D20 is
+     what moves them (popt built with OLD_D20 or OLD_D52 alone, 2026-12-08).
   8b. A `return` that the original has behind an `exit(1)` of a usage check: the rest of the function in the else
      part, `if (bad) { fprintf(...); exit(1); } else { ... }`; the jump behind exit(1) takes the return block there and
      changes the layout of the loops behind it (quot main, 2026-12-08).
@@ -509,8 +512,9 @@ Remedy, in this order:
      END of the function (the original has `ldk r2,#1` falling into the epilogue, the other returns jump to it), write the
      early ones as `goto yes;` and put `yes: return (1);` behind the last `return (0);`: the return of 0 then moves up
      behind the call that jumps to it (codemove, D20: a block of one instruction that runs into the exit stays only when
-     it has no jump of its own) and the dispatch of a switch inside the loop stays in front of the case bodies (lint1
-     chkstr: 12 -> 8 blocks with this one form, the case dispatch and the return of 0 at once).
+     it has no jump of its own) and the dispatch of a switch inside the loop stays in front of the case bodies. Its only
+     witness, lint1 chkstr, is gone: with the popt without OLD_D20 (ccv1p) the plain returns of System III fit
+     (2026-12-08); check the popt of the version before using this form.
 Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1: build popt of v1 with `-DTRACE -DOLD_D20
   -DOLD_D52` in a copy of src/cmd/cc/popt/build/nonsegv1 (CFLAGS as in src/cmd/cc/popt/Makefile, a `head` link for
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
@@ -519,7 +523,7 @@ Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1
 Examples (52, generated): adb doprnt, adb runpcs, bcheck check, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas
   lstsync, chkout nextcmd, chmog change, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match,
   codgen optim, cparse defid, cparse optim, cparse oalloc, csh main, csh Dword, csh execute, csh donice, dd match,
-  dqueuer main, dqueuer dispatch, gopt clropt, lint1 chkstr, objsu longsym, od putn, popt xjump, popt backjmp, prs
+  dqueuer main, dqueuer dispatch, error substitute, gopt clropt, objsu longsym, od putn, popt xjump, popt backjmp, prs
   printflags, quot main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim,
   scparse defid, scparse optim, scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp, ttyconfig lookup,
   upkeep change, vls command, whois modify, zmprint phelp
@@ -530,7 +534,9 @@ Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion,
 Seen: `jr test; body; test: ...; jr cc,body` against `jr ncc,end; body; jr top`.
 Cause: the loop layout of the compiler and the loop inversion of popt (`OLDCC.md`, D7, D49, D50).
 Remedy:
-  1. A goto skeleton: `goto test; body: ...; test: if (c) goto body;` (ld, sld: copy, unpack_run, load2 ...).
+  1. A goto skeleton: `goto test; body: ...; test: if (c) goto body;` (str chktype: the original keeps `jpr eq,out; jpr
+     body` at the bottom, no popt makes that of a while). Try the plain while/for first: the skeletons of ld (ccv1) and
+     sld (shipped scc) were plain loops all the time (2026-12-08).
   2. `while (p = p->back) { if (c) continue; break; }`: the continue keeps the back jump (popt xjump, backjmp).
   3. `for (;;)` with the break on top is turned by the compiler; a `top:` label with `goto end` keeps the order.
   4. for against while: another target for continue (rsmerge).
@@ -557,13 +563,11 @@ Remedy:
   12. No form of the file turns it: the neighbour compiler for that one file (error errorsubr.c by ccv1l: substitute's
      `while (*cp)` keeps its test at the top, every other function of the file is the same by ccv1 and ccv1l; as auxf
      of the SCCS block by ccv1l).
-Examples (49, generated): bcheck chkdict, bcheck ask, cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen
-  freereg, codgen rsmerge, codgen optim, cparse defid, cparse optim, csh main, csh donice, dd match, dqueuer main,
-  dqueuer dispatch, error substitute, gopt chkcalls, ld copy, ld put_sym, ld unpack_run, ld cp8c, ld read_entry_hdr, ld
-  load2arg, ld finishout, ld load2, ld main, local main, make lookarch, man manual, popt xjump, popt backjmp, quot main,
-  scodgen mainp2, scodgen argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse defid, scparse optim, sld
-  unpack_run, sld get_block, sld read_entry_hdr, sld chk_ranlib, spopt xjump, spopt backjmp, str chktype, upkeep change,
-  zmprint phelp
+Examples (33, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
+  codgen optim, cparse defid, cparse optim, csh main, csh donice, dd match, dqueuer main, dqueuer dispatch, gopt
+  chkcalls, local main, make lookarch, man manual, popt xjump, popt backjmp, quot main, scodgen mainp2, scodgen
+  argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse defid, scparse optim, spopt xjump, spopt backjmp,
+  str chktype, upkeep change, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
@@ -634,9 +638,9 @@ Remedy: the number of jumps behind a statement decides (sucomp); `m->reg = n->re
   Also: `p = l; return (p);` and `p = f(..); return (p);` in the arms cross-jump to the common return (cparse clocal);
   `goto ret` into the last case without a default (codgen rsfreeall); `for (;;)` with a copy in each arm: comjump keeps
   the earlier copy (doscopy dosout).
-Examples (17, generated): adb runpcs, cas setsym, codgen tsuffix, codgen sucomp, codgen argscan, codgen newnode, dqueuer
-  dispatch, gopt operand, gopt bsize, gopt settmptable, gopt vnumber, lint1 chkstr, look main, scodgen tsuffix, scodgen
-  sucomp, scodgen argscan, scodgen newnode
+Examples (16, generated): adb runpcs, cas setsym, codgen tsuffix, codgen sucomp, codgen argscan, codgen newnode, dqueuer
+  dispatch, gopt operand, gopt bsize, gopt settmptable, gopt vnumber, look main, scodgen tsuffix, scodgen sucomp,
+  scodgen argscan, scodgen newnode
 
 ### S-JUMP-FORM  jp against jr, call against calr
 Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17, module boundary,
@@ -754,26 +758,25 @@ Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forc
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
-Examples (159, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, cas yylex, cas
+Examples (148, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, cas yylex, cas
   jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen readmems, codgen eread, codgen efcode,
   codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen freereg, codgen rwprint, codgen
   reclaim, codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen parminit, codgen mapregs, codgen
   nxwork, codgen symreg, codgen gswitch, codgen clocal, codgen optim, cparse defid, cparse psavel, cparse buildtree,
   cparse argregs, cparse optim, cparse oalloc, cpp slookup, cpp subst, csh main, dd main, dfilter main, eqn yyparse, eqn
   diacrit, eqn eqnbox, eqn fromto, eqn putout, eqn setfile, eqn matrix, eqn boverb, eqn lpile, eqn bshiftb, eqn shift2,
-  ex2.13preserve mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt deledge, gopt tstlbit, ld copy, ld
-  put_sym, ld unpack_run, ld cp8c, ld read_entry_hdr, ld index16, ld load2arg, ld chk_ranlib, ld finishout, ld load2, ld
-  main, lint2 chkcompat, login main, login utscan, lp main, lp sitefile, lp_ban main, lp_ban sitefile, lp_nf setopt, ls
-  main, make eqstr, neqn yyparse, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn setfile, neqn matrix, neqn
-  boverb, neqn lpile, neqn sqrt, passwd main, popt rmove, popt usesreg, ps prcom, ps access, ps l_lseek, ps przom, ps
-  kpseek, scodgen p2init, scodgen cbranch, scodgen rddata, scodgen readnums, scodgen readmems, scodgen eread, scodgen
-  efcode, scodgen gencall, scodgen cbgen, scodgen argscan, scodgen match, scodgen freereg, scodgen rwprint, scodgen
-  reclaim, scodgen regjam, scodgen getreg, scodgen rsreturn, scodgen rsmatch, scodgen parminit, scodgen mapregs, scodgen
-  nxwork, scodgen symreg, scodgen clocal, scodgen optim, scparse defid, scparse psavel, scparse buildtree, scparse
-  argregs, scparse optim, scparse oalloc, script main, sed fcomp, sed execute, sed dosub, sld unpack_run, sld get_block,
-  sld read_entry_hdr, sld endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings main, tbl makeline,
-  text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff hseg, troff findr, troff roman, troff abc,
-  troff getcw, troff setfield, upkeep readc, uusend makedir, whois gmatch
+  ex2.13preserve mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt deledge, gopt tstlbit, ld index16, ld
+  chk_ranlib, ld main, lint2 chkcompat, login main, login utscan, lp main, lp sitefile, lp_ban main, lp_ban sitefile,
+  lp_nf setopt, ls main, make eqstr, neqn yyparse, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn setfile,
+  neqn matrix, neqn boverb, neqn lpile, neqn sqrt, passwd main, popt rmove, popt usesreg, ps prcom, ps access, ps
+  l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch, scodgen rddata, scodgen readnums, scodgen readmems,
+  scodgen eread, scodgen efcode, scodgen gencall, scodgen cbgen, scodgen argscan, scodgen match, scodgen freereg,
+  scodgen rwprint, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen rsreturn, scodgen rsmatch, scodgen parminit,
+  scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen optim, scparse defid, scparse psavel, scparse
+  buildtree, scparse argregs, scparse optim, scparse oalloc, script main, sed fcomp, sed execute, sed dosub, sld
+  endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings main, tbl makeline, text setopt, text
+  dostty, text_nf setopt, text_nf dostty, troff mesg, troff hseg, troff findr, troff roman, troff abc, troff getcw,
+  troff setfield, upkeep readc, uusend makedir, whois gmatch
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

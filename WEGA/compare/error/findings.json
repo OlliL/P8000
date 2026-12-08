@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccv1p",
  "binary": "/usr/bin/error",
  "functions": {
   "start": {
@@ -376,9 +376,9 @@
     "0x04be",
     "0x1200"
    ],
-   "note": "errorsubr.c by ccv1l: only there the loop keeps its test at the top (ccv1 inverts it); for, while with continue, goto, for(;;) with break, return in the loop: the same by ccv1.",
+   "note": "the loop keeps its test at the top by ccv1p (the popt without OLD_D20; ccv1 inverts it, ccv1l gives the same as ccv1p)",
    "symptoms": [
-    "S-LOOP-LAYOUT"
+    "S-POPT-MOVE"
    ]
   },
   "lastchar": {

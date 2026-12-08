@@ -3181,3 +3181,24 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
   combination (ccv1r, ccv1l, ccv1j: other code generators; objsu by them: other bytes elsewhere): the new driver ccv1p
   (owner). prs is of 01/26/83, objsu of 03/25/83: popt took OLD_D20, OLD_D52 after 03/83.
 - man (shipped cc) and quot (ccvm) do not change with any popt (v0, v1, v1r): their 4 bytes are a source form.
+
+## 2026-12-08: odd forms of ccv1 programs that the popt of v1r makes plain
+
+- Every object built by ccv1 (272) once more by ccv1p: 268 the same; only libl allprint, ld ld.c and symbols.c, lint
+  trees.c differ. popt built with OLD_D20 alone and with OLD_D52 alone (an overlay of /lib/v1/popt): which switch a
+  program needs.
+- bcheck (crt0 03/06/83): chkdict as a plain for with break is byte-identical by ccv1p (OLD_D20 moves it); ask as
+  `for (;;) { if (fgets(...) == NULL) return (0); ... }` by both. error (02/04/83): errorsubr.c by ccv1p equals ccv1l;
+  the whole program by ccv1p. lint1, lint2 (05/10/83): chkstr with the three `return( 1 )` of System III by ccv1p
+  (the `goto yes` form of SYMPTOMS S-POPT-MOVE remedy 13 was for OLD_D20). Now built by ccv1p.
+- ld (ld.c 1.18 06/27/83) stays ccv1 (it needs OLD_D20): its nine goto skeletons are plain while/for loops by ccv1 as well.
+- The switches by date (OLDCC_SWITCHES_ccv1.md: only ld load1, ld ensure_buf, libl allprint need OLD_D20 now, only libl
+  allprint OLD_D52; csh needs neither): OLD_D52 must be off for prs (01/26/83); OLD_D20 must be off for error
+  (02/04/83), bcheck (03/06/83), objsu (03/25/83), lint1 (05/10/83) and on for ld (06/27/83). libl allprint needs both,
+  and the member date of allprint.o in /lib/libl.a is 02/11/83 09:20:06 (UTC, arhdr_libl.s): built between error and
+  bcheck. So no date line separates the two popts; in 02/83 both were in use (why is not known).
+- The other direction: do odd forms under the popt without switches (shipped, v0p, v1r) stand for the popt of v1? The
+  shipped cc with /lib/popt replaced (an overlay) by the popt of v1, by OLD_D20 alone, by OLD_D52 alone: man manual (13
+  plain forms) and str chktype (while, for) do not change with any of them. str's original keeps `jpr eq,out; jpr body`
+  at the bottom, which no popt makes of a while: the goto skeleton itself. The goto skeletons of sld (shipped scc:
+  unpack_run, get_block, read_entry_hdr, chk_ranlib and two in ld.c) are plain loops by the shipped scc.

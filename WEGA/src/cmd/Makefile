@@ -1097,9 +1097,10 @@ flow: crt0-flow.o flow.o
 	$(LD) -e start -o $@ crt0-flow.o flow.o -lc
 
 # bcheck: the C-ISAM B-tree checker 1.00 (Informix; no SCCS lines, crt0 3.1 03/06/83), no source known: written from the
-# binary; ccv1, the shipped libcisam (the code of /usr/lib/libcisam.a from 0x1660), libc-v9 (lkdata, unlk added for it)
+# binary; ccv1p (the popt without OLD_D20: the loop of chkdict as a plain for), the shipped libcisam (the code of
+# /usr/lib/libcisam.a from 0x1660), libc-v9 (lkdata, unlk added for it)
 bcheck.o: bcheck.c
-	$(CCV1) $(CFLAGS) -c bcheck.c
+	$(CCV1P) $(CFLAGS) -c bcheck.c
 bcheck: crt0-bcheck.o bcheck.o $(LIBCISAM) $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-bcheck.o bcheck.o $(LIBCISAM) $(LIBC_V9)
 

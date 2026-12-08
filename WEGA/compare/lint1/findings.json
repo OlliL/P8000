@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccv1p",
  "binary": "/usr/lib/lint1",
  "functions": {
   "f0000": {
@@ -45,12 +45,7 @@
    "orig": "0x09ce",
    "size_orig": 216,
    "status": "exact",
-   "callers": [],
-   "note": "odd form: the three returns of 1 are `goto yes` to a `return(1)` behind the last `return(0)` (the return of 0 then moves behind the call of uerror, the copy of 1 stays last); a guess",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-TAIL"
-   ]
+   "callers": []
   },
   "conval": {
    "file": "mip/trees.c",

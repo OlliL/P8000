@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
- "compiler": "ccv1",
+ "compiler": "ccv1p",
  "binary": "/usr/bin/bcheck",
  "functions": {
   "start": {
@@ -63,10 +63,9 @@
    "callers": [
     "check"
    ],
-   "note": "open: ldint(dictp) of the magic number takes its second byte by ldb rl4,1(r2) in the original, ours copies dictp to r4 first (ld r4,r2; ldb rl5,1(r4): 2 bytes); ldint(dictp + 6) and the others copy in both. Tried: *dictp, dictp[0], &dictp[0], dictp + 0, the terms swapped, ccv1c (another difference in chktree). The loop of the key descriptor nodes as goto with the return inside the bfread block (top test).",
+   "note": "open: ldint(dictp) of the magic number takes its second byte by ldb rl4,1(r2) in the original, ours copies dictp to r4 first (ld r4,r2; ldb rl5,1(r4): 2 bytes); ldint(dictp + 6) and the others copy in both. Tried: *dictp, dictp[0], &dictp[0], dictp + 0, the terms swapped, ccv1c (another difference in chktree). The loop of the key descriptor nodes is a plain for with break (ccv1p: the popt without OLD_D20; ccv1 needed a goto form, 2026-12-08).",
    "symptoms": [
-    "S-REG-SCRATCH",
-    "S-LOOP-LAYOUT"
+    "S-REG-SCRATCH"
    ]
   },
   "chkdata": {
@@ -350,10 +349,6 @@
     "chkindex",
     "chkifree",
     "chkfree"
-   ],
-   "note": "the answer loop as goto skeleton (goto test; loop: ...; test: if (fgets(...)) goto loop;)",
-   "symptoms": [
-    "S-LOOP-LAYOUT"
    ]
   },
   "isopen": {

@@ -37,14 +37,10 @@ read_entry_hdr()
 			end = r.ssnam + cnt;
 			base = lnbuf;
 			q = lnbuf;
-			goto test;
-body:
-			mget(q, 14);
-			q += 14;
-test:
-			cur += 14;
-			if (cur < end)
-				goto body;
+			while ((cur += 14) < end) {
+				mget(q, 14);
+				q += 14;
+			}
 			result = ((int)q - (int)base) / 16;
 			if (((int)q - (int)base) % 16 != 0)
 				result++;
@@ -387,22 +383,18 @@ int n;
 
 	q = (char *)p;
 	e = p + n;
-	goto test;
-body:
-	if ((char *)p >= q) {
-		if ((p->rname[0] & 0x80) != 0)
-			q = p->rname + (p->rname[0] & 0x7f);
-		q2 = *pslookup(p->rname);
-		if (q2 != 0) {
-		known:
-			if (q2->stype != 0x20)
-				warn_sym_redef(0, q2);
+	for (; p < e; p++) {
+		if ((char *)p >= q) {
+			if ((p->rname[0] & 0x80) != 0)
+				q = p->rname + (p->rname[0] & 0x7f);
+			q2 = *pslookup(p->rname);
+			if (q2 != 0) {
+			known:
+				if (q2->stype != 0x20)
+					warn_sym_redef(0, q2);
+			}
 		}
 	}
-	p++;
-test:
-	if (p < e)
-		goto body;
 }
 
 /* table16_entry: address of entry x of the symbol table, error beyond nsym (0x6fd0..0x6ffe of /bin/sld) */

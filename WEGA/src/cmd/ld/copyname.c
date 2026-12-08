@@ -22,13 +22,10 @@ char *dst;
 		ch = n * 14 + 8;
 	} else
 		ch = 8;
-	goto test;
-body:
-	if ((*d++ = *s) != 0)
-		s++;
-test:
-	if (ch-- != 0)
-		goto body;
+	while (ch-- != 0) {
+		if ((*d++ = *s) != 0)
+			s++;
+	}
 	return n;
 }
 
@@ -47,30 +44,18 @@ char *to;
 	q = from;
 	t = to;
 	cnt = 0;
-	goto test0;
-body0:
-	cnt++;
-test0:
-	if (*f++)
-		goto body0;
+	while (*f++)
+		cnt++;
 	if (cnt <= 8)
 		unpack_run(q, t);
 	else {
 		*t++ = cnt | 0x80;
 		f--;
-		goto test1;
-body1:
-		*t++ = *q++;
-test1:
-		if (q < f)
-			goto body1;
+		while (q < f)
+			*t++ = *q++;
 		cnt -= 8;
-		goto test2;
-body2:
-		cnt -= 14;
-test2:
-		if (cnt > 0)
-			goto body2;
+		while (cnt > 0)
+			cnt -= 14;
 		while (cnt-- != 0)
 			*t++ = 0;
 	}

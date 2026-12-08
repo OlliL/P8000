@@ -47,6 +47,23 @@ with the reason in `findings.json`.
   SYMPTOMS S-EXPR-ORDER remedy 2 names gopt initlive).
 - popt memreg `atoi(&regs[TL + i][len] + 1)` (v0p): tried 2026-12-05 against OLD_D5GR, plain forms do not give it; the
   form is plain enough and stays unless a rule shows up.
+- Loop and jump forms against popt (2026-12-08, increment 169; `OLDCC_LOG.md` 2026-12-08):
+  - The popt of v1 (`OLD_D20`, `OLD_D52`) was too much for some ccv1 programs: bcheck chkdict, error substitute (ccv1l
+    was taken for the file), lint1 chkstr (`goto yes`, SYMPTOMS S-POPT-MOVE remedy 13) are plain by ccv1p (the popt
+    of v1r = shipped = v0p). Done.
+  - Goto skeletons that were never needed: ld (ccv1, nine) and sld (shipped scc, six) are plain while/for by their
+    own compiler; bcheck ask is plain by ccv1 and ccv1p. Done. A skeleton is not a proof of a rule: try the plain loop
+    first.
+  - The other direction, popt without switches (shipped, v0p, v1r) against the popt of v1 (overlay of /lib/popt with
+    the popt of v1, `OLD_D20` alone, `OLD_D52` alone: `tmp/tmp/v1p/pv`, `ovs_*`): man manual (13 plain forms) and str
+    chktype (while, for) do not change with any of them. str's original keeps `jpr eq,out; jpr body` at the bottom:
+    no popt makes that of a while.
+  - Still to check, plain form by the own compiler first, then against the popts v0, v1, `OLD_D20`, `OLD_D52`: make
+    lookarch (vm), ttyconfig lookup (vm), dqueuer main and dispatch (vq), upkeep change (v0p: `goto start; do ...
+    start: ... while`, "loop not entered at top"), chkout nextcmd and keyword (v0), zmprint phelp (v0), cparse and
+    scparse defid, optim, oalloc (v0p; the switches OLD_D20L, OLD_D20C were dropped for these forms, OLDCC_LOG.md),
+    codgen and scodgen setbin, argscan, match, optim (v0p), csh main, Dword, execute, donice (v1), cas yylex, jpr and
+    gopt clropt, chkcalls (vc), bcheck check (`if (0) { nofile: ... }`: the same by ccv1 and ccv1p).
 
 ## Steps
 

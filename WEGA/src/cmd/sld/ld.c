@@ -993,12 +993,8 @@ char *acp;
 
 	cp = acp;
 	if (getfile(cp) == 0) {
-		goto test0;
-body0:
-		cp++;
-test0:
-		if (*cp != 0)
-			goto body0;
+		while (*cp != 0)
+			cp++;
 		for (;;) {
 			if (cp < acp)
 				break;
@@ -1008,15 +1004,12 @@ test0:
 		load2(0L, ++cp);
 	} else {
 		lp = libp;
-		goto test1;
-body1:
-		dseek(&text, *lp, 26);
-		mget(&archdr, 26);
-		load2(*lp + 13, (char *)&archdr);
-		lp++;
-test1:
-		if (*lp != -1)
-			goto body1;
+		while (*lp != -1) {
+			dseek(&text, *lp, 26);
+			mget(&archdr, 26);
+			load2(*lp + 13, (char *)&archdr);
+			lp++;
+		}
 		lp++;
 		libp = lp;
 	}

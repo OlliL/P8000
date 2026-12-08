@@ -12,10 +12,11 @@
 # llib-lc of the root has the comment and /*LINTLIBRARY*/ in one line, the library was made with two lines (the line numbers).
 #
 # lint1 (05/83): System III's mip (trees.c, pftn.c, scan.c, comm1.c with common, messages.c, optim.c, xdefs.c, cgram.y by
-# yacc), lerror.c, msgbuf.c, lint.c (System III's own sccs string of lint.c out), with the WEGA sccsids, ccv1 with the flags of
+# yacc), lerror.c, msgbuf.c, lint.c (System III's own sccs string of lint.c out), with the WEGA sccsids, ccv1p (the popt without OLD_D20:
+# chkstr with the three return( 1 ) of System III) with the flags of
 # lint.mk, libc-v9; exact with OLD_D3N of codgen v1 (opact).
 # lint2 (05/83): System III's lpass2.c, lerror2.c, msgbuf2.c, mip/messages.c (headers lpass2.h, lerror.h, lmanifest,
-# mip/manifest, mip/messages.h unchanged) with the WEGA sccsids, ccv1 with the flags of lint.mk, libc-v9; byte-identical
+# mip/manifest, mip/messages.h unchanged) with the WEGA sccsids, ccv1p with the flags of lint.mk, libc-v9; byte-identical
 # (chkcompat: the multiply-declared test as `if( !(q->decflag&LDI) ) ; else if( ... )`, compare/lint2/findings.json).
 #
 #   make                       lint1, lint2 and the .ln files
@@ -23,7 +24,7 @@
 
 PREFIX = /
 HEAD = ../../head
-CCV1 = ccv1
+CCV1P = ccv1p
 CAS = cas
 LD = ld
 STRIP = strip
@@ -49,27 +50,27 @@ lint1: crt0-lint1.o $(OFILES1) $(LIBC_V9)
 	$(LD) -i -e start -o $@ crt0-lint1.o $(OFILES1) $(LIBC_V9)
 
 trees.o: mip/trees.c mip/messages.h $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/trees.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/trees.c
 pftn.o: mip/pftn.c mip/messages.h $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/pftn.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/pftn.c
 scan.o: mip/scan.c mip/messages.h $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/scan.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/scan.c
 comm1.o: mip/comm1.c mip/common $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/comm1.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/comm1.c
 optim.o: mip/optim.c $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/optim.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/optim.c
 xdefs.o: mip/xdefs.c $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/xdefs.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/xdefs.c
 cgram.c: mip/cgram.y
 	$(YACC) mip/cgram.y ; mv y.tab.c cgram.c
 cgram.o: cgram.c mip/messages.h $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c cgram.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c cgram.c
 lerror.o: lerror.c lerror.h mip/messages.h
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror.c
 msgbuf.o: msgbuf.c lerror.h mip/messages.h
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf.c
 lint.o: lint.c lerror.h lmanifest mip/messages.h $(MFILES)
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lint.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lint.c
 
 crt0-lint1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh lint1 > $@
@@ -81,13 +82,13 @@ lint2: crt0-lint2.o $(OFILES2) $(LIBC_V9)
 	$(LD) -i -e start -o $@ crt0-lint2.o $(OFILES2) $(LIBC_V9)
 
 lpass2.o: lpass2.c lerror.h lmanifest lpass2.h mip/manifest
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lpass2.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lpass2.c
 lerror2.o: lerror2.c lerror.h lmanifest lpass2.h mip/manifest mip/messages.h
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror2.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror2.c
 messages.o: mip/messages.c mip/messages.h
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/messages.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/messages.c
 msgbuf2.o: msgbuf2.c lerror.h
-	$(CCV1) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf2.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf2.c
 
 crt0-lint2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh lint2 > $@

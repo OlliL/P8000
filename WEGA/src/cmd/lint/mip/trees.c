@@ -522,9 +522,9 @@ chkstr( i, j, type ) TWORD type; {
 		for( ; (kk = dimtab[k] ) >= 0; ++k ){
 			if( kk >= SYMTSZ ){
 				cerror( "gummy structure" );
-				goto yes;
+				return( 1 );
 				}
-			if( kk == i ) goto yes;
+			if( kk == i ) return( 1 );
 			switch( stab[kk].stype ){
 
 			case STRTY:
@@ -536,14 +536,12 @@ chkstr( i, j, type ) TWORD type; {
 					WERROR(
 					MESSAGE( 65 ),
 					stab[kk].sname, stab[i].sname );
-					goto yes;
+					return( 1 );
 					}
 				}
 			}
 		}
 	return( 0 );
-yes:
-	return( 1 );
 	}
 
 conval( p, o, q ) register NODE *p, *q; {

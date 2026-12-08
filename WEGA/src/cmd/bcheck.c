@@ -251,26 +251,23 @@ chkdict()
 	setbit(idxmap, 1L);
 	if (blk = ldlong(dictp + DI_AUDIT) & 0x7FFFFFFFL)
 		setbit(idxmap, blk);
-	blk = ldlong(dictp + 15);
-loop:
-	if (blk == 0)
-		goto end;
-	if (blk <= 0 || blk > nidx) {
-		bcerr("bad index node in key descriptors");
-		return (-1);
+	for (blk = ldlong(dictp + 15); blk != 0; ) {
+		if (blk <= 0 || blk > nidx) {
+			bcerr("bad index node in key descriptors");
+			return (-1);
+		}
+		if (setbit(idxmap, blk)) {
+			bcerr("duplicate index node in key descriptors");
+			return (-1);
+		}
+		if ((bp = bfread(blk)) == 0) {
+			cisamerr();
+			break;
+		}
+		blk = ldlong(bp->bf_buf + 2);
+		bfrelease(bp);
 	}
-	if (setbit(idxmap, blk)) {
-		bcerr("duplicate index node in key descriptors");
-		return (-1);
-	}
-	if ((bp = bfread(blk)) == 0) {
-		cisamerr();
-end:
-		return (0);
-	}
-	blk = ldlong(bp->bf_buf + 2);
-	bfrelease(bp);
-	goto loop;
+	return (0);
 }
 
 /*
@@ -926,20 +923,19 @@ char *s;
 		printf("yes\n\n");
 		return (1);
 	}
-	goto test;
-loop:
-	printf("\n");
-	switch (buf[0]) {
-	case 'N':
-	case 'n':
-		return (0);
-	case 'Y':
-	case 'y':
-		return (1);
+	for (;;) {
+		if (fgets(buf, 10, stdin) == NULL)
+			return (0);
+		printf("\n");
+		switch (buf[0]) {
+		case 'N':
+		case 'n':
+			return (0);
+		case 'Y':
+		case 'y':
+			return (1);
+		}
+		printf("Answer yes or no ? ");
 	}
-	printf("Answer yes or no ? ");
-test:
-	if (fgets(buf, 10, stdin))
-		goto loop;
 	return (0);
 }

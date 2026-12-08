@@ -1,13 +1,13 @@
 # error: /usr/bin/error from the error of 4BSD (System III has none; WEGA's has the SCCS lines of the six files of
-# 02/04/83), the WEGA sccsids in place of the Berkeley ones; ccv1, oldv7; libc-v16. The files are linked in the order of
+# 02/04/83), the WEGA sccsids in place of the Berkeley ones; ccv1p (the popt without OLD_D20: the loop of substitute keeps
+# its test at the top), oldv7; libc-v16. The files are linked in the order of
 # their names (the SCCS strings of the data). WEGA's own: richieccom of 4.1cBSD behind ccom, unquote in eaterrors.
 #
 #   make              build ./error
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 #   make clean
 
-CC = ccv1
-CCV1L = ccv1l
+CC = ccv1p
 CAS = cas
 LD = ld
 CFLAGS = -O -I../../head/oldv7
@@ -32,11 +32,6 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 $(OBJS): error.h
-
-# errorsubr.c by ccv1l: substitute keeps the test of its loop at the top only there (S-LOOP-LAYOUT; every other
-# function of the file is the same by ccv1 and ccv1l)
-errorsubr.o: errorsubr.c
-	$(CCV1L) $(CFLAGS) -c errorsubr.c
 
 .c.o:
 	$(CC) $(CFLAGS) -c $<

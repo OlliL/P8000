@@ -9,7 +9,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 ## State
 
 With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
-popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: dd. With v1p: prs, objsu. With v1l: lex, size, od (hd). With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
+popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: dd. With v1p: prs, objsu, error, bcheck, lint1, lint2. With v1l: lex, size, od (hd). With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building
 
@@ -48,7 +48,7 @@ peephole optimizer (descends from the Plexus `c2`); cas decides the jump forms.
 
 ## 2 Compiler versions
 
-### Dating
+
 
 Most programs carry the stamp of their start-up file, `@[$]crt0.s Rev : 3.x <date>`, made at the build
 (`src/lib/libc/nonseg/crt/mkcrt0.sh`, `crt0.list`); the libc members linked into a program date it too. The passes cparse,
@@ -72,7 +72,9 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | 12/06/82 | packed | dd | v1r |
 | 01/04/83 .. 01/07/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1, acctprc2, write, rmdir, accton | v1j |
 | 01/14/83 | packed | lex, size, hd | v1l (also the libPW regcmp in regcmp and the libc-v3 modules of size and lex) |
-| 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, lint2, rm, ld, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one) |
+| 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, rm, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one); the popt of v1 and of v1r give the same bytes for all of them: v1 or v1p |
+| 01/26/83 .. 05/12/83 | packed | prs, error (02/04/83), bcheck (03/06/83), objsu (03/25/83), lint1, lint2 (05/12/83) | v1p (the popt without `OLD_D20`, `OLD_D52`) |
+| 02/11/83 (libl: member date of allprint.o in /lib/libl.a), 07/26/83 (ld) | packed | libl, ld | v1 (the popt with `OLD_D20`; libl also `OLD_D52`): the two popts were in use side by side, no date line |
 | 08/22/83 | padded | rsh (sh) | v1 (service.c of sh: vm) |
 | 08/31/83 .. 09/01/83 | padded | kdb, fsdb | vm |
 | 09/12/83 | padded | dqueuer; chkin, gpasswd | dqueuer: vq (the shipped passes with the codgen of OLD_D68); chkin, gpasswd: shipped |
@@ -118,13 +120,23 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   under v1 change cp, ln, mv, rm, ld, strip, libl, libPW. Witnesses, counter-witnesses and what
   was tried: `compare/libcisam/COMPILER.md`.
 
-### v1p (01/83 .. 03/83: the passes of v1 with the popt of v1r)
+### v1p (01/83 .. 05/83, beside v1: the passes of v1 with the popt of v1r)
 
 - No switch of its own: cparse and codgen of v1, the popt of v1r (without `OLD_D20`, `OLD_D52`). Driver `ccv1p`, runs
   `/lib/v1/cparse`, `/lib/v1/codgen`, `/lib/v1r/popt`.
 - Byte-identical: `/usr/bin/prs` (01/26/83), `/usr/bin/objsu` (03/25/83). With the popt of v1 `OLD_D20` moves a block
   behind the tail that comjump made common (prs printflags, objsu longsym); the originals have no such move: popt took
   `OLD_D20`, `OLD_D52` after 03/83 (measured with `host/recon/poptrace.sh`, 2026-12-08).
+- Byte-identical too: `/usr/bin/error` (02/04/83; errorsubr.c no longer by ccv1l), `/usr/lib/lint1`, `/usr/lib/lint2`
+  (05/10/83; chkstr with the plain returns of System III), and the code of `/usr/bin/bcheck` (03/83; chkdict a plain
+  for). Measured with popt built with one switch alone: OLD_D20 is what these need off (OLD_D52 changes none of
+  them); prs needs OLD_D52 off.
+- No date line between v1p and v1. Witnesses of v1p (OLD_D20, OLD_D52 off): prs 01/26/83, error 02/04/83, bcheck
+  03/06/83, objsu 03/25/83, lint1 05/10/83. Witnesses of v1 (on): libl allprint (OLD_D20 and OLD_D52; allprint.o in
+  /lib/libl.a dated 02/11/83 09:20:06 UTC) and ld (OLD_D20; ld.c 1.18 06/27/83). Every other module of ccv1 is the same
+  by both (all 272 objects built by both, 2026-12-08). For a new program: by both drivers; where they differ the bytes
+  decide, the date only says which to try first (up to 05/83 ccv1p, from 06/83 ccv1). An odd form for a loop or a
+  return under ccv1 is first tried as the plain form by ccv1p (`OLDCC_LOG.md`, 2026-12-08).
 
 ### v1l (01/14/83, the compiler of lex; the former v1q)
 
