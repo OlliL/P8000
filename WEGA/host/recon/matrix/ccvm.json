@@ -1,5 +1,5 @@
 {
- "commit": "1b7dd207",
+ "commit": "599eb800",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -202,7 +202,6 @@
   },
   "src/cmd/text/roff.d/n1.o": {
    "OLD_D1S": {
-    "_caseunix": 11,
     "_control": 5,
     "_getch0": 6,
     "_getrq": 4

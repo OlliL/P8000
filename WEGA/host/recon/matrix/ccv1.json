@@ -1,5 +1,5 @@
 {
- "commit": "1b7dd207",
+ "commit": "599eb800",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcom.o": {
@@ -1989,28 +1989,6 @@
    "OLD_D62": {},
    "OLD_D8L": {}
   },
-  "src/cmd/objsu.o": {
-   "OLD_D1": {
-    "_longsym": 28,
-    "_main": 8,
-    "_shortsym": 4,
-    "_updrel": 13
-   },
-   "OLD_D12": {
-    "(data)": 353
-   },
-   "OLD_D20": {
-    "_longsym": 50
-   },
-   "OLD_D3": {},
-   "OLD_D3B": {},
-   "OLD_D3N": {},
-   "OLD_D52": {},
-   "OLD_D53": {},
-   "OLD_D61": {},
-   "OLD_D62": {},
-   "OLD_D8L": {}
-  },
   "src/cmd/passwd.o": {
    "OLD_D1": {},
    "OLD_D12": {
@@ -2620,35 +2598,6 @@
    "OLD_D3B": {},
    "OLD_D3N": {},
    "OLD_D52": {},
-   "OLD_D53": {},
-   "OLD_D61": {},
-   "OLD_D62": {},
-   "OLD_D8L": {}
-  },
-  "src/cmd/sccs/prs.o": {
-   "OLD_D1": {
-    "_getstats": 4,
-    "_idsetup": 5,
-    "_invalid": 2,
-    "_main": 7,
-    "_printfile": 8,
-    "_printflags": 20,
-    "_read_mod": 33,
-    "_read_to": 4,
-    "_scanspec": 82
-   },
-   "OLD_D12": {
-    "(data)": 576
-   },
-   "OLD_D20": {},
-   "OLD_D3": {
-    "_main": 25
-   },
-   "OLD_D3B": {},
-   "OLD_D3N": {},
-   "OLD_D52": {
-    "_printflags": 10
-   },
    "OLD_D53": {},
    "OLD_D61": {},
    "OLD_D62": {},

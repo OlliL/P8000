@@ -1,5 +1,5 @@
 {
- "commit": "1b7dd207",
+ "commit": "599eb800",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/copyn.o": {
@@ -12527,7 +12527,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "03640ed6b56a3b266ad2f5313a18e25cec705862"
+   "sources": "561661f35cbc69032c7015e1a41d08aedaa51c4e"
   },
   "OLD_D10": {
    "builds": [
@@ -12560,7 +12560,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "03640ed6b56a3b266ad2f5313a18e25cec705862"
+   "sources": "561661f35cbc69032c7015e1a41d08aedaa51c4e"
   },
   "OLD_D18": {
    "builds": [

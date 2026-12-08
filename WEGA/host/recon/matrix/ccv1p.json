@@ -1,0 +1,151 @@
+{
+ "commit": "599eb800",
+ "defined_not_used": [],
+ "modules": {
+  "src/cmd/objsu.o": {
+   "OLD_D1": {
+    "_longsym": 28,
+    "_main": 8,
+    "_shortsym": 4,
+    "_updrel": 13
+   },
+   "OLD_D12": {
+    "(data)": 353
+   },
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/sccs/prs.o": {
+   "OLD_D1": {
+    "_getstats": 4,
+    "_idsetup": 5,
+    "_invalid": 2,
+    "_main": 7,
+    "_printfile": 8,
+    "_printflags": 20,
+    "_read_mod": 33,
+    "_read_to": 4,
+    "_scanspec": 82
+   },
+   "OLD_D12": {
+    "(data)": 576
+   },
+   "OLD_D3": {
+    "_main": 25
+   },
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  }
+ },
+ "switches": {
+  "OLD_D1": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "2a63c25348a5c9e26478d4af899e891279e0b93f"
+  },
+  "OLD_D12": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "2a63c25348a5c9e26478d4af899e891279e0b93f"
+  },
+  "OLD_D3": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
+  },
+  "OLD_D3B": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
+  },
+  "OLD_D3N": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
+  },
+  "OLD_D53": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
+  },
+  "OLD_D61": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
+  },
+  "OLD_D62": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "812653304725b0da5ff013be733c2169f9868f32"
+  },
+  "OLD_D8L": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "2a63c25348a5c9e26478d4af899e891279e0b93f"
+  }
+ },
+ "version": "ccv1p"
+}
