@@ -104,3 +104,12 @@ the tools allow, as CopyQM (`.cqm`) and TeleDisk (`.td0`); byte-identical with t
 ## Log
 - 2026-12-08: step 1 started: superblock, free list, i-list, block accounting of all 16 images read; findings in Known.
 - 2026-12-08: host/floppies/extract_originals.py, manifest.csv and legacy/ made from the 14 originals; `make floppies` (src/Makefile, cmd/BOOT0/Makefile) added.
+- 2026-12-08: `host/pack` (host port of pack, corpus with the host candidate) done; the writer `host/floppies/mkfloppies.py`
+  (generic: manifest, install tree, `make floppies`, host pack; always builds the 14 images, lists missing files and exits 1,
+  warns for files without a time) and the follow-up script `host/floppies/legacy/followup.py` (the layout of the originals from
+  the tables) written. With the original files in the tree all 14 images are byte for byte the originals (cmp), the 385
+  manuals packed by the host `pack` included. With the install tree of checkall (16 files missing, a few not yet identical:
+  acctcom, prs, zmenu, zmprint, vls, vnews, whois, ...) root2, root3, root5, usr5, usr6, usr7 are identical and the others
+  differ only in the blocks of those files, the CONTENTS and what follows from them (directory, free list, chain blocks).
+- 2026-12-08: the extractor also keeps the stale entries of the two lists of the super block, the zero blocks, the tail of the
+  chain blocks and mode and owner of every i-node (the owner on the floppy is not always the owner of the CONTENTS).

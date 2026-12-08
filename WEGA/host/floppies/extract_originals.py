@@ -3,11 +3,11 @@
 
   manifest.csv         what lies on which floppy (made from the CONTENTS files; kept by hand afterwards)
   legacy/times.csv     atime, mtime, ctime of every entry on the floppies
-  legacy/super.csv     super block values per floppy
+  legacy/super.csv     super block values per floppy (and the stale entries behind the used part of its two lists)
   legacy/freelist.csv  the free list: the list in the super block and the chain blocks, in order
-  legacy/inodes.csv    the i-nodes: number, name, blocks (data and indirect) as runs; stale i-nodes as hex
+  legacy/inodes.csv    the i-nodes: number, name, blocks (data and indirect) as runs, mode (octal), owner; stale i-nodes as hex
   legacy/dirents.csv   the directory entries of the root directory in order (deleted entries: i-node 0)
-  legacy/blocks/IMAGE.NNNN   free blocks that are neither 0xE5, zero nor a free list chain block
+  legacy/blocks/IMAGE.NNNN   free blocks that are not 0xE5 (left-overs, zero blocks), and free list chain blocks whose tail is not zero
   legacy/extra/IMAGE.NAME    files on a floppy that its CONTENTS does not name (and the install tree does not have)
 
 The directory legacy/ is what the follow-up script needs to reach byte identity with the originals for the initial release;
@@ -103,9 +103,9 @@ def main():
     man.writerow(["floppy", "dir", "mode", "uid", "gid", "major", "minor", "name", "diskname"])
     tim = writer("times.csv", ["floppy", "name", "atime", "mtime", "ctime", "mtime_utc"])
     sup = writer("super.csv", ["floppy", "s_isize", "s_fsize", "s_time", "s_tfree", "s_tinode", "s_m", "s_n", "s_fname",
-                               "s_fpack", "s_inode"])
+                               "s_fpack", "s_inode", "s_free_tail", "s_inode_tail"])
     fre = writer("freelist.csv", ["floppy", "where", "entries"])
-    ino = writer("inodes.csv", ["floppy", "inode", "name", "data", "indirect", "raw"])
+    ino = writer("inodes.csv", ["floppy", "inode", "name", "data", "indirect", "raw", "mode", "uid", "gid"])
     den = writer("dirents.csv", ["floppy", "inode", "name"])
     nblocks = 0
     for fl in FLOPPIES:
@@ -119,7 +119,10 @@ def main():
         fpack = sb[434:440].split(b"\0")[0].decode()
         assert sb[410:414] == bytes(4) and not any(sb[440:]), fl
         assert (m, n) == (1, 72) and fsize == 1440, fl
-        sup.writerow([fl, isize, fsize, t, tfree, tinode, m, n, fname, fpack, runs(sinode)])
+        nfree, = struct.unpack(">h", sb[6:8])
+        ftail = list(struct.unpack(">50I", sb[8:208]))[nfree:]	# the entries of the lists behind the used ones (stale)
+        itail = list(struct.unpack(">100H", sb[210:410]))[ninode:]
+        sup.writerow([fl, isize, fsize, t, tfree, tinode, m, n, fname, fpack, runs(sinode), runs(ftail), runs(itail)])
 
         lists, chain = free_lists(fs)
         free = set(chain)
@@ -175,17 +178,20 @@ def main():
             assert node.nlink == 1 or num == 2, (fl, nm, node.nlink)
             used.update(data)
             used.update(ind)
-            ino.writerow([fl, num, nm, runs(data), runs(ind), ""])
+            ino.writerow([fl, num, nm, runs(data), runs(ind), "", "%o" % node.mode, node.uid, node.gid])
         for num in range(1, NINODES + 1):
             raw = fs.block(ILIST_FIRST + (num - 1) // 8)[((num - 1) % 8) * 64:][:64]
             if num not in inodes and raw != bytes(64):
-                ino.writerow([fl, num, "", "", "", raw.hex()])
+                ino.writerow([fl, num, "", "", "", raw.hex(), "", "", ""])
 
         if fs.block(0) != FILL and fl != "root1":
             print("%s: block 0 is not 0xE5" % fl)
-        for b in sorted(free - used - set(chain)):
+        for b in sorted(free - used):
             c = fs.block(b)
-            if c in (FILL, ZERO):
+            if b in chain:
+                if not any(c[202:]):	# the tail of a chain block is zero unless it is a left-over (the list is 202 bytes)
+                    continue
+            elif c == FILL:
                 continue
             with open(os.path.join(HERE, "legacy", "blocks", "w31%s.%04d" % (fl, b)), "wb") as f:
                 f.write(c)

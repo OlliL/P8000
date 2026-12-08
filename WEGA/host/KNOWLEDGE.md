@@ -2968,3 +2968,18 @@ Byte-identical since 2026-11-07 (`compare/sld/FINDINGS.md`: the odd source forms
 - Own code to 0x71ca, then libc: putchar, scanf, doscan are shipped members of `/lib/slibc.a`; printf and doprnt (0x79ca..0x8682) are another revision and stay cas sources in `src/lib/oldslibc`. `libc.py cut -s` cuts segmented modules (`libc.py cut` handles nonsegmented ones only).
 - The layout equals the original, every variable at its address: the commons are allocated in the order of the first mention in the objects in link order, so all are defined in copyname.c in the order of the original; cmdargv has 2000 pointers; unused gaps are spare variables; bE466, bE467 are the two bytes of one struct; the prefixes "", "/usr", "/z/bin" of getfile are static arrays in front of the function; data.o links behind filbuf.o, ctype_.o behind malloc.o.
 - Tools: `fncheck.py` (strict, frame offsets), `accept.py`, `rename.py`, `strict_audit.py`, `check_names.py`, `tryname.py`, `odis.py`, `check_data.py`. The compiler keeps 8 characters of a function name.
+
+## pack on the host (`host/pack`)
+
+`host/pack/pack.c` is the WEGA `pack` (Huffman packer, `NAME` to `NAME.z`) for Linux and macOS (gcc, clang), derived from
+`src/cmd/pack.c`. The corpus `compare/pack` runs the host candidate too (`corpus.sh --host pack`: 11 of 11 identical, also
+cold); 114 of 150 manual pages packed with the original under z8k-emu and with the host `pack` give the same `.z` and the
+same messages (the others: "no saving"). The floppy writer (`host/floppies`) packs the manuals with it, and the 385 `.z` of
+the originals come out byte for byte.
+
+- The output is host independent: the 4 byte mask is a `uint32_t`, its bytes are taken most significant first (the Z8000 is big
+  endian); counts are `int32_t`.
+- Deviations: `outfile` starts at -1 (the original closes file 0 when the first file fails before the output file exists);
+  `utime` goes through `struct utimbuf`; the messages start with the base name of `argv[0]` (the corpus calls the host tool by its
+  path). Everything else is kept: the `utime` on the `.z` name on an "already exists" path, a block device passes as a
+  directory test (`st_mode & 040000`), the percentage `%.1f`.
