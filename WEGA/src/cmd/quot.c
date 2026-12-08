@@ -38,6 +38,7 @@ int	nmount;
 int	fi;
 unsigned	ino;
 unsigned	nfiles;
+int	checked;	/* not used (a word of the bss of the original; the name a guess, as in the quot of Ultrix) */
 
 struct	passwd	*getpwent();
 char	*malloc();
@@ -75,51 +76,52 @@ char **argv;
 	if (optind >= argc) {
 		fprintf(stderr, "Usage: quot [-ncf] ... filesystem ...\n");
 		exit(1);
-	}
-	nmount = getnmount(&M);
-	for(n=0; n<NUID; n++)
-		du[n].uid = -1;
-	setpwent();
-	while((lp=getpwent()) != 0) {
-		if ((n = uidindex(lp->pw_uid)) >= NUID) {
-			fprintf(stderr, "user table overflow: more than");
-			fprintf(stderr, " %d users to be accounted for.\n", NUID);
-			continue;
+	} else {
+		nmount = getnmount(&M);
+		for(n=0; n<NUID; n++)
+			du[n].uid = -1;
+		setpwent();
+		while((lp=getpwent()) != 0) {
+			if ((n = uidindex(lp->pw_uid)) >= NUID) {
+				fprintf(stderr, "user table overflow: more than");
+				fprintf(stderr, " %d users to be accounted for.\n", NUID);
+				continue;
+			}
+			du[n].name = copy(lp->pw_name);
 		}
-		du[n].name = copy(lp->pw_name);
-	}
-	if((fd = open("/etc/mnttab", 0)) < 0) {
-		fprintf(stderr,"df: cannot open /etc/mnttab\n");
-		exit(1);
-	}
-	i = read(fd, M, nmount * sizeof(struct mnttab));
-	close(fd);
+		if((fd = open("/etc/mnttab", 0)) < 0) {
+			fprintf(stderr,"df: cannot open /etc/mnttab\n");
+			exit(1);
+		}
+		i = read(fd, M, nmount * sizeof(struct mnttab));
+		close(fd);
 
-	for(Mp = M; Mp < &M[nmount]; Mp++) {
-		if(!Mp->mt_dev[0])
-			continue;
-		for(n=0; n<NUID; n++) {
-			du[n].blocks = 0;
-			du[n].nfiles = 0;
+		for(Mp = M; Mp < &M[nmount]; Mp++) {
+			if(!Mp->mt_dev[0])
+				continue;
+			for(n=0; n<NUID; n++) {
+				du[n].blocks = 0;
+				du[n].nfiles = 0;
+			}
+			sprintf(dev, "/dev/%.8s", Mp->mt_dev);
+			for(j = optind; j < argc; j++)
+				if(strcmp(argv[j], dev) == 0
+				|| strcmp(argv[j], Mp->mt_dev) == 0
+				|| strcmp(argv[j], Mp->mt_filsys) == 0) {
+					check(dev);
+					argv[j][0] = '\0';
+					report();
+				}
 		}
-		sprintf(dev, "/dev/%.8s", Mp->mt_dev);
-		for(j = optind; j < argc; j++)
-			if(strcmp(argv[j], dev) == 0
-			|| strcmp(argv[j], Mp->mt_dev) == 0
-			|| strcmp(argv[j], Mp->mt_filsys) == 0) {
-				check(dev);
-				argv[j][0] = '\0';
+		for(i = optind; i < argc; i++) {
+			for(n=0; n<NUID; n++) {
+				du[n].blocks = 0;
+				du[n].nfiles = 0;
+			}
+			if(argv[i][0]) {
+				check(argv[i]);
 				report();
 			}
-	}
-	for(i = optind; i < argc; i++) {
-		for(n=0; n<NUID; n++) {
-			du[n].blocks = 0;
-			du[n].nfiles = 0;
-		}
-		if(argv[i][0]) {
-			check(argv[i]);
-			report();
 		}
 	}
 	return(0);

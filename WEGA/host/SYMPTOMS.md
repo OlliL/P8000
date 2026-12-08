@@ -487,6 +487,9 @@ Remedy, in this order:
      can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
      was narrowed (`OLDCC_LOG.md`, 2026-11-28). prs printflags and objsu longsym (v1, 01/83 and 03/83): byte-identical
      with the popt of v1r, the driver ccv1p (`OLDCC.md`, v1p; `host/recon/poptrace.sh` PV=v1, IN=file.s; 2026-12-08).
+  8b. A `return` that the original has behind an `exit(1)` of a usage check: the rest of the function in the else
+     part, `if (bad) { fprintf(...); exit(1); } else { ... }`; the jump behind exit(1) takes the return block there and
+     changes the layout of the loops behind it (quot main, 2026-12-08).
   9. A cold block at the end of the loop body: `if (s[0] != '-') goto lib; ... lib: call; next: i++` puts the loop head
      and the dispatch behind the entry jump (sld main, endload); popt moves an error block into the gap behind an
      earlier `break` and shares its tail with the other error calls (sld scan_m_opt: a goto stub gives the code but puts

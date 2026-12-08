@@ -31,12 +31,12 @@
    "file": "quot.c",
    "orig": "0x0042",
    "size_orig": 634,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "open: the layout of popt differs: the original keeps the last loop (the remaining arguments) with its test on top behind the test of the mnttab loop, moves the return (0) behind the exit (1) of the usage and puts the body of the mnttab loop at the end; ccvm inverts the last loop and keeps the body inline (every form of the loops tried by script gives the same layout: for, while, for (;;) with break or return, continue against an if block, ++ in front or behind, exit (0) at the end; ccvq, ccvl, ccvz, cc as well). The message of a missing /etc/mnttab names df (taken over with getnmount of df; kept). Besides: the bss of the original has an unreferenced word behind nfiles (2 bytes), then optarg, optopt",
+   "note": "the work behind the usage check in an else block: if (optind >= argc) { fprintf; exit(1); } else { ... }: the jump behind exit(1) lets popt move the return (0) there, keep the last loop with its test on top and put the body of the mnttab loop at the end (measured with poptrace.sh, 2026-12-08); the message of a missing /etc/mnttab names df (taken over with getnmount of df; kept). The bss word behind nfiles: an unreferenced int (the name checked a guess).",
    "symptoms": [
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT",
