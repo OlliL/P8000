@@ -1,5 +1,5 @@
 {
- "commit": "382b6532",
+ "commit": "ac975aeb",
  "defined_not_used": [],
  "modules": {
   "src/cmd/backend/chrtab.o": {
@@ -8672,6 +8672,92 @@
    "OLD_D5G": {},
    "OLD_D5S": {
     "_main": 27
+   },
+   "OLD_D5T": {},
+   "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/sprof.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {
+    "_main": 24
+   },
+   "OLD_D12": {
+    "(data)": 98
+   },
+   "OLD_D12K": {},
+   "OLD_D13": {},
+   "OLD_D16A": {},
+   "OLD_D18": {},
+   "OLD_D1R": {
+    "_max": 2,
+    "_min": 2,
+    "_timcmp": 2,
+    "_valcmp": 2
+   },
+   "OLD_D22": {
+    "_main": 105,
+    "_timcmp": 6
+   },
+   "OLD_D23": {},
+   "OLD_D2A": {},
+   "OLD_D2C": {
+    "_timcmp": 2
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
+   "OLD_D2M": {
+    "_main": 27
+   },
+   "OLD_D2MO": {},
+   "OLD_D2N": {
+    "_main": 24
+   },
+   "OLD_D2O": {
+    "_main": 35
+   },
+   "OLD_D2P": {},
+   "OLD_D2PO": {},
+   "OLD_D2PT": {},
+   "OLD_D2Q": {
+    "_main": 52
+   },
+   "OLD_D2QO": {},
+   "OLD_D2R": {
+    "_main": 115,
+    "_timcmp": 2
+   },
+   "OLD_D2T": {},
+   "OLD_D2U": {
+    "_main": 8
+   },
+   "OLD_D2V": {},
+   "OLD_D2W": {
+    "(error)": 0
+   },
+   "OLD_D2W6": {},
+   "OLD_D2X": {},
+   "OLD_D3AW": {},
+   "OLD_D3J": {},
+   "OLD_D3KC": {
+    "_main": 14
+   },
+   "OLD_D3P": {
+    "_max": 4,
+    "_min": 4
+   },
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5S": {
+    "_main": 31
    },
    "OLD_D5T": {},
    "OLD_D6C": {},

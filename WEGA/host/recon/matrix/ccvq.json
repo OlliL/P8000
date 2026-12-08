@@ -1,5 +1,5 @@
 {
- "commit": "382b6532",
+ "commit": "ac975aeb",
  "defined_not_used": [],
  "modules": {
   "src/cmd/queuer/acfdigest.o": {
@@ -23,10 +23,34 @@
   "src/cmd/queuer/misc.o": {
    "OLD_D68": {}
   },
+  "src/cmd/queuer/nq.o": {
+   "OLD_D68": {}
+  },
   "src/cmd/queuer/qparse.o": {
    "OLD_D68": {}
   },
   "src/cmd/queuer/summary.o": {
+   "OLD_D68": {
+    "_summary": 11
+   }
+  },
+  "src/cmd/queuer/xq.o": {
+   "OLD_D68": {
+    "_main": 37
+   }
+  },
+  "src/cmd/queuer/xqmod/acfdigest.o": {
+   "OLD_D68": {}
+  },
+  "src/cmd/queuer/xqmod/icom.o": {
+   "OLD_D68": {
+    "_setstat": 15
+   }
+  },
+  "src/cmd/queuer/xqmod/misc.o": {
+   "OLD_D68": {}
+  },
+  "src/cmd/queuer/xqmod/summary.o": {
    "OLD_D68": {
     "_summary": 11
    }

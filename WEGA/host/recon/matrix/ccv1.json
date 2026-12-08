@@ -1,5 +1,5 @@
 {
- "commit": "382b6532",
+ "commit": "ac975aeb",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcom.o": {
@@ -302,6 +302,41 @@
    "OLD_D20": {},
    "OLD_D3": {
     "_bsopt": 3
+   },
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/bcheck.o": {
+   "OLD_D1": {
+    "_check": 18,
+    "_chkdata": 24,
+    "_chkdict": 45,
+    "_chkfree": 116,
+    "_chkifree": 122,
+    "_chkindex": 8,
+    "_chktree": 17,
+    "_cisamerr": 39,
+    "_clrbit": 4,
+    "_countbits": 7,
+    "_main": 10,
+    "_mkindex": 17,
+    "_setbit": 4,
+    "_tstbit": 4
+   },
+   "OLD_D12": {
+    "(data)": 1259
+   },
+   "OLD_D20": {},
+   "OLD_D3": {
+    "_chkfree": 24,
+    "_chkifree": 27,
+    "_chkindex": 28,
+    "_chktree": 3
    },
    "OLD_D3B": {},
    "OLD_D3N": {},
@@ -1946,6 +1981,28 @@
    "OLD_D3": {
     "_main": 9
    },
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/objsu.o": {
+   "OLD_D1": {
+    "_longsym": 28,
+    "_main": 8,
+    "_shortsym": 4,
+    "_updrel": 13
+   },
+   "OLD_D12": {
+    "(data)": 353
+   },
+   "OLD_D20": {
+    "_longsym": 50
+   },
+   "OLD_D3": {},
    "OLD_D3B": {},
    "OLD_D3N": {},
    "OLD_D52": {},

@@ -1,5 +1,5 @@
 {
- "commit": "382b6532",
+ "commit": "ac975aeb",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -55,6 +55,11 @@
   },
   "src/cmd/fgrep.o": {
    "OLD_D1S": {}
+  },
+  "src/cmd/flow.o": {
+   "OLD_D1S": {
+    "_mktrace": 75
+   }
   },
   "src/cmd/fsck.o": {
    "OLD_D1S": {
@@ -145,6 +150,12 @@
    }
   },
   "src/cmd/nm.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/objdu.o": {
+   "OLD_D1S": {}
+  },
+  "src/cmd/objhdr.o": {
    "OLD_D1S": {}
   },
   "src/cmd/pr.o": {
