@@ -1,0 +1,215 @@
+# The cases of the corpus of vls (compare/vls/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/vls.1;
+# src = src/cmd/screen/vls.c, src/lib/libscreen. Every step runs on the console with TERM=p8000-A, as the user doc (5) at a
+# fixed time (corpus.py), on the console (machine: console) but in notty. The keys are the standard input (in), all on one line: getkey reads with CRMOD off, so \015 is
+# <CR> and the newline at the end of a line is the key j (down); every case ends with :q<CR> or the last :n<CR>, at the
+# end of the input vls would read for ever (getkey: EOF is DEL). vls ends with exit status 2 (quit).
+# The directory d of most cases: the files a (644), b (755: "*"), c and the directory sub/ (with the file x).
+
+== list
+# man: the files of a directory in columns, "/" behind a directory, "*" behind an executable file
+-- d/a
+alpha
+-- d/b
+beta
+-- d/c
+gamma
+-- d/sub/x
+x
+-- in
+:q\015
+-- case
+machine: console
+host: chmod 644 d/a d/c && chmod 755 d/b
+step: vls d
+stdin: in
+
+== dot
+# src: without an argument the working directory (the files of the case)
+-- d/a
+alpha
+-- in
+:q\015
+-- case
+machine: console
+step: vls
+stdin: in
+
+== noh
+# man: -h, no highlighting of the entry under the cursor
+-- d/a
+alpha
+-- d/b
+beta
+-- in
+:q\015
+-- case
+machine: console
+step: vls -h d
+stdin: in
+
+== usage
+# src: an option other than -h: the usage, exit status 2
+-- case
+machine: console
+step: vls -x
+step: vls -x d
+
+== notty
+# src: the standard output is no terminal: "vls: standard output must be a tty", exit status 1
+-- case
+step: vls d
+
+== files
+# src: arguments that are files: listed first, then the directories (compar); :n the next directory
+-- d/a
+alpha
+-- e/b
+beta
+-- f
+file
+-- g
+file
+-- in
+:n\015:n\015:n\015
+-- case
+machine: console
+step: vls d f e g
+stdin: in
+
+== missing
+# src: an argument that does not exist: "%s not found"
+-- d/a
+alpha
+-- in
+:q\015
+-- case
+machine: console
+step: vls nosuch d
+stdin: in
+
+== into
+# man: l on a directory lists it, h goes back to the directory above; w moves to the next entry
+-- d/a
+alpha
+-- d/b
+beta
+-- d/sub/x
+x
+-- d/sub/y
+y
+-- in
+wwlh:q\015
+-- case
+machine: console
+step: vls d
+stdin: in
+
+== notdir
+# src: l on a file: "%s is not a directory"
+-- d/a
+alpha
+-- d/sub/x
+x
+-- in
+l:q\015
+-- case
+machine: console
+step: vls d
+stdin: in
+
+== long
+# man: L gives the long listing of the entry under the cursor (an old file and a new one: the date with the year or
+# with the time)
+-- d/a
+alpha
+-- d/b
+beta beta
+-- in
+Lw L:q\015
+-- case
+machine: console
+host: touch -d '1983-03-25 08:00:00 UTC' d/a && touch -d '1988-12-20 10:30:00 UTC' d/b && chmod 640 d/a && chmod 4755 d/b
+step: vls d
+stdin: in
+
+== empty
+# src: a directory without entries: "Directory is empty"
+-- in
+:q\015
+-- case
+machine: console
+host: mkdir -p d
+step: vls d
+stdin: in
+
+== help
+# man: ?<CR> shows the help file, <CR> back; ? and a backspace give it up
+-- d/a
+alpha
+-- in
+?\015\015?\010:q\015
+-- case
+machine: console
+step: vls d
+stdin: in
+
+== badkey
+# src: a key that is no command: "Type ?<CR> for help"; a colon command other than q, n
+-- d/a
+alpha
+-- in
+xz:x\015:q\015
+-- case
+machine: console
+step: vls d
+stdin: in
+
+== moves
+# man: f, w forward, b backward, j, k down and up
+-- d/a
+alpha
+-- d/b
+beta
+-- d/c
+gamma
+-- in
+fwbbkjk:q\015
+-- case
+machine: console
+step: vls d
+stdin: in
+
+== page
+# src: more entries than a page holds: "Type <CR> to continue" (crmsg), <CR> the next page
+-- in
+\015\015:q\015
+-- case
+machine: console
+host: mkdir -p d && for i in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29; do for j in a b c d e f g h; do echo $i > d/f$i$j; done; done
+step: vls d
+stdin: in
+
+== pagel
+# src: l on a directory on a full page; h back
+-- in
+l\015h:q\015
+-- case
+machine: console
+host: mkdir -p d && for i in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29; do for j in a b c d e f g h; do mkdir d/f$i$j; done; done
+step: vls d
+stdin: in
+
+== wide
+# src: names of more than 14 characters given as arguments: the column width
+-- averyveryverylongname1
+x
+-- averyveryverylongname2
+y
+-- short
+z
+-- in
+:q\015
+-- case
+machine: console
+step: vls averyveryverylongname1 short averyveryverylongname2
+stdin: in

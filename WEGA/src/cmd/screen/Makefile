@@ -26,7 +26,7 @@ CRT = ../../lib/libc/nonseg/crt
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
 
-all: vnews
+all: vnews vls
 
 vnews: crt0-vnews.o vnews.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-vnews.o vnews.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
@@ -41,16 +41,30 @@ crt0-vnews.o: crt0-vnews.s
 vnews.o: vnews.c
 	$(CC) $(PLZ) $(CFLAGS) -c vnews.c
 
+vls: crt0-vls.o vls.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
+	$(LD) -e start -o $@ crt0-vls.o vls.o $(LIBSCREEN) $(LIBCURSES) $(TERMLIB) $(LIBC)
+	$(STRIP) $@
+
+crt0-vls.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh vls > $@
+
+crt0-vls.o: crt0-vls.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-vls.s; fi
+
+vls.o: vls.c
+	$(CC) $(PLZ) $(CFLAGS) -c vls.c
+
 # make shipped links with the libraries of the guest: nothing to make on the host
 /lib/libc.a /usr/lib/libscreen.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:
 
 install: all
 	mkdir -p $(PREFIX)/usr/bin $(PREFIX)/usr/lib/screen
 	rm -f $(PREFIX)/usr/bin/vnews ; cp vnews $(PREFIX)/usr/bin/vnews ; chmod 751 $(PREFIX)/usr/bin/vnews
+	rm -f $(PREFIX)/usr/bin/vls ; cp vls $(PREFIX)/usr/bin/vls ; chmod 751 $(PREFIX)/usr/bin/vls
 	cp vlshelp $(PREFIX)/usr/lib/screen/vlshelp ; chmod 644 $(PREFIX)/usr/lib/screen/vlshelp
 	cp vnewshelp $(PREFIX)/usr/lib/screen/vnewshelp ; chmod 644 $(PREFIX)/usr/lib/screen/vnewshelp
 
 clean:
-	rm -f vnews vnews.o crt0-vnews.s crt0-vnews.o
+	rm -f vnews vnews.o crt0-vnews.s crt0-vnews.o vls vls.o crt0-vls.s crt0-vls.o
 
 .PHONY: all install clean

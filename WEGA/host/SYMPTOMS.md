@@ -256,7 +256,7 @@ Remedy, in this order:
   10. An argument loaded from an element of a local array (`f(a[i])`, also `_filbuf` of `getc(a[i])`): the original
      computes the address in r2 and loads into r7 (`add r2,r15; ld r7,@r2`), v0 the address in r7 (`ld r7,@r7`): no source
      form; `OLD_D5A` (v0, v0a, v0p; paste main, cparse dclargs).
-Examples (80, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
+Examples (82, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
   makeuday, awk relop, awk assign, awk instat, bcheck chkdict, cas opmatch, cas symtype, cas asmword, chkin readchk,
   chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn
   shift2, gopt asgfold, gopt clrmat, gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt
@@ -265,7 +265,8 @@ Examples (80, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, ad
   lprt, lint2 chkcompat, lp_nf setopt, m4 yyparse, nroff main, nroff decml, nroff atoi0, nroff movword, nroff gettch,
   nroff setline, nroff setov, nroff setbra, nroff setvline, nroff ptout1, paste main, scodgen sortsyms, scodgen mapnm,
   sld lay_out, text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff caseso, troff casedi, troff
-  atoi1, troff quant, troff donum, troff chkpn, troff setov, vnews wsavescrn, yacc setup, yacc hideprod, zmprint main
+  atoi1, troff quant, troff donum, troff chkpn, troff setov, vls getwd, vls wsavescrn, vnews wsavescrn, yacc setup, yacc
+  hideprod, zmprint main
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
 Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, goto label,
@@ -287,7 +288,7 @@ Remedy:
      0_2).
   7. vc: a cast of an int parameter loads it from its home: `switch ((unsigned)n)`, `a[(unsigned)sub]` (cas error,
      optim).
-Examples (98, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
+Examples (100, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, apropos apropos, at makeuday, chkout main, codgen readmems, codgen notoff, codgen
   freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit, cpp slookup, cpp
   subst, crpost get, dd main, eqn setfile, eqn move, eqn paren, ex2.13preserve mknext, ex2.13preserve notify, getNAME
@@ -298,8 +299,8 @@ Examples (98, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance
   lookup, mkstr f0042, neqn integral, neqn setfile, scodgen readmems, scodgen notoff, scodgen freeparm, scodgen rclass,
   scodgen rwprint, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib, spellprog s, spellprog an,
   spellprog ize, spellprog y_to_e, spellprog ily, spellprog bility, spellprog skipv, troff mesg, troff hseg, troff
-  findr, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont, troff setfield, upost get, vnews
-  print_item, whatis whatis, whois getline, whois setstr
+  findr, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont, troff setfield, upost get, vls
+  readdir, vls makename, vnews print_item, whatis whatis, whois getline, whois setstr
 
 <a id="expressions"></a>
 ## Expressions
@@ -511,13 +512,13 @@ Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
   A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
   silently takes the stdio.h of the WEGA root, scan.c then differs everywhere).
-Examples (51, generated): adb doprnt, adb runpcs, bcheck check, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas
+Examples (52, generated): adb doprnt, adb runpcs, bcheck check, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas
   lstsync, chkout nextcmd, chmog change, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match,
   codgen optim, cparse defid, cparse optim, cparse oalloc, csh main, csh Dword, csh execute, csh donice, dd match,
   dqueuer main, dqueuer dispatch, gopt clropt, lint1 chkstr, objsu longsym, od putn, popt xjump, popt backjmp, prs
   printflags, quot main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim,
   scparse defid, scparse optim, scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp, ttyconfig lookup,
-  upkeep change, whois modify, zmprint phelp
+  upkeep change, vls command, whois modify, zmprint phelp
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
 Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test,

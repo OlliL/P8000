@@ -1,0 +1,967 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/vls",
+ "functions": {
+  "f0000": {
+   "file": "crt0",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "vls.c",
+   "orig": "0x0042",
+   "size_orig": 556,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pdirectory": {
+   "file": "vls.c",
+   "orig": "0x026e",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0a14"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "readdir": {
+   "file": "vls.c",
+   "orig": "0x030c",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x026e"
+   ],
+   "note": "an unreferenced label (open:) in front of the fopen: the original loads dir from its frame word",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "gstat": {
+   "file": "vls.c",
+   "orig": "0x03e0",
+   "size_orig": 306,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x030c",
+    "0x0a14"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pentry": {
+   "file": "vls.c",
+   "orig": "0x0512",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05fe"
+   ],
+   "note": "buf[0] = '\\0' and strncat (not strncpy as ucbls.c): the libc part has strncat behind strcat",
+   "symptoms": []
+  },
+  "makename": {
+   "file": "vls.c",
+   "orig": "0x05b4",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x030c"
+   ],
+   "note": "an unreferenced label (start:) in front of fp = dir: the original loads dir from its frame word",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "pem": {
+   "file": "vls.c",
+   "orig": "0x05fe",
+   "size_orig": 532,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x026e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "compar": {
+   "file": "vls.c",
+   "orig": "0x0812",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "newline": {
+   "file": "vls.c",
+   "orig": "0x0880",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x026e",
+    "0x05fe",
+    "0x0898"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "column": {
+   "file": "vls.c",
+   "orig": "0x0898",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0512"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setcol": {
+   "file": "vls.c",
+   "orig": "0x095e",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x026e",
+    "0x05fe"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "vls": {
+   "file": "vls.c",
+   "orig": "0x097e",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "command": {
+   "file": "vls.c",
+   "orig": "0x0a14",
+   "size_orig": 400,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05fe",
+    "0x097e"
+   ],
+   "note": "the code of the new directory after the switch: RIGHT and LEFT break, the other cases return; if (ep == NULL) return (codemove puts the rest behind the cases); returns a value only for the colon",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
+  },
+  "word": {
+   "file": "vls.c",
+   "orig": "0x0ba4",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05fe",
+    "0x0a14"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pmode": {
+   "file": "vls.c",
+   "orig": "0x0bf4",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "select": {
+   "file": "vls.c",
+   "orig": "0x0c26",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "longlist": {
+   "file": "vls.c",
+   "orig": "0x0c5e",
+   "size_orig": 392,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getwd": {
+   "file": "vls.c",
+   "orig": "0x0de6",
+   "size_orig": 390,
+   "status": "open",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the copy of the struct argument dir for cat(name, dir) takes r1 in the original, r6 here (ld r1,r0; ldir @r1,...: 2 bytes); tried: cat(dir, name) (the call only, or call and definition), cat(...) == 0, a continue behind it",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "cat": {
+   "file": "vls.c",
+   "orig": "0x0f6c",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0de6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "quit": {
+   "file": "vls.c",
+   "orig": "0x0ffe",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "goraw": {
+   "file": "libscreen-v1.a(io)",
+   "orig": "0x1052",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "gonormal": {
+   "file": "libscreen-v1.a(io)",
+   "orig": "0x1076",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ffe"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getkey": {
+   "file": "libscreen-v1.a(io)",
+   "orig": "0x1092",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05fe",
+    "0x097e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wgetword": {
+   "file": "libscreen-v1.a(io)",
+   "orig": "0x1124",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ba4"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wmesg": {
+   "file": "libscreen-v1.a(mesg)",
+   "orig": "0x1170",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x026e",
+    "0x030c",
+    "0x03e0",
+    "0x05fe",
+    "0x097e",
+    "0x0de6"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wmvcursor": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x11ec",
+   "size_orig": 544,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05fe",
+    "0x097e"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wforword": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x140c",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wbackword": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x14aa",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wforspace": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x150e",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wbackspace": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x1554",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wright": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x159a",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wleft": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x15d8",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "whighlight": {
+   "file": "libscreen-v1.a(mvcursor)",
+   "orig": "0x1620",
+   "size_orig": 174,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05fe",
+    "0x097e",
+    "0x0ffe",
+    "0x11ec"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wsavescrn": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x16ce",
+   "size_orig": 350,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "libscreen-v1: the copy of the window takes r6 for scrn->_y[i] in the original, r4 here (6 bytes); see compare/vnews/findings.json",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "wresscrn": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x182c",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wscrolf": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x1870",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wscrolb": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x1876",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wpagefor": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x187c",
+   "size_orig": 232,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wpageback": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x1964",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wcolon": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x196a",
+   "size_orig": 204,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "whelp": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x1a36",
+   "size_orig": 290,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "goback": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x1b58",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "bs": {
+   "file": "libscreen-v1.a(scrn)",
+   "orig": "0x1ba2",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wclear": {
+   "file": "libcurses-v1.a(clear)",
+   "orig": "0x1bf0",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "endwin": {
+   "file": "libcurses-v1.a(endwin)",
+   "orig": "0x1c24",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ffe"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "initscr": {
+   "file": "libcurses-v1.a(initscr)",
+   "orig": "0x1c82",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "gettmode": {
+   "file": "libcurses-v1.a(cr_tty)",
+   "orig": "0x1d3a",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1c82"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setterm": {
+   "file": "libcurses-v1.a(cr_tty)",
+   "orig": "0x1dca",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1c82"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "zap": {
+   "file": "libcurses-v1.a(cr_tty)",
+   "orig": "0x1ed6",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1dca"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "delwin": {
+   "file": "libcurses-v1.a(delwin)",
+   "orig": "0x1f3c",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ffe",
+    "0x1c82"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "longname": {
+   "file": "libcurses-v1.a(longname)",
+   "orig": "0x1f8e",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1dca"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "newwin": {
+   "file": "libcurses-v1.a(newwin)",
+   "orig": "0x1fd2",
+   "size_orig": 220,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1c82"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "subwin": {
+   "file": "libcurses-v1.a(newwin)",
+   "orig": "0x20ae",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f2172": {
+   "file": "vls.c",
+   "orig": "0x2172",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1fd2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "overwrite": {
+   "file": "libcurses-v1.a(overwrite)",
+   "orig": "0x228c",
+   "size_orig": 312,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "printw": {
+   "file": "libcurses-v1.a(printw)",
+   "orig": "0x23c4",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x026e",
+    "0x0512"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wprintw": {
+   "file": "libcurses-v1.a(printw)",
+   "orig": "0x2406",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1170"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "sprintw": {
+   "file": "libcurses-v1.a(printw)",
+   "orig": "0x2436",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x23c4",
+    "0x2406"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "waddstr": {
+   "file": "libcurses-v1.a(addstr)",
+   "orig": "0x24b2",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0898",
+    "0x2436"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "waddch": {
+   "file": "libcurses-v1.a(addch)",
+   "orig": "0x24e4",
+   "size_orig": 326,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0880",
+    "0x0898",
+    "0x1620",
+    "0x24b2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wclrtoeol": {
+   "file": "libcurses-v1.a(clrtoeol)",
+   "orig": "0x262a",
+   "size_orig": 214,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1170"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wmove": {
+   "file": "libcurses-v1.a(move)",
+   "orig": "0x2700",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x026e",
+    "0x05fe",
+    "0x097e",
+    "0x0a14",
+    "0x0ffe",
+    "0x1170",
+    "0x1620"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wstandout": {
+   "file": "libcurses-v1.a(standout)",
+   "orig": "0x2724",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1170",
+    "0x1620"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wstandend": {
+   "file": "libcurses-v1.a(standout)",
+   "orig": "0x2758",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1170",
+    "0x1620"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wrefresh": {
+   "file": "libcurses-v1.a(refresh)",
+   "orig": "0x278c",
+   "size_orig": 504,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x026e",
+    "0x0512",
+    "0x05fe",
+    "0x0880",
+    "0x0898",
+    "0x097e",
+    "0x0a14",
+    "0x0ffe",
+    "0x1170",
+    "0x11ec",
+    "0x1620"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "f2984": {
+   "file": "vls.c",
+   "orig": "0x2984",
+   "size_orig": 1016,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x278c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mvcur": {
+   "file": "libcurses-v1.a(cr_put)",
+   "orig": "0x2d7c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x278c",
+    "0x2984"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "fgoto": {
+   "file": "libcurses-v1.a(cr_put)",
+   "orig": "0x2d9a",
+   "size_orig": 500,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2d7c",
+    "0x2d9a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "putchar": {
+   "file": "libcurses-v1.a(cr_put)",
+   "orig": "0x2f8e",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "plod": {
+   "file": "libcurses-v1.a(cr_put)",
+   "orig": "0x2fbe",
+   "size_orig": 986,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2d9a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "plodput": {
+   "file": "libcurses-v1.a(cr_put)",
+   "orig": "0x3398",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x2fbe"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "putpad": {
+   "file": "libcurses-v1.a(cr_put)",
+   "orig": "0x33d4",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "werase": {
+   "file": "libcurses-v1.a(erase)",
+   "orig": "0x33f8",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x026e",
+    "0x05fe",
+    "0x278c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "scroll": {
+   "file": "libcurses-v1.a(scroll)",
+   "orig": "0x34c2",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x24e4",
+    "0x2984"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "touchwin": {
+   "file": "libcurses-v1.a(touchwin)",
+   "orig": "0x3578",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x278c",
+    "0x34c2"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}
