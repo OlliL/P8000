@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 115 | 22 | 2 | 1 | 5 |
+| [usr/bin](#usr-bin) | 145 | 116 | 22 | 2 | 1 | 4 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1157 | 22 | 2 | 2 | 14 |
+| **all** | 1197 | 1158 | 22 | 2 | 2 | 13 |
 
 <a id="root"></a>
 ## root
@@ -410,7 +410,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/whoami` | binary E707 | `src/cmd/whoami.c` | exact | ccvm | libc.a |
 | `usr/bin/whois` | binary E707 | `src/cmd/whois.c` | partial | ccvm | libc.a |
 | `usr/bin/xargs` | binary E707 | `src/cmd/xargs.c` | exact | ccv1 | libc-v4.a |
-| `usr/bin/xq` | binary E711 | - | todo | D12 new, D1 loose | - |
+| `usr/bin/xq` | binary E711 | `src/cmd/queuer` | exact | ccvq | none |
 | `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | source | - | - |
 | `usr/bin/zmenu` | binary E711 | `src/cmd/zmenu` | partial | ccv0 | libcurses-v1.a |
