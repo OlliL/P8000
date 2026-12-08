@@ -130,7 +130,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] csplit (11834, E707) -- exact: System III csplit.c with the WEGA sccsid, ccvm, the shipped libc; corpus 27/27
 - [x] timex (13198, E707) -- exact: System III sa/timex.c with nlist.h of WEGA (/wega), disk3, struct iostat of elog.h in the file; ccv1, oldv7, libc-v9; corpus 5/5 (the counters of the machine do not move: increment 175)
 - [x] cw (13272, E707) -- exact: System III cw.c with the WEGA sccsid, the shipped cc, libc-v12; corpus 19/19
-- [ ] m4 (14070, E707) -- partial: V7 m4.c and m4y.y (System III has the later m4) in src/cmd/m4/, the WEGA sccsids, wega for unix; ccv0 ($(PLZ), oldv7), libc-v1; yyparse exact by OLD_D2PT in v0 (2026-12-08); lookup (str from its frame home) open, codgen (findings.json); corpus 33/33
+- [x] m4 (14070, E707) -- exact (2026-12-08): V7 m4.c and m4y.y (System III has the later m4) in src/cmd/m4/, the WEGA sccsids, wega for unix; ccv0 ($(PLZ), oldv7), libc-v1; yyparse by OLD_D2PT in v0, lookup by an unreferenced label st: (str from its frame home, S-REG-RELOAD remedy 1); corpus 33/33
 - [x] ct (15610, E707) -- exact: System III ct.c with the Hayes characters in legal[], Lbuf[128], setret.h; ccv1, oldv7, libc-v9 (getgrgid, getgrent, getopt, fputc, strchr, setpgrp added, gets in front of ungetc); corpus 9/9
 - [x] cu (16606, E707) -- exact: Plexus cu.c (System III with the ddt traces) with the changes of WEGA 3.6 (legal[] of a Hayes modem, sflag, the lock file with login and tty, K numbers dialled over the line, CSTOPB, CS8, TCSETAF in die), -Dddt, the shipped cc, libc-v15; corpus 15/15
 - [x] deroff (18760, E707) -- exact: System III deroff.c with the WEGA sccsid (xxxvers kept), ccv0 ($(PLZ), oldv7), libc-v1 (puts behind ffltioc, strchr behind strlen); corpus 20/20
@@ -283,7 +283,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   layout of the original comes out, then the source form for that input).
 - [ ] G3 a few bytes of codgen register choice in one or two functions:
   - [x] zmprint main and m4 yyparse (2026-12-08: the switch index in rr2 by OLD_D2PT in v0; zmprint's symbol order to G7).
-  - m4 lookup: str from its frame home (`ld r1,%0000(r15)`, ccv0 r7; S-REG-RELOAD).
+  - [x] m4 lookup (2026-12-08: `st:` in front of the first statement, str from its frame home).
   - [x] vnews and vls (2026-12-08: vls getwd by OLD_D66 narrowed, wsavescrn by the new v0 switch OLD_D2WS).
   - bcheck (ccv1p since 2026-12-08: ldint of the magic number in chkdict, the mask of tstbit, 4 bytes).
   - acctcom (ccv1: __getrnge, the stale k in r5, 2 bytes; a v1 switch, owner).

@@ -771,7 +771,7 @@ Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forc
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
-Examples (148, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, cas yylex, cas
+Examples (149, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, cas yylex, cas
   jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen readmems, codgen eread, codgen efcode,
   codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen freereg, codgen rwprint, codgen
   reclaim, codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen parminit, codgen mapregs, codgen
@@ -780,9 +780,9 @@ Examples (148, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND
   diacrit, eqn eqnbox, eqn fromto, eqn putout, eqn setfile, eqn matrix, eqn boverb, eqn lpile, eqn bshiftb, eqn shift2,
   ex2.13preserve mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt deledge, gopt tstlbit, ld index16, ld
   chk_ranlib, ld main, lint2 chkcompat, login main, login utscan, lp main, lp sitefile, lp_ban main, lp_ban sitefile,
-  lp_nf setopt, ls main, make eqstr, neqn yyparse, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn setfile,
-  neqn matrix, neqn boverb, neqn lpile, neqn sqrt, passwd main, popt rmove, popt usesreg, ps prcom, ps access, ps
-  l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch, scodgen rddata, scodgen readnums, scodgen readmems,
+  lp_nf setopt, ls main, m4 lookup, make eqstr, neqn yyparse, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn
+  setfile, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, passwd main, popt rmove, popt usesreg, ps prcom, ps access,
+  ps l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch, scodgen rddata, scodgen readnums, scodgen readmems,
   scodgen eread, scodgen efcode, scodgen gencall, scodgen cbgen, scodgen argscan, scodgen match, scodgen freereg,
   scodgen rwprint, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen rsreturn, scodgen rsmatch, scodgen parminit,
   scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen optim, scparse defid, scparse psavel, scparse
