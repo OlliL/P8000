@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 123 | 18 | 1 | 0 | 3 |
+| [usr/bin](#usr-bin) | 145 | 125 | 16 | 1 | 0 | 3 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1165 | 18 | 1 | 1 | 12 |
+| **all** | 1197 | 1167 | 16 | 1 | 1 | 12 |
 
 <a id="root"></a>
 ## root
@@ -402,8 +402,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/unpack` | binary E707 | `src/cmd/unpack.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/users` | binary E707 | `src/cmd/users.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/val` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
-| `usr/bin/vls` | binary E707 | `src/cmd/screen` | partial | ccv0 | libcurses-v1.a |
-| `usr/bin/vnews` | binary E707 | `src/cmd/screen` | partial | ccv0 | libcurses-v1.a |
+| `usr/bin/vls` | binary E707 | `src/cmd/screen` | exact | ccv0 | libcurses-v1.a |
+| `usr/bin/vnews` | binary E707 | `src/cmd/screen` | exact | ccv0 | libcurses-v1.a |
 | `usr/bin/wc` | binary E707 | `src/cmd/wc.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/what` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW.a |
 | `usr/bin/whatis` | binary E707 | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |

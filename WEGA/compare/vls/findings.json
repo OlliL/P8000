@@ -451,10 +451,10 @@
    "file": "libscreen-v1.a(scrn)",
    "orig": "0x16ce",
    "size_orig": 350,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "libscreen-v1: the copy of the window takes r6 for scrn->_y[i] in the original, r4 here (6 bytes); see compare/vnews/findings.json",
+   "note": "libscreen-v1: the copy of the window takes r6 for scrn->_y[i]; exact by OLD_D2WS (v0), see compare/vnews/findings.json",
    "symptoms": [
     "S-REG-SCRATCH"
    ]

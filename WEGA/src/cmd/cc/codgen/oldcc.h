@@ -134,6 +134,10 @@
 #define OLD_D3AR	/* an argument that needs a scratch register is evaluated in its place also when the three register pairs are taken (argplace) */
 #define OLD_D3J		/* at a label named by jumps only the parameters known at all of them; behind a jump those of its one jump */
 #define OLD_D66		/* the base copied from r0 for a structure copy: the even half of the pair a pair request would take (zzzcode ZS, getreg) */
+#ifndef OLD_V0A		/* v0 only: no witness in v0a (matrix 2026-12-08) */
+#define OLD_D2W6	/* v0 too: a pair asked for when rr2 and rr0 are taken, rr6 before rr4 (eqn funny, paren, shift2) */
+#define OLD_D2WS	/* a word that splits a pair: rr6 before rr4, not in a switch dispatch; the free mate of an address register does not count (getreg, d2vfirst) */
+#endif
 #endif
 
 /* d2qfree (allo3.c) serves OLD_D2Q and OLD_D2M */

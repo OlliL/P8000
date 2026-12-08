@@ -13,6 +13,9 @@ static char sccsid[] = "@[$]lcl3.c\t2.4  10/06/83 10:39:09 Copr. 1981 87wega3.2.
 
 static void chk();
 
+#ifdef OLD_D2WS
+extern int d2wsw;
+#endif
 /* the code for a switch: a jump table, or a search with cpir */
 #ifdef SEG
 void
@@ -142,6 +145,9 @@ gswitch(p)
 	struct rs *tn;
 #endif
 
+#ifdef OLD_D2WS
+	d2wsw = 1;	/* the registers of the dispatch: rr4 first (getreg) */
+#endif
 	l = p->in.left;
 	r = p->in.right;
 	n = r->in.right->tn.lval;
@@ -163,6 +169,9 @@ gswitch(p)
 		printf("\trl\t%s,#1\n", rnames[reg]);
 		printf("\tld\t%s,L%d(%s)\n", rnames[reg], tab, rnames[reg]);
 		printf("\tjp\t@%s\n", rnames[reg]);
+#ifdef OLD_D2WS
+		d2wsw = 0;
+#endif
 		return;
 	}
 	if (l->in.op == SEARCH) {
@@ -227,6 +236,9 @@ gswitch(p)
 	rfree(rb, SHORT);
 	rfree(reg, SHORT);
 	}
+#ifdef OLD_D2WS
+	d2wsw = 0;
+#endif
 }
 #endif
 

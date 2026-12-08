@@ -535,7 +535,12 @@ d2vfirst(reg)
 	if (w && w->cls == RCWORD) {
 		for (t = w; t && t->cls != RCPAIR; t = t->next)
 			;
+#ifdef OLD_D2WS
+		/* the free mate of reg does not count: the value stays in reg (wsavescrn: ld r6,18(r6) beside a free r7) */
+		if (t && rweight[w->reg] > rweight[t->reg] && w->reg != (reg ^ 1))
+#else
 		if (t && rweight[w->reg] > rweight[t->reg])
+#endif
 			w = t;
 	}
 	k = w ? rweight[w->reg] : 100;
@@ -551,6 +556,9 @@ d2vfirst(reg)
  * flag RJAM: if no register is free, take one from the used list (regjam). Returns the register
  * number, or -1.
  */
+#ifdef OLD_D2WS
+int d2wsw;	/* set by gswitch (lcl3.c): the registers of a switch dispatch */
+#endif
 #ifdef OLD_D66
 int d66pair;	/* set by zzzcode ZS (local3.c) */
 #endif
@@ -854,6 +862,17 @@ getreg(cls, reg, flag, sym)
 					continue;
 				if (reg != -1 && !roverlap(cls, reg, n))
 					continue;
+#ifdef OLD_D2WS
+				if (reg == -1 && n->reg == R4 && !d2wsw) {	/* v0: a word splits rr6 before rr4 (not in a switch dispatch) */
+					register struct rs *q;
+
+					for (q = n->next; q; q = q->next)
+						if (q->cls == RCPAIR && q->reg == R6)
+							break;
+					if (q)
+						continue;
+				}
+#endif
 				w = newnode(n, RCWORD);
 				if (reg != -1 && reg != w->reg) {
 				swap:

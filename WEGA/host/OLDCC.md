@@ -366,9 +366,18 @@ Free registers and pairs:
   vc has `OLD_D2PO` too. Witness in cas: stenter (`p2->s_12 = blklevel` behind `... = (char *)p2 - (char *)STAB`: r3 still holds
   the constant 0x30, r2 is free, the address takes rr2 and the value r0); witness of the limit: symtype of cas (r3 holds the
   parameter `n`, the address goes to rr0).
-- v0p `OLD_D2W6`: when a pair is asked for and rr2 and rr0 are taken, rr6 comes before rr4 (refid, argalloc); only the pair
-  request, not the free list.
+- v0p, v0 `OLD_D2W6`: when a pair is asked for and rr2 and rr0 are taken, rr6 comes before rr4 (refid, argalloc); only the pair
+  request, not the free list. v0 since 2026-12-08: eqn funny, paren, shift2; the v0 bench 167 -> 169 of 175 same, 139 -> 128 lines (pcat
+  and unpack getdict `ld r7,r0; exts rr6; addl rr2,rr6`, before rr4); no exact function lost. Not v0a (no witness).
 - v0p `OLD_D2PT`: OLD_D2P also takes the idle registers of a TEMP (conval).
+- v0 (not v0a, v0p) `OLD_D2WS` (getreg, d2vfirst; gswitch of lcl3.c): a word request that must split a pair takes rr6
+  before rr4 when both are free (the free list orders rr4 before rr6); not inside the dispatch of a nonsegmented switch
+  (gswitch sets d2wsw: there rr4 stays first). d2vfirst does not count the free mate of the register asked for: the value
+  stays in that register (`ld r6,%0012(r6)` beside a free r7). Witness: libscreen of 07/82 wsavescrn (vnews, vls; 350 of 350
+  bytes, before 6 bytes apart); neutral on the v0 bench. About 144 source
+  forms, loops, parameter orders, gopt, popt and file orders did not reach wsavescrn (findings of vnews). Candidates without
+  the switch exception changed 35 to 95 v0 objects; this one only scrn.c of the 172 ccv0 objects (2026-12-08). One witness: the owner's
+  exception (2026-12-08). No witness in v0a.
 
 Where a value goes:
 

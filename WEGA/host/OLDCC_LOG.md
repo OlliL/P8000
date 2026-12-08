@@ -3234,3 +3234,21 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
   the mate of the kept address register in d2vfirst 37. Each makes wsavescrn exact; already the split rule alone
   changes echo, file, cut, at, dc, bc, m4, eqn, troff, chkout ... (they split rr4 in the same state: r0 .. r3 busy, rr4
   and rr6 free). No rule of v0 gives it; libscreen-v1 is v0 otherwise (ccv0p: 12 more functions off).
+
+## 2026-12-08: OLD_D2WS, the split of rr6 before rr4 (wsavescrn)
+
+The owner approved a new v0 switch. The split rule (a word that splits a pair takes rr6 before rr4) changed many objects:
+they split rr4 inside the dispatch of a switch (gswitch, the cpir of the nonsegmented switch). With the exception of
+that dispatch (d2wsw, set by gswitch) and the free mate in d2vfirst, only scrn.c of the 172 ccv0 objects changed
+(compare wrapper tmp/tmp/v1p/bin). wsavescrn 350 of 350 bytes, all 23 functions of libscreen-v1 exact, expreserve
+(ccv0a) unchanged.
+First named OLD_D2W6W: only 8 characters of a name count (KNOWLEDGE.md), so `#ifdef OLD_D2W6W` was `#ifdef OLD_D2W6` (v0p,
+vc) and lib/gopt (sccvc) changed in 4 bytes (`ld r4,@rr4` for r0); renamed OLD_D2WS. No other switch name is longer than 8.
+That first build had defined OLD_D2W6 in v0 (by the cut name) and run the split code in v0p and vc. Measured apart
+(v0 bench, tmp/tmp/g3/bw): OLD_D2WS alone makes wsavescrn exact and is neutral on the bench (167 of 175, 139 lines);
+OLD_D2W6 alone in v0 leaves wsavescrn apart (fcmp.py: diff 12) and gives the bench 169 of 175, 128 lines (pcat and unpack getdict
+exact, pack heapify 4 -> 2, prof main 80 -> 77 lines); its checkall -b kept every ccv0 program. The owner took OLD_D2W6 into
+v0 too.
+The matrix: OLD_D2W6 in v0 has the witnesses eqn funny, paren, shift2, OLD_D2WS wsavescrn; in v0a neither has one, so
+both are v0 only (`#ifndef OLD_V0A`). vnews and vls built by the new compilers: byte-identical, corpus vnews 15/15 (2 with
+the fixed quirk), vls 17/17; no full checkall (owner).
