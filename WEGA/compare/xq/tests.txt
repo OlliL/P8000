@@ -1,0 +1,119 @@
+# The cases of the corpus of xq (compare/xq/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/xq.1;
+# src = src/cmd/queuer/xq.c. The process numbers and the clock are fixed (corpus.py). A case with the active configuration
+# file starts /etc/dqueuer (the original; the runner ends the daemon after the last step) and waits 3 seconds for it; the
+# queues of /usr/spool/queuer/config: lpr (device 1), text (device 1). The user is doc (5, group 0: privileged for xq),
+# games (4, group 1) or the super-user (0).
+
+== noconfig
+# src: no active configuration file (no dqueuer): "unable to read system configuration file", then the summary
+-- case
+machine: user 5 0
+step: xq
+step: xq -x
+
+== summary
+# man: without options the queues, devices and requests; nq makes two requests
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: xq
+step: /usr/bin/nq f
+step: /usr/bin/nq -q text f
+step: xq
+
+== delete
+# man: -d SEQN-list deletes the own requests; one that is not there: "request not found"
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: /usr/bin/nq f
+step: /usr/bin/nq f
+step: /usr/bin/nq f
+step: xq
+step: xq -d 1 3 77
+step: xq
+
+== seqlist
+# src: -d with a word that is no number; -d without numbers; -d with other letters
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: xq -d x
+step: xq -d
+step: xq -dx 1
+
+== options
+# src: the errors of the parser: no '-', an unknown letter, letters behind -b -d -o -q -r, -s with more than two letters
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: xq x
+step: xq -x
+step: xq -f
+step: xq -qx lpr
+step: xq -s -sdkx
+
+== user
+# man: -b, -r, -D, -U and -o are for the super-user only (or group 0); -sk, -sd too; the user games (4, group 1)
+-- case
+machine: user 4 1
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: xq -b
+step: xq -r
+step: xq -Dq
+step: xq -Ud
+step: xq -o
+step: xq -q lpr:1 -sk
+step: xq -q lpr:1 -sd
+
+== dest
+# src: -q with a badly formed name, an unknown queue, a device that is not on the queue, no name
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: xq -q :1 -s
+step: xq -q nosuch -s
+step: xq -q lpr:9 -s
+step: xq -q lpr:1:2 -s
+step: xq -q
+
+== device
+# src: the device actions: "device not active" (no backend runs); without -q, with two -q, without a device
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: xq -q lpr:1 -s
+step: xq -s
+step: xq -q lpr:1 -q text:1 -s
+step: xq -q lpr -s
+
+== super
+# man: the super-user: -Dq and -Uq set the state of a queue (DOWN, READY), -Dd and -Ud that of a device; -o; the
+# summary shows them
+-- case
+machine: user 0 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: xq -q lpr -Dq
+step: xq
+step: xq -q lpr -Uq
+step: xq -q text:1 -Dd
+step: xq
+step: xq -q text:1 -Ud
+step: xq -o
+step: xq -q lpr:1 -Dq
+step: xq -Dd
+step: xq -q lpr:1 -b
+step: xq -q lpr:1 -r
+step: xq -q lpr:1 -skd

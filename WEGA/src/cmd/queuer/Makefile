@@ -1,9 +1,12 @@
 # queuer: the files of the spooler queue in /usr/spool/queuer (the files of the WEGA root; no source in System III, Plexus or 4.4BSD):
 # config (the configuration of dqueuer) and logfile (empty), and the program dqueuer (etc/dqueuer: no source known,
-# written from the binary, 2.x 09/12/83; ccvq: the shipped passes with the codgen of OLD_D68, libc-v12; byte-identical). nq and xq are not here yet.
+# written from the binary, 2.x 09/12/83; ccvq: the shipped passes with the codgen of OLD_D68, libc-v12; byte-identical) and xq
+# (usr/bin/xq: xq.c 2.1 11/18/83, no source known, written from the binary; ccvq, split I/D, the shipped libc (-lc of the
+# guest); the modules acfdigest, summary, icom, misc as dqueuer's, with the stamps of their get of 11/18/83 (-DNQXQ, objects
+# in xqmod/)). nq is not here yet.
 #
-#   make                       build ./dqueuer
-#   make install PREFIX=dir    install dir/etc/dqueuer and below dir/usr/spool/queuer (config mode 664, logfile mode 640)
+#   make                       build ./dqueuer and ./xq
+#   make install PREFIX=dir    install dir/etc/dqueuer, dir/usr/bin/xq (4751) and below dir/usr/spool/queuer (config mode 664, logfile mode 640)
 
 CCVQ = ccvq
 CAS = cas
@@ -20,7 +23,10 @@ CRT0MODE =
 # the modules shared with nq and xq: acfdigest icom misc
 DQOBJ = dqueuer.o qparse.o backmgr.o summary.o acfdigest.o icom.o misc.o
 
-all: dqueuer
+# the modules of xq: the get of 11/18/83
+XQOBJ = xq.o xqmod/acfdigest.o xqmod/summary.o xqmod/icom.o xqmod/misc.o
+
+all: dqueuer xq
 
 dqueuer: crt0.o $(DQOBJ) $(LIBC_V12)
 	$(LD) -i -e start -o $@ crt0.o $(DQOBJ) $(LIBC_V12)
@@ -34,11 +40,32 @@ crt0.o: crt0.s
 .c.o:
 	$(CCVQ) $(CFLAGS) -c $<
 
-$(DQOBJ): queuer.h
+$(DQOBJ) $(XQOBJ): queuer.h
 
-install: dqueuer
+xq: crt0-xq.o $(XQOBJ)
+	$(LD) -i -e start -o $@ crt0-xq.o $(XQOBJ) -lc
+
+crt0-xq.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh xq > $@
+
+crt0-xq.o: crt0-xq.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-xq.s; fi
+
+# the modules of nq and xq (-DNQXQ) in xqmod/
+xqmod/acfdigest.o: acfdigest.c
+	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../acfdigest.c
+xqmod/summary.o: summary.c
+	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../summary.c
+xqmod/icom.o: icom.c
+	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../icom.c
+xqmod/misc.o: misc.c
+	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../misc.c
+
+install: dqueuer xq
 	mkdir -p $(PREFIX)/etc
 	cp dqueuer $(PREFIX)/etc/dqueuer ; $(STRIP) $(PREFIX)/etc/dqueuer ; chmod 700 $(PREFIX)/etc/dqueuer
+	mkdir -p $(PREFIX)/usr/bin
+	rm -f $(PREFIX)/usr/bin/xq ; cp xq $(PREFIX)/usr/bin/xq ; $(STRIP) $(PREFIX)/usr/bin/xq ; chmod 4751 $(PREFIX)/usr/bin/xq
 	mkdir -p $(PREFIX)/usr/spool/queuer
 	cp config $(PREFIX)/usr/spool/queuer/config ; chmod 664 $(PREFIX)/usr/spool/queuer/config
 	cp logfile $(PREFIX)/usr/spool/queuer/logfile ; chmod 640 $(PREFIX)/usr/spool/queuer/logfile
@@ -47,6 +74,6 @@ install: dqueuer
 /lib/libc.a:
 
 clean:
-	rm -f *.o crt0.s dqueuer
+	rm -f *.o crt0.s crt0-xq.s dqueuer xq ; rm -rf xqmod
 
 .PHONY: all install clean

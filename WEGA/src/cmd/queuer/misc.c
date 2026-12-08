@@ -1,4 +1,9 @@
+#ifdef NQXQ
+/* the get of 11/18/83 in nq and xq */
+static char sccsid[] = "@[$]misc.c\t2.4  11/18/83 16:25:10 - 87wega3.2";
+#else
 static char sccsid[] = "@[$]misc.c\t2.4  09/12/83 22:21:46 - 87wega3.2";
+#endif
 
 /*
  * misc.c: the active configuration file (openacf, closeacf), a destination "class:device" (parsedest, finddest),

@@ -1,4 +1,9 @@
+#ifdef NQXQ
+/* the get of 11/18/83 in nq and xq */
+static char sccsid[] = "@[$]icom.c\t2.3  11/18/83 16:23:02 - 87wega3.2";
+#else
 static char sccsid[] = "@[$]icom.c\t2.3  09/12/83 22:16:37 - 87wega3.2";
+#endif
 
 /*
  * icom.c: what dqueuer, nq and xq share: the sequence number of the requests and the pid of the running dqueuer (seqno,

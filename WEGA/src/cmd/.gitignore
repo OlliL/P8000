@@ -106,6 +106,8 @@
 /error/error
 /dc/dc
 /queuer/dqueuer
+/queuer/xq
+/queuer/xqmod/
 /make/make
 /make/gram.c
 /doscopy/*/doscat

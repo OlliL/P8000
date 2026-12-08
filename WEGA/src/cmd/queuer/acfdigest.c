@@ -1,4 +1,9 @@
+#ifdef NQXQ
+/* the get of 11/18/83 in nq and xq */
+static char sccsid[] = "@[$]acfdigest.c\t2.3  11/18/83 16:20:51 - 87wega3.2";
+#else
 static char sccsid[] = "@[$]acfdigest.c\t2.3  09/12/83 22:09:34 - 87wega3.2";
+#endif
 
 /*
  * acfdigest.c: the active configuration file in memory (digest, freeacf). No source is known: written from the binary.

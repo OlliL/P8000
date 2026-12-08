@@ -120,9 +120,9 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 
 | Feature | Emulator today | Witnesses waiting for it | Needed |
 |---|---|---|---|
-| a daemon that outlives its step (`dqueuer` forks and the parent exits 0; the child runs for ever) | not measured: a case ends with its step; no case starts the daemon | dqueuer without option and with -r: the active configuration file, the start, the devices reset | a step that leaves a process behind, which a later step of the case signals and which the runner ends at the end of the case |
+| a daemon that outlives its step (`dqueuer` forks and the parent exits 0; the child runs for ever) | works (measured 2026-12-08, compare/xq): the child stays behind for the later steps of the case, the runner ends it after the last step (20 s) | dqueuer without option and with -r: the active configuration file, the start, the devices reset | a step that leaves a process behind, which a later step of the case signals and which the runner ends at the end of the case |
 | signals between processes of a case (kill of the pid in the active configuration file: SIGUSR1 = reparse, SIGTERM = end, SIGEMT = wake) | `signal:` reaches the process group of the step only | dqueuer -k, -r with a running daemon; nq and xq wake it | a `kill` of a process of an earlier step, by the pid that the program wrote into a file |
-| locks by `lkdata` between processes (getlkpid: who holds the lock of a request, a device, the active configuration file) | not measured | dqueuer (sched, dispatch, backmgr, summary -> "RUNNING"), nq, xq | the lock table of the kernel as the programs see it |
+| locks by `lkdata` between processes (getlkpid: who holds the lock of a request, a device, the active configuration file) | not seen by another process (measured 2026-12-08, compare/xq: with dqueuer running xq shows "INACTIVE", every device action ends with "device not active", dqueuer -k "cannot find dqueuer") | dqueuer (sched, dispatch, backmgr, summary -> "RUNNING"), nq, xq | the lock table of the kernel as the programs see it |
 | a backend started by the grandchild (fork, setuid, execv of /usr/lib/lp on /dev/lp) | no /dev/lp (see New devices) | dqueuer backmgr: the printing of a request, the mail to the user | lp or a device with a backend of the machine file |
 
 ### prof: a mon.out (entered 2026-12-06, owner)
