@@ -107,6 +107,7 @@
 /dc/dc
 /queuer/dqueuer
 /queuer/xq
+/queuer/nq
 /queuer/xqmod/
 /make/make
 /make/gram.c

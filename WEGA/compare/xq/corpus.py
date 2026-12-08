@@ -24,8 +24,8 @@ PRE = ('machine: pids', 'machine: time 600000000')
 
 
 def normalize(name, data):
-    """a request file is written by the original nq (not under test) with bytes that differ from run to run (the
-    original itself is unstable there): its contents count by their length only"""
+    """a request file is written by the original nq (not under test): it holds the working directory of the run (a
+    directory of the host, compare/nq) and counts by its length only"""
     if 'requestdir/' in name and isinstance(data, bytes):
         return bytes(len(data))
     return data

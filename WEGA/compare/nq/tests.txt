@@ -1,0 +1,203 @@
+# The cases of the corpus of nq (compare/nq/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/nq.1;
+# src = src/cmd/queuer/nq.c. The process numbers and the clock are fixed (corpus.py). A case with the active configuration
+# file starts /etc/dqueuer (the original; the runner ends the daemon after the last step) and waits 3 seconds for it; the
+# queues of /usr/spool/queuer/config: lpr (device 1), text (device 1). The requests are shown by the original xq. The user
+# is doc (5, group 0), games (4, group 1) or the super-user (0).
+
+== noconfig
+# src: no active configuration file (no dqueuer): "unable to read system configuration file", fatal
+-- f
+eins
+-- case
+machine: user 5 0
+step: nq f
+
+== plain
+# man: a file into the default queue, with the header page
+-- f
+eins
+zwei
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq f
+step: /usr/bin/xq
+
+== several
+# man: several files are the requests of one request file; -nb without, -b with the header page again
+-- f
+eins
+-- g
+zwei
+zwei
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq -nb f -b g f
+step: /usr/bin/xq
+
+== stdin
+# man: without files the standard input (a copy in /tmp/queuer, made by mkdir: as the super-user)
+-- f
+eins
+zwei
+drei
+-- case
+machine: user 0 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq
+stdin: f
+step: /usr/bin/xq
+step: /bin/ls /tmp/queuer
+
+== stdinempty
+# src: the standard input without bytes: "cannot queue a file of null length"
+-- e
+-- case
+machine: user 0 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq
+stdin: e
+step: /usr/bin/xq
+
+== copy
+# man: -c a copy of the file in /tmp/queuer; -nc no copy again
+-- f
+eins
+-- case
+machine: user 0 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq -c f -nc f
+step: /usr/bin/xq
+step: /bin/ls /tmp/queuer
+
+== copydir
+# src: /tmp/queuer of the wrong owner and mode: the messages of the check, "above error was fatal"
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: /bin/mkdir /tmp/queuer
+step: nq -c f
+step: /bin/chmod 750 /tmp/queuer
+step: nq -c f
+
+== attrs
+# man: -d dest, -m mail, -p pri, -s, -t n, -T title, -r; -n of each puts it back
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq -m -d doc -p rush f -nm -nd -p d f -np -t 3 f -nt -s f -ns -T Titel f -nT f -r f -nr f
+step: /usr/bin/xq
+step: nq -m f -n f
+step: /usr/bin/xq
+
+== queue
+# man: -q que[:dev]; src: a queue or device that is not there, a badly formed name
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq -q text f -nq f -q text:1 f
+step: /usr/bin/xq
+step: nq -q bogus f
+step: nq -q text:9 f
+step: nq -q lpr:1:2 f
+step: nq -q
+step: nq -q :1 f
+
+== down
+# src: a queue that is down takes no requests (xq -D as the super-user)
+-- f
+eins
+-- case
+machine: user 0 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: /usr/bin/xq -q text -Dq
+step: nq -q text f
+
+== badopts
+# src: the messages of the options
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq -x f
+step: nq -bx f
+step: nq -nbx f
+step: nq -nn f
+step: nq -e f
+step: nq -f f
+step: nq - f
+step: nq -n f
+step: nq -p
+step: nq -p fast f
+step: nq -t
+step: nq -t x f
+step: nq -d
+step: /usr/bin/xq
+# (src: -d, -q, -t, -p, -T as the last argument: next is 0; -d copies from address 0 and the two arguments taken step
+# past the end of argv: the first string of the environment becomes a file name; nq - reads arg[1] behind the end)
+
+== files
+# src: a file that is not there, a directory, a special file, an unreadable file, an empty file, a name too long
+-- f
+eins
+-- leer
+-- u
+geheim
+-- d/x
+x
+-- case
+machine: user 4 1
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: /bin/chmod 0 u
+step: nq nichtda
+step: nq d
+step: nq /dev/null
+step: nq u
+step: nq leer
+step: /bin/chmod 644 u
+step: nq aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggg
+step: nq f
+step: /usr/bin/xq
+
+== remove
+# src: -r needs a directory the user may write: "cannot delete file: directory"
+-- f
+eins
+-- case
+machine: user 4 1
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq -r /etc/passwd
+step: nq -r f
+step: /usr/bin/xq
+
+== super
+# src: the super-user may queue a directory and a special file (/dev/null: of null length)
+-- d/x
+x
+-- case
+machine: user 0 0
+step: /etc/dqueuer
+step: /bin/sleep 3
+step: nq d
+step: nq /dev/null
+step: /usr/bin/xq

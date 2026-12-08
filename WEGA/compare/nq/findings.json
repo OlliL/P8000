@@ -1,0 +1,425 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/nq",
+ "functions": {
+  "f0000": {
+   "file": "crt0",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "nq.c",
+   "orig": "0x0042",
+   "size_orig": 2734,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "the request file is written behind a 4-byte offset; rq_next is set to 0 only after the write of a request (the next one points to it by the offset write at prev), so the first request has the stack word there; the special-file check tests S_IFCHR twice; the loop for -r starts at rq_x32[64] and steps back while the byte is not 0 (the name is not searched for its end); the cut of the working directory as two ifs (one || takes r3); the file case as the then part, the option case (argv += n) as else; ends without return or exit: the exit status is what r2 holds",
+   "symptoms": []
+  },
+  "parseopt": {
+   "file": "nq.c",
+   "orig": "0x0af0",
+   "size_orig": 1418,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the option case as the then part of if (*arg == '-'), the file name behind it; -n as continue of while (more); the default last, its if/else if/else: -n alone resets -m (the -nm of the man page)",
+   "symptoms": []
+  },
+  "onintr": {
+   "file": "nq.c",
+   "orig": "0x107a",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mkcopy": {
+   "file": "nq.c",
+   "orig": "0x1086",
+   "size_orig": 594,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1342"
+   ],
+   "note": "if (pid = fork()) with the execl in the else (the child goes on to chmod, chown and the rest after mkdir fails); qlog code 682 for the fork; status >>= 4",
+   "symptoms": []
+  },
+  "copy": {
+   "file": "nq.c",
+   "orig": "0x12d8",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "stdinreq": {
+   "file": "nq.c",
+   "orig": "0x1342",
+   "size_orig": 896,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "digest": {
+   "file": "acfdigest.c",
+   "orig": "0x16c2",
+   "size_orig": 648,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "freeacf": {
+   "file": "acfdigest.c",
+   "orig": "0x194a",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "catch": {
+   "file": "acfdigest.c",
+   "orig": "0x19dc",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "seqno": {
+   "file": "icom.c",
+   "orig": "0x19fc",
+   "size_orig": 470,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0af0",
+    "0x1086",
+    "0x1342"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getlkpid": {
+   "file": "icom.c",
+   "orig": "0x1bd2",
+   "size_orig": 232,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1cba"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "signalq": {
+   "file": "icom.c",
+   "orig": "0x1cba",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setpid": {
+   "file": "icom.c",
+   "orig": "0x1d30",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "lock": {
+   "file": "icom.c",
+   "orig": "0x1ddc",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "unlock": {
+   "file": "icom.c",
+   "orig": "0x1e22",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "openlog": {
+   "file": "icom.c",
+   "orig": "0x1e48",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "qlog": {
+   "file": "icom.c",
+   "orig": "0x1e9c",
+   "size_orig": 500,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1086",
+    "0x1342",
+    "0x26e2",
+    "0x28da"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getstat": {
+   "file": "icom.c",
+   "orig": "0x2090",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setstat": {
+   "file": "icom.c",
+   "orig": "0x20c0",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "delreq": {
+   "file": "icom.c",
+   "orig": "0x2198",
+   "size_orig": 436,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "addname": {
+   "file": "icom.c",
+   "orig": "0x234c",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1086"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "rmnames": {
+   "file": "icom.c",
+   "orig": "0x239c",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0af0",
+    "0x1342"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "openacf": {
+   "file": "misc.c",
+   "orig": "0x23c4",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x16c2",
+    "0x19fc",
+    "0x1cba"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "closeacf": {
+   "file": "misc.c",
+   "orig": "0x2414",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "parsedest": {
+   "file": "misc.c",
+   "orig": "0x242c",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "finddest": {
+   "file": "misc.c",
+   "orig": "0x2556",
+   "size_orig": 236,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "abbrev": {
+   "file": "misc.c",
+   "orig": "0x2642",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "findreq": {
+   "file": "misc.c",
+   "orig": "0x26ac",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "countreq": {
+   "file": "misc.c",
+   "orig": "0x26cc",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x19fc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "scan": {
+   "file": "misc.c",
+   "orig": "0x26e2",
+   "size_orig": 504,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x26cc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "movebad": {
+   "file": "misc.c",
+   "orig": "0x28da",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x26e2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "qsleep": {
+   "file": "misc.c",
+   "orig": "0x295c",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f29aa": {
+   "file": "libc",
+   "orig": "0x29aa",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

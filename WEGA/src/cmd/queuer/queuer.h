@@ -111,8 +111,7 @@ struct request {
 	int	rq_prio;		/* 0x30 */
 	char	rq_x32[65];
 	char	rq_x73[65];
-	char	rq_xb4[65];
-	char	rq_pad3[0x136 - 0xf5];
+	char	rq_xb4[130];		/* 0xb4: the working directory of nq */
 	int	rq_state;		/* 0x136: 5 dispatched, 6 waiting */
 	long	rq_dsptime;		/* 0x138 */
 	char	rq_form[10];		/* 0x13c */
