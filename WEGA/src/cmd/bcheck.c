@@ -103,10 +103,10 @@ char **argv;
 check(name)
 char *name;
 {
-	register char *p;
 	int mode;
 	int n;
 	int status;
+	register char *p;
 
 	for (p = name; *p; p++)
 		;
@@ -129,9 +129,9 @@ ret:
 		goto nofile;
 	if (lksemaphore(1) == -1)
 		goto bad;
-	n = lkopenlock(ISEXCLLOCK);
+	status = lkopenlock(ISEXCLLOCK);
 	lksemaphore(0);
-	if (n == -1)
+	if (status == -1)
 		goto bad;
 	filep->f_dictbp = bfread(1L);
 	if (filep->f_dictbp == 0) {
@@ -188,10 +188,9 @@ chkdict()
 	long blk;
 	long size;
 	register struct buf *bp;
-	int unused;
 
 	printf("** Check Dictionary and File Sizes\n");
-	if ((n = ldint(dictp)) != 0xFE53) {
+	if ((n = ((char)*(unsigned char *)dictp << 8) + ((char)((unsigned char *)dictp)[1] & 0377)) != 0xFE53) {
 		bcerr("bad magic number");
 		return (-1);
 	}
@@ -328,7 +327,6 @@ chkindex()
 	register int i;
 	register struct keypart *kp;
 	struct item *zero;
-	long n;
 
 	printf("** Check Indexes and Key Descriptions\n");
 	for (i = 1; keystat[i] = 0, kysearch(&kd, i) >= 0; i++) {
@@ -351,8 +349,12 @@ chkindex()
 		badidx = 0;
 		zero = 0;
 		chktree(kd.k_rootnode, &kd, zero, zero);
-		n = countbits(dattmp, datsize);
-		missdat = countbits(datmap, datsize) - n;
+		{
+			long n;
+
+			n = countbits(dattmp, datsize);
+			missdat = countbits(datmap, datsize) - n;
+		}
 		if (badidx || dupidx || baddat || dupdat || missdat || order) {
 			if (badidx)
 				errorl("%ld bad index node(s)", badidx);

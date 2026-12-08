@@ -49,23 +49,25 @@
     "0x0000",
     "main"
    ],
-   "note": "the block of \"cannot open C-ISAM file\" as if (0) { nofile: ... out: ... ret: return (-1); } in front of the mode: codemove puts it between the arms of nflag ? ISINPUT : ISINOUT as in the original",
+   "note": "`register char *p` declared behind mode, n, status (v1 OLD_D1 gives a register variable a frame word at its declaration: in front it pushed the autos by 2); the lock of lkopenlock goes into status, not n (status at 6 in the original; 2026-12-08).",
    "symptoms": [
-    "S-POPT-MOVE"
+    "S-FRAME-SIZE",
+    "S-FRAME-ORDER"
    ]
   },
   "chkdict": {
    "file": "bcheck.c",
    "orig": "0x035c",
    "size_orig": 848,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "check"
    ],
-   "note": "open: ldint(dictp) of the magic number takes its second byte by ldb rl4,1(r2) in the original, ours copies dictp to r4 first (ld r4,r2; ldb rl5,1(r4): 2 bytes); ldint(dictp + 6) and the others copy in both. Tried: *dictp, dictp[0], &dictp[0], dictp + 0, the terms swapped, ccv1c (another difference in chktree). The loop of the key descriptor nodes is a plain for with break (ccv1p: the popt without OLD_D20; ccv1 needed a goto form, 2026-12-08).",
+   "note": "the magic read as `(char)*(unsigned char *)dictp << 8` and `(char)((unsigned char *)dictp)[1] & 0377`, as isopen of libcisam (the same check of 0xfe53): the cast keeps dictp in r2 for the second byte (ldb rl4,1(r2)); ldint(dictp) copies r2 to r4 first in every v1 compiler (fixname finds dictp in r2; D2C of v0 takes it over also behind +6 where the original copies). No `int unused`: the frame is the autos and the return temporary. Tried before: *dictp, dictp[0], &dictp[0], dictp + 0, the terms swapped, casts through int, long, int *. The loop of the key descriptor nodes is a plain for with break (ccv1p, 2026-12-08).",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
    ]
   },
   "chkdata": {
@@ -89,8 +91,10 @@
    "callers": [
     "check"
    ],
-   "note": "",
-   "symptoms": []
+   "note": "`long n` in an inner block around the two countbits statements (no return in it): the return temporary lies behind the autos of the block of the return (v1, OLD_D53), the frame of the original ends at n (76, ours 78 with n at function level; 2026-12-08).",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ]
   },
   "chktree": {
    "file": "bcheck.c",
