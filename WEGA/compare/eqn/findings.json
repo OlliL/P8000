@@ -551,7 +551,7 @@
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "open: `a = VERT((EFFPS(ps) * 6 * amt) / 100)`: behind the `?:` of EFFPS the original multiplies by amt from its frame home (mult rr2,2(r15)), ccv0 by r6. A codgen question (owner).",
+   "note": "open: `a = VERT((EFFPS(ps) * 6 * amt) / 100)`: behind the `?:` of EFFPS the original multiplies by amt from its frame home (mult rr2,2(r15)), ccv0 by r6. A codgen question (owner). Measured 2026-12-09 (OLDCC_LOG.md, \"eqn paren, move, shift2\"): amt (the second parameter) is forgotten behind the ?: in the original although bshiftb keeps its second parameter there; amt is named in the same statement: rule not found.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
@@ -576,7 +576,7 @@
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "open: `if (leftc=='{' || rightc == '}')`: the original compares leftc in r7 (the parameter still known behind `eht[yyval] = VERT(6 * ps * n)` and the store of v), ccv0 its frame home (2 bytes). A codgen question (owner).",
+   "note": "open: `if (leftc=='{' || rightc == '}')`: the original compares leftc in r7 (the parameter still known behind `eht[yyval] = VERT(6 * ps * n)` and the store of v), ccv0 its frame home (2 bytes). A codgen question (owner). Measured 2026-12-09 (OLDCC_LOG.md, \"eqn paren, move, shift2\"): exact when behind the ?: only the first two parameters (declaration order) and those the ?: names stay known.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
@@ -634,7 +634,7 @@
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "open: `d1 = VERT((effps2*6)/2)`: the original multiplies in rr2 (r3 idle from the store before), divides in rr0, copies to r3 (ld r3,r1; div rr2,#3; mult rr2,#3); ccv0 takes rr0, rr4, rr0 and a copy to rr4 (2 bytes more). `supsh = 0 - VERT(...) - b3` as in bshiftb (that place fits). A codgen question (owner).",
+   "note": "open: `d1 = VERT((effps2*6)/2)`: the original multiplies in rr2 (r3 idle from the store before), divides in rr0, copies to r3 (ld r3,r1; div rr2,#3; mult rr2,#3); ccv0 takes rr0, rr4, rr0 and a copy to rr4 (2 bytes more). `supsh = 0 - VERT(...) - b3` as in bshiftb (that place fits). A codgen question (owner). Measured 2026-12-09 (OLDCC_LOG.md, \"eqn paren, move, shift2\"): exact when a word register keeps no name after an assignment (v0, as OLD_D2NS of v0a).",
    "symptoms": [
     "S-REG-SCRATCH",
     "S-ODD-FORM"

@@ -3403,3 +3403,19 @@ the chain through BY's 441; grpck changes with BY alone in the model). Without B
 sdiff, grpck, diff3prog byte-identical; dc with the System III dc.h and -H byte-identical (the table of 1983: 14 bytes
 off), the witness of FOR; neqn without bss.c 16 bytes off (`_keytbl`), so its taken slot is a name of lex.o. A probe of
 the real old cas (names hashing to 394, 395, 441, 442, 488, 489) gives the slots of the model.
+
+## 2026-12-09: eqn paren, move, shift2 (v0): measured, open
+
+Scratch codgen v0 (tmp/tmp/g7/H, OLDROOT copy tmp/tmp/g7/oldroot2, compare tmp/tmp/g8/fe.sh), every function of eqn:
+- Behind the `?:` (reader3.c QUEST, the else label) codgen keeps every parameter (`rfreeall(2)`). Only the parameter in
+  r7 kept: paren and move exact, but max (`i>j ? i : j`: the original keeps j in r6) and bshiftb (`dir` in r6 behind
+  two EFFPS) break. The first two parameters in the order of the declaration plus the ones the `?:` names (as
+  d3k2first, d3k2kept of OLD_D3K2): paren, max, bshiftb exact, move not (amt, the second parameter, is read from its
+  frame home in the original: `mult rr2,2(r15)`; amt is named in the same statement behind the `?:`). Forgetting the
+  parameters a statement names outside its `?:`: the QUEST node codgen meets is not in the tree p2compile passed (a
+  walk from there sees only the names inside the `?:`), not built further.
+- shift2 (`VERT((effps2*6)/2)` in rr2, rr0) and bshiftb (`VERT(4*(h1-b1)/10)` in rr2): the original does not keep the
+  name of a word register after an assignment (`b3 = ebase[p3]` in r3; `ebase[yyval] = b1` through r2/r3); in v0 a
+  stored word register without its name (as OLD_D2NS of v0a, for every store): shift2 and bshiftb exact.
+- Together (first two + named at `?:`, no name after a word store): every function of eqn exact but move. Not yet
+  measured on the other programs of v0 (no checkall, no matrix); the codgen of the tree is unchanged.
