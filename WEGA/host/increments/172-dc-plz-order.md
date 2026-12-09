@@ -67,6 +67,16 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
   troff (v0, 07/26/82; 2026-12-07): with -H most commons in place, several at other slots and the bss 2 bytes larger
   than the original's (7170 for 7168); the list of the displaced names is not made yet (compare/troff/SYSIII.md).
   Until then bss.c (included by e.y in front of e.h) sets the order and neqn is built without `-H` (owner, 2026-12-07).
+- zmenu, zmprint (2026-12-09): the labels count. ccv0 gives every external name a label number (one per declarator,
+  struct tags none, a function definition two, a string one), and the labels are entered into the table of -H with the
+  names, so they take slots. One name fewer in front of main (`char *getenv(), *getlogin();` without `*ctime()`, the
+  code the same) gives zmprint.o and zmenu.o the order of the original symbol table (a label offset of -1 over the whole
+  file is one of 25 of 3150 offsets that fit zmprint.o, one of 3 that fit zmenu.o; leaving out getenv or getlogin does
+  not, the place matters). The rest are library members: printf and doprnt of libc-v1 in -H order, and doprnt of the
+  original references `__fltuse` (behind `__atoip`, in front of `__align`), doprnt 0_3.s does not; zmenu: libcurses and
+  libtermlib from `_putpad` on (tmp/tmp/g7: sim.py simulates the table of ld: the entry symbol first, then every global
+  at its first appearance, module by module). For dc, sdiff, neqn: the labels in front of the commons are few (sdiff:
+  L24 only), a shift of the labels does not give slot 471.
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.
 

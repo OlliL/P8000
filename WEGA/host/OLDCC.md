@@ -717,7 +717,9 @@ The symbol order (`-H` of the old cas; ccv0 and ccv0p pass it with `-:a-H`, the 
 shipped`): the object lists its symbols in the order of the slots of the hash table of the PLZ assembler /bin/as (2039
 slots, the hash of the length byte and the characters folded to upper case, open addressing with the step 47, the 441
 permanent names of as entered first; host/recon/asorder.py), and ld allocates the commons in that order. A name of a module
-counts with its first 8 characters and compares exactly (`_bflag`, `_Bflag`). With it the commons stand as in the
+counts with its first 8 characters and compares exactly (`_bflag`, `_Bflag`). The labels of the .s are entered too and take
+slots: ccv0 numbers its labels on from one per external name (a declarator; a function definition two, a string one),
+so a declaration in front of a function moves the labels behind it (zmenu, zmprint: `*ctime()` not declared). With it the commons stand as in the
 historical source: dcheck, tail, pwd, file, sum, chmod, clri (V7/System III), cpp, find, bc (System III), mkstr, whereis
 (BSD). The original programs of v0 and v0p show both orders: ranlib, chkout
 (v0) and clist, cparse, codgen, popt (v0p) keep the order of their declarations (more increasing runs of slots than

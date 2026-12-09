@@ -37,7 +37,7 @@ char	wrkdir[80];
 struct option sels[MAXOPT];
 char	save[80];
 
-char	*getenv(), *getlogin(), *ctime();
+char	*getenv(), *getlogin();
 FILE	*menopn();
 
 main(argc, argv)

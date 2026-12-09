@@ -3360,3 +3360,15 @@ in front of setstr give setstr; update then needs 12 or more entries in front of
 few; 12 .. 15 measured, all identical), taken as `extern int w0, ..., w11;` in front of update (one line counts as
 twelve). The eight forward declarations split over two places (find, mv, setfield, setstr, any, prefix, update) give
 no hit. The externs and the unused local are odd forms of increment 171.
+
+## 2026-12-09: zmenu, zmprint: the labels in the -H table
+
+zmprint.o (ccv0 -:a-H): `_time` (hash 1418) was behind `_pheader` and `_colflag` because the chain 1418, 1465, 1512 was
+taken by `_strcat`, `L160`, `L227`. The labels shifted by an offset k over the whole .s (asorder model, tmp/tmp/g7/lab.py):
+25 of 3150 offsets give the order of the original module, -1 among them; zmenu.o: 3 of 3150 (-4, -1, 1). ccv0 counts a
+label number per external declarator (measured: `int a = 0, b = 1;` +2, `char *getenv();` +1, a struct tag 0, a
+function definition 2, a string 1; `#include <stdio.h>` of oldv7 +8). One name fewer in front of main, as real builds:
+without `*ctime()` zmprint.o and zmenu.o are in the order of the original; without `*getenv()` or `*getlogin()` not
+(ctime is first used in a later function). The image stays byte-identical. The -1 shift does not change the commons
+of chmod, clri, dcheck, file, find, mkstr, pwd, sdiff, sum, tail, whereis (their labels come behind most commons);
+for sdiff no offset near 0 gives `_odes` its slot (only L24 is in front of it).

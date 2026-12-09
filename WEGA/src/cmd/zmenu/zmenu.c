@@ -54,7 +54,7 @@ int	hilite;
 char	last[80];
 char	save[80];
 
-char	*getenv(), *getlogin(), *ctime();
+char	*getenv(), *getlogin();
 FILE	*menopn();
 
 main(argc, argv)

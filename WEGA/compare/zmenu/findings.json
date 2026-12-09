@@ -20,7 +20,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "the names of every function and global are those of the symbol table the original keeps (cut to 8 characters); the getenv results of ZMINTIGN, ZMSHELL and the YES flags are copied without a test for NULL (strcpy from address 0, an empty string there)"
+   "note": "the names of every function and global are those of the symbol table the original keeps (cut to 8 characters); the getenv results of ZMINTIGN, ZMSHELL and the YES flags are copied without a test for NULL (strcpy from address 0, an empty string there); forward declarations `char *getenv(), *getlogin();` without ctime (ctime returns int by default, the same code): every external name takes a label number of ccv0, and only one name fewer in front of main gives the labels of the original, whose slots in the table of -H put the globals of the module in the order of the original symbol table (2026-12-09; the same in zmprint and zmenu)."
   },
   "message": {
    "file": "zmenu.c",

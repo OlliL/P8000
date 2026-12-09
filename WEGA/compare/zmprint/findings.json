@@ -20,7 +20,7 @@
    "callers": [
     "start"
    ],
-   "note": "the switch on sels[j].type takes rr2 for the index of sels as the original (`ld r3,%0008(r15); mult rr2,#%00A6; ld r2,%0E26(r3)`, also in case 0) by OLD_D2PT in v0 (2026-12-08; before rr0: the TEMP of the switch value busy in r2). Tried before without change: an if chain, (int), +0, *&.",
+   "note": "the switch on sels[j].type takes rr2 for the index of sels as the original (`ld r3,%0008(r15); mult rr2,#%00A6; ld r2,%0E26(r3)`, also in case 0) by OLD_D2PT in v0 (2026-12-08; before rr0: the TEMP of the switch value busy in r2). Tried before without change: an if chain, (int), +0, *&. Forward declarations `char *getenv(), *getlogin();` without ctime (ctime returns int by default, the same code): every external name takes a label number of ccv0, and only one name fewer in front of main gives the labels of the original, whose slots in the table of -H put the globals of the module in the order of the original symbol table (2026-12-09; the same in zmprint and zmenu).",
    "symptoms": [
     "S-REG-SCRATCH",
     "S-SWITCH"
