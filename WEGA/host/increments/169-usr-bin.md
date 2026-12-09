@@ -56,6 +56,11 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   (c) the header: the original rounds data+bss of segment 1 to 256 (0xD100), our sld leaves 0xD0A6 (sld itself and cas
       are rounded by our sld; why not here is not found yet: segment 2 is 64000 in both, every variable of segment 1
       is at its address, nothing references the 90 bytes; sld ld.c rounds a size only for a -M..t option).
+      2026-12-09 (the code of yacc exact now; segment 1: data 8224, bss 45190 against 45280): the bss block (the bss of
+      the files and 64000 bytes of commons) runs on from segment 1 into segment 2; the original pads segment 1 to 0xD100
+      at that step, our sld (byte-identical with /bin/sld: alloc_segment pads only a segment it allocates, here segment
+      2) does not. Linked again with -Mb1, -Md1, -Mt0, -M1, -Mb2 and with sldo: none pads segment 1 (-Mb2 pads the data
+      of a segment of its own). So an older sld than that of WEGA 3.1, or options not found; open.
   How it was measured (to go on): build in src/cmd/yacc: `sh ../../lib/libc/nonseg/crt/mkcrt0.sh yacc > scrt0.s; cas -u
   -o scrt0.o scrt0.s; sccv1 -O -I../../head/oldv7 -c y1.c ... y4.c; sld -i -z -e start scrt0.o y1.o y2.o y3.o y4.o LIB -o
   yacc` with LIB = an archive of the LIBv11 list of src/lib/oldslibc/Makefile with malloc/0_4.o for malloc/0_2.o
