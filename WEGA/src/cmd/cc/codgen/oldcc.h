@@ -78,6 +78,9 @@
 #define OLD_D3J		/* at a label named by jumps only the parameters known at all of them; behind a jump those of its one jump */
 #ifndef OLD_VC		/* vc takes a parameter wanted in its register as it is (cas copyfile), as v0 */
 #define OLD_D3KC	/* a parameter is copied also when wanted in its register (v0: taken as it is); && and || keep only word parameters */
+#define OLD_D63		/* a float widened to double stays a conversion (prof, sprof: actime += np->time) */
+#define OLD_D78		/* a float register goes back to the free list in the order of its number (prof, sprof) */
+#define OLD_D79		/* a float operator with a left side that needs registers does that side first (prof: lowpc + scale*i) */
 #endif
 #define OLD_D23		/* a zero addend stays: x + 0 (optim) */
 #define OLD_D2X		/* a long result of a binary operator (not a shift) into the pair of its left operand first */

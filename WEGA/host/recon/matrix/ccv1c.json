@@ -1,5 +1,5 @@
 {
- "commit": "31209971",
+ "commit": "0e513c83",
  "defined_not_used": [],
  "modules": {
   "src/lib/libcisam/build/nonseg/audit.o": {
@@ -347,7 +347,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "1821a0e73dd28b96e33e7120a51009bbbe2bb607"
+   "sources": "a379f5dcd82d5e3422fe66c712612a9ae00c4012"
   },
   "OLD_D2PW": {
    "builds": [
@@ -358,7 +358,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "1821a0e73dd28b96e33e7120a51009bbbe2bb607"
+   "sources": "a379f5dcd82d5e3422fe66c712612a9ae00c4012"
   },
   "OLD_D3": {
    "builds": [
@@ -369,7 +369,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "1821a0e73dd28b96e33e7120a51009bbbe2bb607"
+   "sources": "a379f5dcd82d5e3422fe66c712612a9ae00c4012"
   },
   "OLD_D3H": {
    "builds": [
@@ -380,7 +380,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "1821a0e73dd28b96e33e7120a51009bbbe2bb607"
+   "sources": "a379f5dcd82d5e3422fe66c712612a9ae00c4012"
   },
   "OLD_D3W": {
    "builds": [
@@ -391,7 +391,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "1821a0e73dd28b96e33e7120a51009bbbe2bb607"
+   "sources": "a379f5dcd82d5e3422fe66c712612a9ae00c4012"
   },
   "OLD_D52": {
    "builds": [
@@ -413,7 +413,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "1821a0e73dd28b96e33e7120a51009bbbe2bb607"
+   "sources": "a379f5dcd82d5e3422fe66c712612a9ae00c4012"
   },
   "OLD_D63": {
    "builds": [
@@ -424,7 +424,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "1821a0e73dd28b96e33e7120a51009bbbe2bb607"
+   "sources": "a379f5dcd82d5e3422fe66c712612a9ae00c4012"
   },
   "OLD_D8L": {
    "builds": [

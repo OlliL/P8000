@@ -37,12 +37,12 @@
    "file": "sprof.c",
    "orig": "0x0042",
    "size_orig": 1568,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "prof.c (07/82) for the mon.out of segmon(3): long symbol values (N_CODE|N_SEG), the mon.out header with the number of segments, a table of 10 segment buffers (sbuf: the name a guess, its bss place by the PLZ hash of as; shdr, segh, stab, segp fit too), the time of a tick goes to the first symbol it overlaps (break); no -v, no range options; tv = nl[j].value as a statement of its own (the compare reads it again). Open: three EPU places as in prof (maxtime = ftime loads ftime again, actime += np->time one EPU operation more, the ms/call of the print loop)",
+   "note": "prof.c (07/82) for the mon.out of segmon(3): long symbol values (N_CODE|N_SEG), the mon.out header with the number of segments, a table of 10 segment buffers (sbuf: the name a guess, its bss place by the PLZ hash of as; shdr, segh, stab, segp fit too), the time of a tick goes to the first symbol it overlaps (break); no -v, no range options; tv = nl[j].value as a statement of its own (the compare reads it again). The EPU code by v0p OLD_D63, OLD_D78, OLD_D79 and the compare of OLD_D22 forgetting its register (2026-12-09).",
    "symptoms": [
     "S-EXPR-ORDER"
    ]

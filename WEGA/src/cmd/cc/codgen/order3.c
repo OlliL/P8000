@@ -558,12 +558,19 @@ setbin(p)
 	}
 
 	/* ordinary operator */
+#ifdef OLD_D79
+	/* v0p: a float operator whose left side needs registers does the left side first (prof: lowpc + scale*i converts
+	   lowpc first) */
+	if (!istnode(r) && !((p->in.type == DOUBLE || p->in.type == FLOAT) && (l->in.su || l->in.fsu)) &&
+	    (r->in.su > l->in.su || (r->in.su == l->in.su && r->in.fsu > l->in.fsu))) {
+#else
 #ifdef OLD_D77
 	/* v1l: a float operator does the side of the larger float need first (units getflt: d*10. before (double)c) */
 	if (!istnode(r) && ((p->in.type == DOUBLE || p->in.type == FLOAT) && r->in.fsu != l->in.fsu ? r->in.fsu > l->in.fsu :
 	    (r->in.su > l->in.su || (r->in.su == l->in.su && r->in.fsu > l->in.fsu)))) {
 #else
 	if (!istnode(r) && (r->in.su > l->in.su || (r->in.su == l->in.su && r->in.fsu > l->in.fsu))) {
+#endif
 #endif
 		if (niceuty(r)) {
 			OFFSTARA(r);

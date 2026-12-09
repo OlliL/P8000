@@ -443,9 +443,20 @@ cand:
 #endif
 #ifdef OLD_D22
 		/* v0p: a floating compare with memory without the rounding fld of the left operand */
-		if (q->op == OPLOG && q->lshape == (SBREG|STBREG) && q->rshape == (SNAME|SCON|SOREG))
+		if (q->op == OPLOG && q->lshape == (SBREG|STBREG) && q->rshape == (SNAME|SCON|SOREG)) {
 			expand(p, cookie, "\tfcpZfZ>\tAL,AR\n\tfldctlb\tcmpflg\nZI");
-		else
+			/* the left register forgets its name, as with the rounding fld of the table (prof, sprof: if (ftime > maxtime)
+			   maxtime = ftime; loads ftime again) */
+			if (p->in.left->in.op == REG) {
+				register struct rs *d22n;
+
+				for (d22n = rsuse; d22n; d22n = d22n->next)
+					if (d22n->cls == RCFLOAT && d22n->reg == p->in.left->tn.rval) {
+						d22n->sym = 0;
+						d22n->off = 0;
+					}
+			}
+		} else
 #endif
 		expand(p, cookie, q->cstring);
 		reclaim(p, q->rewrite, cookie);

@@ -794,7 +794,8 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 v0p, vc `OLD_D22` (cparse getpreg, argregs; codgen argscan, argplace, regargs, gencall, match): a double argument goes by its size, into rq4 (r4..r7)
 when it is the first one; the next word argument then takes r3. A double parameter arrives in rq4 and is stored with the word parameters; a
 double result comes back in rq4. The shipped compiler uses the EPU registers (f3 down). A floating compare with memory has no rounding `fld dbl`
-of the left operand. The shipped atof of /lib/cparse returns in rq4 as well.
+of the left operand; its register forgets the name it holds all the same, as the rounding fld would have changed it (match3.c, 2026-12-09:
+prof and sprof `if (ftime > maxtime) maxtime = ftime;` load ftime again). The shipped atof of /lib/cparse returns in rq4 as well.
 
 ### D23 Zero addend
 
@@ -938,6 +939,8 @@ v1c `OLD_D63` (codgen, scodgen; reader3.c optpre: hidden from rmconv). The shipp
 memory). The v1 codgen keeps the conversion: both operands have the float need 1, each is loaded into a register
 (`flds f0,f1; flds f1,f2`) and rule 051 compares the registers (`fcpx f0,f1`). A double operand has no conversion and still
 goes against memory. Witness: itcompare of libcisam.a and slibcisam.a (FLOATTYPE, `if (f1 < f2) ... else if (f1 > f2)`).
+v0p (not vc) has it too (2026-12-09): prof and sprof `actime += np->time` (a double += a float member) convert the float
+into a register first (`fld` of the float, then `fadd` of the registers), not `fadd` with the float in memory.
 
 ### D65 The difference of two address constants
 
@@ -1033,6 +1036,21 @@ The owner's exception of 2026-12-09 for a switch with one witness: a scan of all
 (an inc/dec of a parameter home while its register is known, straight code) finds 7 such places: acctcom uses the old
 register, the 6 others jump before any use (doscp, dosrmdir, doscat, dosls, dosdir, cref); no original reloads the home
 there (no counter-witness).
+
+### D78 Float registers go back in the order of their numbers
+
+v0p `OLD_D78` (regallo3.c rsreturn): a float register given back goes into the free list in the order of the register
+numbers, as the pairs go by their weight; without it in front of the other floats. prof `scale /= bufs/sizeof(UNIT)`
+gives back f0 (the conversion) and then f1 (scale): the original takes f0 for the next statement, we took f1 for all the
+rest of main. Not in v1l: units main's `printf(..., 1./f)` takes f3 for `1.` (the argument register given back in front).
+
+### D79 A float operator with a left side that needs registers does that side first
+
+v0p `OLD_D79` (order3.c setbin): an ordinary operator of type float or double does its left side first when that side
+is no leaf to address (su or fsu not 0), whatever the needs of the right side; else as before (the right side first
+when it needs more). prof `pcl = lowpc + scale*i` converts lowpc (su 2, fsu 1) before `scale*(double)i` (su 2, fsu 2).
+v1l's OLD_D77 gives the same order for units (the left side `d*10.` needs f registers); the two were not merged (one
+witness each).
 
 ### D77 A float operator does the side of the larger float need first
 

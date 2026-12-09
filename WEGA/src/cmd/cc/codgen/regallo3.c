@@ -981,6 +981,15 @@ rsreturn(cls, reg)
 						b = a;
 						a = a->next;
 					}
+#ifdef OLD_D78
+				/* v0p: a float register goes back in the order of its number (prof: scale /= ... gives back f0, then f1;
+				   the next statement takes f0) */
+				if (cls == RCFLOAT)
+					while (a && cls == a->cls && reg > a->reg) {
+						b = a;
+						a = a->next;
+					}
+#endif
 				if (b == a) {
 					n->next = b;
 					rsfree = n;

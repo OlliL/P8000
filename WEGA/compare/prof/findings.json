@@ -31,12 +31,12 @@
    "file": "prof.c",
    "orig": "0x0042",
    "size_orig": 1570,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "V7 prof.c with the s.out of WEGA; four places of floating point code differ (EPU): pcl and pch (the original converts lowpc first; tried lowpc + i*scale, (double)lowpc + ..., lowpc + (int)(...)), maxtime = ftime (the original loads ftime again), actime += np->time (one EPU operation more) and the ms/call of the print loop. ccv0p (ccv0: also the registers of bufs)."
+   "note": "V7 prof.c with the s.out of WEGA. The EPU code by v0p OLD_D63, OLD_D78, OLD_D79 and the compare of OLD_D22 forgetting its register (2026-12-09)."
   },
   "min": {
    "file": "prof.c",

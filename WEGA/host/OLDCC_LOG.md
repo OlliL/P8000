@@ -3317,3 +3317,13 @@ the function. Tried and dropped: the float part of OLD_D2L for v1l (only the las
 of the two orders (d/getflt() without a temporary). units init: the frame (0x18, bincmp masks it) by a fourth int that
 counts the copy loop of the dimensions. units byte-identical; corpus 15/15 against the identical build and the shipped
 build of the day before (the source change only renames the loop counter).
+
+## 2026-12-09: prof and sprof exact (v0p: OLD_D63, OLD_D78, OLD_D79, OLD_D22 narrowed)
+
+Traced (KDBG in getreg, rsreturn, setbin; not committed). Four causes, one after another on prof main (masked diff
+lines 89 -> 51 -> 13 -> 4 -> 0): the free list of the floats (rsreturn put a float in front of the others: f1 for the
+rest of main where the original takes f0; D78 sorts them by number), the order of `lowpc + scale*i` (setbin took the
+right side, su and fsu larger; the original converts the left side first: D79), `maxtime = ftime` behind the compare
+(the D22 compare without the rounding fld kept the name of its register; it is forgotten now), `actime += np->time`
+(D63 of v1c/v1j: the float stays a conversion into a register). sprof with the same codgen byte-identical. Not
+tried in v0 (no float witness there); vc keeps them off except the D22 part (sccvc: the matrix).
