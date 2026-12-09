@@ -116,6 +116,10 @@ Remedy:
      one cannot tell (libc ctime).
   8. The extra word is used: a loop of its own counts with it (units init: the copy loop of the dimensions with a
      fourth int `j`, the offsets told which loop; bincmp masks frame offsets, `cmp` finds it; 2026-12-09).
+  9. vm, the counts per function (whois, 2026-12-09): measure with a strict per-function compare (frame offsets kept)
+     and N dummy `extern int` in front of each function in turn; then replace the dummies by forward declarations of
+     functions defined later, unused headers, or a local that removes a word (oldname: `copy(buf, dirname(path))`).
+     What no plain form gives stays as unused externs or an unused local (an odd form, increment 171).
 Examples (103, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen readsyms, codgen eread, codgen
   cbgen, cparse defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce,

@@ -64,6 +64,12 @@ with the reason in `findings.json`.
     scparse defid, optim, oalloc (v0p; the switches OLD_D20L, OLD_D20C were dropped for these forms, OLDCC_LOG.md),
     codgen and scodgen setbin, argscan, match, optim (v0p), csh main, Dword, execute, donice (v1), cas yylex, jpr and
     gopt clropt, chkcalls (vc), bcheck check (`if (0) { nofile: ... }`: the same by ccv1 and ccv1p).
+- vm words of ccvm (2026-12-09, increment 169 G6; OLDCC.md, "vm"): whois (written from the binary) is byte-identical
+  only with the cparse entries the original had in front of each function. Plain: five unused headers, the forward
+  declarations in front of setstr, `copy(buf, dirname(path))` in oldname. Odd, kept by the owner's decision
+  (2026-12-09) until a rule is found: `int unused;` in find, and twelve unused `extern int w0, ..., w11;` in front of
+  update (any 12 or more entries in front of any, prefix or update give it; 11 do not). Plain would be no such lines:
+  a rule of ccvm that gives the stale words of the cparse heap without the entries (OLD_D1S).
 
 ## Steps
 

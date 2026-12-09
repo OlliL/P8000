@@ -3349,3 +3349,14 @@ helps. oldname: the original has no vm word (frame 10), ccvm two (frame 14; p an
 parameters); no count in front of oldname (0 .. 24) and no order of its declarations (static buf, d, local extern
 declarations of calloc and dirname) removes them. Not solved by counts: the heap of cparse (OLDCC_REGSLOTS.md, the
 simulation) would have to tell which entries take the two blocks in the original.
+
+## 2026-12-09: whois byte-identical (owner: odd form (b))
+
+From the strict compare of the entry above (tmp/tmp/g4/wh): the five headers behind `<sys/lockblk.h>` (sys/types.h,
+sys/stat.h, pwd.h, grp.h, sys/dir.h) give init and setfield; oldname without its local `d` (`copy(buf,
+dirname(path))`) has the frame of the original; find needs `int unused;` behind `register char *e;` (no count gives e
+its word); the forward declarations `int any(), update(), warning(), gmatch(), lock(), unlock(), chown(), chmod();`
+in front of setstr give setstr; update then needs 12 or more entries in front of any, prefix or update (11 are too
+few; 12 .. 15 measured, all identical), taken as `extern int w0, ..., w11;` in front of update (one line counts as
+twelve). The eight forward declarations split over two places (find, mv, setfield, setstr, any, prefix, update) give
+no hit. The externs and the unused local are odd forms of increment 171.

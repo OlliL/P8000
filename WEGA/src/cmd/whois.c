@@ -16,6 +16,11 @@ static char sccsid[] = "@[$]whois.c\t2.5  11/18/83 14:57:49 - 87wega3.2.";
 #include <ctype.h>
 #include <signal.h>
 #include <sys/lockblk.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <pwd.h>
+#include <grp.h>
+#include <sys/dir.h>
 
 #define LOGIN	0
 #define ACTUAL	1
@@ -552,15 +557,13 @@ char *path;
 	static char *buf;
 	register char *p, *q;
 	register n;
-	char *d;
 
 	if (buf)
 		cfree(buf);
 	n = strlen(path) + 2;
 	if ((buf = calloc(1, n)) == 0)
 		error('s', "cannot allocate memory");
-	d = dirname(path);
-	p = copy(buf, d);
+	p = copy(buf, dirname(path));
 	*p++ = 'o';
 	for (q = path; *q; q++)
 		;
@@ -576,6 +579,7 @@ int flag;
 char *name;
 {
 	register char *e;
+	int unused;
 
 	if (fseek(db, 0L, 0) == -1)
 		error('s', "cannot reposition input");
@@ -632,6 +636,8 @@ char *val;
 	*pe = new;
 }
 
+int	any(), update(), warning(), gmatch(), lock(), unlock(), chown(), chmod();
+
 setstr(pp, a, b)
 char **pp;
 char *a, *b;
@@ -672,6 +678,12 @@ register char *a, *b;
 			return (0);
 	return (1);
 }
+
+/*
+ * Twelve unused externs: the cparse table entries the vm words of update
+ * need (increment 171, compare/whois/findings.json).
+ */
+extern int	w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11;
 
 update(entry, name)
 char *entry, *name;
