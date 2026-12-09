@@ -716,7 +716,9 @@ ex (10/82, v0a) follows the rule too: with the old cas all 394 functions of /bin
 The symbol order (`-H` of the old cas; ccv0 and ccv0p pass it with `-:a-H`, the Makefiles with `PLZ`, empty in `make
 shipped`): the object lists its symbols in the order of the slots of the hash table of the PLZ assembler /bin/as (2039
 slots, the hash of the length byte and the characters folded to upper case, open addressing with the step 47, the 441
-permanent names of as entered first; host/recon/asorder.py), and ld allocates the commons in that order. A name of a module
+permanent names of as entered first, then EXT and FOR, which the /bin/as of WEGA 3.1 lacks: the table of 1982 had them,
+measured by sdiff (`_odes`: slot 471 by EXT) and dc with the System III dc.h (`_dummy`: slot 500 by FOR);
+host/recon/asorder.py), and ld allocates the commons in that order. A name of a module
 counts with its first 8 characters and compares exactly (`_bflag`, `_Bflag`). The labels of the .s are entered too and take
 slots: ccv0 numbers its labels on from one per external name (a declarator; a function definition two, a string one),
 so a declaration in front of a function moves the labels behind it (zmenu, zmprint: `*ctime()` not declared). With it the commons stand as in the

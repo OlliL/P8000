@@ -127,7 +127,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] ptx (9566, E707) -- exact: System III ptx.c with DEFLTX /usr/lib/cref/eign, ccv0 ($(PLZ), oldv7), libc-v1 (calloc, mktemp added); corpus 21/21
 - [x] pack (9888, E707) -- exact: System III pack.c with maskshuff in the Z8000 byte order, ccv0p ($(PLZ), oldv7), libc-v1 (fltioc 0_5 cut from pack in front; atof, ecvt, pow10 added); corpus 11/11
 - [x] man (9894, E707) -- exact (2026-12-08: manual with found = 1 in each case of the section loop, S-POPT-MOVE remedy 14): WEGA's own man.c (no source anywhere: compare/man/SOURCE.md), reconstructed from the binary, the shipped cc, libc-v12; corpus 8/8
-- [ ] sdiff (10064, E707) -- partial: System III sdiff.c, ccv0 ($(PLZ), oldv7), libc-v1 (popen 0_2 in front, dup2); code exact, _odes at another slot of the PLZ order (a name the table lacks: increment 172); corpus 16/16
+- [x] sdiff (10064, E707) -- byte-identical (2026-12-09): System III sdiff.c, ccv0 ($(PLZ), oldv7), libc-v1 (popen 0_2 in front, dup2); _odes in place by EXT, one of the names EXT, FOR in the table of the old cas (-H, OLDCC.md D17; dc with the System III dc.h the second witness); corpus 16/16
 - [x] val (10436, E707) -- exact: System III sccs/src/val.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 10/10
 - [x] prof (10744, E707) -- exact (2026-12-09, v0p OLD_D63, OLD_D78, OLD_D79, D22 narrowed): V7 prof.c (not System III) with the s.out of WEGA (s_exec, s_nlist, N_CODE, no address division, valcmp three-way), ccv0p ($(PLZ), oldv7), libc-v1 (fltioc 0_5 in front, qsort 0_4); corpus 4/4 (messages only)
 - [x] bdiff (10948, E707) -- exact: System III sccs/src/bdiff.c in src/cmd/sccs (SCCS block: comobj in sccs/lib by ccv1, auxf ccv1l), ccv1, oldv7, libPW-v1, libc-v4; corpus 8/8
@@ -302,8 +302,8 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 - [x] G6 ccvm frame words, done 2026-12-09: whois byte-identical by the count of cparse entries in front of each
   function; the twelve externs in front of update stay an odd form (increment 171). The register slots of ccvm in
   nroff (G8) are the same compiler.
-- [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (_odes, a name the table of
-  asorder lacks), zmenu and zmprint (done 2026-12-09: labels and -H of the library members), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
+- [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (done 2026-12-09: EXT, FOR in
+  the table of the old cas), zmenu and zmprint (done 2026-12-09: labels and -H of the library members), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
   order of the commons); quot done (2026-12-08: an unreferenced int behind nfiles). Worked on with 172; the code of these programs is not touched by it.
 - [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (shift2, paren, move; funny, setsize done 2026-12-08),
   awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (11 functions), nroff (41 functions: K1..K3). The

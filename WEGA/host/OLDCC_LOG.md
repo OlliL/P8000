@@ -3386,3 +3386,20 @@ with -H (tputs: `_PC` in front of `_ospeed` now) and cr_put.c of libcurses-v1: `
 because `L187` of plod held 363; the WEGA test `outline < _win->_begy || outcol < _win->_begx` written as two ifs gives
 the same code and one label less (uniform label offsets that fit: -3, -2, 1, 2; leaving out a declaration in front
 does not). checkall ALL OK with zmenu and zmprint out of OPEN.
+
+## 2026-12-09: sdiff byte-identical: EXT and FOR in the table of -H (BY refuted)
+
+The slots 172 found taken (471 for `_odes` of sdiff and `_yyv` of neqn, 441 or 488 for `_keytbl` of neqn, 500 for
+`_dummy` of dc): no name of the modules, no label offset and no later place of the `.comm` lines gives them (labels:
+sdiff has only L24 in front of `_odes`; the `.comm` lines at the end of the .s change find and pwd). Words of the
+manuals (tmp/cpu_docs, tmp/wega31_books, upper case, 2..8 characters) not in the table of /bin/as: 11 land on 471, 8 on
+500, 3 on 441, none on 488; among about 60 PLZ words (FOR, BY, TO, DOWN, WHILE, RETURN, LOOP, ORIF, ...) exactly three
+land on the wanted slots: EXT 471, BY 441, FOR 500. Entered behind the permanent names (the three slots are free in the
+table, no other name moves): the model keeps the commons of chmod, clri, dcheck, file, find, mkstr, pwd, sum, tail,
+whereis and gives `_odes` its slot; real builds with an old cas of that table (tmp/tmp/g7/oldroot2): sdiff
+byte-identical, neqn without bss.c byte-identical (with the table of 1983: 92 bytes differ).
+Then checkall with EXT, BY, FOR: grpck and diff3prog FAIL (diff3prog: `_cline` in front of `_d13`, so 488 is taken by
+the chain through BY's 441; grpck changes with BY alone in the model). Without BY (an old cas with EXT and FOR):
+sdiff, grpck, diff3prog byte-identical; dc with the System III dc.h and -H byte-identical (the table of 1983: 14 bytes
+off), the witness of FOR; neqn without bss.c 16 bytes off (`_keytbl`), so its taken slot is a name of lex.o. A probe of
+the real old cas (names hashing to 394, 395, 441, 442, 488, 489) gives the slots of the model.

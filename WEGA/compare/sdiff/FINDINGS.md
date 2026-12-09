@@ -12,4 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | the code exact; the bss of the original has _odes behind _diffcmd (PLZ slot 518, ours 471): a name the table of as lacks (increment 172) |
+| main | 0x0042 | the code exact; _odes behind _diffcmd in the bss (PLZ slot 518): slot 471 is taken by EXT, one of the two names (EXT, FOR) the table of the PLZ assembler of 1982 had and the /bin/as of WEGA 3.1 lacks (OLDCC.md D17, 2026-12-09) |

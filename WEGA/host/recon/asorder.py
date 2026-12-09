@@ -36,6 +36,9 @@ import sys
 N = 2039
 STEP = 47
 # the names of the permanent table that as enters only with -f (the EPU), first and last name of each range
+# two names the /bin/as of WEGA 3.1 lacks and the PLZ assembler of 1982 had (sdiff, dc; 2026-12-09, OLDCC.md D17),
+# entered behind the permanent names
+OLD_EXTRA = ['EXT', 'FOR']
 EPU_RANGES = [('FABS', 'FLDIQ'), ('FLDTL', 'F7'), ('FEQ', 'FUN'), ('SCON', 'CMPFLG'), ('RN', 'PROJ')]
 DEFAULT_AS = os.path.join(os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or '.', 'bin', 'as')	# WEGA_ROOT: the WEGA 3.1 tree
 
@@ -78,7 +81,7 @@ def permanent(path=DEFAULT_AS, epu=True):
             elif n == skip:
                 skip = None
         names = out
-    return names
+    return names + OLD_EXTRA
 
 
 def build(perm, names):

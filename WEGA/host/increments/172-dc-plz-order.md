@@ -80,16 +80,46 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
   less, so `L187` no longer takes slot 363 of `_putpad`). checkall ALL OK: no other user of these libraries changes.
   For dc, sdiff, neqn: the labels in front of the commons are few (sdiff: L24 only), a shift of the labels does not
   give slot 471.
+- The taken slots (2026-12-09): EXT (471) and FOR (500), PLZ words the /bin/as of WEGA 3.1 lacks (it has DO, OD, IF, FI,
+  REPEAT, EXIT, EXTERNAL, not FOR, BY, TO); of about 60 PLZ words tried, only EXT, FOR and BY (441) hash onto the slots
+  wanted, all three in free slots of the table. In the old cas (plzperm.h) and asorder.py behind the permanent names:
+  EXT and FOR. Real builds: sdiff byte-identical; dc with the System III dc.h and -H byte-identical (14 bytes off with
+  the table of 1983). BY is refuted: with it grpck and diff3prog (checkall) move commons (diff3prog: `_d13` loses 488).
+  neqn without bss.c: with EXT and FOR 16 bytes off (with BY identical), so `_keytbl` needs 441 or 488 taken by a name
+  of lex.o itself (488 must stay free in diff3prog, 441 in grpck: not a name of the table). Open: dc.h of System III
+  and `$(PLZ)` in the tree, neqn and eqn without bss.c (the name of lex.o), ex without exbss.c.
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.
+
+## The PLZ order: what is known (2026-12-09)
+
+- Table: the permanent names of /bin/as, then EXT and FOR (the table of 1982; witnesses sdiff `_odes` on 471, dc
+  `_dummy` on 500 with the System III dc.h). BY (441) is refuted by grpck and diff3prog. A probe of the real old cas
+  (names on 394, 395, 441, 442, 488, 489) gives the slots of asorder.py.
+- Entries: every name of the .s with its first 8 characters, in the order cas enters them, the labels (`L..`, `~L..`)
+  included: a label can take the slot of a global. ccv0 numbers its labels on from one per external declarator (a
+  struct tag none, a function definition two, a string one), so a declaration in front of a function, or a test
+  written with `||` instead of two ifs, moves the labels behind it (zmenu, zmprint: `*ctime()` not declared; cr_put.c
+  of libcurses-v1: two ifs).
+- The compiler writes names the C source does not have: `.extern __fltuse` for code with double; a .s cut from a
+  binary loses them (doprnt 0_3.s).
+- Libraries: the members of the old libraries by v0, v0p and the assembler sources were assembled with -H (oldlibc,
+  oldtermlib, oldcurses); the members shared with /lib/libc.a were not.
+- ld: the symbol table of a program lists the entry symbol first, then every global at its first appearance, module by
+  module (undefined references included); ld allocates the commons in that order.
+- The model can miss what the real cas enters: diff3prog with BY moved `_d13` in a real build where asorder.py showed
+  no change. A rule is decided by real builds (an old cas of the table in a copy of OLDROOT: tmp/tmp/g7/oldroot2,
+  wbin2), not by the model alone.
+- Tools (scratch, tmp/tmp/g7): sim.py (the table of ld from the objects, a choice of -H per module), lab.py (label
+  offsets that give an order), the -H build of src/lib (hbin, H/).
 
 ## Steps
 
 1. When 170 and 160 are done: the conditions of every program with the PLZ order (slots that must be taken or free, as
    for dc and the about 30 places of ex) over all of them; a name of the table takes its slot in every module.
-2. Candidates for slot 500 (dc) and 471 (sdiff): the names of the PLZ assembler and of plzcg/plzsys (their tables), symbols the compiler of
+2. [done 2026-12-09: EXT, FOR] Candidates for slot 500 (dc) and 471 (sdiff): the names of the PLZ assembler and of plzcg/plzsys (their tables), symbols the compiler of
    1982 wrote and ccv0 does not (labels, strings, names of the functions declared in dc.h).
-3. Then dc.h as in System III with -H and ex without exbss.c with -H, or the old order kept with the reason.
+3. Then dc.h as in System III with -H (byte-identical in a real build, 2026-12-09) and ex without exbss.c with -H, or the old order kept with the reason.
 
 ## Decisions
 
@@ -102,3 +132,6 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
 - 2026-12-04: ex2.13recover added (owner): with -H all blocks are exact and 7 bytes (nb) differ because pkill (ex.h) lies in front of nb
   (slot 941 displaced); no source form moves it. src/cmd/ex/exrecbss.c (commons up to nb, then pkill, in the order of the
   original) is the stopgap like exbss.c. Analyse again with all witnesses; then exrecbss.c goes or stays.
+- 2026-12-09: zmenu, zmprint exact (labels of ccv0, the library members with -H); sdiff exact (EXT, FOR in the table of
+  the old cas; BY refuted by checkall); dc with the System III dc.h exact in a real build; neqn without bss.c 16 bytes
+  off (`_keytbl`: a name of lex.o).

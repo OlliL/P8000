@@ -1,6 +1,6 @@
 /*
  * plzperm.h - the permanent names of the symbol table of the PLZ assembler /bin/as, in the order of its data (from 0x413,
- * 441 names, the EPU names among them): the old cas (-DOLD_CAS) enters them first, so that the names of a module take
+ * 441 names, the EPU names among them; two more at the end): the old cas (-DOLD_CAS) enters them first, so that the names of a module take
  * the slots they had in the assembler of the old compilers (host/OLDCC.md D17; host/recon/asorder.py).
  */
 static char *plzperm[] = {
@@ -38,5 +38,7 @@ static char *plzperm[] = {
 	"FLT", "FLE", "FGT", "FGE", "FLU", "FLEU", "FGU", "FGEU", "FORD", "FUN", "DBL", "SGL", "SCON", "PC1", "PC2",
 	"TRAPS", "FFLAGS", "USER", "FOP1", "FOP2", "OUFLG", "INVFLG", "INTFLG", "SYSFLG", "CMPFLG", "INV", "FOV",
 	"UN", "DZ", "INX", "DE", "NAN", "IX", "RN", "RZ", "RP", "RM", "AFF", "PROJ",
+	/* not in the /bin/as of WEGA 3.1: the PLZ assembler of 1982 had them too (sdiff, dc; 2026-12-09) */
+	"EXT", "FOR",
 	0
 };

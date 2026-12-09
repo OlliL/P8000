@@ -85,7 +85,7 @@ stamp() {
 }
 
 # not byte-identical yet: reported, not counted (compare/NAME/findings.json)
-OPEN='usr/bin/sdiff usr/bin/eqn usr/bin/troff usr/bin/nroff usr/bin/awk'
+OPEN='usr/bin/eqn usr/bin/troff usr/bin/nroff usr/bin/awk'
 
 # the snapshot, made once: the files known to git (or the tree of the git commit CHECK_PATCH), the patch CHECK_PATCH applied
 snapshot() {
