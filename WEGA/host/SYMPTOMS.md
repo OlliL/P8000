@@ -747,8 +747,8 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   the original has the common `_environ` (4 bytes, `/lib/scrt0.o`) first there, where the start-up code stores the
   environment (`ldl <<2>>%0000,rr2`); the scrt0 template has `.comm 4,_environ` since 2026-12-05 (yacc; sld had it as
   `spare0`, ps and pstat stay identical). A segment whose data+bss end is not a multiple of 256 where the original's is
-  (yacc segment 1: 0xD0A6 against 0xD100): not solved (sld rounds a size only for -M..t; the bss block running on into
-  the next segment pads the one it leaves in the original only; options and sldo tried 2026-12-09; increment 169).
+  (yacc segment 1: 0xD0A6 against 0xD100): an older sld pads the segment that a bss block (the commons) does not fit
+  behind; sldo (src/cmd/sld, make old) has it as OLD_SLDP, yacc is linked by it (2026-12-09).
 Examples (15, generated): adb printtrace, chkin header, clist main, dcheck main, eqn yyparse, gopt readmems, mkstr
   f0042, more initterm, neqn yyparse, pcat getdict, script main, split main, sum main, talk main, unpack getdict
 

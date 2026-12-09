@@ -379,7 +379,8 @@ option reaches them). Facts:
   goes there, else it gets a segment of its own (the number above all used ones) when it fits into one segment, else it is split
   next-fit from the last segment on. Inside a segment: code, data, bss. A segment is padded by a full or partial 256 (new size =
   `(size | 0xFF) + 1`, at most 0xFFFE), the pad belongs to the last area (bss, else data, else code); the segment made for the bss block is
-  not padded. Not seen the same way in the original: more than one start segment overflowing in combined mode (it writes segment 0xFF
+  not padded (the old sld of yacc 06/83, sldo with OLD_SLDP, pads the segment the bss block did not fit behind, when all
+  blocks are placed). Not seen the same way in the original: more than one start segment overflowing in combined mode (it writes segment 0xFF
   and `_end` = 0), a `-M` that changes between the files with large sections, `-M` with the `:t`/`:b` offsets and the `+file+` lists, `-f`,
   `-A`, `-b`, `-t`: not implemented.
 - **Table.** Entries in the order of the segment numbers; the image is, per segment, its code and then its data (not all code first).

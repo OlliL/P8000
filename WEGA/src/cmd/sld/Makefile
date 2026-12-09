@@ -2,7 +2,8 @@
 #
 #   make link        sld, linked with slibc-v9.a
 #   make old         sldo, an old sld (ldm.c with -DOLD_SLDS: a stack segment of -Ms without contents gets no table
-#                    entry; the header of /lib/gopt); make oldinstall PREFIX=dir puts it to dir/bin/sldo
+#                    entry; the header of /lib/gopt; -DOLD_SLDP: the segment that a bss block does not fit behind is
+#                    padded to 256, the header of /usr/bin/yacc); make oldinstall PREFIX=dir puts it to dir/bin/sldo
 #   make install PREFIX=dir
 #   make clean
 
@@ -39,7 +40,7 @@ sldo: scrt0.o copyname.o dump.o ext.o ld.o ldmo.o printname.o swap.o symbols.o $
 
 ldmo.o: ldm.c ld.h
 	cp ldm.c ldmo.c
-	$(SCC) $(CFLAGS) -DOLD_SLDS -c ldmo.c
+	$(SCC) $(CFLAGS) -DOLD_SLDS -DOLD_SLDP -c ldmo.c
 	rm -f ldmo.c
 
 oldinstall: sldo

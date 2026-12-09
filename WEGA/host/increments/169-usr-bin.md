@@ -38,7 +38,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- exact (2026-12-09): src/cmd/units/units.c, ccv1l (OLD_D62, OLD_D69, OLD_D77), libc-v3 (+ fltioc 0_4 cut from units); init's copy loop with a fourth int (the frame; bincmp had masked it); corpus 15/15
 - [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [x] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3) -- exact: dr.c, put.c, acts.c with the WEGA changes, the shipped cc and libc.a
-- [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
+- [x] yacc (37224, E611; exact 2026-12-09: sccv1 OLD_D80, linked by sldo with OLD_SLDP); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
   y1.c .. y4.c, dextern, files of System III (= Plexus cmd/yacc; no other yacc of the unix-history-archive fits) with the
   WEGA sccsids in src/cmd/yacc, not built yet. Measured on the original: strings packed (an old scc: sccv1 is the
   candidate, 06/83, S-COMP-VERSION); the limits are HUGE with NTERMS 200 and NSTATES 1200 (yacc -v); a third segment of
@@ -60,7 +60,9 @@ The list, in this order. Ticked = worked on, no statement whether exact.
       the files and 64000 bytes of commons) runs on from segment 1 into segment 2; the original pads segment 1 to 0xD100
       at that step, our sld (byte-identical with /bin/sld: alloc_segment pads only a segment it allocates, here segment
       2) does not. Linked again with -Mb1, -Md1, -Mt0, -M1, -Mb2 and with sldo: none pads segment 1 (-Mb2 pads the data
-      of a segment of its own). So an older sld than that of WEGA 3.1, or options not found; open.
+      of a segment of its own). Solved (owner 2026-12-09: build the old sld): sldo with OLD_SLDP (ldm.c ins_block marks
+      the segment a bss block does not fit behind, lay_out pads it to 256 when all blocks are placed); yacc is linked by
+      sldo and byte-identical.
   How it was measured (to go on): build in src/cmd/yacc: `sh ../../lib/libc/nonseg/crt/mkcrt0.sh yacc > scrt0.s; cas -u
   -o scrt0.o scrt0.s; sccv1 -O -I../../head/oldv7 -c y1.c ... y4.c; sld -i -z -e start scrt0.o y1.o y2.o y3.o y4.o LIB -o
   yacc` with LIB = an archive of the LIBv11 list of src/lib/oldslibc/Makefile with malloc/0_4.o for malloc/0_2.o
@@ -296,7 +298,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 - [x] G4 floating point (EPU code), done 2026-12-09: prof and sprof (v0p OLD_D63, OLD_D78, OLD_D79, OLD_D22 forgets the
   register of a compare); units (OLD_D62, OLD_D69, OLD_D77 in v1l; init's frame).
 - [x] G5 sccv1 scratch registers, done 2026-12-09: yacc setup and hideprod by OLD_D80 of sccv1; the code
-  of yacc is byte-identical. Left: the header, data+bss of segment 1 (0xaa86 against 0xaae0, 90 bytes; (c) above, sld).
+  of yacc is byte-identical; the header (segment 1 padded to 256) by sldo with OLD_SLDP.
 - [ ] G6 ccvm frame words: whois (init, setfield, update, oldname, find, setstr: a count of entries in front); the
   register slots of ccvm in nroff (G8) are the same compiler.
 - [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (_odes, a name the table of
