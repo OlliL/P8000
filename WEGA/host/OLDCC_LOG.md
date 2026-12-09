@@ -3432,3 +3432,12 @@ The full matrix (all versions; matrix check: the tables are those of the sources
 takes over part of older switches: OLD_D2G 36 -> 0 (no witness in v0 any more, kept: v0a 30), OLD_D2L 163 -> 99,
 OLD_D2T 106 -> 82, OLD_D2P 15 -> 9, OLD_D2N 27 -> 23; the other versions unchanged but for small moves (ccvm OLD_D1S
 135 -> 136).
+
+## 2026-12-09: OLD_D3KQ refined: eqn move, nrwid (eqn byte-identical)
+
+The tree codgen meets at the `?:` is no longer the statement (the ASSIGN of move holds only the copy of the `?:`, a and
+amt are gone), so the parameters a statement names outside its `?:` are collected in p2compile before codgen
+(d3kqwalk, skipping QUEST). Forgetting all of them behind the `?:`: move exact, nrwid wrong (the original keeps n1, the
+first parameter, in r7 although `printf(.., n1, EFFPS(p), n2)` names it). The first parameter always stays, the second
+unless the statement names it outside the `?:`, and those the `?:` names: every function of eqn exact, the binary
+byte-identical (scratch and tree).

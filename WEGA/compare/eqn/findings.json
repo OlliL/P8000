@@ -548,10 +548,10 @@
    "file": "move.c",
    "orig": "0x213a",
    "size_orig": 214,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: `a = VERT((EFFPS(ps) * 6 * amt) / 100)`: behind the `?:` of EFFPS the original multiplies by amt from its frame home (mult rr2,2(r15)): amt, the second parameter, is forgotten, although OLD_D3KQ keeps the second parameter (bshiftb dir, max j); amt is named in the same statement behind the ?: (OLDCC_LOG.md 2026-12-09)",
+   "note": "exact by OLD_D3KQ of v0 (2026-12-09): behind the ?: of EFFPS the second parameter amt is forgotten because the statement names it outside the ?:; the original multiplies by amt from its frame home (mult rr2,2(r15))",
    "symptoms": [
     "S-REG-RELOAD"
    ]

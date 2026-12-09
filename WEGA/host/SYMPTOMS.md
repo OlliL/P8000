@@ -312,9 +312,9 @@ Remedy:
      integral `if (p1 != 0 && p2 != 0) shift2(p, p1, p2)`: p2 in r5; 2026-12-08).
   9. v1l, `k++` of a parameter (OLD_D76): the register it came in stays known, its copies are forgotten; the original
      tests the old k (acctcom __getrnge, a bug of the original; 2026-12-09).
-  10. v0 behind the `?:` (OLD_D3KQ): the first two parameters and those the `?:` names stay known, the others are
-     forgotten (eqn paren: `rightc` from its home and r5 a scratch register; max, bshiftb, m4; 2026-12-09). Not eqn move:
-     amt, the second parameter, comes from its home there (open).
+  10. v0 behind the `?:` (OLD_D3KQ): the first parameter stays known, the second unless the statement names it outside
+     the `?:` (eqn move: amt from its home), and those the `?:` names; the others are forgotten (eqn paren: `rightc` from
+     its home and r5 a scratch register; max, bshiftb, nrwid, m4; 2026-12-09).
 Examples (102, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, apropos apropos, at makeuday, bcheck chkdict, chkout main, codgen readmems,
   codgen notoff, codgen freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit,

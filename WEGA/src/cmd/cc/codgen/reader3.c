@@ -544,6 +544,44 @@ d3k2first(s)
 			return 1;
 	return 0;
 }
+
+#ifdef OLD_D3KQ
+/* v0: the parameters a statement names outside its ?: (p2compile, before codgen rewrites the tree): behind a ?: the
+   second parameter is forgotten when it is one of them (eqn move), the first stays (eqn nrwid) */
+static struct sym *d3kqout[16];
+static int nd3kqout;
+
+static void
+d3kqwalk(p)
+	register NODE *p;
+{
+	if (p->in.op == QUEST)
+		return;
+	switch optype(p->in.op) {
+	case BITYPE:
+		d3kqwalk(p->in.right);
+	case UTYPE:
+		d3kqwalk(p->in.left);
+		return;
+	}
+	if ((p->in.op == NAME || p->in.op == REG) && p->in.sname && p->in.sname->sclass == PARAM && nd3kqout < 16)
+		d3kqout[nd3kqout++] = p->in.sname;
+}
+
+int
+d3kqforget(s)
+	struct sym *s;
+{
+	register int i;
+
+	if (nparmtab > 0 && parmtab[0].sym == s)
+		return 0;
+	for (i = 0; i < nd3kqout; i++)
+		if (d3kqout[i] == s)
+			return 1;
+	return 0;
+}
+#endif
 #else
 #define D3K2F	2
 #endif
@@ -720,6 +758,10 @@ delay(p)
 	/* look for visible, delayable ++ and -- */
 	deli = 0;
 	delay2(p);
+#ifdef OLD_D3KQ
+	nd3kqout = 0;
+	d3kqwalk(p);
+#endif
 	codgen(p, FOREFF);	/* do what is left */
 #ifdef OLD_D1R
 	ret = 0;	/* no temporary for the value of a return: r2 stays taken while the delayed x++ runs */

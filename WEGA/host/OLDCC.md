@@ -521,11 +521,12 @@ All in codgen.
   codgen notoff (an unused pointer) without a frame home. The libc member doscan 0_5 (atrun) needs v0 without it (innum
   keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/lib/oldlibc/doscan/0_5.s`
   (owner 2026-12-04).
-- v0 (not v0a, v0p) `OLD_D3KQ` (cbranch QUEST, rfreeall): behind the `?:` (its else label) only the first two parameters
-  in the order of the declaration and the parameters the `?:` names stay known in their registers (words and pairs), as
-  `OLD_D3K2` at a label; without it every parameter stays. Witnesses: eqn paren (`leftc` in r7, `rightc` forgotten
-  behind two EFFPS), max (`i>j ? i : j`: j in r6), bshiftb; m4 (a long parameter in rr6). eqn move does not fit: amt,
-  the second parameter, is forgotten there in the original (open, OLDCC_LOG.md 2026-12-09).
+- v0 (not v0a, v0p) `OLD_D3KQ` (codgen QUEST, rfreeall; p2compile, d3kqwalk): behind the `?:` (its else label) the first
+  parameter in the order of the declaration stays known in its register (words and pairs), the second one too unless
+  the statement names it outside its `?:` (collected before codgen rewrites the tree), and every parameter the `?:`
+  names; the others are forgotten. Without it every parameter stays. Witnesses: eqn paren (`leftc` in r7, `rightc`
+  forgotten behind two EFFPS), max (`i>j ? i : j`: j in r6), bshiftb (`dir` stays), move (`EFFPS(ps) * 6 * amt`: amt
+  from its frame home), nrwid (the first parameter stays although the statement names it); m4 (a long parameter in rr6).
 - v0 (not v0a, v0p) `OLD_D2NW` (rnassign): a word register keeps no name after an assignment, to any target (`OLD_D2NS`
   of v0a for globals only), so it counts as plain idle for the next pair: eqn shift2 and bshiftb take rr2 for
   `VERT(...)`, not rr0 and rr6.

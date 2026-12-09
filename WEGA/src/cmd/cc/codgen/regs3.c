@@ -514,6 +514,9 @@ symuse(s)
 #ifdef OLD_D3K2
 int d3k2first();
 int d3k2kept();
+#ifdef OLD_D3KQ
+int d3kqforget();
+#endif
 #endif
 
 /* idle registers go back to the free list (flag 0: only the ones that hold no symbol; 5: v0 OLD_D3K2; 6: v0 OLD_D3KQ) */
@@ -541,8 +544,9 @@ rfreeall(flag)
 			continue;
 #endif
 #ifdef OLD_D3KQ
-		/* v0: behind the ?: the first two parameters and those the ?: names (eqn paren, max, bshiftb) */
-		if (flag == 6 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2kept(n->sym)))
+		/* v0: behind the ?: the first two parameters (the second not when the statement names it outside the ?:) and those
+		   the ?: names (eqn paren, max, bshiftb, move, nrwid) */
+		if (flag == 6 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) && !d3kqforget(n->sym) || d3k2kept(n->sym)))
 			continue;
 #endif
 #endif
