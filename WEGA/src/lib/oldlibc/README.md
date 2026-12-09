@@ -23,7 +23,7 @@ The 13 `.s`, waiting for a compiler or a source form (`host/recon/libc.py fit`, 
 `host/OLDCC_LOG.md`):
 
 - With v1q (size): `doprnt` 0_1.
-- With v0: `doprnt` 0_3 (`_align` exact with `OLD_D3K2`, `_doprnt` open), `ctime` 0_2 (v0 with the `OLD_D2Q` of v0p: `ld r6,0(r15); ldl rr6,@r6` in gmtime, `n` in r6 of ct_numb; rr2 for rr0 in localtime, asctime; the
+- With v0: `doprnt` 0_3 (`_align` exact with `OLD_D3K2`, `_doprnt` open; `.extern __fltuse` as the compiler writes it for code with double, zmprint 2026-12-09), `ctime` 0_2 (v0 with the `OLD_D2Q` of v0p: `ld r6,0(r15); ldl rr6,@r6` in gmtime, `n` in r6 of ct_numb; rr2 for rr0 in localtime, asctime; the
   same ctime is in at, cron, calprog and 12 more).
 - Libc of the passes: `malloc` 0_3 (a parameter reloaded at a label, the order of `q+temp-1`), `cnvt` 0_2 (`-val` of a long
   parameter from memory, one witness), `doprnt` 0_5, 0_7 (`_align` exact with `OLD_D3K2`; `ap = argp` reloads, the order of a double

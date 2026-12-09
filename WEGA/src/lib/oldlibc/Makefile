@@ -194,6 +194,12 @@ CCV1R = ccv1r
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
+# the symbol order of the PLZ assembler (-H of the old cas, OLDCC.md D17) for the members by v0 and v0p and the assembler
+# sources: their objects list their symbols as those of the original (zmenu, zmprint keep their symbol tables;
+# 2026-12-09). The .s by the old cas through ccv0 (it writes NAME.o of NAME.s, the -o of the rules is the same name);
+# the code is that of cas.
+PLZ = -:a-H
+CASH = $(CCV0) $(PLZ) -c
 AR = ar
 
 LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-v6.a ../libc-v7.a ../libc-v8.a ../libc-v9.a ../libc-v10.a ../libc-v11.a ../libc-v12.a ../libc-v13.a ../libc-v14.a ../libc-v15.a ../libc-v16.a ../libc-v17.a ../libc-v18.a
@@ -451,94 +457,94 @@ LIBv18 = rdwr/0_3.o fopen/0_1.o printf/0_3.o doprnt/0_7.o ../libc/build/nonseg/f
 
 # the modules: each directory makes its objects with its own Makefile
 objs:
-	cd toupper ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd puts ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd popen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd ttyslot ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd putpwent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd l64a ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getpwuid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getpass ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getlogin ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd cuserid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd crypt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd a64l ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd abs ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd qsort ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strncat ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getgrgid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd atoi ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd calloc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd cnvt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd ctime ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd data ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd doprnt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd doscan ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd ecvt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd pow10 ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd endopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd errlst ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd times ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd nlist ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd execvp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fdopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd filbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd findiop ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd flsbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fltioc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fputc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fputs ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd freopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fseek ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd ftell ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fgetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd fgets ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getenv ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd gets ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getw ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getgrent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getgrnam ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getpwent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getpwnam ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getopt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd goodmagic ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd index ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd isatty ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd length ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd malloc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd atol ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd l3 ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd mktemp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd open ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd perror ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd printf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd rdwr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd readsym ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd putchar ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd rew ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd rindex ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd getpw ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd execlp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd setbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd sleep ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strcat ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strchr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strcmp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strcpy ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strlen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strncmp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strncpy ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd strrchr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd stty ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd swab ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd swap ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd system ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd ungetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd scanf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd tolower ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd clrerr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
-	cd ttyname ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0)' CCV0P='$(CCV0P)' CAS='$(CAS)' objs
+	cd toupper ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd puts ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd popen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd ttyslot ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd putpwent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd l64a ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getpwuid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getpass ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getlogin ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd cuserid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd crypt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd a64l ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd abs ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd qsort ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strncat ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getgrgid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd atoi ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd calloc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd cnvt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd ctime ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd data ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd doprnt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd doscan ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd ecvt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd pow10 ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd endopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd errlst ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd times ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd nlist ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd execvp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fdopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd filbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd findiop ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd flsbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fltioc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fputc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fputs ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd freopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fseek ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd ftell ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fgetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd fgets ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getenv ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd gets ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getw ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getgrent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getgrnam ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getpwent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getpwnam ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getopt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd goodmagic ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd index ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd isatty ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd length ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd malloc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd atol ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd l3 ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd mktemp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd open ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd perror ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd printf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd rdwr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd readsym ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd putchar ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd rew ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd rindex ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd getpw ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd execlp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd setbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd sleep ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strcat ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strchr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strcmp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strcpy ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strlen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strncmp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strncpy ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd strrchr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd stty ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd swab ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd swap ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd system ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd ungetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd scanf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd tolower ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd clrerr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	cd ttyname ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
 
 clean:
 	rm -f */0_*.o */*.o $(LIBS)

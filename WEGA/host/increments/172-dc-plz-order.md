@@ -23,7 +23,7 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
   objects), the commons of /usr/bin/neqn in place by `-H` alone (`_yyv` behind `_lp`, `_keytbl` behind `_sp`; Known);
   or the measurement that excludes it, and bss.c stays.
 - eqn: the same for src/cmd/text/eqn.d/bss.c (the order of neqn but for `_ebase`, behind `_rfont`).
-- zmenu, zmprint (src/cmd/zmenu): the symbol tables in the order of the original (owner 2026-12-07). Their images are
+- [done 2026-12-09, Known] zmenu, zmprint (src/cmd/zmenu): the symbol tables in the order of the original (owner 2026-12-07). Their images are
   byte-identical and the tables have every entry of the original (names cut to 8 by symcut); the order differs where the
   members of libc-v1 and libtermlib-v1 list their symbols: the original linked members assembled with `-:a-H`. Build
   them so (a copy of the libraries for these two, or the libraries themselves when no member has commons that would move
@@ -72,11 +72,14 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
   names, so they take slots. One name fewer in front of main (`char *getenv(), *getlogin();` without `*ctime()`, the
   code the same) gives zmprint.o and zmenu.o the order of the original symbol table (a label offset of -1 over the whole
   file is one of 25 of 3150 offsets that fit zmprint.o, one of 3 that fit zmenu.o; leaving out getenv or getlogin does
-  not, the place matters). The rest are library members: printf and doprnt of libc-v1 in -H order, and doprnt of the
-  original references `__fltuse` (behind `__atoip`, in front of `__align`), doprnt 0_3.s does not; zmenu: libcurses and
-  libtermlib from `_putpad` on (tmp/tmp/g7: sim.py simulates the table of ld: the entry symbol first, then every global
-  at its first appearance, module by module). For dc, sdiff, neqn: the labels in front of the commons are few (sdiff:
-  L24 only), a shift of the labels does not give slot 471.
+  not, the place matters). The library members (done 2026-12-09, both byte-identical): the members of oldlibc by v0,
+  v0p and the assembler sources with -H (the code unchanged, all 223 objects measured; the shared members of ../libc
+  stay as they are, data.o of /lib/libc.a among them), doprnt 0_3.s with `.extern __fltuse` (the compiler writes it for
+  code with double; the cut had lost it), libtermlib-v1 with -H, and in cr_put.c of libcurses-v1 the WEGA test of plod
+  as two ifs (`if (outline < _win->_begy) goto nondes; if (outcol < _win->_begx) goto nondes;`: the same code, one label
+  less, so `L187` no longer takes slot 363 of `_putpad`). checkall ALL OK: no other user of these libraries changes.
+  For dc, sdiff, neqn: the labels in front of the commons are few (sdiff: L24 only), a shift of the labels does not
+  give slot 471.
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.
 

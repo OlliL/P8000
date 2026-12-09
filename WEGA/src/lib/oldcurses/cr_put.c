@@ -255,7 +255,9 @@ dontcr:
 			if (plodflg)	/* avoid a complex calculation */
 				plodcnt--;
 			else {
-				if (outline < _win->_begy || outcol < _win->_begx)
+				if (outline < _win->_begy)
+					goto nondes;
+				if (outcol < _win->_begx)
 					goto nondes;
 				c = _win->_y[outline-_win->_begy][outcol-_win->_begx];
 				if ((c&_STANDOUT) == (curscr->_flags&_STANDOUT))

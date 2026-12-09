@@ -9,6 +9,8 @@
 #   make clean
 
 CCV0 = ccv0
+# the symbol order of the PLZ assembler (-H of the old cas): zmenu keeps its symbol table (2026-12-09)
+PLZ = -:a-H
 AR = ar
 CFLAGS = -O -DCM_N -DCM_GT -DCM_B -DCM_D
 OBJS = termcap.o tgoto.o tputs.o
@@ -20,11 +22,11 @@ all: ../libtermlib-v1.a
 	$(AR) r $@ $(OBJS)
 
 termcap.o: termcap.c
-	$(CCV0) $(CFLAGS) -c termcap.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c termcap.c
 tgoto.o: tgoto.c
-	$(CCV0) $(CFLAGS) -c tgoto.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c tgoto.c
 tputs.o: tputs.c
-	$(CCV0) $(CFLAGS) -c tputs.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c tputs.c
 
 clean:
 	rm -f ../libtermlib-v1.a $(OBJS)

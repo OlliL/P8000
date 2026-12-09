@@ -3372,3 +3372,17 @@ without `*ctime()` zmprint.o and zmenu.o are in the order of the original; witho
 (ctime is first used in a later function). The image stays byte-identical. The -1 shift does not change the commons
 of chmod, clri, dcheck, file, find, mkstr, pwd, sdiff, sum, tail, whereis (their labels come behind most commons);
 for sdiff no offset near 0 gives `_odes` its slot (only L24 is in front of it).
+
+## 2026-12-09: zmenu, zmprint byte-identical: -H for the library members
+
+A copy of src/lib built with -H everywhere (tmp/tmp/g7/H; wrappers: ccv0, ccv0p with -:a-H, the others -S and the old cas
+-H): the 181 objects of libc nonseg and the 223 of oldlibc keep their code (cnvt 0_3 of ccv1r through the old cas
+excepted, not taken); 64 and 47 change only the order of their symbols. ld's table (tmp/tmp/g7/sim.py): the entry
+symbol first, then every global at its first appearance, module by module. zmprint with libc-v1 all -H: all but
+`__fltuse`, which the original's doprnt lists between `__atoip` and `__align`; ccv0 writes `.extern __fltuse` for code
+with double (measured), doprnt 0_3.s (a cut) had lost it. The shared members of ../libc (49 in libc-v1) stay without -H:
+zmprint is identical either way, and data.o (`__sibuf`, `__sobuf`) is a member of /lib/libc.a. zmenu: libtermlib-v1
+with -H (tputs: `_PC` in front of `_ospeed` now) and cr_put.c of libcurses-v1: `_putpad` (hash 363) behind `__pfast`
+because `L187` of plod held 363; the WEGA test `outline < _win->_begy || outcol < _win->_begx` written as two ifs gives
+the same code and one label less (uniform label offsets that fit: -3, -2, 1, 2; leaving out a declaration in front
+does not). checkall ALL OK with zmenu and zmprint out of OPEN.

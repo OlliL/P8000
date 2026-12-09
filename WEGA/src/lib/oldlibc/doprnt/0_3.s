@@ -1,4 +1,4 @@
-	.extern	__cnvt, __flsbuf, __fegcvt, __length
+	.extern	__cnvt, __flsbuf, __fegcvt, __length, __fltuse
 	.psec
 	.code
 __align::
