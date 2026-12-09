@@ -143,7 +143,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 - `OLD_D14Q`, `OLD_D3`, `OLD_D14L` (shared with v1j), `OLD_D67`, `OLD_D3O` (behind a `||` the idle registers go back: lex
   mn2) and `OLD_D67S` (the switch value stays taken in the dispatch: lex space); no `OLD_D1R` (the value of a return goes
   through a temporary: lex digit, alpha). cparse of v1, the popt of v1r. Driver `ccv1l`, runs `/lib/v1/cparse`,
-  `/lib/v1l/codgen`, `/lib/v1r/popt`. The other switches of v1j have no witness in its modules.
+  `/lib/v1l/codgen`, `/lib/v1r/popt`. `OLD_D62` and `OLD_D69` of v1j too (2026-12-08): units main (D69), convr and init
+  (D62); the other switches of v1j have no witness in its modules.
 - Byte-identical: `/usr/bin/lex` (SCCS 01/14/83, System III lex, liby, libc-v3), `/bin/size` and `/bin/od` (`hd`) (01/14/83,
   libc-v3; before v1 and v1r), the libPW regcmp inside `/bin/regcmp`
   (the source of the libPW member), lib/a1.a of acctcon1 (03/83) and the oldlibc modules fseek 0_3, endopen 0_1, printf 0_1,
@@ -505,7 +506,9 @@ All in codgen.
   copies it first (fixclass).
 - v0 (not v0p, `OLD_D3KC` sets the v0p side): a parameter wanted in its own register (also as the address of a load into it, also the REG that an indirection of a parameter has become: `ldb rl7,@r7`, spell skipv) is taken as it is, no copy (`ld r7,4(r7)`,
   `isatty`: no `ld r2,r7`); otherwise it is copied first (`ld r2,r7; ld r13,2(r2)`); a name in a scratch register is taken only when no lighter one is free (`ld r2,r3; ld r13,2(r2)`, dc 3 places); `&&` and `||` keep long parameters too (fseek); an idle pair
-  that holds a parameter is not taken for a new pair; a parameter whose address is taken is forgotten, so it gets its home (swap); a parameter a statement assigns to or increments or decrements is forgotten at the start of the statement (scalint `p = removc(p,n)`; spell ize `*ep++ = 'e'`: `ep` from its frame home, `lev` stays known); behind a conditional jump the idle registers go back, the known parameters stay.
+  that holds a parameter is not taken for a new pair; not as the left operand of a `+` or `-` that would work on it in
+  place: the sum goes into the register of the parameter by `lda` (neqn setsize `atoi(p+1)`: `lda r7,%0001(r7)`, not
+  `inc r7,#1`; match d3kplus, tshape, allocreg; 2026-12-08); a parameter whose address is taken is forgotten, so it gets its home (swap); a parameter a statement assigns to or increments or decrements is forgotten at the start of the statement (scalint `p = removc(p,n)`; spell ize `*ep++ = 'e'`: `ep` from its frame home, `lev` stays known); behind a conditional jump the idle registers go back, the known parameters stay.
 - v0p `OLD_D3KC`: `regforsym` (`if (s == fpsym1 || s == fpsym2) return symreg(s, off, type);`): the original reloads the long parameter `off` from its frame home behind the `||` (`ldl rr4,0(r15)`), without the switch it is taken from rr2. No source form reloads it (`OLDCC_LOG.md`).
 - v0, v0a (not v0p) `OLD_D3K2` (d3klabel, cbranch): at a label and behind `&&` and `||` only the first two parameters (in
   the order of the declaration) stay known in their registers, the others are forgotten; at a label behind a jump the
@@ -513,7 +516,8 @@ All in codgen.
   frame behind `if (cnt < 0) cnt = 0;`), vdellin (`FLAGS(l)` behind `DL == NOSTR || cnt < 0`), `_align` of the printf of
   ex and of the libc doprnt 0_3, 0_5, 0_7 (stkap stored at the entry, taken from r5 in the else branch); libc fseek 0_2
   (offset, a long second parameter, stays known: the boundary is the first two parameters, not the pair rr6); the
-  bench 135 -> 137. (guess) A table of two places for the parameters known at a jump. v0p keeps the fourth parameter of
+  bench 135 -> 137. Behind `&&` and `||` the parameters the condition itself names stay known too (neqn integral:
+  `if (p1 != 0 && p2 != 0) shift2(p, p1, p2)` passes p2 in r5 as it came; 2026-12-08). (guess) A table of two places for the parameters known at a jump. v0p keeps the fourth parameter of
   codgen notoff (an unused pointer) without a frame home. The libc member doscan 0_5 (atrun) needs v0 without it (innum
   keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/lib/oldlibc/doscan/0_5.s`
   (owner 2026-12-04).
@@ -922,7 +926,8 @@ special case) gives the same bytes on libm; `fr == fl` is the plainer form.
 
 v1 `OLD_D62` (table3.nzcc.c rule 052, table3.szcc.c rule 047a). A float register compared with a memory operand: the
 shipped rule rounds the register first (`fld dbl, f2,f2` before `fcpd f2,mem`), v1 compares it as it is. Witnesses: every
-float compare with memory of libm.a and slibm.a (asin, fmod, hypot, tanh, pow, jn and the rest).
+float compare with memory of libm.a and slibm.a (asin, fmod, hypot, tanh, pow, jn and the rest). v1l too: units convr
+(`p->factor == 0.`), init (`lp->factor != 1.0`).
 
 Neither switch changes a program of v1 that was byte-identical before (checkall).
 
@@ -985,6 +990,7 @@ byte-identical with and without it.
 v1j `OLD_D69` (order3.c): argsort orders the arguments by `su + fsu` instead of `su`, so a float argument that needs a
 register is placed before the words (acctcms print); setasop takes the address of the left side first (`sul > sur`) only
 when the right side needs no float register (acctprc2 enter: `ub[i].ut_cpu[k] += MINT(...)` evaluates the right side first).
+v1l too: units main (`printf("\t/ %e\n", 1./f)`: the double argument first).
 
 ### D70 The register of the assigned name is free at the start of the statement
 

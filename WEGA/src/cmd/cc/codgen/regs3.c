@@ -505,6 +505,7 @@ symuse(s)
 
 #ifdef OLD_D3K2
 int d3k2first();
+int d3k2kept();
 #endif
 
 /* idle registers go back to the free list (flag 0: only the ones that hold no symbol; 5: v0 OLD_D3K2) */
@@ -528,7 +529,7 @@ rfreeall(flag)
 			continue;
 #ifdef OLD_D3K2
 		/* v0: behind && and || only the first two parameters stay known */
-		if (flag == 5 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && d3k2first(n->sym))
+		if (flag == 5 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2kept(n->sym)))
 			continue;
 #endif
 #endif

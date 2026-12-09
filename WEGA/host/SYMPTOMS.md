@@ -297,6 +297,8 @@ Remedy:
      0_2).
   7. vc: a cast of an int parameter loads it from its home: `switch ((unsigned)n)`, `a[(unsigned)sub]` (cas error,
      optim).
+  8. v0 behind `&&`/`||` (OLD_D3K2): only the first two parameters stay known, and those the condition names (neqn
+     integral `if (p1 != 0 && p2 != 0) shift2(p, p1, p2)`: p2 in r5; 2026-12-08).
 Examples (101, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, apropos apropos, at makeuday, bcheck chkdict, chkout main, codgen readmems,
   codgen notoff, codgen freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit,

@@ -35,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (5: a source is in src, nothing built from it yet)
 - [x] xstr (9794, E707); the source is here: src/cmd/xstr.c -- byte-identical (ccv0p, $(PLZ), oldv7, libc-v11 with fseek/ftell behind fgets, 2026-12-05)
-- [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- partial: src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: 7 blocks of floating point code; v1l + OLD_D62 + OLD_D69 (of v1j) leave 3, all in getflt (compare/units/SWITCH_CANDIDATES.md; Decisions)
+- [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- partial: src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: getflt (3 blocks of floating point code; main, convr, init exact by OLD_D62 and OLD_D69 in v1l since 2026-12-08) (compare/units/SWITCH_CANDIDATES.md; Decisions)
 - [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [x] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3) -- exact: dr.c, put.c, acts.c with the WEGA changes, the shipped cc and libc.a
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
@@ -162,8 +162,8 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] sed (16734, E707) -> [V7](#v7) -- exact: System III sed (sed0.c, sed1.c, sed.h with <regexp.h>; V7 has its own RE code and another layout) with the WEGA sccsids 1.2 11/18/83; ccvm, /lib/libc.a, crt0 3.2 11/18/83; the frame words of ccvm by symbol entries: `int rline(), cmp();` in sed0.c (2), two unused structs of 11 members in sed1.c (12 behind <regexp.h>, 12 in front of dosub; S-ODD-FORM); corpus 10/10
 - [x] ctags (18462, E707) -> [3BSD](#3bsd) -- exact: a binary of Zilog (ZEUS 3.21 the same): 3BSD ctags.c 1.2 03/06/83 with -w in the usage, the -u lines of 4BSD and sort, `char line[4096]`, the Fortran branch (isfortran .f/.r, F_funcs, pfnote); ftags.lex 1.1 (no source known: written from the lex tables, the DFA decoded with a script and compared state by state) and yywrap.c 1.1; ccv1 (-I oldv7), libc-v9 with system 0_2 added; lex of the tree in host/tools/wbin.sh; corpus 7/7
 - [x] rmdel (25488, E707) -- exact: a link of rmchg (src/cmd/sccs)
-- [ ] neqn (27314, E711) -> [V7](#v7) -- partial: System III text/neqn.d (e.y and 20 files; pile.c from V7, the System III file is a manual page) with the WEGA sccsids 1.1 07/23/82 in src/cmd/text/neqn.d; ccv0 (oldv7, no -H: bss.c, included by e.y, sets the order of the commons; increment 172), libc-v1, ld -i; `eht[i]-ebase[i & 0177777]` for the difference every compiler here folds to 0 (S-EXPR-FOLD), setfile: label sv: (S-REG-RELOAD); 56 of 58 functions exact (move by OLD_D2MO of codgen, not for r1, 2026-12-07); open: integral, setsize (codgen, 4 bytes each; owner); corpus 18/18
-- [ ] eqn (30016, E711) -> [V7](#v7) -- partial: System III text/eqn.d (its own files, 13 differ from neqn.d) with the WEGA sccsids 1.1 07/23/82 in src/cmd/text/eqn.d; ccv0 (oldv7, no -H: bss.c, included by e.y; increment 172), libc-v1, ld -i; `eht[i]-ebase[i & 0177777]` (S-EXPR-FOLD), `0 - VERT(...)` in bshiftb and shift2, setfile: label sv:; 53 of 58 functions exact (the mult behind `div rr0` in a new pair: OLD_D2MO of codgen, not for r1, 2026-12-07); open: funny, shift2, paren, move, setsize (codgen, register choices; owner); corpus 18/18
+- [x] neqn (27314, E711) -> [V7](#v7) -- exact (2026-12-08: integral by OLD_D3K2 narrowed, setsize by the v0 parameter rule narrowed): System III text/neqn.d (e.y and 20 files; pile.c from V7, the System III file is a manual page) with the WEGA sccsids 1.1 07/23/82 in src/cmd/text/neqn.d; ccv0 (oldv7, no -H: bss.c, included by e.y, sets the order of the commons; increment 172), libc-v1, ld -i; `eht[i]-ebase[i & 0177777]` for the difference every compiler here folds to 0 (S-EXPR-FOLD), setfile: label sv: (S-REG-RELOAD); 56 of 58 functions exact (move by OLD_D2MO of codgen, not for r1, 2026-12-07); integral, setsize exact (2026-12-08); corpus 18/18
+- [ ] eqn (30016, E711) -> [V7](#v7) -- partial: System III text/eqn.d (its own files, 13 differ from neqn.d) with the WEGA sccsids 1.1 07/23/82 in src/cmd/text/eqn.d; ccv0 (oldv7, no -H: bss.c, included by e.y; increment 172), libc-v1, ld -i; `eht[i]-ebase[i & 0177777]` (S-EXPR-FOLD), `0 - VERT(...)` in bshiftb and shift2, setfile: label sv:; 53 of 58 functions exact (the mult behind `div rr0` in a new pair: OLD_D2MO of codgen, not for r1, 2026-12-07); funny (OLD_D2W6 in v0) and setsize (the v0 parameter rule narrowed) exact since 2026-12-08; open: shift2, paren, move (codgen, register choices; owner); corpus 18/18
 - [x] tbl (36424, E711) -> [V7](#v7) -- exact: System III text/tbl.d (t..c and 22 files) with the WEGA sccsids of 11/18/83 in src/cmd/text/tbl.d; ccvm, /lib/libc.a, crt0 3.2 11/18/83, ld -i; makeline: `(char)(a == b)` (S-EXPR-BYTE); corpus 15/15
 - [x] nroffv7 (39066, E711) -> [V7](#v7) -- exact: V7 troff (n1.c ... suftab.c) with the WEGA sccsids in src/cmd/text/roffv7.d, -DNROFF -DBIG=511; WEGA's changes: setret for setjmp, BLKBITS 0, main without register i, j, /usr/lib/termv7, ptinit reads the table as an s.out file (compare/nroffv7/SYSIII.md); ccvm, /lib/libc.a, crt0 3.2 09/20/83, ld -i; corpus 14/14
 - [x] troffv7 (42446, E711) -> [V7](#v7) -- exact: the same sources with t6.c, t10.c, tab3.c, without NROFF and BIG, ni.c 1.2; casefp: struct s_exec and an lseek to 26 (quirk: the font tables lie at 40); ccvm, libc-v9, crt0 3.2 09/09/83, ld -i; corpus 13/13
@@ -286,8 +286,8 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   - [x] m4 lookup (2026-12-08: `st:` in front of the first statement, str from its frame home).
   - [x] vnews and vls (2026-12-08: vls getwd by OLD_D66 narrowed, wsavescrn by the new v0 switch OLD_D2WS).
   - [x] bcheck (2026-12-08: chkdict, tstbit; the frames of check, chkdict, chkindex).
-  - acctcom (ccv1: __getrnge, the stale k in r5, 2 bytes; a v1 switch, owner).
-  - neqn (ccv0: integral, setsize, 4 bytes each).
+  - acctcom (ccv1: __getrnge, the stale k in r5, 2 bytes): a bug of the original compiler, one witness in all originals (scan 2026-12-08); a switch needs the owner's exception.
+  - [x] neqn (2026-12-08: integral, setsize by narrowed v0 rules).
 - [ ] G4 floating point (EPU code): prof (four places of main), sprof (the same three places, derived from prof), units
   (getflt; main, convr, init by OLD_D62 and OLD_D69 of v1j: the owner's decision in Decisions). prof and sprof together.
 - [ ] G5 sccv1 scratch registers: yacc setup and hideprod (S-REG-SCRATCH, 13 bytes; the only sccv1 program here).
@@ -296,7 +296,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 - [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (_odes, a name the table of
   asorder lacks), zmenu and zmprint (the order of the symbol entries), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
   order of the commons); quot done (2026-12-08: an unreferenced int behind nfiles). Worked on with 172; the code of these programs is not touched by it.
-- [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (funny, shift2, paren, move, setsize),
+- [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (shift2, paren, move; funny, setsize done 2026-12-08),
   awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (11 functions), nroff (41 functions: K1..K3). The
   smaller first; what G3 finds is tried here.
 
@@ -304,7 +304,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 
 - superseded (2026-12-08: exact is the goal, G1), error: no libc of its own (owner 2026-12-06): error stays partial on libc-v16 (index behind strlen as
   init needs it; error's original has it in front of strcat).
-- open (2026-12-05), units: v1l (the compiler of its day, lex) with OLD_D62 and OLD_D69 of v1j makes main, convr, init
+- done (2026-12-08, the owner's night rules: existing switches), units: v1l (the compiler of its day, lex) with OLD_D62 and OLD_D69 of v1j makes main, convr, init
   exact (measured one by one in a copy of the codgen; compare/units/SWITCH_CANDIDATES.md, OLDCC_LOG.md). Take them
   into v1l? (`oldcc.sh matrix ccv1l` and checkall then.) getflt stays open in any case.
 - open (2026-12-05), yacc: (a) the library: a new slibc-vN = slibc-v11 with malloc 0_4 (cut from yacc) in place of

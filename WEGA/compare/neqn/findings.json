@@ -144,10 +144,10 @@
    "file": "integral.c",
    "orig": "0x0d3e",
    "size_orig": 102,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: behind `p1 != 0 && p2 != 0` the original passes p2 in r5 as it came, ccv0 loads it again from its frame home (ld r5,0(r15), 4 bytes more); typed parameters, `p1 && p2`, the negated ||, braces do not change it; only gotos in place of the && do (not taken). A codgen question (owner).",
+   "note": "behind `p1 != 0 && p2 != 0` p2 stays in r5 as in the original: OLD_D3K2 keeps the parameters the condition names (2026-12-08; before ccv0 reloaded it from its frame home). Source forms tried before: typed parameters, `p1 && p2`, the negated ||, braces.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
@@ -634,10 +634,10 @@
    "file": "size.c",
    "orig": "0x2bd8",
    "size_orig": 90,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: `atoi(p+1)`: the original has lda r7,1(r7), ccv0 inc r7,#1 (4 bytes, twice); &p[1], 1+p, casts, char p[] give inc, a register p gives lda r7,1(r14). A codgen question (owner).",
+   "note": "`atoi(p+1)`: lda r7,1(r7) as the original, by the v0 rule that a parameter is no scratch register as the left operand of + or - (allocreg gives the sum its register; 2026-12-08). Tried before: &p[1], 1+p, casts, char p[] (inc), a register p (lda r7,1(r14)).",
    "symptoms": [
     "S-COMP-SWITCH"
    ]

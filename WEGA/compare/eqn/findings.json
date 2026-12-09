@@ -134,10 +134,10 @@
    "file": "funny.c",
    "orig": "0x0db6",
    "size_orig": 276,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: `eht[yyval] = VERT((ps+5)*6 - (ps*6*2)/10)`: the original divides `(ps*6*2)/10` in rr6 (ld r7,r1; exts rr6; div rr6,#10; sub r3,r7), ccv0 in rr4 (rr0 and rr2 are taken; OLD_D2W6 asks rr6 only when both count as taken). A codgen question (owner).",
+   "note": "`eht[yyval] = VERT((ps+5)*6 - (ps*6*2)/10)`: the division in rr6 as the original, by OLD_D2W6 in v0 (2026-12-08; before rr4).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -644,10 +644,10 @@
    "file": "size.c",
    "orig": "0x3272",
    "size_orig": 90,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: `atoi(p+1)`: the original has lda r7,1(r7), ccv0 inc r7,#1 (4 bytes, twice); as neqn setsize. A codgen question (owner).",
+   "note": "`atoi(p+1)`: lda r7,1(r7) as the original, by the v0 rule that a parameter is no scratch register as the left operand of + or - (2026-12-08); as neqn setsize.",
    "symptoms": [
     "S-COMP-SWITCH"
    ]

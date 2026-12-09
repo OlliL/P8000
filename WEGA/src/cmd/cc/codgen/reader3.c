@@ -490,6 +490,36 @@ extern int d3k2dead;
 
 /* v0: is s one of the first two parameters in the order of the declaration (parmtab, OLD_D4O); only those stay known
    in their registers at a label and behind && and || (ex vdellin, vreplace, _align; libc fseek 0_2, doprnt) */
+struct sym *d3k2keep[16];	/* the parameters named in the condition of an && or ||: they stay known behind it (neqn integral) */
+int nd3k2keep;
+
+static void
+d3k2mark(p)
+	register NODE *p;
+{
+	switch optype(p->in.op) {
+	case BITYPE:
+		d3k2mark(p->in.right);
+	case UTYPE:
+		d3k2mark(p->in.left);
+		return;
+	}
+	if ((p->in.op == NAME || p->in.op == REG) && p->in.sname && p->in.sname->sclass == PARAM && nd3k2keep < 16)
+		d3k2keep[nd3k2keep++] = p->in.sname;
+}
+
+int
+d3k2kept(s)
+	struct sym *s;
+{
+	register int i;
+
+	for (i = 0; i < nd3k2keep; i++)
+		if (d3k2keep[i] == s)
+			return 1;
+	return 0;
+}
+
 int
 d3k2first(s)
 	struct sym *s;
@@ -1680,6 +1710,9 @@ cbranch(p, true, false)
 		reclaim(p, RNULL, 0);
 		return;
 	case ANDAND:
+#ifdef OLD_D3K2
+		{ int d3k2n = nd3k2keep; d3k2mark(p);
+#endif
 #ifdef OLD_D3W
 		d3depth++;
 #endif
@@ -1700,8 +1733,14 @@ cbranch(p, true, false)
 		rfreeall(1);
 #endif
 #endif
+#ifdef OLD_D3K2
+		nd3k2keep = d3k2n; }
+#endif
 		return;
 	case OROR:
+#ifdef OLD_D3K2
+		{ int d3k2n = nd3k2keep; d3k2mark(p);
+#endif
 #ifdef OLD_D3W
 		d3depth++;
 #endif
@@ -1724,6 +1763,9 @@ cbranch(p, true, false)
 #else
 		rfreeall(1);
 #endif
+#endif
+#ifdef OLD_D3K2
+		nd3k2keep = d3k2n; }
 #endif
 		return;
 	case COMOP:

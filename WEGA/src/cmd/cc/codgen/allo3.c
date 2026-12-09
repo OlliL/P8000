@@ -379,6 +379,13 @@ allocreg(p, cookie)
 	if (r == -1)
 #endif
 	r = cls == RCWORD && (p->in.op == UNARY MUL || p->in.op == OREG) ? freereg(p, want, cookie) : -1;	/* a load through a pointer: its register */
+#if defined(OLD_D3K) && !defined(OLD_D3KC)
+	/* v0: the sum of a parameter and a constant wanted in the register of the parameter goes there (neqn setsize
+	   `atoi(p+1)`: lda r7,1(r7)); the parameter is not worked on in place (tshape) */
+	if (r == -1 && cls == RCWORD && (p->in.op == PLUS || p->in.op == MINUS) && want >= 0 && p->in.left->in.op == REG &&
+	    p->in.left->tn.rval == want && p->in.left->in.sname && p->in.left->in.sname->sclass == PARAM)
+		r = freereg(p, want, cookie);
+#endif
 #ifdef OLD_D2V
 	if (r != -1 && want == -1 && r < R8 && !d2vfirst(r)) {
 #if defined(OLD_D2R) && defined(SEG)

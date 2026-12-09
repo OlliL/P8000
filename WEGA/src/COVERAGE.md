@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 127 | 14 | 1 | 0 | 3 |
+| [usr/bin](#usr-bin) | 145 | 128 | 13 | 1 | 0 | 3 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1169 | 14 | 1 | 1 | 12 |
+| **all** | 1197 | 1170 | 13 | 1 | 1 | 12 |
 
 <a id="root"></a>
 ## root
@@ -349,7 +349,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/mmchek` | binary E711 | `src/cmd/text/mmchek` | exact | cc | libc-v8.a |
 | `usr/bin/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |
 | `usr/bin/mvt` | text | `src/cmd` | exact | cc | libc.a |
-| `usr/bin/neqn` | binary E711 | `src/cmd/text/neqn.d` | partial | ccv0 | libc-v1.a |
+| `usr/bin/neqn` | binary E711 | `src/cmd/text/neqn.d` | exact | ccv0 | libc-v1.a |
 | `usr/bin/news` | binary E707 | `src/cmd/news` | exact | cc | libc.a |
 | `usr/bin/nq` | binary E711 | `src/cmd/queuer` | exact | ccvq | none |
 | `usr/bin/nroff` | binary E711 | `src/cmd/text/roff.d` | partial | ccvm | libc-v9.a |

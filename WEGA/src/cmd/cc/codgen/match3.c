@@ -54,6 +54,10 @@ char *ocnames[] = {
 
 #define SCONV	110
 
+#if defined(OLD_D3K) && !defined(OLD_D3KC)
+int d3kplus;	/* match: the left operand of a + or - is tested (tshape) */
+#endif
+
 /* does the node p fit the shape? */
 int
 tshape(p, shape)
@@ -101,7 +105,10 @@ tshape(p, shape)
 #ifdef OLD_D3KC
 		if (istreg(p->tn.rval) && !(p->in.sname && p->in.sname->sclass == PARAM))
 #else
-		if (istreg(p->tn.rval) && !(p->in.sname && p->in.sname->sclass == PARAM && (p->in.rall & ~MUSTDO) != p->tn.rval))
+		/* wanted in its own register: not a scratch one as the left operand of a + or - worked on in place (d3kplus:
+		   neqn setsize `atoi(p+1)`: lda r7,1(r7), not inc r7,#1; an address (SAREG too) or the whole argument (MUSTDO) is) */
+		if (istreg(p->tn.rval) && !(p->in.sname && p->in.sname->sclass == PARAM && ((p->in.rall & ~MUSTDO) != p->tn.rval ||
+		    d3kplus && !((shape & SAREG) || (p->in.rall & MUSTDO)))))
 #endif
 #else
 		if istreg(p->tn.rval)
@@ -332,8 +339,17 @@ cand:
 		if (!(q->visit & cookie))
 			goto next;
 		l = r = getlr(p, 'L');
+#if defined(OLD_D3K) && !defined(OLD_D3KC)
+		d3kplus = p->in.op == PLUS || p->in.op == MINUS;
+		if (!tshape(r, q->lshape)) {
+			d3kplus = 0;
+			goto next;
+		}
+		d3kplus = 0;
+#else
 		if (!tshape(r, q->lshape))
 			goto next;
+#endif
 		if (!ttype(r->in.type, q->ltype))
 			goto next;
 #ifdef OLD_D10

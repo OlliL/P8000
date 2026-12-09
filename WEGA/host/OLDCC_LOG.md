@@ -3262,3 +3262,38 @@ checkall -b with the patch ALL OK; the v0 bench unchanged (169 of 175, 128 lines
 only. The owner took it. zmprint is still not byte-identical: the order of its symbol entries (as zmenu, G7) was
 open already before (the 169 entry said otherwise).
 
+## 2026-12-08 (night): neqn exact (D3K2 and D3K narrowed), units main/convr/init (D62, D69 in v1l)
+
+neqn integral: behind `p1 != 0 && p2 != 0` OLD_D3K2 forgot p2 (the third parameter); the original passes it in r5. Rule:
+the parameters the condition of the && or || names stay known too (reader3.c d3k2mark, d3k2kept). checkall -b with it
+alone ALL OK. neqn setsize `atoi(p+1)` with p in r7: v0 took the parameter as a scratch register (inc r7,#1); the
+original computes lda r7,1(r7). First try (tshape: no scratch for a pure STAREG request) broke vnews and vls (`extsb r7`
+of a char parameter); kept only for the left operand of + and - (match sets d3kplus), and allocreg gives the sum the
+register of the parameter (freereg). neqn byte-identical. v1l: OLD_D62 and OLD_D69 of v1j (the open decision of
+2026-12-05, taken under the owner's night rules): units main, convr, init exact; getflt keeps 3 blocks (d*10. first,
+the value of getflt() kept in f0: no switch found). checkall -b with all of it ALL OK; the v0 bench unchanged.
+acctcom __getrnge: a bug of the original compiler (k stale in r5 behind the inc of its home), one witness in every
+original binary (scan), no switch. prof, sprof (ccv0p): of the float switches of v1j only OLD_D63 changes them
+(prof 8 -> 7, sprof 4 -> 3 blocks), the others nothing, alone or with D63.
+
+## 2026-12-08 (night): whois, the vm words by headers (measured, not taken)
+
+Real builds (tmp/tmp/g3/wh.sh: masked blocks per function). Base 12 blocks (find, init, oldname, setfield, setstr,
+update). Unused headers behind <sys/lockblk.h>: <sys/types.h> + <sys/stat.h> 10 (update right); + <pwd.h> + <grp.h> 8
+(setfield, update right); + <sys/dir.h> 6 (init, setfield, update right; left: oldname one word too many, find one too
+few, setstr two too few). 9 `extern int` in front of oldname on top of that: 4 (find right); no count in front of
+oldname changes oldname itself; oldname without `d` (copy(buf, dirname(path))) and 8 orders of its declarations: no
+change. Not taken into the source: five unused headers and no full fit.
+
+## 2026-12-08 (night): eqn after the narrowings; OLD_D2W6 in v0 trades funny for paren
+
+eqn (checkall -b of the night): funny (OLD_D2W6 in v0) and setsize (the parameter rule) exact; left: move, paren,
+shift2. v0 without OLD_D2W6 (a copy of the codgen): funny divides in rr4 (wrong) but paren `ld r5,r3; exts rr4; div
+rr4,r1` as the original; with it paren takes rr6. Both have rr0 and rr2 taken; funny divides by a constant (#10), paren
+by r1. paren stays open anyway (leftc from its frame home). A narrowing of OLD_D2W6 needs a reason beyond these two.
+
+
+The narrowing tried (not taken): OLD_D2W6 in v0 not for a division by a register (`d2w6reg` in allo3.c, read by
+regallo3.c; tmp/tmp/g3/d2w6reg.diff) makes funny and the division of paren as the original, but `checkall -b` fails
+on lib/codgen and lib/scodgen (built by v0): a division by a register there wants rr6. The register rule of a
+division is not the kind of its divisor; OLD_D2W6 in v0 stays as committed.

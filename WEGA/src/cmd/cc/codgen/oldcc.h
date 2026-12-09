@@ -10,11 +10,11 @@
 #define OLD_D14Q	/* the value of a ?: through a temporary of the parameter area */
 #define OLD_D3		/* the registers at the join label of && and || keep their contents */
 #define OLD_D14L	/* the value of && and || through a temporary */
+#define OLD_D62		/* a float compare with memory without rounding (v1l: units convr, init) */
+#define OLD_D69		/* a float argument and a float right side first (v1l: units main) */
 #ifdef OLD_V1J
 #define OLD_D1R		/* no temporary for the value of a return */
 #define OLD_D63		/* a float widened to double stays a conversion */
-#define OLD_D62		/* a float compare with memory without rounding */
-#define OLD_D69		/* a float argument and a float right side first */
 #define OLD_D70		/* the register of the name a statement assigns to is free at its start */
 #define OLD_D72		/* no save of rr4 for its own left operand */
 #define OLD_D73		/* the temporaries lie behind the stack part of the arguments */
