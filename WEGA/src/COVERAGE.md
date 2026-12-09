@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 110 | 0 | 0 | 0 | 1 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
-| [usr/bin](#usr-bin) | 145 | 128 | 13 | 1 | 0 | 3 |
+| [usr/bin](#usr-bin) | 145 | 138 | 3 | 1 | 0 | 3 |
 | [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1170 | 13 | 1 | 1 | 12 |
+| **all** | 1197 | 1180 | 3 | 1 | 1 | 12 |
 
 <a id="root"></a>
 ## root
@@ -272,7 +272,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 |---|---|---|---|---|---|
 | `usr/bin/LOAD` | binary E707 | `src/cmd/comm.d` | exact | ccv0 | libc.a |
 | `usr/bin/SEND` | binary E707 | `src/cmd/comm.d` | exact | ccv0 | libc-v1.a |
-| `usr/bin/acctcom` | binary E707 | `src/cmd/acct` | partial | - | - |
+| `usr/bin/acctcom` | binary E707 | `src/cmd/acct` | exact | ccv1 | a1.a, libc-v4.a |
 | `usr/bin/admin` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/apropos` | binary E707 | `src/cmd/apropos.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/at` | binary E707 | `src/cmd/at.c` | exact | ccv0 | libc-v11.a |
@@ -317,7 +317,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/dosmkdir` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
 | `usr/bin/dosrm` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
 | `usr/bin/dosrmdir` | binary E707 | `src/cmd/doscopy` | exact | cc | libc.a |
-| `usr/bin/eqn` | binary E711 | `src/cmd/text/eqn.d` | partial | ccv0 | libc-v1.a |
+| `usr/bin/eqn` | binary E711 | `src/cmd/text/eqn.d` | exact | ccv0 | libc-v1.a |
 | `usr/bin/error` | binary E707 | `src/cmd/error` | exact | ccv1p | libc-v16.a |
 | `usr/bin/expand` | binary E707 | `src/cmd/expand.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/expr` | binary E707 | `src/cmd/expr.y` | exact | ccvm | libc.a |
@@ -363,7 +363,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/plz` | binary E707 | - | todo | D12 old, D1 loose | - |
 | `usr/bin/plzcg` | binary E711 | `src/cmd/plzcg` | source | - | - |
 | `usr/bin/plzsys` | binary E711 | - | todo | D12 new?, D1 - | - |
-| `usr/bin/prof` | binary E707 | `src/cmd/prof.c` | partial | ccv0p | libc-v1.a |
+| `usr/bin/prof` | binary E707 | `src/cmd/prof.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/prs` | binary E707 | `src/cmd/sccs` | exact | ccv1p | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/ptx` | binary E707 | `src/cmd/ptx.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/pwck` | binary E707 | `src/cmd/pwck.c` | exact | ccv0 | libc-v1.a |
@@ -375,13 +375,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/sact` | binary E707 | `src/cmd/sccs` | exact | - | - |
 | `usr/bin/sccsdiff` | text | `src/cmd/sccs` | exact | - | - |
 | `usr/bin/script` | binary E707 | `src/cmd/script.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/sdiff` | binary E707 | `src/cmd/sdiff.c` | partial | ccv0 | libc-v1.a |
+| `usr/bin/sdiff` | binary E707 | `src/cmd/sdiff.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/sed` | binary E707 | `src/cmd/sed` | exact | ccvm | libc.a |
 | `usr/bin/spell` | text | `src/cmd/spell.sh` | exact | - | - |
 | `usr/bin/spellin` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
 | `usr/bin/spellout` | binary E707 | `src/cmd/spell` | exact | ccv0 | libc-v1.a |
 | `usr/bin/split` | binary E707 | `src/cmd/split.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/sprof` | binary E707 | `src/cmd/sprof.c` | partial | ccv0p | libc-v11.a |
+| `usr/bin/sprof` | binary E707 | `src/cmd/sprof.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/str` | binary E707 | `src/cmd/problems` | exact | cc | libc-v12.a |
 | `usr/bin/strings` | binary E707 | `src/cmd/strings.c` | exact | ccvm | libc.a |
 | `usr/bin/strip` | binary E707 | `src/cmd/strip.c` | exact | ccv1 | libc-v4.a |
@@ -398,7 +398,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/uimage` | binary E707 | - | todo | D12 old, D1 tight | - |
 | `usr/bin/unget` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/uniq` | binary E707 | `src/cmd/uniq.c` | exact | ccvm | libc.a |
-| `usr/bin/units` | binary E707 | `src/cmd/units` | partial | ccv1l | libc-v3.a |
+| `usr/bin/units` | binary E707 | `src/cmd/units` | exact | ccv1l | libc-v3.a |
 | `usr/bin/unpack` | binary E707 | `src/cmd/unpack.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/users` | binary E707 | `src/cmd/users.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/val` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
@@ -408,13 +408,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/what` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW.a |
 | `usr/bin/whatis` | binary E707 | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/whoami` | binary E707 | `src/cmd/whoami.c` | exact | ccvm | libc.a |
-| `usr/bin/whois` | binary E707 | `src/cmd/whois.c` | partial | ccvm | libc.a |
+| `usr/bin/whois` | binary E707 | `src/cmd/whois.c` | exact | ccvm | libc.a |
 | `usr/bin/xargs` | binary E707 | `src/cmd/xargs.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/xq` | binary E711 | `src/cmd/queuer` | exact | ccvq | none |
 | `usr/bin/xstr` | binary E707 | `src/cmd/xstr.c` | exact | ccv0p | libc-v11.a |
-| `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | partial | - | slibc-v13.a |
-| `usr/bin/zmenu` | binary E711 | `src/cmd/zmenu` | partial | ccv0 | libcurses-v1.a |
-| `usr/bin/zmprint` | binary E711 | `src/cmd/zmenu` | partial | ccv0 | libc-v1.a |
+| `usr/bin/yacc` | binary E611 | `src/cmd/yacc` | exact | cas, sccv1 | slibc-v13.a |
+| `usr/bin/zmenu` | binary E711 | `src/cmd/zmenu` | exact | ccv0 | libcurses-v1.a |
+| `usr/bin/zmprint` | binary E711 | `src/cmd/zmenu` | exact | ccv0 | libc-v1.a |
 
 <a id="usr-lib"></a>
 ## usr/lib
