@@ -1,5 +1,5 @@
 {
- "commit": "e278dfdf",
+ "commit": "c8b4d834",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -519,8 +519,9 @@
   },
   "src/cmd/whois.o": {
    "OLD_D1S": {
-    "_setstr": 4,
-    "_update": 20
+    "_init": 9,
+    "_setfield": 18,
+    "_setstr": 4
    }
   }
  },

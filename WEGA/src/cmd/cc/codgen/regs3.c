@@ -516,7 +516,7 @@ int d3k2first();
 int d3k2kept();
 #endif
 
-/* idle registers go back to the free list (flag 0: only the ones that hold no symbol; 5: v0 OLD_D3K2) */
+/* idle registers go back to the free list (flag 0: only the ones that hold no symbol; 5: v0 OLD_D3K2; 6: v0 OLD_D3KQ) */
 void
 rfreeall(flag)
 	int flag;
@@ -538,6 +538,11 @@ rfreeall(flag)
 #ifdef OLD_D3K2
 		/* v0: behind && and || only the first two parameters stay known */
 		if (flag == 5 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2kept(n->sym)))
+			continue;
+#endif
+#ifdef OLD_D3KQ
+		/* v0: behind the ?: the first two parameters and those the ?: names (eqn paren, max, bshiftb) */
+		if (flag == 6 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2kept(n->sym)))
 			continue;
 #endif
 #endif
@@ -600,6 +605,13 @@ rnassign(p1, p2)
 #endif
 		a->sym = p2->in.sname;
 		a->off = p2->tn.lval;
+#ifdef OLD_D2NW
+		/* v0: a word register keeps no name after an assignment (eqn shift2, bshiftb) */
+		if (a->cls == RCWORD) {
+			a->sym = 0;
+			a->off = 0;
+		}
+#endif
 #ifdef OLD_D2NS
 		/* v0a: a word stored to a global is not remembered in its register (ex vopen WTOP = p; WBOT - WTOP: sub r2,_WTOP) */
 		if (p2->in.op == NAME && a->cls == RCWORD) {

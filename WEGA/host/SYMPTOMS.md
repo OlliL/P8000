@@ -273,6 +273,9 @@ Remedy, in this order:
   11. rr4 against rr6 for a word that splits a pair (v0): a word request with r0 .. r3 busy and rr4, rr6 free takes r4 or
      r5 here, r6 or r7 in the original (libscreen-v1 wsavescrn `ld r6,%0012(r6)`). About 144 source forms, loops,
      parameter orders and file orders without change; v0 `OLD_D2WS` (getreg, d2vfirst; not in the dispatch of a switch, gswitch: that one keeps rr4).
+  12. rr0 and rr6 against rr2 for a new pair right behind a store (v0): the original keeps no name in a word register after
+     an assignment, so the register of the stored value is plain idle and rr2 is taken (eqn shift2, bshiftb `VERT(...)`);
+     v0 `OLD_D2NW` (rnassign; v0a has it for globals only, `OLD_D2NS`; 2026-12-09).
 Examples (81, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
   makeuday, awk relop, awk assign, awk instat, cas opmatch, cas symtype, cas asmword, chkin readchk, chkin apply, chkout
   wfprintf, chkout readchk, chkout getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn shift2, gopt asgfold,
@@ -309,19 +312,22 @@ Remedy:
      integral `if (p1 != 0 && p2 != 0) shift2(p, p1, p2)`: p2 in r5; 2026-12-08).
   9. v1l, `k++` of a parameter (OLD_D76): the register it came in stays known, its copies are forgotten; the original
      tests the old k (acctcom __getrnge, a bug of the original; 2026-12-09).
-Examples (101, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
+  10. v0 behind the `?:` (OLD_D3KQ): the first two parameters and those the `?:` names stay known, the others are
+     forgotten (eqn paren: `rightc` from its home and r5 a scratch register; max, bshiftb, m4; 2026-12-09). Not eqn move:
+     amt, the second parameter, comes from its home there (open).
+Examples (102, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, apropos apropos, at makeuday, bcheck chkdict, chkout main, codgen readmems,
   codgen notoff, codgen freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit,
-  cpp slookup, cpp subst, crpost get, dd main, eqn setfile, eqn move, eqn paren, ex2.13preserve mknext, ex2.13preserve
-  notify, getNAME getfrom, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash, gopt
-  mkleaf, gopt aliasm, gopt testbit, gopt checkops, gopt initaffect, gopt initallist, gopt addallist, gopt deledge, gopt
-  mkdomtree, gopt domspace, gopt islive, gopt vnumber, gopt canopt, gopt qmkstore, gopt clropt, gopt fillindvar, gopt
-  chklpdefs, gopt buildgraph, gopt setedges, gopt canshare, ld chk_ranlib, lp main, lp sitefile, lp_ban main, lp_ban
-  sitefile, m4 lookup, mkstr f0042, neqn integral, neqn setfile, scodgen readmems, scodgen notoff, scodgen freeparm,
-  scodgen rclass, scodgen rwprint, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib, spellprog
-  s, spellprog an, spellprog ize, spellprog y_to_e, spellprog ily, spellprog bility, spellprog skipv, troff mesg, troff
-  hseg, troff findr, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont, troff setfield,
-  upost get, vls readdir, vls makename, vnews print_item, whatis whatis, whois getline, whois setstr
+  cpp slookup, cpp subst, crpost get, dd main, eqn setfile, eqn move, eqn paren, eqn shift2, ex2.13preserve mknext,
+  ex2.13preserve notify, getNAME getfrom, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt
+  mkhash, gopt mkleaf, gopt aliasm, gopt testbit, gopt checkops, gopt initaffect, gopt initallist, gopt addallist, gopt
+  deledge, gopt mkdomtree, gopt domspace, gopt islive, gopt vnumber, gopt canopt, gopt qmkstore, gopt clropt, gopt
+  fillindvar, gopt chklpdefs, gopt buildgraph, gopt setedges, gopt canshare, ld chk_ranlib, lp main, lp sitefile, lp_ban
+  main, lp_ban sitefile, m4 lookup, mkstr f0042, neqn integral, neqn setfile, scodgen readmems, scodgen notoff, scodgen
+  freeparm, scodgen rclass, scodgen rwprint, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib,
+  spellprog s, spellprog an, spellprog ize, spellprog y_to_e, spellprog ily, spellprog bility, spellprog skipv, troff
+  mesg, troff hseg, troff findr, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont, troff
+  setfield, upost get, vls readdir, vls makename, vnews print_item, whatis whatis, whois getline, whois setstr
 
 <a id="expressions"></a>
 ## Expressions

@@ -1,5 +1,5 @@
 {
- "commit": "e278dfdf",
+ "commit": "c8b4d834",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ps/kpa.o": {
@@ -128,7 +128,7 @@
     "src/cmd/cc/codgen/oldcc.h:44"
    ],
    "same_binary": false,
-   "sources": "69f82772dff60e44aa0fb2362953ae795cdbc627"
+   "sources": "62c3e174c282af15c59426d3ff6070058a863c89"
   },
   "OLD_D25": {
    "builds": [
@@ -161,7 +161,7 @@
     "src/cmd/cc/codgen/oldcc.h:43"
    ],
    "same_binary": false,
-   "sources": "69f82772dff60e44aa0fb2362953ae795cdbc627"
+   "sources": "62c3e174c282af15c59426d3ff6070058a863c89"
   }
  },
  "version": "sccvk"

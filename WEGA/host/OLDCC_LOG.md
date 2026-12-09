@@ -3419,3 +3419,16 @@ Scratch codgen v0 (tmp/tmp/g7/H, OLDROOT copy tmp/tmp/g7/oldroot2, compare tmp/t
   stored word register without its name (as OLD_D2NS of v0a, for every store): shift2 and bshiftb exact.
 - Together (first two + named at `?:`, no name after a word store): every function of eqn exact but move. Not yet
   measured on the other programs of v0 (no checkall, no matrix); the codgen of the tree is unchanged.
+
+## 2026-12-09: v0 OLD_D3KQ and OLD_D2NW (owner: build them in and measure)
+
+The two rules of the entry above as v0 switches (oldcc.h, the block of v0 only). The first checkall (matrix log): m4
+FAIL, `cpl rr6,#0` of a long parameter: OLD_D3KQ had kept words only; with pairs too (as `rfreeall(2)` before) m4 is
+identical again and eqn unchanged. Then: checkall -b ALL OK (no program loses), matrix ccv0: OLD_D3KQ 7 witnesses,
+OLD_D2NW 2; the bench of v0 128 -> 120 differing lines (169 of 175 functions the same before and after); the models
+use ccv0p, whose codgen the switches do not touch. eqn: 57 of 58 functions exact (paren, shift2 by the switches),
+move open.
+The full matrix (all versions; matrix check: the tables are those of the sources): in ccv0 OLD_D2NW 8 witnesses and it
+takes over part of older switches: OLD_D2G 36 -> 0 (no witness in v0 any more, kept: v0a 30), OLD_D2L 163 -> 99,
+OLD_D2T 106 -> 82, OLD_D2P 15 -> 9, OLD_D2N 27 -> 23; the other versions unchanged but for small moves (ccvm OLD_D1S
+135 -> 136).

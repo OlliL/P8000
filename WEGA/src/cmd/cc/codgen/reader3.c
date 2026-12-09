@@ -1057,6 +1057,9 @@ again:
 		p2->in.op = FREE;
 		goto cleanup;
 	case QUEST:
+#ifdef OLD_D3KQ
+		{ int d3kqn = nd3k2keep; d3k2mark(p);	/* the parameters the ?: names stay known behind it */
+#endif
 		cbranch(p1, -1, m = getlab());
 #ifdef OLD_D3W
 		if (d3depth == 0)
@@ -1084,6 +1087,9 @@ again:
 			rfreeall(1);
 			d14qarm(p2->in.right, t, p->in.type);
 			deflab(m1);
+#ifdef OLD_D3KQ
+			nd3k2keep = d3kqn;
+#endif
 			p->in.op = OREG;
 			p->tn.rval = FP;
 			p->tn.lval = t;
@@ -1112,16 +1118,23 @@ again:
 		reclaim(p2->in.left, RNULL, 0);
 		cbgen(0, m1 = getlab(), 'I');
 		deflab(m);
+#ifdef OLD_D3KQ
+		rfreeall(6);	/* v0 OLD_D3KQ: the first two parameters and those the ?: names */
+#else
 #ifdef OLD_D3K
 		rfreeall(2);	/* v0: a parameter stays known in its register */
 #else
 		rfreeall(1);
+#endif
 #endif
 		if (p2->in.type == DOUBLE || p2->in.type == FLOAT)
 			codgen(p2->in.right, INTBREG);
 		else
 			codgen(p2->in.right, INTAREG);
 		deflab(m1);
+#ifdef OLD_D3KQ
+		nd3k2keep = d3kqn; }
+#endif
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = p2->in.right->tn.rval;

@@ -521,6 +521,14 @@ All in codgen.
   codgen notoff (an unused pointer) without a frame home. The libc member doscan 0_5 (atrun) needs v0 without it (innum
   keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/lib/oldlibc/doscan/0_5.s`
   (owner 2026-12-04).
+- v0 (not v0a, v0p) `OLD_D3KQ` (cbranch QUEST, rfreeall): behind the `?:` (its else label) only the first two parameters
+  in the order of the declaration and the parameters the `?:` names stay known in their registers (words and pairs), as
+  `OLD_D3K2` at a label; without it every parameter stays. Witnesses: eqn paren (`leftc` in r7, `rightc` forgotten
+  behind two EFFPS), max (`i>j ? i : j`: j in r6), bshiftb; m4 (a long parameter in rr6). eqn move does not fit: amt,
+  the second parameter, is forgotten there in the original (open, OLDCC_LOG.md 2026-12-09).
+- v0 (not v0a, v0p) `OLD_D2NW` (rnassign): a word register keeps no name after an assignment, to any target (`OLD_D2NS`
+  of v0a for globals only), so it counts as plain idle for the next pair: eqn shift2 and bshiftb take rr2 for
+  `VERT(...)`, not rr0 and rr6.
 - v0, v0a (not v0p) `OLD_D3AR` (argplace): an argument that needs a scratch pair (su > 1) is evaluated in its place also when
   the three register pairs are taken (`regs < 1`); without the switch it goes through a temporary of the frame. Witness: atrun
   main (`sscanf(file, "%2d.%3d.%4d.%2d", &year, &day, &tt, &uniq)`: `lda r2` directly, frame 0x4e). One witness only (owner
