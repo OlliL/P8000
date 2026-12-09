@@ -3338,3 +3338,14 @@ conditions only: 23220 and hideprod unchanged, the AND reaches cbranch's default
 codgen: the node is CCODES behind it). setup: `ld r6,tab(r7)` first by a second switch (the odd index rule of
 OLD_D2R), then r7 by D80 extended to the && chain; with that extension the second switch has no witness (matrix: 0,
 yacc the same without it), so it was taken out. 15 -> 10 -> 8 -> 2 bytes; the 2 left are the header (segment 1 data+bss, 90 bytes: sld, 169 (c)). Corpus 8/8.
+
+## 2026-12-09: whois, the vm words by counts (measured, open)
+
+Strict per-function compare (absolute addresses masked, frame offsets kept; tmp/tmp/g4/wh/ws.sh, gen.py: N dummy
+`extern int` in front of a function or behind the includes). Base 6 functions (init, oldname, find, setfield, setstr,
+update). top=8: init and setfield right (4 left: oldname, find, setstr, update); + 9 in front of oldname: find and
+oldname left; + 2 or 3 in front of find: find right, setfield and setstr wrong again, no count in front of setfield
+helps. oldname: the original has no vm word (frame 10), ccvm two (frame 14; p and q take the blocks of which's two
+parameters); no count in front of oldname (0 .. 24) and no order of its declarations (static buf, d, local extern
+declarations of calloc and dirname) removes them. Not solved by counts: the heap of cparse (OLDCC_REGSLOTS.md, the
+simulation) would have to tell which entries take the two blocks in the original.
