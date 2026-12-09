@@ -1,5 +1,5 @@
 {
- "commit": "66c9fb1f",
+ "commit": "bc3e3c93",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/copyn.o": {
@@ -5750,118 +5750,64 @@
   },
   "src/cmd/text/eqn.d/move.o": {
    "OLD_CAS": {},
-   "OLD_D10": {
-    "_move": 10
-   },
+   "OLD_D10": {},
    "OLD_D12": {
     "(data)": 41
    },
    "OLD_D13": {},
    "OLD_D18": {
-    "_move": 4
+    "_move": 12
    },
    "OLD_D19K": {},
    "OLD_D19P": {},
-   "OLD_D1R": {
-    "_move": 10
-   },
-   "OLD_D2C": {
-    "_move": 10
-   },
+   "OLD_D1R": {},
+   "OLD_D2C": {},
    "OLD_D2F": {
     "_move": 22
    },
-   "OLD_D2G": {
-    "_move": 10
-   },
-   "OLD_D2L": {
-    "_move": 10
-   },
-   "OLD_D2LP": {
-    "_move": 10
-   },
+   "OLD_D2G": {},
+   "OLD_D2L": {},
+   "OLD_D2LP": {},
    "OLD_D2M": {
-    "_move": 16
+    "_move": 15
    },
    "OLD_D2MO": {
     "_move": 19
    },
-   "OLD_D2N": {
-    "_move": 10
-   },
-   "OLD_D2NW": {
-    "_move": 10
-   },
-   "OLD_D2P": {
-    "_move": 10
-   },
-   "OLD_D2PT": {
-    "_move": 10
-   },
-   "OLD_D2Q": {
-    "_move": 10
-   },
-   "OLD_D2QI": {
-    "_move": 10
-   },
+   "OLD_D2N": {},
+   "OLD_D2NW": {},
+   "OLD_D2P": {},
+   "OLD_D2PT": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
    "OLD_D2R": {
-    "_move": 18
+    "_move": 17
    },
-   "OLD_D2T": {
-    "_move": 10
-   },
+   "OLD_D2T": {},
    "OLD_D2W": {
-    "_move": 15
+    "_move": 5
    },
-   "OLD_D2W6": {
+   "OLD_D2W6": {},
+   "OLD_D2WS": {},
+   "OLD_D3AR": {},
+   "OLD_D3J": {},
+   "OLD_D3KQ": {
     "_move": 10
    },
-   "OLD_D2WS": {
-    "_move": 10
-   },
-   "OLD_D3AR": {
-    "_move": 10
-   },
-   "OLD_D3J": {
-    "_move": 10
-   },
-   "OLD_D3KQ": {},
-   "OLD_D3P": {
-    "_move": 10
-   },
-   "OLD_D4O": {
-    "_move": 10
-   },
+   "OLD_D3P": {},
+   "OLD_D4O": {},
    "OLD_D4R": {},
-   "OLD_D5A": {
-    "_move": 10
-   },
-   "OLD_D5G": {
-    "_move": 10
-   },
-   "OLD_D5GR": {
-    "_move": 10
-   },
-   "OLD_D5S": {
-    "_move": 10
-   },
-   "OLD_D5T": {
-    "_move": 10
-   },
-   "OLD_D66": {
-    "_move": 10
-   },
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
    "OLD_D6C": {},
    "OLD_D6D": {},
-   "OLD_D6R": {
-    "_move": 10
-   },
-   "OLD_D6S": {
-    "_move": 10
-   },
-   "OLD_D6T": {
-    "_move": 10
-   },
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
    "OLD_D8L": {}
   },
   "src/cmd/text/eqn.d/over.o": {
