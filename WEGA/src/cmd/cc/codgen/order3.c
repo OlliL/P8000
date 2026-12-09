@@ -191,7 +191,11 @@ sucomp(p)
 #ifdef OLD_D61
 		if (fr == fl)		/* the float need from the float needs of the operands (v1: libm, host/OLDCC.md D61) */
 #else
+#ifdef OLD_D77
+		if (sur == sul || nf)	/* v1l: a float operator orders its sides by their float need (setbin), so either order (units getflt d/getflt()) */
+#else
 		if (sur == sul)
+#endif
 #endif
 			p->in.fsu = max(nf + nf, min(max(fl, nf + fr), max(fr, nf + fl)));
 		else
@@ -554,7 +558,13 @@ setbin(p)
 	}
 
 	/* ordinary operator */
+#ifdef OLD_D77
+	/* v1l: a float operator does the side of the larger float need first (units getflt: d*10. before (double)c) */
+	if (!istnode(r) && ((p->in.type == DOUBLE || p->in.type == FLOAT) && r->in.fsu != l->in.fsu ? r->in.fsu > l->in.fsu :
+	    (r->in.su > l->in.su || (r->in.su == l->in.su && r->in.fsu > l->in.fsu)))) {
+#else
 	if (!istnode(r) && (r->in.su > l->in.su || (r->in.su == l->in.su && r->in.fsu > l->in.fsu))) {
+#endif
 		if (niceuty(r)) {
 			OFFSTARA(r);
 			return 1;

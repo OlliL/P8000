@@ -26,6 +26,7 @@
 #define OLD_D3O		/* behind a || the idle registers go back (lex mn2) */
 #define OLD_D67S	/* the switch value stays taken in the dispatch (lex space) */
 #define OLD_D76		/* the increment of a parameter does not forget its register (acctcom __getrnge) */
+#define OLD_D77		/* a float operator does the side of the larger float need first (units getflt) */
 #endif
 #endif
 

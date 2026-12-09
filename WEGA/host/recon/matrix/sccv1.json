@@ -1,5 +1,5 @@
 {
- "commit": "c37ef2b1",
+ "commit": "31209971",
  "defined_not_used": [],
  "modules": {
   "src/cmd/yacc/y1.o": {
@@ -1316,7 +1316,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "315ea3e1fedc0cf54c97fca3c4ab3ad572c8f521"
+   "sources": "42976ff296fb3cb1a17a5c97e73c12584892e49e"
   },
   "OLD_D25": {
    "builds": [
@@ -1338,7 +1338,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "315ea3e1fedc0cf54c97fca3c4ab3ad572c8f521"
+   "sources": "42976ff296fb3cb1a17a5c97e73c12584892e49e"
   },
   "OLD_D3": {
    "builds": [
@@ -1349,7 +1349,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "315ea3e1fedc0cf54c97fca3c4ab3ad572c8f521"
+   "sources": "42976ff296fb3cb1a17a5c97e73c12584892e49e"
   },
   "OLD_D52": {
    "builds": [
@@ -1371,7 +1371,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "315ea3e1fedc0cf54c97fca3c4ab3ad572c8f521"
+   "sources": "42976ff296fb3cb1a17a5c97e73c12584892e49e"
   },
   "OLD_D62": {
    "builds": [
@@ -1382,7 +1382,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "315ea3e1fedc0cf54c97fca3c4ab3ad572c8f521"
+   "sources": "42976ff296fb3cb1a17a5c97e73c12584892e49e"
   }
  },
  "version": "sccv1"

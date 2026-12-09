@@ -1,5 +1,5 @@
-# units: the program /usr/bin/units (units.c of System III with the WEGA changes, ccv1l, libc-v3; open: 7 blocks of
-# floating point code, compare/units/findings.json) and its table
+# units: the program /usr/bin/units (units.c of System III with the WEGA changes, ccv1l with OLD_D77, libc-v3; byte-identical)
+# and its table
 # /usr/lib/units. System III and Plexus have the table as unittab.sh (Plexus' unittab.rc: cp unittab.sh unittab;
 # install -f /usr/lib unittab; units.c reads /usr/lib/unittab); WEGA reads /usr/lib/units, with other lines than the ones
 # of System III and Plexus (the file here is that of the WEGA root).

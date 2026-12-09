@@ -9,6 +9,6 @@ original).
 - The table is `/usr/lib/units` (System III `/usr/lib/unittab`).
 - `printf("Initializing the units table\n")` behind `signal(8, fperr)`, before `init()`.
 - `get()` is `char` (declared at the top) and ends the input by `feof(inp)` (System III: `int`, `c == EOF`); `c` of
-  `init` is `char`, and the copy of the dimensions of a unit without a value counts with another `int` (`t` or `f`:
-  the same bytes, a guess).
+  `init` is `char`, and the copy of the dimensions of a unit without a value counts with a fourth `int` (`j` here, the name
+  a guess; the offsets of init's frame show it: 2026-12-09).
 - `printf("%u units; %u bytes\n\n", ...)` (System III `%l`).

@@ -114,6 +114,8 @@ Remedy:
      (guess); spare words that match the number of register locals point to D1 (v1) or D1S (vm; sld, kernel lock.c).
   7. The segmented copy of a member shows the type of a spare (a pointer takes 4 bytes there) where the nonsegmented
      one cannot tell (libc ctime).
+  8. The extra word is used: a loop of its own counts with it (units init: the copy loop of the dimensions with a
+     fourth int `j`, the offsets told which loop; bincmp masks frame offsets, `cmp` finds it; 2026-12-09).
 Examples (103, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen readsyms, codgen eread, codgen
   cbgen, cparse defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce,

@@ -107,7 +107,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA: char c (System III int c); the copy loop of a unit without value counts with t (t or f give the same bytes: a guess); printf of %u instead of %l. The compare without rounding: OLD_D62 in v1l (2026-12-08).",
+   "note": "WEGA: char c (System III int c); the copy loop of a unit without value counts with a fourth int j (the name a guess; the frame offsets, which bincmp masked, 2026-12-09); printf of %u instead of %l. The compare without rounding: OLD_D62 in v1l (2026-12-08).",
    "symptoms": [
     "S-COMP-SWITCH"
    ]
@@ -116,13 +116,13 @@
    "file": "units.c",
    "orig": "0x078c",
    "size_orig": 346,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x02ee",
     "0x078c"
    ],
-   "note": "open: d*10. left side first into f0, the result of getflt() kept in f0 for d/getflt(); no switch of v1j and no source form found (SWITCH_CANDIDATES.md K2b) 2026-12-08: with D62 and D69 in v1l 3 blocks left, all here; without D69 the same here (not D69). Forms of `d*10. + c-'0'` tried: c-'0' + d*10., (double)(c-'0') + ..., d *= 10.; d += ..., 10.*d + ..., (c-'0'), (double)c - '0': the int side is always converted first. A new switch (the left float side first) would have this one function: owner.",
+   "note": "`d*10.` before `(double)c` and the value of getflt() kept in f0 for d/getflt(): OLD_D77 in v1l (2026-12-09; the float need orders a float operator).",
    "symptoms": [
     "S-COMP-SWITCH"
    ]

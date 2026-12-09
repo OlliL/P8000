@@ -1034,6 +1034,16 @@ The owner's exception of 2026-12-09 for a switch with one witness: a scan of all
 register, the 6 others jump before any use (doscp, dosrmdir, doscat, dosls, dosdir, cref); no original reloads the home
 there (no counter-witness).
 
+### D77 A float operator does the side of the larger float need first
+
+v1l `OLD_D77` (order3.c setbin, sucomp): an ordinary operator of type float or double takes its right side first when
+that side has the larger float need (fsu), and only when the float needs are equal by the word need (su) as before; and
+its float need is the smaller of the two orders (the min formula), as either order is open to it. units getflt:
+`d = d*10. + c-'0'` does `d*10.` in f0 first, then `(double)c` in f1 (the conversion needs a pair, su 2, which took it
+first before), so f0 and f1 go back in the order that leaves f0 first for the next statements; `return(d/getflt())`
+keeps the value of the call in f0 (a float need of ffregs + 1 stored it in a temporary). The setbin part alone leaves
+the temporary of d/getflt(). v1l has no other float code (lex, regcmp, the acct libraries).
+
 ### Switches without a class of their own
 
 - vc `OLD_D64` (spopt, z22.c memreg): the offset of `|_stkseg+~L1+4|(fp)` is taken behind `~L1`; the shipped spopt reads

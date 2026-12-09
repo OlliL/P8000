@@ -3306,3 +3306,14 @@ old register, 6 jump first (doscp, dosrmdir, doscat, dosls, dosdir, cref), none 
 its parameters from the homes after the ldm, so only a compiler that keeps parameters known (v1l here) can show it.
 First form (symuse skipped for INCR/DECR of a parameter) kept the copy r4 too: `ld r5,r4`; kept only the register the
 parameter came in (sbyte5): acctcom byte-identical, corpus 35/35 (identical and shipped build).
+
+## 2026-12-09: units exact, OLD_D77 in v1l
+
+getflt traced (KDBG in getreg, rsreturn, setbin; not committed): f1 was taken where the original takes f0 because
+rsreturn puts a float register in front of the other floats; `d*10. + c-'0'` built (double)c first in f0 (setbin:
+su 2 of the conversion against su 0 of d*10.), so f0 went back before f1 and the free list stayed f1 f0 for the rest of
+the function. Tried and dropped: the float part of OLD_D2L for v1l (only the last block), the free list sorted by number
+(main's `1./f` wants f3 at the head). OLD_D77: a float operator orders its sides by fsu (then su), and its fsu is the min
+of the two orders (d/getflt() without a temporary). units init: the frame (0x18, bincmp masks it) by a fourth int that
+counts the copy loop of the dimensions. units byte-identical; corpus 15/15 against the identical build and the shipped
+build of the day before (the source change only renames the loop counter).

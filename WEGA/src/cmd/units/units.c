@@ -269,8 +269,8 @@ init()
 {
 	register char *cp;
 	register struct table *tp, *lp;
+	int i, f, t, j;
 	char c;
-	int i, f, t;
 	char *np;
 
 	cp = names;
@@ -324,8 +324,8 @@ l0:
 				goto redef;
 			tp->name = np;
 			tp->factor = lp->factor;
-			for(t=0; t<NDIM; t++)
-				tp->dim[t] = lp->dim[t];
+			for(j=0; j<NDIM; j++)
+				tp->dim[j] = lp->dim[j];
 			i++;
 			goto l0;
 		}

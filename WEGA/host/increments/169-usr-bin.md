@@ -35,7 +35,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 ### source (5: a source is in src, nothing built from it yet)
 - [x] xstr (9794, E707); the source is here: src/cmd/xstr.c -- byte-identical (ccv0p, $(PLZ), oldv7, libc-v11 with fseek/ftell behind fgets, 2026-12-05)
-- [ ] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- partial: src/cmd/units/units.c, ccv1l, libc-v3 (+ fltioc 0_4 cut from units); open: getflt (3 blocks of floating point code; main, convr, init exact by OLD_D62 and OLD_D69 in v1l since 2026-12-08) (compare/units/SWITCH_CANDIDATES.md; Decisions)
+- [x] units (11258, E707); only the table is here (src/cmd/units: unittab.sh, Makefile), not the program; System III has units.c (tmp/sys3/usr/src/cmd/units.c) -- exact (2026-12-09): src/cmd/units/units.c, ccv1l (OLD_D62, OLD_D69, OLD_D77), libc-v3 (+ fltioc 0_4 cut from units); init's copy loop with a fourth int (the frame; bincmp had masked it); corpus 15/15
 - [x] news (12074, E707); only the items are here (src/cmd/news), not the program; System III has news.c (tmp/sys3/usr/src/cmd/news.c) -- exact: src/cmd/news/news.c (the items moved to items/), the shipped cc and libc.a
 - [x] cref (12646, E707); only the tables and the helpers upost, crpost, mtab, mign are here (src/cmd/cref), not the program cref; System III has usr/src/cmd/cref (tmp/sys3) -- exact: dr.c, put.c, acts.c with the WEGA changes, the shipped cc and libc.a
 - [ ] yacc (37224, E611); only the skeleton yaccpar is here (src/cmd/yacc), not the program; System III has usr/src/cmd/yacc (y1.c .. y4.c, dextern, files; tmp/sys3) -- started 2026-12-05:
@@ -288,8 +288,8 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   - [x] bcheck (2026-12-08: chkdict, tstbit; the frames of check, chkdict, chkindex).
   - [x] acctcom (2026-12-09: __getrnge, the stale k in r5, a bug of the original v1l; the new v1l switch OLD_D76 by the owner's exception: one witness, no counter-witness in all originals).
   - [x] neqn (2026-12-08: integral, setsize by narrowed v0 rules).
-- [ ] G4 floating point (EPU code): prof (four places of main), sprof (the same three places, derived from prof), units
-  (getflt; main, convr, init by OLD_D62 and OLD_D69 of v1j: the owner's decision in Decisions). prof and sprof together.
+- [ ] G4 floating point (EPU code): prof (four places of main), sprof (the same three places, derived from prof); units
+  done 2026-12-09 (OLD_D62, OLD_D69, OLD_D77 in v1l; init's frame). prof and sprof together.
 - [ ] G5 sccv1 scratch registers: yacc setup and hideprod (S-REG-SCRATCH, 13 bytes; the only sccv1 program here).
 - [ ] G6 ccvm frame words: whois (init, setfield, update, oldname, find, setstr: a count of entries in front); the
   register slots of ccvm in nroff (G8) are the same compiler.
@@ -305,8 +305,8 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 - superseded (2026-12-08: exact is the goal, G1), error: no libc of its own (owner 2026-12-06): error stays partial on libc-v16 (index behind strlen as
   init needs it; error's original has it in front of strcat).
 - done (2026-12-08, the owner's night rules: existing switches), units: v1l (the compiler of its day, lex) with OLD_D62 and OLD_D69 of v1j makes main, convr, init
-  exact (measured one by one in a copy of the codgen; compare/units/SWITCH_CANDIDATES.md, OLDCC_LOG.md). Take them
-  into v1l? (`oldcc.sh matrix ccv1l` and checkall then.) getflt stays open in any case.
+  exact (measured one by one in a copy of the codgen; compare/units/SWITCH_CANDIDATES.md, OLDCC_LOG.md). Taken into v1l.
+  getflt (2026-12-09): the new v1l switch OLD_D77 (the float need orders a float operator).
 - open (2026-12-05), yacc: (a) the library: a new slibc-vN = slibc-v11 with malloc 0_4 (cut from yacc) in place of
   malloc 0_2 (cas needs 0_2): owner. (c) the rounding of segment 1 in the header: not found yet.
 
