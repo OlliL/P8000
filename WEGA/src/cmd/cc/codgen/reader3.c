@@ -7,8 +7,21 @@ extern void allocinit();
 extern NODE *argprep();
 extern int callflag;
 extern void cbranch();
-#ifdef OLD_D3B
-static NODE *d3btop;	/* OLD_D3B: the condition of the statement if (CBRANCH) */
+#if defined(OLD_D3B) || defined(OLD_D80)
+static NODE *d3btop;	/* OLD_D3B, OLD_D80: the condition of the statement if (CBRANCH) */
+#endif
+#ifdef OLD_D80
+/* is p, under a !, the condition top or a term of its && chain (OLD_D80) */
+static int
+d80in(t, p)
+	register NODE *t, *p;
+{
+	if (t->in.op == NOT)
+		return t->in.left == p;
+	if (t->in.op == ANDAND)
+		return d80in(t->in.left, p) || d80in(t->in.right, p);
+	return 0;
+}
 #endif
 extern char *cnames[];
 extern void codgen();
@@ -1023,11 +1036,11 @@ again:
 		goto again;
 	case CBRANCH:
 		o = p2->tn.lval;
-#ifdef OLD_D3B
+#if defined(OLD_D3B) || defined(OLD_D80)
 		d3btop = p1;
 #endif
 		cbranch(p1, -1, o);
-#ifdef OLD_D3B
+#if defined(OLD_D3B) || defined(OLD_D80)
 		d3btop = 0;
 #endif
 		p2->in.op = FREE;
@@ -1824,6 +1837,9 @@ cbranch(p, true, false)
 			goto asgn;
 	default: {
 		int t;
+#ifdef OLD_D80
+		int d80;
+#endif
 #ifdef OLD_D3B
 		int d3b;
 
@@ -1831,6 +1847,10 @@ cbranch(p, true, false)
 		d3b = p == d3btop && p->in.op == AND && p->in.left->in.op != SCONV;
 #endif
 
+#ifdef OLD_D80
+		/* v1 (segmented): !(x & m) as the whole condition of an if or a term of its && chain, x not converted */
+		d80 = p->in.op == AND && p->in.left->in.op != SCONV && d3btop && d80in(d3btop, p);
+#endif
 		t = p->in.type;
 		/* get condition codes */
 		codgen(p, FORCC);
@@ -1846,6 +1866,21 @@ cbranch(p, true, false)
 				cbgen(true >= 0 ? 0 : EQ, false, 'I');
 		}
 		reclaim(p, RNULL, 0);
+#ifdef OLD_D80
+		/*
+		 * v1 (segmented): behind the test of !(x & m) the idle scratch registers that hold a name go back (yacc
+		 * hideprod: `if (!(levprd[i] & REDFLAG))`, the then part takes rr2 for foutput where r3 held levprd[i])
+		 */
+		if (d80) {
+			register struct rs *q, *nx;
+
+			for (q = rsuse; q; q = nx) {
+				nx = q->next;
+				if (q->sym && q->busy <= 0 && q->reg < R8 && q->kind != RKTEMP)
+					rsreturn(q->cls, q->reg);
+			}
+		}
+#endif
 #ifdef OLD_D3B
 		/*
 		 * v1: behind the test the registers that hold a copy of a parameter outside the register it came in (the index

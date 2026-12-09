@@ -243,6 +243,8 @@ Remedy, in this order:
      (zmprint main, m4 yyparse).
   7. `... ANDF (off-(base=...) < ... ANDF off >= base)` keeps off in its pair (adb stfind, findsym); `if ((a || b) &&
      c) ... else if` (perror 0_2).
+  7a. sccv1 (yacc, 2026-12-09): behind `!(x & m)` as the condition of an if or a term of its && chain the registers of
+     the test go back (OLD_D80: rr2 for the next pair; `ld r6,tab(r7)` behind `mult rr6`).
   8. A conditional jump out of the block in place of a nested block or `&&` (v1): the register the condition
      loaded is free again, while its value stays known (the next value takes r2, the name is copied out first):
      `if (arg[1] != 0) return(0); { switch ... }` for `if (arg[1] == 0) { switch ... }` (backend setopt: the switch

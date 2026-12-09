@@ -1044,6 +1044,16 @@ numbers, as the pairs go by their weight; without it in front of the other float
 gives back f0 (the conversion) and then f1 (scale): the original takes f0 for the next statement, we took f1 for all the
 rest of main. Not in v1l: units main's `printf(..., 1./f)` takes f3 for `1.` (the argument register given back in front).
 
+### D80 Behind the test of !(x & m) the idle registers that hold a name go back
+
+segmented v1 (sccv1) `OLD_D80` (reader3.c cbranch, default case; d80in): when `x & m` stands under a `!` that is the
+condition of an if or a term of the && chain that is, x not converted, the idle scratch registers that hold a name go
+back behind the test, as OLD_D3B (nonsegmented v1) does for the copies of a parameter. yacc hideprod
+`if (!(levprd[i] & REDFLAG))`: r3 of levprd[i] goes back, so the then part takes rr2 for foutput (we took rr4 and r2
+for the index after it); setup `ntypes && !(levprd[nprod]&ACTFLAG) && ...`: the next index takes r7, not r2, and `nontrst[...].tvalue` before it is loaded into r6
+(`mult rr6,#6; ld r6,_nontrst+4(r7)`, we took r2). With D80 the code of yacc is byte-identical; a second switch for
+r6 (the odd index rule of OLD_D2R, tried as OLD_D81) has no witness of its own with D80.
+
 ### D79 A float operator with a left side that needs registers does that side first
 
 v0p `OLD_D79` (order3.c setbin): an ordinary operator of type float or double does its left side first when that side

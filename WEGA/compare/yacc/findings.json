@@ -415,10 +415,10 @@
   "setup": {
    "orig": "0:19c6",
    "size_orig": 142,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "file": "y2.c",
-   "note": "open: the && test of the default action: the original loads nontrst[].tvalue into r6 and tempty into r7 (after mult rr6), sccv1 takes r2 and r6 (S-REG-SCRATCH; grouping of the condition and a nested if tried: no change; phase B)",
+   "note": "The && test of the default action: r6 for nontrst[].tvalue and r7 for the next index, both by OLD_D80 in sccv1 (2026-12-09).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -1086,10 +1086,10 @@
   "hideprod": {
    "orig": "0:4b90",
    "size_orig": 22,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "file": "y3.c",
-   "note": "open: the original takes rr2 / r4 where sccv1 takes rr4 / r2 (S-REG-SCRATCH; phase B, with setup)",
+   "note": "rr2 for foutput behind `if (!(levprd[i] & REDFLAG))`: OLD_D80 in sccv1 (2026-12-09).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]

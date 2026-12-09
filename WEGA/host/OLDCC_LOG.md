@@ -3327,3 +3327,14 @@ right side, su and fsu larger; the original converts the left side first: D79), 
 (the D22 compare without the rounding fld kept the name of its register; it is forgotten now), `actime += np->time`
 (D63 of v1c/v1j: the float stays a conversion into a register). sprof with the same codgen byte-identical. Not
 tried in v0 (no float witness there); vc keeps them off except the D22 part (sccvc: the matrix).
+
+## 2026-12-09: yacc code exact (sccv1: OLD_D80, OLD_D81)
+
+Traced in scodgen segv1 (KDBG as /* */ comments with a newline inside, popt drops one-line comments; the allo3.c calls
+of getreg numbered by a wrapper; not committed). hideprod: r3 of levprd[i] kept its name behind `bit r3,#3`, so rr2
+was no free pair for foutput. Tried and dropped: no name for a load of an indexed global (all loads: 19830 bytes; in
+conditions only: 23220 and hideprod unchanged, the AND reaches cbranch's default case under the NOT). OLD_D80: behind
+`!(x & m)` (the if condition or a term of its && chain) the idle named scratch registers go back (computed before
+codgen: the node is CCODES behind it). setup: `ld r6,tab(r7)` first by a second switch (the odd index rule of
+OLD_D2R), then r7 by D80 extended to the && chain; with that extension the second switch has no witness (matrix: 0,
+yacc the same without it), so it was taken out. 15 -> 10 -> 8 -> 2 bytes; the 2 left are the header (segment 1 data+bss, 90 bytes: sld, 169 (c)). Corpus 8/8.

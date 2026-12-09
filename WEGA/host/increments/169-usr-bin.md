@@ -290,7 +290,8 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   - [x] neqn (2026-12-08: integral, setsize by narrowed v0 rules).
 - [x] G4 floating point (EPU code), done 2026-12-09: prof and sprof (v0p OLD_D63, OLD_D78, OLD_D79, OLD_D22 forgets the
   register of a compare); units (OLD_D62, OLD_D69, OLD_D77 in v1l; init's frame).
-- [ ] G5 sccv1 scratch registers: yacc setup and hideprod (S-REG-SCRATCH, 13 bytes; the only sccv1 program here).
+- [x] G5 sccv1 scratch registers, done 2026-12-09: yacc setup and hideprod by OLD_D80 of sccv1; the code
+  of yacc is byte-identical. Left: the header, data+bss of segment 1 (0xaa86 against 0xaae0, 90 bytes; (c) above, sld).
 - [ ] G6 ccvm frame words: whois (init, setfield, update, oldname, find, setstr: a count of entries in front); the
   register slots of ccvm in nroff (G8) are the same compiler.
 - [ ] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (_odes, a name the table of
