@@ -1,10 +1,13 @@
-# dc: byte-identical with /bin/dc (ccv0).
+# dc: byte-identical with /bin/dc (ccv0). dc.h as in System III; the commons in the order of the PLZ assembler (-:a-H,
+# the old cas with EXT and FOR in its table: host/OLDCC.md D17, increment 172).
 #
 #   make              build ./dc
 #   make install PREFIX=dir
 #   make clean
 
 CC = ccv0
+# the symbol order of the PLZ assembler (the old cas); empty in make shipped
+PLZ = -:a-H
 CAS = cas
 LD = ld
 CFLAGS = -O -I../../head/oldv7
@@ -28,10 +31,10 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 dc1.o: dc1.c
-	$(CC) $(CFLAGS) -c dc1.c
+	$(CC) $(PLZ) $(CFLAGS) -c dc1.c
 
 dc2.o: dc2.c
-	$(CC) $(CFLAGS) -c dc2.c
+	$(CC) $(PLZ) $(CFLAGS) -c dc2.c
 
 dc1.o dc2.o: dc.h
 

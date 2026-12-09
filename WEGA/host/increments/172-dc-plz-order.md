@@ -13,7 +13,7 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
 
 ## Done when
 
-- dc.h as in System III (no WEGA arrangement of the commons), `$(PLZ)` in dc/Makefile, /bin/dc byte-identical (checkall);
+- [done 2026-12-09] dc.h as in System III (no WEGA arrangement of the commons), `$(PLZ)` in dc/Makefile, /bin/dc byte-identical (checkall);
   or the measurement that excludes the PLZ order, recorded in OLDCC_LOG.md, and dc.h stays as it is.
 - ex2.13recover: exrecbss.c gone (it lists the commons up to nb and pkill only), `$(PLZ)` alone gives the order, or the
   measurement that excludes it (pkill must lie behind nb: 7 bytes of nb differ without exrecbss.c, 2026-12-04).
@@ -86,8 +86,7 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
   EXT and FOR. Real builds: sdiff byte-identical; dc with the System III dc.h and -H byte-identical (14 bytes off with
   the table of 1983). BY is refuted: with it grpck and diff3prog (checkall) move commons (diff3prog: `_d13` loses 488).
   neqn without bss.c: with EXT and FOR 16 bytes off (with BY identical), so `_keytbl` needs 441 or 488 taken by a name
-  of lex.o itself (488 must stay free in diff3prog, 441 in grpck: not a name of the table). Open: dc.h of System III
-  and `$(PLZ)` in the tree, neqn and eqn without bss.c (the name of lex.o), ex without exbss.c.
+  of lex.o itself (488 must stay free in diff3prog, 441 in grpck: not a name of the table). Open: neqn and eqn without bss.c (the name of lex.o), ex without exbss.c.
 - The unstripped programs of zeus321_root (cpp 1.7 of 02/85, lp, prs, get, delta, val) are later builds with the order of
   their declarations and long names whole: no witness of the 1982 table.
 
@@ -119,7 +118,7 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
    for dc and the about 30 places of ex) over all of them; a name of the table takes its slot in every module.
 2. [done 2026-12-09: EXT, FOR] Candidates for slot 500 (dc) and 471 (sdiff): the names of the PLZ assembler and of plzcg/plzsys (their tables), symbols the compiler of
    1982 wrote and ccv0 does not (labels, strings, names of the functions declared in dc.h).
-3. Then dc.h as in System III with -H (byte-identical in a real build, 2026-12-09) and ex without exbss.c with -H, or the old order kept with the reason.
+3. Then dc.h as in System III with -H (done 2026-12-09) and ex without exbss.c with -H, or the old order kept with the reason.
 
 ## Decisions
 
@@ -135,3 +134,4 @@ cas `-H`, byte-identical; or the proof that one of them keeps the order of its d
 - 2026-12-09: zmenu, zmprint exact (labels of ccv0, the library members with -H); sdiff exact (EXT, FOR in the table of
   the old cas; BY refuted by checkall); dc with the System III dc.h exact in a real build; neqn without bss.c 16 bytes
   off (`_keytbl`: a name of lex.o).
+- 2026-12-09: dc: dc.h of System III, `$(PLZ)` in dc/Makefile (checkall).
