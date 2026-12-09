@@ -64,7 +64,12 @@ int	ifile;
 FILE	*curfile;
 struct	blk *scalptr, *basptr, *tenptr, *inbas;
 struct	blk *sqtemp, *chptr, *strptr, *divxyz;
+#ifdef SHIPPED
+/* pushp tests stkptr == stkend before it increments: the 101st push writes stack[STKSZ] (a bug of the original) */
+struct	blk *stack[STKSZ+1];
+#else
 struct	blk *stack[STKSZ];
+#endif
 struct	blk **stkptr,**stkbeg;
 struct	blk **stkend;
 int	stkerr;
