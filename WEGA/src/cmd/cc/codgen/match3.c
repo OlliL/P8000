@@ -200,6 +200,10 @@ more:
  * Find a table entry for the tree p and the cookie, generate the code and rewrite the tree.
  * Returns MDONE, NOMATCH, or (REWRITE entries) the rewrite request of the entry.
  */
+#ifdef OLD_D76
+extern int d76keep;
+#endif
+
 int
 match(p, cookie)
 	register NODE *p;
@@ -280,7 +284,15 @@ match(p, cookie)
 #ifdef OLD_D75
 		symuseoff = ((NODE *)t)->in.op == NAME ? ((NODE *)t)->tn.lval : -1L;
 #endif
+#ifdef OLD_D76
+		/* v1l: the increment of a parameter (k++) does not forget the register it came in (acctcom __getrnge:
+		   *i = (*k++&0377); if (*k == -1) tests the old k in r5, a bug of the original); its copies are forgotten */
+		d76keep = p->in.op == INCR || p->in.op == DECR;
+#endif
 		symuse(((NODE *)t)->in.sname);
+#ifdef OLD_D76
+		d76keep = 0;
+#endif
 #ifdef OLD_D75
 		symuseoff = -1L;
 #endif

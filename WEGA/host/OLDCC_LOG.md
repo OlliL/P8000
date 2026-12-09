@@ -3297,3 +3297,12 @@ The narrowing tried (not taken): OLD_D2W6 in v0 not for a division by a register
 regallo3.c; tmp/tmp/g3/d2w6reg.diff) makes funny and the division of paren as the original, but `checkall -b` fails
 on lib/codgen and lib/scodgen (built by v0): a division by a register there wants rr6. The register rule of a
 division is not the kind of its divisor; OLD_D2W6 in v0 stays as committed.
+
+## 2026-12-09: acctcom __getrnge by OLD_D76 in v1l (the owner's exception)
+
+The scan widened (tmp/tmp/g4/stale.py: parameters stored by the prologue, straight code up to a label, call or jump; an
+inc/dec of a home while its register still holds the parameter): 267 non-segmented originals, 7 places; acctcom reads the
+old register, 6 jump first (doscp, dosrmdir, doscat, dosls, dosdir, cref), none reloads the home. doscp-like code loads
+its parameters from the homes after the ldm, so only a compiler that keeps parameters known (v1l here) can show it.
+First form (symuse skipped for INCR/DECR of a parameter) kept the copy r4 too: `ld r5,r4`; kept only the register the
+parameter came in (sbyte5): acctcom byte-identical, corpus 35/35 (identical and shipped build).

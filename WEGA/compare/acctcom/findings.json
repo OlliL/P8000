@@ -297,10 +297,10 @@
    "file": "libPW/regex.c",
    "orig": "0x16e8",
    "size_orig": 70,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open (codgen, a bug of the original compiler): `*i = (*k++&0377);` increments the frame home of k (inc 0(r15),#1) and the next statement `if (*k == -1)` takes k from r5, which still holds the old k (tests k[0], not k[1]: wrong code). Every compiler here reloads k from its home (ccv0, v1, v1c, v1j, v1l, v1p, v1r, vm, shipped). `if (*k++ == -1)` in the test gives ld r2,0(r15); inc 0(r15),#1 (another order). Scan of every original binary (2026-12-08): inc/dec of a frame home followed by a copy of a parameter register only in acctcom here (chkwhat, upost: argc--, then argv; troff: a jump target, another parameter): one witness, a new v1 switch needs the owner's exception.",
+   "note": "A bug of the original compiler (v1l, a1.a), made by OLD_D76 (2026-12-09): `*i = (*k++&0377);` increments the frame home of k and `if (*k == -1)` takes k from r5, the old k (tests k[0], not k[1]).",
    "symptoms": [
     "S-REG-RELOAD"
    ]

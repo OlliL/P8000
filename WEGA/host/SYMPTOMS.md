@@ -299,6 +299,8 @@ Remedy:
      optim).
   8. v0 behind `&&`/`||` (OLD_D3K2): only the first two parameters stay known, and those the condition names (neqn
      integral `if (p1 != 0 && p2 != 0) shift2(p, p1, p2)`: p2 in r5; 2026-12-08).
+  9. v1l, `k++` of a parameter (OLD_D76): the register it came in stays known, its copies are forgotten; the original
+     tests the old k (acctcom __getrnge, a bug of the original; 2026-12-09).
 Examples (101, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, apropos apropos, at makeuday, bcheck chkdict, chkout main, codgen readmems,
   codgen notoff, codgen freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit,

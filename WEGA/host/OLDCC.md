@@ -1023,6 +1023,17 @@ hold the same member (offset); an idle float register that holds another member 
 float copy takes the next register (acctprc2 output: `tb.ta_cpu[0] = ub[i].ut_cpu[0]; tb.ta_cpu[1] = ...; tb.ta_kcore[0] = ...`
 take f0, f1, f2, f3, not f0, f1, f0, f1). Every other build is byte-identical with and without it (checkall -b).
 
+### D76 The increment of a parameter keeps the register it came in
+
+v1l `OLD_D76` (match3.c asg, regs3.c symuse, d76keep): `k++` (INCR, DECR) of a parameter increments its frame home and
+forgets the registers that hold k, but not the word register the parameter came in (sbyte5): the next use of k takes that
+register, the old value (acctcom __getrnge, libPW regex.c of 01/83 in a1.a: `*i = (*k++&0377); if (*k == -1)` tests k[0]
+through `ld r2,r5`; a bug of the original compiler). The copies of k are forgotten (with them kept, ours took `ld r5,r4`).
+The owner's exception of 2026-12-09 for a switch with one witness: a scan of all 267 non-segmented original binaries
+(an inc/dec of a parameter home while its register is known, straight code) finds 7 such places: acctcom uses the old
+register, the 6 others jump before any use (doscp, dosrmdir, doscat, dosls, dosdir, cref); no original reloads the home
+there (no counter-witness).
+
 ### Switches without a class of their own
 
 - vc `OLD_D64` (spopt, z22.c memreg): the offset of `|_stkseg+~L1+4|(fp)` is taken behind `~L1`; the shipped spopt reads
