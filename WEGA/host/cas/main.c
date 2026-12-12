@@ -145,6 +145,8 @@ main(int argc, char **argv)
 #ifdef OLD_CAS
 			case 'H':
 				hflag++;
+				if (argv[i][2] == 'H')	/* -HH: the table of 07/82 */
+					hflag++;
 				break;
 #endif
 			case 'v':

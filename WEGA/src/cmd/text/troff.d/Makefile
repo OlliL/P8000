@@ -1,16 +1,16 @@
-# troff.d: /usr/bin/troff, the troff of V7 (usr/src/cmd/troff) with the WEGA sccsids 1.1 of 07/26/82; ccv0, libc-v1.a (07/82);
+# troff.d: /usr/bin/troff, the troff of V7 (usr/src/cmd/troff) with the WEGA sccsids 1.1 of 07/26/82; ccv0t (v0 with OLD_D85), libc-v1.a (07/82);
 # text and data separate (ld -i). The later build of the same sources is troffv7 (../roffv7.d). See compare/troff/findings.json.
 #
 #   make                       build ./troff
 #   make install PREFIX=dir    install dir/usr/bin/troff (751, stripped)
 #   make clean
 
-CC = ccv0
+CC = ccv0t
 CAS = cas
 LD = ld
 CFLAGS = -O -I../../../head/oldv7
-# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
-PLZ = -:a-H
+# the symbols in the order of the PLZ assembler, its table of 07/82 (the old cas -HH, host/OLDCC.md D17); make shipped: empty
+PLZ = -:a-HH
 DEFS =
 PREFIX = /
 STRIP = strip

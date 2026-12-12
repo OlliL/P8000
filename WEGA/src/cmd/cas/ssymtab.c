@@ -33,7 +33,7 @@ unsigned hashtab[1000];
  * of the slots of the hash table of the PLZ assembler /bin/as (read from its pass 1; host/recon/asorder.py): 2039 slots,
  * the hash of the length byte and the characters (folded to upper case, less 0xda, alternately into the low and the high
  * byte of k; h += k), open addressing with the step 47, the permanent names of as entered first. A name of a module
- * counts with its first 8 characters (a permanent one whole). Every name gets an entry in the order cas enters it
+ * counts with its first 8 characters (a permanent one whole). Every name but ~L1, ~L2 gets an entry in the order cas enters it
  * (stenter). Only with -H (hflag, main.c): without it the symbols stay in the order of entry, as in /bin/cas.
  */
 #include "plzperm.h"
@@ -130,6 +130,8 @@ char *name;
 	if (!plzon) {
 		plzon = 1;
 		for (e = 0; plzperm[e]; e++) {
+			if (hflag < 2 && plzperm[e + 1] == 0)	/* the name in slot 1861: only -HH */
+				break;
 			i = plzlook(plzperm[e], 1);
 			if (i >= 0 && plzslot[i] == 0)
 				plzslot[i] = -e - 1;
@@ -138,7 +140,8 @@ char *name;
 	if (nplz >= PLZN)
 		error(4, "symbol table full\n");
 	plzidx[nplz] = idx;
-	i = plzlook(name, 0);
+	/* the frame constants of codgen (~L1, ~L2) get no slot (troff: _oline in slot 429; host/OLDCC.md D17) */
+	i = *name == '~' ? -1 : plzlook(name, 0);
 	if (i < 0)	/* no slot left (more names than as could hold: old_max.s of the casold corpus; what the old assembler did
 			   then is not known): written behind the others, in the order of entry */
 		plzover[nplz] = 1;

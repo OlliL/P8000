@@ -24,7 +24,7 @@ CRT0MODE =
 NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/cparse build/seg/scparse
-OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segv1/scparse build/segvk/scparse build/segvc/scparse build/segvl/scparse
+OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0t/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segv1/scparse build/segvk/scparse build/segvc/scparse build/segvl/scparse
 
 all: $(ALL_TARGETS)
 
@@ -43,6 +43,9 @@ build/nonsegv1/cparse: crt0.o FORCE
 # cparse has, and of /lib/libc.a give the same frame words: measured)
 build/nonsegvm/cparse: crt0.o FORCE
 	cd build/nonsegvm  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D1S"
+# v0t: v0 with two labels more for each function (OLD_D85): troff (07/26/82) (host/OLDCC.md, v0t)
+build/nonsegv0t/cparse: crt0.o FORCE
+	cd build/nonsegv0t ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D12 -DOLD_D4R -DOLD_D6T -DOLD_D6C -DOLD_D6D -DOLD_D19P -DOLD_D8L -DOLD_D19K -DOLD_D85"
 # v1m: vm as nroff (07/08/83) needs it: a cast of a constant folded only by optim (OLD_D82), a string ends at its first null byte (OLD_D83)
 build/nonsegv1m/cparse: crt0.o FORCE
 	cd build/nonsegv1m ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D1S -DOLD_D82 -DOLD_D83"
@@ -81,7 +84,7 @@ install: $(ALL_TARGETS)
 	$(STRIP) $(PREFIX)/lib/scparse
 
 oldinstall: $(OLD_TARGETS)
-	for v in v0 v0p v1 ; do \
+	for v in v0 v0t v0p v1 ; do \
 		[ -d $(PREFIX)/lib/$$v ] || mkdir $(PREFIX)/lib/$$v ; \
 		cp build/nonseg$$v/cparse $(PREFIX)/lib/$$v/cparse ; \
 	done

@@ -3461,3 +3461,23 @@ byte-identical (scratch and tree).
   OLD_D84 with V7's source; quant by OLD_D2M not for a parameter (copied; divided: its register forgets it). Every
   function of troff equal masked, bss size right with `int sjbuf[9]`; open: the order of some commons (-H). checkall -b
   ALL OK with all of them (troff and awk in OPEN).
+
+## 2026-12-12: troff byte-identical (v0t: OLD_D85; the old cas -H without ~L, -HH with slot 1861)
+
+- The commons of troff by module against the asorder model (orig addresses from the code): a uniform label shift fits
+  n1 only with +7, n3 with +20/32/41/46, t6 not with 0 or 1; no header or declaration of the sources gives these.
+- Model: `~L1`/`~L2` take slot 429 before `_oline` (home 382, F5 in 382): without them n1 fits but `_olinep`, which
+  needs slot 1861 (`_xeibuf`) taken: no label, no name of troff, no keyword of the list hashes there; TRACE does (a
+  word list, `/usr/share/dict`), so a permanent name of 1982 is assumed as for EXT and FOR.
+- Ruled out by the model: block-local labels freed at `}` (free and tombstone), the ~L names numbered from cparse
+  (`_level` moves), externs without a label, the variants (a) a definition after an extern takes a new label,
+  (e) a function declared extern one more, (i) the same only inside a function, (x) a new function definition one
+  more, (f) one more per function, (s) one more per switch, and their pairs; afx and F (two more per function, before
+  or behind the return label) fit all modules.
+- The other 32 programs of ccv0 with -H (src/cmd/Makefile): the cas change (no ~L, TRACE) moves none; F moves
+  deroff (_ungetc), diff3prog (_line), ptx (_mktemp), sdiff (_inbuf, _fork): F is its own cparse v0t, troff alone.
+- Built: troff with ccv0t and the new old cas: 0 differing bytes.
+- checkall -b with TRACE in the table of every -H: usr/lib/ex2.13recover (ccv0p, exrecover 10/29/82) 3 bytes: its
+  `_ospeed` (home 1861) moves. So the name is an option of its own (-HH, troff alone): the table of 07/82. A numbered
+  name of the frame constants instead (two letters and the number of OLD_D85): 17 of 1000 prefixes fit troff, no
+  evidence.

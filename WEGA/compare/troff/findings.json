@@ -1,6 +1,6 @@
 {
- "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py). Status here: exact = strictly equal; masked = equal but for the addresses of the bss (the order of the commons is not the original's yet); open = the code differs.",
- "compiler": "ccv0",
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py). Status here: exact = strictly equal; open = the code differs.",
+ "compiler": "ccv0t",
  "binary": "/usr/bin/troff",
  "functions": {
   "f0000": {
@@ -37,7 +37,7 @@
    "file": "n1.c",
    "orig": "0x0042",
    "size_orig": 846,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -93,7 +93,7 @@
    "file": "n1.c",
    "orig": "0x03dc",
    "size_orig": 136,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -106,7 +106,7 @@
    "file": "n1.c",
    "orig": "0x0464",
    "size_orig": 248,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -131,7 +131,7 @@
    "file": "n1.c",
    "orig": "0x0600",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -144,13 +144,13 @@
    "file": "n1.c",
    "orig": "0x0624",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0464",
     "0x1512"
    ],
-   "note": "open: the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static); besides `chmod(ttyp,mode & ~022)`: the original copies mode into r6 and masks there (ld r6,r2; and r6,#), ccv0 masks in r2 and copies. A codgen question (owner).",
+   "note": "the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static); besides `chmod(ttyp,mode & ~022)`: the original copies mode into r6 and masks there (ld r6,r2; and r6,#), ccv0 masks in r2 and copies. A codgen question (owner).",
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM",
@@ -178,7 +178,7 @@
    "file": "n1.c",
    "orig": "0x0674",
    "size_orig": 54,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x03dc",
@@ -200,7 +200,7 @@
    "file": "n1.c",
    "orig": "0x06aa",
    "size_orig": 122,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -229,7 +229,7 @@
    "file": "n1.c",
    "orig": "0x0754",
    "size_orig": 780,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -254,7 +254,7 @@
    "file": "n1.c",
    "orig": "0x0a60",
    "size_orig": 408,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0754",
@@ -269,7 +269,7 @@
    "file": "n1.c",
    "orig": "0x0bf8",
    "size_orig": 214,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a60"
@@ -281,7 +281,7 @@
    "file": "n1.c",
    "orig": "0x0cce",
    "size_orig": 216,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0bf8"
@@ -293,7 +293,7 @@
    "file": "n1.c",
    "orig": "0x0da6",
    "size_orig": 72,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -309,7 +309,7 @@
    "file": "n1.c",
    "orig": "0x0dee",
    "size_orig": 68,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0724"
@@ -321,7 +321,7 @@
    "file": "n1.c",
    "orig": "0x0e32",
    "size_orig": 54,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -331,7 +331,7 @@
    "file": "n1.c",
    "orig": "0x0e68",
    "size_orig": 76,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -341,10 +341,10 @@
    "file": "n1.c",
    "orig": "0x0eb4",
    "size_orig": 214,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "open: the long zero for `offset = 0` in rr2 (subl rr2,rr2), ccv0 in rr0. A codgen question (owner).",
+   "note": "exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen.",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -353,7 +353,7 @@
    "file": "n1.c",
    "orig": "0x0f8a",
    "size_orig": 160,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -363,7 +363,7 @@
    "file": "n1.c",
    "orig": "0x102a",
    "size_orig": 202,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -373,7 +373,7 @@
    "file": "n1.c",
    "orig": "0x10f4",
    "size_orig": 72,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0754"
@@ -385,7 +385,7 @@
    "file": "n2.c",
    "orig": "0x113c",
    "size_orig": 174,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -400,7 +400,7 @@
    "file": "n2.c",
    "orig": "0x11ea",
    "size_orig": 246,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x113c",
@@ -413,7 +413,7 @@
    "file": "n2.c",
    "orig": "0x12e0",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x11ea",
@@ -442,7 +442,7 @@
    "file": "n2.c",
    "orig": "0x1326",
    "size_orig": 122,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0660",
@@ -461,7 +461,7 @@
    "file": "n2.c",
    "orig": "0x13a0",
    "size_orig": 200,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a60",
@@ -475,7 +475,7 @@
    "file": "n2.c",
    "orig": "0x1468",
    "size_orig": 86,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x13a0",
@@ -489,7 +489,7 @@
    "file": "n2.c",
    "orig": "0x14be",
    "size_orig": 84,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1468",
@@ -506,7 +506,7 @@
    "file": "n2.c",
    "orig": "0x1512",
    "size_orig": 86,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0464",
@@ -521,7 +521,7 @@
    "file": "n2.c",
    "orig": "0x1568",
    "size_orig": 32,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1df8",
@@ -535,7 +535,7 @@
    "file": "n2.c",
    "orig": "0x1588",
    "size_orig": 62,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1512",
@@ -548,7 +548,7 @@
    "file": "n3.c",
    "orig": "0x15c6",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -558,7 +558,7 @@
    "file": "n3.c",
    "orig": "0x15ea",
    "size_orig": 106,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -568,7 +568,7 @@
    "file": "n3.c",
    "orig": "0x1654",
    "size_orig": 38,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -578,7 +578,7 @@
    "file": "n3.c",
    "orig": "0x167a",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -588,7 +588,7 @@
    "file": "n3.c",
    "orig": "0x1682",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -598,7 +598,7 @@
    "file": "n3.c",
    "orig": "0x168a",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -608,7 +608,7 @@
    "file": "n3.c",
    "orig": "0x1692",
    "size_orig": 164,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -640,7 +640,7 @@
    "file": "n3.c",
    "orig": "0x17b6",
    "size_orig": 298,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -650,7 +650,7 @@
    "file": "n3.c",
    "orig": "0x18e0",
    "size_orig": 38,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1ec6",
@@ -663,7 +663,7 @@
    "file": "n3.c",
    "orig": "0x1906",
    "size_orig": 240,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -673,7 +673,7 @@
    "file": "n3.c",
    "orig": "0x19f6",
    "size_orig": 68,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -683,7 +683,7 @@
    "file": "n3.c",
    "orig": "0x1a3a",
    "size_orig": 76,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1aea"
@@ -695,7 +695,7 @@
    "file": "n3.c",
    "orig": "0x1a86",
    "size_orig": 70,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -729,7 +729,7 @@
    "file": "n3.c",
    "orig": "0x1aea",
    "size_orig": 156,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x11ea",
@@ -742,7 +742,7 @@
    "file": "n3.c",
    "orig": "0x1b86",
    "size_orig": 80,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1adc",
@@ -768,7 +768,7 @@
    "file": "n3.c",
    "orig": "0x1be6",
    "size_orig": 50,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a60"
@@ -780,7 +780,7 @@
    "file": "n3.c",
    "orig": "0x1c18",
    "size_orig": 96,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -794,7 +794,7 @@
    "file": "n3.c",
    "orig": "0x1c78",
    "size_orig": 86,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1be6"
@@ -806,7 +806,7 @@
    "file": "n3.c",
    "orig": "0x1cce",
    "size_orig": 118,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1be6",
@@ -819,7 +819,7 @@
    "file": "n3.c",
    "orig": "0x1d44",
    "size_orig": 180,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x06aa"
@@ -831,7 +831,7 @@
    "file": "n3.c",
    "orig": "0x1df8",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0464",
@@ -855,7 +855,7 @@
    "file": "n3.c",
    "orig": "0x1e5e",
    "size_orig": 104,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -865,7 +865,7 @@
    "file": "n3.c",
    "orig": "0x1ec6",
    "size_orig": 338,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x06aa"
@@ -877,7 +877,7 @@
    "file": "n3.c",
    "orig": "0x2018",
    "size_orig": 68,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -887,7 +887,7 @@
    "file": "n3.c",
    "orig": "0x205c",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -897,10 +897,10 @@
    "file": "n3.c",
    "orig": "0x2064",
    "size_orig": 230,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: the product in rr2 (ld r3,r2; mult rr2,#), ccv0 in rr0 (ld r1,r2; mult rr0,#). A codgen question (owner).",
+   "note": "exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen.",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -909,7 +909,7 @@
    "file": "n3.c",
    "orig": "0x214a",
    "size_orig": 66,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -919,7 +919,7 @@
    "file": "n3.c",
    "orig": "0x218c",
    "size_orig": 368,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -939,7 +939,7 @@
    "file": "n3.c",
    "orig": "0x2308",
    "size_orig": 142,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "the label st: in front of `if(p)q = p;` (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static)",
@@ -952,7 +952,7 @@
    "file": "n3.c",
    "orig": "0x2396",
    "size_orig": 248,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -982,7 +982,7 @@
    "file": "n4.c",
    "orig": "0x2506",
    "size_orig": 462,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -992,7 +992,7 @@
    "file": "n4.c",
    "orig": "0x26d4",
    "size_orig": 38,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1017,7 +1017,7 @@
    "file": "n4.c",
    "orig": "0x278c",
    "size_orig": 116,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x509e"
@@ -1029,7 +1029,7 @@
    "file": "n4.c",
    "orig": "0x2800",
    "size_orig": 92,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x278c",
@@ -1042,7 +1042,7 @@
    "file": "n4.c",
    "orig": "0x285c",
    "size_orig": 78,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "the label nz: behind `if(!i)return(...)`: the original loads i and f again for the calls of roman0",
@@ -1055,10 +1055,10 @@
    "file": "n4.c",
    "orig": "0x28aa",
    "size_orig": 236,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: behind `if(!i)return(0);` the original loads onesp and fivesp (the third and fourth parameter) from their frame homes and keeps i and f; ccv0 keeps all four (OLD_D3K2 keeps all behind a jump), with a label it loads all four. A codgen question (owner).",
+   "note": "behind `if(!i)return(0);` the original loads onesp and fivesp from their frame homes and keeps i and f: v0 OLD_D3K2, behind a return with a value only the first two parameters (2026-12-12).",
    "symptoms": [
     "S-REG-RELOAD"
    ]
@@ -1067,7 +1067,7 @@
    "file": "n4.c",
    "orig": "0x2996",
    "size_orig": 46,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "the label nz: in the else branch: the original loads i and f again for the call of abc0",
@@ -1080,7 +1080,7 @@
    "file": "n4.c",
    "orig": "0x29c4",
    "size_orig": 82,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1113,7 +1113,7 @@
    "file": "n4.c",
    "orig": "0x2a3a",
    "size_orig": 472,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2a34",
@@ -1138,12 +1138,12 @@
    "file": "n4.c",
    "orig": "0x2c3e",
    "size_orig": 486,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2c12"
    ],
-   "note": "open: the long factor in rr2 (ld r3,r13; exts rr2; multl rq4,rr2), ccv0 in rr4. A codgen question (owner).",
+   "note": "the long factor in rr2 (ld r3,r13; exts rr2; multl rq4,rr2): OLD_D2U, in v0 since 2026-12-12.",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -1152,7 +1152,7 @@
    "file": "n4.c",
    "orig": "0x2e24",
    "size_orig": 108,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1162,7 +1162,7 @@
    "file": "n4.c",
    "orig": "0x2e90",
    "size_orig": 104,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1172,7 +1172,7 @@
    "file": "n4.c",
    "orig": "0x2ef8",
    "size_orig": 122,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1182,7 +1182,7 @@
    "file": "n4.c",
    "orig": "0x2f72",
    "size_orig": 30,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x3634"
@@ -1204,7 +1204,7 @@
    "file": "n4.c",
    "orig": "0x2fb4",
    "size_orig": 134,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2f72"
@@ -1216,13 +1216,13 @@
    "file": "n4.c",
    "orig": "0x303a",
    "size_orig": 84,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2fb4",
     "0x52a4"
    ],
-   "note": "open: `n - n%m`-like rounding: the product in rr2 with the parameter kept in r6, ccv0 multiplies in rr6 and loads the parameter again. A codgen question (owner).",
+   "note": "`n - n%m`-like rounding: the product in rr2 with the parameter kept in r6: OLD_D2M not for a parameter (copied; divided: its register forgets it), 2026-12-12.",
    "symptoms": [
     "S-REG-SCRATCH",
     "S-REG-RELOAD"
@@ -1352,7 +1352,7 @@
    "file": "n5.c",
    "orig": "0x31b8",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1382,7 +1382,7 @@
    "file": "n5.c",
    "orig": "0x3208",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1432,7 +1432,7 @@
    "file": "n5.c",
    "orig": "0x3346",
    "size_orig": 68,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1442,7 +1442,7 @@
    "file": "n5.c",
    "orig": "0x338a",
    "size_orig": 80,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1462,7 +1462,7 @@
    "file": "n5.c",
    "orig": "0x3418",
    "size_orig": 122,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1472,7 +1472,7 @@
    "file": "n5.c",
    "orig": "0x3492",
    "size_orig": 96,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1482,7 +1482,7 @@
    "file": "n5.c",
    "orig": "0x34f2",
    "size_orig": 54,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5484"
@@ -1494,7 +1494,7 @@
    "file": "n5.c",
    "orig": "0x3528",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1504,7 +1504,7 @@
    "file": "n5.c",
    "orig": "0x3564",
    "size_orig": 88,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1514,7 +1514,7 @@
    "file": "n5.c",
    "orig": "0x35bc",
    "size_orig": 120,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1524,7 +1524,7 @@
    "file": "n5.c",
    "orig": "0x3634",
    "size_orig": 148,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x536e"
@@ -1536,7 +1536,7 @@
    "file": "n5.c",
    "orig": "0x36c8",
    "size_orig": 86,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1546,7 +1546,7 @@
    "file": "n5.c",
    "orig": "0x371e",
    "size_orig": 18,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1566,7 +1566,7 @@
    "file": "n5.c",
    "orig": "0x373a",
    "size_orig": 240,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1576,7 +1576,7 @@
    "file": "n5.c",
    "orig": "0x382a",
    "size_orig": 26,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1586,7 +1586,7 @@
    "file": "n5.c",
    "orig": "0x3844",
    "size_orig": 38,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1596,7 +1596,7 @@
    "file": "n5.c",
    "orig": "0x386a",
    "size_orig": 270,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1606,7 +1606,7 @@
    "file": "n5.c",
    "orig": "0x3978",
    "size_orig": 78,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1616,7 +1616,7 @@
    "file": "n5.c",
    "orig": "0x39c6",
    "size_orig": 404,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1626,7 +1626,7 @@
    "file": "n5.c",
    "orig": "0x3b5a",
    "size_orig": 94,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1636,7 +1636,7 @@
    "file": "n5.c",
    "orig": "0x3bb8",
    "size_orig": 94,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a60"
@@ -1678,7 +1678,7 @@
    "file": "n5.c",
    "orig": "0x3c64",
    "size_orig": 156,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1688,7 +1688,7 @@
    "file": "n5.c",
    "orig": "0x3d00",
    "size_orig": 76,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1698,7 +1698,7 @@
    "file": "n5.c",
    "orig": "0x3d4c",
    "size_orig": 78,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1718,7 +1718,7 @@
    "file": "n5.c",
    "orig": "0x3da2",
    "size_orig": 100,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1738,7 +1738,7 @@
    "file": "n5.c",
    "orig": "0x3e5a",
    "size_orig": 70,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1748,7 +1748,7 @@
    "file": "n5.c",
    "orig": "0x3ea0",
    "size_orig": 84,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1768,7 +1768,7 @@
    "file": "n5.c",
    "orig": "0x3f48",
    "size_orig": 52,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1778,7 +1778,7 @@
    "file": "n5.c",
    "orig": "0x3f7c",
    "size_orig": 50,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1788,7 +1788,7 @@
    "file": "n5.c",
    "orig": "0x3fae",
    "size_orig": 100,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1798,7 +1798,7 @@
    "file": "n5.c",
    "orig": "0x4012",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1808,7 +1808,7 @@
    "file": "n5.c",
    "orig": "0x404e",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1828,7 +1828,7 @@
    "file": "t6.c",
    "orig": "0x4082",
    "size_orig": 204,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0754",
@@ -1848,7 +1848,7 @@
    "file": "t6.c",
    "orig": "0x414e",
    "size_orig": 318,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4082",
@@ -1864,7 +1864,7 @@
    "file": "t6.c",
    "orig": "0x428c",
    "size_orig": 164,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4082",
@@ -1897,7 +1897,7 @@
    "file": "t6.c",
    "orig": "0x43ce",
    "size_orig": 288,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1907,7 +1907,7 @@
    "file": "t6.c",
    "orig": "0x44ee",
    "size_orig": 56,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1917,7 +1917,7 @@
    "file": "t6.c",
    "orig": "0x4526",
    "size_orig": 84,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1940,7 +1940,7 @@
    "file": "t6.c",
    "orig": "0x45b4",
    "size_orig": 196,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x03dc",
@@ -1953,7 +1953,7 @@
    "file": "t6.c",
    "orig": "0x4678",
    "size_orig": 80,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x45b4"
@@ -1985,10 +1985,10 @@
    "file": "t6.c",
    "orig": "0x477e",
    "size_orig": 150,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: the original loads a global again in front of sla r2,#2 (ld r2,ADDR), ccv0 keeps it in r2 (4 bytes). A codgen question (owner).",
+   "note": "exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen.",
    "symptoms": [
     "S-REG-RELOAD"
    ]
@@ -1997,7 +1997,7 @@
    "file": "t6.c",
    "orig": "0x4814",
    "size_orig": 328,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2007,7 +2007,7 @@
    "file": "t6.c",
    "orig": "0x495c",
    "size_orig": 16,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2027,7 +2027,7 @@
    "file": "t6.c",
    "orig": "0x4982",
    "size_orig": 76,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2037,7 +2037,7 @@
    "file": "t6.c",
    "orig": "0x49ce",
    "size_orig": 74,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2047,7 +2047,7 @@
    "file": "t6.c",
    "orig": "0x4a18",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0754",
@@ -2084,7 +2084,7 @@
    "file": "t6.c",
    "orig": "0x4af0",
    "size_orig": 384,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "WEGA's: `struct s_exec hd` and lseek(k, sizeof(hd) + sizeof(int)): 26 where V7 has 16, as troffv7 (quirk: the font tables lie at 40, KNOWLEDGE.md)",
@@ -2096,7 +2096,7 @@
    "file": "t6.c",
    "orig": "0x4c70",
    "size_orig": 100,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2106,7 +2106,7 @@
    "file": "t6.c",
    "orig": "0x4cd4",
    "size_orig": 118,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2116,7 +2116,7 @@
    "file": "t6.c",
    "orig": "0x4d4a",
    "size_orig": 74,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2126,7 +2126,7 @@
    "file": "t6.c",
    "orig": "0x4d94",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2146,7 +2146,7 @@
    "file": "n7.c",
    "orig": "0x4e40",
    "size_orig": 606,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x13a0",
@@ -2161,12 +2161,12 @@
    "file": "n7.c",
    "orig": "0x509e",
    "size_orig": 164,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4e40"
    ],
-   "note": "open: the argument `x | MOT`-like: the original copies into r7 and sets the bits there (ld r7,r2; or r7,#), ccv0 in r2 first (as mesg). A codgen question (owner).",
+   "note": "exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen.",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -2175,7 +2175,7 @@
    "file": "n7.c",
    "orig": "0x5142",
    "size_orig": 354,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -2188,7 +2188,7 @@
    "file": "n7.c",
    "orig": "0x52a4",
    "size_orig": 202,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5142"
@@ -2200,7 +2200,7 @@
    "file": "n7.c",
    "orig": "0x536e",
    "size_orig": 40,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5142",
@@ -2213,7 +2213,7 @@
    "file": "n7.c",
    "orig": "0x5396",
    "size_orig": 66,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5142",
@@ -2226,7 +2226,7 @@
    "file": "n7.c",
    "orig": "0x53d8",
    "size_orig": 172,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x52a4",
@@ -2239,7 +2239,7 @@
    "file": "n7.c",
    "orig": "0x5484",
    "size_orig": 638,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x3634",
@@ -2254,7 +2254,7 @@
    "file": "n7.c",
    "orig": "0x5702",
    "size_orig": 56,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5484"
@@ -2266,12 +2266,12 @@
    "file": "n7.c",
    "orig": "0x573a",
    "size_orig": 62,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5484"
    ],
-   "note": "open: `pfrom = pto & ~MOT`: the original copies (ld r2,r3; and r2,#), ccv0 masks in r3 (2 bytes). A codgen question (owner).",
+   "note": "exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen.",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -2280,7 +2280,7 @@
    "file": "n7.c",
    "orig": "0x5778",
    "size_orig": 120,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5484",
@@ -2307,7 +2307,7 @@
    "file": "n7.c",
    "orig": "0x5818",
    "size_orig": 88,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -2322,7 +2322,7 @@
    "file": "n7.c",
    "orig": "0x5870",
    "size_orig": 546,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4e40",
@@ -2335,7 +2335,7 @@
    "file": "n7.c",
    "orig": "0x5a92",
    "size_orig": 32,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4e40",
@@ -2362,7 +2362,7 @@
    "file": "n7.c",
    "orig": "0x5aee",
    "size_orig": 434,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x13a0",
@@ -2376,7 +2376,7 @@
    "file": "n7.c",
    "orig": "0x5ca0",
    "size_orig": 98,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5aee"
@@ -2388,7 +2388,7 @@
    "file": "n8.c",
    "orig": "0x5d02",
    "size_orig": 222,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5870"
@@ -2426,7 +2426,7 @@
    "file": "n8.c",
    "orig": "0x5e2e",
    "size_orig": 32,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2436,7 +2436,7 @@
    "file": "n8.c",
    "orig": "0x5e4e",
    "size_orig": 126,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2446,7 +2446,7 @@
    "file": "n8.c",
    "orig": "0x5ecc",
    "size_orig": 176,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5d02",
@@ -2459,7 +2459,7 @@
    "file": "n8.c",
    "orig": "0x5f7c",
    "size_orig": 250,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5d02"
@@ -2511,7 +2511,7 @@
    "file": "n8.c",
    "orig": "0x60f2",
    "size_orig": 226,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5d02"
@@ -2545,7 +2545,7 @@
    "file": "n9.c",
    "orig": "0x624c",
    "size_orig": 352,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2565,10 +2565,10 @@
    "file": "n9.c",
    "orig": "0x63d6",
    "size_orig": 440,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open: the two addresses of a local array element pair in r2 and r3 and the sum in r7, ccv0 takes r7 and r2. A codgen question (owner).",
+   "note": "the two addresses of a local array element pair in r2 and r3 and the sum in r7: v0 OLD_D5A for a register preference passed down (`makem(-((w[k]+w[k+1])/2))`, 2026-12-12).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -2587,7 +2587,7 @@
    "file": "n9.c",
    "orig": "0x6656",
    "size_orig": 306,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2597,7 +2597,7 @@
    "file": "n9.c",
    "orig": "0x6788",
    "size_orig": 94,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2607,7 +2607,7 @@
    "file": "n9.c",
    "orig": "0x67e6",
    "size_orig": 746,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0754"
@@ -2622,7 +2622,7 @@
    "file": "t10.c",
    "orig": "0x6ad0",
    "size_orig": 50,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0464"
@@ -2634,7 +2634,7 @@
    "file": "t10.c",
    "orig": "0x6b02",
    "size_orig": 562,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x11ea"
@@ -2646,7 +2646,7 @@
    "file": "t10.c",
    "orig": "0x6d34",
    "size_orig": 652,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6b02"
@@ -2658,12 +2658,12 @@
    "file": "t10.c",
    "orig": "0x6fc0",
    "size_orig": 160,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6d34"
    ],
-   "note": "open: `(!(mpts & DBL))^(!(j & 0200))` of V7: the original has for the right operand bit r13,#7; ldk r3,#0; tcc ne,r3: the value of `(j & 0200) != 0`, the reverse of the source (a slip of the compiler of 07/82 or another source; troffv7 of 09/83 has the value of V7). Written `((j & 0200) != 0)` so that the program does what the original does (the corpus); ccv0 gives and/cp/tcc for it, not bit/tcc (8 bytes more); !!, ?:, > 0, a shift, a cast do not give it either. Quirk: KNOWLEDGE.md. A codgen question (owner).",
+   "note": "`(!(mpts & DBL))^(!(j & 0200))` of V7: the original has bit r13,#7; ldk r3,#0; tcc ne,r3, the value of `(j & 0200) != 0`: v0 OLD_D84 (a slip of the codgen of 07/82, quirk; 2026-12-12).",
    "symptoms": [
     "S-QUIRK",
     "S-EXPR-BIT"
@@ -2673,7 +2673,7 @@
    "file": "t10.c",
    "orig": "0x7060",
    "size_orig": 220,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1468",
@@ -2688,7 +2688,7 @@
    "file": "t10.c",
    "orig": "0x713c",
    "size_orig": 168,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6ad0",
@@ -2702,7 +2702,7 @@
    "file": "t10.c",
    "orig": "0x71e4",
    "size_orig": 222,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5484"
@@ -2711,5 +2711,5 @@
    "symptoms": []
   }
  },
- "note": "V7 troff of 07/26/82, ccv0, libc-v1: 216 of 228 functions equal masked (2026-12-07). Open: 12 functions (codgen: register choices and what is known in a register) and the order of the commons (bss 7170 for 7168: the -H order with several names at other places, one common 2 bytes larger)."
+ "note": "V7 troff of 07/26/82, ccv0t (v0 with the cparse v0t, OLD_D85), libc-v1, the old cas -HH: byte-identical (2026-12-12). The order of the commons (PLZ, -H) needs three fitted mechanisms, troff their one witness: OLD_D85 (two labels more for each function), the frame constants ~L1, ~L2 without a slot (all -H), -HH (a name in slot 1861, the table of 07/82); host/OLDCC.md D17, D85, v0t."
 }

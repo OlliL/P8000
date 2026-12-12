@@ -321,6 +321,10 @@ bfcode( a, n ) struct symtab *a[]; {
 	temp = DECREF(temp);
 	strftn = (temp==STRTY) || (temp==UNIONTY);
 	retlab = getlab();
+#ifdef OLD_D85
+	(void) getlab();	/* two labels more for each function (troff of 07/82: the commons in the PLZ order, host/OLDCC.md D85) */
+	(void) getlab();
+#endif
 	if( pflag ){
 		lab = getlab();
 		fprintf( dfile, "L%d:\n\t.addr\t0\n", lab );

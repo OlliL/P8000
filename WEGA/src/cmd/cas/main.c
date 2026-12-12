@@ -31,7 +31,8 @@ char *ofname = obuf;
 char *lfname = lbuf;
 #ifdef OLD_CAS
 int hflag = 0;				/* -H: the symbols in the order of the table of the PLZ assembler (ssymtab.c, plzadd; a
-					   help of the model, not an option of the original: host/OLDCC.md D17) */
+					   help of the model, not an option of the original: host/OLDCC.md D17); -HH: the table of
+					   07/82, one name more (troff) */
 #endif
 int uflag = 0;				/* -u: undefined symbols are external */
 int vflag = 0;				/* -v: messages about the passes */
@@ -100,6 +101,8 @@ char **argv;
 #ifdef OLD_CAS
 			case 'H':
 				hflag++;
+				if (argv[i][2] == 'H')	/* -HH: the table of 07/82 */
+					hflag++;
 				break;
 #endif
 			case 'v':

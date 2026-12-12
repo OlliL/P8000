@@ -2,12 +2,13 @@
 """asorder.py - the order in which the PLZ assembler /bin/as writes the symbols of a module (a model, 2026-11-29).
 
 Usage:
-  asorder.py [-n] [-l] [--as FILE] FILE.s [NAME ...]   the symbols of FILE.s (names with _, the labels L.. and ~L..) in
+  asorder.py [-n] [-l] [--hh] [--as FILE] FILE.s [NAME ...]   the symbols of FILE.s (names with _, the labels L..; not ~L..) in
                                                   the order of first appearance, cut to 8 characters, entered into the
                                                   table of as; prints the table order (only the NAMEs when given, cut
                                                   too). -n: without the EPU names (as without -f); the default has them
                                                   (the assembler of the C compilers knew the EPU mnemonics). -l: the
-                                                  names not cut (as /bin/as itself does).
+                                                  names not cut (as /bin/as itself does). --hh: the table of 07/82
+                                                  (old cas -HH): one name more (troff).
   The measurements and the probe script (the real /bin/as under the emulator): asorder.d/README.md.
 
 The symbol table of as (read from /bin/as, pass 1; the code of the hash at 0x532c, the lookup at 0x5644, the step at
@@ -39,6 +40,8 @@ STEP = 47
 # two names the /bin/as of WEGA 3.1 lacks and the PLZ assembler of 1982 had (sdiff, dc; 2026-12-09, OLDCC.md D17),
 # entered behind the permanent names
 OLD_EXTRA = ['EXT', 'FOR']
+# the table of 07/82 (old cas -HH, --hh): a name in slot 1861 more (troff 2026-12-12: not known which, TRACE has the slot)
+OLD_0782 = ['TRACE']
 EPU_RANGES = [('FABS', 'FLDIQ'), ('FLDTL', 'F7'), ('FEQ', 'FUN'), ('SCON', 'CMPFLG'), ('RN', 'PROJ')]
 DEFAULT_AS = os.path.join(os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or '.', 'bin', 'as')	# WEGA_ROOT: the WEGA 3.1 tree
 
@@ -56,7 +59,7 @@ def ashash(name):
     return h % N
 
 
-def permanent(path=DEFAULT_AS, epu=True):
+def permanent(path=DEFAULT_AS, epu=True, hh=False):
     """the permanent names of as in the order of its data; without the EPU ranges when epu is False"""
     d = open(path, 'rb').read()
     tsize, dsize = struct.unpack('>HH', d[28:32])
@@ -81,7 +84,7 @@ def permanent(path=DEFAULT_AS, epu=True):
             elif n == skip:
                 skip = None
         names = out
-    return names + OLD_EXTRA
+    return names + OLD_EXTRA + (OLD_0782 if hh else [])
 
 
 def build(perm, names):
@@ -103,7 +106,7 @@ def order(perm, names):
 def symbols(text, cut=8):
     """the symbols in the order of first appearance; cut: the significant characters (None: all)"""
     out = []
-    for m in re.finditer(r'\b_[A-Za-z_0-9]+|~?L\d+', text):
+    for m in re.finditer(r'\b_[A-Za-z_0-9]+|(?<![~\w])L\d+', text):	# ~L1, ~L2 get no slot (troff 2026-12-12)
         w = m.group(0)[:cut] if cut else m.group(0)
         if w not in out:
             out.append(w)
@@ -112,10 +115,12 @@ def symbols(text, cut=8):
 
 def main():
     a = sys.argv[1:]
-    epu, path, cut = True, DEFAULT_AS, 8
-    while a[:1] in (['-n'], ['-l']):
+    epu, path, cut, hh = True, DEFAULT_AS, 8, False
+    while a[:1] in (['-n'], ['-l'], ['--hh']):
         if a[0] == '-n':
             epu = False
+        elif a[0] == '--hh':
+            hh = True
         else:
             cut = None
         a = a[1:]
@@ -124,7 +129,7 @@ def main():
     if not a:
         sys.exit(__doc__)
     names = symbols(open(a[0]).read(), cut)
-    o = order(permanent(path, epu), names)
+    o = order(permanent(path, epu, hh), names)
     want = set(n[:cut] if cut else n for n in a[1:])
     print(' '.join(n for n in o if not want or n in want))
 

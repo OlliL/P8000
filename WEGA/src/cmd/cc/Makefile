@@ -16,7 +16,7 @@ CRT0 = /lib/crt0.o
 NONSEG_OBJS = cc.o
 SEG_OBJS = cc.o
 ALL_TARGETS = build/nonseg/cc build/seg/scc
-OLD_TARGETS = build/nonsegv0/cc build/nonsegv0a/cc build/nonsegv0p/cc build/nonsegv1/cc build/nonsegv1r/cc build/nonsegv1p/cc build/nonsegv1m/cc build/nonsegv1l/cc build/nonsegv1j/cc build/nonsegv1c/cc build/segv1/scc build/segv1c/scc build/segvk/scc build/segvc/scc build/nonsegvl/cc build/segvl/scc build/nonsegvm/cc build/nonsegvz/cc build/nonsegvq/cc
+OLD_TARGETS = build/nonsegv0/cc build/nonsegv0t/cc build/nonsegv0a/cc build/nonsegv0p/cc build/nonsegv1/cc build/nonsegv1r/cc build/nonsegv1p/cc build/nonsegv1m/cc build/nonsegv1l/cc build/nonsegv1j/cc build/nonsegv1c/cc build/segv1/scc build/segv1c/scc build/segvk/scc build/segvc/scc build/nonsegvl/cc build/segvl/scc build/nonsegvm/cc build/nonsegvz/cc build/nonsegvq/cc
 
 all: $(ALL_TARGETS)
 
@@ -36,6 +36,8 @@ build/nonsegv1r/cc: FORCE
 	cd build/nonsegv1r ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1R"
 build/nonsegv1p/cc: FORCE
 	cd build/nonsegv1p ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1P"
+build/nonsegv0t/cc: FORCE
+	cd build/nonsegv0t ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0 -DOLD_V0T"
 build/nonsegv1m/cc: FORCE
 	cd build/nonsegv1m ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1M"
 build/nonsegv1l/cc: FORCE
@@ -84,7 +86,7 @@ install: $(ALL_TARGETS)
 	$(STRIP) $(PREFIX)/bin/scc
 
 oldinstall: $(OLD_TARGETS)
-	for v in v0 v0a v0p v1 v1r v1p v1m v1l v1c v1j; do \
+	for v in v0 v0t v0a v0p v1 v1r v1p v1m v1l v1c v1j; do \
 		cp build/nonseg$$v/cc $(PREFIX)/bin/cc$$v ; \
 	done
 	cp build/segv1/scc $(PREFIX)/bin/sccv1

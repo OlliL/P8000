@@ -189,6 +189,12 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
 - Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 139 of 153 functions equal, 188 differing lines.
 - Byte-identical: `/bin/dc`, `/usr/bin/ranlib`, `/bin/sum`, `/bin/mkdir` (the address form of `OLD_D5S`), `/bin/bc` (yacc output of bc.y), `/bin/chkout` (07/23/82; its witness of `OLD_D2LP` and `OLD_D19K`).
 
+### v0t (07/82, troff)
+
+- v0 with the cparse v0t: the cparse of v0 with `OLD_D85` (two labels more for each function). Driver `ccv0t`
+  (`/lib/v0t/cparse`, `/lib/v0/codgen`, `/lib/v0/popt`). Built by it: `/usr/bin/troff` (07/26/82). Not the cparse of
+  v0: with `OLD_D85` the commons of diff3prog (`_line`) and sdiff (`_inbuf`) move (asorder model, 2026-12-12).
+
 ### v0a (10/82, ex)
 
 - v0 with the block `OLD_V0A` of `oldcc.h` (codgen, `OLDCC_SWITCHES_ccv0a.md`); cparse and popt those of v0 (`ccv0a`, `/lib/v0a/codgen`). The own code of ex (crt0 3.1
@@ -743,13 +749,16 @@ permanent names of as entered first, then EXT and FOR, which the /bin/as of WEGA
 measured by sdiff (`_odes`: slot 471 by EXT) and dc with the System III dc.h (`_dummy`: slot 500 by FOR);
 host/recon/asorder.py), and ld allocates the commons in that order. A name of a module
 counts with its first 8 characters and compares exactly (`_bflag`, `_Bflag`). The labels of the .s are entered too and take
-slots: ccv0 numbers its labels on from one per external name (a declarator; a function definition two, a string one),
+slots, the frame constants `~L1`, `~L2` of codgen do not (troff: `~L2` would take slot 429 before `_oline`; no other
+program of v0, v0p moves): ccv0 numbers its labels on from one per external name (a declarator; a function definition two, a string one),
 so a declaration in front of a function moves the labels behind it (zmenu, zmprint: `*ctime()` not declared). With it the commons stand as in the
 historical source: dcheck, tail, pwd, file, sum, chmod, clri (V7/System III), cpp, find, bc (System III), mkstr, whereis
 (BSD). The original programs of v0 and v0p show both orders: ranlib, chkout
 (v0) and clist, cparse, codgen, popt (v0p) keep the order of their declarations (more increasing runs of slots than
 modules), so `-H` is set per program and is not a property of a compiler version. The original had no such option; which
-tool it was is not known.
+tool it was is not known. `-HH` (troff alone, `asorder.py --hh`): the table of 07/82 with a name more in slot 1861
+(troff 07/26/82 has `_xeibuf` behind `_olinep`, slot 1861 taken; exrecover 10/29/82 has `_ospeed` there, the slot free;
+which name is not known, TRACE has the slot).
 
 The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 
@@ -1137,3 +1146,13 @@ v0 `OLD_D84` (reader3.c order, NOT): the value of `!(r & 2^n)` of a register var
 the value of `(r & 2^n) != 0`: the condition codes of the bit test are not negated (a slip of the codgen of 07/82).
 troff ptps `(!(mpts & DBL))^(!(j & 0200))` of V7 (j in r13); the global mpts takes the branches as before. One witness
 (no other program of v0 has the form; checkall -b 2026-12-12).
+
+
+### D85 Two labels more for each function
+
+v0t cparse `OLD_D85` (code1.c bfcode): behind the return label each function definition takes two labels more, which
+are never written; only the numbers of the labels behind it change, so only the slots of the PLZ order (`-H`, D17).
+troff (07/26/82): with it the 149 commons stand as in the original in all modules (n1, n3, t6 move without it); the
+search over cparse variants (an extra label for a function declared extern, for a definition after an extern, for a
+switch; 2026-12-12, OLDCC_LOG.md) found only this rule. (guess) The two are the frame constants that codgen writes as
+`~L1`, `~L2`; numbered by cparse they would take slots (`_level` of troff moves), so they are not in the table.

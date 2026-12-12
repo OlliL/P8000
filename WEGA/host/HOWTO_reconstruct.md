@@ -5,6 +5,9 @@ Goal: `make install` gives the original, `cmp` is the only proof (`checkall`). B
 Phase A of a program is done in the running session, step by step, from `setup.py` to the commit; no subagents (the definitions in
 `.claude/agents/` stay, used only when the owner names them). Phase B (an open block that needs the compiler) follows when phase A
 is through, for the open blocks of one or several programs with the same mechanism.
+Phase B is the final phase: it ends only with the program byte-identical. Leaving it in `OPEN` of checkall is never a
+result of phase B; when only a fitted mechanism (a switch, a compiler version of its own, a tool option) gives the bytes,
+it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findings.json` (owner 2026-12-12).
 
 ## Working rules (context economy)
 
