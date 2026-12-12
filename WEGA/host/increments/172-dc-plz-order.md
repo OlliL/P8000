@@ -136,6 +136,23 @@ its links byte-identical.
   `_argc`, `_ED`, `_BT`, `_obuff`, `_Command`, `_altfile`, `_DM`, `_costCM`, `_xCR`, `_outcol`, `_xchng`, `_nflag`,
   `_vcnt`, `_hold`, `_workcmd`, `_lastvgk`, `_splitw`. Block-level extern data at the end of the module (model) changes
   nothing.
+- 2026-12-12, step 1 and 2 of "how to go on" (model, ex.o alone, its 176 `.comm`):
+  - The headers: ex.h differs from 2.9BSD only by setret.h/ret_buf for setjmp.h/jmp_buf (WEGA has no setjmp.h; both
+    headers hold one typedef, no declarator) and ex_tune.h by the path of EXSTRINGS (one string either way): no label moves.
+  - The `.comm` of ex.s come first, before any label: label offsets (-60 .. +60) change nothing (26 off always).
+  - One name more at any place of ex.s with any hash: none gives fewer than 13 off; the order of entry (declaration,
+    reverse, alphabetic, that of the original) does not decide either. What decides is the set of taken slots.
+  - The slots ex.o needs taken or free: 13 of the 24 off need a slot that the EPU names hold (FSUB, FSUBD, F6, FCPFX,
+    FLDTQ, FCPZ, FCP, NAN, INV, DBL, PC2, FUN, SOTDRB through probing). The table without the EPU block (FABS .. PROJ, the
+    end of the table of /bin/as, appended last): 11 off (`_UPPERCASE`, `_firstln`, `_die`, `_TI`, `_pkill`, `_HZ`, `_DC`,
+    `_Command`, `_altfile`, `_TE`, `_argc0`); without the EPU_RANGES of /bin/as (no -f): 13. EXT, FOR, TRACE change
+    nothing for ex.o.
+  - ex2.13recover the other way: with the EPU names 3 off, without them 19 to 20. ex is v0a, exrecover v0p: two times,
+    two assemblers is possible (an as before the EPU names for ex).
+  - The rest without the EPU block: the homes 585, 717, 894, 1188, 1572 (then 1754, 1770) taken leaves `_firstln`,
+    `_die`, `_HZ` off; that is fitted, not a finding. 894 is the home of `_pkill` in both ex and exrecover.
+  - Next: a real build of ex with a table without the EPU block (as a measurement, no switch yet), then what the 11
+    have in common.
 
 ## ex2.13recover -- OPEN
 
