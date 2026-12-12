@@ -360,8 +360,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/pack` | binary E707 | `src/cmd/pack.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/paste` | binary E707 | `src/cmd/paste.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/pcat` | binary E707 | `src/cmd/pcat.c` | exact | ccv0p | libc-v1.a |
-| `usr/bin/plz` | binary E707 | - | todo | D12 old, D1 loose | - |
-| `usr/bin/plzcg` | binary E711 | `src/cmd/plzcg` | source | - | - |
+| `usr/bin/plz` | binary E707 | `src/cmd/plz` | source | - | - |
+| `usr/bin/plzcg` | binary E711 | - | todo | D12 old, D1 loose | - |
 | `usr/bin/plzsys` | binary E711 | - | todo | D12 new?, D1 - | - |
 | `usr/bin/prof` | binary E707 | `src/cmd/prof.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/prs` | binary E707 | `src/cmd/sccs` | exact | ccv1p | comobj.a, libc-v4.a, libPW-v1.a |
@@ -545,7 +545,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/more.help` | text | `src/cmd/more` | exact | ccv1 | libc-v16.a |
 | `usr/lib/news/news` | text | `src/cmd/news` | exact | cc | libc.a |
 | `usr/lib/news/wega` | text | `src/cmd/news` | exact | cc | libc.a |
-| `usr/lib/plzcg.errs` | text | `src/cmd/plzcg` | exact | - | - |
+| `usr/lib/plzcg.errs` | text | `src/cmd/plz/cg` | exact | - | - |
 | `usr/lib/plzcg2` | binary E705 | - | todo | D12 -, D1 loose | - |
 | `usr/lib/plzcg2d` | binary E705 | - | todo | D12 old, D1 - | - |
 | `usr/lib/plzcg3` | binary E705 | - | todo | D12 -, D1 tight | - |

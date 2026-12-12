@@ -1,5 +1,5 @@
-# plzcg: the error messages of the PLZ code generator (/usr/lib/plzcg.errs), the file of the WEGA root (no source in System III, Plexus or
-# 4.4BSD). The programs of the PLZ compiler are not here yet.
+# plz/cg: the code generator of PLZ/SYS (/usr/bin/plzcg, /usr/lib/plzcg2, plzcg2d, plzcg3, plzcg3d; increment 170, not
+# built yet) and its error messages /usr/lib/plzcg.errs (the file of the WEGA root).
 #
 #   make install PREFIX=dir    install below dir/usr/lib (mode 644)
 
