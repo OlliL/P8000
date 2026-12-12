@@ -177,6 +177,14 @@ its links byte-identical.
     headers entered in declaration order with the commons puts `_lastcnt` right (`int putreg();` of ex.h comes before
     ex_vis.h) but moves 4 others (`_holdupd`, `_WCOLS`, `_Peekkey`, `_INS`); only the declared ones the module uses, or the
     defined function names in front, change nothing.
+  - `_die`, `_firstln` and `_vmacbuf` are used nowhere in the code of ex: the binary fixes only their gaps, not which of
+    them stands where; their places in target.txt are ours. Without them as constraints (they still take their slots)
+    and with the table without the EPU block no permanent name has to be missing (exact search), and ex.o comes out
+    exactly with 8 more taken slots: 980 (`sp`: the alias `sp := r15` at the head of every .s, entered; it puts `_HZ`
+    right) and the homes of 7 commons, 585 `_UPPERCASE`, 717 `_TI`, 894 `_pkill`, 1188 `_DC`, 1572 `_Command`,
+    1754 `_CM`, 1770 `_xCR` (each must find its home taken). `_commands` (cut `_command`, a jp stub of ex.o) has 1572;
+    nothing else of ex.o hashes to the others (not the stub names in any scheme, not struct members, not the
+    identifiers of ex.c; `FLD` of the EPU block has 894). Open: what took those 7 homes.
 
 ## ex2.13recover -- OPEN
 
