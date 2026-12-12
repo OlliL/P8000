@@ -189,6 +189,10 @@ char **argv;
 	line = phelp();
 }
 
+long	time();
+char	*ctime();
+int	atou(), ttyslot(), ungetc();
+
 /*
  * the help file of the menu (menu.hlp) in boxes of 17 lines, two to a page
  */

@@ -184,16 +184,10 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
 - Programs: those of 1982 (sources 07/82 .., crt0 3.1 up to 11/82). Marks: tight frames (no unused frame word, no return
   temporary, leaf functions without a frame) and packed strings.
 - Switches: `OLDCC_SWITCHES_ccv0.md` (codgen: the block `OLD_V0` of `oldcc.h`, which v0a, v0p and vc take too; none
-  in popt). Not `OLD_D1`, not `OLD_D3`. cas: the old one (D17).
+  in popt). cparse: `OLD_D85` (two labels more for each function; not in v0p). Not `OLD_D1`, not `OLD_D3`. cas: the old one (D17).
 - Byte-identical modules of libc-v1.a from C: getpwuid 0_2, getpwent 0_2, fdopen 0_2, isatty 0_1, stty 0_1, ftell 0_1, readsym 0_1, system 0_1, swap 0_2, printf 0_3, fseek 0_2.
 - Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 139 of 153 functions equal, 188 differing lines.
 - Byte-identical: `/bin/dc`, `/usr/bin/ranlib`, `/bin/sum`, `/bin/mkdir` (the address form of `OLD_D5S`), `/bin/bc` (yacc output of bc.y), `/bin/chkout` (07/23/82; its witness of `OLD_D2LP` and `OLD_D19K`).
-
-### v0t (07/82, troff)
-
-- v0 with the cparse v0t: the cparse of v0 with `OLD_D85` (two labels more for each function). Driver `ccv0t`
-  (`/lib/v0t/cparse`, `/lib/v0/codgen`, `/lib/v0/popt`). Built by it: `/usr/bin/troff` (07/26/82). Not the cparse of
-  v0: with `OLD_D85` the commons of diff3prog (`_line`) and sdiff (`_inbuf`) move (asorder model, 2026-12-12).
 
 ### v0a (10/82, ex)
 
@@ -750,8 +744,9 @@ measured by sdiff (`_odes`: slot 471 by EXT) and dc with the System III dc.h (`_
 host/recon/asorder.py), and ld allocates the commons in that order. A name of a module
 counts with its first 8 characters and compares exactly (`_bflag`, `_Bflag`). The labels of the .s are entered too and take
 slots, the frame constants `~L1`, `~L2` of codgen do not (troff: `~L2` would take slot 429 before `_oline`; no other
-program of v0, v0p moves): ccv0 numbers its labels on from one per external name (a declarator; a function definition two, a string one),
-so a declaration in front of a function moves the labels behind it (zmenu, zmprint: `*ctime()` not declared). With it the commons stand as in the
+program of v0, v0p moves): ccv0 numbers its labels on from one per external name (a declarator; a function definition four with D85, a string one),
+so a declaration in front of a function moves the labels behind it (zmenu: `*ctime()` not declared; zmprint: the
+declarations in front of phelp, D85). With it the commons stand as in the
 historical source: dcheck, tail, pwd, file, sum, chmod, clri (V7/System III), cpp, find, bc (System III), mkstr, whereis
 (BSD). The original programs of v0 and v0p show both orders: ranlib, chkout
 (v0) and clist, cparse, codgen, popt (v0p) keep the order of their declarations (more increasing runs of slots than
@@ -1150,9 +1145,12 @@ troff ptps `(!(mpts & DBL))^(!(j & 0200))` of V7 (j in r13); the global mpts tak
 
 ### D85 Two labels more for each function
 
-v0t cparse `OLD_D85` (code1.c bfcode): behind the return label each function definition takes two labels more, which
-are never written; only the numbers of the labels behind it change, so only the slots of the PLZ order (`-H`, D17).
+v0 cparse `OLD_D85` (code1.c bfcode): behind the return label each function definition takes two labels more, which
+are never written; only the numbers of the labels behind them change, so only the slots of the PLZ order (`-H`, D17).
 troff (07/26/82): with it the 149 commons stand as in the original in all modules (n1, n3, t6 move without it); the
 search over cparse variants (an extra label for a function declared extern, for a definition after an extern, for a
-switch; 2026-12-12, OLDCC_LOG.md) found only this rule. (guess) The two are the frame constants that codgen writes as
-`~L1`, `~L2`; numbered by cparse they would take slots (`_level` of troff moves), so they are not in the table.
+switch, two at the end of a function; 2026-12-12, OLDCC_LOG.md) found only this rule. Every program of v0 stays
+byte-identical with it (checkall -b) but zmprint, whose source (written from the binary) declares `time`, `ctime`,
+`atou`, `ttyslot`, `ungetc` in front of phelp for it (without D85: `ctime` not declared). (guess) The two are the frame
+constants that codgen writes as `~L1`, `~L2`; numbered by cparse they would take slots (`_level` of troff moves), so
+they are not in the table.

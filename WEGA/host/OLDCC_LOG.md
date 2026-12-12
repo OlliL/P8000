@@ -3481,3 +3481,14 @@ byte-identical (scratch and tree).
   `_ospeed` (home 1861) moves. So the name is an option of its own (-HH, troff alone): the table of 07/82. A numbered
   name of the frame constants instead (two letters and the number of OLD_D85): 17 of 1000 prefixes fit troff, no
   evidence.
+
+## 2026-12-12: OLD_D85 into v0 (v0t gone)
+
+- checkall -b with OLD_D85 in the cparse of v0 and troff by ccv0: every file identical but /usr/bin/zmprint, its
+  symbol table: `_time` behind `_pheader`, `_colflag` (home 1418: `_strcat`, L129, L160; the original has it in 1512).
+  The model asked for 5 to 8 labels more between the end of main and phelp (uniform from the start: 6 to 8 or -5 to
+  -10 with the code changed by `char *` declarations). zmprint.c (written from the binary): `long time(); char
+  *ctime(); int atou(), ttyslot(), ungetc();` in front of phelp, byte-identical, zmenu too; it also ends the
+  undeclared ctime of zmprint. The model's earlier fear for diff3prog, sdiff, deroff, ptx did not come true.
+- D85 at the end of a function (efcode) instead: troff n1, t6 do not fit.
+

@@ -1,11 +1,11 @@
-# troff.d: /usr/bin/troff, the troff of V7 (usr/src/cmd/troff) with the WEGA sccsids 1.1 of 07/26/82; ccv0t (v0 with OLD_D85), libc-v1.a (07/82);
+# troff.d: /usr/bin/troff, the troff of V7 (usr/src/cmd/troff) with the WEGA sccsids 1.1 of 07/26/82; ccv0, libc-v1.a (07/82);
 # text and data separate (ld -i). The later build of the same sources is troffv7 (../roffv7.d). See compare/troff/findings.json.
 #
 #   make                       build ./troff
 #   make install PREFIX=dir    install dir/usr/bin/troff (751, stripped)
 #   make clean
 
-CC = ccv0t
+CC = ccv0
 CAS = cas
 LD = ld
 CFLAGS = -O -I../../../head/oldv7

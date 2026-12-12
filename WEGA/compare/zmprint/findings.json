@@ -36,7 +36,7 @@
     "start",
     "main"
    ],
-   "note": "the box of the last page (fill, 'continue') stands in the source before the box of 'more' (the order of the strings), reached by goto out into the return of the empty file; strncat(line, blank, ++n); the original reads no input: the prompts of the boxes are text only",
+   "note": "the box of the last page (fill, 'continue') stands in the source before the box of 'more' (the order of the strings), reached by goto out into the return of the empty file; strncat(line, blank, ++n); the original reads no input: the prompts of the boxes are text only the declarations in front of it (long time(); char *ctime(); int atou(), ttyslot(), ungetc();) are there for the labels: with OLD_D85 of v0 they put _time into slot 1512 of the PLZ order as in the symbol table of the original (2026-12-12).",
    "symptoms": [
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT"

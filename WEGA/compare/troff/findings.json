@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py). Status here: exact = strictly equal; open = the code differs.",
- "compiler": "ccv0t",
+ "compiler": "ccv0",
  "binary": "/usr/bin/troff",
  "functions": {
   "f0000": {
@@ -2711,5 +2711,5 @@
    "symptoms": []
   }
  },
- "note": "V7 troff of 07/26/82, ccv0t (v0 with the cparse v0t, OLD_D85), libc-v1, the old cas -HH: byte-identical (2026-12-12). The order of the commons (PLZ, -H) needs three fitted mechanisms, troff their one witness: OLD_D85 (two labels more for each function), the frame constants ~L1, ~L2 without a slot (all -H), -HH (a name in slot 1861, the table of 07/82); host/OLDCC.md D17, D85, v0t."
+ "note": "V7 troff of 07/26/82, ccv0 (its cparse with OLD_D85), libc-v1, the old cas -HH: byte-identical (2026-12-12). The order of the commons (PLZ, -H) needs three fitted mechanisms: OLD_D85 of v0 (two labels more for each function; zmprint declares five names for it), the frame constants ~L1, ~L2 without a slot (all -H), -HH (a name in slot 1861, the table of 07/82, troff its one witness); host/OLDCC.md D17, D85."
 }

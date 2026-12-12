@@ -322,7 +322,7 @@ bfcode( a, n ) struct symtab *a[]; {
 	strftn = (temp==STRTY) || (temp==UNIONTY);
 	retlab = getlab();
 #ifdef OLD_D85
-	(void) getlab();	/* two labels more for each function (troff of 07/82: the commons in the PLZ order, host/OLDCC.md D85) */
+	(void) getlab();	/* v0: two labels more for each function (the PLZ order of troff, zmprint; host/OLDCC.md D85) */
 	(void) getlab();
 #endif
 	if( pflag ){
