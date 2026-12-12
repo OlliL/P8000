@@ -201,6 +201,15 @@ its links byte-identical.
   `_UPPERCASE`, `_TI`, `_DC`, `_Command`, `_CM`, `_xCR`, `_pkill` entered twice (`_die`, `_firstln`, `_vmacbuf` free).
   Every common twice, or every name: 39 to 53 off. What selects these names is open: not the number of uses, not the
   declaration (one each), not bit 15 of the raw hash, not their neighbours in the `.comm` list.
+- The twice-entered names of every program (model, /bin/as table without EXT, FOR, TRACE, `sp` entered, the order of
+  the exact builds by nm, names the code does not use left free; greedy search): dc `_dummy`; sdiff `_odes`; troff
+  `_xeibuf`; ex `_CM`, `_Command`, `_DC`, `_TI`, `_UPPERCASE`, `_lastcnt`, `_pkill`, `_xCR` (table without the EPU
+  block); ex2.13recover none for its 32 used names (the gaps of the unused ones: real build, 7 bytes `_nb`/`_pkill`).
+  `sp` entered changes none of dc, sdiff, troff. In every case the only identifier of the preprocessed source that
+  can reach the needed slot is the name itself; labels reach it only if entered earlier (dc). Not the rule: the probe
+  count at entry, the occupancy around the slot (+-1, +-47), a static name, a declared function or extern, the first
+  module with a common instead of a reference (ld), every name or every common twice (order by first or second copy),
+  `~L1`, `~L2` new in every block.
 
 ## ex2.13recover -- OPEN
 
