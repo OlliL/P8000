@@ -194,6 +194,13 @@ its links byte-identical.
   (`_pkill`, `_ospeed`, `_WECHO` around them). With a cas without TRACE: 7 bytes, only `_nb` (`_pkill`, 4 bytes, stands
   in front of it, behind it in the original). `_pkill` needs 894 (FLD there) and 941 taken: no name of exrecover.s
   reaches 941, and in ex 941 must stay free (`_pkill` lies between 932 and 968 there).
+- One pattern for all (2026-12-12, model): the fitted names of the table are each the first free slot of a common's own
+  probe chain: EXT 471 (sdiff, `_odes` 377, 424, 471), FOR 500 (dc, `_dummy` 406, 453, 500), TRACE 1861 (troff, the home
+  of `_xeibuf`), exrecover 941 (`_pkill` 894 FLD, 941). As if that common were entered twice, as two entries, and the
+  object order followed the second. ex.o comes out exact so: the table without the EPU block, `sp` entered, and
+  `_UPPERCASE`, `_TI`, `_DC`, `_Command`, `_CM`, `_xCR`, `_pkill` entered twice (`_die`, `_firstln`, `_vmacbuf` free).
+  Every common twice, or every name: 39 to 53 off. What selects these names is open: not the number of uses, not the
+  declaration (one each), not bit 15 of the raw hash, not their neighbours in the `.comm` list.
 
 ## ex2.13recover -- OPEN
 
