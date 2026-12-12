@@ -2988,3 +2988,84 @@ the originals come out byte for byte.
   `utime` goes through `struct utimbuf`; the messages start with the base name of `argv[0]` (the corpus calls the host tool by its
   path). Everything else is kept: the `utime` on the `.z` name on an "already exists" path, a block device passes as a
   directory test (`st_mode & 040000`), the percentage `%.1f`.
+
+## The PLZ files of the root (increment 170, step 0.1, measured 2026-12-12)
+
+`host/recon/plzinv.py` gives every number of this section (`header`, `zeus`, `sccs`, `map`, `share A B`). PLZ (Programming
+Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`, the code generator `plzcg`, the driver
+`plz`, `uimage` from zobj to a.out); WEGA Dienstprogramme Band A, parts 5 and 6.
+
+| File | Size | Magic | code / data / bss | Entry | ZEUS 3.21 | SCCS |
+|---|---|---|---|---|---|---|
+| bin/as | 74536 | E711 | 46592 / 27904 / 1030 | 0 | 31 bytes | S8K.VERSION.S 1.6 05/10/82 |
+| lib/as2 | 33320 | E705 | 33280 / 0 / 1030 | 0x36 | equal | - |
+| lib/asz2 | 30248 | E705 | 30208 / 0 / 1030 | 0x36 | equal | - |
+| lib/as2d | 26408 | E705 | 0 / 26368 / 0 | 0x36 | 18 bytes | S8K.VERSION.S 1.6 |
+| lib/asz2d | 26920 | E705 | 0 / 26880 / 0 | 0x36 | 18 bytes | S8K.VERSION.S 1.6 |
+| usr/bin/plz | 10970 | E707 | 8818 / 2112 / 1892 | 0 | not there | /z/joseph/u/nplz.c 1.2 12/10/81 |
+| usr/bin/plzsys | 86038 | E711 | 51456 / 34542 / 2 | 0 | not there | 41 modules (below) |
+| usr/bin/plzcg | 56360 | E711 | 13824 / 42496 / 1030 | 0 | not there | 25 modules (below) |
+| usr/bin/uimage | 15302 | E707 | 11392 / 3870 / 7730 | 0 | 32 bytes | ztoc.1.c 1.5 11/09/81 |
+| usr/lib/plzcg2 | 64808 | E705 | 64768 / 0 / 1030 | 0x104a | equal | - |
+| usr/lib/plzcg2d | 42024 | E705 | 0 / 41984 / 0 | 0x104a | 502 bytes | 61 modules (below) |
+| usr/lib/plzcg3 | 34088 | E705 | 34048 / 0 / 1030 | 0x104a | equal | - |
+| usr/lib/plzcg3d | 30248 | E705 | 0 / 30208 / 0 | 0x104a | 306 bytes | 38 modules (below) |
+| usr/lib/libp.a | 5328 | archive | 6 members | - | 48 bytes | below |
+
+- **Binaries of Zilog.** Every patch against ZEUS 3.21 is in a string, of the same length: "ZILOG, INC." and "Zilog, Inc"
+  to "87wega3.2" (the SCCS lines, the copyright), "unix" to "wega" (uimage messages, `moan.unix.p` to `moan.wega.p` in
+  plzcg2d only: plzcg and plzcg3d keep `moan.unix.p`), "Z8000" to "U8000" (plzcg2d, plzcg3d). The code is Zilog's;
+  ZEUS 3.21 has no plz, plzsys, plzcg (the tree of the owner).
+- **All stripped**, no symbols; the members of libp.a keep theirs.
+- **SCCS lines** (`@[$]NAME<tab>VERSION DATE`, in the order of the link):
+  - plzsys: Main.asm.s, P.GEND1.p, P.GEND2.p, P.GENP0.p .. P.GENP6.p, P.ERRU.p, P.firstmod.p, P.FLAGS.8K.p,
+    P.HASHLOOK.p, P.inoutu.p, P.INOUTZ.p, P.LASTMOD.p, P.mainu.p, P.OBJTAB.p, P.OBJTABZ.p, P.OTDUMP.p, P.PTR.WORD.p,
+    P.scan.p, P.SCANZ.p, P.TRACEU.p, P.VERSIONU.p (1.3 04/22/82), PLZ.IO.N.p, Driver.p, io.asm.s, P.PARD1.p ..
+    P.PARD7.p, P.PARP1.p .. P.PARP5.p (P.PARP4.p 1.2 04/21/82); all others 1.1 11/05/81.
+  - plzcg, the resident part (the same in plzcg2d, plzcg3d): ovrlay1.s, /plz/cg/cg0/scgov.c (1.1 12/03/81),
+    AddrMath.p, CloseFiles.p, DateCode.p (1.4 04/22/82), Driver.u.p, Flags.p, IO.Level1.p .. IO.Level3.p, ssmain.s,
+    Main.s8k.p, MemManager.p, moan.unix.p, PLZ.IO.N.p, sysinter.p, io.asm.s, END.RES.p, Dummy.p; then the overlay of
+    pass 1 (plzcg): OpenFiles.p, ProcDatSec.p, ProcHeader.p, ProcessPET.p, DataPad.p, END.OVL.p.
+  - plzcg2d, the overlay of pass 2 (behind the resident part): Apply.p, Augment.p, Binop.p, Cases.p, ClearReg.p,
+    /plz/cg/cg2/Coerce.p (1.2 02/07/82), SafeReg.p, Desc.Const.p, Desc.p, Displace.p, DumpTree.p, Eval.p, FormTab.p (1.3
+    02/03/82), Jumps.p, /plz/cg/cg2/LoadStore.p (1.2), MemoryOps.p, Mimic.p, Multiple.p, Multiply.p, Conversion.p,
+    Identify.p, Parse.p, InParm.p (1.3 04/22/82), /plz/cg/cg2/OutParm.p (1.2), Retype.p, Expand.p, OperandSor.p,
+    Optim.p, Order.p, ProcessCod.p, /plz/cg/cg2/Procs.p (1.2), RegMap.p, RegNote.p, Shift.p, Size.p, Spec.Const.p,
+    Spec.p, StackDepth.p, StmtMatch.p, ZcodeFilte.p, ZcodeStora.p, END.OVL.p.
+  - plzcg3d, the overlay of pass 3: CaseTables.p, CreateInst.p, Fixups.p, Format.p, Inst.p, List.p, MachCode1.p ..
+    MachCode3.p, ObjectCode.p, OpndCount.p, PeepOptim.p, PhaseTwo.p, Pred.p, ReadSymCod.p, StmtFixups.p, Update.p,
+    END.OVL.p.
+  - The names are cut to 10 characters before `.p` (OperandSor, ZcodeFilte, ProcessCod): a limit of the file names
+    of Zilog's system (guess). The SCCS lines sit in the data, so the code files (plzcg2, plzcg3, as2, asz2) have none.
+  - libp.a: PLZ.IO.N.o (PLZ.IO.N.p 1.1 02/03/82: `_OPEN _CLOSE _GETSEQ _PUTSEQ _SEEK _TRUNC _DELETE`), bgetseq.o,
+    bputseq.o, bstream.o, LuTable.o, Exit.o (PLZ/ASM `.s`, 1.1 11/09/81; sections `Name_P`, `Name_D`).
+- **One overlay scheme for as and plzcg.** A program is a resident part and an overlay; pass 2 (as2, asz2) and passes 2
+  and 3 (plzcg2, plzcg3) are files with the same resident part and another overlay, exec'd by the resident part (the
+  emulator: I-space replaced, data, stack, registers kept, KNOWLEDGE "libc check"). Code and data of an overlay are two
+  files (code: E705 with bss 1030; d file: E705 with data only), both with the entry of the program.
+  - as: resident 0x0000..0x2c6e (equal in as, as2, asz2: `share bin/as lib/as2`), overlay of pass 1 from 0x2c70. plzcg:
+    resident 0x0000..0x29b4 (equal in plzcg, plzcg2, plzcg3), overlay from 0x29b6.
+  - Resident of plzcg: crt0 (0x0000..0x002a), ovrlay1.s (0x002a), scgov.c (C, from 0x0044), PLZ 0x021a..0x1bd8 (81
+    procedures, with ssmain.s at 0x104a, the entry of the overlays), C and asm 0x1bd8..0x24c4, libc 0x24c4..0x29b4.
+  - Resident of as: crt0, an asm module (0x002a; the entry 0x0036 calls the PLZ main 0x0f6a), C from 0x0054 (an
+    other version of the loader of plzcg: `share bin/as usr/bin/plzcg 15`), libc 0x0a78..0x0f6a (as far as known
+    libc-v2), PLZ 0x0f6a..0x2c6e.
+  - The C and libc part of as 0x01e2..0x0f6c equals plzcg 0x1c2e..0x29b8 (1181 instructions, addresses masked).
+  - How the code and the d files were made is not known: `ld -O` writes E705 (src/cmd/ld/ld.c, oflag), but not a file
+    of code only or of data only.
+- **PLZ/SYS code** (`push @r15,r14; ld r14,r15`): as 252 procedures (0x0f6a..0xb55e, about 42 KB of 46.5 KB), as2 187,
+  asz2 173, plzsys 301 (0x0030..0xc61c), plzcg 99, plzcg2 421, plzcg3 222; plz and uimage none (C). The original
+  plzsys, plzcg, uimage give these prologues (`push @r15,r14; ld r14,r15; dec r15,#12; ldm %FFF4(r14),r8,#6; push
+  @r15,r6; push @r15,r7; dec r15,#2`, the result through a frame word into r2; a procedure without body `dec r15,#12;
+  push @r15,r7`, no ldm).
+- **PLZ.IO.N.p** (the PLZ I/O package): libp.a's member is in plzsys (0x743a..0x79fe) and plzcg (0x156c..0x1b30) whole
+  (437 instructions, addresses masked); as has another version (10 blocks equal, 0x103c..0x1622; the string "plzio
+  810325").
+- **as, earlier measurements** (2026-11-19, increment 150): the strings of as name the overlays ("Overlay file: %s",
+  /lib/as2, /lib/asz2, /lib/as2d, /lib/asz2d) and "plzio 810325"; the libc part of as2 (walk): cuexit, cnvt, decimal,
+  length, malloc, close, creat, ioctl, lseek, open, read, brk, write, cerror, best libc-v2 with gaps 0x0e4a..0x0e94,
+  0x0eb0..0x0ec4; the C part looks like cc without -O (`ld r7,r7`). The data of as is 0x6d00 bytes (`_environ` at
+  0x6d00, the overlays use its bss); as2d covers 0x0000..0x6700 of that space (read in before the exec of the overlay,
+  presumably; not traced).
+- **The tails**: as 0xb564.., plzsys 0xc8ba.., plzcg 0x352e.. share 18 to 40 instructions (a module at the end of the
+  link, asm).
