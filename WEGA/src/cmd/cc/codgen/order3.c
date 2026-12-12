@@ -296,7 +296,7 @@ rallo(p, down)
 #endif
 #ifdef OLD_D5A
 	case UNARY MUL:
-		if ((p->in.rall & MUSTDO) && p->in.left->in.op == PLUS && p->in.left->in.right->in.op == REG && p->in.left->in.right->tn.rval == FP)
+		if ((p->in.rall & ~MUSTDO) != NOPREF && p->in.left->in.op == PLUS && p->in.left->in.right->in.op == REG && p->in.left->in.right->tn.rval == FP)
 			down1 = NOPREF;	/* v0p: the address of a local array element wanted in a given register goes anywhere */
 		break;
 #endif

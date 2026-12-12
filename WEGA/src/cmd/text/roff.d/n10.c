@@ -201,7 +201,7 @@ ptout1()
 			oputs(t.itoff);
 			itmode = 0;	}}
 
-	if(xfont == ulfont) if(!(*t.iton & 0377))	{
+	if((xfont == ulfont) && !(*t.iton & 0377))	{
 		for(k=w/t.Char;k>0;k--)oput('_');
 		for(k=w/t.Char;k>0;k--)oput('\b');
 	}

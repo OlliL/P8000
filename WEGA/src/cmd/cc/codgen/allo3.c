@@ -432,6 +432,14 @@ allocreg(p, cookie)
 #ifdef OLD_D2M
 		/* v0: a word multiplied in the pair of its even register; divided too when it is a name found in its
 		 * register (gopt affsize; not a computed value: codgen tagfind (lo + hi) / 2) */
+		if ((p->in.op == MUL || p->in.op == DIV && l->in.sname) && !(lr & 1) && l->in.sname && l->in.sname->sclass == PARAM) {
+			register struct rs *q;
+
+			if (p->in.op == DIV)	/* troff quant: m/2 copies m (ld r1,r6), r6 forgets it */
+				for (q = rsuse; q; q = q->next)
+					if (q->cls == RCWORD && q->reg == lr)
+						q->sym = 0;
+		} else
 		if ((p->in.op == MUL || p->in.op == DIV && l->in.sname) && !(lr & 1) && d2qfree(lr))
 			r = d2pair(lr, lr, p, l);
 #ifdef OLD_D2MO

@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
- "compiler": "?",
+ "compiler": "ccv1m",
  "binary": "/usr/bin/nroff",
  "functions": {
   "f0000": {
@@ -37,21 +37,19 @@
    "file": "n1.c",
    "orig": "0x0042",
    "size_orig": 1218,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: printf of 'can't find compacted tmp file %s' in front of the prstr; open: registers (K2) and the switch of the options",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "WEGA: printf of 'can't find compacted tmp file %s' in front of the prstr",
+   "symptoms": []
   },
   "setsignals": {
    "file": "n1.c",
    "orig": "0x0504",
    "size_orig": 88,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -64,7 +62,7 @@
    "file": "n1.c",
    "orig": "0x055c",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -74,7 +72,7 @@
    "file": "n1.c",
    "orig": "0x0564",
    "size_orig": 18,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -84,7 +82,7 @@
    "file": "n1.c",
    "orig": "0x0576",
    "size_orig": 16,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -94,7 +92,7 @@
    "file": "n1.c",
    "orig": "0x0586",
    "size_orig": 172,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -107,36 +105,32 @@
    "file": "n1.c",
    "orig": "0x0632",
    "size_orig": 306,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "cvtime": {
    "file": "n1.c",
    "orig": "0x0764",
    "size_orig": 462,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0632"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "cnum": {
    "file": "n1.c",
    "orig": "0x0932",
    "size_orig": 46,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -146,7 +140,7 @@
    "file": "n1.c",
    "orig": "0x0960",
    "size_orig": 76,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0632",
@@ -159,7 +153,7 @@
    "file": "n1.c",
    "orig": "0x09ac",
    "size_orig": 18,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x27a4",
@@ -176,7 +170,7 @@
    "file": "n1.c",
    "orig": "0x09be",
    "size_orig": 52,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -201,7 +195,7 @@
    "file": "n1.c",
    "orig": "0x09f2",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -210,31 +204,27 @@
     "0x5bee",
     "0x5cde"
    ],
-   "note": "K3 (findings.json clusters): register slots of ccvm (OLD_D1S)",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "getrq": {
    "file": "n1.c",
    "orig": "0x0a64",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "K3 (findings.json clusters): register slots of ccvm (OLD_D1S)",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "getch": {
    "file": "n1.c",
    "orig": "0x0a90",
    "size_orig": 964,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -250,32 +240,28 @@
     "0x66ae",
     "0x733a"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "getch0": {
    "file": "n1.c",
    "orig": "0x0e54",
    "size_orig": 386,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a90",
     "0x1722",
     "0x733a"
    ],
-   "note": "K3 (findings.json clusters): register slots of ccvm (OLD_D1S)",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "nextfile": {
    "file": "n1.c",
    "orig": "0x0fd6",
    "size_orig": 296,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e54"
@@ -287,7 +273,7 @@
    "file": "n1.c",
    "orig": "0x10fe",
    "size_orig": 220,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0fd6"
@@ -299,7 +285,7 @@
    "file": "n1.c",
    "orig": "0x11da",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -308,16 +294,14 @@
     "0x5b04",
     "0x64a2"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "getach": {
    "file": "n1.c",
    "orig": "0x1252",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a64"
@@ -329,7 +313,7 @@
    "file": "n1.c",
    "orig": "0x128e",
    "size_orig": 78,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -339,7 +323,7 @@
    "file": "n1.c",
    "orig": "0x12dc",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -349,7 +333,7 @@
    "file": "n1.c",
    "orig": "0x1316",
    "size_orig": 216,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -359,7 +343,7 @@
    "file": "n1.c",
    "orig": "0x13ee",
    "size_orig": 224,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -369,7 +353,7 @@
    "file": "n1.c",
    "orig": "0x14ce",
    "size_orig": 74,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -379,7 +363,7 @@
    "file": "n1.c",
    "orig": "0x1518",
    "size_orig": 216,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -389,7 +373,7 @@
    "file": "n1.c",
    "orig": "0x15f0",
    "size_orig": 16,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -399,7 +383,7 @@
    "file": "n1.c",
    "orig": "0x1600",
    "size_orig": 16,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0586"
@@ -411,7 +395,7 @@
    "file": "n1.c",
    "orig": "0x1610",
    "size_orig": 16,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -425,19 +409,17 @@
    "file": "n1.c",
    "orig": "0x1620",
    "size_orig": 258,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K3 (findings.json clusters): register slots of ccvm (OLD_D1S)",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "rdunix": {
    "file": "n1.c",
    "orig": "0x1722",
    "size_orig": 86,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e54"
@@ -449,7 +431,7 @@
    "file": "n2.c",
    "orig": "0x1778",
    "size_orig": 192,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -464,7 +446,7 @@
    "file": "n2.c",
    "orig": "0x1838",
    "size_orig": 110,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1778",
@@ -477,7 +459,7 @@
    "file": "n2.c",
    "orig": "0x18a6",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x18ca",
@@ -492,7 +474,7 @@
    "file": "n2.c",
    "orig": "0x18ca",
    "size_orig": 34,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x77c4",
@@ -508,7 +490,7 @@
    "file": "n2.c",
    "orig": "0x18ec",
    "size_orig": 246,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x09ac",
@@ -526,7 +508,7 @@
    "file": "n2.c",
    "orig": "0x19e2",
    "size_orig": 210,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e54",
@@ -540,23 +522,21 @@
    "file": "n2.c",
    "orig": "0x1ab4",
    "size_orig": 98,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x19e2",
     "0x5cde",
     "0x60b6"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "done2": {
    "file": "n2.c",
    "orig": "0x1b16",
    "size_orig": 28,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1ab4",
@@ -572,7 +552,7 @@
    "file": "n2.c",
    "orig": "0x1b32",
    "size_orig": 88,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0632",
@@ -587,7 +567,7 @@
    "file": "n2.c",
    "orig": "0x1b8a",
    "size_orig": 32,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x27a4",
@@ -601,7 +581,7 @@
    "file": "n2.c",
    "orig": "0x1baa",
    "size_orig": 170,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -611,7 +591,7 @@
    "file": "n3.c",
    "orig": "0x1c54",
    "size_orig": 32,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -621,7 +601,7 @@
    "file": "n3.c",
    "orig": "0x1c74",
    "size_orig": 174,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -631,7 +611,7 @@
    "file": "n3.c",
    "orig": "0x1d22",
    "size_orig": 38,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -641,7 +621,7 @@
    "file": "n3.c",
    "orig": "0x1d48",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -651,7 +631,7 @@
    "file": "n3.c",
    "orig": "0x1d50",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -661,7 +641,7 @@
    "file": "n3.c",
    "orig": "0x1d58",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -671,7 +651,7 @@
    "file": "n3.c",
    "orig": "0x1d60",
    "size_orig": 172,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -681,7 +661,7 @@
    "file": "n3.c",
    "orig": "0x1e0c",
    "size_orig": 176,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x09f2"
@@ -693,7 +673,7 @@
    "file": "n3.c",
    "orig": "0x1ebc",
    "size_orig": 170,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x31c0"
@@ -705,7 +685,7 @@
    "file": "n3.c",
    "orig": "0x1f66",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -715,7 +695,7 @@
    "file": "n3.c",
    "orig": "0x1fa0",
    "size_orig": 460,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -725,7 +705,7 @@
    "file": "n3.c",
    "orig": "0x216c",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2870",
@@ -738,7 +718,7 @@
    "file": "n3.c",
    "orig": "0x2190",
    "size_orig": 322,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -748,7 +728,7 @@
    "file": "n3.c",
    "orig": "0x22d2",
    "size_orig": 64,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -758,7 +738,7 @@
    "file": "n3.c",
    "orig": "0x2312",
    "size_orig": 64,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2390"
@@ -770,7 +750,7 @@
    "file": "n3.c",
    "orig": "0x2352",
    "size_orig": 48,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -780,7 +760,7 @@
    "file": "n3.c",
    "orig": "0x2382",
    "size_orig": 14,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x19e2"
@@ -792,7 +772,7 @@
    "file": "n3.c",
    "orig": "0x2390",
    "size_orig": 144,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1838",
@@ -805,7 +785,7 @@
    "file": "n3.c",
    "orig": "0x2420",
    "size_orig": 150,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x2382",
@@ -818,7 +798,7 @@
    "file": "n3.c",
    "orig": "0x24b6",
    "size_orig": 100,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e54"
@@ -830,7 +810,7 @@
    "file": "n3.c",
    "orig": "0x251a",
    "size_orig": 132,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -844,7 +824,7 @@
    "file": "n3.c",
    "orig": "0x259e",
    "size_orig": 158,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x251a"
@@ -856,7 +836,7 @@
    "file": "n3.c",
    "orig": "0x263c",
    "size_orig": 18,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x24b6"
@@ -868,7 +848,7 @@
    "file": "n3.c",
    "orig": "0x264e",
    "size_orig": 142,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1722",
@@ -882,7 +862,7 @@
    "file": "n3.c",
    "orig": "0x26dc",
    "size_orig": 200,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x09f2"
@@ -894,7 +874,7 @@
    "file": "n3.c",
    "orig": "0x27a4",
    "size_orig": 68,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0632",
@@ -909,7 +889,7 @@
    "file": "n3.c",
    "orig": "0x27e8",
    "size_orig": 42,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -919,7 +899,7 @@
    "file": "n3.c",
    "orig": "0x2812",
    "size_orig": 94,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -929,7 +909,7 @@
    "file": "n3.c",
    "orig": "0x2870",
    "size_orig": 328,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x09f2"
@@ -941,7 +921,7 @@
    "file": "n3.c",
    "orig": "0x29b8",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -951,19 +931,17 @@
    "file": "n3.c",
    "orig": "0x29c0",
    "size_orig": 290,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casedt": {
    "file": "n3.c",
    "orig": "0x2ae2",
    "size_orig": 62,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -973,19 +951,17 @@
    "file": "n3.c",
    "orig": "0x2b20",
    "size_orig": 516,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casepc": {
    "file": "n3.c",
    "orig": "0x2d24",
    "size_orig": 12,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -995,19 +971,17 @@
    "file": "n3.c",
    "orig": "0x2d30",
    "size_orig": 232,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casepm": {
    "file": "n3.c",
    "orig": "0x2e18",
    "size_orig": 238,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1017,7 +991,7 @@
    "file": "n3.c",
    "orig": "0x2f06",
    "size_orig": 116,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1027,19 +1001,17 @@
    "file": "n4.c",
    "orig": "0x2f7a",
    "size_orig": 532,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "setn1": {
    "file": "n4.c",
    "orig": "0x318e",
    "size_orig": 50,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1049,7 +1021,7 @@
    "file": "n4.c",
    "orig": "0x31c0",
    "size_orig": 112,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5c34"
@@ -1061,7 +1033,7 @@
    "file": "n4.c",
    "orig": "0x3230",
    "size_orig": 118,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x57de"
@@ -1073,22 +1045,20 @@
    "file": "n4.c",
    "orig": "0x32a6",
    "size_orig": 90,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x3230",
     "0x32a6"
    ],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "roman": {
    "file": "n4.c",
    "orig": "0x3300",
    "size_orig": 76,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1098,7 +1068,7 @@
    "file": "n4.c",
    "orig": "0x334c",
    "size_orig": 248,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1108,7 +1078,7 @@
    "file": "n4.c",
    "orig": "0x3444",
    "size_orig": 44,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1118,7 +1088,7 @@
    "file": "n4.c",
    "orig": "0x3470",
    "size_orig": 80,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1128,7 +1098,7 @@
    "file": "n4.c",
    "orig": "0x34c0",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1138,22 +1108,20 @@
    "file": "n4.c",
    "orig": "0x34e4",
    "size_orig": 496,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x36d4",
     "0x3b2e"
    ],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "ckph": {
    "file": "n4.c",
    "orig": "0x36d4",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x34e4"
@@ -1165,43 +1133,43 @@
    "file": "n4.c",
    "orig": "0x36f8",
    "size_orig": 520,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x36d4"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "caserr": {
    "file": "n4.c",
    "orig": "0x3900",
    "size_orig": 84,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K3 (findings.json clusters): register slots of ccvm (OLD_D1S)",
+   "note": "an unused int j in front of the register local: the frame word of OLD_D1S (odd form)",
    "symptoms": [
-    "S-FRAME-SIZE"
+    "S-ODD-FORM"
    ]
   },
   "casenr": {
    "file": "n4.c",
    "orig": "0x3954",
    "size_orig": 100,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "",
-   "symptoms": []
+   "note": "an unused int k between the register locals: keeps its frame words behind caserr's (odd form)",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "caseaf": {
    "file": "n4.c",
    "orig": "0x39b8",
    "size_orig": 170,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1211,7 +1179,7 @@
    "file": "n4.c",
    "orig": "0x3a62",
    "size_orig": 144,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1221,7 +1189,7 @@
    "file": "n4.c",
    "orig": "0x3af2",
    "size_orig": 32,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4200"
@@ -1233,7 +1201,7 @@
    "file": "n4.c",
    "orig": "0x3b12",
    "size_orig": 28,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1243,7 +1211,7 @@
    "file": "n4.c",
    "orig": "0x3b2e",
    "size_orig": 134,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x3af2"
@@ -1255,7 +1223,7 @@
    "file": "n4.c",
    "orig": "0x3bb4",
    "size_orig": 96,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x3b2e",
@@ -1269,7 +1237,7 @@
    "file": "n5.c",
    "orig": "0x3c14",
    "size_orig": 98,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "the case blocks behind the ret (setup.py took one for a function: casena starts at 0x3c76)",
@@ -1279,7 +1247,7 @@
    "file": "n5.c",
    "orig": "0x3c76",
    "size_orig": 6,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1289,7 +1257,7 @@
    "file": "n5.c",
    "orig": "0x3c7c",
    "size_orig": 20,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1299,7 +1267,7 @@
    "file": "n5.c",
    "orig": "0x3c90",
    "size_orig": 10,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1309,7 +1277,7 @@
    "file": "n5.c",
    "orig": "0x3c9a",
    "size_orig": 10,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1319,7 +1287,7 @@
    "file": "n5.c",
    "orig": "0x3ca4",
    "size_orig": 16,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1329,7 +1297,7 @@
    "file": "n5.c",
    "orig": "0x3cb4",
    "size_orig": 66,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1339,7 +1307,7 @@
    "file": "n5.c",
    "orig": "0x3cf6",
    "size_orig": 12,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1349,7 +1317,7 @@
    "file": "n5.c",
    "orig": "0x3d02",
    "size_orig": 12,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1359,7 +1327,7 @@
    "file": "n5.c",
    "orig": "0x3d0e",
    "size_orig": 12,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1369,7 +1337,7 @@
    "file": "n5.c",
    "orig": "0x3d1a",
    "size_orig": 10,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1379,7 +1347,7 @@
    "file": "n5.c",
    "orig": "0x3d24",
    "size_orig": 10,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1389,7 +1357,7 @@
    "file": "n5.c",
    "orig": "0x3d2e",
    "size_orig": 54,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1399,7 +1367,7 @@
    "file": "n5.c",
    "orig": "0x3d64",
    "size_orig": 6,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1409,7 +1377,7 @@
    "file": "n5.c",
    "orig": "0x3d6a",
    "size_orig": 22,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1419,7 +1387,7 @@
    "file": "n5.c",
    "orig": "0x3d80",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1429,7 +1397,7 @@
    "file": "n5.c",
    "orig": "0x3dba",
    "size_orig": 80,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1439,7 +1407,7 @@
    "file": "n5.c",
    "orig": "0x3e0a",
    "size_orig": 66,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1449,7 +1417,7 @@
    "file": "n5.c",
    "orig": "0x3e4c",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1459,7 +1427,7 @@
    "file": "n5.c",
    "orig": "0x3e88",
    "size_orig": 54,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1469,7 +1437,7 @@
    "file": "n5.c",
    "orig": "0x3ebe",
    "size_orig": 68,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1479,7 +1447,7 @@
    "file": "n5.c",
    "orig": "0x3f02",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1489,19 +1457,17 @@
    "file": "n5.c",
    "orig": "0x3f3e",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casewh": {
    "file": "n5.c",
    "orig": "0x3fb0",
    "size_orig": 118,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1511,7 +1477,7 @@
    "file": "n5.c",
    "orig": "0x4026",
    "size_orig": 92,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1521,7 +1487,7 @@
    "file": "n5.c",
    "orig": "0x4082",
    "size_orig": 52,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5cde"
@@ -1533,31 +1499,27 @@
    "file": "n5.c",
    "orig": "0x40b6",
    "size_orig": 92,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casebp": {
    "file": "n5.c",
    "orig": "0x4112",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casetm": {
    "file": "n5.c",
    "orig": "0x418a",
    "size_orig": 118,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1567,33 +1529,29 @@
    "file": "n5.c",
    "orig": "0x4200",
    "size_orig": 174,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5bca"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casert": {
    "file": "n5.c",
    "orig": "0x42ae",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "caseem": {
    "file": "n5.c",
    "orig": "0x4320",
    "size_orig": 18,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1603,7 +1561,7 @@
    "file": "n5.c",
    "orig": "0x4332",
    "size_orig": 10,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1613,7 +1571,7 @@
    "file": "n5.c",
    "orig": "0x433c",
    "size_orig": 224,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1623,7 +1581,7 @@
    "file": "n5.c",
    "orig": "0x441c",
    "size_orig": 26,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1633,7 +1591,7 @@
    "file": "n5.c",
    "orig": "0x4436",
    "size_orig": 38,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1643,19 +1601,17 @@
    "file": "n5.c",
    "orig": "0x445c",
    "size_orig": 318,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "eatblk": {
    "file": "n5.c",
    "orig": "0x459a",
    "size_orig": 136,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1665,19 +1621,17 @@
    "file": "n5.c",
    "orig": "0x4622",
    "size_orig": 536,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "caserd": {
    "file": "n5.c",
    "orig": "0x483a",
    "size_orig": 98,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1687,7 +1641,7 @@
    "file": "n5.c",
    "orig": "0x489c",
    "size_orig": 98,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0e54"
@@ -1699,7 +1653,7 @@
    "file": "n5.c",
    "orig": "0x48fe",
    "size_orig": 12,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1709,7 +1663,7 @@
    "file": "n5.c",
    "orig": "0x490a",
    "size_orig": 6,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1719,7 +1673,7 @@
    "file": "n5.c",
    "orig": "0x4910",
    "size_orig": 158,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1729,7 +1683,7 @@
    "file": "n5.c",
    "orig": "0x49ae",
    "size_orig": 72,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1739,7 +1693,7 @@
    "file": "n5.c",
    "orig": "0x49f6",
    "size_orig": 72,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1749,7 +1703,7 @@
    "file": "n5.c",
    "orig": "0x4a3e",
    "size_orig": 8,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1759,7 +1713,7 @@
    "file": "n5.c",
    "orig": "0x4a46",
    "size_orig": 124,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1769,7 +1723,7 @@
    "file": "n5.c",
    "orig": "0x4ac2",
    "size_orig": 82,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1779,7 +1733,7 @@
    "file": "n5.c",
    "orig": "0x4b14",
    "size_orig": 66,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1789,7 +1743,7 @@
    "file": "n5.c",
    "orig": "0x4b56",
    "size_orig": 84,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1799,19 +1753,17 @@
    "file": "n5.c",
    "orig": "0x4baa",
    "size_orig": 104,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casesv": {
    "file": "n5.c",
    "orig": "0x4c12",
    "size_orig": 48,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1821,7 +1773,7 @@
    "file": "n5.c",
    "orig": "0x4c42",
    "size_orig": 46,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1831,19 +1783,17 @@
    "file": "n5.c",
    "orig": "0x4c70",
    "size_orig": 172,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "getnm": {
    "file": "n5.c",
    "orig": "0x4d1c",
    "size_orig": 58,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1853,7 +1803,7 @@
    "file": "n5.c",
    "orig": "0x4d56",
    "size_orig": 38,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1863,7 +1813,7 @@
    "file": "n5.c",
    "orig": "0x4d7c",
    "size_orig": 12,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1873,7 +1823,7 @@
    "file": "n6.c",
    "orig": "0x4d88",
    "size_orig": 146,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a90",
@@ -1892,7 +1842,7 @@
    "file": "n6.c",
    "orig": "0x4e1a",
    "size_orig": 62,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1902,7 +1852,7 @@
    "file": "n6.c",
    "orig": "0x4e58",
    "size_orig": 90,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1912,7 +1862,7 @@
    "file": "n6.c",
    "orig": "0x4eb2",
    "size_orig": 34,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0586",
@@ -1925,7 +1875,7 @@
    "file": "n6.c",
    "orig": "0x4ed4",
    "size_orig": 136,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1935,7 +1885,7 @@
    "file": "n6.c",
    "orig": "0x4f5c",
    "size_orig": 10,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -1945,7 +1895,7 @@
    "file": "n6.c",
    "orig": "0x4f66",
    "size_orig": 116,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1955,19 +1905,17 @@
    "file": "n6.c",
    "orig": "0x4fda",
    "size_orig": 568,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "mot": {
    "file": "n6.c",
    "orig": "0x5212",
    "size_orig": 80,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1977,7 +1925,7 @@
    "file": "n6.c",
    "orig": "0x5262",
    "size_orig": 62,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -1987,7 +1935,7 @@
    "file": "n6.c",
    "orig": "0x52a0",
    "size_orig": 62,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a90",
@@ -2002,7 +1950,7 @@
    "file": "n6.c",
    "orig": "0x52de",
    "size_orig": 70,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2012,7 +1960,7 @@
    "file": "n6.c",
    "orig": "0x5324",
    "size_orig": 80,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2022,7 +1970,7 @@
    "file": "n6.c",
    "orig": "0x5374",
    "size_orig": 156,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2032,7 +1980,7 @@
    "file": "n6.c",
    "orig": "0x5410",
    "size_orig": 138,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2042,7 +1990,7 @@
    "file": "n6.c",
    "orig": "0x549a",
    "size_orig": 2,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2052,7 +2000,7 @@
    "file": "n6.c",
    "orig": "0x549c",
    "size_orig": 2,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2062,7 +2010,7 @@
    "file": "n6.c",
    "orig": "0x549e",
    "size_orig": 2,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2072,7 +2020,7 @@
    "file": "n6.c",
    "orig": "0x54a0",
    "size_orig": 2,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2082,7 +2030,7 @@
    "file": "n7.c",
    "orig": "0x54a2",
    "size_orig": 828,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x19e2",
@@ -2090,45 +2038,39 @@
     "0x5984",
     "0x5b04"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "donum": {
    "file": "n7.c",
    "orig": "0x57de",
    "size_orig": 422,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x54a2"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "text": {
    "file": "n7.c",
    "orig": "0x5984",
    "size_orig": 384,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
     "0x0042"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "nofill": {
    "file": "n7.c",
    "orig": "0x5b04",
    "size_orig": 198,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5984"
@@ -2140,7 +2082,7 @@
    "file": "n7.c",
    "orig": "0x5bca",
    "size_orig": 36,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5984",
@@ -2153,7 +2095,7 @@
    "file": "n7.c",
    "orig": "0x5bee",
    "size_orig": 70,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5984",
@@ -2166,7 +2108,7 @@
    "file": "n7.c",
    "orig": "0x5c34",
    "size_orig": 170,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5b04",
@@ -2179,7 +2121,7 @@
    "file": "n7.c",
    "orig": "0x5cde",
    "size_orig": 930,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4200",
@@ -2187,16 +2129,14 @@
     "0x5984",
     "0x61ae"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "findn1": {
    "file": "n7.c",
    "orig": "0x6080",
    "size_orig": 54,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5cde"
@@ -2208,7 +2148,7 @@
    "file": "n7.c",
    "orig": "0x60b6",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5cde"
@@ -2220,7 +2160,7 @@
    "file": "n7.c",
    "orig": "0x60f2",
    "size_orig": 120,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5cde",
@@ -2234,22 +2174,20 @@
    "file": "n7.c",
    "orig": "0x616a",
    "size_orig": 68,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x4200",
     "0x6244"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "eject": {
    "file": "n7.c",
    "orig": "0x61ae",
    "size_orig": 150,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -2257,31 +2195,27 @@
     "0x19e2",
     "0x1ab4"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "movword": {
    "file": "n7.c",
    "orig": "0x6244",
    "size_orig": 546,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x54a2",
     "0x5984"
    ],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "setnel": {
    "file": "n7.c",
    "orig": "0x6466",
    "size_orig": 60,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x54a2",
@@ -2295,7 +2229,7 @@
    "file": "n7.c",
    "orig": "0x64a2",
    "size_orig": 426,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x19e2",
@@ -2309,7 +2243,7 @@
    "file": "n7.c",
    "orig": "0x664c",
    "size_orig": 98,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x64a2"
@@ -2321,23 +2255,21 @@
    "file": "n7.c",
    "orig": "0x66ae",
    "size_orig": 150,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5984",
     "0x5b04",
     "0x64a2"
    ],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "hyphen": {
    "file": "n8.c",
    "orig": "0x6744",
    "size_orig": 222,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6244"
@@ -2349,7 +2281,7 @@
    "file": "n8.c",
    "orig": "0x6822",
    "size_orig": 26,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6744"
@@ -2361,7 +2293,7 @@
    "file": "n8.c",
    "orig": "0x683c",
    "size_orig": 52,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6744",
@@ -2375,7 +2307,7 @@
    "file": "n8.c",
    "orig": "0x6870",
    "size_orig": 32,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2385,7 +2317,7 @@
    "file": "n8.c",
    "orig": "0x6890",
    "size_orig": 156,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2395,7 +2327,7 @@
    "file": "n8.c",
    "orig": "0x692c",
    "size_orig": 208,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6744",
@@ -2408,7 +2340,7 @@
    "file": "n8.c",
    "orig": "0x69fc",
    "size_orig": 294,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6744"
@@ -2420,7 +2352,7 @@
    "file": "n8.c",
    "orig": "0x6b22",
    "size_orig": 72,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6b6a"
@@ -2432,7 +2364,7 @@
    "file": "n8.c",
    "orig": "0x6b6a",
    "size_orig": 46,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x69fc",
@@ -2445,7 +2377,7 @@
    "file": "n8.c",
    "orig": "0x6b98",
    "size_orig": 88,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x69fc"
@@ -2457,7 +2389,7 @@
    "file": "n8.c",
    "orig": "0x6bf0",
    "size_orig": 78,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6b98"
@@ -2469,7 +2401,7 @@
    "file": "n8.c",
    "orig": "0x6c3e",
    "size_orig": 226,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6744"
@@ -2481,7 +2413,7 @@
    "file": "n8.c",
    "orig": "0x6d20",
    "size_orig": 128,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x6c3e"
@@ -2493,19 +2425,17 @@
    "file": "n9.c",
    "orig": "0x6da0",
    "size_orig": 364,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "eat": {
    "file": "n9.c",
    "orig": "0x6f0c",
    "size_orig": 28,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
    "note": "",
@@ -2515,43 +2445,37 @@
    "file": "n9.c",
    "orig": "0x6f28",
    "size_orig": 454,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "setbra": {
    "file": "n9.c",
    "orig": "0x70ee",
    "size_orig": 188,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "setvline": {
    "file": "n9.c",
    "orig": "0x71aa",
    "size_orig": 318,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K2 (findings.json clusters): another scratch register behind a label",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "casefc": {
    "file": "n9.c",
    "orig": "0x72e8",
    "size_orig": 82,
-   "status": "masked",
+   "status": "exact",
    "kind": "candidate",
    "callers": [],
    "note": "",
@@ -2561,21 +2485,19 @@
    "file": "n9.c",
    "orig": "0x733a",
    "size_orig": 966,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0a90"
    ],
-   "note": "K1 (findings.json clusters): the v_* registers computed at run time in the original",
-   "symptoms": [
-    "S-EXPR-FOLD"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "ptinit": {
    "file": "n10.c",
    "orig": "0x7700",
    "size_orig": 196,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0632"
@@ -2587,7 +2509,7 @@
    "file": "n10.c",
    "orig": "0x77c4",
    "size_orig": 72,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1b32"
@@ -2599,7 +2521,7 @@
    "file": "n10.c",
    "orig": "0x780c",
    "size_orig": 150,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1838"
@@ -2611,12 +2533,12 @@
    "file": "n10.c",
    "orig": "0x78a2",
    "size_orig": 676,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x780c"
    ],
-   "note": "if(xfont == ulfont) if(!(*t.iton & 0377)) for the && of System III: the division behind it takes rr4",
+   "note": "the codes \"\\000\\033\", \"\\000\\007\", \"\\000\\013\" are cut at the null byte by the cparse of 07/83 (OLD_D83): ESC, BEL, VT never written (quirk)",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -2625,7 +2547,7 @@
    "file": "n10.c",
    "orig": "0x7b46",
    "size_orig": 160,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x78a2"
@@ -2637,7 +2559,7 @@
    "file": "n10.c",
    "orig": "0x7be6",
    "size_orig": 570,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x780c",
@@ -2651,7 +2573,7 @@
    "file": "n10.c",
    "orig": "0x7e20",
    "size_orig": 4,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x1ab4",
@@ -2664,7 +2586,7 @@
    "file": "n10.c",
    "orig": "0x7e24",
    "size_orig": 44,
-   "status": "masked",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x5cde"
@@ -2672,10 +2594,5 @@
    "note": "",
    "symptoms": []
   }
- },
- "clusters": {
-  "K1": "the v_* registers of strs.hd (vlist[abs(HASH(PAIR('h','p'),NN))]): the original computes (unsigned)K >> 3, the difference and the unsigned % at run time (ld r7,#%7000; srl r7,#3; sub r7,#%68; ldk r2,#0; div rr2,#300; call abs); every compiler of the tree (v0 .. vz, shipped cc) folds it, and in long arithmetic: v_pn (PAIR('%',0)) becomes 37 where findr computes 99 (unsigned), so \\n% reads another register in our build (corpus options). About 15 macro and parenthesis forms tried (HBMASK unsigned, long, ~0377; casts moved; S-EXPR-FOLD): none. Guess: the cparse of 07/83 did not fold a shift (or arithmetic) of an unsigned constant (conval). Phase B. Functions: init2, cvtime, getch, flushi, done1, casedi, casetl, hseg, setn, atoi1, casepl, casepn, casebp, casesp, casert, caseif, cmpstr, casemk, casenm, setwd, tbreak, donum, text, newline, findt1, eject, setfield",
-  "K2": "another scratch register: the original takes r3/r4/r5 (rr4) where ours takes r2 (rr2), mostly behind a label of a || or && (gettch: i &= ~ulbit behind (ip.b == Hipb) || (Hipb == -2)); ptout1 was solved by a nested if (S-REG-SCRATCH 2), the same and other forms do not help in movword and gettch. decml: the original passes f from r6 (still known), ours reloads it. Phase B (codgen of the time). Functions: movword, gettch, setline, setov, setbra, setvline, decml, atoi0",
-  "K3": "register slots (OLD_D1S of ccvm): caserr has one frame word more in the original; an unused local moves the word of caseaf instead. The printf that WEGA added to main (can't find compacted tmp file %s) moves the slots of control, getrq, getch0, caseunix (a new symbol entry); declarations of printf at four places do not bring them back. Functions: caserr, control, getrq, getch0, caseunix"
  }
 }

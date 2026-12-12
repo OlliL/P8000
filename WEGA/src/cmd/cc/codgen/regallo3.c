@@ -1065,6 +1065,7 @@ nullsyms(mode)
 #ifdef OLD_D3K2
 int d3k2first();
 int d3k2dead;		/* the record in front of the label is a jump (d3klabel) */
+int d3k2ret;		/* that jump ends a return with a value (troff roman0) */
 #endif
 
 void
@@ -1095,7 +1096,7 @@ rsfreeall(flag)
 		case 5:			/* v0 OLD_D3K2, at a label: as 4, but only the first two parameters (all behind a jump) */
 			if (n->cls > RCFLOAT || n->kind == RKTEMP)
 				continue;
-			if (n->busy <= 0 && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2dead))
+			if (n->busy <= 0 && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2dead && !d3k2ret))
 				continue;
 			goto ret;
 #endif

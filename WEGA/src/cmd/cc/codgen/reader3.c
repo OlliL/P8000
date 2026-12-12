@@ -97,6 +97,10 @@ void d3kjump(), d3kreset();
 int d3klabel();
 static int d3kpend;		/* a label waits for its rsfreeall (main) */
 static int d3jdead;		/* v0p: the record before was an unconditional jump */
+#ifdef OLD_D3K2
+static int d3jret;		/* v0: that jump ends a return with a value */
+static int d3jlastret;		/* the last expression was a return value */
+#endif
 #endif
 
 
@@ -326,6 +330,9 @@ reread:
 			tmpoff = 0;
 #endif
 			p = eread();
+#ifdef OLD_D3K2
+			d3jlastret = p->in.op == RET;
+#endif
 #ifdef OLD_D12K
 			fwalk(p, d12kname, 0);	/* the double constants of the statement go out in front of its code */
 #endif
@@ -354,6 +361,9 @@ reread:
 			nlcheck();
 #ifdef OLD_D3J
 			d3jdead = 2;	/* (1 at the next record) */
+#ifdef OLD_D3K2
+			d3jret = d3jlastret;
+#endif
 #endif
 			continue;
 #ifdef OLD_DNR
@@ -499,7 +509,7 @@ d3ac(p)
 
 #ifdef OLD_D3K2
 #define D3K2F	5	/* rfreeall: only the first two parameters stay known */
-extern int d3k2dead;
+extern int d3k2dead, d3k2ret;
 
 /* v0: is s one of the first two parameters in the order of the declaration (parmtab, OLD_D4O); only those stay known
    in their registers at a label and behind && and || (ex vdellin, vreplace, _align; libc fseek 0_2, doprnt) */
@@ -1238,6 +1248,21 @@ again:
 	case OROR:
 	case NOT:
 #endif
+#endif
+#ifdef OLD_D84
+		/* v0 (troff ptps): the value of !(r & 2^n) of a register variable r is bit, ldk, tcc ne: the condition
+		   codes of the bit test without the negation, the value of (r & 2^n) != 0 (a slip of the codgen of 07/82) */
+		if (m == NOT && p->in.left->in.op == AND && p->in.left->in.left->in.op == REG && p->in.left->in.left->tn.rval >= R8 &&
+		    p->in.left->in.right->in.op == ICON && p->in.left->in.right->in.sname == 0 &&
+		    ispow2(p->in.left->in.right->tn.lval) >= 0) {
+			codgen(p->in.left, FORCC);
+			p->in.left->in.op = FREE;
+			p->in.op = CCODES;
+			p->tn.lval = EQ;
+			p->bn.label = getlab();
+			order(p, INTAREG);
+			goto cleanup;
+		}
 #endif
 		cbranch(p, -1, m = getlab());
 		p->in.op = CCODES;
@@ -2324,6 +2349,7 @@ d3klabel(lab, dead)
 	}
 #ifdef OLD_D3K2
 	d3k2dead = dead;
+	d3k2ret = dead && d3jret;
 	rsfreeall(5);
 #else
 	rsfreeall(4);
@@ -2350,6 +2376,10 @@ d3klabel(lab, dead)
 	}
 	if (dead)
 		for (i = 0; i < j->n; i++) {
+#ifdef OLD_D3K2
+			if (d3jret && !d3k2first(j->sym[i]))
+				continue;	/* v0: behind a return with a value only the first two (troff roman0) */
+#endif
 			r = getreg(j->cls[i], j->reg[i], 0, j->sym[i]);
 			if (r == j->reg[i]) {
 				rfree(r, j->cls[i] == RCPAIR ? LONG : j->cls[i] == RCBYTE ? CHAR : INT);

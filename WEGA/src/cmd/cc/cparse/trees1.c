@@ -1035,6 +1035,12 @@ makety( p, t, d, s ) register NODE *p; register TWORD t; {
 	if( ( (t==DOUBLE||t==FLOAT) && SHORTI(pt) ) || ( (pt==FLOAT||pt==DOUBLE) && SHORTI(t) ) )
 		p = block( SCONV, p, NIL, LONG, d, LONG );
 
+#ifdef OLD_D82
+	/* vm (nroff): a cast of an integer constant to another integer type stays a conversion here, optim folds it
+	   (as PCONV): an operator built above it is not folded (the HASH of the v_* registers) */
+	if( p->in.op == ICON && SHORTI(t) && SHORTI(pt) && p->tn.rval == NONAME )
+		return( block( SCONV, p, NIL, t, d, s ) );
+#endif
 	return( clocal( block( SCONV, p, NIL, t, d, s ) ) );
 
 	}

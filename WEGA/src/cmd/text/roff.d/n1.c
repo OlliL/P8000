@@ -49,6 +49,8 @@ int version = 1115;		/* nroff/troff version tag */
 #include <sys/types.h>
 #include <sys/stat.h>
 #endif
+#include <stdio.h>
+#include <ctype.h>
 #include "tdef.hd"
 #include "strs.hd"
 #ifndef INCORE
@@ -60,7 +62,11 @@ extern struct ttable t;
 #endif
 #ifdef unix
 #include <setret.h>
+#ifdef SHIPPED
 ret_buf sjbuf;
+#else
+int sjbuf[3];	/* three words as the jmp_buf of System III; setret stores nine (r7 .. r15): it overwrites ipl (quirk) */
+#endif
 #include "sys/ioctl.h"
 #include "termio.h"
 #endif

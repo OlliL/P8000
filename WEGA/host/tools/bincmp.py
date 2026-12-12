@@ -67,7 +67,7 @@ def main():
             for u, v in zip(re.findall(r'%([0-9A-F]{4})', x), re.findall(r'%([0-9A-F]{4})', y)):
                 if u != v:
                     c[(v, u)] += 1
-        print('addresses new -> orig:', c.most_common(24))
+        print('addresses new -> orig:', c.most_common(int(os.environ.get("BC_N", "24"))))
     return 1
 
 

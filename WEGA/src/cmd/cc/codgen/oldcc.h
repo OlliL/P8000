@@ -145,6 +145,8 @@
 #define OLD_D2W6	/* v0 too: a pair asked for when rr2 and rr0 are taken, rr6 before rr4 (eqn funny, paren, shift2) */
 #define OLD_D2PT	/* v0 too: OLD_D2P takes the registers of the TEMP of a switch value (zmprint main, m4 yyparse) */
 #define OLD_D2WS	/* a word that splits a pair: rr6 before rr4, not in a switch dispatch; the free mate of an address register does not count (getreg, d2vfirst) */
+#define OLD_D2U		/* v0 too: the right operand of a long multiplication wants no register (troff atoi1: the factor in rr2) */
+#define OLD_D84		/* the value of !(r & 2^n) of a register variable: bit, ldk, tcc ne, not negated (troff ptps) */
 #endif
 #endif
 

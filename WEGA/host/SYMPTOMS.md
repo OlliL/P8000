@@ -120,19 +120,19 @@ Remedy:
      and N dummy `extern int` in front of each function in turn; then replace the dummies by forward declarations of
      functions defined later, unused headers, or a local that removes a word (oldname: `copy(buf, dirname(path))`).
      What no plain form gives stays as unused externs or an unused local (an odd form, increment 171).
-Examples (103, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (98, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen readsyms, codgen eread, codgen
   cbgen, cparse defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce,
   cparse lookup, csh echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt
   talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts,
   gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main,
-  ld index16, ld main, make eqstr, nroff control, nroff getrq, nroff getch0, nroff caseunix, nroff caserr, passwd main,
-  popt findcopy, popt adrlen, popt regof, ps access, scodgen p2init, scodgen oreg2, scodgen readsyms, scodgen eread,
-  scodgen cbgen, scparse defid, scparse psavel, scparse argdebug, scparse buildtree, scparse efcode, scparse ncopy,
-  scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld
-  table16_entry, sld flush, sld list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld
-  readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, whois
-  newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+  ld index16, ld main, make eqstr, passwd main, popt findcopy, popt adrlen, popt regof, ps access, scodgen p2init,
+  scodgen oreg2, scodgen readsyms, scodgen eread, scodgen cbgen, scparse defid, scparse psavel, scparse argdebug,
+  scparse buildtree, scparse efcode, scparse ncopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub,
+  sh await, sh e3, shut broadcast, sld lookloc, sld table16_entry, sld flush, sld list_move_after, sld swab12, sld
+  index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof,
+  time main, ttyconfig main, ttyconfig readdev, whois newuser, whois init, whois lower, whois oldname, whois find, whois
+  setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -276,17 +276,16 @@ Remedy, in this order:
   12. rr0 and rr6 against rr2 for a new pair right behind a store (v0): the original keeps no name in a word register after
      an assignment, so the register of the stored value is plain idle and rr2 is taken (eqn shift2, bshiftb `VERT(...)`);
      v0 `OLD_D2NW` (rnassign; v0a has it for globals only, `OLD_D2NS`; 2026-12-09).
-Examples (81, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
+Examples (72, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
   makeuday, awk relop, awk assign, awk instat, cas opmatch, cas symtype, cas asmword, chkin readchk, chkin apply, chkout
   wfprintf, chkout readchk, chkout getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn shift2, gopt asgfold,
   gopt clrmat, gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt
   linkreachdefs, gopt solvereach, gopt solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl,
   gopt ceval, gopt mkconstopnd, gopt nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2
-  chkcompat, lp_nf setopt, m4 yyparse, nroff main, nroff decml, nroff atoi0, nroff movword, nroff gettch, nroff setline,
-  nroff setov, nroff setbra, nroff setvline, nroff ptout1, paste main, scodgen sortsyms, scodgen mapnm, sld lay_out,
-  text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff caseso, troff casedi, troff atoi1, troff
-  quant, troff donum, troff chkpn, troff setov, vls getwd, vls wsavescrn, vnews wsavescrn, yacc setup, yacc hideprod,
-  zmprint main
+  chkcompat, lp_nf setopt, m4 yyparse, nroff ptout1, paste main, scodgen sortsyms, scodgen mapnm, sld lay_out, text
+  setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff caseso, troff casedi, troff atoi1, troff quant,
+  troff donum, troff chkpn, troff setov, vls getwd, vls wsavescrn, vnews wsavescrn, yacc setup, yacc hideprod, zmprint
+  main
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
 Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, goto label,
@@ -362,14 +361,11 @@ Remedy:
   6. A long ANDed with a small constant gets `ldk r2,#0` for its high word (`and r2,#0`, popt); the original has none:
      the mask has the high word 0xffff, whose and codgen leaves out: `n & ~0xfff8` (also `0xffff0007L`, `~0xfff8L`)
      for `n & 7` (bcheck tstbit; setbit and clrbit beside it have `n & 7`). Casts, `7L`, `7 & n` change nothing.
-Examples (64, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse
+Examples (37, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse
   defid, cparse optim, dqueuer backmgr, dqueuer summary, dqueuer setstat, eqn diacrit, eqn eqnbox, eqn fromto, eqn
   putout, eqn matrix, eqn boverb, eqn lpile, eqn bshiftb, ex dosub, fsdb bcomp, gopt vnumber, login utscan, more
-  re_exec, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, nroff
-  init2, nroff cvtime, nroff getch, nroff flushi, nroff done1, nroff casedi, nroff casetl, nroff hseg, nroff setn, nroff
-  atoi1, nroff casepl, nroff casepn, nroff casebp, nroff casesp, nroff casert, nroff caseif, nroff cmpstr, nroff casemk,
-  nroff casenm, nroff setwd, nroff tbreak, nroff donum, nroff text, nroff newline, nroff findt1, nroff eject, nroff
-  setfield, ps prcom, scodgen usable, scodgen optim, scparse defid, scparse optim
+  re_exec, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, ps
+  prcom, scodgen usable, scodgen optim, scparse defid, scparse optim
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
@@ -795,7 +791,7 @@ Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forc
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
-Examples (151, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
+Examples (153, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
   bcheck tstbit, cas yylex, cas jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen readmems,
   codgen eread, codgen efcode, codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen
   freereg, codgen rwprint, codgen reclaim, codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen
@@ -805,15 +801,16 @@ Examples (151, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND
   eqn lpile, eqn bshiftb, eqn shift2, ex2.13preserve mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt
   deledge, gopt tstlbit, ld index16, ld chk_ranlib, ld main, lint2 chkcompat, login main, login utscan, lp main, lp
   sitefile, lp_ban main, lp_ban sitefile, lp_nf setopt, ls main, m4 lookup, make eqstr, neqn yyparse, neqn diacrit, neqn
-  eqnbox, neqn fromto, neqn putout, neqn setfile, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, passwd main, popt
-  rmove, popt usesreg, ps prcom, ps access, ps l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch, scodgen
-  rddata, scodgen readnums, scodgen readmems, scodgen eread, scodgen efcode, scodgen gencall, scodgen cbgen, scodgen
-  argscan, scodgen match, scodgen freereg, scodgen rwprint, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen
-  rsreturn, scodgen rsmatch, scodgen parminit, scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen
-  optim, scparse defid, scparse psavel, scparse buildtree, scparse argregs, scparse optim, scparse oalloc, script main,
-  sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings
-  main, tbl makeline, text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff hseg, troff findr,
-  troff roman, troff abc, troff getcw, troff setfield, upkeep readc, uusend makedir, whois gmatch
+  eqnbox, neqn fromto, neqn putout, neqn setfile, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, nroff caserr, nroff
+  casenr, passwd main, popt rmove, popt usesreg, ps prcom, ps access, ps l_lseek, ps przom, ps kpseek, scodgen p2init,
+  scodgen cbranch, scodgen rddata, scodgen readnums, scodgen readmems, scodgen eread, scodgen efcode, scodgen gencall,
+  scodgen cbgen, scodgen argscan, scodgen match, scodgen freereg, scodgen rwprint, scodgen reclaim, scodgen regjam,
+  scodgen getreg, scodgen rsreturn, scodgen rsmatch, scodgen parminit, scodgen mapregs, scodgen nxwork, scodgen symreg,
+  scodgen clocal, scodgen optim, scparse defid, scparse psavel, scparse buildtree, scparse argregs, scparse optim,
+  scparse oalloc, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out,
+  sld chk_ranlib, strings main, tbl makeline, text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg,
+  troff hseg, troff findr, troff roman, troff abc, troff getcw, troff setfield, upkeep readc, uusend makedir, whois
+  gmatch
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

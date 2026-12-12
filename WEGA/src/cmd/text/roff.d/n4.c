@@ -412,6 +412,7 @@ a2:
 	return(acc);
 }
 caserr(){
+	int j;
 	register i;
 
 	lgf++;
@@ -421,7 +422,9 @@ a2:
 		vlist[i] = inc[i] = fmt[i] = 0;	}
 }
 casenr(){
-	register i, j;
+	register i;
+	int k;
+	register j;
 
 	lgf++;
 	skip();

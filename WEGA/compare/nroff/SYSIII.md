@@ -7,8 +7,8 @@ Sources in `src/cmd/text/roff.d` (the troff of System III is not built: WEGA's t
 ## The source
 
 - n1.c ... n10.c, ni.c, nii.c, ntab.c, hytab.c with `-DNROFF` (`unix` is defined by the cc), the hash tables nrtab.dt and
-  rqtab.dt by bldtab as in the makefile of System III; ccvm (183 of 223 functions of the size of the original), libc-v9.a
-  with abs added, crt0 3.2 07/08/83, `ld -i`.
+  rqtab.dt by bldtab as in the makefile of System III; ccv1m (the passes of v1 with the cparse v1m: host/OLDCC.md, v1m,
+  D82, D83), libc-v9.a with abs added, crt0 3.2 07/08/83, `ld -i`. Byte-identical (2026-12-12).
 - suftab.o is linked as a module of its own behind hytab.o (its SCCS line and its tables in the data, after hytab's), as V7
   does; the code still reads `/usr/lib/suftab` (getsuf, rdsufb: not INCORE), so the linked tables are dead data.
 
@@ -20,12 +20,11 @@ Sources in `src/cmd/text/roff.d` (the troff of System III is not built: WEGA's t
 
 ## Changes for the bytes
 
-- ptout1 (n10.c): `if(xfont == ulfont) if(!(*t.iton & 0377))` for the `&&` of System III (the division behind it in rr4,
-  S-REG-SCRATCH).
-
-## Open
-
-The clusters K1 (the v_* registers: the original computes HASH of a constant at run time), K2 (scratch registers behind a
-label), K3 (register slots of ccvm) in `findings.json`. K1 is a difference of behaviour too: our compilers fold v_pn to 37
-(long arithmetic) where findr gives 99, so `\n%` reads another register (the case options of the corpus); the shipped build
-has HASH with a long mask under `-DSHIPPED` (tdef.hd).
+- n1.c: `int sjbuf[3]` for `ret_buf sjbuf` (the bss of the original: three words, the jmp_buf of System III; setret stores
+  nine, a quirk, host/KNOWLEDGE.md; `-DSHIPPED`: ret_buf).
+- n1.c: `#include <stdio.h>` and `<ctype.h>` behind `<sys/stat.h>`: the register slots of OLD_D1S (control, getrq, getch0,
+  cnum) need the entries of stdio.h and one to eight more in front of main (pwd.h, time.h, ctype.h fit alike: a guess
+  among equivalent headers; WEGA's printf in main suggests stdio.h).
+- n4.c: an unused `int j;` in front of `register i` in caserr and an unused `int k;` between the register locals of
+  casenr (odd forms, S-ODD-FORM): caserr has a frame word in the original that no count of global entries gives (malloc
+  of the symbol entries; casenr keeps its words with the second one).

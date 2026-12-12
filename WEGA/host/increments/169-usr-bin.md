@@ -181,12 +181,11 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   added, popen 0_3 cut from awk (owner 2026-12-07); sizes equal, 108 of 112 functions equal masked; open: scratch
   registers in relop, assign, instat and a frame word of cgotofn (clusters K1, K2); corpus 9/9 shipped (usage: the
   *NR of a null pointer fixed under SHIPPED)
-- [ ] nroff (55202, E711) -> [V7](#v7) -- partial: not V7 but the nroff of System III (nroff: 1.115) with the WEGA
-  sccsids 2.1 07/08/83 in src/cmd/text/roff.d (setret, a printf in main, suftab.o linked as dead data); ccvm, libc-v9 with abs
-  added (owner 2026-12-07), crt0 3.2 07/08/83; 182 of 223 functions equal masked; open: the v_* registers (HASH of a
-  constant at run time in the original, every compiler of the tree folds it, and wrongly: \n% reads another register),
-  scratch registers behind labels, register slots of ccvm (clusters K1..K3 in findings.json; phase B, owner); corpus 15/15
-  shipped (HASH with a long mask under SHIPPED), 14/15 byte-near (options: K1)
+- [x] nroff (55202, E711) -> [V7](#v7) -- byte-identical (2026-12-12): not V7 but the nroff of System III (nroff: 1.115) with the WEGA
+  sccsids 2.1 07/08/83 in src/cmd/text/roff.d (setret, a printf in main, suftab.o linked as dead data); ccv1m (the passes of
+  v1 with the cparse v1m: OLD_D82 the cast of a constant folded by optim only, the HASH of the v_* registers at run time;
+  OLD_D83 a string ends at its first null byte), libc-v9 with abs added, crt0 3.2 07/08/83; sjbuf of three words (quirk),
+  stdio.h and ctype.h in n1.c and two unused locals in n4.c for the register slots (odd forms); corpus 15/15, shipped 15/15
 
 ### todo, no source found (20: not in System III, not in the archive by name)
 - [x] SEND (5194, E707) -- exact: written from the binary (send.1: the memory of the P8000 emulator as an s.out file) in src/cmd/comm.d (the WEGA-Kommunikationspaket, COMM in Dienstprogramme A ch. 4; a binary of Zilog, ZEUS 3.21 the same but for the SCCS trailer): SEND.c 1.2 07/23/82 and a second module without an SCCS line (getch.c: `call` from SEND.c, its two buffers behind the strings of SEND.c), ccv0 (oldv7; substr, getn: an unreferenced label, S-REG-RELOAD), libc-v1; corpus 14/14, shipped 14/14 (2026-12-07)
@@ -306,7 +305,7 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
   the table of the old cas), zmenu and zmprint (done 2026-12-09: labels and -H of the library members), troff (bss 7170 for 7168), neqn and eqn (bss.c sets the
   order of the commons); quot done (2026-12-08: an unreferenced int behind nfiles). Worked on with 172; the code of these programs is not touched by it.
 - [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (done 2026-12-09; funny, setsize 2026-12-08),
-  awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (11 functions), nroff (41 functions: K1..K3). The
+  awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (2026-12-12: every function equal masked by v0 D2U, D5A, D2M, D3K2, D84; open the order of some commons, G7), nroff (done 2026-12-12: ccv1m). The
   smaller first; what G3 finds is tried here.
 
 ## Decisions

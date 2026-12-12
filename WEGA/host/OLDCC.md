@@ -120,6 +120,13 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   under v1 change cp, ln, mv, rm, ld, strip, libl, libPW. Witnesses, counter-witnesses and what
   was tried: `compare/libcisam/COMPILER.md`.
 
+### v1m (07/83, nroff)
+
+- The passes of v1 (codgen, popt) with the cparse v1m: the cparse of vm (`OLD_D1S`) with `OLD_D82` and `OLD_D83`. Driver
+  `ccv1m` (`/lib/v1m/cparse`, `/lib/v1/codgen`, `/lib/v1/popt`; the popt of v1r gives the same bytes). Built by it:
+  `/usr/bin/nroff` (07/08/83). The cparse is not that of vm: nroffv7 (09/83, ccvm) keeps the whole string literals
+  (`OLD_D83` costs it 2 bytes of data).
+
 ### v1p (01/83 .. 05/83, beside v1: the passes of v1 with the popt of v1r)
 
 - No switch of its own: cparse and codgen of v1, the popt of v1r (without `OLD_D20`, `OLD_D52`). Driver `ccv1p`, runs
@@ -411,7 +418,11 @@ Where a value goes:
   `matw = affdim / 16 + 1`: `ld r3,r2; exts rr2; div rr2`), not a computed value (codgen tagfind `(lo + hi) / 2`). `OLD_D2MO`: for an odd left register the pair below it when the even half is
   free or idle (dclstruct, dc `mult rr2,%5F24`), not for a register that holds a parameter (it is copied first: gopt
   canshare, setedges, testbit). Also for an odd register wanted for the whole argument (`want`, an argument has MUSTDO): upkeep finish `write(fd, ..., n * sizeof(*ep))` as `mult rr2,#22; ld r5,r3`. About 20 source forms did not change it. Not for r1 (2026-12-07): a factor in r1 (the quotient of `div rr0`) is not multiplied in rr0, it is copied into a new pair (eqn, neqn of 07/82, `VERT(n)` as `(((n)+1)/3)*3`: `div rr0,#3; ld r3,r1; mult rr2,#3`; a quotient in r3 stays, `div rr2,#3; mult rr2,#3`). Witnesses: eqn diacrit, setintegral, text, neqn move; no other program of the tree changes (checkall -b).
-- v0p `OLD_D2U` (rallo): the right operand of a long multiplication wants no register (upoff).
+  Not for a parameter (2026-12-12, troff quant `n - m*i`: `ld r3,r6; mult rr2,r4`, m stays in r6); a parameter divided
+  this way is copied and its register forgets it (quant `m/2`: `ld r1,r6; exts rr0; div rr0,#2`, `i *= m` then reads m
+  from its frame home).
+- v0p, v0 `OLD_D2U` (rallo): the right operand of a long multiplication wants no register (upoff; v0 since 2026-12-12: troff atoi1
+  `acc = (acc*j)/i`, the factor `ld r3,r13; exts rr2`, not rr4).
 - v0 `OLD_D6R` (gswitch): the count register of cpir is in neither half of rr0.
 - v0p `OLD_D2A` (match): the value of an assignment wanted in a register for a test (cookie INTAREG) is copied into a new pair
   that keeps the name; not for an inner assignment of a chain, not when the value goes to a register wanted for it. A long
@@ -521,6 +532,8 @@ All in codgen.
   codgen notoff (an unused pointer) without a frame home. The libc member doscan 0_5 (atrun) needs v0 without it (innum
   keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/lib/oldlibc/doscan/0_5.s`
   (owner 2026-12-04).
+  Behind a jump that ends a return with a value (the code in front of the label) only the first two come back too
+  (troff roman0 `if(!i)return(0);`: onesp and fivesp from their frame homes; 2026-12-12; behind other jumps all, neqn, chkout).
 - v0 (not v0a, v0p) `OLD_D3KQ` (codgen QUEST, rfreeall; p2compile, d3kqwalk): behind the `?:` (its else label) the first
   parameter in the order of the declaration stays known in its register (words and pairs), the second one too unless
   the statement names it outside its `?:` (collected before codgen rewrites the tree), and every parameter the `?:`
@@ -581,7 +594,8 @@ All in codgen, fixfld, mapregs, rallo.
 - v0 `OLD_D5S`: an element of a local array with a variable index is (index + offset) + fp, the frame pointer added last (`add
   r2,#%0006; add r2,r15; ld r2,@r2`); not for a constant index.
 - v0 (with `OLD_D5S`, not v0p): an element of a member array is base + (index + offset) (`s->name[i]`: `ld r2,i; inc r2,#6; ld r3,s; add r3,r2`); of a global array of structures (index*size + member + index) + address (`tab[t].n[i]`). ranlib.
-- v0, v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register gets no register preference: it is computed in
+- v0, v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register (also a register preference passed down
+  through an operator: troff setov `makem(-((w[k]+w[k+1])/2))`, the addresses in r2 and r3, the sum in r7; 2026-12-12) gets no register preference: it is computed in
   a scratch register and the load goes to the wanted one (dclargs; v0: paste main, `_filbuf(inptr[i])` of getc: `add r2,r15; ld r7,@r2`,
   without the switch `ld r7,@r7`). No source form gives it (the same in every small test of v0).
 - v0, v0a, v0p `OLD_D5G`: an element of a global array of arrays is `(column + row) + address`, the address added last
@@ -1103,3 +1117,23 @@ Which switch acts on which function of which module: the generated tables, one p
 and every switch against every version (`OLDCC_SWITCHES.md`; `host/recon/oldcc.sh matrix`). What a difference looks like in
 a comparison and which source forms fixed it, with the functions where they did: `SYMPTOMS.md`. The table of this section
 kept by hand until 2026-11-29 is in `OLDCC_LOG.md` (2026-11-29, "the table of objects and differences").
+
+### D82 A cast of an integer constant folded only by optim
+
+v1m cparse `OLD_D82` (trees1.c makety): a cast of an integer constant to another integer type stays a conversion in
+buildtree, optim folds it later (as PCONV); an operator built above it is not folded. nroff: HASH of the v_* registers
+(`((unsigned)(PAIR(..)&HBMASK)>>3) - (..&BMASK)) % NN`) is computed at run time (`ld r7,#%7000; srl r7,#3; sub r7,#%68;
+ldk r2,#0; div rr2,#300`), 27 functions; every other compiler folds it (and in long arithmetic: v_pn 37 for 99).
+
+### D83 A string literal ends at its first null byte
+
+v1m cparse `OLD_D83` (vinit1.c putstrs): the bytes of a string literal go out up to its first null byte (`while (*s++)`,
+the length not looked at): `"\000\033"` is the 2 bytes of `"\0"`. nroff n10.c ptout1 (`codep = "\000\033"`, ESC, BEL, VT
+of the terminal driving: never written, a quirk). nroffv7 (09/83) has the whole strings.
+
+### D84 The value of !(r & 2^n) without the negation
+
+v0 `OLD_D84` (reader3.c order, NOT): the value of `!(r & 2^n)` of a register variable r is `bit r,#n; ldk A1,#0; tcc ne,A1`,
+the value of `(r & 2^n) != 0`: the condition codes of the bit test are not negated (a slip of the codgen of 07/82).
+troff ptps `(!(mpts & DBL))^(!(j & 0200))` of V7 (j in r13); the global mpts takes the branches as before. One witness
+(no other program of v0 has the form; checkall -b 2026-12-12).

@@ -7,8 +7,8 @@
 #   make                       build ./nroff, suftab and the tables
 #   make install PREFIX=dir    install dir/usr/bin/nroff (751, stripped) and below dir/usr/lib (mode 644)
 
-# CC: nroff (the compiler of 07/83); CCS: the programs of the build (suftabmake, bldtab)
-CC = ccvm
+# CC: nroff (the compiler of 07/83: ccv1m, the passes of v1 with the cparse of vm); CCS: the programs of the build (suftabmake, bldtab)
+CC = ccv1m
 CCS = cc
 CAS = cas
 LD = ld

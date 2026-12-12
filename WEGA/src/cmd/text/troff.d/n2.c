@@ -11,7 +11,7 @@ extern
 #endif
 #include "s.h"
 #include <setret.h>
-ret_buf sjbuf;
+int sjbuf[9];	/* the ret_buf of 07/82: the nine words setret stores (r7 .. r15); ret_buf of setret.h has ten */
 
 /*
 troff2.c

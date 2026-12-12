@@ -3441,3 +3441,23 @@ amt are gone), so the parameters a statement names outside its `?:` are collecte
 first parameter, in r7 although `printf(.., n1, EFFPS(p), n2)` names it). The first parameter always stays, the second
 unless the statement names it outside the `?:`, and those the `?:` names: every function of eqn exact, the binary
 byte-identical (scratch and tree).
+
+## 2026-12-12: nroff byte-identical (ccv1m), troff to the order of the commons (v0)
+
+- nroff (07/08/83): the codgen of v1, not the shipped one (with the cparse of vm and the codgen of v1 every function but
+  the four register slot functions equal; v1r, v1l, v1j worse; popt of v1 and of the shipped cc the same bytes). K1
+  (HASH of the v_* registers at run time): the cast of the constant to unsigned is not folded in buildtree, only by
+  optim (`OLD_D82`, makety): 40 -> 16 functions with the vm codgen. The data: the strings `"\000\033"`, `"\000\007"`,
+  `"\000\013"` of ptout1 are 2 bytes each in the original: putstrs wrote up to the first null byte (`OLD_D83`). In vm
+  `OLD_D83` costs nroffv7 (09/83) 2 bytes (checkall): so a cparse of its own, v1m (vm + D82 + D83), driver ccv1m. The bss:
+  sjbuf of 3 words. The slots: n1.c with stdio.h and 1 .. 8 more entries in front of main (extern counts and headers by
+  real builds); n4.c caserr needs a word no count of global entries (inserted at 51, 113, 414; deleted one by one) gives,
+  the malloc of libc-v1 .. v18 for the cparse does not change it; an unused local in caserr moves casenr, a second one in
+  casenr keeps it. ptout1 is exact with the && of System III again. checkall -b ALL OK.
+- D3WN (v1: the idle words go back behind a `!`; awk instat exact) refuted: checkall loses sh, ld, strip, lint1, lint2,
+  the sccs programs, error, objsu, prs, ctags, acct, libPW, nroff (37 files with the rest). Not taken.
+- troff (v0): roman0 by OLD_D3K2 behind a return with a value (behind every jump: neqn and chkout lose); atoi1 by
+  OLD_D2U in v0; setov by OLD_D5A for a register preference passed down (`makem(-((w[k]+w[k+1])/2))`); ptps by the new
+  OLD_D84 with V7's source; quant by OLD_D2M not for a parameter (copied; divided: its register forgets it). Every
+  function of troff equal masked, bss size right with `int sjbuf[9]`; open: the order of some commons (-H). checkall -b
+  ALL OK with all of them (troff and awk in OPEN).

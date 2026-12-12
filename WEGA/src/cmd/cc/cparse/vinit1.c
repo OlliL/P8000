@@ -191,7 +191,11 @@ putstrs(){ /* the string literals of the function into the .D file (name is a gu
 			else fprintf( dfile, "," );
 			fprintf( dfile, "%%%x", *s & 0377 );
 			++i;
+#ifdef OLD_D83
+			} while( *s++ );	/* vm (nroff 07/83): a string ends at its first null byte ("\000\033" is "\0") */
+#else
 			} while( *s++ || i < strcur->s_len );
+#endif
 		fprintf( dfile, "\n" );
 		free( strcur->s_str );
 		free( strcur );
