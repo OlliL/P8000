@@ -170,6 +170,13 @@ its links byte-identical.
     or step (2039/47 is clearly best), the permanent names left out or entered after the module's names (30),
     single or paired extra slots, stub names before the commons in any naming scheme, deleting `.comm` of names that are
     data elsewhere, the 13 entered at their first use (none is used in ex.o's code).
+  - The other 25 modules (model, the commons each names first): without -f all in order but `_lastcnt` (ex_cmds2, 61
+    commons: 1 off without -f, 5 with -f); so every module of ex was assembled without -f, and the open part is ex.o
+    (11 to 13) and `_lastcnt`. `_lastcnt` needs slot 124 taken before it (then 171); names whose chain gives 124:
+    `_putreg`, `_nonzero` (home 124), `_deleten` (30), `_newline`, `_vrepain` (77). Every function declared in the
+    headers entered in declaration order with the commons puts `_lastcnt` right (`int putreg();` of ex.h comes before
+    ex_vis.h) but moves 4 others (`_holdupd`, `_WCOLS`, `_Peekkey`, `_INS`); only the declared ones the module uses, or the
+    defined function names in front, change nothing.
 
 ## ex2.13recover -- OPEN
 
