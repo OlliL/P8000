@@ -230,6 +230,13 @@ its links byte-identical.
   AND, MRES, TRIRB, FLD, F0, at the places 22, 26, 43, 146, 231, 323, 356, 388 of the table), about half make it
   worse, spread over the whole table: no range or group of the table is a natural set. Before the commons a .s has only
   `fp := r15; sp := r15;`, so ex.o's 8 slots cannot come from twins entered on use.
+- All 43 programs with -H (the 40 single-module rules of src/cmd/Makefile, dc, troff, ex, exrecover; .s by their
+  compiler, the order of the exact builds; `_environ` left out, crt0 not modelled): with the table of today without
+  EXT, FOR, TRACE (with -f) 38 are in order; twice-entered names needed only by dc `_dummy`, sdiff `_odes`, troff
+  `_xeibuf`, grpck `_delim` (FOR's work there) and ex (8, without the EPU block). No program but ex is better without
+  -f. The twice names have no common place in their `.comm` list (last, middle, first) or size. A second, invisible
+  entry of a form derived from every name (without `_`, cut to 7, with `~`, `.`, `__`, `S`, a `_` behind) makes all
+  worse (20 to 109 off against 13).
 
 ## ex2.13recover -- OPEN
 
