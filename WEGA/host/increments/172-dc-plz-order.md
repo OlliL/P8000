@@ -151,8 +151,13 @@ its links byte-identical.
     two assemblers is possible (an as before the EPU names for ex).
   - The rest without the EPU block: the homes 585, 717, 894, 1188, 1572 (then 1754, 1770) taken leaves `_firstln`,
     `_die`, `_HZ` off; that is fitted, not a finding. 894 is the home of `_pkill` in both ex and exrecover.
-  - Next: a real build of ex with a table without the EPU block (as a measurement, no switch yet), then what the 11
-    have in common.
+  - Real build (2026-12-12, measurement only: the old cas with plzperm.h without FABS .. PROJ, ex without exbss.c,
+    `-:a-H` on x.s): 12 of 282 commons off (29 with the EPU names): `_UPPERCASE`, `_firstln`, `_die`, `_TI`, `_pkill`,
+    `_DC`, `_Command`, `_altfile`, `_TE`, `_argc0`, `_lastcnt`, `_altdot`. The model holds.
+  - Not it (model, without the EPU block): the jp stubs of shrink.sh in front of the commons (10 off), the `.comm` at the
+    end of the module or at their first use (21), names cut to 6, 7, 9 or not cut (8 is right), words of the PLZ manuals
+    in the slots 585, 717, 894, 1188, 1572 (none fits). `_commands` (cut `_command`) has the home 1572 of `_Command`: in
+    front of the commons it would put `_Command` right.
 
 ## ex2.13recover -- OPEN
 
