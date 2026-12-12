@@ -1,29 +1,30 @@
 | Category | Files |
 |---|---:|
-| Present only in WEGA | 177 |
-| Present only in ZEUS | 273 |
-| Byte-identical | 92 |
-| Differences limited to copyright/crt0 strings | 188 |
-| Different file sizes (archive) | 8 |
+| Present only in WEGA | 134 |
+| Present only in ZEUS | 928 |
+| Byte-identical | 84 |
+| Differences limited to copyright/crt0 strings | 204 |
+| Different file sizes (archive) | 6 |
 | Different file sizes (binary E607) | 2 |
-| Different file sizes (binary E707) | 18 |
+| Different file sizes (binary E707) | 19 |
 | Different file sizes (binary E711) | 7 |
-| Different file sizes (data) | 2 |
+| Different file sizes (data) | 1 |
 | Different file sizes (header) | 81 |
 | Different file sizes (man) | 18 |
-| Different file sizes (text) | 41 |
+| Different file sizes (text) | 50 |
 | Additional content differences (same size, binary E607) | 1 |
 | Additional content differences (same size, binary E705) | 2 |
 | Additional content differences (same size, binary E707) | 8 |
 | Additional content differences (same size, binary E711) | 2 |
 | Additional content differences (same size, data) | 2 |
-| Additional content differences (same size, text) | 4 |
-| Newer SCCS revision in ZEUS | 545 |
+| Additional content differences (same size, text) | 16 |
+| Newer SCCS revision in ZEUS | 561 |
 | Unreadable | 0 |
-| **Total** | **1471** |
+| **Total** | **2126** |
 
-| Present only in WEGA (177) - File | Details |
+| Present only in WEGA (134) - File | Details |
 |---|---|
+| `.wegafs-manifest.tsv` | Present only in WEGA |
 | `bin/bcmp` | Present only in WEGA |
 | `bin/bd` | Present only in WEGA |
 | `bin/copydisk` | Present only in WEGA |
@@ -56,10 +57,6 @@
 | `sa.timer` | Present only in WEGA |
 | `sa.verify` | Present only in WEGA |
 | `usr/bin/acctcom` | Present only in WEGA |
-| `usr/bin/admin` | Present only in WEGA |
-| `usr/bin/bdiff` | Present only in WEGA |
-| `usr/bin/cdc` | Present only in WEGA |
-| `usr/bin/comb` | Present only in WEGA |
 | `usr/bin/crypt` | Present only in WEGA |
 | `usr/bin/dfilter` | Present only in WEGA |
 | `usr/bin/doscat` | Present only in WEGA |
@@ -70,71 +67,31 @@
 | `usr/bin/dosmkdir` | Present only in WEGA |
 | `usr/bin/dosrm` | Present only in WEGA |
 | `usr/bin/dosrmdir` | Present only in WEGA |
-| `usr/bin/help` | Present only in WEGA |
-| `usr/bin/mkmenu` | Present only in WEGA |
 | `usr/bin/nroffv7` | Present only in WEGA |
 | `usr/bin/plz` | Present only in WEGA |
 | `usr/bin/plzcg` | Present only in WEGA |
 | `usr/bin/plzsys` | Present only in WEGA |
-| `usr/bin/rmchg` | Present only in WEGA |
-| `usr/bin/rmdel` | Present only in WEGA |
-| `usr/bin/sact` | Present only in WEGA |
-| `usr/bin/sccsdiff` | Present only in WEGA |
 | `usr/bin/troffv7` | Present only in WEGA |
-| `usr/bin/unget` | Present only in WEGA |
-| `usr/bin/what` | Present only in WEGA |
-| `usr/bin/zmenu` | Present only in WEGA |
-| `usr/bin/zmprint` | Present only in WEGA |
 | `usr/doc/fse.doc` | Present only in WEGA |
 | `usr/include/sys/koppel.h` | Present only in WEGA |
 | `usr/include/sys/pk.p` | Present only in WEGA |
 | `usr/include/sys/sio.h` | Present only in WEGA |
 | `usr/include/sys/sioconst.h` | Present only in WEGA |
 | `usr/include/sys/z.out.h` | Present only in WEGA |
-| `usr/lib/acct/acctcms` | Present only in WEGA |
-| `usr/lib/acct/acctcon1` | Present only in WEGA |
-| `usr/lib/acct/acctcon2` | Present only in WEGA |
-| `usr/lib/acct/acctdisk` | Present only in WEGA |
-| `usr/lib/acct/acctdusg` | Present only in WEGA |
-| `usr/lib/acct/acctmerg` | Present only in WEGA |
-| `usr/lib/acct/accton` | Present only in WEGA |
-| `usr/lib/acct/acctprc1` | Present only in WEGA |
-| `usr/lib/acct/acctprc2` | Present only in WEGA |
-| `usr/lib/acct/acctwtmp` | Present only in WEGA |
-| `usr/lib/acct/chargefee` | Present only in WEGA |
-| `usr/lib/acct/ckpacct` | Present only in WEGA |
-| `usr/lib/acct/dodisk` | Present only in WEGA |
-| `usr/lib/acct/fwtmp` | Present only in WEGA |
-| `usr/lib/acct/holidays` | Present only in WEGA |
-| `usr/lib/acct/lastlogin` | Present only in WEGA |
-| `usr/lib/acct/monacct` | Present only in WEGA |
-| `usr/lib/acct/nulladm` | Present only in WEGA |
-| `usr/lib/acct/prctmp` | Present only in WEGA |
-| `usr/lib/acct/prdaily` | Present only in WEGA |
-| `usr/lib/acct/prtacct` | Present only in WEGA |
-| `usr/lib/acct/remove` | Present only in WEGA |
-| `usr/lib/acct/runacct` | Present only in WEGA |
-| `usr/lib/acct/sdisk` | Present only in WEGA |
-| `usr/lib/acct/shutacct` | Present only in WEGA |
-| `usr/lib/acct/startup` | Present only in WEGA |
-| `usr/lib/acct/turnacct` | Present only in WEGA |
-| `usr/lib/acct/wtmpfix` | Present only in WEGA |
-| `usr/lib/help/ad` | Present only in WEGA |
-| `usr/lib/help/bd` | Present only in WEGA |
-| `usr/lib/help/cb` | Present only in WEGA |
-| `usr/lib/help/cm` | Present only in WEGA |
-| `usr/lib/help/cmds` | Present only in WEGA |
-| `usr/lib/help/co` | Present only in WEGA |
-| `usr/lib/help/de` | Present only in WEGA |
-| `usr/lib/help/default` | Present only in WEGA |
-| `usr/lib/help/ge` | Present only in WEGA |
-| `usr/lib/help/he` | Present only in WEGA |
-| `usr/lib/help/prs` | Present only in WEGA |
-| `usr/lib/help/rc` | Present only in WEGA |
-| `usr/lib/help/un` | Present only in WEGA |
-| `usr/lib/help/ut` | Present only in WEGA |
 | `usr/lib/libu8000.a` | Present only in WEGA |
+| `usr/lib/me/acm.me` | Present only in WEGA |
+| `usr/lib/me/chars.me` | Present only in WEGA |
+| `usr/lib/me/deltext.me` | Present only in WEGA |
+| `usr/lib/me/eqn.me` | Present only in WEGA |
+| `usr/lib/me/float.me` | Present only in WEGA |
+| `usr/lib/me/footnote.me` | Present only in WEGA |
+| `usr/lib/me/index.me` | Present only in WEGA |
+| `usr/lib/me/local.me` | Present only in WEGA |
+| `usr/lib/me/null.me` | Present only in WEGA |
 | `usr/lib/me/revisions` | Present only in WEGA |
+| `usr/lib/me/sh.me` | Present only in WEGA |
+| `usr/lib/me/tbl.me` | Present only in WEGA |
+| `usr/lib/me/thesis.me` | Present only in WEGA |
 | `usr/lib/news/wega` | Present only in WEGA |
 | `usr/lib/slibu8000.a` | Present only in WEGA |
 | `usr/lib/term/tab-12` | Present only in WEGA |
@@ -202,20 +159,89 @@
 | `usr/sys/h/ver.h` | Present only in WEGA |
 | `wega` | Present only in WEGA |
 
-| Present only in ZEUS (273) - File | Details |
+| Present only in ZEUS (928) - File | Details |
 |---|---|
 | `.contents` | Present only in ZEUS |
 | `.login` | Present only in ZEUS |
 | `.logout` | Present only in ZEUS |
 | `.profile` | Present only in ZEUS |
 | `bin/.contents` | Present only in ZEUS |
+| `bin/acctcom` | Present only in ZEUS |
 | `bin/last` | Present only in ZEUS |
 | `bin/uupick` | Present only in ZEUS |
 | `bin/uustat` | Present only in ZEUS |
 | `bin/uuto` | Present only in ZEUS |
 | `dev/.contents` | Present only in ZEUS |
+| `dev/console` | Present only in ZEUS |
+| `dev/ct0` | Present only in ZEUS |
+| `dev/ct0a` | Present only in ZEUS |
+| `dev/ct0b` | Present only in ZEUS |
+| `dev/ct0c` | Present only in ZEUS |
+| `dev/ct0d` | Present only in ZEUS |
+| `dev/dumpdev` | Present only in ZEUS |
+| `dev/kmem` | Present only in ZEUS |
+| `dev/lp` | Present only in ZEUS |
+| `dev/lp2` | Present only in ZEUS |
+| `dev/md0` | Present only in ZEUS |
+| `dev/md1` | Present only in ZEUS |
+| `dev/md2` | Present only in ZEUS |
+| `dev/md3` | Present only in ZEUS |
+| `dev/md4` | Present only in ZEUS |
+| `dev/mem` | Present only in ZEUS |
+| `dev/nct0` | Present only in ZEUS |
+| `dev/nct0a` | Present only in ZEUS |
+| `dev/nct0b` | Present only in ZEUS |
+| `dev/nct0c` | Present only in ZEUS |
+| `dev/nct0d` | Present only in ZEUS |
+| `dev/nrct0` | Present only in ZEUS |
+| `dev/nrct0a` | Present only in ZEUS |
+| `dev/nrct0b` | Present only in ZEUS |
+| `dev/nrct0c` | Present only in ZEUS |
+| `dev/nrct0d` | Present only in ZEUS |
+| `dev/null` | Present only in ZEUS |
+| `dev/rct0` | Present only in ZEUS |
+| `dev/rct0a` | Present only in ZEUS |
+| `dev/rct0b` | Present only in ZEUS |
+| `dev/rct0c` | Present only in ZEUS |
+| `dev/rct0d` | Present only in ZEUS |
+| `dev/resdev` | Present only in ZEUS |
+| `dev/rmd0` | Present only in ZEUS |
+| `dev/rmd2` | Present only in ZEUS |
+| `dev/rmd3` | Present only in ZEUS |
+| `dev/rmd4` | Present only in ZEUS |
+| `dev/rsmd0` | Present only in ZEUS |
+| `dev/rsmd2` | Present only in ZEUS |
+| `dev/rsmd3` | Present only in ZEUS |
+| `dev/rsmd4` | Present only in ZEUS |
+| `dev/rzd0` | Present only in ZEUS |
+| `dev/rzd2` | Present only in ZEUS |
+| `dev/rzd3` | Present only in ZEUS |
+| `dev/rzd4` | Present only in ZEUS |
+| `dev/smd0` | Present only in ZEUS |
+| `dev/smd1` | Present only in ZEUS |
+| `dev/smd2` | Present only in ZEUS |
+| `dev/smd3` | Present only in ZEUS |
+| `dev/smd4` | Present only in ZEUS |
+| `dev/tardev` | Present only in ZEUS |
+| `dev/tty` | Present only in ZEUS |
+| `dev/tty0` | Present only in ZEUS |
+| `dev/tty1` | Present only in ZEUS |
+| `dev/tty2` | Present only in ZEUS |
+| `dev/tty3` | Present only in ZEUS |
+| `dev/tty4` | Present only in ZEUS |
+| `dev/tty5` | Present only in ZEUS |
+| `dev/tty6` | Present only in ZEUS |
+| `dev/tty7` | Present only in ZEUS |
+| `dev/zd0` | Present only in ZEUS |
+| `dev/zd1` | Present only in ZEUS |
+| `dev/zd2` | Present only in ZEUS |
+| `dev/zd3` | Present only in ZEUS |
+| `dev/zd4` | Present only in ZEUS |
 | `etc/.contents` | Present only in ZEUS |
+| `etc/crash` | Present only in ZEUS |
 | `etc/ddate` | Present only in ZEUS |
+| `etc/ff` | Present only in ZEUS |
+| `etc/frec` | Present only in ZEUS |
 | `etc/icpcntrl` | Present only in ZEUS |
 | `etc/icpload` | Present only in ZEUS |
 | `etc/makenewfs` | Present only in ZEUS |
@@ -227,13 +253,12 @@
 | `etc/taperrc` | Present only in ZEUS |
 | `etc/termcap.others` | Present only in ZEUS |
 | `etc/utmp` | Present only in ZEUS |
+| `etc/volcopy` | Present only in ZEUS |
 | `etc/wbz` | Present only in ZEUS |
 | `fpp.u.code` | Present only in ZEUS |
 | `lib/.contents` | Present only in ZEUS |
-| `lib/malloc.o` | Present only in ZEUS |
 | `lost+found/.contents` | Present only in ZEUS |
 | `usr/.contents` | Present only in ZEUS |
-| `usr/.wegafs-manifest.tsv` | Present only in ZEUS |
 | `usr/acu/.contents` | Present only in ZEUS |
 | `usr/acu/acucap` | Present only in ZEUS |
 | `usr/acu/acutype` | Present only in ZEUS |
@@ -247,6 +272,7 @@
 | `usr/bin/clear` | Present only in ZEUS |
 | `usr/bin/greek` | Present only in ZEUS |
 | `usr/bin/isrio` | Present only in ZEUS |
+| `usr/bin/learn` | Present only in ZEUS |
 | `usr/bin/leave` | Present only in ZEUS |
 | `usr/bin/prom` | Present only in ZEUS |
 | `usr/bin/reserv` | Present only in ZEUS |
@@ -255,6 +281,52 @@
 | `usr/bin/vtzset` | Present only in ZEUS |
 | `usr/bin/which` | Present only in ZEUS |
 | `usr/dict/.contents` | Present only in ZEUS |
+| `usr/games/adventure` | Present only in ZEUS |
+| `usr/games/arithmetic` | Present only in ZEUS |
+| `usr/games/backgammon` | Present only in ZEUS |
+| `usr/games/craps` | Present only in ZEUS |
+| `usr/games/fortune` | Present only in ZEUS |
+| `usr/games/hangman` | Present only in ZEUS |
+| `usr/games/lib/adventure` | Present only in ZEUS |
+| `usr/games/lib/advheader` | Present only in ZEUS |
+| `usr/games/lib/advsaver` | Present only in ZEUS |
+| `usr/games/lib/fortunes` | Present only in ZEUS |
+| `usr/games/quiz` | Present only in ZEUS |
+| `usr/games/quiz.k/africa` | Present only in ZEUS |
+| `usr/games/quiz.k/america` | Present only in ZEUS |
+| `usr/games/quiz.k/areas` | Present only in ZEUS |
+| `usr/games/quiz.k/arith` | Present only in ZEUS |
+| `usr/games/quiz.k/asia` | Present only in ZEUS |
+| `usr/games/quiz.k/babies` | Present only in ZEUS |
+| `usr/games/quiz.k/bard` | Present only in ZEUS |
+| `usr/games/quiz.k/chinese` | Present only in ZEUS |
+| `usr/games/quiz.k/collectives` | Present only in ZEUS |
+| `usr/games/quiz.k/ed` | Present only in ZEUS |
+| `usr/games/quiz.k/elements` | Present only in ZEUS |
+| `usr/games/quiz.k/europe` | Present only in ZEUS |
+| `usr/games/quiz.k/greek` | Present only in ZEUS |
+| `usr/games/quiz.k/inca` | Present only in ZEUS |
+| `usr/games/quiz.k/index` | Present only in ZEUS |
+| `usr/games/quiz.k/latin` | Present only in ZEUS |
+| `usr/games/quiz.k/locomotive` | Present only in ZEUS |
+| `usr/games/quiz.k/midearth` | Present only in ZEUS |
+| `usr/games/quiz.k/morse` | Present only in ZEUS |
+| `usr/games/quiz.k/murders` | Present only in ZEUS |
+| `usr/games/quiz.k/poetry` | Present only in ZEUS |
+| `usr/games/quiz.k/posneg` | Present only in ZEUS |
+| `usr/games/quiz.k/pres` | Present only in ZEUS |
+| `usr/games/quiz.k/province` | Present only in ZEUS |
+| `usr/games/quiz.k/rockgroup` | Present only in ZEUS |
+| `usr/games/quiz.k/seq-easy` | Present only in ZEUS |
+| `usr/games/quiz.k/seq-hard` | Present only in ZEUS |
+| `usr/games/quiz.k/sexes` | Present only in ZEUS |
+| `usr/games/quiz.k/sov` | Present only in ZEUS |
+| `usr/games/quiz.k/spell` | Present only in ZEUS |
+| `usr/games/quiz.k/state` | Present only in ZEUS |
+| `usr/games/quiz.k/trek` | Present only in ZEUS |
+| `usr/games/quiz.k/ucc` | Present only in ZEUS |
+| `usr/games/vhm` | Present only in ZEUS |
+| `usr/games/wump` | Present only in ZEUS |
 | `usr/include/.contents` | Present only in ZEUS |
 | `usr/include/dial.h` | Present only in ZEUS |
 | `usr/include/local/.contents` | Present only in ZEUS |
@@ -271,10 +343,557 @@
 | `usr/include/sys/signal.h` | Present only in ZEUS |
 | `usr/include/whoami.h` | Present only in ZEUS |
 | `usr/lib/.contents` | Present only in ZEUS |
+| `usr/lib/acct/.contents` | Present only in ZEUS |
 | `usr/lib/cref/.contents` | Present only in ZEUS |
 | `usr/lib/cronlog` | Present only in ZEUS |
 | `usr/lib/font/.contents` | Present only in ZEUS |
 | `usr/lib/help/.contents` | Present only in ZEUS |
+| `usr/lib/learn/.contents` | Present only in ZEUS |
+| `usr/lib/learn/C/.contents` | Present only in ZEUS |
+| `usr/lib/learn/C/L0` | Present only in ZEUS |
+| `usr/lib/learn/C/L0.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L1.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L1.1b` | Present only in ZEUS |
+| `usr/lib/learn/C/L1.1c` | Present only in ZEUS |
+| `usr/lib/learn/C/L1.1d` | Present only in ZEUS |
+| `usr/lib/learn/C/L1.1e` | Present only in ZEUS |
+| `usr/lib/learn/C/L1.1f` | Present only in ZEUS |
+| `usr/lib/learn/C/L10` | Present only in ZEUS |
+| `usr/lib/learn/C/L11.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L11.2a` | Present only in ZEUS |
+| `usr/lib/learn/C/L12.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L12.1b` | Present only in ZEUS |
+| `usr/lib/learn/C/L13.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L14.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L14.2a` | Present only in ZEUS |
+| `usr/lib/learn/C/L14.2b` | Present only in ZEUS |
+| `usr/lib/learn/C/L15.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L15.1b` | Present only in ZEUS |
+| `usr/lib/learn/C/L16.2a` | Present only in ZEUS |
+| `usr/lib/learn/C/L16.2b` | Present only in ZEUS |
+| `usr/lib/learn/C/L16.2c` | Present only in ZEUS |
+| `usr/lib/learn/C/L17.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L17.1c` | Present only in ZEUS |
+| `usr/lib/learn/C/L18.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L19.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L2.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L2.1b` | Present only in ZEUS |
+| `usr/lib/learn/C/L2.1c` | Present only in ZEUS |
+| `usr/lib/learn/C/L2.1d` | Present only in ZEUS |
+| `usr/lib/learn/C/L2.1e` | Present only in ZEUS |
+| `usr/lib/learn/C/L20.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L3.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L3.1b` | Present only in ZEUS |
+| `usr/lib/learn/C/L30.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L31.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L32.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L33.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L35.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L37.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L4.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L40.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L41.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L42.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L43.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L43.1b` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.1b` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.1c` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.1d` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.1e` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.1f` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.1g` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.2a` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.2b` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.2e` | Present only in ZEUS |
+| `usr/lib/learn/C/L5.3e` | Present only in ZEUS |
+| `usr/lib/learn/C/L50.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/L9.1a` | Present only in ZEUS |
+| `usr/lib/learn/C/getline.c` | Present only in ZEUS |
+| `usr/lib/learn/C/getline.o` | Present only in ZEUS |
+| `usr/lib/learn/C/getnum.c` | Present only in ZEUS |
+| `usr/lib/learn/C/getnum.o` | Present only in ZEUS |
+| `usr/lib/learn/Linfo` | Present only in ZEUS |
+| `usr/lib/learn/Xinfo` | Present only in ZEUS |
+| `usr/lib/learn/editor/.contents` | Present only in ZEUS |
+| `usr/lib/learn/editor/L0` | Present only in ZEUS |
+| `usr/lib/learn/editor/L1.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.3a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.3b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.3c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.3d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.3e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L10.3f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L11.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L11.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L11.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L11.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L12.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L12.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L12.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L12.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L12.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L13.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L13.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L13.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L14.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L14.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L14.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.3b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.3d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.3e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L15.3f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L16.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L16.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L16.1c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L16.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L16.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L17.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L17.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L17.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L17.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L18.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L18.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L18.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L18.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L18.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L18.3a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L18.3b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.2f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L19.3b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L2.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L2.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L20.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L20.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L20.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L20.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L21.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L21.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L21.1c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L21.1d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L21.1e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L3.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L3.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2g` | Present only in ZEUS |
+| `usr/lib/learn/editor/L30.2h` | Present only in ZEUS |
+| `usr/lib/learn/editor/L31.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L31.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L31.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.1c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.2f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L32.2g` | Present only in ZEUS |
+| `usr/lib/learn/editor/L33.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L33.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L33.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L33.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L33.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L34.2f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L35.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L35.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L35.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L35.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L35.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L35.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L36.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L36.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L36.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L36.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L36.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L37.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L37.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L37.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L37.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L37.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L37.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L37.2f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L38.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L38.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L38.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L39.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L4.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L4.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L4.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L4.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L40.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L40.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L40.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L40.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L40.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L41.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L41.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L42.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L42.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L42.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L42.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L43.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L43.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L43.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L43.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L43.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1g` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1h` | Present only in ZEUS |
+| `usr/lib/learn/editor/L44.1i` | Present only in ZEUS |
+| `usr/lib/learn/editor/L45.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L45.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L5.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.1c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.2f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L50.2g` | Present only in ZEUS |
+| `usr/lib/learn/editor/L51.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L51.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L51.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L51.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L52.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L52.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L52.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L52.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L52.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L53.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L53.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L54.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L54.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L55.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L56.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L57.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L6.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L6.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L6.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L60.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L60.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L60.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L60.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L60.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L60.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L61.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L62.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L62.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L62.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L62.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L63.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L63.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L63.1c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L63.1d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L63.1e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L64.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L64.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L65.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L66.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L7.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L7.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L7.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.2f` | Present only in ZEUS |
+| `usr/lib/learn/editor/L70.2g` | Present only in ZEUS |
+| `usr/lib/learn/editor/L71.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L72.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L72.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L72.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L72.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L72.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L73.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L74.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L8.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L8.1b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L8.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L8.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L8.2c` | Present only in ZEUS |
+| `usr/lib/learn/editor/L9.1a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L9.2a` | Present only in ZEUS |
+| `usr/lib/learn/editor/L9.2b` | Present only in ZEUS |
+| `usr/lib/learn/editor/L9.2d` | Present only in ZEUS |
+| `usr/lib/learn/editor/L9.2e` | Present only in ZEUS |
+| `usr/lib/learn/editor/L9.3c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/.contents` | Present only in ZEUS |
+| `usr/lib/learn/eqn/Init` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L0` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L0.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L1.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L1.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L1.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L1.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L1.1e` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L1.1f` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L10.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L10.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L10.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L10.2c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L11.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L11.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L11.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L11.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L11.1e` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L11.1f` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L11.1g` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L12.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L12.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L12.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L12.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L12.1e` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.1e` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.1f` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.2a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.2b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L2.2e` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.1e` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.2a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.2c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L3.2d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L4.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L4.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L4.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L4.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L4.2a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L4.2c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1e` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1f` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1g` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.1h` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.2b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.2d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L5.2g` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L6.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L6.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L6.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L6.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L7.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L7.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L7.1c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L7.1d` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L7.2b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L7.2c` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L8.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L8.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L8.2b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L9.1a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L9.1b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L9.2a` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L9.2b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/L9.3b` | Present only in ZEUS |
+| `usr/lib/learn/eqn/tinyms` | Present only in ZEUS |
+| `usr/lib/learn/files/.contents` | Present only in ZEUS |
+| `usr/lib/learn/files/L0` | Present only in ZEUS |
+| `usr/lib/learn/files/L0.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L0.1b` | Present only in ZEUS |
+| `usr/lib/learn/files/L0.1c` | Present only in ZEUS |
+| `usr/lib/learn/files/L0.1d` | Present only in ZEUS |
+| `usr/lib/learn/files/L1.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L1.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L1.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L10.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L10.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L10.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L10.3a` | Present only in ZEUS |
+| `usr/lib/learn/files/L10.3b` | Present only in ZEUS |
+| `usr/lib/learn/files/L10.3c` | Present only in ZEUS |
+| `usr/lib/learn/files/L10.3d` | Present only in ZEUS |
+| `usr/lib/learn/files/L11.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L11.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L11.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L11.3a` | Present only in ZEUS |
+| `usr/lib/learn/files/L11.3b` | Present only in ZEUS |
+| `usr/lib/learn/files/L11.3c` | Present only in ZEUS |
+| `usr/lib/learn/files/L12.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L12.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L12.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L12.2c` | Present only in ZEUS |
+| `usr/lib/learn/files/L12.3a` | Present only in ZEUS |
+| `usr/lib/learn/files/L12.3b` | Present only in ZEUS |
+| `usr/lib/learn/files/L12.3c` | Present only in ZEUS |
+| `usr/lib/learn/files/L13.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L13.1b` | Present only in ZEUS |
+| `usr/lib/learn/files/L13.1c` | Present only in ZEUS |
+| `usr/lib/learn/files/L13.1d` | Present only in ZEUS |
+| `usr/lib/learn/files/L13.1e` | Present only in ZEUS |
+| `usr/lib/learn/files/L13.1f` | Present only in ZEUS |
+| `usr/lib/learn/files/L13.1g` | Present only in ZEUS |
+| `usr/lib/learn/files/L2.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L2.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L2.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L3.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L3.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L3.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L3.3a` | Present only in ZEUS |
+| `usr/lib/learn/files/L3.3b` | Present only in ZEUS |
+| `usr/lib/learn/files/L4.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L4.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L4.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L4.3a` | Present only in ZEUS |
+| `usr/lib/learn/files/L4.3b` | Present only in ZEUS |
+| `usr/lib/learn/files/L4.3c` | Present only in ZEUS |
+| `usr/lib/learn/files/L5.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L5.1b` | Present only in ZEUS |
+| `usr/lib/learn/files/L5.1c` | Present only in ZEUS |
+| `usr/lib/learn/files/L5.1d` | Present only in ZEUS |
+| `usr/lib/learn/files/L5.1e` | Present only in ZEUS |
+| `usr/lib/learn/files/L6.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L6.1b` | Present only in ZEUS |
+| `usr/lib/learn/files/L6.1c` | Present only in ZEUS |
+| `usr/lib/learn/files/L6.1d` | Present only in ZEUS |
+| `usr/lib/learn/files/L6.1e` | Present only in ZEUS |
+| `usr/lib/learn/files/L6.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L6.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L7.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L7.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L7.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L7.3a` | Present only in ZEUS |
+| `usr/lib/learn/files/L7.3b` | Present only in ZEUS |
+| `usr/lib/learn/files/L7.3c` | Present only in ZEUS |
+| `usr/lib/learn/files/L8.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L8.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L8.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L8.2c` | Present only in ZEUS |
+| `usr/lib/learn/files/L9.1a` | Present only in ZEUS |
+| `usr/lib/learn/files/L9.2a` | Present only in ZEUS |
+| `usr/lib/learn/files/L9.2b` | Present only in ZEUS |
+| `usr/lib/learn/files/L9.2c` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/.contents` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L0` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1a` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1b` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1c` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1d` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1e` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1f` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1g` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1h` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L1i` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L2` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/L2a` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/count` | Present only in ZEUS |
+| `usr/lib/learn/ftuser/fetch` | Present only in ZEUS |
+| `usr/lib/learn/macros/.contents` | Present only in ZEUS |
+| `usr/lib/learn/macros/L0` | Present only in ZEUS |
+| `usr/lib/learn/macros/L1.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L10.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L11.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L12.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L13.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L14.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L15.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L2.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L3.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L4.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L5.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L6.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L7.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L8.1a` | Present only in ZEUS |
+| `usr/lib/learn/macros/L9.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/.contents` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0.1b` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0.1c` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0.1d` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0.1e` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0.1f` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L0.1g` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L1.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L1.1b` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L1.1c` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L1.1d` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L2.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L2.1b` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L2.1c` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L2.1d` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L2.1e` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L2.1f` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L3.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L3.1b` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L3.1c` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L3.1d` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L3.1e` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L3.1f` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L3.1g` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.1b` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.1c` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.1d` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.1e` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.1f` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.1g` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L4.2a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L5.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L5.1b` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L5.1c` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L5.1d` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L5.1e` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L6.1a` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L6.1b` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L6.1c` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L6.1d` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L6.1e` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L6.2e` | Present only in ZEUS |
+| `usr/lib/learn/morefiles/L7.1a` | Present only in ZEUS |
+| `usr/lib/learn/play/.contents` | Present only in ZEUS |
+| `usr/lib/learn/tee` | Present only in ZEUS |
 | `usr/lib/lex/.contents` | Present only in ZEUS |
 | `usr/lib/libacu.a` | Present only in ZEUS |
 | `usr/lib/libdm.a` | Present only in ZEUS |
@@ -290,7 +909,6 @@
 | `usr/lib/macros/ucmp.t.m` | Present only in ZEUS |
 | `usr/lib/news/.contents` | Present only in ZEUS |
 | `usr/lib/news/zeus` | Present only in ZEUS |
-| `usr/lib/ocronlog` | Present only in ZEUS |
 | `usr/lib/problems/.contents` | Present only in ZEUS |
 | `usr/lib/screen/.contents` | Present only in ZEUS |
 | `usr/lib/slibacu.a` | Present only in ZEUS |
@@ -401,19 +1019,15 @@
 | `usr/man/manM/wbz.M` | Present only in ZEUS |
 | `usr/preserve/.contents` | Present only in ZEUS |
 | `usr/pub/.contents` | Present only in ZEUS |
+| `usr/pub/voldump` | Present only in ZEUS |
+| `usr/pub/voldump.run` | Present only in ZEUS |
 | `usr/spool/.contents` | Present only in ZEUS |
 | `usr/spool/at/.contents` | Present only in ZEUS |
-| `usr/spool/at/lasttimedone` | Present only in ZEUS |
 | `usr/spool/at/past/.contents` | Present only in ZEUS |
 | `usr/spool/mail/.contents` | Present only in ZEUS |
 | `usr/spool/queuer/.contents` | Present only in ZEUS |
-| `usr/spool/queuer/activeconfig` | Present only in ZEUS |
 | `usr/spool/queuer/requestdir/.contents` | Present only in ZEUS |
 | `usr/spool/queuer/statusdir/.contents` | Present only in ZEUS |
-| `usr/spool/queuer/statusdir/lpr` | Present only in ZEUS |
-| `usr/spool/queuer/statusdir/lpr:1` | Present only in ZEUS |
-| `usr/spool/queuer/statusdir/text` | Present only in ZEUS |
-| `usr/spool/queuer/statusdir/text:1` | Present only in ZEUS |
 | `usr/spool/uucp/.contents` | Present only in ZEUS |
 | `usr/spool/uucp/LOGFILE` | Present only in ZEUS |
 | `usr/src/.contents` | Present only in ZEUS |
@@ -472,13 +1086,11 @@
 | `usr/sys/icp/zpd/x25/.contents` | Present only in ZEUS |
 | `usr/sys/icp/zpd/x25/x25.d.o` | Present only in ZEUS |
 | `usr/sys/sys/.contents` | Present only in ZEUS |
-| `usr/sys/sys/sys1.o` | Present only in ZEUS |
 | `usr/tmp/.contents` | Present only in ZEUS |
-| `z/.contents` | Present only in ZEUS |
 | `zeus` | Present only in ZEUS |
 | `zeus2_3.21` | Present only in ZEUS |
 
-| Byte-identical (92) - File | Details |
+| Byte-identical (84) - File | Details |
 |---|---|
 | `etc/checklist` | Present in both trees with identical contents |
 | `etc/group` | Present in both trees with identical contents |
@@ -490,6 +1102,9 @@
 | `lib/mcrt0.o` | Present in both trees with identical contents |
 | `lib/scrt0.o` | Present in both trees with identical contents |
 | `lib/smcrt0.o` | Present in both trees with identical contents |
+| `usr/bin/mkmenu` | Present in both trees with identical contents |
+| `usr/bin/zmenu` | Present in both trees with identical contents |
+| `usr/bin/zmprint` | Present in both trees with identical contents |
 | `usr/dict/hlistb` | Present in both trees with identical contents |
 | `usr/dict/spellhist` | Present in both trees with identical contents |
 | `usr/lib/cref/cign` | Present in both trees with identical contents |
@@ -528,18 +1143,6 @@
 | `usr/lib/lib.b` | Present in both trees with identical contents |
 | `usr/lib/llib-lc.ln` | Present in both trees with identical contents |
 | `usr/lib/llib-port.ln` | Present in both trees with identical contents |
-| `usr/lib/me/acm.me` | Present in both trees with identical contents |
-| `usr/lib/me/chars.me` | Present in both trees with identical contents |
-| `usr/lib/me/deltext.me` | Present in both trees with identical contents |
-| `usr/lib/me/eqn.me` | Present in both trees with identical contents |
-| `usr/lib/me/float.me` | Present in both trees with identical contents |
-| `usr/lib/me/footnote.me` | Present in both trees with identical contents |
-| `usr/lib/me/index.me` | Present in both trees with identical contents |
-| `usr/lib/me/local.me` | Present in both trees with identical contents |
-| `usr/lib/me/null.me` | Present in both trees with identical contents |
-| `usr/lib/me/sh.me` | Present in both trees with identical contents |
-| `usr/lib/me/tbl.me` | Present in both trees with identical contents |
-| `usr/lib/me/thesis.me` | Present in both trees with identical contents |
 | `usr/lib/plzcg.errs` | Present in both trees with identical contents |
 | `usr/lib/plzcg2` | Present in both trees with identical contents |
 | `usr/lib/plzcg3` | Present in both trees with identical contents |
@@ -572,8 +1175,9 @@
 | `usr/pub/ascii` | Present in both trees with identical contents |
 | `usr/pub/eqnchar` | Present in both trees with identical contents |
 | `usr/pub/greek` | Present in both trees with identical contents |
+| `usr/spool/queuer/logfile` | Present in both trees with identical contents |
 
-| Differences limited to copyright/crt0 strings (188) - File | Details |
+| Differences limited to copyright/crt0 strings (204) - File | Details |
 |---|---|
 | `bin/as` | WEGA 74536 bytes; ZEUS 74536 bytes |
 | `bin/bc` | WEGA 14336 bytes; ZEUS 14336 bytes |
@@ -665,12 +1269,14 @@
 | `usr/bin/awk` | WEGA 50302 bytes; ZEUS 50302 bytes |
 | `usr/bin/banner` | WEGA 5242 bytes; ZEUS 5242 bytes |
 | `usr/bin/basename` | WEGA 209 bytes; ZEUS 209 bytes |
+| `usr/bin/bdiff` | WEGA 10948 bytes; ZEUS 10948 bytes |
 | `usr/bin/cal` | WEGA 4952 bytes; ZEUS 4952 bytes |
 | `usr/bin/calendar` | WEGA 380 bytes; ZEUS 380 bytes |
 | `usr/bin/cb` | WEGA 7190 bytes; ZEUS 7190 bytes |
 | `usr/bin/checkcw` | WEGA 7472 bytes; ZEUS 7472 bytes |
 | `usr/bin/checkeq` | WEGA 6314 bytes; ZEUS 6314 bytes |
 | `usr/bin/col` | WEGA 6720 bytes; ZEUS 6720 bytes |
+| `usr/bin/comb` | WEGA 21326 bytes; ZEUS 21326 bytes |
 | `usr/bin/comm` | WEGA 7110 bytes; ZEUS 7110 bytes |
 | `usr/bin/cref` | WEGA 12646 bytes; ZEUS 12646 bytes |
 | `usr/bin/csplit` | WEGA 11834 bytes; ZEUS 11834 bytes |
@@ -678,6 +1284,7 @@
 | `usr/bin/cut` | WEGA 3596 bytes; ZEUS 3596 bytes |
 | `usr/bin/cw` | WEGA 13272 bytes; ZEUS 13272 bytes |
 | `usr/bin/daytime` | WEGA 5940 bytes; ZEUS 5940 bytes |
+| `usr/bin/delta` | WEGA 32524 bytes; ZEUS 32524 bytes |
 | `usr/bin/deroff` | WEGA 18760 bytes; ZEUS 18760 bytes |
 | `usr/bin/diff3` | WEGA 342 bytes; ZEUS 342 bytes |
 | `usr/bin/diffmk` | WEGA 368 bytes; ZEUS 368 bytes |
@@ -693,6 +1300,7 @@
 | `usr/bin/getopt` | WEGA 4900 bytes; ZEUS 4900 bytes |
 | `usr/bin/grpck` | WEGA 7050 bytes; ZEUS 7050 bytes |
 | `usr/bin/head` | WEGA 7750 bytes; ZEUS 7750 bytes |
+| `usr/bin/help` | WEGA 8076 bytes; ZEUS 8076 bytes |
 | `usr/bin/hyphen` | WEGA 5680 bytes; ZEUS 5680 bytes |
 | `usr/bin/id` | WEGA 9030 bytes; ZEUS 9030 bytes |
 | `usr/bin/join` | WEGA 7102 bytes; ZEUS 7102 bytes |
@@ -716,6 +1324,8 @@
 | `usr/bin/ptx` | WEGA 9566 bytes; ZEUS 9566 bytes |
 | `usr/bin/pwck` | WEGA 6054 bytes; ZEUS 6054 bytes |
 | `usr/bin/reset` | WEGA 364 bytes; ZEUS 364 bytes |
+| `usr/bin/sact` | WEGA 19352 bytes; ZEUS 19352 bytes |
+| `usr/bin/sccsdiff` | WEGA 1281 bytes; ZEUS 1281 bytes |
 | `usr/bin/script` | WEGA 9028 bytes; ZEUS 9028 bytes |
 | `usr/bin/sdiff` | WEGA 10064 bytes; ZEUS 10064 bytes |
 | `usr/bin/sed` | WEGA 16734 bytes; ZEUS 16734 bytes |
@@ -732,6 +1342,7 @@
 | `usr/bin/true` | WEGA 55 bytes; ZEUS 55 bytes |
 | `usr/bin/tsort` | WEGA 9264 bytes; ZEUS 9264 bytes |
 | `usr/bin/tty` | WEGA 4316 bytes; ZEUS 4316 bytes |
+| `usr/bin/unget` | WEGA 19352 bytes; ZEUS 19352 bytes |
 | `usr/bin/uniq` | WEGA 9320 bytes; ZEUS 9320 bytes |
 | `usr/bin/units` | WEGA 11258 bytes; ZEUS 11258 bytes |
 | `usr/bin/unpack` | WEGA 5302 bytes; ZEUS 5302 bytes |
@@ -739,6 +1350,7 @@
 | `usr/bin/vls` | WEGA 25886 bytes; ZEUS 25886 bytes |
 | `usr/bin/vnews` | WEGA 22772 bytes; ZEUS 22772 bytes |
 | `usr/bin/wc` | WEGA 5110 bytes; ZEUS 5110 bytes |
+| `usr/bin/what` | WEGA 6462 bytes; ZEUS 6462 bytes |
 | `usr/bin/whatis` | WEGA 7044 bytes; ZEUS 7044 bytes |
 | `usr/bin/whoami` | WEGA 7412 bytes; ZEUS 7412 bytes |
 | `usr/bin/xstr` | WEGA 9794 bytes; ZEUS 9794 bytes |
@@ -750,9 +1362,16 @@
 | `usr/lib/diffh` | WEGA 8350 bytes; ZEUS 8350 bytes |
 | `usr/lib/ex2.13preserve` | WEGA 10124 bytes; ZEUS 10124 bytes |
 | `usr/lib/ex2.13recover` | WEGA 11170 bytes; ZEUS 11170 bytes |
+| `usr/lib/help/ad` | WEGA 4188 bytes; ZEUS 4188 bytes |
+| `usr/lib/help/cb` | WEGA 692 bytes; ZEUS 692 bytes |
+| `usr/lib/help/default` | WEGA 200 bytes; ZEUS 200 bytes |
+| `usr/lib/help/he` | WEGA 353 bytes; ZEUS 353 bytes |
+| `usr/lib/help/rc` | WEGA 2305 bytes; ZEUS 2305 bytes |
+| `usr/lib/help/un` | WEGA 603 bytes; ZEUS 603 bytes |
 | `usr/lib/libcisam.a` | WEGA 44332 bytes; ZEUS 44332 bytes |
 | `usr/lib/libmp.a` | WEGA 15502 bytes; ZEUS 15502 bytes |
 | `usr/lib/libp.a` | WEGA 5328 bytes; ZEUS 5328 bytes |
+| `usr/lib/libscreen.a` | WEGA 8020 bytes; ZEUS 8020 bytes |
 | `usr/lib/libtermlib.a` | WEGA 5106 bytes; ZEUS 5106 bytes |
 | `usr/lib/lint1` | WEGA 63820 bytes; ZEUS 63820 bytes |
 | `usr/lib/lint2` | WEGA 19094 bytes; ZEUS 19094 bytes |
@@ -760,31 +1379,30 @@
 | `usr/lib/llib-port` | WEGA 2122 bytes; ZEUS 2122 bytes |
 | `usr/lib/slibcisam.a` | WEGA 53162 bytes; ZEUS 53162 bytes |
 | `usr/lib/slibmp.a` | WEGA 18034 bytes; ZEUS 18034 bytes |
+| `usr/lib/slibscreen.a` | WEGA 8920 bytes; ZEUS 8920 bytes |
 | `usr/lib/slibtermlib.a` | WEGA 5856 bytes; ZEUS 5856 bytes |
 | `usr/lib/spell` | WEGA 9800 bytes; ZEUS 9800 bytes |
 | `usr/lib/yaccpar` | WEGA 3300 bytes; ZEUS 3300 bytes |
 
-| Different file sizes (archive) (8) - File | Details |
+| Different file sizes (archive) (6) - File | Details |
 |---|---|
-| `lib/libc.a` | WEGA 90484 bytes; ZEUS 99980 bytes |
-| `lib/slibc.a` | WEGA 110938 bytes; ZEUS 119046 bytes |
+| `lib/libc.a` | WEGA 90484 bytes; ZEUS 97890 bytes |
+| `lib/slibc.a` | WEGA 110938 bytes; ZEUS 116904 bytes |
 | `usr/lib/libPW.a` | WEGA 26714 bytes; ZEUS 26702 bytes |
 | `usr/lib/libcurses.a` | WEGA 33128 bytes; ZEUS 28792 bytes |
-| `usr/lib/libscreen.a` | WEGA 8020 bytes; ZEUS 8008 bytes |
 | `usr/lib/slibPW.a` | WEGA 31988 bytes; ZEUS 32040 bytes |
 | `usr/lib/slibcurses.a` | WEGA 41038 bytes; ZEUS 35592 bytes |
-| `usr/lib/slibscreen.a` | WEGA 8920 bytes; ZEUS 8896 bytes |
 
 | Different file sizes (binary E607) (2) - File | Details |
 |---|---|
 | `lib/sdoprnt.o` | WEGA 6786 bytes; ZEUS 7014 bytes |
 | `usr/sys/conf/mch.o` | WEGA 4458 bytes; ZEUS 5980 bytes |
 
-| Different file sizes (binary E707) (18) - File | Details |
+| Different file sizes (binary E707) (19) - File | Details |
 |---|---|
-| `bin/cc` | WEGA 14208 bytes; ZEUS 15146 bytes |
+| `bin/cc` | WEGA 14208 bytes; ZEUS 15144 bytes |
 | `bin/local` | WEGA 10398 bytes; ZEUS 8642 bytes |
-| `bin/scc` | WEGA 14246 bytes; ZEUS 15146 bytes |
+| `bin/scc` | WEGA 14246 bytes; ZEUS 15144 bytes |
 | `bin/tar` | WEGA 22494 bytes; ZEUS 21142 bytes |
 | `bin/uucp` | WEGA 22890 bytes; ZEUS 27406 bytes |
 | `bin/uulog` | WEGA 12784 bytes; ZEUS 15190 bytes |
@@ -793,6 +1411,7 @@
 | `etc/dump` | WEGA 12252 bytes; ZEUS 14826 bytes |
 | `etc/dumpdir` | WEGA 11264 bytes; ZEUS 227 bytes |
 | `etc/restor` | WEGA 15448 bytes; ZEUS 20128 bytes |
+| `lib/cpp` | WEGA 16522 bytes; ZEUS 17966 bytes |
 | `usr/bin/ranlib` | WEGA 7732 bytes; ZEUS 9570 bytes |
 | `usr/boot` | WEGA 6798 bytes; ZEUS 22786 bytes |
 | `usr/lib/atrun` | WEGA 10128 bytes; ZEUS 12254 bytes |
@@ -803,18 +1422,17 @@
 
 | Different file sizes (binary E711) (7) - File | Details |
 |---|---|
-| `lib/codgen` | WEGA 80884 bytes; ZEUS 79094 bytes |
-| `lib/cparse` | WEGA 67520 bytes; ZEUS 83926 bytes |
+| `lib/codgen` | WEGA 80884 bytes; ZEUS 79092 bytes |
+| `lib/cparse` | WEGA 67520 bytes; ZEUS 83952 bytes |
 | `lib/doprnt.o` | WEGA 6012 bytes; ZEUS 6256 bytes |
 | `lib/popt` | WEGA 25620 bytes; ZEUS 26366 bytes |
-| `lib/scodgen` | WEGA 83554 bytes; ZEUS 82122 bytes |
-| `lib/scparse` | WEGA 67826 bytes; ZEUS 84494 bytes |
+| `lib/scodgen` | WEGA 83554 bytes; ZEUS 82120 bytes |
+| `lib/scparse` | WEGA 67826 bytes; ZEUS 84520 bytes |
 | `lib/spopt` | WEGA 25880 bytes; ZEUS 26626 bytes |
 
-| Different file sizes (data) (2) - File | Details |
+| Different file sizes (data) (1) - File | Details |
 |---|---|
-| `etc/mnttab` | WEGA 350 bytes; ZEUS 280 bytes |
-| `usr/spool/queuer/logfile` | WEGA 0 bytes; ZEUS 99 bytes |
+| `etc/mnttab` | WEGA 350 bytes; ZEUS 0 bytes |
 
 | Different file sizes (header) (81) - File | Details |
 |---|---|
@@ -921,10 +1539,9 @@
 | `usr/man/manM/rmuser.M` | WEGA 1212 bytes; ZEUS 1261 bytes |
 | `usr/man/manM/uuclean.M` | WEGA 1215 bytes; ZEUS 1017 bytes |
 
-| Different file sizes (text) (41) - File | Details |
+| Different file sizes (text) (50) - File | Details |
 |---|---|
 | `.cshrc` | WEGA 738 bytes; ZEUS 653 bytes |
-| `.wegafs-manifest.tsv` | WEGA 1490 bytes; ZEUS 19161 bytes |
 | `etc/adduser` | WEGA 5398 bytes; ZEUS 5532 bytes |
 | `etc/cshprofile` | WEGA 72 bytes; ZEUS 71 bytes |
 | `etc/inittab` | WEGA 474 bytes; ZEUS 491 bytes |
@@ -939,7 +1556,17 @@
 | `usr/bin/mmt` | WEGA 824 bytes; ZEUS 826 bytes |
 | `usr/bin/mvt` | WEGA 824 bytes; ZEUS 826 bytes |
 | `usr/dict/words` | WEGA 63798 bytes; ZEUS 196519 bytes |
+| `usr/lib/acct/ckpacct` | WEGA 705 bytes; ZEUS 706 bytes |
+| `usr/lib/acct/holidays` | WEGA 44 bytes; ZEUS 288 bytes |
 | `usr/lib/crontab` | WEGA 134 bytes; ZEUS 122 bytes |
+| `usr/lib/help/bd` | WEGA 1007 bytes; ZEUS 1117 bytes |
+| `usr/lib/help/cm` | WEGA 2009 bytes; ZEUS 2215 bytes |
+| `usr/lib/help/cmds` | WEGA 6106 bytes; ZEUS 6143 bytes |
+| `usr/lib/help/co` | WEGA 3356 bytes; ZEUS 3707 bytes |
+| `usr/lib/help/de` | WEGA 3082 bytes; ZEUS 3378 bytes |
+| `usr/lib/help/ge` | WEGA 2043 bytes; ZEUS 2169 bytes |
+| `usr/lib/help/prs` | WEGA 517 bytes; ZEUS 535 bytes |
+| `usr/lib/help/ut` | WEGA 1949 bytes; ZEUS 2114 bytes |
 | `usr/lib/lex/ncform` | WEGA 3986 bytes; ZEUS 4016 bytes |
 | `usr/lib/llib-lc` | WEGA 8996 bytes; ZEUS 9046 bytes |
 | `usr/lib/macros/mmn` | WEGA 40368 bytes; ZEUS 38780 bytes |
@@ -995,11 +1622,23 @@
 | `usr/dict/hlista` | **WEGA-only strings:** ` z7L`, `!?8X`, `` !tp` ``, and 429 more; **ZEUS-only strings:** ` %v&`, ` f!y`, `` !4p` ``, and 561 more |
 | `usr/dict/hstop` | Contents differ; no differing printable strings found |
 
-| Additional content differences (same size, text) (4) - File | Details |
+| Additional content differences (same size, text) (16) - File | Details |
 |---|---|
 | `etc/ttytype` | **WEGA-only strings:** `P8 console`, `P8 tty0`, `P8 tty2`, and 5 more; **ZEUS-only strings:** `vz console`, `vz tty0`, `vz tty2`, and 5 more |
 | `usr/bin/cxref` | **WEGA-only strings:** `# (c) 1979 .......................................`; **ZEUS-only strings:** `# (c) 1979 Regents of the University of California` |
 | `usr/bin/lint` | **WEGA-only strings:** `O="-C -Dlint"  X=  P=wega`, `wega)`; **ZEUS-only strings:** `O="-C -Dlint"  X=  P=unix`, `unix)` |
+| `usr/lib/acct/chargefee` | **WEGA-only strings:** `1.1  01/04/83 09:17:48 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:42:41 - <COPYRIGHT>'` |
+| `usr/lib/acct/dodisk` | **WEGA-only strings:** `1.1  01/04/83 09:17:49 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:42:52 - <COPYRIGHT>'` |
+| `usr/lib/acct/lastlogin` | **WEGA-only strings:** `1.1  01/04/83 09:17:49 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:42:57 - <COPYRIGHT>'` |
+| `usr/lib/acct/monacct` | **WEGA-only strings:** `1.1  01/04/83 09:17:50 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:42:59 - <COPYRIGHT>'` |
+| `usr/lib/acct/prctmp` | **WEGA-only strings:** `1.1  01/04/83 09:17:51 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:43:04 - <COPYRIGHT>'` |
+| `usr/lib/acct/prdaily` | **WEGA-only strings:** `1.1  01/04/83 09:17:51 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:43:06 - <COPYRIGHT>'` |
+| `usr/lib/acct/prtacct` | **WEGA-only strings:** `1.1  01/04/83 09:17:52 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:43:08 - <COPYRIGHT>'` |
+| `usr/lib/acct/remove` | **WEGA-only strings:** `1.1  01/04/83 09:17:52 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:43:10 - <COPYRIGHT>'` |
+| `usr/lib/acct/runacct` | **WEGA-only strings:** `(date ; echo "${errormsg}") \| mail adm wega`, `(date ; echo "${errormsg}") \| mail wega adm`, `1.2  02/24/83 09:49:11 - <COPYRIGHT>'`, and 7 more; **ZEUS-only strings:** `(date ; echo "${errormsg}") \| mail adm zeus`, `(date ; echo "${errormsg}") \| mail zeus adm`, `1.2  05/29/84 13:43:16 - <COPYRIGHT>'`, and 7 more |
+| `usr/lib/acct/sdisk` | **WEGA-only strings:** `1.1  01/04/83 09:17:57 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.1  05/29/84 13:43:25 - <COPYRIGHT>'` |
+| `usr/lib/acct/shutacct` | **WEGA-only strings:** `1.2  01/18/83 12:30:20 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.2  05/29/84 13:43:28 - <COPYRIGHT>'` |
+| `usr/lib/acct/startup` | **WEGA-only strings:** `1.2  01/18/83 12:26:13 - <COPYRIGHT>'`; **ZEUS-only strings:** `1.2  05/29/84 13:43:30 - <COPYRIGHT>'` |
 | `usr/pub/dmalias` | **WEGA-only strings:** `# This file sets up Cshell aliases for the commands that <COPYRIGHT>elopment`; **ZEUS-only strings:** `# This file sets up Cshell aliases for the commands that Zilog development` |
 
 | Newer SCCS revision in ZEUS - File | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version | SCCS file | WEGA version | ZEUS version |
@@ -1034,7 +1673,7 @@
 | `bin/rmail` | `crt0.s` | 3.2 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `bin/rsh` | `crt0.s` | 3.2 | 3.21 | `service.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `bin/sh` | `crt0.s` | 3.2 | 3.21 | `service.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `bin/sld` | `scrt0.s` | 3.2 | 3.21 | `copyname.c` | 3.1 | 3.3 | `ld.c` | 3.8 | 3.10 | `ldm.c` | 3.10 | 3.11 | `symbols.c` | 3.2 | 3.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `bin/sld` | `scrt0.s` | 3.2 | 3.21 | `copyname.c` | 3.1 | 3.3 | `ld.c` | 3.8 | 3.10 | `symbols.c` | 3.2 | 3.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `bin/stty` | `crt0.s` | 3.2 | 3.21 | `stty.c` | 2.3 | 2.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `bin/su` | `crt0.s` | 3.1 | 3.21 | `su.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `bin/touch` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1056,13 +1695,13 @@
 | `etc/rc_csh` | `rc_csh` | 1.1 | 2.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `etc/setmnt` | `crt0.s` | 3.1 | 3.21 | `setmnt.c` | 2.2 | 2.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `etc/umount` | `crt0.s` | 3.1 | 3.21 | `umount.c` | 2.2 | 2.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `lib/cpp` | `cpp.c` | 1.5 | 1.7 | `cpy.y` | 1.2 | 1.3 | `yylex.c` | 1.1 | 1.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/bin/admin` | `crt0.s` | 3.1 | 3.21 | `admin.c` | 2.1 | 2.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/at` | `crt0.s` | 3.1 | 3.21 | `at.c` | 1.3 | 1.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/bin/cdc` | `crt0.s` | 3.1 | 3.21 | `rmchg.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/code` | `code.c` | 1.3 | 1.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/cpio` | `crt0.s` | 3.2 | 3.21 | `cpio.c` | 2.4 | 2.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/ct` | `crt0.s` | 3.2 | 3.21 | `ct.c` | 2.1 | 2.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/cu` | `crt0.s` | 3.2 | 3.21 | `cu.c` | 3.6 | 3.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `usr/bin/delta` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/flow` | `crt0.s` | 3.2 | 3.21 | `flow.c` | 2.3 | 2.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/get` | `crt0.s` | 3.2 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/lpr` | `crt0.s` | 3.2 | 3.21 | `nq.c` | 2.6 | 2.7 | `icom.c` | 2.3 | 2.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1071,6 +1710,8 @@
 | `usr/bin/nroff` | `crt0.s` | 3.2 | 3.21 | `n2.c` | 2.1 | 2.2 | `n3.c` | 2.1 | 2.2 | `n4.c` | 2.1 | 2.2 | `n5.c` | 2.1 | 2.2 | `n6.c` | 2.1 | 2.2 | `n7.c` | 2.1 | 2.2 | `n8.c` | 2.1 | 2.2 | `n9.c` | 2.1 | 2.2 | `n10.c` | 2.1 | 2.2 | `ni.c` | 2.1 | 2.2 | `nii.c` | 2.1 | 2.2 | `ntab.c` | 2.1 | 2.2 | `hytab.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/objhdr` | `crt0.s` | 3.2 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/prs` | `crt0.s` | 3.1 | 3.21 | `prs.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/bin/rmchg` | `crt0.s` | 3.1 | 3.21 | `rmchg.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/bin/rmdel` | `crt0.s` | 3.1 | 3.21 | `rmchg.c` | 2.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/str` | `crt0.s` | 3.2 | 3.21 | `str.c` | 1.3 | 1.5 | `getfield.c` | 1.1 | 1.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/strprint` | `strprint` | 1.4 | 1.6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/troff` | `n1.c` | 1.1 | 2.4 | `n2.c` | 1.1 | 2.2 | `n3.c` | 1.1 | 2.2 | `n4.c` | 1.1 | 2.2 | `n5.c` | 1.1 | 2.2 | `t6.c` | 1.1 | 2.2 | `n7.c` | 1.1 | 2.2 | `n8.c` | 1.1 | 2.2 | `n9.c` | 1.1 | 2.2 | `t10.c` | 1.1 | 2.2 | `ni.c` | 1.1 | 2.2 | `nii.c` | 1.1 | 2.2 | `tab3.c` | 1.1 | 2.2 | `hytab.c` | 1.1 | 2.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1078,11 +1719,25 @@
 | `usr/bin/whois` | `crt0.s` | 3.2 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/xargs` | `crt0.s` | 3.1 | 3.21 | `xargs.c` | 2.2 | 2.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/bin/xq` | `crt0.s` | 3.2 | 3.21 | `xq.c` | 2.1 | 2.2 | `icom.c` | 2.3 | 2.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctcms` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctcon1` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctcon2` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctdisk` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctdusg` | `crt0.s` | 3.1 | 3.21 | `acctdusg.c` | 1.2 | 1.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctmerg` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/accton` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctprc1` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctprc2` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/acctwtmp` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/fwtmp` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/nulladm` | `nulladm.sh` | 1.1 | 1.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/turnacct` | `turnacct.sh` | 1.1 | 1.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/acct/wtmpfix` | `crt0.s` | 3.1 | 3.21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/lib/lp` | `crt0.s` | 3.1 | 3.21 | `backend.c` | 2.5 | 2.10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/lib/lp_ban` | `crt0.s` | 3.1 | 3.21 | `backend.c` | 2.5 | 2.10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `usr/lib/lp_nf` | `crt0.s` | 3.1 | 3.21 | `backend.c` | 2.6 | 2.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/lp_nf` | `crt0.s` | 3.1 | 3.21 | `backend.c` | 2.6 | 2.10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/lib/text` | `crt0.s` | 3.1 | 3.21 | `backend.c` | 2.7 | 2.10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `usr/lib/text_nf` | `crt0.s` | 3.2 | 3.21 | `backend.c` | 2.7 | 2.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `usr/lib/text_nf` | `crt0.s` | 3.2 | 3.21 | `backend.c` | 2.7 | 2.10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/man/man1/INTRO.1` | `INTRO.1` | 1.2 | 1.7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/man/man1/adb.1` | `adb.1` | 1.2 | 1.7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/man/man1/admin.1` | `admin.1` | 1.2 | 1.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1548,7 +2203,7 @@
 | `usr/sys/dev/udev4.c` | `udev4.c` | 1.1 | 4.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/sys/dev/udev5.c` | `udev5.c` | 1.1 | 4.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `usr/sys/dev/udev6.c` | `udev6.c` | 1.1 | 4.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `usr/sys/sys/LIB1` | `sig.c` | 4.2 | 4.5 | `iget.c` | 4.1 | 4.2 | `slp.c` | 4.2 | 4.6 | `subr.c` | 4.1 | 4.12 | `fio.c` | 4.1 | 4.3 | `malloc.c` | 4.1 | 4.3 | `alloc.c` | 4.1 | 4.2 | `nami.c` | 4.1 | 4.3 | `pipe.c` | 4.1 | 4.2 | `sysent.c` | 4.1 | 4.6 | `sys3.c` | 4.1 | 4.2 | `sys1.c` | 4.1 | 4.14 | `sys4.c` | 4.2 | 4.4 | `sys2.c` | 4.1 | 4.4 | `acct.c` | 4.1 | 4.3 | `text.c` | 4.1 | 4.2 | `ureg.c` | 4.1 | 4.2 | `lock.c` | 4.1 | 4.3 | `break.c` | 4.1 | 4.2 | `mkseg.c` | 4.1 | 4.3 | `debug.c` | 4.1 | 4.5 |
+| `usr/sys/sys/LIB1` | `sig.c` | 4.2 | 4.5 | `iget.c` | 4.1 | 4.2 | `slp.c` | 4.2 | 4.6 | `subr.c` | 4.1 | 4.12 | `fio.c` | 4.1 | 4.3 | `malloc.c` | 4.1 | 4.3 | `alloc.c` | 4.1 | 4.2 | `nami.c` | 4.1 | 4.3 | `pipe.c` | 4.1 | 4.2 | `sysent.c` | 4.1 | 4.6 | `sys3.c` | 4.1 | 4.2 | `sys1.c` | 4.1 | 4.12 | `sys4.c` | 4.2 | 4.4 | `sys2.c` | 4.1 | 4.4 | `acct.c` | 4.1 | 4.3 | `text.c` | 4.1 | 4.2 | `ureg.c` | 4.1 | 4.2 | `lock.c` | 4.1 | 4.3 | `break.c` | 4.1 | 4.2 | `mkseg.c` | 4.1 | 4.3 | `debug.c` | 4.1 | 4.5 |
 
 | Unreadable (0) - File | Details |
 |---|---|
