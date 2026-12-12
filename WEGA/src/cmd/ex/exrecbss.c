@@ -1,10 +1,10 @@
 /*
- * exrecbss.c - the common data of ex2.13recover up to nb, then pkill (as exbss.c for ex; the name is a guess). Linked first
- * behind crt0, it gives the order of the commons (the linker allocates them in the order of their first mention); no code, no
- * data. Only the places in front of pkill are listed: in the original pkill (char *pkill[2], ex.h) lies behind nb, ours (the
- * order of the PLZ assembler, exrecover.o) puts it in front of it (hash slot 941 displaced; no source form moves it, see
- * host/OLDCC_LOG.md 2026-12-04). The sizes are those of the declarations in exrecover.c and the headers of ex.
- * To be analysed again in increment 172 (dc-plz-order) with all witnesses.
+ * exrecbss.c - the common data of ex2.13recover, all of exrecover.o, in the order of the original (as exbss.c for ex; the
+ * name is a guess). Linked first behind crt0, it gives the order of the commons (the linker allocates them in the order of
+ * their first mention); no code, no data. A module of its own is needed: with exrecover.o alone the PLZ order (-H) cannot
+ * give the order of the original (pkill, home slot 894, would have to lie between nb (952) and VB (968): its probes are
+ * 894, 941, 988; increment 172, 2026-12-12). The sizes are those of the .comm of exrecover.o (the declarations of
+ * exrecover.c and the headers of ex); the types of the names not declared before are by their size.
  */
 int	ichanged;
 int	tchng;
@@ -79,3 +79,99 @@ int	input;
 int	DB;
 char	nb[512];
 char	pkill[4];
+int	VB;
+int	HZ;
+int	XB;
+int	SR;
+int	aiflag;
+int	undap2;
+int	Outchar;
+int	numberf;
+int	BC;
+int	Putchar;
+int	DC;
+int	HC;
+int	IC;
+int	BS;
+int	one;
+int	NC;
+char	PC;
+int	NS;
+int	OS;
+int	xNL;
+int	VS;
+int	anymarks;
+int	loc1;
+int	initev;
+char	ibuff[512];
+int	chng;
+char	file[128];
+char	shell[32];
+int	inopen;
+int	peekc;
+int	normf;
+int	AL;
+int	CL;
+int	DL;
+int	ND;
+int	GT;
+int	LL;
+char	obuff[512];
+int	UL;
+int	CD;
+int	ED;
+int	XT;
+int	BT;
+char	ibuff2[512];
+int	Command;
+int	holdcm;
+int	undadot;
+int	erfile;
+int	loc2;
+char	lasttag[32];
+int	destline;
+char	vreslab[20];
+int	notecnt;
+char	altfile[128];
+int	oldquit;
+int	WBOT;
+char	resetlab[20];
+int	AM;
+int	dol;
+long	besttime;
+int	dot;
+int	status;
+int	IM;
+int	truedol;
+int	SE;
+int	TE;
+int	VE;
+int	CE;
+int	DM;
+int	costCM;
+int	COLUMNS;
+int	xCR;
+int	CM;
+int	edited;
+int	linebp;
+char	genbuf[512];
+char	bestnb[512];
+int	ninbuf;
+int	ospeed;
+int	vercnt;
+int	WECHO;
+int	pfast;
+int	lastc;
+int	laste;
+int	outcol;
+int	zero;
+int	xchng;
+char	uxb[130];
+char	nttyc[6];
+char	ottyc[6];
+int	listf;
+int	SF;
+int	ichang2;
+int	XN;
+int	IN;
+int	cntch;

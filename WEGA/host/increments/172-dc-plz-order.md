@@ -16,7 +16,7 @@ of `-H` alone.
 | neqn | OPEN | bss.c: `_keytbl` behind `_sp` (slot 441 or 488 taken) |
 | eqn | OPEN | bss.c: as neqn |
 | ex (edit, vi, view) | OPEN | exbss.c: about 30 places |
-| ex2.13recover | OPEN | exrecbss.c: `pkill` behind `nb` |
+| ex2.13recover | DONE 2026-12-12 | - (a data module of its own: exrecbss.c with all its commons) |
 
 ## Goal
 
@@ -26,13 +26,13 @@ measurement that excludes it (recorded in OLDCC_LOG.md), and the stopgap stays.
 ## Read first
 
 - OLDCC_LOG.md, 2026-11-29 "the PLZ order is per program: -H of the old cas" (the dc measurement).
-- OLDCC.md D17 (the option -H, -HH), D85 (two labels more for each function of v0); host/recon/asorder.py (the model).
+- OLDCC.md D17 (the option -H), D85 (two labels more for each function of v0); host/recon/asorder.py (the model).
 
 ## The PLZ order: what is known (2026-12-12)
 
-- Table: the permanent names of /bin/as, then EXT (471) and FOR (500): the table of 1982, witnesses sdiff and dc. BY (441)
-  is refuted by grpck and diff3prog. `-HH` (troff alone): the table of 07/82 with a name more in slot 1861 (TRACE has the
-  slot; which name is not known); ex2.13recover (10/29/82) needs 1861 free (`_ospeed`). A probe of the real old cas
+- Table: the permanent names of /bin/as, then EXT (471), FOR (500) and a name in slot 1861 (TRACE has the slot; which
+  name is not known): witnesses sdiff, dc, troff. BY (441) is refuted by grpck and diff3prog. The name in 1861 moves no
+  other program of v0 (109 files) or v0p (57 files) but ex2.13recover, which has all its commons in exrecbss.c. A probe of the real old cas
   (names on 394, 395, 441, 442, 488, 489) gives the slots of asorder.py.
 - The PLZ documents (PLZ/ASM manual, appendix D; PLZ/SYS report and grammar) name no word for 471, 500, 441, 488 or
   1861; EXT and FOR are not among their reserved words (2026-12-12).
@@ -87,8 +87,8 @@ undeclared ctime is gone with it.
 
 ## troff -- DONE (2026-12-12)
 
-V7 troff of 07/26/82 with -HH: OLD_D85 of v0 (n1, n3, t6 fit only with it), `~L1`/`~L2` without a slot (`~L2` took 429
-before `_oline`), the name in slot 1861 (`_xeibuf` behind `_olinep`). Fitted, troff their one witness (OLDCC.md D17,
+V7 troff of 07/26/82 with -H: OLD_D85 of v0 (n1, n3, t6 fit only with it), `~L1`/`~L2` without a slot (`~L2` took 429
+before `_oline`), the name in slot 1861 of the table (`_xeibuf` behind `_olinep`). Fitted, troff their one witness (OLDCC.md D17,
 D85; OLDCC_LOG.md 2026-12-12).
 
 ## neqn -- OPEN
@@ -125,15 +125,16 @@ its links byte-identical; or the measurement that excludes it.
 - Not measured again since EXT, FOR (2026-12-09), D85 (v0a uses the cparse of v0) and `~L` without a slot (2026-12-12).
 - Next: the model again with these; a guess to check first: the strings of xstr and the labels differ from the original.
 
-## ex2.13recover -- OPEN
+## ex2.13recover -- DONE (2026-12-12)
 
-Stopgap: src/cmd/ex/exrecbss.c (the commons up to nb, then pkill, in the order of the original). Plexus exrecover.c with
-the WEGA sccsid, ccv0p (no D85).
+Plexus exrecover.c with the WEGA sccsid, ccv0p (no D85), and src/cmd/ex/exrecbss.c: a data module with all 169 commons of
+exrecover.o in the order of the original, linked behind crt0.
 
-- 2026-12-04: with -H every block exact and 7 bytes (nb) off: pkill (ex.h) lies in front of nb (slot 941 displaced); no
-  source form moved it then.
-- 2026-12-12: it needs slot 1861 free (`_ospeed`, home 1861): the name of `-HH` is not in its table.
-- Next: analyse again with the witnesses since (EXT, FOR, `~L` without a slot).
+- 2026-12-04: with -H every block exact and 7 bytes (nb) off: pkill (ex.h) lies in front of nb.
+- 2026-12-12: no table and no label can give the order with exrecover.o alone: the original has `_DB`, `_nb`, `_pkill`,
+  `_VB`; `_nb` is on its home 952, `_VB` on 968, and `_pkill` (home 894) probes 894, 941, 988: never between 952 and
+  968. So the original had the commons in a module of its own; exrecbss.c holds all of them (before: only up to nb and
+  pkill, a cut that made the name in slot 1861 move `_ospeed`). With it the table does not matter for exrecover.
 
 ## Decisions
 
@@ -146,5 +147,5 @@ the WEGA sccsid, ccv0p (no D85).
 - 2026-12-04: ex2.13recover added (owner): exrecbss.c as the stopgap.
 - 2026-12-09: zmenu, zmprint exact (labels of ccv0, the library members with -H); sdiff exact (EXT, FOR; BY refuted by
   checkall); dc with the System III dc.h exact; neqn without bss.c 16 bytes off.
-- 2026-12-12: troff exact (D85, `~L` without a slot, -HH); D85 into v0, zmprint declares five names; the numbered frame
+- 2026-12-12: troff exact (D85, `~L` without a slot, a name in slot 1861); ex2.13recover: a data module of all its commons; D85 into v0, zmprint declares five names; the numbered frame
   constants refuted (troff against neqn); the PLZ documents searched (no word for the slots).

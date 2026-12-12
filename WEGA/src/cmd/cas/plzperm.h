@@ -38,10 +38,8 @@ static char *plzperm[] = {
 	"FLT", "FLE", "FGT", "FGE", "FLU", "FLEU", "FGU", "FGEU", "FORD", "FUN", "DBL", "SGL", "SCON", "PC1", "PC2",
 	"TRAPS", "FFLAGS", "USER", "FOP1", "FOP2", "OUFLG", "INVFLG", "INTFLG", "SYSFLG", "CMPFLG", "INV", "FOV",
 	"UN", "DZ", "INX", "DE", "NAN", "IX", "RN", "RZ", "RP", "RM", "AFF", "PROJ",
-	/* not in the /bin/as of WEGA 3.1: the PLZ assembler of 1982 had them too (sdiff, dc; 2026-12-09) */
-	"EXT", "FOR",
-	/* last, only with -HH (the table of 07/82): a name in slot 1861 (troff 07/26/82: _xeibuf behind _olinep; exrecover
-	   10/29/82 has _ospeed there; which name is not known, TRACE has that slot; 2026-12-12) */
-	"TRACE",
+	/* not in the /bin/as of WEGA 3.1: the PLZ assembler of 1982 had them too (sdiff, dc; 2026-12-09), and a name in
+	   slot 1861 (troff: _xeibuf behind _olinep; which name is not known, TRACE has that slot; 2026-12-12) */
+	"EXT", "FOR", "TRACE",
 	0
 };

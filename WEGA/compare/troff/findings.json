@@ -2711,5 +2711,5 @@
    "symptoms": []
   }
  },
- "note": "V7 troff of 07/26/82, ccv0 (its cparse with OLD_D85), libc-v1, the old cas -HH: byte-identical (2026-12-12). The order of the commons (PLZ, -H) needs three fitted mechanisms: OLD_D85 of v0 (two labels more for each function; zmprint declares five names for it), the frame constants ~L1, ~L2 without a slot (all -H), -HH (a name in slot 1861, the table of 07/82, troff its one witness); host/OLDCC.md D17, D85."
+ "note": "V7 troff of 07/26/82, ccv0 (its cparse with OLD_D85), libc-v1, the old cas -H: byte-identical (2026-12-12). The order of the commons (PLZ, -H) needs three fitted rules, troff their witness: OLD_D85 of v0 (two labels more for each function; zmprint declares five names for it), the frame constants ~L1, ~L2 without a slot, a name in slot 1861 of the table (TRACE); host/OLDCC.md D17, D85."
 }

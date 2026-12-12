@@ -130,8 +130,6 @@ char *name;
 	if (!plzon) {
 		plzon = 1;
 		for (e = 0; plzperm[e]; e++) {
-			if (hflag < 2 && plzperm[e + 1] == 0)	/* the name in slot 1861: only -HH */
-				break;
 			i = plzlook(plzperm[e], 1);
 			if (i >= 0 && plzslot[i] == 0)
 				plzslot[i] = -e - 1;

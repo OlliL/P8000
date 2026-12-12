@@ -9,8 +9,8 @@ CC = ccv0
 CAS = cas
 LD = ld
 CFLAGS = -O -I../../../head/oldv7
-# the symbols in the order of the PLZ assembler, its table of 07/82 (the old cas -HH, host/OLDCC.md D17); make shipped: empty
-PLZ = -:a-HH
+# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
+PLZ = -:a-H
 DEFS =
 PREFIX = /
 STRIP = strip

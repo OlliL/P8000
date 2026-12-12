@@ -740,7 +740,9 @@ The symbol order (`-H` of the old cas; ccv0 and ccv0p pass it with `-:a-H`, the 
 shipped`): the object lists its symbols in the order of the slots of the hash table of the PLZ assembler /bin/as (2039
 slots, the hash of the length byte and the characters folded to upper case, open addressing with the step 47, the 441
 permanent names of as entered first, then EXT and FOR, which the /bin/as of WEGA 3.1 lacks: the table of 1982 had them,
-measured by sdiff (`_odes`: slot 471 by EXT) and dc with the System III dc.h (`_dummy`: slot 500 by FOR);
+measured by sdiff (`_odes`: slot 471 by EXT) and dc with the System III dc.h (`_dummy`: slot 500 by FOR), and a name in
+slot 1861, measured by troff (`_xeibuf` behind `_olinep`; which name is not known, TRACE has the slot; no other program
+of v0, v0p moves; ex2.13recover, whose `_ospeed` it moves, has all its commons in exrecbss.c);
 host/recon/asorder.py), and ld allocates the commons in that order. A name of a module
 counts with its first 8 characters and compares exactly (`_bflag`, `_Bflag`). The labels of the .s are entered too and take
 slots, the frame constants `~L1`, `~L2` of codgen do not (troff: `~L2` would take slot 429 before `_oline`; no other
@@ -751,9 +753,7 @@ historical source: dcheck, tail, pwd, file, sum, chmod, clri (V7/System III), cp
 (BSD). The original programs of v0 and v0p show both orders: ranlib, chkout
 (v0) and clist, cparse, codgen, popt (v0p) keep the order of their declarations (more increasing runs of slots than
 modules), so `-H` is set per program and is not a property of a compiler version. The original had no such option; which
-tool it was is not known. `-HH` (troff alone, `asorder.py --hh`): the table of 07/82 with a name more in slot 1861
-(troff 07/26/82 has `_xeibuf` behind `_olinep`, slot 1861 taken; exrecover 10/29/82 has `_ospeed` there, the slot free;
-which name is not known, TRACE has the slot).
+tool it was is not known.
 
 The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 

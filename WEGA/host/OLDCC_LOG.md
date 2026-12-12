@@ -3492,3 +3492,20 @@ byte-identical (scratch and tree).
   undeclared ctime of zmprint. The model's earlier fear for diff3prog, sdiff, deroff, ptx did not come true.
 - D85 at the end of a function (efcode) instead: troff n1, t6 do not fit.
 
+
+## 2026-12-12: -HH gone: the name in slot 1861 in the table of -H; ex2.13recover a data module of all its commons
+
+- The name in slot 1861 (TRACE) in every -H (asorder.py model): no file of v0 (109, the .s of every ccv0 call with -H)
+  or v0p (57, every ccv0p call with -H) moves. ex2.13recover moved `_ospeed` (home 1861) because exrecbss.c listed only
+  the commons up to nb, pkill; with exrecover.o alone no table and no label gives its order (`_pkill`, home 894, never
+  between `_nb` 952 and `_VB` 968), so the original had a data module: exrecbss.c now holds all 169 commons of
+  exrecover.o in the order of the original.
+- The search behind it (model): no symbol of any libc, slibc or libtermlib hashes to 1861 but `_ospeed`; no label
+  `L<n>` hashes to 1861 or 1814; the PLZ/ASM manual (appendix D) and the PLZ/SYS report and grammar name no word for 471,
+  500, 441, 488 or 1861 (EXT, FOR are not among their reserved words); the frame constants numbered by cparse (a prefix
+  of 1 to 4 letters and the D85 label) fit troff but none fits troff and neqn together.
+- neqn without bss.c (model): block-level extern data written through their label (`L81` in the code, `L81 := _keytbl`
+  at the end of the .s) gives the order of the original; no other file of v0 moves and troff stays (functions so: at,
+  m4, vls, zmenu, zmprint move). Not built yet: the old cas rejects `L81 := _keytbl` ("Invalid assignment").
+- ex (model, all rules): 26 of 254 commons off; 7 of them (`_intty`, `_firstln`, `_die`, `_HZ`, `_ED`, `_xchng`,
+  `_vcnt`) cannot reach their place of the original (neighbours fixed, up to 7 probes): a data module (exbss.c) again.
