@@ -237,6 +237,12 @@ its links byte-identical.
   -f. The twice names have no common place in their `.comm` list (last, middle, first) or size. A second, invisible
   entry of a form derived from every name (without `_`, cut to 7, with `~`, `.`, `__`, `S`, a `_` behind) makes all
   worse (20 to 109 off against 13).
+- The code of cas (src/cmd/cas, byte-exact with /bin/cas; the old cas is our reconstruction of it): the scanner looks a
+  name up (stlook, the chain of hash(1000)); not found, it is NEWNAME and the parser enters it (stenter, which never
+  looks: every call is a new entry, and plzadd follows every call). Two entries of one name come only from a
+  redefinition in another block (defsym, mode 6: `~L1 :=` of every function) or from a new name scanned a second time
+  before the parser has entered the first (lookahead). Neither fits the `.comm` lines of ex.o in front of every block;
+  the shipped cas keeps its own table (hashtab[1000]), so watching it run tells nothing about the slots.
 
 ## ex2.13recover -- OPEN
 
