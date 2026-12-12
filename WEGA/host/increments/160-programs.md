@@ -2,7 +2,7 @@
 
 ## Status
 
-active (2026-11-30): its parts are the increments 167 (etc), 168 (usr/lib), 169 (usr/bin)
+done 2026-12-12: its parts 167 (etc), 168 (usr/lib), 169 (usr/bin) are done
 
 ## Goal
 
@@ -62,6 +62,10 @@ Everything below is meant without what belongs to PLZ (increment 170).
 PLZ programs and `as`: 170.
 
 ## Log
+
+- 2026-12-12: done: 167, 168, 169 done; COVERAGE: 1183 of 1197 exact, the other 14 are the PLZ files of 170
+  (bin/as, lib/as2, as2d, asz2, asz2d, usr/bin/plz, plzcg, plzsys, uimage, usr/lib/libp.a, plzcg2, plzcg2d, plzcg3,
+  plzcg3d); checkall -b ALL OK.
 
 - 2026-11-19: /lib/gopt, ebbo2.c complete (20 functions, 5:0000..5:2138, segment 5): masked: ebbinit, ebbopt, vnfind, updateopnd, ebbfix, exprenter, identop, nostore, clear, killed, ebbcall, checkuse, inuse, addstore, resetbb, ebbclean; open: vnumber (DIFF 133, popt block order: codemove), exprfind (2), canopt (2), constfold (28: tail merging, long `&` temp register). Findings: `constfold` returns struct qa by value; `!x->a.b2 == 7` in the original source (KNOWLEDGE.md quirks table); the debug output strings give the names. Values at the data addresses: s71e4 (kill table count), s71e6 (stores), s71e8 (value counter), s71ea (use table), a0cc (value table), htab at 8:7164.
 

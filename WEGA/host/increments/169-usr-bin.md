@@ -2,7 +2,7 @@
 
 ## Status
 
-active (part of 160)
+done 2026-12-12 (part of 160)
 
 ## Goal
 
@@ -331,6 +331,9 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 PLZ: increment 170.
 
 ## Log
+
+- 2026-12-12: done: every entry ticked (awk last, b19c2612); COVERAGE: usr/bin all exact except the PLZ files
+  plz, plzcg, plzsys, uimage (170); checkall -b ALL OK (1183 identical).
 
 - 2026-12-05: reset, line, tabs, cut (exact by the owner): findings.json (names from nm, status exact), progcfg.py
   (OWN_LIM, CC), corpus (tests.txt; identical against the build and the shipped build), SYSIII.md, quirks in KNOWLEDGE.md.
