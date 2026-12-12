@@ -42,9 +42,9 @@ Remedy:
   gettok, cpyact, cpycode, cpyunion, skipcom) became equal only with the old stdio.h (`-I src/head/oldv7`). Under the
   emulator an absolute host path in -I is not seen (only ROOT and the working directory): copy the header directory
   next to the source when compiling elsewhere.
-Examples (16, generated): acctcms ccmp, acctcms kcmp, acctcms print, acctcon2 _inflt, dd match, diff3prog getline,
-  diff3prog duplicate, ex2.13recover f0042, file english, od putn, pcat getdict, ps getmmu, regcmp regcmp, sh await,
-  uimage readn, unpack getdict
+Examples (21, generated): acctcms ccmp, acctcms kcmp, acctcms print, acctcon2 _inflt, dd match, diff3prog getline,
+  diff3prog duplicate, ex2.13recover f0042, file english, od putn, pcat getdict, plz addobj, plz run, plz newsuf, plz
+  zname, plz addsuf, ps getmmu, regcmp regcmp, sh await, uimage readn, unpack getdict
 
 ### S-COMP-SWITCH  a difference that no source form gives
 Keywords: switch, OLD_, no source form, compiler rule, codgen, cparse, popt, scparse, scodgen, spopt, cas, trace, KDBG,
@@ -122,19 +122,19 @@ Remedy:
      and N dummy `extern int` in front of each function in turn; then replace the dummies by forward declarations of
      functions defined later, unused headers, or a local that removes a word (oldname: `copy(buf, dirname(path))`).
      What no plain form gives stays as unused externs or an unused local (an odd form, increment 171).
-Examples (99, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (100, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen readsyms, codgen eread, codgen
   cbgen, cparse defid, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce,
   cparse lookup, csh echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt
   talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts,
   gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main,
-  ld index16, ld main, make eqstr, passwd main, popt findcopy, popt adrlen, popt regof, ps access, scodgen p2init,
-  scodgen oreg2, scodgen readsyms, scodgen eread, scodgen cbgen, scparse defid, scparse psavel, scparse argdebug,
-  scparse buildtree, scparse efcode, scparse ncopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub,
-  sh await, sh e3, shut broadcast, sld lookloc, sld table16_entry, sld flush, sld list_move_after, sld swab12, sld
-  index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof,
-  time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname,
-  whois find, whois setfield, whois setstr, whois update
+  ld index16, ld main, make eqstr, passwd main, plz suffix, popt findcopy, popt adrlen, popt regof, ps access, scodgen
+  p2init, scodgen oreg2, scodgen readsyms, scodgen eread, scodgen cbgen, scparse defid, scparse psavel, scparse
+  argdebug, scparse buildtree, scparse efcode, scparse ncopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute,
+  sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld table16_entry, sld flush, sld list_move_after, sld
+  swab12, sld index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld pslookup, spopt findcopy,
+  spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower,
+  whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -214,17 +214,17 @@ Remedy:
      prologue stores all parameters by ldm and procopt renames p (cas opmatch).
   7. In a leaf function with `register y; y = yr;` (procopt: y in r4) the original uses r7 in a few places: there the
      source names the parameter, not its copy (cal jan1: `if(yr > 1800) d -= (yr-1701)/100;`, `cp r7,#%0708`).
-Examples (20, generated): LOAD rdword, LOAD cksum, LOAD dsum, cal jan1, cas opmatch, cas putrow, cas pstlook, cas
-  ohdrinit, codgen tsuffix, gopt initopts, gopt prgraph, nroffv7 main, objhdr basename, popt regof, ps kvtop, scodgen
-  tsuffix, spopt regof, troff main, troffv7 main, whois hasmeta
+Examples (21, generated): LOAD rdword, LOAD cksum, LOAD dsum, cal jan1, cas opmatch, cas putrow, cas pstlook, cas
+  ohdrinit, codgen tsuffix, gopt initopts, gopt prgraph, nroffv7 main, objhdr basename, plz suffix, popt regof, ps
+  kvtop, scodgen tsuffix, spopt regof, troff main, troffv7 main, whois hasmeta
 
 ### S-REG-ARGS  the arguments are in other registers or spill slots
 Keywords: argument, parameter, rr6, rr4, r5, r3, r7, spill, spilled offsets, parameter order, type, long, int, callee
 Seen: the spill of the arguments at other offsets; the caller loads other registers.
 Cause: the first argument in rr6 (r7), the second in rr4 (r5), a word after them in r5 or r3: a wrong parameter order or type.
 Remedy: the order and the types from the callers (mput(stream, data, n)); `long` against `int`; a struct for a mixed record.
-Examples (7, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checkalias, objdu main, scodgen notoff, uimage
-  readn
+Examples (12, generated): codgen notoff, gopt tprint, gopt addaffect, gopt checkalias, objdu main, plz addobj, plz run,
+  plz newsuf, plz zname, plz addsuf, scodgen notoff, uimage readn
 
 ### S-REG-SCRATCH  the same code with another scratch register (r2 against r3, rr2 against rr4)
 Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
@@ -458,11 +458,11 @@ Remedy:
   Limit: an assignment operator (`x += e`) takes the address of x first when its need su is larger than that of e
      (codgen setasop `sul > sur`); a float e loaded from memory has su 0, so `ub[i].f += (double)l/c` cannot get the
      right side first by a source form (acctprc2 enter).
-Examples (37, generated): banner banfil, banner banset, banner banprt, cas stalloc, cas italloc, cas namalloc, cas
+Examples (38, generated): banner banfil, banner banset, banner banprt, cas stalloc, cas italloc, cas namalloc, cas
   stabp, cas itabp, cas exprval, cas symadjust, cas jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen
   endline, dqueuer backmgr, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt initreach, gopt
   clearflags, gopt srchdflist, gopt deltmplpdefs, join output, objdu main, objdu dump, objhdr main, objhdr lookup, objsu
-  objsu, scodgen argplace, scodgen rsmerge, scodgen endline, sprof main, whois setfield, whois prefix
+  objsu, plz doload, scodgen argplace, scodgen rsmerge, scodgen endline, sprof main, whois setfield, whois prefix
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
@@ -822,14 +822,15 @@ Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, ori
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
   says so.
-Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
+Examples (96, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
   main, cas opoff, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen eread, codgen efcode,
   codgen rsinsert, codgen regjam, codgen tcopy, codgen clocal, cpio chartobin, csh texec, csplit compile, ctags pfnote,
   ctags yylex, cu main, datem main, datem date, daytime main, df getnmount, error unquote, ex dosub, expr rel, expr
   compile, file plzcom, file english, getNAME getfrom, getfile main, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt
   readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb
-  main, look main, ls lsprintf, m4 doshift, more checkf, more re_exec, nm datasize, nroffv7 dilook, passwd main, popt
-  dest, ps within, ps kvseek, quot main, quot getnmount, scodgen eread, scodgen efcode, scodgen rsinsert, scodgen
-  regjam, scodgen tcopy, scodgen clocal, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main,
-  talk main, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process,
-  uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock
+  main, look main, ls lsprintf, m4 doshift, more checkf, more re_exec, nm datasize, nroffv7 dilook, passwd main, plz
+  main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen
+  eread, scodgen efcode, scodgen rsinsert, scodgen regjam, scodgen tcopy, scodgen clocal, script main, sh rplnode, sh
+  execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook,
+  uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois modify, whois field, whois any,
+  whois update, whois unlock

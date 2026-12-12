@@ -1,0 +1,235 @@
+# The cases of the corpus of plz (compare/plz/corpus.py); the format: host/recon/casefile.py. plz runs the original
+# cpp, plzsys, plzcg, uimage, as and ld of the tree on both sides; the files left behind are compared.
+
+== compile
+# a PLZ/SYS module to an object: cpp, plzsys, plzcg, uimage
+-- m.p
+m MODULE
+GLOBAL
+  cnt WORD
+  f PROCEDURE (a WORD) RETURNS (r WORD)
+  ENTRY
+    r := a + cnt
+  END f
+END m
+-- case
+step: plz -c m.p
+
+== verbose
+# -v: every command line, -v for plzsys, plzcg, as, uimage, "done"
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -v -c m.p
+
+== link
+# a program: main of PLZ/SYS, linked with /usr/lib/libp.a and /lib/libc.a; -o
+-- hello.p
+hello MODULE
+GLOBAL
+  main PROCEDURE (argc INTEGER, argv ^^BYTE) RETURNS (retcd INTEGER)
+  ENTRY
+    retcd := 3
+  END main
+END hello
+-- case
+step: plz -v hello.p -o hello
+
+== upper
+# a capital suffix (.P): the file is copied to NAME.P.p first
+-- U.P
+u MODULE
+GLOBAL
+  g PROCEDURE
+  ENTRY
+  END g
+END u
+-- case
+step: plz -v -c U.P
+
+== stop-z
+# -z: stop after plzsys (the .z file stays)
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -z m.p
+
+== stop-t
+# -t: stop after plzcg (the .t file stays)
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -t m.p
+
+== listing
+# -L: plzcg and as with -l
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -L -c m.p
+
+== cpp-E
+# -E: cpp only (the defines go to cpp)
+-- m.p
+#define N 5
+m MODULE
+CONSTANT
+  K := N
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -E -DX=1 m.p
+
+== cpp-P
+# -P: cpp only, -P passed on
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -v -P -Ifoo -UY m.p
+
+== asm
+# a PLZ/ASM module (.s): as
+-- x.s
+xx MODULE
+GLOBAL
+  q PROCEDURE
+  ENTRY
+    RET
+  END q
+END xx
+-- case
+step: plz -v -c x.s
+
+== zfile
+# a .z file: plzcg and uimage; a .t file: uimage
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -z m.p
+step: plz -v -c m.z
+
+== tfile
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz -t m.p
+step: plz -v -c m.t
+
+== two
+# two modules and an object: "NAME:" before each, the link
+-- a.p
+a MODULE
+EXTERNAL
+  g PROCEDURE
+GLOBAL
+  main PROCEDURE (argc INTEGER, argv ^^BYTE) RETURNS (retcd INTEGER)
+  ENTRY
+    g
+    retcd := 0
+  END main
+END a
+-- b.p
+b MODULE
+GLOBAL
+  g PROCEDURE
+  ENTRY
+  END g
+END b
+-- case
+step: plz -v a.p b.p -o ab
+
+== badsuffix
+# a file without a known suffix
+-- case
+step: plz -c foo.q
+
+== longname
+# a .p file name longer than 12 characters
+-- case
+step: plz -c abcdefghijkl.p
+
+== nooutput
+# -o without a name
+-- case
+step: plz -o
+
+== overwrite
+# -o naming an existing source
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+  END f
+END m
+-- case
+step: plz m.p -o m.p
+
+== missing
+# a file that is not there: cpp fails
+-- case
+step: plz -c none.p
+
+== syntax
+# a PLZ/SYS error: plzsys fails, plz aborts
+-- m.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    x := 1
+  END f
+END m
+-- case
+step: plz -c m.p
+
+== library
+# -l: /lib/libNAME.a among the objects; -e
+-- hello.p
+hello MODULE
+GLOBAL
+  main PROCEDURE (argc INTEGER, argv ^^BYTE) RETURNS (retcd INTEGER)
+  ENTRY
+    retcd := 0
+  END main
+END hello
+-- case
+step: plz -v hello.p -lm -e start -o h2

@@ -1,0 +1,366 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/plz",
+ "functions": {
+  "start": {
+   "file": "crt0-plz.s",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "nplz.c",
+   "orig": "0x002a",
+   "size_orig": 972,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "the counters nz and nt are summed into nfiles but never counted (.z and .t files do not print their names when they are the only PLZ/SYS files); five ints, two strings (\"nil\", \"u8000ns\") and one list (unused7) are never used; initargs runs before the options, so cpp always gets -P. `addobj(*pp); pp++;`: the increment after the call.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "onintr": {
+   "file": "nplz.c",
+   "orig": "0x03f6",
+   "size_orig": 28,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setsig": {
+   "file": "nplz.c",
+   "orig": "0x0412",
+   "size_orig": 54,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "nothing": {
+   "file": "nplz.c",
+   "orig": "0x0448",
+   "size_orig": 6,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "an empty function, called before the link.",
+   "symptoms": []
+  },
+  "chkintr": {
+   "file": "nplz.c",
+   "orig": "0x044e",
+   "size_orig": 18,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "initargs": {
+   "file": "nplz.c",
+   "orig": "0x0460",
+   "size_orig": 146,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "error": {
+   "file": "nplz.c",
+   "orig": "0x04f2",
+   "size_orig": 102,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "done": {
+   "file": "nplz.c",
+   "orig": "0x0558",
+   "size_orig": 38,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "suffix": {
+   "file": "nplz.c",
+   "orig": "0x057e",
+   "size_orig": 196,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "an unused register variable (s: r12 stays free) and an unused int (x) give the frame of the original; `up = isup(*p); return(up ? 'P' : 'p')`. A name without a dot is taken as PLZ/SYS (upper = 1).",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-FRAME-SIZE"
+   ]
+  },
+  "isup": {
+   "file": "nplz.c",
+   "orig": "0x0642",
+   "size_orig": 30,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dopfiles": {
+   "file": "nplz.c",
+   "orig": "0x0660",
+   "size_orig": 396,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`err = cpp(f, c); if (err)` (the value tested from its frame word).",
+   "symptoms": []
+  },
+  "dosfiles": {
+   "file": "nplz.c",
+   "orig": "0x07ec",
+   "size_orig": 114,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dozfiles": {
+   "file": "nplz.c",
+   "orig": "0x085e",
+   "size_orig": 198,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dotfiles": {
+   "file": "nplz.c",
+   "orig": "0x0924",
+   "size_orig": 126,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "doload": {
+   "file": "nplz.c",
+   "orig": "0x09a2",
+   "size_orig": 376,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`*(v + n + 1)` for the address n*2+2 of the original (v[n + 1] gives (n+1)*2); `fprintf(\"%s: too many object files\\n\")` without the file (a bug of the original).",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-QUIRK"
+   ]
+  },
+  "cpp": {
+   "file": "nplz.c",
+   "orig": "0x0b1a",
+   "size_orig": 158,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "plzsys": {
+   "file": "nplz.c",
+   "orig": "0x0bb8",
+   "size_orig": 168,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "plzcg": {
+   "file": "nplz.c",
+   "orig": "0x0c60",
+   "size_orig": 168,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "uimage": {
+   "file": "nplz.c",
+   "orig": "0x0d08",
+   "size_orig": 168,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "as": {
+   "file": "nplz.c",
+   "orig": "0x0db0",
+   "size_orig": 168,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "addobj": {
+   "file": "nplz.c",
+   "orig": "0x0e58",
+   "size_orig": 178,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: the original passes the parameter still in r7 by `ld r7,r7` (a move of a register to itself, as uimage readn); ccv0 leaves it out: a compiler older than v0 (phase B).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-REG-ARGS"
+   ]
+  },
+  "run": {
+   "file": "nplz.c",
+   "orig": "0x0f0a",
+   "size_orig": 320,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: the original passes the parameter still in r7 by `ld r7,r7` (a move of a register to itself, as uimage readn); ccv0 leaves it out: a compiler older than v0 (phase B).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-REG-ARGS"
+   ]
+  },
+  "libname": {
+   "file": "nplz.c",
+   "orig": "0x104a",
+   "size_orig": 130,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "error(\"too many libraries\\n\"): error adds a second newline.",
+   "symptoms": []
+  },
+  "newsuf": {
+   "file": "nplz.c",
+   "orig": "0x10cc",
+   "size_orig": 60,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: the original passes the parameter still in r7 by `ld r7,r7` (a move of a register to itself, as uimage readn); ccv0 leaves it out: a compiler older than v0 (phase B).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-REG-ARGS"
+   ]
+  },
+  "zname": {
+   "file": "nplz.c",
+   "orig": "0x1108",
+   "size_orig": 90,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: the original passes the parameter still in r7 by `ld r7,r7` (a move of a register to itself, as uimage readn); ccv0 leaves it out: a compiler older than v0 (phase B).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-REG-ARGS"
+   ]
+  },
+  "mv": {
+   "file": "nplz.c",
+   "orig": "0x1162",
+   "size_orig": 106,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "fprintf without stderr (the format as the FILE); never called.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "rm": {
+   "file": "nplz.c",
+   "orig": "0x11cc",
+   "size_orig": 64,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "fprintf without stderr (the format as the FILE).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "addsuf": {
+   "file": "nplz.c",
+   "orig": "0x120c",
+   "size_orig": 68,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: the original passes the parameter still in r7 by `ld r7,r7` (a move of a register to itself, as uimage readn); ccv0 leaves it out: a compiler older than v0 (phase B).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-REG-ARGS"
+   ]
+  },
+  "salloc": {
+   "file": "nplz.c",
+   "orig": "0x1250",
+   "size_orig": 192,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "done() without its argument (the exit status is what r7 holds).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "sfree": {
+   "file": "nplz.c",
+   "orig": "0x1310",
+   "size_orig": 48,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "sreset": {
+   "file": "nplz.c",
+   "orig": "0x1340",
+   "size_orig": 26,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "smark": {
+   "file": "nplz.c",
+   "orig": "0x135a",
+   "size_orig": 14,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}
