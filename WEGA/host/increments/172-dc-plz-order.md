@@ -226,6 +226,10 @@ its links byte-identical.
   exrecover with -f: FLD 894, then 941). But not as a table: of the 403 names of pstdata.h 135 alone make it worse
   (add, ret, jp, test, ...), all of them 15 to 81 off; every token of the .s entered at its first appearance, or the
   commons at the end of the module: worse (dc 12, ex 25 to 36).
+  The lower case twin of every one of the 441 permanent names alone (in front of the commons): 8 help (LONG, MOD, R2,
+  AND, MRES, TRIRB, FLD, F0, at the places 22, 26, 43, 146, 231, 323, 356, 388 of the table), about half make it
+  worse, spread over the whole table: no range or group of the table is a natural set. Before the commons a .s has only
+  `fp := r15; sp := r15;`, so ex.o's 8 slots cannot come from twins entered on use.
 
 ## ex2.13recover -- OPEN
 
