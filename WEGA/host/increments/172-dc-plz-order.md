@@ -185,6 +185,15 @@ its links byte-identical.
     1754 `_CM`, 1770 `_xCR` (each must find its home taken). `_commands` (cut `_command`, a jp stub of ex.o) has 1572;
     nothing else of ex.o hashes to the others (not the stub names in any scheme, not struct members, not the
     identifiers of ex.c; `FLD` of the EPU block has 894). Open: what took those 7 homes.
+  - With `FLD` (the only EPU name that helps alone) in the table without the EPU block, plus `sp`: `_pkill` right too;
+    left the homes 585, 717, 1188, 1572, 1754, 1770 (`_UPPERCASE`, `_TI`, `_DC`, `_Command`, `_CM`, `_xCR`). No word of
+    the CPU manuals or the PLZ manuals hashes there (585 KEYWORDS, 1188 ROOM only), nor the section names of as
+    (`x_p`, `x_d`).
+- ex2.13recover, real build without exrecbss.c (2026-12-12): its code uses only 32 of its 174 commons; the binary fixes
+  the others only by their sizes. With the cas of today 10 bytes off: `_nb` (+4) and `_vercnt` (-2) of the used ones
+  (`_pkill`, `_ospeed`, `_WECHO` around them). With a cas without TRACE: 7 bytes, only `_nb` (`_pkill`, 4 bytes, stands
+  in front of it, behind it in the original). `_pkill` needs 894 (FLD there) and 941 taken: no name of exrecover.s
+  reaches 941, and in ex 941 must stay free (`_pkill` lies between 932 and 968 there).
 
 ## ex2.13recover -- OPEN
 
