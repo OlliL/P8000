@@ -118,5 +118,79 @@ h PROCEDURE (a WORD) ENTRY END h      (empty body)
     push @r15,r14; ld r14,r15; dec r15,#12; push @r15,r7; ld r15,r14; pop r14,@r15; ret   (no ldm)
 ```
 
-A call loads the arguments into r7, r6, ... (`ld r7,%FFF0(r14); call g`) and stores the result from r2. The catalogue
-of the constructs (step 0.3) continues here.
+## 7. The catalogue of plzcg (step 0.3, measured 2026-12-12)
+
+`host/recon/plzcat.py [NAME ...]` compiles the test modules `host/recon/plzcat.d/NAME.p` (frame1, params, arith,
+access, control, data) with the original plzsys, plzcg -l, uimage and prints the symbolic listing of plzcg next to the
+source (`L:n(R14)` frame, `G:n` global data of the module, `E:n` external, `P` code; the listing shows the count of
+`ldm` one less: `#5` for six registers). What follows is read off those listings; a rule marked "guess" is not yet
+confirmed by a second case.
+
+### 7.1 Frame and procedure
+
+- Prologue `push @r15,r14; ld r14,r15`, then one `dec r15,#n` (`sub r15,#n` above 16) for 12 bytes of safe register
+  room plus the locals; the locals lie from %FFF2 down in the order of their declaration (x %FFF0, y %FFF2 for `LOCAL x y
+  WORD`: the first declared lowest, guess), a BYTE local takes a word.
+- `ldm %FFF4(r14),r8,#6` only when the body uses one of r8..r13; then all six are saved and restored.
+- The register parameters are pushed below the locals, the last register first (`push @r15,r6; push @r15,r7` for two
+  words: a %FFEC, b %FFEE); a BYTE parameter is pushed as its word (`push @r15,r7`, the byte at the odd address
+  %FFF3); a LONG as `pushl @r15,rr4`. Parameters on the stack are read above the return address (`L:4(R14)`).
+- The results (RETURNS) get frame words below the parameters (`dec r15,#2` per word, `dec r15,#4` for word and byte),
+  are loaded into r2, rl3, ... before the epilogue (`ld r2,..; ldb rl3,..`).
+- Epilogue `[ldm r8,%FFF4(r14),#6;] ld r15,r14; pop r14,@r15; ret`. One copy at the end; RETURN jumps there.
+- Arguments: r7, r6, ... r2 (a LONG into the highest free pair: `el(WORD LONG WORD)` gives r7, rr4, r3); the seventh
+  word goes to the stack (`ld r0,..; ld 0(r15),r0` into a word reserved before, `inc r15,#2` after the call). Several
+  results: `gw, gb := er2` stores r2 and rl3.
+
+### 7.2 Registers and values
+
+- Word operations take the safe registers from r13 down (r13, r12, r11, ...), a product or quotient a pair or quad
+  (`mult rr10`, `div rr12`, `multl rq8`); byte operations take rh7, rl7, rl6, ... (the scratch registers); a byte
+  widened to a word uses its scratch word register (`ldb rl7,..; xorb rh7,rh7`).
+- plzcg remembers what a register holds across statements: after `a := WORD x` (r7 = x widened), `x := BYTE a` is
+  `stb x,rl7` and `i := INTEGER a` is `st i,r7`; after `w := lr.f2` in r8, `aw[ix] := w` stores r8. The next statement
+  takes another register (r13, then r12, r11, then r13 again in arith: least recently used, guess).
+- Constants: `ldk` for 0..15, `ld #n` else; `x := 0` is `st x,#0` (`stb`); `a += 1` is `inc a,#1` in memory;
+  `b + 1` `inc r,#1`; `* 4` `sll r,#2`; `/ 2` (WORD) `srl r,#1`.
+
+### 7.3 Arithmetic
+
+- WORD `/` and MOD are unsigned in a sequence: `xor rH,rH; ld d,c; test d; jr mi,+2; div rr,d; jr t,+4; cp lo,d;
+  jr ult,+1; inc hi,#1` (`sub lo,d` for MOD): the high bit of the divisor handled by hand. INTEGER `/` and MOD: `exts
+  rr; div rr,..`. ABS: `bit r,#15; jr eq; neg r`. NOT `com`, unary minus `neg`.
+- BYTE arithmetic in byte registers (`addb`); BYTE `*` and `/` widened to words (`xorb rh,rh`), SHORT_INTEGER with
+  `extsb`. LONG with `addl`, `multl rq`, the unsigned `divl` sequence as for WORD; `LONG a` is `ld r11,a; xor r10,r10`.
+
+### 7.4 Data access
+
+- Globals and INTERNAL data absolute (`G:n`), in the order of their declaration, words on even addresses, a BYTE
+  followed by a pad byte when a word follows; RECORD fields aligned the same way (`R RECORD [f1 BYTE f2 WORD f3 ^R]`:
+  0, 2, 4, size 6).
+- Index: WORD element `sla r,#1; ld r,G:a(r)`; BYTE element `ldb rh7,G:a(r)`; a BYTE index widened first
+  (`ldb rl7; xorb rh7,rh7; sla r7,#1`); a record element `mult rr8,#size` then `G:a+field(r9)`; two indices: the
+  first times the row size by `mult`, the second by `sla`, added. A local array: `add r,r14; ld r,L:a(r)`.
+- Pointer: `ld r,p; ld r,r(field)` (`ld r9,r10(2)` for `p^.f2`), `@r` for offset 0; chains load link by link.
+  `#v` is `lda`; `INC p` is `inc p,#size` in memory.
+- Whole structures (`a := b`, arrays and records): `lda` both, `ldk n`, `ldirb @dst,@src,n` (bytes, also for words).
+
+### 7.5 Control
+
+- IF: the condition jumps over the THEN part on the negated relation (`cp; jr ne` for `=`); unsigned relations
+  `ult/ule/ugt/uge` for WORD, BYTE, pointers, signed `lt/le/gt/ge` for INTEGER; a comparison with a constant `cp
+  G:a,#n` in memory (`cpb` for bytes), else `ld r; cp r,G:b`. ELSE: `jr t` over the ELSE part. ANDIF and ORIF jump
+  in the chain.
+- DO/OD: the test at the top as written, `jr t,-n` back; EXIT, REPEAT, RETURN direct jumps (labels: the listing shows
+  `LABEL n` where a jump goes; an empty jump `jr t,+0` is kept).
+- Select (`IF e CASE ...`): `ld r,e; lda r,table; ldk n,#cases+1; cpir r,@t,n,eq; sla n,#1; ld r,G:adr(n); jp
+  @r`: a table of the case values and one of the addresses in the data of the module (cpirb for a BYTE selector).
+
+### 7.6 Data of the object (uimage)
+
+- Every variable of the module is in the data section, initialized or not (no bss); text constants (`#'text'`)
+  behind the variables. GLOBAL names get `_` (`_gw`, `_d`); INTERNAL ones no symbol; no section symbols.
+- Initial values in the data: BYTE `78 00` (pad), LONG `00 00 00 07`, `ARRAY [* BYTE] := 'hello%R'` the bytes, a
+  pointer `#msg[0]` an address (relocated).
+- Constants above 65535 are error 240 (also for LONG: `gl LONG := 70000`).
+- Not yet in the catalogue: the options -nd, -nc (what they change in the object), -s, SHORT_INTEGER relations,
+  structure comparison, the code of the select for a dense range, procedures with more than one RETURN, nested
+  calls in arguments. They are added when a procedure of the originals needs them.
