@@ -184,7 +184,7 @@
 #              takes it: libc-v11 has __callex behind findiop, libc-v1 has tolower 0_2 alone (atrun, spell; ex has toupper
 #              0_1 with tolower) and cuexit < getenv (six users); measured with host/recon/libc.py place and by linking
 #              ex with v1 (_tolower multiply defined; 2026-12-04)
-#   libc-v19.a uimage, plz (programs of Zilog, 11/81 and 12/81): only the members of their libc parts, as libc-v1.a
+#   libc-v19.a the libc of the PLZ programs (Zilog, 11/81 and 12/81; uimage, plz; the others may extend it): only the members of their libc parts, as libc-v1.a
 #              but perror 0_3 behind cuexit and brk behind read (both programs; the place of an older member sbrk.o).
 #              No other library takes them: brk moved in libc-v1.a breaks 66 of its users (checkall -b), every other
 #              libc-vN collides (host/recon/libc.py place; owner 2026-12-12)
