@@ -210,6 +210,15 @@ its links byte-identical.
   count at entry, the occupancy around the slot (+-1, +-47), a static name, a declared function or extern, the first
   module with a common instead of a reference (ld), every name or every common twice (order by first or second copy),
   `~L1`, `~L2` new in every block.
+- Measured on the real /bin/as (2026-12-12, host/recon/asorder.d/README.md): probe.sh had a module of one letter,
+  which as refuses (no module, no sections); fixed. A valid module enters its sections `M_p`, `M_d` first, and with
+  them the model gives random200 exactly (`pr_d` pushes `_vdw` from its home 197). `internal` names, constants and
+  labels take slots without being in the object; as never makes two entries of one name (a second role merges, and
+  the name is then dropped from the object); names in other case are two entries with one home. So a common entered
+  twice cannot come from as itself: the slot in front of it is taken by another name that is not in the object
+  (an internal, a constant, a label or a section name of the original module). Not found yet which: the section
+  names of the file names (dc1, sdiff, n1, ex, x, ex_cmds2, exrecover) and forms of the 7 function names of ex.c do
+  not hit the slots.
 
 ## ex2.13recover -- OPEN
 
