@@ -77,7 +77,7 @@ END m
 step: plz -t m.p
 
 == listing
-# -L: plzcg and as with -l
+# -L: plzcg and as with -l (the listing of plzcg carries the time: a fixed clock)
 -- m.p
 m MODULE
 GLOBAL
@@ -86,6 +86,7 @@ GLOBAL
   END f
 END m
 -- case
+machine: time 605545021
 step: plz -L -c m.p
 
 == cpp-E

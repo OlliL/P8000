@@ -1,6 +1,6 @@
 # uimage: zobj (t.out of plzcg) to an a.out object (/usr/bin/uimage), a program of Zilog (ZEUS 3.21, patched in its
 # strings for WEGA). No source known: written from the binary in ztoc.1.c (the name of its SCCS line, 1.5 11/09/81).
-# ccv0 without -O, the start-up file of the Zilog programs (crt0.list: kind zilog, no __callex), libc-v1.a;
+# ccv0 without -O, the start-up file of the Zilog programs (crt0.list: kind zilog, no __callex), libc-v19.a;
 # compare/uimage/findings.json.
 #
 #   make                       build uimage
@@ -13,7 +13,7 @@ LD = ld
 CFLAGS =
 PREFIX = /
 STRIP = strip
-LIBC = ../../../lib/libc-v1.a
+LIBC = ../../../lib/libc-v19.a
 CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 CRT0MODE =
