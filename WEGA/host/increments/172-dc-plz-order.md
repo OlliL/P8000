@@ -219,6 +219,13 @@ its links byte-identical.
   (an internal, a constant, a label or a section name of the original module). Not found yet which: the section
   names of the file names (dc1, sdiff, n1, ex, x, ex_cmds2, exrecover) and forms of the 7 function names of ex.c do
   not hit the slots.
+- The old cas shares the symbol table of the PLZ assembler (hash, 2039/47, the permanent names, -f; a guess: the same
+  code); its own names in lower case would be other entries with the homes of the upper case permanent names. Single
+  lower case names in front of the commons explain single cases exactly: `and` (sdiff: AND 377, F0 424, then 471 =
+  EXT), `r2` (dc: R2 453 in the chain of `_dummy`, then 500 = FOR), `fld` (ex without the EPU names: 894 for `_pkill`;
+  exrecover with -f: FLD 894, then 941). But not as a table: of the 403 names of pstdata.h 135 alone make it worse
+  (add, ret, jp, test, ...), all of them 15 to 81 off; every token of the .s entered at its first appearance, or the
+  commons at the end of the module: worse (dc 12, ex 25 to 36).
 
 ## ex2.13recover -- OPEN
 
