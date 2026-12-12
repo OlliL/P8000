@@ -1,5 +1,5 @@
 {
- "commit": "66c9fb1f",
+ "commit": "286c074e",
  "defined_not_used": [],
  "modules": {
   "src/cmd/remote/local": {
@@ -19,7 +19,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "2a63c25348a5c9e26478d4af899e891279e0b93f"
+   "sources": "f2578554b7edd974feeea6b4deffd76ef1c0dcc2"
   }
  },
  "version": "ccvz"

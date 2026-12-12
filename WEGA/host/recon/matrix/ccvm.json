@@ -1,5 +1,5 @@
 {
- "commit": "66c9fb1f",
+ "commit": "286c074e",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -195,83 +195,6 @@
    }
   },
   "src/cmd/strings.o": {
-   "OLD_D1S": {}
-  },
-  "src/cmd/text/roff.d/hytab.o": {
-   "OLD_D1S": {}
-  },
-  "src/cmd/text/roff.d/n1.o": {
-   "OLD_D1S": {
-    "_control": 5,
-    "_getch0": 6,
-    "_getrq": 4
-   }
-  },
-  "src/cmd/text/roff.d/n10.o": {
-   "OLD_D1S": {
-    "_move": 17,
-    "_ptout1": 19
-   }
-  },
-  "src/cmd/text/roff.d/n2.o": {
-   "OLD_D1S": {}
-  },
-  "src/cmd/text/roff.d/n3.o": {
-   "OLD_D1S": {
-    "_casedi": 11,
-    "_getsn": 4,
-    "_popi": 4,
-    "_setbrk": 4,
-    "_wbfl": 9
-   }
-  },
-  "src/cmd/text/roff.d/n4.o": {
-   "OLD_D1S": {
-    "_atoi1": 31,
-    "_caseaf": 5,
-    "_casenr": 5,
-    "_inumb": 4,
-    "_quant": 4,
-    "_setaf": 5
-   }
-  },
-  "src/cmd/text/roff.d/n5.o": {
-   "OLD_D1S": {
-    "_casert": 9,
-    "_casetm": 8
-   }
-  },
-  "src/cmd/text/roff.d/n6.o": {
-   "OLD_D1S": {
-    "_casebd": 15
-   }
-  },
-  "src/cmd/text/roff.d/n7.o": {
-   "OLD_D1S": {
-    "_gettch": 4,
-    "_movword": 8
-   }
-  },
-  "src/cmd/text/roff.d/n8.o": {
-   "OLD_D1S": {
-    "_casehw": 18,
-    "_exword": 4,
-    "_suffix": 15
-   }
-  },
-  "src/cmd/text/roff.d/n9.o": {
-   "OLD_D1S": {}
-  },
-  "src/cmd/text/roff.d/ni.o": {
-   "OLD_D1S": {}
-  },
-  "src/cmd/text/roff.d/nii.o": {
-   "OLD_D1S": {}
-  },
-  "src/cmd/text/roff.d/ntab.o": {
-   "OLD_D1S": {}
-  },
-  "src/cmd/text/roff.d/suftab.o": {
    "OLD_D1S": {}
   },
   "src/cmd/text/roffv7.d/hytab.o": {
@@ -535,7 +458,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "2a63c25348a5c9e26478d4af899e891279e0b93f"
+   "sources": "f2578554b7edd974feeea6b4deffd76ef1c0dcc2"
   }
  },
  "version": "ccvm"
