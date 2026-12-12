@@ -1,0 +1,493 @@
+# The cases of the corpus of uimage (compare/uimage/corpus.py); the format: host/recon/casefile.py.
+# A case makes its zobj file with the original tools (plzsys and plzcg for PLZ/SYS, as -z for PLZ/ASM) and runs
+# uimage on it; the a.out it writes is compared with the other files of the case directory.
+
+== sys-frame1
+# the test module frame1 of host/recon/plzcat.d (PLZ/SYS), -v
+-- m.p
+m MODULE
+
+EXTERNAL
+  g PROCEDURE (c WORD) RETURNS (r WORD)
+
+GLOBAL
+  cnt WORD
+
+  f PROCEDURE (a WORD, b WORD) RETURNS (r WORD)
+  LOCAL x WORD
+        y WORD
+  ENTRY
+    x := a + b
+    y := b
+    IF x > 10 THEN
+      x := g(x)
+    FI
+    cnt := cnt + y
+    r := x
+  END f
+END m
+-- case
+step: /usr/bin/plzsys m.p
+step: /usr/bin/plzcg m.z
+step: uimage -v t.out
+
+== sys-params
+# the test module params of host/recon/plzcat.d (PLZ/SYS), -v
+-- m.p
+m MODULE
+EXTERNAL
+  e0 PROCEDURE
+  e1 PROCEDURE (BYTE)
+  e7 PROCEDURE (WORD WORD WORD WORD WORD WORD WORD)
+  el PROCEDURE (WORD LONG WORD)
+  er2 PROCEDURE RETURNS (WORD BYTE)
+GLOBAL
+  gw WORD
+  gb BYTE
+  p0 PROCEDURE
+  ENTRY
+    e0
+  END p0
+  p1 PROCEDURE (a BYTE)
+  ENTRY
+    e1(a)
+  END p1
+  p7 PROCEDURE (a b c d e f g WORD)
+  ENTRY
+    e7(a b c d e f g)
+  END p7
+  pl PROCEDURE (a WORD, l LONG, b WORD)
+  ENTRY
+    el(a l b)
+  END pl
+  pr2 PROCEDURE RETURNS (x WORD, y BYTE)
+  ENTRY
+    x := 1
+    y := 2
+  END pr2
+  cr2 PROCEDURE
+  ENTRY
+    gw, gb := er2
+  END cr2
+  pb PROCEDURE (a BYTE, b WORD) RETURNS (r BYTE)
+  LOCAL c BYTE
+  ENTRY
+    c := a
+    r := c
+  END pb
+END m
+-- case
+step: /usr/bin/plzsys m.p
+step: /usr/bin/plzcg m.z
+step: uimage -v t.out
+
+== sys-arith
+# the test module arith of host/recon/plzcat.d (PLZ/SYS), -v
+-- m.p
+m MODULE
+GLOBAL
+  a b c WORD
+  i j k INTEGER
+  x y z BYTE
+  s t SHORT_INTEGER
+  l1 l2 l3 LONG
+  w PROCEDURE
+  ENTRY
+    a := b + c
+    a := b - c
+    a := b * c
+    a := b / c
+    a := b MOD c
+    a := b AND c
+    a := b OR c
+    a := b XOR c
+    a := NOT b
+    a := - b
+    a += 1
+    a -= c
+    a := b + 1
+    a := b * 4
+    a := b / 2
+    a := 0
+  END w
+  n PROCEDURE
+  ENTRY
+    i := j * k
+    i := j / k
+    i := j MOD k
+    i := ABS j
+    i := - j
+  END n
+  bt PROCEDURE
+  ENTRY
+    x := y + z
+    x := y * z
+    x := y / z
+    s := t / s
+    x := 0
+    x += 1
+  END bt
+  lg PROCEDURE
+  ENTRY
+    l1 := l2 + l3
+    l1 := l2 * l3
+    l1 := l2 / l3
+    l1 := 0
+    l1 := LONG a
+  END lg
+  cv PROCEDURE
+  ENTRY
+    a := WORD x
+    i := INTEGER s
+    x := BYTE a
+    s := SHORT_INTEGER i
+    i := INTEGER a
+  END cv
+END m
+-- case
+step: /usr/bin/plzsys m.p
+step: /usr/bin/plzcg m.z
+step: uimage -v t.out
+
+== sys-access
+# the test module access of host/recon/plzcat.d (PLZ/SYS), -v
+-- m.p
+m MODULE
+TYPE
+  R RECORD [f1 BYTE f2 WORD f3 ^R]
+  PR ^R
+GLOBAL
+  aw ARRAY [10 WORD]
+  ab ARRAY [10 BYTE]
+  a2 ARRAY [4 5 WORD]
+  r R
+  ar ARRAY [5 R]
+  p PR
+  pw ^WORD
+  pb ^BYTE
+  w WORD
+  b BYTE
+  ix WORD
+  ib BYTE
+  f PROCEDURE (q PR)
+  LOCAL lw ARRAY [4 WORD]
+        lr R
+  ENTRY
+    w := aw[3]
+    w := aw[ix]
+    w := aw[ib]
+    b := ab[ix]
+    w := a2[ix 2]
+    w := a2[ix ix]
+    w := r.f2
+    b := r.f1
+    w := ar[ix].f2
+    w := p^.f2
+    w := q^.f2
+    w := q^.f3^.f2
+    w := pw^
+    b := pb^
+    pw := #aw[ix]
+    pb := INC pb
+    pw := INC pw
+    p := #r
+    w := lw[ix]
+    w := lr.f2
+    aw[ix] := w
+    p^.f2 := w
+  END f
+END m
+-- case
+step: /usr/bin/plzsys m.p
+step: /usr/bin/plzcg m.z
+step: uimage -v t.out
+
+== sys-control
+# the test module control of host/recon/plzcat.d (PLZ/SYS), -v
+-- m.p
+m MODULE
+EXTERNAL
+  g PROCEDURE
+  h PROCEDURE (WORD)
+GLOBAL
+  a b WORD
+  i j INTEGER
+  x BYTE
+  p ^WORD
+  c PROCEDURE
+  ENTRY
+    IF a = b THEN g FI
+    IF a < b THEN g ELSE h(a) FI
+    IF i < j THEN g FI
+    IF a > 0 ANDIF b <> 1 THEN g FI
+    IF a = 0 ORIF b = 0 THEN g FI
+    IF p = NIL THEN g FI
+    IF x = 'A' THEN g FI
+  END c
+  l PROCEDURE
+  ENTRY
+    DO
+      IF a = 0 THEN EXIT FI
+      a -= 1
+    OD
+    o: DO
+      DO
+        IF a = 1 THEN EXIT FROM o FI
+        IF b = 1 THEN REPEAT FROM o FI
+        IF b = 2 THEN RETURN FI
+        g
+      OD
+    OD
+  END l
+  s PROCEDURE
+  ENTRY
+    IF a
+      CASE 1 THEN g
+      CASE 2 3 THEN h(1)
+      CASE 10 THEN h(2)
+    ELSE h(3)
+    FI
+    IF x
+      CASE 'a' THEN g
+      CASE 'b' THEN h(1)
+    FI
+  END s
+END m
+-- case
+step: /usr/bin/plzsys m.p
+step: /usr/bin/plzcg m.z
+step: uimage -v t.out
+
+== sys-data
+# the test module data of host/recon/plzcat.d (PLZ/SYS), -v
+-- m.p
+m MODULE
+CONSTANT
+  K := 5
+TYPE
+  T ARRAY [3 WORD]
+EXTERNAL
+  puts PROCEDURE (^BYTE)
+  ew WORD
+GLOBAL
+  gw WORD := 7
+  gb BYTE := 'x'
+  gl LONG := 7
+  gt T := [1 2 3]
+  msg ARRAY [* BYTE] := 'hello%R'
+  gp ^BYTE := #msg[0]
+  u1 u2 WORD := [4 5]
+INTERNAL
+  iw WORD
+  ib BYTE
+  ia T
+GLOBAL
+  d PROCEDURE
+  LOCAL a b T
+  ENTRY
+    puts(#'text')
+    iw := ew + K
+    ib := gb
+    a := b
+    a := gt
+  END d
+END m
+-- case
+step: /usr/bin/plzsys m.p
+step: /usr/bin/plzcg m.z
+step: uimage -v t.out
+
+== sys-quiet
+# without -v: no output
+-- m.p
+m MODULE
+CONSTANT
+  K := 5
+TYPE
+  T ARRAY [3 WORD]
+EXTERNAL
+  puts PROCEDURE (^BYTE)
+  ew WORD
+GLOBAL
+  gw WORD := 7
+  gb BYTE := 'x'
+  gl LONG := 7
+  gt T := [1 2 3]
+  msg ARRAY [* BYTE] := 'hello%R'
+  gp ^BYTE := #msg[0]
+  u1 u2 WORD := [4 5]
+INTERNAL
+  iw WORD
+  ib BYTE
+  ia T
+GLOBAL
+  d PROCEDURE
+  LOCAL a b T
+  ENTRY
+    puts(#'text')
+    iw := ew + K
+    ib := gb
+    a := b
+    a := gt
+  END d
+END m
+-- case
+step: /usr/bin/plzsys m.p
+step: /usr/bin/plzcg m.z
+step: uimage t.out
+
+== sys-seg
+# segmented: plzsys -t u8000s, plzcg -s; the segment byte of _stkseg is what the stack holds (the low byte of a return
+# address; compare/uimage/findings.json setsects), fixed: 0
+-- m.p
+m MODULE
+
+EXTERNAL
+  g PROCEDURE (c WORD) RETURNS (r WORD)
+
+GLOBAL
+  cnt WORD
+
+  f PROCEDURE (a WORD, b WORD) RETURNS (r WORD)
+  LOCAL x WORD
+        y WORD
+  ENTRY
+    x := a + b
+    y := b
+    IF x > 10 THEN
+      x := g(x)
+    FI
+    cnt := cnt + y
+    r := x
+  END f
+END m
+-- case
+step: /usr/bin/plzsys -t u8000s m.p
+step: /usr/bin/plzcg -s m.z
+step: uimage -v t.out
+fixed: file a.out zero 289 290
+
+== sys-seg-data
+# segmented data and symbols; the segment byte of _stkseg is what the stack holds (fixed: 0)
+-- m.p
+m MODULE
+CONSTANT
+  K := 5
+TYPE
+  T ARRAY [3 WORD]
+EXTERNAL
+  puts PROCEDURE (^BYTE)
+  ew WORD
+GLOBAL
+  gw WORD := 7
+  gb BYTE := 'x'
+  gl LONG := 7
+  gt T := [1 2 3]
+  msg ARRAY [* BYTE] := 'hello%R'
+  gp ^BYTE := #msg[0]
+  u1 u2 WORD := [4 5]
+INTERNAL
+  iw WORD
+  ib BYTE
+  ia T
+GLOBAL
+  d PROCEDURE
+  LOCAL a b T
+  ENTRY
+    puts(#'text')
+    iw := ew + K
+    ib := gb
+    a := b
+    a := gt
+  END d
+END m
+-- case
+step: /usr/bin/plzsys -t u8000s m.p
+step: /usr/bin/plzcg m.z
+step: uimage -v t.out
+fixed: file a.out zero 369 370
+
+== asm-sort
+# PLZ/ASM (as -z): the example of the PLZ/ASM part of Dienstprogramme Band A with data, -v and -o
+-- x.s
+sortm MODULE
+
+CONSTANT
+  FALSE := 0
+  TRUE := 1
+
+EXTERNAL
+  list ARRAY [10 WORD]
+  _printf PROCEDURE
+
+INTERNAL
+  switch BYTE
+  tab ARRAY [4 WORD] := [1 2 3 4]
+  msg ARRAY [* BYTE] := 'hello%R'
+  ptr WORD := msg
+
+  sort PROCEDURE
+  ENTRY
+    DO
+      LDB switch,#FALSE
+      CLR R1
+      DO
+        CP R1,R0
+        IF UGE THEN EXIT FI
+        LD R2,R1
+        INC R2,#2
+        LD R4,list(R1)
+        LD R6,list(R2)
+        CP R4,R6
+        IF UGT THEN
+          LDB switch,#TRUE
+          LD list(R1),R6
+          LD list(R2),R4
+        FI
+        INC R1,#2
+      OD
+      CPB switch,#FALSE
+      IF EQ THEN RET FI
+    OD
+  END sort
+
+GLOBAL
+  main PROCEDURE
+  ENTRY
+    LD R0,#9*2
+    CALR sort
+    LD R7,#msg
+    CALL _printf
+    LD R3,ptr
+    RET
+  END main
+END sortm
+-- case
+step: /bin/as -z x.s
+step: uimage -v t.out -o x.o
+
+== usage
+# no argument: the usage, exit 1
+-- case
+step: uimage
+
+== noinput
+# options only: "no input file specified" (the source passes no name for its %s)
+-- case
+step: uimage -v
+
+== badoption
+-- case
+step: uimage -x t.out
+
+== noopen
+-- case
+step: uimage nosuch.t
+
+== nomodule
+# the first byte is not a module definition: error 21
+-- t.out
+\005\003
+-- case
+step: uimage t.out
+

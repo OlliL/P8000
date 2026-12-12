@@ -3,7 +3,8 @@
 
 Usage: fncheck.py DRAFT.c LO HI [NAME]    (LO as SEG:OFFSET for a program with several code segments, progcfg CODESEGS)
 
-  DRAFT.c  one or more K&R functions (no prototypes), compiled alone with progcfg CC -O -c in the emulator (the .h
+  DRAFT.c  one or more K&R functions (no prototypes), compiled alone with progcfg CC -O -c in the emulator (FNC_NOOPT=1: without -O,
+           as uimage) (the .h
            files of SRCDIR are copied next to it)
   LO HI    code range of the original (hex); the function starts at LO
   NAME     the function in the object (default: the first function of the object)
@@ -38,7 +39,7 @@ def compile_obj(src):
             if f.endswith('.h') or f in os.environ.get('FNC_EXTRA', '').split():    # FNC_EXTRA: files the draft includes
                 shutil.copy(os.path.join(d, f), tmp)
     # FNC_ROOT / FNC_CC / FNC_FLAGS: another compiler root and compiler (the old compilers: OLDROOT, /bin/sccv1), more switches
-    r = subprocess.run([CFG.EMU, '-r', os.environ.get('FNC_ROOT', CFG.ROOT), os.environ.get('FNC_CC', CFG.CC), '-O']
+    r = subprocess.run([CFG.EMU, '-r', os.environ.get('FNC_ROOT', CFG.ROOT), os.environ.get('FNC_CC', CFG.CC)] + ['-O'] * (not os.environ.get('FNC_NOOPT'))
                        + os.environ.get('FNC_FLAGS', '').split() + ['-c', base + '.c'], cwd=tmp,
                        capture_output=True, text=True, timeout=900)
     obj = os.path.join(tmp, base + '.o')

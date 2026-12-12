@@ -9,6 +9,8 @@
 # stamp in front of the word %0000 in the data (an older start-up: mkstr, ex and the others of 11/82, see crt0list.py).
 # Field 6 old: the externs of an older /lib/crt0.o (dfilter): one per line, __callex, _exit, the common _environ, _main
 # (the order of its symbol table).
+# Field 6 zilog: the start-up of the programs of Zilog (1981: uimage, plz, plzsys, plzcg, as): main returns into _exit
+# itself (call _exit), no __callex.
 # Field 6 blank: the stamp without "Rev : ", revision and time as blanks of the list (LOAD, a binary of Zilog patched).
 # The list is made from the original programs by host/tools/crt0list.py. An empty stamp means that the
 # program has no stamp in the data.
@@ -52,6 +54,10 @@ if [ "$kind" = "old" ]
 then
 	src=`echo "$src" | awk '$0 == "\t.extern\t__callex, _exit, _main" { print "\t.extern\t__callex"; print "\t.extern\t_exit"; next }
 		$0 == "\t.comm\t2, _environ" { print; print "\t.extern\t_main"; next } { print }'`
+fi
+if [ "$kind" = "zilog" ]
+then
+	src=`echo "$src" | sed -e 's/^	.extern	__callex, _exit, _main$/	.extern	_exit, _main/' -e 's/^	call	__callex$/	call	_exit/'`
 fi
 if [ "$kind" = "blank" ]
 then

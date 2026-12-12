@@ -1410,6 +1410,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/usr/bin/delta` | `perror("d_file")` on a write error of the d-file, but the delta goes on | kept | compare/delta/SYSIII.md |
 | `/usr/bin/expand` | the tab stops of a list are compared with `tabstops[nstops]`, the slot not yet set (2BSD), so a list that does not ascend is taken; main ends without exit (the corpus does not compare the status) | kept | compare/expand/SYSIII.md |
 | `/usr/bin/grpck` | a group without members (the last field empty) is reported as "Null login name"; the messages go to stderr, usage and "cannot open file" to stdout; main ends without exit (the corpus does not compare the status) | kept | compare/grpck/findings.json |
+| `/usr/bin/uimage` | (a binary of Zilog) setsects calls putsym(7, "_stkseg", ..., 0, 0) with two ints where putsym takes a long and a char: the segment byte of the symbol _stkseg is the byte the stack holds there (the low byte of the return address in main, %C0); the segmented module name is read with len - 4 bytes and cut at len - 2; "no input file specified" is printed by printf without its %s argument; fatal adds a newline to messages that end with one; the segmented secref (opcode 36) counts the bytes left up, not down; warning() is never called | kept; `-DSHIPPED`: putsym(..., 0L, (char)0) | `compare/uimage` (sys-seg, sys-seg-data, noinput) |
 
 ## Quirks fixed in the shipped build
 
@@ -1422,6 +1423,7 @@ buffer): the shipped build has another layout there (since 2026-11-29 its crt0 a
 
 | Program | Bug or quirk | Rebuild (byte-identical; shipped build) | Details |
 |---------|--------------|---------|---------|
+| `/usr/bin/uimage` (setsects) | the segment byte of the symbol _stkseg comes from the stack (putsym gets two ints for a long and a char) | kept; `-DSHIPPED`: `putsym(7, "_stkseg", (char)'`', 0L, (char)0)`, the cases `fixed: file a.out zero` | compare/uimage/tests.txt (sys-seg, sys-seg-data) |
 | acctmerg /usr/lib/acct/acctmerg (`prtacct`) | one printf with seven doubles: the printf of the shipped cc and libc prints the sixth and seventh double wrong (the fifth again; the words behind it shifted), measured with a test program | kept; `make shipped`: two printf calls (four doubles, three doubles; the `%u %lu` of fmtv written out as the original prints it) | `compare/acctmerg` |
 | wtmpfix /usr/lib/acct/wtmpfix (`main`) | the long offset passed to `err()` of ints prints a register | kept; `make shipped`: the message made by sprintf | `compare/wtmpfix` (fixed:) |
 | upkeep (`readc`, `list`, `modify`, `finish`, `setup`) | the entries of .contents are read behind the break (`sbrk(n)`), their end is `sbrk(0)`, modify reserves 20 entries behind it with `sbrk`: the memory of malloc; with the malloc of the shipped libc the calloc of getline clears entries (an entry with an empty name and mode 0: the correct of -m made the current directory mode 0) | kept; `-DSHIPPED`: the entries malloc'ed with the room for 20, readc keeps their end (`endc`) | `compare/upkeep` modify-correct |

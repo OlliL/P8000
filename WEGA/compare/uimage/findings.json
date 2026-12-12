@@ -1,0 +1,366 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/uimage",
+ "functions": {
+  "start": {
+   "file": "crt0-uimage.s",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "addfd": {
+   "file": "ztoc.1.c",
+   "orig": "0x002a",
+   "size_orig": 38,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "flushall": {
+   "file": "ztoc.1.c",
+   "orig": "0x0050",
+   "size_orig": 78,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mkf": {
+   "file": "ztoc.1.c",
+   "orig": "0x009e",
+   "size_orig": 92,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "bwrite": {
+   "file": "ztoc.1.c",
+   "orig": "0x00fa",
+   "size_orig": 144,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`++bcnt[s]`: v0 computes the address of bcnt[s] once more for the statement `bcnt[s]++` and drops it.",
+   "symptoms": []
+  },
+  "readn": {
+   "file": "ztoc.1.c",
+   "orig": "0x018a",
+   "size_orig": 74,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "open: the original passes fd and n with the moves `ld r7,r7` and `ld r5,r5` (each parameter still in its argument register); ccv0 leaves them out, ccv0a and ccv0p reload from the frame home, v1 more. A compiler older than v0 that does not drop a move of a register to itself (phase B); the C part of /bin/as has the same moves (KNOWLEDGE.md, The PLZ files of the root).",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-REG-ARGS"
+   ]
+  },
+  "getb": {
+   "file": "ztoc.1.c",
+   "orig": "0x01d4",
+   "size_orig": 60,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getw": {
+   "file": "ztoc.1.c",
+   "orig": "0x0210",
+   "size_orig": 38,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "putw": {
+   "file": "ztoc.1.c",
+   "orig": "0x0236",
+   "size_orig": 34,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "putb": {
+   "file": "ztoc.1.c",
+   "orig": "0x0258",
+   "size_orig": 46,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`c &= 0377` on the char parameter (`ldb; andb rl2,#%FF; ldb`): the form `c = c & 0377` widens to a word.",
+   "symptoms": []
+  },
+  "ungetb": {
+   "file": "ztoc.1.c",
+   "orig": "0x0286",
+   "size_orig": 24,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "ungetw": {
+   "file": "ztoc.1.c",
+   "orig": "0x029e",
+   "size_orig": 32,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "putsym": {
+   "file": "ztoc.1.c",
+   "orig": "0x02be",
+   "size_orig": 226,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "struct sym is the whole symbol entry of 14 bytes (the name at the end, never set): only its first 6 bytes are written, the frame has its 14. `(char)(++len | 0200)`: the original passes the value with `extsb` (S-ODD-FORM: the compiler of 1981 typed it char, guess).",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-FRAME-SIZE"
+   ]
+  },
+  "init": {
+   "file": "ztoc.1.c",
+   "orig": "0x03a0",
+   "size_orig": 154,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "cleanup": {
+   "file": "ztoc.1.c",
+   "orig": "0x043a",
+   "size_orig": 44,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "fatal": {
+   "file": "ztoc.1.c",
+   "orig": "0x0466",
+   "size_orig": 52,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "the messages end with a newline and fatal adds one more (putchar).",
+   "symptoms": []
+  },
+  "warning": {
+   "file": "ztoc.1.c",
+   "orig": "0x049a",
+   "size_orig": 52,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "never called (dead code of the original).",
+   "symptoms": []
+  },
+  "error": {
+   "file": "ztoc.1.c",
+   "orig": "0x04ce",
+   "size_orig": 360,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "eq": {
+   "file": "ztoc.1.c",
+   "orig": "0x0636",
+   "size_orig": 70,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "a while loop on the equal characters (the case is ignored by | 040).",
+   "symptoms": []
+  },
+  "suffix": {
+   "file": "ztoc.1.c",
+   "orig": "0x067c",
+   "size_orig": 90,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "the same from the end of both strings.",
+   "symptoms": []
+  },
+  "kind": {
+   "file": "ztoc.1.c",
+   "orig": "0x06d6",
+   "size_orig": 176,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "readhdr": {
+   "file": "ztoc.1.c",
+   "orig": "0x0786",
+   "size_orig": 522,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`relmod = y == 0237 ? 1 : 0`: the plain `y == 0237` gives tcc with ccv0, the original the branch form (S-ODD-FORM). Bug of the original: the segmented module name is read with len - 4 bytes and cut at len - 2.",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
+  },
+  "addrel": {
+   "file": "ztoc.1.c",
+   "orig": "0x0990",
+   "size_orig": 266,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "addmod": {
+   "file": "ztoc.1.c",
+   "orig": "0x0a9a",
+   "size_orig": 42,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "putentry": {
+   "file": "ztoc.1.c",
+   "orig": "0x0ac4",
+   "size_orig": 78,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "the locals `struct sym y; char *name;` (name above the 14 bytes of y).",
+   "symptoms": [
+    "S-FRAME-ORDER"
+   ]
+  },
+  "setsects": {
+   "file": "ztoc.1.c",
+   "orig": "0x0b12",
+   "size_orig": 238,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`(char)'`'`: the original passes the char constant with `ldb rl5,#%60; extsb r5` (the compiler of 1981 typed a char constant char; ccv0 int). The call passes 0 and 0 as ints where putsym takes a long and a char: the segment byte of the symbol _stkseg is the byte the stack holds there (the low byte of the return address of setsects in main, %C0).",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
+  },
+  "process": {
+   "file": "ztoc.1.c",
+   "orig": "0x0c00",
+   "size_orig": 3244,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`(char)'\\0'` for `subb rl6,rl6; extsb r6` (as setsects). The case 36 (segmented secref) counts `left += 2` where every other case subtracts; `rbits = rbits | 0` in case 37 as the original (`or r2,#0`).",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
+  },
+  "writesegt": {
+   "file": "ztoc.1.c",
+   "orig": "0x18ac",
+   "size_orig": 296,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "writehdr": {
+   "file": "ztoc.1.c",
+   "orig": "0x19d4",
+   "size_orig": 220,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "h_magic is stored twice (0xE807, then the magic of the format): dead store of the original.",
+   "symptoms": []
+  },
+  "copyto": {
+   "file": "ztoc.1.c",
+   "orig": "0x1ab0",
+   "size_orig": 120,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "args": {
+   "file": "ztoc.1.c",
+   "orig": "0x1b28",
+   "size_orig": 186,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "`printf(\"%s: no input file specified\\n\")` without its argument (the original prints what r6 holds).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "copyall": {
+   "file": "ztoc.1.c",
+   "orig": "0x1be2",
+   "size_orig": 132,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "padsects": {
+   "file": "ztoc.1.c",
+   "orig": "0x1c66",
+   "size_orig": 164,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "ztoc.1.c",
+   "orig": "0x1d0a",
+   "size_orig": 252,
+   "status": "masked",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}
