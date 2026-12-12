@@ -15,8 +15,8 @@ of `-H` alone.
 | troff | DONE 2026-12-12 | - |
 | neqn | DONE 2026-12-12 | - |
 | eqn | DONE 2026-12-12 | - |
-| ex (edit, vi, view) | OPEN | exbss.c: about 30 places |
-| ex2.13recover | DONE 2026-12-12 | - (a data module of its own: exrecbss.c with all its commons) |
+| ex (edit, vi, view) | OPEN | exbss.c: 29 of 282 commons off without it |
+| ex2.13recover | OPEN | exrecbss.c: `_nb`, `_SR` off without it |
 
 ## Goal
 
@@ -32,7 +32,7 @@ measurement that excludes it (recorded in OLDCC_LOG.md), and the stopgap stays.
 
 - Table: the permanent names of /bin/as, then EXT (471), FOR (500) and a name in slot 1861 (TRACE has the slot; which
   name is not known): witnesses sdiff, dc, troff. BY (441) is refuted by grpck and diff3prog. The name in 1861 moves no
-  other program of v0 (109 files) or v0p (57 files) but ex2.13recover, which has all its commons in exrecbss.c. A probe of the real old cas
+  other program of v0 (109 files) or v0p (57 files) but ex2.13recover (`_ospeed`, home 1861), whose exrecbss.c lists all its commons for now. A probe of the real old cas
   (names on 394, 395, 441, 442, 488, 489) gives the slots of asorder.py.
 - The PLZ documents (PLZ/ASM manual, appendix D; PLZ/SYS report and grammar) name no word for 471, 500, 441, 488 or
   1861; EXT and FOR are not among their reserved words (2026-12-12).
@@ -106,34 +106,67 @@ place by EXT (2026-12-09), 16 bytes off (`_keytbl`) without D85.
 
 As neqn (the same e.y and commons, `_ebase` behind `_rfont` by -H): bss.c gone, `$(PLZ)` in eqn.d/Makefile, byte-identical.
 
+## ex and ex2.13recover: the source (2026-12-12)
+
+- Source: 2.9BSD `usr/src/ucb/ex/ex2` (ex/vi 2.13; unix-history-archive), the base of record (owner 2026-12-12). Plexus
+  `cmd/plx/ex` is the same but for 2 lines of expreserve.c (371 against 373 changed lines to our tree, the WEGA edits);
+  2BSD, 3BSD (3.2) and 2.9BSD ex3 are far (2900 to 5400 lines); V7 and System III have no ex. 2.9BSD `makefile.u3`
+  (UNIX 3.0) has our option list (`-DLISPCODE ... -DBEEHIVE`) and the chain mkstr, xstr, cc.
+- No version has a data module: the variables are definitions in the headers (ex.h, ex_tty.h, ...), every module
+  includes them, ld merges the commons, and their order is that of the module that names them first (ex.o for ex,
+  exrecover.o for ex2.13recover). exbss.c (2026-11-24) and exrecbss.c (2026-12-04) are our stopgaps, written while the
+  PLZ order was not understood; the original had no such file (no version of the source has one, and nobody would write
+  one after taking ex over as it is).
+- The code of ex.o and exrecover.o is byte-identical; what differs can only be what the assembler enters into its table
+  in front of the commons: the labels (their numbers follow the declarators of the headers, the strings, D85 of v0),
+  names the compiler writes, the order of first mention. Our ex.h differs from 2.9BSD in 16 lines, ex_tune.h in 2 (WEGA
+  edits, partly reconstructed): a declaration more or less there moves every label behind it (as for zmenu, zmprint,
+  troff).
+
 ## ex (edit, vi, view) -- OPEN
 
 Stopgap: src/cmd/ex/exbss.c (280 commons). Done when: exbss.c gone, `-H` in the CCV0A rules of ex/Makefile, /bin/ex and
-its links byte-identical; or the measurement that excludes it.
+its links byte-identical.
 
-- 2026-11-29 (v0a, 26 modules, the .s of every module after mkstr, xstr and shrink.sh, without exbss.c): the order of
-  the declarations gives 44 of 280 in order (16 in place), the PLZ model 250 of 280 (186 in place). The rest are single
-  names at another slot: `_ruptible` (model 293) lies between `_io` (192) and `_SO` (212) in the original, `_firstln`
-  (612), `_TI` (717), `_initev`, `_AL`, `_UL`, `_Command` and others: about 30 places taken or free otherwise.
-- Not measured again since EXT, FOR (2026-12-09), D85 (v0a uses the cparse of v0) and `~L` without a slot (2026-12-12).
-- Next: the model again with these; a guess to check first: the strings of xstr and the labels differ from the original.
+- 2026-11-29 (v0a, 26 modules, without exbss.c, model): the order of the declarations gives 44 of 280 in order, the PLZ
+  model 250 of 280.
+- 2026-12-12, real build without exbss.c, `-:a-H` on x.s (EXT, FOR, the name in 1861, D85 of the cparse of v0, which v0a
+  uses, `~L` without a slot): code and data equal, 29 of 282 commons off (2552 bytes; the model: 26): `_ruptible`,
+  `_intty`, `_nleft`, `_UPPERCASE`, `_firstln`, `_OCOLUMNS`, `_die`, `_TI`, `_XB`, `_DC`, `_anymarks`, `_inopen`,
+  `_argc`, `_ED`, `_BT`, `_obuff`, `_Command`, `_altfile`, `_DM`, `_costCM`, `_xCR`, `_outcol`, `_xchng`, `_nflag`,
+  `_vcnt`, `_hold`, `_workcmd`, `_lastvgk`, `_splitw`. Block-level extern data at the end of the module (model) changes
+  nothing.
 
-## ex2.13recover -- DONE (2026-12-12)
+## ex2.13recover -- OPEN
 
-Plexus exrecover.c with the WEGA sccsid, ccv0p (no D85), and src/cmd/ex/exrecbss.c: a data module with all 169 commons of
-exrecover.o in the order of the original, linked behind crt0.
+Stopgap: src/cmd/ex/exrecbss.c (all 169 commons of exrecover.o in the order of the original; before 2026-12-12 only those
+up to nb, pkill). 2.9BSD exrecover.c with the WEGA sccsid, ccv0p (no D85).
 
-- 2026-12-04: with -H every block exact and 7 bytes (nb) off: pkill (ex.h) lies in front of nb.
-- 2026-12-12: with exrecover.o alone the order needs a chain of further taken slots: the original has `_DB`, `_nb`,
-  `_pkill`, `_VB`; `_nb` is on its home 952, `_VB` on 968, and `_pkill` (home 894) probes 894, 941, 988, never between
-  952 and 968, so `_VB` and the names behind it would have to move too (several unknown names of the table, each a risk
-  for the other programs). A module of its own is the simpler form; exrecbss.c holds all of them (before: only up to nb and
-  pkill, a cut that made the name in slot 1861 move `_ospeed`). With it the table does not matter for exrecover.
+- 2026-12-04: with -H every block exact and 7 bytes (nb) off.
+- 2026-12-12 (model, without exrecbss.c): `_nb` and `_SR` off. `_SR` (home 980) needs 980 taken; `_pkill` (home 894:
+  894, 941, 988) lies between `_nb` (952) and `_VB` (968) in the original: with exrecover.o alone that needs a chain of
+  further taken slots (`_VB` and the names behind it move too). No label `L<n>` hashes to 941; `sp` (980) and `fp` (441)
+  of the header of every .s are not in the table (grpck, curses would move).
+
+## ex and ex2.13recover: how to go on
+
+1. The headers against 2.9BSD: ex.h (16 lines), ex_tune.h (2): which of the WEGA edits are proven by the binary (code,
+   strings), which are reconstructed; a declarator more or less in front of the code moves the labels.
+2. The label search per module, model first, then a real build: for ex.o (first mention of nearly all commons) and
+   exrecover.o the label offsets (uniform from the start, or from a place) that give the order of the original, as for
+   troff and zmprint (tmp/tmp/var: lab*.py, zm*.py).
+3. For an offset found: its natural form in the source (a declaration of 2.9BSD that WEGA's header has or lacks, a
+   string, a function), not an added line; a real build, then checkall.
+4. ex: the strings of xstr and mkstr (x.c, xs.c of 2.9BSD, `ex2.13strings`) and shrink.sh decide which labels and names
+   are in the .s; check that ours give the .s of the original module (the stubs of shrink.sh enter names too).
+5. Only when 1 to 4 give nothing: the exact conditions (which slots taken or free when) as the measurement, and the
+   stopgaps stay with that reason.
 
 ## Decisions
 
 - Owner 2026-11-29: dc is parked here; the other programs of 166 go on.
-- Owner 2026-12-07: neqn keeps bss.c until the order is understood.
+- Owner 2026-12-07: neqn keeps bss.c until the order is understood (done 2026-12-12).
+- Owner 2026-12-12: 2.9BSD ex2 (2.13) is the source of ex; ex and ex2.13recover open again (no data module in any version).
 
 ## Log
 
@@ -141,5 +174,5 @@ exrecover.o in the order of the original, linked behind crt0.
 - 2026-12-04: ex2.13recover added (owner): exrecbss.c as the stopgap.
 - 2026-12-09: zmenu, zmprint exact (labels of ccv0, the library members with -H); sdiff exact (EXT, FOR; BY refuted by
   checkall); dc with the System III dc.h exact; neqn without bss.c 16 bytes off.
-- 2026-12-12: troff exact (D85, `~L` without a slot, a name in slot 1861); ex2.13recover: a data module of all its commons; neqn, eqn without bss.c; D85 into v0, zmprint declares five names; the numbered frame
+- 2026-12-12: troff exact (D85, `~L` without a slot, a name in slot 1861); exrecbss.c lists all commons of exrecover; neqn, eqn without bss.c; ex: 2.9BSD ex2 as the source, ex and ex2.13recover open (no data module in any version); D85 into v0, zmprint declares five names; the numbered frame
   constants refuted (troff against neqn); the PLZ documents searched (no word for the slots).
