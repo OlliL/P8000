@@ -3517,3 +3517,10 @@ byte-identical (scratch and tree).
   it misses something of the real cas there. So the entry above ("block-level extern data through their label") was not
   needed: built (cparse OLD_D86, an alias `Lnn := _name` in the old cas: the objects equal to the direct form) and taken
   out again; `&keytbl` (an address constant) would not even go through it.
+- Correction (the same day): "no table and no label gives the order of ex2.13recover" held the neighbours fixed; with
+  more taken slots they move too (`_VB` 968 to 1015, then `_HZ`, ...): a chain of several unknown names of the table,
+  not an impossibility. The 7 "unreachable" names of ex are the same kind of statement.
+- ex, a real build without exbss.c, -H in the rule of x.s: code and data equal, 29 of 282 commons at other places
+  (2552 bytes; the model said 26): `_ruptible`, `_intty`, `_nleft`, `_UPPERCASE`, `_firstln`, `_OCOLUMNS`, `_die`, `_TI`,
+  `_XB`, `_DC`, `_anymarks`, `_inopen`, `_argc`, `_ED`, `_BT`, `_obuff`, `_Command`, `_altfile`, `_DM`, `_costCM`, `_xCR`,
+  `_outcol`, `_xchng`, `_nflag`, `_vcnt`, `_hold`, `_workcmd`, `_lastvgk`, `_splitw`.

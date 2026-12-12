@@ -124,9 +124,10 @@ Plexus exrecover.c with the WEGA sccsid, ccv0p (no D85), and src/cmd/ex/exrecbss
 exrecover.o in the order of the original, linked behind crt0.
 
 - 2026-12-04: with -H every block exact and 7 bytes (nb) off: pkill (ex.h) lies in front of nb.
-- 2026-12-12: no table and no label can give the order with exrecover.o alone: the original has `_DB`, `_nb`, `_pkill`,
-  `_VB`; `_nb` is on its home 952, `_VB` on 968, and `_pkill` (home 894) probes 894, 941, 988: never between 952 and
-  968. So the original had the commons in a module of its own; exrecbss.c holds all of them (before: only up to nb and
+- 2026-12-12: with exrecover.o alone the order needs a chain of further taken slots: the original has `_DB`, `_nb`,
+  `_pkill`, `_VB`; `_nb` is on its home 952, `_VB` on 968, and `_pkill` (home 894) probes 894, 941, 988, never between
+  952 and 968, so `_VB` and the names behind it would have to move too (several unknown names of the table, each a risk
+  for the other programs). A module of its own is the simpler form; exrecbss.c holds all of them (before: only up to nb and
   pkill, a cut that made the name in slot 1861 move `_ospeed`). With it the table does not matter for exrecover.
 
 ## Decisions

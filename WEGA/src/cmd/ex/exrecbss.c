@@ -1,9 +1,9 @@
 /*
  * exrecbss.c - the common data of ex2.13recover, all of exrecover.o, in the order of the original (as exbss.c for ex; the
  * name is a guess). Linked first behind crt0, it gives the order of the commons (the linker allocates them in the order of
- * their first mention); no code, no data. A module of its own is needed: with exrecover.o alone the PLZ order (-H) cannot
- * give the order of the original (pkill, home slot 894, would have to lie between nb (952) and VB (968): its probes are
- * 894, 941, 988; increment 172, 2026-12-12). The sizes are those of the .comm of exrecover.o (the declarations of
+ * their first mention); no code, no data. With exrecover.o alone the PLZ order (-H) would need a chain of further taken
+ * slots: pkill (home 894, probes 894, 941, 988) lies between nb (952) and VB (968) in the original, so VB, HZ, ... would
+ * have to move behind it as well (increment 172, 2026-12-12). The sizes are those of the .comm of exrecover.o (the declarations of
  * exrecover.c and the headers of ex); the types of the names not declared before are by their size.
  */
 int	ichanged;
