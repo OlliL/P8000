@@ -243,6 +243,11 @@ its links byte-identical.
   redefinition in another block (defsym, mode 6: `~L1 :=` of every function) or from a new name scanned a second time
   before the parser has entered the first (lookahead). Neither fits the `.comm` lines of ex.o in front of every block;
   the shipped cas keeps its own table (hashtab[1000]), so watching it run tells nothing about the slots.
+- No label offset (-60 .. 60) makes dc, sdiff, grpck or troff exact without EXT, FOR, TRACE; no internal name of cas
+  ('', '.', '$', the directives, ...) lands on a needed slot; the best EPU subset for ex is FLD alone (8 off). A fixed
+  list of names in the table (as EXT, FOR) cannot hold ex either: the 8 slots of ex as fixed names break cb (`_string`)
+  and pcat (`_intnode`) and move `_dirtcnt` of ex; `sp` entered, which ex needs (`_HZ`), breaks grpck (`_baddigi`).
+  So the slots of ex are its own, not of a table, and no natural cause in the code or the sources has been found.
 
 ## ex2.13recover -- OPEN
 
