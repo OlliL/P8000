@@ -43,11 +43,8 @@
     "0x0e16",
     "0x1006"
    ],
-   "note": "e.y includes bss.c in front of e.h: the commons of the program in the order of the original, set by hand (the order of the PLZ assembler, the old cas -H, but for _yyv, which the original has behind _lp, and _keytbl, behind _sp: increment 172); neqn is built without -H",
-   "symptoms": [
-    "S-DATA-BSS",
-    "S-ODD-FORM"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "diacrit": {
    "file": "diacrit.c",

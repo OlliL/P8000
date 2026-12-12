@@ -43,11 +43,8 @@
     "0x1036",
     "0x1226"
    ],
-   "note": "e.y includes bss.c in front of e.h: the commons of the program in the order of the original, set by hand (as neqn, but ebase behind rfont; increment 172); eqn is built without -H",
-   "symptoms": [
-    "S-DATA-BSS",
-    "S-ODD-FORM"
-   ]
+   "note": "",
+   "symptoms": []
   },
   "diacrit": {
    "file": "diacrit.c",

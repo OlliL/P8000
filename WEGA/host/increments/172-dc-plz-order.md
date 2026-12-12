@@ -13,8 +13,8 @@ of `-H` alone.
 | zmenu | DONE 2026-12-09 | - |
 | zmprint | DONE 2026-12-09 (again 2026-12-12) | - |
 | troff | DONE 2026-12-12 | - |
-| neqn | OPEN | bss.c: `_keytbl` behind `_sp` (slot 441 or 488 taken) |
-| eqn | OPEN | bss.c: as neqn |
+| neqn | DONE 2026-12-12 | - |
+| eqn | DONE 2026-12-12 | - |
 | ex (edit, vi, view) | OPEN | exbss.c: about 30 places |
 | ex2.13recover | DONE 2026-12-12 | - (a data module of its own: exrecbss.c with all its commons) |
 
@@ -91,27 +91,20 @@ V7 troff of 07/26/82 with -H: OLD_D85 of v0 (n1, n3, t6 fit only with it), `~L1`
 before `_oline`), the name in slot 1861 of the table (`_xeibuf` behind `_olinep`). Fitted, troff their one witness (OLDCC.md D17,
 D85; OLDCC_LOG.md 2026-12-12).
 
-## neqn -- OPEN
+## neqn -- DONE (2026-12-12)
 
-Stopgap: src/cmd/text/neqn.d/bss.c, included by e.y in front of e.h; neqn is built without `-H` (owner, 2026-12-07).
-Done when: bss.c and its `#include` gone, `$(PLZ)` back in neqn.d/Makefile, the commons of /usr/bin/neqn in place.
+System III sources with the WEGA sccsids, `$(PLZ)` in neqn.d/Makefile, bss.c gone: byte-identical by the rules of v0 since
+2026-12-12 (OLD_D85, `~L` without a slot), a real build. Before: 2026-12-07 two commons off (`_yyv`, `_keytbl`), `_yyv` in
+place by EXT (2026-12-09), 16 bytes off (`_keytbl`) without D85.
 
-- 2026-12-07: with -H every common but two in place: `_yyv` of e.o (hash 471) and `_keytbl` of lex.o.
-- `_yyv`: in place since EXT takes 471 (2026-12-09).
-- `_keytbl` (hash 347; 347 RH2, 394 DIV taken) takes 441, in front of `_sp` (515); the original has it behind `_sp`, in
-  front of `_token`: slot 535, the chain 347, 394, 441, 488, 535 with `_delim` (hash 347 too) on one of 441 and 488, so
-  the other one is taken too. Not a name of the table: 488 must stay free in diff3prog, 441 in grpck (BY refuted). So a
-  name or label of lex.o itself.
-- 2026-12-09: without bss.c 16 bytes off (`_keytbl`). 2026-12-12, model with D85 and `~L` without a slot: still only
-  `_keytbl`/`_sp`; no prefix of numbered frame constants fits it together with troff.
-- Next: a label of lex.o (or of a module in front of it) on 441 or 488 by a source form (a declaration, the form of a
-  test), as for zmenu and zmprint; build without bss.c and with -H.
+- The model (asorder.py) still shows `_keytbl` in front of `_sp` with D85; the real build has it in place: the model
+  misses something of the real cas here (as for diff3prog with BY). Tried in the model before the build and not needed:
+  block-level extern data written through their label (`L81 := _keytbl` at the end; cparse OLD_D86 and an alias in the
+  old cas, built and taken out again).
 
-## eqn -- OPEN
+## eqn -- DONE (2026-12-12)
 
-Stopgap: src/cmd/text/eqn.d/bss.c. The same e.y and the same commons as neqn; its order is that of neqn with `_ebase`
-behind `_rfont`, which -H gives there (font, size, integral exact with -H); `_yyv` and `_keytbl` as in neqn. Goes with
-neqn.
+As neqn (the same e.y and commons, `_ebase` behind `_rfont` by -H): bss.c gone, `$(PLZ)` in eqn.d/Makefile, byte-identical.
 
 ## ex (edit, vi, view) -- OPEN
 
@@ -147,5 +140,5 @@ exrecover.o in the order of the original, linked behind crt0.
 - 2026-12-04: ex2.13recover added (owner): exrecbss.c as the stopgap.
 - 2026-12-09: zmenu, zmprint exact (labels of ccv0, the library members with -H); sdiff exact (EXT, FOR; BY refuted by
   checkall); dc with the System III dc.h exact; neqn without bss.c 16 bytes off.
-- 2026-12-12: troff exact (D85, `~L` without a slot, a name in slot 1861); ex2.13recover: a data module of all its commons; D85 into v0, zmprint declares five names; the numbered frame
+- 2026-12-12: troff exact (D85, `~L` without a slot, a name in slot 1861); ex2.13recover: a data module of all its commons; neqn, eqn without bss.c; D85 into v0, zmprint declares five names; the numbered frame
   constants refuted (troff against neqn); the PLZ documents searched (no word for the slots).

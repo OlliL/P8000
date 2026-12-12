@@ -1,6 +1,5 @@
 %{#
 static char sccsid[] = "@[$]e.y\t1.1  07/23/82 20:54:55 - 87wega3.2";
-#include "bss.c"
 #include "e.h"
 #
 int	fromflg;

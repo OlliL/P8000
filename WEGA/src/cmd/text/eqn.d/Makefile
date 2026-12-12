@@ -1,6 +1,6 @@
 # eqn: the program /usr/bin/eqn, the eqn for troff: System III text/eqn.d (e.y and 20 files, 1.1 of 07/23/82) with the
 # WEGA sccsids; yacc -d e.y (y.tab.h is e.def), ccv0, libc-v1.a (07/82); text and data separate (ld -i).
-# The order of the commons: bss.c (included by e.y), not the -H of the old cas (increment 172).
+# The order of the commons: the PLZ order of the old cas -H (increment 172).
 # See compare/eqn/findings.json.
 #
 #   make                       build ./eqn
@@ -8,6 +8,8 @@
 #   make clean
 
 CC = ccv0
+# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
+PLZ = -:a-H
 CAS = cas
 LD = ld
 YACC = yacc
@@ -41,10 +43,9 @@ e.c: e.y
 e.def: e.c
 
 $(OBJS): e.h e.def
-e.o: bss.c
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(PLZ) $(CFLAGS) -c $<
 
 install: eqn
 	mkdir -p $(PREFIX)/usr/bin

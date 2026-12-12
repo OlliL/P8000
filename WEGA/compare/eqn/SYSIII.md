@@ -17,9 +17,6 @@
   the original computes it; as neqn (compare/neqn/SYSIII.md).
 - shift.c bshiftb, shift2: `0 - VERT(...)` for `-VERT(...)` (the original has `neg r2; add r2,#0`).
 - io.c setfile: the label `sv:` in front of `svargv = argv` (the original loads argv from its frame home).
-- e.y: `#include "bss.c"` in front of e.h. bss.c (a file of WEGA's reconstruction) lists the commons in the order of the
-  original; eqn is built without the `-H` of the old cas. The order is that of neqn but for ebase, which lies behind
-  rfont here. Increment 172 removes bss.c again.
 
 ## Open
 

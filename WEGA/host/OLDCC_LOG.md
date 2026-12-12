@@ -3509,3 +3509,11 @@ byte-identical (scratch and tree).
   m4, vls, zmenu, zmprint move). Not built yet: the old cas rejects `L81 := _keytbl` ("Invalid assignment").
 - ex (model, all rules): 26 of 254 commons off; 7 of them (`_intty`, `_firstln`, `_die`, `_HZ`, `_ED`, `_xchng`,
   `_vcnt`) cannot reach their place of the original (neighbours fixed, up to 7 probes): a data module (exbss.c) again.
+
+## 2026-12-12: neqn and eqn without bss.c (real builds)
+
+- neqn.d and eqn.d without bss.c, `$(PLZ)` in the rule of the objects: both byte-identical with the cparse of v0 with
+  OLD_D85 and the old cas of today (`~L` without a slot). The model (asorder.py) still puts `_keytbl` in front of `_sp`:
+  it misses something of the real cas there. So the entry above ("block-level extern data through their label") was not
+  needed: built (cparse OLD_D86, an alias `Lnn := _name` in the old cas: the objects equal to the direct form) and taken
+  out again; `&keytbl` (an address constant) would not even go through it.
