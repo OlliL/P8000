@@ -158,6 +158,18 @@ its links byte-identical.
     end of the module or at their first use (21), names cut to 6, 7, 9 or not cut (8 is right), words of the PLZ manuals
     in the slots 585, 717, 894, 1188, 1572 (none fits). `_commands` (cut `_command`) has the home 1572 of `_Command`: in
     front of the commons it would put `_Command` right.
+  - Measured with the real /bin/as (host/recon/asorder.d/probe.sh, the 176 names of the `.comm` of ex.s cut to 8):
+    without -f 13 off, with -f 25; uncut names 24. ex2.13recover (its names): with -f 5, without 21. So ex was assembled
+    without -f and exrecover with it; a natural reading (a guess): the driver passes -f, the .s of ex after shrink.sh was
+    assembled by hand.
+  - The 13 left are exactly the 13 descents of the slots along the order of the original: each lies one or more probes
+    further on. An exact search (every common a slot of its probe chain, the slots rising in the order of the original)
+    has no solution by taking more slots alone: permanent names must be missing. DBL must be (so the whole EPU block
+    FABS .. PROJ, not only the EPU_RANGES of -f), and then at least 5 more, e.g. UGE (slot 664 for `_die`), SUB, LDA,
+    `$FI`, `$SDEFAULT` (alternatives exist; basic mnemonics missing is not plausible). Not it either: another table size
+    or step (2039/47 is clearly best), the permanent names left out or entered after the module's names (30),
+    single or paired extra slots, stub names before the commons in any naming scheme, deleting `.comm` of names that are
+    data elsewhere, the 13 entered at their first use (none is used in ex.o's code).
 
 ## ex2.13recover -- OPEN
 
