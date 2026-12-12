@@ -3524,3 +3524,20 @@ byte-identical (scratch and tree).
   (2552 bytes; the model said 26): `_ruptible`, `_intty`, `_nleft`, `_UPPERCASE`, `_firstln`, `_OCOLUMNS`, `_die`, `_TI`,
   `_XB`, `_DC`, `_anymarks`, `_inopen`, `_argc`, `_ED`, `_BT`, `_obuff`, `_Command`, `_altfile`, `_DM`, `_costCM`, `_xCR`,
   `_outcol`, `_xchng`, `_nflag`, `_vcnt`, `_hold`, `_workcmd`, `_lastvgk`, `_splitw`.
+
+## 2026-12-12: awk exact (OLD_D80 extended into v1, OLD_D87 new); lint2 chkcompat in its System III form
+
+- awk had relop, assign, instat (another scratch register, K1) and cgotofn (one frame word more in the original, K2)
+  open. Every codgen switch not in v1 tried alone on run.c and b.c (91; 22 change one of them): OLD_D80 (sccv1) puts
+  instat right (`ld r4`), OLD_D14Q (v1r) alone gives cgotofn the frame of the original (2482) but 69 blocks elsewhere; the
+  rest worse.
+- relop and assign: the registers of a one-bit test go back also without the `!` of D80 (x & m as the condition or a
+  term of its && chain). Wider (every mask, every idle named register) breaks sh, csh, rsh, nroff, the SCCS commands,
+  libPW, libmp, slibmp, lint2 (checkall); a term of the chain only breaks sh, csh, rsh, lint2: sh chkpr gives back the
+  parameter eor in r7 (only what the test loaded goes back), lint2 chkcompat `q->decflag&0x8F` (`and` through r3: only a
+  one-bit mask). lint2 then wants its System III form `(q->decflag&LDI) && (r.l.decflag&(LDI|LIB))`, which our odd form
+  `if (!(...)) ; else if` had replaced: byte-identical with it.
+- cgotofn: the original reserves the temporary of D14Q's `&&` on the left of `||` (freetemp, parmax: the autos stay)
+  but codes the jumps. Reserved in constore when the condition of the if has a call and the && has none (csh process:
+  the && with lex() reserves nothing in the original). freeparm (maxoff) moves the autos: refuted.
+- checkall -b: 1183 identical, OPEN empty.

@@ -97,7 +97,8 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 ### v1 (01/83 .. 07/83)
 
-- Switches: `OLDCC_SWITCHES_ccv1.md`, `OLDCC_SWITCHES_sccv1.md` (what each does: section 3).
+- Switches: `OLDCC_SWITCHES_ccv1.md`, `OLDCC_SWITCHES_sccv1.md` (what each does: section 3). `OLD_D80` (also without `!`
+  for a one-bit test) and `OLD_D87` in the nonsegmented v1 since awk (2026-12-12).
 - `OLD_D24` and `OLD_D25` (a long cast to a pointer is masked through a copy) are in the segmented v1 since slibPW (07/83):
   xalloc (`(char *)((long)np + usize)`, `(char *)Lastbrk`), regcmp (`sp = (char *)*adx++` through a `long *`), regex.
 - Byte-identical: `/bin/size`, `/usr/bin/strip`, `/bin/mv` (also cp, ln), `/bin/rm`, `/lib/libm.a`, `/lib/slibm.a` (Library.SC 01/83),
@@ -1074,11 +1075,27 @@ numbers, as the pairs go by their weight; without it in front of the other float
 gives back f0 (the conversion) and then f1 (scale): the original takes f0 for the next statement, we took f1 for all the
 rest of main. Not in v1l: units main's `printf(..., 1./f)` takes f3 for `1.` (the argument register given back in front).
 
+### D87 A word of temporary space for an && on the left of a || that has to outlive a call
+
+v1 `OLD_D87` (reader3.c constore, d87top, d87call): in the condition of an if, an && without a call on the left of a ||
+takes a word of temporary space (freetemp: the frame one word larger, the autos in place) when the condition has a call
+elsewhere, so that its value outlives the call; the jumps of the condition do not use it (the code is that of the plain
+condition). awk cgotofn `k == CHAR && c == (int) right(cp) || k == DOT || k == CCL && member(...) || ...` (right is a
+macro): `sub fp,#%09B2`, the ldm 2 higher. Not when the && has a call itself (csh process
+`lex(&paraml) && !err && intty || adrof("verbose")`), not without a call (awk program `isbreak(x) || ...`, matchop). D14Q
+of v1r goes further (the value through the temporary).
+
 ### D80 Behind the test of !(x & m) the idle registers that hold a name go back
 
-segmented v1 (sccv1) `OLD_D80` (reader3.c cbranch, default case; d80in): when `x & m` stands under a `!` that is the
+v1 and sccv1 `OLD_D80` (reader3.c cbranch, default case; d80in): when `x & m` stands under a `!` that is the
 condition of an if or a term of the && chain that is, x not converted, the idle scratch registers that hold a name go
-back behind the test, as OLD_D3B (nonsegmented v1) does for the copies of a parameter. yacc hideprod
+back behind the test, as OLD_D3B (nonsegmented v1) does for the copies of a parameter. Without the `!` (`x & m` itself
+the condition or a term of its && chain) only when m is one bit (the test is a `bit`), and only the registers the test
+loaded itself go back (d80old: those there before the test stay): awk relop `x.optr->tval&NUM && y.optr->tval&NUM`
+(y.optr takes r2, x.optr is loaded again), assign `if (y.optr->tval&STR) setsval(...)`, instat; lint2 chkcompat in its
+System III form `(q->decflag&LDI) && (r.l.decflag&(LDI|LIB))` (the odd form `if (!(...)) ; else if` gone). Not for a
+mask of more bits (lint2 `q->decflag&0x8F`: `and` through a register, r2 stays), not for the registers loaded before
+(sh chkpr: the parameter eor in r7 stays). Since 2026-12-12 in the nonsegmented v1 too (awk). yacc hideprod
 `if (!(levprd[i] & REDFLAG))`: r3 of levprd[i] goes back, so the then part takes rr2 for foutput (we took rr4 and r2
 for the index after it); setup `ntypes && !(levprd[nprod]&ACTFLAG) && ...`: the next index takes r7, not r2, and `nontrst[...].tvalue` before it is loaded into r6
 (`mult rr6,#6; ld r6,_nontrst+4(r7)`, we took r2). With D80 the code of yacc is byte-identical; a second switch for

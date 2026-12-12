@@ -176,11 +176,11 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] troffv7 (42446, E711) -> [V7](#v7) -- exact: the same sources with t6.c, t10.c, tab3.c, without NROFF and BIG, ni.c 1.2; casefp: struct s_exec and an lseek to 26 (quirk: the font tables lie at 40); ccvm, libc-v9, crt0 3.2 09/09/83, ld -i; corpus 13/13
 - [x] troff (42600, E711) -> [V7](#v7) -- exact: V7 troff with the WEGA sccsids 1.1 07/26/82 in src/cmd/text/troff.d (the build before troffv7: setret, main without register i, j, casefp with struct s_exec already there); ccv0 (its cparse with OLD_D85), the old cas -H ($(PLZ)), oldv7, libc-v1, ld -i; labels for parameters from their frame homes (mesg, findr, hseg, setfield, roman, abc, getcw), ptps of V7 by v0 OLD_D84 (quirk); the commons by three fitted mechanisms (OLDCC.md D17, D85; troff their one witness); corpus 13/13; the shipped build has dilook in steps under SHIPPED (the shipped cc, as ccv1 and later, loses the column index of
   `t[..][(j = ..)/2]`; nroffv7 and troffv7 keep that fault of their ccvm: KNOWLEDGE.md, /lib/codgen)
-- [ ] awk (50302, E711) -> [V7](#v7) -- partial: V7 awk (not System III's) with the WEGA sccsids 1.1 03/11/83 in src/cmd/awk
+- [x] awk (50302, E711) -> [V7](#v7) -- exact (2026-12-12): V7 awk (not System III's) with the WEGA sccsids 1.1 03/11/83 in src/cmd/awk
   (getsval prints a whole number with %.20ld), proctab.o in front of awk.g.o; ccv1 (oldv7), libm, libc-v6 with 15 members
-  added, popen 0_3 cut from awk (owner 2026-12-07); sizes equal, 108 of 112 functions equal masked; open: scratch
-  registers in relop, assign, instat and a frame word of cgotofn (clusters K1, K2); corpus 9/9 shipped (usage: the
-  *NR of a null pointer fixed under SHIPPED)
+  added, popen 0_3 cut from awk (owner 2026-12-07); relop, assign, instat by OLD_D80 in v1 (a one-bit test without `!`
+  too; lint2 chkcompat back to its System III form by it), cgotofn by OLD_D87 (a reserved temporary; host/OLDCC.md D80,
+  D87); corpus 9/9 shipped (usage: the *NR of a null pointer fixed under SHIPPED)
 - [x] nroff (55202, E711) -> [V7](#v7) -- byte-identical (2026-12-12): not V7 but the nroff of System III (nroff: 1.115) with the WEGA
   sccsids 2.1 07/08/83 in src/cmd/text/roff.d (setret, a printf in main, suftab.o linked as dead data); ccv1m (the passes of
   v1 with the cparse v1m: OLD_D82 the cast of a constant folded by optim only, the HASH of the v_* registers at run time;
@@ -304,8 +304,8 @@ Rules as in 161: source forms first (at most about 6 attempts a block), no compi
 - [x] G7 the order of names (symbol table, commons, the PLZ hash; increment 172): sdiff (done 2026-12-09: EXT, FOR in
   the table of the old cas), zmenu and zmprint (done 2026-12-09: labels and -H of the library members), troff (done 2026-12-12: v0 OLD_D85, ~L without a slot, a name in slot 1861; fitted), neqn and eqn (done 2026-12-12:
   bss.c gone, -H); quot done (2026-12-08: an unreferenced int behind nfiles). Worked on with 172; the code of these programs is not touched by it.
-- [ ] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (done 2026-12-09; funny, setsize 2026-12-08),
-  awk (relop, assign, instat, cgotofn: clusters K1, K2), troff (done 2026-12-12: v0 D2U, D5A, D2M, D3K2, D84; the commons by G7), nroff (done 2026-12-12: ccv1m). The
+- [x] G8 big, many clusters (register choices of codgen; phase B, owner): eqn (done 2026-12-09; funny, setsize 2026-12-08),
+  awk (done 2026-12-12: v1 OLD_D80, OLD_D87), troff (done 2026-12-12: v0 D2U, D5A, D2M, D3K2, D84; the commons by G7), nroff (done 2026-12-12: ccv1m). The
   smaller first; what G3 finds is tried here.
 
 ## Decisions

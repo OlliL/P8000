@@ -11,17 +11,32 @@ extern void cbranch();
 static NODE *d3btop;	/* OLD_D3B, OLD_D80: the condition of the statement if (CBRANCH) */
 #endif
 #ifdef OLD_D80
-/* is p, under a !, the condition top or a term of its && chain (OLD_D80) */
+/*
+ * OLD_D80: 1 when p, under a !, is the condition top or a term of its && chain; 2 when p (no !) is the condition top or
+ * a term of the && chain itself; else 0
+ */
 static int
 d80in(t, p)
 	register NODE *t, *p;
 {
+	register int r;
+
+	if (t == p)
+		return 2;
 	if (t->in.op == NOT)
 		return t->in.left == p;
-	if (t->in.op == ANDAND)
-		return d80in(t->in.left, p) || d80in(t->in.right, p);
+	if (t->in.op == ANDAND) {
+		if (t->in.left == p || t->in.right == p)
+			return 2;
+		if ((r = d80in(t->in.left, p)) != 0)
+			return r;
+		return d80in(t->in.right, p);
+	}
 	return 0;
 }
+#endif
+#ifdef OLD_D87
+static NODE *d87top;	/* OLD_D87: the condition of the statement if while constore runs */
 #endif
 extern char *cnames[];
 extern void codgen();
@@ -1459,7 +1474,13 @@ store(p)
 		return;
 	case NOT:
 	case CBRANCH:	/* to prevent complicated expressions on the LHS from being stored */
+#ifdef OLD_D87
+		d87top = p->in.left;
 		constore(p->in.left);
+		d87top = 0;
+#else
+		constore(p->in.left);
+#endif
 		return;
 	case MUL:
 	case ASG MUL:
@@ -1603,6 +1624,31 @@ d14larm(q, t, test)
 }
 
 #endif
+#ifdef OLD_D87
+/* is there a call in p (OLD_D87) */
+static int
+d87call(p)
+	register NODE *p;
+{
+	switch (p->in.op) {
+	case CALL:
+	case UNARY CALL:
+	case FORTCALL:
+	case UNARY FORTCALL:
+	case STCALL:
+	case UNARY STCALL:
+		return 1;
+	}
+	switch (optype(p->in.op)) {
+	case BITYPE:
+		return d87call(p->in.left) || d87call(p->in.right);
+	case UTYPE:
+		return d87call(p->in.left);
+	}
+	return 0;
+}
+
+#endif
 /* store conditional expressions: not inside a conditional context */
 void
 constore(p)
@@ -1616,6 +1662,15 @@ constore(p)
 	case ANDAND:
 	case OROR:
 		markcall(p->in.right);
+#ifdef OLD_D87
+		/*
+		 * v1 (awk cgotofn): an && without a call on the left of a || in a condition with a call takes a word of
+		 * temporary space, which the jumps of the condition do not use (the frame one word larger, the autos in
+		 * place); not when the && has a call itself (csh process: lex(&paraml) && !err && intty || adrof(...))
+		 */
+		if (p->in.op == OROR && p->in.left->in.op == ANDAND && d87top && !d87call(p->in.left) && d87call(d87top))
+			(void) freetemp(1);
+#endif
 #ifdef OLD_D14Q
 		/* an && on the left of a || is evaluated into a temporary */
 		if (p->in.op == OROR && p->in.left->in.op == ANDAND) {
@@ -1918,7 +1973,8 @@ cbranch(p, true, false)
 	default: {
 		int t;
 #ifdef OLD_D80
-		int d80;
+		int d80, d80n;
+		struct rs *d80old[16];
 #endif
 #ifdef OLD_D3B
 		int d3b;
@@ -1929,7 +1985,17 @@ cbranch(p, true, false)
 
 #ifdef OLD_D80
 		/* v1 (segmented): !(x & m) as the whole condition of an if or a term of its && chain, x not converted */
-		d80 = p->in.op == AND && p->in.left->in.op != SCONV && d3btop && d80in(d3btop, p);
+		d80 = p->in.op == AND && p->in.left->in.op != SCONV && d3btop ? d80in(d3btop, p) : 0;
+		/* a term of the && chain without !: only a test of one bit (awk relop: bit; lint2 chkcompat: and with 0x8F) */
+		if (d80 == 2 && !(p->in.right->in.op == ICON && p->in.right->in.sname == 0 && ispow2(p->in.right->tn.lval) >= 0))
+			d80 = 0;
+		d80n = 0;
+		if (d80 == 2) {		/* the registers there before the test stay */
+			register struct rs *q;
+
+			for (q = rsuse; q && d80n < 16; q = q->next)
+				d80old[d80n++] = q;
+		}
 #endif
 		t = p->in.type;
 		/* get condition codes */
@@ -1953,9 +2019,14 @@ cbranch(p, true, false)
 		 */
 		if (d80) {
 			register struct rs *q, *nx;
+			register int i;
 
 			for (q = rsuse; q; q = nx) {
 				nx = q->next;
+				for (i = 0; i < d80n && d80old[i] != q; i++)
+					;
+				if (i < d80n)
+					continue;	/* v1 (awk relop): only what the test of the term loaded goes back */
 				if (q->sym && q->busy <= 0 && q->reg < R8 && q->kind != RKTEMP)
 					rsreturn(q->cls, q->reg);
 			}

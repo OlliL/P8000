@@ -17,7 +17,7 @@
 # lint.mk, libc-v9; exact with OLD_D3N of codgen v1 (opact).
 # lint2 (05/83): System III's lpass2.c, lerror2.c, msgbuf2.c, mip/messages.c (headers lpass2.h, lerror.h, lmanifest,
 # mip/manifest, mip/messages.h unchanged) with the WEGA sccsids, ccv1p with the flags of lint.mk, libc-v9; byte-identical
-# (chkcompat: the multiply-declared test as `if( !(q->decflag&LDI) ) ; else if( ... )`, compare/lint2/findings.json).
+# (chkcompat as in System III: OLD_D80 of v1, compare/lint2/findings.json).
 #
 #   make                       lint1, lint2 and the .ln files
 #   make install PREFIX=dir    install below dir/usr/lib

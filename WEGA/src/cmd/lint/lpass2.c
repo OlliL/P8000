@@ -226,9 +226,7 @@ chkcompat(q) STAB *q; {
 
 	/* check for multiple declaration */
 
-	/* WEGA: not (q->decflag&LDI) && (r.l.decflag&(LDI|LIB)): with the empty then part r2 is free for r.l.decflag */
-	if( !(q->decflag&LDI) ) ;
-	else if( r.l.decflag&(LDI|LIB) ){
+	if( (q->decflag&LDI) && (r.l.decflag&(LDI|LIB)) ){
 		/* "%.8s multiply declared" */
 		buffer( 3, q );
 		}

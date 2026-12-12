@@ -98,6 +98,8 @@ Remedy:
   1. An unused local of the size of the gap, at the place the offsets say (the first declared has the lowest offset); a
      register variable that the original saves but never uses: an unused `register` declaration (Plexus and PCC have them).
   2. v1 (OLD_D1): move the `register` declaration to the free word (date main, time main).
+  2a. v1 (OLD_D87): one word more above the autos, the code equal: an && without a call on the left of a || in a
+     condition with a call reserves a temporary it does not use (awk cgotofn); no source form.
   3. vm (ccvm, crt0 11/16/83 or 11/18/83): the count of symbol entries in front of the function, not a spare
      (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`). A word in the wrong function (one gains it, another loses it): K extra
      `extern int` lines at the top (0 .. 40, real builds) give the count; then a declaration of a name the file does not
@@ -249,10 +251,12 @@ Remedy, in this order:
      c) ... else if` (perror 0_2).
   7a. sccv1 (yacc, 2026-12-09): behind `!(x & m)` as the condition of an if or a term of its && chain the registers of
      the test go back (OLD_D80: rr2 for the next pair; `ld r6,tab(r7)` behind `mult rr6`).
+     v1 too (2026-12-12): without the `!` for a one-bit test (`bit`), only the registers the test loaded (awk relop,
+     assign; lint2 chkcompat in its System III form `(q->decflag&LDI) && (...)`, its odd `if (!...) ; else if` gone).
   8. A conditional jump out of the block in place of a nested block or `&&` (v1): the register the condition
      loaded is free again, while its value stays known (the next value takes r2, the name is copied out first):
      `if (arg[1] != 0) return(0); { switch ... }` for `if (arg[1] == 0) { switch ... }` (backend setopt: the switch
-     value in r2); `if (!a) ; else if (b)` (or a goto past it) for `if (a && b)` (lint2 chkcompat); the other way round
+     value in r2); `if (!a) ; else if (b)` (or a goto past it) for `if (a && b)`; the other way round
      `if (*p) { ... } else break;` for `if (*p == 0) break;` keeps p known in r2 (backend dostty). Try both directions;
      the neighbour version (v1c: D2CT, D3H) shows the same picture in one function but breaks others.
      A label in front of the statement frees the registers too (acctdusg makdlst: `goto set; ... set: dl = dp;`,
@@ -791,7 +795,7 @@ Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forc
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
-Examples (151, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
+Examples (150, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
   bcheck tstbit, cas yylex, cas jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen readmems,
   codgen eread, codgen efcode, codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen
   freereg, codgen rwprint, codgen reclaim, codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen
@@ -799,17 +803,17 @@ Examples (151, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND
   cparse psavel, cparse buildtree, cparse argregs, cparse optim, cparse oalloc, cpp slookup, cpp subst, csh main, dd
   main, dfilter main, eqn diacrit, eqn eqnbox, eqn fromto, eqn putout, eqn setfile, eqn matrix, eqn boverb, eqn lpile,
   eqn bshiftb, eqn shift2, ex2.13preserve mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt deledge, gopt
-  tstlbit, ld index16, ld chk_ranlib, ld main, lint2 chkcompat, login main, login utscan, lp main, lp sitefile, lp_ban
-  main, lp_ban sitefile, lp_nf setopt, ls main, m4 lookup, make eqstr, neqn diacrit, neqn eqnbox, neqn fromto, neqn
-  putout, neqn setfile, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, nroff caserr, nroff casenr, passwd main, popt
-  rmove, popt usesreg, ps prcom, ps access, ps l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch, scodgen
-  rddata, scodgen readnums, scodgen readmems, scodgen eread, scodgen efcode, scodgen gencall, scodgen cbgen, scodgen
-  argscan, scodgen match, scodgen freereg, scodgen rwprint, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen
-  rsreturn, scodgen rsmatch, scodgen parminit, scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen
-  optim, scparse defid, scparse psavel, scparse buildtree, scparse argregs, scparse optim, scparse oalloc, script main,
-  sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings
-  main, tbl makeline, text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff hseg, troff findr,
-  troff roman, troff abc, troff getcw, troff setfield, upkeep readc, uusend makedir, whois gmatch
+  tstlbit, ld index16, ld chk_ranlib, ld main, login main, login utscan, lp main, lp sitefile, lp_ban main, lp_ban
+  sitefile, lp_nf setopt, ls main, m4 lookup, make eqstr, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn
+  setfile, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, nroff caserr, nroff casenr, passwd main, popt rmove, popt
+  usesreg, ps prcom, ps access, ps l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch, scodgen rddata,
+  scodgen readnums, scodgen readmems, scodgen eread, scodgen efcode, scodgen gencall, scodgen cbgen, scodgen argscan,
+  scodgen match, scodgen freereg, scodgen rwprint, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen rsreturn,
+  scodgen rsmatch, scodgen parminit, scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen optim,
+  scparse defid, scparse psavel, scparse buildtree, scparse argregs, scparse optim, scparse oalloc, script main, sed
+  fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings main,
+  tbl makeline, text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff hseg, troff findr, troff
+  roman, troff abc, troff getcw, troff setfield, upkeep readc, uusend makedir, whois gmatch
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

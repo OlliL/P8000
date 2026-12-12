@@ -12,4 +12,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| chkcompat | 0x02e6 | the multiply-declared test written `if( !(q->decflag&LDI) ) ; else if( r.l.decflag&(LDI|LIB) )` (System III: `(q->decflag&LDI) && (r.l.decflag&(LDI|LIB))`): with the empty then part codgen takes r2 for r.l.decflag as the original does; `&&`, two nested ifs, != 0, swapped operands keep q in r2 and take r3. A goto past the test gives the same bytes (2026-12-02). |
+| chkcompat | 0x02e6 | the multiply-declared test as in System III, `(q->decflag&LDI) && (r.l.decflag&(LDI|LIB))`: OLD_D80 of v1 gives back the register of q behind the one-bit test, so r.l.decflag takes r2 as in the original (host/OLDCC.md D80, 2026-12-12; before: the odd form `if( !(q->decflag&LDI) ) ; else if( ... )`). |
