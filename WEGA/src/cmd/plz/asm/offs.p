@@ -18,7 +18,7 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   copy PROCEDURE (PB PB WORD)
   find PROCEDURE (PB) RETURNS (WORD WORD)
   error PROCEDURE (BYTE)
@@ -61,7 +61,7 @@ GLOBAL
       error(%67)
       RETURN
     FI
-    size := tsize(p^.vhi, 0)
+    size := getsize(p^.vhi, 0)
     p := symaddr(p^.vlo)
     advance
     DO

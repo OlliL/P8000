@@ -1,5 +1,5 @@
 ! ovmain.p: /bin/as 0x2bf2..0x2c36 (PLZ/SYS): asmain, called by main with the command line: pass 1 (the
-  overlay of /bin/as), then the loader of pass 2; in the overlay (inovl set) pass 2. ovend: the end of an overlay. !
+  overlay of /bin/as), then the loader of pass 2; in the overlay (inovl set) pass 2. flushobj: the end of an overlay. !
 
 ovmain MODULE
 
@@ -10,7 +10,7 @@ EXTERNAL
   ovload PROCEDURE
   pass1 PROCEDURE (^BYTE)
   p2main PROCEDURE
-  ovend2 PROCEDURE
+  finishobj PROCEDURE
   inovl BYTE
 
 GLOBAL
@@ -26,9 +26,9 @@ GLOBAL
     p2main
   END asmain
 
-  ! The end of the overlay of pass 2 (ovend2), when it is loaded. !
-  ovend PROCEDURE
+  ! The end of the overlay of pass 2 (finishobj), when it is loaded. !
+  flushobj PROCEDURE
   ENTRY
-    IF inovl <> 0 THEN ovend2 FI
-  END ovend
+    IF inovl <> 0 THEN finishobj FI
+  END flushobj
 END ovmain

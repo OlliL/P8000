@@ -17,7 +17,7 @@ TYPE
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   newsymbol PROCEDURE RETURNS (WORD)
-  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (BYTE)
   eolerror PROCEDURE (BYTE)
@@ -176,7 +176,7 @@ GLOBAL
       FI
     ELSE
       n := p^.vhi
-      esz := tsize(t, 0)
+      esz := getsize(t, 0)
       tot := esz * n
       IF initmode
       CASE 1 THEN addtolc(tot)

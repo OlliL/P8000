@@ -15,9 +15,9 @@ EXTERNAL
   get PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   SEEK PROCEDURE (BYTE WORD WORD BYTE) RETURNS (BYTE)
-  p2e10 PROCEDURE (BYTE)
+  saverror PROCEDURE (BYTE)
   collectopcode PROCEDURE (WORD BYTE)
-  p6182 PROCEDURE (BYTE BYTE WORD)
+  oputldword PROCEDURE (BYTE BYTE WORD)
   putlistword PROCEDURE (BYTE WORD)
   iolun BYTE
   ioerrn BYTE
@@ -49,7 +49,7 @@ GLOBAL
     IF RCODE <> %80 THEN diskeror(lu, RCODE, 1) FI
   END openfile
 
-  p7e30 PROCEDURE (lu BYTE, p ^BYTE, n WORD)
+  readfile PROCEDURE (lu BYTE, p ^BYTE, n WORD)
   LOCAL
     RCODE BYTE
     RET_BYTE WORD
@@ -61,7 +61,7 @@ GLOBAL
     ELSE
       IF RCODE <> %80 THEN diskeror(lu, RCODE, 2) FI
     FI
-  END p7e30
+  END readfile
 
   writefile PROCEDURE (lu BYTE, p ^BYTE, n WORD)
   LOCAL
@@ -113,7 +113,7 @@ GLOBAL
   getifilebyte PROCEDURE RETURNS (c BYTE)
   ENTRY
     IF ifilecount = %100 THEN
-      p7e30(7, #ifilebuf[0], %100)
+      readfile(7, #ifilebuf[0], %100)
       ifilecount := 0
     FI
     c := ifilebuf[ifilecount]
@@ -126,13 +126,13 @@ GLOBAL
     w := WORD getifilebyte + w
   END getifileword
 
-  p8044 PROCEDURE
+  sectioncheck PROCEDURE
   ENTRY
-  END p8044
+  END sectioncheck
 
-  p8050 PROCEDURE
+  secwarntest PROCEDURE
   ENTRY
-  END p8050
+  END secwarntest
 
   p805c PROCEDURE (a BYTE, b BYTE)
   ENTRY
@@ -141,27 +141,27 @@ GLOBAL
   getnonabsolutebyte PROCEDURE (q WORD)
   ENTRY
     instrerrflg := TRUE
-    p2e10(%5D)
+    saverror(%5D)
     collectopcode(0, 1)
   END getnonabsolutebyte
 
-  p8094 PROCEDURE (v WORD) RETURNS (r WORD)
+  outputcheck PROCEDURE (v WORD) RETURNS (r WORD)
   ENTRY
     r := v
     IF bitcount = TRUE THEN
-      p6182(%34, 0, v)
+      oputldword(%34, 0, v)
       putlistword(%34, v)
       bitcount := %0F
       r := 0
     FI
-  END p8094
+  END outputcheck
 
-  p80ea PROCEDURE
+  outputsec PROCEDURE
   ENTRY
-  END p80ea
+  END outputsec
 
-  p80f6 PROCEDURE
+  listinit PROCEDURE
   ENTRY
     initlimit := %0F
-  END p80f6
+  END listinit
 END io2

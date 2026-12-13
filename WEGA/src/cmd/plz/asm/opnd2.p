@@ -19,7 +19,7 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   shiftr PROCEDURE (WORD INTEGER) RETURNS (WORD)
   ladd PROCEDURE (PLW PLW PLW)
   lsub PROCEDURE (PLW PLW PLW)
@@ -39,7 +39,7 @@ EXTERNAL
   llt PROCEDURE (PLW PLW) RETURNS (BYTE)
   lge PROCEDURE (PLW PLW) RETURNS (BYTE)
   lle PROCEDURE (PLW PLW) RETURNS (BYTE)
-  p2e10 PROCEDURE (BYTE)
+  saverror PROCEDURE (BYTE)
   expressionerror PROCEDURE
   getifilebyte PROCEDURE RETURNS (BYTE)
   getifileword PROCEDURE RETURNS (WORD)
@@ -115,7 +115,7 @@ GLOBAL
           IF segmode = TRUE THEN m := %3C FI
         ELSE
           instrerrflg := TRUE
-          p2e10(%32)
+          saverror(%32)
           k := %34
           symptr^.vlo := 0
         FI
@@ -456,11 +456,11 @@ GLOBAL
         CASE %CA THEN
           p := symaddr(exstack[exindex][1])
           IF p^.kind
-          CASE %6F %71 THEN exstack[exindex][1] := tsize(p^.vhi, 0)
-          CASE %78 THEN exstack[exindex][1] := tsize(p^.vlo, 0)
+          CASE %6F %71 THEN exstack[exindex][1] := getsize(p^.vhi, 0)
+          CASE %78 THEN exstack[exindex][1] := getsize(p^.vlo, 0)
           ELSE
             instrerrflg := TRUE
-            p2e10(%65)
+            saverror(%65)
           FI
         ELSE
           exindex += 1

@@ -1,7 +1,7 @@
 ! symbols.p: /bin/as 0x51a8..0x5834 (PLZ/SYS), the fourth module of the overlay of pass 1 (no data of its own but the
   select of find, 0x5e28..0x5e34): the symbol table. The names hashtab into hashtab (2039 words, open addressing, rehash
   steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from nextpos up to
-  symtab_top, then in the symchunk the memory of getblk gives (newblk, grow, borrowsym). Names are ours (3.1b), the data: DATA.md. !
+  symtab_top, then in the symchunk the memory of achunk gives (newblk, grow, borrowsym). Names are ours (3.1b), the data: DATA.md. !
 
 symbols MODULE
 
@@ -20,7 +20,7 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  getblk PROCEDURE RETURNS (PWA WORD)
+  achunk PROCEDURE RETURNS (PWA WORD)
   copy PROCEDURE (PB PB WORD)
   error PROCEDURE (BYTE)
   symovf PROCEDURE
@@ -36,7 +36,7 @@ EXTERNAL
 
 GLOBAL
 
-  ! The first block of symchunk not in use (lim = %FFFF); gets its memory (getblk) when it has none. 5 when all are
+  ! The first block of symchunk not in use (lim = %FFFF); gets its memory (achunk) when it has none. 5 when all are
     used. !
   newblk PROCEDURE RETURNS (n BYTE)
   ENTRY
@@ -45,7 +45,7 @@ GLOBAL
       IF symchunk[n].lim = %FFFF THEN EXIT FI
       n += 1
     OD
-    IF n <> 5 ANDIF symchunk[n].x = 0 THEN symchunk[n].tab, symchunk[n].x := getblk FI
+    IF n <> 5 ANDIF symchunk[n].x = 0 THEN symchunk[n].tab, symchunk[n].x := achunk FI
   END newblk
 
   ! Moves the symbol space into the next block: the old one ends at nextpos, symtab_top becomes the end of the new one.

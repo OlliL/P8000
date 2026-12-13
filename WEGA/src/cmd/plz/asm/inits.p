@@ -18,7 +18,7 @@ TYPE
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   newsymbol PROCEDURE RETURNS (WORD)
-  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (WORD)
   eolerror PROCEDURE (WORD)
@@ -154,7 +154,7 @@ GLOBAL
       n := curid
       advance
       et := typespec
-      sz := tsize(et, 0)
+      sz := getsize(et, 0)
       symptr := symaddr(n)
       symptr^.kind := %78
       symptr^.attr := 4

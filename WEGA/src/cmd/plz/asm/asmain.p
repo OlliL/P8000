@@ -27,7 +27,7 @@ EXTERNAL
   CLOSE PROCEDURE (BYTE) RETURNS (BYTE)
   Exit PROCEDURE (BYTE)
   getmem PROCEDURE
-  ovend PROCEDURE
+  flushobj PROCEDURE
   memlen WORD
   membase WORD
   newlen WORD
@@ -203,10 +203,10 @@ GLOBAL
   END get
 
 
-  ! The end of the overlay (ovend) and every file closed (units 4..9). !
+  ! The end of the overlay (flushobj) and every file closed (units 4..9). !
   closeall PROCEDURE
   ENTRY
-    ovend
+    flushobj
     RCODE := CLOSE(4)
     RCODE := CLOSE(6)
     RCODE := CLOSE(5)
@@ -293,7 +293,7 @@ GLOBAL
 
   ! A block of memory for the symbol space: the rest of the data space (memlen) first, then what getmem gives; 0
     when there is none. !
-  getblk PROCEDURE RETURNS (b WORD, l WORD)
+  achunk PROCEDURE RETURNS (b WORD, l WORD)
   ENTRY
     IF memlen <> 0 THEN
       b := membase
@@ -310,11 +310,11 @@ GLOBAL
         l := 0
       FI
     FI
-  END getblk
+  END achunk
 
   ! The size of the type t: BYTE 1, WORD 2, LONG 4, an array its element size times its length (only the element
     size when f), a record its size, a type name that of its type. !
-  tsize PROCEDURE (t WORD, f BYTE) RETURNS (v WORD)
+  getsize PROCEDURE (t WORD, f BYTE) RETURNS (v WORD)
   LOCAL
     p PTYP
   ENTRY
@@ -327,21 +327,21 @@ GLOBAL
       IF p^.kind
         CASE %76 THEN
           t := p^.vlo
-          v := tsize(p^.vhi, FALSE)
+          v := getsize(p^.vhi, FALSE)
           IF f <> TRUE THEN
             p := symaddr(t)
             v := p^.vhi * v
           FI
         CASE %77 %7E THEN v := p^.vhi
-        CASE %78 THEN v := tsize(p^.vlo, f)
+        CASE %78 THEN v := getsize(p^.vlo, f)
       FI
     FI
-  END tsize
+  END getsize
 
   ! n made even (ALIGN). !
-  align PROCEDURE (n WORD) RETURNS (r WORD)
+  fixsecsize PROCEDURE (n WORD) RETURNS (r WORD)
   ENTRY
     IF ALIGN <> 0 THEN r := (n + 1) AND %FFFE ELSE r := n FI
-  END align
+  END fixsecsize
 
 END asmain

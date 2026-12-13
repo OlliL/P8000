@@ -30,7 +30,7 @@ TYPE
 
 EXTERNAL
   ladd PROCEDURE (PLW PLW PLW)
-  align PROCEDURE (WORD) RETURNS (WORD)
+  fixsecsize PROCEDURE (WORD) RETURNS (WORD)
   fatal PROCEDURE (BYTE)
   SEEK PROCEDURE (BYTE WORD WORD BYTE) RETURNS (BYTE)
   get PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
@@ -38,7 +38,7 @@ EXTERNAL
   findsym2 PROCEDURE (WORD) RETURNS (PSYM)
   getifilebyte PROCEDURE RETURNS (BYTE)
   writefile PROCEDURE (BYTE ^BYTE WORD)
-  p7e30 PROCEDURE (BYTE ^BYTE WORD)
+  readfile PROCEDURE (BYTE ^BYTE WORD)
   hashtab ARRAY [2039 WORD]
   wtab ARRAY [2 WORD]
   iolun BYTE
@@ -53,7 +53,7 @@ EXTERNAL
   objcount WORD
 
 GLOBAL
-  x63de PNR
+  barrptr PNR
   bssoffset WORD
   bssiz LW
   codeoffset WORD
@@ -61,29 +61,29 @@ GLOBAL
   dataoffset WORD
   datasiz LW
   header PHDR
-  x63f4 WORD
+  hiword WORD
   imsiz LW
-  x63fa WORD
-  x63fc WORD
-  x63fe WORD
+  limit WORD
+  loword WORD
+  offset WORD
   orepcnt BYTE
-  x6402 PSEG
-  x6404 PB
-  x6406 BYTE
+  osegtptr PSEG
+  osymbyteptr PB
+  osymbyts BYTE
   osymcnt WORD
-  x640a PNREC
-  x640c BYTE
+  osymptr PNREC
+  osymsize BYTE
   x640d BYTE
   rel BYTE := TRUE
   relbuffer ARRAY [128 BYTE]
   relcount WORD
-  x6492 LW
+  relsiz LW
   relword WORD
   seek_bytes LW
   x649c WORD
-  x649e PB
+  symbyteptr PB
   symptr1 PSYM
-  x64a2 BYTE
+  symnamsize BYTE
   tempb BYTE
   templ LW
   tempw WORD
@@ -101,11 +101,11 @@ GLOBAL
     FI
   END rputbyte
 
-  p5f4a PROCEDURE (w WORD)
+  rputword PROCEDURE (w WORD)
   ENTRY
     rputbyte(BYTE (w / 256))
     rputbyte(BYTE w)
-  END p5f4a
+  END rputword
 
   objchk PROCEDURE (n BYTE) RETURNS (r WORD)
   ENTRY
@@ -117,29 +117,29 @@ GLOBAL
     objcount += WORD n
   END objchk
 
-  p5fcc PROCEDURE (c BYTE)
+  oputbyte PROCEDURE (c BYTE)
   ENTRY
     IF obj = TRUE THEN
       IF sectab[currentsection].e <> 2 THEN
         objbuffer[objchk(1)] := c
-        IF sectab[currentsection].c AND 1 = 0 THEN p5f4a(relword) FI
+        IF sectab[currentsection].c AND 1 = 0 THEN rputword(relword) FI
         sectab[currentsection].c += 1
       ELSE
         ofilerr(%54)
       FI
     FI
-  END p5fcc
+  END oputbyte
 
-  p604c PROCEDURE (w WORD)
+  oputword PROCEDURE (w WORD)
   ENTRY
-    p5fcc(BYTE (w / 256))
-    p5fcc(BYTE w)
-  END p604c
+    oputbyte(BYTE (w / 256))
+    oputbyte(BYTE w)
+  END oputword
 
-  p6072 PROCEDURE
+  arelocate PROCEDURE
   ENTRY
     relword := 0
-  END p6072
+  END arelocate
 
   relocate PROCEDURE (s BYTE) RETURNS (r WORD)
   ENTRY
@@ -156,39 +156,39 @@ GLOBAL
     r := sectab[s].b
   END relocate
 
-  p6128 PROCEDURE (op BYTE, s BYTE, c BYTE)
+  oputldbyte PROCEDURE (op BYTE, s BYTE, c BYTE)
   ENTRY
     IF op
-    CASE %32 THEN p6072
+    CASE %32 THEN arelocate
     CASE %33 THEN ofilerr(%0A)
     ELSE
       ofilerr(1)
     FI
     DO
-      p5fcc(c)
+      oputbyte(c)
       IF orepcnt = 0 THEN EXIT FI
       orepcnt -= 1
     OD
-  END p6128
+  END oputldbyte
 
-  p6182 PROCEDURE (op BYTE, s BYTE, w WORD)
+  oputldword PROCEDURE (op BYTE, s BYTE, w WORD)
   ENTRY
     IF op
-    CASE %34 THEN p6072
+    CASE %34 THEN arelocate
     CASE %35 THEN
-      x63fe := relocate(s)
-      w += x63fe
+      offset := relocate(s)
+      w += offset
     ELSE
       ofilerr(3)
     FI
     DO
-      p604c(w)
+      oputword(w)
       IF orepcnt = 0 THEN EXIT FI
       orepcnt -= 1
     OD
-  END p6182
+  END oputldword
 
-  p61e8 PROCEDURE (op BYTE, hi WORD, lo WORD)
+  oputexref PROCEDURE (op BYTE, hi WORD, lo WORD)
   ENTRY
     IF lo > %0FFF THEN
       ofilerr(%E3)
@@ -200,29 +200,29 @@ GLOBAL
         IF op
         CASE %23 THEN
           relword := lo OR 9
-          p604c(%8000)
+          oputword(%8000)
           relword := lo OR 8
-          p604c(hi)
+          oputword(hi)
         CASE %A3 %E3 %B3 THEN
           relword := lo OR %0A
           IF hi > %FF THEN
             ofilerr(%E2)
             hi := hi AND %FF
           FI
-          p604c(hi OR 0)
+          oputword(hi OR 0)
         CASE %63 THEN
           relword := lo OR 9
-          p604c(%8000)
+          oputword(%8000)
         CASE %33 THEN
           relword := lo OR 8
-          p604c(hi)
+          oputword(hi)
         ELSE
           ofilerr(%0F)
         FI
       ELSE
         IF op = %23 THEN
           relword := lo OR 8
-          p604c(hi)
+          oputword(hi)
         ELSE
           ofilerr(5)
         FI
@@ -230,65 +230,65 @@ GLOBAL
       IF orepcnt = 0 THEN EXIT FI
       orepcnt -= 1
     OD
-  END p61e8
+  END oputexref
 
-  p631a PROCEDURE (op BYTE, s BYTE, a WORD, b WORD)
+  oputldlong PROCEDURE (op BYTE, s BYTE, a WORD, b WORD)
   ENTRY
     DO
-      p6072
+      arelocate
       IF op
       CASE %36 THEN
-        p604c(a)
-        p6072
-        p604c(b)
+        oputword(a)
+        arelocate
+        oputword(b)
       CASE %37 THEN
-        p604c(a)
-        p6182(%35, s, b)
+        oputword(a)
+        oputldword(%35, s, b)
       CASE %23 THEN
-        p604c(0)
-        p61e8(%23, a, b)
+        oputword(0)
+        oputexref(%23, a, b)
       ELSE
         ofilerr(2)
       FI
       IF orepcnt = 0 THEN EXIT FI
       orepcnt -= 1
     OD
-  END p631a
+  END oputldlong
 
-  p63aa PROCEDURE (k BYTE, s BYTE, v WORD)
+  oputsaddr PROCEDURE (k BYTE, s BYTE, v WORD)
   ENTRY
-    IF k AND 1 <> 0 THEN p6072 ELSE tempw := relocate(s) FI
+    IF k AND 1 <> 0 THEN arelocate ELSE tempw := relocate(s) FI
     x649c := WORD s * 256 OR %8000
     DO
       IF k
       CASE 0 1 THEN
         relword := relword OR %11
-        p604c(x649c)
+        oputword(x649c)
         relword := relword AND %FFEF OR 1
-        p604c(v)
+        oputword(v)
       CASE 2 3 THEN
         relword := relword OR %11
-        p604c(x649c)
+        oputword(x649c)
       CASE 4 5 THEN
         relword := relword OR 1
-        p604c(v)
+        oputword(v)
       CASE 6 8 %0A 7 9 %0B THEN
         relword := relword OR %21
-        p604c(WORD s * 256 OR v AND %FF)
+        oputword(WORD s * 256 OR v AND %FF)
       ELSE
         ofilerr(%0D)
       FI
       IF orepcnt = 0 THEN EXIT FI
       orepcnt -= 1
     OD
-  END p63aa
+  END oputsaddr
 
   oputrep PROCEDURE (n BYTE)
   ENTRY
     orepcnt := n - 1
   END oputrep
 
-  p64c4 PROCEDURE (v WORD)
+  ocalcoffset PROCEDURE (v WORD)
   ENTRY
     templ[0] := 0
     seek_bytes[0] := 0
@@ -313,18 +313,18 @@ GLOBAL
     FI
     templ[1] := v
     ladd(#templ, #seek_bytes, #seek_bytes)
-  END p64c4
+  END ocalcoffset
 
-  p659a PROCEDURE (RCODE BYTE)
+  oseekchk PROCEDURE (RCODE BYTE)
   ENTRY
     IF RCODE <> %80 THEN
       iolun := 6
       ioerrn := tempb
       fatal(4)
     FI
-  END p659a
+  END oseekchk
 
-  p65c6 PROCEDURE (k BYTE, v WORD)
+  oseek PROCEDURE (k BYTE, v WORD)
   ENTRY
     writefile(6, #objbuffer[0], objcount)
     seek_bytes[0] := 0
@@ -335,7 +335,7 @@ GLOBAL
       seek_bytes[0] := imsiz[0]
       seek_bytes[1] := imsiz[1]
       IF k
-      CASE 2 THEN p64c4(v)
+      CASE 2 THEN ocalcoffset(v)
       CASE 3 THEN ladd(#seek_bytes, #seek_bytes, #seek_bytes)
       FI
       IF segmode = TRUE THEN
@@ -348,12 +348,12 @@ GLOBAL
       ofilerr(7)
     FI
     tempb := SEEK(6, seek_bytes[0], seek_bytes[1], 0)
-    p659a(tempb)
-    p7e30(6, #objbuffer[0], %80)
+    oseekchk(tempb)
+    readfile(6, #objbuffer[0], %80)
     objcount := 0
     tempb := SEEK(6, seek_bytes[0], seek_bytes[1], 0)
-    p659a(tempb)
-  END p65c6
+    oseekchk(tempb)
+  END oseek
 
   rseekchk PROCEDURE (RCODE BYTE)
   ENTRY
@@ -364,7 +364,7 @@ GLOBAL
     FI
   END rseekchk
 
-  p6728 PROCEDURE (k BYTE, v WORD)
+  rseek PROCEDURE (k BYTE, v WORD)
   ENTRY
     writefile(8, #relbuffer[0], relcount)
     IF k
@@ -372,7 +372,7 @@ GLOBAL
       seek_bytes[0] := 0
       seek_bytes[1] := 0
     CASE 2 THEN
-      p64c4(v)
+      ocalcoffset(v)
       IF seek_bytes[1] AND 1 <> 0 THEN
         templ[1] := 1
         templ[0] := 0
@@ -388,12 +388,12 @@ GLOBAL
     rseekchk(tempb)
     IF k
     CASE 5 2 THEN
-      p7e30(8, #relbuffer[0], %80)
+      readfile(8, #relbuffer[0], %80)
       tempb := SEEK(8, seek_bytes[0], seek_bytes[1], 0)
       rseekchk(tempb)
     FI
     relcount := 0
-  END p6728
+  END rseek
 
   oputbegsec PROCEDURE (s BYTE)
   ENTRY
@@ -409,8 +409,8 @@ GLOBAL
       ofilerr(4)
     FI
     IF sectab[currentsection].e <> 2 THEN
-      p6728(2, v)
-      p65c6(2, v)
+      rseek(2, v)
+      oseek(2, v)
     FI
     sectab[currentsection].c := v
   END oputlocnt
@@ -425,7 +425,7 @@ GLOBAL
     OD
   END oputmess
 
-  p68fc PROCEDURE (k BYTE) RETURNS (r BYTE)
+  assigntype PROCEDURE (k BYTE) RETURNS (r BYTE)
   ENTRY
     r := 0
     IF segmode = TRUE ANDIF k <> 4 THEN r := r OR %40 FI
@@ -443,7 +443,7 @@ GLOBAL
     ELSE
       ofilerr(8)
     FI
-  END p68fc
+  END assigntype
 
   revword PROCEDURE (w WORD) RETURNS (r WORD)
   ENTRY
@@ -454,78 +454,78 @@ GLOBAL
     FI
   END revword
 
-  p6a3a PROCEDURE (k BYTE, s BYTE, n WORD) RETURNS (RET_BYTE WORD)
+  oputsym PROCEDURE (k BYTE, s BYTE, n WORD) RETURNS (RET_BYTE WORD)
   ENTRY
-    x640a := PNREC (#objbuffer[objchk(14)])
+    osymptr := PNREC (#objbuffer[objchk(14)])
     symptr1 := findsym2(n)
-    x64a2 := symptr1^.len AND %7F
-    x63de := PNR symptr1
-    x649e := #x63de^.name[0]
-    x63f4 := 0
-    x640a^.b5 := 0
+    symnamsize := symptr1^.len AND %7F
+    barrptr := PNR symptr1
+    symbyteptr := #barrptr^.name[0]
+    hiword := 0
+    osymptr^.b5 := 0
     IF segmode = TRUE THEN
       IF k
       CASE 4 THEN
-        x640a^.b5 := s
-        x63f4 := WORD s * 256
-        x63fc := sectab[s].b
+        osymptr^.b5 := s
+        hiword := WORD s * 256
+        loword := sectab[s].b
       CASE 5 6 7 %0E THEN
         IF symptr1^.kind
         CASE %71 %6F %6E THEN symptr1 := findsym2(symptr1^.vlo)
         FI
         IF k <> 7 THEN
-          x640a^.b5 := BYTE symptr1^.vhi
-          x63f4 := symptr1^.vhi * 256
+          osymptr^.b5 := BYTE symptr1^.vhi
+          hiword := symptr1^.vhi * 256
         FI
-        x63fc := symptr1^.vlo
+        loword := symptr1^.vlo
       ELSE
         ofilerr(9)
       FI
     ELSE
       IF k
-      CASE 4 THEN x63fc := sectab[s].b
+      CASE 4 THEN loword := sectab[s].b
       CASE 5 6 7 %0E THEN
         IF symptr1^.kind
         CASE %71 %6F %6E THEN symptr1 := findsym2(symptr1^.vlo)
         FI
-        x63fc := symptr1^.vlo
-        IF k = 5 ORIF k = %0E THEN x63fc += sectab[symptr1^.vhi].b FI
+        loword := symptr1^.vlo
+        IF k = 5 ORIF k = %0E THEN loword += sectab[symptr1^.vhi].b FI
       ELSE
         ofilerr(9)
       FI
     FI
-    x640a^.w0 := revword(x63f4)
-    x640a^.w2 := revword(x63fc)
-    x640a^.b4 := p68fc(k)
-    x6406 := 6
-    x6404 := PB (WORD x640a + 6)
-    IF x64a2 > 8 THEN
-      x64a2 += 1
-      x6406 += 1
-      x6404^ := x64a2 OR %80
-      x6404 := INC x6404
+    osymptr^.w0 := revword(hiword)
+    osymptr^.w2 := revword(loword)
+    osymptr^.b4 := assigntype(k)
+    osymbyts := 6
+    osymbyteptr := PB (WORD osymptr + 6)
+    IF symnamsize > 8 THEN
+      symnamsize += 1
+      osymbyts += 1
+      osymbyteptr^ := symnamsize OR %80
+      osymbyteptr := INC osymbyteptr
     FI
-    x640c := x64a2 + 6
+    osymsize := symnamsize + 6
     DO
-      IF x6406 MOD 14 = 0 THEN x6404 := PB (#objbuffer[objchk(14)]) FI
-      x6404^ := x649e^
-      x6404 := INC x6404
-      x649e := INC x649e
-      x6406 += 1
-      IF x6406 = x640c THEN EXIT FI
+      IF osymbyts MOD 14 = 0 THEN osymbyteptr := PB (#objbuffer[objchk(14)]) FI
+      osymbyteptr^ := symbyteptr^
+      osymbyteptr := INC osymbyteptr
+      symbyteptr := INC symbyteptr
+      osymbyts += 1
+      IF osymbyts = osymsize THEN EXIT FI
     OD
     DO
-      IF x6406 MOD 14 = 0 THEN EXIT FI
-      x6404^ := 0
-      x6404 := INC x6404
-      x6406 += 1
+      IF osymbyts MOD 14 = 0 THEN EXIT FI
+      osymbyteptr^ := 0
+      osymbyteptr := INC osymbyteptr
+      osymbyts += 1
     OD
-    RET_BYTE := WORD x6406 / 14
-  END p6a3a
+    RET_BYTE := WORD osymbyts / 14
+  END oputsym
 
   oputosymsiz PROCEDURE
   ENTRY
-    p65c6(0, %FF)
+    oseek(0, %FF)
     header := PHDR (#objbuffer[objchk(%18)])
     header^[6] := revword(osymcnt * 14)
   END oputosymsiz
@@ -559,7 +559,7 @@ GLOBAL
             IF (8 OR %10 OR %80) AND a = 0 THEN
               IF uoption <> 0 ANDIF a AND %20 <> 0 THEN
                 symptr1^.attr := a OR 8
-                n := p6a3a(7, 0, hashtab[i])
+                n := oputsym(7, 0, hashtab[i])
                 symptr1 := findsym2(t)
                 symptr1^.vlo := osymcnt
                 osymcnt := osymcnt + n
@@ -568,13 +568,13 @@ GLOBAL
               IF a AND %80 = 0 THEN
                 IF a AND %10 <> 0 THEN
                   IF a AND 1 = 0 THEN
-                    osymcnt += p6a3a(5, 0, hashtab[i])
+                    osymcnt += oputsym(5, 0, hashtab[i])
                   ELSE
-                    osymcnt += p6a3a(6, 0, hashtab[i])
+                    osymcnt += oputsym(6, 0, hashtab[i])
                   FI
                 ELSE
                   IF a AND 8 <> 0 THEN
-                    n := p6a3a(7, 0, hashtab[i])
+                    n := oputsym(7, 0, hashtab[i])
                     symptr1 := findsym2(t)
                     symptr1^.vlo := osymcnt
                     osymcnt := osymcnt + n
@@ -591,11 +591,11 @@ GLOBAL
 
   oputsyms PROCEDURE
   ENTRY
-    p65c6(3, %FF)
+    oseek(3, %FF)
     tempb := 0
     IF nextsect > 0 THEN
       DO
-        IF sectab[tempb].a <> %FFFF THEN osymcnt += p6a3a(4, tempb, sectab[tempb].a) FI
+        IF sectab[tempb].a <> %FFFF THEN osymcnt += oputsym(4, tempb, sectab[tempb].a) FI
         tempb += 1
         IF tempb = nextsect THEN EXIT FI
       OD
@@ -604,52 +604,52 @@ GLOBAL
     oputosymsiz
   END oputsyms
 
-  p6fdc PROCEDURE
+  oputsegt PROCEDURE
   ENTRY
     tempb := 0
     DO
       IF tempb = nextsect THEN EXIT FI
-      x6402 := PSEG (#objbuffer[objchk(%10)])
-      x6402^.b0 := 0
-      x6402^.b1 := 0
-      x6402^.b2 := 0
-      x6402^.b3 := 0
-      x6402^.w4 := 0
-      x6402^.w6 := 0
-      x6402^.w8 := 0
-      x6402^.wa := 0
-      x6402^.wc := 0
-      x6402^.we := 0
+      osegtptr := PSEG (#objbuffer[objchk(%10)])
+      osegtptr^.b0 := 0
+      osegtptr^.b1 := 0
+      osegtptr^.b2 := 0
+      osegtptr^.b3 := 0
+      osegtptr^.w4 := 0
+      osegtptr^.w6 := 0
+      osegtptr^.w8 := 0
+      osegtptr^.wa := 0
+      osegtptr^.wc := 0
+      osegtptr^.we := 0
       IF segmode = TRUE THEN
-        x6402^.b0 := tempb
+        osegtptr^.b0 := tempb
         IF sectab[tempb].e
         CASE 0 THEN
-          x6402^.w4 := revword(sectab[tempb].f)
-          x6402^.wa := revword(1)
+          osegtptr^.w4 := revword(sectab[tempb].f)
+          osegtptr^.wa := revword(1)
         CASE 1 THEN
-          x6402^.w6 := revword(sectab[tempb].f)
-          x6402^.wa := revword(2)
+          osegtptr^.w6 := revword(sectab[tempb].f)
+          osegtptr^.wa := revword(2)
         CASE 2 THEN
-          x6402^.w8 := revword(sectab[tempb].f)
-          x6402^.wa := revword(4)
+          osegtptr^.w8 := revword(sectab[tempb].f)
+          osegtptr^.wa := revword(4)
         FI
       ELSE
-        x6402^.b0 := 0
-        x6402^.w4 := revword(codesiz[1])
-        x6402^.w6 := revword(datasiz[1])
-        x6402^.w8 := revword(bssiz[1])
-        x6402^.wa := revword(2 OR 4 OR 1)
+        osegtptr^.b0 := 0
+        osegtptr^.w4 := revword(codesiz[1])
+        osegtptr^.w6 := revword(datasiz[1])
+        osegtptr^.w8 := revword(bssiz[1])
+        osegtptr^.wa := revword(2 OR 4 OR 1)
         EXIT
       FI
       tempb += 1
     OD
-  END p6fdc
+  END oputsegt
 
   modulesize PROCEDURE (n BYTE, s BYTE)
   ENTRY
     templ[0] := 0
     DO
-      templ[1] := align(sectab[s].f)
+      templ[1] := fixsecsize(sectab[s].f)
       sectab[s].f := templ[1]
       IF sectab[s].e
       CASE 0 THEN ladd(#templ, #codesiz, #codesiz)
@@ -662,7 +662,7 @@ GLOBAL
     ladd(#codesiz, #datasiz, #imsiz)
   END modulesize
 
-  p7264 PROCEDURE
+  setupaddresses PROCEDURE
   ENTRY
     tempb := 0
     DO
@@ -685,9 +685,9 @@ GLOBAL
       tempb += 1
       IF tempb = nextsect THEN EXIT FI
     OD
-  END p7264
+  END setupaddresses
 
-  p735e PROCEDURE
+  oputheader PROCEDURE
   ENTRY
     header := PHDR (#objbuffer[objchk(%18)])
     IF segmode = TRUE THEN
@@ -706,7 +706,7 @@ GLOBAL
     header^[9] := 0
     header^[10] := 0
     header^[11] := 0
-  END p735e
+  END oputheader
 
   p7462 PROCEDURE
   ENTRY
@@ -744,18 +744,18 @@ GLOBAL
       tempb += 1
     OD
     seek_bytes[1] := 0
-    p6728(5, %FFFF)
-    p65c6(0, %FFFF)
+    rseek(5, %FFFF)
+    oseek(0, %FFFF)
   END p749a
 
-  p7572 PROCEDURE
+  oputmod PROCEDURE
   ENTRY
     modulesize(nextsect, 0)
     IF OUTKIND <> 1 ANDIF OUTKIND <> 2 THEN p749a FI
-    p735e
-    p6fdc
-    p7264
-  END p7572
+    oputheader
+    oputsegt
+    setupaddresses
+  END oputmod
 
   p75ac PROCEDURE
   ENTRY
@@ -764,7 +764,7 @@ GLOBAL
       templ[1], x640d := get(8, #relbuffer[0], %80)
       IF x640d = %80 ORIF x640d = %C9 THEN
         IF templ[1] > 0 THEN
-          ladd(#templ, #x6492, #x6492)
+          ladd(#templ, #relsiz, #relsiz)
           writefile(6, #relbuffer[0], templ[1])
         FI
         IF x640d = %C9 THEN EXIT FI
@@ -773,14 +773,14 @@ GLOBAL
         EXIT
       FI
     OD
-    IF UNIX = 0 ANDIF (x6492[0] <> imsiz[0] ORIF x6492[1] <> imsiz[1]) THEN ofilerr(%0B) FI
+    IF UNIX = 0 ANDIF (relsiz[0] <> imsiz[0] ORIF relsiz[1] <> imsiz[1]) THEN ofilerr(%0B) FI
   END p75ac
 
   oputendmod PROCEDURE
   ENTRY
-    p6728(6, %FF)
-    p65c6(4, %FF)
-    p6728(5, %FF)
+    rseek(6, %FF)
+    oseek(4, %FF)
+    rseek(5, %FF)
     p75ac
   END oputendmod
 END aout2

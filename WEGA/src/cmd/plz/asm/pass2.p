@@ -1,5 +1,5 @@
 ! p2main.p: /lib/as2 and /lib/asz2 0x2c6a..0x373c (PLZ/SYS), the first module of the overlay of pass 2, with the
-  global data of pass 2 0x59f4..0x5f76: p2main (the order of pass 2, the summary of the errors), ovend2 (the rest of
+  global data of pass 2 0x59f4..0x5f76: p2main (the order of pass 2, the summary of the errors), finishobj (the rest of
   the object buffer), the main loop over the records of the intermediate file, the error iputeols of the listing. !
 
 p2main MODULE
@@ -28,26 +28,26 @@ EXTERNAL
   putdec PROCEDURE (BYTE INTEGER)
   puthex PROCEDURE (BYTE WORD)
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  p7682 PROCEDURE
-  p80f6 PROCEDURE
+  inip2f PROCEDURE
+  listinit PROCEDURE
   listerrors PROCEDURE
   oputlocnt PROCEDURE (BYTE WORD)
-  p7b24 PROCEDURE
-  p5c16 PROCEDURE (WORD)
-  p7886 PROCEDURE (WORD)
-  p7b7a PROCEDURE
+  listlocntr PROCEDURE
+  translateinstr PROCEDURE (WORD)
+  listcr PROCEDURE (WORD)
+  nextline PROCEDURE
   getifilebyte PROCEDURE RETURNS (BYTE)
   getifileword PROCEDURE RETURNS (WORD)
   initop PROCEDURE (PREC)
   gettag PROCEDURE (BYTE PREC) RETURNS (BYTE)
-  p8044 PROCEDURE
+  sectioncheck PROCEDURE
   putlistbyte PROCEDURE (BYTE BYTE)
-  p6128 PROCEDURE (BYTE BYTE BYTE)
+  oputldbyte PROCEDURE (BYTE BYTE BYTE)
   putlistword PROCEDURE (BYTE WORD)
-  p6182 PROCEDURE (BYTE BYTE WORD)
+  oputldword PROCEDURE (BYTE BYTE WORD)
   putlistlong PROCEDURE (BYTE WORD WORD)
-  p631a PROCEDURE (BYTE BYTE WORD WORD)
-  p797c PROCEDURE (WORD)
+  oputldlong PROCEDURE (BYTE BYTE WORD WORD)
+  listline PROCEDURE (WORD)
   oputendmod PROCEDURE
   dumpinit PROCEDURE
   findsymbol PROCEDURE (WORD) RETURNS (PREC)
@@ -55,11 +55,11 @@ EXTERNAL
   oputmess PROCEDURE
   getoperand PROCEDURE (BYTE)
   p518c PROCEDURE (BYTE)
-  p5258 PROCEDURE (BYTE)
+  getwordfield PROCEDURE (BYTE)
   p5398 PROCEDURE (BYTE)
   oputrep PROCEDURE (BYTE)
-  p7718 PROCEDURE (BYTE)
-  p7572 PROCEDURE
+  listch PROCEDURE (BYTE)
+  oputmod PROCEDURE
   oputsyms PROCEDURE
   flushlfile PROCEDURE
   listdecword PROCEDURE (WORD BYTE)
@@ -89,18 +89,18 @@ GLOBAL
   objbuffer ARRAY [128 BYTE]
   currentsection BYTE := 1
   currentarea BYTE := 1
-  x5a98 WORD
+  secwarn WORD
   objcount WORD
   errorbuffer ARRAY [20 BYTE]
   errpcbuffer ARRAY [20 WORD]
   errcount BYTE
   instrerrflg BYTE
   errflg BYTE
-  x5adb BYTE
+  experr BYTE
   endseg BYTE
   endofile BYTE
   locntr WORD
-  x5ae0 ARRAY [4 BYTE] := [%FF 0 0 %4F]
+  list ARRAY [4 BYTE] := [%FF 0 0 %4F]
   initcount BYTE
   initlimit BYTE
   x5ae6 WORD
@@ -167,8 +167,8 @@ GLOBAL
 GLOBAL
   p2main PROCEDURE
   ENTRY
-    p7682
-    p80f6
+    inip2f
+    listinit
     pass2
     listerrors
     putdec3(ERRCNT, #x5a09[0])
@@ -183,12 +183,12 @@ GLOBAL
     quit(ERRCNT)
   END p2main
 
-  ovend2 PROCEDURE
+  finishobj PROCEDURE
   ENTRY
     IF UNIX <> 0 ORIF ovfflag <> 0 THEN RET_BYTE, RCODE := put(6, #objbuffer[0], objcount) FI
-  END ovend2
+  END finishobj
 
-  p2d5e PROCEDURE (k BYTE, w WORD)
+  outputlocntr PROCEDURE (k BYTE, w WORD)
   ENTRY
     IF x5ec2 <> 0 ORIF k <> addrmode ORIF w <> locntr THEN
       x5ec2 := 0
@@ -200,7 +200,7 @@ GLOBAL
       FI
       IF addrmode = 'A' THEN oputlocnt(%11, locntr) ELSE oputlocnt(%10, locntr) FI
     FI
-  END p2d5e
+  END outputlocntr
 
   forcelocntr PROCEDURE
   LOCAL
@@ -209,12 +209,12 @@ GLOBAL
     IF forceflg = TRUE THEN
       save := currentarea
       currentarea := x5eef
-      p7b24
+      listlocntr
       currentarea := save
     FI
   END forcelocntr
 
-  p2e10 PROCEDURE (c BYTE)
+  saverror PROCEDURE (c BYTE)
   LOCAL
     i BYTE
   ENTRY
@@ -233,22 +233,22 @@ GLOBAL
       errpcbuffer[errcount] := zero
       errcount += 1
     FI
-  END p2e10
+  END saverror
 
-  p2e96 PROCEDURE (w WORD)
+  instructiontag PROCEDURE (w WORD)
   ENTRY
-    p5c16(w)
+    translateinstr(w)
     IF newline = 0 THEN
-      IF bexflag = 0 THEN p7886(1) FI
+      IF bexflag = 0 THEN listcr(1) FI
     ELSE
-      p7b7a
+      nextline
       x5ebe := 0
     FI
-  END p2e96
+  END instructiontag
 
   errortag PROCEDURE
   ENTRY
-    p2e10(getifilebyte)
+    saverror(getifilebyte)
   END errortag
 
   getinitag PROCEDURE
@@ -257,29 +257,29 @@ GLOBAL
     initop(x5ec0)
     IF gettag(x5ec3, x5ec0) = 0 THEN FI
     IF x5ec0^.kind
-    CASE %31 THEN p2d5e('R', x5ec0^.f4)
-    CASE %30 THEN p2d5e('A', x5ec0^.f4)
+    CASE %31 THEN outputlocntr('R', x5ec0^.f4)
+    CASE %30 THEN outputlocntr('A', x5ec0^.f4)
     CASE %32 THEN
       x5ebe := TRUE
       forceflg := 0
-      p8044
+      sectioncheck
       putlistbyte(%32, BYTE x5ec0^.f4)
-      p6128(%32, x5ec0^.b6, BYTE x5ec0^.f4)
+      oputldbyte(%32, x5ec0^.b6, BYTE x5ec0^.f4)
     CASE %34 THEN
       x5ebe := TRUE
       forceflg := 0
-      p8044
+      sectioncheck
       putlistword(%34, x5ec0^.f4)
-      p6182(%34, x5ec0^.b6, x5ec0^.f4)
+      oputldword(%34, x5ec0^.b6, x5ec0^.f4)
     CASE %36 THEN
       x5ebe := TRUE
       forceflg := 0
-      p8044
+      sectioncheck
       putlistlong(%36, x5ec0^.f2, x5ec0^.f4)
-      p631a(%36, 0, x5ec0^.f2, x5ec0^.f4)
+      oputldlong(%36, 0, x5ec0^.f2, x5ec0^.f4)
     ELSE
       forcelocntr
-      p2e10(%FE)
+      saverror(%FE)
     FI
   END getinitag
 
@@ -297,7 +297,7 @@ GLOBAL
         forcelocntr
         IF x5ec3 = %15 THEN x5ebc := getifileword FI
         IF newline = 0 THEN
-          IF x5ebe = TRUE ANDIF bexflag = 0 THEN p7886(1) FI
+          IF x5ebe = TRUE ANDIF bexflag = 0 THEN listcr(1) FI
           x5ebc -= 1
           IF errflg = TRUE THEN
             listerrors
@@ -310,15 +310,15 @@ GLOBAL
           IF WORD onelncount > x5ebc THEN
             onelncount -= BYTE x5ebc
           ELSE
-            p797c(x5ebc - WORD onelncount)
+            listline(x5ebc - WORD onelncount)
             onelineflag := 0
             onelncount := 0
           FI
         ELSE
           IF x5ec3 = %15 THEN
-            p797c(x5ebc)
+            listline(x5ebc)
           ELSE
-            p797c(1)
+            listline(1)
             onelineflag := TRUE
             onelncount += 1
           FI
@@ -331,10 +331,10 @@ GLOBAL
         savflg := TRUE
         savlocntr := w
       CASE %16 THEN
-        p8044
+        sectioncheck
         forcelocntr
         w := getifileword
-        p2e96(w)
+        instructiontag(w)
         IF endseg = TRUE THEN
           endseg := 0
           oputendmod
@@ -342,9 +342,9 @@ GLOBAL
         FI
       CASE %27 THEN
         w := transjprinst
-        p8044
+        sectioncheck
         forcelocntr
-        p2e96(w)
+        instructiontag(w)
         IF endseg = TRUE THEN
           endseg := 0
           oputendmod
@@ -382,29 +382,29 @@ GLOBAL
       CASE %0C THEN oputmess
       CASE %1D THEN
         x5ebe := TRUE
-        p8044
+        sectioncheck
         getoperand(0)
         bvalflg := TRUE
         p518c(0)
         bvalflg := 0
       CASE %1E THEN
         x5ebe := TRUE
-        p8044
+        sectioncheck
         getoperand(0)
-        p5258(0)
+        getwordfield(0)
       CASE %1F THEN
         x5ebe := TRUE
-        p8044
+        sectioncheck
         getoperand(0)
         p5398(0)
       CASE %41 THEN
         x5ebe := TRUE
-        p8044
+        sectioncheck
         x5ec3 := getifilebyte
         n := getifilebyte
         DO
           n := getifilebyte
-          p6128(%32, 0, n)
+          oputldbyte(%32, 0, n)
           putlistbyte(%32, n)
           x5ec3 -= 1
           IF x5ec3 = 0 THEN EXIT FI

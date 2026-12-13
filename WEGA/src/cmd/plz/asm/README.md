@@ -53,7 +53,7 @@ two runs of CASE tables is the start of the next module.
 | 0x98b4..0x9f5a | 0x62b4..0x6306 | inits.p (types, sections, initial values of scalars) | equal |
 | 0x9f5a..0xa44a | 0x6306..0x6352 | arrinit.p (initial values of strings and arrays) | equal |
 | 0xa44a..0xb552 | 0x6352..0x6472 | ctrl.p (directives, structured statements) | equal |
-| 0xb552..0xb56a | 0x6472..0x6d00 | ov1end.p (p2main and ovend2 empty, the rest of the data) | equal |
+| 0xb552..0xb56a | 0x6472..0x6d00 | ov1end.p (p2main and finishobj empty, the rest of the data) | equal |
 
 The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v20.a and
 the modules in the order of the table, then `strip`, gives /bin/as byte for byte (the Makefile). asov.c needs ccv0z: the
@@ -74,15 +74,15 @@ Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but 
 | 0x341e..0x373c | - | pass2b.p (pass2, the error iputeols, the jump opcodes) | equal |
 | 0x373c..0x47f0 | 0x5f76..0x6176 | opnd2.p (the operands, the open expressions) | equal |
 | 0x47f0..0x5efa | 0x6176..0x63de | enc2.p (the encoding of an asminstruction: bit fields, operands, the forms of optab) | equal |
-| 0x5efa..0x7682 (as2) | 0x63de..0x65ea | aout2.p (a.out output: object and relocation buffers, relocation records, symbol and segment tables, plineb) | 35 of 36 equal; p65c6 open (below) |
+| 0x5efa..0x7682 (as2) | 0x63de..0x65ea | aout2.p (a.out output: object and relocation buffers, relocation records, symbol and segment tables, plineb) | 35 of 36 equal; oseek open (below) |
 | 0x7682..0x7dc2 (as2) | 0x65ea..0x660e | list2.p (the files of pass 2 opened, the listing) | equal |
 | 0x7dc2..0x8108 (as2) | 0x660e..0x669a | io2.p (the I/O of pass 2: errors, get, put, seek, the intermediate file, the listing buffer) | equal |
 | 0x8108..0x8116 (as2) | 0x669a..0x6700 | ov2end.p (pass1 empty, the rest of the data) | equal |
 | 0x5efa..0x69f6 (asz2) | 0x63de..0x67ba | zobj2.p (zobj output: runs of bytes and words, relocation items, symbols, the head) | equal |
-| 0x69f6..0x712c (asz2) | 0x67ba..0x67de | listz.p (list2.p but p7682: no relocation file) | equal |
+| 0x69f6..0x712c (asz2) | 0x67ba..0x67de | listz.p (list2.p but inip2f: no relocation file) | equal |
 | 0x712c..0x7480 (asz2) | 0x67de..0x6900 | io2.p, ov2end.p as in as2 | equal |
 
-The link of as2 (2026-12-13: the resident objects of /bin/as, then p2main.o .. ov2end.o) gives the text of /lib/as2 but 3 bytes (p65c6, below) and the data of /lib/as2d but the 22 bytes of the
+The link of as2 (2026-12-13: the resident objects of /bin/as, then p2main.o .. ov2end.o) gives the text of /lib/as2 but 3 bytes (oseek, below) and the data of /lib/as2d but the 22 bytes of the
 version line (as2d has `COPYRIGHT by 87wega3.2 . 19`, /bin/as dots there; step 3.3). The text ends at 0x8116 and is
 filled with zeros to 0x8200 by ld. asz2 links the same way with zobj2.o and listz.o for aout2.o and list2.o: its text
 equals /lib/asz2 to its end at 0x7480 (the original is filled with zeros to 0x7600, our ld to 0x7500), the data
@@ -90,7 +90,7 @@ equal /lib/asz2d but the version line. The procedures of zobj2.p the other modul
 
 Names of procedures and variables of pass 2 not written yet are their addresses (pADDR, xADDR).
 
-Open: p65c6 (aout2.p) computes the offset of the code behind the segment table as `ldb rl7,nextsect; xorb rh7,rh7;
+Open: oseek (aout2.p) computes the offset of the code behind the segment table as `ldb rl7,nextsect; xorb rh7,rh7;
 ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6; addb rl7,#%18`. The nearest form found, `WORD (BYTE (WORD nextsect * WORD
 (BYTE SIZEOF SEG)) + %18)`, gives `ld r6,#%0010` for the `ldb` (same length; `nextsect * 16` gives sllb, `BYTE 16`
 and `SIZEOF` load it first, a BYTE variable loads it from memory).
@@ -113,7 +113,7 @@ with zeros to a multiple of 512, the bss kept) and the data file (the data only)
 start.s) and have no symbols. No tool of WEGA or of its cross package does that split; u8as2 and u8as2d of the cross
 package (the U881 assembler, built the same way) carry one symbol table, so they come from one link too. The resident
 data of the data files take version2.s: WEGA patched the copyright line there to `COPYRIGHT by 87wega3.2 .` (dots in
-/bin/as). /lib/as2d, /lib/asz2 and /lib/asz2d are byte-identical, /lib/as2 differs in the 3 bytes of p65c6 (above).
+/bin/as). /lib/as2d, /lib/asz2 and /lib/asz2d are byte-identical, /lib/as2 differs in the 3 bytes of oseek (above).
 
 ## Not yet
 

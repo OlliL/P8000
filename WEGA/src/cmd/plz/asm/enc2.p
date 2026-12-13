@@ -1,6 +1,6 @@
 ! enc2.p: /lib/as2 and /lib/asz2 0x47f0..0x5efa (PLZ/SYS), the fourth module of the overlay of pass 2, with its data
   0x6176..0x63de: the encoding of an asminstruction: its word built from bit fields (collectbits, collectopcode), the operands by
-  their kind (p4ca2, p518c, p5258, p5398), the forms of optab (p5664), the code of a line (p5c16). !
+  their kind (p4ca2, p518c, getwordfield, p5398), the forms of optab (p5664), the code of a line (translateinstr). !
 
 enc2 MODULE
 
@@ -21,16 +21,16 @@ TYPE
 EXTERNAL
   shift PROCEDURE (WORD INTEGER) RETURNS (WORD)
   shiftr PROCEDURE (WORD INTEGER) RETURNS (WORD)
-  p2e10 PROCEDURE (BYTE)
-  p6128 PROCEDURE (BYTE BYTE BYTE)
+  saverror PROCEDURE (BYTE)
+  oputldbyte PROCEDURE (BYTE BYTE BYTE)
   putlistbyte PROCEDURE (BYTE BYTE)
   putlistword PROCEDURE (BYTE WORD)
-  p6182 PROCEDURE (BYTE BYTE WORD)
+  oputldword PROCEDURE (BYTE BYTE WORD)
   putlistlong PROCEDURE (BYTE WORD WORD)
-  p631a PROCEDURE (BYTE BYTE WORD WORD)
-  p63aa PROCEDURE (BYTE BYTE WORD)
-  p61e8 PROCEDURE (BYTE WORD WORD)
-  p8094 PROCEDURE (WORD) RETURNS (WORD)
+  oputldlong PROCEDURE (BYTE BYTE WORD WORD)
+  oputsaddr PROCEDURE (BYTE BYTE WORD)
+  oputexref PROCEDURE (BYTE WORD WORD)
+  outputcheck PROCEDURE (WORD) RETURNS (WORD)
   getnonabsolutebyte PROCEDURE (PREC)
   segmode BYTE
   instrerrflg BYTE
@@ -53,35 +53,35 @@ GLOBAL
   x617a BYTE
   x617c PREC
   x617e BYTE
-  x6180 POPE
+  opcodtabptr POPE
 
 GLOBAL
   ofilerr PROCEDURE (c BYTE)
   ENTRY
     IF c
-    CASE 8 %54 %E2 %E3 %E4 THEN p2e10(c)
+    CASE 8 %54 %E2 %E3 %E4 THEN saverror(c)
     ELSE
-      p2e10(%FD)
+      saverror(%FD)
     FI
   END ofilerr
 
   formaterror PROCEDURE
   ENTRY
     instrerrflg := TRUE
-    p2e10(%FF)
+    saverror(%FF)
     bitcount := %0F
   END formaterror
 
   ifilerror PROCEDURE
   ENTRY
     instrerrflg := TRUE
-    p2e10(%FE)
+    saverror(%FE)
   END ifilerror
 
   operror PROCEDURE
   ENTRY
     instrerrflg := TRUE
-    p2e10(%5C)
+    saverror(%5C)
   END operror
 
   collectbits PROCEDURE (v WORD, n BYTE)
@@ -93,7 +93,7 @@ GLOBAL
       x6178 := x6178 OR v
       bitcount := bitcount - n
     FI
-    x6178 := p8094(x6178)
+    x6178 := outputcheck(x6178)
   END collectbits
 
   collectopcode PROCEDURE (v WORD, k BYTE)
@@ -101,7 +101,7 @@ GLOBAL
     IF k
     CASE 1 THEN
       IF bvalflg = TRUE THEN
-        p6128(%32, 0, BYTE v)
+        oputldbyte(%32, 0, BYTE v)
         putlistbyte(%32, BYTE v)
         RETURN
       FI
@@ -123,10 +123,10 @@ GLOBAL
       x6178 := x6178 OR v
       bitcount -= 4
     FI
-    x6178 := p8094(x6178)
+    x6178 := outputcheck(x6178)
   END collectopcode
 
-  p49e2 PROCEDURE (k BYTE)
+  getnibfield PROCEDURE (k BYTE)
   LOCAL
     v WORD
   ENTRY
@@ -138,23 +138,23 @@ GLOBAL
     v := offsetpart[k].f4
     IF v AND %FFF0 <> 0 THEN
       instrerrflg := TRUE
-      p2e10(%78)
+      saverror(%78)
       v := 0
     FI
     collectopcode(v, 2)
-  END p49e2
+  END getnibfield
 
-  p4a60 PROCEDURE (a WORD, m WORD)
+  rangecheck PROCEDURE (a WORD, m WORD)
   ENTRY
     IF a <> 0 ANDIF a XOR m <> 0 THEN
       instrerrflg := TRUE
-      p2e10(%78)
+      saverror(%78)
     FI
-  END p4a60
+  END rangecheck
 
   p4aa0 PROCEDURE (q PREC)
   ENTRY
-    p4a60(shiftr(q^.f4, 8), %FF)
+    rangecheck(shiftr(q^.f4, 8), %FF)
   END p4aa0
 
   p4ad2 PROCEDURE (a BYTE, b BYTE, c BYTE, d BYTE) RETURNS (ok BYTE)
@@ -163,32 +163,32 @@ GLOBAL
     IF d
     CASE %20 THEN
       IF (a <> %3D ORIF c = TRUE) ANDIF b <> %3A THEN
-        p2e10(%5D)
+        saverror(%5D)
         instrerrflg := TRUE
-        p6128(%32, %FF, %FF)
+        oputldbyte(%32, %FF, %FF)
         putlistbyte(%32, %FF)
         ok := 0
       FI
     CASE %21 THEN
       IF a = %3C ANDIF c = TRUE ANDIF b <> %3A THEN
-        p2e10(%5D)
+        saverror(%5D)
         instrerrflg := TRUE
         putlistword(%34, %FFFF)
-        p6182(%34, %FF, %FFFF)
+        oputldword(%34, %FF, %FFFF)
         ok := 0
       FI
     CASE %22 THEN
       IF (a <> %3C ANDIF a <> %38) ORIF c <> TRUE THEN
         operror
         putlistlong(%36, %FFFF, %FFFF)
-        p631a(%36, 0, %FFFF, %FFFF)
+        oputldlong(%36, 0, %FFFF, %FFFF)
         ok := 0
       FI
     CASE %25 THEN
       IF c <> TRUE THEN
         operror
         putlistlong(%36, %FFFF, %FFFF)
-        p63aa(1, %FF, %FFFF)
+        oputsaddr(1, %FF, %FFFF)
       FI
     FI
   END p4ad2
@@ -200,7 +200,7 @@ GLOBAL
     CASE %4A THEN x6176 := x6176 OR %40
     CASE %49 THEN x6176 := x6176 OR %10
     FI
-    p61e8(x6176, q^.f8, q^.f4)
+    oputexref(x6176, q^.f8, q^.f4)
   END p4c1a
 
   p4ca2 PROCEDURE (k BYTE, cl BYTE)
@@ -216,7 +216,7 @@ GLOBAL
       IF operandtype[k]
       CASE %3B THEN
         IF x617c^.kind = %36 THEN
-          p631a(%36, 0, x617c^.f2, v)
+          oputldlong(%36, 0, x617c^.f2, v)
           putlistlong(%36, x617c^.f2, v)
         ELSE
           operror
@@ -236,26 +236,26 @@ GLOBAL
         CASE %35 THEN
           IF x617c^.bc
           CASE %4A THEN
-            p63aa(2, s, 0)
+            oputsaddr(2, s, 0)
             putlistword(%24, a)
           CASE %49 THEN
-            p63aa(4, s, v)
+            oputsaddr(4, s, v)
             putlistword(%35, v)
           ELSE
-            p63aa(0, s, v)
+            oputsaddr(0, s, v)
             putlistword(%24, a)
             putlistword(%35, v)
           FI
         CASE %34 %38 THEN
           IF x617c^.bc
           CASE %4A THEN
-            p63aa(3, s, 0)
+            oputsaddr(3, s, 0)
             putlistword(%24, a)
           CASE %49 THEN
-            p63aa(5, 0, v)
+            oputsaddr(5, 0, v)
             putlistword(%34, v)
           CASE %FF THEN
-            p63aa(1, s, v)
+            oputsaddr(1, s, v)
             putlistword(%24, a)
             putlistword(%34, v)
           ELSE
@@ -265,18 +265,18 @@ GLOBAL
           IF x617c^.bc <> TRUE THEN
             operror
           ELSE
-            p631a(%36, 0, a, v)
+            oputldlong(%36, 0, a, v)
             putlistword(%34, a)
             putlistword(%34, v)
           FI
         CASE %3A THEN
           IF cl
           CASE %20 THEN
-            p4a60(shiftr(v, 7), %1FF)
-            IF instrerrflg <> 0 THEN p2e10(%5E) FI
+            rangecheck(shiftr(v, 7), %1FF)
+            IF instrerrflg <> 0 THEN saverror(%5E) FI
             collectopcode(v, 1)
           CASE %21 THEN
-            p6182(%34, 0, v)
+            oputldword(%34, 0, v)
             putlistword(%34, v)
           ELSE
             operror
@@ -290,26 +290,26 @@ GLOBAL
         CASE %35 THEN
           IF x617c^.bc
           CASE %4A THEN
-            p63aa(8, s, 0)
+            oputsaddr(8, s, 0)
             putlistbyte(%24, s)
           CASE %49 THEN
-            p63aa(%0A, 0, v)
+            oputsaddr(%0A, 0, v)
             putlistbyte(%33, BYTE v)
           ELSE
-            p63aa(6, s, v)
+            oputsaddr(6, s, v)
             putlistbyte(%24, s)
             putlistbyte(%33, BYTE v)
           FI
         CASE %34 %38 THEN
           IF x617c^.kind
           CASE %4A THEN
-            p63aa(9, s, 0)
+            oputsaddr(9, s, 0)
             putlistbyte(%24, s)
           CASE %49 THEN
-            p63aa(%0B, 0, v)
+            oputsaddr(%0B, 0, v)
             putlistbyte(%32, BYTE v)
           CASE %FF THEN
-            p63aa(7, s, v)
+            oputsaddr(7, s, v)
             putlistbyte(%24, s)
             putlistbyte(%32, BYTE v)
           ELSE
@@ -319,7 +319,7 @@ GLOBAL
           IF x617c^.bc <> TRUE THEN
             operror
           ELSE
-            p63aa(7, s, v)
+            oputsaddr(7, s, v)
             putlistbyte(%32, s)
             putlistbyte(%32, BYTE v)
           FI
@@ -340,8 +340,8 @@ GLOBAL
         p4aa0(x617c)
         collectopcode(x617c^.f4, 1)
       CASE %3A THEN
-        p4a60(shiftr(x617c^.f4, 7), %1FF)
-        IF instrerrflg = TRUE THEN p2e10(%5E) FI
+        rangecheck(shiftr(x617c^.f4, 7), %1FF)
+        IF instrerrflg = TRUE THEN saverror(%5E) FI
         collectopcode(x617c^.f4, 1)
       ELSE
         getnonabsolutebyte(x617c)
@@ -349,7 +349,7 @@ GLOBAL
     FI
   END p518c
 
-  p5258 PROCEDURE (k BYTE)
+  getwordfield PROCEDURE (k BYTE)
   ENTRY
     IF operandtype[k] <> %3B THEN
       IF segmode = TRUE THEN p4ca2(k, %21) ELSE operror FI
@@ -364,17 +364,17 @@ GLOBAL
         FI
         IF x617c^.kind
         CASE %34 %35 THEN
-          p6182(x617c^.kind, x617c^.b6, x617c^.f4)
+          oputldword(x617c^.kind, x617c^.b6, x617c^.f4)
           putlistword(x617c^.kind, x617c^.f4)
         CASE %23 THEN
-          p61e8(%23, x617c^.f8, x617c^.f4)
+          oputexref(%23, x617c^.f8, x617c^.f4)
           putlistword(%23, x617c^.f8)
         ELSE
           operror
         FI
       FI
     FI
-  END p5258
+  END getwordfield
 
   p5398 PROCEDURE (k BYTE)
   LOCAL
@@ -406,13 +406,13 @@ GLOBAL
           lo := %FFFF
           instrerrflg := 0
         FI
-        p631a(x617c^.kind, x617c^.b6, hi, lo)
+        oputldlong(x617c^.kind, x617c^.b6, hi, lo)
         putlistlong(m, hi, lo)
       FI
     FI
     IF instrerrflg = TRUE THEN
       instrerrflg := 0
-      p631a(%36, 0, %FFFF, %FFFF)
+      oputldlong(%36, 0, %FFFF, %FFFF)
       putlistlong(m, %FFFF, %FFFF)
     FI
   END p5398
@@ -422,7 +422,7 @@ GLOBAL
     n BYTE
   ENTRY
     n := x617a - %23
-    IF segmode = 0 THEN p5258(n) ELSE p4ca2(n, %25) FI
+    IF segmode = 0 THEN getwordfield(n) ELSE p4ca2(n, %25) FI
   END p54f8
 
   p552e PROCEDURE
@@ -486,30 +486,30 @@ GLOBAL
     b WORD
   ENTRY
     IF x617a
-    CASE %0F %10 %11 %12 %13 THEN p49e2(x617a - 15)
+    CASE %0F %10 %11 %12 %13 THEN getnibfield(x617a - 15)
     CASE %42 THEN
       x617a := x617a - %42 + 1
       IF offsetpart[x617a].f4 AND %FF > 7 THEN
         instrerrflg := TRUE
-        p2e10(%5D)
+        saverror(%5D)
       FI
-      p49e2(x617a)
+      getnibfield(x617a)
     CASE %40 %41 THEN
       x617a := x617a - %40 + 1
       IF offsetpart[x617a].f4 > 7 THEN
         instrerrflg := TRUE
-        p2e10(%5D)
+        saverror(%5D)
       FI
-      p49e2(x617a)
+      getnibfield(x617a)
     CASE %16 %17 %18 THEN
       x617a := x617a - (%16 - 1)
       offsetpart[x617a].f4 -= 1
-      p49e2(x617a)
+      getnibfield(x617a)
     CASE %19 %1A THEN
       x617a := x617a - (%19 - 2)
       offsetpart[x617a].f4 := offsetpart[x617a].f4 * 5
       offsetpart[x617a].f4 -= 1
-      p49e2(x617a)
+      getnibfield(x617a)
     CASE %0A THEN collectopcode(0, 2)
     CASE %0B THEN collectopcode(15, 2)
     CASE %0C THEN collectopcode(14, 2)
@@ -521,7 +521,7 @@ GLOBAL
     CASE %20 %21 %22 THEN
       IF bitcount <> %0F THEN formaterror FI
       x617a := x617a - %20
-      p5258(x617a)
+      getwordfield(x617a)
     CASE %23 %24 %25 THEN p54f8
     CASE %27 %28 THEN
       x617a := x617a - %26
@@ -529,15 +529,15 @@ GLOBAL
     CASE %38 THEN collectbits(0, 1)
     CASE %39 THEN collectbits(1, 1)
     CASE %3F THEN
-      p6182(%34, 0, 1)
+      oputldword(%34, 0, 1)
       putlistword(%34, 1)
     ELSE
       a := offsetpart[0].f4
       b := offsetpart[1].f4
       IF x617a
       CASE %29 THEN
-        p4a60(shiftr(a, 11), %1F)
-        IF instrerrflg = TRUE THEN p2e10(%5E) FI
+        rangecheck(shiftr(a, 11), %1F)
+        IF instrerrflg = TRUE THEN saverror(%5E) FI
         collectopcode(shiftr(a, 8), 2)
         collectopcode(a, 1)
       CASE %2A THEN collectbits(NOT a AND 3, 2)
@@ -552,16 +552,16 @@ GLOBAL
         FI
         IF b < 0 ORIF b > lim THEN
           instrerrflg := TRUE
-          p2e10(%5D)
+          saverror(%5D)
         FI
         IF x617a >= %35 THEN b := - b FI
-        p6182(%34, 0, b)
+        oputldword(%34, 0, b)
         putlistword(%34, b)
       CASE %34 THEN collectbits(- b AND 7, 3)
       CASE %31 THEN
         IF b AND %FF80 <> 0 THEN
           instrerrflg := TRUE
-          p2e10(%5E)
+          saverror(%5E)
         FI
         collectbits(b AND %7F, 7)
       CASE %32 THEN collectbits(b AND %7FFF, %0F)
@@ -569,7 +569,7 @@ GLOBAL
         b -= 1
         IF b AND %FFFE <> 0 THEN
           instrerrflg := TRUE
-          p2e10(%5D)
+          saverror(%5D)
         FI
         collectbits(b, 1)
       CASE %3B THEN collectbits(a OR b, 4)
@@ -582,7 +582,7 @@ GLOBAL
     FI
   END p5664
 
-  p5a9e PROCEDURE
+  assembleinstr PROCEDURE
   LOCAL
     opw WORD
     sh INTEGER
@@ -590,8 +590,8 @@ GLOBAL
   ENTRY
     x617e := 0
     x6178 := 0
-    opw := x6180^.a
-    f := x6180^.cl
+    opw := opcodtabptr^.a
+    f := opcodtabptr^.cl
     DO
       x617a := x5b8c[f][x617e]
       IF x617a
@@ -602,7 +602,7 @@ GLOBAL
       CASE 9 THEN
         IF bitcount <> %0F THEN formaterror FI
         bitcount := %FF
-        x6178 := p8094(opw)
+        x6178 := outputcheck(opw)
       CASE 1 THEN collectopcode(shiftr(opw, 8), 1)
       CASE 2 3 THEN
         IF x617a = 2 THEN sh := %0C ELSE sh := 4 FI
@@ -618,9 +618,9 @@ GLOBAL
       x617e += 1
       IF x617e = 5 THEN EXIT FI
     OD
-  END p5a9e
+  END assembleinstr
 
-  p5c16 PROCEDURE (ix WORD)
+  translateinstr PROCEDURE (ix WORD)
   LOCAL
     v INTEGER
     base INTEGER
@@ -628,16 +628,16 @@ GLOBAL
     fm BYTE
   ENTRY
     IF ix = 0 THEN
-      p631a(%36, 0, %FFFF, %FFFF)
+      oputldlong(%36, 0, %FFFF, %FFFF)
       putlistword(%34, %FFFF)
       putlistword(%34, %FFFF)
       RETURN
     FI
-    x6180 := #optab[ix]
+    opcodtabptr := #optab[ix]
     x617e := 0
     j := 0
     instrerrflg := 0
-    fm := x6180^.form
+    fm := opcodtabptr^.form
     DO
       IF opcls[fm][j]
       CASE %12 THEN EXIT
@@ -658,23 +658,23 @@ GLOBAL
         CASE %32 %34 %36 THEN
           IF addrmode = 'R' THEN
             instrerrflg := TRUE
-            p2e10(%5E)
+            saverror(%5E)
           FI
         CASE %33 %35 THEN
           IF addrmode = 'A' THEN
             instrerrflg := TRUE
-            p2e10(%5E)
+            saverror(%5E)
           FI
         CASE %23 THEN
           instrerrflg := TRUE
-          p2e10(%5E)
+          saverror(%5E)
         FI
         IF offsetpart[x617e].b6 <> currentsection ANDIF offsetpart[x617e].b6 <> TRUE THEN
           instrerrflg := TRUE
-          p2e10(%5E)
+          saverror(%5E)
         FI
         v := INTEGER offsetpart[x617e].f4
-        base := INTEGER (WORD sizetable[x6180^.cl] + locntr)
+        base := INTEGER (WORD sizetable[opcodtabptr^.cl] + locntr)
         IF opcls[fm][j]
         CASE 9 THEN v := (v - base) / 2
         CASE %0B THEN v := (base - v) / 2
@@ -698,10 +698,10 @@ GLOBAL
       IF j = 2 THEN EXIT FI
       IF x617e >= 5 THEN
         instrerrflg := TRUE
-        p2e10(%FF)
+        saverror(%FF)
         EXIT
       FI
     OD
-    p5a9e
-  END p5c16
+    assembleinstr
+  END translateinstr
 END enc2

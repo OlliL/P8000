@@ -1,5 +1,5 @@
 ! pass2b.p: /lib/as2 and /lib/asz2 0x341e..0x373c (PLZ/SYS), the first module of the overlay of pass 2, with the
-  global data of pass 2 0x59f4..0x5f76: p2main (the order of pass 2, the summary of the errors), ovend2 (the rest of
+  global data of pass 2 0x59f4..0x5f76: p2main (the order of pass 2, the summary of the errors), finishobj (the rest of
   the object buffer), the main loop over the records of the intermediate file, the error iputeols of the listing. !
 
 pass2b MODULE
@@ -28,26 +28,26 @@ EXTERNAL
   putdec PROCEDURE (BYTE INTEGER)
   puthex PROCEDURE (BYTE WORD)
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  p7682 PROCEDURE
-  p80f6 PROCEDURE
+  inip2f PROCEDURE
+  listinit PROCEDURE
   listerrors PROCEDURE
   oputlocnt PROCEDURE (BYTE WORD)
-  p7b24 PROCEDURE
-  p5c16 PROCEDURE (WORD)
-  p7886 PROCEDURE (WORD)
-  p7b7a PROCEDURE
+  listlocntr PROCEDURE
+  translateinstr PROCEDURE (WORD)
+  listcr PROCEDURE (WORD)
+  nextline PROCEDURE
   getifilebyte PROCEDURE RETURNS (BYTE)
   getifileword PROCEDURE RETURNS (WORD)
   initop PROCEDURE (PREC)
   gettag PROCEDURE (BYTE PREC) RETURNS (BYTE)
-  p8044 PROCEDURE
+  sectioncheck PROCEDURE
   putlistbyte PROCEDURE (BYTE BYTE)
-  p6128 PROCEDURE (BYTE BYTE BYTE)
+  oputldbyte PROCEDURE (BYTE BYTE BYTE)
   putlistword PROCEDURE (BYTE WORD)
-  p6182 PROCEDURE (BYTE WORD BYTE)
+  oputldword PROCEDURE (BYTE WORD BYTE)
   putlistlong PROCEDURE (BYTE WORD WORD)
-  p631a PROCEDURE (BYTE BYTE WORD WORD)
-  p797c PROCEDURE (WORD)
+  oputldlong PROCEDURE (BYTE BYTE WORD WORD)
+  listline PROCEDURE (WORD)
   oputendmod PROCEDURE
   dumpinit PROCEDURE
   findsymbol PROCEDURE (WORD) RETURNS (PREC)
@@ -55,11 +55,11 @@ EXTERNAL
   oputmess PROCEDURE
   getoperand PROCEDURE (BYTE)
   p518c PROCEDURE (BYTE)
-  p5258 PROCEDURE (BYTE)
+  getwordfield PROCEDURE (BYTE)
   p5398 PROCEDURE (BYTE)
   oputrep PROCEDURE (BYTE)
-  p7718 PROCEDURE (BYTE)
-  p7572 PROCEDURE
+  listch PROCEDURE (BYTE)
+  oputmod PROCEDURE
   oputsyms PROCEDURE
   flushlfile PROCEDURE
   listdecword PROCEDURE (WORD BYTE)
@@ -78,7 +78,7 @@ EXTERNAL
   shorttable ARRAY [4 BYTE]
   verbose BYTE
   translate PROCEDURE
-  p2e10 PROCEDURE (BYTE)
+  saverror PROCEDURE (BYTE)
   objcount WORD
   locntr WORD
   listcol BYTE
@@ -101,21 +101,21 @@ GLOBAL
     ifilecount := 0
     objcount := 0
     IF mlist <> 0 ORIF print <> 0 THEN readiline := TRUE ELSE readiline := 0 FI
-    p7886(2)
+    listcr(2)
     x5ec4 := 0
     DO
-      p7718(plineb[x5ec4])
+      listch(plineb[x5ec4])
       IF plineb[x5ec4] = CR THEN EXIT FI
       x5ec4 += 1
     OD
     x5ec4 := 0
     DO
-      p7718(x5ec5[x5ec4])
+      listch(x5ec5[x5ec4])
       x5ec4 += 1
       IF x5ec4 = 42 THEN EXIT FI
     OD
     listcol := 0
-    p7572
+    oputmod
     oputsyms
     locntr := 0
     savlocntr := 0
@@ -137,26 +137,26 @@ GLOBAL
       f := 0
     FI
     ERRCNT += 1
-    IF readiline = 0 THEN p797c(%FFFF) FI
+    IF readiline = 0 THEN listline(%FFFF) FI
     IF print = 0 ORIF f = TRUE THEN
       i := 0
       DO
         IF i >= lastline THEN EXIT FI
         putch(2, plineb[i])
-        IF f = TRUE THEN p7718(plineb[i]) FI
+        IF f = TRUE THEN listch(plineb[i]) FI
         i += 1
       OD
     FI
     i := 0
     DO
-      p7718(x5ef7[i])
+      listch(x5ef7[i])
       IF print = 0 THEN putch(2, x5ef7[i]) FI
       i += 1
       IF i = 24 THEN EXIT FI
     OD
     listdecword(WORD code, TRUE)
     IF code = TRUE ORIF pcprnt <> 0 THEN
-      p7718('/')
+      listch('/')
       listword(line)
     FI
     IF print = 0 THEN
@@ -167,7 +167,7 @@ GLOBAL
       FI
       putch(2, CR)
     FI
-    p7886(1)
+    listcr(1)
     IF f = TRUE THEN listflag := 0 FI
     errflg := 0
   END outputerrpc
@@ -201,6 +201,6 @@ GLOBAL
   expressionerror PROCEDURE
   ENTRY
     instrerrflg := TRUE
-    p2e10(%6E)
+    saverror(%6E)
   END expressionerror
 END pass2b

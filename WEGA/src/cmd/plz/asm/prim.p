@@ -16,7 +16,7 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   error PROCEDURE (BYTE)
   eolerror PROCEDURE (BYTE)
   advance PROCEDURE
@@ -107,10 +107,10 @@ GLOBAL
     OD
     p := symaddr(t)
     IF ind <> 0 THEN
-      r := tsize(p^.vlo, f)
+      r := getsize(p^.vlo, f)
     ELSE
       IF p^.kind = %78 THEN p := symaddr(p^.vlo) FI
-      r := tsize(p^.vhi, f)
+      r := getsize(p^.vhi, f)
     FI
   END typeof
 

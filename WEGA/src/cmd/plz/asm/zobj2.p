@@ -19,7 +19,7 @@ TYPE
   PNR ^NR
 
 EXTERNAL
-  align PROCEDURE (WORD) RETURNS (WORD)
+  fixsecsize PROCEDURE (WORD) RETURNS (WORD)
   ofilerr PROCEDURE (BYTE)
   findsym2 PROCEDURE (WORD) RETURNS (PSYM)
   getifilebyte PROCEDURE RETURNS (BYTE)
@@ -34,7 +34,7 @@ EXTERNAL
   objcount WORD
 
 GLOBAL
-  x63de WORD
+  osymcnt WORD
   bssoffset WORD
   bssiz BYTE
   x63e4 PNR
@@ -108,7 +108,7 @@ GLOBAL
     x66ef := k
   END pz6010
 
-  p6128 PROCEDURE (op BYTE, s BYTE, c BYTE)
+  oputldbyte PROCEDURE (op BYTE, s BYTE, c BYTE)
   ENTRY
     IF op
     CASE %32 THEN
@@ -133,9 +133,9 @@ GLOBAL
     ELSE
       ofilerr(1)
     FI
-  END p6128
+  END oputldbyte
 
-  p6182 PROCEDURE (op BYTE, s BYTE, w WORD)
+  oputldword PROCEDURE (op BYTE, s BYTE, w WORD)
   ENTRY
     IF op
     CASE %34 THEN
@@ -168,9 +168,9 @@ GLOBAL
     ELSE
       ofilerr(3)
     FI
-  END p6182
+  END oputldword
 
-  p61e8 PROCEDURE (op BYTE, hi WORD, lo WORD)
+  oputexref PROCEDURE (op BYTE, hi WORD, lo WORD)
   ENTRY
     pz6010(%23)
     IF op AND %80 <> 0 THEN pz5efa('H') FI
@@ -189,9 +189,9 @@ GLOBAL
     FI
     pz5efa('#')
     pz5f4a(lo)
-  END p61e8
+  END oputexref
 
-  p631a PROCEDURE (op BYTE, s BYTE, a WORD, b WORD)
+  oputldlong PROCEDURE (op BYTE, s BYTE, a WORD, b WORD)
   ENTRY
     pz6010(op)
     IF op
@@ -200,8 +200,8 @@ GLOBAL
       pz5efa('B')
       pz5efa(s)
     CASE %23 THEN
-      p6182(%34, 0, 0)
-      p61e8(%23, a, b)
+      oputldword(%34, 0, 0)
+      oputexref(%23, a, b)
       RETURN
     ELSE
       ofilerr(2)
@@ -209,9 +209,9 @@ GLOBAL
     pz5efa('"')
     pz5f4a(a)
     pz5f4a(b)
-  END p631a
+  END oputldlong
 
-  p63aa PROCEDURE (k BYTE, s BYTE, v WORD)
+  oputsaddr PROCEDURE (k BYTE, s BYTE, v WORD)
   ENTRY
     pz6010(k)
     IF k
@@ -222,12 +222,12 @@ GLOBAL
     CASE 1 THEN
       pz5efa('$')
       pz5efa(s)
-      p6182(%34, s, v)
+      oputldword(%34, s, v)
     CASE 2 3 THEN
       pz5efa('$')
       pz5efa(s)
-    CASE 4 THEN p6182(%35, s, v)
-    CASE 5 THEN p6182(%34, s, v)
+    CASE 4 THEN oputldword(%35, s, v)
+    CASE 5 THEN oputldword(%34, s, v)
     CASE 6 THEN
       pz5efa('H')
       pz5efa('%%')
@@ -237,17 +237,17 @@ GLOBAL
       pz5efa('H')
       pz5efa('$')
       pz5efa(s)
-    CASE %0A THEN p6128(%33, s, BYTE v)
+    CASE %0A THEN oputldbyte(%33, s, BYTE v)
     CASE 7 THEN
       pz5efa('H')
       pz5efa('$')
       pz5efa(s)
-      p6128(%32, s, BYTE v)
-    CASE %0B THEN p6128(%32, s, BYTE v)
+      oputldbyte(%32, s, BYTE v)
+    CASE %0B THEN oputldbyte(%32, s, BYTE v)
     ELSE
       ofilerr(%0D)
     FI
-  END p63aa
+  END oputsaddr
 
   oputbegsec PROCEDURE (s BYTE)
   ENTRY
@@ -301,7 +301,7 @@ GLOBAL
     codeoffset := #x63e4^.name
   END pz6546
 
-  pz658a PROCEDURE (k BYTE, s BYTE, n WORD) RETURNS (r WORD)
+  oputsym PROCEDURE (k BYTE, s BYTE, n WORD) RETURNS (r WORD)
   ENTRY
     pz6546(n)
     r := 0
@@ -330,9 +330,9 @@ GLOBAL
       ofilerr(%10)
     FI
     pz6508
-  END pz658a
+  END oputsym
 
-  pz66a0 PROCEDURE (k BYTE)
+  scansym PROCEDURE (k BYTE)
   LOCAL
     n WORD
     i WORD
@@ -363,47 +363,47 @@ GLOBAL
           IF k
           CASE %0A THEN
           CASE %0E THEN
-            IF a AND %80 <> 0 THEN x63de += pz658a(%0E, 0, i) FI
+            IF a AND %80 <> 0 THEN osymcnt += oputsym(%0E, 0, i) FI
           CASE 5 THEN
             IF a AND 4 <> 0 ANDIF a AND %10 <> 0 THEN
               IF a AND 1 = 0 THEN
-                x63de += pz658a(5, 0, i)
+                osymcnt += oputsym(5, 0, i)
               ELSE
-                x63de += pz658a(6, 0, i)
+                osymcnt += oputsym(6, 0, i)
               FI
             FI
           CASE 7 THEN
             IF a AND 8 <> 0 ANDIF a AND %20 <> 0 THEN
-              n := pz658a(7, 0, i)
+              n := oputsym(7, 0, i)
               codesiz := findsym2(t)
-              codesiz^.vlo := x63de
-              x63de := x63de + n
+              codesiz^.vlo := osymcnt
+              osymcnt := osymcnt + n
             FI
           FI
         FI
       FI
       i := (WORD len + 8 + 1) / 2 + i
     OD
-  END pz66a0
+  END scansym
 
   oputsyms PROCEDURE
   ENTRY
     bssiz := 0
     IF nextsect > 0 THEN
       DO
-        IF sectab[bssiz].a <> %FFFF THEN x63de += pz658a(4, bssiz, sectab[bssiz].a) FI
+        IF sectab[bssiz].a <> %FFFF THEN osymcnt += oputsym(4, bssiz, sectab[bssiz].a) FI
         bssiz += 1
         IF bssiz = nextsect THEN EXIT FI
       OD
     FI
-    pz66a0(7)
-    pz66a0(5)
+    scansym(7)
+    scansym(5)
   END oputsyms
 
   pz68f0 PROCEDURE (n BYTE, s BYTE)
   ENTRY
     DO
-      dataoffset := align(sectab[s].f)
+      dataoffset := fixsecsize(sectab[s].f)
       sectab[s].f := dataoffset
       bssoffset := bssoffset + dataoffset
       s += 1
@@ -411,7 +411,7 @@ GLOBAL
     OD
   END pz68f0
 
-  p7572 PROCEDURE
+  oputmod PROCEDURE
   ENTRY
     pz68f0(nextsect, 0)
     datasiz := #wtab[0]
@@ -429,7 +429,7 @@ GLOBAL
     pz5efa(%0C)
     pz5efa(1)
     pz5efa(0)
-  END p7572
+  END oputmod
 
   oputendmod PROCEDURE
   ENTRY

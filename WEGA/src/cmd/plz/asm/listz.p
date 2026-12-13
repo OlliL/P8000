@@ -1,5 +1,5 @@
 ! listz.p: /lib/asz2 0x69f6..0x712c (PLZ/SYS), the listing module of asz2, with its data 0x67ba..0x67de: list2.p but
-  p7682 (zobj has no relocation file; fopen with a BYTE mode). !
+  inip2f (zobj has no relocation file; fopen with a BYTE mode). !
 
 listz MODULE
 
@@ -18,11 +18,11 @@ EXTERNAL
   dummy2 PROCEDURE
   outputerrpc PROCEDURE (BYTE WORD)
   ofilerr PROCEDURE (BYTE)
-  p7e30 PROCEDURE (BYTE ^BYTE WORD)
+  readfile PROCEDURE (BYTE ^BYTE WORD)
   putlfilebyte PROCEDURE (BYTE)
   diskeror PROCEDURE (BYTE BYTE)
-  p8050 PROCEDURE
-  p80ea PROCEDURE
+  secwarntest PROCEDURE
+  outputsec PROCEDURE
   plineb ARRAY [48 BYTE]
   lstfnb ARRAY [71 BYTE]
   objfnb ARRAY [73 BYTE]
@@ -58,25 +58,25 @@ GLOBAL
   x65ee WORD
 
 GLOBAL
-  p7682 PROCEDURE
+  inip2f PROCEDURE
   ENTRY
     IF mlist = TRUE THEN fopen(5, #lstfnb[0], 1) FI
     IF obj = TRUE THEN fopen(6, #objfnb[0], 1) FI
     IF ifileflg = TRUE THEN
       IF SEEK(7, 0, 0, 0) <> %80 THEN ofilerr(%0E) FI
-      p7e30(7, #ifilebuf[0], %100)
+      readfile(7, #ifilebuf[0], %100)
     FI
     IF SEEK(4, 0, 0, 0) <> %80 THEN ofilerr(%0C) FI
-  END p7682
+  END inip2f
 
-  p7718 PROCEDURE (c BYTE)
+  listch PROCEDURE (c BYTE)
   ENTRY
     IF listflag = TRUE THEN
       IF mlist = TRUE THEN putlfilebyte(c) FI
       IF print = TRUE THEN putch(3, c) FI
     FI
     listcol += 1
-  END p7718
+  END listch
 
   listbyte PROCEDURE (b BYTE)
   LOCAL
@@ -84,9 +84,9 @@ GLOBAL
     n BYTE
   ENTRY
     p, n := convert(WORD (b / 16), 16)
-    p7718(p^)
+    listch(p^)
     p, n := convert(WORD (b AND %0F), 16)
-    p7718(p^)
+    listch(p^)
   END listbyte
 
   listword PROCEDURE (w WORD)
@@ -108,7 +108,7 @@ GLOBAL
     OD
     i := 0
     DO
-      p7718(x65ea[i])
+      listch(x65ea[i])
       IF f = 0 THEN plineb[i] := x65ea[i] FI
       x65ea[i] := ' '
       i += 1
@@ -116,25 +116,25 @@ GLOBAL
     OD
   END listdecword
 
-  p7886 PROCEDURE (n WORD)
+  listcr PROCEDURE (n WORD)
   ENTRY
     IF n <> 0 ANDIF (n <> 1 ORIF listcol <> 0) THEN
       DO
-        p7718(CR)
+        listch(CR)
         listcol := 0
         n -= 1
         IF n = 0 THEN EXIT FI
       OD
       initcount := 0
     FI
-  END p7886
+  END listcr
 
   outputerror PROCEDURE (c BYTE)
   ENTRY
     outputerrpc(c, zero)
   END outputerror
 
-  p78e8 PROCEDURE RETURNS (c BYTE)
+  getsourcechar PROCEDURE RETURNS (c BYTE)
   LOCAL
     n WORD
     RCODE BYTE
@@ -145,7 +145,7 @@ GLOBAL
     ELSE
       IF RCODE <> %80 THEN diskeror(4, RCODE) FI
     FI
-  END p78e8
+  END getsourcechar
 
   listerrors PROCEDURE
   LOCAL
@@ -160,7 +160,7 @@ GLOBAL
     errcount := 0
   END listerrors
 
-  p797c PROCEDURE (n WORD)
+  listline PROCEDURE (n WORD)
   LOCAL
     s BYTE
   ENTRY
@@ -179,7 +179,7 @@ GLOBAL
         DO
           IF x65ee <= 1 THEN EXIT FI
           DO
-            IF p78e8 = CR THEN EXIT FI
+            IF getsourcechar = CR THEN EXIT FI
           OD
           x65ee -= 1
           stmtnum += 1
@@ -189,11 +189,11 @@ GLOBAL
       FI
       DO
         IF listcol > stmtcol THEN
-          p7718(CR)
+          listch(CR)
           listcol := 0
         FI
         IF pageflag = TRUE ANDIF listflag = TRUE THEN
-          p7718(%0C)
+          listch(%0C)
           listcol -= 1
           listflag := 0
         ELSE
@@ -201,24 +201,24 @@ GLOBAL
         FI
         DO
           IF listcol = stmtcol THEN EXIT FI
-          p7718(' ')
+          listch(' ')
         OD
         IF ttyflag = 0 THEN
           listdecword(stmtnum, 0)
-          p7718(' ')
+          listch(' ')
         ELSE
           s := listflag
           listflag := 0
           listdecword(stmtnum, 0)
           listflag := s
-          p7718(' ')
+          listch(' ')
         FI
         stmtnum += 1
         plineb[4] := ' '
         lastline := 5
         DO
-          s := p78e8
-          p7718(s)
+          s := getsourcechar
+          listch(s)
           IF lastline < %85 THEN
             plineb[lastline] := s
             lastline += 1
@@ -230,7 +230,7 @@ GLOBAL
           listerrors
         FI
         listcol := 0
-        p8050
+        secwarntest
         n -= 1
         IF n = 0 THEN EXIT FI
       OD
@@ -240,41 +240,41 @@ GLOBAL
       FI
       initcount := 0
     FI
-  END p797c
+  END listline
 
-  p7b24 PROCEDURE
+  listlocntr PROCEDURE
   ENTRY
     IF (newline = TRUE ORIF bexflag = 0) ANDIF listcol = 0 THEN
-      p80ea
+      outputsec
       IF savflg = TRUE THEN listword(savlocntr) ELSE listword(locntr) FI
-      p7718(' ')
+      listch(' ')
     FI
     forceflg := 0
     savflg := 0
-  END p7b24
+  END listlocntr
 
-  p7b7a PROCEDURE
+  nextline PROCEDURE
   ENTRY
     initcount := 0
     IF newline = TRUE THEN
-      p797c(1)
+      listline(1)
       newline := 0
     ELSE
-      p7886(1)
+      listcr(1)
     FI
-  END p7b7a
+  END nextline
 
-  p7ba8 PROCEDURE (op BYTE, hi WORD, lo WORD, n BYTE)
+  putlist PROCEDURE (op BYTE, hi WORD, lo WORD, n BYTE)
   ENTRY
     IF initlimit - n < initcount ORIF savflg = TRUE THEN
-      p7b7a
-      p7b24
+      nextline
+      listlocntr
     FI
     IF newline <> 0 ORIF bexflag <> TRUE THEN
       IF op = %40 THEN
-        p7718('.')
-        p7718('.')
-        p7718('.')
+        listch('.')
+        listch('.')
+        listch('.')
         initcount := initlimit
       ELSE
         IF n = 4 THEN
@@ -285,54 +285,54 @@ GLOBAL
         FI
       FI
       IF op
-      CASE %32 %34 %36 %40 THEN p7718(' ')
-      CASE %33 %35 %37 %24 THEN p7718(%27)
-      CASE %23 THEN p7718('*')
+      CASE %32 %34 %36 %40 THEN listch(' ')
+      CASE %33 %35 %37 %24 THEN listch(%27)
+      CASE %23 THEN listch('*')
       FI
-      p7718(' ')
+      listch(' ')
       initcount := initcount + n
     FI
-  END p7ba8
+  END putlist
 
   putlistbyte PROCEDURE (c BYTE, b BYTE)
   ENTRY
-    IF initcount = 0 THEN p7b24 FI
-    p7ba8(c, 0, WORD b, 4)
+    IF initcount = 0 THEN listlocntr FI
+    putlist(c, 0, WORD b, 4)
     locntr += 1
     IF repflag = TRUE THEN
       repflag := 0
-      p7ba8(%40, 0, 0, 6)
+      putlist(%40, 0, 0, 6)
     FI
   END putlistbyte
 
   putlistword PROCEDURE (c BYTE, w WORD)
   ENTRY
-    IF initcount = 0 THEN p7b24 FI
-    p7ba8(c, 0, w, 6)
+    IF initcount = 0 THEN listlocntr FI
+    putlist(c, 0, w, 6)
     locntr += 2
     IF repflag = TRUE THEN
       repflag := 0
-      p7ba8(%40, 0, 0, 6)
+      putlist(%40, 0, 0, 6)
     FI
   END putlistword
 
   putlistlong PROCEDURE (c BYTE, hi WORD, lo WORD)
   ENTRY
-    IF initcount = 0 THEN p7b24 FI
-    p7ba8(%34, 0, hi, 6)
+    IF initcount = 0 THEN listlocntr FI
+    putlist(%34, 0, hi, 6)
     locntr += 2
-    IF initcount = 0 THEN p7b24 FI
-    p7ba8(c, 0, lo, 6)
+    IF initcount = 0 THEN listlocntr FI
+    putlist(c, 0, lo, 6)
     locntr += 2
     IF repflag = TRUE THEN
       repflag := 0
-      p7ba8(%40, 0, 0, 6)
+      putlist(%40, 0, 0, 6)
     FI
   END putlistlong
 
   dumpinit PROCEDURE
   ENTRY
-    IF initcount > 0 THEN p7b7a FI
+    IF initcount > 0 THEN nextline FI
     newline := TRUE
   END dumpinit
 END listz

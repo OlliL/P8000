@@ -22,7 +22,7 @@ TYPE
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   newsymbol PROCEDURE RETURNS (WORD)
-  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   needalign PROCEDURE (WORD) RETURNS (BYTE)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (BYTE)
@@ -180,7 +180,7 @@ GLOBAL
       IF cur = 0 THEN EXIT FI
       et := typespec
       advance
-      sz := tsize(et, 0)
+      sz := getsize(et, 0)
       DO
         IF cur = 0 THEN EXIT FI
         IF needalign(et) <> 0 THEN
@@ -330,7 +330,7 @@ GLOBAL
       p^.kind := %6B
       IF sflag = 8 THEN
         p^.attr := p^.attr AND NOT (%10 OR %80) OR sflag OR 4
-        p^.vlo := tsize(t, 0)
+        p^.vlo := getsize(t, 0)
         IF first = %FF THEN
           IF p^.vlo < lastrec^.b THEN p^.vlo := lastrec^.b FI
           first := 0
