@@ -45,7 +45,9 @@ two runs of CASE tables is the start of the next module.
 | 0x5af2..0x6468 | 0x5ea2..0x5f28 | instr.p (a line, an instruction and its operands) | equal |
 | 0x6468..0x6aee | 0x5f28..0x5f92 | output.p (the intermediate file, the errors, the stacks) | equal |
 | 0x6aee..0x7ae2 | 0x5f92..0x60f6 | expr.p (the expressions) | equal |
-| 0x7ae2..0xb568 | 0x60f6..0x6d00 | not yet | |
+| 0x7ae2..0x7d62 | - | offs.p (offsets in arrays and records, local blocks) | equal |
+| 0x7d62..0x83c6 | 0x60f6..0x6168 | prim.p (the primaries of an expression) | equal |
+| 0x83c6..0xb568 | 0x6168..0x6d00 | not yet | |
 
 A probe link of the resident part (2026-12-13): `ld -X -i -e start` of the start-up (crt0 kind zilog), start.o, asov.o
 (with the two self-moves of step 5 put into its assembler output), libc-v19.a, the PLZ modules in the order of the table
