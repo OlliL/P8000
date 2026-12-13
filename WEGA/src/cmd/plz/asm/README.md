@@ -78,11 +78,16 @@ Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but 
 | 0x7682..0x7dc2 (as2) | 0x65ea..0x660e | list2.p (the files of pass 2 opened, the listing) | equal |
 | 0x7dc2..0x8108 (as2) | 0x660e..0x669a | io2.p (the I/O of pass 2: errors, get, put, seek, the intermediate file, the listing buffer) | equal |
 | 0x8108..0x8116 (as2) | 0x669a..0x6700 | ov2end.p (pass1 empty, the rest of the data) | equal |
+| 0x5efa..0x69f6 (asz2) | 0x63de..0x67ba | zobj2.p (zobj output: runs of bytes and words, relocation items, symbols, the head) | equal |
+| 0x69f6..0x712c (asz2) | 0x67ba..0x67de | listz.p (list2.p but p7682: no relocation file) | equal |
+| 0x712c..0x7480 (asz2) | 0x67de..0x6900 | io2.p, ov2end.p as in as2 | equal |
 
 The link of as2 (2026-12-13, by hand: the resident objects of /bin/as, then pass2.o .. ov2end.o, `ld -X -i -e start
 -bb 0x6d00`) gives the text of /lib/as2 but 3 bytes (p65c6, below) and the data of /lib/as2d but the 22 bytes of the
 version line (as2d has `COPYRIGHT by 87wega3.2 . 19`, /bin/as dots there; step 3.3). The text ends at 0x8116 and is
-filled with zeros to 0x8200 by ld.
+filled with zeros to 0x8200 by ld. asz2 links the same way with zobj2.o and listz.o for aout2.o and list2.o: its text
+equals /lib/asz2 to its end at 0x7480 (the original is filled with zeros to 0x7600, our ld to 0x7500), the data
+equal /lib/asz2d but the version line. The procedures of zobj2.p the other modules call carry the names of aout2.p.
 
 Names of procedures and variables of pass 2 not written yet are their addresses (pADDR, xADDR).
 
