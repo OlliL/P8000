@@ -79,7 +79,8 @@ high level member (expressions, assignments, typed procedures). Modules of both 
 - `plzcg [-o file] [-s] [-l] [-v] file[.z]`: -s shared code (segmented only: locals and parameters addressed through
   the stack, slower), -l a pseudo assembler listing (.l; no data, no symbols: P code, L local data, G global data),
   -v version and sizes. Errors 1..7 (tables full); greater numbers are errors of the code generator.
-- `uimage [t.out [a.out]]`: zobj to a.out (defaults t.out, a.out; measured 2026-12-12).
+- `uimage infile [-o outfile]`: zobj to a.out (outfile a.out by default; without infile the usage message, measured
+  2026-12-13).
 - Run on the host (measured 2026-12-12; relative paths, the working directory below the scratch directory, never in
   the root): `z8k-emu -r ROOT /usr/bin/plzsys x.p; z8k-emu -r ROOT /usr/bin/plzcg x.z; z8k-emu -r ROOT /usr/bin/uimage`.
 - A `main` of PLZ/SYS on WEGA: `main procedure (argc integer, argv ^^byte) returns (retcd integer)`; the system calls
@@ -191,6 +192,25 @@ confirmed by a second case.
 - Initial values in the data: BYTE `78 00` (pad), LONG `00 00 00 07`, `ARRAY [* BYTE] := 'hello%R'` the bytes, a
   pointer `#msg[0]` an address (relocated).
 - Constants above 65535 are error 240 (also for LONG: `gl LONG := 70000`).
+### 7.7 Read off libp.a (step 2.1, 2026-12-13)
+
+PLZ.IO.N.p of libp.a, written from the member, compiles to the whole member (src/lib/libp); what it showed beyond 7.1-7.6:
+- Byte parameters: the first into rl7, the second into rh7 (`(c1 BYTE, c2 BYTE, p ^BYTE, n WORD)`: rl7, rh7, r6, r5; rh7
+  pushed through rl1: `ldb rl1,rh7; push @r15,r1`); a single BYTE result in rl2, a second result in rl3.
+- `IF ... THEN EXIT FI` as the last statement of a DO is one jump back on the opposite relation (`cpb i,#0; jr ne,top`).
+- `p := INC p`, `p := DEC p`: `inc p,#1`, `dec p,#1` in memory (`p += 1` on a pointer is error 44). `#a[0]` for the
+  address of an array as `^BYTE` (`#a` is error 160 or 156); `NIL` for the null pointer (`= 0` is error 162).
+- WORD `MOD 10`, `/ 10` (a constant divisor below %8000): `xor hi,hi; ldk r,#10; div rr,r`, no sign test.
+- A constant expression is not folded: `i := 7 - 1` is `ldb rh7,#7; decb rh7,#1`.
+- `rc := BYTE f()` (a WORD result into a BYTE): `push @r15,r2; pop r7,@r15; ldb rc,rl7`.
+- Arguments that need the stack order (`lseek(LuTable[lu], pos, WORD mode)` with pos LONG) are pushed and popped into
+  r7, rr4, r3; `-1 = pos` (the constant first, LONG): `ldl rr12,#1; xor r10,r10; xor r11,r11; subl rr10,rr12; cpl
+  rr10,pos`.
+- `LONG hi * 256 * 256` is `slll rr,#8` twice.
+- The select `IF mode CASE 0 ... CASE 3 ... ELSE ... FI` (BYTE): the values in reverse order and one byte more (`03 02 01
+  00 00`), `ldk n,#5; cpirb`; the address table behind, ELSE first.
+- `ARRAY [* BYTE] := '...'` of odd length: the next byte array follows without a pad.
+
 - Not yet in the catalogue: the options -nd, -nc (what they change in the object), -s, SHORT_INTEGER relations,
   structure comparison, the code of the select for a dense range, procedures with more than one RETURN, nested
   calls in arguments. They are added when a procedure of the originals needs them.

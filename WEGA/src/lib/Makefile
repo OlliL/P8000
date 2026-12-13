@@ -1,7 +1,7 @@
-# lib: libc/build/nonseg/libc.a, libc/build/seg/slibc.a, libl/libl.a, libl/slibl.a, liby/liby.a, liby/sliby.a, libm/libm.a, libm/slibm.a, libPW/libPW.a, libPW/slibPW.a, libmp/libmp.a, libmp/slibmp.a, libtermlib/libtermlib.a, libtermlib/slibtermlib.a, libcurses/libcurses.a, libcurses/slibcurses.a, libscreen/libscreen.a, libscreen/slibscreen.a, libcisam/libcisam.a, libcisam/slibcisam.a, libu8000/libu8000.a, libu8000/slibu8000.a (the shipped libraries, from their sources), build/nonseg and build/seg: the loose objects of /lib and libc-vN.a (the libraries of the old programs, oldlibc/), libtermlib-v1.a (oldtermlib/), libcurses-v1.a (oldcurses/), libscreen-v1.a (oldscreen/), libPW-v1.a (oldlibPW/).
+# lib: libc/build/nonseg/libc.a, libc/build/seg/slibc.a, libl/libl.a, libl/slibl.a, liby/liby.a, liby/sliby.a, libm/libm.a, libm/slibm.a, libPW/libPW.a, libPW/slibPW.a, libmp/libmp.a, libmp/slibmp.a, libtermlib/libtermlib.a, libtermlib/slibtermlib.a, libcurses/libcurses.a, libcurses/slibcurses.a, libscreen/libscreen.a, libscreen/slibscreen.a, libcisam/libcisam.a, libcisam/slibcisam.a, libu8000/libu8000.a, libu8000/slibu8000.a, libp/libp.a (the shipped libraries, from their sources), build/nonseg and build/seg: the loose objects of /lib and libc-vN.a (the libraries of the old programs, oldlibc/), libtermlib-v1.a (oldtermlib/), libcurses-v1.a (oldcurses/), libscreen-v1.a (oldscreen/), libPW-v1.a (oldlibPW/).
 #
 #   make
-#   make install PREFIX=dir   the shipped libraries and objects (cnvt.o, doprnt.o, mcrt0.o, scnvt.o, sdoprnt.o, smcrt0.o, libc.a, crt0.o, slibc.a, scrt0.o, libl.a, slibl.a, usr/lib/lex/ncform, liby.a, sliby.a, libm.a, slibm.a, usr/lib/libPW.a, usr/lib/slibPW.a, usr/lib/libmp.a, usr/lib/slibmp.a, usr/lib/libtermlib.a, usr/lib/slibtermlib.a, usr/lib/libcurses.a, usr/lib/slibcurses.a, usr/lib/libscreen.a, usr/lib/slibscreen.a, usr/lib/libcisam.a, usr/lib/slibcisam.a, usr/lib/libu8000.a, usr/lib/slibu8000.a) below dir
+#   make install PREFIX=dir   the shipped libraries and objects (cnvt.o, doprnt.o, mcrt0.o, scnvt.o, sdoprnt.o, smcrt0.o, libc.a, crt0.o, slibc.a, scrt0.o, libl.a, slibl.a, usr/lib/lex/ncform, liby.a, sliby.a, libm.a, slibm.a, usr/lib/libPW.a, usr/lib/slibPW.a, usr/lib/libmp.a, usr/lib/slibmp.a, usr/lib/libtermlib.a, usr/lib/slibtermlib.a, usr/lib/libcurses.a, usr/lib/slibcurses.a, usr/lib/libscreen.a, usr/lib/slibscreen.a, usr/lib/libcisam.a, usr/lib/slibcisam.a, usr/lib/libu8000.a, usr/lib/slibu8000.a, usr/lib/libp.a) below dir
 #   make clean
 #
 # The loose objects of /lib (build/nonseg, build/seg, from the sources in this directory): cnvt.o, doprnt.o (and scnvt.o,
@@ -32,6 +32,7 @@ all: objs
 	cd libscreen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libcisam ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libu8000 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
+	cd libp ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	# no make args, not threadsafe
 	cd oldlibc ; $(MAKE)
 	cd oldtermlib ; $(MAKE)
@@ -58,6 +59,7 @@ install: objs
 	cd libscreen ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libcisam ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libu8000 ; $(MAKE) install PREFIX=$(PREFIX)
+	cd libp ; $(MAKE) install PREFIX=$(PREFIX)
 
 clean:
 	cd build/nonseg ; rm -f $(NOBJS)
@@ -73,6 +75,7 @@ clean:
 	cd libscreen ; $(MAKE) clean
 	cd libcisam ; $(MAKE) clean
 	cd libu8000 ; $(MAKE) clean
+	cd libp ; $(MAKE) clean
 	cd oldlibPW ; $(MAKE) clean
 	cd oldlibc ; $(MAKE) clean
 	cd oldtermlib ; $(MAKE) clean
@@ -94,7 +97,7 @@ seg: FORCE
 # members change size), in build/shipped-* of each library; `make shipinstall PREFIX=dir` installs them as make install
 # does (checkall puts them over the guest's root for make shipped of ../cmd). The old libraries (oldlibc ...) are not made.
 SHIPVARS = CC=cc SCC=scc BUILDDIR=shipped- SHIP=-DSHIPPED MKAR="sh ../../../shipar.sh" OLDH=
-SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libu8000
+SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libu8000 libp
 
 shipped: FORCE
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) objs

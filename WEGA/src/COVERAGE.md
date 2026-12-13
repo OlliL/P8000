@@ -14,12 +14,12 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
 | [usr/bin](#usr-bin) | 145 | 141 | 2 | 0 | 0 | 2 |
-| [usr/lib](#usr-lib) | 197 | 192 | 0 | 0 | 0 | 5 |
+| [usr/lib](#usr-lib) | 197 | 193 | 0 | 0 | 0 | 4 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1183 | 2 | 0 | 1 | 11 |
+| **all** | 1197 | 1184 | 2 | 0 | 1 | 10 |
 
 <a id="root"></a>
 ## root
@@ -511,7 +511,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/libcisam.a` | archive | `src/lib/libcisam` | exact | ccv1c | n/a (archive) |
 | `usr/lib/libcurses.a` | archive | `src/lib/libcurses` | exact | cc | n/a (archive) |
 | `usr/lib/libmp.a` | archive | `src/lib/libmp` | exact | ccv1 | n/a (archive) |
-| `usr/lib/libp.a` | archive | - | todo | - | - |
+| `usr/lib/libp.a` | archive | `src/lib/libp` | exact | as | n/a (archive) |
 | `usr/lib/libscreen.a` | archive | `src/lib/libscreen` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libtermlib.a` | archive | `src/lib/libtermlib` | exact | ccv1 | n/a (archive) |
 | `usr/lib/libu8000.a` | archive | `src/lib/libu8000` | exact | ccv1 | n/a (archive) |
