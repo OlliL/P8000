@@ -1,8 +1,8 @@
 {
- "commit": "ea505632",
+ "commit": "8630e0da",
  "defined_not_used": [],
  "modules": {
-  "src/cmd/plz/asm/build/asov.o": {
+  "src/cmd/plz/asm/build/dsasov.o": {
    "OLD_CAS": {},
    "OLD_D10": {},
    "OLD_D12": {
@@ -10,17 +10,17 @@
    },
    "OLD_D13": {},
    "OLD_D18": {
-    "_ovdata": 1,
-    "_overlay": 1
+    "_sasov": 1,
+    "_saszov": 1
    },
    "OLD_D19K": {},
    "OLD_D19P": {},
    "OLD_D1R": {
-    "_ovdata": 4,
-    "_overlay": 4
+    "_sasov": 4,
+    "_saszov": 4
    },
    "OLD_D2C": {
-    "_overlay": 14
+    "_sasov": 14
    },
    "OLD_D2F": {},
    "OLD_D2G": {},
@@ -38,12 +38,12 @@
    "OLD_D2T": {},
    "OLD_D2U": {},
    "OLD_D2W": {
-    "_ovdata": 3
+    "_saszov": 3
    },
    "OLD_D2W6": {},
    "OLD_D2WS": {},
    "OLD_D2Z": {
-    "_overlay": 12
+    "_sasov": 12
    },
    "OLD_D3AR": {},
    "OLD_D3J": {},
