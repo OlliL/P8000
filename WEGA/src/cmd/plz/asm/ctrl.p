@@ -1,7 +1,7 @@
 ! ctrl.p: /bin/as 0xa44a..0xb552 (PLZ/SYS), the fifteenth module of the overlay of pass 1, with its data
   0x6352..0x6472: the directives (directive: SECTION, ORG, the listing switches, conditional assembly with its
-  blocks, CODE/DATA) and the structured statements of PLZ/ASM (IF/ELSE/FI with the condition codes, DO/OD, EXIT,
-  REPEAT) with their generated labels (newlab, setlbl). Names are ours (3.1b), the data: DATA.md. !
+  symchunk, CODE/DATA) and the structured statements of PLZ/ASM (IF/ELSE/FI with the condition codes, DO/OD, EXIT,
+  REPEAT) with their generated labels (makelabel, locate). Names are ours (3.1b), the data: DATA.md. !
 
 ctrl MODULE
 
@@ -24,65 +24,65 @@ EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   ladd PROCEDURE (PLW PLW PLW)
   error PROCEDURE (BYTE)
-  warn PROCEDURE (BYTE)
+  eolerror PROCEDURE (BYTE)
   advance PROCEDURE
-  savepc PROCEDURE
-  switchto PROCEDURE (BYTE)
+  updatemode PROCEDURE
+  updatelc PROCEDURE (BYTE)
   operand3 PROCEDURE RETURNS (BYTE WORD WORD WORD)
-  lines PROCEDURE
-  outb PROCEDURE (BYTE)
+  iputeols PROCEDURE
+  iputbyte PROCEDURE (BYTE)
   outpc PROCEDURE
   stmt PROCEDURE
   line PROCEDURE
   jumpopt PROCEDURE (BYTE)
   datasect PROCEDURE (BYTE)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
-  curproc WORD
-  newsym PROCEDURE RETURNS (WORD)
+  curprocid WORD
+  newsymbol PROCEDURE RETURNS (WORD)
   jmpdir PROCEDURE (WORD BYTE)
   copy PROCEDURE (PB PB WORD)
   oper PROCEDURE RETURNS (BYTE)
   emitop PROCEDURE (WORD)
   skip2 PROCEDURE
-  resetbuf PROCEDURE
+  resetopbuffer PROCEDURE
   condcode BYTE
-  symcpb WORD
-  symcpl WORD
-  symcp WORD
-  curdo WORD
-  prevlab WORD
-  lastop BYTE
-  ibuf ARRAY [128 BYTE]
-  buf2 ARRAY [6 BYTE]
-  ibufp PB
-  opp PB
+  cpbid WORD
+  cplid WORD
+  cpwid WORD
+  dolabelid WORD
+  lastlabelid WORD
+  lastopr BYTE
+  opbuffer ARRAY [128 BYTE]
+  oprbuf ARRAY [6 BYTE]
+  opbufptr PB
+  oprptr PB
   listoff BYTE
-  inlocal BYTE
-  seenline BYTE
-  scope BYTE
-  sects ARRAY [15 SECT]
-  nsects BYTE
+  localdecl BYTE
+  seencode BYTE
+  sflag BYTE
+  sectab ARRAY [15 SECT]
+  nextsect BYTE
   segmode BYTE
-  symp PSYM
-  tcls BYTE
-  tkind BYTE
-  tattr BYTE
-  nlflags BYTE
+  symptr PSYM
+  typ BYTE
+  tok BYTE
+  sflags BYTE
+  lflags BYTE
   tvalhi WORD
-  tval WORD
-  iflevel WORD
-  tsym WORD
-  sechead2 WORD
-  curpc WORD
-  pcsent BYTE
-  absmode BYTE
-  orgval LW
-  modsym WORD
-  sechead0 WORD
-  sechead1 WORD
-  sdefsect BYTE
-  cursect BYTE
-  insdef BYTE
+  slocation WORD
+  cndlevel WORD
+  curid WORD
+  datasectid WORD
+  lc WORD
+  locflag BYTE
+  locmode BYTE
+  longval LW
+  modid WORD
+  progsectid WORD
+  regsectid WORD
+  savesc BYTE
+  sc BYTE
+  sectdefault BYTE
 
 GLOBAL
   indatablk BYTE
@@ -93,10 +93,10 @@ GLOBAL
   iscond PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 0
-    IF indatablk <> 0 ANDIF tkind = %53 ANDIF tval = %F1 THEN r := TRUE FI
+    IF indatablk <> 0 ANDIF tok = %53 ANDIF slocation = %F1 THEN r := TRUE FI
   END iscond
 
-  ! $ABS (m 1) and $REL (m 0): the mode of the section and its location counter, the value given (orgval; error
+  ! $ABS (m 1) and $REL (m 0): the mode of the section and its location counter, the value given (longval; error
     %6E when it is no constant within 64K) or the counter of that mode kept in the section. Error %3D outside a
     module. !
   orgstmt PROCEDURE (m BYTE)
@@ -106,13 +106,13 @@ GLOBAL
     v LW
     p PSYM
   ENTRY
-    IF modsym = 0 THEN error(%3D) FI
+    IF modid = 0 THEN error(%3D) FI
     advance
-    savepc
-    IF nlflags AND 1 <> 0 THEN
+    updatemode
+    IF lflags AND 1 <> 0 THEN
       ok := TRUE
     ELSE
-      ok, sym, orgval[0], orgval[1] := operand3
+      ok, sym, longval[0], longval[1] := operand3
       IF ok <> 0 THEN
         IF ok = %FF THEN
           ok := 1
@@ -120,8 +120,8 @@ GLOBAL
           IF p^.attr AND 4 <> 0 THEN
             v[0] := 0
             v[1] := p^.vlo
-            ladd(#orgval, #v, #orgval)
-            IF orgval[0] <> 0 THEN error(%6E) FI
+            ladd(#longval, #v, #longval)
+            IF longval[0] <> 0 THEN error(%6E) FI
           ELSE
             ok := %FF
           FI
@@ -131,16 +131,16 @@ GLOBAL
         RETURN
       FI
     FI
-    pcsent := 0
-    IF absmode = 0 ANDIF cursect <> %FF ANDIF sects[cursect].f < curpc THEN sects[cursect].f := curpc FI
-    absmode := m
+    locflag := 0
+    IF locmode = 0 ANDIF sc <> %FF ANDIF sectab[sc].f < lc THEN sectab[sc].f := lc FI
+    locmode := m
     IF ok <> %FF THEN
-      curpc := orgval[1]
+      lc := longval[1]
     ELSE
-      IF absmode = 0 THEN
-        curpc := sects[cursect].c
+      IF locmode = 0 THEN
+        lc := sectab[sc].c
       ELSE
-        curpc := sects[cursect].b
+        lc := sectab[sc].b
       FI
     FI
   END orgstmt
@@ -154,26 +154,26 @@ GLOBAL
   ENTRY
     depth := 0
     DO
-      IF tkind
+      IF tok
       CASE %7D THEN
-        warn(%B6)
-        warn(%C7)
+        eolerror(%B6)
+        eolerror(%C7)
         EXIT
       CASE %53 THEN
-        t := tval
+        t := slocation
         advance
         IF t
         CASE %E3 THEN
           depth += 1
           advance
-          IF tkind = %53 ANDIF tval = %EB THEN advance FI
+          IF tok = %53 ANDIF slocation = %EB THEN advance FI
         CASE %E1 THEN
           IF depth = 0 THEN EXIT FI
         CASE %E2 THEN
           IF depth > 0 THEN
             depth -= 1
           ELSE
-            iflevel -= 1
+            cndlevel -= 1
             EXIT
           FI
         ELSE
@@ -191,23 +191,23 @@ GLOBAL
     p PSYM
   ENTRY
     r := 0
-    p := symaddr(tsym)
+    p := symaddr(curid)
     IF p <> NIL THEN
       tvalhi := p^.vhi
-      tval := p^.vlo
-      tattr := p^.attr
+      slocation := p^.vlo
+      sflags := p^.attr
     FI
-    IF tcls
+    IF typ
     CASE %51 THEN
-      IF tvalhi OR tval <> 0 THEN r := 1 FI
+      IF tvalhi OR slocation <> 0 THEN r := 1 FI
       RETURN
     CASE %52 THEN
-      IF tattr AND 4 <> 0 THEN r := 1 FI
+      IF sflags AND 4 <> 0 THEN r := 1 FI
       RETURN
     CASE %54 THEN RETURN
     CASE %50 THEN
-      IF tkind = %53 THEN
-        IF tval
+      IF tok = %53 THEN
+        IF slocation
         CASE %EA THEN
           IF segmode <> 0 THEN r := 1 FI
           RETURN
@@ -218,7 +218,7 @@ GLOBAL
         FI
       FI
     FI
-    warn(%B7)
+    eolerror(%B7)
     r := %FF
   END condval
 
@@ -231,39 +231,39 @@ GLOBAL
     q PBA
     t WORD
   ENTRY
-    IF modsym = 0 THEN error(%3D) FI
+    IF modid = 0 THEN error(%3D) FI
     advance
-    savepc
-    IF insdef = %FF THEN sdefsect := cursect FI
-    insdef := 0
-    IF tattr AND 4 <> 0 THEN
-      IF sects[tvalhi].a <> tsym THEN
-        warn(%63)
+    updatemode
+    IF sectdefault = %FF THEN savesc := sc FI
+    sectdefault := 0
+    IF sflags AND 4 <> 0 THEN
+      IF sectab[tvalhi].a <> curid THEN
+        eolerror(%63)
         RETURN
       FI
-      switchto(BYTE tvalhi)
+      updatelc(BYTE tvalhi)
       IF ALIGN = 0 THEN
-        IF tsym <> sechead0 ANDIF tsym <> sechead1 ANDIF tsym <> sechead2 THEN
-          t := tval
+        IF curid <> progsectid ANDIF curid <> regsectid ANDIF curid <> datasectid THEN
+          t := slocation
           advance
-          IF t <> tvalhi ORIF tattr AND 4 = 0 THEN warn(%B4) FI
+          IF t <> tvalhi ORIF sflags AND 4 = 0 THEN eolerror(%B4) FI
         FI
       FI
     ELSE
-      IF nsects >= 15 THEN
+      IF nextsect >= 15 THEN
         error(%BA)
         advance
         RETURN
       FI
-      symp := symaddr(tsym)
-      symp^.vhi := WORD nsects
-      switchto(nsects)
-      symp^.attr := tattr OR 4
-      sects[nsects].a := tsym
+      symptr := symaddr(curid)
+      symptr^.vhi := WORD nextsect
+      updatelc(nextsect)
+      symptr^.attr := sflags OR 4
+      sectab[nextsect].a := curid
       kind := 1
-      q := PBA (WORD symp + 8)
-      IF q^[symp^.len - 2] = %5F THEN
-        c := q^[symp^.len - 1] OR %20
+      q := PBA (WORD symptr + 8)
+      IF q^[symptr^.len - 2] = %5F THEN
+        c := q^[symptr^.len - 1] OR %20
         IF c = %62 THEN
           kind := 2
         ELSE
@@ -271,27 +271,27 @@ GLOBAL
         FI
       FI
       IF ALIGN = 0 THEN
-        t := tsym
+        t := curid
         advance
-        IF tsym = sechead0 ORIF tsym = sechead1 ORIF tsym = sechead2 THEN
-          symp := symaddr(t)
-          symp^.vlo := tvalhi
-          IF tsym = sechead0 THEN
+        IF curid = progsectid ORIF curid = regsectid ORIF curid = datasectid THEN
+          symptr := symaddr(t)
+          symptr^.vlo := tvalhi
+          IF curid = progsectid THEN
             kind := 0
           ELSE
-            IF tsym = sechead1 THEN kind := 2 ELSE kind := 1 FI
+            IF curid = regsectid THEN kind := 2 ELSE kind := 1 FI
           FI
         ELSE
-          warn(%B5)
+          eolerror(%B5)
         FI
       FI
-      sects[nsects].e := kind
-      nsects += 1
+      sectab[nextsect].e := kind
+      nextsect += 1
     FI
     advance
   END secstmt
 
-  ! $DATA inside a procedure (curproc): the statements up to $CODE go to the data section; then back to the
+  ! $DATA inside a procedure (curprocid): the statements up to $CODE go to the data section; then back to the
     section and mode before. !
   ifblk PROCEDURE
   LOCAL
@@ -300,24 +300,24 @@ GLOBAL
     sv74 BYTE
   ENTRY
     advance
-    IF curproc <> 0 ANDIF indatablk = 0 THEN
-      sv7a := scope
-      sv78 := insdef
-      insdef := 0
-      sv74 := cursect
+    IF curprocid <> 0 ANDIF indatablk = 0 THEN
+      sv7a := sflag
+      sv78 := sectdefault
+      sectdefault := 0
+      sv74 := sc
       indatablk := TRUE
       DO
-        IF tkind
+        IF tok
         CASE %7D THEN
-          warn(%C7)
+          eolerror(%C7)
           EXIT
         CASE %A8 THEN EXIT
         CASE %53 THEN
-          IF tval
+          IF slocation
           CASE %F1 THEN
-            lines
+            iputeols
             advance
-            lines
+            iputeols
             EXIT
           CASE %F0 THEN
             advance
@@ -327,11 +327,11 @@ GLOBAL
         FI
         stmt
       OD
-      scope := sv7a
+      sflag := sv7a
       indatablk := 0
-      savepc
-      insdef := sv78
-      switchto(sv74)
+      updatemode
+      sectdefault := sv78
+      updatelc(sv74)
     FI
   END ifblk
 
@@ -341,19 +341,19 @@ GLOBAL
   LOCAL
     neg BYTE
   ENTRY
-    IF tval = %E4 THEN neg := TRUE ELSE neg := 0 FI
-    IF nlflags AND 2 <> 0 THEN
+    IF slocation = %E4 THEN neg := TRUE ELSE neg := 0 FI
+    IF lflags AND 2 <> 0 THEN
       IF neg = %FF THEN
         listoff -= 1
         IF listoff = 0 THEN
-          outb(%19)
-          outb(%40)
+          iputbyte(%19)
+          iputbyte(%40)
         FI
       ELSE
         IF listoff = 0 THEN
-          outb(%1A)
-          outb(%19)
-          outb(0)
+          iputbyte(%1A)
+          iputbyte(%19)
+          iputbyte(0)
         FI
         listoff += 1
       FI
@@ -361,18 +361,18 @@ GLOBAL
     ELSE
       advance
       DO
-        IF tkind <> %53 ORIF tval <= %EC THEN
+        IF tok <> %53 ORIF slocation <= %EC THEN
           error(%B9)
           EXIT
         FI
-        outb(%19)
-        IF tval
+        iputbyte(%19)
+        IF slocation
         CASE %ED THEN
-          IF neg = %FF THEN outb(%41) ELSE outb(1) FI
+          IF neg = %FF THEN iputbyte(%41) ELSE iputbyte(1) FI
         CASE %EE THEN
-          IF neg = %FF THEN outb(2) ELSE outb(%42) FI
+          IF neg = %FF THEN iputbyte(2) ELSE iputbyte(%42) FI
         FI
-        IF nlflags AND 2 <> 0 THEN
+        IF lflags AND 2 <> 0 THEN
           advance
           EXIT
         FI
@@ -381,8 +381,8 @@ GLOBAL
     FI
   END listctl
 
-  ! A directive (kind %53, its code in tval): $SECTION, $LISTON/$LISTOFF, $PAGE (%19 %80 %1A), $ABS, $REL (the
-    jumps of the section decided first), $SDEFAULT, $IF/$ELSE/$FI/$THEN (iflevel), $NONSEGMENTED, $SEGMENTED
+  ! A directive (kind %53, its code in slocation): $SECTION, $LISTON/$LISTOFF, $PAGE (%19 %80 %1A), $ABS, $REL (the
+    jumps of the section decided first), $SDEFAULT, $IF/$ELSE/$FI/$THEN (cndlevel), $NONSEGMENTED, $SEGMENTED
     (error %B8 after code), $DATA, $CODE (a code block outside a procedure), $EVEN. Error %B9 when it does not
     start a line. !
   directive PROCEDURE
@@ -391,84 +391,84 @@ GLOBAL
     s74 BYTE
     s78 BYTE
   ENTRY
-    lines
-    IF nlflags AND 1 = 0 THEN error(%B9) FI
-    IF tval
+    iputeols
+    IF lflags AND 1 = 0 THEN error(%B9) FI
+    IF slocation
     CASE %E9 THEN secstmt
     CASE %E4 %EC THEN listctl
     CASE %E6 THEN
-      outb(%19)
-      outb(%80)
-      outb(%1A)
+      iputbyte(%19)
+      iputbyte(%80)
+      iputbyte(%1A)
       advance
     CASE %E0 THEN
-      jumpopt(cursect)
+      jumpopt(sc)
       orgstmt(1)
     CASE %E7 THEN
-      jumpopt(cursect)
+      jumpopt(sc)
       orgstmt(0)
     CASE %E8 THEN
-      IF modsym = 0 THEN error(%3D) FI
+      IF modid = 0 THEN error(%3D) FI
       advance
-      savepc
+      updatemode
       IF indatablk <> 0 THEN
-        switchto(0)
+        updatelc(0)
       ELSE
-        insdef := TRUE
-        datasect(sdefsect)
+        sectdefault := TRUE
+        datasect(savesc)
       FI
     CASE %E3 THEN
       advance
       c := condval
       advance
-      IF tkind = %53 ANDIF tval = %EB THEN advance FI
+      IF tok = %53 ANDIF slocation = %EB THEN advance FI
       IF c <> %FF THEN
-        iflevel += 1
+        cndlevel += 1
         IF c = 0 THEN skipblk FI
       FI
     CASE %E1 THEN
-      IF iflevel <= 0 THEN
-        warn(%B6)
+      IF cndlevel <= 0 THEN
+        eolerror(%B6)
         advance
       ELSE
         advance
         skipblk
       FI
     CASE %E2 THEN
-      IF iflevel <= 0 THEN warn(%B6) ELSE iflevel -= 1 FI
+      IF cndlevel <= 0 THEN eolerror(%B6) ELSE cndlevel -= 1 FI
       advance
     CASE %EB THEN
-      warn(%B6)
+      eolerror(%B6)
       advance
     CASE %E5 THEN
       IF segmode = %FF THEN error(%B8) FI
       advance
     CASE %EA THEN
-      IF seenline = %FF THEN error(%B8) FI
+      IF seencode = %FF THEN error(%B8) FI
       segmode := TRUE
       advance
     CASE %F0 THEN ifblk
     CASE %F1 THEN
       advance
-      IF curproc = 0 THEN
-        IF modsym = 0 THEN
-          warn(%3D)
+      IF curprocid = 0 THEN
+        IF modid = 0 THEN
+          eolerror(%3D)
         ELSE
-          IF inlocal <> 0 THEN
-            warn(%47)
+          IF localdecl <> 0 THEN
+            eolerror(%47)
           ELSE
-            s74 := cursect
-            s78 := insdef
-            curpc := alignpc(curpc, %74)
+            s74 := sc
+            s78 := sectdefault
+            lc := alignpc(lc, %74)
             outpc
             DO
-              IF tkind
+              IF tok
               CASE %A8 %7D THEN EXIT
               CASE %53 THEN
-                IF tval = %F1 THEN
+                IF slocation = %F1 THEN
                   advance
                 ELSE
-                  IF tval = %F0 THEN
+                  IF slocation = %F0 THEN
                     advance
                     EXIT
                   ELSE
@@ -479,73 +479,73 @@ GLOBAL
                 line
               FI
             OD
-            lines
-            savepc
-            insdef := s78
-            switchto(s74)
+            iputeols
+            updatemode
+            sectdefault := s78
+            updatelc(s74)
           FI
         FI
       FI
     CASE %F2 THEN
-      IF curpc AND 1 <> 0 THEN curpc += 1 FI
+      IF lc AND 1 <> 0 THEN lc += 1 FI
       outpc
       advance
     ELSE
-      warn(%FF)
+      eolerror(%FF)
       advance
     FI
   END directive
 
   ! A new label of the assembler (kind %6B, absolute in absolute mode), not placed yet. !
-  newlab PROCEDURE RETURNS (n WORD)
+  makelabel PROCEDURE RETURNS (n WORD)
   ENTRY
-    n := newsym
-    symp^.kind := %6B
-    IF absmode = 1 THEN symp^.attr := 1 ELSE symp^.attr := 0 FI
-    symp^.vhi := 0
-    symp^.vlo := 0
-  END newlab
+    n := newsymbol
+    symptr^.kind := %6B
+    IF locmode = 1 THEN symptr^.attr := 1 ELSE symptr^.attr := 0 FI
+    symptr^.vhi := 0
+    symptr^.vlo := 0
+  END makelabel
 
-  ! Places the label n at curpc (made even) in the current section. !
-  setlbl PROCEDURE (n WORD)
+  ! Places the label n at lc (made even) in the current section. !
+  locate PROCEDURE (n WORD)
   ENTRY
     IF n <> 0 THEN
-      symp := symaddr(n)
-      symp^.attr := symp^.attr OR 4
-      symp^.vhi := WORD cursect
-      IF ALIGN = 1 ANDIF curpc AND 1 <> 0 THEN curpc += 1 FI
-      symp^.vlo := curpc
-      symp^.grp := sects[cursect].g
+      symptr := symaddr(n)
+      symptr^.attr := symptr^.attr OR 4
+      symptr^.vhi := WORD sc
+      IF ALIGN = 1 ANDIF lc AND 1 <> 0 THEN lc += 1 FI
+      symptr^.vlo := lc
+      symptr^.grp := sectab[sc].g
     FI
-  END setlbl
+  END locate
 
-  ! EXIT [FROM label]: a jump to the end of the innermost DO (curdo) or of the named one; error %17 when there is
+  ! EXIT [FROM label]: a jump to the end of the innermost DO (dolabelid) or of the named one; error %17 when there is
     none. !
   exitstmt PROCEDURE
   LOCAL
     n WORD
   ENTRY
     advance
-    IF tkind <> %B0 THEN
-      n := curdo
+    IF tok <> %B0 THEN
+      n := dolabelid
       IF n = 0 THEN
         error(%17)
         RETURN
       FI
     ELSE
       advance
-      n := tsym
+      n := curid
       advance
     FI
-    symp := symaddr(n)
+    symptr := symaddr(n)
     DO
-      IF symp^.kind <> %6E ANDIF symp^.kind <> %6C THEN EXIT FI
-      symp := symaddr(symp^.vlo)
+      IF symptr^.kind <> %6E ANDIF symptr^.kind <> %6C THEN EXIT FI
+      symptr := symaddr(symptr^.vlo)
     OD
-    IF symp^.kind <> %6D THEN
+    IF symptr^.kind <> %6D THEN
       error(%17)
     ELSE
-      jmpdir(symp^.vhi, 0)
+      jmpdir(symptr^.vhi, 0)
     FI
   END exitstmt
 
@@ -555,23 +555,23 @@ GLOBAL
     n WORD
   ENTRY
     advance
-    IF tkind <> %B0 THEN
-      n := curdo
+    IF tok <> %B0 THEN
+      n := dolabelid
       IF n = 0 THEN
         error(%16)
         RETURN
       FI
     ELSE
       advance
-      n := tsym
+      n := curid
       advance
     FI
-    symp := symaddr(n)
+    symptr := symaddr(n)
     DO
-      IF symp^.kind <> %6E ANDIF symp^.kind <> %6C THEN EXIT FI
-      symp := symaddr(symp^.vlo)
+      IF symptr^.kind <> %6E ANDIF symptr^.kind <> %6C THEN EXIT FI
+      symptr := symaddr(symptr^.vlo)
     OD
-    IF symp^.kind <> %6D THEN
+    IF symptr^.kind <> %6D THEN
       error(%16)
     ELSE
       jmpdir(n, 0)
@@ -594,61 +594,61 @@ GLOBAL
     s96 PB
   ENTRY
     IF op
-    CASE %57 THEN cc := symcpb
-    CASE %48 %54 THEN cc := symcp
+    CASE %57 THEN cc := cpbid
+    CASE %48 %54 THEN cc := cpwid
     CASE %52 %40 %41 THEN
-      IF ALIGN = 0 THEN cc := symcpb ELSE error(%21) FI
+      IF ALIGN = 0 THEN cc := cpbid ELSE error(%21) FI
     CASE %49 %55 THEN
-      IF ALIGN = 0 THEN error(%21) ELSE cc := symcpl FI
+      IF ALIGN = 0 THEN error(%21) ELSE cc := cplid FI
     ELSE
-      cc := symcp
+      cc := cpwid
     FI
-    s96 := ibufp
-    s98 := opp
-    copy(#ibuf[0], #save1[0], 128)
-    copy(#buf2[0], #save2[0], 5)
+    s96 := opbufptr
+    s98 := oprptr
+    copy(#opbuffer[0], #save1[0], 128)
+    copy(#oprbuf[0], #save2[0], 5)
     lelse := 0
     lend := 0
-    lfi := newlab
+    lfi := makelabel
     outer: DO
-      IF tkind
+      IF tok
       CASE %AD %AE %A1 THEN
         IF lelse <> 0 THEN
-          lines
+          iputeols
           jmpdir(lfi, 0)
-          setlbl(lend)
+          locate(lend)
         FI
-        IF tkind <> %AD THEN EXIT FI
-        lelse := newlab
-        lend := newlab
+        IF tok <> %AD THEN EXIT FI
+        lelse := makelabel
+        lend := makelabel
         advance
-        ibufp := s96
-        opp := s98
-        copy(#save1[0], #ibuf[0], 128)
-        copy(#save2[0], #buf2[0], 5)
+        opbufptr := s96
+        oprptr := s98
+        copy(#save1[0], #opbuffer[0], 128)
+        copy(#save2[0], #oprbuf[0], 5)
       FI
       r := oper
-      lines
+      iputeols
       IF r = 0 THEN
         error(%20)
         skip2
-        ibufp := #ibuf[0]
+        opbufptr := #opbuffer[0]
       ELSE
         emitop(cc)
-        IF tkind <> %B1 THEN
+        IF tok <> %B1 THEN
           condcode := 6
           jmpdir(lelse, TRUE)
-          ibufp := s96
-          opp := s98
+          opbufptr := s96
+          oprptr := s98
           REPEAT
         FI
         advance
       FI
       condcode := %0E
       jmpdir(lend, TRUE)
-      setlbl(lelse)
+      locate(lelse)
       DO
-        IF tkind
+        IF tok
         CASE %A1 %A8 %7D THEN EXIT FROM outer
         CASE %AD %AE THEN REPEAT FROM outer
         ELSE
@@ -656,20 +656,20 @@ GLOBAL
         FI
       OD
     OD
-    IF tkind = %AE THEN
+    IF tok = %AE THEN
       advance
       DO
-        IF tkind
+        IF tok
         CASE %A1 %A8 %7D THEN EXIT
         ELSE
           line
         FI
       OD
     ELSE
-      setlbl(lend)
+      locate(lend)
     FI
-    IF tkind = %A1 THEN advance ELSE error(%1F) FI
-    setlbl(lfi)
+    IF tok = %A1 THEN advance ELSE error(%1F) FI
+    locate(lfi)
   END ifstmt
 
   ! The THEN .. ELSE .. FI of an IF on a condition code, lend the label of the false branch. !
@@ -678,28 +678,28 @@ GLOBAL
     lab WORD
   ENTRY
     lab := 0
-    resetbuf
+    resetopbuffer
     DO
-      IF tkind
+      IF tok
       CASE %AE %A1 %A8 %7D THEN EXIT
       ELSE
         line
       FI
     OD
-    IF tkind = %AE THEN
-      lab := newlab
-      lines
+    IF tok = %AE THEN
+      lab := makelabel
+      iputeols
       jmpdir(lab, 0)
-      setlbl(lend)
+      locate(lend)
       advance
       DO
-        IF tkind = %A1 ORIF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
+        IF tok = %A1 ORIF tok = %A8 ORIF tok = %7D THEN EXIT FI
         line
       OD
       lend := lab
     FI
-    IF tkind = %A1 THEN advance ELSE error(%1F) FI
-    setlbl(lend)
+    IF tok = %A1 THEN advance ELSE error(%1F) FI
+    locate(lend)
   END ifelse
 
   ! IF: on a condition code (IF cc THEN, error %20 without THEN) or on a register or memory operand (ifstmt);
@@ -712,34 +712,34 @@ GLOBAL
     r BYTE
   ENTRY
     advance
-    ibufp := #ibuf[0]
-    opp := #buf2[0]
+    opbufptr := #opbuffer[0]
+    oprptr := #oprbuf[0]
     r := oper
     IF r = 0 THEN
       error(%6E)
       skip2
       RETURN
     FI
-    IF lastop
-    CASE %57 %48 %54 %49 %55 THEN ifstmt(lastop)
+    IF lastopr
+    CASE %57 %48 %54 %49 %55 THEN ifstmt(lastopr)
     CASE %58 THEN
-      IF tkind <> %B1 THEN
+      IF tok <> %B1 THEN
         error(%20)
       ELSE
-        lines
+        iputeols
         advance
       FI
-      n := newlab
+      n := makelabel
       jmpdir(n, TRUE)
       ifelse(n)
     CASE %52 %41 %40 THEN
-      IF ALIGN = 0 THEN ifstmt(lastop) ELSE error(%5A) FI
+      IF ALIGN = 0 THEN ifstmt(lastopr) ELSE error(%5A) FI
     ELSE
       error(%5A)
     FI
   END ifstart
 
-  ! DO .. OD: the DO label (curdo: kind %6D, vlo its top, vhi its end; a label in front of DO names it), a jump
+  ! DO .. OD: the DO label (dolabelid: kind %6D, vlo its top, vhi its end; a label in front of DO names it), a jump
     back at OD, error %15 without OD. !
   dostmt PROCEDURE
   LOCAL
@@ -750,41 +750,41 @@ GLOBAL
     lend WORD
     ltop WORD
   ENTRY
-    svlab := curdo
-    IF prevlab = 0 THEN
-      curdo := newlab
+    svlab := dolabelid
+    IF lastlabelid = 0 THEN
+      dolabelid := makelabel
     ELSE
-      curdo := prevlab
-      prevlab := 0
+      dolabelid := lastlabelid
+      lastlabelid := 0
     FI
-    ltop := newlab
-    lend := newlab
-    symp := symaddr(curdo)
-    symp^.kind := %6D
-    symp^.attr := symp^.attr OR 4
-    symp^.vlo := ltop
-    symp^.vhi := lend
-    setlbl(ltop)
-    pc := curpc
-    s74 := cursect
-    g := sects[cursect].g
+    ltop := makelabel
+    lend := makelabel
+    symptr := symaddr(dolabelid)
+    symptr^.kind := %6D
+    symptr^.attr := symptr^.attr OR 4
+    symptr^.vlo := ltop
+    symptr^.vhi := lend
+    locate(ltop)
+    pc := lc
+    s74 := sc
+    g := sectab[sc].g
     advance
     DO
-      IF tkind = %A3 ORIF tkind = %A8 ORIF tkind = %7D THEN
-        lines
-        jmpdir(curdo, 0)
-        IF prevlab <> 0 THEN prevlab := 0 FI
-        IF tkind = %A3 THEN advance ELSE error(%15) FI
-        setlbl(lend)
-        symp := symaddr(curdo)
-        symp^.kind := %6B
-        symp^.vhi := WORD s74
-        symp^.vlo := pc
-        symp^.grp := g
+      IF tok = %A3 ORIF tok = %A8 ORIF tok = %7D THEN
+        iputeols
+        jmpdir(dolabelid, 0)
+        IF lastlabelid <> 0 THEN lastlabelid := 0 FI
+        IF tok = %A3 THEN advance ELSE error(%15) FI
+        locate(lend)
+        symptr := symaddr(dolabelid)
+        symptr^.kind := %6B
+        symptr^.vhi := WORD s74
+        symptr^.vlo := pc
+        symptr^.grp := g
         EXIT
       FI
       line
     OD
-    curdo := svlab
+    dolabelid := svlab
   END dostmt
 END ctrl

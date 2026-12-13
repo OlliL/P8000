@@ -11,7 +11,7 @@ _brk PROCEDURE
 _overlay PROCEDURE
 _end LABEL
 _ovbase WORD
-_zflag WORD
+_ovfflag WORD
 
 GLOBAL
 _LuTable ARRAY [16 WORD] := [%FFFF 0 1 1 %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF]
@@ -115,7 +115,7 @@ ENTRY
 	push @r15,r7
 	push @r15,r6
 	ld r7,#_ovbase
-	ld r6,_zflag
+	ld r6,_ovfflag
 	call _overlay
 	ld ovres,r2
 	pop r6,@r15

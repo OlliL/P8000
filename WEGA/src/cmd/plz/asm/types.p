@@ -1,7 +1,7 @@
 ! types.p: /bin/as 0x89cc..0x98b4 (PLZ/SYS), the twelfth module of the overlay of pass 1, with its selects
-  0x6240..0x62b4: the declarations of data and procedures: ARRAY and RECORD types (arraytype, rectype), a
-  declaration with its initial values (vardecl, declare, initvar), EXTERNAL names (extdecl), a PROCEDURE (procdef) and
-  the declarations of a module (decls). Its bounds are a guess (declare calls 0x98b4, so that is another module).
+  0x6240..0x62b4: the declarations of data and procedures: ARRAY and RECORD types (arraytype, recordec), a
+  declaration with its initial values (vardecl, idalloc, initvar), EXTERNAL names (labeldec), a PROCEDURE (procdef) and
+  the declarations of a module (decls). Its bounds are a guess (idalloc calls 0x98b4, so that is another module).
   Names are ours (3.1b), the data: DATA.md. !
 
 types MODULE
@@ -21,60 +21,60 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  newsym PROCEDURE RETURNS (WORD)
+  newsymbol PROCEDURE RETURNS (WORD)
   tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   needalign PROCEDURE (WORD) RETURNS (BYTE)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (BYTE)
-  warn PROCEDURE (BYTE)
+  eolerror PROCEDURE (BYTE)
   advance PROCEDURE
   outpc PROCEDURE
   skip1 PROCEDURE
-  evalbuf PROCEDURE (PLW) RETURNS (BYTE)
+  constexpr PROCEDURE (PLW) RETURNS (BYTE)
   names PROCEDURE (BYTE) RETURNS (WORD)
   isdef PROCEDURE (WORD) RETURNS (BYTE)
-  basekind PROCEDURE (WORD) RETURNS (BYTE)
+  findtype PROCEDURE (WORD) RETURNS (BYTE)
   typespec PROCEDURE RETURNS (WORD)
   initb PROCEDURE
-  initw PROCEDURE
-  initl PROCEDURE
-  initrec PROCEDURE (WORD)
+  allocword PROCEDURE
+  alloclong PROCEDURE
+  recordinit PROCEDURE (WORD)
   initarr PROCEDURE (WORD)
-  expr0 PROCEDURE RETURNS (BYTE)
+  initexpr PROCEDURE RETURNS (BYTE)
   locals PROCEDURE
   datasect PROCEDURE (BYTE)
   directive PROCEDURE
   datastmt PROCEDURE
   iscond PROCEDURE RETURNS (BYTE)
-  lines PROCEDURE
+  iputeols PROCEDURE
   jumpopt PROCEDURE (BYTE)
   line PROCEDURE
-  unhide PROCEDURE
+  localdelete PROCEDURE
   deflabel PROCEDURE
-  advance2 PROCEDURE
+  labelscan PROCEDURE
   getsym PROCEDURE RETURNS (WORD)
   freesym PROCEDURE (WORD)
-  symp PSYM
-  tsym WORD
-  curproc WORD
-  x5a2a BYTE
-  toklen BYTE
+  symptr PSYM
+  curid WORD
+  curprocid WORD
+  deflabfound BYTE
+  tokbuf BYTE
   nrecs BYTE
-  sects ARRAY [15 SECT]
-  tcls BYTE
-  tkind BYTE
-  nkind BYTE
-  initend BYTE
-  prevlab WORD
-  loclist WORD
-  curpc WORD
-  inlocal BYTE
-  absmode BYTE
+  sectab ARRAY [15 SECT]
+  typ BYTE
+  tok BYTE
+  nexttok BYTE
+  emptybrks BYTE
+  lastlabelid WORD
+  lastlocal WORD
+  lc WORD
+  localdecl BYTE
+  locmode BYTE
   initmode BYTE
-  nostar BYTE
-  cursect BYTE
-  scope BYTE
-  openarr BYTE
+  nostars BYTE
+  sc BYTE
+  sflag BYTE
+  stararray BYTE
   newnames BYTE
   recs ARRAY [20 REC]
   lastrec PREC
@@ -82,7 +82,7 @@ EXTERNAL
 GLOBAL
 
   ! ARRAY [dim dim .. type]: the dimensions (kind %7A, linked; the size of each counted from the right), * for an
-    open first dimension (openarr, only where nostar allows it); the type t becomes kind %76 (vhi the element
+    open first dimension (stararray, only where nostars allows it); the type t becomes kind %76 (vhi the element
     type, vlo the dimensions). !
   arraytype PROCEDURE (t WORD)
   LOCAL
@@ -96,30 +96,30 @@ GLOBAL
     p PSYM
     v LW
   ENTRY
-    IF openarr = %FF THEN warn(%42) FI
+    IF stararray = %FF THEN eolerror(%42) FI
     advance
-    IF tkind <> %8B THEN warn(%2B) FI
+    IF tok <> %8B THEN eolerror(%2B) FI
     advance
     cur := 0
     DO
       prev := cur
-      ok := evalbuf(#v)
+      ok := constexpr(#v)
       IF ok = %FF THEN
-        IF tkind = %87 ANDIF nostar <> %FF THEN
-          openarr := TRUE
-          nostar := TRUE
+        IF tok = %87 ANDIF nostars <> %FF THEN
+          stararray := TRUE
+          nostars := TRUE
           advance
           v[1] := 0
         ELSE
-          IF tkind = %87 THEN warn(%3F) FI
-          IF tcls = %54 THEN warn(%32) FI
+          IF tok = %87 THEN eolerror(%3F) FI
+          IF typ = %54 THEN eolerror(%32) FI
           IF cur <> 0 THEN EXIT FI
           v[1] := 0
-          warn(%41)
-          IF tkind <> %8C ANDIF nkind <> %8C THEN advance FI
+          eolerror(%41)
+          IF tok <> %8C ANDIF nexttok <> %8C THEN advance FI
         FI
       FI
-      cur := newsym
+      cur := newsymbol
       p := symaddr(cur)
       p^.kind := %7A
       p^.attr := 0
@@ -139,7 +139,7 @@ GLOBAL
       IF cur = 0 THEN EXIT FI
       p := symaddr(cur)
     OD
-    nostar := TRUE
+    nostars := TRUE
     et := typespec
     advance
     p := symaddr(t)
@@ -147,12 +147,12 @@ GLOBAL
     p^.attr := 0
     p^.vhi := et
     p^.vlo := prev
-    IF tkind <> %8C THEN warn(%2A) FI
+    IF tok <> %8C THEN eolerror(%2A) FI
   END arraytype
 
   ! RECORD [names type ..]: the fields (offsets, aligned when their type needs it) and the size; the type t
     becomes kind %7E. !
-  rectype PROCEDURE (t WORD)
+  recordec PROCEDURE (t WORD)
   LOCAL
     n WORD
     first WORD
@@ -166,16 +166,16 @@ GLOBAL
     p PSYM
     nalign BYTE
   ENTRY
-    IF openarr = %FF THEN warn(%42) FI
+    IF stararray = %FF THEN eolerror(%42) FI
     advance
-    IF tkind <> %8B THEN warn(%2B) FI
+    IF tok <> %8B THEN eolerror(%2B) FI
     advance
     off := 0
     first := names(0)
     cur := first
     last := 0
     nalign := 0
-    nostar := TRUE
+    nostars := TRUE
     DO
       IF cur = 0 THEN EXIT FI
       et := typespec
@@ -187,7 +187,7 @@ GLOBAL
           nalign += 1
           off := alignpc(off, et)
         FI
-        n := newsym
+        n := newsymbol
         p := symaddr(n)
         p^.kind := %7B
         p^.attr := 0
@@ -196,15 +196,15 @@ GLOBAL
         off := off + sz
         p := symaddr(cur)
         nx := p^.vlo
-        IF inlocal = %FF THEN
+        IF localdecl = %FF THEN
           old := cur
-          cur := newsym
+          cur := newsymbol
           p := symaddr(old)
           p^.attr := 0
           p^.kind := %6A
-          p^.vhi := loclist
+          p^.vhi := lastlocal
           p^.vlo := cur
-          loclist := old
+          lastlocal := old
         FI
         p := symaddr(cur)
         p^.kind := %69
@@ -227,11 +227,11 @@ GLOBAL
     p^.attr := 0
     p^.vhi := off
     p^.vlo := first
-    IF tkind <> %8C THEN warn(%2A) FI
-  END rectype
+    IF tok <> %8C THEN eolerror(%2A) FI
+  END recordec
 
   ! The initial value of a variable of type t from the source (initmode): BYTE, WORD, LONG, a type name, an array
-    or record in [ .. ] (initend when ] comes early). !
+    or record in [ .. ] (emptybrks when ] comes early). !
   initvar PROCEDURE (t WORD)
   LOCAL
     p PSYM
@@ -240,8 +240,8 @@ GLOBAL
     br := 0
     IF t
     CASE %73 THEN initb
-    CASE %74 THEN initw
-    CASE %75 THEN initl
+    CASE %74 THEN allocword
+    CASE %75 THEN alloclong
     ELSE
       p := symaddr(t)
       IF p^.kind = %78 THEN
@@ -249,17 +249,17 @@ GLOBAL
       ELSE
         IF p^.kind
         CASE %76 %77 %7E THEN
-          IF tkind = %8B THEN
+          IF tok = %8B THEN
             br := TRUE
             advance
           FI
-          IF tkind = %8C THEN initend := TRUE FI
-          IF p^.kind = %76 THEN initarr(t) ELSE initrec(t) FI
-          IF tkind <> %8C ANDIF br = %FF THEN
-            warn(%2A)
+          IF tok = %8C THEN emptybrks := TRUE FI
+          IF p^.kind = %76 THEN initarr(t) ELSE recordinit(t) FI
+          IF tok <> %8C ANDIF br = %FF THEN
+            eolerror(%2A)
           ELSE
-            IF tkind = %8C THEN
-              IF initend = %FF THEN initend := 0 FI
+            IF tok = %8C THEN
+              IF emptybrks = %FF THEN emptybrks := 0 FI
               IF br <> 0 THEN advance FI
             FI
           FI
@@ -270,17 +270,17 @@ GLOBAL
     FI
   END initvar
 
-  ! The label in front of a data declaration (prevlab, aliases followed) is moved to curpc. !
+  ! The label in front of a data declaration (lastlabelid, aliases followed) is moved to lc. !
   setlab PROCEDURE
   LOCAL
     p PSYM
   ENTRY
-    IF prevlab <> 0 THEN
-      p := symaddr(prevlab)
+    IF lastlabelid <> 0 THEN
+      p := symaddr(lastlabelid)
       DO
         IF p^.kind = %6B THEN
-          p^.vlo := curpc
-          p^.grp := sects[cursect].g
+          p^.vlo := lc
+          p^.grp := sectab[sc].g
           EXIT
         FI
         p := symaddr(p^.vlo)
@@ -288,10 +288,10 @@ GLOBAL
     FI
   END setlab
 
-  ! Declares the names of list with the type t: EXTERNAL (scope 8) only the size; else the address in the current
-    section (the address record once per declaration), the scope bits, a copy for a LOCAL name (loclist); then the
+  ! Declares the names of list with the type t: EXTERNAL (sflag 8) only the size; else the address in the current
+    section (the address record once per declaration), the sflag bits, a copy for a LOCAL name (lastlocal); then the
     initial values. !
-  declare PROCEDURE (list WORD, t WORD)
+  idalloc PROCEDURE (list WORD, t WORD)
   LOCAL
     k BYTE
     n2 WORD
@@ -314,10 +314,10 @@ GLOBAL
       cur := list
       list := p^.vlo
       n := cur
-      k := basekind(t)
+      k := findtype(t)
       IF k
       CASE %76 %77 %7E THEN
-        n := newsym
+        n := newsymbol
         p := symaddr(cur)
         IF k = %76 THEN p^.kind := %6F ELSE p^.kind := %71 FI
         p^.attr := 0
@@ -328,8 +328,8 @@ GLOBAL
       FI
       p := symaddr(n)
       p^.kind := %6B
-      IF scope = 8 THEN
-        p^.attr := p^.attr AND NOT (%10 OR %80) OR scope OR 4
+      IF sflag = 8 THEN
+        p^.attr := p^.attr AND NOT (%10 OR %80) OR sflag OR 4
         p^.vlo := tsize(t, 0)
         IF first = %FF THEN
           IF p^.vlo < lastrec^.b THEN p^.vlo := lastrec^.b FI
@@ -337,29 +337,29 @@ GLOBAL
           IF lastrec^.c <> NIL THEN lastrec := lastrec^.c FI
         FI
         IF initmode <> 1 THEN
-          warn(%52)
+          eolerror(%52)
           skip1
         FI
       ELSE
-        curpc := alignpc(curpc, t)
-        IF newnames = %FF ANDIF scope <> 8 THEN
+        lc := alignpc(lc, t)
+        IF newnames = %FF ANDIF sflag <> 8 THEN
           outpc
           newnames := 0
-          IF prevlab <> 0 THEN setlab FI
+          IF lastlabelid <> 0 THEN setlab FI
         FI
         p := symaddr(n)
-        p^.vlo := curpc
-        p^.vhi := WORD cursect
-        p^.grp := sects[cursect].g
+        p^.vlo := lc
+        p^.vhi := WORD sc
+        p^.grp := sectab[sc].g
         IF isdef(n) <> 0 THEN FI
-        p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR scope OR absmode
-        IF inlocal = %FF THEN
+        p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR sflag OR locmode
+        IF localdecl = %FF THEN
           p := symaddr(cur)
           kind := p^.kind
           f2v := p^.vhi
           f4v := p^.vlo
           f1v := p^.attr
-          n2 := newsym
+          n2 := newsymbol
           p := symaddr(n2)
           p^.kind := kind
           p^.vhi := f2v
@@ -374,16 +374,16 @@ GLOBAL
           FI
           p^.vlo := n2
           p^.attr := 0
-          p^.vhi := loclist
-          loclist := cur
+          p^.vhi := lastlocal
+          lastlocal := cur
         FI
         initvar(t)
       FI
     OD
-  END declare
+  END idalloc
 
   ! type [:= init]: the kind of the initialisation (initmode 1 none, 2 a list [..], 3 one expression for all, 4 a
-    string), then declare. Error %40 for an open array without init. !
+    string), then idalloc. Error %40 for an open array without init. !
   vardecl PROCEDURE (list WORD)
   LOCAL
     ok BYTE
@@ -391,67 +391,67 @@ GLOBAL
   ENTRY
     t := typespec
     advance
-    IF tkind = %97 THEN
-      IF nkind = %68 ANDIF (openarr = %FF ORIF toklen > 4) THEN
+    IF tok = %97 THEN
+      IF nexttok = %68 ANDIF (stararray = %FF ORIF tokbuf > 4) THEN
         initmode := 4
-        declare(list, t)
+        idalloc(list, t)
       ELSE
         advance
-        IF tkind = %8B THEN
+        IF tok = %8B THEN
           initmode := 2
           IF t
           CASE %73 %74 %75 THEN
             advance
-            declare(list, t)
-            IF tkind = %8C THEN advance FI
+            idalloc(list, t)
+            IF tok = %8C THEN advance FI
           ELSE
-            declare(list, t)
+            idalloc(list, t)
           FI
         ELSE
           initmode := 3
-          ok := expr0
-          IF ok = 0 THEN warn(%70) ELSE declare(list, t) FI
+          ok := initexpr
+          IF ok = 0 THEN eolerror(%70) ELSE idalloc(list, t) FI
         FI
       FI
     ELSE
       initmode := 1
-      IF openarr = %FF THEN error(%40) FI
-      declare(list, t)
+      IF stararray = %FF THEN error(%40) FI
+      idalloc(list, t)
     FI
-    openarr := 0
-    nostar := 0
+    stararray := 0
+    nostars := 0
   END vardecl
 
-  ! Error %63 when x5a2a is set (never set in pass 1). !
-  chk2a PROCEDURE
+  ! Error %63 when deflabfound is set (never set in pass 1). !
+  checklabdef PROCEDURE
   ENTRY
-    IF x5a2a = %FF THEN error(%63) FI
-  END chk2a
+    IF deflabfound = %FF THEN error(%63) FI
+  END checklabdef
 
-  ! name PROCEDURE: EXTERNAL only marks it; else curproc, LOCAL and the directives up to ENTRY, the label of the
-    procedure at curpc (made even), its lines up to END (the jumps decided first when the section has more than
+  ! name PROCEDURE: EXTERNAL only marks it; else curprocid, LOCAL and the directives up to ENTRY, the label of the
+    procedure at lc (made even), its iputeols up to END (the jumps decided first when the section has more than
     %AF open jumps), the local names made visible again. Warning %46 when it cannot be a procedure here. !
   procdef PROCEDURE (n WORD)
   ENTRY
-    symp := symaddr(n)
-    IF symp = NIL ORIF symp^.vlo <> 0 ORIF (curproc <> 0 ANDIF scope <> 8) THEN
-      warn(%46)
+    symptr := symaddr(n)
+    IF symptr = NIL ORIF symptr^.vlo <> 0 ORIF (curprocid <> 0 ANDIF sflag <> 8) THEN
+      eolerror(%46)
       advance
       RETURN
     FI
     IF isdef(n) <> 0 THEN FI
-    IF scope = 8 THEN
-      symp^.kind := %6B
-      symp^.attr := symp^.attr AND NOT (%10 OR %80) OR 8 OR 4
-      symp^.vlo := 0
+    IF sflag = 8 THEN
+      symptr^.kind := %6B
+      symptr^.attr := symptr^.attr AND NOT (%10 OR %80) OR 8 OR 4
+      symptr^.vlo := 0
       advance
       RETURN
     FI
-    curproc := n
+    curprocid := n
     advance
     DO
       locals
-      IF tkind
+      IF tok
       CASE %A8 THEN EXIT
       CASE %B6 THEN
         datasect(0)
@@ -459,38 +459,38 @@ GLOBAL
         EXIT
       CASE %53 THEN directive
       ELSE
-        warn(%46)
-        curproc := 0
+        eolerror(%46)
+        curprocid := 0
         skip1
         RETURN
       FI
     OD
     DO
-      IF tkind <> %53 THEN EXIT FI
+      IF tok <> %53 THEN EXIT FI
       directive
     OD
-    curpc := alignpc(curpc, %74)
+    lc := alignpc(lc, %74)
     outpc
-    symp := symaddr(n)
-    IF symp^.attr AND 4 = 0 THEN
-      symp^.kind := %6B
-      symp^.attr := symp^.attr AND NOT (%10 OR 8 OR %80) OR scope OR 4 OR (absmode AND 1)
-      symp^.vhi := WORD cursect
-      symp^.vlo := curpc
-      symp^.grp := sects[cursect].g
+    symptr := symaddr(n)
+    IF symptr^.attr AND 4 = 0 THEN
+      symptr^.kind := %6B
+      symptr^.attr := symptr^.attr AND NOT (%10 OR 8 OR %80) OR sflag OR 4 OR (locmode AND 1)
+      symptr^.vhi := WORD sc
+      symptr^.vlo := lc
+      symptr^.grp := sectab[sc].g
     FI
-    IF sects[cursect].g > %AF THEN jumpopt(cursect) FI
+    IF sectab[sc].g > %AF THEN jumpopt(sc) FI
     DO
-      IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
+      IF tok = %A8 ORIF tok = %7D THEN EXIT FI
       line
     OD
-    curproc := 0
-    IF tkind = %A8 THEN
-      lines
+    curprocid := 0
+    IF tok = %A8 THEN
+      iputeols
       outpc
       advance
-      IF tcls = %52 ORIF tcls = %54 THEN
-        IF n <> tsym THEN error(4) FI
+      IF typ = %52 ORIF typ = %54 THEN
+        IF n <> curid THEN error(4) FI
       ELSE
         error(%48)
       FI
@@ -499,13 +499,13 @@ GLOBAL
       skip1
     FI
     datasect(1)
-    unhide
+    localdelete
     advance
   END procdef
 
-  ! name LABEL: labels declared for the scope (an external declared again keeps its old value), a LOCAL copy for a
+  ! name LABEL: labels declared for the sflag (an external declared again keeps its old value), a LOCAL copy for a
     local one. !
-  extdecl PROCEDURE (list WORD)
+  labeldec PROCEDURE (list WORD)
   LOCAL
     p PSYM
     cur WORD
@@ -526,12 +526,12 @@ GLOBAL
         p^.vlo := 0
       FI
       IF isdef(cur) = %FF THEN REPEAT FI
-      p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR scope OR absmode
+      p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR sflag OR locmode
       p^.kind := %6B
-      IF inlocal = %FF THEN
+      IF localdecl = %FF THEN
         p := symaddr(cur)
         f1v := p^.attr
-        n := newsym
+        n := newsymbol
         p := symaddr(n)
         p^.kind := %6B
         p^.attr := f1v
@@ -539,73 +539,73 @@ GLOBAL
         p^.kind := %6C
         p^.attr := 0
         p^.vlo := n
-        p^.vhi := loclist
-        loclist := cur
+        p^.vhi := lastlocal
+        lastlocal := cur
       FI
     OD
-  END extdecl
+  END labeldec
 
-  ! The declarations of a GLOBAL, EXTERNAL or INTERNAL block: data lines, directives, labels, name lists with a
-    type (vardecl), LABEL (extdecl) or PROCEDURE (procdef). !
+  ! The declarations of a GLOBAL, EXTERNAL or INTERNAL block: data iputeols, directives, labels, name lists with a
+    type (vardecl), LABEL (labeldec) or PROCEDURE (procdef). !
   decls PROCEDURE
   LOCAL
     unused WORD
     n WORD
   ENTRY
     DO
-      IF tkind
+      IF tok
       CASE %52 THEN
         datastmt
-        prevlab := 0
+        lastlabelid := 0
       CASE %53 THEN
         IF iscond = %FF THEN EXIT FI
         directive
-        prevlab := 0
+        lastlabelid := 0
       ELSE
-        IF nkind = %91 THEN
+        IF nexttok = %91 THEN
           deflabel
-          advance2
+          labelscan
         ELSE
-          lines
-          n := names(scope)
+          iputeols
+          n := names(sflag)
           nrecs := 0
           lastrec := #recs[0]
-          IF tkind
+          IF tok
           CASE %B3 %D5 %BA %B4 %AC THEN
             IF n = 0 THEN
-              IF inlocal <> 0 THEN EXIT FI
+              IF localdecl <> 0 THEN EXIT FI
               n := getsym
               vardecl(n)
               freesym(n)
             ELSE
-              chk2a
+              checklabdef
               vardecl(n)
             FI
           CASE %78 THEN
             IF n = 0 THEN
-              warn(%63)
+              eolerror(%63)
               advance
             ELSE
-              chk2a
+              checklabdef
               vardecl(n)
             FI
           CASE %D2 THEN
             IF n = 0 THEN EXIT FI
-            extdecl(n)
+            labeldec(n)
             advance
           CASE %C3 THEN
             IF n = 0 THEN EXIT FI
-            IF inlocal <> 0 THEN
-              warn(%3C)
+            IF localdecl <> 0 THEN
+              eolerror(%3C)
               EXIT
             FI
-            chk2a
+            checklabdef
             procdef(n)
           ELSE
             IF n = 0 THEN EXIT FI
-            warn(%3C)
+            eolerror(%3C)
           FI
-          prevlab := 0
+          lastlabelid := 0
         FI
       FI
     OD

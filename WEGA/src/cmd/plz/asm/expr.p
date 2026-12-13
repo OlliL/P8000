@@ -1,7 +1,7 @@
 ! expr.p: /bin/as 0x6aee..0x7ae2 (PLZ/SYS), the eighth module of the overlay of pass 1, with its selects
-  0x5f92..0x60f6: the expressions. The parser (unary, relation, sum, term and primary for a primary) writes the
-  expression in postfix into the buffer of the instruction; eval reads it back and computes it on the stacks of
-  output.p (reduce: constants, relocatable and external values; binop with the LONG operations of longops.p).
+  0x5f92..0x60f6: the expressions. The parser (oprexpr, relation, sum, term and primary for a primary) writes the
+  expression in postfix into the buffer of the asminstruction; evalexpr reads it back and computes it on the stacks of
+  output.p (reduce: constants, relocatable and external values; execop with the LONG operations of longops.p).
   Names are ours (3.1b), the data: DATA.md. !
 
 expr MODULE
@@ -39,40 +39,40 @@ EXTERNAL
   lshr PROCEDURE (PLW PLW PLW)
   lshl PROCEDURE (PLW PLW PLW)
   samesect PROCEDURE RETURNS (BYTE)
-  push PROCEDURE (PLW)
+  exprpush PROCEDURE (PLW)
   pop PROCEDURE
-  settype PROCEDURE (BYTE)
+  markstack PROCEDURE (BYTE)
   pop2 PROCEDURE
   push2 PROCEDURE (WORD)
   jumpopt PROCEDURE (BYTE)
-  kvhi WORD
+  templong1 WORD
   primary PROCEDURE RETURNS (BYTE)
   advance PROCEDURE
-  warn PROCEDURE (BYTE)
+  eolerror PROCEDURE (BYTE)
   putb PROCEDURE (BYTE)
-  delb PROCEDURE
+  deloprbyte PROCEDURE
   segmode BYTE
-  tkind BYTE
-  exprbeg WORD
-  exprrec BYTE
-  ibuf ARRAY [128 BYTE]
+  tok BYTE
+  lastopbufptr WORD
+  oprexprflag BYTE
+  opbuffer ARRAY [128 BYTE]
   kvlo WORD
-  ibufp PB
-  sp BYTE
-  stk ARRAY [10 ENT]
-  exprst BYTE
-  evalp PB
-  stk2 ARRAY [10 WORD]
+  opbufptr PB
+  etop BYTE
+  exprstack ARRAY [10 ENT]
+  extype BYTE
+  inptr PB
+  relstack ARRAY [10 WORD]
   sp2 BYTE
-  pkv PLW
-  pltmp PLW
+  l1ptr PLW
+  l2ptr PLW
 
 GLOBAL
 
   ! res := x op y for the operator codes of the postfix (%85 + %86 - %87 * %88 / %A9 MOD %A4 OR %A5 AND %AB XOR
     %CE %CF shifts, %CB negation and %AA NOT of y, %90 %98 %92 %93 %99 %9A the comparisons as -1 or 0), all on
     longs (longops.p). !
-  binop PROCEDURE (op BYTE, x PLW, y PLW, res PLW)
+  execop PROCEDURE (op BYTE, x PLW, y PLW, res PLW)
   LOCAL
     t LW
     p PLW
@@ -114,286 +114,286 @@ GLOBAL
     FI
     res^[0] := p^[0]
     res^[1] := p^[1]
-  END binop
+  END execop
 
-  ! The address (vlo) of the symbol stk2[i] as a long into res. !
-  symval PROCEDURE (res PLW, i BYTE)
+  ! The address (vlo) of the symbol relstack[i] as a long into res. !
+  getsymval PROCEDURE (res PLW, i BYTE)
   LOCAL
     p PSYM
   ENTRY
-    p := symaddr(stk2[i])
+    p := symaddr(relstack[i])
     res^[0] := 0
     res^[1] := p^.vlo
-  END symval
+  END getsymval
 
-  ! Applies the operator at evalp when the right operand is a symbol (type 2): a difference or comparison of two
-    symbols of the same section gives a constant; anything else makes the expression invalid (exprst 3). !
-  reduce1 PROCEDURE
+  ! Applies the operator at inptr when the right operand is a symbol (type 2): a difference or comparison of two
+    symbols of the same section gives a constant; anything else makes the expression invalid (extype 3). !
+  topisrel PROCEDURE
   LOCAL
     ok BYTE
     unused WORD
   ENTRY
-    IF evalp^ = %CB ORIF evalp^ = %AA THEN
-      exprst := 3
+    IF inptr^ = %CB ORIF inptr^ = %AA THEN
+      extype := 3
       RETURN
     FI
-    IF stk[sp - 1].c
+    IF exprstack[etop - 1].c
     CASE 2 THEN
-      IF evalp^
+      IF inptr^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          exprst := 3
+          extype := 3
           RETURN
         FI
-        symval(pltmp, sp2)
-        symval(pkv, sp2 - 1)
-        binop(evalp^, pkv, pltmp, pkv)
+        getsymval(l2ptr, sp2)
+        getsymval(l1ptr, sp2 - 1)
+        execop(inptr^, l1ptr, l2ptr, l1ptr)
         pop2
         pop2
         pop
         pop
-        IF sp2 = %FF THEN exprst := 1 FI
-        push(pkv)
-        settype(0)
-        evalp := INC evalp
+        IF sp2 = %FF THEN extype := 1 FI
+        exprpush(l1ptr)
+        markstack(0)
+        inptr := INC inptr
       ELSE
-        exprst := 3
+        extype := 3
       FI
     CASE 0 THEN
-      IF evalp^ <> %85 THEN
-        exprst := 3
+      IF inptr^ <> %85 THEN
+        extype := 3
         RETURN
       FI
-      binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
+      execop(inptr^, PLW (#exprstack[etop - 1]), PLW (#exprstack[etop]), l1ptr)
       pop
       pop
-      push(pkv)
-      settype(1)
-      evalp := INC evalp
+      exprpush(l1ptr)
+      markstack(1)
+      inptr := INC inptr
     CASE 1 THEN
-      IF evalp^
+      IF inptr^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          exprst := 3
+          extype := 3
           RETURN
         FI
-        symval(pkv, sp2 - 1)
-        binop(%85, pkv, PLW (#stk[sp - 1]), pkv)
-        symval(pltmp, sp2)
-        binop(evalp^, pkv, pltmp, pkv)
+        getsymval(l1ptr, sp2 - 1)
+        execop(%85, l1ptr, PLW (#exprstack[etop - 1]), l1ptr)
+        getsymval(l2ptr, sp2)
+        execop(inptr^, l1ptr, l2ptr, l1ptr)
         pop2
         pop2
         pop
         pop
-        IF sp2 = %FF THEN exprst := 1 FI
-        push(pkv)
-        settype(0)
-        evalp := INC evalp
+        IF sp2 = %FF THEN extype := 1 FI
+        exprpush(l1ptr)
+        markstack(0)
+        inptr := INC inptr
       ELSE
-        exprst := 3
+        extype := 3
       FI
     FI
-  END reduce1
+  END topisrel
 
-  ! Applies the operator at evalp when the right operand is a constant (type 0): unary operators, constant op
+  ! Applies the operator at inptr when the right operand is a constant (type 0): oprexpr operators, constant op
     constant, symbol or relocatable plus or minus a constant (type 1). !
-  reduce2 PROCEDURE
+  topisnum PROCEDURE
   LOCAL
     unused1 WORD
     unused2 WORD
   ENTRY
-    IF evalp^ = %CB ORIF evalp^ = %AA THEN
-      binop(evalp^, PLW (#stk[sp]), PLW (#stk[sp]), pkv)
+    IF inptr^ = %CB ORIF inptr^ = %AA THEN
+      execop(inptr^, PLW (#exprstack[etop]), PLW (#exprstack[etop]), l1ptr)
       pop
-      push(pkv)
-      evalp := INC evalp
+      exprpush(l1ptr)
+      inptr := INC inptr
     ELSE
-      IF stk[sp - 1].c
+      IF exprstack[etop - 1].c
       CASE 2 THEN
-        IF evalp^
+        IF inptr^
         CASE %85 %86 %CB %AA THEN
-          binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
+          execop(inptr^, PLW (#exprstack[etop - 1]), PLW (#exprstack[etop]), l1ptr)
           pop
           pop
-          push(pkv)
-          settype(1)
-          evalp := INC evalp
+          exprpush(l1ptr)
+          markstack(1)
+          inptr := INC inptr
         ELSE
-          exprst := 3
+          extype := 3
         FI
       CASE 0 THEN
-        binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
+        execop(inptr^, PLW (#exprstack[etop - 1]), PLW (#exprstack[etop]), l1ptr)
         pop
         pop
-        push(pkv)
-        evalp := INC evalp
+        exprpush(l1ptr)
+        inptr := INC inptr
       CASE 1 THEN
-        IF evalp^
+        IF inptr^
         CASE %85 %86 %CB %AA THEN
-          binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
+          execop(inptr^, PLW (#exprstack[etop - 1]), PLW (#exprstack[etop]), l1ptr)
           pop
           pop
-          push(pkv)
-          settype(1)
-          evalp := INC evalp
+          exprpush(l1ptr)
+          markstack(1)
+          inptr := INC inptr
         ELSE
-          exprst := 3
+          extype := 3
         FI
       FI
     FI
-  END reduce2
+  END topisnum
 
-  ! Applies the operator at evalp when the right operand is relocatable (type 1): only differences and comparisons
-    within one section, as reduce1. !
-  reduce3 PROCEDURE
+  ! Applies the operator at inptr when the right operand is relocatable (type 1): only differences and comparisons
+    within one section, as topisrel. !
+  topisnumx PROCEDURE
   LOCAL
     ok BYTE
     unused WORD
   ENTRY
-    IF evalp^ = %CB ORIF evalp^ = %AA THEN
-      exprst := 3
+    IF inptr^ = %CB ORIF inptr^ = %AA THEN
+      extype := 3
       RETURN
     FI
-    IF stk[sp - 1].c
+    IF exprstack[etop - 1].c
     CASE 2 THEN
-      IF evalp^
+      IF inptr^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          exprst := 3
+          extype := 3
           RETURN
         FI
-        symval(pltmp, sp2)
-        binop(%85, pltmp, PLW (#stk[sp]), pltmp)
-        symval(pkv, sp2 - 1)
-        binop(evalp^, pkv, pltmp, pkv)
+        getsymval(l2ptr, sp2)
+        execop(%85, l2ptr, PLW (#exprstack[etop]), l2ptr)
+        getsymval(l1ptr, sp2 - 1)
+        execop(inptr^, l1ptr, l2ptr, l1ptr)
         pop2
         pop2
         pop
         pop
-        IF sp2 = %FF THEN exprst := 1 FI
-        push(pkv)
-        settype(0)
-        evalp := INC evalp
+        IF sp2 = %FF THEN extype := 1 FI
+        exprpush(l1ptr)
+        markstack(0)
+        inptr := INC inptr
       ELSE
-        exprst := 3
+        extype := 3
       FI
     CASE 0 THEN
-      IF evalp^ <> %85 THEN
-        exprst := 3
+      IF inptr^ <> %85 THEN
+        extype := 3
         RETURN
       FI
-      binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
+      execop(inptr^, PLW (#exprstack[etop - 1]), PLW (#exprstack[etop]), l1ptr)
       pop
       pop
-      push(pkv)
-      settype(1)
-      evalp := INC evalp
+      exprpush(l1ptr)
+      markstack(1)
+      inptr := INC inptr
     CASE 1 THEN
-      IF evalp^
+      IF inptr^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          exprst := 3
+          extype := 3
           RETURN
         FI
-        symval(pkv, sp2 - 1)
-        binop(%85, pkv, PLW (#stk[sp - 1]), pkv)
-        symval(pltmp, sp2)
-        binop(%85, pltmp, PLW (#stk[sp]), pltmp)
-        binop(evalp^, pkv, pltmp, pkv)
+        getsymval(l1ptr, sp2 - 1)
+        execop(%85, l1ptr, PLW (#exprstack[etop - 1]), l1ptr)
+        getsymval(l2ptr, sp2)
+        execop(%85, l2ptr, PLW (#exprstack[etop]), l2ptr)
+        execop(inptr^, l1ptr, l2ptr, l1ptr)
         pop2
         pop2
         pop
         pop
-        IF sp2 = %FF THEN exprst := 1 FI
-        push(pkv)
-        settype(0)
-        evalp := INC evalp
+        IF sp2 = %FF THEN extype := 1 FI
+        exprpush(l1ptr)
+        markstack(0)
+        inptr := INC inptr
       ELSE
-        exprst := 3
+        extype := 3
       FI
     FI
-  END reduce3
+  END topisnumx
 
-  ! One step of eval: TRUE at the end of the expression (%18 or ibufp), else the reduction by the type of the top
-    of stk. !
+  ! One step of evalexpr: TRUE at the end of the expression (%18 or opbufptr), else the reduction by the type of the top
+    of exprstack. !
   reduce PROCEDURE RETURNS (done BYTE)
   LOCAL
     unused1 WORD
     unused2 WORD
   ENTRY
     done := 0
-    IF evalp^ = %18 ORIF evalp = ibufp THEN
+    IF inptr^ = %18 ORIF inptr = opbufptr THEN
       done := TRUE
     ELSE
-      IF stk[sp].c
-      CASE 2 THEN reduce1
-      CASE 0 THEN reduce2
-      CASE 1 THEN reduce3
+      IF exprstack[etop].c
+      CASE 2 THEN topisrel
+      CASE 0 THEN topisnum
+      CASE 1 THEN topisnumx
       FI
     FI
   END reduce
 
-  ! Computes the postfix expression from evalp on with the stacks of output.p: %20 byte, %21 word, %22 long
+  ! Computes the postfix expression from inptr on with the stacks of output.p: %20 byte, %21 word, %22 long
     constants, %23 a symbol (aliases followed; a constant, a field offset, a label: its address when placed, else
-    pushed as a symbol), %25 and %45 give up (exprst %FF). exprst: 1 a constant, 2 relocatable, 3 invalid, 4
+    pushed as a symbol), %25 and %45 give up (extype %FF). extype: 1 a constant, 2 relocatable, 3 invalid, 4
     empty, %FF not computable in pass 1. !
-  eval PROCEDURE
+  evalexpr PROCEDURE
   LOCAL
     done BYTE
     n WORD
     p PSYM
   ENTRY
-    sp := %FF
+    etop := %FF
     sp2 := %FF
-    exprst := 4
-    IF evalp^ = %17 THEN evalp := INC evalp FI
+    extype := 4
+    IF inptr^ = %17 THEN inptr := INC inptr FI
     DO
-      IF evalp^
+      IF inptr^
       CASE %45 %25 THEN
-        exprst := %FF
+        extype := %FF
         EXIT
       CASE %21 THEN
-        evalp := INC evalp
-        kvhi := 0
-        kvlo := 256 * WORD evalp^
-        evalp := INC evalp
-        kvlo += WORD evalp^
-        push(PLW (#kvhi))
-        settype(0)
-        IF exprst = 4 THEN exprst := 1 FI
-        evalp := INC evalp
+        inptr := INC inptr
+        templong1 := 0
+        kvlo := 256 * WORD inptr^
+        inptr := INC inptr
+        kvlo += WORD inptr^
+        exprpush(PLW (#templong1))
+        markstack(0)
+        IF extype = 4 THEN extype := 1 FI
+        inptr := INC inptr
       CASE %20 THEN
-        evalp := INC evalp
-        kvhi := 0
-        kvlo := WORD evalp^
-        push(PLW (#kvhi))
-        settype(0)
-        IF exprst = 4 THEN exprst := 1 FI
-        evalp := INC evalp
+        inptr := INC inptr
+        templong1 := 0
+        kvlo := WORD inptr^
+        exprpush(PLW (#templong1))
+        markstack(0)
+        IF extype = 4 THEN extype := 1 FI
+        inptr := INC inptr
       CASE %22 THEN
-        evalp := INC evalp
-        kvhi := 256 * WORD evalp^
-        evalp := INC evalp
-        kvhi += WORD evalp^
-        evalp := INC evalp
-        kvlo := 256 * WORD evalp^
-        evalp := INC evalp
-        kvlo += WORD evalp^
-        push(PLW (#kvhi))
-        settype(0)
-        IF exprst = 4 THEN exprst := 1 FI
-        evalp := INC evalp
+        inptr := INC inptr
+        templong1 := 256 * WORD inptr^
+        inptr := INC inptr
+        templong1 += WORD inptr^
+        inptr := INC inptr
+        kvlo := 256 * WORD inptr^
+        inptr := INC inptr
+        kvlo += WORD inptr^
+        exprpush(PLW (#templong1))
+        markstack(0)
+        IF extype = 4 THEN extype := 1 FI
+        inptr := INC inptr
       CASE %23 THEN
-        evalp := INC evalp
-        n := 256 * WORD evalp^
-        evalp := INC evalp
-        n += WORD evalp^
+        inptr := INC inptr
+        n := 256 * WORD inptr^
+        inptr := INC inptr
+        n += WORD inptr^
         p := symaddr(n)
-        IF p^.attr AND 4 = 0 THEN exprst := %FF FI
+        IF p^.attr AND 4 = 0 THEN extype := %FF FI
         DO
           IF p^.kind
           CASE %6F %71 %6C %6E %6D %70 %72 THEN
@@ -403,44 +403,44 @@ GLOBAL
           FI
           IF p^.kind
           CASE %66 THEN
-            push(PLW (#p^.vhi))
-            settype(0)
-            IF exprst = 4 THEN exprst := 1 FI
+            exprpush(PLW (#p^.vhi))
+            markstack(0)
+            IF extype = 4 THEN extype := 1 FI
           CASE %69 %6A THEN
             p := symaddr(p^.vhi)
-            kvhi := 0
+            templong1 := 0
             kvlo := p^.vlo
-            push(PLW (#kvhi))
-            settype(0)
-            IF exprst = 4 THEN exprst := 1 FI
+            exprpush(PLW (#templong1))
+            markstack(0)
+            IF extype = 4 THEN extype := 1 FI
           CASE %6B THEN
             IF p^.attr AND 1 <> 0 THEN
               jumpopt(BYTE p^.vhi)
               p := symaddr(n)
-              kvhi := 0
+              templong1 := 0
               kvlo := p^.vlo
-              push(PLW (#kvhi))
-              settype(0)
-              IF exprst = 4 THEN exprst := 1 FI
+              exprpush(PLW (#templong1))
+              markstack(0)
+              IF extype = 4 THEN extype := 1 FI
             ELSE
               push2(n)
-              kvhi := 0
+              templong1 := 0
               kvlo := 0
-              push(PLW (#kvhi))
-              settype(2)
-              IF exprst <> %FF THEN exprst := 2 FI
+              exprpush(PLW (#templong1))
+              markstack(2)
+              IF extype <> %FF THEN extype := 2 FI
             FI
           FI
           EXIT
         OD
-        evalp := INC evalp
+        inptr := INC inptr
       ELSE
         done := reduce
-        IF done <> 0 ORIF exprst = 4 ORIF exprst = 3 THEN EXIT FI
+        IF done <> 0 ORIF extype = 4 ORIF extype = 3 THEN EXIT FI
       FI
-      IF evalp = ibufp THEN EXIT FI
+      IF inptr = opbufptr THEN EXIT FI
     OD
-  END eval
+  END evalexpr
 
   ! Parses a term: primaries joined by * / MOD AND and the shifts, the operators written behind their operands. !
   term PROCEDURE RETURNS (r BYTE)
@@ -450,13 +450,13 @@ GLOBAL
     r := primary
     IF r <> 0 THEN
       DO
-        op := tkind
+        op := tok
         IF op
         CASE %87 %88 %A9 %A5 %CE %CF THEN
           advance
           r := primary
           putb(op)
-          exprrec := TRUE
+          oprexprflag := TRUE
         ELSE
           EXIT
         FI
@@ -472,13 +472,13 @@ GLOBAL
     r := term
     IF r <> 0 THEN
       DO
-        op := tkind
+        op := tok
         IF op
         CASE %85 %86 %A4 %AB THEN
           advance
           r := term
           putb(op)
-          exprrec := TRUE
+          oprexprflag := TRUE
         ELSE
           EXIT
         FI
@@ -494,13 +494,13 @@ GLOBAL
     r := sum
     IF r <> 0 THEN
       DO
-        op := tkind
+        op := tok
         IF op
         CASE %90 %98 %93 %92 %9A %99 THEN
           advance
           r := sum
           putb(op)
-          exprrec := TRUE
+          oprexprflag := TRUE
         ELSE
           EXIT
         FI
@@ -510,31 +510,31 @@ GLOBAL
 
   ! Parses an expression; a leading %D8 or %D9 (segment or offset of an address, segmented only: else warning %AA)
     is written in front of its own %17. !
-  unary PROCEDURE RETURNS (r BYTE)
+  oprexpr PROCEDURE RETURNS (r BYTE)
   ENTRY
-    IF tkind = %D8 ORIF tkind = %D9 THEN
-      IF segmode <> %FF THEN warn(%AA) FI
-      ibufp := PB (exprbeg)
-      putb(tkind)
-      exprbeg := WORD ibufp
+    IF tok = %D8 ORIF tok = %D9 THEN
+      IF segmode <> %FF THEN eolerror(%AA) FI
+      opbufptr := PB (lastopbufptr)
+      putb(tok)
+      lastopbufptr := WORD opbufptr
       putb(%17)
       advance
     FI
     r := relation
-  END unary
+  END oprexpr
 
-  ! Parses an expression into ibuf from ibufp on and computes it: 1 and the value in res when it is a constant,
+  ! Parses an expression into opbuffer from opbufptr on and computes it: 1 and the value in res when it is a constant,
     else %FF. !
   evaluate PROCEDURE (res PLW) RETURNS (r BYTE)
   ENTRY
-    evalp := ibufp
-    r := unary
+    inptr := opbufptr
+    r := oprexpr
     IF r <> 0 THEN
-      eval
-      IF exprst = 1 THEN
-        res^[0] := stk[sp].a
-        res^[1] := stk[sp].b
-        r := exprst
+      evalexpr
+      IF extype = 1 THEN
+        res^[0] := exprstack[etop].a
+        res^[1] := exprstack[etop].b
+        r := extype
       ELSE
         r := %FF
       FI
@@ -543,43 +543,43 @@ GLOBAL
     FI
   END evaluate
 
-  ! evaluate from the start of ibuf. !
-  evalbuf PROCEDURE (res PLW) RETURNS (r BYTE)
+  ! evaluate from the start of opbuffer. !
+  constexpr PROCEDURE (res PLW) RETURNS (r BYTE)
   ENTRY
-    ibufp := #ibuf[0]
+    opbufptr := #opbuffer[0]
     r := evaluate(res)
-  END evalbuf
+  END constexpr
 
-  ! evaluate behind the bytes already in ibuf and removes the expression again. !
-  evalkeep PROCEDURE (res PLW) RETURNS (r BYTE)
+  ! evaluate behind the bytes already in opbuffer and removes the expression again. !
+  speconstexpr PROCEDURE (res PLW) RETURNS (r BYTE)
   LOCAL
     save PB
   ENTRY
-    save := ibufp
+    save := opbufptr
     r := evaluate(res)
-    ibufp := save
-  END evalkeep
+    opbufptr := save
+  END speconstexpr
 
-  ! Parses an operand expression into ibuf (enclosed in %17 .. %18 when it needs a record): ok (TRUE: a symbol
+  ! Parses an operand expression into opbuffer (enclosed in %17 .. %18 when it needs a record): ok (TRUE: a symbol
     plus a constant), the symbol and the constant hi:lo. !
   operand3 PROCEDURE RETURNS (ok BYTE, sym WORD, hi WORD, lo WORD)
   ENTRY
-    ibufp := #ibuf[0]
-    exprbeg := WORD ibufp
+    opbufptr := #opbuffer[0]
+    lastopbufptr := WORD opbufptr
     putb(%17)
-    evalp := ibufp
-    exprrec := 0
-    ok := unary
+    inptr := opbufptr
+    oprexprflag := 0
+    ok := oprexpr
     IF ok <> 0 THEN
-      eval
-      IF exprst <> 3 THEN
+      evalexpr
+      IF extype <> 3 THEN
         IF sp2 = 0 THEN
-          sym := stk2[sp2]
+          sym := relstack[sp2]
           ok := TRUE
         FI
-        IF sp = 0 THEN
-          hi := stk[sp].a
-          lo := stk[sp].b
+        IF etop = 0 THEN
+          hi := exprstack[etop].a
+          lo := exprstack[etop].b
         ELSE
           hi := 0
           lo := 0
@@ -588,11 +588,11 @@ GLOBAL
         ok := 0
       FI
     FI
-    IF exprrec = %FF THEN
+    IF oprexprflag = %FF THEN
       putb(%18)
-      exprrec := 0
+      oprexprflag := 0
     ELSE
-      delb
+      deloprbyte
     FI
   END operand3
 END expr

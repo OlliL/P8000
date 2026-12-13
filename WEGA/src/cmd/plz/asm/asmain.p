@@ -1,6 +1,6 @@
 ! asmain.p: /bin/as 0x250a..0x2bf2 (PLZ/SYS) and the global data of as 0x46e8..0x59f4 (shared with pass 2: the
-  loader of the overlay reads the data of pass 2 from 0x59f4 on): the symbol hash (2039 words), the flags of the
-  options, the sections, the memory blocks; copy, the output of numbers, put and get (units 6..9 by bytes, the others
+  loader of the overlay reads the data of pass 2 from 0x59f4 on): the symbol hashtab (2039 words), the makemode of the
+  options, the sections, the memory symchunk; copy, the output of numbers, put and get (units 6..9 by bytes, the others
   by PLZ records), closing, abort and the I/O messages, the symbol addresses, the size of a type. Names are
   ours (3.1b), the data: DATA.md; xADDR: used only by pass 2, named with it (3.2). !
 
@@ -37,38 +37,38 @@ EXTERNAL
 GLOBAL
   x46e8 WORD
   jflag BYTE
-  x46ec WORD
+  ERRCNT WORD
   x46ee WORD
   fflag BYTE
-  hash ARRAY [2039 WORD]
-  lbuf ARRAY [256 BYTE]
-  lbufn WORD
-  lbufout BYTE
-  iorc BYTE
-  curlu BYTE
-  lflag BYTE
-  jlongsz ARRAY [4 BYTE] := [3 4 6 4]
-  symtop WORD := 1
-  nsects BYTE := 2
-  x57ed BYTE := TRUE
-  zflag WORD := 0
+  hashtab ARRAY [2039 WORD]
+  ifilebuf ARRAY [256 BYTE]
+  ifilecount WORD
+  ifileflg BYTE
+  ioerrn BYTE
+  iolun BYTE
+  mlist BYTE
+  longtable ARRAY [4 BYTE] := [3 4 6 4]
+  nextpos WORD := 1
+  nextsect BYTE := 2
+  obj BYTE := TRUE
+  ovfflag WORD := 0
   inovl BYTE
-  aflag BYTE
-  pflag BYTE
-  rc BYTE
-  cnt WORD
-  sects ARRAY [15 SECT] := [[0 0 0 0 0 0 0 0 %FF] ...]
+  pcprnt BYTE
+  print BYTE
+  RCODE BYTE
+  RET_BYTE WORD
+  sectab ARRAY [15 SECT] := [[0 0 0 0 0 0 0 0 %FF] ...]
   x58c8 BYTE
   segmode BYTE
-  jshortsz ARRAY [4 BYTE] := [2 2 2 2]
-  count WORD := %FFFF
-  blocks ARRAY [6 BLK] := [[%FFFF NIL 0] ...]
-  symp WORD
-  tflag BYTE
+  shorttable ARRAY [4 BYTE] := [2 2 2 2]
+  stb0index WORD := %FFFF
+  symchunk ARRAY [6 BLK] := [[%FFFF NIL 0] ...]
+  symptr WORD
+  trace BYTE
   x58f7 BYTE
   x58f8 WORD
-  vflag BYTE
-  uflag BYTE
+  verbose BYTE
+  uoption BYTE
 
 INTERNAL
   abortmsg ARRAY [* BYTE] := '%RAssembler abort%R'
@@ -207,23 +207,23 @@ GLOBAL
   closeall PROCEDURE
   ENTRY
     ovend
-    rc := CLOSE(4)
-    rc := CLOSE(6)
-    rc := CLOSE(5)
-    rc := CLOSE(7)
-    rc := CLOSE(8)
-    rc := CLOSE(9)
+    RCODE := CLOSE(4)
+    RCODE := CLOSE(6)
+    RCODE := CLOSE(5)
+    RCODE := CLOSE(7)
+    RCODE := CLOSE(8)
+    RCODE := CLOSE(9)
   END closeall
 
   ! "Assembler abort", every file closed, exit 1. !
   abort PROCEDURE
   ENTRY
     closeall
-    cnt, rc := put(2, #abortmsg[0], 17)
+    RET_BYTE, RCODE := put(2, #abortmsg[0], 17)
     quit(1)
   END abort
 
-  ! An I/O error: "Open/Read/Write/Seek error on" and the file of the unit curlu (2, 3 standard output, 4 source,
+  ! An I/O error: "Open/Read/Write/Seek error on" and the file of the unit iolun (2, 3 standard output, 4 source,
     5 listing, 6 object, 7 intermediate, 8 relocation, 9 temporary object), then abort. !
   fatal PROCEDURE (code BYTE)
   LOCAL
@@ -238,8 +238,8 @@ GLOBAL
       CASE 4 THEN op := #m_seek[0]
     FI
     copy(op, #errbuf[0], 6)
-    cnt, rc := put(2, #errbuf[0], 15)
-    IF curlu
+    RET_BYTE, RCODE := put(2, #errbuf[0], 15)
+    IF iolun
       CASE 2 3 THEN
         msg := #m_std[0]
         len := 15
@@ -262,23 +262,23 @@ GLOBAL
         msg := #m_tmp[0]
         len := 16
     FI
-    cnt, rc := put(2, msg, len)
-    cnt, rc := put(2, #m_file[0], 6)
+    RET_BYTE, RCODE := put(2, msg, len)
+    RET_BYTE, RCODE := put(2, #m_file[0], 6)
     abort
   END fatal
 
-  ! The address of the symbol index n: in the data (wtab) below count, else in the block of blocks that holds it;
+  ! The address of the symbol index n: in the data (wtab) below stb0index, else in the block of symchunk that holds it;
     NIL for 0. !
   symaddr PROCEDURE (n WORD) RETURNS (r PTYP)
   ENTRY
     IF n = 0 THEN
       r := NIL
     ELSE
-      IF n < count THEN
+      IF n < stb0index THEN
         r := PTYP #wtab[n]
       ELSE
-        base := count
-        bp := #blocks[0]
+        base := stb0index
+        bp := #symchunk[0]
         DO
           IF bp^.lim > n THEN
             r := PTYP #bp^.tab^[n - base]

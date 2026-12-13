@@ -1,6 +1,6 @@
 ! opnd2.p: /lib/as2 and /lib/asz2 0x373c..0x47f0 (PLZ/SYS), the third module of the overlay of pass 2, with its data
-  0x5f76..0x6176: the operands of an instruction read from the intermediate file (p3b14, p439e) and the expressions
-  pass 1 left open, computed on a stack of longs (p3f5a, p3dc8, p4056, p419e). !
+  0x5f76..0x6176: the operands of an asminstruction read from the intermediate file (gettag, getoperand) and the expressions
+  pass 1 left open, computed on a stack of longs (alloperators, logoperators, abop, twoopex). !
 
 opnd2 MODULE
 
@@ -40,18 +40,18 @@ EXTERNAL
   lge PROCEDURE (PLW PLW) RETURNS (BYTE)
   lle PROCEDURE (PLW PLW) RETURNS (BYTE)
   p2e10 PROCEDURE (BYTE)
-  p3722 PROCEDURE
-  p7fc2 PROCEDURE RETURNS (BYTE)
-  p800e PROCEDURE RETURNS (WORD)
-  symp PSYM
+  expressionerror PROCEDURE
+  getifilebyte PROCEDURE RETURNS (BYTE)
+  getifileword PROCEDURE RETURNS (WORD)
+  symptr PSYM
   segmode BYTE
-  sects ARRAY [15 SECT]
-  x5a96 BYTE
-  x5ad9 BYTE
-  x5adc BYTE
-  x5af0 BYTE
-  x5afa ARRAY [10 REC]
-  x5b86 ARRAY [10 BYTE]
+  sectab ARRAY [15 SECT]
+  currentsection BYTE
+  instrerrflg BYTE
+  endseg BYTE
+  sequencecount BYTE
+  offsetpart ARRAY [10 REC]
+  operandtype ARRAY [10 BYTE]
 
 GLOBAL
   x5f76 LW
@@ -61,117 +61,117 @@ GLOBAL
   x5f8c PREC
   x5f8e PLW
   x5f90 PLW
-  x5f92 BYTE
-  x5f93 ARRAY [11 BYTE]
-  x5f9e ARRAY [10 LW]
-  x5fc6 BYTE
-  x5fc7 ARRAY [11 BYTE]
-  x5fd2 WORD
+  itag BYTE
+  exsec ARRAY [11 BYTE]
+  exstack ARRAY [10 LW]
+  exindex BYTE
+  extag ARRAY [11 BYTE]
+  exdisp WORD
 
 GLOBAL
-  p373c PROCEDURE (n WORD) RETURNS (p PSYM)
+  findsymbol PROCEDURE (n WORD) RETURNS (p PSYM)
   ENTRY
     p := symaddr(n)
     IF p^.kind
-    CASE %6E %6D %6F %71 THEN p := p373c(p^.vlo)
+    CASE %6E %6D %6F %71 THEN p := findsymbol(p^.vlo)
     FI
-  END p373c
+  END findsymbol
 
-  p3794 PROCEDURE (n WORD) RETURNS (p PSYM)
+  findsym2 PROCEDURE (n WORD) RETURNS (p PSYM)
   ENTRY
     p := symaddr(n)
     IF p^.kind
-    CASE %6D THEN p := p373c(p^.vlo)
+    CASE %6D THEN p := findsymbol(p^.vlo)
     FI
-  END p3794
+  END findsym2
 
-  p37ec PROCEDURE RETURNS (r BYTE)
+  symbolexternal PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 0
-    IF symp^.attr AND 8 <> 0 THEN r := TRUE FI
-  END p37ec
+    IF symptr^.attr AND 8 <> 0 THEN r := TRUE FI
+  END symbolexternal
 
-  p3828 PROCEDURE (q PREC) RETURNS (k BYTE, s BYTE, m BYTE)
+  settag PROCEDURE (q PREC) RETURNS (k BYTE, s BYTE, m BYTE)
   ENTRY
     s := TRUE
     k := %36
     m := %3B
-    q^.f4 := symp^.vlo
+    q^.f4 := symptr^.vlo
     q^.f2 := 0
-    IF symp^.kind = %66 THEN
-      q^.f2 := symp^.vhi
+    IF symptr^.kind = %66 THEN
+      q^.f2 := symptr^.vhi
     ELSE
-      IF symp^.kind = %69 THEN
-        symp := p373c(symp^.vhi)
-        q^.f4 := symp^.vlo
+      IF symptr^.kind = %69 THEN
+        symptr := findsymbol(symptr^.vhi)
+        q^.f4 := symptr^.vlo
       ELSE
-        IF symp^.attr AND 4 <> 0 THEN
-          IF symp^.attr AND 1 <> 0 THEN
+        IF symptr^.attr AND 4 <> 0 THEN
+          IF symptr^.attr AND 1 <> 0 THEN
             IF segmode = TRUE THEN k := %38 ELSE k := %34 FI
           ELSE
             k := %35
           FI
-          s := BYTE symp^.vhi
+          s := BYTE symptr^.vhi
           IF segmode = TRUE THEN m := %3C FI
         ELSE
-          x5ad9 := TRUE
+          instrerrflg := TRUE
           p2e10(%32)
           k := %34
-          symp^.vlo := 0
+          symptr^.vlo := 0
         FI
       FI
     FI
-  END p3828
+  END settag
 
-  p3940 PROCEDURE (stop BYTE)
+  scantag PROCEDURE (stop BYTE)
   LOCAL
     unused WORD
   ENTRY
-    x5af0 := 0
-    x5f92 := p7fc2
+    sequencecount := 0
+    itag := getifilebyte
     DO
-      IF x5f92 = stop THEN EXIT FI
-      IF x5f92
-      CASE %30 %10 %21 %28 %29 %45 %23 THEN x5f7c := p800e
-      CASE %20 %40 %42 THEN x5f7a := p7fc2
+      IF itag = stop THEN EXIT FI
+      IF itag
+      CASE %30 %10 %21 %28 %29 %45 %23 THEN x5f7c := getifileword
+      CASE %20 %40 %42 THEN x5f7a := getifilebyte
       CASE %41 THEN
-        x5af0 := p7fc2
-        x5f92 := p7fc2
+        sequencecount := getifilebyte
+        itag := getifilebyte
       CASE %22 THEN
-        x5f7c := p800e
-        x5f7c := p800e
+        x5f7c := getifileword
+        x5f7c := getifileword
       CASE %03 THEN
-        x5adc := TRUE
+        endseg := TRUE
         EXIT
-      CASE %0F THEN x5f7a := p7fc2
+      CASE %0F THEN x5f7a := getifilebyte
       CASE %25 THEN
-        x5f7a := p7fc2
-        x5f7c := p800e
+        x5f7a := getifilebyte
+        x5f7c := getifileword
       FI
-      IF x5af0 > 0 THEN
-        x5af0 -= 1
+      IF sequencecount > 0 THEN
+        sequencecount -= 1
       ELSE
-        x5f92 := p7fc2
+        itag := getifilebyte
       FI
     OD
-  END p3940
+  END scantag
 
-  p39f0 PROCEDURE (q PREC) RETURNS (r BYTE)
+  externalsym PROCEDURE (q PREC) RETURNS (r BYTE)
   LOCAL
     n WORD
   ENTRY
-    n := p800e
-    symp := p373c(n)
-    IF p37ec = TRUE THEN
+    n := getifileword
+    symptr := findsymbol(n)
+    IF symbolexternal = TRUE THEN
       q^.kind := %23
-      q^.f4 := symp^.vlo
+      q^.f4 := symptr^.vlo
       IF segmode = TRUE THEN r := %3C ELSE r := %3B FI
     ELSE
-      q^.kind, q^.b6, r := p3828(q)
+      q^.kind, q^.b6, r := settag(q)
     FI
-  END p39f0
+  END externalsym
 
-  p3a78 PROCEDURE (q PREC)
+  initop PROCEDURE (q PREC)
   ENTRY
     q^.f8 := 0
     q^.fa := 0
@@ -179,16 +179,16 @@ GLOBAL
     q^.bc := %FF
     q^.f2 := 0
     q^.f4 := 0
-  END p3a78
+  END initop
 
-  p3ad2 PROCEDURE (q PREC)
+  longword PROCEDURE (q PREC)
   ENTRY
     q^.kind := %36
-    q^.f2 := p800e
-    q^.f4 := p800e
-  END p3ad2
+    q^.f2 := getifileword
+    q^.f4 := getifileword
+  END longword
 
-  p3b14 PROCEDURE (code BYTE, q PREC) RETURNS (r BYTE)
+  gettag PROCEDURE (code BYTE, q PREC) RETURNS (r BYTE)
   LOCAL
     b BYTE
     unused WORD
@@ -198,41 +198,41 @@ GLOBAL
     IF code
     CASE %20 THEN
       q^.kind := %32
-      q^.f4 := WORD p7fc2
+      q^.f4 := WORD getifilebyte
     CASE %21 THEN
       q^.kind := %34
-      q^.f4 := p800e
-    CASE %22 THEN p3ad2(q)
+      q^.f4 := getifileword
+    CASE %22 THEN longword(q)
     CASE %25 THEN
-      q^.b6 := p7fc2
-      q^.f4 := p800e
+      q^.b6 := getifilebyte
+      q^.f4 := getifileword
       q^.kind := %36
       r := %3C
-    CASE %23 THEN r := p39f0(q)
+    CASE %23 THEN r := externalsym(q)
     CASE %11 THEN
       q^.kind := %30
-      q^.f4 := p800e
+      q^.f4 := getifileword
     CASE %10 THEN
       q^.kind := %31
-      q^.f4 := p800e
+      q^.f4 := getifileword
     CASE %29 THEN
       q^.kind := %30
-      q^.f4 := p800e + sects[x5a96].i
+      q^.f4 := getifileword + sectab[currentsection].i
     CASE %28 THEN
       q^.kind := %31
-      q^.f4 := p800e + sects[x5a96].i
+      q^.f4 := getifileword + sectab[currentsection].i
     CASE %42 THEN
-      b := p7fc2
-      code := p7fc2
-      r := p3b14(code, q)
+      b := getifilebyte
+      code := getifilebyte
+      r := gettag(code, q)
       q^.kind += 1
       q^.b6 := b
     CASE %45 THEN
-      x5f76[1] := p800e
+      x5f76[1] := getifileword
       x5f76[0] := 0
       x5f8e := #x5f76
-      code := p7fc2
-      r := p3b14(code, q)
+      code := getifilebyte
+      r := gettag(code, q)
       IF q^.kind
       CASE %32 %34 %33 %35 %36 %38 THEN
         ladd(PLW (#q^.f2), x5f8e, x5f8e)
@@ -244,263 +244,263 @@ GLOBAL
         q^.f8 := x5f76[1]
       FI
     CASE %48 THEN
-      code := p7fc2
-      r := p3b14(code, q)
+      code := getifilebyte
+      r := gettag(code, q)
       r := %3D
     FI
-  END p3b14
+  END gettag
 
-  p3d6e PROCEDURE (q PLW)
+  falsify PROCEDURE (q PLW)
   ENTRY
     q^[0] := 0
     q^[1] := 0
-  END p3d6e
+  END falsify
 
-  p3d9a PROCEDURE (q PLW)
+  truthify PROCEDURE (q PLW)
   ENTRY
     q^[0] := %FF
     q^[1] := %FF
-  END p3d9a
+  END truthify
 
-  p3dc8 PROCEDURE (i BYTE)
+  logoperators PROCEDURE (i BYTE)
   LOCAL
     a PLW
     b PLW
   ENTRY
-    a := #x5f9e[i]
-    b := #x5f9e[x5fc6]
-    IF x5f92
+    a := #exstack[i]
+    b := #exstack[exindex]
+    IF itag
     CASE %A5 THEN land(a, b, a)
     CASE %A4 THEN lor(a, b, a)
     CASE %AB THEN lxor(a, b, a)
     CASE %CF THEN lshr(a, b, a)
     CASE %CE THEN lshl(a, b, a)
-    CASE %90 THEN IF leq(a, b) = 0 THEN p3d6e(a) ELSE p3d9a(a) FI
-    CASE %98 THEN IF lne(a, b) = 0 THEN p3d6e(a) ELSE p3d9a(a) FI
-    CASE %93 THEN IF lgt(a, b) = 0 THEN p3d6e(a) ELSE p3d9a(a) FI
-    CASE %92 THEN IF llt(a, b) = 0 THEN p3d6e(a) ELSE p3d9a(a) FI
-    CASE %9A THEN IF lge(a, b) = 0 THEN p3d6e(a) ELSE p3d9a(a) FI
-    CASE %99 THEN IF lle(a, b) = 0 THEN p3d6e(a) ELSE p3d9a(a) FI
+    CASE %90 THEN IF leq(a, b) = 0 THEN falsify(a) ELSE truthify(a) FI
+    CASE %98 THEN IF lne(a, b) = 0 THEN falsify(a) ELSE truthify(a) FI
+    CASE %93 THEN IF lgt(a, b) = 0 THEN falsify(a) ELSE truthify(a) FI
+    CASE %92 THEN IF llt(a, b) = 0 THEN falsify(a) ELSE truthify(a) FI
+    CASE %9A THEN IF lge(a, b) = 0 THEN falsify(a) ELSE truthify(a) FI
+    CASE %99 THEN IF lle(a, b) = 0 THEN falsify(a) ELSE truthify(a) FI
     FI
-  END p3dc8
+  END logoperators
 
-  p3f5a PROCEDURE (i BYTE)
+  alloperators PROCEDURE (i BYTE)
   LOCAL
     a PLW
     b PLW
   ENTRY
-    a := #x5f9e[i]
-    b := #x5f9e[x5fc6]
-    IF x5f92
+    a := #exstack[i]
+    b := #exstack[exindex]
+    IF itag
     CASE %85 THEN ladd(a, b, a)
     CASE %86 THEN lsub(a, b, a)
     CASE %87 THEN lmul(a, b, a)
     CASE %88 THEN ldiv(a, b, a)
     CASE %A9 THEN lmod(a, b, a)
     ELSE
-      p3dc8(i)
+      logoperators(i)
     FI
-    x5fc7[i] := %36
-    IF x5f93[i] = TRUE THEN
-      IF x5f93[x5fc6] <> TRUE THEN x5f93[i] := x5f93[x5fc6] FI
+    extag[i] := %36
+    IF exsec[i] = TRUE THEN
+      IF exsec[exindex] <> TRUE THEN exsec[i] := exsec[exindex] FI
     ELSE
-      IF x5f93[x5fc6] <> TRUE THEN x5f93[i] := TRUE FI
+      IF exsec[exindex] <> TRUE THEN exsec[i] := TRUE FI
     FI
-  END p3f5a
+  END alloperators
 
-  p4056 PROCEDURE (i BYTE)
+  abop PROCEDURE (i BYTE)
   ENTRY
-    IF x5fc7[x5fc6]
-    CASE %32 %34 %36 THEN p3f5a(i)
+    IF extag[exindex]
+    CASE %32 %34 %36 THEN alloperators(i)
     CASE %33 %35 %37 THEN
-      IF x5f92 = %85 THEN
-        x5f8e := #x5f9e[i]
-        ladd(x5f8e, #x5f9e[x5fc6], x5f8e)
-        x5fc7[i] := %35
-        x5f93[i] := x5f93[x5fc6]
+      IF itag = %85 THEN
+        x5f8e := #exstack[i]
+        ladd(x5f8e, #exstack[exindex], x5f8e)
+        extag[i] := %35
+        exsec[i] := exsec[exindex]
       ELSE
-        p3722
+        expressionerror
       FI
     CASE %23 THEN
-      IF x5f92 = %85 THEN
+      IF itag = %85 THEN
         x5f76[0] := 0
-        x5f76[1] := x5fd2
+        x5f76[1] := exdisp
         x5f8e := #x5f76
-        x5f90 := #x5f9e[i]
+        x5f90 := #exstack[i]
         ladd(x5f8e, x5f90, x5f8e)
-        x5fd2 := x5f76[1]
-        x5fc7[i] := %23
-        x5f93[i] := x5f93[x5fc6]
-        x5f9e[i][0] := x5f9e[x5fc6][0]
-        x5f9e[i][1] := x5f9e[x5fc6][1]
+        exdisp := x5f76[1]
+        extag[i] := %23
+        exsec[i] := exsec[exindex]
+        exstack[i][0] := exstack[exindex][0]
+        exstack[i][1] := exstack[exindex][1]
       ELSE
-        p3722
+        expressionerror
       FI
     FI
-  END p4056
+  END abop
 
-  p419e PROCEDURE (i BYTE, j BYTE)
+  twoopex PROCEDURE (i BYTE, j BYTE)
   ENTRY
-    IF x5fc6 < 1 THEN
-      p3722
+    IF exindex < 1 THEN
+      expressionerror
       RETURN
     FI
-    IF x5fc7[i]
-    CASE %32 %34 %36 THEN p4056(i)
+    IF extag[i]
+    CASE %32 %34 %36 THEN abop(i)
     CASE %33 %35 %37 %38 THEN
-      x5f8e := #x5f9e[i]
-      x5f90 := #x5f9e[x5fc6]
-      IF x5fc7[x5fc6]
+      x5f8e := #exstack[i]
+      x5f90 := #exstack[exindex]
+      IF extag[exindex]
       CASE %32 %34 %36 THEN
-        IF x5f92
+        IF itag
         CASE %85 THEN ladd(x5f8e, x5f90, x5f8e)
         CASE %86 THEN lsub(x5f8e, x5f90, x5f8e)
         ELSE
-          p3722
+          expressionerror
         FI
       ELSE
-        IF x5f92 = %86 THEN
-          IF x5fc7[x5fc6]
+        IF itag = %86 THEN
+          IF extag[exindex]
           CASE %33 %35 %37 %38 THEN
             lsub(x5f8e, x5f90, x5f8e)
-            x5b86[j] := %3B
-            x5fc7[i] := %36
-            x5f93[i] := TRUE
+            operandtype[j] := %3B
+            extag[i] := %36
+            exsec[i] := TRUE
           FI
         ELSE
-          p3722
+          expressionerror
         FI
       FI
     CASE %23 THEN
       x5f76[0] := 0
-      x5f76[1] := x5fd2
+      x5f76[1] := exdisp
       x5f8e := #x5f76
-      x5f90 := #x5f9e[x5fc6]
-      IF x5fc7[x5fc6]
+      x5f90 := #exstack[exindex]
+      IF extag[exindex]
       CASE %32 %34 %36 THEN
-        IF x5f92
+        IF itag
         CASE %85 THEN
           ladd(x5f8e, x5f90, x5f8e)
-          x5fd2 := x5f76[1]
-          x5fc7[i] := %23
+          exdisp := x5f76[1]
+          extag[i] := %23
         CASE %86 THEN
           lsub(x5f8e, x5f90, x5f8e)
-          x5fd2 := x5f76[1]
-          x5fc7[i] := %23
+          exdisp := x5f76[1]
+          extag[i] := %23
         ELSE
-          p3722
+          expressionerror
         FI
       ELSE
-        p3722
+        expressionerror
       FI
     FI
-    x5fc6 -= 1
-  END p419e
+    exindex -= 1
+  END twoopex
 
-  p439e PROCEDURE (k BYTE)
+  getoperand PROCEDURE (k BYTE)
   LOCAL
     j BYTE
     op BYTE
     r BYTE
     p PSYM
   ENTRY
-    x5b86[k] := %3B
-    p3a78(#x5afa[k])
-    x5f92 := p7fc2
-    IF x5f92
+    operandtype[k] := %3B
+    initop(#offsetpart[k])
+    itag := getifilebyte
+    IF itag
     CASE %17 THEN
-      x5fc6 := %FF
-      x5fd2 := 0
+      exindex := %FF
+      exdisp := 0
       DO
-        x5f92 := p7fc2
-        j := x5fc6 - 1
-        x5f8c := #x5afa[k]
-        IF x5f92
+        itag := getifilebyte
+        j := exindex - 1
+        x5f8c := #offsetpart[k]
+        IF itag
         CASE %18 THEN
-          IF x5fc6 > 0 THEN
-            p3722
+          IF exindex > 0 THEN
+            expressionerror
             x5f8c^.f4 := 0
             x5f8c^.f2 := 0
             x5f8c^.kind := %34
           ELSE
-            x5f8c^.f2 := x5f9e[0][0]
-            x5f8c^.f4 := x5f9e[0][1]
-            x5f8c^.kind := x5fc7[0]
-            IF x5fc7[0] = %23 THEN x5f8c^.f8 := x5fd2 FI
-            x5f8c^.b6 := x5f93[0]
+            x5f8c^.f2 := exstack[0][0]
+            x5f8c^.f4 := exstack[0][1]
+            x5f8c^.kind := extag[0]
+            IF extag[0] = %23 THEN x5f8c^.f8 := exdisp FI
+            x5f8c^.b6 := exsec[0]
           FI
           RETURN
         CASE %85 %86 %87 %88 %A9 %A5 %A4 %AB %CE %CF %90 %98 %93 %92 %9A %99 THEN
-          p419e(j, k)
-          IF x5ad9 = TRUE THEN EXIT FI
+          twoopex(j, k)
+          IF instrerrflg = TRUE THEN EXIT FI
         CASE %CB THEN
-          IF x5fc7[x5fc6]
+          IF extag[exindex]
           CASE %32 %34 %36 THEN
-            x5f8e := #x5f9e[x5fc6]
+            x5f8e := #exstack[exindex]
             lneg(x5f8e, x5f8e)
-            x5fc7[x5fc6] := %36
+            extag[exindex] := %36
           ELSE
-            p3722
+            expressionerror
             EXIT
           FI
         CASE %AA THEN
-          x5f8e := #x5f9e[x5fc6]
-          IF x5fc7[x5fc6]
+          x5f8e := #exstack[exindex]
+          IF extag[exindex]
           CASE %32 %34 %36 THEN
             lnot(x5f8e, x5f8e)
-            x5fc7[x5fc6] := %36
+            extag[exindex] := %36
           ELSE
-            p3722
+            expressionerror
             EXIT
           FI
         CASE %CA THEN
-          p := symaddr(x5f9e[x5fc6][1])
+          p := symaddr(exstack[exindex][1])
           IF p^.kind
-          CASE %6F %71 THEN x5f9e[x5fc6][1] := tsize(p^.vhi, 0)
-          CASE %78 THEN x5f9e[x5fc6][1] := tsize(p^.vlo, 0)
+          CASE %6F %71 THEN exstack[exindex][1] := tsize(p^.vhi, 0)
+          CASE %78 THEN exstack[exindex][1] := tsize(p^.vlo, 0)
           ELSE
-            x5ad9 := TRUE
+            instrerrflg := TRUE
             p2e10(%65)
           FI
         ELSE
-          x5fc6 += 1
-          IF x5fc6 < 10 THEN
-            p3a78(#x5f7e)
-            r := p3b14(x5f92, #x5f7e)
-            x5f9e[x5fc6][0] := x5f7e.f2
-            x5f9e[x5fc6][1] := x5f7e.f4
-            x5fc7[x5fc6] := x5f7e.kind
-            IF x5f7e.kind = %23 THEN x5fd2 := x5f7e.f8 FI
-            x5f93[x5fc6] := x5f7e.b6
-            IF x5b86[k] < r THEN x5b86[k] := r FI
+          exindex += 1
+          IF exindex < 10 THEN
+            initop(#x5f7e)
+            r := gettag(itag, #x5f7e)
+            exstack[exindex][0] := x5f7e.f2
+            exstack[exindex][1] := x5f7e.f4
+            extag[exindex] := x5f7e.kind
+            IF x5f7e.kind = %23 THEN exdisp := x5f7e.f8 FI
+            exsec[exindex] := x5f7e.b6
+            IF operandtype[k] < r THEN operandtype[k] := r FI
           ELSE
-            p3722
+            expressionerror
             EXIT
           FI
         FI
       OD
-      p3940(%18)
+      scantag(%18)
       x5f8c^.f2 := 0
       x5f8c^.f4 := 0
       x5f8c^.kind := %36
       x5f8c^.b6 := %FF
     CASE %D8 %D9 THEN
-      op := x5f92
-      p439e(k)
-      IF op = %D8 THEN x5afa[k].bc := %4A ELSE x5afa[k].bc := %49 FI
+      op := itag
+      getoperand(k)
+      IF op = %D8 THEN offsetpart[k].bc := %4A ELSE offsetpart[k].bc := %49 FI
     CASE %D3 %D4 THEN
-      op := x5f92
-      p439e(k)
-      IF x5afa[k].kind = %34 ORIF x5afa[k].kind = %36 THEN
-        IF op = %D3 THEN x5afa[k].f4 := shiftr(x5afa[k].f4, 8) FI
-        x5afa[k].f4 := x5afa[k].f4 AND %FF
-        x5afa[k].kind := %32
-        x5afa[k].b6 := 1
+      op := itag
+      getoperand(k)
+      IF offsetpart[k].kind = %34 ORIF offsetpart[k].kind = %36 THEN
+        IF op = %D3 THEN offsetpart[k].f4 := shiftr(offsetpart[k].f4, 8) FI
+        offsetpart[k].f4 := offsetpart[k].f4 AND %FF
+        offsetpart[k].kind := %32
+        offsetpart[k].b6 := 1
       ELSE
-        IF op = %D3 THEN x5afa[k].bc := %47 ELSE x5afa[k].bc := %46 FI
+        IF op = %D3 THEN offsetpart[k].bc := %47 ELSE offsetpart[k].bc := %46 FI
       FI
     ELSE
-      x5b86[k] := p3b14(x5f92, #x5afa[k])
+      operandtype[k] := gettag(itag, #offsetpart[k])
     FI
-  END p439e
+  END getoperand
 END opnd2

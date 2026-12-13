@@ -1,7 +1,7 @@
 ! list2.p: /lib/as2 0x7682..0x7dc2 (PLZ/SYS), the sixth module of the overlay of pass 2 of as2, with its data
   0x65ea..0x660e: the files of pass 2 opened (p7682), the listing: a character (p7718), hex bytes and words, the
-  line number, new lines and pages, the source lines copied from unit 4 (p797c), the columns of the address and of
-  the object code (p7ba8 and the callers p7c8a, p7ce0, p7d30). !
+  line number, new iputeols and pages, the source iputeols copied from unit 4 (p797c), the columns of the address and of
+  the object code (p7ba8 and the callers putlistbyte, putlistword, putlistlong). !
 
 list2 MODULE
 
@@ -18,43 +18,43 @@ EXTERNAL
   convert PROCEDURE (WORD BYTE) RETURNS (^BYTE BYTE)
   zero PROCEDURE RETURNS (WORD)
   dummy2 PROCEDURE
-  errline PROCEDURE (BYTE WORD)
-  p47f0 PROCEDURE (BYTE)
+  outputerrpc PROCEDURE (BYTE WORD)
+  ofilerr PROCEDURE (BYTE)
   p7e30 PROCEDURE (BYTE ^BYTE WORD)
-  p7f5e PROCEDURE (BYTE)
-  p7dc2 PROCEDURE (BYTE BYTE)
+  putlfilebyte PROCEDURE (BYTE)
+  diskeror PROCEDURE (BYTE BYTE)
   p8050 PROCEDURE
   p80ea PROCEDURE
-  header ARRAY [48 BYTE]
-  lstname ARRAY [71 BYTE]
-  objname ARRAY [73 BYTE]
-  relname ARRAY [71 BYTE]
-  lbuf ARRAY [256 BYTE]
-  lbufout BYTE
-  lflag BYTE
-  pflag BYTE
-  x57ed BYTE
-  x5a9c ARRAY [20 BYTE]
-  x5ab0 ARRAY [20 WORD]
-  x5ad8 BYTE
-  x5ada BYTE
-  x5ade WORD
-  x5ae4 BYTE
-  x5ae5 BYTE
-  x5ae8 BYTE
-  x5aea BYTE
-  x5aec WORD
-  x5aee BYTE
-  x5af1 BYTE
-  x5af2 BYTE
-  x5af3 BYTE
-  x5af6 BYTE
-  x5af7 BYTE
-  x5af8 BYTE
-  x5af9 BYTE
-  x5ef1 BYTE
-  x5ef4 WORD
-  x5ef6 BYTE
+  plineb ARRAY [48 BYTE]
+  lstfnb ARRAY [71 BYTE]
+  objfnb ARRAY [73 BYTE]
+  relfnb ARRAY [71 BYTE]
+  ifilebuf ARRAY [256 BYTE]
+  ifileflg BYTE
+  mlist BYTE
+  print BYTE
+  obj BYTE
+  errorbuffer ARRAY [20 BYTE]
+  errpcbuffer ARRAY [20 WORD]
+  errcount BYTE
+  errflg BYTE
+  locntr WORD
+  initcount BYTE
+  initlimit BYTE
+  listcol BYTE
+  newline BYTE
+  stmtnum WORD
+  stmtcol BYTE
+  ttyflag BYTE
+  listflag BYTE
+  bexflag BYTE
+  pageflag BYTE
+  repflag BYTE
+  lastline BYTE
+  readiline BYTE
+  forceflg BYTE
+  savlocntr WORD
+  savflg BYTE
 
 GLOBAL
   x65ea ARRAY [4 BYTE] := [' ' ' ' ' ' ' ']
@@ -63,26 +63,26 @@ GLOBAL
 GLOBAL
   p7682 PROCEDURE
   ENTRY
-    IF lflag = TRUE THEN fopen(5, #lstname[0], 1) FI
-    IF x57ed = TRUE THEN fopen(6, #objname[0], 1) FI
-    fopen(8, #relname[0], 1)
-    IF lbufout = TRUE THEN
-      IF SEEK(7, 0, 0, 0) <> %80 THEN p47f0(%0E) FI
-      p7e30(7, #lbuf[0], %100)
+    IF mlist = TRUE THEN fopen(5, #lstfnb[0], 1) FI
+    IF obj = TRUE THEN fopen(6, #objfnb[0], 1) FI
+    fopen(8, #relfnb[0], 1)
+    IF ifileflg = TRUE THEN
+      IF SEEK(7, 0, 0, 0) <> %80 THEN ofilerr(%0E) FI
+      p7e30(7, #ifilebuf[0], %100)
     FI
-    IF SEEK(4, 0, 0, 0) <> %80 THEN p47f0(%0C) FI
+    IF SEEK(4, 0, 0, 0) <> %80 THEN ofilerr(%0C) FI
   END p7682
 
   p7718 PROCEDURE (c BYTE)
   ENTRY
-    IF x5af2 = TRUE THEN
-      IF lflag = TRUE THEN p7f5e(c) FI
-      IF pflag = TRUE THEN putch(3, c) FI
+    IF listflag = TRUE THEN
+      IF mlist = TRUE THEN putlfilebyte(c) FI
+      IF print = TRUE THEN putch(3, c) FI
     FI
-    x5ae8 += 1
+    listcol += 1
   END p7718
 
-  p7756 PROCEDURE (b BYTE)
+  listbyte PROCEDURE (b BYTE)
   LOCAL
     p ^BYTE
     n BYTE
@@ -91,15 +91,15 @@ GLOBAL
     p7718(p^)
     p, n := convert(WORD (b AND %0F), 16)
     p7718(p^)
-  END p7756
+  END listbyte
 
-  p77bc PROCEDURE (w WORD)
+  listword PROCEDURE (w WORD)
   ENTRY
-    p7756(BYTE (w / 256))
-    p7756(BYTE (w AND %FF))
-  END p77bc
+    listbyte(BYTE (w / 256))
+    listbyte(BYTE (w AND %FF))
+  END listword
 
-  p77e6 PROCEDURE (v WORD, f BYTE)
+  listdecword PROCEDURE (v WORD, f BYTE)
   LOCAL
     i BYTE
   ENTRY
@@ -113,56 +113,56 @@ GLOBAL
     i := 0
     DO
       p7718(x65ea[i])
-      IF f = 0 THEN header[i] := x65ea[i] FI
+      IF f = 0 THEN plineb[i] := x65ea[i] FI
       x65ea[i] := ' '
       i += 1
       IF i = 4 THEN EXIT FI
     OD
-  END p77e6
+  END listdecword
 
   p7886 PROCEDURE (n WORD)
   ENTRY
-    IF n <> 0 ANDIF (n <> 1 ORIF x5ae8 <> 0) THEN
+    IF n <> 0 ANDIF (n <> 1 ORIF listcol <> 0) THEN
       DO
         p7718(CR)
-        x5ae8 := 0
+        listcol := 0
         n -= 1
         IF n = 0 THEN EXIT FI
       OD
-      x5ae4 := 0
+      initcount := 0
     FI
   END p7886
 
-  p78cc PROCEDURE (c BYTE)
+  outputerror PROCEDURE (c BYTE)
   ENTRY
-    errline(c, zero)
-  END p78cc
+    outputerrpc(c, zero)
+  END outputerror
 
   p78e8 PROCEDURE RETURNS (c BYTE)
   LOCAL
     n WORD
-    rc BYTE
+    RCODE BYTE
   ENTRY
-    n, rc := get(4, #c, 1)
-    IF rc = %C9 THEN
+    n, RCODE := get(4, #c, 1)
+    IF RCODE = %C9 THEN
       c := CR
     ELSE
-      IF rc <> %80 THEN p7dc2(4, rc) FI
+      IF RCODE <> %80 THEN diskeror(4, RCODE) FI
     FI
   END p78e8
 
-  p7932 PROCEDURE
+  listerrors PROCEDURE
   LOCAL
     i BYTE
   ENTRY
     i := 0
     DO
-      IF i >= x5ad8 THEN EXIT FI
-      errline(x5a9c[i], x5ab0[i])
+      IF i >= errcount THEN EXIT FI
+      outputerrpc(errorbuffer[i], errpcbuffer[i])
       i += 1
     OD
-    x5ad8 := 0
-  END p7932
+    errcount := 0
+  END listerrors
 
   p797c PROCEDURE (n WORD)
   LOCAL
@@ -170,9 +170,9 @@ GLOBAL
   ENTRY
     dummy2
     IF n <> 0 THEN
-      IF x5af9 = 0 THEN
+      IF readiline = 0 THEN
         IF n <> %FFFF THEN
-          IF x5ada = 0 THEN
+          IF errflg = 0 THEN
             x65ee := x65ee + n
             RETURN
           FI
@@ -186,83 +186,83 @@ GLOBAL
             IF p78e8 = CR THEN EXIT FI
           OD
           x65ee -= 1
-          x5aec += 1
+          stmtnum += 1
         OD
         IF x65ee = 0 THEN RETURN FI
         x65ee := 0
       FI
       DO
-        IF x5ae8 > x5aee THEN
+        IF listcol > stmtcol THEN
           p7718(CR)
-          x5ae8 := 0
+          listcol := 0
         FI
-        IF x5af6 = TRUE ANDIF x5af2 = TRUE THEN
+        IF pageflag = TRUE ANDIF listflag = TRUE THEN
           p7718(%0C)
-          x5ae8 -= 1
-          x5af2 := 0
+          listcol -= 1
+          listflag := 0
         ELSE
-          x5af6 := 0
+          pageflag := 0
         FI
         DO
-          IF x5ae8 = x5aee THEN EXIT FI
+          IF listcol = stmtcol THEN EXIT FI
           p7718(' ')
         OD
-        IF x5af1 = 0 THEN
-          p77e6(x5aec, 0)
+        IF ttyflag = 0 THEN
+          listdecword(stmtnum, 0)
           p7718(' ')
         ELSE
-          s := x5af2
-          x5af2 := 0
-          p77e6(x5aec, 0)
-          x5af2 := s
+          s := listflag
+          listflag := 0
+          listdecword(stmtnum, 0)
+          listflag := s
           p7718(' ')
         FI
-        x5aec += 1
-        header[4] := ' '
-        x5af8 := 5
+        stmtnum += 1
+        plineb[4] := ' '
+        lastline := 5
         DO
           s := p78e8
           p7718(s)
-          IF x5af8 < %85 THEN
-            header[x5af8] := s
-            x5af8 += 1
+          IF lastline < %85 THEN
+            plineb[lastline] := s
+            lastline += 1
           FI
           IF s = CR THEN EXIT FI
         OD
-        IF x5ada = TRUE THEN
-          x5ada := 0
-          p7932
+        IF errflg = TRUE THEN
+          errflg := 0
+          listerrors
         FI
-        x5ae8 := 0
+        listcol := 0
         p8050
         n -= 1
         IF n = 0 THEN EXIT FI
       OD
-      IF x5af6 = TRUE THEN
-        x5af6 := 0
-        x5af2 := TRUE
+      IF pageflag = TRUE THEN
+        pageflag := 0
+        listflag := TRUE
       FI
-      x5ae4 := 0
+      initcount := 0
     FI
   END p797c
 
   p7b24 PROCEDURE
   ENTRY
-    IF (x5aea = TRUE ORIF x5af3 = 0) ANDIF x5ae8 = 0 THEN
+    IF (newline = TRUE ORIF bexflag = 0) ANDIF listcol = 0 THEN
       p80ea
-      IF x5ef6 = TRUE THEN p77bc(x5ef4) ELSE p77bc(x5ade) FI
+      IF savflg = TRUE THEN listword(savlocntr) ELSE listword(locntr) FI
       p7718(' ')
     FI
-    x5ef1 := 0
-    x5ef6 := 0
+    forceflg := 0
+    savflg := 0
   END p7b24
 
   p7b7a PROCEDURE
   ENTRY
-    x5ae4 := 0
-    IF x5aea = TRUE THEN
+    initcount := 0
+    IF newline = TRUE THEN
       p797c(1)
-      x5aea := 0
+      newline := 0
     ELSE
       p7886(1)
     FI
@@ -270,22 +270,22 @@ GLOBAL
 
   p7ba8 PROCEDURE (op BYTE, hi WORD, lo WORD, n BYTE)
   ENTRY
-    IF x5ae5 - n < x5ae4 ORIF x5ef6 = TRUE THEN
+    IF initlimit - n < initcount ORIF savflg = TRUE THEN
       p7b7a
       p7b24
     FI
-    IF x5aea <> 0 ORIF x5af3 <> TRUE THEN
+    IF newline <> 0 ORIF bexflag <> TRUE THEN
       IF op = %40 THEN
         p7718('.')
         p7718('.')
         p7718('.')
-        x5ae4 := x5ae5
+        initcount := initlimit
       ELSE
         IF n = 4 THEN
-          p7756(BYTE lo)
+          listbyte(BYTE lo)
         ELSE
-          IF n = %0A THEN p77bc(hi) FI
-          p77bc(lo)
+          IF n = %0A THEN listword(hi) FI
+          listword(lo)
         FI
       FI
       IF op
@@ -294,49 +294,49 @@ GLOBAL
       CASE %23 THEN p7718('*')
       FI
       p7718(' ')
-      x5ae4 := x5ae4 + n
+      initcount := initcount + n
     FI
   END p7ba8
 
-  p7c8a PROCEDURE (c BYTE, b BYTE)
+  putlistbyte PROCEDURE (c BYTE, b BYTE)
   ENTRY
-    IF x5ae4 = 0 THEN p7b24 FI
+    IF initcount = 0 THEN p7b24 FI
     p7ba8(c, 0, WORD b, 4)
-    x5ade += 1
-    IF x5af7 = TRUE THEN
-      x5af7 := 0
+    locntr += 1
+    IF repflag = TRUE THEN
+      repflag := 0
       p7ba8(%40, 0, 0, 6)
     FI
-  END p7c8a
+  END putlistbyte
 
-  p7ce0 PROCEDURE (c BYTE, w WORD)
+  putlistword PROCEDURE (c BYTE, w WORD)
   ENTRY
-    IF x5ae4 = 0 THEN p7b24 FI
+    IF initcount = 0 THEN p7b24 FI
     p7ba8(c, 0, w, 6)
-    x5ade += 2
-    IF x5af7 = TRUE THEN
-      x5af7 := 0
+    locntr += 2
+    IF repflag = TRUE THEN
+      repflag := 0
       p7ba8(%40, 0, 0, 6)
     FI
-  END p7ce0
+  END putlistword
 
-  p7d30 PROCEDURE (c BYTE, hi WORD, lo WORD)
+  putlistlong PROCEDURE (c BYTE, hi WORD, lo WORD)
   ENTRY
-    IF x5ae4 = 0 THEN p7b24 FI
+    IF initcount = 0 THEN p7b24 FI
     p7ba8(%34, 0, hi, 6)
-    x5ade += 2
-    IF x5ae4 = 0 THEN p7b24 FI
+    locntr += 2
+    IF initcount = 0 THEN p7b24 FI
     p7ba8(c, 0, lo, 6)
-    x5ade += 2
-    IF x5af7 = TRUE THEN
-      x5af7 := 0
+    locntr += 2
+    IF repflag = TRUE THEN
+      repflag := 0
       p7ba8(%40, 0, 0, 6)
     FI
-  END p7d30
+  END putlistlong
 
-  p7da4 PROCEDURE
+  dumpinit PROCEDURE
   ENTRY
-    IF x5ae4 > 0 THEN p7b7a FI
-    x5aea := TRUE
-  END p7da4
+    IF initcount > 0 THEN p7b7a FI
+    newline := TRUE
+  END dumpinit
 END list2

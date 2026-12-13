@@ -1,5 +1,5 @@
 ! offs.p: /bin/as 0x7ae2..0x7d62 (PLZ/SYS), the ninth module of the overlay of pass 1 (no data): the offset of an
-  element of an array or a record (offset), the names of a local block made visible again (unhide), the local
+  element of an array or a record (offset), the names of a local block made visible again (localdelete), the local
   declarations (locals). Its end is a guess (offset calls field, defined after it, so prim.p is another module).
   Names are ours (3.1b), the data: DATA.md. !
 
@@ -23,18 +23,18 @@ EXTERNAL
   find PROCEDURE (PB) RETURNS (WORD WORD)
   error PROCEDURE (BYTE)
   advance PROCEDURE
-  evalkeep PROCEDURE (PLW) RETURNS (BYTE)
+  speconstexpr PROCEDURE (PLW) RETURNS (BYTE)
   field PROCEDURE RETURNS (WORD)
   datasect PROCEDURE (WORD)
   decls PROCEDURE
   dostmt PROCEDURE
-  hash ARRAY [2039 WORD]
-  symp PSYM
-  tkind BYTE
-  loclist WORD
-  inlocal BYTE
-  hidskip BYTE
-  tokbuf PB
+  hashtab ARRAY [2039 WORD]
+  symptr PSYM
+  tok BYTE
+  lastlocal WORD
+  localdecl BYTE
+  sameflag BYTE
+  tokstr PB
 
 GLOBAL
 
@@ -65,13 +65,13 @@ GLOBAL
     p := symaddr(p^.vlo)
     advance
     DO
-      ok := evalkeep(#v)
+      ok := speconstexpr(#v)
       IF ok = %FF THEN
         error(%72)
         EXIT
       FI
       IF p^.vlo = 0 THEN
-        IF tkind <> %8C THEN
+        IF tok <> %8C THEN
           error(%72)
           EXIT
         FI
@@ -82,56 +82,56 @@ GLOBAL
       r += p^.vhi * v[1] * size
     OD
     advance
-    IF tkind = %8D THEN
+    IF tok = %8D THEN
       r += field
     ELSE
-      IF tkind = %8B THEN
+      IF tok = %8B THEN
         p := symaddr(t)
         r += offset(p^.vhi)
       FI
     FI
   END offset
 
-  ! At the end of a local block: every local name (the list loclist, linked by vhi) is taken out of the hash (its
-    slot freed) and the outer symbol of that name, hidden while the block was open, is visible again. !
-  unhide PROCEDURE
+  ! At the end of a local block: every local name (the list lastlocal, linked by vhi) is taken out of the hashtab (its
+    slot freed) and the outer symbol of that name, addlocal while the block was open, is visible again. !
+  localdelete PROCEDURE
   LOCAL
     found WORD
     h WORD
     len BYTE
   ENTRY
     DO
-      IF loclist = 0 THEN EXIT FI
-      symp := symaddr(loclist)
-      loclist := symp^.vhi
-      len := (symp^.len AND %7F) + 1
-      copy(#symp^.len, tokbuf, WORD len)
-      found, h := find(tokbuf)
+      IF lastlocal = 0 THEN EXIT FI
+      symptr := symaddr(lastlocal)
+      lastlocal := symptr^.vhi
+      len := (symptr^.len AND %7F) + 1
+      copy(#symptr^.len, tokstr, WORD len)
+      found, h := find(tokstr)
       IF found = 0 THEN error(%FF) FI
-      hash[h] := 1
-      hidskip := 0
-      found, h := find(tokbuf)
-      hidskip := TRUE
+      hashtab[h] := 1
+      sameflag := 0
+      found, h := find(tokstr)
+      sameflag := TRUE
       IF found <> 0 THEN
-        symp := symaddr(hash[h])
-        symp^.attr := symp^.attr AND %BF
+        symptr := symaddr(hashtab[h])
+        symptr^.attr := symptr^.attr AND %BF
       FI
     OD
-  END unhide
+  END localdelete
 
-  ! The LOCAL declarations of a procedure (in the data section; inlocal set while they are read). !
+  ! The LOCAL declarations of a procedure (in the data section; localdecl set while they are read). !
   locals PROCEDURE
   ENTRY
-    IF tkind = %B7 THEN
+    IF tok = %B7 THEN
       datasect(1)
-      loclist := 0
-      inlocal := TRUE
+      lastlocal := 0
+      localdecl := TRUE
       DO
         advance
         decls
-        IF tkind <> %B7 THEN EXIT FI
+        IF tok <> %B7 THEN EXIT FI
       OD
-      inlocal := 0
+      localdecl := 0
     FI
   END locals
 

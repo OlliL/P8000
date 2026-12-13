@@ -1,5 +1,5 @@
 ! arrinit.p: /bin/as 0x9f5a..0xa44a (PLZ/SYS), the fourteenth module of the overlay of pass 1, with its selects
-  0x6306..0x6352: the initial values of strings and arrays (string, initscalar, fillrep: repeated values, initarr) and
+  0x6306..0x6352: the initial values of strings and arrays (string, initscalar, putrep: repeated values, initarr) and
   the data statements (datastmt). Names are ours (3.1b), the data: DATA.md. !
 
 arrinit MODULE
@@ -16,53 +16,53 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  newsym PROCEDURE RETURNS (WORD)
+  newsymbol PROCEDURE RETURNS (WORD)
   tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (BYTE)
-  warn PROCEDURE (BYTE)
-  basekind PROCEDURE (WORD) RETURNS (BYTE)
+  eolerror PROCEDURE (BYTE)
+  findtype PROCEDURE (WORD) RETURNS (BYTE)
   initval PROCEDURE (WORD WORD BYTE)
   alignto PROCEDURE (WORD)
-  addpc PROCEDURE (WORD)
+  addtolc PROCEDURE (WORD)
   advance PROCEDURE
   arraytype PROCEDURE (WORD)
-  rectype PROCEDURE (WORD)
+  recordec PROCEDURE (WORD)
   initvar PROCEDURE (WORD)
   setlab PROCEDURE
   haslabels PROCEDURE
   iscond PROCEDURE RETURNS (BYTE)
   directive PROCEDURE
-  outb PROCEDURE (BYTE)
-  out2 PROCEDURE (BYTE BYTE)
+  iputbyte PROCEDURE (BYTE)
+  iputbyteval PROCEDURE (BYTE BYTE)
   advpc PROCEDURE (WORD)
   outpc PROCEDURE
   flushb PROCEDURE
-  flush PROCEDURE
-  lines PROCEDURE
-  expr0 PROCEDURE RETURNS (BYTE)
-  sects ARRAY [15 SECT]
-  symp PSYM
-  tcls BYTE
-  tkind BYTE
-  tval WORD
-  nkind BYTE
-  tsym WORD
-  initend BYTE
-  exprend WORD
-  curpc WORD
-  pcsent BYTE
-  absmode BYTE
+  iputopr PROCEDURE
+  iputeols PROCEDURE
+  initexpr PROCEDURE RETURNS (BYTE)
+  sectab ARRAY [15 SECT]
+  symptr PSYM
+  typ BYTE
+  tok BYTE
+  slocation WORD
+  nexttok BYTE
+  curid WORD
+  emptybrks BYTE
+  endopbufptr WORD
+  lc WORD
+  locflag BYTE
+  locmode BYTE
   initmode BYTE
-  nostar BYTE
-  sdefsect BYTE
-  cursect BYTE
-  insdef BYTE
-  openarr BYTE
-  ibuf ARRAY [128 BYTE]
-  toklen BYTE
+  nostars BYTE
+  savesc BYTE
+  sc BYTE
+  sectdefault BYTE
+  stararray BYTE
+  opbuffer ARRAY [128 BYTE]
+  tokbuf BYTE
   toktext ARRAY [127 BYTE]
-  ibufp PB
+  opbufptr PB
 
 GLOBAL
 
@@ -74,25 +74,25 @@ GLOBAL
     len BYTE
   ENTRY
     r := n
-    len := toklen
+    len := tokbuf
     r += WORD len
-    toklen := 0
+    tokbuf := 0
     IF r > max THEN
       r := max
-      warn(%51)
+      eolerror(%51)
     FI
     advpc(WORD len)
-    out2(%41, len)
-    outb(%20)
+    iputbyteval(%41, len)
+    iputbyte(%20)
     p := #toktext[0]
     DO
       IF len <= 0 THEN EXIT FI
-      outb(p^)
+      iputbyte(p^)
       len -= 1
       p := INC p
     OD
     advance
-    IF nkind = %68 THEN r := string(max, r) FI
+    IF nexttok = %68 THEN r := string(max, r) FI
   END string
 
   ! One element of a list of an open array: TRUE when it was an initial value. !
@@ -110,31 +110,31 @@ GLOBAL
       IF p^.kind = %78 THEN
         ok := initscalar(p^.vlo)
       ELSE
-        warn(%42)
+        eolerror(%42)
         ok := 0
       FI
     FI
     IF initmode = 1 THEN ok := 0 FI
   END initscalar
 
-  ! A repeated value: record %40 with a count (255 at most), the code and the expression; returns the count left.
+  ! A repeated value: record %40 with a stb0index (255 at most), the code and the expression; returns the stb0index left.
     !
-  fillrep PROCEDURE (n WORD, code BYTE, size WORD) RETURNS (r WORD)
+  putrep PROCEDURE (n WORD, code BYTE, size WORD) RETURNS (r WORD)
   LOCAL
-    cnt WORD
+    RET_BYTE WORD
     tot WORD
   ENTRY
-    cnt := %FF
-    IF n < cnt THEN cnt := n FI
-    tot := cnt * size
+    RET_BYTE := %FF
+    IF n < RET_BYTE THEN RET_BYTE := n FI
+    tot := RET_BYTE * size
     advpc(size)
-    outb(%40)
-    outb(BYTE cnt)
-    outb(code)
+    iputbyte(%40)
+    iputbyte(BYTE RET_BYTE)
+    iputbyte(code)
     flushb
-    addpc(tot - size)
-    r := n - cnt
-  END fillrep
+    addtolc(tot - size)
+    r := n - RET_BYTE
+  END putrep
 
   ! The initial values of an array: an open array takes its length from them (a string, a list); else no init, a
     string, a list, or one value for all (%40 repeats, between %13 and %12 when more than 255). !
@@ -151,19 +151,19 @@ GLOBAL
     t := p^.vhi
     d := p^.vlo
     p := symaddr(d)
-    IF openarr = %FF THEN
+    IF stararray = %FF THEN
       n := 0
       IF initmode
       CASE 4 THEN
-        IF basekind(t) <> %73 THEN
-          warn(%8D)
+        IF findtype(t) <> %73 THEN
+          eolerror(%8D)
         ELSE
           n := string(%FFFF, 0)
         FI
         p := symaddr(d)
         p^.vhi := n
         advance
-      CASE 3 THEN warn(%3F)
+      CASE 3 THEN eolerror(%3F)
       CASE 2 THEN
         n := 0
         DO
@@ -179,12 +179,12 @@ GLOBAL
       esz := tsize(t, 0)
       tot := esz * n
       IF initmode
-      CASE 1 THEN addpc(tot)
+      CASE 1 THEN addtolc(tot)
       CASE 4 THEN
         IF tot <> n THEN
-          warn(%8D)
+          eolerror(%8D)
         ELSE
-          addpc(n - string(n, 0))
+          addtolc(n - string(n, 0))
         FI
         advance
       CASE 2 THEN
@@ -209,16 +209,16 @@ GLOBAL
           OD
         ELSE
           alignto(t)
-          n := fillrep(n, code, esz)
+          n := putrep(n, code, esz)
           IF n <> 0 THEN
-            outb(%13)
+            iputbyte(%13)
             DO
-              n := fillrep(n, code, esz)
+              n := putrep(n, code, esz)
               IF n = 0 THEN EXIT FI
             OD
-            outb(%12)
+            iputbyte(%12)
           FI
-          ibufp := PB (exprend)
+          opbufptr := PB (endopbufptr)
         FI
       FI
     FI
@@ -227,29 +227,29 @@ GLOBAL
   ! A data line: BVAL, WVAL, LVAL (%CC %D6 %D7) and an expression, at the even address for words and longs. !
   datastmt PROCEDURE
   ENTRY
-    lines
-    IF tval
+    iputeols
+    IF slocation
     CASE %CC THEN
       outpc
       advpc(1)
-      outb(%1D)
+      iputbyte(%1D)
     CASE %D6 THEN
-      curpc := alignpc(curpc, %74)
+      lc := alignpc(lc, %74)
       setlab
       outpc
       advpc(2)
-      outb(%1E)
+      iputbyte(%1E)
     CASE %D7 THEN
-      curpc := alignpc(curpc, %75)
+      lc := alignpc(lc, %75)
       setlab
       outpc
       advpc(4)
-      outb(%1F)
+      iputbyte(%1F)
     ELSE
-      warn(%E5)
+      eolerror(%E5)
       RETURN
     FI
     advance
-    IF expr0 <> 1 THEN error(%70) ELSE flush FI
+    IF initexpr <> 1 THEN error(%70) ELSE iputopr FI
   END datastmt
 END arrinit

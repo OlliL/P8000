@@ -20,19 +20,19 @@ EXTERNAL
   copy PROCEDURE (^BYTE ^BYTE WORD)
   fopen PROCEDURE (WORD ^BYTE WORD)
   abort PROCEDURE
-  header ARRAY [48 BYTE]
-  lstname NAME
-  objname NAME
-  relname NAME
-  uflag BYTE
-  zflag WORD
+  plineb ARRAY [48 BYTE]
+  lstfnb NAME
+  objfnb NAME
+  relfnb NAME
+  uoption BYTE
+  ovfflag WORD
   fflag BYTE
   jflag BYTE
-  vflag BYTE
-  pflag BYTE
-  tflag BYTE
-  aflag BYTE
-  lflag BYTE
+  verbose BYTE
+  print BYTE
+  trace BYTE
+  pcprnt BYTE
+  mlist BYTE
 
 GLOBAL
   scan ^BYTE
@@ -152,33 +152,33 @@ INTERNAL
         CASE '-' THEN
           scan := INC scan
           IF scan^ AND %5F
-            CASE 'U' THEN uflag := TRUE
-            CASE 'Z' THEN zflag := TRUE
+            CASE 'U' THEN uoption := TRUE
+            CASE 'Z' THEN ovfflag := TRUE
             CASE 'F' THEN fflag := TRUE
             CASE 'J' THEN jflag := TRUE
             CASE 'V' THEN
-              vflag := TRUE
-              puts(2, #header[0], 48)
-            CASE 'P' THEN pflag := TRUE
-            CASE '^' THEN tflag := TRUE
-            CASE '@' THEN aflag := TRUE
+              verbose := TRUE
+              puts(2, #plineb[0], 48)
+            CASE 'P' THEN print := TRUE
+            CASE '^' THEN trace := TRUE
+            CASE '@' THEN pcprnt := TRUE
             CASE 'I' THEN outflags := outflags OR 1
             CASE 'L' THEN
               outflags := outflags OR 2
-              lflag := TRUE
+              mlist := TRUE
             CASE 'R' THEN outflags := outflags OR 8
             CASE 'D' THEN
               scan := INC scan
               skipblanks
-              n := getword(#header[18], 19)
+              n := getword(#plineb[18], 19)
               IF n > 19 THEN EXIT FI
             CASE 'O' THEN
               outflags := outflags OR 4
               scan := INC scan
               skipblanks
-              n := getword(#objname[0], NAMELEN)
+              n := getword(#objfnb[0], NAMELEN)
               IF n > NAMELEN ORIF n = 0 THEN EXIT FI
-              IF basename(#objname[n], n) > 14 THEN EXIT FI
+              IF basename(#objfnb[n], n) > 14 THEN EXIT FI
           ELSE
             EXIT
           FI
@@ -218,19 +218,19 @@ GLOBAL
     options
     IF srcname[0] <> CR THEN
       IF outflags AND 4 = 0 THEN
-        IF zflag = 0 THEN copy(#aout[0], #objname[0], 5) ELSE copy(#tout[0], #objname[0], 5) FI
+        IF ovfflag = 0 THEN copy(#aout[0], #objfnb[0], 5) ELSE copy(#tout[0], #objfnb[0], 5) FI
       FI
       IF outflags AND 2 <> 0 THEN
-        copy(#srcname[dirlen], #lstname[0], ext - 2)
-        copy(lext, #lstname[ext - 2], 2)
+        copy(#srcname[dirlen], #lstfnb[0], ext - 2)
+        copy(lext, #lstfnb[ext - 2], 2)
       FI
       IF outflags AND 1 <> 0 THEN
         copy(#srcname[dirlen], #ifname[0], ext - 2)
         copy(iext, #ifname[ext - 2], 2)
       FI
       IF outflags AND 8 <> 0 THEN
-        copy(#srcname[dirlen], #relname[0], ext - 2)
-        copy(rext, #relname[ext - 2], 2)
+        copy(#srcname[dirlen], #relfnb[0], ext - 2)
+        copy(rext, #relfnb[ext - 2], 2)
       FI
       fopen(4, #srcname[0], 0)
       fopen(7, #ifname[0], 1)

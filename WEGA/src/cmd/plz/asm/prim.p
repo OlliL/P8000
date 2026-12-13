@@ -1,6 +1,6 @@
 ! prim.p: /bin/as 0x7d62..0x83c6 (PLZ/SYS), the tenth module of the overlay of pass 1, with its selects
-  0x60f6..0x6168: the primaries of an expression (primary: constants, names, fields, unary operators, SIZEOF,
-  parentheses, the address of a label) written in postfix into the buffer of the instruction. Names are ours (3.1b), the data: DATA.md. !
+  0x60f6..0x6168: the primaries of an expression (primary: constants, names, fields, oprexpr operators, SIZEOF,
+  parentheses, the address of a label) written in postfix into the buffer of the asminstruction. Names are ours (3.1b), the data: DATA.md. !
 
 prim MODULE
 
@@ -18,24 +18,24 @@ EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   error PROCEDURE (BYTE)
-  warn PROCEDURE (BYTE)
+  eolerror PROCEDURE (BYTE)
   advance PROCEDURE
   putb PROCEDURE (BYTE)
   putw PROCEDURE (WORD)
   offset PROCEDURE (WORD) RETURNS (WORD)
   relation PROCEDURE RETURNS (BYTE)
-  evalkeep PROCEDURE (PLW) RETURNS (BYTE)
-  newlab PROCEDURE RETURNS (WORD)
-  setlbl PROCEDURE (WORD)
+  speconstexpr PROCEDURE (PLW) RETURNS (BYTE)
+  makelabel PROCEDURE RETURNS (WORD)
+  locate PROCEDURE (WORD)
   segmode BYTE
-  symp PSYM
-  tcls BYTE
-  tkind BYTE
+  symptr PSYM
+  typ BYTE
+  tok BYTE
   tvalhi WORD
-  tval WORD
-  nkind BYTE
-  tsym WORD
-  exprrec BYTE
+  slocation WORD
+  nexttok BYTE
+  curid WORD
+  oprexprflag BYTE
 
 GLOBAL
 
@@ -46,19 +46,19 @@ GLOBAL
     t WORD
   ENTRY
     advance
-    IF tkind <> %69 ANDIF tkind <> %6A THEN
+    IF tok <> %69 ANDIF tok <> %6A THEN
       error(%66)
       RETURN
     FI
-    symp := symaddr(tsym)
-    symp := symaddr(symp^.vhi)
-    r := symp^.vlo
-    t := symp^.vhi
+    symptr := symaddr(curid)
+    symptr := symaddr(symptr^.vhi)
+    r := symptr^.vlo
+    t := symptr^.vhi
     advance
-    IF tkind = %8D THEN
+    IF tok = %8D THEN
       r += field
     ELSE
-      IF tkind = %8B THEN r += offset(t) FI
+      IF tok = %8B THEN r += offset(t) FI
     FI
   END field
 
@@ -74,23 +74,23 @@ GLOBAL
     p := symaddr(t)
     IF p^.kind = %78 THEN ind := TRUE FI
     DO
-      IF nkind = %8D THEN
+      IF nexttok = %8D THEN
         f := 0
         ind := 0
         advance
         advance
         DO
-          IF nkind <> %8D THEN EXIT FI
+          IF nexttok <> %8D THEN EXIT FI
           advance
           advance
         OD
-        p := symaddr(tsym)
+        p := symaddr(curid)
         t := p^.vhi
       ELSE
-        IF nkind <> %8B THEN EXIT FI
+        IF nexttok <> %8B THEN EXIT FI
         DO
           advance
-          IF tkind = %8C THEN EXIT FI
+          IF tok = %8C THEN EXIT FI
         OD
         IF f = %FF THEN
           p := symaddr(t)
@@ -124,39 +124,39 @@ GLOBAL
     r := 1
     advance
     n := 0
-    IF tcls
+    IF typ
     CASE %52 %53 THEN
-      IF tkind
-      CASE %6F %71 %70 %72 THEN n := typeof(tsym)
+      IF tok
+      CASE %6F %71 %70 %72 THEN n := typeof(curid)
       CASE %78 THEN
-        IF nkind = %8D ORIF nkind = %8B THEN
-          n := typeof(tsym)
+        IF nexttok = %8D ORIF nexttok = %8B THEN
+          n := typeof(curid)
         ELSE
-          p := symaddr(tsym)
+          p := symaddr(curid)
           n := p^.vhi
         FI
       ELSE
-        warn(%65)
+        eolerror(%65)
       FI
     CASE %50 THEN
-      IF tkind
+      IF tok
       CASE %AC THEN n := 1
       CASE %B3 THEN n := 2
       CASE %D5 THEN n := 4
       ELSE
-        warn(%65)
+        eolerror(%65)
       FI
     CASE %54 THEN
       putb(%22)
       putw(0)
-      putw(tsym)
+      putw(curid)
       putb(%CA)
       advance
-      exprrec := TRUE
-      IF tkind = %8D ORIF tkind = %8B THEN warn(%65) FI
+      oprexprflag := TRUE
+      IF tok = %8D ORIF tok = %8B THEN eolerror(%65) FI
       RETURN
     ELSE
-      warn(%65)
+      eolerror(%65)
     FI
     advance
     putb(%22)
@@ -164,7 +164,7 @@ GLOBAL
     putw(n)
   END sizeop
 
-  ! Parses a primary into ibuf: + - NOT (%CB %AA), SIZEOF, $ (a new label here), ( relation ), <<segment>>offset
+  ! Parses a primary into opbuffer: + - NOT (%CB %AA), SIZEOF, $ (a new label here), ( relation ), <<segment>>offset
     (%25, segmented), a number or string (%20 %21 %22), a name (%23; an array or record selector adds %45 and the
     offset; the name is marked used, attr %20). Returns 0 when the token cannot start a primary. !
   primary PROCEDURE RETURNS (r BYTE)
@@ -177,10 +177,10 @@ GLOBAL
     t WORD
   ENTRY
     r := 1
-    n := tsym
-    IF tcls
+    n := curid
+    IF typ
     CASE %50 THEN
-      IF tkind
+      IF tok
       CASE %85 THEN
         advance
         r := primary
@@ -188,61 +188,61 @@ GLOBAL
         advance
         r := primary
         putb(%CB)
-        exprrec := TRUE
+        oprexprflag := TRUE
       CASE %AA THEN
         advance
         r := primary
         putb(%AA)
-        exprrec := TRUE
+        oprexprflag := TRUE
       CASE %CA THEN r := sizeop
       CASE %94 THEN
         advance
-        q := newlab
-        setlbl(q)
+        q := makelabel
+        locate(q)
         putb(%23)
         putw(q)
       CASE %89 THEN
         advance
         r := relation
-        IF tkind <> %8A THEN error(%28) ELSE advance FI
+        IF tok <> %8A THEN error(%28) ELSE advance FI
       CASE %9B THEN
-        IF segmode = 0 THEN warn(%AA) FI
+        IF segmode = 0 THEN eolerror(%AA) FI
         putb(%25)
         advance
-        r := evalkeep(#v)
+        r := speconstexpr(#v)
         IF r = %FF THEN
-          warn(%70)
+          eolerror(%70)
           putb(%FF)
         ELSE
-          IF v[0] <> 0 ORIF v[1] > %7F THEN warn(%78) FI
+          IF v[0] <> 0 ORIF v[1] > %7F THEN eolerror(%78) FI
           putb(BYTE v[1])
         FI
-        IF tkind <> %9C THEN warn(%AC) ELSE advance FI
-        r := evalkeep(#v)
+        IF tok <> %9C THEN eolerror(%AC) ELSE advance FI
+        r := speconstexpr(#v)
         IF r = %FF THEN
-          warn(%70)
+          eolerror(%70)
           putw(%FF)
         ELSE
-          IF v[0] <> 0 THEN warn(%79) FI
+          IF v[0] <> 0 THEN eolerror(%79) FI
           putw(v[1])
         FI
       ELSE
         r := 0
       FI
     CASE %51 THEN
-      IF tkind
+      IF tok
       CASE %67 %68 THEN
         IF tvalhi <> 0 THEN
           putb(%22)
           putw(tvalhi)
-          putw(tval)
+          putw(slocation)
         ELSE
-          IF tval > %FF THEN
+          IF slocation > %FF THEN
             putb(%21)
-            putw(tval)
+            putw(slocation)
           ELSE
             putb(%20)
-            putb(BYTE tval)
+            putb(BYTE slocation)
           FI
         FI
       CASE %69 %6A %66 THEN
@@ -251,19 +251,19 @@ GLOBAL
       FI
       advance
     CASE %52 %54 THEN
-      IF nkind = %91 THEN
+      IF nexttok = %91 THEN
         r := 0
       ELSE
-        symp := symaddr(tsym)
-        t := symp^.vhi
-        IF tcls = %54 THEN symp^.kind := %6B FI
-        IF symp^.kind
-        CASE %6F %71 THEN symp := symaddr(symp^.vlo)
+        symptr := symaddr(curid)
+        t := symptr^.vhi
+        IF typ = %54 THEN symptr^.kind := %6B FI
+        IF symptr^.kind
+        CASE %6F %71 THEN symptr := symaddr(symptr^.vlo)
         FI
-        symp^.attr := symp^.attr OR %20
+        symptr^.attr := symptr^.attr OR %20
         advance
-        IF tkind = %8D ORIF tkind = %8B THEN
-          IF tkind = %8B THEN off := offset(t) ELSE off := field FI
+        IF tok = %8D ORIF tok = %8B THEN
+          IF tok = %8B THEN off := offset(t) ELSE off := field FI
           putb(%45)
           putw(off)
         FI

@@ -1,6 +1,6 @@
 ! decl.p: /bin/as 0x83c6..0x89cc (PLZ/SYS), the eleventh module of the overlay of pass 1, with its data
-  0x6168..0x6240: the declarations: lists of names (names), the names a local block hides (hidden, deref and the
-  records recs of the names to restore), the free symbols (getsym, freesym), the constants (consts). Its end is a
+  0x6168..0x6240: the declarations: lists of names (names), the names a local block hides (addlocal, mchecksame and the
+  records recs of the names to restore), the free symbols (getsym, freesym), the constants (constdec). Its end is a
   guess. Names are ours (3.1b), the data: DATA.md. !
 
 decl MODULE
@@ -20,24 +20,24 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  newsym PROCEDURE RETURNS (WORD)
-  lookup PROCEDURE (PB) RETURNS (WORD)
+  newsymbol PROCEDURE RETURNS (WORD)
+  addsymbol PROCEDURE (PB) RETURNS (WORD)
   error PROCEDURE (BYTE)
-  warn PROCEDURE (BYTE)
+  eolerror PROCEDURE (BYTE)
   advance PROCEDURE
-  lines PROCEDURE
+  iputeols PROCEDURE
   skip1 PROCEDURE
-  evalbuf PROCEDURE (PLW) RETURNS (BYTE)
+  constexpr PROCEDURE (PLW) RETURNS (BYTE)
   iscond PROCEDURE RETURNS (BYTE)
   directive PROCEDURE
-  symp PSYM
-  tcls BYTE
-  tkind BYTE
-  tattr BYTE
+  symptr PSYM
+  typ BYTE
+  tok BYTE
+  sflags BYTE
   tvalhi WORD
-  tval WORD
-  tsym WORD
-  inlocal BYTE
+  slocation WORD
+  curid WORD
+  localdecl BYTE
 
 GLOBAL
   newnames BYTE
@@ -49,23 +49,23 @@ GLOBAL
 GLOBAL
 
   ! A record of recs for an external name declared again (20 at most); NIL when they are used up. !
-  newrec PROCEDURE RETURNS (p PREC)
+  nextcomrec PROCEDURE RETURNS (p PREC)
   ENTRY
     p := NIL
     IF nrecs <= %13 THEN
       p := #recs[nrecs]
       nrecs += 1
     FI
-  END newrec
+  END nextcomrec
 
   ! Makes the symbol n undefined (kind %79). !
   clrsym PROCEDURE (n WORD)
   ENTRY
-    symp := symaddr(n)
-    symp^.kind := %79
-    symp^.vlo := 0
-    symp^.attr := 0
-    symp^.vhi := 0
+    symptr := symaddr(n)
+    symptr^.kind := %79
+    symptr^.vlo := 0
+    symptr^.attr := 0
+    symptr^.vhi := 0
   END clrsym
 
   ! A symbol without name: from the free list (freesyms) or new. !
@@ -75,7 +75,7 @@ GLOBAL
       n := freesyms
       freesyms := symaddr(n)^.vlo
     ELSE
-      n := newsym
+      n := newsymbol
     FI
     clrsym(n)
   END getsym
@@ -109,27 +109,27 @@ GLOBAL
   isdef PROCEDURE (n WORD) RETURNS (r BYTE)
   ENTRY
     IF flagsof(n) <> 0 THEN
-      warn(%63)
+      eolerror(%63)
       r := TRUE
     ELSE
       r := 0
     FI
   END isdef
 
-  ! The symbol a declaration of n in the scope m (%10 GLOBAL, 8 EXTERNAL, %80 INTERNAL) takes: aliases followed; a
+  ! The symbol a declaration of n in the sflag m (%10 GLOBAL, 8 EXTERNAL, %80 INTERNAL) takes: aliases followed; a
     name defined before gets a fresh symbol (warning %63), except an external declared again, whose old size is
     kept in recs. !
-  deref PROCEDURE (n WORD, m BYTE) RETURNS (r WORD)
+  mchecksame PROCEDURE (n WORD, m BYTE) RETURNS (r WORD)
   LOCAL
     f BYTE
   ENTRY
     r := n
-    symp := symaddr(n)
+    symptr := symaddr(n)
     DO
-      IF symp^.kind
+      IF symptr^.kind
       CASE %71 %6F %6E THEN
-        n := symp^.vlo
-        symp := symaddr(n)
+        n := symptr^.vlo
+        symptr := symaddr(n)
       ELSE
         EXIT
       FI
@@ -142,46 +142,46 @@ GLOBAL
       FI
       IF m
       CASE %10 %80 %08 THEN
-        symp := symaddr(n)
-        IF symp^.attr AND 8 <> 0 THEN
-          lastrec^.c := newrec
+        symptr := symaddr(n)
+        IF symptr^.attr AND 8 <> 0 THEN
+          lastrec^.c := nextcomrec
           IF lastrec^.c = NIL THEN
             error(%F2)
           ELSE
             lastrec := lastrec^.c
             lastrec^.a := r
-            lastrec^.b := symp^.vlo
+            lastrec^.b := symptr^.vlo
             lastrec^.c := NIL
           FI
           clrsym(r)
           RETURN
         FI
       FI
-      warn(%63)
+      eolerror(%63)
       r := getsym
     FI
-  END deref
+  END mchecksame
 
-  ! Inside LOCAL: a name declared outside is hidden (attr %40) and the token becomes a new symbol of that name. !
-  hidden PROCEDURE
+  ! Inside LOCAL: a name declared outside is addlocal (attr %40) and the token becomes a new symbol of that name. !
+  addlocal PROCEDURE
   ENTRY
-    IF inlocal <> 0 THEN
-      symp := symaddr(tsym)
-      IF symp^.kind
+    IF localdecl <> 0 THEN
+      symptr := symaddr(curid)
+      IF symptr^.kind
       CASE %6B %6F %71 %6E THEN
-        symp^.attr := symp^.attr OR %40
-        tsym := lookup(#symp^.len)
-        symp := symaddr(tsym)
-        tkind := %79
-        tcls := %54
-        tattr := symp^.attr
-        tvalhi := symp^.vhi
-        tval := symp^.vlo
+        symptr^.attr := symptr^.attr OR %40
+        curid := addsymbol(#symptr^.len)
+        symptr := symaddr(curid)
+        tok := %79
+        typ := %54
+        sflags := symptr^.attr
+        tvalhi := symptr^.vhi
+        slocation := symptr^.vlo
       FI
     FI
-  END hidden
+  END addlocal
 
-  ! A list of names to declare (scope m): each is dereferenced and marked; returns the list, linked by vlo in the
+  ! A list of names to idalloc (sflag m): each is dereferenced and marked; returns the list, linked by vlo in the
     source order (newnames set). Error %64 for a number or string. !
   names PROCEDURE (m BYTE) RETURNS (r WORD)
   LOCAL
@@ -190,91 +190,91 @@ GLOBAL
   ENTRY
     list := 0
     DO
-      IF inlocal <> 0 THEN hidden FI
-      IF tcls
+      IF localdecl <> 0 THEN addlocal FI
+      IF typ
       CASE %54 %52 %51 THEN
-        IF tkind = %67 ORIF tkind = %68 THEN
+        IF tok = %67 ORIF tok = %68 THEN
           error(%64)
           EXIT
         FI
-        tsym := deref(tsym, m)
+        curid := mchecksame(curid, m)
       ELSE
         EXIT
       FI
-      symp := symaddr(tsym)
-      IF symp = NIL THEN
+      symptr := symaddr(curid)
+      IF symptr = NIL THEN
         error(%64)
         EXIT
       FI
-      symp^.vlo := list
-      symp^.attr := symp^.attr OR 4
-      list := tsym
+      symptr^.vlo := list
+      symptr^.attr := symptr^.attr OR 4
+      list := curid
       advance
     OD
     r := 0
     newnames := TRUE
     DO
       IF list = 0 THEN EXIT FI
-      symp := symaddr(list)
+      symptr := symaddr(list)
       t := list
-      list := symp^.vlo
-      symp^.vlo := r
-      symp^.attr := symp^.attr XOR 4
+      list := symptr^.vlo
+      symptr^.vlo := r
+      symptr^.attr := symptr^.attr XOR 4
       r := t
     OD
   END names
 
   ! CONSTANT: name := expression (or a keyword, a register: the name takes its kind and value); error %2C without
     :=, %70 when the value is no constant. !
-  consts PROCEDURE
+  constdec PROCEDURE
   LOCAL
     n WORD
     ok BYTE
     v LW
   ENTRY
     DO
-      lines
-      IF tcls = %50 THEN
-        IF tkind <> %53 ORIF iscond <> 0 THEN EXIT FI
+      iputeols
+      IF typ = %50 THEN
+        IF tok <> %53 ORIF iscond <> 0 THEN EXIT FI
         directive
       ELSE
-        IF isdef(tsym) <> 0 THEN
+        IF isdef(curid) <> 0 THEN
           skip1
           EXIT
         FI
-        n := tsym
+        n := curid
         advance
-        IF tkind <> %97 THEN
+        IF tok <> %97 THEN
           error(%2C)
           EXIT
         FI
         advance
-        IF tcls = %50 THEN
-          IF tkind
+        IF typ = %50 THEN
+          IF tok
           CASE %89 %85 %86 %AA %CA %94 THEN
           ELSE
-            symp := symaddr(n)
-            symp^.kind := tkind
-            symp^.attr := tattr
-            symp^.vhi := tvalhi
-            symp^.vlo := tval
+            symptr := symaddr(n)
+            symptr^.kind := tok
+            symptr^.attr := sflags
+            symptr^.vhi := tvalhi
+            symptr^.vlo := slocation
             advance
             REPEAT
           FI
         FI
-        symp := symaddr(n)
-        symp^.kind := %66
-        symp^.attr := 4
-        ok := evalbuf(#v)
-        symp := symaddr(n)
+        symptr := symaddr(n)
+        symptr^.kind := %66
+        symptr^.attr := 4
+        ok := constexpr(#v)
+        symptr := symaddr(n)
         IF ok = 1 THEN
-          symp^.vhi := v[0]
-          symp^.vlo := v[1]
+          symptr^.vhi := v[0]
+          symptr^.vlo := v[1]
         ELSE
-          symp^.attr := 0
+          symptr^.attr := 0
           error(%70)
         FI
       FI
     OD
-  END consts
+  END constdec
 END decl

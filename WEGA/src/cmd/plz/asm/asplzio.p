@@ -89,51 +89,51 @@ INTERNAL
 
 GLOBAL
 
-  ! Reads n bytes from the unit lu (LF becomes CR): rc %80, %C9 at the end, %C6 an error. !
-  GETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  ! Reads n bytes from the unit lu (LF becomes CR): RCODE %80, %C9 at the end, %C6 an error. !
+  GETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (stb0index WORD, RCODE BYTE)
   ENTRY
-    count := read(LuTable[lu], buf, n)
-    IF count = %FFFF THEN
-      rc := %C6
-      count := 0
+    stb0index := read(LuTable[lu], buf, n)
+    IF stb0index = %FFFF THEN
+      RCODE := %C6
+      stb0index := 0
     ELSE
-      IF count = 0 ANDIF n <> 0 THEN
-        rc := %C9
+      IF stb0index = 0 ANDIF n <> 0 THEN
+        RCODE := %C9
       ELSE
-        rc := %80
-        translate(LF, CR, buf, buf, count)
+        RCODE := %80
+        translate(LF, CR, buf, buf, stb0index)
       FI
     FI
   END GETSEQ
 
-  ! Writes n bytes to the unit lu in pieces of 256 (CR becomes LF); rc %80 or %C6. !
-  PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
+  ! Writes n bytes to the unit lu in pieces of 256 (CR becomes LF); RCODE %80 or %C6. !
+  PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (stb0index WORD, RCODE BYTE)
   LOCAL
     len WORD
     w WORD
-    lbuf ARRAY [256 BYTE]
+    ifilebuf ARRAY [256 BYTE]
   ENTRY
-    count := 0
-    rc := %80
+    stb0index := 0
+    RCODE := %80
     DO
       IF n = 0 THEN EXIT FI
       IF n > 256 THEN len := 256 ELSE len := n FI
       n := n - len
-      translate(CR, LF, buf, #lbuf[0], len)
-      w := write(LuTable[lu], #lbuf[0], len)
+      translate(CR, LF, buf, #ifilebuf[0], len)
+      w := write(LuTable[lu], #ifilebuf[0], len)
       IF w = %FFFF THEN
-        rc := %C6
-        count := 0
+        RCODE := %C6
+        stb0index := 0
         EXIT
       FI
-      count := count + w
+      stb0index := stb0index + w
     OD
   END PUTSEQ
 
   ! Opens the unit lu: mode 0 read, 1 create and read/write, 2 create when it exists (guess), 3 read/write,
-    created when missing; no name: a temporary file, unlinked at once (rc %82). rc %80, or %C7 not found, %C6,
+    created when missing; no name: a temporary file, unlinked at once (RCODE %82). RCODE %80, or %C7 not found, %C6,
     %D0, %C1. !
-  OPEN PROCEDURE (lu BYTE, name ^BYTE, mode BYTE) RETURNS (rc BYTE)
+  OPEN PROCEDURE (lu BYTE, name ^BYTE, mode BYTE) RETURNS (RCODE BYTE)
   LOCAL
     r WORD
     fd WORD
@@ -167,65 +167,65 @@ GLOBAL
     FI
     IF fd = %FFFF THEN
       IF mode
-        CASE 0 THEN rc := %C7
-        CASE 1 THEN rc := %C6
-        CASE 2 THEN rc := %D0
-        CASE 3 THEN rc := %C6
+        CASE 0 THEN RCODE := %C7
+        CASE 1 THEN RCODE := %C6
+        CASE 2 THEN RCODE := %D0
+        CASE 3 THEN RCODE := %C6
       ELSE
-        rc := %C1
+        RCODE := %C1
       FI
       istemp[lu] := 0
     ELSE
       LuTable[lu] := fd
       IF istemp[lu] = 0 THEN
-        rc := %80
+        RCODE := %80
       ELSE
         r := unlink(#fname[0])
-        IF r = 0 THEN rc := %82 ELSE rc := %C6 FI
+        IF r = 0 THEN RCODE := %82 ELSE RCODE := %C6 FI
       FI
     FI
   END OPEN
 
-  ! Moves the unit lu to the long hi:lo (lseek mode); rc %80 or %C6. !
-  SEEK PROCEDURE (lu BYTE, hi WORD, lo WORD, mode BYTE) RETURNS (rc BYTE)
+  ! Moves the unit lu to the long hi:lo (lseek mode); RCODE %80 or %C6. !
+  SEEK PROCEDURE (lu BYTE, hi WORD, lo WORD, mode BYTE) RETURNS (RCODE BYTE)
   LOCAL
     pos LONG
   ENTRY
     pos := LONG hi * 256 * 256 + LONG lo
     pos := lseek(LuTable[lu], pos, WORD mode)
-    IF -1 = pos THEN rc := %C6 ELSE rc := %80 FI
+    IF -1 = pos THEN RCODE := %C6 ELSE RCODE := %80 FI
   END SEEK
 
-  ! Removes the file name; rc %80 or %C6. !
-  DELETE PROCEDURE (lu BYTE, name ^BYTE) RETURNS (rc BYTE)
+  ! Removes the file name; RCODE %80 or %C6. !
+  DELETE PROCEDURE (lu BYTE, name ^BYTE) RETURNS (RCODE BYTE)
   LOCAL
     r WORD
   ENTRY
     IF name = NIL THEN
-      rc := %C6
+      RCODE := %C6
     ELSE
       setname(name)
       r := unlink(#fname[0])
-      IF r = 0 THEN rc := %80 ELSE rc := %C6 FI
+      IF r = 0 THEN RCODE := %80 ELSE RCODE := %C6 FI
     FI
   END DELETE
 
-  ! Closes the unit lu (a temporary file is removed); rc %80 or %C6. !
-  CLOSE PROCEDURE (lu BYTE) RETURNS (rc BYTE)
+  ! Closes the unit lu (a temporary file is removed); RCODE %80 or %C6. !
+  CLOSE PROCEDURE (lu BYTE) RETURNS (RCODE BYTE)
   ENTRY
-    rc := BYTE close(LuTable[lu])
-    IF rc = 0 THEN rc := %80 ELSE rc := %C6 FI
+    RCODE := BYTE close(LuTable[lu])
+    IF RCODE = 0 THEN RCODE := %80 ELSE RCODE := %C6 FI
     IF istemp[lu] <> 0 THEN
       tmpfile(lu)
-      rc := DELETE(lu, #fname[0])
+      RCODE := DELETE(lu, #fname[0])
       istemp[lu] := 0
     FI
   END CLOSE
 
-  ! Does nothing (rc %80). !
-  TRUNC PROCEDURE (lu BYTE) RETURNS (rc BYTE)
+  ! Does nothing (RCODE %80). !
+  TRUNC PROCEDURE (lu BYTE) RETURNS (RCODE BYTE)
   ENTRY
-    rc := %80
+    RCODE := %80
   END TRUNC
 
 END plzio

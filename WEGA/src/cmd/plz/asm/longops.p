@@ -13,7 +13,7 @@ TYPE
   PI ^LONG_INTEGER
 
 INTERNAL
-  cnt LONG_INTEGER
+  RET_BYTE LONG_INTEGER
   pow LONG
   tmp LONG_INTEGER
 
@@ -115,17 +115,17 @@ GLOBAL
     IF a^ >= b^ THEN t := TRUE ELSE t := FALSE FI
   END lge
 
-  ! r := a shifted right by n (left for n < 0) through a power of 2; for n = 0 r is not written (binop then gives
+  ! r := a shifted right by n (left for n < 0) through a power of 2; for n = 0 r is not written (execop then gives
     0: a quirk of the original). !
   lshr PROCEDURE (a PL, n PI, r PL)
   ENTRY
     IF n^ <> 0 THEN
-      cnt := 0
+      RET_BYTE := 0
       pow := 1
       DO
         pow := pow * 2
-        cnt := cnt + 1
-        IF ABS n^ = cnt THEN EXIT FI
+        RET_BYTE := RET_BYTE + 1
+        IF ABS n^ = RET_BYTE THEN EXIT FI
       OD
       IF n^ > LONG_INTEGER 0 THEN r^ := a^ / pow ELSE r^ := a^ * pow FI
     FI

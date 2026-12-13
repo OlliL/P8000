@@ -1,7 +1,7 @@
 ! symbols.p: /bin/as 0x51a8..0x5834 (PLZ/SYS), the fourth module of the overlay of pass 1 (no data of its own but the
-  select of find, 0x5e28..0x5e34): the symbol table. The names hash into hash (2039 words, open addressing, hashnum
-  steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from symtop up to
-  symlim, then in the blocks the memory of getblk gives (newblk, grow, alloc). Names are ours (3.1b), the data: DATA.md. !
+  select of find, 0x5e28..0x5e34): the symbol table. The names hashtab into hashtab (2039 words, open addressing, rehash
+  steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from nextpos up to
+  symtab_top, then in the symchunk the memory of getblk gives (newblk, grow, borrowsym). Names are ours (3.1b), the data: DATA.md. !
 
 symbols MODULE
 
@@ -24,31 +24,31 @@ EXTERNAL
   copy PROCEDURE (PB PB WORD)
   error PROCEDURE (BYTE)
   symovf PROCEDURE
-  hash ARRAY [2039 WORD]
-  symp PSYM
-  permend WORD
-  hidskip BYTE
-  symq PSYM
-  symtop WORD
-  count WORD
-  blocks ARRAY [6 BLK]
-  symlim WORD
+  hashtab ARRAY [2039 WORD]
+  symptr PSYM
+  lastpsym WORD
+  sameflag BYTE
+  cursym PSYM
+  nextpos WORD
+  stb0index WORD
+  symchunk ARRAY [6 BLK]
+  symtab_top WORD
 
 GLOBAL
 
-  ! The first block of blocks not in use (lim = %FFFF); gets its memory (getblk) when it has none. 5 when all are
+  ! The first block of symchunk not in use (lim = %FFFF); gets its memory (getblk) when it has none. 5 when all are
     used. !
   newblk PROCEDURE RETURNS (n BYTE)
   ENTRY
     n := 0
     DO
-      IF blocks[n].lim = %FFFF THEN EXIT FI
+      IF symchunk[n].lim = %FFFF THEN EXIT FI
       n += 1
     OD
-    IF n <> 5 ANDIF blocks[n].x = 0 THEN blocks[n].tab, blocks[n].x := getblk FI
+    IF n <> 5 ANDIF symchunk[n].x = 0 THEN symchunk[n].tab, symchunk[n].x := getblk FI
   END newblk
 
-  ! Moves the symbol space into the next block: the old one ends at symtop, symlim becomes the end of the new one.
+  ! Moves the symbol space into the next block: the old one ends at nextpos, symtab_top becomes the end of the new one.
     FALSE when there is no more memory. !
   grow PROCEDURE RETURNS (ok BYTE)
   LOCAL
@@ -56,36 +56,36 @@ GLOBAL
   ENTRY
     ok := 0
     n := newblk
-    IF n <> 5 ANDIF blocks[n].x <> 0 THEN
-      blocks[n].lim := %7FFF
+    IF n <> 5 ANDIF symchunk[n].x <> 0 THEN
+      symchunk[n].lim := %7FFF
       IF n = 0 THEN
-        count := symtop
+        stb0index := nextpos
       ELSE
-        blocks[n - 1].lim := symtop
+        symchunk[n - 1].lim := nextpos
       FI
-      symlim := (blocks[n].x - 3 * 8) / 2 + symtop
+      symtab_top := (symchunk[n].x - 3 * 8) / 2 + nextpos
       ok := TRUE
     FI
   END grow
 
   ! Room for size bytes: the rest of the symbol space when it is large enough, else a new block. Returns the
     address and its length (0: too small). !
-  alloc PROCEDURE (size WORD) RETURNS (p PSYM, len WORD)
+  borrowsym PROCEDURE (size WORD) RETURNS (p PSYM, len WORD)
   LOCAL
     n BYTE
   ENTRY
-    len := (symlim - symtop) * 2
+    len := (symtab_top - nextpos) * 2
     IF len > size THEN
-      p := symaddr(symtop)
+      p := symaddr(nextpos)
     ELSE
       n := newblk
-      p := PSYM (blocks[n].tab)
-      len := blocks[n].x
+      p := PSYM (symchunk[n].tab)
+      len := symchunk[n].x
       IF len < size THEN len := 0 FI
     FI
-  END alloc
+  END borrowsym
 
-  ! The hash of a counted name: its characters (upper case, minus %DA) summed as words, modulo 2039. !
+  ! The hashtab of a counted name: its characters (upper case, minus %DA) summed as words, modulo 2039. !
   hashname PROCEDURE (s PB) RETURNS (h WORD)
   LOCAL
     n BYTE
@@ -111,10 +111,10 @@ GLOBAL
   END hashname
 
   ! The next slot of an open-addressing search: (h + 47) modulo 2039. !
-  hashnum PROCEDURE (a WORD, b WORD) RETURNS (h WORD)
+  rehash PROCEDURE (a WORD, b WORD) RETURNS (h WORD)
   ENTRY
     h := (a + %2F) MOD %07F7
-  END hashnum
+  END rehash
 
   ! Returns 0 (not called in pass 1). !
   nohash PROCEDURE (x WORD) RETURNS (r WORD)
@@ -122,30 +122,30 @@ GLOBAL
     r := 0
   END nohash
 
-  ! Enters the counted name s into the symbol space at symtop with the hash slot h; error %E7 and symovf when the
+  ! Enters the counted name s into the symbol space at nextpos with the hashtab slot h; error %E7 and symovf when the
     space is full. Returns its index. !
-  enter PROCEDURE (s PB, h WORD) RETURNS (r WORD)
+  insert PROCEDURE (s PB, h WORD) RETURNS (r WORD)
   LOCAL
     len BYTE
     nx WORD
     p PSYM
   ENTRY
-    r := symtop
+    r := nextpos
     len := s^ AND %7F
-    nx := (WORD len + 8 + 1) / 2 + symtop
-    IF nx >= symlim ANDIF grow = 0 THEN
+    nx := (WORD len + 8 + 1) / 2 + nextpos
+    IF nx >= symtab_top ANDIF grow = 0 THEN
       error(%E7)
       symovf
     ELSE
-      hash[h] := symtop
-      p := symaddr(symtop)
-      symtop := nx
+      hashtab[h] := nextpos
+      p := symaddr(nextpos)
+      nextpos := nx
       copy(s, #p^.len, WORD (len + 1))
     FI
-  END enter
+  END insert
 
-  ! Whether the symbol n has the counted name s: a hidden symbol (attr %40) does not match while hidskip is set; a
-    permanent symbol (below permend) matches a name in lower case too. !
+  ! Whether the symbol n has the counted name s: a addlocal symbol (attr %40) does not match while sameflag is set; a
+    permanent symbol (below lastpsym) matches a name in lower case too. !
   same PROCEDURE (s PB, n WORD) RETURNS (r WORD)
   LOCAL
     i BYTE
@@ -155,9 +155,9 @@ GLOBAL
     unused WORD
   ENTRY
     r := 0
-    symp := symaddr(n)
-    IF hidskip = %FF ANDIF symp^.attr AND %40 <> 0 THEN RETURN FI
-    q := #symp^.len
+    symptr := symaddr(n)
+    IF sameflag = %FF ANDIF symptr^.attr AND %40 <> 0 THEN RETURN FI
+    q := #symptr^.len
     len := s^ AND %7F
     IF q^ AND %7F <> len THEN RETURN FI
     s := INC s
@@ -170,7 +170,7 @@ GLOBAL
       c := s^
       i += 1
     FI
-    IF n < permend ANDIF c >= %61 ANDIF c <= %7A THEN
+    IF n < lastpsym ANDIF c >= %61 ANDIF c <= %7A THEN
       DO
         c := s^
         IF c >= %41 ANDIF c <= %5A THEN RETURN FI
@@ -198,8 +198,8 @@ GLOBAL
     FI
   END same
 
-  ! Searches the counted name s in hash: found and the slot; else the slot to enter it (a freed one first); errors
-    %F1, %E7 when the hash is full. !
+  ! Searches the counted name s in hashtab: found and the slot; else the slot to insert it (a freed one first); errors
+    %F1, %E7 when the hashtab is full. !
   find PROCEDURE (s PB) RETURNS (found WORD, h WORD)
   LOCAL
     h0 WORD
@@ -210,19 +210,19 @@ GLOBAL
     h := hashname(s)
     h0 := h
     DO
-      IF hash[h]
+      IF hashtab[h]
       CASE 0 THEN
         IF free <> %FFFF THEN h := free FI
         RETURN
       CASE 1 THEN
         IF free = %FFFF THEN free := h FI
       ELSE
-        IF same(s, hash[h]) = 1 THEN
+        IF same(s, hashtab[h]) = 1 THEN
           found := 1
           RETURN
         FI
       FI
-      h := hashnum(h, WORD s)
+      h := rehash(h, WORD s)
       IF h = h0 THEN EXIT FI
     OD
     IF free <> %FFFF THEN
@@ -235,40 +235,40 @@ GLOBAL
   END find
 
   ! The index of the symbol named s; a new one is entered as undefined (kind %79). !
-  lookup PROCEDURE (s PB) RETURNS (r WORD)
+  addsymbol PROCEDURE (s PB) RETURNS (r WORD)
   LOCAL
     found WORD
     h WORD
   ENTRY
     found, h := find(s)
     IF found <> 1 THEN
-      r := enter(s, h)
-      symq := symaddr(r)
-      symq^.kind := %79
-      symq^.attr := 0
-      symq^.vhi := 0
-      symq^.vlo := 0
-      symq^.grp := 0
+      r := insert(s, h)
+      cursym := symaddr(r)
+      cursym^.kind := %79
+      cursym^.attr := 0
+      cursym^.vhi := 0
+      cursym^.vlo := 0
+      cursym^.grp := 0
     ELSE
-      r := hash[h]
+      r := hashtab[h]
     FI
-  END lookup
+  END addsymbol
 
-  ! A symbol without name at symtop (a label of the assembler; len 0); returns its index. !
-  newsym PROCEDURE RETURNS (r WORD)
+  ! A symbol without name at nextpos (a label of the assembler; len 0); returns its index. !
+  newsymbol PROCEDURE RETURNS (r WORD)
   LOCAL
     nx WORD
   ENTRY
-    r := symtop
-    nx := (8 + 1) / 2 + symtop
-    IF nx >= symlim ANDIF grow = 0 THEN
+    r := nextpos
+    nx := (8 + 1) / 2 + nextpos
+    IF nx >= symtab_top ANDIF grow = 0 THEN
       error(%E7)
       symovf
     ELSE
-      symtop := nx
-      symp := symaddr(r)
-      symp^.len := 0
-      symp^.grp := 0
+      nextpos := nx
+      symptr := symaddr(r)
+      symptr^.len := 0
+      symptr^.grp := 0
     FI
-  END newsym
+  END newsymbol
 END symbols

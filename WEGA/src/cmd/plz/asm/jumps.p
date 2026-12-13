@@ -19,7 +19,7 @@ TYPE
   PSYM ^SYM
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
   PQ ^Q
-  Q RECORD [link PQ cnt BYTE]
+  Q RECORD [link PQ RET_BYTE BYTE]
   PW ^WORD
   QTAB ARRAY [1 Q]
   PQT ^QTAB
@@ -34,42 +34,42 @@ EXTERNAL
   inrange PROCEDURE (INTEGER BYTE) RETURNS (BYTE)
   advpc PROCEDURE (WORD)
   outcw PROCEDURE (BYTE WORD)
-  out2 PROCEDURE (BYTE BYTE)
+  iputbyteval PROCEDURE (BYTE BYTE)
   PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
-  newsym PROCEDURE RETURNS (WORD)
+  newsymbol PROCEDURE RETURNS (WORD)
   ladd PROCEDURE (PW PW PW)
-  outb PROCEDURE (BYTE)
-  alloc PROCEDURE (WORD) RETURNS (PWT WORD)
-  sects ARRAY [15 SECT]
-  tflag BYTE
+  iputbyte PROCEDURE (BYTE)
+  borrowsym PROCEDURE (WORD) RETURNS (PWT WORD)
+  sectab ARRAY [15 SECT]
+  trace BYTE
   segmode BYTE
-  jlongsz ARRAY [4 BYTE]
-  jshortsz ARRAY [4 BYTE]
+  longtable ARRAY [4 BYTE]
+  shorttable ARRAY [4 BYTE]
   condcode BYTE
-  curpc WORD
-  absmode BYTE
-  symtop WORD
-  tkind BYTE
-  tval WORD
+  lc WORD
+  locmode BYTE
+  nextpos WORD
+  tok BYTE
+  slocation WORD
   dummyins PROCEDURE
   advance PROCEDURE
-  flush PROCEDURE
+  iputopr PROCEDURE
   operand3 PROCEDURE RETURNS (BYTE WORD WORD WORD)
-  nsects BYTE
+  nextsect BYTE
   jflag BYTE
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   ovfdone BYTE
-  setsect PROCEDURE (BYTE)
+  intupdatelc PROCEDURE (BYTE)
   error PROCEDURE (BYTE)
-  addpc PROCEDURE (WORD)
+  addtolc PROCEDURE (WORD)
   symovf PROCEDURE
   wtab ARRAY [2 WORD]
-  cursect BYTE
+  sc BYTE
 
 GLOBAL
   jmemlen WORD
   jtab PJ
-  jlabels BYTE
+  jprflag BYTE
   growtab PWT
   jchanged BYTE
   qmiss WORD
@@ -111,7 +111,7 @@ GLOBAL
     k := 0
     IF (MA OR MB) AND f = MA THEN
       k := 3
-      IF p^.vhi <> WORD cursect ORIF f AND MC <> x THEN k := 2 FI
+      IF p^.vhi <> WORD sc ORIF f AND MC <> x THEN k := 2 FI
     FI
   END kindof
 
@@ -132,7 +132,7 @@ GLOBAL
   ENTRY
     advpc(a)
     outcw(%16, c)
-    IF b <> 0 THEN out2(%20, condcode) FI
+    IF b <> 0 THEN iputbyteval(%20, condcode) FI
   END emit
 
   ! The long form of JPR (%DA: JP, opcode %B5 with a condition, %B8 without) or CALLR (CALL, %27): 4 bytes (6
@@ -142,7 +142,7 @@ GLOBAL
     opc WORD
     n WORD
   ENTRY
-    IF tflag <> 0 THEN tcnt, trc := PUTSEQ(2, #msglong[0], 21) FI
+    IF trace <> 0 THEN tcnt, trc := PUTSEQ(2, #msglong[0], 21) FI
     opc := %27
     IF op = %DA THEN
       IF c <> 0 THEN opc := %B5 ELSE opc := %B8 FI
@@ -162,7 +162,7 @@ GLOBAL
     opc WORD
     n WORD
   ENTRY
-    IF tflag <> 0 THEN tcnt, trc := PUTSEQ(2, #msgshort[0], 22) FI
+    IF trace <> 0 THEN tcnt, trc := PUTSEQ(2, #msgshort[0], 22) FI
     opc := %29
     IF op = %DA THEN
       IF c <> 0 THEN opc := %BA ELSE opc := %BB FI
@@ -180,10 +180,10 @@ GLOBAL
     c WORD
     p PSYM
   ENTRY
-    jlabels := TRUE
-    r := newsym
-    b := newsym
-    c := newsym
+    jprflag := TRUE
+    r := newsymbol
+    b := newsymbol
+    c := newsymbol
     p := symaddr(c)
     p^.kind := %81
     p^.vhi := %FF
@@ -192,7 +192,7 @@ GLOBAL
     p := symaddr(b)
     p^.kind := %80
     p^.vhi := c
-    p^.vlo := curpc
+    p^.vlo := lc
     IF UNIX = 0 THEN
       p^.grp := 0
     ELSE
@@ -201,24 +201,24 @@ GLOBAL
     p^.attr := 0
     p := symaddr(r)
     p^.kind := %7F
-    p^.grp := sects[cursect].g
-    p^.attr := absmode OR %40
+    p^.grp := sectab[sc].g
+    p^.attr := locmode OR %40
     p^.vhi := b
     p^.vlo := %FF
-    IF sects[cursect].i = %FF THEN
-      sects[cursect].i := r
+    IF sectab[sc].i = %FF THEN
+      sectab[sc].i := r
     ELSE
-      p := symaddr(lastjlab[cursect])
+      p := symaddr(lastjlab[sc])
       p^.vlo := r
     FI
-    sects[cursect].g += 1
-    lastjlab[cursect] := r
+    sectab[sc].g += 1
+    lastjlab[sc] := r
   END newlabel
 
-  ! jlabels: whether the current section has open jumps. !
+  ! jprflag: whether the current section has open jumps. !
   haslabels PROCEDURE
   ENTRY
-    IF sects[cursect].g > 0 THEN jlabels := TRUE ELSE jlabels := FALSE FI
+    IF sectab[sc].g > 0 THEN jprflag := TRUE ELSE jprflag := FALSE FI
   END haslabels
 
   ! An entry of the queue of the jumps in between (qtab); TRUE when the memory is full (counted in qmiss). !
@@ -275,7 +275,7 @@ GLOBAL
     n := 0
     total := 0
     first := NIL
-    p := symaddr(sects[cursect].i)
+    p := symaddr(sectab[sc].i)
     m := FALSE
     DO
       nx := p^.vlo
@@ -292,8 +292,8 @@ GLOBAL
             q := q^.link
           FI
           IF f = TRUE THEN ok := FALSE FI
-          q^.cnt := n
-          total += WORD (jlongsz[p^.grp] - jshortsz[p^.grp])
+          q^.RET_BYTE := n
+          total += WORD (longtable[p^.grp] - shorttable[p^.grp])
         ELSE
           IF m = TRUE THEN
             q^.link := NIL
@@ -332,7 +332,7 @@ GLOBAL
   ENTRY
     r := TRUE
     n := 0
-    nx := sects[cursect].i
+    nx := sectab[sc].i
     w := 2
     IF segmode <> 0 THEN w := 4 FI
     qmiss := 0
@@ -371,7 +371,7 @@ GLOBAL
       n += 1
     OD
     n := 0
-    p := symaddr(sects[cursect].i)
+    p := symaddr(sectab[sc].i)
     DO
       nx := p^.vlo
       p := symaddr(p^.vhi)
@@ -401,12 +401,12 @@ GLOBAL
     p := symaddr(j)
     p^.attr := p^.attr XOR %40 OR %80
     p := symaddr(p^.vhi)
-    delta := jlongsz[p^.grp] - jshortsz[p^.grp]
+    delta := longtable[p^.grp] - shorttable[p^.grp]
     DO
       q := jtab^[n].between
       DO
         IF q = NIL THEN EXIT FI
-        IF q^.cnt = c THEN
+        IF q^.RET_BYTE = c THEN
           IF jtab^[n].dist < 0 THEN
             jtab^[n].dist -= INTEGER delta
           ELSE
@@ -432,10 +432,10 @@ GLOBAL
   ENTRY
     sum := 0
     n := 0
-    p := symaddr(sects[cursect].i)
+    p := symaddr(sectab[sc].i)
     r := TRUE
     IF jmemlen = 0 THEN
-      jmem, jmemlen := alloc(WORD njumps * 2)
+      jmem, jmemlen := borrowsym(WORD njumps * 2)
       IF jmemlen = 0 THEN
         r := FALSE
         RETURN
@@ -448,17 +448,17 @@ GLOBAL
       nx := p^.vlo
       IF p^.attr AND %80 <> 0 THEN
         p := symaddr(p^.vhi)
-        sum += WORD (jlongsz[p^.grp] - jshortsz[p^.grp])
+        sum += WORD (longtable[p^.grp] - shorttable[p^.grp])
       FI
       growtab^[n] := sum
       IF nx = %FF THEN EXIT FI
       n += 1
       p := symaddr(nx)
     OD
-    outb(%2B)
-    outb(cursect)
-    sects[cursect].i := %FF
-    sects[cursect].g := 0
+    iputbyte(%2B)
+    iputbyte(sc)
+    sectab[sc].i := %FF
+    sectab[sc].g := 0
   END fill
 
   ! Makes every open jump long whose distance (with the growth so far) is out of range, until nothing changes. !
@@ -472,7 +472,7 @@ GLOBAL
   ENTRY
     n := 0
     chg := 0
-    cur := sects[cursect].i
+    cur := sectab[sc].i
     p := symaddr(cur)
     DO
       nx := p^.vlo
@@ -487,7 +487,7 @@ GLOBAL
         IF chg = 0 THEN EXIT FI
         chg := 0
         n := 0
-        cur := sects[cursect].i
+        cur := sectab[sc].i
         p := symaddr(cur)
       ELSE
         p := symaddr(nx)
@@ -513,7 +513,7 @@ GLOBAL
     f BYTE
   ENTRY
     n := 0
-    cur := sects[cursect].i
+    cur := sectab[sc].i
     p := symaddr(cur)
     DO
       nx := p^.vlo
@@ -557,11 +557,11 @@ GLOBAL
     w := #wtab[0]
     cur := w^
     DO
-      IF cur >= symtop THEN EXIT FI
+      IF cur >= nextpos THEN EXIT FI
       p := symaddr(cur)
       IF p^.kind
       CASE %6B THEN
-        IF p^.attr AND (absmode OR MA) <> 0 ANDIF p^.vhi = WORD cursect ANDIF p^.grp <> 0 THEN
+        IF p^.attr AND (locmode OR MA) <> 0 ANDIF p^.vhi = WORD sc ANDIF p^.grp <> 0 THEN
           p^.vlo += growtab^[p^.grp - 1]
           p^.grp := 0
         FI
@@ -576,8 +576,8 @@ GLOBAL
     p PSYM
     nx WORD
   ENTRY
-    IF tflag <> 0 THEN tcnt, trc := PUTSEQ(2, #msgnosp[0], 43) FI
-    p := symaddr(sects[cursect].i)
+    IF trace <> 0 THEN tcnt, trc := PUTSEQ(2, #msgnosp[0], 43) FI
+    p := symaddr(sectab[sc].i)
     DO
       nx := p^.vlo
       p^.attr := p^.attr XOR %40 OR %80
@@ -611,17 +611,17 @@ GLOBAL
     r BYTE
   ENTRY
     IF ovfdone <> 0 THEN RETURN FI
-    old := cursect
-    setsect(s)
-    IF sects[cursect].i = %FF THEN
-      setsect(old)
+    old := sc
+    intupdatelc(s)
+    IF sectab[sc].i = %FF THEN
+      intupdatelc(old)
       RETURN
     FI
-    IF tflag <> 0 THEN tcnt, trc := PUTSEQ(2, #msgcall[0], 27) FI
-    njumps := sects[cursect].g
+    IF trace <> 0 THEN tcnt, trc := PUTSEQ(2, #msgcall[0], 27) FI
+    njumps := sectab[sc].g
     jchanged := 0
     jtabsz := WORD njumps * 6
-    jmem, jmemlen := alloc(jtabsz)
+    jmem, jmemlen := borrowsym(jtabsz)
     DO
       IF jmemlen = 0 THEN
         alllong
@@ -632,7 +632,7 @@ GLOBAL
       qtab := PQT (#jtab^[njumps])
       r := relax
       IF r = 0 THEN
-        jmem, jmemlen := alloc((qmiss + qn) * 4 + jtabsz)
+        jmem, jmemlen := borrowsym((qmiss + qn) * 4 + jtabsz)
         IF jmemlen = 0 THEN
           alllong
           EXIT
@@ -649,19 +649,19 @@ GLOBAL
     r := fill
     IF r = 0 THEN
       error(%E7)
-      IF tkind <> %7D THEN symovf FI
+      IF tok <> %7D THEN symovf FI
     ELSE
-      addpc(growtab^[njumps - 1])
-      IF cursect = old THEN
+      addtolc(growtab^[njumps - 1])
+      IF sc = old THEN
         advpc(0)
-        jlabels := 0
+        jprflag := 0
       FI
       IF jchanged = TRUE THEN
         fixsyms
         jchanged := 0
       FI
     FI
-    setsect(old)
+    intupdatelc(old)
   END jumpopt
 
   ! jumpopt for every section (at the end of pass 1). !
@@ -672,9 +672,9 @@ GLOBAL
     n := 0
     DO
       jumpopt(n)
-      sects[n].i := 0
+      sectab[n].i := 0
       n += 1
-      IF n = nsects THEN EXIT FI
+      IF n = nextsect THEN EXIT FI
     OD
   END jumpall
 
@@ -694,11 +694,11 @@ GLOBAL
     w := 2
     IF segmode <> 0 THEN w := 4 FI
     r := 0
-    k := kindof(t, absmode AND 1)
+    k := kindof(t, locmode AND 1)
     IF k = 3 THEN
       p := basetype(t)
-      d := INTEGER (p^.vlo + a4 - curpc)
-      e := (INTEGER p^.grp - INTEGER sects[cursect].g) * w + d
+      d := INTEGER (p^.vlo + a4 - lc)
+      e := (INTEGER p^.grp - INTEGER sectab[sc].g) * w + d
       k := jumpsize(d, e, c3)
     FI
     IF k
@@ -706,7 +706,7 @@ GLOBAL
     CASE 2 THEN longjmp(c2, c3)
     ELSE
       IF jflag = 0 THEN
-        IF sects[cursect].g = %FF THEN jumpopt(cursect) FI
+        IF sectab[sc].g = %FF THEN jumpopt(sc) FI
       ELSE
         longjmp(c2, c3)
         RETURN
@@ -716,17 +716,17 @@ GLOBAL
       r := p^.vhi
       p := symaddr(r)
       p^.attr := c3
-      sz := WORD jshortsz[p^.grp]
+      sz := WORD shorttable[p^.grp]
       p := symaddr(p^.vhi)
       p^.vhi := t
-      curpc := alignpc(curpc, %74)
+      lc := alignpc(lc, %74)
       advpc(sz)
       outcw(%27, lab)
       IF c2 = TRUE THEN
-        outb(2)
-        out2(%20, condcode)
+        iputbyte(2)
+        iputbyteval(%20, condcode)
       ELSE
-        outb(1)
+        iputbyte(1)
       FI
     FI
   END jump
@@ -750,7 +750,7 @@ GLOBAL
     r := jump(t, c2, c3, a4)
     IF a4 <> 0 THEN
       IF r <> 0 THEN
-        lab := newsym
+        lab := newsymbol
         p := symaddr(lab)
         p^.kind := %82
         p^.attr := 0
@@ -759,14 +759,14 @@ GLOBAL
         p := symaddr(symaddr(r)^.vhi)
         p^.vlo := lab
       FI
-      flush
+      iputopr
     ELSE
       outcw(%23, t)
     FI
   END jmpcond
 
   ! JPR and CALLR (op %DA, %DB), the instructions whose size the assembler chooses: an optional condition code
-    (not for CALLR), then the target; error %5C (and a dummy instruction) for a wrong operand. !
+    (not for CALLR), then the target; error %5C (and a dummy asminstruction) for a wrong operand. !
   jmpop PROCEDURE (op BYTE)
   LOCAL
     f BYTE
@@ -777,13 +777,13 @@ GLOBAL
   ENTRY
     f := 0
     advance
-    IF tkind = %58 THEN
+    IF tok = %58 THEN
       IF op = %DB THEN
         dummyins
         error(%5C)
         RETURN
       FI
-      condcode := BYTE tval
+      condcode := BYTE slocation
       advance
       f := TRUE
     FI

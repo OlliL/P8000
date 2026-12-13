@@ -1,6 +1,6 @@
 ! pass1.p: /bin/as 0x2c6a..0x3212 (PLZ/SYS), the first module of the overlay of pass 1, and the global data of pass 1
   (0x59f4..0x5bae; ovbase is the address the loader of pass 2 reads its data to): pass1 (the order of pass 1), the
-  index of a symbol, init (the permanent names into the hash), the section symbols NAME_P and NAME_D, some tests of
+  index of a symbol, init (the permanent names into the hashtab), the section symbols NAME_P and NAME_D, some tests of
   operands. Names are ours (3.1b), the data: DATA.md; xADDR: not known yet. !
 
 pass1 MODULE
@@ -23,21 +23,21 @@ EXTERNAL
   newmem PROCEDURE
   pbody PROCEDURE
   jumpall PROCEDURE
-  outb PROCEDURE (BYTE)
+  iputbyte PROCEDURE (BYTE)
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
-  lbuf ARRAY [256 BYTE]
-  lbufn WORD
-  cnt WORD
-  rc BYTE
-  vflag BYTE
+  ifilebuf ARRAY [256 BYTE]
+  ifilecount WORD
+  RET_BYTE WORD
+  RCODE BYTE
+  verbose BYTE
   fflag BYTE
-  symtop WORD
-  symp PSYM
-  hash ARRAY [2039 WORD]
-  sects ARRAY [15 SECT]
+  nextpos WORD
+  symptr PSYM
+  hashtab ARRAY [2039 WORD]
+  sectab ARRAY [15 SECT]
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  lookup PROCEDURE (^BYTE) RETURNS (WORD)
+  addsymbol PROCEDURE (^BYTE) RETURNS (WORD)
   find PROCEDURE (^BYTE) RETURNS (WORD WORD)
   error PROCEDURE (BYTE)
   nextch PROCEDURE
@@ -45,7 +45,7 @@ EXTERNAL
   advance PROCEDURE
   dummy1 PROCEDURE
   copy PROCEDURE (^BYTE ^BYTE WORD)
-  basetype2 PROCEDURE (WORD) RETURNS (BYTE)
+  findbasetype PROCEDURE (WORD) RETURNS (BYTE)
   advpc PROCEDURE (WORD)
   outcw PROCEDURE (BYTE WORD)
   wtab ARRAY [2 WORD]
@@ -61,89 +61,89 @@ GLOBAL
   ovbase WORD := %8E38
   p1msg ARRAY [* BYTE] := 'Pass 1 complete%R'
   x5a06 BYTE
-  tcls BYTE := TRUE
-  tkind BYTE := TRUE
-  tattr BYTE := TRUE
-  nlflags BYTE := 2
+  typ BYTE := TRUE
+  tok BYTE := TRUE
+  sflags BYTE := TRUE
+  lflags BYTE := 2
   tvalhi WORD := TRUE
-  tval WORD := TRUE
-  ncls BYTE := TRUE
-  nkind BYTE := TRUE
-  nattr BYTE := TRUE
-  nvalhi WORD := TRUE
-  nval WORD := TRUE
+  slocation WORD := TRUE
+  nexttyp BYTE := TRUE
+  nexttok BYTE := TRUE
+  nextsflags BYTE := TRUE
+  nextsection WORD := TRUE
+  nextslocation WORD := TRUE
   condcode BYTE
-  iflevel WORD
-  symcpb WORD
-  symcpl WORD
-  symcp WORD
-  tsym WORD
-  curproc WORD
-  symq PSYM
-  sechead2 WORD
-  x5a2a BYTE
-  curdo WORD
-  initend BYTE
+  cndlevel WORD
+  cpbid WORD
+  cplid WORD
+  cpwid WORD
+  curid WORD
+  curprocid WORD
+  cursym PSYM
+  datasectid WORD
+  deflabfound BYTE
+  dolabelid WORD
+  emptybrks BYTE
   x5a30 WORD
-  nlpend WORD
-  exprend WORD
+  eols WORD
+  endopbufptr WORD
   x5a36 BYTE := 'R'
   x5a38 WORD
   x5a3a WORD
   x5a3c WORD
   x5a3e WORD
   x5a40 WORD
-  prevlab WORD
-  loclist WORD
-  exprbeg WORD
-  lastop BYTE
-  permend WORD
-  curpc WORD
+  lastlabelid WORD
+  lastlocal WORD
+  lastopbufptr WORD
+  lastopr BYTE
+  lastpsym WORD
+  lc WORD
   listoff BYTE
-  inlocal BYTE
+  localdecl BYTE
   x5a50 BYTE
-  pcsent BYTE
-  absmode BYTE
-  orgval WORD
+  locflag BYTE
+  locmode BYTE
+  longval WORD
   x5a56 WORD
   initmode BYTE
-  modsym WORD
-  nlseen WORD
-  nsym WORD := 2
-  lastpc WORD := 999
+  modid WORD
+  nexteols WORD
+  nextid WORD := 2
+  nextloc WORD := 999
   pnval PW
-  bufchk BYTE := TRUE
-  nostar BYTE
-  ch BYTE := TRUE
+  noerror BYTE := TRUE
+  nostars BYTE
+  nxt_ch BYTE := TRUE
   x5a68 WORD
-  exprrec BYTE
-  sechead0 WORD
+  oprexprflag BYTE
+  progsectid WORD
   x5a6e WORD
-  sechead1 WORD
-  hidskip BYTE := TRUE
-  sdefsect BYTE := 1
-  cursect BYTE := TRUE
+  regsectid WORD
+  sameflag BYTE := TRUE
+  savesc BYTE := 1
+  sc BYTE := TRUE
   x5a75 BYTE
   ptval PW
-  insdef BYTE := TRUE
-  seenline BYTE
-  scope BYTE
-  openarr BYTE
+  sectdefault BYTE := TRUE
+  seencode BYTE
+  sflag BYTE
+  stararray BYTE
   x5a7c WORD := 1
-  symlim WORD := %7FFF
+  symtab_top WORD := %7FFF
   x5a80 WORD := TRUE
   x5a82 WORD := 2
   pwtab PW
   errmsg ARRAY [* BYTE] := 'ERROR '
-  ibuf ARRAY [128 BYTE]
-  buf2 ARRAY [6 BYTE]
-  toklen BYTE
+  opbuffer ARRAY [128 BYTE]
+  oprbuf ARRAY [6 BYTE]
+  tokbuf BYTE
   toktext ARRAY [127 BYTE]
-  ibuflim ^BYTE := #ibuf[127]
-  oplim ^BYTE := #buf2[5]
-  ibufp ^BYTE := #ibuf[0]
-  opp ^BYTE := #buf2[0]
-  tokbuf ^BYTE := #toklen
+  endopbuf ^BYTE := #opbuffer[127]
+  endopr ^BYTE := #oprbuf[5]
+  opbufptr ^BYTE := #opbuffer[0]
+  oprptr ^BYTE := #oprbuf[0]
+  tokstr ^BYTE := #tokbuf
 
 INTERNAL
   s8k2 ARRAY [* BYTE] := 's8k2,%R'
@@ -151,7 +151,7 @@ INTERNAL
 GLOBAL
 
   ! The order of pass 1: the command line, the memory, the body of the source (pbody), jumpall, record 3 (the end)
-    and the rest of lbuf to the intermediate file, "Pass 1 complete" with -v. !
+    and the rest of ifilebuf to the intermediate file, "Pass 1 complete" with -v. !
   pass1 PROCEDURE (cmd ^BYTE)
   ENTRY
     scan := cmd
@@ -159,9 +159,9 @@ GLOBAL
     newmem
     pbody
     jumpall
-    outb(3)
-    cnt, rc := put(7, #lbuf[0], lbufn)
-    IF vflag = TRUE THEN cnt, rc := PUTSEQ(2, #p1msg[0], 16) FI
+    iputbyte(3)
+    RET_BYTE, RCODE := put(7, #ifilebuf[0], ifilecount)
+    IF verbose = TRUE THEN RET_BYTE, RCODE := PUTSEQ(2, #p1msg[0], 16) FI
   END pass1
 
   ! The symbol index of an address (the inverse of symaddr). !
@@ -170,8 +170,8 @@ GLOBAL
     n := (WORD p - WORD #wtab[0] + 1) / 2
   END symidx
 
-  ! Enters the permanent symbols (symtab.s) into the hash and gives the predefined ones their values; permend,
-    symtop. !
+  ! Enters the permanent symbols (symtab.s) into the hashtab and gives the predefined ones their values; lastpsym,
+    nextpos. !
   init PROCEDURE
   LOCAL
     i WORD
@@ -181,70 +181,70 @@ GLOBAL
     a WORD
     b WORD
   ENTRY
-    symcpb := symidx(#sCPB[0])
-    symcpl := symidx(#sCPL[0])
-    symcp := symidx(#sCP[0])
-    sechead0 := symidx(#symhead[0])
-    sechead1 := symidx(#symhead[1])
-    sechead2 := symidx(#symhead[2])
-    symlim := symidx(#symfree[382]) - (8 + 1) / 2
+    cpbid := symidx(#sCPB[0])
+    cplid := symidx(#sCPL[0])
+    cpwid := symidx(#sCP[0])
+    progsectid := symidx(#symhead[0])
+    regsectid := symidx(#symhead[1])
+    datasectid := symidx(#symhead[2])
+    symtab_top := symidx(#symfree[382]) - (8 + 1) / 2
     ptval := #tvalhi
-    pnval := #nvalhi
+    pnval := #nextsection
     i := 0
     DO
       IF i = 2039 THEN EXIT FI
-      hash[i] := 0
+      hashtab[i] := 0
       i += 1
     OD
     i := 0
     DO
       IF i >= 15 THEN EXIT FI
-      sects[i].a := %FFFF
-      sects[i].c := 0
-      sects[i].b := 0
-      sects[i].f := 0
-      sects[i].d := 0
-      sects[i].e := 0
+      sectab[i].a := %FFFF
+      sectab[i].c := 0
+      sectab[i].b := 0
+      sectab[i].f := 0
+      sectab[i].d := 0
+      sectab[i].e := 0
       i += 1
     OD
     v := 1
-    symtop := symidx(#permsym[0])
-    tsym := symtop
+    nextpos := symidx(#permsym[0])
+    curid := nextpos
     DO
       dummy1
-      symq := symaddr(tsym)
-      IF symq^.kind = '|' THEN EXIT FI
-      h, slot := find(#symq^.len)
+      cursym := symaddr(curid)
+      IF cursym^.kind = '|' THEN EXIT FI
+      h, slot := find(#cursym^.len)
       IF h = 1 THEN
         error(TRUE)
         EXIT
       FI
-      IF symq^.kind = %51 ORIF symq^.kind = %83 ORIF symq^.kind = '^' THEN
-        IF symq^.kind = '^' ANDIF fflag = 0 THEN EXIT FI
-        IF symq^.vhi = 0 THEN
-          symq^.vlo := a
-          symq^.vhi := b
+      IF cursym^.kind = %51 ORIF cursym^.kind = %83 ORIF cursym^.kind = '^' THEN
+        IF cursym^.kind = '^' ANDIF fflag = 0 THEN EXIT FI
+        IF cursym^.vhi = 0 THEN
+          cursym^.vlo := a
+          cursym^.vhi := b
         ELSE
-          symq^.vlo := v
-          b := symq^.vhi
+          cursym^.vlo := v
+          b := cursym^.vhi
           a := v
-          v += symq^.vhi
+          v += cursym^.vhi
         FI
       FI
-      hash[slot] := tsym
-      tsym += (WORD symq^.len AND %FF7F + 8 + 1) / 2
+      hashtab[slot] := curid
+      curid += (WORD cursym^.len AND %FF7F + 8 + 1) / 2
     OD
-    permend := tsym
-    symtop := tsym
+    lastpsym := curid
+    nextpos := curid
     pwtab := #wtab[0]
-    pwtab^ := tsym
+    pwtab^ := curid
     IF UNIX = 0 THEN
-      sects[0].a := sechead0
-      sects[0].e := 0
-      sects[1].a := sechead1
-      sects[1].e := 2
-      sects[2].a := sechead2
-      sects[2].e := 1
+      sectab[0].a := progsectid
+      sectab[0].e := 0
+      sectab[1].a := regsectid
+      sectab[1].e := 2
+      sectab[2].a := datasectid
+      sectab[2].e := 1
     FI
     nextch
     gettok
@@ -252,7 +252,7 @@ GLOBAL
   END init
 
   ! The two predefined sections, named after the module (the current token): name_P (code, section 0) and name_D
-    (data, section 1); the end of the symbol space (symlim) in the stack area. !
+    (data, section 1); the end of the symbol space (symtab_top) in the stack area. !
   sections PROCEDURE
   LOCAL
     buf ARRAY [128 BYTE]
@@ -260,30 +260,30 @@ GLOBAL
     n c BYTE
   ENTRY
     IF UNIX = 1 THEN
-      symp := symaddr(tsym)
-      copy(#symp^.len, #buf[0], WORD (symp^.len + 1))
+      symptr := symaddr(curid)
+      copy(#symptr^.len, #buf[0], WORD (symptr^.len + 1))
       IF buf[1] >= 'a' ANDIF buf[1] <= 'z' THEN c := %20 ELSE c := 0 FI
       p := #buf[0]
       buf[0] += 2
       n := buf[0]
       buf[n - 1] := '_'
       buf[n] := c + 'P'
-      tsym := lookup(p)
-      symp := symaddr(tsym)
-      symp^.attr := 4
-      symp^.vhi := 0
-      sects[0].a := tsym
-      sects[0].e := 0
+      curid := addsymbol(p)
+      symptr := symaddr(curid)
+      symptr^.attr := 4
+      symptr^.vhi := 0
+      sectab[0].a := curid
+      sectab[0].e := 0
       buf[n] := c + 'D'
-      tsym := lookup(p)
-      symp := symaddr(tsym)
-      symp^.attr := 4
-      symp^.vhi := 1
-      sects[1].a := tsym
-      sects[1].e := 1
-      tsym := modsym
+      curid := addsymbol(p)
+      symptr := symaddr(curid)
+      symptr^.attr := 4
+      symptr^.vhi := 1
+      sectab[1].a := curid
+      sectab[1].e := 1
+      curid := modid
     FI
-    symlim := symidx(#stack[6430]) - (8 + 1) / 2
+    symtab_top := symidx(#stack[6430]) - (8 + 1) / 2
   END sections
 
   ! Whether the type x (aliases followed) needs an even address: the kinds %74 %75 %77 (guess: WORD, LONG and a
@@ -293,7 +293,7 @@ GLOBAL
     t BYTE
   ENTRY
     r := FALSE
-    t := basetype2(x)
+    t := findbasetype(x)
     IF t
       CASE %74 %75 %77 THEN r := TRUE
     FI
@@ -315,7 +315,7 @@ GLOBAL
     c, r := put(lu, #s8k2[0], SIZEOF s8k2 - 2)
   END putsig
 
-  ! A dummy instruction of 4 bytes (record %16 0) after an error. !
+  ! A dummy asminstruction of 4 bytes (record %16 0) after an error. !
   dummyins PROCEDURE
   ENTRY
     advpc(4)

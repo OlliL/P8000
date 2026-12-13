@@ -9,13 +9,13 @@ CONSTANT
 EXTERNAL
   ovload PROCEDURE
   pass1 PROCEDURE (^BYTE)
-  pass2 PROCEDURE
+  p2main PROCEDURE
   ovend2 PROCEDURE
   inovl BYTE
 
 GLOBAL
 
-  ! pass1 in the resident part with its overlay, then the overlay of pass 2 loaded (ovload) and pass2. !
+  ! pass1 in the resident part with its overlay, then the overlay of pass 2 loaded (ovload) and p2main. !
   asmain PROCEDURE (cmd ^BYTE)
   ENTRY
     IF inovl = 0 THEN
@@ -23,7 +23,7 @@ GLOBAL
       inovl := TRUE
       ovload
     FI
-    pass2
+    p2main
   END asmain
 
   ! The end of the overlay of pass 2 (ovend2), when it is loaded. !

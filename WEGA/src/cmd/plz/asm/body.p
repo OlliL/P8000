@@ -19,29 +19,29 @@ EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   advance PROCEDURE
   error PROCEDURE (BYTE)
-  warn PROCEDURE (BYTE)
+  eolerror PROCEDURE (BYTE)
   putb PROCEDURE (BYTE)
   datasect PROCEDURE (BYTE)
   decls PROCEDURE
-  consts PROCEDURE
+  constdec PROCEDURE
   typedecls PROCEDURE
   line PROCEDURE
   datastmt PROCEDURE
   directive PROCEDURE
   init PROCEDURE
   sections PROCEDURE
-  lines PROCEDURE
-  sects ARRAY [15 SECT]
-  symp PSYM
-  tcls BYTE
-  tkind BYTE
-  tsym WORD
-  curpc WORD
-  absmode BYTE
-  modsym WORD
-  nsym WORD
-  cursect BYTE
-  scope BYTE
+  iputeols PROCEDURE
+  sectab ARRAY [15 SECT]
+  symptr PSYM
+  typ BYTE
+  tok BYTE
+  curid WORD
+  lc WORD
+  locmode BYTE
+  modid WORD
+  nextid WORD
+  sc BYTE
+  sflag BYTE
 
 GLOBAL
 
@@ -49,7 +49,7 @@ GLOBAL
   skip1 PROCEDURE
   ENTRY
     DO
-      IF tkind
+      IF tok
       CASE %B8 %C1 %C0 %C1 %C2 %B2 %A8 %7D THEN EXIT
       CASE %51 %52 %53 THEN
         datasect(0)
@@ -64,7 +64,7 @@ GLOBAL
   skip2 PROCEDURE
   ENTRY
     DO
-      IF tkind
+      IF tok
       CASE %A0 %A1 %A2 %A3 %BB %AF %AE %A8 %7D %51 %52 %53 THEN EXIT
       ELSE
         advance
@@ -72,42 +72,42 @@ GLOBAL
     OD
   END skip2
 
-  ! One statement of the module: GLOBAL, EXTERNAL, INTERNAL (decls with their scope), CONSTANT, TYPE, a code line
+  ! One statement of the module: GLOBAL, EXTERNAL, INTERNAL (decls with their sflag), CONSTANT, TYPE, a code line
     outside a procedure (warning %3E), a data line, a directive. !
   stmt PROCEDURE
   ENTRY
-    IF tkind
+    IF tok
     CASE %B8 THEN
       advance
-      scope := %10
+      sflag := %10
       decls
     CASE %C1 THEN
       advance
-      scope := 8
+      sflag := 8
       decls
     CASE %C2 THEN
       advance
-      scope := %80
+      sflag := %80
       decls
     CASE %C0 THEN
       advance
-      scope := 2
-      consts
+      sflag := 2
+      constdec
     CASE %B2 THEN
       advance
-      scope := %80
+      sflag := %80
       typedecls
     CASE %A8 %7D THEN
       error(%C7)
-      tkind := %A8
+      tok := %A8
     CASE %51 THEN
-      warn(%3E)
+      eolerror(%3E)
       datasect(0)
       DO
         line
-        IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
+        IF tok = %A8 ORIF tok = %7D THEN EXIT FI
       OD
-      IF tkind = %A8 ANDIF nsym <> modsym THEN
+      IF tok = %A8 ANDIF nextid <> modid THEN
         advance
         advance
         datasect(1)
@@ -115,63 +115,63 @@ GLOBAL
     CASE %52 THEN datastmt
     CASE %53 THEN directive
     ELSE
-      warn(%3E)
+      eolerror(%3E)
       skip1
     FI
   END stmt
 
-  ! The module: init, the directives in front, name MODULE (modsym, the sections), its statements up to END name
+  ! The module: init, the directives in front, name MODULE (modid, the sections), its statements up to END name
     (error 5 for another name, %C6 for text behind it). !
   pbody PROCEDURE
   ENTRY
     init
     DO
-      IF tkind <> %53 THEN EXIT FI
+      IF tok <> %53 THEN EXIT FI
       directive
     OD
-    modsym := tsym
+    modid := curid
     sections
-    IF tcls <> %54 THEN
-      warn(%3D)
+    IF typ <> %54 THEN
+      eolerror(%3D)
       skip1
     ELSE
-      symp := symaddr(tsym)
-      symp^.kind := %6B
+      symptr := symaddr(curid)
+      symptr^.kind := %6B
       advance
-      IF tkind = %B9 THEN
+      IF tok = %B9 THEN
         advance
       ELSE
-        warn(%3D)
+        eolerror(%3D)
         skip1
       FI
     FI
     DO
-      IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
+      IF tok = %A8 ORIF tok = %7D THEN EXIT FI
       datasect(1)
       stmt
     OD
     advance
-    IF tsym <> modsym THEN error(5) FI
+    IF curid <> modid THEN error(5) FI
     advance
-    IF tkind <> %7D THEN
+    IF tok <> %7D THEN
       error(%C6)
       DO
         advance
-        IF tkind = %7D THEN EXIT FI
+        IF tok = %7D THEN EXIT FI
       OD
     FI
-    lines
-    IF absmode = 0 ANDIF cursect <> %FF ANDIF sects[cursect].f < curpc THEN sects[cursect].f := curpc FI
+    iputeols
+    IF locmode = 0 ANDIF sc <> %FF ANDIF sectab[sc].f < lc THEN sectab[sc].f := lc FI
   END pbody
 
-  ! A register number (vlo of the current token) into ibuf; warning %5C for register 0 where it is not allowed. !
+  ! A register number (vlo of the current token) into opbuffer; warning %5C for register 0 where it is not allowed. !
   pname PROCEDURE (f BYTE)
   LOCAL
     p PSYM
   ENTRY
-    p := symaddr(tsym)
+    p := symaddr(curid)
     putb(%20)
     putb(BYTE p^.vlo)
-    IF HILO = 1 ANDIF f = %FF ANDIF p^.vlo = 0 THEN warn(%5C) FI
+    IF HILO = 1 ANDIF f = %FF ANDIF p^.vlo = 0 THEN eolerror(%5C) FI
   END pname
 END body

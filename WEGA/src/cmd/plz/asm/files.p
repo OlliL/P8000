@@ -1,5 +1,5 @@
 ! files.p: /bin/as 0x1eec..0x2096 (PLZ/SYS): the names of the output files; puts (a string to a unit), getc (the
-  source in blocks of 512 bytes; at the end %7F twice, then ERR 199), fopen (OPEN with the messages of as). !
+  source in symchunk of 512 bytes; at the end %7F twice, then ERR 199), fopen (OPEN with the messages of as). !
 
 files MODULE
 
@@ -13,13 +13,13 @@ EXTERNAL
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   fatal PROCEDURE (BYTE)
   abort PROCEDURE
-  iorc BYTE
-  curlu BYTE
+  ioerrn BYTE
+  iolun BYTE
 
 GLOBAL
-  lstname ARRAY [71 BYTE] := [CR ...]
-  objname ARRAY [73 BYTE] := [CR ...]
-  relname ARRAY [71 BYTE] := [CR ...]
+  lstfnb ARRAY [71 BYTE] := [CR ...]
+  objfnb ARRAY [73 BYTE] := [CR ...]
+  relfnb ARRAY [71 BYTE] := [CR ...]
   name4 ARRAY [71 BYTE] := [CR ...]
 
 INTERNAL
@@ -39,22 +39,22 @@ GLOBAL
   puts PROCEDURE (lu BYTE, s ^BYTE, len WORD)
   ENTRY
     IF len <> 0 THEN
-      curlu := lu
-      wcount, iorc := put(lu, s, len)
-      IF iorc <> %80 THEN fatal(3) FI
+      iolun := lu
+      wcount, ioerrn := put(lu, s, len)
+      IF ioerrn <> %80 THEN fatal(3) FI
     FI
   END puts
 
-  ! The next character of the source (unit 4, blocks of 512 bytes); %7F at the end, "ERR 199" and abort when it is
+  ! The next character of the source (unit 4, symchunk of 512 bytes); %7F at the end, "ERR 199" and abort when it is
     read past the end three times; fatal error 2 for a read error. !
   getc PROCEDURE RETURNS (c BYTE)
   ENTRY
     IF bufn = 0 THEN
-      curlu := 4
+      iolun := 4
       bufp := #buf[0]
-      bufn, iorc := GETSEQ(4, bufp, 512)
-      IF iorc <> %80 THEN
-        IF iorc = %C9 THEN
+      bufn, ioerrn := GETSEQ(4, bufp, 512)
+      IF ioerrn <> %80 THEN
+        IF ioerrn = %C9 THEN
           IF bufn = 0 THEN
             eofcnt += 1
             IF eofcnt < 3 THEN
@@ -79,9 +79,9 @@ GLOBAL
     other error (%82 is accepted for the units 7, 8, 9). !
   fopen PROCEDURE (lu BYTE, name ^BYTE, mode BYTE)
   ENTRY
-    curlu := lu
-    iorc := OPEN(lu, name, mode)
-    IF iorc
+    iolun := lu
+    ioerrn := OPEN(lu, name, mode)
+    IF ioerrn
       CASE %80 THEN
       CASE %82 THEN
         IF lu <> 7 ANDIF lu <> 8 ANDIF lu <> 9 THEN fatal(1) FI
