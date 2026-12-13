@@ -63,6 +63,19 @@ resident code, whose addresses must stay. `-bb 0x6d00` puts the bss behind the
 largest data of the overlays (the segment table records it: boff 0x6d, OBSS). The names of the procedures are those
 of their modules (the calls between the modules were checked by this link; plzcmp masks the addresses of calls).
 
+## Pass 2 (/lib/as2, /lib/asz2; increment 170, step 3.2)
+
+The same resident part, then the overlay of pass 2 from 0x2c6a (code) and 0x59f4 (data, read from as2d or asz2d).
+Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but the CASE targets the link sets):
+
+| Code | Data | Source | State |
+|---|---|---|---|
+| 0x2c6a..0x341e | 0x59f4..0x5f76 | pass2.p (the global data of pass 2, the main loop over the intermediate file) | equal |
+| 0x341e..0x373c | - | pass2b.p (init2, the error lines, the jump opcodes) | equal |
+| 0x373c..0x47f0 | 0x5f76..0x6176 | opnd2.p (the operands, the open expressions) | equal |
+
+Names of procedures and variables of pass 2 not written yet are their addresses (pADDR, xADDR).
+
 ## Names
 
 The names are ours (the binaries are stripped). PLZ/SYS puts `_` before a GLOBAL or EXTERNAL name; the PLZ/ASM modules
