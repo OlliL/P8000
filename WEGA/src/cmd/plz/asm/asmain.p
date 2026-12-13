@@ -42,14 +42,14 @@ GLOBAL
   fflag BYTE
   hash ARRAY [2039 WORD]
   lbuf ARRAY [256 BYTE]
-  x57e0 WORD
-  x57e2 BYTE
+  lbufn WORD
+  lbufout BYTE
   iorc BYTE
   curlu BYTE
   lflag BYTE
   x57e6 ARRAY [4 BYTE] := [3 4 6 4]
   symtop WORD := 1
-  x57ec BYTE := 2
+  nsects BYTE := 2
   x57ed BYTE := TRUE
   zflag WORD := 0
   inovl BYTE
@@ -59,7 +59,7 @@ GLOBAL
   cnt WORD
   sects ARRAY [15 SECT] := [[0 0 0 0 0 0 0 0 %FF] ...]
   x58c8 BYTE
-  x58c9 BYTE
+  segmode BYTE
   x58ca ARRAY [4 BYTE] := [2 2 2 2]
   count WORD := %FFFF
   blocks ARRAY [6 BLK] := [[%FFFF NIL 0] ...]

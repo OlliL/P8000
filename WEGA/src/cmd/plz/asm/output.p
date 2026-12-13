@@ -1,8 +1,7 @@
 ! output.p: /bin/as 0x6468..0x6aee (PLZ/SYS), the seventh module of the overlay of pass 1, with its data 0x5f28..0x5f92:
   the intermediate file of pass 1 (logical unit 7: outb and the words, records and code addresses built on it),
   the errors (error, warn: a record %1B and, with -t, the text on the terminal), the buffers of an instruction (putb,
-  putc2) and the two stacks of the expressions (stk, stk2). Names are guesses; names of variables of other modules
-  are placeholders (xADDR). !
+  putc2) and the two stacks of the expressions (stk, stk2). Names are guesses; the shared data: DATA.md. !
 
 output MODULE
 
@@ -31,27 +30,27 @@ EXTERNAL
   jumpopt PROCEDURE (BYTE)
   unary PROCEDURE RETURNS (BYTE)
   lbuf ARRAY [256 BYTE]
-  x57e0 WORD
-  x57e2 BYTE
+  lbufn WORD
+  lbufout BYTE
   iorc BYTE
   curlu BYTE
   tflag BYTE
   nlpend WORD
-  x5a34 WORD
-  x5a46 WORD
-  x5a48 BYTE
-  x5a4c WORD
-  x5a51 BYTE
-  x5a52 BYTE
-  x5a60 WORD
-  x5a64 WORD
-  x5a6a BYTE
-  buf1 ARRAY [128 BYTE]
-  x5b92 PB
-  x5b94 PB
-  x5b96 PB
-  x5b98 PB
-  x5bb2 BYTE
+  exprend WORD
+  exprbeg WORD
+  lastop BYTE
+  curpc WORD
+  pcsent BYTE
+  absmode BYTE
+  lastpc WORD
+  bufchk WORD
+  exprrec BYTE
+  ibuf ARRAY [128 BYTE]
+  ibuflim PB
+  oplim PB
+  ibufp PB
+  opp PB
+  jlabels BYTE
 
 INTERNAL
   errtxt ARRAY [* BYTE] := 'ERROR '
@@ -59,7 +58,7 @@ INTERNAL
 GLOBAL
   sp BYTE := %FF
   stk ARRAY [10 ENT]
-  x5f6c BYTE := 1
+  exprst BYTE := 1
   x5f6e WORD
   stk2 ARRAY [10 WORD]
   sp2 BYTE := %FF
@@ -70,89 +69,104 @@ GLOBAL
   x5f90 PLW := #x5f8a
 
 GLOBAL
+
+  ! Writes a byte to the intermediate file (unit 7) through lbuf: a full block of 256 bytes is written (fatal
+    error 3 when that fails) and lbufout set. !
   outb PROCEDURE (c BYTE)
   LOCAL
     n WORD
   ENTRY
     curlu := 7
-    lbuf[x57e0] := c
-    x57e0 := x57e0 + 1
-    IF x57e0 = 256 THEN
+    lbuf[lbufn] := c
+    lbufn := lbufn + 1
+    IF lbufn = 256 THEN
       n, iorc := put(7, #lbuf[0], 256)
       IF iorc <> %80 THEN fatal(3) FI
-      x57e0 := 0
-      x57e2 := TRUE
+      lbufn := 0
+      lbufout := TRUE
     FI
   END outb
 
+  ! Writes two bytes to the intermediate file. !
   out2 PROCEDURE (a BYTE, b BYTE)
   ENTRY
     outb(a)
     outb(b)
   END out2
 
+  ! Writes a word to the intermediate file, high byte first. !
   outw PROCEDURE (w WORD)
   ENTRY
     outb(BYTE (w / 256))
     outb(BYTE w)
   END outw
 
+  ! Writes a record code and a word. !
   outcw PROCEDURE (c BYTE, w WORD)
   ENTRY
     outb(c)
     outw(w)
   END outcw
 
+  ! Writes a long (two words, high word first). !
   outl PROCEDURE (p PLW)
   ENTRY
     outw(p^[0])
     outw(p^[1])
   END outl
 
+  ! Writes a record code and a long. !
   outcl PROCEDURE (c BYTE, p PLW)
   ENTRY
     outb(c)
     outl(p)
   END outcl
 
+  ! Moves the location counter curpc on by n bytes. When curpc changed since the last code (lastpc) or no record
+    was written yet (pcsent), first the record of the address: %10 (relocatable) or %11 (absolute), %28 or %29
+    when the section has jump labels (jlabels). !
   advpc PROCEDURE (n WORD)
   ENTRY
-    IF x5a60 <> x5a4c THEN x5a51 := 0 FI
-    IF x5a51 = 0 THEN
-      IF x5a52 <> 1 THEN
-        IF x5bb2 = 0 THEN outcw(%10, x5a4c) ELSE outcw(%28, x5a4c) FI
+    IF lastpc <> curpc THEN pcsent := 0 FI
+    IF pcsent = 0 THEN
+      IF absmode <> 1 THEN
+        IF jlabels = 0 THEN outcw(%10, curpc) ELSE outcw(%28, curpc) FI
       ELSE
-        IF x5bb2 = 0 THEN outcw(%11, x5a4c) ELSE outcw(%29, x5a4c) FI
+        IF jlabels = 0 THEN outcw(%11, curpc) ELSE outcw(%29, curpc) FI
       FI
     FI
-    x5a4c := x5a4c + n
-    x5a60 := x5a4c
-    x5a51 := TRUE
+    curpc := curpc + n
+    lastpc := curpc
+    pcsent := TRUE
   END advpc
 
+  ! Writes the current address: record %1C, %2A when the section has jump labels. !
   outpc PROCEDURE
   ENTRY
-    IF x5bb2 = 0 THEN outcw(%1C, x5a4c) ELSE outcw(%2A, x5a4c) FI
+    IF jlabels = 0 THEN outcw(%1C, curpc) ELSE outcw(%2A, curpc) FI
   END outpc
 
+  ! Writes the instruction buffer ibuf (up to ibufp) to the intermediate file. !
   flushb PROCEDURE
   LOCAL
     p PB
   ENTRY
-    p := #buf1[0]
+    p := #ibuf[0]
     DO
-      IF p >= x5b96 THEN EXIT FI
+      IF p >= ibufp THEN EXIT FI
       outb(p^)
       p := INC p
     OD
   END flushb
 
+  ! flushb and empties ibuf. !
   flush PROCEDURE
   ENTRY
     flushb
-    x5b96 := #buf1[0]
+    ibufp := #ibuf[0]
   END flush
 
+  ! Writes the pending new lines (nlpend) as record %15 and a word. !
   lines PROCEDURE
   ENTRY
     IF nlpend > 0 THEN
@@ -162,6 +176,7 @@ GLOBAL
     FI
   END lines
 
+  ! Writes an error record (%1B, the code) to the intermediate file; with -t also "ERROR code/line" on unit 2. !
   errout PROCEDURE (code BYTE, line WORD)
   ENTRY
     outb(%1B)
@@ -175,6 +190,7 @@ GLOBAL
     FI
   END errout
 
+  ! An error with the code (line 0: pass 2 knows the line from the %15 records). !
   error PROCEDURE (code BYTE)
   LOCAL
     n WORD
@@ -183,6 +199,7 @@ GLOBAL
     errout(code, n)
   END error
 
+  ! A warning: the pending lines first (lines), then the record as error does. !
   warn PROCEDURE (code BYTE)
   LOCAL
     n WORD
@@ -192,75 +209,83 @@ GLOBAL
     errout(code, n)
   END warn
 
+  ! Appends a byte to the instruction buffer ibuf; error %EC when it is full (once: bufchk). !
   putb PROCEDURE (c BYTE)
   ENTRY
-    IF x5b96 > x5b92 THEN
-      IF x5a64 = %FF THEN error(%EC) FI
+    IF ibufp > ibuflim THEN
+      IF bufchk = %FF THEN error(%EC) FI
     ELSE
-      x5b96^ := c
-      x5b96 := INC x5b96
+      ibufp^ := c
+      ibufp := INC ibufp
     FI
   END putb
 
+  ! Appends a word to ibuf, high byte first. !
   putw PROCEDURE (w WORD)
   ENTRY
     putb(BYTE (w / 256))
     putb(BYTE w)
   END putw
 
+  ! Drops the last opcode byte (opp) and the expression from ibuf (back to exprbeg). !
   unput PROCEDURE
   ENTRY
-    x5b98 := DEC x5b98
-    x5b96 := PB (x5a46)
+    opp := DEC opp
+    ibufp := PB (exprbeg)
   END unput
 
+  ! Deletes the byte at exprbeg from ibuf (the %17 of an expression that needs no record). !
   delb PROCEDURE
   LOCAL
     p PB
     q PB
   ENTRY
-    p := PB (x5a46)
+    p := PB (exprbeg)
     DO
       q := INC p
-      IF q = x5b96 THEN EXIT FI
+      IF q = ibufp THEN EXIT FI
       p^ := q^
       p := q
     OD
-    x5b96 := DEC x5b96
+    ibufp := DEC ibufp
   END delb
 
+  ! Appends a byte to the opcode buffer buf2 and keeps it in lastop; error %EC when it is full. !
   putc2 PROCEDURE (c BYTE)
   ENTRY
-    x5a48 := c
-    IF x5b98 > x5b94 THEN
-      IF x5a64 = %FF THEN error(%EC) FI
+    lastop := c
+    IF opp > oplim THEN
+      IF bufchk = %FF THEN error(%EC) FI
     ELSE
-      x5b98^ := c
-      x5b98 := INC x5b98
+      opp^ := c
+      opp := INC opp
     FI
   END putc2
 
+  ! An expression from the start of ibuf: %17, unary, then %18 when it needs a record (exprrec), else the %17
+    deleted; exprend is the end. Returns the result of unary. !
   expr0 PROCEDURE RETURNS (r BYTE)
   ENTRY
-    x5b96 := #buf1[0]
-    x5a46 := WORD x5b96
+    ibufp := #ibuf[0]
+    exprbeg := WORD ibufp
     putb(%17)
-    x5a6a := 0
+    exprrec := 0
     r := unary
-    IF x5a6a = %FF THEN
+    IF exprrec = %FF THEN
       putb(%18)
-      x5a6a := 0
+      exprrec := 0
     ELSE
       delb
     FI
-    x5a34 := WORD x5b96
+    exprend := WORD ibufp
   END expr0
 
+  ! Pushes a long value on the operand stack stk (error %EC and exprst 3 when it is full). !
   push PROCEDURE (p PLW)
   ENTRY
     IF 10 - 1 <= sp ANDIF sp <> %FF THEN
       error(%EC)
-      x5f6c := 3
+      exprst := 3
     ELSE
       sp += 1
       stk[sp].a := p^[0]
@@ -268,32 +293,38 @@ GLOBAL
     FI
   END push
 
+  ! Drops the top of stk. !
   pop PROCEDURE
   ENTRY
     sp -= 1
   END pop
 
+  ! Sets the type of the top of stk. !
   settype PROCEDURE (t BYTE)
   ENTRY
     stk[sp].c := t
   END settype
 
+  ! Pushes a symbol index on the stack stk2 (error %EC and exprst 3 when it is full). !
   push2 PROCEDURE (w WORD)
   ENTRY
     IF 10 - 1 <= sp2 ANDIF sp2 <> %FF THEN
       error(%EC)
-      x5f6c := 3
+      exprst := 3
     ELSE
       sp2 += 1
       stk2[sp2] := w
     FI
   END push2
 
+  ! Drops the top of stk2. !
   pop2 PROCEDURE
   ENTRY
     sp2 -= 1
   END pop2
 
+  ! Whether the two symbols on top of stk2 are defined in the same section (their difference is a constant); when
+    they lie in different jump groups (grp) the jumps of that section are resolved first (jumpopt). !
   samesect PROCEDURE RETURNS (r BYTE)
   LOCAL
     s1 BYTE

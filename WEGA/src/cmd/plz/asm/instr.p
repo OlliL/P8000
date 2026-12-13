@@ -46,26 +46,26 @@ EXTERNAL
   nkind BYTE
   tattr BYTE
   x5a18 BYTE
-  x5a6a BYTE
+  exprrec BYTE
   sects ARRAY [15 SECT]
   tkind BYTE
   tval WORD
   tsym WORD
   x5a42 WORD
-  x5a46 WORD
-  x5a52 BYTE
-  x5a74 BYTE
+  exprbeg WORD
+  absmode BYTE
+  cursect BYTE
   optab ARRAY [1 OPE]
   opcls ARRAY [1 PAIR]
   clsnm ARRAY [1 PAIR]
   clslen ARRAY [1 BYTE]
-  x58c9 BYTE
-  x5a4c WORD
-  buf1 ARRAY [128 BYTE]
+  segmode BYTE
+  curpc WORD
+  ibuf ARRAY [128 BYTE]
   buf2 ARRAY [6 BYTE]
-  x5b94 PB
-  x5b96 PB
-  x5b98 PB
+  oplim PB
+  ibufp PB
+  opp PB
 
 GLOBAL
   x5ea2 BYTE
@@ -119,9 +119,9 @@ GLOBAL
   ENTRY
     p := symaddr(t)
     DO
-      IF x5b98 > x5b94 THEN EXIT FI
-      x5b98^ := 0
-      x5b98 := INC x5b98
+      IF opp > oplim THEN EXIT FI
+      opp^ := 0
+      opp := INC opp
     OD
     base := p^.vlo
     cnt := p^.vhi
@@ -145,13 +145,13 @@ GLOBAL
     cl BYTE
   ENTRY
     ix := findop(t)
-    x5a4c := p312a(x5a4c, %74)
+    curpc := p312a(curpc, %74)
     cl := optab[ix].cl
     len := WORD clslen[cl]
-    IF x58c9 = %FF ANDIF x5ea2 = %FF ANDIF x5ea3 = 0 ANDIF cl <> %51 ANDIF cl <> %52 THEN len += 2 FI
+    IF segmode = %FF ANDIF x5ea2 = %FF ANDIF x5ea3 = 0 ANDIF cl <> %51 ANDIF cl <> %52 THEN len += 2 FI
     IF ix = 0 THEN
       error(%5B)
-      x5b96 := #buf1[0]
+      ibufp := #ibuf[0]
       advpc(4)
       outcw(%16, ix)
     ELSE
@@ -198,10 +198,10 @@ GLOBAL
       p^.vlo := n
     FI
     p := symaddr(n)
-    p^.vhi := WORD x5a74
-    p^.vlo := x5a4c
-    p^.grp := sects[x5a74].g
-    p^.attr := p^.attr OR 4 OR x5a52
+    p^.vhi := WORD cursect
+    p^.vlo := curpc
+    p^.grp := sects[cursect].g
+    p^.attr := p^.attr OR 4 OR absmode
     m := %10 OR 8
     IF p^.attr AND m = 0 THEN p^.attr := p^.attr OR %80 FI
     x5a42 := n
@@ -228,7 +228,7 @@ GLOBAL
     advance
     IF tkind
     CASE %95 THEN
-      IF x58c9 <> %FF THEN warn(%AA) FI
+      IF segmode <> %FF THEN warn(%AA) FI
       putb(%48)
       x5ea3 := TRUE
       advance
@@ -239,9 +239,9 @@ GLOBAL
         advance
       FI
     CASE %D3 %D4 THEN
-      x5b96 := PB (x5a46)
+      ibufp := PB (exprbeg)
       putb(tkind)
-      x5a46 := WORD x5b96
+      exprbeg := WORD ibufp
       putb(%17)
       advance
       r := unary
@@ -256,9 +256,9 @@ GLOBAL
     pname(0)
     advance
     IF tkind = %89 ANDIF (nkind = %54 ORIF nkind = %8E) THEN
-      IF x58c9 = %FF ANDIF x5ea6 <> %55 THEN warn(%5C) FI
+      IF segmode = %FF ANDIF x5ea6 <> %55 THEN warn(%5C) FI
       delb
-      x5a46 := WORD x5b96
+      exprbeg := WORD ibufp
       putb(%17)
       advance
       IF tkind = %54 THEN
@@ -276,7 +276,7 @@ GLOBAL
         advance
       FI
     ELSE
-      IF x58c9 = %FF THEN
+      IF segmode = %FF THEN
         IF x5ea6 = %54 THEN putc2(%48) ELSE putc2(%49) FI
       ELSE
         IF x5ea6 = %54 THEN putc2(%54) ELSE putc2(%55) FI
@@ -287,9 +287,9 @@ GLOBAL
   LOCAL
     f BYTE
   ENTRY
-    x5a46 := WORD x5b96
+    exprbeg := WORD ibufp
     putb(%17)
-    x5a6a := 0
+    exprrec := 0
     r := 1
     x5ea6 := tkind
     DO
@@ -310,7 +310,7 @@ GLOBAL
         flags
       CASE %8F THEN
         advance
-        IF x58c9 = %FF THEN
+        IF segmode = %FF THEN
           IF tkind = %54 THEN
             putc2(%47)
           ELSE
@@ -351,7 +351,7 @@ GLOBAL
       CASE %51 %52 %53 THEN r := 0
       ELSE
         IF tkind = %95 THEN
-          IF x58c9 = 0 THEN warn(%AA) FI
+          IF segmode = 0 THEN warn(%AA) FI
           x5ea3 := TRUE
           putb(%48)
           advance
@@ -362,9 +362,9 @@ GLOBAL
             IF tkind <> %95 THEN error(%AB) ELSE advance FI
           FI
           IF tkind = %89 ANDIF nkind = %54 THEN
-            IF x5a6a = %FF THEN
+            IF exprrec = %FF THEN
               putb(%18)
-              x5a6a := 0
+              exprrec := 0
             ELSE
               delb
             FI
@@ -386,9 +386,9 @@ GLOBAL
       FI
       EXIT
     OD
-    IF x5a6a = %FF THEN
+    IF exprrec = %FF THEN
       putb(%18)
-      x5a6a := 0
+      exprrec := 0
     ELSE
       delb
     FI
@@ -399,8 +399,8 @@ GLOBAL
     t WORD
     p PSYM
   ENTRY
-    x5b96 := #buf1[0]
-    x5b98 := #buf2[0]
+    ibufp := #ibuf[0]
+    opp := #buf2[0]
     n := tattr
     t := tsym
     IF tkind = %5E THEN

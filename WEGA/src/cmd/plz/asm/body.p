@@ -36,11 +36,11 @@ EXTERNAL
   tcls BYTE
   tkind BYTE
   tsym WORD
-  x5a4c WORD
-  x5a52 BYTE
+  curpc WORD
+  absmode BYTE
   x5a5a WORD
   nsym WORD
-  x5a74 BYTE
+  cursect BYTE
   x5a7a BYTE
 
 GLOBAL
@@ -154,7 +154,7 @@ GLOBAL
       OD
     FI
     lines
-    IF x5a52 = 0 ANDIF x5a74 <> %FF ANDIF sects[x5a74].f < x5a4c THEN sects[x5a74].f := x5a4c FI
+    IF absmode = 0 ANDIF cursect <> %FF ANDIF sects[cursect].f < curpc THEN sects[cursect].f := curpc FI
   END pbody
 
   pname PROCEDURE (f BYTE)

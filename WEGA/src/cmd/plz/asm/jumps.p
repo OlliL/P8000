@@ -42,12 +42,12 @@ EXTERNAL
   alloc PROCEDURE (WORD) RETURNS (PWT WORD)
   sects ARRAY [15 SECT]
   tflag BYTE
-  x58c9 BYTE
+  segmode BYTE
   x57e6 ARRAY [4 BYTE]
   x58ca ARRAY [4 BYTE]
   x5a18 BYTE
-  x5a4c WORD
-  x5a52 BYTE
+  curpc WORD
+  absmode BYTE
   symtop WORD
   tkind BYTE
   tval WORD
@@ -55,7 +55,7 @@ EXTERNAL
   advance PROCEDURE
   flush PROCEDURE
   operand3 PROCEDURE RETURNS (BYTE WORD WORD WORD)
-  x57ec BYTE
+  nsects BYTE
   jflag BYTE
   p312a PROCEDURE (WORD WORD) RETURNS (WORD)
   ovfdone BYTE
@@ -64,12 +64,12 @@ EXTERNAL
   addpc PROCEDURE (WORD)
   symovf PROCEDURE
   wtab ARRAY [2 WORD]
-  x5a74 BYTE
+  cursect BYTE
 
 GLOBAL
   x5bae WORD
   x5bb0 PJ
-  x5bb2 BYTE
+  jlabels BYTE
   x5bb4 PWT
   x5bb6 BYTE
   x5bb8 WORD
@@ -107,7 +107,7 @@ GLOBAL
     k := 0
     IF (MA OR MB) AND f = MA THEN
       k := 3
-      IF p^.vhi <> WORD x5a74 ORIF f AND MC <> x THEN k := 2 FI
+      IF p^.vhi <> WORD cursect ORIF f AND MC <> x THEN k := 2 FI
     FI
   END kindof
 
@@ -140,7 +140,7 @@ GLOBAL
     IF UNIX = 0 THEN
       n := 3
     ELSE
-      IF x58c9 <> 0 THEN n := 6 ELSE n := 4 FI
+      IF segmode <> 0 THEN n := 6 ELSE n := 4 FI
     FI
     emit(n, c, opc)
   END longjmp
@@ -165,7 +165,7 @@ GLOBAL
     c WORD
     p PSYM
   ENTRY
-    x5bb2 := TRUE
+    jlabels := TRUE
     r := newsym
     b := newsym
     c := newsym
@@ -177,32 +177,32 @@ GLOBAL
     p := symaddr(b)
     p^.kind := %80
     p^.vhi := c
-    p^.vlo := x5a4c
+    p^.vlo := curpc
     IF UNIX = 0 THEN
       p^.grp := 0
     ELSE
-      IF x58c9 = TRUE THEN p^.grp := 2 ELSE p^.grp := 1 FI
+      IF segmode = TRUE THEN p^.grp := 2 ELSE p^.grp := 1 FI
     FI
     p^.attr := 0
     p := symaddr(r)
     p^.kind := %7F
-    p^.grp := sects[x5a74].g
-    p^.attr := x5a52 OR %40
+    p^.grp := sects[cursect].g
+    p^.attr := absmode OR %40
     p^.vhi := b
     p^.vlo := %FF
-    IF sects[x5a74].i = %FF THEN
-      sects[x5a74].i := r
+    IF sects[cursect].i = %FF THEN
+      sects[cursect].i := r
     ELSE
-      p := symaddr(x5bc0[x5a74])
+      p := symaddr(x5bc0[cursect])
       p^.vlo := r
     FI
-    sects[x5a74].g += 1
-    x5bc0[x5a74] := r
+    sects[cursect].g += 1
+    x5bc0[cursect] := r
   END newlabel
 
   haslabels PROCEDURE
   ENTRY
-    IF sects[x5a74].g > 0 THEN x5bb2 := TRUE ELSE x5bb2 := FALSE FI
+    IF sects[cursect].g > 0 THEN jlabels := TRUE ELSE jlabels := FALSE FI
   END haslabels
 
   allocq PROCEDURE RETURNS (a PQ, f BYTE)
@@ -255,7 +255,7 @@ GLOBAL
     n := 0
     total := 0
     first := NIL
-    p := symaddr(sects[x5a74].i)
+    p := symaddr(sects[cursect].i)
     m := FALSE
     DO
       nx := p^.vlo
@@ -309,9 +309,9 @@ GLOBAL
   ENTRY
     r := TRUE
     n := 0
-    nx := sects[x5a74].i
+    nx := sects[cursect].i
     w := 2
-    IF x58c9 <> 0 THEN w := 4 FI
+    IF segmode <> 0 THEN w := 4 FI
     x5bb8 := 0
     x5bbc := 0
     DO
@@ -348,7 +348,7 @@ GLOBAL
       n += 1
     OD
     n := 0
-    p := symaddr(sects[x5a74].i)
+    p := symaddr(sects[cursect].i)
     DO
       nx := p^.vlo
       p := symaddr(p^.vhi)
@@ -403,7 +403,7 @@ GLOBAL
   ENTRY
     sum := 0
     n := 0
-    p := symaddr(sects[x5a74].i)
+    p := symaddr(sects[cursect].i)
     r := TRUE
     IF x5bae = 0 THEN
       x5bbe, x5bae := alloc(WORD x5bde * 2)
@@ -427,9 +427,9 @@ GLOBAL
       p := symaddr(nx)
     OD
     outb(%2B)
-    outb(x5a74)
-    sects[x5a74].i := %FF
-    sects[x5a74].g := 0
+    outb(cursect)
+    sects[cursect].i := %FF
+    sects[cursect].g := 0
   END fill
   growall PROCEDURE
   LOCAL
@@ -441,7 +441,7 @@ GLOBAL
   ENTRY
     n := 0
     chg := 0
-    cur := sects[x5a74].i
+    cur := sects[cursect].i
     p := symaddr(cur)
     DO
       nx := p^.vlo
@@ -456,7 +456,7 @@ GLOBAL
         IF chg = 0 THEN EXIT FI
         chg := 0
         n := 0
-        cur := sects[x5a74].i
+        cur := sects[cursect].i
         p := symaddr(cur)
       ELSE
         p := symaddr(nx)
@@ -480,7 +480,7 @@ GLOBAL
     f BYTE
   ENTRY
     n := 0
-    cur := sects[x5a74].i
+    cur := sects[cursect].i
     p := symaddr(cur)
     DO
       nx := p^.vlo
@@ -526,7 +526,7 @@ GLOBAL
       p := symaddr(cur)
       IF p^.kind
       CASE %6B THEN
-        IF p^.attr AND (x5a52 OR MA) <> 0 ANDIF p^.vhi = WORD x5a74 ANDIF p^.grp <> 0 THEN
+        IF p^.attr AND (absmode OR MA) <> 0 ANDIF p^.vhi = WORD cursect ANDIF p^.grp <> 0 THEN
           p^.vlo += x5bb4^[p^.grp - 1]
           p^.grp := 0
         FI
@@ -541,7 +541,7 @@ GLOBAL
     nx WORD
   ENTRY
     IF tflag <> 0 THEN x5c0e, x5c0d := PUTSEQ(2, #msgnosp[0], 43) FI
-    p := symaddr(sects[x5a74].i)
+    p := symaddr(sects[cursect].i)
     DO
       nx := p^.vlo
       p^.attr := p^.attr XOR %40 OR %80
@@ -570,14 +570,14 @@ GLOBAL
     r BYTE
   ENTRY
     IF ovfdone <> 0 THEN RETURN FI
-    old := x5a74
+    old := cursect
     setsect(s)
-    IF sects[x5a74].i = %FF THEN
+    IF sects[cursect].i = %FF THEN
       setsect(old)
       RETURN
     FI
     IF tflag <> 0 THEN x5c0e, x5c0d := PUTSEQ(2, #msgcall[0], 27) FI
-    x5bde := sects[x5a74].g
+    x5bde := sects[cursect].g
     x5bb6 := 0
     x5be0 := WORD x5bde * 6
     x5bbe, x5bae := alloc(x5be0)
@@ -611,9 +611,9 @@ GLOBAL
       IF tkind <> %7D THEN symovf FI
     ELSE
       addpc(x5bb4^[x5bde - 1])
-      IF x5a74 = old THEN
+      IF cursect = old THEN
         advpc(0)
-        x5bb2 := 0
+        jlabels := 0
       FI
       IF x5bb6 = TRUE THEN
         fixsyms
@@ -631,7 +631,7 @@ GLOBAL
       jumpopt(n)
       sects[n].i := 0
       n += 1
-      IF n = x57ec THEN EXIT FI
+      IF n = nsects THEN EXIT FI
     OD
   END jumpall
 
@@ -646,13 +646,13 @@ GLOBAL
     w INTEGER
   ENTRY
     w := 2
-    IF x58c9 <> 0 THEN w := 4 FI
+    IF segmode <> 0 THEN w := 4 FI
     r := 0
-    k := kindof(t, x5a52 AND 1)
+    k := kindof(t, absmode AND 1)
     IF k = 3 THEN
       p := basetype(t)
-      d := INTEGER (p^.vlo + a4 - x5a4c)
-      e := (INTEGER p^.grp - INTEGER sects[x5a74].g) * w + d
+      d := INTEGER (p^.vlo + a4 - curpc)
+      e := (INTEGER p^.grp - INTEGER sects[cursect].g) * w + d
       k := jumpsize(d, e, c3)
     FI
     IF k
@@ -660,7 +660,7 @@ GLOBAL
     CASE 2 THEN longjmp(c2, c3)
     ELSE
       IF jflag = 0 THEN
-        IF sects[x5a74].g = %FF THEN jumpopt(x5a74) FI
+        IF sects[cursect].g = %FF THEN jumpopt(cursect) FI
       ELSE
         longjmp(c2, c3)
         RETURN
@@ -673,7 +673,7 @@ GLOBAL
       sz := WORD x58ca[p^.grp]
       p := symaddr(p^.vhi)
       p^.vhi := t
-      x5a4c := p312a(x5a4c, %74)
+      curpc := p312a(curpc, %74)
       advpc(sz)
       outcw(%27, lab)
       IF c2 = TRUE THEN

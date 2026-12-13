@@ -47,20 +47,20 @@ EXTERNAL
   nkind BYTE
   tsym WORD
   x5a2e BYTE
-  x5a34 WORD
-  x5a4c WORD
-  x5a51 BYTE
-  x5a52 BYTE
+  exprend WORD
+  curpc WORD
+  pcsent BYTE
+  absmode BYTE
   x5a58 BYTE
   x5a65 BYTE
   x5a73 BYTE
-  x5a74 BYTE
+  cursect BYTE
   x5a78 BYTE
   x5a7b BYTE
-  buf1 ARRAY [128 BYTE]
-  x5b12 BYTE
-  buf3 ARRAY [127 BYTE]
-  x5b96 PB
+  ibuf ARRAY [128 BYTE]
+  toklen BYTE
+  toktext ARRAY [127 BYTE]
+  ibufp PB
 
 GLOBAL
   basekind PROCEDURE (t WORD) RETURNS (k BYTE)
@@ -161,44 +161,44 @@ GLOBAL
 
   resetbuf PROCEDURE
   ENTRY
-    x5b96 := #buf1[0]
+    ibufp := #ibuf[0]
   END resetbuf
 
   addpc PROCEDURE (n WORD)
   ENTRY
-    x5a4c := x5a4c + n
+    curpc := curpc + n
   END addpc
 
   savepc PROCEDURE
   ENTRY
-    IF x5a52 = 1 THEN
-      sects[x5a74].b := x5a4c
+    IF absmode = 1 THEN
+      sects[cursect].b := curpc
     ELSE
-      sects[x5a74].c := x5a4c
+      sects[cursect].c := curpc
     FI
   END savepc
 
   setsect PROCEDURE (s BYTE)
   ENTRY
-    IF x5a74 <> %FF THEN
-      IF x5a52 = 0 ANDIF sects[x5a74].f < x5a4c THEN sects[x5a74].f := x5a4c FI
+    IF cursect <> %FF THEN
+      IF absmode = 0 ANDIF sects[cursect].f < curpc THEN sects[cursect].f := curpc FI
       savepc
-      sects[x5a74].d := x5a52
+      sects[cursect].d := absmode
     FI
-    x5a74 := s
-    x5a52 := sects[x5a74].d
-    IF x5a52 = 0 THEN
-      x5a4c := sects[x5a74].c
+    cursect := s
+    absmode := sects[cursect].d
+    IF absmode = 0 THEN
+      curpc := sects[cursect].c
     ELSE
-      x5a4c := sects[x5a74].b
+      curpc := sects[cursect].b
     FI
-    x5a51 := 0
+    pcsent := 0
     haslabels
   END setsect
 
   switchto PROCEDURE (s BYTE)
   ENTRY
-    IF s <> x5a74 THEN
+    IF s <> cursect THEN
       setsect(s)
       out2(%0F, s)
     FI
@@ -214,9 +214,9 @@ GLOBAL
 
   alignto PROCEDURE (t WORD)
   ENTRY
-    IF p312a(x5a4c, t) <> x5a4c THEN
+    IF p312a(curpc, t) <> curpc THEN
       IF x5a58 = 1 THEN
-        x5a4c += 1
+        curpc += 1
       ELSE
         advpc(1)
         outb(%1D)
@@ -243,7 +243,7 @@ GLOBAL
         advpc(size)
         outb(code)
         flush
-        x5b96 := PB (x5a34)
+        ibufp := PB (exprend)
       FI
     FI
   END initval
@@ -254,7 +254,7 @@ GLOBAL
       initval(%73, 1, %1D)
       IF x5a58 <> 1 THEN RETURN FI
     FI
-    x5a4c += 1
+    curpc += 1
   END initb
 
   initw PROCEDURE
@@ -263,7 +263,7 @@ GLOBAL
       initval(%74, 2, %1E)
       IF x5a58 <> 1 THEN RETURN FI
     FI
-    x5a4c := p312a(x5a4c, %74) + 2
+    curpc := p312a(curpc, %74) + 2
   END initw
 
   initl PROCEDURE
@@ -272,7 +272,7 @@ GLOBAL
       initval(%75, 4, %1F)
       IF x5a58 <> 1 THEN RETURN FI
     FI
-    x5a4c := p312a(x5a4c, %75) + 4
+    curpc := p312a(curpc, %75) + 4
   END initl
 
   initrec PROCEDURE (t WORD)
@@ -286,7 +286,7 @@ GLOBAL
       addpc(p^.vhi)
     ELSE
       m := p^.vlo
-      stop := p^.vhi + x5a4c
+      stop := p^.vhi + curpc
       DO
         IF m = 0 THEN EXIT FI
         p := symaddr(m)
@@ -295,7 +295,7 @@ GLOBAL
         alignto(p^.vhi)
         initvar(p^.vhi)
       OD
-      IF stop <> x5a4c THEN alignto(%74) FI
+      IF stop <> curpc THEN alignto(%74) FI
     FI
   END initrec
 END inits

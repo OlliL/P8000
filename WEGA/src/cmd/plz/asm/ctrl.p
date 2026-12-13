@@ -52,18 +52,18 @@ EXTERNAL
   x5a20 WORD
   x5a2c WORD
   x5a42 WORD
-  x5a48 BYTE
-  buf1 ARRAY [128 BYTE]
+  lastop BYTE
+  ibuf ARRAY [128 BYTE]
   buf2 ARRAY [6 BYTE]
-  x5b96 PB
-  x5b98 PB
+  ibufp PB
+  opp PB
   x5a4e BYTE
   x5a4f BYTE
   x5a79 BYTE
   x5a7a BYTE
   sects ARRAY [15 SECT]
-  x57ec BYTE
-  x58c9 BYTE
+  nsects BYTE
+  segmode BYTE
   symp PSYM
   tcls BYTE
   tkind BYTE
@@ -74,15 +74,15 @@ EXTERNAL
   x5a1a WORD
   tsym WORD
   x5a28 WORD
-  x5a4c WORD
-  x5a51 BYTE
-  x5a52 BYTE
+  curpc WORD
+  pcsent BYTE
+  absmode BYTE
   x5a54 LW
   x5a5a WORD
   x5a6c WORD
   x5a70 WORD
   x5a73 BYTE
-  x5a74 BYTE
+  cursect BYTE
   x5a78 BYTE
 
 GLOBAL
@@ -127,16 +127,16 @@ GLOBAL
         RETURN
       FI
     FI
-    x5a51 := 0
-    IF x5a52 = 0 ANDIF x5a74 <> %FF ANDIF sects[x5a74].f < x5a4c THEN sects[x5a74].f := x5a4c FI
-    x5a52 := m
+    pcsent := 0
+    IF absmode = 0 ANDIF cursect <> %FF ANDIF sects[cursect].f < curpc THEN sects[cursect].f := curpc FI
+    absmode := m
     IF ok <> %FF THEN
-      x5a4c := x5a54[1]
+      curpc := x5a54[1]
     ELSE
-      IF x5a52 = 0 THEN
-        x5a4c := sects[x5a74].c
+      IF absmode = 0 THEN
+        curpc := sects[cursect].c
       ELSE
-        x5a4c := sects[x5a74].b
+        curpc := sects[cursect].b
       FI
     FI
   END orgstmt
@@ -201,10 +201,10 @@ GLOBAL
       IF tkind = %53 THEN
         IF tval
         CASE %EA THEN
-          IF x58c9 <> 0 THEN r := 1 FI
+          IF segmode <> 0 THEN r := 1 FI
           RETURN
         CASE %E5 THEN
-          IF x58c9 = 0 THEN r := 1 FI
+          IF segmode = 0 THEN r := 1 FI
           RETURN
         ELSE
         FI
@@ -224,7 +224,7 @@ GLOBAL
     IF x5a5a = 0 THEN error(%3D) FI
     advance
     savepc
-    IF x5a78 = %FF THEN x5a73 := x5a74 FI
+    IF x5a78 = %FF THEN x5a73 := cursect FI
     x5a78 := 0
     IF tattr AND 4 <> 0 THEN
       IF sects[tvalhi].a <> tsym THEN
@@ -240,16 +240,16 @@ GLOBAL
         FI
       FI
     ELSE
-      IF x57ec >= 15 THEN
+      IF nsects >= 15 THEN
         error(%BA)
         advance
         RETURN
       FI
       symp := symaddr(tsym)
-      symp^.vhi := WORD x57ec
-      switchto(x57ec)
+      symp^.vhi := WORD nsects
+      switchto(nsects)
       symp^.attr := tattr OR 4
-      sects[x57ec].a := tsym
+      sects[nsects].a := tsym
       kind := 1
       q := PBA (WORD symp + 8)
       IF q^[symp^.len - 2] = %5F THEN
@@ -275,8 +275,8 @@ GLOBAL
           warn(%B5)
         FI
       FI
-      sects[x57ec].e := kind
-      x57ec += 1
+      sects[nsects].e := kind
+      nsects += 1
     FI
     advance
   END secstmt
@@ -291,7 +291,7 @@ GLOBAL
       sv7a := x5a7a
       sv78 := x5a78
       x5a78 := 0
-      sv74 := x5a74
+      sv74 := cursect
       x6352 := TRUE
       DO
         IF tkind
@@ -383,10 +383,10 @@ GLOBAL
       outb(%1A)
       advance
     CASE %E0 THEN
-      jumpopt(x5a74)
+      jumpopt(cursect)
       orgstmt(1)
     CASE %E7 THEN
-      jumpopt(x5a74)
+      jumpopt(cursect)
       orgstmt(0)
     CASE %E8 THEN
       IF x5a5a = 0 THEN error(%3D) FI
@@ -422,11 +422,11 @@ GLOBAL
       warn(%B6)
       advance
     CASE %E5 THEN
-      IF x58c9 = %FF THEN error(%B8) FI
+      IF segmode = %FF THEN error(%B8) FI
       advance
     CASE %EA THEN
       IF x5a79 = %FF THEN error(%B8) FI
-      x58c9 := TRUE
+      segmode := TRUE
       advance
     CASE %F0 THEN ifblk
     CASE %F1 THEN
@@ -438,9 +438,9 @@ GLOBAL
           IF x5a4f <> 0 THEN
             warn(%47)
           ELSE
-            s74 := x5a74
+            s74 := cursect
             s78 := x5a78
-            x5a4c := p312a(x5a4c, %74)
+            curpc := p312a(curpc, %74)
             outpc
             DO
               IF tkind
@@ -468,7 +468,7 @@ GLOBAL
         FI
       FI
     CASE %F2 THEN
-      IF x5a4c AND 1 <> 0 THEN x5a4c += 1 FI
+      IF curpc AND 1 <> 0 THEN curpc += 1 FI
       outpc
       advance
     ELSE
@@ -480,7 +480,7 @@ GLOBAL
   ENTRY
     n := newsym
     symp^.kind := %6B
-    IF x5a52 = 1 THEN symp^.attr := 1 ELSE symp^.attr := 0 FI
+    IF absmode = 1 THEN symp^.attr := 1 ELSE symp^.attr := 0 FI
     symp^.vhi := 0
     symp^.vlo := 0
   END newlab
@@ -490,10 +490,10 @@ GLOBAL
     IF n <> 0 THEN
       symp := symaddr(n)
       symp^.attr := symp^.attr OR 4
-      symp^.vhi := WORD x5a74
-      IF ALIGN = 1 ANDIF x5a4c AND 1 <> 0 THEN x5a4c += 1 FI
-      symp^.vlo := x5a4c
-      symp^.grp := sects[x5a74].g
+      symp^.vhi := WORD cursect
+      IF ALIGN = 1 ANDIF curpc AND 1 <> 0 THEN curpc += 1 FI
+      symp^.vlo := curpc
+      symp^.grp := sects[cursect].g
     FI
   END setlbl
 
@@ -575,9 +575,9 @@ GLOBAL
     ELSE
       cc := x5a20
     FI
-    s96 := x5b96
-    s98 := x5b98
-    copy(#buf1[0], #save1[0], 128)
+    s96 := ibufp
+    s98 := opp
+    copy(#ibuf[0], #save1[0], 128)
     copy(#buf2[0], #save2[0], 5)
     lelse := 0
     lend := 0
@@ -594,9 +594,9 @@ GLOBAL
         lelse := newlab
         lend := newlab
         advance
-        x5b96 := s96
-        x5b98 := s98
-        copy(#save1[0], #buf1[0], 128)
+        ibufp := s96
+        opp := s98
+        copy(#save1[0], #ibuf[0], 128)
         copy(#save2[0], #buf2[0], 5)
       FI
       r := oper
@@ -604,14 +604,14 @@ GLOBAL
       IF r = 0 THEN
         error(%20)
         skip2
-        x5b96 := #buf1[0]
+        ibufp := #ibuf[0]
       ELSE
         emitop(cc)
         IF tkind <> %B1 THEN
           x5a18 := 6
           jmpdir(lelse, TRUE)
-          x5b96 := s96
-          x5b98 := s98
+          ibufp := s96
+          opp := s98
           REPEAT
         FI
         advance
@@ -681,16 +681,16 @@ GLOBAL
     r BYTE
   ENTRY
     advance
-    x5b96 := #buf1[0]
-    x5b98 := #buf2[0]
+    ibufp := #ibuf[0]
+    opp := #buf2[0]
     r := oper
     IF r = 0 THEN
       error(%6E)
       skip2
       RETURN
     FI
-    IF x5a48
-    CASE %57 %48 %54 %49 %55 THEN ifstmt(x5a48)
+    IF lastop
+    CASE %57 %48 %54 %49 %55 THEN ifstmt(lastop)
     CASE %58 THEN
       IF tkind <> %B1 THEN
         error(%20)
@@ -702,7 +702,7 @@ GLOBAL
       jmpdir(n, TRUE)
       ifelse(n)
     CASE %52 %41 %40 THEN
-      IF ALIGN = 0 THEN ifstmt(x5a48) ELSE error(%5A) FI
+      IF ALIGN = 0 THEN ifstmt(lastop) ELSE error(%5A) FI
     ELSE
       error(%5A)
     FI
@@ -732,9 +732,9 @@ GLOBAL
     symp^.vlo := ltop
     symp^.vhi := lend
     setlbl(ltop)
-    pc := x5a4c
-    s74 := x5a74
-    g := sects[x5a74].g
+    pc := curpc
+    s74 := cursect
+    g := sects[cursect].g
     advance
     DO
       IF tkind = %A3 ORIF tkind = %A8 ORIF tkind = %7D THEN

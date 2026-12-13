@@ -49,20 +49,20 @@ EXTERNAL
   nkind BYTE
   tsym WORD
   x5a2e BYTE
-  x5a34 WORD
-  x5a4c WORD
-  x5a51 BYTE
-  x5a52 BYTE
+  exprend WORD
+  curpc WORD
+  pcsent BYTE
+  absmode BYTE
   x5a58 BYTE
   x5a65 BYTE
   x5a73 BYTE
-  x5a74 BYTE
+  cursect BYTE
   x5a78 BYTE
   x5a7b BYTE
-  buf1 ARRAY [128 BYTE]
-  x5b12 BYTE
-  buf3 ARRAY [127 BYTE]
-  x5b96 PB
+  ibuf ARRAY [128 BYTE]
+  toklen BYTE
+  toktext ARRAY [127 BYTE]
+  ibufp PB
 
 GLOBAL
   string PROCEDURE (max WORD, n WORD) RETURNS (r WORD)
@@ -71,9 +71,9 @@ GLOBAL
     len BYTE
   ENTRY
     r := n
-    len := x5b12
+    len := toklen
     r += WORD len
-    x5b12 := 0
+    toklen := 0
     IF r > max THEN
       r := max
       warn(%51)
@@ -81,7 +81,7 @@ GLOBAL
     advpc(WORD len)
     out2(%41, len)
     outb(%20)
-    p := #buf3[0]
+    p := #toktext[0]
     DO
       IF len <= 0 THEN EXIT FI
       outb(p^)
@@ -210,7 +210,7 @@ GLOBAL
             OD
             outb(%12)
           FI
-          x5b96 := PB (x5a34)
+          ibufp := PB (exprend)
         FI
       FI
     FI
@@ -225,13 +225,13 @@ GLOBAL
       advpc(1)
       outb(%1D)
     CASE %D6 THEN
-      x5a4c := p312a(x5a4c, %74)
+      curpc := p312a(curpc, %74)
       setlab
       outpc
       advpc(2)
       outb(%1E)
     CASE %D7 THEN
-      x5a4c := p312a(x5a4c, %75)
+      curpc := p312a(curpc, %75)
       setlab
       outpc
       advpc(4)

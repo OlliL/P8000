@@ -51,16 +51,16 @@ EXTERNAL
   warn PROCEDURE (BYTE)
   putb PROCEDURE (BYTE)
   delb PROCEDURE
-  x58c9 BYTE
+  segmode BYTE
   tkind BYTE
-  x5a46 WORD
-  x5a6a BYTE
-  buf1 ARRAY [128 BYTE]
+  exprbeg WORD
+  exprrec BYTE
+  ibuf ARRAY [128 BYTE]
   x5f88 WORD
-  x5b96 PB
+  ibufp PB
   sp BYTE
   stk ARRAY [10 ENT]
-  x5f6c BYTE
+  exprst BYTE
   x5f6e PB
   stk2 ARRAY [10 WORD]
   sp2 BYTE
@@ -127,7 +127,7 @@ GLOBAL
     unused WORD
   ENTRY
     IF x5f6e^ = %CB ORIF x5f6e^ = %AA THEN
-      x5f6c := 3
+      exprst := 3
       RETURN
     FI
     IF stk[sp - 1].c
@@ -136,7 +136,7 @@ GLOBAL
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          x5f6c := 3
+          exprst := 3
           RETURN
         FI
         symval(x5f90, sp2)
@@ -146,16 +146,16 @@ GLOBAL
         pop2
         pop
         pop
-        IF sp2 = %FF THEN x5f6c := 1 FI
+        IF sp2 = %FF THEN exprst := 1 FI
         push(x5f8e)
         settype(0)
         x5f6e := INC x5f6e
       ELSE
-        x5f6c := 3
+        exprst := 3
       FI
     CASE 0 THEN
       IF x5f6e^ <> %85 THEN
-        x5f6c := 3
+        exprst := 3
         RETURN
       FI
       binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
@@ -169,7 +169,7 @@ GLOBAL
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          x5f6c := 3
+          exprst := 3
           RETURN
         FI
         symval(x5f8e, sp2 - 1)
@@ -180,12 +180,12 @@ GLOBAL
         pop2
         pop
         pop
-        IF sp2 = %FF THEN x5f6c := 1 FI
+        IF sp2 = %FF THEN exprst := 1 FI
         push(x5f8e)
         settype(0)
         x5f6e := INC x5f6e
       ELSE
-        x5f6c := 3
+        exprst := 3
       FI
     FI
   END reduce1
@@ -211,7 +211,7 @@ GLOBAL
           settype(1)
           x5f6e := INC x5f6e
         ELSE
-          x5f6c := 3
+          exprst := 3
         FI
       CASE 0 THEN
         binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
@@ -229,7 +229,7 @@ GLOBAL
           settype(1)
           x5f6e := INC x5f6e
         ELSE
-          x5f6c := 3
+          exprst := 3
         FI
       FI
     FI
@@ -241,7 +241,7 @@ GLOBAL
     unused WORD
   ENTRY
     IF x5f6e^ = %CB ORIF x5f6e^ = %AA THEN
-      x5f6c := 3
+      exprst := 3
       RETURN
     FI
     IF stk[sp - 1].c
@@ -250,7 +250,7 @@ GLOBAL
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          x5f6c := 3
+          exprst := 3
           RETURN
         FI
         symval(x5f90, sp2)
@@ -261,16 +261,16 @@ GLOBAL
         pop2
         pop
         pop
-        IF sp2 = %FF THEN x5f6c := 1 FI
+        IF sp2 = %FF THEN exprst := 1 FI
         push(x5f8e)
         settype(0)
         x5f6e := INC x5f6e
       ELSE
-        x5f6c := 3
+        exprst := 3
       FI
     CASE 0 THEN
       IF x5f6e^ <> %85 THEN
-        x5f6c := 3
+        exprst := 3
         RETURN
       FI
       binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
@@ -284,7 +284,7 @@ GLOBAL
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
-          x5f6c := 3
+          exprst := 3
           RETURN
         FI
         symval(x5f8e, sp2 - 1)
@@ -296,12 +296,12 @@ GLOBAL
         pop2
         pop
         pop
-        IF sp2 = %FF THEN x5f6c := 1 FI
+        IF sp2 = %FF THEN exprst := 1 FI
         push(x5f8e)
         settype(0)
         x5f6e := INC x5f6e
       ELSE
-        x5f6c := 3
+        exprst := 3
       FI
     FI
   END reduce3
@@ -312,7 +312,7 @@ GLOBAL
     unused2 WORD
   ENTRY
     done := 0
-    IF x5f6e^ = %18 ORIF x5f6e = x5b96 THEN
+    IF x5f6e^ = %18 ORIF x5f6e = ibufp THEN
       done := TRUE
     ELSE
       IF stk[sp].c
@@ -330,12 +330,12 @@ GLOBAL
   ENTRY
     sp := %FF
     sp2 := %FF
-    x5f6c := 4
+    exprst := 4
     IF x5f6e^ = %17 THEN x5f6e := INC x5f6e FI
     DO
       IF x5f6e^
       CASE %45 %25 THEN
-        x5f6c := %FF
+        exprst := %FF
         EXIT
       CASE %21 THEN
         x5f6e := INC x5f6e
@@ -345,7 +345,7 @@ GLOBAL
         x5f88 += WORD x5f6e^
         push(PLW (#x5f86))
         settype(0)
-        IF x5f6c = 4 THEN x5f6c := 1 FI
+        IF exprst = 4 THEN exprst := 1 FI
         x5f6e := INC x5f6e
       CASE %20 THEN
         x5f6e := INC x5f6e
@@ -353,7 +353,7 @@ GLOBAL
         x5f88 := WORD x5f6e^
         push(PLW (#x5f86))
         settype(0)
-        IF x5f6c = 4 THEN x5f6c := 1 FI
+        IF exprst = 4 THEN exprst := 1 FI
         x5f6e := INC x5f6e
       CASE %22 THEN
         x5f6e := INC x5f6e
@@ -366,7 +366,7 @@ GLOBAL
         x5f88 += WORD x5f6e^
         push(PLW (#x5f86))
         settype(0)
-        IF x5f6c = 4 THEN x5f6c := 1 FI
+        IF exprst = 4 THEN exprst := 1 FI
         x5f6e := INC x5f6e
       CASE %23 THEN
         x5f6e := INC x5f6e
@@ -374,7 +374,7 @@ GLOBAL
         x5f6e := INC x5f6e
         n += WORD x5f6e^
         p := symaddr(n)
-        IF p^.attr AND 4 = 0 THEN x5f6c := %FF FI
+        IF p^.attr AND 4 = 0 THEN exprst := %FF FI
         DO
           IF p^.kind
           CASE %6F %71 %6C %6E %6D %70 %72 THEN
@@ -386,14 +386,14 @@ GLOBAL
           CASE %66 THEN
             push(PLW (#p^.vhi))
             settype(0)
-            IF x5f6c = 4 THEN x5f6c := 1 FI
+            IF exprst = 4 THEN exprst := 1 FI
           CASE %69 %6A THEN
             p := symaddr(p^.vhi)
             x5f86 := 0
             x5f88 := p^.vlo
             push(PLW (#x5f86))
             settype(0)
-            IF x5f6c = 4 THEN x5f6c := 1 FI
+            IF exprst = 4 THEN exprst := 1 FI
           CASE %6B THEN
             IF p^.attr AND 1 <> 0 THEN
               jumpopt(BYTE p^.vhi)
@@ -402,14 +402,14 @@ GLOBAL
               x5f88 := p^.vlo
               push(PLW (#x5f86))
               settype(0)
-              IF x5f6c = 4 THEN x5f6c := 1 FI
+              IF exprst = 4 THEN exprst := 1 FI
             ELSE
               push2(n)
               x5f86 := 0
               x5f88 := 0
               push(PLW (#x5f86))
               settype(2)
-              IF x5f6c <> %FF THEN x5f6c := 2 FI
+              IF exprst <> %FF THEN exprst := 2 FI
             FI
           FI
           EXIT
@@ -417,9 +417,9 @@ GLOBAL
         x5f6e := INC x5f6e
       ELSE
         done := reduce
-        IF done <> 0 ORIF x5f6c = 4 ORIF x5f6c = 3 THEN EXIT FI
+        IF done <> 0 ORIF exprst = 4 ORIF exprst = 3 THEN EXIT FI
       FI
-      IF x5f6e = x5b96 THEN EXIT FI
+      IF x5f6e = ibufp THEN EXIT FI
     OD
   END eval
   term PROCEDURE RETURNS (r BYTE)
@@ -435,7 +435,7 @@ GLOBAL
           advance
           r := primary
           putb(op)
-          x5a6a := TRUE
+          exprrec := TRUE
         ELSE
           EXIT
         FI
@@ -456,7 +456,7 @@ GLOBAL
           advance
           r := term
           putb(op)
-          x5a6a := TRUE
+          exprrec := TRUE
         ELSE
           EXIT
         FI
@@ -477,7 +477,7 @@ GLOBAL
           advance
           r := sum
           putb(op)
-          x5a6a := TRUE
+          exprrec := TRUE
         ELSE
           EXIT
         FI
@@ -488,10 +488,10 @@ GLOBAL
   unary PROCEDURE RETURNS (r BYTE)
   ENTRY
     IF tkind = %D8 ORIF tkind = %D9 THEN
-      IF x58c9 <> %FF THEN warn(%AA) FI
-      x5b96 := PB (x5a46)
+      IF segmode <> %FF THEN warn(%AA) FI
+      ibufp := PB (exprbeg)
       putb(tkind)
-      x5a46 := WORD x5b96
+      exprbeg := WORD ibufp
       putb(%17)
       advance
     FI
@@ -500,14 +500,14 @@ GLOBAL
 
   evaluate PROCEDURE (res PLW) RETURNS (r BYTE)
   ENTRY
-    x5f6e := x5b96
+    x5f6e := ibufp
     r := unary
     IF r <> 0 THEN
       eval
-      IF x5f6c = 1 THEN
+      IF exprst = 1 THEN
         res^[0] := stk[sp].a
         res^[1] := stk[sp].b
-        r := x5f6c
+        r := exprst
       ELSE
         r := %FF
       FI
@@ -518,7 +518,7 @@ GLOBAL
 
   evalbuf PROCEDURE (res PLW) RETURNS (r BYTE)
   ENTRY
-    x5b96 := #buf1[0]
+    ibufp := #ibuf[0]
     r := evaluate(res)
   END evalbuf
 
@@ -526,22 +526,22 @@ GLOBAL
   LOCAL
     save PB
   ENTRY
-    save := x5b96
+    save := ibufp
     r := evaluate(res)
-    x5b96 := save
+    ibufp := save
   END evalkeep
 
   operand3 PROCEDURE RETURNS (ok BYTE, sym WORD, hi WORD, lo WORD)
   ENTRY
-    x5b96 := #buf1[0]
-    x5a46 := WORD x5b96
+    ibufp := #ibuf[0]
+    exprbeg := WORD ibufp
     putb(%17)
-    x5f6e := x5b96
-    x5a6a := 0
+    x5f6e := ibufp
+    exprrec := 0
     ok := unary
     IF ok <> 0 THEN
       eval
-      IF x5f6c <> 3 THEN
+      IF exprst <> 3 THEN
         IF sp2 = 0 THEN
           sym := stk2[sp2]
           ok := TRUE
@@ -557,9 +557,9 @@ GLOBAL
         ok := 0
       FI
     FI
-    IF x5a6a = %FF THEN
+    IF exprrec = %FF THEN
       putb(%18)
-      x5a6a := 0
+      exprrec := 0
     ELSE
       delb
     FI

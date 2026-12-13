@@ -58,7 +58,7 @@ EXTERNAL
   tsym WORD
   x5a24 WORD
   x5a2a BYTE
-  x5b12 BYTE
+  toklen BYTE
   x6169 BYTE
   sects ARRAY [15 SECT]
   tcls BYTE
@@ -67,12 +67,12 @@ EXTERNAL
   x5a2e BYTE
   x5a42 WORD
   x5a44 WORD
-  x5a4c WORD
+  curpc WORD
   x5a4f BYTE
-  x5a52 BYTE
+  absmode BYTE
   x5a58 BYTE
   x5a65 BYTE
-  x5a74 BYTE
+  cursect BYTE
   x5a7a BYTE
   x5a7b BYTE
   x6168 BYTE
@@ -270,8 +270,8 @@ GLOBAL
       p := symaddr(x5a42)
       DO
         IF p^.kind = %6B THEN
-          p^.vlo := x5a4c
-          p^.grp := sects[x5a74].g
+          p^.vlo := curpc
+          p^.grp := sects[cursect].g
           EXIT
         FI
         p := symaddr(p^.vlo)
@@ -329,18 +329,18 @@ GLOBAL
           skip1
         FI
       ELSE
-        x5a4c := p312a(x5a4c, t)
+        curpc := p312a(curpc, t)
         IF x6168 = %FF ANDIF x5a7a <> 8 THEN
           outpc
           x6168 := 0
           IF x5a42 <> 0 THEN setlab FI
         FI
         p := symaddr(n)
-        p^.vlo := x5a4c
-        p^.vhi := WORD x5a74
-        p^.grp := sects[x5a74].g
+        p^.vlo := curpc
+        p^.vhi := WORD cursect
+        p^.grp := sects[cursect].g
         IF isdef(n) <> 0 THEN FI
-        p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR x5a7a OR x5a52
+        p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR x5a7a OR absmode
         IF x5a4f = %FF THEN
           p := symaddr(cur)
           kind := p^.kind
@@ -377,7 +377,7 @@ GLOBAL
     t := typespec
     advance
     IF tkind = %97 THEN
-      IF nkind = %68 ANDIF (x5a7b = %FF ORIF x5b12 > 4) THEN
+      IF nkind = %68 ANDIF (x5a7b = %FF ORIF toklen > 4) THEN
         x5a58 := 4
         declare(list, t)
       ELSE
@@ -450,17 +450,17 @@ GLOBAL
       IF tkind <> %53 THEN EXIT FI
       directive
     OD
-    x5a4c := p312a(x5a4c, %74)
+    curpc := p312a(curpc, %74)
     outpc
     symp := symaddr(n)
     IF symp^.attr AND 4 = 0 THEN
       symp^.kind := %6B
-      symp^.attr := symp^.attr AND NOT (%10 OR 8 OR %80) OR x5a7a OR 4 OR (x5a52 AND 1)
-      symp^.vhi := WORD x5a74
-      symp^.vlo := x5a4c
-      symp^.grp := sects[x5a74].g
+      symp^.attr := symp^.attr AND NOT (%10 OR 8 OR %80) OR x5a7a OR 4 OR (absmode AND 1)
+      symp^.vhi := WORD cursect
+      symp^.vlo := curpc
+      symp^.grp := sects[cursect].g
     FI
-    IF sects[x5a74].g > %AF THEN jumpopt(x5a74) FI
+    IF sects[cursect].g > %AF THEN jumpopt(cursect) FI
     DO
       IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
       line
@@ -505,7 +505,7 @@ GLOBAL
         p^.vlo := 0
       FI
       IF isdef(cur) = %FF THEN REPEAT FI
-      p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR x5a7a OR x5a52
+      p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR x5a7a OR absmode
       p^.kind := %6B
       IF x5a4f = %FF THEN
         p := symaddr(cur)

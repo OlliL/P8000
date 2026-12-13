@@ -28,7 +28,7 @@ EXTERNAL
   evalkeep PROCEDURE (PLW) RETURNS (BYTE)
   newlab PROCEDURE RETURNS (WORD)
   setlbl PROCEDURE (WORD)
-  x58c9 BYTE
+  segmode BYTE
   symp PSYM
   tcls BYTE
   tkind BYTE
@@ -36,7 +36,7 @@ EXTERNAL
   tval WORD
   nkind BYTE
   tsym WORD
-  x5a6a BYTE
+  exprrec BYTE
 
 GLOBAL
   field PROCEDURE RETURNS (r WORD)
@@ -147,7 +147,7 @@ GLOBAL
       putw(tsym)
       putb(%CA)
       advance
-      x5a6a := TRUE
+      exprrec := TRUE
       IF tkind = %8D ORIF tkind = %8B THEN warn(%65) FI
       RETURN
     ELSE
@@ -180,12 +180,12 @@ GLOBAL
         advance
         r := primary
         putb(%CB)
-        x5a6a := TRUE
+        exprrec := TRUE
       CASE %AA THEN
         advance
         r := primary
         putb(%AA)
-        x5a6a := TRUE
+        exprrec := TRUE
       CASE %CA THEN r := sizeop
       CASE %94 THEN
         advance
@@ -198,7 +198,7 @@ GLOBAL
         r := relation
         IF tkind <> %8A THEN error(%28) ELSE advance FI
       CASE %9B THEN
-        IF x58c9 = 0 THEN warn(%AA) FI
+        IF segmode = 0 THEN warn(%AA) FI
         putb(%25)
         advance
         r := evalkeep(#v)

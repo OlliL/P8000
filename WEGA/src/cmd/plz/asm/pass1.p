@@ -27,7 +27,7 @@ EXTERNAL
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   lbuf ARRAY [256 BYTE]
-  x57e0 WORD
+  lbufn WORD
   cnt WORD
   rc BYTE
   vflag BYTE
@@ -86,7 +86,7 @@ GLOBAL
   x5a2e BYTE
   x5a30 WORD
   nlpend WORD
-  x5a34 WORD
+  exprend WORD
   x5a36 BYTE := 'R'
   x5a38 WORD
   x5a3a WORD
@@ -95,34 +95,34 @@ GLOBAL
   x5a40 WORD
   x5a42 WORD
   x5a44 WORD
-  x5a46 WORD
-  x5a48 BYTE
+  exprbeg WORD
+  lastop BYTE
   permend WORD
-  x5a4c WORD
+  curpc WORD
   x5a4e BYTE
   x5a4f BYTE
   x5a50 BYTE
-  x5a51 BYTE
-  x5a52 BYTE
+  pcsent BYTE
+  absmode BYTE
   x5a54 WORD
   x5a56 WORD
   x5a58 BYTE
   x5a5a WORD
   nlseen WORD
   nsym WORD := 2
-  x5a60 WORD := 999
+  lastpc WORD := 999
   pnval PW
-  x5a64 BYTE := TRUE
+  bufchk BYTE := TRUE
   x5a65 BYTE
   ch BYTE := TRUE
   x5a68 WORD
-  x5a6a BYTE
+  exprrec BYTE
   x5a6c WORD
   x5a6e WORD
   x5a70 WORD
   hidskip BYTE := TRUE
   x5a73 BYTE := 1
-  x5a74 BYTE := TRUE
+  cursect BYTE := TRUE
   x5a75 BYTE
   x5a76 PW
   x5a78 BYTE := TRUE
@@ -135,15 +135,15 @@ GLOBAL
   x5a82 WORD := 2
   x5a84 PW
   errmsg ARRAY [* BYTE] := 'ERROR '
-  buf1 ARRAY [128 BYTE]
+  ibuf ARRAY [128 BYTE]
   buf2 ARRAY [6 BYTE]
-  x5b12 BYTE
-  buf3 ARRAY [127 BYTE]
-  x5b92 ^BYTE := #buf1[127]
-  x5b94 ^BYTE := #buf2[5]
-  x5b96 ^BYTE := #buf1[0]
-  x5b98 ^BYTE := #buf2[0]
-  tokbuf ^BYTE := #x5b12
+  toklen BYTE
+  toktext ARRAY [127 BYTE]
+  ibuflim ^BYTE := #ibuf[127]
+  oplim ^BYTE := #buf2[5]
+  ibufp ^BYTE := #ibuf[0]
+  opp ^BYTE := #buf2[0]
+  tokbuf ^BYTE := #toklen
 
 INTERNAL
   s8k2 ARRAY [* BYTE] := 's8k2,%R'
@@ -157,7 +157,7 @@ GLOBAL
     pbody
     jumpall
     outb(3)
-    cnt, rc := put(7, #lbuf[0], x57e0)
+    cnt, rc := put(7, #lbuf[0], lbufn)
     IF vflag = TRUE THEN cnt, rc := PUTSEQ(2, #p1msg[0], 16) FI
   END pass1
 

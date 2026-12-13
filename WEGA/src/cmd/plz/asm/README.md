@@ -1,6 +1,7 @@
 # src/cmd/plz/asm: PLZ/ASM, the assembler /bin/as (plzasm 1.6) and its pass 2 (increment 170, step 3)
 
-Not built yet: the sources are written module by module from the binary and compared with
+Built by the Makefile, byte-identical (ccv0z for asov.c, libc-v20.a). The sources were written module by module from
+the binary and compared with
 `host/recon/plzcmp.py ../../../wega31_root/bin/as@LO-HI MODULE.o` (the original range against the object, addresses
 masked; the data of each module against its range of the data, where only the words relocated by ld may differ).
 PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv0z` without -O.
@@ -66,7 +67,9 @@ of their modules (the calls between the modules were checked by this link; plzcm
 
 The names are ours (the binaries are stripped). PLZ/SYS puts `_` before a GLOBAL or EXTERNAL name; the PLZ/ASM modules
 write the `_` themselves where they meet a PLZ/SYS module. `_main` is the entry of start.s (called by the start-up), so
-the PLZ main of driver.p is pmain.
+the PLZ main of driver.p is pmain. Step 3.1b gives the variables names and the procedures header comments, module by
+module, each step checked by the Makefile build (cmp); DATA.md describes the data (the shared variables, the records,
+the intermediate file, the tokens). Names still of the form xADDR are not known yet (their address).
 
 ## Not yet
 
