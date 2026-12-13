@@ -327,9 +327,62 @@ def stmt_cases():
 
 
 
+# group 6: the options. Every generated case again with -z (zobj by /lib/asz2); the options one by one and together on
+# a small module and on its errors: -l (t.l), -p (the listing on stdout), -f (EPU instructions), -u, -o; without -o as
+# calls the loader (a.out, t.out with -z); unknown options, no file, a missing or unreadable file, names of every length
+# (the listing name is the source name with .l), a source without .s, two sources.
+SMALL = module('t', ['ld r5,#1', 'call ext', 'ld r5,dat', 'ret'], head='EXTERNAL\next PROCEDURE\nGLOBAL\n  dat WORD := 5\n')
+SMALLERR = module('t', ['ld r5,#1', 'call undef', 'ld r99,dat', 'ret'], head='GLOBAL\n  dat WORD := 5\n')
+EPU = module('t', ['fadd f0,f1', 'fld f2,@r3', 'fldctl fflags,r4', 'fcp f0,f1', 'fsqr f1,f2', 'ret'])
+
+
+def opt_cases():
+    for name, files, text in OPTS:
+        yield name, files, text
+
+
+OPTS = []
+for _o in ('', '-u', '-l', '-p', '-f', '-z', '-u -l', '-u -p', '-u -l -p', '-u -z -l', '-u -z -p', '-u -f -l', '-l -u',
+           '-ul', '-u -u', '-x', '-o', '-u -o x.o', '-u -z -o x.o'):
+    _n = _o.replace('-', '').replace(' ', '_') or 'none'
+    for _src, _sn in ((SMALL, 'ok'), (SMALLERR, 'err'), (EPU, 'epu')):
+        _step = 'step: as %s t.s\n' % _o if '-o' in _o else 'step: as %s -o t.o t.s\n' % _o
+        OPTS.append(('opt_%s_%s' % (_n, _sn), {'t.s': _src}, _step))
+    OPTS.append(('opt_%s_ld' % _n, {'t.s': SMALL.replace('call ext', 'nop')},
+                 'step: as %s t.s\n' % _o.replace('-o', '').replace('x.o', '')))
+OPTS += [
+    ('opt_nofile', {'t.s': SMALL}, 'step: as\n'),
+    ('opt_nofile_u', {'t.s': SMALL}, 'step: as -u\n'),
+    ('opt_missing', {'t.s': SMALL}, 'step: as -u -o t.o nosuch.s\n'),
+    ('opt_unreadable', {'t.s': SMALL}, 'host: chmod 0 t.s\nstep: as -u -o t.o t.s\nhost: chmod 644 t.s\n'),
+    ('opt_nosuffix', {'t': SMALL}, 'step: as -u -l -o t.o t\n'),
+    ('opt_othersuffix', {'t.x': SMALL}, 'step: as -u -l -o t.o t.x\n'),
+    ('opt_two', {'t.s': SMALL, 'u.s': SMALL.replace('t MODULE', 'u MODULE').replace('END t', 'END u')},
+     'step: as -u -o t.o t.s u.s\n'),
+    ('opt_dir', {'t.s': SMALL}, 'host: mkdir d.s\nstep: as -u -o t.o d.s\n'),
+    ('opt_outdir', {'t.s': SMALL}, 'host: mkdir o.o\nstep: as -u -o o.o t.s\n'),
+    ('opt_empty', {'t.s': ''}, 'step: as -u -l -o t.o t.s\n'),
+    ('opt_nomodule', {'t.s': 'nop\n'}, 'step: as -u -l -o t.o t.s\n'),
+]
+for _k in range(1, 16):
+    _f = ('n' * _k) + '.s'
+    OPTS.append(('opt_name%02d' % _k, {_f: SMALL}, 'step: as -u -l -o t.o %s\n' % _f))
+    OPTS.append(('opt_name%02d_z' % _k, {_f: SMALL}, 'step: as -u -z -o t.o %s\n' % _f))
+
+
+def zvariants(gen):
+    """every case, and again with -z"""
+    for name, files, text in gen:
+        yield name, files, text
+        if 'as -u' in text and '-z' not in text:
+            yield name + '_z', files, text.replace('as -u', 'as -u -z', 1)
+
+
+
 def cases():
-    yield from op_cases()
-    yield from rel_cases()
-    yield from decl_cases()
-    yield from expr_cases()
-    yield from stmt_cases()
+    yield from zvariants(op_cases())
+    yield from zvariants(rel_cases())
+    yield from zvariants(decl_cases())
+    yield from zvariants(expr_cases())
+    yield from zvariants(stmt_cases())
+    yield from opt_cases()
