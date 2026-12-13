@@ -244,3 +244,22 @@ PLZ/ASM:
 - Not yet in the catalogue: the options -nd, -nc (what they change in the object), -s, SHORT_INTEGER relations,
   structure comparison, the code of the select for a dense range, procedures with more than one RETURN, nested
   calls in arguments. They are added when a procedure of the originals needs them.
+
+### 7.9 Read off the overlay of pass 1 of /bin/as (step 3.1, 2026-12-13)
+
+PLZ/SYS:
+- The table of a select holds every value of the source in reverse order, the values of one CASE too (`CASE 4 / CASE
+  7 6 / CASE 5` gives `05 06 07 04 00`); the bodies are in source order. The order of the values is thus read off the
+  data, not the code.
+- The end of a CASE or IF that is the last statement of a DO jumps to the top of the DO directly; `ELSE EXIT` puts the
+  exit into the address table and keeps a dead `jr`. No jump follows EXIT, REPEAT or RETURN: `EXIT` as the last
+  statement of a DO gives no `jr top`, an IF whose branches end so gives no jump over its ELSE.
+- Constants are not folded: `128 - 1` is `ldb rh7,#%80; decb rh7,#1`, `+ 8 + 1` two `inc`.
+- `x := x + y` loads x first, `x += y` loads y first.
+- `INC p` as a statement is error 90 (`p := INC p`). `word` is a key word (error 62).
+- `a, b := f(...)` then `IF b = 0` compares the result register (`cp r3,#0`); a DO between them (a label) makes it
+  read the variable again.
+- `WORD b * 2` is `sll`, `INTEGER b * 4` `sla`; `w / 256` is `srl #8`, `w * 256` `sll #8`. A record of 3 bytes takes 4
+  in an array (`#qt^[i]`: `sla #2`).
+- Parameters: the first in r7, the next in r6, r5; BYTE parameters share a register (`rl6`, `rh6`); the callee saves
+  them in reverse (`push r6; push r7`), so the frame offsets show the order.
