@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """plzcmp.py - compare a built PLZ program or object with the original, procedure by procedure (increment 170)
 
-    plzcmp.py [-v] ORIG[@LO-HI] NEW[@LO-HI]
+    plzcmp.py [-v|-a] ORIG[@LO-HI] NEW[@LO-HI]
 
 ORIG and NEW are s.out files (a program or an object; a path below the root, as bin/as, or a file). @LO-HI (hex) limits
 the code compared (default: all of it). Both are cut into PLZ procedures at their prologue `push @r15,r14; ld r14,r15`
 (the code before the first prologue is one block of its own), the pieces paired in their order, and their instructions
-compared with addresses and immediates of 4 hex digits masked. One line per piece: index, the address in ORIG and NEW,
-OK or DIFF n (instructions that differ) or MISSING; then the totals. -v: the first differing lines of each DIFF.
+compared with addresses and immediates of 4 hex digits masked (not the frame offsets, `%FFxx(r14)`, nor the record offsets, `rN(#%00xx)`). One line per piece: index, the address in ORIG and NEW,
+OK or DIFF n (instructions that differ) or MISSING; then the totals. -v: the first differing lines of each DIFF; -a: all of them.
 """
 import difflib
 import os
@@ -47,14 +47,15 @@ def pieces(ins):
     for k, (a, t) in enumerate(ins):
         if not res or (t.startswith('push\t@r15,r14') and k + 1 < len(ins) and ins[k + 1][1] == 'ld\tr14,r15'):
             res.append((a, []))
-        res[-1][1].append(re.sub(r'%[0-9A-F]{4}\b', 'A', t))
+        res[-1][1].append(re.sub(r'(?<!\(#)%[0-9A-F]{4}\b(?!\(r14\))', 'A', t))
     return res
 
 
 def main():
     a = sys.argv[1:]
-    v = '-v' in a
-    a = [x for x in a if x != '-v']
+    v = '-v' in a or '-a' in a
+    n = None if '-a' in a else 12
+    a = [x for x in a if x not in ('-v', '-a')]
     if len(a) != 2:
         sys.exit(__doc__)
     po, pn = pieces(load(a[0])), pieces(load(a[1]))
@@ -75,7 +76,7 @@ def main():
         print('%3d %04x %04x DIFF %d' % (k, ao, an, len(d)))
         diff += 1
         if v:
-            for l in d[:12]:
+            for l in d[:n]:
                 print('      ' + l)
     print('total %d: OK %d, DIFF %d, MISSING %d' % (max(len(po), len(pn)), ok, diff, miss))
 
