@@ -3,6 +3,6 @@
 stack MODULE
 
 GLOBAL
-stack ARRAY [6432 BYTE]
+_stack ARRAY [6432 BYTE]
 
 END stack

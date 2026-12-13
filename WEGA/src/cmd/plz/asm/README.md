@@ -32,6 +32,13 @@ the code and of the data).
 | 0x2c36..0x2c6a | - | endres.s (52 zero bytes in the code) | equal |
 
 The overlay of pass 1 starts at 0x2c6a (code) and 0x59f4 (data: the overlay loader reads the data of pass 2 there).
+Its modules are found by the data: a module's CASE tables lie at the end of its data, so a run of variables between
+two runs of CASE tables is the start of the next module.
+
+| Code | Data | Source | State |
+|---|---|---|---|
+| 0x2c6a..0x3212 | 0x59f4..0x5bae | pass1.p (the global data of pass 1) | equal |
+| 0x3212..0xb568 | 0x5bae..0x6d00 | not yet | |
 
 A probe link of the resident part (2026-12-13): `ld -X -i -e start` of the start-up (crt0 kind zilog), start.o, asov.o
 (with the two self-moves of step 5 put into its assembler output), libc-v19.a, the PLZ modules in the order of the table
