@@ -33,6 +33,7 @@ struct Z8K {
 	uint64_t icount;
 	uint16_t cur_pc;	/* address of the instruction being executed */
 	uint8_t  cur_seg;
+	uint8_t *cover;		/* Z8K_COVER: a bit per executed instruction address (cover.c) */
 	void    *user;
 	/* returns 0 normally; non-zero stops the interpreter loop */
 	int    (*syscall)(Z8K *c, unsigned n);
@@ -41,6 +42,8 @@ struct Z8K {
 };
 
 uint8_t *z8k_block(Z8K *c, int space, unsigned seg); /* space 0 = I, 1 = D */
+void cover_start(Z8K *c, const char *path);	/* cover.c */
+void cover_flush(Z8K *c);
 int  z8k_run(Z8K *c);		/* run until halt (0), error (>0 / <0), -2 = stack fault */
 void z8k_dump(Z8K *c, FILE *f);
 int  z8k_epu(Z8K *c, uint16_t w0);	/* EPU instruction (epu.c) */

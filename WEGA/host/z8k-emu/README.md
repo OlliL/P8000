@@ -61,6 +61,7 @@ kernel does.
 | `Z8K_WEGAFS=PATH` | the path of `host/tools/wegafs.py` (mount unpacks a file system image with it) |
 | `Z8K_SC_TRACE=FILE` | every system call (host pid, number, r0-r3, result) and the host path of each open appended to FILE (the processes of a run share it; corpora: `CORPUS_SC_TRACE=NAME,...`, the file `CASE.sctrace` beside the case directory) |
 | `Z8K_EXEC_TRACE=1` | every exec (path and arguments) on stderr |
+| `Z8K_COVER=FILE` | the addresses of the instructions each program image executed, a line per image (at the exec of the next one and at the end of the process) appended to FILE: the guest path, then the addresses in hex (segment << 16 \| offset); `host/tools/execcov.py` merges them per procedure (the coverage of a corpus) |
 | `Z8K_TMPLOG=FILE` | the process numbers, programs and what they do below /tmp, one line each (clashes of temporary names) |
 
 ## The machine

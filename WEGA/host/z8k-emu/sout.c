@@ -242,6 +242,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 		fprintf(stderr, "\n");
 	}
 	ev = haveenv ? gvec(c, envp, &ne) : envv;
+	if (c->cover) { cover_flush(c); cover_start(c, gp); }
 	if (x.overlay) {
 		/* overlay (N_MAGIC4): replace the code of the running separate I&D
 		   program and continue at the overlay entry; data, stack and registers stay */

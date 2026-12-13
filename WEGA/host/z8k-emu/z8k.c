@@ -172,6 +172,7 @@ static inline __attribute__((always_inline)) int alu(Z8K *c, unsigned cls, unsig
 #define DECODE do { \
 	c->cur_pc = c->pc; c->cur_seg = c->pcseg; \
 	w0 = fetch(c); c->icount++; \
+	if (c->cover) { unsigned k_ = (unsigned)c->cur_seg << 16 | c->cur_pc; c->cover[k_ >> 3] |= 1u << (k_ & 7); } \
 	if (c->trace) TRACE(); \
 	hi = w0 >> 8; lo = w0 & 0xFF; n2 = (w0 >> 4) & 15; n3 = w0 & 15; \
 	cls = hi >> 6; base = hi & 0x3F; \

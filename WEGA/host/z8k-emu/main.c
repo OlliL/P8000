@@ -82,6 +82,7 @@ int main(int argc, char **argv)
 	if (argv0) argv[i] = (char *)argv0;	/* -0: the guest's argv[0] (as a shell would give it), not the path */
 	um_exec(hp);
 	exec_map(c, &x, argv + i, envv);
+	cover_start(c, argv[i]);
 	ktab_cpu = c;
 	ktab_start(argv[i], argv + i);
 	free(x.file);
