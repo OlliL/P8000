@@ -76,12 +76,16 @@ GLOBAL
     %55 %55 %56 %53 %55 %55 %55 %55]
 
 GLOBAL
+
+  ! Reads the next source character into ch; with -t (tflag) echoes it to unit 2. !
   nextch PROCEDURE
   ENTRY
     ch := getc
     IF tflag = TRUE THEN putch(2, ch) FI
   END nextch
 
+  ! The symbol table is full: says so once (ovfdone) and skips the rest of the source to the end (%7F), counting
+    its lines. !
   symovf PROCEDURE
   LOCAL
     rc BYTE
@@ -101,6 +105,7 @@ GLOBAL
     FI
   END symovf
 
+  ! A token runs into a letter, digit, % or quote right behind it: error 1. !
   badch PROCEDURE
   ENTRY
     IF cls[ch]
@@ -108,6 +113,7 @@ GLOBAL
     FI
   END badch
 
+  ! The value of ch as a digit of radix (0..9, A..F in either case); %FF when ch is no digit of that radix. !
   digit PROCEDURE (radix BYTE) RETURNS (v BYTE)
   ENTRY
     IF cls[ch] = 8 THEN
@@ -123,6 +129,8 @@ GLOBAL
     IF radix <= v THEN v := %FF FI
   END digit
 
+  ! Reads a number of the given radix from ch on into the long nvalhi:nval (through pnval); error %0D when it does
+    not start with a digit. !
   number PROCEDURE (radix BYTE)
   LOCAL
     base LW
@@ -146,6 +154,9 @@ GLOBAL
       OD
     FI
   END number
+
+  ! Whether the counted string s (length byte, then the characters, each XORed with x) equals the token in tokbuf.
+    !
   match PROCEDURE (s PB, x BYTE) RETURNS (r BYTE)
   LOCAL
     q PB
@@ -172,6 +183,8 @@ GLOBAL
     OD
   END match
 
+  ! The escape behind % in a string: %R %L %P %T %Q %% or two hex digits; the character goes to ch. Returns TRUE
+    after an error (%0C). !
   escape PROCEDURE RETURNS (err BYTE)
   LOCAL
     hi BYTE
@@ -204,6 +217,7 @@ GLOBAL
     FI
   END escape
 
+  ! Appends ch to the token in tokbuf (length byte, then the characters); error %E6 when it is longer than 127. !
   addch PROCEDURE
   ENTRY
     IF tokbuf^ = 128 - 1 THEN
@@ -216,6 +230,9 @@ GLOBAL
       tokend := INC tokend
     FI
   END addch
+
+  ! Searches the token in an operator table (start code, count, length per entry, then the entries): the code of
+    the entry found, %FF when none. !
   oplookup PROCEDURE (t PB, x BYTE) RETURNS (k BYTE)
   LOCAL
     step WORD
@@ -238,12 +255,16 @@ GLOBAL
     OD
   END oplookup
 
+  ! Whether a name behind $ is taken as a declaration here (guess: inside a declaration, nattr x5a24 set, not
+    during an implicit declaration unless the current token is %B6). !
   isxx PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 0
     IF x5a24 <> 0 ANDIF (x5a4f = 0 ORIF tkind = %B6) THEN r := TRUE FI
   END isxx
 
+  ! Loads the next token from its symbol nsym: nkind, its class ncls (kcls for the keywords %66..%82, else %50),
+    nattr and the value nvalhi:nval. !
   tokinfo PROCEDURE
   ENTRY
     symp := symaddr(nsym)
@@ -258,6 +279,8 @@ GLOBAL
     nval := symp^.vlo
   END tokinfo
 
+  ! The name in tokbuf as the next token: looked up (entered when new), tokinfo; a register name (kind %50) takes
+    its number as nkind; an alias (kinds %6C %70 %72 %6A) is followed to the symbol it names. !
   ident PROCEDURE
   ENTRY
     badch
@@ -272,6 +295,7 @@ GLOBAL
     FI
   END ident
 
+  ! Reads letters, digits and _ into tokbuf; returns the number of non-digits. !
   alnum PROCEDURE RETURNS (n BYTE)
   ENTRY
     n := 0
@@ -286,6 +310,7 @@ GLOBAL
     OD
   END alnum
 
+  ! Skips the source up to the character c (counting lines); warning %C7 at the end of the source. !
   skipto PROCEDURE (c BYTE)
   ENTRY
     DO
@@ -298,6 +323,10 @@ GLOBAL
       IF ch = c THEN EXIT FI
     OD
   END skipto
+
+  ! Reads the next token: blanks and comments (between two exclamation marks, // to the end of the line) skipped, names, $names, numbers
+    (radix 10, %hex, %(r)digits), strings (up to 4 characters as the value), operators of one or two characters
+    (ops1, ops2), the end of the source (%7D); sets nkind and ncls. !
   gettok PROCEDURE
   LOCAL
     c BYTE
@@ -446,6 +475,9 @@ GLOBAL
       ncls := %50
     FI
   END gettok
+
+  ! Makes the next token the current one (tsym, tcls, tkind, tattr, tvalhi, tval; nlflags bit 0: a new line before
+    it), counts its lines into nlpend, gives a pending warning (tokwarn) and reads the next token. !
   advance PROCEDURE
   ENTRY
     tsym := nsym
@@ -466,6 +498,7 @@ GLOBAL
     IF nlseen <> 0 THEN nlflags := nlflags OR 2 FI
   END advance
 
+  ! advance twice, keeping the new-line flag of the first token. !
   advance2 PROCEDURE
   LOCAL
     f BYTE

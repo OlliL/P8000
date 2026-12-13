@@ -36,6 +36,9 @@ EXTERNAL
   symlim WORD
 
 GLOBAL
+
+  ! The first block of blocks not in use (lim = %FFFF); gets its memory (getblk) when it has none. 5 when all are
+    used. !
   newblk PROCEDURE RETURNS (n BYTE)
   ENTRY
     n := 0
@@ -46,6 +49,8 @@ GLOBAL
     IF n <> 5 ANDIF blocks[n].x = 0 THEN blocks[n].tab, blocks[n].x := getblk FI
   END newblk
 
+  ! Moves the symbol space into the next block: the old one ends at symtop, symlim becomes the end of the new one.
+    FALSE when there is no more memory. !
   grow PROCEDURE RETURNS (ok BYTE)
   LOCAL
     n BYTE
@@ -64,6 +69,8 @@ GLOBAL
     FI
   END grow
 
+  ! Room for size bytes: the rest of the symbol space when it is large enough, else a new block. Returns the
+    address and its length (0: too small). !
   alloc PROCEDURE (size WORD) RETURNS (p PSYM, len WORD)
   LOCAL
     n BYTE
@@ -79,6 +86,7 @@ GLOBAL
     FI
   END alloc
 
+  ! The hash of a counted name: its characters (upper case, minus %DA) summed as words, modulo 2039. !
   hashname PROCEDURE (s PB) RETURNS (h WORD)
   LOCAL
     n BYTE
@@ -103,15 +111,20 @@ GLOBAL
     h := sum MOD %07F7
   END hashname
 
+  ! The next slot of an open-addressing search: (h + 47) modulo 2039. !
   hashnum PROCEDURE (a WORD, b WORD) RETURNS (h WORD)
   ENTRY
     h := (a + %2F) MOD %07F7
   END hashnum
 
+  ! Returns 0 (not called in pass 1). !
   nohash PROCEDURE (x WORD) RETURNS (r WORD)
   ENTRY
     r := 0
   END nohash
+
+  ! Enters the counted name s into the symbol space at symtop with the hash slot h; error %E7 and symovf when the
+    space is full. Returns its index. !
   enter PROCEDURE (s PB, h WORD) RETURNS (r WORD)
   LOCAL
     len BYTE
@@ -132,6 +145,8 @@ GLOBAL
     FI
   END enter
 
+  ! Whether the symbol n has the counted name s: a hidden symbol (attr %40) does not match while hidskip is set; a
+    permanent symbol (below permend) matches a name in lower case too. !
   same PROCEDURE (s PB, n WORD) RETURNS (r WORD)
   LOCAL
     i BYTE
@@ -183,6 +198,9 @@ GLOBAL
       OD
     FI
   END same
+
+  ! Searches the counted name s in hash: found and the slot; else the slot to enter it (a freed one first); errors
+    %F1, %E7 when the hash is full. !
   find PROCEDURE (s PB) RETURNS (found WORD, h WORD)
   LOCAL
     h0 WORD
@@ -217,6 +235,7 @@ GLOBAL
     FI
   END find
 
+  ! The index of the symbol named s; a new one is entered as undefined (kind %79). !
   lookup PROCEDURE (s PB) RETURNS (r WORD)
   LOCAL
     found WORD
@@ -236,6 +255,7 @@ GLOBAL
     FI
   END lookup
 
+  ! A symbol without name at symtop (a label of the assembler; len 0); returns its index. !
   newsym PROCEDURE RETURNS (r WORD)
   LOCAL
     nx WORD
