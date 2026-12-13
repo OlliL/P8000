@@ -12,14 +12,14 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 111 | 0 | 0 | 0 | 0 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
-| [lib](#lib) | 30 | 26 | 0 | 0 | 1 | 3 |
+| [lib](#lib) | 30 | 29 | 1 | 0 | 0 | 0 |
 | [usr/bin](#usr-bin) | 145 | 143 | 0 | 0 | 0 | 2 |
 | [usr/lib](#usr-lib) | 197 | 193 | 0 | 0 | 0 | 4 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1187 | 0 | 0 | 1 | 9 |
+| **all** | 1197 | 1190 | 1 | 0 | 0 | 6 |
 
 <a id="root"></a>
 ## root
@@ -234,10 +234,10 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `lib/as2` | binary E705 | `tmp/sys3/usr/src/cmd/as/vax/as2.c` | sys3 | D12 -, D1 tight | - |
-| `lib/as2d` | binary E705 | - | todo | D12 mixed, D1 - | - |
-| `lib/asz2` | binary E705 | - | todo | D12 -, D1 tight | - |
-| `lib/asz2d` | binary E705 | - | todo | D12 mixed, D1 - | - |
+| `lib/as2` | binary E705 | `src/cmd/plz/asm` | partial | ccv0z | libc-v20.a |
+| `lib/as2d` | binary E705 | `src/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
+| `lib/asz2` | binary E705 | `src/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
+| `lib/asz2d` | binary E705 | `src/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
 | `lib/clist` | binary E707 | `src/cmd/clist.c` | exact | ccv0p | libc-v2.a |
 | `lib/cnvt.o` | binary E711 | `src/lib` | exact | ccv1 | n/a (object) |
 | `lib/codgen` | binary E711 | `src/cmd/cc/codgen` | exact | ccv0p | libc-v5.a |

@@ -82,8 +82,7 @@ Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but 
 | 0x69f6..0x712c (asz2) | 0x67ba..0x67de | listz.p (list2.p but p7682: no relocation file) | equal |
 | 0x712c..0x7480 (asz2) | 0x67de..0x6900 | io2.p, ov2end.p as in as2 | equal |
 
-The link of as2 (2026-12-13, by hand: the resident objects of /bin/as, then pass2.o .. ov2end.o, `ld -X -i -e start
--bb 0x6d00`) gives the text of /lib/as2 but 3 bytes (p65c6, below) and the data of /lib/as2d but the 22 bytes of the
+The link of as2 (2026-12-13: the resident objects of /bin/as, then pass2.o .. ov2end.o) gives the text of /lib/as2 but 3 bytes (p65c6, below) and the data of /lib/as2d but the 22 bytes of the
 version line (as2d has `COPYRIGHT by 87wega3.2 . 19`, /bin/as dots there; step 3.3). The text ends at 0x8116 and is
 filled with zeros to 0x8200 by ld. asz2 links the same way with zobj2.o and listz.o for aout2.o and list2.o: its text
 equals /lib/asz2 to its end at 0x7480 (the original is filled with zeros to 0x7600, our ld to 0x7500), the data
@@ -103,6 +102,16 @@ write the `_` themselves where they meet a PLZ/SYS module. `_main` is the entry 
 the PLZ main of driver.p is pmain. Step 3.1b gives the variables names and the procedures header comments, module by
 module, each step checked by the Makefile build (cmp); DATA.md describes the data (the shared variables, the records,
 the intermediate file, the tokens). Names still of the form xADDR are not known yet (their address).
+
+## The files of pass 2 (Makefile)
+
+Pass 2 is linked as an overlay (`ld -X -O -i -e _main -bb 0x6d00`: E705, a.out(5) "nichtsegmentiert, Overlay"; ld(1)
+does not document -O, sld(1) does) and split by ovsplit.c, a tool of this build, into the code file (the text padded
+with zeros to a multiple of 512, the bss kept) and the data file (the data only); both keep the entry 0x36 (_main of
+start.s) and have no symbols. No tool of WEGA or of its cross package does that split; u8as2 and u8as2d of the cross
+package (the U881 assembler, built the same way) carry one symbol table, so they come from one link too. The resident
+data of the data files take version2.s: WEGA patched the copyright line there to `COPYRIGHT by 87wega3.2 .` (dots in
+/bin/as). /lib/as2d, /lib/asz2 and /lib/asz2d are byte-identical, /lib/as2 differs in the 3 bytes of p65c6 (above).
 
 ## Not yet
 
