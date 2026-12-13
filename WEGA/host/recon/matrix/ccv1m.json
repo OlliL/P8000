@@ -1,5 +1,5 @@
 {
- "commit": "0168805b",
+ "commit": "a25fc611",
  "defined_not_used": [],
  "modules": {
   "src/cmd/text/roff.d/hytab.o": {
@@ -346,7 +346,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   },
   "OLD_D3B": {
    "builds": [
@@ -357,7 +357,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   },
   "OLD_D3N": {
    "builds": [
@@ -368,7 +368,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   },
   "OLD_D52": {
    "builds": [
@@ -390,7 +390,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   },
   "OLD_D61": {
    "builds": [
@@ -401,7 +401,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   },
   "OLD_D62": {
    "builds": [
@@ -412,7 +412,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   },
   "OLD_D80": {
    "builds": [
@@ -423,7 +423,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   },
   "OLD_D82": {
    "builds": [
@@ -456,7 +456,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ed9daf5604234571f23a74d6a0448b8d4cd4fb62"
+   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
   }
  },
  "version": "ccv1m"
