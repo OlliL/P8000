@@ -12,7 +12,7 @@ CONSTANT
   UNIX := 1
 
 TYPE
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   PW ^WORD
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
@@ -32,8 +32,8 @@ EXTERNAL
   rc BYTE
   vflag BYTE
   fflag BYTE
-  x57ea WORD
-  x58f4 PSYM
+  symtop WORD
+  symp PSYM
   hash ARRAY [2039 WORD]
   sects ARRAY [15 SECT]
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
@@ -61,31 +61,31 @@ GLOBAL
   ovbase WORD := %8E38
   p1msg ARRAY [* BYTE] := 'Pass 1 complete%R'
   x5a06 BYTE
-  x5a07 BYTE := TRUE
-  x5a08 BYTE := TRUE
-  x5a09 BYTE := TRUE
-  x5a0a BYTE := 2
-  x5a0c WORD := TRUE
-  x5a0e WORD := TRUE
-  x5a10 BYTE := TRUE
-  x5a11 BYTE := TRUE
-  x5a12 BYTE := TRUE
-  x5a14 WORD := TRUE
-  x5a16 WORD := TRUE
+  tcls BYTE := TRUE
+  tkind BYTE := TRUE
+  tattr BYTE := TRUE
+  nlflags BYTE := 2
+  tvalhi WORD := TRUE
+  tval WORD := TRUE
+  ncls BYTE := TRUE
+  nkind BYTE := TRUE
+  nattr BYTE := TRUE
+  nvalhi WORD := TRUE
+  nval WORD := TRUE
   x5a18 BYTE
   x5a1a WORD
   x5a1c WORD
   x5a1e WORD
   x5a20 WORD
-  x5a22 WORD
+  tsym WORD
   x5a24 WORD
-  x5a26 PSYM
+  symq PSYM
   x5a28 WORD
   x5a2a BYTE
   x5a2c WORD
   x5a2e BYTE
   x5a30 WORD
-  x5a32 WORD
+  nlpend WORD
   x5a34 WORD
   x5a36 BYTE := 'R'
   x5a38 WORD
@@ -97,7 +97,7 @@ GLOBAL
   x5a44 WORD
   x5a46 WORD
   x5a48 BYTE
-  x5a4a WORD
+  permend WORD
   x5a4c WORD
   x5a4e BYTE
   x5a4f BYTE
@@ -108,19 +108,19 @@ GLOBAL
   x5a56 WORD
   x5a58 BYTE
   x5a5a WORD
-  x5a5c WORD
-  x5a5e WORD := 2
+  nlseen WORD
+  nsym WORD := 2
   x5a60 WORD := 999
-  x5a62 PW
+  pnval PW
   x5a64 BYTE := TRUE
   x5a65 BYTE
-  x5a66 BYTE := TRUE
+  ch BYTE := TRUE
   x5a68 WORD
   x5a6a BYTE
   x5a6c WORD
   x5a6e WORD
   x5a70 WORD
-  x5a72 BYTE := TRUE
+  hidskip BYTE := TRUE
   x5a73 BYTE := 1
   x5a74 BYTE := TRUE
   x5a75 BYTE
@@ -130,7 +130,7 @@ GLOBAL
   x5a7a BYTE
   x5a7b BYTE
   x5a7c WORD := 1
-  x5a7e WORD := %7FFF
+  symlim WORD := %7FFF
   x5a80 WORD := TRUE
   x5a82 WORD := 2
   x5a84 PW
@@ -143,7 +143,7 @@ GLOBAL
   x5b94 ^BYTE := #buf2[5]
   x5b96 ^BYTE := #buf1[0]
   x5b98 ^BYTE := #buf2[0]
-  x5b9a ^BYTE := #x5b12
+  tokbuf ^BYTE := #x5b12
 
 INTERNAL
   s8k2 ARRAY [* BYTE] := 's8k2,%R'
@@ -181,9 +181,9 @@ GLOBAL
     x5a6c := symidx(#symhead[0])
     x5a70 := symidx(#symhead[1])
     x5a28 := symidx(#symhead[2])
-    x5a7e := symidx(#symfree[382]) - (8 + 1) / 2
-    x5a76 := #x5a0c
-    x5a62 := #x5a14
+    symlim := symidx(#symfree[382]) - (8 + 1) / 2
+    x5a76 := #tvalhi
+    pnval := #nvalhi
     i := 0
     DO
       IF i = 2039 THEN EXIT FI
@@ -202,36 +202,36 @@ GLOBAL
       i += 1
     OD
     v := 1
-    x57ea := symidx(#permsym[0])
-    x5a22 := x57ea
+    symtop := symidx(#permsym[0])
+    tsym := symtop
     DO
       dummy1
-      x5a26 := symaddr(x5a22)
-      IF x5a26^.kind = '|' THEN EXIT FI
-      h, slot := find(#x5a26^.len)
+      symq := symaddr(tsym)
+      IF symq^.kind = '|' THEN EXIT FI
+      h, slot := find(#symq^.len)
       IF h = 1 THEN
         error(TRUE)
         EXIT
       FI
-      IF x5a26^.kind = %51 ORIF x5a26^.kind = %83 ORIF x5a26^.kind = '^' THEN
-        IF x5a26^.kind = '^' ANDIF fflag = 0 THEN EXIT FI
-        IF x5a26^.f2 = 0 THEN
-          x5a26^.f4 := a
-          x5a26^.f2 := b
+      IF symq^.kind = %51 ORIF symq^.kind = %83 ORIF symq^.kind = '^' THEN
+        IF symq^.kind = '^' ANDIF fflag = 0 THEN EXIT FI
+        IF symq^.vhi = 0 THEN
+          symq^.vlo := a
+          symq^.vhi := b
         ELSE
-          x5a26^.f4 := v
-          b := x5a26^.f2
+          symq^.vlo := v
+          b := symq^.vhi
           a := v
-          v += x5a26^.f2
+          v += symq^.vhi
         FI
       FI
-      hash[slot] := x5a22
-      x5a22 += (WORD x5a26^.len AND %FF7F + 8 + 1) / 2
+      hash[slot] := tsym
+      tsym += (WORD symq^.len AND %FF7F + 8 + 1) / 2
     OD
-    x5a4a := x5a22
-    x57ea := x5a22
+    permend := tsym
+    symtop := tsym
     x5a84 := #wtab[0]
-    x5a84^ := x5a22
+    x5a84^ := tsym
     IF UNIX = 0 THEN
       sects[0].a := x5a6c
       sects[0].e := 0
@@ -252,30 +252,30 @@ GLOBAL
     n c BYTE
   ENTRY
     IF UNIX = 1 THEN
-      x58f4 := symaddr(x5a22)
-      copy(#x58f4^.len, #buf[0], WORD (x58f4^.len + 1))
+      symp := symaddr(tsym)
+      copy(#symp^.len, #buf[0], WORD (symp^.len + 1))
       IF buf[1] >= 'a' ANDIF buf[1] <= 'z' THEN c := %20 ELSE c := 0 FI
       p := #buf[0]
       buf[0] += 2
       n := buf[0]
       buf[n - 1] := '_'
       buf[n] := c + 'P'
-      x5a22 := lookup(p)
-      x58f4 := symaddr(x5a22)
-      x58f4^.f1 := 4
-      x58f4^.f2 := 0
-      sects[0].a := x5a22
+      tsym := lookup(p)
+      symp := symaddr(tsym)
+      symp^.attr := 4
+      symp^.vhi := 0
+      sects[0].a := tsym
       sects[0].e := 0
       buf[n] := c + 'D'
-      x5a22 := lookup(p)
-      x58f4 := symaddr(x5a22)
-      x58f4^.f1 := 4
-      x58f4^.f2 := 1
-      sects[1].a := x5a22
+      tsym := lookup(p)
+      symp := symaddr(tsym)
+      symp^.attr := 4
+      symp^.vhi := 1
+      sects[1].a := tsym
       sects[1].e := 1
-      x5a22 := x5a5a
+      tsym := x5a5a
     FI
-    x5a7e := symidx(#stack[6430]) - (8 + 1) / 2
+    symlim := symidx(#stack[6430]) - (8 + 1) / 2
   END sections
 
   isreg PROCEDURE (x WORD) RETURNS (r BYTE)

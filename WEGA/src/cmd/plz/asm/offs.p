@@ -13,7 +13,7 @@ TYPE
   PB ^BYTE
   LW ARRAY [2 WORD]
   PLW ^LW
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
 
 EXTERNAL
@@ -29,12 +29,12 @@ EXTERNAL
   decls PROCEDURE
   dostmt PROCEDURE
   hash ARRAY [2039 WORD]
-  x58f4 PSYM
-  x5a08 BYTE
+  symp PSYM
+  tkind BYTE
   x5a44 WORD
   x5a4f BYTE
-  x5a72 BYTE
-  x5b9a PB
+  hidskip BYTE
+  tokbuf PB
 
 GLOBAL
   offset PROCEDURE (t WORD) RETURNS (r WORD)
@@ -52,14 +52,14 @@ GLOBAL
     p := symaddr(t)
     DO
       IF p^.kind <> %78 THEN EXIT FI
-      p := symaddr(p^.f4)
+      p := symaddr(p^.vlo)
     OD
     IF p^.kind <> %76 THEN
       error(%67)
       RETURN
     FI
-    size := tsize(p^.f2, 0)
-    p := symaddr(p^.f4)
+    size := tsize(p^.vhi, 0)
+    p := symaddr(p^.vlo)
     advance
     DO
       ok := evalkeep(#v)
@@ -67,24 +67,24 @@ GLOBAL
         error(%72)
         EXIT
       FI
-      IF p^.f4 = 0 THEN
-        IF x5a08 <> %8C THEN
+      IF p^.vlo = 0 THEN
+        IF tkind <> %8C THEN
           error(%72)
           EXIT
         FI
         r += v[1] * size
         EXIT
       FI
-      p := symaddr(p^.f4)
-      r += p^.f2 * v[1] * size
+      p := symaddr(p^.vlo)
+      r += p^.vhi * v[1] * size
     OD
     advance
-    IF x5a08 = %8D THEN
+    IF tkind = %8D THEN
       r += field
     ELSE
-      IF x5a08 = %8B THEN
+      IF tkind = %8B THEN
         p := symaddr(t)
-        r += offset(p^.f2)
+        r += offset(p^.vhi)
       FI
     FI
   END offset
@@ -97,33 +97,33 @@ GLOBAL
   ENTRY
     DO
       IF x5a44 = 0 THEN EXIT FI
-      x58f4 := symaddr(x5a44)
-      x5a44 := x58f4^.f2
-      len := (x58f4^.len AND %7F) + 1
-      copy(#x58f4^.len, x5b9a, WORD len)
-      found, h := find(x5b9a)
+      symp := symaddr(x5a44)
+      x5a44 := symp^.vhi
+      len := (symp^.len AND %7F) + 1
+      copy(#symp^.len, tokbuf, WORD len)
+      found, h := find(tokbuf)
       IF found = 0 THEN error(%FF) FI
       hash[h] := 1
-      x5a72 := 0
-      found, h := find(x5b9a)
-      x5a72 := TRUE
+      hidskip := 0
+      found, h := find(tokbuf)
+      hidskip := TRUE
       IF found <> 0 THEN
-        x58f4 := symaddr(hash[h])
-        x58f4^.f1 := x58f4^.f1 AND %BF
+        symp := symaddr(hash[h])
+        symp^.attr := symp^.attr AND %BF
       FI
     OD
   END unhide
 
   locals PROCEDURE
   ENTRY
-    IF x5a08 = %B7 THEN
+    IF tkind = %B7 THEN
       datasect(1)
       x5a44 := 0
       x5a4f := TRUE
       DO
         advance
         decls
-        IF x5a08 <> %B7 THEN EXIT FI
+        IF tkind <> %B7 THEN EXIT FI
       OD
       x5a4f := 0
     FI

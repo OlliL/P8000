@@ -12,7 +12,7 @@ CONSTANT
 TYPE
   LW ARRAY [2 WORD]
   PLW ^LW
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
 
 EXTERNAL
@@ -29,13 +29,13 @@ EXTERNAL
   newlab PROCEDURE RETURNS (WORD)
   setlbl PROCEDURE (WORD)
   x58c9 BYTE
-  x58f4 PSYM
-  x5a07 BYTE
-  x5a08 BYTE
-  x5a0c WORD
-  x5a0e WORD
-  x5a11 BYTE
-  x5a22 WORD
+  symp PSYM
+  tcls BYTE
+  tkind BYTE
+  tvalhi WORD
+  tval WORD
+  nkind BYTE
+  tsym WORD
   x5a6a BYTE
 
 GLOBAL
@@ -44,19 +44,19 @@ GLOBAL
     t WORD
   ENTRY
     advance
-    IF x5a08 <> %69 ANDIF x5a08 <> %6A THEN
+    IF tkind <> %69 ANDIF tkind <> %6A THEN
       error(%66)
       RETURN
     FI
-    x58f4 := symaddr(x5a22)
-    x58f4 := symaddr(x58f4^.f2)
-    r := x58f4^.f4
-    t := x58f4^.f2
+    symp := symaddr(tsym)
+    symp := symaddr(symp^.vhi)
+    r := symp^.vlo
+    t := symp^.vhi
     advance
-    IF x5a08 = %8D THEN
+    IF tkind = %8D THEN
       r += field
     ELSE
-      IF x5a08 = %8B THEN r += offset(t) FI
+      IF tkind = %8B THEN r += offset(t) FI
     FI
   END field
 
@@ -71,32 +71,32 @@ GLOBAL
     p := symaddr(t)
     IF p^.kind = %78 THEN ind := TRUE FI
     DO
-      IF x5a11 = %8D THEN
+      IF nkind = %8D THEN
         f := 0
         ind := 0
         advance
         advance
         DO
-          IF x5a11 <> %8D THEN EXIT FI
+          IF nkind <> %8D THEN EXIT FI
           advance
           advance
         OD
-        p := symaddr(x5a22)
-        t := p^.f2
+        p := symaddr(tsym)
+        t := p^.vhi
       ELSE
-        IF x5a11 <> %8B THEN EXIT FI
+        IF nkind <> %8B THEN EXIT FI
         DO
           advance
-          IF x5a08 = %8C THEN EXIT FI
+          IF tkind = %8C THEN EXIT FI
         OD
         IF f = %FF THEN
           p := symaddr(t)
           IF ind <> 0 THEN
-            t := p^.f4
+            t := p^.vlo
             ind := 0
           ELSE
-            IF p^.kind = %78 THEN p := symaddr(p^.f4) FI
-            t := p^.f2
+            IF p^.kind = %78 THEN p := symaddr(p^.vlo) FI
+            t := p^.vhi
           FI
         FI
         f := TRUE
@@ -104,10 +104,10 @@ GLOBAL
     OD
     p := symaddr(t)
     IF ind <> 0 THEN
-      r := tsize(p^.f4, f)
+      r := tsize(p^.vlo, f)
     ELSE
-      IF p^.kind = %78 THEN p := symaddr(p^.f4) FI
-      r := tsize(p^.f2, f)
+      IF p^.kind = %78 THEN p := symaddr(p^.vlo) FI
+      r := tsize(p^.vhi, f)
     FI
   END typeof
 
@@ -119,22 +119,22 @@ GLOBAL
     r := 1
     advance
     n := 0
-    IF x5a07
+    IF tcls
     CASE %52 %53 THEN
-      IF x5a08
-      CASE %6F %71 %70 %72 THEN n := typeof(x5a22)
+      IF tkind
+      CASE %6F %71 %70 %72 THEN n := typeof(tsym)
       CASE %78 THEN
-        IF x5a11 = %8D ORIF x5a11 = %8B THEN
-          n := typeof(x5a22)
+        IF nkind = %8D ORIF nkind = %8B THEN
+          n := typeof(tsym)
         ELSE
-          p := symaddr(x5a22)
-          n := p^.f2
+          p := symaddr(tsym)
+          n := p^.vhi
         FI
       ELSE
         warn(%65)
       FI
     CASE %50 THEN
-      IF x5a08
+      IF tkind
       CASE %AC THEN n := 1
       CASE %B3 THEN n := 2
       CASE %D5 THEN n := 4
@@ -144,11 +144,11 @@ GLOBAL
     CASE %54 THEN
       putb(%22)
       putw(0)
-      putw(x5a22)
+      putw(tsym)
       putb(%CA)
       advance
       x5a6a := TRUE
-      IF x5a08 = %8D ORIF x5a08 = %8B THEN warn(%65) FI
+      IF tkind = %8D ORIF tkind = %8B THEN warn(%65) FI
       RETURN
     ELSE
       warn(%65)
@@ -169,10 +169,10 @@ GLOBAL
     t WORD
   ENTRY
     r := 1
-    n := x5a22
-    IF x5a07
+    n := tsym
+    IF tcls
     CASE %50 THEN
-      IF x5a08
+      IF tkind
       CASE %85 THEN
         advance
         r := primary
@@ -196,7 +196,7 @@ GLOBAL
       CASE %89 THEN
         advance
         r := relation
-        IF x5a08 <> %8A THEN error(%28) ELSE advance FI
+        IF tkind <> %8A THEN error(%28) ELSE advance FI
       CASE %9B THEN
         IF x58c9 = 0 THEN warn(%AA) FI
         putb(%25)
@@ -209,7 +209,7 @@ GLOBAL
           IF v[0] <> 0 ORIF v[1] > %7F THEN warn(%78) FI
           putb(BYTE v[1])
         FI
-        IF x5a08 <> %9C THEN warn(%AC) ELSE advance FI
+        IF tkind <> %9C THEN warn(%AC) ELSE advance FI
         r := evalkeep(#v)
         IF r = %FF THEN
           warn(%70)
@@ -222,19 +222,19 @@ GLOBAL
         r := 0
       FI
     CASE %51 THEN
-      IF x5a08
+      IF tkind
       CASE %67 %68 THEN
-        IF x5a0c <> 0 THEN
+        IF tvalhi <> 0 THEN
           putb(%22)
-          putw(x5a0c)
-          putw(x5a0e)
+          putw(tvalhi)
+          putw(tval)
         ELSE
-          IF x5a0e > %FF THEN
+          IF tval > %FF THEN
             putb(%21)
-            putw(x5a0e)
+            putw(tval)
           ELSE
             putb(%20)
-            putb(BYTE x5a0e)
+            putb(BYTE tval)
           FI
         FI
       CASE %69 %6A %66 THEN
@@ -243,19 +243,19 @@ GLOBAL
       FI
       advance
     CASE %52 %54 THEN
-      IF x5a11 = %91 THEN
+      IF nkind = %91 THEN
         r := 0
       ELSE
-        x58f4 := symaddr(x5a22)
-        t := x58f4^.f2
-        IF x5a07 = %54 THEN x58f4^.kind := %6B FI
-        IF x58f4^.kind
-        CASE %6F %71 THEN x58f4 := symaddr(x58f4^.f4)
+        symp := symaddr(tsym)
+        t := symp^.vhi
+        IF tcls = %54 THEN symp^.kind := %6B FI
+        IF symp^.kind
+        CASE %6F %71 THEN symp := symaddr(symp^.vlo)
         FI
-        x58f4^.f1 := x58f4^.f1 OR %20
+        symp^.attr := symp^.attr OR %20
         advance
-        IF x5a08 = %8D ORIF x5a08 = %8B THEN
-          IF x5a08 = %8B THEN off := offset(t) ELSE off := field FI
+        IF tkind = %8D ORIF tkind = %8B THEN
+          IF tkind = %8B THEN off := offset(t) ELSE off := field FI
           putb(%45)
           putw(off)
         FI

@@ -48,7 +48,7 @@ GLOBAL
   curlu BYTE
   lflag BYTE
   x57e6 ARRAY [4 BYTE] := [3 4 6 4]
-  x57ea WORD := 1
+  symtop WORD := 1
   x57ec BYTE := 2
   x57ed BYTE := TRUE
   zflag WORD := 0
@@ -63,7 +63,7 @@ GLOBAL
   x58ca ARRAY [4 BYTE] := [2 2 2 2]
   count WORD := %FFFF
   blocks ARRAY [6 BLK] := [[%FFFF NIL 0] ...]
-  x58f4 WORD
+  symp WORD
   tflag BYTE
   x58f7 BYTE
   x58f8 WORD

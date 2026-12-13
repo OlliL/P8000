@@ -15,7 +15,7 @@ TYPE
   LW ARRAY [2 WORD]
   PLW ^LW
   PW ^WORD
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   ENT RECORD [a WORD b WORD c BYTE]
 
@@ -36,7 +36,7 @@ EXTERNAL
   iorc BYTE
   curlu BYTE
   tflag BYTE
-  x5a32 WORD
+  nlpend WORD
   x5a34 WORD
   x5a46 WORD
   x5a48 BYTE
@@ -155,10 +155,10 @@ GLOBAL
 
   lines PROCEDURE
   ENTRY
-    IF x5a32 > 0 THEN
+    IF nlpend > 0 THEN
       outb(%15)
-      outw(x5a32)
-      x5a32 := 0
+      outw(nlpend)
+      nlpend := 0
     FI
   END lines
 
@@ -304,19 +304,19 @@ GLOBAL
   ENTRY
     r := TRUE
     p := symaddr(stk2[sp2])
-    IF p^.f1 AND 4 = 0 THEN
+    IF p^.attr AND 4 = 0 THEN
       r := 0
       RETURN
     FI
-    s1 := BYTE p^.f2
-    g1 := p^.f6
+    s1 := BYTE p^.vhi
+    g1 := p^.grp
     p := symaddr(stk2[sp2 - 1])
-    IF p^.f1 AND 4 = 0 THEN
+    IF p^.attr AND 4 = 0 THEN
       r := 0
       RETURN
     FI
-    s2 := BYTE p^.f2
-    g2 := p^.f6
+    s2 := BYTE p^.vhi
+    g2 := p^.grp
     IF s1 <> s2 THEN
       r := 0
       RETURN

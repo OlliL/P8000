@@ -10,7 +10,7 @@ CONSTANT
 
 TYPE
   PB ^BYTE
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
 
@@ -42,12 +42,12 @@ EXTERNAL
   lines PROCEDURE
   expr0 PROCEDURE RETURNS (BYTE)
   sects ARRAY [15 SECT]
-  x58f4 PSYM
-  x5a07 BYTE
-  x5a08 BYTE
-  x5a0e WORD
-  x5a11 BYTE
-  x5a22 WORD
+  symp PSYM
+  tcls BYTE
+  tkind BYTE
+  tval WORD
+  nkind BYTE
+  tsym WORD
   x5a2e BYTE
   x5a34 WORD
   x5a4c WORD
@@ -89,7 +89,7 @@ GLOBAL
       p := INC p
     OD
     advance
-    IF x5a11 = %68 THEN r := string(max, r) FI
+    IF nkind = %68 THEN r := string(max, r) FI
   END string
 
   initscalar PROCEDURE (t WORD) RETURNS (ok BYTE)
@@ -104,7 +104,7 @@ GLOBAL
     ELSE
       p := symaddr(t)
       IF p^.kind = %78 THEN
-        ok := initscalar(p^.f4)
+        ok := initscalar(p^.vlo)
       ELSE
         warn(%42)
         ok := 0
@@ -140,8 +140,8 @@ GLOBAL
     p PSYM
   ENTRY
     p := symaddr(t)
-    t := p^.f2
-    d := p^.f4
+    t := p^.vhi
+    d := p^.vlo
     p := symaddr(d)
     IF x5a7b = %FF THEN
       n := 0
@@ -153,7 +153,7 @@ GLOBAL
           n := string(%FFFF, 0)
         FI
         p := symaddr(d)
-        p^.f2 := n
+        p^.vhi := n
         advance
       CASE 3 THEN warn(%3F)
       CASE 2 THEN
@@ -163,11 +163,11 @@ GLOBAL
           n += 1
         OD
         p := symaddr(d)
-        p^.f2 := n
+        p^.vhi := n
       ELSE
       FI
     ELSE
-      n := p^.f2
+      n := p^.vhi
       esz := tsize(t, 0)
       tot := esz * n
       IF x5a58
@@ -219,7 +219,7 @@ GLOBAL
   datastmt PROCEDURE
   ENTRY
     lines
-    IF x5a0e
+    IF tval
     CASE %CC THEN
       outpc
       advpc(1)

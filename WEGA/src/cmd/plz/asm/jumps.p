@@ -15,7 +15,7 @@ CONSTANT
   MC := 1
 
 TYPE
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
   PQ ^Q
@@ -48,9 +48,9 @@ EXTERNAL
   x5a18 BYTE
   x5a4c WORD
   x5a52 BYTE
-  x57ea WORD
-  x5a08 BYTE
-  x5a0e WORD
+  symtop WORD
+  tkind BYTE
+  tval WORD
   p31a4 PROCEDURE
   advance PROCEDURE
   flush PROCEDURE
@@ -58,7 +58,7 @@ EXTERNAL
   x57ec BYTE
   jflag BYTE
   p312a PROCEDURE (WORD WORD) RETURNS (WORD)
-  x5ca3 BYTE
+  ovfdone BYTE
   setsect PROCEDURE (BYTE)
   error PROCEDURE (BYTE)
   addpc PROCEDURE (WORD)
@@ -93,7 +93,7 @@ GLOBAL
   ENTRY
     r := symaddr(t)
     IF r^.kind
-      CASE %6E %6D %70 %72 %6F %71 %6C THEN r := basetype(r^.f4)
+      CASE %6E %6D %70 %72 %6F %71 %6C THEN r := basetype(r^.vlo)
     FI
   END basetype
 
@@ -103,11 +103,11 @@ GLOBAL
     p PSYM
   ENTRY
     p := basetype(t)
-    f := p^.f1 AND (MA OR MB OR MC)
+    f := p^.attr AND (MA OR MB OR MC)
     k := 0
     IF (MA OR MB) AND f = MA THEN
       k := 3
-      IF p^.f2 <> WORD x5a74 ORIF f AND MC <> x THEN k := 2 FI
+      IF p^.vhi <> WORD x5a74 ORIF f AND MC <> x THEN k := 2 FI
     FI
   END kindof
 
@@ -171,30 +171,30 @@ GLOBAL
     c := newsym
     p := symaddr(c)
     p^.kind := %81
-    p^.f2 := %FF
-    p^.f4 := %FF
-    p^.f1 := 0
+    p^.vhi := %FF
+    p^.vlo := %FF
+    p^.attr := 0
     p := symaddr(b)
     p^.kind := %80
-    p^.f2 := c
-    p^.f4 := x5a4c
+    p^.vhi := c
+    p^.vlo := x5a4c
     IF UNIX = 0 THEN
-      p^.f6 := 0
+      p^.grp := 0
     ELSE
-      IF x58c9 = TRUE THEN p^.f6 := 2 ELSE p^.f6 := 1 FI
+      IF x58c9 = TRUE THEN p^.grp := 2 ELSE p^.grp := 1 FI
     FI
-    p^.f1 := 0
+    p^.attr := 0
     p := symaddr(r)
     p^.kind := %7F
-    p^.f6 := sects[x5a74].g
-    p^.f1 := x5a52 OR %40
-    p^.f2 := b
-    p^.f4 := %FF
+    p^.grp := sects[x5a74].g
+    p^.attr := x5a52 OR %40
+    p^.vhi := b
+    p^.vlo := %FF
     IF sects[x5a74].i = %FF THEN
       sects[x5a74].i := r
     ELSE
       p := symaddr(x5bc0[x5a74])
-      p^.f4 := r
+      p^.vlo := r
     FI
     sects[x5a74].g += 1
     x5bc0[x5a74] := r
@@ -230,9 +230,9 @@ GLOBAL
     u := y
     t := 0
     p := symaddr(x)
-    IF p^.f4 <> %FF THEN
-      p := symaddr(p^.f4)
-      w := #p^.f2
+    IF p^.vlo <> %FF THEN
+      p := symaddr(p^.vlo)
+      w := #p^.vhi
       ladd(w, q, q)
       IF q^ <> 0 THEN
         ok := 0
@@ -258,9 +258,9 @@ GLOBAL
     p := symaddr(sects[x5a74].i)
     m := FALSE
     DO
-      nx := p^.f4
-      p := symaddr(p^.f2)
-      v := p^.f4
+      nx := p^.vlo
+      p := symaddr(p^.vhi)
+      v := p^.vlo
       IF v <> lo THEN
         IF v < lo ANDIF v >= hi ORIF v > lo ANDIF v < hi THEN
           m := TRUE
@@ -273,7 +273,7 @@ GLOBAL
           FI
           IF f = TRUE THEN ok := FALSE FI
           q^.cnt := n
-          total += WORD (x57e6[p^.f6] - x58ca[p^.f6])
+          total += WORD (x57e6[p^.grp] - x58ca[p^.grp])
         ELSE
           IF m = TRUE THEN
             q^.link := NIL
@@ -318,16 +318,16 @@ GLOBAL
       cur := nx
       IF cur = %FF THEN EXIT FI
       p := symaddr(cur)
-      d := - INTEGER p^.f6
-      nx := p^.f4
-      f := p^.f1 AND 1
-      p := symaddr(p^.f2)
-      base := p^.f4
-      t := p^.f2
-      ty := symaddr(t)^.f2
+      d := - INTEGER p^.grp
+      nx := p^.vlo
+      f := p^.attr AND 1
+      p := symaddr(p^.vhi)
+      base := p^.vlo
+      t := p^.vhi
+      ty := symaddr(t)^.vhi
       p := basetype(ty)
-      s := p^.f4
-      d += INTEGER p^.f6
+      s := p^.vlo
+      d += INTEGER p^.grp
       IF kindof(ty, f) <> 3 THEN
         x5bb0^[n].f2 := %FFFF
       ELSE
@@ -337,8 +337,8 @@ GLOBAL
         ELSE
           delta := INTEGER (v - base)
           e := d * w + delta
-          p := symaddr(symaddr(cur)^.f2)
-          IF jumpsize(delta, e, p^.f1)
+          p := symaddr(symaddr(cur)^.vhi)
+          IF jumpsize(delta, e, p^.attr)
           CASE 2 THEN x5bb0^[n].f2 := %FFFF
           CASE 1 THEN x5bb0^[n].f0 := 0
           CASE 3 THEN x5bb0^[n].f0 := delta
@@ -350,13 +350,13 @@ GLOBAL
     n := 0
     p := symaddr(sects[x5a74].i)
     DO
-      nx := p^.f4
-      p := symaddr(p^.f2)
-      base := p^.f4
-      p := symaddr(p^.f2)
-      p := basetype(p^.f2)
+      nx := p^.vlo
+      p := symaddr(p^.vhi)
+      base := p^.vlo
+      p := symaddr(p^.vhi)
+      p := basetype(p^.vhi)
       IF x5bb0^[n].f2 <> %FFFF ANDIF x5bb0^[n].f0 <> 0 THEN
-        v := p^.f4
+        v := p^.vlo
         x5bb0^[n].f4, x5bb0^[n].f2, r := chain(base, v)
       FI
       IF nx = %FF THEN EXIT FI
@@ -373,9 +373,9 @@ GLOBAL
   ENTRY
     n := 0
     p := symaddr(j)
-    p^.f1 := p^.f1 XOR %40 OR %80
-    p := symaddr(p^.f2)
-    delta := x57e6[p^.f6] - x58ca[p^.f6]
+    p^.attr := p^.attr XOR %40 OR %80
+    p := symaddr(p^.vhi)
+    delta := x57e6[p^.grp] - x58ca[p^.grp]
     DO
       q := x5bb0^[n].f4
       DO
@@ -416,10 +416,10 @@ GLOBAL
       x5bb4 := PWT (x5bb0)
     FI
     DO
-      nx := p^.f4
-      IF p^.f1 AND %80 <> 0 THEN
-        p := symaddr(p^.f2)
-        sum += WORD (x57e6[p^.f6] - x58ca[p^.f6])
+      nx := p^.vlo
+      IF p^.attr AND %80 <> 0 THEN
+        p := symaddr(p^.vhi)
+        sum += WORD (x57e6[p^.grp] - x58ca[p^.grp])
       FI
       x5bb4^[n] := sum
       IF nx = %FF THEN EXIT FI
@@ -444,9 +444,9 @@ GLOBAL
     cur := sects[x5a74].i
     p := symaddr(cur)
     DO
-      nx := p^.f4
-      IF p^.f1 AND %80 = 0 THEN
-        IF inrange(x5bb0^[n].f0, symaddr(p^.f2)^.f1) = 0 THEN
+      nx := p^.vlo
+      IF p^.attr AND %80 = 0 THEN
+        IF inrange(x5bb0^[n].f0, symaddr(p^.vhi)^.attr) = 0 THEN
           chg := TRUE
           setlong(n, cur)
           x5bb6 := TRUE
@@ -483,16 +483,16 @@ GLOBAL
     cur := sects[x5a74].i
     p := symaddr(cur)
     DO
-      nx := p^.f4
-      u := p^.f2
+      nx := p^.vlo
+      u := p^.vhi
       p := symaddr(u)
-      base := p^.f4
-      t := p^.f2
-      f := p^.f1
+      base := p^.vlo
+      t := p^.vhi
+      f := p^.attr
       p := symaddr(t)
-      p := basetype(p^.f2)
+      p := basetype(p^.vhi)
       IF x5bb0^[n].f2 <> %FFFF THEN
-        v := p^.f4
+        v := p^.vlo
         IF base >= v THEN
           ok, v := fits(t, v)
           base += x5bb0^[n].f2
@@ -522,13 +522,13 @@ GLOBAL
     w := #wtab[0]
     cur := w^
     DO
-      IF cur >= x57ea THEN EXIT FI
+      IF cur >= symtop THEN EXIT FI
       p := symaddr(cur)
       IF p^.kind
       CASE %6B THEN
-        IF p^.f1 AND (x5a52 OR MA) <> 0 ANDIF p^.f2 = WORD x5a74 ANDIF p^.f6 <> 0 THEN
-          p^.f4 += x5bb4^[p^.f6 - 1]
-          p^.f6 := 0
+        IF p^.attr AND (x5a52 OR MA) <> 0 ANDIF p^.vhi = WORD x5a74 ANDIF p^.grp <> 0 THEN
+          p^.vlo += x5bb4^[p^.grp - 1]
+          p^.grp := 0
         FI
       FI
       cur += (WORD (p^.len AND %7F) + 8 + 1) / 2
@@ -543,8 +543,8 @@ GLOBAL
     IF tflag <> 0 THEN x5c0e, x5c0d := PUTSEQ(2, #msgnosp[0], 43) FI
     p := symaddr(sects[x5a74].i)
     DO
-      nx := p^.f4
-      p^.f1 := p^.f1 XOR %40 OR %80
+      nx := p^.vlo
+      p^.attr := p^.attr XOR %40 OR %80
       IF nx = %FF THEN EXIT FI
       p := symaddr(nx)
     OD
@@ -569,7 +569,7 @@ GLOBAL
     old BYTE
     r BYTE
   ENTRY
-    IF x5ca3 <> 0 THEN RETURN FI
+    IF ovfdone <> 0 THEN RETURN FI
     old := x5a74
     setsect(s)
     IF sects[x5a74].i = %FF THEN
@@ -608,7 +608,7 @@ GLOBAL
     r := fill
     IF r = 0 THEN
       error(%E7)
-      IF x5a08 <> %7D THEN symovf FI
+      IF tkind <> %7D THEN symovf FI
     ELSE
       addpc(x5bb4^[x5bde - 1])
       IF x5a74 = old THEN
@@ -651,8 +651,8 @@ GLOBAL
     k := kindof(t, x5a52 AND 1)
     IF k = 3 THEN
       p := basetype(t)
-      d := INTEGER (p^.f4 + a4 - x5a4c)
-      e := (INTEGER p^.f6 - INTEGER sects[x5a74].g) * w + d
+      d := INTEGER (p^.vlo + a4 - x5a4c)
+      e := (INTEGER p^.grp - INTEGER sects[x5a74].g) * w + d
       k := jumpsize(d, e, c3)
     FI
     IF k
@@ -667,12 +667,12 @@ GLOBAL
       FI
       lab := newlabel
       p := symaddr(lab)
-      r := p^.f2
+      r := p^.vhi
       p := symaddr(r)
-      p^.f1 := c3
-      sz := WORD x58ca[p^.f6]
-      p := symaddr(p^.f2)
-      p^.f2 := t
+      p^.attr := c3
+      sz := WORD x58ca[p^.grp]
+      p := symaddr(p^.vhi)
+      p^.vhi := t
       x5a4c := p312a(x5a4c, %74)
       advpc(sz)
       outcw(%27, lab)
@@ -704,11 +704,11 @@ GLOBAL
         lab := newsym
         p := symaddr(lab)
         p^.kind := %82
-        p^.f1 := 0
-        p^.f2 := 0
-        p^.f4 := a4
-        p := symaddr(symaddr(r)^.f2)
-        p^.f4 := lab
+        p^.attr := 0
+        p^.vhi := 0
+        p^.vlo := a4
+        p := symaddr(symaddr(r)^.vhi)
+        p^.vlo := lab
       FI
       flush
     ELSE
@@ -726,13 +726,13 @@ GLOBAL
   ENTRY
     f := 0
     advance
-    IF x5a08 = %58 THEN
+    IF tkind = %58 THEN
       IF op = %DB THEN
         p31a4
         error(%5C)
         RETURN
       FI
-      x5a18 := BYTE x5a0e
+      x5a18 := BYTE tval
       advance
       f := TRUE
     FI

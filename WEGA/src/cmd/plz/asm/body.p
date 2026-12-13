@@ -11,7 +11,7 @@ CONSTANT
   HILO := 1
 
 TYPE
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
 
@@ -32,14 +32,14 @@ EXTERNAL
   sections PROCEDURE
   lines PROCEDURE
   sects ARRAY [15 SECT]
-  x58f4 PSYM
-  x5a07 BYTE
-  x5a08 BYTE
-  x5a22 WORD
+  symp PSYM
+  tcls BYTE
+  tkind BYTE
+  tsym WORD
   x5a4c WORD
   x5a52 BYTE
   x5a5a WORD
-  x5a5e WORD
+  nsym WORD
   x5a74 BYTE
   x5a7a BYTE
 
@@ -47,7 +47,7 @@ GLOBAL
   skip1 PROCEDURE
   ENTRY
     DO
-      IF x5a08
+      IF tkind
       CASE %B8 %C1 %C0 %C1 %C2 %B2 %A8 %7D THEN EXIT
       CASE %51 %52 %53 THEN
         datasect(0)
@@ -61,7 +61,7 @@ GLOBAL
   skip2 PROCEDURE
   ENTRY
     DO
-      IF x5a08
+      IF tkind
       CASE %A0 %A1 %A2 %A3 %BB %AF %AE %A8 %7D %51 %52 %53 THEN EXIT
       ELSE
         advance
@@ -71,7 +71,7 @@ GLOBAL
 
   stmt PROCEDURE
   ENTRY
-    IF x5a08
+    IF tkind
     CASE %B8 THEN
       advance
       x5a7a := %10
@@ -94,15 +94,15 @@ GLOBAL
       typedecls
     CASE %A8 %7D THEN
       error(%C7)
-      x5a08 := %A8
+      tkind := %A8
     CASE %51 THEN
       warn(%3E)
       datasect(0)
       DO
         line
-        IF x5a08 = %A8 ORIF x5a08 = %7D THEN EXIT FI
+        IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
       OD
-      IF x5a08 = %A8 ANDIF x5a5e <> x5a5a THEN
+      IF tkind = %A8 ANDIF nsym <> x5a5a THEN
         advance
         advance
         datasect(1)
@@ -119,19 +119,19 @@ GLOBAL
   ENTRY
     init
     DO
-      IF x5a08 <> %53 THEN EXIT FI
+      IF tkind <> %53 THEN EXIT FI
       directive
     OD
-    x5a5a := x5a22
+    x5a5a := tsym
     sections
-    IF x5a07 <> %54 THEN
+    IF tcls <> %54 THEN
       warn(%3D)
       skip1
     ELSE
-      x58f4 := symaddr(x5a22)
-      x58f4^.kind := %6B
+      symp := symaddr(tsym)
+      symp^.kind := %6B
       advance
-      IF x5a08 = %B9 THEN
+      IF tkind = %B9 THEN
         advance
       ELSE
         warn(%3D)
@@ -139,18 +139,18 @@ GLOBAL
       FI
     FI
     DO
-      IF x5a08 = %A8 ORIF x5a08 = %7D THEN EXIT FI
+      IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
       datasect(1)
       stmt
     OD
     advance
-    IF x5a22 <> x5a5a THEN error(5) FI
+    IF tsym <> x5a5a THEN error(5) FI
     advance
-    IF x5a08 <> %7D THEN
+    IF tkind <> %7D THEN
       error(%C6)
       DO
         advance
-        IF x5a08 = %7D THEN EXIT FI
+        IF tkind = %7D THEN EXIT FI
       OD
     FI
     lines
@@ -161,9 +161,9 @@ GLOBAL
   LOCAL
     p PSYM
   ENTRY
-    p := symaddr(x5a22)
+    p := symaddr(tsym)
     putb(%20)
-    putb(BYTE p^.f4)
-    IF HILO = 1 ANDIF f = %FF ANDIF p^.f4 = 0 THEN warn(%5C) FI
+    putb(BYTE p^.vlo)
+    IF HILO = 1 ANDIF f = %FF ANDIF p^.vlo = 0 THEN warn(%5C) FI
   END pname
 END body

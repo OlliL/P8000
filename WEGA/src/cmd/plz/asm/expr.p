@@ -14,7 +14,7 @@ TYPE
   PB ^BYTE
   LW ARRAY [2 WORD]
   PLW ^LW
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   ENT RECORD [a WORD b WORD c BYTE]
 
@@ -52,7 +52,7 @@ EXTERNAL
   putb PROCEDURE (BYTE)
   delb PROCEDURE
   x58c9 BYTE
-  x5a08 BYTE
+  tkind BYTE
   x5a46 WORD
   x5a6a BYTE
   buf1 ARRAY [128 BYTE]
@@ -118,7 +118,7 @@ GLOBAL
   ENTRY
     p := symaddr(stk2[i])
     res^[0] := 0
-    res^[1] := p^.f4
+    res^[1] := p^.vlo
   END symval
 
   reduce1 PROCEDURE
@@ -374,32 +374,32 @@ GLOBAL
         x5f6e := INC x5f6e
         n += WORD x5f6e^
         p := symaddr(n)
-        IF p^.f1 AND 4 = 0 THEN x5f6c := %FF FI
+        IF p^.attr AND 4 = 0 THEN x5f6c := %FF FI
         DO
           IF p^.kind
           CASE %6F %71 %6C %6E %6D %70 %72 THEN
-            n := p^.f4
-            p := symaddr(p^.f4)
+            n := p^.vlo
+            p := symaddr(p^.vlo)
             REPEAT
           FI
           IF p^.kind
           CASE %66 THEN
-            push(PLW (#p^.f2))
+            push(PLW (#p^.vhi))
             settype(0)
             IF x5f6c = 4 THEN x5f6c := 1 FI
           CASE %69 %6A THEN
-            p := symaddr(p^.f2)
+            p := symaddr(p^.vhi)
             x5f86 := 0
-            x5f88 := p^.f4
+            x5f88 := p^.vlo
             push(PLW (#x5f86))
             settype(0)
             IF x5f6c = 4 THEN x5f6c := 1 FI
           CASE %6B THEN
-            IF p^.f1 AND 1 <> 0 THEN
-              jumpopt(BYTE p^.f2)
+            IF p^.attr AND 1 <> 0 THEN
+              jumpopt(BYTE p^.vhi)
               p := symaddr(n)
               x5f86 := 0
-              x5f88 := p^.f4
+              x5f88 := p^.vlo
               push(PLW (#x5f86))
               settype(0)
               IF x5f6c = 4 THEN x5f6c := 1 FI
@@ -429,7 +429,7 @@ GLOBAL
     r := primary
     IF r <> 0 THEN
       DO
-        op := x5a08
+        op := tkind
         IF op
         CASE %87 %88 %A9 %A5 %CE %CF THEN
           advance
@@ -450,7 +450,7 @@ GLOBAL
     r := term
     IF r <> 0 THEN
       DO
-        op := x5a08
+        op := tkind
         IF op
         CASE %85 %86 %A4 %AB THEN
           advance
@@ -471,7 +471,7 @@ GLOBAL
     r := sum
     IF r <> 0 THEN
       DO
-        op := x5a08
+        op := tkind
         IF op
         CASE %90 %98 %93 %92 %9A %99 THEN
           advance
@@ -487,10 +487,10 @@ GLOBAL
 
   unary PROCEDURE RETURNS (r BYTE)
   ENTRY
-    IF x5a08 = %D8 ORIF x5a08 = %D9 THEN
+    IF tkind = %D8 ORIF tkind = %D9 THEN
       IF x58c9 <> %FF THEN warn(%AA) FI
       x5b96 := PB (x5a46)
-      putb(x5a08)
+      putb(tkind)
       x5a46 := WORD x5b96
       putb(%17)
       advance

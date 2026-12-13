@@ -15,7 +15,7 @@ TYPE
   PW ^WORD
   LW ARRAY [2 WORD]
   PB ^BYTE
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
 
 EXTERNAL
@@ -30,38 +30,38 @@ EXTERNAL
   extdecl PROCEDURE (WORD)
   lookup PROCEDURE (PB) RETURNS (WORD)
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  x58f4 PSYM
-  x5a07 BYTE
-  x5a08 BYTE
-  x5a09 BYTE
-  x5a0a BYTE
-  x5a0c WORD
-  x5a0e WORD
-  x5a10 BYTE
-  x5a11 BYTE
-  x5a12 BYTE
-  x5a22 WORD
+  symp PSYM
+  tcls BYTE
+  tkind BYTE
+  tattr BYTE
+  nlflags BYTE
+  tvalhi WORD
+  tval WORD
+  ncls BYTE
+  nkind BYTE
+  nattr BYTE
+  tsym WORD
   x5a24 WORD
-  x5a32 WORD
+  nlpend WORD
   x5a4f BYTE
-  x5a5e WORD
+  nsym WORD
   tflag BYTE
-  x5a14 WORD
-  x5a16 WORD
-  x5a5c WORD
-  x5a62 PW
-  x5a66 BYTE
-  x5b9a PB
+  nvalhi WORD
+  nval WORD
+  nlseen WORD
+  pnval PW
+  ch BYTE
+  tokbuf PB
 
 GLOBAL
-  x5c8a PB
-  x5c8c BYTE
+  tokend PB
+  tokwarn BYTE
 
 INTERNAL
   msgovf ARRAY [* BYTE] := 'Symbol Table Overflow%R'
 
 GLOBAL
-  x5ca3 BYTE
+  ovfdone BYTE
   cls ARRAY [128 BYTE] := [0 0 0 0 0 0 0 0 0 4 4 0 4 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
     4 4 0 5 5 3 0 2 5 5 5 5 4 5 5 5 8 8 8 8 8 8 8 8 8 8 5 4 5 5 5 5
     5 6 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 5 0 5 5 7
@@ -70,16 +70,16 @@ GLOBAL
     1 %3C 1 %3E 1 %24 1 %7C 1 %3F]
   ops2 ARRAY [24 BYTE] := [%97 7 2 %3A %3D 2 %3C %3E 2 %3C %3D 2 %3E %3D 2 %3C %3C 2 %3E %3E 2 %2F %2F 0]
   x5d62 WORD
-  x5d64 PB := #ops1[0]
-  x5d66 PB := #ops2[0]
+  pops1 PB := #ops1[0]
+  pops2 PB := #ops2[0]
   kcls ARRAY [30 BYTE] := [%50 %51 %51 %51 %51 %51 %52 %52 %52 %52 %52 %52 %52 %52 %53 %53 %53 %53 %53 %53 %54 %55
     %55 %55 %56 %53 %55 %55 %55 %55]
 
 GLOBAL
   nextch PROCEDURE
   ENTRY
-    x5a66 := getc
-    IF tflag = TRUE THEN putch(2, x5a66) FI
+    ch := getc
+    IF tflag = TRUE THEN putch(2, ch) FI
   END nextch
 
   symovf PROCEDURE
@@ -87,34 +87,34 @@ GLOBAL
     rc BYTE
     n WORD
   ENTRY
-    IF x5ca3 = 0 THEN
+    IF ovfdone = 0 THEN
       n, rc := PUTSEQ(2, #msgovf[0], 22)
       DO
         nextch
-        IF x5a66
-        CASE %0D THEN x5a5c += 1
+        IF ch
+        CASE %0D THEN nlseen += 1
         CASE %7F THEN EXIT
         FI
       OD
       IF tflag = TRUE THEN n, rc := PUTSEQ(2, #msgovf[0], 22) FI
-      x5ca3 := TRUE
+      ovfdone := TRUE
     FI
   END symovf
 
   badch PROCEDURE
   ENTRY
-    IF cls[x5a66]
+    IF cls[ch]
     CASE 6 7 8 3 2 THEN error(1)
     FI
   END badch
 
   digit PROCEDURE (radix BYTE) RETURNS (v BYTE)
   ENTRY
-    IF cls[x5a66] = 8 THEN
-      v := x5a66 - %30
+    IF cls[ch] = 8 THEN
+      v := ch - %30
     ELSE
-      IF cls[x5a66] = 6 THEN
-        v := (x5a66 AND %4F) - %37
+      IF cls[ch] = 6 THEN
+        v := (ch AND %4F) - %37
       ELSE
         v := %FF
         RETURN
@@ -132,17 +132,17 @@ GLOBAL
     d[0] := 0
     base[0] := 0
     base[1] := WORD radix
-    x5a14 := 0
-    x5a16 := WORD digit(radix)
-    IF BYTE x5a16 = %FF THEN
+    nvalhi := 0
+    nval := WORD digit(radix)
+    IF BYTE nval = %FF THEN
       error(%0D)
     ELSE
       DO
         nextch
-        lmul(x5a62, #base[0], #t[0])
+        lmul(pnval, #base[0], #t[0])
         d[1] := WORD digit(radix)
         IF BYTE d[1] = %FF THEN EXIT FI
-        ladd(#t[0], #d[0], x5a62)
+        ladd(#t[0], #d[0], pnval)
       OD
     FI
   END number
@@ -152,7 +152,7 @@ GLOBAL
     n BYTE
   ENTRY
     n := s^
-    q := x5b9a
+    q := tokbuf
     IF s^ <> q^ THEN
       r := 0
       RETURN
@@ -179,13 +179,13 @@ GLOBAL
   ENTRY
     err := 0
     nextch
-    IF x5a66
-    CASE %52 %72 THEN x5a66 := %0D
-    CASE %4C %6C THEN x5a66 := %0A
-    CASE %50 %70 THEN x5a66 := %0C
-    CASE %54 %74 THEN x5a66 := %09
-    CASE %51 %71 THEN x5a66 := %27
-    CASE %25 THEN x5a66 := %25
+    IF ch
+    CASE %52 %72 THEN ch := %0D
+    CASE %4C %6C THEN ch := %0A
+    CASE %50 %70 THEN ch := %0C
+    CASE %54 %74 THEN ch := %09
+    CASE %51 %71 THEN ch := %27
+    CASE %25 THEN ch := %25
     CASE %27 THEN
       error(%0C)
       err := TRUE
@@ -195,7 +195,7 @@ GLOBAL
         nextch
         lo := digit(16)
         IF lo <> %FF THEN
-          x5a66 := hi * 16 + lo
+          ch := hi * 16 + lo
           RETURN
         FI
       FI
@@ -206,14 +206,14 @@ GLOBAL
 
   addch PROCEDURE
   ENTRY
-    IF x5b9a^ = 128 - 1 THEN
+    IF tokbuf^ = 128 - 1 THEN
       error(%E6)
-      x5b9a^ := 0
-      x5c8a := PB (WORD x5b9a + 1)
+      tokbuf^ := 0
+      tokend := PB (WORD tokbuf + 1)
     ELSE
-      x5c8a^ := x5a66
-      x5b9a^ += 1
-      x5c8a := INC x5c8a
+      tokend^ := ch
+      tokbuf^ += 1
+      tokend := INC tokend
     FI
   END addch
   oplookup PROCEDURE (t PB, x BYTE) RETURNS (k BYTE)
@@ -241,34 +241,34 @@ GLOBAL
   isxx PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 0
-    IF x5a24 <> 0 ANDIF (x5a4f = 0 ORIF x5a08 = %B6) THEN r := TRUE FI
+    IF x5a24 <> 0 ANDIF (x5a4f = 0 ORIF tkind = %B6) THEN r := TRUE FI
   END isxx
 
   tokinfo PROCEDURE
   ENTRY
-    x58f4 := symaddr(x5a5e)
-    x5a11 := x58f4^.kind
-    IF x5a11 > %65 ANDIF x5a11 <= %82 THEN
-      x5a10 := kcls[x5a11 - %65]
+    symp := symaddr(nsym)
+    nkind := symp^.kind
+    IF nkind > %65 ANDIF nkind <= %82 THEN
+      ncls := kcls[nkind - %65]
     ELSE
-      x5a10 := %50
+      ncls := %50
     FI
-    x5a12 := x58f4^.f1
-    x5a14 := x58f4^.f2
-    x5a16 := x58f4^.f4
+    nattr := symp^.attr
+    nvalhi := symp^.vhi
+    nval := symp^.vlo
   END tokinfo
 
   ident PROCEDURE
   ENTRY
     badch
-    x5a5e := lookup(x5b9a)
+    nsym := lookup(tokbuf)
     tokinfo
-    IF x5a11
-    CASE %50 THEN x5a11 := BYTE x5a16
+    IF nkind
+    CASE %50 THEN nkind := BYTE nval
     CASE %6C %70 %72 %6A THEN
-      x58f4 := symaddr(x5a5e)
-      x5a5e := x58f4^.f4
-      x58f4 := symaddr(x5a5e)
+      symp := symaddr(nsym)
+      nsym := symp^.vlo
+      symp := symaddr(nsym)
     FI
   END ident
 
@@ -276,7 +276,7 @@ GLOBAL
   ENTRY
     n := 0
     DO
-      IF cls[x5a66]
+      IF cls[ch]
       CASE 6 7 9 THEN n += 1
       CASE 8 THEN
       ELSE EXIT
@@ -290,12 +290,12 @@ GLOBAL
   ENTRY
     DO
       nextch
-      IF x5a66 = %0D THEN x5a5c += 1 FI
-      IF x5a66 = %7F THEN
+      IF ch = %0D THEN nlseen += 1 FI
+      IF ch = %7F THEN
         warn(%C7)
         EXIT
       FI
-      IF x5a66 = c THEN EXIT FI
+      IF ch = c THEN EXIT FI
     OD
   END skipto
   gettok PROCEDURE
@@ -307,15 +307,15 @@ GLOBAL
     len WORD
   ENTRY
     dummy1
-    x5b9a^ := 0
-    x5c8a := PB (WORD x5b9a + 1)
+    tokbuf^ := 0
+    tokend := PB (WORD tokbuf + 1)
     DO
-      IF cls[x5a66]
+      IF cls[ch]
       CASE 4 THEN
-        IF x5a66 = %21 THEN
+        IF ch = %21 THEN
           skipto(%21)
         ELSE
-          IF x5a66 = %0D THEN x5a5c += 1 FI
+          IF ch = %0D THEN nlseen += 1 FI
         FI
         nextch
       CASE 7 6 THEN
@@ -323,39 +323,39 @@ GLOBAL
         ident
         EXIT
       CASE 5 THEN
-        c := x5a66
+        c := ch
         addch
         nextch
-        IF c = %24 ANDIF cls[x5a66] >= 6 THEN
-          c := x5a66
+        IF c = %24 ANDIF cls[ch] >= 6 THEN
+          c := ch
           n := alnum
           IF cls[c]
           CASE 6 7 9 THEN
             ident
-            IF x5a10 <> %50 ORIF x5a11 <> %53 THEN x5c8c := %64 FI
+            IF ncls <> %50 ORIF nkind <> %53 THEN tokwarn := %64 FI
             EXIT
           CASE 8 THEN
-            IF n <> 0 ORIF isxx = 0 THEN x5c8c := %64 FI
+            IF n <> 0 ORIF isxx = 0 THEN tokwarn := %64 FI
             ident
-            IF x5a10 <> %54 THEN EXIT FI
-            x58f4 := symaddr(x5a5e)
-            x58f4^.f4 := 0
+            IF ncls <> %54 THEN EXIT FI
+            symp := symaddr(nsym)
+            symp^.vlo := 0
             x5a4f := TRUE
-            extdecl(x5a5e)
+            extdecl(nsym)
             x5a4f := 0
-            x58f4 := symaddr(x5a5e)
-            x5a5e := x58f4^.f4
+            symp := symaddr(nsym)
+            nsym := symp^.vlo
             tokinfo
             EXIT
           FI
         FI
-        IF cls[x5a66] = 5 THEN
+        IF cls[ch] = 5 THEN
           addch
-          x5a11 := oplookup(x5d66, 0)
-          IF x5a11 <> %FF THEN
-            IF x5a11 = %9D THEN
-              x5b9a^ := 0
-              x5c8a := PB (WORD x5b9a + 1)
+          nkind := oplookup(pops2, 0)
+          IF nkind <> %FF THEN
+            IF nkind = %9D THEN
+              tokbuf^ := 0
+              tokend := PB (WORD tokbuf + 1)
               skipto(%0D)
               nextch
               REPEAT
@@ -364,41 +364,41 @@ GLOBAL
               EXIT
             FI
           ELSE
-            x5c8a := DEC x5c8a
-            x5b9a^ -= 1
+            tokend := DEC tokend
+            tokbuf^ -= 1
           FI
         FI
-        x5a11 := oplookup(x5d64, 0)
-        x5a16 := WORD x5a11
-        IF x5a11 <> %FF THEN EXIT FI
+        nkind := oplookup(pops1, 0)
+        nval := WORD nkind
+        IF nkind <> %FF THEN EXIT FI
         error(%0B)
         nextch
       CASE 8 THEN
-        x5a11 := %67
+        nkind := %67
         number(10)
         EXIT
       CASE 3 THEN
-        x5a11 := %67
+        nkind := %67
         nextch
-        IF x5a66 <> %28 THEN
+        IF ch <> %28 THEN
           number(16)
           EXIT
         FI
         nextch
         number(16)
-        IF x5a66 <> %29 THEN error(%28) FI
-        IF x5a16 > 16 THEN error(%0A) FI
+        IF ch <> %29 THEN error(%28) FI
+        IF nval > 16 THEN error(%0A) FI
         nextch
-        number(BYTE x5a16)
+        number(BYTE nval)
         EXIT
       CASE 2 THEN
         n := 0
         DO
           IF n = 0 THEN nextch FI
-          IF x5a66
+          IF ch
           CASE %27 THEN EXIT
           CASE %25 THEN n := escape
-          CASE %0D THEN x5a5c += 1
+          CASE %0D THEN nlseen += 1
           CASE %7F THEN
             warn(%C7)
             EXIT
@@ -407,19 +407,19 @@ GLOBAL
           FI
           addch
         OD
-        x5a11 := %68
+        nkind := %68
         nextch
         badch
-        x5a14 := 0
-        x5a16 := 0
-        len := WORD x5b9a^
+        nvalhi := 0
+        nval := 0
+        len := WORD tokbuf^
         IF len = 0 THEN
           error(%0E)
           EXIT
         FI
         IF len > 4 THEN len := 4 FI
-        p := PB (4 - len + WORD #x5a14)
-        q := x5b9a
+        p := PB (4 - len + WORD #nvalhi)
+        q := tokbuf
         DO
           q := INC q
           p^ := q^
@@ -428,51 +428,51 @@ GLOBAL
           p := INC p
         OD
         IF HILO <> 1 THEN
-          x5a14 := x5a14 / 256 + x5a14 * 256
-          x5a16 := x5a16 / 256 + x5a16 * 256
+          nvalhi := nvalhi / 256 + nvalhi * 256
+          nval := nval / 256 + nval * 256
         FI
         EXIT
       CASE 1 THEN
-        x5a11 := %7D
+        nkind := %7D
         EXIT
       ELSE
         warn(%0F)
         nextch
       FI
     OD
-    IF x5a11 > %65 ANDIF x5a11 <= %82 THEN
-      x5a10 := kcls[x5a11 - %65]
+    IF nkind > %65 ANDIF nkind <= %82 THEN
+      ncls := kcls[nkind - %65]
     ELSE
-      x5a10 := %50
+      ncls := %50
     FI
   END gettok
   advance PROCEDURE
   ENTRY
-    x5a22 := x5a5e
-    x5a07 := x5a10
-    x5a08 := x5a11
-    x5a09 := x5a12
-    IF x5a0a AND 2 <> 0 THEN x5a0a := 1 ELSE x5a0a := 0 FI
-    x5a0c := x5a14
-    x5a0e := x5a16
-    x5a32 := x5a32 + x5a5c
-    x5a5c := 0
-    x5a5e := 0
-    IF x5c8c <> 0 THEN
-      warn(x5c8c)
-      x5c8c := 0
+    tsym := nsym
+    tcls := ncls
+    tkind := nkind
+    tattr := nattr
+    IF nlflags AND 2 <> 0 THEN nlflags := 1 ELSE nlflags := 0 FI
+    tvalhi := nvalhi
+    tval := nval
+    nlpend := nlpend + nlseen
+    nlseen := 0
+    nsym := 0
+    IF tokwarn <> 0 THEN
+      warn(tokwarn)
+      tokwarn := 0
     FI
     gettok
-    IF x5a5c <> 0 THEN x5a0a := x5a0a OR 2 FI
+    IF nlseen <> 0 THEN nlflags := nlflags OR 2 FI
   END advance
 
   advance2 PROCEDURE
   LOCAL
     f BYTE
   ENTRY
-    f := x5a0a AND 1
+    f := nlflags AND 1
     advance
     advance
-    x5a0a := x5a0a OR f
+    nlflags := nlflags OR f
   END advance2
 END scan

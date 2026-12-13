@@ -13,7 +13,7 @@ CONSTANT
 TYPE
   LW ARRAY [2 WORD]
   PLW ^LW
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
   PREC ^REC
@@ -54,16 +54,16 @@ EXTERNAL
   advance2 PROCEDURE
   getsym PROCEDURE RETURNS (WORD)
   freesym PROCEDURE (WORD)
-  x58f4 PSYM
-  x5a22 WORD
+  symp PSYM
+  tsym WORD
   x5a24 WORD
   x5a2a BYTE
   x5b12 BYTE
   x6169 BYTE
   sects ARRAY [15 SECT]
-  x5a07 BYTE
-  x5a08 BYTE
-  x5a11 BYTE
+  tcls BYTE
+  tkind BYTE
+  nkind BYTE
   x5a2e BYTE
   x5a42 WORD
   x5a44 WORD
@@ -94,42 +94,42 @@ GLOBAL
   ENTRY
     IF x5a7b = %FF THEN warn(%42) FI
     advance
-    IF x5a08 <> %8B THEN warn(%2B) FI
+    IF tkind <> %8B THEN warn(%2B) FI
     advance
     cur := 0
     DO
       prev := cur
       ok := evalbuf(#v)
       IF ok = %FF THEN
-        IF x5a08 = %87 ANDIF x5a65 <> %FF THEN
+        IF tkind = %87 ANDIF x5a65 <> %FF THEN
           x5a7b := TRUE
           x5a65 := TRUE
           advance
           v[1] := 0
         ELSE
-          IF x5a08 = %87 THEN warn(%3F) FI
-          IF x5a07 = %54 THEN warn(%32) FI
+          IF tkind = %87 THEN warn(%3F) FI
+          IF tcls = %54 THEN warn(%32) FI
           IF cur <> 0 THEN EXIT FI
           v[1] := 0
           warn(%41)
-          IF x5a08 <> %8C ANDIF x5a11 <> %8C THEN advance FI
+          IF tkind <> %8C ANDIF nkind <> %8C THEN advance FI
         FI
       FI
       cur := newsym
       p := symaddr(cur)
       p^.kind := %7A
-      p^.f1 := 0
-      p^.f2 := v[1]
-      p^.f4 := prev
+      p^.attr := 0
+      p^.vhi := v[1]
+      p^.vlo := prev
     OD
     prev := 0
     v[1] := 1
     DO
-      dim := p^.f2
+      dim := p^.vhi
       v[1] := v[1] * dim
-      p^.f2 := v[1]
-      nx := p^.f4
-      p^.f4 := prev
+      p^.vhi := v[1]
+      nx := p^.vlo
+      p^.vlo := prev
       prev := cur
       cur := nx
       IF cur = 0 THEN EXIT FI
@@ -140,10 +140,10 @@ GLOBAL
     advance
     p := symaddr(t)
     p^.kind := %76
-    p^.f1 := 0
-    p^.f2 := et
-    p^.f4 := prev
-    IF x5a08 <> %8C THEN warn(%2A) FI
+    p^.attr := 0
+    p^.vhi := et
+    p^.vlo := prev
+    IF tkind <> %8C THEN warn(%2A) FI
   END arraytype
 
   rectype PROCEDURE (t WORD)
@@ -162,7 +162,7 @@ GLOBAL
   ENTRY
     IF x5a7b = %FF THEN warn(%42) FI
     advance
-    IF x5a08 <> %8B THEN warn(%2B) FI
+    IF tkind <> %8B THEN warn(%2B) FI
     advance
     off := 0
     first := names(0)
@@ -184,32 +184,32 @@ GLOBAL
         n := newsym
         p := symaddr(n)
         p^.kind := %7B
-        p^.f1 := 0
-        p^.f2 := et
-        p^.f4 := off
+        p^.attr := 0
+        p^.vhi := et
+        p^.vlo := off
         off := off + sz
         p := symaddr(cur)
-        nx := p^.f4
+        nx := p^.vlo
         IF x5a4f = %FF THEN
           old := cur
           cur := newsym
           p := symaddr(old)
-          p^.f1 := 0
+          p^.attr := 0
           p^.kind := %6A
-          p^.f2 := x5a44
-          p^.f4 := cur
+          p^.vhi := x5a44
+          p^.vlo := cur
           x5a44 := old
         FI
         p := symaddr(cur)
         p^.kind := %69
-        p^.f1 := 4
+        p^.attr := 4
         last := cur
         cur := nx
-        p^.f2 := n
+        p^.vhi := n
       OD
       cur := names(0)
       p := symaddr(last)
-      p^.f4 := cur
+      p^.vlo := cur
     OD
     p := symaddr(t)
     p^.kind := %77
@@ -218,10 +218,10 @@ GLOBAL
     ELSE
       IF off AND 1 <> 0 THEN off += 1 FI
     FI
-    p^.f1 := 0
-    p^.f2 := off
-    p^.f4 := first
-    IF x5a08 <> %8C THEN warn(%2A) FI
+    p^.attr := 0
+    p^.vhi := off
+    p^.vlo := first
+    IF tkind <> %8C THEN warn(%2A) FI
   END rectype
 
   initvar PROCEDURE (t WORD)
@@ -237,20 +237,20 @@ GLOBAL
     ELSE
       p := symaddr(t)
       IF p^.kind = %78 THEN
-        initvar(p^.f4)
+        initvar(p^.vlo)
       ELSE
         IF p^.kind
         CASE %76 %77 %7E THEN
-          IF x5a08 = %8B THEN
+          IF tkind = %8B THEN
             br := TRUE
             advance
           FI
-          IF x5a08 = %8C THEN x5a2e := TRUE FI
+          IF tkind = %8C THEN x5a2e := TRUE FI
           IF p^.kind = %76 THEN initarr(t) ELSE initrec(t) FI
-          IF x5a08 <> %8C ANDIF br = %FF THEN
+          IF tkind <> %8C ANDIF br = %FF THEN
             warn(%2A)
           ELSE
-            IF x5a08 = %8C THEN
+            IF tkind = %8C THEN
               IF x5a2e = %FF THEN x5a2e := 0 FI
               IF br <> 0 THEN advance FI
             FI
@@ -270,11 +270,11 @@ GLOBAL
       p := symaddr(x5a42)
       DO
         IF p^.kind = %6B THEN
-          p^.f4 := x5a4c
-          p^.f6 := sects[x5a74].g
+          p^.vlo := x5a4c
+          p^.grp := sects[x5a74].g
           EXIT
         FI
-        p := symaddr(p^.f4)
+        p := symaddr(p^.vlo)
       OD
     FI
   END setlab
@@ -300,7 +300,7 @@ GLOBAL
       p := symaddr(list)
       IF p = NIL THEN EXIT FI
       cur := list
-      list := p^.f4
+      list := p^.vlo
       n := cur
       k := basekind(t)
       IF k
@@ -308,19 +308,19 @@ GLOBAL
         n := newsym
         p := symaddr(cur)
         IF k = %76 THEN p^.kind := %6F ELSE p^.kind := %71 FI
-        p^.f1 := 0
-        p^.f2 := t
-        p^.f4 := n
+        p^.attr := 0
+        p^.vhi := t
+        p^.vlo := n
         p := symaddr(n)
-        p^.f1 := 0
+        p^.attr := 0
       FI
       p := symaddr(n)
       p^.kind := %6B
       IF x5a7a = 8 THEN
-        p^.f1 := p^.f1 AND NOT (%10 OR %80) OR x5a7a OR 4
-        p^.f4 := tsize(t, 0)
+        p^.attr := p^.attr AND NOT (%10 OR %80) OR x5a7a OR 4
+        p^.vlo := tsize(t, 0)
         IF first = %FF THEN
-          IF p^.f4 < x61e2^.b THEN p^.f4 := x61e2^.b FI
+          IF p^.vlo < x61e2^.b THEN p^.vlo := x61e2^.b FI
           first := 0
           IF x61e2^.c <> NIL THEN x61e2 := x61e2^.c FI
         FI
@@ -336,23 +336,23 @@ GLOBAL
           IF x5a42 <> 0 THEN setlab FI
         FI
         p := symaddr(n)
-        p^.f4 := x5a4c
-        p^.f2 := WORD x5a74
-        p^.f6 := sects[x5a74].g
+        p^.vlo := x5a4c
+        p^.vhi := WORD x5a74
+        p^.grp := sects[x5a74].g
         IF isdef(n) <> 0 THEN FI
-        p^.f1 := p^.f1 AND NOT (8 OR %10 OR %80) OR 4 OR x5a7a OR x5a52
+        p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR x5a7a OR x5a52
         IF x5a4f = %FF THEN
           p := symaddr(cur)
           kind := p^.kind
-          f2v := p^.f2
-          f4v := p^.f4
-          f1v := p^.f1
+          f2v := p^.vhi
+          f4v := p^.vlo
+          f1v := p^.attr
           n2 := newsym
           p := symaddr(n2)
           p^.kind := kind
-          p^.f2 := f2v
-          p^.f4 := f4v
-          p^.f1 := f1v
+          p^.vhi := f2v
+          p^.vlo := f4v
+          p^.attr := f1v
           p := symaddr(cur)
           IF kind
           CASE %6F THEN p^.kind := %70
@@ -360,9 +360,9 @@ GLOBAL
           ELSE
             p^.kind := %6C
           FI
-          p^.f4 := n2
-          p^.f1 := 0
-          p^.f2 := x5a44
+          p^.vlo := n2
+          p^.attr := 0
+          p^.vhi := x5a44
           x5a44 := cur
         FI
         initvar(t)
@@ -376,19 +376,19 @@ GLOBAL
   ENTRY
     t := typespec
     advance
-    IF x5a08 = %97 THEN
-      IF x5a11 = %68 ANDIF (x5a7b = %FF ORIF x5b12 > 4) THEN
+    IF tkind = %97 THEN
+      IF nkind = %68 ANDIF (x5a7b = %FF ORIF x5b12 > 4) THEN
         x5a58 := 4
         declare(list, t)
       ELSE
         advance
-        IF x5a08 = %8B THEN
+        IF tkind = %8B THEN
           x5a58 := 2
           IF t
           CASE %73 %74 %75 THEN
             advance
             declare(list, t)
-            IF x5a08 = %8C THEN advance FI
+            IF tkind = %8C THEN advance FI
           ELSE
             declare(list, t)
           FI
@@ -414,17 +414,17 @@ GLOBAL
 
   procdef PROCEDURE (n WORD)
   ENTRY
-    x58f4 := symaddr(n)
-    IF x58f4 = NIL ORIF x58f4^.f4 <> 0 ORIF (x5a24 <> 0 ANDIF x5a7a <> 8) THEN
+    symp := symaddr(n)
+    IF symp = NIL ORIF symp^.vlo <> 0 ORIF (x5a24 <> 0 ANDIF x5a7a <> 8) THEN
       warn(%46)
       advance
       RETURN
     FI
     IF isdef(n) <> 0 THEN FI
     IF x5a7a = 8 THEN
-      x58f4^.kind := %6B
-      x58f4^.f1 := x58f4^.f1 AND NOT (%10 OR %80) OR 8 OR 4
-      x58f4^.f4 := 0
+      symp^.kind := %6B
+      symp^.attr := symp^.attr AND NOT (%10 OR %80) OR 8 OR 4
+      symp^.vlo := 0
       advance
       RETURN
     FI
@@ -432,7 +432,7 @@ GLOBAL
     advance
     DO
       locals
-      IF x5a08
+      IF tkind
       CASE %A8 THEN EXIT
       CASE %B6 THEN
         datasect(0)
@@ -447,31 +447,31 @@ GLOBAL
       FI
     OD
     DO
-      IF x5a08 <> %53 THEN EXIT FI
+      IF tkind <> %53 THEN EXIT FI
       directive
     OD
     x5a4c := p312a(x5a4c, %74)
     outpc
-    x58f4 := symaddr(n)
-    IF x58f4^.f1 AND 4 = 0 THEN
-      x58f4^.kind := %6B
-      x58f4^.f1 := x58f4^.f1 AND NOT (%10 OR 8 OR %80) OR x5a7a OR 4 OR (x5a52 AND 1)
-      x58f4^.f2 := WORD x5a74
-      x58f4^.f4 := x5a4c
-      x58f4^.f6 := sects[x5a74].g
+    symp := symaddr(n)
+    IF symp^.attr AND 4 = 0 THEN
+      symp^.kind := %6B
+      symp^.attr := symp^.attr AND NOT (%10 OR 8 OR %80) OR x5a7a OR 4 OR (x5a52 AND 1)
+      symp^.vhi := WORD x5a74
+      symp^.vlo := x5a4c
+      symp^.grp := sects[x5a74].g
     FI
     IF sects[x5a74].g > %AF THEN jumpopt(x5a74) FI
     DO
-      IF x5a08 = %A8 ORIF x5a08 = %7D THEN EXIT FI
+      IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
       line
     OD
     x5a24 := 0
-    IF x5a08 = %A8 THEN
+    IF tkind = %A8 THEN
       lines
       outpc
       advance
-      IF x5a07 = %52 ORIF x5a07 = %54 THEN
-        IF n <> x5a22 THEN error(4) FI
+      IF tcls = %52 ORIF tcls = %54 THEN
+        IF n <> tsym THEN error(4) FI
       ELSE
         error(%48)
       FI
@@ -497,28 +497,28 @@ GLOBAL
       p := symaddr(list)
       IF p = NIL THEN EXIT FI
       cur := list
-      list := p^.f4
+      list := p^.vlo
       IF x61e2^.a = cur THEN
-        p^.f4 := x61e2^.b
+        p^.vlo := x61e2^.b
         IF x61e2^.c <> NIL THEN x61e2 := x61e2^.c FI
       ELSE
-        p^.f4 := 0
+        p^.vlo := 0
       FI
       IF isdef(cur) = %FF THEN REPEAT FI
-      p^.f1 := p^.f1 AND NOT (8 OR %10 OR %80) OR x5a7a OR x5a52
+      p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR x5a7a OR x5a52
       p^.kind := %6B
       IF x5a4f = %FF THEN
         p := symaddr(cur)
-        f1v := p^.f1
+        f1v := p^.attr
         n := newsym
         p := symaddr(n)
         p^.kind := %6B
-        p^.f1 := f1v
+        p^.attr := f1v
         p := symaddr(cur)
         p^.kind := %6C
-        p^.f1 := 0
-        p^.f4 := n
-        p^.f2 := x5a44
+        p^.attr := 0
+        p^.vlo := n
+        p^.vhi := x5a44
         x5a44 := cur
       FI
     OD
@@ -530,7 +530,7 @@ GLOBAL
     n WORD
   ENTRY
     DO
-      IF x5a08
+      IF tkind
       CASE %52 THEN
         datastmt
         x5a42 := 0
@@ -539,7 +539,7 @@ GLOBAL
         directive
         x5a42 := 0
       ELSE
-        IF x5a11 = %91 THEN
+        IF nkind = %91 THEN
           deflabel
           advance2
         ELSE
@@ -547,7 +547,7 @@ GLOBAL
           n := names(x5a7a)
           x6169 := 0
           x61e2 := #recs[0]
-          IF x5a08
+          IF tkind
           CASE %B3 %D5 %BA %B4 %AC THEN
             IF n = 0 THEN
               IF x5a4f <> 0 THEN EXIT FI

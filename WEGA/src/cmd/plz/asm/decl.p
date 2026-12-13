@@ -13,7 +13,7 @@ TYPE
   PB ^BYTE
   LW ARRAY [2 WORD]
   PLW ^LW
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   PREC ^REC
   REC RECORD [a WORD b WORD c PREC]
@@ -30,13 +30,13 @@ EXTERNAL
   evalbuf PROCEDURE (PLW) RETURNS (BYTE)
   iscond PROCEDURE RETURNS (BYTE)
   directive PROCEDURE
-  x58f4 PSYM
-  x5a07 BYTE
-  x5a08 BYTE
-  x5a09 BYTE
-  x5a0c WORD
-  x5a0e WORD
-  x5a22 WORD
+  symp PSYM
+  tcls BYTE
+  tkind BYTE
+  tattr BYTE
+  tvalhi WORD
+  tval WORD
+  tsym WORD
   x5a4f BYTE
 
 GLOBAL
@@ -58,18 +58,18 @@ GLOBAL
 
   clrsym PROCEDURE (n WORD)
   ENTRY
-    x58f4 := symaddr(n)
-    x58f4^.kind := %79
-    x58f4^.f4 := 0
-    x58f4^.f1 := 0
-    x58f4^.f2 := 0
+    symp := symaddr(n)
+    symp^.kind := %79
+    symp^.vlo := 0
+    symp^.attr := 0
+    symp^.vhi := 0
   END clrsym
 
   getsym PROCEDURE RETURNS (n WORD)
   ENTRY
     IF x61e4 <> 0 THEN
       n := x61e4
-      x61e4 := symaddr(n)^.f4
+      x61e4 := symaddr(n)^.vlo
     ELSE
       n := newsym
     FI
@@ -78,7 +78,7 @@ GLOBAL
 
   freesym PROCEDURE (n WORD)
   ENTRY
-    symaddr(n)^.f4 := x61e4
+    symaddr(n)^.vlo := x61e4
     x61e4 := n
   END freesym
 
@@ -90,12 +90,12 @@ GLOBAL
     f := 0
     IF p^.kind
     CASE %6C %6B %79 %66 THEN
-      IF p^.f1 AND 4 <> 0 THEN
+      IF p^.attr AND 4 <> 0 THEN
       ELSE
         RETURN
       FI
     FI
-    f := p^.f1
+    f := p^.attr
   END flagsof
 
   isdef PROCEDURE (n WORD) RETURNS (r BYTE)
@@ -113,12 +113,12 @@ GLOBAL
     f BYTE
   ENTRY
     r := n
-    x58f4 := symaddr(n)
+    symp := symaddr(n)
     DO
-      IF x58f4^.kind
+      IF symp^.kind
       CASE %71 %6F %6E THEN
-        n := x58f4^.f4
-        x58f4 := symaddr(n)
+        n := symp^.vlo
+        symp := symaddr(n)
       ELSE
         EXIT
       FI
@@ -131,15 +131,15 @@ GLOBAL
       FI
       IF m
       CASE %10 %80 %08 THEN
-        x58f4 := symaddr(n)
-        IF x58f4^.f1 AND 8 <> 0 THEN
+        symp := symaddr(n)
+        IF symp^.attr AND 8 <> 0 THEN
           x61e2^.c := newrec
           IF x61e2^.c = NIL THEN
             error(%F2)
           ELSE
             x61e2 := x61e2^.c
             x61e2^.a := r
-            x61e2^.b := x58f4^.f4
+            x61e2^.b := symp^.vlo
             x61e2^.c := NIL
           FI
           clrsym(r)
@@ -154,17 +154,17 @@ GLOBAL
   hidden PROCEDURE
   ENTRY
     IF x5a4f <> 0 THEN
-      x58f4 := symaddr(x5a22)
-      IF x58f4^.kind
+      symp := symaddr(tsym)
+      IF symp^.kind
       CASE %6B %6F %71 %6E THEN
-        x58f4^.f1 := x58f4^.f1 OR %40
-        x5a22 := lookup(#x58f4^.len)
-        x58f4 := symaddr(x5a22)
-        x5a08 := %79
-        x5a07 := %54
-        x5a09 := x58f4^.f1
-        x5a0c := x58f4^.f2
-        x5a0e := x58f4^.f4
+        symp^.attr := symp^.attr OR %40
+        tsym := lookup(#symp^.len)
+        symp := symaddr(tsym)
+        tkind := %79
+        tcls := %54
+        tattr := symp^.attr
+        tvalhi := symp^.vhi
+        tval := symp^.vlo
       FI
     FI
   END hidden
@@ -176,35 +176,35 @@ GLOBAL
     list := 0
     DO
       IF x5a4f <> 0 THEN hidden FI
-      IF x5a07
+      IF tcls
       CASE %54 %52 %51 THEN
-        IF x5a08 = %67 ORIF x5a08 = %68 THEN
+        IF tkind = %67 ORIF tkind = %68 THEN
           error(%64)
           EXIT
         FI
-        x5a22 := deref(x5a22, m)
+        tsym := deref(tsym, m)
       ELSE
         EXIT
       FI
-      x58f4 := symaddr(x5a22)
-      IF x58f4 = NIL THEN
+      symp := symaddr(tsym)
+      IF symp = NIL THEN
         error(%64)
         EXIT
       FI
-      x58f4^.f4 := list
-      x58f4^.f1 := x58f4^.f1 OR 4
-      list := x5a22
+      symp^.vlo := list
+      symp^.attr := symp^.attr OR 4
+      list := tsym
       advance
     OD
     r := 0
     x6168 := TRUE
     DO
       IF list = 0 THEN EXIT FI
-      x58f4 := symaddr(list)
+      symp := symaddr(list)
       t := list
-      list := x58f4^.f4
-      x58f4^.f4 := r
-      x58f4^.f1 := x58f4^.f1 XOR 4
+      list := symp^.vlo
+      symp^.vlo := r
+      symp^.attr := symp^.attr XOR 4
       r := t
     OD
   END names
@@ -217,44 +217,44 @@ GLOBAL
   ENTRY
     DO
       lines
-      IF x5a07 = %50 THEN
-        IF x5a08 <> %53 ORIF iscond <> 0 THEN EXIT FI
+      IF tcls = %50 THEN
+        IF tkind <> %53 ORIF iscond <> 0 THEN EXIT FI
         directive
       ELSE
-        IF isdef(x5a22) <> 0 THEN
+        IF isdef(tsym) <> 0 THEN
           skip1
           EXIT
         FI
-        n := x5a22
+        n := tsym
         advance
-        IF x5a08 <> %97 THEN
+        IF tkind <> %97 THEN
           error(%2C)
           EXIT
         FI
         advance
-        IF x5a07 = %50 THEN
-          IF x5a08
+        IF tcls = %50 THEN
+          IF tkind
           CASE %89 %85 %86 %AA %CA %94 THEN
           ELSE
-            x58f4 := symaddr(n)
-            x58f4^.kind := x5a08
-            x58f4^.f1 := x5a09
-            x58f4^.f2 := x5a0c
-            x58f4^.f4 := x5a0e
+            symp := symaddr(n)
+            symp^.kind := tkind
+            symp^.attr := tattr
+            symp^.vhi := tvalhi
+            symp^.vlo := tval
             advance
             REPEAT
           FI
         FI
-        x58f4 := symaddr(n)
-        x58f4^.kind := %66
-        x58f4^.f1 := 4
+        symp := symaddr(n)
+        symp^.kind := %66
+        symp^.attr := 4
         ok := evalbuf(#v)
-        x58f4 := symaddr(n)
+        symp := symaddr(n)
         IF ok = 1 THEN
-          x58f4^.f2 := v[0]
-          x58f4^.f4 := v[1]
+          symp^.vhi := v[0]
+          symp^.vlo := v[1]
         ELSE
-          x58f4^.f1 := 0
+          symp^.attr := 0
           error(%70)
         FI
       FI

@@ -12,7 +12,7 @@ CONSTANT
 
 TYPE
   PB ^BYTE
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
 
@@ -40,12 +40,12 @@ EXTERNAL
   lines PROCEDURE
   expr0 PROCEDURE RETURNS (BYTE)
   sects ARRAY [15 SECT]
-  x58f4 PSYM
-  x5a07 BYTE
-  x5a08 BYTE
-  x5a0e WORD
-  x5a11 BYTE
-  x5a22 WORD
+  symp PSYM
+  tcls BYTE
+  tkind BYTE
+  tval WORD
+  nkind BYTE
+  tsym WORD
   x5a2e BYTE
   x5a34 WORD
   x5a4c WORD
@@ -71,7 +71,7 @@ GLOBAL
     CASE %73 %74 %75 THEN k := BYTE t
     ELSE
       p := symaddr(t)
-      IF p^.kind <> %78 THEN k := p^.kind ELSE k := basekind(p^.f4) FI
+      IF p^.kind <> %78 THEN k := p^.kind ELSE k := basekind(p^.vlo) FI
     FI
   END basekind
 
@@ -84,10 +84,10 @@ GLOBAL
     ELSE
       p := symaddr(t)
       IF p^.kind
-      CASE %78 THEN k := basetype2(p^.f4)
+      CASE %78 THEN k := basetype2(p^.vlo)
       CASE %77 THEN k := %77
       CASE %7E THEN k := %73
-      CASE %76 THEN k := basetype2(p^.f2)
+      CASE %76 THEN k := basetype2(p^.vhi)
       ELSE
         error(%FF)
       FI
@@ -99,9 +99,9 @@ GLOBAL
     n WORD
   ENTRY
     t := %73
-    IF x5a07
+    IF tcls
     CASE %50 THEN
-      IF x5a08
+      IF tkind
       CASE %AC THEN t := %73
       CASE %B3 THEN t := %74
       CASE %D5 THEN t := %75
@@ -117,8 +117,8 @@ GLOBAL
         warn(%3C)
       FI
     CASE %53 THEN
-      IF x5a08
-      CASE %78 THEN t := x5a22
+      IF tkind
+      CASE %78 THEN t := tsym
       ELSE
       FI
     ELSE
@@ -134,27 +134,27 @@ GLOBAL
   ENTRY
     x5a65 := TRUE
     DO
-      IF x5a07 <> %54 THEN
-        IF x5a08 = %53 ANDIF iscond = 0 THEN
+      IF tcls <> %54 THEN
+        IF tkind = %53 ANDIF iscond = 0 THEN
           directive
           REPEAT
         FI
-        IF x5a08 = %97 THEN
+        IF tkind = %97 THEN
           warn(%52)
           advance
         FI
         x5a65 := 0
         EXIT
       FI
-      n := x5a22
+      n := tsym
       advance
       et := typespec
       sz := tsize(et, 0)
-      x58f4 := symaddr(n)
-      x58f4^.kind := %78
-      x58f4^.f1 := 4
-      x58f4^.f2 := sz
-      x58f4^.f4 := et
+      symp := symaddr(n)
+      symp^.kind := %78
+      symp^.attr := 4
+      symp^.vhi := sz
+      symp^.vlo := et
       advance
     OD
   END typedecls
@@ -230,7 +230,7 @@ GLOBAL
     ok BYTE
   ENTRY
     ok := 1
-    IF x5a08 = %96 ORIF x5a2e <> 0 THEN
+    IF tkind = %96 ORIF x5a2e <> 0 THEN
       alignto(t)
       addpc(size)
       outpc
@@ -283,17 +283,17 @@ GLOBAL
   ENTRY
     p := symaddr(t)
     IF x5a58 = 1 THEN
-      addpc(p^.f2)
+      addpc(p^.vhi)
     ELSE
-      m := p^.f4
-      stop := p^.f2 + x5a4c
+      m := p^.vlo
+      stop := p^.vhi + x5a4c
       DO
         IF m = 0 THEN EXIT FI
         p := symaddr(m)
-        m := p^.f4
-        p := symaddr(p^.f2)
-        alignto(p^.f2)
-        initvar(p^.f2)
+        m := p^.vlo
+        p := symaddr(p^.vhi)
+        alignto(p^.vhi)
+        initvar(p^.vhi)
       OD
       IF stop <> x5a4c THEN alignto(%74) FI
     FI

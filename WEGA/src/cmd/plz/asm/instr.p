@@ -12,7 +12,7 @@ CONSTANT
 
 TYPE
   PB ^BYTE
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   OPE RECORD [a WORD form cl BYTE]
   PAIR ARRAY [2 BYTE]
@@ -43,14 +43,14 @@ EXTERNAL
   datastmt PROCEDURE
   x5a79 BYTE
   delb PROCEDURE
-  x5a11 BYTE
-  x5a09 BYTE
+  nkind BYTE
+  tattr BYTE
   x5a18 BYTE
   x5a6a BYTE
   sects ARRAY [15 SECT]
-  x5a08 BYTE
-  x5a0e WORD
-  x5a22 WORD
+  tkind BYTE
+  tval WORD
+  tsym WORD
   x5a42 WORD
   x5a46 WORD
   x5a52 BYTE
@@ -123,8 +123,8 @@ GLOBAL
       x5b98^ := 0
       x5b98 := INC x5b98
     OD
-    base := p^.f4
-    cnt := p^.f2
+    base := p^.vlo
+    cnt := p^.vhi
     i := 0
     DO
       IF i >= cnt THEN
@@ -171,7 +171,7 @@ GLOBAL
     n WORD
     m BYTE
   ENTRY
-    n := x5a22
+    n := tsym
     p := symaddr(n)
     DO
       IF p^.kind
@@ -180,7 +180,7 @@ GLOBAL
         error(%63)
         RETURN
       CASE %6C THEN
-        n := p^.f4
+        n := p^.vlo
         p := symaddr(n)
       CASE %79 THEN
         p^.kind := %6B
@@ -195,15 +195,15 @@ GLOBAL
     IF x5a42 <> 0 THEN
       p := symaddr(x5a42)
       p^.kind := %6E
-      p^.f4 := n
+      p^.vlo := n
     FI
     p := symaddr(n)
-    p^.f2 := WORD x5a74
-    p^.f4 := x5a4c
-    p^.f6 := sects[x5a74].g
-    p^.f1 := p^.f1 OR 4 OR x5a52
+    p^.vhi := WORD x5a74
+    p^.vlo := x5a4c
+    p^.grp := sects[x5a74].g
+    p^.attr := p^.attr OR 4 OR x5a52
     m := %10 OR 8
-    IF p^.f1 AND m = 0 THEN p^.f1 := p^.f1 OR %80 FI
+    IF p^.attr AND m = 0 THEN p^.attr := p^.attr OR %80 FI
     x5a42 := n
   END deflabel
 
@@ -213,10 +213,10 @@ GLOBAL
   ENTRY
     f := 0
     DO
-      IF BYTE x5a0e AND FALSE AND f <> 0 THEN error(%5C) FI
-      f := BYTE x5a0e OR f
+      IF BYTE tval AND FALSE AND f <> 0 THEN error(%5C) FI
+      f := BYTE tval OR f
       advance
-      IF x5a08 <> %65 THEN EXIT FI
+      IF tkind <> %65 THEN EXIT FI
     OD
     putb(%20)
     putb(f)
@@ -226,21 +226,21 @@ GLOBAL
   ENTRY
     r := 1
     advance
-    IF x5a08
+    IF tkind
     CASE %95 THEN
       IF x58c9 <> %FF THEN warn(%AA) FI
       putb(%48)
       x5ea3 := TRUE
       advance
       r := unary
-      IF x5a08 <> %95 THEN
+      IF tkind <> %95 THEN
         warn(%AB)
       ELSE
         advance
       FI
     CASE %D3 %D4 THEN
       x5b96 := PB (x5a46)
-      putb(x5a08)
+      putb(tkind)
       x5a46 := WORD x5b96
       putb(%17)
       advance
@@ -255,13 +255,13 @@ GLOBAL
     r := 1
     pname(0)
     advance
-    IF x5a08 = %89 ANDIF (x5a11 = %54 ORIF x5a11 = %8E) THEN
+    IF tkind = %89 ANDIF (nkind = %54 ORIF nkind = %8E) THEN
       IF x58c9 = %FF ANDIF x5ea6 <> %55 THEN warn(%5C) FI
       delb
       x5a46 := WORD x5b96
       putb(%17)
       advance
-      IF x5a08 = %54 THEN
+      IF tkind = %54 THEN
         pname(%FF)
         advance
         putc2(%46)
@@ -270,7 +270,7 @@ GLOBAL
         r := unary
         IF r <> 0 THEN putc2(%45) FI
       FI
-      IF x5a08 <> %8A THEN
+      IF tkind <> %8A THEN
         error(%28)
       ELSE
         advance
@@ -291,17 +291,17 @@ GLOBAL
     putb(%17)
     x5a6a := 0
     r := 1
-    x5ea6 := x5a08
+    x5ea6 := tkind
     DO
-      IF x5a08
+      IF tkind
       CASE %8E THEN r := operand
       CASE %64 THEN
         putc2(x5ea6)
-        f := BYTE x5a0e
+        f := BYTE tval
         DO
           advance
-          IF x5a08 <> %64 THEN EXIT FI
-          f := BYTE x5a0e OR f
+          IF tkind <> %64 THEN EXIT FI
+          f := BYTE tval OR f
         OD
         putb(%20)
         putb(f)
@@ -311,21 +311,21 @@ GLOBAL
       CASE %8F THEN
         advance
         IF x58c9 = %FF THEN
-          IF x5a08 = %54 THEN
+          IF tkind = %54 THEN
             putc2(%47)
           ELSE
-            IF x5a08 = %55 THEN putc2(%41) ELSE error(%5C) FI
+            IF tkind = %55 THEN putc2(%41) ELSE error(%5C) FI
           FI
           pname(%FF)
           advance
         ELSE
-          IF x5a08 = %54 THEN
+          IF tkind = %54 THEN
             putc2(%41)
             pname(%FF)
             advance
           ELSE
             IF ALIGN = 0 THEN
-              IF x5a08 = %55 THEN
+              IF tkind = %55 THEN
                 putc2(%42)
                 pname(%FF)
                 advance
@@ -339,7 +339,7 @@ GLOBAL
           FI
         FI
       CASE %58 %5D %59 %5B %61 %62 %63 %5F %60 THEN
-        x5a18 := x5a09
+        x5a18 := tattr
         putc2(x5ea6)
         pname(0)
         advance
@@ -350,7 +350,7 @@ GLOBAL
         advance
       CASE %51 %52 %53 THEN r := 0
       ELSE
-        IF x5a08 = %95 THEN
+        IF tkind = %95 THEN
           IF x58c9 = 0 THEN warn(%AA) FI
           x5ea3 := TRUE
           putb(%48)
@@ -359,9 +359,9 @@ GLOBAL
         r := unary
         IF r <> 0 THEN
           IF x5ea3 = %FF THEN
-            IF x5a08 <> %95 THEN error(%AB) ELSE advance FI
+            IF tkind <> %95 THEN error(%AB) ELSE advance FI
           FI
-          IF x5a08 = %89 ANDIF x5a11 = %54 THEN
+          IF tkind = %89 ANDIF nkind = %54 THEN
             IF x5a6a = %FF THEN
               putb(%18)
               x5a6a := 0
@@ -372,7 +372,7 @@ GLOBAL
             pname(%FF)
             putc2(%43)
             advance
-            IF x5a08 <> %8A THEN
+            IF tkind <> %8A THEN
               error(%28)
               r := 0
             ELSE
@@ -401,11 +401,11 @@ GLOBAL
   ENTRY
     x5b96 := #buf1[0]
     x5b98 := #buf2[0]
-    n := x5a09
-    t := x5a22
-    IF x5a08 = %5E THEN
-      p := symaddr(x5a22)
-      x5ea4 := p^.f6
+    n := tattr
+    t := tsym
+    IF tkind = %5E THEN
+      p := symaddr(tsym)
+      x5ea4 := p^.grp
       x5ea5 := TRUE
     FI
     advance
@@ -422,22 +422,22 @@ GLOBAL
   LOCAL
     unused WORD
   ENTRY
-    IF x5a11 = %91 THEN
+    IF nkind = %91 THEN
       deflabel
       advance2
       RETURN
     FI
-    IF x5a08 <> %A2 THEN
+    IF tkind <> %A2 THEN
       lines
       x5a42 := 0
     FI
-    IF x5a08
+    IF tkind
     CASE %A2 THEN dob3f8
     CASE %A0 THEN ifstart
     CASE %AF THEN exitstmt
     CASE %BB THEN repeatstmt
     CASE %A8 THEN RETURN
-    CASE %DA %DB THEN jmpop(x5a08)
+    CASE %DA %DB THEN jmpop(tkind)
     CASE %51 %5E THEN instruction
     CASE %53 THEN directive
     CASE %52 THEN datastmt

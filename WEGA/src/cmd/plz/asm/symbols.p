@@ -1,7 +1,7 @@
 ! symbols.p: /bin/as 0x51a8..0x5834 (PLZ/SYS), the fourth module of the overlay of pass 1 (no data of its own but the
   select of find, 0x5e28..0x5e34): the symbol table. The names hash into hash (2039 words, open addressing, hashnum
-  steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from x57ea up to
-  x5a7e, then in the blocks the memory of getblk gives (newblk, grow, alloc). Names are guesses; names of variables of other modules
+  steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from symtop up to
+  symlim, then in the blocks the memory of getblk gives (newblk, grow, alloc). Names are guesses; names of variables of other modules
   are placeholders (xADDR). !
 
 symbols MODULE
@@ -16,7 +16,7 @@ TYPE
   WARR ARRAY [1 WORD]
   PWA ^WARR
   BLK RECORD [lim WORD tab PWA x WORD]
-  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
 
 EXTERNAL
@@ -26,14 +26,14 @@ EXTERNAL
   error PROCEDURE (BYTE)
   symovf PROCEDURE
   hash ARRAY [2039 WORD]
-  x58f4 PSYM
-  x5a4a WORD
-  x5a72 BYTE
-  x5a26 PSYM
-  x57ea WORD
+  symp PSYM
+  permend WORD
+  hidskip BYTE
+  symq PSYM
+  symtop WORD
   count WORD
   blocks ARRAY [6 BLK]
-  x5a7e WORD
+  symlim WORD
 
 GLOBAL
   newblk PROCEDURE RETURNS (n BYTE)
@@ -55,11 +55,11 @@ GLOBAL
     IF n <> 5 ANDIF blocks[n].x <> 0 THEN
       blocks[n].lim := %7FFF
       IF n = 0 THEN
-        count := x57ea
+        count := symtop
       ELSE
-        blocks[n - 1].lim := x57ea
+        blocks[n - 1].lim := symtop
       FI
-      x5a7e := (blocks[n].x - 3 * 8) / 2 + x57ea
+      symlim := (blocks[n].x - 3 * 8) / 2 + symtop
       ok := TRUE
     FI
   END grow
@@ -68,9 +68,9 @@ GLOBAL
   LOCAL
     n BYTE
   ENTRY
-    len := (x5a7e - x57ea) * 2
+    len := (symlim - symtop) * 2
     IF len > size THEN
-      p := symaddr(x57ea)
+      p := symaddr(symtop)
     ELSE
       n := newblk
       p := PSYM (blocks[n].tab)
@@ -118,16 +118,16 @@ GLOBAL
     nx WORD
     p PSYM
   ENTRY
-    r := x57ea
+    r := symtop
     len := s^ AND %7F
-    nx := (WORD len + 8 + 1) / 2 + x57ea
-    IF nx >= x5a7e ANDIF grow = 0 THEN
+    nx := (WORD len + 8 + 1) / 2 + symtop
+    IF nx >= symlim ANDIF grow = 0 THEN
       error(%E7)
       symovf
     ELSE
-      hash[h] := x57ea
-      p := symaddr(x57ea)
-      x57ea := nx
+      hash[h] := symtop
+      p := symaddr(symtop)
+      symtop := nx
       copy(s, #p^.len, WORD (len + 1))
     FI
   END enter
@@ -141,9 +141,9 @@ GLOBAL
     unused WORD
   ENTRY
     r := 0
-    x58f4 := symaddr(n)
-    IF x5a72 = %FF ANDIF x58f4^.f1 AND %40 <> 0 THEN RETURN FI
-    q := #x58f4^.len
+    symp := symaddr(n)
+    IF hidskip = %FF ANDIF symp^.attr AND %40 <> 0 THEN RETURN FI
+    q := #symp^.len
     len := s^ AND %7F
     IF q^ AND %7F <> len THEN RETURN FI
     s := INC s
@@ -156,7 +156,7 @@ GLOBAL
       c := s^
       i += 1
     FI
-    IF n < x5a4a ANDIF c >= %61 ANDIF c <= %7A THEN
+    IF n < permend ANDIF c >= %61 ANDIF c <= %7A THEN
       DO
         c := s^
         IF c >= %41 ANDIF c <= %5A THEN RETURN FI
@@ -225,12 +225,12 @@ GLOBAL
     found, h := find(s)
     IF found <> 1 THEN
       r := enter(s, h)
-      x5a26 := symaddr(r)
-      x5a26^.kind := %79
-      x5a26^.f1 := 0
-      x5a26^.f2 := 0
-      x5a26^.f4 := 0
-      x5a26^.f6 := 0
+      symq := symaddr(r)
+      symq^.kind := %79
+      symq^.attr := 0
+      symq^.vhi := 0
+      symq^.vlo := 0
+      symq^.grp := 0
     ELSE
       r := hash[h]
     FI
@@ -240,16 +240,16 @@ GLOBAL
   LOCAL
     nx WORD
   ENTRY
-    r := x57ea
-    nx := (8 + 1) / 2 + x57ea
-    IF nx >= x5a7e ANDIF grow = 0 THEN
+    r := symtop
+    nx := (8 + 1) / 2 + symtop
+    IF nx >= symlim ANDIF grow = 0 THEN
       error(%E7)
       symovf
     ELSE
-      x57ea := nx
-      x58f4 := symaddr(r)
-      x58f4^.len := 0
-      x58f4^.f6 := 0
+      symtop := nx
+      symp := symaddr(r)
+      symp^.len := 0
+      symp^.grp := 0
     FI
   END newsym
 END symbols
