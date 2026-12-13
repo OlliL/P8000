@@ -20,7 +20,7 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  p312a PROCEDURE (WORD WORD) RETURNS (WORD)
+  alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (BYTE)
   advpc PROCEDURE (WORD)
   outcw PROCEDURE (BYTE WORD)
@@ -45,7 +45,7 @@ EXTERNAL
   delb PROCEDURE
   nkind BYTE
   tattr BYTE
-  x5a18 BYTE
+  condcode BYTE
   exprrec BYTE
   sects ARRAY [15 SECT]
   tkind BYTE
@@ -145,7 +145,7 @@ GLOBAL
     cl BYTE
   ENTRY
     ix := findop(t)
-    curpc := p312a(curpc, %74)
+    curpc := alignpc(curpc, %74)
     cl := optab[ix].cl
     len := WORD clslen[cl]
     IF segmode = %FF ANDIF x5ea2 = %FF ANDIF x5ea3 = 0 ANDIF cl <> %51 ANDIF cl <> %52 THEN len += 2 FI
@@ -339,7 +339,7 @@ GLOBAL
           FI
         FI
       CASE %58 %5D %59 %5B %61 %62 %63 %5F %60 THEN
-        x5a18 := tattr
+        condcode := tattr
         putc2(x5ea6)
         pname(0)
         advance

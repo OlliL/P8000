@@ -23,8 +23,8 @@ EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   newsym PROCEDURE RETURNS (WORD)
   tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
-  isreg PROCEDURE (WORD) RETURNS (BYTE)
-  p312a PROCEDURE (WORD WORD) RETURNS (WORD)
+  needalign PROCEDURE (WORD) RETURNS (BYTE)
+  alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (BYTE)
   warn PROCEDURE (BYTE)
   advance PROCEDURE
@@ -66,9 +66,9 @@ EXTERNAL
   nkind BYTE
   x5a2e BYTE
   x5a42 WORD
-  x5a44 WORD
+  loclist WORD
   curpc WORD
-  x5a4f BYTE
+  inlocal BYTE
   absmode BYTE
   x5a58 BYTE
   x5a65 BYTE
@@ -177,9 +177,9 @@ GLOBAL
       sz := tsize(et, 0)
       DO
         IF cur = 0 THEN EXIT FI
-        IF isreg(et) <> 0 THEN
+        IF needalign(et) <> 0 THEN
           nalign += 1
-          off := p312a(off, et)
+          off := alignpc(off, et)
         FI
         n := newsym
         p := symaddr(n)
@@ -190,15 +190,15 @@ GLOBAL
         off := off + sz
         p := symaddr(cur)
         nx := p^.vlo
-        IF x5a4f = %FF THEN
+        IF inlocal = %FF THEN
           old := cur
           cur := newsym
           p := symaddr(old)
           p^.attr := 0
           p^.kind := %6A
-          p^.vhi := x5a44
+          p^.vhi := loclist
           p^.vlo := cur
-          x5a44 := old
+          loclist := old
         FI
         p := symaddr(cur)
         p^.kind := %69
@@ -329,7 +329,7 @@ GLOBAL
           skip1
         FI
       ELSE
-        curpc := p312a(curpc, t)
+        curpc := alignpc(curpc, t)
         IF x6168 = %FF ANDIF x5a7a <> 8 THEN
           outpc
           x6168 := 0
@@ -341,7 +341,7 @@ GLOBAL
         p^.grp := sects[cursect].g
         IF isdef(n) <> 0 THEN FI
         p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR x5a7a OR absmode
-        IF x5a4f = %FF THEN
+        IF inlocal = %FF THEN
           p := symaddr(cur)
           kind := p^.kind
           f2v := p^.vhi
@@ -362,8 +362,8 @@ GLOBAL
           FI
           p^.vlo := n2
           p^.attr := 0
-          p^.vhi := x5a44
-          x5a44 := cur
+          p^.vhi := loclist
+          loclist := cur
         FI
         initvar(t)
       FI
@@ -450,7 +450,7 @@ GLOBAL
       IF tkind <> %53 THEN EXIT FI
       directive
     OD
-    curpc := p312a(curpc, %74)
+    curpc := alignpc(curpc, %74)
     outpc
     symp := symaddr(n)
     IF symp^.attr AND 4 = 0 THEN
@@ -507,7 +507,7 @@ GLOBAL
       IF isdef(cur) = %FF THEN REPEAT FI
       p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR x5a7a OR absmode
       p^.kind := %6B
-      IF x5a4f = %FF THEN
+      IF inlocal = %FF THEN
         p := symaddr(cur)
         f1v := p^.attr
         n := newsym
@@ -518,8 +518,8 @@ GLOBAL
         p^.kind := %6C
         p^.attr := 0
         p^.vlo := n
-        p^.vhi := x5a44
-        x5a44 := cur
+        p^.vhi := loclist
+        loclist := cur
       FI
     OD
   END extdecl
@@ -550,7 +550,7 @@ GLOBAL
           IF tkind
           CASE %B3 %D5 %BA %B4 %AC THEN
             IF n = 0 THEN
-              IF x5a4f <> 0 THEN EXIT FI
+              IF inlocal <> 0 THEN EXIT FI
               n := getsym
               vardecl(n)
               freesym(n)
@@ -572,7 +572,7 @@ GLOBAL
             advance
           CASE %C3 THEN
             IF n = 0 THEN EXIT FI
-            IF x5a4f <> 0 THEN
+            IF inlocal <> 0 THEN
               warn(%3C)
               EXIT
             FI

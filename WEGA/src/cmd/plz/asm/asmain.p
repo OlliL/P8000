@@ -47,7 +47,7 @@ GLOBAL
   iorc BYTE
   curlu BYTE
   lflag BYTE
-  x57e6 ARRAY [4 BYTE] := [3 4 6 4]
+  jlongsz ARRAY [4 BYTE] := [3 4 6 4]
   symtop WORD := 1
   nsects BYTE := 2
   x57ed BYTE := TRUE
@@ -60,7 +60,7 @@ GLOBAL
   sects ARRAY [15 SECT] := [[0 0 0 0 0 0 0 0 %FF] ...]
   x58c8 BYTE
   segmode BYTE
-  x58ca ARRAY [4 BYTE] := [2 2 2 2]
+  jshortsz ARRAY [4 BYTE] := [2 2 2 2]
   count WORD := %FFFF
   blocks ARRAY [6 BLK] := [[%FFFF NIL 0] ...]
   symp WORD

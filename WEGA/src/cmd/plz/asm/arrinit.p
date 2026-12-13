@@ -18,7 +18,7 @@ EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   newsym PROCEDURE RETURNS (WORD)
   tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
-  p312a PROCEDURE (WORD WORD) RETURNS (WORD)
+  alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (BYTE)
   warn PROCEDURE (BYTE)
   basekind PROCEDURE (WORD) RETURNS (BYTE)
@@ -225,13 +225,13 @@ GLOBAL
       advpc(1)
       outb(%1D)
     CASE %D6 THEN
-      curpc := p312a(curpc, %74)
+      curpc := alignpc(curpc, %74)
       setlab
       outpc
       advpc(2)
       outb(%1E)
     CASE %D7 THEN
-      curpc := p312a(curpc, %75)
+      curpc := alignpc(curpc, %75)
       setlab
       outpc
       advpc(4)

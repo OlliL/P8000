@@ -39,6 +39,9 @@ EXTERNAL
   exprrec BYTE
 
 GLOBAL
+
+  ! Parses .field (or [index]) behind a record name: the offset of the field (and of the fields and elements
+    behind it); error %66 when no field name follows. !
   field PROCEDURE RETURNS (r WORD)
   LOCAL
     t WORD
@@ -60,6 +63,7 @@ GLOBAL
     FI
   END field
 
+  ! The size of the type of the name t with the selectors behind it (.field, [index]), for SIZEOF. !
   typeof PROCEDURE (t WORD) RETURNS (r WORD)
   LOCAL
     p PSYM
@@ -111,6 +115,8 @@ GLOBAL
     FI
   END typeof
 
+  ! SIZEOF: the size of a type, a variable, BYTE (1), WORD (2), LONG (4) as a long constant; of a label the
+    postfix of the size of its procedure (%CA). Warning %65 when the operand has no size. !
   sizeop PROCEDURE RETURNS (r BYTE)
   LOCAL
     n WORD
@@ -159,6 +165,9 @@ GLOBAL
     putw(n)
   END sizeop
 
+  ! Parses a primary into ibuf: + - NOT (%CB %AA), SIZEOF, $ (a new label here), ( relation ), <<segment>>offset
+    (%25, segmented), a number or string (%20 %21 %22), a name (%23; an array or record selector adds %45 and the
+    offset; the name is marked used, attr %20). Returns 0 when the token cannot start a primary. !
   primary PROCEDURE RETURNS (r BYTE)
   LOCAL
     n WORD

@@ -37,7 +37,7 @@ EXTERNAL
   tvalhi WORD
   tval WORD
   tsym WORD
-  x5a4f BYTE
+  inlocal BYTE
 
 GLOBAL
   x6168 BYTE
@@ -153,7 +153,7 @@ GLOBAL
 
   hidden PROCEDURE
   ENTRY
-    IF x5a4f <> 0 THEN
+    IF inlocal <> 0 THEN
       symp := symaddr(tsym)
       IF symp^.kind
       CASE %6B %6F %71 %6E THEN
@@ -175,7 +175,7 @@ GLOBAL
   ENTRY
     list := 0
     DO
-      IF x5a4f <> 0 THEN hidden FI
+      IF inlocal <> 0 THEN hidden FI
       IF tcls
       CASE %54 %52 %51 THEN
         IF tkind = %67 ORIF tkind = %68 THEN

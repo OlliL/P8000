@@ -37,7 +37,7 @@ EXTERNAL
   line PROCEDURE
   jumpopt PROCEDURE (BYTE)
   datasect PROCEDURE (BYTE)
-  p312a PROCEDURE (WORD WORD) RETURNS (WORD)
+  alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   x5a24 WORD
   newsym PROCEDURE RETURNS (WORD)
   jmpdir PROCEDURE (WORD BYTE)
@@ -46,10 +46,10 @@ EXTERNAL
   emitop PROCEDURE (WORD)
   skip2 PROCEDURE
   resetbuf PROCEDURE
-  x5a18 BYTE
-  x5a1c WORD
-  x5a1e WORD
-  x5a20 WORD
+  condcode BYTE
+  symcpb WORD
+  symcpl WORD
+  symcp WORD
   x5a2c WORD
   x5a42 WORD
   lastop BYTE
@@ -58,7 +58,7 @@ EXTERNAL
   ibufp PB
   opp PB
   x5a4e BYTE
-  x5a4f BYTE
+  inlocal BYTE
   x5a79 BYTE
   x5a7a BYTE
   sects ARRAY [15 SECT]
@@ -73,14 +73,14 @@ EXTERNAL
   tval WORD
   x5a1a WORD
   tsym WORD
-  x5a28 WORD
+  sechead2 WORD
   curpc WORD
   pcsent BYTE
   absmode BYTE
   x5a54 LW
   x5a5a WORD
-  x5a6c WORD
-  x5a70 WORD
+  sechead0 WORD
+  sechead1 WORD
   x5a73 BYTE
   cursect BYTE
   x5a78 BYTE
@@ -233,7 +233,7 @@ GLOBAL
       FI
       switchto(BYTE tvalhi)
       IF ALIGN = 0 THEN
-        IF tsym <> x5a6c ANDIF tsym <> x5a70 ANDIF tsym <> x5a28 THEN
+        IF tsym <> sechead0 ANDIF tsym <> sechead1 ANDIF tsym <> sechead2 THEN
           t := tval
           advance
           IF t <> tvalhi ORIF tattr AND 4 = 0 THEN warn(%B4) FI
@@ -263,13 +263,13 @@ GLOBAL
       IF ALIGN = 0 THEN
         t := tsym
         advance
-        IF tsym = x5a6c ORIF tsym = x5a70 ORIF tsym = x5a28 THEN
+        IF tsym = sechead0 ORIF tsym = sechead1 ORIF tsym = sechead2 THEN
           symp := symaddr(t)
           symp^.vlo := tvalhi
-          IF tsym = x5a6c THEN
+          IF tsym = sechead0 THEN
             kind := 0
           ELSE
-            IF tsym = x5a70 THEN kind := 2 ELSE kind := 1 FI
+            IF tsym = sechead1 THEN kind := 2 ELSE kind := 1 FI
           FI
         ELSE
           warn(%B5)
@@ -435,12 +435,12 @@ GLOBAL
         IF x5a5a = 0 THEN
           warn(%3D)
         ELSE
-          IF x5a4f <> 0 THEN
+          IF inlocal <> 0 THEN
             warn(%47)
           ELSE
             s74 := cursect
             s78 := x5a78
-            curpc := p312a(curpc, %74)
+            curpc := alignpc(curpc, %74)
             outpc
             DO
               IF tkind
@@ -566,14 +566,14 @@ GLOBAL
     s96 PB
   ENTRY
     IF op
-    CASE %57 THEN cc := x5a1c
-    CASE %48 %54 THEN cc := x5a20
+    CASE %57 THEN cc := symcpb
+    CASE %48 %54 THEN cc := symcp
     CASE %52 %40 %41 THEN
-      IF ALIGN = 0 THEN cc := x5a1c ELSE error(%21) FI
+      IF ALIGN = 0 THEN cc := symcpb ELSE error(%21) FI
     CASE %49 %55 THEN
-      IF ALIGN = 0 THEN error(%21) ELSE cc := x5a1e FI
+      IF ALIGN = 0 THEN error(%21) ELSE cc := symcpl FI
     ELSE
-      cc := x5a20
+      cc := symcp
     FI
     s96 := ibufp
     s98 := opp
@@ -608,7 +608,7 @@ GLOBAL
       ELSE
         emitop(cc)
         IF tkind <> %B1 THEN
-          x5a18 := 6
+          condcode := 6
           jmpdir(lelse, TRUE)
           ibufp := s96
           opp := s98
@@ -616,7 +616,7 @@ GLOBAL
         FI
         advance
       FI
-      x5a18 := %0E
+      condcode := %0E
       jmpdir(lend, TRUE)
       setlbl(lelse)
       DO

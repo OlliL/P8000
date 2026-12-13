@@ -31,12 +31,15 @@ EXTERNAL
   hash ARRAY [2039 WORD]
   symp PSYM
   tkind BYTE
-  x5a44 WORD
-  x5a4f BYTE
+  loclist WORD
+  inlocal BYTE
   hidskip BYTE
   tokbuf PB
 
 GLOBAL
+
+  ! The offset of [index, ...] behind a name of the array type t (index times size per dimension; error %67 when t
+    is not an array, %72 when an index is not a constant), and of the selectors behind it. !
   offset PROCEDURE (t WORD) RETURNS (r WORD)
   LOCAL
     v LW
@@ -89,6 +92,8 @@ GLOBAL
     FI
   END offset
 
+  ! At the end of a local block: every local name (the list loclist, linked by vhi) is taken out of the hash (its
+    slot freed) and the outer symbol of that name, hidden while the block was open, is visible again. !
   unhide PROCEDURE
   LOCAL
     found WORD
@@ -96,9 +101,9 @@ GLOBAL
     len BYTE
   ENTRY
     DO
-      IF x5a44 = 0 THEN EXIT FI
-      symp := symaddr(x5a44)
-      x5a44 := symp^.vhi
+      IF loclist = 0 THEN EXIT FI
+      symp := symaddr(loclist)
+      loclist := symp^.vhi
       len := (symp^.len AND %7F) + 1
       copy(#symp^.len, tokbuf, WORD len)
       found, h := find(tokbuf)
@@ -114,21 +119,23 @@ GLOBAL
     OD
   END unhide
 
+  ! The LOCAL declarations of a procedure (in the data section; inlocal set while they are read). !
   locals PROCEDURE
   ENTRY
     IF tkind = %B7 THEN
       datasect(1)
-      x5a44 := 0
-      x5a4f := TRUE
+      loclist := 0
+      inlocal := TRUE
       DO
         advance
         decls
         IF tkind <> %B7 THEN EXIT FI
       OD
-      x5a4f := 0
+      inlocal := 0
     FI
   END locals
 
+  ! Calls dostmt (a procedure of its own in the original). !
   dob3f8 PROCEDURE
   ENTRY
     dostmt

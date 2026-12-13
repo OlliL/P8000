@@ -59,14 +59,14 @@ GLOBAL
   sp BYTE := %FF
   stk ARRAY [10 ENT]
   exprst BYTE := 1
-  x5f6e WORD
+  evalp WORD
   stk2 ARRAY [10 WORD]
   sp2 BYTE := %FF
-  x5f86 WORD
-  x5f88 WORD
-  x5f8a LW
-  x5f8e PW := #x5f86
-  x5f90 PLW := #x5f8a
+  kvhi WORD
+  kvlo WORD
+  ltmp LW
+  pkv PW := #kvhi
+  pltmp PLW := #ltmp
 
 GLOBAL
 

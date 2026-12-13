@@ -45,7 +45,7 @@ EXTERNAL
   pop2 PROCEDURE
   push2 PROCEDURE (WORD)
   jumpopt PROCEDURE (BYTE)
-  x5f86 WORD
+  kvhi WORD
   primary PROCEDURE RETURNS (BYTE)
   advance PROCEDURE
   warn PROCEDURE (BYTE)
@@ -56,18 +56,22 @@ EXTERNAL
   exprbeg WORD
   exprrec BYTE
   ibuf ARRAY [128 BYTE]
-  x5f88 WORD
+  kvlo WORD
   ibufp PB
   sp BYTE
   stk ARRAY [10 ENT]
   exprst BYTE
-  x5f6e PB
+  evalp PB
   stk2 ARRAY [10 WORD]
   sp2 BYTE
-  x5f8e PLW
-  x5f90 PLW
+  pkv PLW
+  pltmp PLW
 
 GLOBAL
+
+  ! res := x op y for the operator codes of the postfix (%85 + %86 - %87 * %88 / %A9 MOD %A4 OR %A5 AND %AB XOR
+    %CE %CF shifts, %CB negation and %AA NOT of y, %90 %98 %92 %93 %99 %9A the comparisons as -1 or 0), all on
+    longs (longops.p). !
   binop PROCEDURE (op BYTE, x PLW, y PLW, res PLW)
   LOCAL
     t LW
@@ -112,6 +116,7 @@ GLOBAL
     res^[1] := p^[1]
   END binop
 
+  ! The address (vlo) of the symbol stk2[i] as a long into res. !
   symval PROCEDURE (res PLW, i BYTE)
   LOCAL
     p PSYM
@@ -121,113 +126,118 @@ GLOBAL
     res^[1] := p^.vlo
   END symval
 
+  ! Applies the operator at evalp when the right operand is a symbol (type 2): a difference or comparison of two
+    symbols of the same section gives a constant; anything else makes the expression invalid (exprst 3). !
   reduce1 PROCEDURE
   LOCAL
     ok BYTE
     unused WORD
   ENTRY
-    IF x5f6e^ = %CB ORIF x5f6e^ = %AA THEN
+    IF evalp^ = %CB ORIF evalp^ = %AA THEN
       exprst := 3
       RETURN
     FI
     IF stk[sp - 1].c
     CASE 2 THEN
-      IF x5f6e^
+      IF evalp^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
           exprst := 3
           RETURN
         FI
-        symval(x5f90, sp2)
-        symval(x5f8e, sp2 - 1)
-        binop(x5f6e^, x5f8e, x5f90, x5f8e)
+        symval(pltmp, sp2)
+        symval(pkv, sp2 - 1)
+        binop(evalp^, pkv, pltmp, pkv)
         pop2
         pop2
         pop
         pop
         IF sp2 = %FF THEN exprst := 1 FI
-        push(x5f8e)
+        push(pkv)
         settype(0)
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       ELSE
         exprst := 3
       FI
     CASE 0 THEN
-      IF x5f6e^ <> %85 THEN
+      IF evalp^ <> %85 THEN
         exprst := 3
         RETURN
       FI
-      binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
+      binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
       pop
       pop
-      push(x5f8e)
+      push(pkv)
       settype(1)
-      x5f6e := INC x5f6e
+      evalp := INC evalp
     CASE 1 THEN
-      IF x5f6e^
+      IF evalp^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
           exprst := 3
           RETURN
         FI
-        symval(x5f8e, sp2 - 1)
-        binop(%85, x5f8e, PLW (#stk[sp - 1]), x5f8e)
-        symval(x5f90, sp2)
-        binop(x5f6e^, x5f8e, x5f90, x5f8e)
+        symval(pkv, sp2 - 1)
+        binop(%85, pkv, PLW (#stk[sp - 1]), pkv)
+        symval(pltmp, sp2)
+        binop(evalp^, pkv, pltmp, pkv)
         pop2
         pop2
         pop
         pop
         IF sp2 = %FF THEN exprst := 1 FI
-        push(x5f8e)
+        push(pkv)
         settype(0)
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       ELSE
         exprst := 3
       FI
     FI
   END reduce1
+
+  ! Applies the operator at evalp when the right operand is a constant (type 0): unary operators, constant op
+    constant, symbol or relocatable plus or minus a constant (type 1). !
   reduce2 PROCEDURE
   LOCAL
     unused1 WORD
     unused2 WORD
   ENTRY
-    IF x5f6e^ = %CB ORIF x5f6e^ = %AA THEN
-      binop(x5f6e^, PLW (#stk[sp]), PLW (#stk[sp]), x5f8e)
+    IF evalp^ = %CB ORIF evalp^ = %AA THEN
+      binop(evalp^, PLW (#stk[sp]), PLW (#stk[sp]), pkv)
       pop
-      push(x5f8e)
-      x5f6e := INC x5f6e
+      push(pkv)
+      evalp := INC evalp
     ELSE
       IF stk[sp - 1].c
       CASE 2 THEN
-        IF x5f6e^
+        IF evalp^
         CASE %85 %86 %CB %AA THEN
-          binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
+          binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
           pop
           pop
-          push(x5f8e)
+          push(pkv)
           settype(1)
-          x5f6e := INC x5f6e
+          evalp := INC evalp
         ELSE
           exprst := 3
         FI
       CASE 0 THEN
-        binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
+        binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
         pop
         pop
-        push(x5f8e)
-        x5f6e := INC x5f6e
+        push(pkv)
+        evalp := INC evalp
       CASE 1 THEN
-        IF x5f6e^
+        IF evalp^
         CASE %85 %86 %CB %AA THEN
-          binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
+          binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
           pop
           pop
-          push(x5f8e)
+          push(pkv)
           settype(1)
-          x5f6e := INC x5f6e
+          evalp := INC evalp
         ELSE
           exprst := 3
         FI
@@ -235,84 +245,88 @@ GLOBAL
     FI
   END reduce2
 
+  ! Applies the operator at evalp when the right operand is relocatable (type 1): only differences and comparisons
+    within one section, as reduce1. !
   reduce3 PROCEDURE
   LOCAL
     ok BYTE
     unused WORD
   ENTRY
-    IF x5f6e^ = %CB ORIF x5f6e^ = %AA THEN
+    IF evalp^ = %CB ORIF evalp^ = %AA THEN
       exprst := 3
       RETURN
     FI
     IF stk[sp - 1].c
     CASE 2 THEN
-      IF x5f6e^
+      IF evalp^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
           exprst := 3
           RETURN
         FI
-        symval(x5f90, sp2)
-        binop(%85, x5f90, PLW (#stk[sp]), x5f90)
-        symval(x5f8e, sp2 - 1)
-        binop(x5f6e^, x5f8e, x5f90, x5f8e)
+        symval(pltmp, sp2)
+        binop(%85, pltmp, PLW (#stk[sp]), pltmp)
+        symval(pkv, sp2 - 1)
+        binop(evalp^, pkv, pltmp, pkv)
         pop2
         pop2
         pop
         pop
         IF sp2 = %FF THEN exprst := 1 FI
-        push(x5f8e)
+        push(pkv)
         settype(0)
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       ELSE
         exprst := 3
       FI
     CASE 0 THEN
-      IF x5f6e^ <> %85 THEN
+      IF evalp^ <> %85 THEN
         exprst := 3
         RETURN
       FI
-      binop(x5f6e^, PLW (#stk[sp - 1]), PLW (#stk[sp]), x5f8e)
+      binop(evalp^, PLW (#stk[sp - 1]), PLW (#stk[sp]), pkv)
       pop
       pop
-      push(x5f8e)
+      push(pkv)
       settype(1)
-      x5f6e := INC x5f6e
+      evalp := INC evalp
     CASE 1 THEN
-      IF x5f6e^
+      IF evalp^
       CASE %86 %93 %92 %9A %99 %90 %98 THEN
         ok := samesect
         IF ok = 0 THEN
           exprst := 3
           RETURN
         FI
-        symval(x5f8e, sp2 - 1)
-        binop(%85, x5f8e, PLW (#stk[sp - 1]), x5f8e)
-        symval(x5f90, sp2)
-        binop(%85, x5f90, PLW (#stk[sp]), x5f90)
-        binop(x5f6e^, x5f8e, x5f90, x5f8e)
+        symval(pkv, sp2 - 1)
+        binop(%85, pkv, PLW (#stk[sp - 1]), pkv)
+        symval(pltmp, sp2)
+        binop(%85, pltmp, PLW (#stk[sp]), pltmp)
+        binop(evalp^, pkv, pltmp, pkv)
         pop2
         pop2
         pop
         pop
         IF sp2 = %FF THEN exprst := 1 FI
-        push(x5f8e)
+        push(pkv)
         settype(0)
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       ELSE
         exprst := 3
       FI
     FI
   END reduce3
 
+  ! One step of eval: TRUE at the end of the expression (%18 or ibufp), else the reduction by the type of the top
+    of stk. !
   reduce PROCEDURE RETURNS (done BYTE)
   LOCAL
     unused1 WORD
     unused2 WORD
   ENTRY
     done := 0
-    IF x5f6e^ = %18 ORIF x5f6e = ibufp THEN
+    IF evalp^ = %18 ORIF evalp = ibufp THEN
       done := TRUE
     ELSE
       IF stk[sp].c
@@ -322,6 +336,11 @@ GLOBAL
       FI
     FI
   END reduce
+
+  ! Computes the postfix expression from evalp on with the stacks of output.p: %20 byte, %21 word, %22 long
+    constants, %23 a symbol (aliases followed; a constant, a field offset, a label: its address when placed, else
+    pushed as a symbol), %25 and %45 give up (exprst %FF). exprst: 1 a constant, 2 relocatable, 3 invalid, 4
+    empty, %FF not computable in pass 1. !
   eval PROCEDURE
   LOCAL
     done BYTE
@@ -331,48 +350,48 @@ GLOBAL
     sp := %FF
     sp2 := %FF
     exprst := 4
-    IF x5f6e^ = %17 THEN x5f6e := INC x5f6e FI
+    IF evalp^ = %17 THEN evalp := INC evalp FI
     DO
-      IF x5f6e^
+      IF evalp^
       CASE %45 %25 THEN
         exprst := %FF
         EXIT
       CASE %21 THEN
-        x5f6e := INC x5f6e
-        x5f86 := 0
-        x5f88 := 256 * WORD x5f6e^
-        x5f6e := INC x5f6e
-        x5f88 += WORD x5f6e^
-        push(PLW (#x5f86))
+        evalp := INC evalp
+        kvhi := 0
+        kvlo := 256 * WORD evalp^
+        evalp := INC evalp
+        kvlo += WORD evalp^
+        push(PLW (#kvhi))
         settype(0)
         IF exprst = 4 THEN exprst := 1 FI
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       CASE %20 THEN
-        x5f6e := INC x5f6e
-        x5f86 := 0
-        x5f88 := WORD x5f6e^
-        push(PLW (#x5f86))
+        evalp := INC evalp
+        kvhi := 0
+        kvlo := WORD evalp^
+        push(PLW (#kvhi))
         settype(0)
         IF exprst = 4 THEN exprst := 1 FI
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       CASE %22 THEN
-        x5f6e := INC x5f6e
-        x5f86 := 256 * WORD x5f6e^
-        x5f6e := INC x5f6e
-        x5f86 += WORD x5f6e^
-        x5f6e := INC x5f6e
-        x5f88 := 256 * WORD x5f6e^
-        x5f6e := INC x5f6e
-        x5f88 += WORD x5f6e^
-        push(PLW (#x5f86))
+        evalp := INC evalp
+        kvhi := 256 * WORD evalp^
+        evalp := INC evalp
+        kvhi += WORD evalp^
+        evalp := INC evalp
+        kvlo := 256 * WORD evalp^
+        evalp := INC evalp
+        kvlo += WORD evalp^
+        push(PLW (#kvhi))
         settype(0)
         IF exprst = 4 THEN exprst := 1 FI
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       CASE %23 THEN
-        x5f6e := INC x5f6e
-        n := 256 * WORD x5f6e^
-        x5f6e := INC x5f6e
-        n += WORD x5f6e^
+        evalp := INC evalp
+        n := 256 * WORD evalp^
+        evalp := INC evalp
+        n += WORD evalp^
         p := symaddr(n)
         IF p^.attr AND 4 = 0 THEN exprst := %FF FI
         DO
@@ -389,39 +408,41 @@ GLOBAL
             IF exprst = 4 THEN exprst := 1 FI
           CASE %69 %6A THEN
             p := symaddr(p^.vhi)
-            x5f86 := 0
-            x5f88 := p^.vlo
-            push(PLW (#x5f86))
+            kvhi := 0
+            kvlo := p^.vlo
+            push(PLW (#kvhi))
             settype(0)
             IF exprst = 4 THEN exprst := 1 FI
           CASE %6B THEN
             IF p^.attr AND 1 <> 0 THEN
               jumpopt(BYTE p^.vhi)
               p := symaddr(n)
-              x5f86 := 0
-              x5f88 := p^.vlo
-              push(PLW (#x5f86))
+              kvhi := 0
+              kvlo := p^.vlo
+              push(PLW (#kvhi))
               settype(0)
               IF exprst = 4 THEN exprst := 1 FI
             ELSE
               push2(n)
-              x5f86 := 0
-              x5f88 := 0
-              push(PLW (#x5f86))
+              kvhi := 0
+              kvlo := 0
+              push(PLW (#kvhi))
               settype(2)
               IF exprst <> %FF THEN exprst := 2 FI
             FI
           FI
           EXIT
         OD
-        x5f6e := INC x5f6e
+        evalp := INC evalp
       ELSE
         done := reduce
         IF done <> 0 ORIF exprst = 4 ORIF exprst = 3 THEN EXIT FI
       FI
-      IF x5f6e = ibufp THEN EXIT FI
+      IF evalp = ibufp THEN EXIT FI
     OD
   END eval
+
+  ! Parses a term: primaries joined by * / MOD AND and the shifts, the operators written behind their operands. !
   term PROCEDURE RETURNS (r BYTE)
   LOCAL
     op BYTE
@@ -443,6 +464,7 @@ GLOBAL
     FI
   END term
 
+  ! Parses a sum: terms joined by + - OR XOR. !
   sum PROCEDURE RETURNS (r BYTE)
   LOCAL
     op BYTE
@@ -464,6 +486,7 @@ GLOBAL
     FI
   END sum
 
+  ! Parses a relation: sums joined by the comparisons. !
   relation PROCEDURE RETURNS (r BYTE)
   LOCAL
     op BYTE
@@ -485,6 +508,8 @@ GLOBAL
     FI
   END relation
 
+  ! Parses an expression; a leading %D8 or %D9 (segment or offset of an address, segmented only: else warning %AA)
+    is written in front of its own %17. !
   unary PROCEDURE RETURNS (r BYTE)
   ENTRY
     IF tkind = %D8 ORIF tkind = %D9 THEN
@@ -498,9 +523,11 @@ GLOBAL
     r := relation
   END unary
 
+  ! Parses an expression into ibuf from ibufp on and computes it: 1 and the value in res when it is a constant,
+    else %FF. !
   evaluate PROCEDURE (res PLW) RETURNS (r BYTE)
   ENTRY
-    x5f6e := ibufp
+    evalp := ibufp
     r := unary
     IF r <> 0 THEN
       eval
@@ -516,12 +543,14 @@ GLOBAL
     FI
   END evaluate
 
+  ! evaluate from the start of ibuf. !
   evalbuf PROCEDURE (res PLW) RETURNS (r BYTE)
   ENTRY
     ibufp := #ibuf[0]
     r := evaluate(res)
   END evalbuf
 
+  ! evaluate behind the bytes already in ibuf and removes the expression again. !
   evalkeep PROCEDURE (res PLW) RETURNS (r BYTE)
   LOCAL
     save PB
@@ -531,12 +560,14 @@ GLOBAL
     ibufp := save
   END evalkeep
 
+  ! Parses an operand expression into ibuf (enclosed in %17 .. %18 when it needs a record): ok (TRUE: a symbol
+    plus a constant), the symbol and the constant hi:lo. !
   operand3 PROCEDURE RETURNS (ok BYTE, sym WORD, hi WORD, lo WORD)
   ENTRY
     ibufp := #ibuf[0]
     exprbeg := WORD ibufp
     putb(%17)
-    x5f6e := ibufp
+    evalp := ibufp
     exprrec := 0
     ok := unary
     IF ok <> 0 THEN

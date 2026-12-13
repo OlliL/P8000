@@ -20,7 +20,7 @@ EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   newsym PROCEDURE RETURNS (WORD)
   tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
-  p312a PROCEDURE (WORD WORD) RETURNS (WORD)
+  alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   error PROCEDURE (WORD)
   warn PROCEDURE (WORD)
   advance PROCEDURE
@@ -214,7 +214,7 @@ GLOBAL
 
   alignto PROCEDURE (t WORD)
   ENTRY
-    IF p312a(curpc, t) <> curpc THEN
+    IF alignpc(curpc, t) <> curpc THEN
       IF x5a58 = 1 THEN
         curpc += 1
       ELSE
@@ -263,7 +263,7 @@ GLOBAL
       initval(%74, 2, %1E)
       IF x5a58 <> 1 THEN RETURN FI
     FI
-    curpc := p312a(curpc, %74) + 2
+    curpc := alignpc(curpc, %74) + 2
   END initw
 
   initl PROCEDURE
@@ -272,7 +272,7 @@ GLOBAL
       initval(%75, 4, %1F)
       IF x5a58 <> 1 THEN RETURN FI
     FI
-    curpc := p312a(curpc, %75) + 4
+    curpc := alignpc(curpc, %75) + 4
   END initl
 
   initrec PROCEDURE (t WORD)

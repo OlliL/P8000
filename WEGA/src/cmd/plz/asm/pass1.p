@@ -72,15 +72,15 @@ GLOBAL
   nattr BYTE := TRUE
   nvalhi WORD := TRUE
   nval WORD := TRUE
-  x5a18 BYTE
+  condcode BYTE
   x5a1a WORD
-  x5a1c WORD
-  x5a1e WORD
-  x5a20 WORD
+  symcpb WORD
+  symcpl WORD
+  symcp WORD
   tsym WORD
   x5a24 WORD
   symq PSYM
-  x5a28 WORD
+  sechead2 WORD
   x5a2a BYTE
   x5a2c WORD
   x5a2e BYTE
@@ -94,13 +94,13 @@ GLOBAL
   x5a3e WORD
   x5a40 WORD
   x5a42 WORD
-  x5a44 WORD
+  loclist WORD
   exprbeg WORD
   lastop BYTE
   permend WORD
   curpc WORD
   x5a4e BYTE
-  x5a4f BYTE
+  inlocal BYTE
   x5a50 BYTE
   pcsent BYTE
   absmode BYTE
@@ -117,14 +117,14 @@ GLOBAL
   ch BYTE := TRUE
   x5a68 WORD
   exprrec BYTE
-  x5a6c WORD
+  sechead0 WORD
   x5a6e WORD
-  x5a70 WORD
+  sechead1 WORD
   hidskip BYTE := TRUE
   x5a73 BYTE := 1
   cursect BYTE := TRUE
   x5a75 BYTE
-  x5a76 PW
+  ptval PW
   x5a78 BYTE := TRUE
   x5a79 BYTE
   x5a7a BYTE
@@ -133,7 +133,7 @@ GLOBAL
   symlim WORD := %7FFF
   x5a80 WORD := TRUE
   x5a82 WORD := 2
-  x5a84 PW
+  pwtab PW
   errmsg ARRAY [* BYTE] := 'ERROR '
   ibuf ARRAY [128 BYTE]
   buf2 ARRAY [6 BYTE]
@@ -149,6 +149,9 @@ INTERNAL
   s8k2 ARRAY [* BYTE] := 's8k2,%R'
 
 GLOBAL
+
+  ! The order of pass 1: the command line, the memory, the body of the source (pbody), jumpall, record 3 (the end)
+    and the rest of lbuf to the intermediate file, "Pass 1 complete" with -v. !
   pass1 PROCEDURE (cmd ^BYTE)
   ENTRY
     scan := cmd
@@ -161,11 +164,14 @@ GLOBAL
     IF vflag = TRUE THEN cnt, rc := PUTSEQ(2, #p1msg[0], 16) FI
   END pass1
 
+  ! The symbol index of an address (the inverse of symaddr). !
   symidx PROCEDURE (p ^BYTE) RETURNS (n WORD)
   ENTRY
     n := (WORD p - WORD #wtab[0] + 1) / 2
   END symidx
 
+  ! Enters the permanent symbols (symtab.s) into the hash and gives the predefined ones their values; permend,
+    symtop. !
   init PROCEDURE
   LOCAL
     i WORD
@@ -175,14 +181,14 @@ GLOBAL
     a WORD
     b WORD
   ENTRY
-    x5a1c := symidx(#sCPB[0])
-    x5a1e := symidx(#sCPL[0])
-    x5a20 := symidx(#sCP[0])
-    x5a6c := symidx(#symhead[0])
-    x5a70 := symidx(#symhead[1])
-    x5a28 := symidx(#symhead[2])
+    symcpb := symidx(#sCPB[0])
+    symcpl := symidx(#sCPL[0])
+    symcp := symidx(#sCP[0])
+    sechead0 := symidx(#symhead[0])
+    sechead1 := symidx(#symhead[1])
+    sechead2 := symidx(#symhead[2])
     symlim := symidx(#symfree[382]) - (8 + 1) / 2
-    x5a76 := #tvalhi
+    ptval := #tvalhi
     pnval := #nvalhi
     i := 0
     DO
@@ -230,14 +236,14 @@ GLOBAL
     OD
     permend := tsym
     symtop := tsym
-    x5a84 := #wtab[0]
-    x5a84^ := tsym
+    pwtab := #wtab[0]
+    pwtab^ := tsym
     IF UNIX = 0 THEN
-      sects[0].a := x5a6c
+      sects[0].a := sechead0
       sects[0].e := 0
-      sects[1].a := x5a70
+      sects[1].a := sechead1
       sects[1].e := 2
-      sects[2].a := x5a28
+      sects[2].a := sechead2
       sects[2].e := 1
     FI
     nextch
@@ -245,6 +251,8 @@ GLOBAL
     advance
   END init
 
+  ! The two predefined sections, named after the module (the current token): name_P (code, section 0) and name_D
+    (data, section 1); the end of the symbol space (symlim) in the stack area. !
   sections PROCEDURE
   LOCAL
     buf ARRAY [128 BYTE]
@@ -278,7 +286,9 @@ GLOBAL
     symlim := symidx(#stack[6430]) - (8 + 1) / 2
   END sections
 
-  isreg PROCEDURE (x WORD) RETURNS (r BYTE)
+  ! Whether the type x (aliases followed) needs an even address: the kinds %74 %75 %77 (guess: WORD, LONG and a
+    record or array of them). !
+  needalign PROCEDURE (x WORD) RETURNS (r BYTE)
   LOCAL
     t BYTE
   ENTRY
@@ -287,14 +297,16 @@ GLOBAL
     IF t
       CASE %74 %75 %77 THEN r := TRUE
     FI
-  END isreg
+  END needalign
 
-  p312a PROCEDURE (a WORD, b WORD) RETURNS (r WORD)
+  ! The address a made even when the type b needs it (needalign). !
+  alignpc PROCEDURE (a WORD, b WORD) RETURNS (r WORD)
   ENTRY
     r := a
-    IF a AND 1 <> 0 ANDIF isreg(b) <> 0 THEN r += 1 FI
-  END p312a
+    IF a AND 1 <> 0 ANDIF needalign(b) <> 0 THEN r += 1 FI
+  END alignpc
 
+  ! Writes the signature of the intermediate file (s8k2). !
   putsig PROCEDURE (lu BYTE)
   LOCAL
     c WORD
@@ -303,12 +315,14 @@ GLOBAL
     c, r := put(lu, #s8k2[0], SIZEOF s8k2 - 2)
   END putsig
 
-  p31a4 PROCEDURE
+  ! A dummy instruction of 4 bytes (record %16 0) after an error. !
+  dummyins PROCEDURE
   ENTRY
     advpc(4)
     outcw(%16, 0)
-  END p31a4
+  END dummyins
 
+  ! Whether the distance d fits a short jump: -254..256 for %DA (JR), -4092..4098 for the others (guess: CALR). !
   inrange PROCEDURE (d INTEGER, op BYTE) RETURNS (r BYTE)
   ENTRY
     r := FALSE

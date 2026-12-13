@@ -43,7 +43,7 @@ EXTERNAL
   tsym WORD
   x5a24 WORD
   nlpend WORD
-  x5a4f BYTE
+  inlocal BYTE
   nsym WORD
   tflag BYTE
   nvalhi WORD
@@ -260,7 +260,7 @@ GLOBAL
   isxx PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 0
-    IF x5a24 <> 0 ANDIF (x5a4f = 0 ORIF tkind = %B6) THEN r := TRUE FI
+    IF x5a24 <> 0 ANDIF (inlocal = 0 ORIF tkind = %B6) THEN r := TRUE FI
   END isxx
 
   ! Loads the next token from its symbol nsym: nkind, its class ncls (kcls for the keywords %66..%82, else %50),
@@ -369,9 +369,9 @@ GLOBAL
             IF ncls <> %54 THEN EXIT FI
             symp := symaddr(nsym)
             symp^.vlo := 0
-            x5a4f := TRUE
+            inlocal := TRUE
             extdecl(nsym)
-            x5a4f := 0
+            inlocal := 0
             symp := symaddr(nsym)
             nsym := symp^.vlo
             tokinfo
