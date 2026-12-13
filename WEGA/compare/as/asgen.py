@@ -112,6 +112,89 @@ def rel_cases():
 
 
 
+# group 3: declarations. One declaration per case (an error stops only its own case), in GLOBAL, INTERNAL, LOCAL and
+# EXTERNAL, of every shape of type, with its kinds of initial value, used by an instruction; assembled with a listing
+# (-l: the addresses and the data). CONSTANT and TYPE in front of every module.
+DHEAD = """CONSTANT
+  K := 7
+  KC := 'A'
+  KN := -3
+TYPE
+  TW WORD
+  TB BYTE
+  REC RECORD [a b BYTE w WORD l LONG]
+  ARR ARRAY [4 WORD]
+GLOBAL
+  other WORD
+  glab LABEL
+"""
+SCALARS = ['5', '-1', '%FF', '%FFFF', '%7FFF', '%8000', '%12345678', "'A'", "'%R'", "'%%'", 'K', 'K * 2 + 1', 'KN',
+           'KC', 'SIZEOF REC', 'SIZEOF ARR', 'glab', 'other', 'other + 2', '?', '65536', '256', '-129', '- - 3',
+           '(K + 1) * (K - 1)', 'K / 2', 'K MOD 4', 'K SHL 2', 'K SHR 1', 'K LAND 3', 'K LOR 8', 'K LXOR 5', 'LNOT K']
+SHAPES = [
+    # name, type, use, initial values (None: the SCALARS)
+    ('byte', 'BYTE', 'ldb rl5,%s', None),
+    ('word', 'WORD', 'ld r5,%s', None),
+    ('long', 'LONG', 'ldl rr4,%s', None),
+    ('short', 'SHORT_INTEGER', 'ldb rl5,%s', ['-1', '127', '-128', '255', '256']),
+    ('integer', 'INTEGER', 'ld r5,%s', ['-1', '32767', '-32768', '65535']),
+    ('longint', 'LONG_INTEGER', 'ldl rr4,%s', ['-1', '%7FFFFFFF', '%80000000']),
+    ('tw', 'TW', 'ld r5,%s', ['K']),
+    ('tb', 'TB', 'ldb rl5,%s', ['K']),
+    ('arr1', 'ARRAY [4 WORD]', 'ld r5,%s[2]', ['[1 2 3 4]', '[1 2]', '[1 2 ...]', '[7 ...]', '[1 2 3 4 5]', '[? 2 ? 4]',
+                                                 '[]', '[K KN KC glab]']),
+    ('arr2', 'ARRAY [2 3 BYTE]', 'ldb rl5,%s[1 2]', ['[1 2 3 4 5 6]', '[[1 2 3] [4 5 6]]', '[[1 2 ...] ...]']),
+    ('arrarr', 'ARRAY [2 ARRAY [3 BYTE]]', 'ldb rl5,%s[1][2]', ['[[1 2 3] [4 5 6]]', '[[1 ...] [2 ...]]']),
+    ('arrlong', 'ARRAY [3 LONG]', 'ldl rr4,%s[1]', ['[1 2 3]', '[%12345678 ...]']),
+    ('arrtype', 'ARR', 'ld r5,%s[3]', ['[1 2 3 4]', '[1 2 ...]']),
+    ('star_byte', 'ARRAY [* BYTE]', 'ldb rl5,%s[1]', ["'abc'", "'a%Rb'", "'%%'", "''", "'ab' 'cd'", '[1 2 3]',
+                                                       "'%41%42'", "'%q'"]),
+    ('star_word', 'ARRAY [* WORD]', 'ld r5,%s[1]', ['[1 2 3]', '[K glab other]', "'ab'"]),
+    ('rec', 'RECORD [a b BYTE w WORD l LONG]', 'ld r5,%s.w', ['[1 2 3 4]', '[1 2 ...]', '[1]', '[? ? 3 ?]']),
+    ('recarr', 'RECORD [x WORD y ARRAY [2 WORD]]', 'ld r5,%s.y[1]', ['[1 [2 3]]', '[1 2 3]']),
+    ('rectype', 'REC', 'ldl rr4,%s.l', ['[1 2 3 4]']),
+    ('arrrec', 'ARRAY [3 REC]', 'ld r5,%s[1].w', ['[[1 2 3 4] [5 6 7 8] [9 10 11 12]]', '[[1 2 3 4] ...]']),
+    ('recrec', 'RECORD [r REC z BYTE]', 'ld r5,%s.r.w', ['[[1 2 3 4] 5]']),
+]
+
+
+def decl_module(section, decl, use):
+    if section == 'LOCAL':
+        return 't MODULE\n%sGLOBAL\ntproc PROCEDURE\nLOCAL\n  %s\nENTRY\nglab:\n  %s\n  ret\nEND tproc\nEND t\n' % (
+            DHEAD, decl, use)
+    return 't MODULE\n%s%s\n  %s\nGLOBAL\ntproc PROCEDURE\nENTRY\nglab:\n  %s\n  ret\nEND tproc\nEND t\n' % (
+        DHEAD, section, decl, use)
+
+
+def decl_cases():
+    step = 'step: as -u -l -o t.o t.s\n'
+    for name, typ, use, inits in SHAPES:
+        for section in ('GLOBAL', 'INTERNAL', 'LOCAL', 'EXTERNAL'):
+            sname = section.lower()[:3]
+            yield ('decl_%s_%s' % (name, sname), {'t.s': decl_module(section, 'var1 %s' % typ, use % 'var1')}, step)
+            yield ('decl_%s_%s_multi' % (name, sname), {'t.s': decl_module(section, 'var1 var2 var3 %s' % typ, use % 'var3')}, step)
+            if section == 'EXTERNAL':
+                continue
+            for k, init in enumerate(SCALARS if inits is None else inits):
+                yield ('decl_%s_%s_i%02d' % (name, sname, k), {'t.s': decl_module(section, 'var1 %s := %s' % (typ, init),
+                                                                                  use % 'var1')}, step)
+            if inits is None:
+                yield ('decl_%s_%s_mi' % (name, sname), {'t.s': decl_module(section, 'var1 var2 var3 %s := [1 2 3]' % typ,
+                                                                             use % 'var2')}, step)
+                yield ('decl_%s_%s_mr' % (name, sname), {'t.s': decl_module(section, 'var1 var2 var3 %s := [1 ...]' % typ,
+                                                                             use % 'var2')}, step)
+    # CONSTANT and TYPE alone, labels, SIZEOF of every type, a type used before its definition
+    yield ('decl_labels', {'t.s': decl_module('GLOBAL', 'l1 l2 LABEL', 'jp l1\nl1:\n  jr l2\nl2:')}, step)
+    body = ['ld r5,#SIZEOF %s' % x for x in ('BYTE', 'WORD', 'LONG', 'TW', 'TB', 'REC', 'ARR', 'INTEGER')]
+    yield ('decl_sizeof', {'t.s': decl_module('GLOBAL', 'x WORD', '\n  '.join(body))}, step)
+    yield ('decl_typefwd', {'t.s': 't MODULE\nTYPE\n  A1 ARRAY [2 B1]\n  B1 WORD\nGLOBAL\n  var1 A1\nEND t\n'}, step)
+    yield ('decl_constexpr', {'t.s': 't MODULE\nCONSTANT\n  A := 1\n  B := A + 1\n  C := B * B SHL 2\n  D := C / 0\n'
+                                     '  E := %FFFF + 1\n  F := \'AB\'\nGLOBAL\n  var1 ARRAY [6 WORD] := [A B C D E F]\nEND t\n'}, step)
+    yield ('decl_redefine', {'t.s': decl_module('GLOBAL', 'other WORD', 'ld r5,other')}, step)
+
+
+
 def cases():
     yield from op_cases()
     yield from rel_cases()
+    yield from decl_cases()
