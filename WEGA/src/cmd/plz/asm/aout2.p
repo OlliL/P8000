@@ -339,7 +339,7 @@ GLOBAL
       CASE 3 THEN ladd(#seek_bytes, #seek_bytes, #seek_bytes)
       FI
       IF segmode = TRUE THEN
-        templ[1] := WORD (BYTE (WORD nextsect * WORD (BYTE SIZEOF SEG)) + %18)
+        templ[1] := WORD (16 * nextsect + %18)
       ELSE
         templ[1] := %18 + SIZEOF SEG
       FI

@@ -377,7 +377,7 @@ Examples (37, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit,
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
   ldb, (unsigned char), &= 0377, -=, int arithmetic, D8, tcc, extsb r2, (char)(a == b), daddr_t, (long) cast, cpb,
-  ldb rl,rh, ule, ugt, zero extension, exts
+  ldb rl,rh, ule, ugt, zero extension, exts, PLZ, BYTE constant, mult, ldb immediate
 Seen: `ldb`/`extsb` where ours has `ld`; an arithmetic shift for a logical one; a byte subtraction.
 Cause: the types of the source (`OLDCC.md`, D8).
 Remedy:
@@ -392,6 +392,8 @@ Remedy:
      r6; ld r7,r6`; `if ((c = *str++) < '0' || c > '9')` keeps c in rl3 (doprnt).
   7. Struct fields declared `unsigned` give `ule`/`ugt` branches; `(unsigned)x` in `long += x` gives `ldk r4,#0` (zero
      extension), a plain int `exts` (sld).
+  8. PLZ/SYS: a constant times a BYTE variable: `16 * b` gives `ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6`, `b * 16`
+     gives `sllb`, `WORD b * WORD (BYTE 16)` gives `ld r6,#%0010`, `BYTE 16 * b` loads the constant first (as oseek).
 Examples (26, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
   asmimm, cas putbits, df alloc, file english, gopt aliasm, icheck check, icheck chk, icheck duped, icheck makefree,
   more checkf, more readch, od cput, ps within, setlp number, sld setupout, tbl makeline, units get, whois oldname,
