@@ -74,8 +74,13 @@ Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but 
 | 0x341e..0x373c | - | pass2b.p (init2, the error lines, the jump opcodes) | equal |
 | 0x373c..0x47f0 | 0x5f76..0x6176 | opnd2.p (the operands, the open expressions) | equal |
 | 0x47f0..0x5efa | 0x6176..0x63de | enc2.p (the encoding of an instruction: bit fields, operands, the forms of optab) | equal |
+| 0x5efa..0x7682 (as2) | 0x63de..0x65ea | aout2.p (a.out output: object and relocation buffers, relocation records, symbol and segment tables, header) | 35 of 36 equal; p65c6 open (below) |
 
 Names of procedures and variables of pass 2 not written yet are their addresses (pADDR, xADDR).
+
+Open: p65c6 (aout2.p) computes the offset of the code behind the segment table as `ldb rl7,nsects; xorb rh7,rh7;
+ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6; addb rl7,#%18`: no form found yet gives the 16 as a byte loaded after
+nsects (`nsects * 16` gives sllb, `BYTE 16` and `SIZEOF` load it first, a BYTE variable loads it from memory).
 
 ## Names
 
