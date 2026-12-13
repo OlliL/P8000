@@ -3072,5 +3072,8 @@ Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`,
   0x0eb0..0x0ec4; the C part looks like cc without -O (`ld r7,r7`). The data of as is 0x6d00 bytes (`_environ` at
   0x6d00, the overlays use its bss); as2d covers 0x0000..0x6700 of that space (read in before the exec of the overlay,
   presumably; not traced).
+- **The C parts and the libc of the Zilog programs** (2026-12-13): the moves `ld r7,r7` come from the compiler of
+  Zilog, rebuilt as ccv0z (v0 and OLD_D2Z, host/OLDCC.md). plz and uimage (1981) link libc-v19.a (length `i<=256`),
+  /bin/as (05/82) libc-v20.a (length `i<=512`, execve). All three are byte-identical.
 - **The tails**: as 0xb564.., plzsys 0xc8ba.., plzcg 0x352e.. share 18 to 40 instructions (a module at the end of the
   link, asm).

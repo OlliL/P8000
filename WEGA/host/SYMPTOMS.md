@@ -30,7 +30,7 @@ Areas: [compiler](#compiler) · [frame](#frame) · [registers](#registers) · [e
 ## The compiler
 
 ### S-COMP-VERSION  many functions differ in the same way
-Keywords: compiler, version, ccv0, ccv1, wrong compiler, neighbour version, stdio.h, oldv7, dating, crt0,
+Keywords: compiler, version, ccv0, ccv0z, ccv1, ld r7,r7, move to itself, wrong compiler, neighbour version, stdio.h, oldv7, dating, crt0,
   packed strings, tight frame, loose frame, every function, all functions, D1, D12
 Seen: differences in nearly every function of a program, of the same kinds (frame size, return temporary, string order).
 Cause: the compiler or the stdio.h of another time (`OLDCC.md`, section 2, "Dating"; `OLDCC_DATES.md`).
@@ -42,6 +42,8 @@ Remedy:
   gettok, cpyact, cpycode, cpyunion, skipcom) became equal only with the old stdio.h (`-I src/head/oldv7`). Under the
   emulator an absolute host path in -I is not seen (only ROOT and the working directory): copy the header directory
   next to the source when compiling elsewhere.
+  The Zilog programs of 1981 (plz, uimage, the C part of /bin/as): a parameter still in its argument register passed by
+  `ld r7,r7`, which every v0 build drops: ccv0z (v0 and OLD_D2Z).
 Examples (21, generated): acctcms ccmp, acctcms kcmp, acctcms print, acctcon2 _inflt, dd match, diff3prog getline,
   diff3prog duplicate, ex2.13recover f0042, file english, od putn, pcat getdict, plz addobj, plz run, plz newsuf, plz
   zname, plz addsuf, ps getmmu, regcmp regcmp, sh await, uimage readn, unpack getdict

@@ -7,7 +7,7 @@ PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv
 
 ## The resident part of /bin/as (0x0000..0x2c6e, the same in /lib/as2 and /lib/asz2)
 
-The link order: the start-up, start.s, asov.c, libc (libc-v19.a), then the PLZ modules (so libc lies in the middle of
+The link order: the start-up, start.s, asov.c, libc (libc-v20.a), then the PLZ modules (so libc lies in the middle of
 the code and of the data).
 
 | Code | Data | Source | State |
@@ -15,7 +15,7 @@ the code and of the data).
 | 0x0000..0x002a | 0x0000 | start-up, crt0 kind zilog (src/lib/libc/nonseg/crt) | as for uimage, plz |
 | 0x002a..0x0052 | - | start.s | equal |
 | 0x0052..0x01de | 0x0002..0x00aa | asov.c (the overlay loader) | equal (ccv0z: `ld r7,r7; ld r6,r6`) |
-| 0x01de..0x0f6a | 0x00aa..0x01ae | libc-v19.a: printf .. cerror (with execve) | libc.py walk: no gap |
+| 0x01de..0x0f6a | 0x00aa..0x01ae | libc-v20.a: printf .. cerror (with execve) | libc.py walk: no gap |
 | 0x0f6a..0x1028 | 0x01ae..0x0214 | driver.p (main) | equal |
 | 0x1028..0x1624 | 0x0214..0x02a4 | asplzio.p (plzio 810325) | equal |
 | 0x1624..0x16f4 | 0x02a4..0x02d0 | io.s | equal |
@@ -54,7 +54,7 @@ two runs of CASE tables is the start of the next module.
 | 0xa44a..0xb552 | 0x6352..0x6472 | ctrl.p (directives, structured statements) | equal |
 | 0xb552..0xb56a | 0x6472..0x6d00 | ov1end.p (pass2 and ovend2 empty, the rest of the data) | equal |
 
-The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v19.a and
+The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v20.a and
 the modules in the order of the table, then `strip`, gives /bin/as byte for byte (the Makefile). asov.c needs ccv0z: the
 compiler of Zilog moves a parameter already in its argument register to itself (`ld r7,r7; ld r6,r6` at the top of the
 loop L10002; OLD_D2Z, host/OLDCC.md). Without them the build crashes: the shared data hold the CASE tables of the

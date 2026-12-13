@@ -1,6 +1,6 @@
 # plz/asm: /bin/as, the PLZ/ASM assembler of Zilog (plzasm 1.6; increment 170, step 3.1). The modules in the order of
 # the link: the start-up of the Zilog programs (crt0.list: kind zilog), start.s, the overlay loader asov.c (ccv0z without
-# -O), libc-v19.a, the resident part (driver.p ... endres.s), the overlay of pass 1 (pass1.p ... ov1end.p); README.md.
+# -O), libc-v20.a, the resident part (driver.p ... endres.s), the overlay of pass 1 (pass1.p ... ov1end.p); README.md.
 # ld -i (separate I and D) with the bss at 0x6d00 (-bb 0x6d00: behind the data of the overlays of pass 2).
 # The build differs from the original only by the two moves of a register to itself that the compiler of Zilog puts
 # into overlay() of asov.c (step 5): the code behind asov.o is 4 bytes lower; pass 2 (/lib/as2, /lib/asz2) is a program
@@ -18,7 +18,7 @@ CAS = cas
 LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../../../lib/libc-v19.a
+LIBC = ../../../../lib/libc-v20.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 RES = start.o asov.o
