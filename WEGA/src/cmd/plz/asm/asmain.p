@@ -13,7 +13,7 @@ CONSTANT
   ALIGN := 1
 
 TYPE
-  TYP RECORD [kind BYTE f2 WORD f4 WORD]
+  TYP RECORD [kind BYTE vhi WORD vlo WORD]
   PTYP ^TYP
   WARR ARRAY [1 WORD]
   BLK RECORD [lim WORD tab ^WARR x WORD]
@@ -90,24 +90,30 @@ INTERNAL
   base WORD
 
 GLOBAL
+
+  ! Empty (called before each token and each permanent symbol; guess: a hook left from debugging). !
   dummy1 PROCEDURE
   ENTRY
   END dummy1
 
+  ! Empty. !
   dummy2 PROCEDURE
   ENTRY
   END dummy2
 
+  ! Exits with code (TRUE when it does not fit a byte). !
   quit PROCEDURE (code WORD)
   ENTRY
     IF code < 256 THEN Exit(BYTE code) ELSE Exit(TRUE) FI
   END quit
 
+  ! Returns 0. !
   zero PROCEDURE RETURNS (r WORD)
   ENTRY
     r := 0
   END zero
 
+  ! Copies n bytes from src to dst. !
   copy PROCEDURE (src ^BYTE, dst ^BYTE, n WORD)
   ENTRY
     DO
@@ -119,6 +125,7 @@ GLOBAL
     OD
   END copy
 
+  ! Writes v as up to 4 decimal digits right-aligned into p[0..3], blanks in front. !
   putdec3 PROCEDURE (v WORD, p ^BYTE)
   LOCAL
     i BYTE
@@ -140,6 +147,7 @@ GLOBAL
     OD
   END putdec3
 
+  ! Writes the low byte of v as two hex digits into p. !
   puthex2 PROCEDURE (v WORD, p ^BYTE)
   ENTRY
     p^ := BYTE ((v / 16) AND %F + '0')
@@ -149,6 +157,7 @@ GLOBAL
     IF p^ > '9' THEN p^ += 'A' - '0' - 10 FI
   END puthex2
 
+  ! v shifted left by n (right for n < 0, unsigned). !
   shift PROCEDURE (v WORD, n INTEGER) RETURNS (r WORD)
   ENTRY
     r := v
@@ -167,11 +176,13 @@ GLOBAL
     FI
   END shift
 
+  ! v shifted right by n. !
   shiftr PROCEDURE (v WORD, n INTEGER) RETURNS (r WORD)
   ENTRY
     r := shift(v, 0 - n)
   END shiftr
 
+  ! Writes n bytes to the unit lu: the binary units 6..9 by BPUTSEQ, the others by PUTSEQ. !
   put PROCEDURE (lu BYTE, p ^BYTE, n WORD) RETURNS (c WORD, r BYTE)
   ENTRY
     IF lu
@@ -181,6 +192,7 @@ GLOBAL
     FI
   END put
 
+  ! Reads n bytes from the unit lu (BGETSEQ for 6..9, GETSEQ for the others). !
   get PROCEDURE (lu BYTE, p ^BYTE, n WORD) RETURNS (c WORD, r BYTE)
   ENTRY
     IF lu
@@ -191,6 +203,7 @@ GLOBAL
   END get
 
 
+  ! The end of the overlay (ovend) and every file closed (units 4..9). !
   closeall PROCEDURE
   ENTRY
     ovend
@@ -202,6 +215,7 @@ GLOBAL
     rc := CLOSE(9)
   END closeall
 
+  ! "Assembler abort", every file closed, exit 1. !
   abort PROCEDURE
   ENTRY
     closeall
@@ -209,6 +223,8 @@ GLOBAL
     quit(1)
   END abort
 
+  ! An I/O error: "Open/Read/Write/Seek error on" and the file of the unit curlu (2, 3 standard output, 4 source,
+    5 listing, 6 object, 7 intermediate, 8 relocation, 9 temporary object), then abort. !
   fatal PROCEDURE (code BYTE)
   LOCAL
     msg ^BYTE
@@ -251,6 +267,8 @@ GLOBAL
     abort
   END fatal
 
+  ! The address of the symbol index n: in the data (wtab) below count, else in the block of blocks that holds it;
+    NIL for 0. !
   symaddr PROCEDURE (n WORD) RETURNS (r PTYP)
   ENTRY
     IF n = 0 THEN
@@ -273,6 +291,8 @@ GLOBAL
     FI
   END symaddr
 
+  ! A block of memory for the symbol space: the rest of the data space (memlen) first, then what getmem gives; 0
+    when there is none. !
   getblk PROCEDURE RETURNS (b WORD, l WORD)
   ENTRY
     IF memlen <> 0 THEN
@@ -292,6 +312,8 @@ GLOBAL
     FI
   END getblk
 
+  ! The size of the type t: BYTE 1, WORD 2, LONG 4, an array its element size times its length (only the element
+    size when f), a record its size, a type name that of its type. !
   tsize PROCEDURE (t WORD, f BYTE) RETURNS (v WORD)
   LOCAL
     p PTYP
@@ -304,18 +326,19 @@ GLOBAL
       p := symaddr(t)
       IF p^.kind
         CASE %76 THEN
-          t := p^.f4
-          v := tsize(p^.f2, FALSE)
+          t := p^.vlo
+          v := tsize(p^.vhi, FALSE)
           IF f <> TRUE THEN
             p := symaddr(t)
-            v := p^.f2 * v
+            v := p^.vhi * v
           FI
-        CASE %77 %7E THEN v := p^.f2
-        CASE %78 THEN v := tsize(p^.f4, f)
+        CASE %77 %7E THEN v := p^.vhi
+        CASE %78 THEN v := tsize(p^.vlo, f)
       FI
     FI
   END tsize
 
+  ! n made even (ALIGN). !
   align PROCEDURE (n WORD) RETURNS (r WORD)
   ENTRY
     IF ALIGN <> 0 THEN r := (n + 1) AND %FFFE ELSE r := n FI

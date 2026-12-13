@@ -68,6 +68,7 @@ INTERNAL
   aout ARRAY [* BYTE] := 'a.out'
   tout ARRAY [* BYTE] := 't.out'
 
+  ! Whether the character at scan separates words (blank, tab, parentheses). !
   isdelim PROCEDURE RETURNS (r BYTE)
   ENTRY
     IF scan^
@@ -77,11 +78,13 @@ INTERNAL
     FI
   END isdelim
 
+  ! Whether the character at scan ends the command (CR or ;). !
   iseol PROCEDURE RETURNS (r BYTE)
   ENTRY
     IF scan^ = CR ORIF scan^ = ';' THEN r := TRUE ELSE r := FALSE FI
   END iseol
 
+  ! Copies the word at scan to dst (ended by CR); returns its length (more than max: too long). !
   getword PROCEDURE (dst ^BYTE, max WORD) RETURNS (k WORD)
   ENTRY
     k := 0
@@ -98,6 +101,8 @@ INTERNAL
     OD
   END getword
 
+  ! A command line error: the message of the code (1 invalid option, 2 and 5 invalid file name, 4 too long, 6
+    command line error), the word at its start, abort. !
   error PROCEDURE (code WORD)
   ENTRY
     scan := start
@@ -114,6 +119,7 @@ INTERNAL
     abort
   END error
 
+  ! Moves scan over the separators. !
   skipblanks PROCEDURE
   ENTRY
     DO
@@ -122,6 +128,7 @@ INTERNAL
     OD
   END skipblanks
 
+  ! The length of the last part of a path whose end is p (m characters at most), the / not counted. !
   basename PROCEDURE (p ^BYTE, m WORD) RETURNS (k WORD)
   ENTRY
     k := 0
@@ -133,6 +140,9 @@ INTERNAL
     k -= 1
   END basename
 
+  ! Reads the command line: -u -z -f -j -v (the version line) -p -^ -@ -i -l -r -d name (the title of the listing)
+    -o name (the object file) and the source name, to which .s is added unless it has it (.S, .I, .L, .R in upper
+    case when the name starts with one); error 1 for a second source. !
   options PROCEDURE
   ENTRY
     DO
@@ -199,6 +209,10 @@ INTERNAL
   END options
 
 GLOBAL
+
+  ! The command line: the names of the object (a.out, t.out with -z), listing (.l), intermediate (.i) and
+    relocation (.r) files from the source name; the source opened as unit 4, the intermediate file as unit 7.
+    Error 5 without a source. !
   cmdline PROCEDURE
   ENTRY
     options

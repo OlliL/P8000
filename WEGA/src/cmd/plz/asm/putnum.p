@@ -14,21 +14,25 @@ GLOBAL
   blank BYTE := ' '
   numbuf ARRAY [19 BYTE]
 
+  ! The return code of the last output of this module. !
   getrc PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := prc
   END getrc
 
+  ! Writes the character c to the unit lu. !
   putch PROCEDURE (lu BYTE, c BYTE)
   ENTRY
     pcnt, prc := put(lu, #c, 1)
   END putch
 
+  ! Writes n bytes to the unit lu. !
   putstr PROCEDURE (lu BYTE, p ^BYTE, n WORD)
   ENTRY
     pcnt, prc := put(lu, p, n)
   END putstr
 
+  ! Writes the n characters at p right-aligned in width (stars when they do not fit; no padding for width 0). !
   putf PROCEDURE (lu BYTE, p ^BYTE, n BYTE)
   LOCAL
     i BYTE
@@ -50,6 +54,7 @@ GLOBAL
     FI
   END putf
 
+  ! The digits of n in the radix base (unsigned): returns their start in numbuf and their number. !
   convert PROCEDURE (n WORD, base BYTE) RETURNS (p ^BYTE, len BYTE)
   LOCAL
     d BYTE
@@ -71,6 +76,7 @@ GLOBAL
     FI
   END convert
 
+  ! Writes v in decimal, with - when negative. !
   putdec PROCEDURE (lu BYTE, v INTEGER)
   LOCAL
     p ^BYTE
@@ -87,6 +93,7 @@ GLOBAL
     putf(lu, p, len)
   END putdec
 
+  ! Writes v in hexadecimal. !
   puthex PROCEDURE (lu BYTE, v WORD)
   LOCAL
     p ^BYTE

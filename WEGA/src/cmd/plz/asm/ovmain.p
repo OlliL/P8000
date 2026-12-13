@@ -14,6 +14,8 @@ EXTERNAL
   inovl BYTE
 
 GLOBAL
+
+  ! pass1 in the resident part with its overlay, then the overlay of pass 2 loaded (ovload) and pass2. !
   asmain PROCEDURE (cmd ^BYTE)
   ENTRY
     IF inovl = 0 THEN
@@ -24,6 +26,7 @@ GLOBAL
     pass2
   END asmain
 
+  ! The end of the overlay of pass 2 (ovend2), when it is loaded. !
   ovend PROCEDURE
   ENTRY
     IF inovl <> 0 THEN ovend2 FI

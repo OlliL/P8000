@@ -27,6 +27,8 @@ INTERNAL
   istemp ARRAY [20 BYTE]
   tmpname ARRAY [* BYTE] := '/tmp/Txxxxx'
 
+  ! The name of the temporary file of the unit lu: /tmp/T and five digits of the process id, the letter of the
+    unit. !
   tmpfile PROCEDURE (lu BYTE)
   LOCAL
     p ^BYTE
@@ -58,6 +60,7 @@ INTERNAL
     fname[i + 1] := 0
   END tmpfile
 
+  ! The file name from s (up to CR, ;, blank, tab, NUL) into fname. !
   setname PROCEDURE (s ^BYTE)
   LOCAL
     i WORD
@@ -72,6 +75,7 @@ INTERNAL
     fname[i] := 0
   END setname
 
+  ! Copies n bytes from src to dst, c1 replaced by c2. !
   translate PROCEDURE (c1 BYTE, c2 BYTE, src ^BYTE, dst ^BYTE, n WORD)
   ENTRY
     DO
@@ -84,6 +88,8 @@ INTERNAL
   END translate
 
 GLOBAL
+
+  ! Reads n bytes from the unit lu (LF becomes CR): rc %80, %C9 at the end, %C6 an error. !
   GETSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
   ENTRY
     count := read(LuTable[lu], buf, n)
@@ -100,6 +106,7 @@ GLOBAL
     FI
   END GETSEQ
 
+  ! Writes n bytes to the unit lu in pieces of 256 (CR becomes LF); rc %80 or %C6. !
   PUTSEQ PROCEDURE (lu BYTE, buf ^BYTE, n WORD) RETURNS (count WORD, rc BYTE)
   LOCAL
     len WORD
@@ -123,6 +130,9 @@ GLOBAL
     OD
   END PUTSEQ
 
+  ! Opens the unit lu: mode 0 read, 1 create and read/write, 2 create when it exists (guess), 3 read/write,
+    created when missing; no name: a temporary file, unlinked at once (rc %82). rc %80, or %C7 not found, %C6,
+    %D0, %C1. !
   OPEN PROCEDURE (lu BYTE, name ^BYTE, mode BYTE) RETURNS (rc BYTE)
   LOCAL
     r WORD
@@ -176,6 +186,7 @@ GLOBAL
     FI
   END OPEN
 
+  ! Moves the unit lu to the long hi:lo (lseek mode); rc %80 or %C6. !
   SEEK PROCEDURE (lu BYTE, hi WORD, lo WORD, mode BYTE) RETURNS (rc BYTE)
   LOCAL
     pos LONG
@@ -185,6 +196,7 @@ GLOBAL
     IF -1 = pos THEN rc := %C6 ELSE rc := %80 FI
   END SEEK
 
+  ! Removes the file name; rc %80 or %C6. !
   DELETE PROCEDURE (lu BYTE, name ^BYTE) RETURNS (rc BYTE)
   LOCAL
     r WORD
@@ -198,6 +210,7 @@ GLOBAL
     FI
   END DELETE
 
+  ! Closes the unit lu (a temporary file is removed); rc %80 or %C6. !
   CLOSE PROCEDURE (lu BYTE) RETURNS (rc BYTE)
   ENTRY
     rc := BYTE close(LuTable[lu])
@@ -209,6 +222,7 @@ GLOBAL
     FI
   END CLOSE
 
+  ! Does nothing (rc %80). !
   TRUNC PROCEDURE (lu BYTE) RETURNS (rc BYTE)
   ENTRY
     rc := %80

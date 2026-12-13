@@ -16,6 +16,9 @@ INTERNAL
   cmdline ARRAY [101 BYTE]
 
 GLOBAL
+
+  ! The main program (called by start.s): the arguments joined by blanks into one command line ended by CR (100
+    characters at most), asmain with the part behind the program name. !
   pmain PROCEDURE (argc WORD, argv ^ARGV)
   LOCAL
     i WORD

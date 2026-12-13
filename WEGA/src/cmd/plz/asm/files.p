@@ -34,6 +34,8 @@ INTERNAL
   errmsg ARRAY [* BYTE] := 'ERR 199%R'
 
 GLOBAL
+
+  ! Writes len bytes to the unit lu (fatal error 3 when that fails). !
   puts PROCEDURE (lu BYTE, s ^BYTE, len WORD)
   ENTRY
     IF len <> 0 THEN
@@ -43,6 +45,8 @@ GLOBAL
     FI
   END puts
 
+  ! The next character of the source (unit 4, blocks of 512 bytes); %7F at the end, "ERR 199" and abort when it is
+    read past the end three times; fatal error 2 for a read error. !
   getc PROCEDURE RETURNS (c BYTE)
   ENTRY
     IF bufn = 0 THEN
@@ -71,6 +75,8 @@ GLOBAL
     bufn -= 1
   END getc
 
+  ! Opens the unit lu with name and mode: "FILE NOT FOUND" and abort when it is not there; fatal error 1 for any
+    other error (%82 is accepted for the units 7, 8, 9). !
   fopen PROCEDURE (lu BYTE, name ^BYTE, mode BYTE)
   ENTRY
     curlu := lu
