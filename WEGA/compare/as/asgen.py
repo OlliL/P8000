@@ -379,6 +379,90 @@ def zvariants(gen):
 
 
 
+# group 7: errors. A case per suspected cause of every error number of the sources (error, eolerror, saverror of pass 1
+# and pass 2), the limits included (a full symbol table, a full hash, long names, strings and lines, deep parentheses).
+EHEAD7 = """CONSTANT
+  K := 7
+TYPE
+  REC RECORD [a b BYTE w WORD]
+EXTERNAL
+  ext WORD
+GLOBAL
+  wv WORD
+  arr ARRAY [4 WORD]
+  arr2 ARRAY [2 3 BYTE]
+  rec REC
+"""
+
+
+def err_module(body, decls=''):
+    return 't MODULE\n%s%sGLOBAL\ntproc PROCEDURE\nENTRY\n%s\n  ret\nEND tproc\nEND t\n' % (
+        EHEAD7, decls, '\n'.join('  ' + l for l in body))
+
+
+ERRS = {
+    'badchar': (['ld r5,#1 @@', 'ld r5,#1 `', 'ld r5,#1 {', 'ld r5,#1 \x01', 'ld r5,#1 \x7f', 'ld r5,#1 ~'], ''),
+    'radix': (['ld r5,#%(17)10', 'ld r5,#%(2)102', 'ld r5,#%(1)0', 'ld r5,#%(0)0', 'ld r5,#%(16)FF', 'ld r5,#%(8)777',
+               'ld r5,#%(36)Z', 'ld r5,#%()1', 'ld r5,#%(2', 'ld r5,#%G'], ''),
+    'bignum': (['ldl rr4,#4294967296', 'ldl rr4,#99999999999', 'ldl rr4,#%123456789', 'ld r5,#123456'], ''),
+    'strings': (["ld r5,#'%q'", "ld r5,#'%G1'", "ld r5,#'%(300)'", "ld r5,#'%", "ld r5,#'abc", "ld r5,#''", "ld r5,#'%%%'",
+                 "ld r5,#'%R%L%T%P%Q%%'", "ld r5,#'%41'", "ld r5,#'ABC'"], ''),
+    'paren': (['ld r5,#(3+4', 'ld r5,arr(r3', 'ld r5,#((1)', 'ld r5,#)', 'ld r5,arr[1', 'ld r5,arr[', 'ld r5,#arr[]',
+               'ld r5,rec.', 'ld r5,rec.zz', 'ld r5,wv[1]', 'ld r5,arr[1 2]', 'ld r5,arr2[1]', 'ld r5,arr2[1 2 3]',
+               'ld r5,rec[1]', 'ld r5,arr.a'], ''),
+    'sizeof': (['ld r5,#SIZEOF 5', 'ld r5,#SIZEOF wv', 'ld r5,#SIZEOF [', 'ld r5,#SIZEOF ]', 'ld r5,#SIZEOF', 'ld r5,#SIZEOF K',
+                'ld r5,#SIZEOF ext'], ''),
+    'operand': (['ld r5,#', 'ld r5,', 'ld r5', 'ld r5,@', 'ld r5,@r0', 'ld ,r5', 'ld r5,r6,r7', 'ld r5,#1,', 'ld r5,(r3)',
+                 'ld r5,arr(r0)', 'ld r5,r3(#2)', 'ld r5,r3(r4)', 'ld r5,rr3', 'ldl rr3,rr4', 'ld r16,r5', 'ld r5,#K K'], ''),
+    'select': (['IF rq0 CASE 1 THEN', 'FI', 'IF rr4', 'CASE 1 THEN', 'FI', 'IF @rr4', 'CASE 1 THEN', 'FI', 'IF #3', 'CASE 1 THEN',
+                'FI', 'IF wv', 'CASE 1 THEN', 'FI', 'IF fcw', 'CASE 1 THEN', 'FI'], ''),
+    'arraytype': ([], '  a1 ARRAY [4 WORD\n  a2 ARRAY [4 * WORD]\n  a3 ARRAY [* ARRAY [* BYTE]] := [\'ab\']\n'
+                      '  a4 RECORD [f ARRAY [* BYTE]] := [\'ab\']\n  a5 ARRAY [0 WORD]\n  a6 ARRAY [-1 WORD]\n'
+                      '  a7 ARRAY [ext WORD]\n  a8 ARRAY [4]\n  a9 RECORD [f WORD\n  a10 RECORD []\n'
+                      '  a11 ARRAY [* WORD]\n  a12 ARRAY [70000 WORD]\n  a13 ARRAY [2 2 2 2 2 2 2 2 2 BYTE]\n'),
+    'constdec': ([], 'CONSTANT\n  c1 := ext\n  c2 := fwdl\n  c3 WORD\n  c4 :=\n  c5 := wv\n  K := 8\n  c6 := c6 + 1\n'),
+    'redecl': (['ld r5,wv'], '  wv WORD\n  arr BYTE\nTYPE\n  REC WORD\n  WORD BYTE\nGLOBAL\n  K WORD\n  ext WORD\n'),
+    'strinit': ([], "  s1 ARRAY [3 BYTE] := 'abcdef'\n  s2 ARRAY [3 WORD] := 'ab'\n  s3 WORD := 'abc'\n"
+                    "  s4 BYTE := 'ab'\n  s5 ARRAY [2 REC] := 'ab'\n  s6 LONG := 'abcde'\n"),
+    'procdef': ([], '  p2 PROCEDURE\n  p3 PROCEDURE\n  ENTRY\n  END p4\n  p5 PROCEDURE\n  LOCAL\n  x WORD := 1\n  ENTRY\n'
+                    '  END p5\n  tproc PROCEDURE\n  ENTRY\n  END tproc\n'),
+    'section': (['$SECTION 5', '$SECTION wv', '$SECTION ext', '$SECTION K', '$SECTION tproc', '$SECTION s1', '$ABS fwdl',
+                 '$IF fwdl $THEN', '$FI', '$IF ext $THEN', '$FI', '$IF wv $THEN', '$FI', '$REL ext', 'fwdl:'], ''),
+    'datastmt': ([], '  bval 1\n  wval 2\n  lval 3\n'),
+    'longtok': (['ld r5,#' + 'a' * 300, 'ld r5,#' + '1' * 300, "ld r5,#'" + 'x' * 300 + "'", 'l' + 'b' * 200 + ':',
+                 'ld r5,#' + '+'.join(['1'] * 200), 'ld r5,#' + '(' * 60 + '1' + ')' * 60,
+                 'ld r5,#' + '-' * 100 + '1'], ''),
+    'endname': (['nop'], ''),
+    'nested_ext': (['ld r5,ext[1]', 'ld r5,ext.a', 'ld r5,#SIZEOF ext', 'jp wv', 'call arr', 'jr ext', 'djnz r3,ext',
+                    'calr wv', 'ldr r5,ext', 'callr wv'], ''),
+}
+
+
+def err_cases():
+    step = 'step: as -u -l -o t.o t.s\n'
+    for name, (body, decls) in sorted(ERRS.items()):
+        yield ('err_%s' % name, {'t.s': err_module(body, decls)}, step)
+        for k, line in enumerate(body):	# each line alone: the error it gives without the others
+            yield ('err_%s_%02d' % (name, k), {'t.s': err_module([line], decls)}, step)
+    yield ('err_endname_wrong', {'t.s': err_module(['nop']).replace('END tproc', 'END other')}, step)
+    yield ('err_endmodule_wrong', {'t.s': err_module(['nop']).replace('END t\n', 'END u\n')}, step)
+    yield ('err_noend', {'t.s': err_module(['nop']).replace('END t\n', '')}, step)
+    yield ('err_after_end', {'t.s': err_module(['nop']) + 'nop\nx WORD\n'}, step)
+    yield ('err_nested_proc', {'t.s': err_module(['q PROCEDURE', 'ENTRY', 'END q'])}, step)
+    # limits: many names (symbol table and hash), many labels, a long module
+    for n in (500, 1000, 2000, 2100, 3000, 5000):
+        decls = ''.join('  n%04d WORD\n' % k for k in range(n))
+        yield ('limit_names_%d' % n, {'t.s': err_module(['ld r5,n0000'], decls)}, step)
+    for n in (500, 1000, 2000):
+        body = ['lb%04d: nop' % k for k in range(n)] + ['jp lb0000']
+        yield ('limit_labels_%d' % n, {'t.s': err_module(body)}, step)
+    for n in (100, 300, 600):
+        decls = ''.join('  nm%03d%s WORD\n' % (k, 'x' * 100) for k in range(n))
+        yield ('limit_longnames_%d' % n, {'t.s': err_module(['nop'], decls)}, step)
+    yield ('limit_bigmodule', {'t.s': err_module(['ld r5,#%d' % (k % 7) for k in range(16000)])}, step)
+
+
+
 def cases():
     yield from zvariants(op_cases())
     yield from zvariants(rel_cases())
@@ -386,3 +470,4 @@ def cases():
     yield from zvariants(expr_cases())
     yield from zvariants(stmt_cases())
     yield from opt_cases()
+    yield from zvariants(err_cases())
