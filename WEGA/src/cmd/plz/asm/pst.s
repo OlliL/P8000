@@ -1,8 +1,8 @@
-! symtab.s: /bin/as data 0x0404..0x1b14 (PLZ/ASM, data only): the head of the symbol table and its permanent
+! pst.s: /bin/as data 0x0404..0x1b14 (PLZ/ASM, data only): the head of the symbol table and its permanent
   names (441 records: 7 bytes of attributes, the length, the name, a pad byte to an even address; host/recon/asorder.py),
   then free room. Written by host/recon/plzdata.py -s. !
 
-symtab MODULE
+pst MODULE
 
 GLOBAL
 _symhead ARRAY [* BYTE] := [%00 %00 %00 %00]
@@ -451,4 +451,4 @@ s441 ARRAY [* BYTE] := [%65 %00 %00 %00 %00 %10 %00 %04 'P' 'R' 'O' 'J']
 sx1 ARRAY [* BYTE] := '||||||||||||||||%00'
 _symfree ARRAY [383 BYTE]
 
-END symtab
+END pst

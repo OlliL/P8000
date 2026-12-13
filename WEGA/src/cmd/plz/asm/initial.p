@@ -1,8 +1,7 @@
-! arrinit.p: /bin/as 0x9f5a..0xa44a (PLZ/SYS), the fourteenth module of the overlay of pass 1, with its selects
-  0x6306..0x6352: the initial values of strings and arrays (string, initscalar, putrep: repeated values, initarr) and
-  the data statements (datastmt). Names are ours (3.1b), the data: DATA.md. !
+! initial.p: /bin/as 0x9b56..0xa38c (PLZ/SYS), module initial of the overlay of pass 1 (u8as: e.initia (the end of the
+  name guessed)): sections and the location counter, initial values of scalars, strings and arrays !
 
-arrinit MODULE
+initial MODULE
 
 CONSTANT
   TRUE := %FF
@@ -16,45 +15,28 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  newsymbol PROCEDURE RETURNS (WORD)
   getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
-  error PROCEDURE (BYTE)
   eolerror PROCEDURE (BYTE)
-  findtype PROCEDURE (WORD) RETURNS (BYTE)
-  initval PROCEDURE (WORD WORD BYTE)
-  alignto PROCEDURE (WORD)
-  addtolc PROCEDURE (WORD)
   advance PROCEDURE
-  arraytype PROCEDURE (WORD)
-  recordec PROCEDURE (WORD)
   initvar PROCEDURE (WORD)
-  setlab PROCEDURE
   haslabels PROCEDURE
-  iscond PROCEDURE RETURNS (BYTE)
-  directive PROCEDURE
   iputbyte PROCEDURE (BYTE)
   iputbyteval PROCEDURE (BYTE BYTE)
   advpc PROCEDURE (WORD)
   outpc PROCEDURE
   flushb PROCEDURE
   iputopr PROCEDURE
-  iputeols PROCEDURE
   initexpr PROCEDURE RETURNS (BYTE)
   sectab ARRAY [15 SECT]
-  symptr PSYM
-  typ BYTE
   tok BYTE
-  slocation WORD
   nexttok BYTE
-  curid WORD
   emptybrks BYTE
   endopbufptr WORD
   lc WORD
   locflag BYTE
   locmode BYTE
   initmode BYTE
-  nostars BYTE
   savesc BYTE
   sc BYTE
   sectdefault BYTE
@@ -63,8 +45,162 @@ EXTERNAL
   tokbuf BYTE
   toktext ARRAY [127 BYTE]
   opbufptr PB
+  findtype PROCEDURE (WORD) RETURNS (BYTE)
 
 GLOBAL
+  ! Empties opbuffer. !
+  resetopbuffer PROCEDURE
+  ENTRY
+    opbufptr := #opbuffer[0]
+  END resetopbuffer
+
+  ! lc += n, nothing written. !
+  addtolc PROCEDURE (n WORD)
+  ENTRY
+    lc := lc + n
+  END addtolc
+
+  ! Keeps lc in the section (b in absolute, c in relocatable mode). !
+  updatemode PROCEDURE
+  ENTRY
+    IF locmode = 1 THEN
+      sectab[sc].b := lc
+    ELSE
+      sectab[sc].c := lc
+    FI
+  END updatemode
+
+  ! Leaves the current section (its size, lc, mode kept) and enters section s. !
+  intupdatelc PROCEDURE (s BYTE)
+  ENTRY
+    IF sc <> %FF THEN
+      IF locmode = 0 ANDIF sectab[sc].f < lc THEN sectab[sc].f := lc FI
+      updatemode
+      sectab[sc].d := locmode
+    FI
+    sc := s
+    locmode := sectab[sc].d
+    IF locmode = 0 THEN
+      lc := sectab[sc].c
+    ELSE
+      lc := sectab[sc].b
+    FI
+    locflag := 0
+    haslabels
+  END intupdatelc
+
+  ! intupdatelc and record %0F with the section, when it changes. !
+  updatelc PROCEDURE (s BYTE)
+  ENTRY
+    IF s <> sc THEN
+      intupdatelc(s)
+      iputbyteval(%0F, s)
+    FI
+  END updatelc
+
+  ! The default section of declarations: data (f 1) or code (0); switched to at once under $SDEFAULT. !
+  datasect PROCEDURE (f BYTE)
+  ENTRY
+    IF sectdefault = %FF THEN
+      IF f <> 0 THEN updatelc(1) ELSE updatelc(0) FI
+    FI
+    savesc := f
+  END datasect
+
+  ! Makes lc even when the type t needs it: a fill byte (%1D, %20 %FF), or only the counter without
+    initialisation. !
+  alignto PROCEDURE (t WORD)
+  ENTRY
+    IF alignpc(lc, t) <> lc THEN
+      IF initmode = 1 THEN
+        lc += 1
+      ELSE
+        advpc(1)
+        iputbyte(%1D)
+        iputbyteval(%20, %FF)
+      FI
+    FI
+  END alignto
+
+  ! One initial value of size bytes (record code %1D byte, %1E word, %1F long and the expression from opbuffer); ? or
+    an early ] leave the place uninitialised. !
+  initval PROCEDURE (t WORD, size WORD, code BYTE)
+  LOCAL
+    ok BYTE
+  ENTRY
+    ok := 1
+    IF tok = %96 ORIF emptybrks <> 0 THEN
+      alignto(t)
+      addtolc(size)
+      outpc
+      IF emptybrks = 0 THEN advance FI
+    ELSE
+      IF initmode = 2 THEN ok := initexpr FI
+      IF ok = 0 THEN initmode := 1 FI
+      IF initmode <> 1 THEN
+        alignto(t)
+        advpc(size)
+        iputbyte(code)
+        iputopr
+        opbufptr := PB (endopbufptr)
+      FI
+    FI
+  END initval
+
+  ! A BYTE initial value (or only the place). !
+  initb PROCEDURE
+  ENTRY
+    IF initmode <> 1 THEN
+      initval(%73, 1, %1D)
+      IF initmode <> 1 THEN RETURN FI
+    FI
+    lc += 1
+  END initb
+
+  ! A WORD initial value (or only the place, made even). !
+  allocword PROCEDURE
+  ENTRY
+    IF initmode <> 1 THEN
+      initval(%74, 2, %1E)
+      IF initmode <> 1 THEN RETURN FI
+    FI
+    lc := alignpc(lc, %74) + 2
+  END allocword
+
+  ! A LONG initial value (or only the place, made even). !
+  alloclong PROCEDURE
+  ENTRY
+    IF initmode <> 1 THEN
+      initval(%75, 4, %1F)
+      IF initmode <> 1 THEN RETURN FI
+    FI
+    lc := alignpc(lc, %75) + 4
+  END alloclong
+
+  ! The initial values of a record: its fields in order, the end made even. !
+  recordinit PROCEDURE (t WORD)
+  LOCAL
+    m WORD
+    p PSYM
+    stop WORD
+  ENTRY
+    p := symaddr(t)
+    IF initmode = 1 THEN
+      addtolc(p^.vhi)
+    ELSE
+      m := p^.vlo
+      stop := p^.vhi + lc
+      DO
+        IF m = 0 THEN EXIT FI
+        p := symaddr(m)
+        m := p^.vlo
+        p := symaddr(p^.vhi)
+        alignto(p^.vhi)
+        initvar(p^.vhi)
+      OD
+      IF stop <> lc THEN alignto(%74) FI
+    FI
+  END recordinit
 
   ! A string initial value (record %41 and the bytes), strings that follow appended; returns the length so far,
     warning %51 when it is longer than max. !
@@ -223,33 +359,4 @@ GLOBAL
       FI
     FI
   END initarr
-
-  ! A data line: BVAL, WVAL, LVAL (%CC %D6 %D7) and an expression, at the even address for words and longs. !
-  datastmt PROCEDURE
-  ENTRY
-    iputeols
-    IF slocation
-    CASE %CC THEN
-      outpc
-      advpc(1)
-      iputbyte(%1D)
-    CASE %D6 THEN
-      lc := alignpc(lc, %74)
-      setlab
-      outpc
-      advpc(2)
-      iputbyte(%1E)
-    CASE %D7 THEN
-      lc := alignpc(lc, %75)
-      setlab
-      outpc
-      advpc(4)
-      iputbyte(%1F)
-    ELSE
-      eolerror(%E5)
-      RETURN
-    FI
-    advance
-    IF initexpr <> 1 THEN error(%70) ELSE iputopr FI
-  END datastmt
-END arrinit
+END initial

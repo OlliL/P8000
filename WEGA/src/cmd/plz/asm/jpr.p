@@ -1,12 +1,11 @@
-! jumps.p: /bin/as 0x3212..0x47b0 (PLZ/SYS), the second module of the overlay of pass 1, with its data 0x5bae..0x5c8a:
-  the jump optimizer of pass 1. A jump to a label of the same section is short (jr, djnz) when the distance allows it;
-  jumpopt sizes every jump of a section (relax, recheck, growall), fill adds up what the long ones grow by, fixsyms
-  moves the labels behind them; jump, jmpdir, jmpcond and jmpop are what the parser calls for JPR and CALLR (JP or JR, CALL or CALR).
-  Names are ours (3.1b), the data: DATA.md. !
+! jpr.p: /bin/as 0x31a4..0x47b0 (PLZ/SYS), module jpr of the overlay of pass 1 (u8as: e.jpr.o), with its data
+  0x5bae..0x5c8a: the jump optimizer: a dummy instruction, the range of a jump, the jumps and their labels, the
+  relaxation of JR/JP and DJNZ, the jump directives !
 
-jumps MODULE
+jpr MODULE
 
 CONSTANT
+  CR := %0D
   TRUE := %FF
   FALSE := 0
   UNIX := 1
@@ -17,10 +16,10 @@ CONSTANT
 TYPE
   SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
+  PW ^WORD
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
   PQ ^Q
   Q RECORD [link PQ RET_BYTE BYTE]
-  PW ^WORD
   QTAB ARRAY [1 Q]
   PQT ^QTAB
   JREC RECORD [dist INTEGER grow WORD between PQ]
@@ -30,17 +29,21 @@ TYPE
   PWT ^WTAB
 
 EXTERNAL
+  iputbyte PROCEDURE (BYTE)
+  PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
+  RET_BYTE WORD
+  nextpos WORD
+  sectab ARRAY [15 SECT]
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  inrange PROCEDURE (INTEGER BYTE) RETURNS (BYTE)
+  error PROCEDURE (BYTE)
+  advance PROCEDURE
   advpc PROCEDURE (WORD)
   outcw PROCEDURE (BYTE WORD)
+  wtab ARRAY [2 WORD]
   iputbyteval PROCEDURE (BYTE BYTE)
-  PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   newsymbol PROCEDURE RETURNS (WORD)
   ladd PROCEDURE (PW PW PW)
-  iputbyte PROCEDURE (BYTE)
   borrowsym PROCEDURE (WORD) RETURNS (PWT WORD)
-  sectab ARRAY [15 SECT]
   trace BYTE
   segmode BYTE
   longtable ARRAY [4 BYTE]
@@ -48,11 +51,8 @@ EXTERNAL
   condcode BYTE
   lc WORD
   locmode BYTE
-  nextpos WORD
   tok BYTE
   slocation WORD
-  dummyins PROCEDURE
-  advance PROCEDURE
   iputopr PROCEDURE
   operand3 PROCEDURE RETURNS (BYTE WORD WORD WORD)
   nextsect BYTE
@@ -60,13 +60,29 @@ EXTERNAL
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
   ovfdone BYTE
   intupdatelc PROCEDURE (BYTE)
-  error PROCEDURE (BYTE)
   addtolc PROCEDURE (WORD)
   symovf PROCEDURE
-  wtab ARRAY [2 WORD]
   sc BYTE
+  sum PROCEDURE RETURNS (BYTE)
 
 GLOBAL
+  ! A dummy instruction of 4 bytes (record %16 0) after an error. !
+  dummyins PROCEDURE
+  ENTRY
+    advpc(4)
+    outcw(%16, 0)
+  END dummyins
+
+  ! Whether the distance d fits the short form: -254..256 for JPR (%DA, JR), -4092..4098 for CALLR (CALR). !
+  inrange PROCEDURE (d INTEGER, op BYTE) RETURNS (r BYTE)
+  ENTRY
+    r := FALSE
+    IF op = %DA THEN
+      IF d >= -254 ANDIF d <= 256 THEN r := TRUE FI
+    ELSE
+      IF d >= -4092 ANDIF d <= 4098 THEN r := TRUE FI
+    FI
+  END inrange
   jmemlen WORD
   jtab PJ
   jprflag BYTE
@@ -89,7 +105,6 @@ INTERNAL
   msgcall ARRAY [* BYTE] := '%R!=== Jump opt called ===!%R'
 
 GLOBAL
-
   ! The symbol behind t, its aliases followed (the kinds %6C %6D %6E %6F %70 %71 %72). !
   basetype PROCEDURE (t WORD) RETURNS (r PSYM)
   ENTRY
@@ -795,4 +810,4 @@ GLOBAL
       jmpcond(a, f, op, c)
     FI
   END jmpop
-END jumps
+END jpr

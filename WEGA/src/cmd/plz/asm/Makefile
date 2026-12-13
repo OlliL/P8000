@@ -1,9 +1,9 @@
 # plz/asm: /bin/as, the PLZ/ASM assembler of Zilog (plzasm 1.6), and its pass 2 /lib/as2, /lib/as2d (a.out) and
 # /lib/asz2, /lib/asz2d (zobj, -z); increment 170, steps 3.1 and 3.2. The modules in the order of the link: the start-up
-# of the Zilog programs (crt0.list: kind zilog), start.s, the overlay loader asov.c (ccv0z without -O), libc-v20.a, the
-# resident part (driver.p ... endres.s), then the overlay: of pass 1 (pass1.p ... ov1end.p) for /bin/as, of pass 2
-# (p2main.p ... end.two.p; the modules of u8as) for the files of pass 2; README.md. ld -i (separate I and D) with the bss at 0x6d00 (-bb
-# 0x6d00: behind the data of the overlays). Pass 2 is linked as an overlay (ld -O -i, entry _main) and split by
+# of the Zilog programs (crt0.list: kind zilog), extlib.s, smain.s, the overlay loader dsasov.c (ccv0z without -O),
+# libc-v20.a, the resident part (zdriver.p ... endres.s), then the overlay: of pass 1 (p1main.p ... end.one.p) for
+# /bin/as, of pass 2 (p2main.p ... end.two.p) for the files of pass 2; the modules and their names are those of u8as
+# (README.md). ld -i (separate I and D) with the bss at 0x6d00 (-bb 0x6d00: behind the data of the overlays). Pass 2 is linked as an overlay (ld -O -i, entry _main) and split by
 # ovsplit (a tool of this build, not of WEGA) into the code file and the data file the loader reads; its resident data
 # take version2.s (the copyright line as in the data files).
 #
@@ -24,12 +24,12 @@ PREFIX = /
 LIBC = ../../../../lib/libc-v20.a
 CRT = ../../../../lib/libc/nonseg/crt
 
-RES = start.o asov.o
-MODS = driver.o asplzio.o io.o version.o putnum.o symtab.o cmdline.o stack.o cmdio.o optab.o longops.o asmain.o \
-	ovmain.o endres.o pass1.o jumps.o scan.o symbols.o body.o instr.o output.o expr.o offs.o prim.o decl.o types.o \
-	inits.o arrinit.o ctrl.o ov1end.o
-RES2 = driver.o asplzio.o io.o version2.o putnum.o symtab.o cmdline.o stack.o cmdio.o optab.o longops.o asmain.o \
-	ovmain.o endres.o p2main.o p2vars.o format.o pass2.o p2jpr.o getops.o ofile.o
+RES = extlib.o smain.o dsasov.o
+MODS = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
+	main.o endres.o p1main.o pass1.o init.o noncom.o jpr.o scanner.o symtab.o parser.o instruct.o ifile.o expr.o \
+	recur.o declare.o types.o initial.o xopcode.o direct.o ifdo.o end.one.o
+RES2 = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version2.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
+	main.o endres.o p2main.o p2vars.o format.o pass2.o p2jpr.o getops.o ofile.o
 AOUT2 = sout.o listio.o files.o cpuasm.o end.two.o
 ZOBJ2 = zobj.o listio.o files.o cpuasm.o end.two.o
 
@@ -76,59 +76,65 @@ crt0-as.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-as.o: crt0-as.s
 	$(CAS) -u -o $@ crt0-as.s
 
-asov.o: ../asov.c
-	cp ../asov.c . ; $(CC) $(CFLAGS) -c asov.c
+dsasov.o: ../dsasov.c
+	cp ../dsasov.c . ; $(CC) $(CFLAGS) -c dsasov.c
 
 # PLZ/SYS: plz names the object after the path of the source (plz -c ../x.p writes ../x.o; its -o goes to ld only),
 # so it runs on a copy here
-driver.o: ../driver.p
-	cp ../driver.p . ; $(PLZDRV) -c driver.p
-asplzio.o: ../asplzio.p
-	cp ../asplzio.p . ; $(PLZDRV) -c asplzio.p
-putnum.o: ../putnum.p
-	cp ../putnum.p . ; $(PLZDRV) -c putnum.p
+zdriver.o: ../zdriver.p
+	cp ../zdriver.p . ; $(PLZDRV) -c zdriver.p
+plzio.o: ../plzio.p
+	cp ../plzio.p . ; $(PLZDRV) -c plzio.p
+fio.o: ../fio.p
+	cp ../fio.p . ; $(PLZDRV) -c fio.p
 cmdline.o: ../cmdline.p
 	cp ../cmdline.p . ; $(PLZDRV) -c cmdline.p
 cmdio.o: ../cmdio.p
 	cp ../cmdio.p . ; $(PLZDRV) -c cmdio.p
-longops.o: ../longops.p
-	cp ../longops.p . ; $(PLZDRV) -c longops.p
-asmain.o: ../asmain.p
-	cp ../asmain.p . ; $(PLZDRV) -c asmain.p
-ovmain.o: ../ovmain.p
-	cp ../ovmain.p . ; $(PLZDRV) -c ovmain.p
+longmath.o: ../longmath.p
+	cp ../longmath.p . ; $(PLZDRV) -c longmath.p
+cpu.o: ../cpu.p
+	cp ../cpu.p . ; $(PLZDRV) -c cpu.p
+main.o: ../main.p
+	cp ../main.p . ; $(PLZDRV) -c main.p
+p1main.o: ../p1main.p
+	cp ../p1main.p . ; $(PLZDRV) -c p1main.p
 pass1.o: ../pass1.p
 	cp ../pass1.p . ; $(PLZDRV) -c pass1.p
-jumps.o: ../jumps.p
-	cp ../jumps.p . ; $(PLZDRV) -c jumps.p
-scan.o: ../scan.p
-	cp ../scan.p . ; $(PLZDRV) -c scan.p
-symbols.o: ../symbols.p
-	cp ../symbols.p . ; $(PLZDRV) -c symbols.p
-body.o: ../body.p
-	cp ../body.p . ; $(PLZDRV) -c body.p
-instr.o: ../instr.p
-	cp ../instr.p . ; $(PLZDRV) -c instr.p
-output.o: ../output.p
-	cp ../output.p . ; $(PLZDRV) -c output.p
+init.o: ../init.p
+	cp ../init.p . ; $(PLZDRV) -c init.p
+noncom.o: ../noncom.p
+	cp ../noncom.p . ; $(PLZDRV) -c noncom.p
+jpr.o: ../jpr.p
+	cp ../jpr.p . ; $(PLZDRV) -c jpr.p
+scanner.o: ../scanner.p
+	cp ../scanner.p . ; $(PLZDRV) -c scanner.p
+symtab.o: ../symtab.p
+	cp ../symtab.p . ; $(PLZDRV) -c symtab.p
+parser.o: ../parser.p
+	cp ../parser.p . ; $(PLZDRV) -c parser.p
+instruct.o: ../instruct.p
+	cp ../instruct.p . ; $(PLZDRV) -c instruct.p
+ifile.o: ../ifile.p
+	cp ../ifile.p . ; $(PLZDRV) -c ifile.p
 expr.o: ../expr.p
 	cp ../expr.p . ; $(PLZDRV) -c expr.p
-offs.o: ../offs.p
-	cp ../offs.p . ; $(PLZDRV) -c offs.p
-prim.o: ../prim.p
-	cp ../prim.p . ; $(PLZDRV) -c prim.p
-decl.o: ../decl.p
-	cp ../decl.p . ; $(PLZDRV) -c decl.p
+recur.o: ../recur.p
+	cp ../recur.p . ; $(PLZDRV) -c recur.p
+declare.o: ../declare.p
+	cp ../declare.p . ; $(PLZDRV) -c declare.p
 types.o: ../types.p
 	cp ../types.p . ; $(PLZDRV) -c types.p
-inits.o: ../inits.p
-	cp ../inits.p . ; $(PLZDRV) -c inits.p
-arrinit.o: ../arrinit.p
-	cp ../arrinit.p . ; $(PLZDRV) -c arrinit.p
-ctrl.o: ../ctrl.p
-	cp ../ctrl.p . ; $(PLZDRV) -c ctrl.p
-ov1end.o: ../ov1end.p
-	cp ../ov1end.p . ; $(PLZDRV) -c ov1end.p
+initial.o: ../initial.p
+	cp ../initial.p . ; $(PLZDRV) -c initial.p
+xopcode.o: ../xopcode.p
+	cp ../xopcode.p . ; $(PLZDRV) -c xopcode.p
+direct.o: ../direct.p
+	cp ../direct.p . ; $(PLZDRV) -c direct.p
+ifdo.o: ../ifdo.p
+	cp ../ifdo.p . ; $(PLZDRV) -c ifdo.p
+end.one.o: ../end.one.p
+	cp ../end.one.p . ; $(PLZDRV) -c end.one.p
 p2main.o: ../p2main.p
 	cp ../p2main.p . ; $(PLZDRV) -c p2main.p
 p2vars.o: ../p2vars.p
@@ -157,18 +163,24 @@ zobj.o: ../zobj.p
 	cp ../zobj.p . ; $(PLZDRV) -c zobj.p
 
 # PLZ/ASM
-start.o: ../start.s
-	$(AS) -u -o start.o ../start.s
-io.o: ../io.s
-	$(AS) -u -o io.o ../io.s
+extlib.o: ../extlib.s
+	$(AS) -u -o extlib.o ../extlib.s
+smain.o: ../smain.s
+	$(AS) -u -o smain.o ../smain.s
+unixio.o: ../unixio.s
+	$(AS) -u -o unixio.o ../unixio.s
+sstpage.o: ../sstpage.s
+	$(AS) -u -o sstpage.o ../sstpage.s
+soverlay.o: ../soverlay.s
+	$(AS) -u -o soverlay.o ../soverlay.s
 version.o: ../version.s
 	$(AS) -u -o version.o ../version.s
-symtab.o: ../symtab.s
-	$(AS) -u -o symtab.o ../symtab.s
-stack.o: ../stack.s
-	$(AS) -u -o stack.o ../stack.s
-optab.o: ../optab.s
-	$(AS) -u -o optab.o ../optab.s
+pst.o: ../pst.s
+	$(AS) -u -o pst.o ../pst.s
+symstore.o: ../symstore.s
+	$(AS) -u -o symstore.o ../symstore.s
+tables.o: ../tables.s
+	$(AS) -u -o tables.o ../tables.s
 endres.o: ../endres.s
 	$(AS) -u -o endres.o ../endres.s
 version2.o: ../version2.s

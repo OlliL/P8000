@@ -1,14 +1,14 @@
-! prim.p: /bin/as 0x7d62..0x83c6 (PLZ/SYS), the tenth module of the overlay of pass 1, with its selects
-  0x60f6..0x6168: the primaries of an expression (primary: constants, names, fields, unary operators, SIZEOF,
-  parentheses, the address of a label) written in postfix into the buffer of the instruction. Names are ours (3.1b), the data: DATA.md. !
+! recur.p: /bin/as 0x7c3a..0x83c6 (PLZ/SYS), module recur of the overlay of pass 1 (u8as: e.recur. (guess:
+  recursive)): local blocks (localdelete, locals), the primaries of an expression: fields, types, SIZEOF (primary) !
 
-prim MODULE
+recur MODULE
 
 CONSTANT
   TRUE := %FF
   FALSE := 0
 
 TYPE
+  PB ^BYTE
   LW ARRAY [2 WORD]
   PLW ^LW
   SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
@@ -17,20 +17,30 @@ TYPE
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  copy PROCEDURE (PB PB WORD)
+  find PROCEDURE (PB) RETURNS (WORD WORD)
   error PROCEDURE (BYTE)
-  eolerror PROCEDURE (BYTE)
   advance PROCEDURE
+  speconstexpr PROCEDURE (PLW) RETURNS (BYTE)
+  datasect PROCEDURE (WORD)
+  decls PROCEDURE
+  dostmt PROCEDURE
+  hashtab ARRAY [2039 WORD]
+  symptr PSYM
+  tok BYTE
+  lastlocal WORD
+  localdecl BYTE
+  sameflag BYTE
+  tokstr PB
+  eolerror PROCEDURE (BYTE)
   putb PROCEDURE (BYTE)
   putw PROCEDURE (WORD)
   offset PROCEDURE (WORD) RETURNS (WORD)
   relation PROCEDURE RETURNS (BYTE)
-  speconstexpr PROCEDURE (PLW) RETURNS (BYTE)
   makelabel PROCEDURE RETURNS (WORD)
   locate PROCEDURE (WORD)
   segmode BYTE
-  symptr PSYM
   typ BYTE
-  tok BYTE
   tvalhi WORD
   slocation WORD
   nexttok BYTE
@@ -38,6 +48,54 @@ EXTERNAL
   oprexprflag BYTE
 
 GLOBAL
+  ! At the end of a local block: every local name (the list lastlocal, linked by vhi) is taken out of the hashtab (its
+    slot freed) and the outer symbol of that name, hidden while the block was open, is visible again. !
+  localdelete PROCEDURE
+  LOCAL
+    found WORD
+    h WORD
+    len BYTE
+  ENTRY
+    DO
+      IF lastlocal = 0 THEN EXIT FI
+      symptr := symaddr(lastlocal)
+      lastlocal := symptr^.vhi
+      len := (symptr^.len AND %7F) + 1
+      copy(#symptr^.len, tokstr, WORD len)
+      found, h := find(tokstr)
+      IF found = 0 THEN error(%FF) FI
+      hashtab[h] := 1
+      sameflag := 0
+      found, h := find(tokstr)
+      sameflag := TRUE
+      IF found <> 0 THEN
+        symptr := symaddr(hashtab[h])
+        symptr^.attr := symptr^.attr AND %BF
+      FI
+    OD
+  END localdelete
+
+  ! The LOCAL declarations of a procedure (in the data section; localdecl set while they are read). !
+  locals PROCEDURE
+  ENTRY
+    IF tok = %B7 THEN
+      datasect(1)
+      lastlocal := 0
+      localdecl := TRUE
+      DO
+        advance
+        decls
+        IF tok <> %B7 THEN EXIT FI
+      OD
+      localdecl := 0
+    FI
+  END locals
+
+  ! Calls dostmt (a procedure of its own in the original). !
+  dob3f8 PROCEDURE
+  ENTRY
+    dostmt
+  END dob3f8
 
   ! Parses .field (or [index]) behind a record name: the offset of the field (and of the fields and elements
     behind it); error %66 when no field name follows. !
@@ -274,4 +332,4 @@ GLOBAL
       r := 0
     FI
   END primary
-END prim
+END recur

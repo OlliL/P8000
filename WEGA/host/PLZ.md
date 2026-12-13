@@ -226,7 +226,7 @@ PLZ/SYS:
 - `IF n = 0 THEN RETURN FI` as the last statement of a DO keeps `jr eq,end; jr top` (EXIT there becomes one `jr ne,top`).
 - `IF (a ORIF b) ANDIF c` takes parentheses. A CASE may be empty (`CASE %80 THEN` and the next CASE: `jr end`).
 - A procedure called before its definition cannot be in the same module (no forward declaration): the order of the code
-  shows the module bounds (asmain.p, ovmain.p).
+  shows the module bounds (cpu.p, main.p of src/cmd/plz/asm).
 - The EXTERNAL heading of the caller decides the code of the call, not the definition: a BYTE parameter declared WORD
   by the caller is loaded by `ldk r7,#2`, by `ldb rl7,#%02` where the caller says BYTE.
 - `BYTE code` of a WORD parameter: `ld r7,code; ldb rl7,rl7` (a move of a register to itself).
@@ -262,11 +262,12 @@ PLZ/SYS:
 - `WORD b * 2` is `sll`, `INTEGER b * 4` `sla`; `w / 256` is `srl #8`, `w * 256` `sll #8`. A record of 3 bytes takes 4
   in an array (`#qt^[i]`: `sla #2`).
 - A variable read again right after it was stored (`x := v` then `IF v CASE`) shows a label between them: a DO
-  (oper in instr.p: `DO IF v CASE ... FI EXIT OD`, the EXIT gives no code). An unused local shows only in the size
+  (oper in instruct.p: `DO IF v CASE ... FI EXIT OD`, the EXIT gives no code). An unused local shows only in the size
   of the frame (`dec r15,#14` for `#12`).
 - `256 * WORD b` is `mult rr6,#%0100`, `WORD b * 256` `sll r7,#8`. After `v := ...` the register of v stays taken in
-  the next statement for a WORD variable, not for an element `a[1]`: two WORDs, not an array, where the code shows it
-  (expr.p: x5f86, x5f88).
+  the next statement for a WORD variable, not for an element `a[1]`: two WORDs, not an array, where the code shows it.
+  (The example of 2026-12 in expr.p of as, two WORDs at 0x5f86, is a long `templong1 LW` in u8as and compiles the
+  same.)
 - Two neighbouring procedures that call the same procedure with a constant once as WORD (`ld r7,#%003C`) and once
   as BYTE (`ldb rl7,#%42`) are in two modules (two EXTERNAL headings): a module bound without data (0x9f5a).
 - plzcmp masks the addresses of calls and jumps: a wrong callee or a wrong jump target inside a module passes; only

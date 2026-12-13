@@ -1,6 +1,6 @@
 # src/cmd/plz/asm: PLZ/ASM, the assembler /bin/as (plzasm 1.6) and its pass 2 (increment 170, step 3)
 
-Built by the Makefile, byte-identical (ccv0z for asov.c, libc-v20.a). The sources were written module by module from
+Built by the Makefile, byte-identical (ccv0z for dsasov.c, libc-v20.a). The sources were written module by module from
 the binary and compared with
 `host/recon/plzcmp.py ../../../wega31_root/bin/as@LO-HI MODULE.o` (the original range against the object, addresses
 masked; the data of each module against its range of the data, where only the words relocated by ld may differ).
@@ -8,55 +8,67 @@ PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv
 
 ## The resident part of /bin/as (0x0000..0x2c6e, the same in /lib/as2 and /lib/asz2)
 
-The link order: the start-up, start.s, asov.c, libc (libc-v20.a), then the PLZ modules (so libc lies in the middle of
+The link order: the start-up, extlib.s, smain.s, dsasov.c, libc (libc-v20.a), then the PLZ modules (so libc lies in the middle of
 the code and of the data).
 
 | Code | Data | Source | State |
 |---|---|---|---|
 | 0x0000..0x002a | 0x0000 | start-up, crt0 kind zilog (src/lib/libc/nonseg/crt) | as for uimage, plz |
-| 0x002a..0x0052 | - | start.s | equal |
-| 0x0052..0x01de | 0x0002..0x00aa | asov.c (the overlay loader) | equal (ccv0z: `ld r7,r7; ld r6,r6`) |
+| 0x002a..0x0036 | - | extlib.s (extlib.o) | equal |
+| 0x0036..0x0052 | - | smain.s (smain.o: _main) | equal |
+| 0x0052..0x01de | 0x0002..0x00aa | dsasov.c (dsasov.o: the overlay loader, sasov and saszov) | equal (ccv0z: `ld r7,r7; ld r6,r6`) |
 | 0x01de..0x0f6a | 0x00aa..0x01ae | libc-v20.a: printf .. cerror (with execve) | libc.py walk: no gap |
-| 0x0f6a..0x1028 | 0x01ae..0x0214 | driver.p (main) | equal |
-| 0x1028..0x1624 | 0x0214..0x02a4 | asplzio.p (plzio 810325) | equal |
-| 0x1624..0x16f4 | 0x02a4..0x02d0 | io.s | equal |
-| - | 0x02d0..0x03d8 | version.s (data only: copyright, SCCS S8K.VERSION.S, the listing head) | equal |
-| 0x16f4..0x1960 | 0x03d8..0x0404 | putnum.p | equal |
-| - | 0x0404..0x1b14 | symtab.s (data only: the permanent symbol table) | equal |
-| 0x1960..0x1eec | 0x1b14..0x1ce0 | cmdline.p | equal |
-| - | 0x1ce0..0x3600 | stack.s (data only) | equal |
-| 0x1eec..0x2096 | 0x3600..0x394e | files.p | equal |
-| - | 0x394e..0x46dc | optab.s (data only: a table of 4-byte entries, not read yet) | equal |
-| 0x2096..0x250a | 0x46dc..0x46e8 | longops.p | equal |
-| 0x250a..0x2bf2 | 0x46e8..0x59f4 | asmain.p (the global data of as, shared with pass 2) | equal |
-| 0x2bf2..0x2c36 | - | ovmain.p | equal |
-| 0x2c36..0x2c6a | - | endres.s (52 zero bytes in the code) | equal |
+| 0x0f6a..0x1028 | 0x01ae..0x0214 | zdriver.p (s.zdrive, end guessed: pmain) | equal |
+| 0x1028..0x1624 | 0x0214..0x02a4 | plzio.p (s.plzio.: plzio 810325) | equal |
+| 0x1624..0x1668 | 0x02a4..0x02c4 | unixio.s (s.unixio: GETSEQ, PUTSEQ, Exit, LuTable) | equal |
+| 0x1668..0x16da | 0x02c4..0x02ce | sstpage.s (s.sstpag, end guessed: getmem, stpage) | equal |
+| 0x16da..0x16f4 | 0x02ce..0x02d0 | soverlay.s (s.sovrla, end guessed: overlay) | equal |
+| - | 0x02d0..0x03d8 | version.s (e.versio: data only: copyright, SCCS S8K.VERSION.S, the listing head) | equal |
+| 0x16f4..0x1960 | 0x03d8..0x0404 | fio.p (e.fio.o: the output of numbers) | equal |
+| - | 0x0404..0x1b14 | pst.s (e.pst1.o .. e.pst4.o, one file here: the split is not known; data only: the permanent symbol table) | equal |
+| 0x1960..0x1eec | 0x1b14..0x1ce0 | cmdline.p (e.cmdlin) | equal |
+| - | 0x1ce0..0x3600 | symstore.s (e.symsto, end guessed: data only) | equal |
+| 0x1eec..0x2096 | 0x3600..0x394e | cmdio.p (e.cmdio.: puts, getc, fopen) | equal |
+| - | 0x394e..0x46dc | tables.s (e.tables: data only: a table of 4-byte entries, not read yet) | equal |
+| 0x2096..0x250a | 0x46dc..0x46e8 | longmath.p (e.longma, end guessed: the longs) | equal |
+| 0x250a..0x2bf2 | 0x46e8..0x59f4 | cpu.p (e.cpu.o: the global data of as, shared with pass 2) | equal |
+| 0x2bf2..0x2c36 | - | main.p (s.main.o, there PLZ/ASM: asmain, flushobj) | equal |
+| 0x2c36..0x2c6a | - | endres.s (s.endres: 52 zero bytes in the code) | equal |
 
 The overlay of pass 1 starts at 0x2c6a (code) and 0x59f4 (data: the overlay loader reads the data of pass 2 there).
-Its modules are found by the data: a module's CASE tables lie at the end of its data, so a run of variables between
-two runs of CASE tables is the start of the next module.
+Its modules are those of u8as, the U881 assembler of the cross package built from the same sources: its file symbols
+give the module names and where each starts (code = value + 0xf70); from 0x6468 on its code is ours shifted by -0x4a,
+before that the starts were paired by the procedures. nm keeps 8 characters of a name: the ends marked "guessed" are
+ours; the names of the PLZ/SYS sources are at most 12 characters (plz), so a stem has at most 8. The data of a
+module are its variables, then its CASE tables (data ranges of several modules together where
+the split inside is not measured).
 
-| Code | Data | Source | State |
+| Code | Data | Source (u8as module) | State |
 |---|---|---|---|
-| 0x2c6a..0x3212 | 0x59f4..0x5bae | pass1.p (the global data of pass 1) | equal |
-| 0x3212..0x47b0 | 0x5bae..0x5c8a | jumps.p (the jump optimizer) | equal |
-| 0x47b0..0x51a8 | 0x5c8a..0x5e28 | scan.p (the scanner) | equal |
-| 0x51a8..0x5834 | 0x5e28..0x5e34 | symbols.p (the symbol table) | equal |
-| 0x5834..0x5af2 | 0x5e34..0x5ea2 | body.p (the frame of a module, statements) | equal |
-| 0x5af2..0x6468 | 0x5ea2..0x5f28 | instr.p (a line, an instruction and its operands) | equal |
-| 0x6468..0x6aee | 0x5f28..0x5f92 | output.p (the intermediate file, the errors, the stacks) | equal |
-| 0x6aee..0x7ae2 | 0x5f92..0x60f6 | expr.p (the expressions) | equal |
-| 0x7ae2..0x7d62 | - | offs.p (offsets in arrays and records, local blocks) | equal |
-| 0x7d62..0x83c6 | 0x60f6..0x6168 | prim.p (the primaries of an expression) | equal |
-| 0x83c6..0x89cc | 0x6168..0x6240 | decl.p (names, constants, local blocks) | equal |
-| 0x89cc..0x98b4 | 0x6240..0x62b4 | types.p (declarations of data and procedures) | equal |
-| 0x98b4..0x9f5a | 0x62b4..0x6306 | inits.p (types, sections, initial values of scalars) | equal |
-| 0x9f5a..0xa44a | 0x6306..0x6352 | arrinit.p (initial values of strings and arrays) | equal |
-| 0xa44a..0xb552 | 0x6352..0x6472 | ctrl.p (directives, structured statements) | equal |
-| 0xb552..0xb56a | 0x6472..0x6d00 | ov1end.p (p2main and finishobj empty, the rest of the data) | equal |
+| 0x2c6a..0x2cdc | 0x59f4..0x5bae (with pass1 .. jpr) | p1main.p (s.p1main, there PLZ/ASM; pass1) | equal |
+| - | | pass1.p (e.pass1.: data only, the global data of pass 1) | equal |
+| 0x2cdc..0x30e8 | | init.p (e.init.o: the hash and the sections at the start) | equal |
+| 0x30e8..0x31a4 | | noncom.p (e.noncom: alignment, the signature) | equal |
+| 0x31a4..0x47b0 | | jpr.p (e.jpr.o: the jump optimizer) | equal |
+| 0x47b0..0x51a8 | 0x5c8a..0x5e28 | scanner.p (e.scanne, end guessed: the scanner) | equal |
+| 0x51a8..0x5834 | 0x5e28..0x5e34 | symtab.p (e.symtab: the symbol table) | equal |
+| 0x5834..0x5af2 | 0x5e34..0x5ea2 | parser.p (e.parser: the frame of a module, statements) | equal |
+| 0x5af2..0x6468 | 0x5ea2..0x5f28 | instruct.p (e.instru, end guessed: a line, an instruction and its operands) | equal |
+| 0x6468..0x6914 | 0x5f28..0x60f6 (with expr) | ifile.p (e.ifile.: the intermediate file, the errors) | equal |
+| 0x6914..0x7c3a | | expr.p (e.expr.o: the stacks, the expressions, offsets) | equal |
+| 0x7c3a..0x83c6 | 0x60f6..0x6168 | recur.p (e.recur.: local blocks, the primaries) | equal |
+| 0x83c6..0x98b4 | 0x6168..0x62b4 | declare.p (e.declar, end guessed: names, constants, declarations) | equal |
+| 0x98b4..0x9b56 | 0x62b4..0x6352 (with initial, xopcode) | types.p (e.types.: types; error and eolerror with a WORD parameter) | equal |
+| 0x9b56..0xa38c | | initial.p (e.initia, end guessed: sections, initial values) | equal |
+| 0xa38c..0xa44a | | xopcode.p (e.xopcod, end guessed: datastmt) | equal |
+| 0xa44a..0xae0e | 0x6352..0x6472 (with ifdo) | direct.p (e.direct: directives) | equal |
+| 0xae0e..0xb552 | | ifdo.p (e.ifdo.o: structured statements) | equal |
+| 0xb552..0xb56a | 0x6472..0x6d00 | end.one.p (e.end.on, end guessed: p2main and finishobj empty, the rest of the data) | equal |
+
+u8as declares templong1 and templong2 as longs (LW) where ours had two words and a long; expr.p follows it.
 
 The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v20.a and
-the modules in the order of the table, then `strip`, gives /bin/as byte for byte (the Makefile). asov.c needs ccv0z: the
+the modules in the order of the table, then `strip`, gives /bin/as byte for byte (the Makefile). dsasov.c needs ccv0z: the
 compiler of Zilog moves a parameter already in its argument register to itself (`ld r7,r7; ld r6,r6` at the top of the
 loop L10002; OLD_D2Z, host/OLDCC.md). Without them the build crashes: the shared data hold the CASE tables of the
 resident code, whose addresses must stay. `-bb 0x6d00` puts the bss behind the
@@ -107,8 +119,8 @@ the constant first).
 ## Names
 
 The names are ours (the binaries are stripped). PLZ/SYS puts `_` before a GLOBAL or EXTERNAL name; the PLZ/ASM modules
-write the `_` themselves where they meet a PLZ/SYS module. `_main` is the entry of start.s (called by the start-up), so
-the PLZ main of driver.p is pmain. Step 3.1b gives the variables names and the procedures header comments, module by
+write the `_` themselves where they meet a PLZ/SYS module. `_main` is the entry of smain.s (called by the start-up), so
+the PLZ main of zdriver.p is pmain. Step 3.1b gives the variables names and the procedures header comments, module by
 module, each step checked by the Makefile build (cmp); DATA.md describes the data (the shared variables, the records,
 the intermediate file, the tokens). Names still of the form xADDR or pADDR are not known yet (their address).
 Many names come from u8as, the U881 assembler of the WEGA cross package built from the same sources (not stripped):
@@ -119,7 +131,7 @@ its procedures paired with ours by their code, its variables through the aligned
 Pass 2 is linked as an overlay (`ld -X -O -i -e _main -bb 0x6d00`: E705, a.out(5) "nichtsegmentiert, Overlay"; ld(1)
 does not document -O, sld(1) does) and split by ovsplit.c, a tool of this build, into the code file (the text padded
 with zeros to a multiple of 512, the bss kept) and the data file (the data only); both keep the entry 0x36 (_main of
-start.s) and have no symbols. No tool of WEGA or of its cross package does that split; u8as2 and u8as2d of the cross
+smain.s) and have no symbols. No tool of WEGA or of its cross package does that split; u8as2 and u8as2d of the cross
 package (the U881 assembler, built the same way) carry one symbol table, so they come from one link too. The resident
 data of the data files take version2.s: WEGA patched the copyright line there to `COPYRIGHT by 87wega3.2 .` (dots in
 /bin/as). /lib/as2, /lib/as2d, /lib/asz2 and /lib/asz2d are byte-identical.

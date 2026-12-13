@@ -1,9 +1,9 @@
-! instr.p: /bin/as 0x5af2..0x6468 (PLZ/SYS), the sixth module of the overlay of pass 1, with its data 0x5ea2..0x5f28:
+! instruct.p: /bin/as 0x5af2..0x6468 (PLZ/SYS), the sixth module of the overlay of pass 1, with its data 0x5ea2..0x5f28:
   a line of the source (line: a label, a directive, an instruction) and an instruction with its operands (oper,
   operand, address, makemode), its form looked up in optab by the classes of the operands (matchop, findop, emitop).
   Names are ours (3.1b), the data: DATA.md. !
 
-instr MODULE
+instruct MODULE
 
 CONSTANT
   TRUE := %FF
@@ -474,4 +474,4 @@ GLOBAL
     FI
     IF seencode = 0 THEN seencode := TRUE FI
   END line
-END instr
+END instruct

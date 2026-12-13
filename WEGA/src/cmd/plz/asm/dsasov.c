@@ -1,5 +1,5 @@
 /*
- * asov.c: /bin/as 0x0052..0x01de, the overlay loader of as: reads the data of pass 2 (/lib/as2d, /lib/asz2d)
+ * dsasov.c: /bin/as 0x0052..0x01de, the overlay loader of as: reads the data of pass 2 (/lib/as2d, /lib/asz2d)
  * into the data space from base on and execs the code (/lib/as2, /lib/asz2). Written from the binary; ccv0z without
  * -O (the moves of a register to itself at the start of overlay, `ld r7,r7`, `ld r6,r6`: OLD_D2Z).
  */
@@ -8,12 +8,12 @@ char *datafile;
 char *codefile;
 extern int errno;
 
-overlay(base, zflag)
+sasov(base, zflag)
 {
 	register int err;
 	register char *msg;
 
-	if ((err = ovdata(base, zflag)) == 0) {
+	if ((err = saszov(base, zflag)) == 0) {
 		err = 6;
 		execve(codefile, 0, 0);
 		printf("errno: %d\n", errno);
@@ -40,7 +40,7 @@ overlay(base, zflag)
 	exit(99);
 }
 
-ovdata(base, zflag)
+saszov(base, zflag)
 {
 	register int err;
 	register int n;

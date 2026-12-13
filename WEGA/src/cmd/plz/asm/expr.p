@@ -1,8 +1,6 @@
-! expr.p: /bin/as 0x6aee..0x7ae2 (PLZ/SYS), the eighth module of the overlay of pass 1, with its selects
-  0x5f92..0x60f6: the expressions. The parser (oprexpr, relation, sum, term and primary for a primary) writes the
-  expression in postfix into the buffer of the instruction; evalexpr reads it back and computes it on the stacks of
-  output.p (reduce: constants, relocatable and external values; execop with the LONG operations of longops.p).
-  Names are ours (3.1b), the data: DATA.md. !
+! expr.p: /bin/as 0x6914..0x7c3a (PLZ/SYS), module expr of the overlay of pass 1 (u8as: e.expr.o): the expressions:
+  the stacks of the operands, the evaluation, the parser (oprexpr, relation, sum, term), offsets in arrays and records
+  (offset) !
 
 expr MODULE
 
@@ -14,12 +12,18 @@ TYPE
   PB ^BYTE
   LW ARRAY [2 WORD]
   PLW ^LW
+  PW ^WORD
   SYM RECORD [kind attr BYTE vhi vlo WORD grp len BYTE]
   PSYM ^SYM
   ENT RECORD [a WORD b WORD c BYTE]
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
+  jumpopt PROCEDURE (BYTE)
+  lastopbufptr WORD
+  oprexprflag BYTE
+  opbuffer ARRAY [128 BYTE]
+  opbufptr PB
   lneg PROCEDURE (PLW PLW)
   lnot PROCEDURE (PLW PLW)
   ladd PROCEDURE (PLW PLW PLW)
@@ -38,14 +42,6 @@ EXTERNAL
   lge PROCEDURE (PLW PLW) RETURNS (BYTE)
   lshr PROCEDURE (PLW PLW PLW)
   lshl PROCEDURE (PLW PLW PLW)
-  samesect PROCEDURE RETURNS (BYTE)
-  exprpush PROCEDURE (PLW)
-  pop PROCEDURE
-  markstack PROCEDURE (BYTE)
-  pop2 PROCEDURE
-  push2 PROCEDURE (WORD)
-  jumpopt PROCEDURE (BYTE)
-  templong1 WORD
   primary PROCEDURE RETURNS (BYTE)
   advance PROCEDURE
   eolerror PROCEDURE (BYTE)
@@ -53,25 +49,101 @@ EXTERNAL
   deloprbyte PROCEDURE
   segmode BYTE
   tok BYTE
-  lastopbufptr WORD
-  oprexprflag BYTE
-  opbuffer ARRAY [128 BYTE]
-  kvlo WORD
-  opbufptr PB
-  etop BYTE
-  exprstack ARRAY [10 ENT]
-  extype BYTE
-  inptr PB
-  relstack ARRAY [10 WORD]
-  sp2 BYTE
-  l1ptr PLW
-  l2ptr PLW
+  getsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  error PROCEDURE (BYTE)
+  field PROCEDURE RETURNS (WORD)
 
 GLOBAL
+  etop BYTE := %FF
+  exprstack ARRAY [10 ENT]
+  extype BYTE := 1
+  inptr PB
+  relstack ARRAY [10 WORD]
+  sp2 BYTE := %FF
+  templong1 LW
+  templong2 LW
+  l1ptr PLW := #templong1
+  l2ptr PLW := #templong2
+
+GLOBAL
+  ! Pushes a long value on the operand stack exprstack (error %EC and extype 3 when it is full). !
+  exprpush PROCEDURE (p PLW)
+  ENTRY
+    IF 10 - 1 <= etop ANDIF etop <> %FF THEN
+      error(%EC)
+      extype := 3
+    ELSE
+      etop += 1
+      exprstack[etop].a := p^[0]
+      exprstack[etop].b := p^[1]
+    FI
+  END exprpush
+
+  ! Drops the top of exprstack. !
+  pop PROCEDURE
+  ENTRY
+    etop -= 1
+  END pop
+
+  ! Sets the type of the top of exprstack. !
+  markstack PROCEDURE (t BYTE)
+  ENTRY
+    exprstack[etop].c := t
+  END markstack
+
+  ! Pushes a symbol index on the stack relstack (error %EC and extype 3 when it is full). !
+  push2 PROCEDURE (w WORD)
+  ENTRY
+    IF 10 - 1 <= sp2 ANDIF sp2 <> %FF THEN
+      error(%EC)
+      extype := 3
+    ELSE
+      sp2 += 1
+      relstack[sp2] := w
+    FI
+  END push2
+
+  ! Drops the top of relstack. !
+  pop2 PROCEDURE
+  ENTRY
+    sp2 -= 1
+  END pop2
+
+  ! Whether the two symbols on top of relstack are defined in the same section (their difference is a constant); when
+    they lie in different jump groups (grp) the jumps of that section are resolved first (jumpopt). !
+  samesect PROCEDURE RETURNS (r BYTE)
+  LOCAL
+    s1 BYTE
+    s2 BYTE
+    g1 BYTE
+    g2 BYTE
+    p PSYM
+  ENTRY
+    r := TRUE
+    p := symaddr(relstack[sp2])
+    IF p^.attr AND 4 = 0 THEN
+      r := 0
+      RETURN
+    FI
+    s1 := BYTE p^.vhi
+    g1 := p^.grp
+    p := symaddr(relstack[sp2 - 1])
+    IF p^.attr AND 4 = 0 THEN
+      r := 0
+      RETURN
+    FI
+    s2 := BYTE p^.vhi
+    g2 := p^.grp
+    IF s1 <> s2 THEN
+      r := 0
+      RETURN
+    FI
+    IF g1 <> g2 THEN jumpopt(s1) FI
+  END samesect
 
   ! res := x op y for the operator codes of the postfix (%85 + %86 - %87 * %88 / %A9 MOD %A4 OR %A5 AND %AB XOR
     %CE %CF shifts, %CB negation and %AA NOT of y, %90 %98 %92 %93 %99 %9A the comparisons as -1 or 0), all on
-    longs (longops.p). !
+    longs (longmath.p). !
   execop PROCEDURE (op BYTE, x PLW, y PLW, res PLW)
   LOCAL
     t LW
@@ -337,7 +409,7 @@ GLOBAL
     FI
   END reduce
 
-  ! Computes the postfix expression from inptr on with the stacks of output.p: %20 byte, %21 word, %22 long
+  ! Computes the postfix expression from inptr on with its stacks: %20 byte, %21 word, %22 long
     constants, %23 a symbol (aliases followed; a constant, a field offset, a label: its address when placed, else
     pushed as a symbol), %25 and %45 give up (extype %FF). extype: 1 a constant, 2 relocatable, 3 invalid, 4
     empty, %FF not computable in pass 1. !
@@ -358,32 +430,32 @@ GLOBAL
         EXIT
       CASE %21 THEN
         inptr := INC inptr
-        templong1 := 0
-        kvlo := 256 * WORD inptr^
+        templong1[0] := 0
+        templong1[1] := 256 * WORD inptr^
         inptr := INC inptr
-        kvlo += WORD inptr^
-        exprpush(PLW (#templong1))
+        templong1[1] += WORD inptr^
+        exprpush(#templong1)
         markstack(0)
         IF extype = 4 THEN extype := 1 FI
         inptr := INC inptr
       CASE %20 THEN
         inptr := INC inptr
-        templong1 := 0
-        kvlo := WORD inptr^
-        exprpush(PLW (#templong1))
+        templong1[0] := 0
+        templong1[1] := WORD inptr^
+        exprpush(#templong1)
         markstack(0)
         IF extype = 4 THEN extype := 1 FI
         inptr := INC inptr
       CASE %22 THEN
         inptr := INC inptr
-        templong1 := 256 * WORD inptr^
+        templong1[0] := 256 * WORD inptr^
         inptr := INC inptr
-        templong1 += WORD inptr^
+        templong1[0] += WORD inptr^
         inptr := INC inptr
-        kvlo := 256 * WORD inptr^
+        templong1[1] := 256 * WORD inptr^
         inptr := INC inptr
-        kvlo += WORD inptr^
-        exprpush(PLW (#templong1))
+        templong1[1] += WORD inptr^
+        exprpush(#templong1)
         markstack(0)
         IF extype = 4 THEN extype := 1 FI
         inptr := INC inptr
@@ -408,25 +480,25 @@ GLOBAL
             IF extype = 4 THEN extype := 1 FI
           CASE %69 %6A THEN
             p := symaddr(p^.vhi)
-            templong1 := 0
-            kvlo := p^.vlo
-            exprpush(PLW (#templong1))
+            templong1[0] := 0
+            templong1[1] := p^.vlo
+            exprpush(#templong1)
             markstack(0)
             IF extype = 4 THEN extype := 1 FI
           CASE %6B THEN
             IF p^.attr AND 1 <> 0 THEN
               jumpopt(BYTE p^.vhi)
               p := symaddr(n)
-              templong1 := 0
-              kvlo := p^.vlo
-              exprpush(PLW (#templong1))
+              templong1[0] := 0
+              templong1[1] := p^.vlo
+              exprpush(#templong1)
               markstack(0)
               IF extype = 4 THEN extype := 1 FI
             ELSE
               push2(n)
-              templong1 := 0
-              kvlo := 0
-              exprpush(PLW (#templong1))
+              templong1[0] := 0
+              templong1[1] := 0
+              exprpush(#templong1)
               markstack(2)
               IF extype <> %FF THEN extype := 2 FI
             FI
@@ -595,4 +667,58 @@ GLOBAL
       deloprbyte
     FI
   END operand3
+
+  ! The offset of [index, ...] behind a name of the array type t (index times size per dimension; error %67 when t
+    is not an array, %72 when an index is not a constant), and of the selectors behind it. !
+  offset PROCEDURE (t WORD) RETURNS (r WORD)
+  LOCAL
+    v LW
+    ok BYTE
+    p PSYM
+    size WORD
+  ENTRY
+    r := 0
+    IF t < %F2 THEN
+      error(%67)
+      RETURN
+    FI
+    p := symaddr(t)
+    DO
+      IF p^.kind <> %78 THEN EXIT FI
+      p := symaddr(p^.vlo)
+    OD
+    IF p^.kind <> %76 THEN
+      error(%67)
+      RETURN
+    FI
+    size := getsize(p^.vhi, 0)
+    p := symaddr(p^.vlo)
+    advance
+    DO
+      ok := speconstexpr(#v)
+      IF ok = %FF THEN
+        error(%72)
+        EXIT
+      FI
+      IF p^.vlo = 0 THEN
+        IF tok <> %8C THEN
+          error(%72)
+          EXIT
+        FI
+        r += v[1] * size
+        EXIT
+      FI
+      p := symaddr(p^.vlo)
+      r += p^.vhi * v[1] * size
+    OD
+    advance
+    IF tok = %8D THEN
+      r += field
+    ELSE
+      IF tok = %8B THEN
+        p := symaddr(t)
+        r += offset(p^.vhi)
+      FI
+    FI
+  END offset
 END expr

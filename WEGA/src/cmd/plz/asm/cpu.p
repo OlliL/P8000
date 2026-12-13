@@ -1,10 +1,10 @@
-! asmain.p: /bin/as 0x250a..0x2bf2 (PLZ/SYS) and the global data of as 0x46e8..0x59f4 (shared with pass 2: the
+! cpu.p: /bin/as 0x250a..0x2bf2 (PLZ/SYS) and the global data of as 0x46e8..0x59f4 (shared with pass 2: the
   loader of the overlay reads the data of pass 2 from 0x59f4 on): the symbol hashtab (2039 words), the makemode of the
   options, the sections, the memory blocks; copy, the output of numbers, put and get (units 6..9 by bytes, the others
   by PLZ records), closing, abort and the I/O messages, the symbol addresses, the size of a type. Names are
   ours (3.1b), the data: DATA.md; xADDR: used only by pass 2, named with it (3.2). !
 
-asmain MODULE
+cpu MODULE
 
 CONSTANT
   CR := %0D
@@ -28,10 +28,10 @@ EXTERNAL
   Exit PROCEDURE (BYTE)
   getmem PROCEDURE
   flushobj PROCEDURE
-  memlen WORD
-  membase WORD
-  newlen WORD
-  newbase WORD
+  chlen0 WORD
+  chunk0 WORD
+  chlen1 WORD
+  chunk1 WORD
   wtab WARR
 
 GLOBAL
@@ -291,20 +291,20 @@ GLOBAL
     FI
   END symaddr
 
-  ! A block of memory for the symbol space: the rest of the data space (memlen) first, then what getmem gives; 0
+  ! A block of memory for the symbol space: the rest of the data space (chlen0) first, then what getmem gives; 0
     when there is none. !
   achunk PROCEDURE RETURNS (b WORD, l WORD)
   ENTRY
-    IF memlen <> 0 THEN
-      b := membase
-      l := memlen
-      memlen := 0
+    IF chlen0 <> 0 THEN
+      b := chunk0
+      l := chlen0
+      chlen0 := 0
     ELSE
-      IF newlen = 0 THEN getmem FI
-      IF newlen <> 0 THEN
-        b := newbase
-        l := newlen
-        newlen := 0
+      IF chlen1 = 0 THEN getmem FI
+      IF chlen1 <> 0 THEN
+        b := chunk1
+        l := chlen1
+        chlen1 := 0
       ELSE
         b := 0
         l := 0
@@ -344,4 +344,4 @@ GLOBAL
     IF ALIGN <> 0 THEN r := (n + 1) AND %FFFE ELSE r := n FI
   END fixsecsize
 
-END asmain
+END cpu

@@ -1,10 +1,10 @@
-! optab.s: /bin/as data 0x394e..0x46dc (PLZ/ASM, data only), written by host/recon/plzdata.py and cut where the code
+! tables.s: /bin/as data 0x394e..0x46dc (PLZ/ASM, data only), written by host/recon/plzdata.py and cut where the code
   reads it: optab (0x394e) the entries of 4 bytes of the instructions (byte 2 the first form, byte 3 the class,
   read by the overlay of pass 1); opcls (0x4402) pairs of operand classes, a form of an instruction each (0xFF ends
   one); clsnm (0x4600) two characters per class (what an operand of the class may be); clslen (0x463a) a byte per
   class (its size in the code). The rest of the layout is not read yet. !
 
-optab MODULE
+tables MODULE
 
 GLOBAL
 _optab ARRAY [* BYTE] := [%00 %00 %00 %00 %B5 %00 %0E %01 %B4 %00 %22 %01 %81 %00 %0E %01]
@@ -238,4 +238,4 @@ z9 ARRAY [* BYTE] := [%04 %00 %04 %00 %04 %00 %04 %00 %06 %00 %00 %06 %00 %00 %0
 z10 ARRAY [* BYTE] := [%00 %06 %00 %00 %04 %00 %04 %00 %04 %00 %04 %00 %04 %00 %04 %00]
 z11 ARRAY [* BYTE] := [%04 %00]
 
-END optab
+END tables

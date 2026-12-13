@@ -1,9 +1,8 @@
-! output.p: /bin/as 0x6468..0x6aee (PLZ/SYS), the seventh module of the overlay of pass 1, with its data 0x5f28..0x5f92:
-  the intermediate file of pass 1 (logical unit 7: iputbyte and the words, records and code addresses built on it),
-  the errors (error, eolerror: a record %1B and, with -t, the text on the terminal), the buffers of an instruction (putb,
-  putc2) and the two stacks of the expressions (exprstack, relstack). Names are guesses; the shared data: DATA.md. !
+! ifile.p: /bin/as 0x6468..0x6914 (PLZ/SYS), module ifile of the overlay of pass 1 (u8as: e.ifile.): the intermediate
+  file: bytes, words and longs, the location counter, the instruction buffer, the pending new lines, the errors and
+  warnings, the operator buffer !
 
-output MODULE
+ifile MODULE
 
 CONSTANT
   TRUE := %FF
@@ -19,7 +18,6 @@ TYPE
   ENT RECORD [a WORD b WORD c BYTE]
 
 EXTERNAL
-  symaddr PROCEDURE (WORD) RETURNS (PSYM)
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   fatal PROCEDURE (BYTE)
   zero PROCEDURE RETURNS (WORD)
@@ -27,7 +25,6 @@ EXTERNAL
   putstr PROCEDURE (BYTE ^BYTE WORD)
   putdec PROCEDURE (BYTE INTEGER)
   puthex PROCEDURE (BYTE WORD)
-  jumpopt PROCEDURE (BYTE)
   oprexpr PROCEDURE RETURNS (BYTE)
   ifilebuf ARRAY [256 BYTE]
   ifilecount WORD
@@ -56,20 +53,6 @@ INTERNAL
   errtxt ARRAY [* BYTE] := 'ERROR '
 
 GLOBAL
-  etop BYTE := %FF
-  exprstack ARRAY [10 ENT]
-  extype BYTE := 1
-  inptr WORD
-  relstack ARRAY [10 WORD]
-  sp2 BYTE := %FF
-  templong1 WORD
-  kvlo WORD
-  ltmp LW
-  l1ptr PW := #templong1
-  l2ptr PLW := #ltmp
-
-GLOBAL
-
   ! Writes a byte to the intermediate file (unit 7) through ifilebuf: a full block of 256 bytes is written (fatal
     error 3 when that fails) and ifileflg set. !
   iputbyte PROCEDURE (c BYTE)
@@ -279,79 +262,4 @@ GLOBAL
     FI
     endopbufptr := WORD opbufptr
   END initexpr
-
-  ! Pushes a long value on the operand stack exprstack (error %EC and extype 3 when it is full). !
-  exprpush PROCEDURE (p PLW)
-  ENTRY
-    IF 10 - 1 <= etop ANDIF etop <> %FF THEN
-      error(%EC)
-      extype := 3
-    ELSE
-      etop += 1
-      exprstack[etop].a := p^[0]
-      exprstack[etop].b := p^[1]
-    FI
-  END exprpush
-
-  ! Drops the top of exprstack. !
-  pop PROCEDURE
-  ENTRY
-    etop -= 1
-  END pop
-
-  ! Sets the type of the top of exprstack. !
-  markstack PROCEDURE (t BYTE)
-  ENTRY
-    exprstack[etop].c := t
-  END markstack
-
-  ! Pushes a symbol index on the stack relstack (error %EC and extype 3 when it is full). !
-  push2 PROCEDURE (w WORD)
-  ENTRY
-    IF 10 - 1 <= sp2 ANDIF sp2 <> %FF THEN
-      error(%EC)
-      extype := 3
-    ELSE
-      sp2 += 1
-      relstack[sp2] := w
-    FI
-  END push2
-
-  ! Drops the top of relstack. !
-  pop2 PROCEDURE
-  ENTRY
-    sp2 -= 1
-  END pop2
-
-  ! Whether the two symbols on top of relstack are defined in the same section (their difference is a constant); when
-    they lie in different jump groups (grp) the jumps of that section are resolved first (jumpopt). !
-  samesect PROCEDURE RETURNS (r BYTE)
-  LOCAL
-    s1 BYTE
-    s2 BYTE
-    g1 BYTE
-    g2 BYTE
-    p PSYM
-  ENTRY
-    r := TRUE
-    p := symaddr(relstack[sp2])
-    IF p^.attr AND 4 = 0 THEN
-      r := 0
-      RETURN
-    FI
-    s1 := BYTE p^.vhi
-    g1 := p^.grp
-    p := symaddr(relstack[sp2 - 1])
-    IF p^.attr AND 4 = 0 THEN
-      r := 0
-      RETURN
-    FI
-    s2 := BYTE p^.vhi
-    g2 := p^.grp
-    IF s1 <> s2 THEN
-      r := 0
-      RETURN
-    FI
-    IF g1 <> g2 THEN jumpopt(s1) FI
-  END samesect
-END output
+END ifile

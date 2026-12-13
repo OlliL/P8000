@@ -1,9 +1,9 @@
-! body.p: /bin/as 0x5834..0x5af2 (PLZ/SYS), the fifth module of the overlay of pass 1 (no data of its own but the
+! parser.p: /bin/as 0x5834..0x5af2 (PLZ/SYS), the fifth module of the overlay of pass 1 (no data of its own but the
   selects, 0x5e34..0x5ea2): the frame of a source (pbody: MODULE, the declarations, the procedures, END), a statement
   of it (stmt) and the skips after an error (skip1, skip2). Its bounds are a guess (the selects have no variables
   before them). Names are ours (3.1b), the data: DATA.md. !
 
-body MODULE
+parser MODULE
 
 CONSTANT
   TRUE := %FF
@@ -174,4 +174,4 @@ GLOBAL
     putb(BYTE p^.vlo)
     IF HILO = 1 ANDIF f = %FF ANDIF p^.vlo = 0 THEN eolerror(%5C) FI
   END pname
-END body
+END parser

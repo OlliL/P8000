@@ -1,7 +1,7 @@
-! putnum.p: /bin/as 0x16f4..0x1960 (PLZ/SYS): put a byte, a string, a field of width characters (stars when it
+! fio.p: /bin/as 0x16f4..0x1960 (PLZ/SYS): put a byte, a string, a field of width characters (stars when it
   does not fit), a number in decimal or hex; the result code of the last output. !
 
-putnum MODULE
+fio MODULE
 
 EXTERNAL
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
@@ -102,4 +102,4 @@ GLOBAL
     p, len := convert(v, 16)
     putf(lu, p, len)
   END puthex
-END putnum
+END fio

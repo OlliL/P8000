@@ -1,8 +1,8 @@
-! longops.p: /bin/as 0x2096..0x250a (PLZ/SYS): the LONG arithmetic of the expressions of as, operands and
+! longmath.p: /bin/as 0x2096..0x250a (PLZ/SYS): the LONG arithmetic of the expressions of as, operands and
   result by pointer: - NOT + - * / MOD AND OR XOR, the relations (TRUE %FF, FALSE 0), the shifts (lshr: n > 0 divides,
   n < 0 multiplies, by 2 to the |n|; lshl the other way). !
 
-longops MODULE
+longmath MODULE
 
 CONSTANT
   TRUE := %FF
@@ -137,4 +137,4 @@ GLOBAL
     tmp := -n^
     lshr(a, #tmp, r)
   END lshl
-END longops
+END longmath

@@ -1,9 +1,9 @@
-! symbols.p: /bin/as 0x51a8..0x5834 (PLZ/SYS), the fourth module of the overlay of pass 1 (no data of its own but the
+! symtab.p: /bin/as 0x51a8..0x5834 (PLZ/SYS), the fourth module of the overlay of pass 1 (no data of its own but the
   select of find, 0x5e28..0x5e34): the symbol table. The names hash into hashtab (2039 words, open addressing, rehash
   steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from nextpos up to
   symtab_top, then in the symchunk the memory of achunk gives (newblk, grow, borrowsym). Names are ours (3.1b), the data: DATA.md. !
 
-symbols MODULE
+symtab MODULE
 
 CONSTANT
   TRUE := %FF
@@ -271,4 +271,4 @@ GLOBAL
       symptr^.grp := 0
     FI
   END newsymbol
-END symbols
+END symtab

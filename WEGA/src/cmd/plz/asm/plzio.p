@@ -1,4 +1,4 @@
-! asplzio.p: /bin/as 0x1028..0x1624 (PLZ/SYS), the PLZ I/O package of as ("plzio 810325"), the older version of
+! plzio.p: /bin/as 0x1028..0x1624 (PLZ/SYS), the PLZ I/O package of as ("plzio 810325"), the older version of
   src/lib/libp/PLZ.IO.N.p: GETSEQ with a 5-argument translate, PUTSEQ through a buffer of 256 bytes on the stack
   (it does not advance in its source: a record longer than 256 bytes repeats its start), OPEN with mode 0666, its
   errors by mode, a temporary file /tmp/T<pid><unit> unlinked at once. !

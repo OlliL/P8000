@@ -1,7 +1,7 @@
-! driver.p: /bin/as 0x0f6a..0x1028 (PLZ/SYS), pmain: the arguments joined into one line (blanks between them, CR
+! zdriver.p: /bin/as 0x0f6a..0x1028 (PLZ/SYS), pmain: the arguments joined into one line (blanks between them, CR
   at the end, at most 100 characters), handed to asmain without the name of the program. !
 
-driver MODULE
+zdriver MODULE
 
 CONSTANT
   CR := %0D
@@ -17,7 +17,7 @@ INTERNAL
 
 GLOBAL
 
-  ! The main program (called by start.s): the arguments joined by blanks into one command line ended by CR (100
+  ! The main program (called by smain.s): the arguments joined by blanks into one command line ended by CR (100
     characters at most), asmain with the part behind the program name. !
   pmain PROCEDURE (argc WORD, argv ^ARGV)
   LOCAL
@@ -49,4 +49,4 @@ GLOBAL
     cmdline[n] := CR
     asmain(#cmdline[s])
   END pmain
-END driver
+END zdriver
