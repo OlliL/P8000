@@ -12,14 +12,14 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [root](#root) | 12 | 12 | 0 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 111 | 0 | 0 | 0 | 0 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
-| [lib](#lib) | 30 | 29 | 1 | 0 | 0 | 0 |
+| [lib](#lib) | 30 | 30 | 0 | 0 | 0 | 0 |
 | [usr/bin](#usr-bin) | 145 | 143 | 0 | 0 | 0 | 2 |
 | [usr/lib](#usr-lib) | 197 | 193 | 0 | 0 | 0 | 4 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1190 | 1 | 0 | 0 | 6 |
+| **all** | 1197 | 1191 | 0 | 0 | 0 | 6 |
 
 <a id="root"></a>
 ## root
@@ -234,7 +234,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `lib/as2` | binary E705 | `src/cmd/plz/asm` | partial | ccv0z | libc-v20.a |
+| `lib/as2` | binary E705 | `src/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
 | `lib/as2d` | binary E705 | `src/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
 | `lib/asz2` | binary E705 | `src/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
 | `lib/asz2d` | binary E705 | `src/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
