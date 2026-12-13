@@ -1,0 +1,247 @@
+! arrinit.p: /bin/as 0x9f5a..0xa44a (PLZ/SYS), the fourteenth module of the overlay of pass 1, with its selects
+  0x6306..0x6352: the initial values of strings and arrays (string, initscalar, fill: repeated values, initarr) and
+  the data statements (datastmt). Names are guesses; names of variables of other modules are placeholders (xADDR),
+  so are the procedures (pADDR). !
+
+arrinit MODULE
+
+CONSTANT
+  TRUE := %FF
+  FALSE := 0
+
+TYPE
+  PB ^BYTE
+  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  PSYM ^SYM
+  SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
+
+EXTERNAL
+  symaddr PROCEDURE (WORD) RETURNS (PSYM)
+  newsym PROCEDURE RETURNS (WORD)
+  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  p312a PROCEDURE (WORD WORD) RETURNS (WORD)
+  error PROCEDURE (BYTE)
+  warn PROCEDURE (BYTE)
+  basekind PROCEDURE (WORD) RETURNS (BYTE)
+  initval PROCEDURE (WORD WORD BYTE)
+  align PROCEDURE (WORD)
+  addpc PROCEDURE (WORD)
+  advance PROCEDURE
+  arraytype PROCEDURE (WORD)
+  rectype PROCEDURE (WORD)
+  init PROCEDURE (WORD)
+  setlab PROCEDURE
+  haslabels PROCEDURE
+  pa44a PROCEDURE RETURNS (BYTE)
+  pab86 PROCEDURE
+  outb PROCEDURE (BYTE)
+  out2 PROCEDURE (BYTE BYTE)
+  advpc PROCEDURE (WORD)
+  outpc PROCEDURE
+  flushb PROCEDURE
+  flush PROCEDURE
+  lines PROCEDURE
+  expr0 PROCEDURE RETURNS (BYTE)
+  sects ARRAY [15 SECT]
+  x58f4 PSYM
+  x5a07 BYTE
+  x5a08 BYTE
+  x5a0e WORD
+  x5a11 BYTE
+  x5a22 WORD
+  x5a2e BYTE
+  x5a34 WORD
+  x5a4c WORD
+  x5a51 BYTE
+  x5a52 BYTE
+  x5a58 BYTE
+  x5a65 BYTE
+  x5a73 BYTE
+  x5a74 BYTE
+  x5a78 BYTE
+  x5a7b BYTE
+  buf1 ARRAY [128 BYTE]
+  x5b12 BYTE
+  buf3 ARRAY [127 BYTE]
+  x5b96 PB
+
+GLOBAL
+  string PROCEDURE (max WORD, n WORD) RETURNS (r WORD)
+  LOCAL
+    p PB
+    len BYTE
+  ENTRY
+    r := n
+    len := x5b12
+    r += WORD len
+    x5b12 := 0
+    IF r > max THEN
+      r := max
+      warn(%51)
+    FI
+    advpc(WORD len)
+    out2(%41, len)
+    outb(%20)
+    p := #buf3[0]
+    DO
+      IF len <= 0 THEN EXIT FI
+      outb(p^)
+      len -= 1
+      p := INC p
+    OD
+    advance
+    IF x5a11 = %68 THEN r := string(max, r) FI
+  END string
+
+  initscalar PROCEDURE (t WORD) RETURNS (ok BYTE)
+  LOCAL
+    p PSYM
+  ENTRY
+    ok := TRUE
+    IF t
+    CASE %73 THEN initval(%73, 1, %1D)
+    CASE %74 THEN initval(%74, 2, %1E)
+    CASE %75 THEN initval(%75, 4, %1F)
+    ELSE
+      p := symaddr(t)
+      IF p^.kind = %78 THEN
+        ok := initscalar(p^.f4)
+      ELSE
+        warn(%42)
+        ok := 0
+      FI
+    FI
+    IF x5a58 = 1 THEN ok := 0 FI
+  END initscalar
+
+  fill PROCEDURE (n WORD, code BYTE, size WORD) RETURNS (r WORD)
+  LOCAL
+    cnt WORD
+    tot WORD
+  ENTRY
+    cnt := %FF
+    IF n < cnt THEN cnt := n FI
+    tot := cnt * size
+    advpc(size)
+    outb(%40)
+    outb(BYTE cnt)
+    outb(code)
+    flushb
+    addpc(tot - size)
+    r := n - cnt
+  END fill
+
+  initarr PROCEDURE (t WORD)
+  LOCAL
+    n WORD
+    esz WORD
+    tot WORD
+    d WORD
+    code BYTE
+    p PSYM
+  ENTRY
+    p := symaddr(t)
+    t := p^.f2
+    d := p^.f4
+    p := symaddr(d)
+    IF x5a7b = %FF THEN
+      n := 0
+      IF x5a58
+      CASE 4 THEN
+        IF basekind(t) <> %73 THEN
+          warn(%8D)
+        ELSE
+          n := string(%FFFF, 0)
+        FI
+        p := symaddr(d)
+        p^.f2 := n
+        advance
+      CASE 3 THEN warn(%3F)
+      CASE 2 THEN
+        n := 0
+        DO
+          IF initscalar(t) = 0 THEN EXIT FI
+          n += 1
+        OD
+        p := symaddr(d)
+        p^.f2 := n
+      ELSE
+      FI
+    ELSE
+      n := p^.f2
+      esz := tsize(t, 0)
+      tot := esz * n
+      IF x5a58
+      CASE 1 THEN addpc(tot)
+      CASE 4 THEN
+        IF tot <> n THEN
+          warn(%8D)
+        ELSE
+          addpc(n - string(n, 0))
+        FI
+        advance
+      CASE 2 THEN
+        DO
+          IF n <= 0 THEN EXIT FI
+          init(t)
+          n -= 1
+        OD
+      CASE 3 THEN
+        IF t
+        CASE %73 THEN code := %1D
+        CASE %74 THEN code := %1E
+        CASE %75 THEN code := %1F
+        ELSE
+          code := 0
+        FI
+        IF code = 0 ORIF n < 3 THEN
+          DO
+            IF n <= 0 THEN EXIT FI
+            init(t)
+            n -= 1
+          OD
+        ELSE
+          align(t)
+          n := fill(n, code, esz)
+          IF n <> 0 THEN
+            outb(%13)
+            DO
+              n := fill(n, code, esz)
+              IF n = 0 THEN EXIT FI
+            OD
+            outb(%12)
+          FI
+          x5b96 := PB (x5a34)
+        FI
+      FI
+    FI
+  END initarr
+
+  datastmt PROCEDURE
+  ENTRY
+    lines
+    IF x5a0e
+    CASE %CC THEN
+      outpc
+      advpc(1)
+      outb(%1D)
+    CASE %D6 THEN
+      x5a4c := p312a(x5a4c, %74)
+      setlab
+      outpc
+      advpc(2)
+      outb(%1E)
+    CASE %D7 THEN
+      x5a4c := p312a(x5a4c, %75)
+      setlab
+      outpc
+      advpc(4)
+      outb(%1F)
+    ELSE
+      warn(%E5)
+      RETURN
+    FI
+    advance
+    IF expr0 <> 1 THEN error(%70) ELSE flush FI
+  END datastmt
+END arrinit
