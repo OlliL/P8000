@@ -1,8 +1,7 @@
 ! symbols.p: /bin/as 0x51a8..0x5834 (PLZ/SYS), the fourth module of the overlay of pass 1 (no data of its own but the
   select of find, 0x5e28..0x5e34): the symbol table. The names hash into hash (2039 words, open addressing, hashnum
   steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from symtop up to
-  symlim, then in the blocks the memory of getblk gives (newblk, grow, alloc). Names are guesses; names of variables of other modules
-  are placeholders (xADDR). !
+  symlim, then in the blocks the memory of getblk gives (newblk, grow, alloc). Names are ours (3.1b), the data: DATA.md. !
 
 symbols MODULE
 

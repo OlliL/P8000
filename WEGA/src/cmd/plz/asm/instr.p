@@ -1,7 +1,7 @@
 ! instr.p: /bin/as 0x5af2..0x6468 (PLZ/SYS), the sixth module of the overlay of pass 1, with its data 0x5ea2..0x5f28:
   a line of the source (line: a label, a directive, an instruction) and an instruction with its operands (oper,
   operand, address, flags), its form looked up in optab by the classes of the operands (matchop, findop, emitop).
-  Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  Names are ours (3.1b), the data: DATA.md. !
 
 instr MODULE
 
@@ -41,7 +41,7 @@ EXTERNAL
   repeatstmt PROCEDURE
   directive PROCEDURE
   datastmt PROCEDURE
-  x5a79 BYTE
+  seenline BYTE
   delb PROCEDURE
   nkind BYTE
   tattr BYTE
@@ -51,7 +51,7 @@ EXTERNAL
   tkind BYTE
   tval WORD
   tsym WORD
-  x5a42 WORD
+  prevlab WORD
   exprbeg WORD
   absmode BYTE
   cursect BYTE
@@ -68,13 +68,17 @@ EXTERNAL
   opp PB
 
 GLOBAL
-  x5ea2 BYTE
-  x5ea3 BYTE
-  x5ea4 BYTE
-  x5ea5 BYTE
-  x5ea6 BYTE
+  opdirect BYTE
+  shortseg BYTE
+  xbyte BYTE
+  xbflag BYTE
+  opkind BYTE
 
 GLOBAL
+
+  ! Whether the operand classes in buf2 match the form i of optab (opcls: two classes per form, %FF continues with
+    the next form; clsnm: the codes a class accepts). Sets opdirect when the form has a direct address (class 5 or
+    6). !
   matchop PROCEDURE (i BYTE) RETURNS (r BYTE)
   LOCAL
     j BYTE
@@ -85,7 +89,7 @@ GLOBAL
     r := 0
     j := 0
     n := 0
-    x5ea2 := 0
+    opdirect := 0
     outer: DO
       IF j >= 2 THEN EXIT FI
       k := 0
@@ -96,7 +100,7 @@ GLOBAL
           j := 0
           REPEAT FROM outer
         FI
-        IF c = 5 ORIF c = 6 THEN x5ea2 := TRUE FI
+        IF c = 5 ORIF c = 6 THEN opdirect := TRUE FI
         IF buf2[n] = clsnm[c][k] THEN
           j += 1
           n += 1
@@ -109,6 +113,8 @@ GLOBAL
     IF buf2[n] = 0 THEN r := 1 FI
   END matchop
 
+  ! The optab entry of the instruction t whose form matches the operands (its entries: vlo the first, vhi the
+    count); 0 when none. !
   findop PROCEDURE (t WORD) RETURNS (r WORD)
   LOCAL
     i WORD
@@ -138,6 +144,9 @@ GLOBAL
     OD
   END findop
 
+  ! Writes the instruction t: the length of its class (2 more for a direct address when segmented, not for a short
+    segment address), the extra byte (xbyte) when it has one, the address record and record %16 with the optab
+    index, then ibuf. Error %5B and a dummy of 4 bytes when no form matches. !
   emitop PROCEDURE (t WORD)
   LOCAL
     ix WORD
@@ -148,23 +157,27 @@ GLOBAL
     curpc := alignpc(curpc, %74)
     cl := optab[ix].cl
     len := WORD clslen[cl]
-    IF segmode = %FF ANDIF x5ea2 = %FF ANDIF x5ea3 = 0 ANDIF cl <> %51 ANDIF cl <> %52 THEN len += 2 FI
+    IF segmode = %FF ANDIF opdirect = %FF ANDIF shortseg = 0 ANDIF cl <> %51 ANDIF cl <> %52 THEN len += 2 FI
     IF ix = 0 THEN
       error(%5B)
       ibufp := #ibuf[0]
       advpc(4)
       outcw(%16, ix)
     ELSE
-      IF x5ea5 = %FF THEN
+      IF xbflag = %FF THEN
         putb(%20)
-        putb(x5ea4)
-        x5ea5 := 0
+        putb(xbyte)
+        xbflag := 0
       FI
       advpc(len)
       outcw(%16, ix)
       flush
     FI
   END emitop
+
+  ! Defines the label of the line (the current token) at curpc in the current section; an alias is followed, an
+    undefined name becomes a label (kind %6B). Labels on the same place are chained (prevlab: kind %6E). Error %63
+    for a name that cannot be a label. !
   deflabel PROCEDURE
   LOCAL
     p PSYM
@@ -192,8 +205,8 @@ GLOBAL
         EXIT
       FI
     OD
-    IF x5a42 <> 0 THEN
-      p := symaddr(x5a42)
+    IF prevlab <> 0 THEN
+      p := symaddr(prevlab)
       p^.kind := %6E
       p^.vlo := n
     FI
@@ -204,9 +217,10 @@ GLOBAL
     p^.attr := p^.attr OR 4 OR absmode
     m := %10 OR 8
     IF p^.attr AND m = 0 THEN p^.attr := p^.attr OR %80 FI
-    x5a42 := n
+    prevlab := n
   END deflabel
 
+  ! A list of flags (kind %65) ORed into one byte (%20 and the byte into ibuf); error %5C when one repeats. !
   flags PROCEDURE
   LOCAL
     f BYTE
@@ -222,6 +236,8 @@ GLOBAL
     putb(f)
   END flags
 
+  ! An operand behind # (an immediate value, %44): <<seg>>value (%48, segmented only, else warning %AA), %D3 %D4
+    (guess: the high or low half), else an expression. !
   operand PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 1
@@ -230,7 +246,7 @@ GLOBAL
     CASE %95 THEN
       IF segmode <> %FF THEN warn(%AA) FI
       putb(%48)
-      x5ea3 := TRUE
+      shortseg := TRUE
       advance
       r := unary
       IF tkind <> %95 THEN
@@ -250,13 +266,16 @@ GLOBAL
     FI
     IF r <> 0 THEN putc2(%44) FI
   END operand
+
+  ! An address operand behind a register name: @reg or reg(index) or reg(#disp) (%45 %46), else the register
+    itself (%48 %49 segmented, %54 %55 not). !
   address PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 1
     pname(0)
     advance
     IF tkind = %89 ANDIF (nkind = %54 ORIF nkind = %8E) THEN
-      IF segmode = %FF ANDIF x5ea6 <> %55 THEN warn(%5C) FI
+      IF segmode = %FF ANDIF opkind <> %55 THEN warn(%5C) FI
       delb
       exprbeg := WORD ibufp
       putb(%17)
@@ -277,12 +296,16 @@ GLOBAL
       FI
     ELSE
       IF segmode = %FF THEN
-        IF x5ea6 = %54 THEN putc2(%48) ELSE putc2(%49) FI
+        IF opkind = %54 THEN putc2(%48) ELSE putc2(%49) FI
       ELSE
-        IF x5ea6 = %54 THEN putc2(%54) ELSE putc2(%55) FI
+        IF opkind = %54 THEN putc2(%54) ELSE putc2(%55) FI
       FI
     FI
   END address
+
+  ! One operand into buf2 (its class) and ibuf (its value): # immediate, register pairs and flags, @ indirect,
+    condition codes (condcode), registers, an expression or a direct address (%52), addr(reg) (%43). Returns 0
+    when the operand is wrong. !
   oper PROCEDURE RETURNS (r BYTE)
   LOCAL
     f BYTE
@@ -291,12 +314,12 @@ GLOBAL
     putb(%17)
     exprrec := 0
     r := 1
-    x5ea6 := tkind
+    opkind := tkind
     DO
       IF tkind
       CASE %8E THEN r := operand
       CASE %64 THEN
-        putc2(x5ea6)
+        putc2(opkind)
         f := BYTE tval
         DO
           advance
@@ -306,7 +329,7 @@ GLOBAL
         putb(%20)
         putb(f)
       CASE %65 THEN
-        putc2(x5ea6)
+        putc2(opkind)
         flags
       CASE %8F THEN
         advance
@@ -340,25 +363,25 @@ GLOBAL
         FI
       CASE %58 %5D %59 %5B %61 %62 %63 %5F %60 THEN
         condcode := tattr
-        putc2(x5ea6)
+        putc2(opkind)
         pname(0)
         advance
       CASE %54 %55 THEN r := address
       CASE %56 %57 THEN
-        putc2(x5ea6)
+        putc2(opkind)
         pname(0)
         advance
       CASE %51 %52 %53 THEN r := 0
       ELSE
         IF tkind = %95 THEN
           IF segmode = 0 THEN warn(%AA) FI
-          x5ea3 := TRUE
+          shortseg := TRUE
           putb(%48)
           advance
         FI
         r := unary
         IF r <> 0 THEN
-          IF x5ea3 = %FF THEN
+          IF shortseg = %FF THEN
             IF tkind <> %95 THEN error(%AB) ELSE advance FI
           FI
           IF tkind = %89 ANDIF nkind = %54 THEN
@@ -393,6 +416,8 @@ GLOBAL
       delb
     FI
   END oper
+
+  ! An instruction: its operands (tattr is their number; kind %5E has an extra byte in grp), then emitop. !
   instruction PROCEDURE
   LOCAL
     n BYTE
@@ -405,11 +430,11 @@ GLOBAL
     t := tsym
     IF tkind = %5E THEN
       p := symaddr(tsym)
-      x5ea4 := p^.grp
-      x5ea5 := TRUE
+      xbyte := p^.grp
+      xbflag := TRUE
     FI
     advance
-    x5ea3 := 0
+    shortseg := 0
     DO
       IF n = 0 THEN EXIT FI
       n -= 1
@@ -418,6 +443,8 @@ GLOBAL
     emitop(t)
   END instruction
 
+  ! One line of the source: a label (name:), DO, IF, EXIT, REPEAT, JPR/CALLR (jmpop), an instruction, a directive,
+    a data line (BVAL, WVAL, LVAL); warning %5B for anything else. seenline after the first. !
   line PROCEDURE
   LOCAL
     unused WORD
@@ -429,7 +456,7 @@ GLOBAL
     FI
     IF tkind <> %A2 THEN
       lines
-      x5a42 := 0
+      prevlab := 0
     FI
     IF tkind
     CASE %A2 THEN dob3f8
@@ -445,6 +472,6 @@ GLOBAL
       warn(%5B)
       advance
     FI
-    IF x5a79 = 0 THEN x5a79 := TRUE FI
+    IF seenline = 0 THEN seenline := TRUE FI
   END line
 END instr

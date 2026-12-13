@@ -1,7 +1,7 @@
 ! offs.p: /bin/as 0x7ae2..0x7d62 (PLZ/SYS), the ninth module of the overlay of pass 1 (no data): the offset of an
   element of an array or a record (offset), the names of a local block made visible again (unhide), the local
   declarations (locals). Its end is a guess (offset calls field, defined after it, so prim.p is another module).
-  Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  Names are ours (3.1b), the data: DATA.md. !
 
 offs MODULE
 

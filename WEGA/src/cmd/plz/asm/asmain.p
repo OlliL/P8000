@@ -1,8 +1,8 @@
 ! asmain.p: /bin/as 0x250a..0x2bf2 (PLZ/SYS) and the global data of as 0x46e8..0x59f4 (shared with pass 2: the
   loader of the overlay reads the data of pass 2 from 0x59f4 on): the symbol hash (2039 words), the flags of the
   options, the sections, the memory blocks; copy, the output of numbers, put and get (units 6..9 by bytes, the others
-  by PLZ records), closing, abort and the I/O messages, the symbol addresses, the size of a type. Names of the
-  variables not used in the resident part are placeholders (xADDR). !
+  by PLZ records), closing, abort and the I/O messages, the symbol addresses, the size of a type. Names are
+  ours (3.1b), the data: DATA.md; xADDR: used only by pass 2, named with it (3.2). !
 
 asmain MODULE
 

@@ -1,7 +1,6 @@
 ! prim.p: /bin/as 0x7d62..0x83c6 (PLZ/SYS), the tenth module of the overlay of pass 1, with its selects
   0x60f6..0x6168: the primaries of an expression (primary: constants, names, fields, unary operators, SIZEOF,
-  parentheses, the address of a label) written in postfix into the buffer of the instruction. Names are guesses;
-  names of variables of other modules are placeholders (xADDR). !
+  parentheses, the address of a label) written in postfix into the buffer of the instruction. Names are ours (3.1b), the data: DATA.md. !
 
 prim MODULE
 

@@ -11,10 +11,13 @@ INTERNAL
   pad2 ARRAY [92 WORD]
 
 GLOBAL
+
+  ! Empty in pass 1 (the resident part calls it; the overlay of pass 2 has the real one). !
   pass2 PROCEDURE
   ENTRY
   END pass2
 
+  ! Empty in pass 1. !
   ovend2 PROCEDURE
   ENTRY
   END ovend2

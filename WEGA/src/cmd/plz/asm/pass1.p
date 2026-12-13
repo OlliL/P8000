@@ -1,7 +1,7 @@
 ! pass1.p: /bin/as 0x2c6a..0x3212 (PLZ/SYS), the first module of the overlay of pass 1, and the global data of pass 1
   (0x59f4..0x5bae; ovbase is the address the loader of pass 2 reads its data to): pass1 (the order of pass 1), the
   index of a symbol, init (the permanent names into the hash), the section symbols NAME_P and NAME_D, some tests of
-  operands. Names of variables not used here are placeholders (xADDR). !
+  operands. Names are ours (3.1b), the data: DATA.md; xADDR: not known yet. !
 
 pass1 MODULE
 
@@ -73,17 +73,17 @@ GLOBAL
   nvalhi WORD := TRUE
   nval WORD := TRUE
   condcode BYTE
-  x5a1a WORD
+  iflevel WORD
   symcpb WORD
   symcpl WORD
   symcp WORD
   tsym WORD
-  x5a24 WORD
+  curproc WORD
   symq PSYM
   sechead2 WORD
   x5a2a BYTE
-  x5a2c WORD
-  x5a2e BYTE
+  curdo WORD
+  initend BYTE
   x5a30 WORD
   nlpend WORD
   exprend WORD
@@ -93,27 +93,27 @@ GLOBAL
   x5a3c WORD
   x5a3e WORD
   x5a40 WORD
-  x5a42 WORD
+  prevlab WORD
   loclist WORD
   exprbeg WORD
   lastop BYTE
   permend WORD
   curpc WORD
-  x5a4e BYTE
+  listoff BYTE
   inlocal BYTE
   x5a50 BYTE
   pcsent BYTE
   absmode BYTE
-  x5a54 WORD
+  orgval WORD
   x5a56 WORD
-  x5a58 BYTE
-  x5a5a WORD
+  initmode BYTE
+  modsym WORD
   nlseen WORD
   nsym WORD := 2
   lastpc WORD := 999
   pnval PW
   bufchk BYTE := TRUE
-  x5a65 BYTE
+  nostar BYTE
   ch BYTE := TRUE
   x5a68 WORD
   exprrec BYTE
@@ -121,14 +121,14 @@ GLOBAL
   x5a6e WORD
   sechead1 WORD
   hidskip BYTE := TRUE
-  x5a73 BYTE := 1
+  sdefsect BYTE := 1
   cursect BYTE := TRUE
   x5a75 BYTE
   ptval PW
-  x5a78 BYTE := TRUE
-  x5a79 BYTE
-  x5a7a BYTE
-  x5a7b BYTE
+  insdef BYTE := TRUE
+  seenline BYTE
+  scope BYTE
+  openarr BYTE
   x5a7c WORD := 1
   symlim WORD := %7FFF
   x5a80 WORD := TRUE
@@ -281,7 +281,7 @@ GLOBAL
       symp^.vhi := 1
       sects[1].a := tsym
       sects[1].e := 1
-      tsym := x5a5a
+      tsym := modsym
     FI
     symlim := symidx(#stack[6430]) - (8 + 1) / 2
   END sections
@@ -322,7 +322,7 @@ GLOBAL
     outcw(%16, 0)
   END dummyins
 
-  ! Whether the distance d fits a short jump: -254..256 for %DA (JR), -4092..4098 for the others (guess: CALR). !
+  ! Whether the distance d fits the short form: -254..256 for JPR (%DA, JR), -4092..4098 for CALLR (CALR). !
   inrange PROCEDURE (d INTEGER, op BYTE) RETURNS (r BYTE)
   ENTRY
     r := FALSE

@@ -1,7 +1,7 @@
 ! body.p: /bin/as 0x5834..0x5af2 (PLZ/SYS), the fifth module of the overlay of pass 1 (no data of its own but the
   selects, 0x5e34..0x5ea2): the frame of a source (pbody: MODULE, the declarations, the procedures, END), a statement
   of it (stmt) and the skips after an error (skip1, skip2). Its bounds are a guess (the selects have no variables
-  before them). Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  before them). Names are ours (3.1b), the data: DATA.md. !
 
 body MODULE
 
@@ -38,12 +38,14 @@ EXTERNAL
   tsym WORD
   curpc WORD
   absmode BYTE
-  x5a5a WORD
+  modsym WORD
   nsym WORD
   cursect BYTE
-  x5a7a BYTE
+  scope BYTE
 
 GLOBAL
+
+  ! Skips to the next block (GLOBAL, EXTERNAL, CONSTANT, INTERNAL, TYPE, END) or line. !
   skip1 PROCEDURE
   ENTRY
     DO
@@ -58,6 +60,7 @@ GLOBAL
     OD
   END skip1
 
+  ! Skips to the next statement. !
   skip2 PROCEDURE
   ENTRY
     DO
@@ -69,28 +72,30 @@ GLOBAL
     OD
   END skip2
 
+  ! One statement of the module: GLOBAL, EXTERNAL, INTERNAL (decls with their scope), CONSTANT, TYPE, a code line
+    outside a procedure (warning %3E), a data line, a directive. !
   stmt PROCEDURE
   ENTRY
     IF tkind
     CASE %B8 THEN
       advance
-      x5a7a := %10
+      scope := %10
       decls
     CASE %C1 THEN
       advance
-      x5a7a := 8
+      scope := 8
       decls
     CASE %C2 THEN
       advance
-      x5a7a := %80
+      scope := %80
       decls
     CASE %C0 THEN
       advance
-      x5a7a := 2
+      scope := 2
       consts
     CASE %B2 THEN
       advance
-      x5a7a := %80
+      scope := %80
       typedecls
     CASE %A8 %7D THEN
       error(%C7)
@@ -102,7 +107,7 @@ GLOBAL
         line
         IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
       OD
-      IF tkind = %A8 ANDIF nsym <> x5a5a THEN
+      IF tkind = %A8 ANDIF nsym <> modsym THEN
         advance
         advance
         datasect(1)
@@ -115,6 +120,8 @@ GLOBAL
     FI
   END stmt
 
+  ! The module: init, the directives in front, name MODULE (modsym, the sections), its statements up to END name
+    (error 5 for another name, %C6 for text behind it). !
   pbody PROCEDURE
   ENTRY
     init
@@ -122,7 +129,7 @@ GLOBAL
       IF tkind <> %53 THEN EXIT FI
       directive
     OD
-    x5a5a := tsym
+    modsym := tsym
     sections
     IF tcls <> %54 THEN
       warn(%3D)
@@ -144,7 +151,7 @@ GLOBAL
       stmt
     OD
     advance
-    IF tsym <> x5a5a THEN error(5) FI
+    IF tsym <> modsym THEN error(5) FI
     advance
     IF tkind <> %7D THEN
       error(%C6)
@@ -157,6 +164,7 @@ GLOBAL
     IF absmode = 0 ANDIF cursect <> %FF ANDIF sects[cursect].f < curpc THEN sects[cursect].f := curpc FI
   END pbody
 
+  ! A register number (vlo of the current token) into ibuf; warning %5C for register 0 where it is not allowed. !
   pname PROCEDURE (f BYTE)
   LOCAL
     p PSYM

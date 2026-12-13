@@ -2,7 +2,7 @@
   0x6240..0x62b4: the declarations of data and procedures: ARRAY and RECORD types (arraytype, rectype), a
   declaration with its initial values (vardecl, declare, initvar), EXTERNAL names (extdecl), a PROCEDURE (procdef) and
   the declarations of a module (decls). Its bounds are a guess (declare calls 0x98b4, so that is another module).
-  Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  Names are ours (3.1b), the data: DATA.md. !
 
 types MODULE
 
@@ -56,30 +56,34 @@ EXTERNAL
   freesym PROCEDURE (WORD)
   symp PSYM
   tsym WORD
-  x5a24 WORD
+  curproc WORD
   x5a2a BYTE
   toklen BYTE
-  x6169 BYTE
+  nrecs BYTE
   sects ARRAY [15 SECT]
   tcls BYTE
   tkind BYTE
   nkind BYTE
-  x5a2e BYTE
-  x5a42 WORD
+  initend BYTE
+  prevlab WORD
   loclist WORD
   curpc WORD
   inlocal BYTE
   absmode BYTE
-  x5a58 BYTE
-  x5a65 BYTE
+  initmode BYTE
+  nostar BYTE
   cursect BYTE
-  x5a7a BYTE
-  x5a7b BYTE
-  x6168 BYTE
+  scope BYTE
+  openarr BYTE
+  newnames BYTE
   recs ARRAY [20 REC]
-  x61e2 PREC
+  lastrec PREC
 
 GLOBAL
+
+  ! ARRAY [dim dim .. type]: the dimensions (kind %7A, linked; the size of each counted from the right), * for an
+    open first dimension (openarr, only where nostar allows it); the type t becomes kind %76 (vhi the element
+    type, vlo the dimensions). !
   arraytype PROCEDURE (t WORD)
   LOCAL
     et WORD
@@ -92,7 +96,7 @@ GLOBAL
     p PSYM
     v LW
   ENTRY
-    IF x5a7b = %FF THEN warn(%42) FI
+    IF openarr = %FF THEN warn(%42) FI
     advance
     IF tkind <> %8B THEN warn(%2B) FI
     advance
@@ -101,9 +105,9 @@ GLOBAL
       prev := cur
       ok := evalbuf(#v)
       IF ok = %FF THEN
-        IF tkind = %87 ANDIF x5a65 <> %FF THEN
-          x5a7b := TRUE
-          x5a65 := TRUE
+        IF tkind = %87 ANDIF nostar <> %FF THEN
+          openarr := TRUE
+          nostar := TRUE
           advance
           v[1] := 0
         ELSE
@@ -135,7 +139,7 @@ GLOBAL
       IF cur = 0 THEN EXIT FI
       p := symaddr(cur)
     OD
-    x5a65 := TRUE
+    nostar := TRUE
     et := typespec
     advance
     p := symaddr(t)
@@ -146,6 +150,8 @@ GLOBAL
     IF tkind <> %8C THEN warn(%2A) FI
   END arraytype
 
+  ! RECORD [names type ..]: the fields (offsets, aligned when their type needs it) and the size; the type t
+    becomes kind %7E. !
   rectype PROCEDURE (t WORD)
   LOCAL
     n WORD
@@ -160,7 +166,7 @@ GLOBAL
     p PSYM
     nalign BYTE
   ENTRY
-    IF x5a7b = %FF THEN warn(%42) FI
+    IF openarr = %FF THEN warn(%42) FI
     advance
     IF tkind <> %8B THEN warn(%2B) FI
     advance
@@ -169,7 +175,7 @@ GLOBAL
     cur := first
     last := 0
     nalign := 0
-    x5a65 := TRUE
+    nostar := TRUE
     DO
       IF cur = 0 THEN EXIT FI
       et := typespec
@@ -224,6 +230,8 @@ GLOBAL
     IF tkind <> %8C THEN warn(%2A) FI
   END rectype
 
+  ! The initial value of a variable of type t from the source (initmode): BYTE, WORD, LONG, a type name, an array
+    or record in [ .. ] (initend when ] comes early). !
   initvar PROCEDURE (t WORD)
   LOCAL
     p PSYM
@@ -245,13 +253,13 @@ GLOBAL
             br := TRUE
             advance
           FI
-          IF tkind = %8C THEN x5a2e := TRUE FI
+          IF tkind = %8C THEN initend := TRUE FI
           IF p^.kind = %76 THEN initarr(t) ELSE initrec(t) FI
           IF tkind <> %8C ANDIF br = %FF THEN
             warn(%2A)
           ELSE
             IF tkind = %8C THEN
-              IF x5a2e = %FF THEN x5a2e := 0 FI
+              IF initend = %FF THEN initend := 0 FI
               IF br <> 0 THEN advance FI
             FI
           FI
@@ -262,12 +270,13 @@ GLOBAL
     FI
   END initvar
 
+  ! The label in front of a data declaration (prevlab, aliases followed) is moved to curpc. !
   setlab PROCEDURE
   LOCAL
     p PSYM
   ENTRY
-    IF x5a42 <> 0 THEN
-      p := symaddr(x5a42)
+    IF prevlab <> 0 THEN
+      p := symaddr(prevlab)
       DO
         IF p^.kind = %6B THEN
           p^.vlo := curpc
@@ -279,6 +288,9 @@ GLOBAL
     FI
   END setlab
 
+  ! Declares the names of list with the type t: EXTERNAL (scope 8) only the size; else the address in the current
+    section (the address record once per declaration), the scope bits, a copy for a LOCAL name (loclist); then the
+    initial values. !
   declare PROCEDURE (list WORD, t WORD)
   LOCAL
     k BYTE
@@ -294,9 +306,9 @@ GLOBAL
     kind BYTE
   ENTRY
     first := 0
-    x61e2 := #recs[0]
+    lastrec := #recs[0]
     DO
-      IF x61e2^.a = list THEN first := TRUE FI
+      IF lastrec^.a = list THEN first := TRUE FI
       p := symaddr(list)
       IF p = NIL THEN EXIT FI
       cur := list
@@ -316,31 +328,31 @@ GLOBAL
       FI
       p := symaddr(n)
       p^.kind := %6B
-      IF x5a7a = 8 THEN
-        p^.attr := p^.attr AND NOT (%10 OR %80) OR x5a7a OR 4
+      IF scope = 8 THEN
+        p^.attr := p^.attr AND NOT (%10 OR %80) OR scope OR 4
         p^.vlo := tsize(t, 0)
         IF first = %FF THEN
-          IF p^.vlo < x61e2^.b THEN p^.vlo := x61e2^.b FI
+          IF p^.vlo < lastrec^.b THEN p^.vlo := lastrec^.b FI
           first := 0
-          IF x61e2^.c <> NIL THEN x61e2 := x61e2^.c FI
+          IF lastrec^.c <> NIL THEN lastrec := lastrec^.c FI
         FI
-        IF x5a58 <> 1 THEN
+        IF initmode <> 1 THEN
           warn(%52)
           skip1
         FI
       ELSE
         curpc := alignpc(curpc, t)
-        IF x6168 = %FF ANDIF x5a7a <> 8 THEN
+        IF newnames = %FF ANDIF scope <> 8 THEN
           outpc
-          x6168 := 0
-          IF x5a42 <> 0 THEN setlab FI
+          newnames := 0
+          IF prevlab <> 0 THEN setlab FI
         FI
         p := symaddr(n)
         p^.vlo := curpc
         p^.vhi := WORD cursect
         p^.grp := sects[cursect].g
         IF isdef(n) <> 0 THEN FI
-        p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR x5a7a OR absmode
+        p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR 4 OR scope OR absmode
         IF inlocal = %FF THEN
           p := symaddr(cur)
           kind := p^.kind
@@ -369,6 +381,9 @@ GLOBAL
       FI
     OD
   END declare
+
+  ! type [:= init]: the kind of the initialisation (initmode 1 none, 2 a list [..], 3 one expression for all, 4 a
+    string), then declare. Error %40 for an open array without init. !
   vardecl PROCEDURE (list WORD)
   LOCAL
     ok BYTE
@@ -377,13 +392,13 @@ GLOBAL
     t := typespec
     advance
     IF tkind = %97 THEN
-      IF nkind = %68 ANDIF (x5a7b = %FF ORIF toklen > 4) THEN
-        x5a58 := 4
+      IF nkind = %68 ANDIF (openarr = %FF ORIF toklen > 4) THEN
+        initmode := 4
         declare(list, t)
       ELSE
         advance
         IF tkind = %8B THEN
-          x5a58 := 2
+          initmode := 2
           IF t
           CASE %73 %74 %75 THEN
             advance
@@ -393,42 +408,46 @@ GLOBAL
             declare(list, t)
           FI
         ELSE
-          x5a58 := 3
+          initmode := 3
           ok := expr0
           IF ok = 0 THEN warn(%70) ELSE declare(list, t) FI
         FI
       FI
     ELSE
-      x5a58 := 1
-      IF x5a7b = %FF THEN error(%40) FI
+      initmode := 1
+      IF openarr = %FF THEN error(%40) FI
       declare(list, t)
     FI
-    x5a7b := 0
-    x5a65 := 0
+    openarr := 0
+    nostar := 0
   END vardecl
 
+  ! Error %63 when x5a2a is set (never set in pass 1). !
   chk2a PROCEDURE
   ENTRY
     IF x5a2a = %FF THEN error(%63) FI
   END chk2a
 
+  ! name PROCEDURE: EXTERNAL only marks it; else curproc, LOCAL and the directives up to ENTRY, the label of the
+    procedure at curpc (made even), its lines up to END (the jumps decided first when the section has more than
+    %AF open jumps), the local names made visible again. Warning %46 when it cannot be a procedure here. !
   procdef PROCEDURE (n WORD)
   ENTRY
     symp := symaddr(n)
-    IF symp = NIL ORIF symp^.vlo <> 0 ORIF (x5a24 <> 0 ANDIF x5a7a <> 8) THEN
+    IF symp = NIL ORIF symp^.vlo <> 0 ORIF (curproc <> 0 ANDIF scope <> 8) THEN
       warn(%46)
       advance
       RETURN
     FI
     IF isdef(n) <> 0 THEN FI
-    IF x5a7a = 8 THEN
+    IF scope = 8 THEN
       symp^.kind := %6B
       symp^.attr := symp^.attr AND NOT (%10 OR %80) OR 8 OR 4
       symp^.vlo := 0
       advance
       RETURN
     FI
-    x5a24 := n
+    curproc := n
     advance
     DO
       locals
@@ -441,7 +460,7 @@ GLOBAL
       CASE %53 THEN directive
       ELSE
         warn(%46)
-        x5a24 := 0
+        curproc := 0
         skip1
         RETURN
       FI
@@ -455,7 +474,7 @@ GLOBAL
     symp := symaddr(n)
     IF symp^.attr AND 4 = 0 THEN
       symp^.kind := %6B
-      symp^.attr := symp^.attr AND NOT (%10 OR 8 OR %80) OR x5a7a OR 4 OR (absmode AND 1)
+      symp^.attr := symp^.attr AND NOT (%10 OR 8 OR %80) OR scope OR 4 OR (absmode AND 1)
       symp^.vhi := WORD cursect
       symp^.vlo := curpc
       symp^.grp := sects[cursect].g
@@ -465,7 +484,7 @@ GLOBAL
       IF tkind = %A8 ORIF tkind = %7D THEN EXIT FI
       line
     OD
-    x5a24 := 0
+    curproc := 0
     IF tkind = %A8 THEN
       lines
       outpc
@@ -484,6 +503,8 @@ GLOBAL
     advance
   END procdef
 
+  ! name LABEL: labels declared for the scope (an external declared again keeps its old value), a LOCAL copy for a
+    local one. !
   extdecl PROCEDURE (list WORD)
   LOCAL
     p PSYM
@@ -492,20 +513,20 @@ GLOBAL
     f1v BYTE
     n WORD
   ENTRY
-    x61e2 := #recs[0]
+    lastrec := #recs[0]
     DO
       p := symaddr(list)
       IF p = NIL THEN EXIT FI
       cur := list
       list := p^.vlo
-      IF x61e2^.a = cur THEN
-        p^.vlo := x61e2^.b
-        IF x61e2^.c <> NIL THEN x61e2 := x61e2^.c FI
+      IF lastrec^.a = cur THEN
+        p^.vlo := lastrec^.b
+        IF lastrec^.c <> NIL THEN lastrec := lastrec^.c FI
       ELSE
         p^.vlo := 0
       FI
       IF isdef(cur) = %FF THEN REPEAT FI
-      p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR x5a7a OR absmode
+      p^.attr := p^.attr AND NOT (8 OR %10 OR %80) OR scope OR absmode
       p^.kind := %6B
       IF inlocal = %FF THEN
         p := symaddr(cur)
@@ -524,6 +545,8 @@ GLOBAL
     OD
   END extdecl
 
+  ! The declarations of a GLOBAL, EXTERNAL or INTERNAL block: data lines, directives, labels, name lists with a
+    type (vardecl), LABEL (extdecl) or PROCEDURE (procdef). !
   decls PROCEDURE
   LOCAL
     unused WORD
@@ -533,20 +556,20 @@ GLOBAL
       IF tkind
       CASE %52 THEN
         datastmt
-        x5a42 := 0
+        prevlab := 0
       CASE %53 THEN
         IF iscond = %FF THEN EXIT FI
         directive
-        x5a42 := 0
+        prevlab := 0
       ELSE
         IF nkind = %91 THEN
           deflabel
           advance2
         ELSE
           lines
-          n := names(x5a7a)
-          x6169 := 0
-          x61e2 := #recs[0]
+          n := names(scope)
+          nrecs := 0
+          lastrec := #recs[0]
           IF tkind
           CASE %B3 %D5 %BA %B4 %AC THEN
             IF n = 0 THEN
@@ -582,7 +605,7 @@ GLOBAL
             IF n = 0 THEN EXIT FI
             warn(%3C)
           FI
-          x5a42 := 0
+          prevlab := 0
         FI
       FI
     OD

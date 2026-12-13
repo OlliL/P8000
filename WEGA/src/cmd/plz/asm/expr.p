@@ -2,7 +2,7 @@
   0x5f92..0x60f6: the expressions. The parser (unary, relation, sum, term and primary for a primary) writes the
   expression in postfix into the buffer of the instruction; eval reads it back and computes it on the stacks of
   output.p (reduce: constants, relocatable and external values; binop with the LONG operations of longops.p).
-  Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  Names are ours (3.1b), the data: DATA.md. !
 
 expr MODULE
 

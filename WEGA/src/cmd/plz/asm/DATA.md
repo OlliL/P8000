@@ -40,17 +40,50 @@ Records known so far (a code byte, then its operands): %10 / %11 the address of 
 
 The scanner (scan.p) keeps the next token (nsym, nkind, ncls, nattr, nvalhi:nval) and the parser reads the current
 one (tsym, tkind, tcls, tattr, tvalhi:tval; advance moves the next into the current). The class is kcls[kind - %65]
-for the kinds %66..%82, %50 for every other. Kinds: %67 number, %68 string (up to 4 characters as the value), %7D the
-end of the source, %9D `//` (a comment to the end of the line); a register name carries its number as its kind.
+for the kinds %66..%82, %50 for every other. A keyword is a permanent symbol of kind %50 whose code (vlo) becomes the
+token kind; a directive, a register, a condition code keep their kind and carry their code in the value.
+
+Kinds of tokens and symbols (from the code; the permanent symbols in symtab.s):
+
+| Kind | What |
+|---|---|
+| %50 | a keyword (the token kind is its code, below) |
+| %51 | an instruction (vlo its first optab entry, vhi the number of its forms, attr the number of operands) |
+| %52 | a data line: BVAL %CC, WVAL %D6, LVAL %D7 |
+| %53 | a directive (tval its code): $ABS %E0, $ELSE %E1, $FI %E2, $IF %E3, $LISTON %E4, $NONSEGMENTED %E5, $PAGE %E6, $REL %E7, $SDEFAULT %E8, $SECTION %E9, $SEGMENTED %EA, $THEN %EB, $LISTOFF %EC, $TTY %ED, $BEX %EE, $DATA %F0, $CODE %F1, $EVEN %F2 |
+| %54 %55 %56 | a register: word R0..R15, long RR0..RR14, quad RQ0..RQ12 (vlo its number) |
+| %58 | a condition code (vlo the code): FLU %01, LT %01, FLEU %02, LE %02, FLE %03, ULE %03, FUN %04, OV %04, PE %04, MI %05, EQ %06, FEQ %06, FLT %07, ULT %07, NT %08, FGE %09, GE %09, FGT %0A, GT %0A, FGU %0B, UGT %0B, FORD %0C, NOV %0C, PO %0C, PL %0D, FNEU %0E, NE %0E, NZ %0E, FGEU %0F, NC %0F, UGE %0F, P %10, V %10, S %20, Z %46, C %87 |
+| %59 %5B %5D | FLAGS; NVI, VI; the control registers FCW, REFRESH, PSAP, NSP and their halves |
+| %5E | an instruction of the floating point unit (extra byte in grp) |
+| %64 %65 | the flags and modes of the floating point unit |
+| %66 | a constant (CONSTANT) |
+| %67 %68 | a number, a string |
+| %69 %6A | a field of a record (guess: field and SIZEOF take them) |
+| %6B | a label, a variable, a procedure (attr: 4 defined, 1 absolute, 8 EXTERNAL, %10 GLOBAL, %80 INTERNAL, %20 used, %40 hidden) |
+| %6C %6E %6F %70 %71 %72 | aliases (vlo the symbol they name): a local copy, a further label on the same place, an array or record variable and their local copies |
+| %6D | a DO block (vlo its top, vhi its end label) |
+| %73 %74 %75 | the types BYTE, WORD, LONG (as type numbers, not symbols) |
+| %76 %7A | an array type, a dimension of it |
+| %77 %7E | a record type (guess for %77), %78 a type name |
+| %79 | undefined |
+| %7D | the end of the source |
+| %7F %80 %81 %82 | an open jump of JPR/CALLR (jumps.p): its label, its place, its target, an offset |
+
+The keywords (code: name): IF %A0, FI %A1, DO %A2, OD %A3, LOR %A4, LAND %A5, END %A8, MOD %A9, LNOT %AA, LXOR %AB, BYTE %AC, SHORT_INTEGER %AC, CASE %AD, ELSE %AE, EXIT %AF, FROM %B0, THEN %B1, TYPE %B2, INTEGER %B3, WORD %B3, ARRAY %B4, ENTRY %B6, LOCAL %B7, GLOBAL %B8, MODULE %B9, RECORD %BA, REPEAT %BB, CONSTANT %C0, EXTERNAL %C1, INTERNAL %C2, PROCEDURE %C3, SIZEOF %CA, SHL %CE, SHR %CF, LABEL %D2, LONG %D5, LONG_INTEGER %D5, SEG %D8, OFFSET %D9, JPR %DA, CALLR %DB.
+
+The operators (ops1, ops2 of scan.p): %85 + %86 - %87 * %88 / %89 ( %8A ) %8B [ %8C ] %8D . %8E # %8F @ %90 = %91 :
+%92 < %93 > %94 $ %95 | %96 ? %97 := %98 <> %99 <= %9A >= %9B << %9C >> %9D // (a comment to the end of the line).
+In the postfix of an expression (ibuf): %20 a byte, %21 a word, %22 a long constant, %23 a symbol, %45 an offset,
+%25 <<segment>>, %CB negation, the operators by their codes; %17 .. %18 enclose an expression that needs a record.
 
 ## asmain.p: 0x46e8..0x59f4 (shared with pass 2)
 
 | Addr | Name | Type | Init | Meaning | Modules |
 |---|---|---|---|---|---|
-| 46e8 | x46e8 | WORD |  | ? | asmain |
+| 46e8 | x46e8 | WORD |  | ? (no code of the resident part or of pass 1 uses it: pass 2) | asmain |
 | 46ea | jflag | BYTE |  | option -j | asmain, cmdline, jumps |
-| 46ec | x46ec | WORD |  | ? | asmain |
-| 46ee | x46ee | WORD |  | ? | asmain |
+| 46ec | x46ec | WORD |  | ? (no code of the resident part or of pass 1 uses it: pass 2) | asmain |
+| 46ee | x46ee | WORD |  | ? (no code of the resident part or of pass 1 uses it: pass 2) | asmain |
 | 46f0 | fflag | BYTE |  | option -f (pass1 init: the permanent symbols of kind ^ only with it) | asmain, cmdline, pass1 |
 | 46f2 | hash | ARRAY [2039 WORD] |  | the hash of the symbol table: symbol indices, 0 free, 1 freed (symbols.p) | asmain, offs, pass1, symbols |
 | 56e0 | lbuf | ARRAY [256 BYTE] |  | the block buffer of the intermediate file (unit 7, outb) | asmain, asplzio, output, pass1 |
@@ -59,10 +92,10 @@ end of the source, %9D `//` (a comment to the end of the line); a register name 
 | 57e3 | iorc | BYTE |  | the return code of the last put/get | asmain, files, output |
 | 57e4 | curlu | BYTE |  | the logical unit of the last I/O (for the message of fatal) | asmain, files, output |
 | 57e5 | lflag | BYTE |  | option -l (listing) | asmain, cmdline |
-| 57e6 | x57e6 | ARRAY [4 BYTE] | [3 4 6 4] | the size of a long jump per jump group (guess: indexed by SYM.grp) | asmain, jumps |
+| 57e6 | jlongsz | ARRAY [4 BYTE] | [3 4 6 4] | the size of a long JPR/CALLR per jump group (grp: 1 nonsegmented, 2 segmented) | asmain, jumps |
 | 57ea | symtop | WORD | 1 | the next free word of the symbol space (symbol index) | asmain, jumps, pass1, symbols |
 | 57ec | nsects | BYTE | 2 | the number of sections (2: the predefined ones) | asmain, ctrl, jumps |
-| 57ed | x57ed | BYTE | TRUE | ? | asmain |
+| 57ed | x57ed | BYTE | TRUE | ? (no code of the resident part or of pass 1 uses it: pass 2) | asmain |
 | 57ee | zflag | WORD | 0 | option -z (zobj output, t.out) | asmain, cmdline |
 | 57f0 | inovl | BYTE |  | TRUE in the overlay of pass 2 (ovmain) | asmain, ovmain |
 | 57f1 | aflag | BYTE |  | option -@ | asmain, cmdline |
@@ -70,19 +103,19 @@ end of the source, %9D `//` (a comment to the end of the line); a register name 
 | 57f3 | rc | BYTE |  | a return code of PUTSEQ | asmain, asplzio, pass1, scan |
 | 57f4 | cnt | WORD |  | a count of put | arrinit, asmain, instr, jumps, longops, pass1 |
 | 57f6 | sects | ARRAY [15 SECT] | [[0 0 0 0 0 0 0 0 %FF] ...] | the sections (SECT), 15 at most | arrinit, asmain, body, ctrl, inits, instr, jumps, pass1, types |
-| 58c8 | x58c8 | BYTE |  | ? | asmain |
+| 58c8 | x58c8 | BYTE |  | ? (no code of the resident part or of pass 1 uses it: pass 2) | asmain |
 | 58c9 | segmode | BYTE |  | TRUE after the directive %EA (segmented: addresses of 4 bytes, warnings %AA, %5C) | asmain, ctrl, expr, instr, jumps, prim |
-| 58ca | x58ca | ARRAY [4 BYTE] | [2 2 2 2] | the size of a short jump per jump group (guess) | asmain, jumps |
-| 58ce | count | WORD | %FFFF | the end of the symbol space in the data (blocks: the first block takes over from it) | asmain, asplzio, scan, symbols |
+| 58ca | jshortsz | ARRAY [4 BYTE] | [2 2 2 2] | the size of a short one per jump group | asmain, jumps |
+| 58ce | count | WORD | %FFFF | the end of the symbol space in the data (blocks: the first block takes over from it) | arrinit, asmain, asplzio, instr, scan, symbols |
 | 58d0 | blocks | ARRAY [6 BLK] | [[%FFFF NIL 0] ...] | the memory blocks of the symbol space (BLK; newblk, grow) | asmain, ctrl, files, symbols |
 | 58f4 | symp | WORD |  | a symbol record (SYM), the one last looked at | arrinit, asmain, body, ctrl, decl, inits, offs, pass1, prim, scan, symbols, types |
 | 58f6 | tflag | BYTE |  | option -^ (trace: the source and the errors on unit 2) | asmain, cmdline, jumps, output, scan |
-| 58f7 | x58f7 | BYTE |  | ? | asmain |
-| 58f8 | x58f8 | WORD |  | ? | asmain |
+| 58f7 | x58f7 | BYTE |  | ? (no code of the resident part or of pass 1 uses it: pass 2) | asmain |
+| 58f8 | x58f8 | WORD |  | ? (no code of the resident part or of pass 1 uses it: pass 2) | asmain |
 | 58fa | vflag | BYTE |  | option -v (the pass messages) | asmain, cmdline, pass1 |
 | 58fb | uflag | BYTE |  | option -u (undefined names external) | asmain, cmdline |
 | 58fc | abortmsg | ARRAY [* BYTE] | '%RAssembler abort%R' | a message text (internal) | asmain |
-| 590d | x590d | BYTE | %10 | ? (internal) | asmain |
+| 590d | x590d | BYTE | %10 | ? (no code of the resident part or of pass 1 uses it: pass 2) (internal) | asmain |
 | 590e | errbuf | ARRAY [* BYTE] | '      error on ' | a message text (internal) | asmain |
 | 591d | m_std | ARRAY [* BYTE] | 'standard output' | a message text (internal) | asmain |
 | 592c | m_src | ARRAY [* BYTE] | 'source' | a message text (internal) | asmain |
@@ -105,7 +138,7 @@ end of the source, %9D `//` (a comment to the end of the line); a register name 
 |---|---|---|---|---|---|
 | 59f4 | ovbase | WORD | %8E38 | the address the loader of pass 2 reads its data to | pass1 |
 | 59f6 | p1msg | ARRAY [* BYTE] | 'Pass 1 complete%R' | a message text | pass1 |
-| 5a06 | x5a06 | BYTE |  | ? | pass1 |
+| 5a06 | x5a06 | BYTE |  | ? (no code of pass 1 uses it) | pass1 |
 | 5a07 | tcls | BYTE | TRUE | class of the current token | arrinit, body, ctrl, decl, inits, pass1, prim, scan, types |
 | 5a08 | tkind | BYTE | TRUE | kind of the current token | arrinit, body, ctrl, decl, expr, inits, instr, jumps, offs, pass1, prim, scan, types |
 | 5a09 | tattr | BYTE | TRUE | attr of the current token | ctrl, decl, instr, pass1, scan |
@@ -117,70 +150,70 @@ end of the source, %9D `//` (a comment to the end of the line); a register name 
 | 5a12 | nattr | BYTE | TRUE | attr of the next token | pass1, scan |
 | 5a14 | nvalhi | WORD | TRUE | value of the next token, high word | pass1, scan |
 | 5a16 | nval | WORD | TRUE | value of the next token, low word | pass1, scan |
-| 5a18 | x5a18 | BYTE |  | ? | ctrl, instr, jumps, pass1 |
-| 5a1a | x5a1a | WORD |  | ? | ctrl, pass1 |
-| 5a1c | x5a1c | WORD |  | ? | ctrl, pass1 |
-| 5a1e | x5a1e | WORD |  | ? | ctrl, pass1 |
-| 5a20 | x5a20 | WORD |  | ? | ctrl, pass1 |
+| 5a18 | condcode | BYTE |  | the condition code of the instruction (JPR, the jumps of IF: 6 EQ, %0E NE) | ctrl, instr, jumps, pass1 |
+| 5a1a | iflevel | WORD |  | the depth of $IF | ctrl, pass1 |
+| 5a1c | symcpb | WORD |  | the symbol of CPB (IF CASE on a byte) | ctrl, pass1 |
+| 5a1e | symcpl | WORD |  | the symbol of CPL (IF CASE on a long) | ctrl, pass1 |
+| 5a20 | symcp | WORD |  | the symbol of CP (IF CASE on a word) | ctrl, pass1 |
 | 5a22 | tsym | WORD |  | symbol of the current token | arrinit, body, ctrl, decl, inits, instr, pass1, prim, scan, types |
-| 5a24 | x5a24 | WORD |  | ? | ctrl, pass1, scan, types |
+| 5a24 | curproc | WORD |  | the procedure being assembled (0 outside) | ctrl, pass1, scan, types |
 | 5a26 | symq | PSYM |  | the symbol record last entered (lookup, init) | pass1, symbols |
-| 5a28 | x5a28 | WORD |  | ? | ctrl, pass1 |
-| 5a2a | x5a2a | BYTE |  | ? | pass1, types |
-| 5a2c | x5a2c | WORD |  | ? | ctrl, pass1 |
-| 5a2e | x5a2e | BYTE |  | ? | arrinit, inits, pass1, types |
-| 5a30 | x5a30 | WORD |  | ? | pass1 |
+| 5a28 | sechead2 | WORD |  | the section header symbol 2 (not used under UNIX) | ctrl, pass1 |
+| 5a2a | x5a2a | BYTE |  | ? (read by chk2a, never written in pass 1) | pass1, types |
+| 5a2c | curdo | WORD |  | the DO label of the innermost DO (EXIT, REPEAT) | ctrl, pass1 |
+| 5a2e | initend | BYTE |  | TRUE when ] came before all elements were initialised | arrinit, inits, pass1, types |
+| 5a30 | x5a30 | WORD |  | ? (no code of pass 1 uses it) | pass1 |
 | 5a32 | nlpend | WORD |  | new lines not yet written as record %15 | output, pass1, scan |
 | 5a34 | exprend | WORD |  | the end of the expression in ibuf (expr0) | arrinit, inits, output, pass1 |
-| 5a36 | x5a36 | BYTE | 'R' | ? | pass1 |
-| 5a38 | x5a38 | WORD |  | ? | pass1 |
-| 5a3a | x5a3a | WORD |  | ? | pass1 |
-| 5a3c | x5a3c | WORD |  | ? | pass1 |
-| 5a3e | x5a3e | WORD |  | ? | pass1 |
-| 5a40 | x5a40 | WORD |  | ? | pass1 |
-| 5a42 | x5a42 | WORD |  | ? | ctrl, instr, pass1, types |
-| 5a44 | x5a44 | WORD |  | ? | offs, pass1, types |
+| 5a36 | x5a36 | BYTE | 'R' | ? (no code of pass 1 uses it) | pass1 |
+| 5a38 | x5a38 | WORD |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a3a | x5a3a | WORD |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a3c | x5a3c | WORD |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a3e | x5a3e | WORD |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a40 | x5a40 | WORD |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a42 | prevlab | WORD |  | the label of the line before (several labels on one place) | ctrl, instr, pass1, types |
+| 5a44 | loclist | WORD |  | the local names of the procedure (linked by vhi; unhide) | offs, pass1, types |
 | 5a46 | exprbeg | WORD |  | the start of the expression in ibuf | expr, instr, output, pass1 |
 | 5a48 | lastop | BYTE |  | the last byte put into buf2 | ctrl, output, pass1 |
 | 5a4a | permend | WORD |  | the first symbol index behind the permanent symbols | pass1, symbols |
 | 5a4c | curpc | WORD |  | the location counter of the current section | arrinit, body, ctrl, inits, instr, jumps, output, pass1, types |
-| 5a4e | x5a4e | BYTE |  | ? | ctrl, pass1 |
-| 5a4f | x5a4f | BYTE |  | ? | ctrl, decl, offs, pass1, scan, types |
-| 5a50 | x5a50 | BYTE |  | ? | pass1 |
+| 5a4e | listoff | BYTE |  | the nesting of $LISTOFF | ctrl, pass1 |
+| 5a4f | inlocal | BYTE |  | TRUE while LOCAL is read | ctrl, decl, offs, pass1, scan, types |
+| 5a50 | x5a50 | BYTE |  | ? (no code of pass 1 uses it) | pass1 |
 | 5a51 | pcsent | BYTE |  | TRUE when the record of curpc was written (advpc) | arrinit, ctrl, inits, output, pass1 |
 | 5a52 | absmode | BYTE |  | 1: the section is absolute (ORG), 0: relocatable | arrinit, body, ctrl, inits, instr, jumps, output, pass1, types |
-| 5a54 | x5a54 | WORD |  | ? | ctrl, pass1 |
-| 5a56 | x5a56 | WORD |  | ? | pass1 |
-| 5a58 | x5a58 | BYTE |  | ? | arrinit, inits, pass1, types |
-| 5a5a | x5a5a | WORD |  | ? | body, ctrl, pass1 |
+| 5a54 | orgval | WORD |  | the value of $ABS/$REL | ctrl, pass1 |
+| 5a56 | x5a56 | WORD |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a58 | initmode | BYTE |  | the initialisation of a declaration: 1 none, 2 a list, 3 one expression, 4 a string | arrinit, inits, pass1, types |
+| 5a5a | modsym | WORD |  | the symbol of the module name | body, ctrl, pass1 |
 | 5a5c | nlseen | WORD |  | new lines read since the last token | pass1, scan |
 | 5a5e | nsym | WORD | 2 | symbol of the next token | body, pass1, scan |
 | 5a60 | lastpc | WORD | 999 | curpc behind the last code written (999 at the start) | output, pass1 |
 | 5a62 | pnval | PW |  | #nvalhi: the long value of the next token | pass1, scan |
 | 5a64 | bufchk | BYTE | TRUE | TRUE: report a full ibuf or buf2 (error %EC) | output, pass1 |
-| 5a65 | x5a65 | BYTE |  | ? | arrinit, inits, pass1, types |
+| 5a65 | nostar | BYTE |  | TRUE where an open dimension [* ..] is not allowed | arrinit, inits, pass1, types |
 | 5a66 | ch | BYTE | TRUE | the current source character | pass1, scan |
-| 5a68 | x5a68 | WORD |  | ? | pass1 |
+| 5a68 | x5a68 | WORD |  | ? (no code of pass 1 uses it) | pass1 |
 | 5a6a | exprrec | BYTE |  | TRUE when the expression needs a record of its own (%18) | expr, instr, output, pass1, prim |
-| 5a6c | x5a6c | WORD |  | ? | ctrl, pass1 |
-| 5a6e | x5a6e | WORD |  | ? | pass1 |
-| 5a70 | x5a70 | WORD |  | ? | ctrl, pass1 |
+| 5a6c | sechead0 | WORD |  | the section header symbol 0 (not used under UNIX) | ctrl, pass1 |
+| 5a6e | x5a6e | WORD |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a70 | sechead1 | WORD |  | the section header symbol 1 (not used under UNIX) | ctrl, pass1 |
 | 5a72 | hidskip | BYTE | TRUE | TRUE: hidden symbols (attr %40) are not found (same) | offs, pass1, symbols |
-| 5a73 | x5a73 | BYTE | 1 | ? | arrinit, ctrl, inits, pass1 |
+| 5a73 | sdefsect | BYTE | 1 | the default section of declarations (1 data, 0 code) | arrinit, ctrl, inits, pass1 |
 | 5a74 | cursect | BYTE | TRUE | the current section (index of sects, %FF none) | arrinit, body, ctrl, inits, instr, jumps, pass1, types |
-| 5a75 | x5a75 | BYTE |  | ? | pass1 |
-| 5a76 | x5a76 | PW |  | ? | pass1 |
-| 5a78 | x5a78 | BYTE | TRUE | ? | arrinit, ctrl, inits, pass1 |
-| 5a79 | x5a79 | BYTE |  | ? | ctrl, instr, pass1 |
-| 5a7a | x5a7a | BYTE |  | ? | body, ctrl, pass1, types |
-| 5a7b | x5a7b | BYTE |  | ? | arrinit, inits, pass1, types |
-| 5a7c | x5a7c | WORD | 1 | ? | pass1 |
+| 5a75 | x5a75 | BYTE |  | ? (no code of pass 1 uses it) | pass1 |
+| 5a76 | ptval | PW |  | #tvalhi | pass1 |
+| 5a78 | insdef | BYTE | TRUE | TRUE under $SDEFAULT | arrinit, ctrl, inits, pass1 |
+| 5a79 | seenline | BYTE |  | TRUE after the first line of code ($SEGMENTED is too late then) | ctrl, instr, pass1 |
+| 5a7a | scope | BYTE |  | the scope of the declarations: %10 GLOBAL, 8 EXTERNAL, %80 INTERNAL or TYPE, 2 CONSTANT | body, ctrl, decl, pass1, types |
+| 5a7b | openarr | BYTE |  | TRUE for an open dimension [* ..] | arrinit, inits, pass1, types |
+| 5a7c | x5a7c | WORD | 1 | ? (no code of pass 1 uses it) | pass1 |
 | 5a7e | symlim | WORD | %7FFF | the end of the symbol space (symbol index) | pass1, symbols |
-| 5a80 | x5a80 | WORD | TRUE | ? | pass1 |
-| 5a82 | x5a82 | WORD | 2 | ? | pass1 |
-| 5a84 | x5a84 | PW |  | ? | pass1 |
+| 5a80 | x5a80 | WORD | TRUE | ? (no code of pass 1 uses it) | pass1 |
+| 5a82 | x5a82 | WORD | 2 | ? (no code of pass 1 uses it) | pass1 |
+| 5a84 | pwtab | PW |  | #wtab[0]: the first symbol behind the permanent ones | pass1 |
 | 5a86 | errmsg | ARRAY [* BYTE] | 'ERROR ' | the text of an error (-t) | files, pass1 |
-| 5a8c | ibuf | ARRAY [128 BYTE] |  | the instruction buffer: the bytes of one statement before it goes to the intermediate file | arrinit, ctrl, expr, inits, instr, output, pass1 |
+| 5a8c | ibuf | ARRAY [128 BYTE] |  | the instruction buffer: the bytes of one statement before it goes to the intermediate file | arrinit, body, ctrl, expr, inits, instr, output, pass1, prim |
 | 5b0c | buf2 | ARRAY [6 BYTE] |  | the opcode buffer (putc2) | ctrl, instr, output, pass1 |
 | 5b12 | toklen | BYTE |  | the length of the token text (tokbuf points here) | arrinit, inits, pass1, types |
 | 5b13 | toktext | ARRAY [127 BYTE] |  | the token text | arrinit, inits, pass1 |
@@ -192,4 +225,4 @@ end of the source, %9D `//` (a comment to the end of the line); a register name 
 | 5b9c | s8k2 | ARRAY [* BYTE] | 's8k2,%R' | a message text (internal) | pass1 |
 
 The data of the other modules of pass 1 (jumps.p 0x5bae.., scan.p 0x5c8a.., output.p 0x5f28.., ...) stand in their
-modules.
+modules, each with a comment.

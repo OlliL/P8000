@@ -1,8 +1,7 @@
 ! inits.p: /bin/as 0x98b4..0x9f5a (PLZ/SYS), the thirteenth module of the overlay of pass 1, with its selects
   0x62b4..0x6306: types (typespec, typedecls, basekind), the location counter and the sections (addpc, savepc,
   setsect, switchto, datasect, alignto) and the initial values of scalars and records (initval, initb, initw, initl,
-  initrec). Its end is where the calls of warn and error change from WORD to BYTE arguments. Names are guesses;
-  names of variables of other modules are placeholders (xADDR). !
+  initrec). Its end is where the calls of warn and error change from WORD to BYTE arguments. Names are ours (3.1b), the data: DATA.md. !
 
 inits MODULE
 
@@ -46,23 +45,25 @@ EXTERNAL
   tval WORD
   nkind BYTE
   tsym WORD
-  x5a2e BYTE
+  initend BYTE
   exprend WORD
   curpc WORD
   pcsent BYTE
   absmode BYTE
-  x5a58 BYTE
-  x5a65 BYTE
-  x5a73 BYTE
+  initmode BYTE
+  nostar BYTE
+  sdefsect BYTE
   cursect BYTE
-  x5a78 BYTE
-  x5a7b BYTE
+  insdef BYTE
+  openarr BYTE
   ibuf ARRAY [128 BYTE]
   toklen BYTE
   toktext ARRAY [127 BYTE]
   ibufp PB
 
 GLOBAL
+
+  ! The kind of the type t (%73 BYTE, %74 WORD, %75 LONG; type names followed). !
   basekind PROCEDURE (t WORD) RETURNS (k BYTE)
   LOCAL
     p PSYM
@@ -75,6 +76,8 @@ GLOBAL
     FI
   END basekind
 
+  ! The scalar kind under the type t: an array its element type, a record %73, %77 kept; error %FF for anything
+    else. !
   basetype2 PROCEDURE (t WORD) RETURNS (k BYTE)
   LOCAL
     p PSYM
@@ -94,6 +97,7 @@ GLOBAL
     FI
   END basetype2
 
+  ! A type: BYTE (%73), WORD (%74), LONG (%75), ARRAY, RECORD, a type name; warning %3C for anything else. !
   typespec PROCEDURE RETURNS (t WORD)
   LOCAL
     n WORD
@@ -126,13 +130,14 @@ GLOBAL
     FI
   END typespec
 
+  ! TYPE: name type .. (kind %78: vhi the size, vlo the type). !
   typedecls PROCEDURE
   LOCAL
     et WORD
     sz WORD
     n WORD
   ENTRY
-    x5a65 := TRUE
+    nostar := TRUE
     DO
       IF tcls <> %54 THEN
         IF tkind = %53 ANDIF iscond = 0 THEN
@@ -143,7 +148,7 @@ GLOBAL
           warn(%52)
           advance
         FI
-        x5a65 := 0
+        nostar := 0
         EXIT
       FI
       n := tsym
@@ -159,16 +164,19 @@ GLOBAL
     OD
   END typedecls
 
+  ! Empties ibuf. !
   resetbuf PROCEDURE
   ENTRY
     ibufp := #ibuf[0]
   END resetbuf
 
+  ! curpc += n, nothing written. !
   addpc PROCEDURE (n WORD)
   ENTRY
     curpc := curpc + n
   END addpc
 
+  ! Keeps curpc in the section (b in absolute, c in relocatable mode). !
   savepc PROCEDURE
   ENTRY
     IF absmode = 1 THEN
@@ -178,6 +186,7 @@ GLOBAL
     FI
   END savepc
 
+  ! Leaves the current section (its size, curpc, mode kept) and enters section s. !
   setsect PROCEDURE (s BYTE)
   ENTRY
     IF cursect <> %FF THEN
@@ -196,6 +205,7 @@ GLOBAL
     haslabels
   END setsect
 
+  ! setsect and record %0F with the section, when it changes. !
   switchto PROCEDURE (s BYTE)
   ENTRY
     IF s <> cursect THEN
@@ -204,18 +214,21 @@ GLOBAL
     FI
   END switchto
 
+  ! The default section of declarations: data (f 1) or code (0); switched to at once under $SDEFAULT. !
   datasect PROCEDURE (f BYTE)
   ENTRY
-    IF x5a78 = %FF THEN
+    IF insdef = %FF THEN
       IF f <> 0 THEN switchto(1) ELSE switchto(0) FI
     FI
-    x5a73 := f
+    sdefsect := f
   END datasect
 
+  ! Makes curpc even when the type t needs it: a fill byte (%1D, %20 %FF), or only the counter without
+    initialisation. !
   alignto PROCEDURE (t WORD)
   ENTRY
     IF alignpc(curpc, t) <> curpc THEN
-      IF x5a58 = 1 THEN
+      IF initmode = 1 THEN
         curpc += 1
       ELSE
         advpc(1)
@@ -225,20 +238,22 @@ GLOBAL
     FI
   END alignto
 
+  ! One initial value of size bytes (record code %1D byte, %1E word, %1F long and the expression from ibuf); ? or
+    an early ] leave the place uninitialised. !
   initval PROCEDURE (t WORD, size WORD, code BYTE)
   LOCAL
     ok BYTE
   ENTRY
     ok := 1
-    IF tkind = %96 ORIF x5a2e <> 0 THEN
+    IF tkind = %96 ORIF initend <> 0 THEN
       alignto(t)
       addpc(size)
       outpc
-      IF x5a2e = 0 THEN advance FI
+      IF initend = 0 THEN advance FI
     ELSE
-      IF x5a58 = 2 THEN ok := expr0 FI
-      IF ok = 0 THEN x5a58 := 1 FI
-      IF x5a58 <> 1 THEN
+      IF initmode = 2 THEN ok := expr0 FI
+      IF ok = 0 THEN initmode := 1 FI
+      IF initmode <> 1 THEN
         alignto(t)
         advpc(size)
         outb(code)
@@ -248,33 +263,37 @@ GLOBAL
     FI
   END initval
 
+  ! A BYTE initial value (or only the place). !
   initb PROCEDURE
   ENTRY
-    IF x5a58 <> 1 THEN
+    IF initmode <> 1 THEN
       initval(%73, 1, %1D)
-      IF x5a58 <> 1 THEN RETURN FI
+      IF initmode <> 1 THEN RETURN FI
     FI
     curpc += 1
   END initb
 
+  ! A WORD initial value (or only the place, made even). !
   initw PROCEDURE
   ENTRY
-    IF x5a58 <> 1 THEN
+    IF initmode <> 1 THEN
       initval(%74, 2, %1E)
-      IF x5a58 <> 1 THEN RETURN FI
+      IF initmode <> 1 THEN RETURN FI
     FI
     curpc := alignpc(curpc, %74) + 2
   END initw
 
+  ! A LONG initial value (or only the place, made even). !
   initl PROCEDURE
   ENTRY
-    IF x5a58 <> 1 THEN
+    IF initmode <> 1 THEN
       initval(%75, 4, %1F)
-      IF x5a58 <> 1 THEN RETURN FI
+      IF initmode <> 1 THEN RETURN FI
     FI
     curpc := alignpc(curpc, %75) + 4
   END initl
 
+  ! The initial values of a record: its fields in order, the end made even. !
   initrec PROCEDURE (t WORD)
   LOCAL
     m WORD
@@ -282,7 +301,7 @@ GLOBAL
     stop WORD
   ENTRY
     p := symaddr(t)
-    IF x5a58 = 1 THEN
+    IF initmode = 1 THEN
       addpc(p^.vhi)
     ELSE
       m := p^.vlo

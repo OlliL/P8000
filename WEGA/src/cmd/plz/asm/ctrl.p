@@ -1,8 +1,7 @@
 ! ctrl.p: /bin/as 0xa44a..0xb552 (PLZ/SYS), the fifteenth module of the overlay of pass 1, with its data
   0x6352..0x6472: the directives (directive: SECTION, ORG, the listing switches, conditional assembly with its
   blocks, CODE/DATA) and the structured statements of PLZ/ASM (IF/ELSE/FI with the condition codes, DO/OD, EXIT,
-  REPEAT) with their generated labels (newlab, setlbl). Names are guesses; names of variables of other modules are
-  placeholders (xADDR). !
+  REPEAT) with their generated labels (newlab, setlbl). Names are ours (3.1b), the data: DATA.md. !
 
 ctrl MODULE
 
@@ -38,7 +37,7 @@ EXTERNAL
   jumpopt PROCEDURE (BYTE)
   datasect PROCEDURE (BYTE)
   alignpc PROCEDURE (WORD WORD) RETURNS (WORD)
-  x5a24 WORD
+  curproc WORD
   newsym PROCEDURE RETURNS (WORD)
   jmpdir PROCEDURE (WORD BYTE)
   copy PROCEDURE (PB PB WORD)
@@ -50,17 +49,17 @@ EXTERNAL
   symcpb WORD
   symcpl WORD
   symcp WORD
-  x5a2c WORD
-  x5a42 WORD
+  curdo WORD
+  prevlab WORD
   lastop BYTE
   ibuf ARRAY [128 BYTE]
   buf2 ARRAY [6 BYTE]
   ibufp PB
   opp PB
-  x5a4e BYTE
+  listoff BYTE
   inlocal BYTE
-  x5a79 BYTE
-  x5a7a BYTE
+  seenline BYTE
+  scope BYTE
   sects ARRAY [15 SECT]
   nsects BYTE
   segmode BYTE
@@ -71,30 +70,35 @@ EXTERNAL
   nlflags BYTE
   tvalhi WORD
   tval WORD
-  x5a1a WORD
+  iflevel WORD
   tsym WORD
   sechead2 WORD
   curpc WORD
   pcsent BYTE
   absmode BYTE
-  x5a54 LW
-  x5a5a WORD
+  orgval LW
+  modsym WORD
   sechead0 WORD
   sechead1 WORD
-  x5a73 BYTE
+  sdefsect BYTE
   cursect BYTE
-  x5a78 BYTE
+  insdef BYTE
 
 GLOBAL
-  x6352 BYTE
+  indatablk BYTE
 
 GLOBAL
+
+  ! Whether the current token is $CODE (%F1) inside a $DATA block (indatablk). !
   iscond PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 0
-    IF x6352 <> 0 ANDIF tkind = %53 ANDIF tval = %F1 THEN r := TRUE FI
+    IF indatablk <> 0 ANDIF tkind = %53 ANDIF tval = %F1 THEN r := TRUE FI
   END iscond
 
+  ! $ABS (m 1) and $REL (m 0): the mode of the section and its location counter, the value given (orgval; error
+    %6E when it is no constant within 64K) or the counter of that mode kept in the section. Error %3D outside a
+    module. !
   orgstmt PROCEDURE (m BYTE)
   LOCAL
     ok BYTE
@@ -102,13 +106,13 @@ GLOBAL
     v LW
     p PSYM
   ENTRY
-    IF x5a5a = 0 THEN error(%3D) FI
+    IF modsym = 0 THEN error(%3D) FI
     advance
     savepc
     IF nlflags AND 1 <> 0 THEN
       ok := TRUE
     ELSE
-      ok, sym, x5a54[0], x5a54[1] := operand3
+      ok, sym, orgval[0], orgval[1] := operand3
       IF ok <> 0 THEN
         IF ok = %FF THEN
           ok := 1
@@ -116,8 +120,8 @@ GLOBAL
           IF p^.attr AND 4 <> 0 THEN
             v[0] := 0
             v[1] := p^.vlo
-            ladd(#x5a54, #v, #x5a54)
-            IF x5a54[0] <> 0 THEN error(%6E) FI
+            ladd(#orgval, #v, #orgval)
+            IF orgval[0] <> 0 THEN error(%6E) FI
           ELSE
             ok := %FF
           FI
@@ -131,7 +135,7 @@ GLOBAL
     IF absmode = 0 ANDIF cursect <> %FF ANDIF sects[cursect].f < curpc THEN sects[cursect].f := curpc FI
     absmode := m
     IF ok <> %FF THEN
-      curpc := x5a54[1]
+      curpc := orgval[1]
     ELSE
       IF absmode = 0 THEN
         curpc := sects[cursect].c
@@ -141,6 +145,8 @@ GLOBAL
     FI
   END orgstmt
 
+  ! Skips the source of a false $IF branch up to its $ELSE or $FI (nested $IF counted); at the end of the source
+    warnings %B6, %C7. !
   skipblk PROCEDURE
   LOCAL
     t WORD
@@ -167,7 +173,7 @@ GLOBAL
           IF depth > 0 THEN
             depth -= 1
           ELSE
-            x5a1a -= 1
+            iflevel -= 1
             EXIT
           FI
         ELSE
@@ -178,6 +184,8 @@ GLOBAL
     OD
   END skipblk
 
+  ! The condition of $IF: a constant (not 0), a defined name, $SEGMENTED or $NONSEGMENTED; else warning %B7 and
+    %FF. !
   condval PROCEDURE RETURNS (r BYTE)
   LOCAL
     p PSYM
@@ -214,6 +222,8 @@ GLOBAL
     r := %FF
   END condval
 
+  ! $SECTION name: switches to a known section, or makes a new one (15 at most, error %BA) whose kind comes from
+    the end of its name (_P code 0, _B 2, else 1). !
   secstmt PROCEDURE
   LOCAL
     kind BYTE
@@ -221,11 +231,11 @@ GLOBAL
     q PBA
     t WORD
   ENTRY
-    IF x5a5a = 0 THEN error(%3D) FI
+    IF modsym = 0 THEN error(%3D) FI
     advance
     savepc
-    IF x5a78 = %FF THEN x5a73 := cursect FI
-    x5a78 := 0
+    IF insdef = %FF THEN sdefsect := cursect FI
+    insdef := 0
     IF tattr AND 4 <> 0 THEN
       IF sects[tvalhi].a <> tsym THEN
         warn(%63)
@@ -280,6 +290,9 @@ GLOBAL
     FI
     advance
   END secstmt
+
+  ! $DATA inside a procedure (curproc): the statements up to $CODE go to the data section; then back to the
+    section and mode before. !
   ifblk PROCEDURE
   LOCAL
     sv7a BYTE
@@ -287,12 +300,12 @@ GLOBAL
     sv74 BYTE
   ENTRY
     advance
-    IF x5a24 <> 0 ANDIF x6352 = 0 THEN
-      sv7a := x5a7a
-      sv78 := x5a78
-      x5a78 := 0
+    IF curproc <> 0 ANDIF indatablk = 0 THEN
+      sv7a := scope
+      sv78 := insdef
+      insdef := 0
       sv74 := cursect
-      x6352 := TRUE
+      indatablk := TRUE
       DO
         IF tkind
         CASE %7D THEN
@@ -314,14 +327,16 @@ GLOBAL
         FI
         stmt
       OD
-      x5a7a := sv7a
-      x6352 := 0
+      scope := sv7a
+      indatablk := 0
       savepc
-      x5a78 := sv78
+      insdef := sv78
       switchto(sv74)
     FI
   END ifblk
 
+  ! $LISTON, $LISTOFF (listoff counts nesting; records %19 %40, %1A %19 0) and their options $TTY, $BEX (records
+    %19 with 1, 2, %41, %42); error %B9 for anything else. !
   listctl PROCEDURE
   LOCAL
     neg BYTE
@@ -329,18 +344,18 @@ GLOBAL
     IF tval = %E4 THEN neg := TRUE ELSE neg := 0 FI
     IF nlflags AND 2 <> 0 THEN
       IF neg = %FF THEN
-        x5a4e -= 1
-        IF x5a4e = 0 THEN
+        listoff -= 1
+        IF listoff = 0 THEN
           outb(%19)
           outb(%40)
         FI
       ELSE
-        IF x5a4e = 0 THEN
+        IF listoff = 0 THEN
           outb(%1A)
           outb(%19)
           outb(0)
         FI
-        x5a4e += 1
+        listoff += 1
       FI
       advance
     ELSE
@@ -366,6 +381,10 @@ GLOBAL
     FI
   END listctl
 
+  ! A directive (kind %53, its code in tval): $SECTION, $LISTON/$LISTOFF, $PAGE (%19 %80 %1A), $ABS, $REL (the
+    jumps of the section decided first), $SDEFAULT, $IF/$ELSE/$FI/$THEN (iflevel), $NONSEGMENTED, $SEGMENTED
+    (error %B8 after code), $DATA, $CODE (a code block outside a procedure), $EVEN. Error %B9 when it does not
+    start a line. !
   directive PROCEDURE
   LOCAL
     c BYTE
@@ -389,14 +408,14 @@ GLOBAL
       jumpopt(cursect)
       orgstmt(0)
     CASE %E8 THEN
-      IF x5a5a = 0 THEN error(%3D) FI
+      IF modsym = 0 THEN error(%3D) FI
       advance
       savepc
-      IF x6352 <> 0 THEN
+      IF indatablk <> 0 THEN
         switchto(0)
       ELSE
-        x5a78 := TRUE
-        datasect(x5a73)
+        insdef := TRUE
+        datasect(sdefsect)
       FI
     CASE %E3 THEN
       advance
@@ -404,11 +423,11 @@ GLOBAL
       advance
       IF tkind = %53 ANDIF tval = %EB THEN advance FI
       IF c <> %FF THEN
-        x5a1a += 1
+        iflevel += 1
         IF c = 0 THEN skipblk FI
       FI
     CASE %E1 THEN
-      IF x5a1a <= 0 THEN
+      IF iflevel <= 0 THEN
         warn(%B6)
         advance
       ELSE
@@ -416,7 +435,7 @@ GLOBAL
         skipblk
       FI
     CASE %E2 THEN
-      IF x5a1a <= 0 THEN warn(%B6) ELSE x5a1a -= 1 FI
+      IF iflevel <= 0 THEN warn(%B6) ELSE iflevel -= 1 FI
       advance
     CASE %EB THEN
       warn(%B6)
@@ -425,21 +444,21 @@ GLOBAL
       IF segmode = %FF THEN error(%B8) FI
       advance
     CASE %EA THEN
-      IF x5a79 = %FF THEN error(%B8) FI
+      IF seenline = %FF THEN error(%B8) FI
       segmode := TRUE
       advance
     CASE %F0 THEN ifblk
     CASE %F1 THEN
       advance
-      IF x5a24 = 0 THEN
-        IF x5a5a = 0 THEN
+      IF curproc = 0 THEN
+        IF modsym = 0 THEN
           warn(%3D)
         ELSE
           IF inlocal <> 0 THEN
             warn(%47)
           ELSE
             s74 := cursect
-            s78 := x5a78
+            s78 := insdef
             curpc := alignpc(curpc, %74)
             outpc
             DO
@@ -462,7 +481,7 @@ GLOBAL
             OD
             lines
             savepc
-            x5a78 := s78
+            insdef := s78
             switchto(s74)
           FI
         FI
@@ -476,6 +495,8 @@ GLOBAL
       advance
     FI
   END directive
+
+  ! A new label of the assembler (kind %6B, absolute in absolute mode), not placed yet. !
   newlab PROCEDURE RETURNS (n WORD)
   ENTRY
     n := newsym
@@ -485,6 +506,7 @@ GLOBAL
     symp^.vlo := 0
   END newlab
 
+  ! Places the label n at curpc (made even) in the current section. !
   setlbl PROCEDURE (n WORD)
   ENTRY
     IF n <> 0 THEN
@@ -497,13 +519,15 @@ GLOBAL
     FI
   END setlbl
 
+  ! EXIT [FROM label]: a jump to the end of the innermost DO (curdo) or of the named one; error %17 when there is
+    none. !
   exitstmt PROCEDURE
   LOCAL
     n WORD
   ENTRY
     advance
     IF tkind <> %B0 THEN
-      n := x5a2c
+      n := curdo
       IF n = 0 THEN
         error(%17)
         RETURN
@@ -525,13 +549,14 @@ GLOBAL
     FI
   END exitstmt
 
+  ! REPEAT [FROM label]: a jump to the top of the innermost or the named DO; error %16 when there is none. !
   repeatstmt PROCEDURE
   LOCAL
     n WORD
   ENTRY
     advance
     IF tkind <> %B0 THEN
-      n := x5a2c
+      n := curdo
       IF n = 0 THEN
         error(%16)
         RETURN
@@ -553,6 +578,9 @@ GLOBAL
     FI
   END repeatstmt
 
+  ! IF operand CASE v w THEN .. CASE .. ELSE .. FI: each value is compared with the operand (CPB, CP or CPL by its
+    size); a further value of the same CASE jumps to its body on EQ (condcode 6), the last one to the next CASE on
+    NE (%0E). Error %20 for a wrong value, %1F without FI. !
   ifstmt PROCEDURE (op BYTE)
   LOCAL
     cc WORD
@@ -644,6 +672,7 @@ GLOBAL
     setlbl(lfi)
   END ifstmt
 
+  ! The THEN .. ELSE .. FI of an IF on a condition code, lend the label of the false branch. !
   ifelse PROCEDURE (lend WORD)
   LOCAL
     lab WORD
@@ -673,6 +702,8 @@ GLOBAL
     setlbl(lend)
   END ifelse
 
+  ! IF: on a condition code (IF cc THEN, error %20 without THEN) or on a register or memory operand (ifstmt);
+    error %5A for anything else. !
   ifstart PROCEDURE
   LOCAL
     n WORD
@@ -708,6 +739,8 @@ GLOBAL
     FI
   END ifstart
 
+  ! DO .. OD: the DO label (curdo: kind %6D, vlo its top, vhi its end; a label in front of DO names it), a jump
+    back at OD, error %15 without OD. !
   dostmt PROCEDURE
   LOCAL
     svlab WORD
@@ -717,16 +750,16 @@ GLOBAL
     lend WORD
     ltop WORD
   ENTRY
-    svlab := x5a2c
-    IF x5a42 = 0 THEN
-      x5a2c := newlab
+    svlab := curdo
+    IF prevlab = 0 THEN
+      curdo := newlab
     ELSE
-      x5a2c := x5a42
-      x5a42 := 0
+      curdo := prevlab
+      prevlab := 0
     FI
     ltop := newlab
     lend := newlab
-    symp := symaddr(x5a2c)
+    symp := symaddr(curdo)
     symp^.kind := %6D
     symp^.attr := symp^.attr OR 4
     symp^.vlo := ltop
@@ -739,11 +772,11 @@ GLOBAL
     DO
       IF tkind = %A3 ORIF tkind = %A8 ORIF tkind = %7D THEN
         lines
-        jmpdir(x5a2c, 0)
-        IF x5a42 <> 0 THEN x5a42 := 0 FI
+        jmpdir(curdo, 0)
+        IF prevlab <> 0 THEN prevlab := 0 FI
         IF tkind = %A3 THEN advance ELSE error(%15) FI
         setlbl(lend)
-        symp := symaddr(x5a2c)
+        symp := symaddr(curdo)
         symp^.kind := %6B
         symp^.vhi := WORD s74
         symp^.vlo := pc
@@ -752,6 +785,6 @@ GLOBAL
       FI
       line
     OD
-    x5a2c := svlab
+    curdo := svlab
   END dostmt
 END ctrl

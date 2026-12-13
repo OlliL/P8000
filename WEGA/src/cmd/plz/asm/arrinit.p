@@ -1,6 +1,6 @@
 ! arrinit.p: /bin/as 0x9f5a..0xa44a (PLZ/SYS), the fourteenth module of the overlay of pass 1, with its selects
   0x6306..0x6352: the initial values of strings and arrays (string, initscalar, fillrep: repeated values, initarr) and
-  the data statements (datastmt). Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  the data statements (datastmt). Names are ours (3.1b), the data: DATA.md. !
 
 arrinit MODULE
 
@@ -48,23 +48,26 @@ EXTERNAL
   tval WORD
   nkind BYTE
   tsym WORD
-  x5a2e BYTE
+  initend BYTE
   exprend WORD
   curpc WORD
   pcsent BYTE
   absmode BYTE
-  x5a58 BYTE
-  x5a65 BYTE
-  x5a73 BYTE
+  initmode BYTE
+  nostar BYTE
+  sdefsect BYTE
   cursect BYTE
-  x5a78 BYTE
-  x5a7b BYTE
+  insdef BYTE
+  openarr BYTE
   ibuf ARRAY [128 BYTE]
   toklen BYTE
   toktext ARRAY [127 BYTE]
   ibufp PB
 
 GLOBAL
+
+  ! A string initial value (record %41 and the bytes), strings that follow appended; returns the length so far,
+    warning %51 when it is longer than max. !
   string PROCEDURE (max WORD, n WORD) RETURNS (r WORD)
   LOCAL
     p PB
@@ -92,6 +95,7 @@ GLOBAL
     IF nkind = %68 THEN r := string(max, r) FI
   END string
 
+  ! One element of a list of an open array: TRUE when it was an initial value. !
   initscalar PROCEDURE (t WORD) RETURNS (ok BYTE)
   LOCAL
     p PSYM
@@ -110,9 +114,11 @@ GLOBAL
         ok := 0
       FI
     FI
-    IF x5a58 = 1 THEN ok := 0 FI
+    IF initmode = 1 THEN ok := 0 FI
   END initscalar
 
+  ! A repeated value: record %40 with a count (255 at most), the code and the expression; returns the count left.
+    !
   fillrep PROCEDURE (n WORD, code BYTE, size WORD) RETURNS (r WORD)
   LOCAL
     cnt WORD
@@ -130,6 +136,8 @@ GLOBAL
     r := n - cnt
   END fillrep
 
+  ! The initial values of an array: an open array takes its length from them (a string, a list); else no init, a
+    string, a list, or one value for all (%40 repeats, between %13 and %12 when more than 255). !
   initarr PROCEDURE (t WORD)
   LOCAL
     n WORD
@@ -143,9 +151,9 @@ GLOBAL
     t := p^.vhi
     d := p^.vlo
     p := symaddr(d)
-    IF x5a7b = %FF THEN
+    IF openarr = %FF THEN
       n := 0
-      IF x5a58
+      IF initmode
       CASE 4 THEN
         IF basekind(t) <> %73 THEN
           warn(%8D)
@@ -170,7 +178,7 @@ GLOBAL
       n := p^.vhi
       esz := tsize(t, 0)
       tot := esz * n
-      IF x5a58
+      IF initmode
       CASE 1 THEN addpc(tot)
       CASE 4 THEN
         IF tot <> n THEN
@@ -216,6 +224,7 @@ GLOBAL
     FI
   END initarr
 
+  ! A data line: BVAL, WVAL, LVAL (%CC %D6 %D7) and an expression, at the even address for words and longs. !
   datastmt PROCEDURE
   ENTRY
     lines

@@ -1,8 +1,8 @@
 ! jumps.p: /bin/as 0x3212..0x47b0 (PLZ/SYS), the second module of the overlay of pass 1, with its data 0x5bae..0x5c8a:
   the jump optimizer of pass 1. A jump to a label of the same section is short (jr, djnz) when the distance allows it;
   jumpopt sizes every jump of a section (relax, recheck, growall), fill adds up what the long ones grow by, fixsyms
-  moves the labels behind them; jump, jmpdir, jmpcond and jmpop are what the parser calls for JP, JR, DJNZ, CALL.
-  Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  moves the labels behind them; jump, jmpdir, jmpcond and jmpop are what the parser calls for JPR and CALLR (JP or JR, CALL or CALR).
+  Names are ours (3.1b), the data: DATA.md. !
 
 jumps MODULE
 
@@ -135,7 +135,8 @@ GLOBAL
     IF b <> 0 THEN out2(%20, condcode) FI
   END emit
 
-  ! A long jump (JP, CALL: opcode %27, or %B5/%B8 for %DA): 4 bytes (6 segmented); with -t the message. !
+  ! The long form of JPR (%DA: JP, opcode %B5 with a condition, %B8 without) or CALLR (CALL, %27): 4 bytes (6
+    segmented); with -t the message. !
   longjmp PROCEDURE (c BYTE, op BYTE)
   LOCAL
     opc WORD
@@ -154,7 +155,8 @@ GLOBAL
     emit(n, c, opc)
   END longjmp
 
-  ! A short jump (JR: opcode %29, or %BA/%BB for %DA) of 2 bytes; with -t the message. !
+  ! The short form of JPR (%DA: JR, opcode %BA with a condition, %BB without) or CALLR (CALR, %29): 2 bytes; with
+    -t the message. !
   shortjmp PROCEDURE (c BYTE, op BYTE)
   LOCAL
     opc WORD
@@ -729,7 +731,7 @@ GLOBAL
     FI
   END jump
 
-  ! An unconditional jump to t (%DA) and record %23 of the target. !
+  ! An unconditional JPR to t (the jumps of DO, EXIT, REPEAT, IF) and record %23 of the target. !
   jmpdir PROCEDURE (t WORD, c BYTE)
   LOCAL
     x WORD
@@ -763,8 +765,8 @@ GLOBAL
     FI
   END jmpcond
 
-  ! Parses the operands of JP, JR, DJNZ, CALL (op): an optional condition code, then the target; error %5C (and a
-    dummy instruction) for a wrong operand. !
+  ! JPR and CALLR (op %DA, %DB), the instructions whose size the assembler chooses: an optional condition code
+    (not for CALLR), then the target; error %5C (and a dummy instruction) for a wrong operand. !
   jmpop PROCEDURE (op BYTE)
   LOCAL
     f BYTE

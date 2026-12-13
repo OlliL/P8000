@@ -1,7 +1,7 @@
 ! decl.p: /bin/as 0x83c6..0x89cc (PLZ/SYS), the eleventh module of the overlay of pass 1, with its data
   0x6168..0x6240: the declarations: lists of names (names), the names a local block hides (hidden, deref and the
   records recs of the names to restore), the free symbols (getsym, freesym), the constants (consts). Its end is a
-  guess. Names are guesses; names of variables of other modules are placeholders (xADDR). !
+  guess. Names are ours (3.1b), the data: DATA.md. !
 
 decl MODULE
 
@@ -40,22 +40,25 @@ EXTERNAL
   inlocal BYTE
 
 GLOBAL
-  x6168 BYTE
-  x6169 BYTE
+  newnames BYTE
+  nrecs BYTE
   recs ARRAY [20 REC]
-  x61e2 PREC := #recs[0]
-  x61e4 WORD
+  lastrec PREC := #recs[0]
+  freesyms WORD
 
 GLOBAL
+
+  ! A record of recs for an external name declared again (20 at most); NIL when they are used up. !
   newrec PROCEDURE RETURNS (p PREC)
   ENTRY
     p := NIL
-    IF x6169 <= %13 THEN
-      p := #recs[x6169]
-      x6169 += 1
+    IF nrecs <= %13 THEN
+      p := #recs[nrecs]
+      nrecs += 1
     FI
   END newrec
 
+  ! Makes the symbol n undefined (kind %79). !
   clrsym PROCEDURE (n WORD)
   ENTRY
     symp := symaddr(n)
@@ -65,23 +68,27 @@ GLOBAL
     symp^.vhi := 0
   END clrsym
 
+  ! A symbol without name: from the free list (freesyms) or new. !
   getsym PROCEDURE RETURNS (n WORD)
   ENTRY
-    IF x61e4 <> 0 THEN
-      n := x61e4
-      x61e4 := symaddr(n)^.vlo
+    IF freesyms <> 0 THEN
+      n := freesyms
+      freesyms := symaddr(n)^.vlo
     ELSE
       n := newsym
     FI
     clrsym(n)
   END getsym
 
+  ! Puts the symbol n on the free list. !
   freesym PROCEDURE (n WORD)
   ENTRY
-    symaddr(n)^.vlo := x61e4
-    x61e4 := n
+    symaddr(n)^.vlo := freesyms
+    freesyms := n
   END freesym
 
+  ! The attr of n when it is defined (a label, an alias, a constant, an undefined name only with attr 4), else 0.
+    !
   flagsof PROCEDURE (n WORD) RETURNS (f BYTE)
   LOCAL
     p PSYM
@@ -98,6 +105,7 @@ GLOBAL
     f := p^.attr
   END flagsof
 
+  ! Whether n is defined already (warning %63). !
   isdef PROCEDURE (n WORD) RETURNS (r BYTE)
   ENTRY
     IF flagsof(n) <> 0 THEN
@@ -108,6 +116,9 @@ GLOBAL
     FI
   END isdef
 
+  ! The symbol a declaration of n in the scope m (%10 GLOBAL, 8 EXTERNAL, %80 INTERNAL) takes: aliases followed; a
+    name defined before gets a fresh symbol (warning %63), except an external declared again, whose old size is
+    kept in recs. !
   deref PROCEDURE (n WORD, m BYTE) RETURNS (r WORD)
   LOCAL
     f BYTE
@@ -133,14 +144,14 @@ GLOBAL
       CASE %10 %80 %08 THEN
         symp := symaddr(n)
         IF symp^.attr AND 8 <> 0 THEN
-          x61e2^.c := newrec
-          IF x61e2^.c = NIL THEN
+          lastrec^.c := newrec
+          IF lastrec^.c = NIL THEN
             error(%F2)
           ELSE
-            x61e2 := x61e2^.c
-            x61e2^.a := r
-            x61e2^.b := symp^.vlo
-            x61e2^.c := NIL
+            lastrec := lastrec^.c
+            lastrec^.a := r
+            lastrec^.b := symp^.vlo
+            lastrec^.c := NIL
           FI
           clrsym(r)
           RETURN
@@ -151,6 +162,7 @@ GLOBAL
     FI
   END deref
 
+  ! Inside LOCAL: a name declared outside is hidden (attr %40) and the token becomes a new symbol of that name. !
   hidden PROCEDURE
   ENTRY
     IF inlocal <> 0 THEN
@@ -168,6 +180,9 @@ GLOBAL
       FI
     FI
   END hidden
+
+  ! A list of names to declare (scope m): each is dereferenced and marked; returns the list, linked by vlo in the
+    source order (newnames set). Error %64 for a number or string. !
   names PROCEDURE (m BYTE) RETURNS (r WORD)
   LOCAL
     list WORD
@@ -197,7 +212,7 @@ GLOBAL
       advance
     OD
     r := 0
-    x6168 := TRUE
+    newnames := TRUE
     DO
       IF list = 0 THEN EXIT FI
       symp := symaddr(list)
@@ -209,6 +224,8 @@ GLOBAL
     OD
   END names
 
+  ! CONSTANT: name := expression (or a keyword, a register: the name takes its kind and value); error %2C without
+    :=, %70 when the value is no constant. !
   consts PROCEDURE
   LOCAL
     n WORD

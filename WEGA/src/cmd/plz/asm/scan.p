@@ -1,8 +1,7 @@
 ! scan.p: /bin/as 0x47b0..0x51a8 (PLZ/SYS), the third module of the overlay of pass 1, with its data 0x5c8a..0x5e28:
   the scanner. nextch reads a character (and echoes it with -t), cls is the class of a character, gettok reads a
   token (names, numbers in the radix 10 or %, %(r)..., strings with the escapes of %, the operators of ops1 and ops2,
-  comments); advance moves the token into the variables of the parser. Names are guesses; names of variables of
-  other modules are placeholders (xADDR). !
+  comments); advance moves the token into the variables of the parser. Names are ours (3.1b), the data: DATA.md. !
 
 scan MODULE
 
@@ -41,7 +40,7 @@ EXTERNAL
   nkind BYTE
   nattr BYTE
   tsym WORD
-  x5a24 WORD
+  curproc WORD
   nlpend WORD
   inlocal BYTE
   nsym WORD
@@ -255,12 +254,12 @@ GLOBAL
     OD
   END oplookup
 
-  ! Whether a name behind $ is taken as a declaration here (guess: inside a declaration, nattr x5a24 set, not
+  ! Whether a name behind $ is taken as a declaration here (guess: inside a declaration, nattr curproc set, not
     during an implicit declaration unless the current token is %B6). !
   isxx PROCEDURE RETURNS (r BYTE)
   ENTRY
     r := 0
-    IF x5a24 <> 0 ANDIF (inlocal = 0 ORIF tkind = %B6) THEN r := TRUE FI
+    IF curproc <> 0 ANDIF (inlocal = 0 ORIF tkind = %B6) THEN r := TRUE FI
   END isxx
 
   ! Loads the next token from its symbol nsym: nkind, its class ncls (kcls for the keywords %66..%82, else %50),
