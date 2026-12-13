@@ -1,8 +1,7 @@
 ! body.p: /bin/as 0x5834..0x5af2 (PLZ/SYS), the fifth module of the overlay of pass 1 (no data of its own but the
   selects, 0x5e34..0x5ea2): the frame of a source (pbody: MODULE, the declarations, the procedures, END), a statement
   of it (stmt) and the skips after an error (skip1, skip2). Its bounds are a guess (the selects have no variables
-  before them). Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures
-  (pADDR). !
+  before them). Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 body MODULE
 
@@ -19,19 +18,19 @@ TYPE
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   advance PROCEDURE
-  p6744 PROCEDURE (BYTE)
-  p6766 PROCEDURE (BYTE)
-  p678c PROCEDURE (BYTE)
-  p9cc0 PROCEDURE (BYTE)
-  p9764 PROCEDURE
-  p887e PROCEDURE
-  p9a9a PROCEDURE
-  p63d0 PROCEDURE
-  pa38c PROCEDURE
-  pab86 PROCEDURE
-  p2d10 PROCEDURE
-  p2f8e PROCEDURE
-  p66b0 PROCEDURE
+  error PROCEDURE (BYTE)
+  warn PROCEDURE (BYTE)
+  putb PROCEDURE (BYTE)
+  datasect PROCEDURE (BYTE)
+  decls PROCEDURE
+  consts PROCEDURE
+  typedecls PROCEDURE
+  line PROCEDURE
+  datastmt PROCEDURE
+  directive PROCEDURE
+  init PROCEDURE
+  sections PROCEDURE
+  lines PROCEDURE
   sects ARRAY [15 SECT]
   x58f4 PSYM
   x5a07 BYTE
@@ -51,7 +50,7 @@ GLOBAL
       IF x5a08
       CASE %B8 %C1 %C0 %C1 %C2 %B2 %A8 %7D THEN EXIT
       CASE %51 %52 %53 THEN
-        p9cc0(0)
+        datasect(0)
         EXIT
       ELSE
         advance
@@ -76,57 +75,57 @@ GLOBAL
     CASE %B8 THEN
       advance
       x5a7a := %10
-      p9764
+      decls
     CASE %C1 THEN
       advance
       x5a7a := 8
-      p9764
+      decls
     CASE %C2 THEN
       advance
       x5a7a := %80
-      p9764
+      decls
     CASE %C0 THEN
       advance
       x5a7a := 2
-      p887e
+      consts
     CASE %B2 THEN
       advance
       x5a7a := %80
-      p9a9a
+      typedecls
     CASE %A8 %7D THEN
-      p6744(%C7)
+      error(%C7)
       x5a08 := %A8
     CASE %51 THEN
-      p6766(%3E)
-      p9cc0(0)
+      warn(%3E)
+      datasect(0)
       DO
-        p63d0
+        line
         IF x5a08 = %A8 ORIF x5a08 = %7D THEN EXIT FI
       OD
       IF x5a08 = %A8 ANDIF x5a5e <> x5a5a THEN
         advance
         advance
-        p9cc0(1)
+        datasect(1)
       FI
-    CASE %52 THEN pa38c
-    CASE %53 THEN pab86
+    CASE %52 THEN datastmt
+    CASE %53 THEN directive
     ELSE
-      p6766(%3E)
+      warn(%3E)
       skip1
     FI
   END stmt
 
   pbody PROCEDURE
   ENTRY
-    p2d10
+    init
     DO
       IF x5a08 <> %53 THEN EXIT FI
-      pab86
+      directive
     OD
     x5a5a := x5a22
-    p2f8e
+    sections
     IF x5a07 <> %54 THEN
-      p6766(%3D)
+      warn(%3D)
       skip1
     ELSE
       x58f4 := symaddr(x5a22)
@@ -135,26 +134,26 @@ GLOBAL
       IF x5a08 = %B9 THEN
         advance
       ELSE
-        p6766(%3D)
+        warn(%3D)
         skip1
       FI
     FI
     DO
       IF x5a08 = %A8 ORIF x5a08 = %7D THEN EXIT FI
-      p9cc0(1)
+      datasect(1)
       stmt
     OD
     advance
-    IF x5a22 <> x5a5a THEN p6744(5) FI
+    IF x5a22 <> x5a5a THEN error(5) FI
     advance
     IF x5a08 <> %7D THEN
-      p6744(%C6)
+      error(%C6)
       DO
         advance
         IF x5a08 = %7D THEN EXIT FI
       OD
     FI
-    p66b0
+    lines
     IF x5a52 = 0 ANDIF x5a74 <> %FF ANDIF sects[x5a74].f < x5a4c THEN sects[x5a74].f := x5a4c FI
   END pbody
 
@@ -163,8 +162,8 @@ GLOBAL
     p PSYM
   ENTRY
     p := symaddr(x5a22)
-    p678c(%20)
-    p678c(BYTE p^.f4)
-    IF HILO = 1 ANDIF f = %FF ANDIF p^.f4 = 0 THEN p6766(%5C) FI
+    putb(%20)
+    putb(BYTE p^.f4)
+    IF HILO = 1 ANDIF f = %FF ANDIF p^.f4 = 0 THEN warn(%5C) FI
   END pname
 END body

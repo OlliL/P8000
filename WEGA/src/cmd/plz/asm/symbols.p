@@ -2,7 +2,7 @@
   select of find, 0x5e28..0x5e34): the symbol table. The names hash into hash (2039 words, open addressing, hashnum
   steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from x57ea up to
   x5a7e, then in the blocks the memory of getblk gives (newblk, grow, alloc). Names are guesses; names of variables of other modules
-  are placeholders (xADDR), so are the procedures (pADDR). !
+  are placeholders (xADDR). !
 
 symbols MODULE
 
@@ -21,9 +21,9 @@ TYPE
 
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  p2a56 PROCEDURE RETURNS (PWA WORD)
+  getblk PROCEDURE RETURNS (PWA WORD)
   copy PROCEDURE (PB PB WORD)
-  p6744 PROCEDURE (BYTE)
+  error PROCEDURE (BYTE)
   symovf PROCEDURE
   hash ARRAY [2039 WORD]
   x58f4 PSYM
@@ -43,7 +43,7 @@ GLOBAL
       IF blocks[n].lim = %FFFF THEN EXIT FI
       n += 1
     OD
-    IF n <> 5 ANDIF blocks[n].x = 0 THEN blocks[n].tab, blocks[n].x := p2a56 FI
+    IF n <> 5 ANDIF blocks[n].x = 0 THEN blocks[n].tab, blocks[n].x := getblk FI
   END newblk
 
   grow PROCEDURE RETURNS (ok BYTE)
@@ -122,7 +122,7 @@ GLOBAL
     len := s^ AND %7F
     nx := (WORD len + 8 + 1) / 2 + x57ea
     IF nx >= x5a7e ANDIF grow = 0 THEN
-      p6744(%E7)
+      error(%E7)
       symovf
     ELSE
       hash[h] := x57ea
@@ -211,8 +211,8 @@ GLOBAL
     IF free <> %FFFF THEN
       h := free
     ELSE
-      p6744(%F1)
-      p6744(%E7)
+      error(%F1)
+      error(%E7)
       symovf
     FI
   END find
@@ -243,7 +243,7 @@ GLOBAL
     r := x57ea
     nx := (8 + 1) / 2 + x57ea
     IF nx >= x5a7e ANDIF grow = 0 THEN
-      p6744(%E7)
+      error(%E7)
       symovf
     ELSE
       x57ea := nx

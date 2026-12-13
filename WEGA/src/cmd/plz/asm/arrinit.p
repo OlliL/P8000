@@ -1,7 +1,6 @@
 ! arrinit.p: /bin/as 0x9f5a..0xa44a (PLZ/SYS), the fourteenth module of the overlay of pass 1, with its selects
-  0x6306..0x6352: the initial values of strings and arrays (string, initscalar, fill: repeated values, initarr) and
-  the data statements (datastmt). Names are guesses; names of variables of other modules are placeholders (xADDR),
-  so are the procedures (pADDR). !
+  0x6306..0x6352: the initial values of strings and arrays (string, initscalar, fillrep: repeated values, initarr) and
+  the data statements (datastmt). Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 arrinit MODULE
 
@@ -24,16 +23,16 @@ EXTERNAL
   warn PROCEDURE (BYTE)
   basekind PROCEDURE (WORD) RETURNS (BYTE)
   initval PROCEDURE (WORD WORD BYTE)
-  align PROCEDURE (WORD)
+  alignto PROCEDURE (WORD)
   addpc PROCEDURE (WORD)
   advance PROCEDURE
   arraytype PROCEDURE (WORD)
   rectype PROCEDURE (WORD)
-  init PROCEDURE (WORD)
+  initvar PROCEDURE (WORD)
   setlab PROCEDURE
   haslabels PROCEDURE
-  pa44a PROCEDURE RETURNS (BYTE)
-  pab86 PROCEDURE
+  iscond PROCEDURE RETURNS (BYTE)
+  directive PROCEDURE
   outb PROCEDURE (BYTE)
   out2 PROCEDURE (BYTE BYTE)
   advpc PROCEDURE (WORD)
@@ -114,7 +113,7 @@ GLOBAL
     IF x5a58 = 1 THEN ok := 0 FI
   END initscalar
 
-  fill PROCEDURE (n WORD, code BYTE, size WORD) RETURNS (r WORD)
+  fillrep PROCEDURE (n WORD, code BYTE, size WORD) RETURNS (r WORD)
   LOCAL
     cnt WORD
     tot WORD
@@ -129,7 +128,7 @@ GLOBAL
     flushb
     addpc(tot - size)
     r := n - cnt
-  END fill
+  END fillrep
 
   initarr PROCEDURE (t WORD)
   LOCAL
@@ -183,7 +182,7 @@ GLOBAL
       CASE 2 THEN
         DO
           IF n <= 0 THEN EXIT FI
-          init(t)
+          initvar(t)
           n -= 1
         OD
       CASE 3 THEN
@@ -197,16 +196,16 @@ GLOBAL
         IF code = 0 ORIF n < 3 THEN
           DO
             IF n <= 0 THEN EXIT FI
-            init(t)
+            initvar(t)
             n -= 1
           OD
         ELSE
-          align(t)
-          n := fill(n, code, esz)
+          alignto(t)
+          n := fillrep(n, code, esz)
           IF n <> 0 THEN
             outb(%13)
             DO
-              n := fill(n, code, esz)
+              n := fillrep(n, code, esz)
               IF n = 0 THEN EXIT FI
             OD
             outb(%12)

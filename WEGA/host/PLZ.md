@@ -269,5 +269,7 @@ PLZ/SYS:
   (expr.p: x5f86, x5f88).
 - Two neighbouring procedures that call the same procedure with a constant once as WORD (`ld r7,#%003C`) and once
   as BYTE (`ldb rl7,#%42`) are in two modules (two EXTERNAL headings): a module bound without data (0x9f5a).
+- plzcmp masks the addresses of calls and jumps: a wrong callee or a wrong jump target inside a module passes; only
+  the link of the whole program shows them (the link of /bin/as found four).
 - Parameters: the first in r7, the next in r6, r5; BYTE parameters share a register (`rl6`, `rh6`); the callee saves
   them in reverse (`push r6; push r7`), so the frame offsets show the order.

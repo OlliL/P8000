@@ -1,7 +1,7 @@
 ! prim.p: /bin/as 0x7d62..0x83c6 (PLZ/SYS), the tenth module of the overlay of pass 1, with its selects
   0x60f6..0x6168: the primaries of an expression (primary: constants, names, fields, unary operators, SIZEOF,
   parentheses, the address of a label) written in postfix into the buffer of the instruction. Names are guesses;
-  names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+  names of variables of other modules are placeholders (xADDR). !
 
 prim MODULE
 
@@ -26,8 +26,8 @@ EXTERNAL
   offset PROCEDURE (WORD) RETURNS (WORD)
   relation PROCEDURE RETURNS (BYTE)
   evalkeep PROCEDURE (PLW) RETURNS (BYTE)
-  pae0e PROCEDURE RETURNS (WORD)
-  pae70 PROCEDURE (WORD)
+  newlab PROCEDURE RETURNS (WORD)
+  setlbl PROCEDURE (WORD)
   x58c9 BYTE
   x58f4 PSYM
   x5a07 BYTE
@@ -189,8 +189,8 @@ GLOBAL
       CASE %CA THEN r := sizeop
       CASE %94 THEN
         advance
-        q := pae0e
-        pae70(q)
+        q := newlab
+        setlbl(q)
         putb(%23)
         putw(q)
       CASE %89 THEN

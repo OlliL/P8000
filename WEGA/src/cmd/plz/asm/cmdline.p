@@ -198,6 +198,7 @@ INTERNAL
     error(1)
   END options
 
+GLOBAL
   cmdline PROCEDURE
   ENTRY
     options

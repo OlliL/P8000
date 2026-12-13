@@ -1,7 +1,7 @@
 ! instr.p: /bin/as 0x5af2..0x6468 (PLZ/SYS), the sixth module of the overlay of pass 1, with its data 0x5ea2..0x5f28:
   a line of the source (line: a label, a directive, an instruction) and an instruction with its operands (oper,
   operand, address, flags), its form looked up in optab by the classes of the operands (matchop, findop, emitop).
-  Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+  Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 instr MODULE
 
@@ -21,28 +21,28 @@ TYPE
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   p312a PROCEDURE (WORD WORD) RETURNS (WORD)
-  p6744 PROCEDURE (BYTE)
-  p658e PROCEDURE (WORD)
-  p651e PROCEDURE (BYTE WORD)
-  p668c PROCEDURE
-  p678c PROCEDURE (BYTE)
-  p66b0 PROCEDURE
-  p6766 PROCEDURE (BYTE)
-  p6864 PROCEDURE (BYTE)
-  p78a0 PROCEDURE RETURNS (BYTE)
-  p8576 PROCEDURE (WORD BYTE) RETURNS (WORD)
+  error PROCEDURE (BYTE)
+  advpc PROCEDURE (WORD)
+  outcw PROCEDURE (BYTE WORD)
+  flush PROCEDURE
+  putb PROCEDURE (BYTE)
+  lines PROCEDURE
+  warn PROCEDURE (BYTE)
+  putc2 PROCEDURE (BYTE)
+  unary PROCEDURE RETURNS (BYTE)
+  deref PROCEDURE (WORD BYTE) RETURNS (WORD)
   advance PROCEDURE
   pname PROCEDURE (BYTE)
   advance2 PROCEDURE
   jmpop PROCEDURE (BYTE)
-  p7d52 PROCEDURE
-  pb32e PROCEDURE
-  paefe PROCEDURE
-  paf9e PROCEDURE
-  pab86 PROCEDURE
-  pa38c PROCEDURE
+  dob3f8 PROCEDURE
+  ifstart PROCEDURE
+  exitstmt PROCEDURE
+  repeatstmt PROCEDURE
+  directive PROCEDURE
+  datastmt PROCEDURE
   x5a79 BYTE
-  p681a PROCEDURE
+  delb PROCEDURE
   x5a11 BYTE
   x5a09 BYTE
   x5a18 BYTE
@@ -150,19 +150,19 @@ GLOBAL
     len := WORD clslen[cl]
     IF x58c9 = %FF ANDIF x5ea2 = %FF ANDIF x5ea3 = 0 ANDIF cl <> %51 ANDIF cl <> %52 THEN len += 2 FI
     IF ix = 0 THEN
-      p6744(%5B)
+      error(%5B)
       x5b96 := #buf1[0]
-      p658e(4)
-      p651e(%16, ix)
+      advpc(4)
+      outcw(%16, ix)
     ELSE
       IF x5ea5 = %FF THEN
-        p678c(%20)
-        p678c(x5ea4)
+        putb(%20)
+        putb(x5ea4)
         x5ea5 := 0
       FI
-      p658e(len)
-      p651e(%16, ix)
-      p668c
+      advpc(len)
+      outcw(%16, ix)
+      flush
     FI
   END emitop
   deflabel PROCEDURE
@@ -176,8 +176,8 @@ GLOBAL
     DO
       IF p^.kind
       CASE %6D %6E THEN
-        p66b0
-        p6744(%63)
+        lines
+        error(%63)
         RETURN
       CASE %6C THEN
         n := p^.f4
@@ -186,7 +186,7 @@ GLOBAL
         p^.kind := %6B
         EXIT
       ELSE
-        n := p8576(n, %80)
+        n := deref(n, %80)
         p := symaddr(n)
         IF p^.kind = %79 THEN p^.kind := %6B FI
         EXIT
@@ -213,13 +213,13 @@ GLOBAL
   ENTRY
     f := 0
     DO
-      IF BYTE x5a0e AND FALSE AND f <> 0 THEN p6744(%5C) FI
+      IF BYTE x5a0e AND FALSE AND f <> 0 THEN error(%5C) FI
       f := BYTE x5a0e OR f
       advance
       IF x5a08 <> %65 THEN EXIT FI
     OD
-    p678c(%20)
-    p678c(f)
+    putb(%20)
+    putb(f)
   END flags
 
   operand PROCEDURE RETURNS (r BYTE)
@@ -228,27 +228,27 @@ GLOBAL
     advance
     IF x5a08
     CASE %95 THEN
-      IF x58c9 <> %FF THEN p6766(%AA) FI
-      p678c(%48)
+      IF x58c9 <> %FF THEN warn(%AA) FI
+      putb(%48)
       x5ea3 := TRUE
       advance
-      r := p78a0
+      r := unary
       IF x5a08 <> %95 THEN
-        p6766(%AB)
+        warn(%AB)
       ELSE
         advance
       FI
     CASE %D3 %D4 THEN
       x5b96 := PB (x5a46)
-      p678c(x5a08)
+      putb(x5a08)
       x5a46 := WORD x5b96
-      p678c(%17)
+      putb(%17)
       advance
-      r := p78a0
+      r := unary
     ELSE
-      r := p78a0
+      r := unary
     FI
-    IF r <> 0 THEN p6864(%44) FI
+    IF r <> 0 THEN putc2(%44) FI
   END operand
   address PROCEDURE RETURNS (r BYTE)
   ENTRY
@@ -256,30 +256,30 @@ GLOBAL
     pname(0)
     advance
     IF x5a08 = %89 ANDIF (x5a11 = %54 ORIF x5a11 = %8E) THEN
-      IF x58c9 = %FF ANDIF x5ea6 <> %55 THEN p6766(%5C) FI
-      p681a
+      IF x58c9 = %FF ANDIF x5ea6 <> %55 THEN warn(%5C) FI
+      delb
       x5a46 := WORD x5b96
-      p678c(%17)
+      putb(%17)
       advance
       IF x5a08 = %54 THEN
         pname(%FF)
         advance
-        p6864(%46)
+        putc2(%46)
       ELSE
         advance
-        r := p78a0
-        IF r <> 0 THEN p6864(%45) FI
+        r := unary
+        IF r <> 0 THEN putc2(%45) FI
       FI
       IF x5a08 <> %8A THEN
-        p6744(%28)
+        error(%28)
       ELSE
         advance
       FI
     ELSE
       IF x58c9 = %FF THEN
-        IF x5ea6 = %54 THEN p6864(%48) ELSE p6864(%49) FI
+        IF x5ea6 = %54 THEN putc2(%48) ELSE putc2(%49) FI
       ELSE
-        IF x5ea6 = %54 THEN p6864(%54) ELSE p6864(%55) FI
+        IF x5ea6 = %54 THEN putc2(%54) ELSE putc2(%55) FI
       FI
     FI
   END address
@@ -288,7 +288,7 @@ GLOBAL
     f BYTE
   ENTRY
     x5a46 := WORD x5b96
-    p678c(%17)
+    putb(%17)
     x5a6a := 0
     r := 1
     x5ea6 := x5a08
@@ -296,101 +296,101 @@ GLOBAL
       IF x5a08
       CASE %8E THEN r := operand
       CASE %64 THEN
-        p6864(x5ea6)
+        putc2(x5ea6)
         f := BYTE x5a0e
         DO
           advance
           IF x5a08 <> %64 THEN EXIT FI
           f := BYTE x5a0e OR f
         OD
-        p678c(%20)
-        p678c(f)
+        putb(%20)
+        putb(f)
       CASE %65 THEN
-        p6864(x5ea6)
+        putc2(x5ea6)
         flags
       CASE %8F THEN
         advance
         IF x58c9 = %FF THEN
           IF x5a08 = %54 THEN
-            p6864(%47)
+            putc2(%47)
           ELSE
-            IF x5a08 = %55 THEN p6864(%41) ELSE p6744(%5C) FI
+            IF x5a08 = %55 THEN putc2(%41) ELSE error(%5C) FI
           FI
           pname(%FF)
           advance
         ELSE
           IF x5a08 = %54 THEN
-            p6864(%41)
+            putc2(%41)
             pname(%FF)
             advance
           ELSE
             IF ALIGN = 0 THEN
               IF x5a08 = %55 THEN
-                p6864(%42)
+                putc2(%42)
                 pname(%FF)
                 advance
               ELSE
-                r := p78a0
-                IF r <> 0 THEN p6864(%40) FI
+                r := unary
+                IF r <> 0 THEN putc2(%40) FI
               FI
             ELSE
-              p6744(%5C)
+              error(%5C)
             FI
           FI
         FI
       CASE %58 %5D %59 %5B %61 %62 %63 %5F %60 THEN
         x5a18 := x5a09
-        p6864(x5ea6)
+        putc2(x5ea6)
         pname(0)
         advance
       CASE %54 %55 THEN r := address
       CASE %56 %57 THEN
-        p6864(x5ea6)
+        putc2(x5ea6)
         pname(0)
         advance
       CASE %51 %52 %53 THEN r := 0
       ELSE
         IF x5a08 = %95 THEN
-          IF x58c9 = 0 THEN p6766(%AA) FI
+          IF x58c9 = 0 THEN warn(%AA) FI
           x5ea3 := TRUE
-          p678c(%48)
+          putb(%48)
           advance
         FI
-        r := p78a0
+        r := unary
         IF r <> 0 THEN
           IF x5ea3 = %FF THEN
-            IF x5a08 <> %95 THEN p6744(%AB) ELSE advance FI
+            IF x5a08 <> %95 THEN error(%AB) ELSE advance FI
           FI
           IF x5a08 = %89 ANDIF x5a11 = %54 THEN
             IF x5a6a = %FF THEN
-              p678c(%18)
+              putb(%18)
               x5a6a := 0
             ELSE
-              p681a
+              delb
             FI
             advance
             pname(%FF)
-            p6864(%43)
+            putc2(%43)
             advance
             IF x5a08 <> %8A THEN
-              p6744(%28)
+              error(%28)
               r := 0
             ELSE
               advance
             FI
             RETURN
           ELSE
-            p6864(%52)
+            putc2(%52)
           FI
         FI
       FI
       EXIT
     OD
     IF x5a6a = %FF THEN
-      p678c(%18)
+      putb(%18)
       x5a6a := 0
     ELSE
-      p681a
+      delb
     FI
   END oper
   instruction PROCEDURE
@@ -428,21 +428,21 @@ GLOBAL
       RETURN
     FI
     IF x5a08 <> %A2 THEN
-      p66b0
+      lines
       x5a42 := 0
     FI
     IF x5a08
-    CASE %A2 THEN p7d52
-    CASE %A0 THEN pb32e
-    CASE %AF THEN paefe
-    CASE %BB THEN paf9e
+    CASE %A2 THEN dob3f8
+    CASE %A0 THEN ifstart
+    CASE %AF THEN exitstmt
+    CASE %BB THEN repeatstmt
     CASE %A8 THEN RETURN
     CASE %DA %DB THEN jmpop(x5a08)
     CASE %51 %5E THEN instruction
-    CASE %53 THEN pab86
-    CASE %52 THEN pa38c
+    CASE %53 THEN directive
+    CASE %52 THEN datastmt
     ELSE
-      p6766(%5B)
+      warn(%5B)
       advance
     FI
     IF x5a79 = 0 THEN x5a79 := TRUE FI

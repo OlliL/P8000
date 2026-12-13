@@ -1,8 +1,8 @@
 ! types.p: /bin/as 0x89cc..0x98b4 (PLZ/SYS), the twelfth module of the overlay of pass 1, with its selects
   0x6240..0x62b4: the declarations of data and procedures: ARRAY and RECORD types (arraytype, rectype), a
-  declaration with its initial values (vardecl, declare, init), EXTERNAL names (extdecl), a PROCEDURE (procdef) and
+  declaration with its initial values (vardecl, declare, initvar), EXTERNAL names (extdecl), a PROCEDURE (procdef) and
   the declarations of a module (decls). Its bounds are a guess (declare calls 0x98b4, so that is another module).
-  Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+  Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 types MODULE
 
@@ -33,19 +33,19 @@ EXTERNAL
   evalbuf PROCEDURE (PLW) RETURNS (BYTE)
   names PROCEDURE (BYTE) RETURNS (WORD)
   isdef PROCEDURE (WORD) RETURNS (BYTE)
-  p98b4 PROCEDURE (WORD) RETURNS (BYTE)
-  p99cc PROCEDURE RETURNS (WORD)
-  p9dde PROCEDURE
-  p9e0c PROCEDURE
-  p9e58 PROCEDURE
-  p9ea4 PROCEDURE (WORD)
-  pa14a PROCEDURE (WORD)
+  basekind PROCEDURE (WORD) RETURNS (BYTE)
+  typespec PROCEDURE RETURNS (WORD)
+  initb PROCEDURE
+  initw PROCEDURE
+  initl PROCEDURE
+  initrec PROCEDURE (WORD)
+  initarr PROCEDURE (WORD)
   expr0 PROCEDURE RETURNS (BYTE)
   locals PROCEDURE
-  p9cc0 PROCEDURE (BYTE)
-  pab86 PROCEDURE
-  pa38c PROCEDURE
-  pa44a PROCEDURE RETURNS (BYTE)
+  datasect PROCEDURE (BYTE)
+  directive PROCEDURE
+  datastmt PROCEDURE
+  iscond PROCEDURE RETURNS (BYTE)
   lines PROCEDURE
   jumpopt PROCEDURE (BYTE)
   line PROCEDURE
@@ -136,7 +136,7 @@ GLOBAL
       p := symaddr(cur)
     OD
     x5a65 := TRUE
-    et := p99cc
+    et := typespec
     advance
     p := symaddr(t)
     p^.kind := %76
@@ -172,7 +172,7 @@ GLOBAL
     x5a65 := TRUE
     DO
       IF cur = 0 THEN EXIT FI
-      et := p99cc
+      et := typespec
       advance
       sz := tsize(et, 0)
       DO
@@ -224,20 +224,20 @@ GLOBAL
     IF x5a08 <> %8C THEN warn(%2A) FI
   END rectype
 
-  init PROCEDURE (t WORD)
+  initvar PROCEDURE (t WORD)
   LOCAL
     p PSYM
     br BYTE
   ENTRY
     br := 0
     IF t
-    CASE %73 THEN p9dde
-    CASE %74 THEN p9e0c
-    CASE %75 THEN p9e58
+    CASE %73 THEN initb
+    CASE %74 THEN initw
+    CASE %75 THEN initl
     ELSE
       p := symaddr(t)
       IF p^.kind = %78 THEN
-        init(p^.f4)
+        initvar(p^.f4)
       ELSE
         IF p^.kind
         CASE %76 %77 %7E THEN
@@ -246,7 +246,7 @@ GLOBAL
             advance
           FI
           IF x5a08 = %8C THEN x5a2e := TRUE FI
-          IF p^.kind = %76 THEN pa14a(t) ELSE p9ea4(t) FI
+          IF p^.kind = %76 THEN initarr(t) ELSE initrec(t) FI
           IF x5a08 <> %8C ANDIF br = %FF THEN
             warn(%2A)
           ELSE
@@ -260,7 +260,7 @@ GLOBAL
         FI
       FI
     FI
-  END init
+  END initvar
 
   setlab PROCEDURE
   LOCAL
@@ -302,7 +302,7 @@ GLOBAL
       cur := list
       list := p^.f4
       n := cur
-      k := p98b4(t)
+      k := basekind(t)
       IF k
       CASE %76 %77 %7E THEN
         n := newsym
@@ -365,7 +365,7 @@ GLOBAL
           p^.f2 := x5a44
           x5a44 := cur
         FI
-        init(t)
+        initvar(t)
       FI
     OD
   END declare
@@ -374,7 +374,7 @@ GLOBAL
     ok BYTE
     t WORD
   ENTRY
-    t := p99cc
+    t := typespec
     advance
     IF x5a08 = %97 THEN
       IF x5a11 = %68 ANDIF (x5a7b = %FF ORIF x5b12 > 4) THEN
@@ -435,10 +435,10 @@ GLOBAL
       IF x5a08
       CASE %A8 THEN EXIT
       CASE %B6 THEN
-        p9cc0(0)
+        datasect(0)
         advance
         EXIT
-      CASE %53 THEN pab86
+      CASE %53 THEN directive
       ELSE
         warn(%46)
         x5a24 := 0
@@ -448,7 +448,7 @@ GLOBAL
     OD
     DO
       IF x5a08 <> %53 THEN EXIT FI
-      pab86
+      directive
     OD
     x5a4c := p312a(x5a4c, %74)
     outpc
@@ -479,7 +479,7 @@ GLOBAL
       error(%5A)
       skip1
     FI
-    p9cc0(1)
+    datasect(1)
     unhide
     advance
   END procdef
@@ -532,11 +532,11 @@ GLOBAL
     DO
       IF x5a08
       CASE %52 THEN
-        pa38c
+        datastmt
         x5a42 := 0
       CASE %53 THEN
-        IF pa44a = %FF THEN EXIT FI
-        pab86
+        IF iscond = %FF THEN EXIT FI
+        directive
         x5a42 := 0
       ELSE
         IF x5a11 = %91 THEN

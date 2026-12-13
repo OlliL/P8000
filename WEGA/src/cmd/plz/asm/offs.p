@@ -1,7 +1,7 @@
 ! offs.p: /bin/as 0x7ae2..0x7d62 (PLZ/SYS), the ninth module of the overlay of pass 1 (no data): the offset of an
   element of an array or a record (offset), the names of a local block made visible again (unhide), the local
   declarations (locals). Its end is a guess (offset calls field, defined after it, so prim.p is another module).
-  Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+  Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 offs MODULE
 
@@ -24,10 +24,10 @@ EXTERNAL
   error PROCEDURE (BYTE)
   advance PROCEDURE
   evalkeep PROCEDURE (PLW) RETURNS (BYTE)
-  p7d62 PROCEDURE RETURNS (WORD)
-  p9cc0 PROCEDURE (WORD)
-  p9764 PROCEDURE
-  pb3f8 PROCEDURE
+  field PROCEDURE RETURNS (WORD)
+  datasect PROCEDURE (WORD)
+  decls PROCEDURE
+  dostmt PROCEDURE
   hash ARRAY [2039 WORD]
   x58f4 PSYM
   x5a08 BYTE
@@ -80,7 +80,7 @@ GLOBAL
     OD
     advance
     IF x5a08 = %8D THEN
-      r += p7d62
+      r += field
     ELSE
       IF x5a08 = %8B THEN
         p := symaddr(t)
@@ -117,12 +117,12 @@ GLOBAL
   locals PROCEDURE
   ENTRY
     IF x5a08 = %B7 THEN
-      p9cc0(1)
+      datasect(1)
       x5a44 := 0
       x5a4f := TRUE
       DO
         advance
-        p9764
+        decls
         IF x5a08 <> %B7 THEN EXIT FI
       OD
       x5a4f := 0
@@ -131,6 +131,6 @@ GLOBAL
 
   dob3f8 PROCEDURE
   ENTRY
-    pb3f8
+    dostmt
   END dob3f8
 END offs

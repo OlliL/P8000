@@ -1,8 +1,8 @@
 ! expr.p: /bin/as 0x6aee..0x7ae2 (PLZ/SYS), the eighth module of the overlay of pass 1, with its selects
-  0x5f92..0x60f6: the expressions. The parser (unary, relation, sum, term and p80aa for a primary) writes the
+  0x5f92..0x60f6: the expressions. The parser (unary, relation, sum, term and primary for a primary) writes the
   expression in postfix into the buffer of the instruction; eval reads it back and computes it on the stacks of
   output.p (reduce: constants, relocatable and external values; binop with the LONG operations of longops.p).
-  Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+  Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 expr MODULE
 
@@ -46,7 +46,7 @@ EXTERNAL
   push2 PROCEDURE (WORD)
   jumpopt PROCEDURE (BYTE)
   x5f86 WORD
-  p80aa PROCEDURE RETURNS (BYTE)
+  primary PROCEDURE RETURNS (BYTE)
   advance PROCEDURE
   warn PROCEDURE (BYTE)
   putb PROCEDURE (BYTE)
@@ -426,14 +426,14 @@ GLOBAL
   LOCAL
     op BYTE
   ENTRY
-    r := p80aa
+    r := primary
     IF r <> 0 THEN
       DO
         op := x5a08
         IF op
         CASE %87 %88 %A9 %A5 %CE %CF THEN
           advance
-          r := p80aa
+          r := primary
           putb(op)
           x5a6a := TRUE
         ELSE

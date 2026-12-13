@@ -51,13 +51,15 @@ two runs of CASE tables is the start of the next module.
 | 0x89cc..0x98b4 | 0x6240..0x62b4 | types.p (declarations of data and procedures) | equal |
 | 0x98b4..0x9f5a | 0x62b4..0x6306 | inits.p (types, sections, initial values of scalars) | equal |
 | 0x9f5a..0xa44a | 0x6306..0x6352 | arrinit.p (initial values of strings and arrays) | equal |
-| 0xa44a..0xb568 | 0x6352..0x6d00 | not yet | |
+| 0xa44a..0xb552 | 0x6352..0x6472 | ctrl.p (directives, structured statements) | equal |
+| 0xb552..0xb56a | 0x6472..0x6d00 | ov1end.p (pass2 and ovend2 empty, the rest of the data) | equal |
 
-A probe link of the resident part (2026-12-13): `ld -X -i -e start` of the start-up (crt0 kind zilog), start.o, asov.o
-(with the two self-moves of step 5 put into its assembler output), libc-v19.a, the PLZ modules in the order of the table
-and a stub for the overlay (pass1, pass2, ovend2, ovbase) gives the code 0x0000..0x2c6a and the data 0x0000..0x59f4 of
-/bin/as but for the addresses of the bss (environ, datafile, codefile, the buffers of libc, `_end`), which follow the
-size of the whole data, and the calls of pass2 and ovend2.
+The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v19.a and
+the modules in the order of the table, then `strip`, gives /bin/as byte for byte, when asov.o has the two moves of a
+register to itself that the compiler of Zilog puts in and ccv0 does not (`ld r7,r7; ld r6,r6` at the top of the loop
+L10002, put into the assembler output for the probe: step 5 of increment 170). `-bb 0x6d00` puts the bss behind the
+largest data of the overlays (the segment table records it: boff 0x6d, OBSS). The names of the procedures are those
+of their modules (the calls between the modules were checked by this link; plzcmp masks the addresses of calls).
 
 ## Names
 
@@ -67,5 +69,4 @@ the PLZ main of driver.p is pmain.
 
 ## Not yet
 
-The rest of the resident part, the overlay of pass 1 (0x2c70..0xb568, with the tail module of the link at 0xb564),
-the data of as (0x6d00 bytes), the link, pass 2 (as2, asz2 and their d files).
+A Makefile for /bin/as (it needs asov.c from the compiler of Zilog, step 5); pass 2 (as2, asz2 and their d files).

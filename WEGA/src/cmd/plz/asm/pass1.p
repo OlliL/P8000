@@ -1,7 +1,7 @@
 ! pass1.p: /bin/as 0x2c6a..0x3212 (PLZ/SYS), the first module of the overlay of pass 1, and the global data of pass 1
   (0x59f4..0x5bae; ovbase is the address the loader of pass 2 reads its data to): pass1 (the order of pass 1), the
   index of a symbol, init (the permanent names into the hash), the section symbols NAME_P and NAME_D, some tests of
-  operands. Names of variables not used here are placeholders (xADDR), so are the procedures of later modules (pADDR). !
+  operands. Names of variables not used here are placeholders (xADDR). !
 
 pass1 MODULE
 
@@ -16,15 +16,14 @@ TYPE
   PSYM ^SYM
   PW ^WORD
   SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
-  PAIR RECORD [x y BYTE]
 
 EXTERNAL
   scan ^BYTE
   cmdline PROCEDURE
   newmem PROCEDURE
-  p5982 PROCEDURE
-  p442e PROCEDURE
-  p6468 PROCEDURE (BYTE)
+  pbody PROCEDURE
+  jumpall PROCEDURE
+  outb PROCEDURE (BYTE)
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   lbuf ARRAY [256 BYTE]
@@ -38,17 +37,17 @@ EXTERNAL
   hash ARRAY [2039 WORD]
   sects ARRAY [15 SECT]
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  enter PROCEDURE (^BYTE) RETURNS (WORD)
-  lookup PROCEDURE (^BYTE) RETURNS (WORD WORD)
-  p6744 PROCEDURE (BYTE)
-  p47b0 PROCEDURE
-  p4d2c PROCEDURE
-  p50d2 PROCEDURE
+  lookup PROCEDURE (^BYTE) RETURNS (WORD)
+  find PROCEDURE (^BYTE) RETURNS (WORD WORD)
+  error PROCEDURE (BYTE)
+  nextch PROCEDURE
+  gettok PROCEDURE
+  advance PROCEDURE
   dummy1 PROCEDURE
   copy PROCEDURE (^BYTE ^BYTE WORD)
-  p9928 PROCEDURE (WORD) RETURNS (BYTE)
-  p658e PROCEDURE (WORD)
-  p651e PROCEDURE (BYTE WORD)
+  basetype2 PROCEDURE (WORD) RETURNS (BYTE)
+  advpc PROCEDURE (WORD)
+  outcw PROCEDURE (BYTE WORD)
   wtab ARRAY [2 WORD]
   symhead ARRAY [4 BYTE]
   permsym ARRAY [14 BYTE]
@@ -113,7 +112,8 @@ GLOBAL
   x5a5e WORD := 2
   x5a60 WORD := 999
   x5a62 PW
-  x5a64 PAIR := [TRUE 0]
+  x5a64 BYTE := TRUE
+  x5a65 BYTE
   x5a66 BYTE := TRUE
   x5a68 WORD
   x5a6a BYTE
@@ -154,9 +154,9 @@ GLOBAL
     scan := cmd
     cmdline
     newmem
-    p5982
-    p442e
-    p6468(3)
+    pbody
+    jumpall
+    outb(3)
     cnt, rc := put(7, #lbuf[0], x57e0)
     IF vflag = TRUE THEN cnt, rc := PUTSEQ(2, #p1msg[0], 16) FI
   END pass1
@@ -208,9 +208,9 @@ GLOBAL
       dummy1
       x5a26 := symaddr(x5a22)
       IF x5a26^.kind = '|' THEN EXIT FI
-      h, slot := lookup(#x5a26^.len)
+      h, slot := find(#x5a26^.len)
       IF h = 1 THEN
-        p6744(TRUE)
+        error(TRUE)
         EXIT
       FI
       IF x5a26^.kind = %51 ORIF x5a26^.kind = %83 ORIF x5a26^.kind = '^' THEN
@@ -240,9 +240,9 @@ GLOBAL
       sects[2].a := x5a28
       sects[2].e := 1
     FI
-    p47b0
-    p4d2c
-    p50d2
+    nextch
+    gettok
+    advance
   END init
 
   sections PROCEDURE
@@ -260,21 +260,21 @@ GLOBAL
       n := buf[0]
       buf[n - 1] := '_'
       buf[n] := c + 'P'
-      x5a22 := enter(p)
+      x5a22 := lookup(p)
       x58f4 := symaddr(x5a22)
       x58f4^.f1 := 4
       x58f4^.f2 := 0
       sects[0].a := x5a22
       sects[0].e := 0
       buf[n] := c + 'D'
-      x5a22 := enter(p)
+      x5a22 := lookup(p)
       x58f4 := symaddr(x5a22)
       x58f4^.f1 := 4
       x58f4^.f2 := 1
       sects[1].a := x5a22
       sects[1].e := 1
+      x5a22 := x5a5a
     FI
-    x5a22 := x5a5a
     x5a7e := symidx(#stack[6430]) - (8 + 1) / 2
   END sections
 
@@ -283,7 +283,7 @@ GLOBAL
     t BYTE
   ENTRY
     r := FALSE
-    t := p9928(x)
+    t := basetype2(x)
     IF t
       CASE %74 %75 %77 THEN r := TRUE
     FI
@@ -305,8 +305,8 @@ GLOBAL
 
   p31a4 PROCEDURE
   ENTRY
-    p658e(4)
-    p651e(%16, 0)
+    advpc(4)
+    outcw(%16, 0)
   END p31a4
 
   inrange PROCEDURE (d INTEGER, op BYTE) RETURNS (r BYTE)

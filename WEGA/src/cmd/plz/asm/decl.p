@@ -1,8 +1,7 @@
 ! decl.p: /bin/as 0x83c6..0x89cc (PLZ/SYS), the eleventh module of the overlay of pass 1, with its data
   0x6168..0x6240: the declarations: lists of names (names), the names a local block hides (hidden, deref and the
   records recs of the names to restore), the free symbols (getsym, freesym), the constants (consts). Its end is a
-  guess. Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures
-  (pADDR). !
+  guess. Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 decl MODULE
 
@@ -29,8 +28,8 @@ EXTERNAL
   lines PROCEDURE
   skip1 PROCEDURE
   evalbuf PROCEDURE (PLW) RETURNS (BYTE)
-  pa44a PROCEDURE RETURNS (BYTE)
-  pab86 PROCEDURE
+  iscond PROCEDURE RETURNS (BYTE)
+  directive PROCEDURE
   x58f4 PSYM
   x5a07 BYTE
   x5a08 BYTE
@@ -219,8 +218,8 @@ GLOBAL
     DO
       lines
       IF x5a07 = %50 THEN
-        IF x5a08 <> %53 ORIF pa44a <> 0 THEN EXIT FI
-        pab86
+        IF x5a08 <> %53 ORIF iscond <> 0 THEN EXIT FI
+        directive
       ELSE
         IF isdef(x5a22) <> 0 THEN
           skip1

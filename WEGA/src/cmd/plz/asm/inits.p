@@ -1,8 +1,8 @@
 ! inits.p: /bin/as 0x98b4..0x9f5a (PLZ/SYS), the thirteenth module of the overlay of pass 1, with its selects
   0x62b4..0x6306: types (typespec, typedecls, basekind), the location counter and the sections (addpc, savepc,
-  setsect, switchto, datasect, align) and the initial values of scalars and records (initval, initb, initw, initl,
+  setsect, switchto, datasect, alignto) and the initial values of scalars and records (initval, initb, initw, initl,
   initrec). Its end is where the calls of warn and error change from WORD to BYTE arguments. Names are guesses;
-  names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+  names of variables of other modules are placeholders (xADDR). !
 
 inits MODULE
 
@@ -26,11 +26,11 @@ EXTERNAL
   advance PROCEDURE
   arraytype PROCEDURE (WORD)
   rectype PROCEDURE (WORD)
-  init PROCEDURE (WORD)
+  initvar PROCEDURE (WORD)
   setlab PROCEDURE
   haslabels PROCEDURE
-  pa44a PROCEDURE RETURNS (BYTE)
-  pab86 PROCEDURE
+  iscond PROCEDURE RETURNS (BYTE)
+  directive PROCEDURE
   outb PROCEDURE (BYTE)
   out2 PROCEDURE (BYTE BYTE)
   advpc PROCEDURE (WORD)
@@ -135,8 +135,8 @@ GLOBAL
     x5a65 := TRUE
     DO
       IF x5a07 <> %54 THEN
-        IF x5a08 = %53 ANDIF pa44a = 0 THEN
-          pab86
+        IF x5a08 = %53 ANDIF iscond = 0 THEN
+          directive
           REPEAT
         FI
         IF x5a08 = %97 THEN
@@ -212,7 +212,7 @@ GLOBAL
     x5a73 := f
   END datasect
 
-  align PROCEDURE (t WORD)
+  alignto PROCEDURE (t WORD)
   ENTRY
     IF p312a(x5a4c, t) <> x5a4c THEN
       IF x5a58 = 1 THEN
@@ -223,7 +223,7 @@ GLOBAL
         out2(%20, %FF)
       FI
     FI
-  END align
+  END alignto
 
   initval PROCEDURE (t WORD, size WORD, code BYTE)
   LOCAL
@@ -231,7 +231,7 @@ GLOBAL
   ENTRY
     ok := 1
     IF x5a08 = %96 ORIF x5a2e <> 0 THEN
-      align(t)
+      alignto(t)
       addpc(size)
       outpc
       IF x5a2e = 0 THEN advance FI
@@ -239,7 +239,7 @@ GLOBAL
       IF x5a58 = 2 THEN ok := expr0 FI
       IF ok = 0 THEN x5a58 := 1 FI
       IF x5a58 <> 1 THEN
-        align(t)
+        alignto(t)
         advpc(size)
         outb(code)
         flush
@@ -292,10 +292,10 @@ GLOBAL
         p := symaddr(m)
         m := p^.f4
         p := symaddr(p^.f2)
-        align(p^.f2)
-        init(p^.f2)
+        alignto(p^.f2)
+        initvar(p^.f2)
       OD
-      IF stop <> x5a4c THEN align(%74) FI
+      IF stop <> x5a4c THEN alignto(%74) FI
     FI
   END initrec
 END inits

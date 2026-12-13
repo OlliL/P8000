@@ -2,7 +2,7 @@
   the jump optimizer of pass 1. A jump to a label of the same section is short (jr, djnz) when the distance allows it;
   jumpopt sizes every jump of a section (relax, recheck, growall), fill adds up what the long ones grow by, fixsyms
   moves the labels behind them; jump, jmpdir, jmpcond and jmpop are what the parser calls for JP, JR, DJNZ, CALL.
-  Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+  Names are guesses; names of variables of other modules are placeholders (xADDR). !
 
 jumps MODULE
 
@@ -32,14 +32,14 @@ TYPE
 EXTERNAL
   symaddr PROCEDURE (WORD) RETURNS (PSYM)
   inrange PROCEDURE (INTEGER BYTE) RETURNS (BYTE)
-  p658e PROCEDURE (WORD)
-  p651e PROCEDURE (BYTE WORD)
-  p64d6 PROCEDURE (BYTE BYTE)
+  advpc PROCEDURE (WORD)
+  outcw PROCEDURE (BYTE WORD)
+  out2 PROCEDURE (BYTE BYTE)
   PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
-  p57ba PROCEDURE RETURNS (WORD)
+  newsym PROCEDURE RETURNS (WORD)
   ladd PROCEDURE (PW PW PW)
-  p6468 PROCEDURE (BYTE)
-  p52b0 PROCEDURE (WORD) RETURNS (PWT WORD)
+  outb PROCEDURE (BYTE)
+  alloc PROCEDURE (WORD) RETURNS (PWT WORD)
   sects ARRAY [15 SECT]
   tflag BYTE
   x58c9 BYTE
@@ -49,21 +49,20 @@ EXTERNAL
   x5a4c WORD
   x5a52 BYTE
   x57ea WORD
-  x58f6 BYTE
   x5a08 BYTE
   x5a0e WORD
   p31a4 PROCEDURE
-  p50d2 PROCEDURE
-  p668c PROCEDURE
-  p79fe PROCEDURE RETURNS (BYTE WORD WORD WORD)
+  advance PROCEDURE
+  flush PROCEDURE
+  operand3 PROCEDURE RETURNS (BYTE WORD WORD WORD)
   x57ec BYTE
   jflag BYTE
   p312a PROCEDURE (WORD WORD) RETURNS (WORD)
   x5ca3 BYTE
-  p9be2 PROCEDURE (BYTE)
-  p6744 PROCEDURE (BYTE)
-  p9b76 PROCEDURE (WORD)
-  p47d8 PROCEDURE
+  setsect PROCEDURE (BYTE)
+  error PROCEDURE (BYTE)
+  addpc PROCEDURE (WORD)
+  symovf PROCEDURE
   wtab ARRAY [2 WORD]
   x5a74 BYTE
 
@@ -123,9 +122,9 @@ GLOBAL
 
   emit PROCEDURE (a WORD, b BYTE, c WORD)
   ENTRY
-    p658e(a)
-    p651e(%16, c)
-    IF b <> 0 THEN p64d6(%20, x5a18) FI
+    advpc(a)
+    outcw(%16, c)
+    IF b <> 0 THEN out2(%20, x5a18) FI
   END emit
 
   longjmp PROCEDURE (c BYTE, op BYTE)
@@ -167,9 +166,9 @@ GLOBAL
     p PSYM
   ENTRY
     x5bb2 := TRUE
-    r := p57ba
-    b := p57ba
-    c := p57ba
+    r := newsym
+    b := newsym
+    c := newsym
     p := symaddr(c)
     p^.kind := %81
     p^.f2 := %FF
@@ -407,7 +406,7 @@ GLOBAL
     p := symaddr(sects[x5a74].i)
     r := TRUE
     IF x5bae = 0 THEN
-      x5bbe, x5bae := p52b0(WORD x5bde * 2)
+      x5bbe, x5bae := alloc(WORD x5bde * 2)
       IF x5bae = 0 THEN
         r := FALSE
         RETURN
@@ -427,8 +426,8 @@ GLOBAL
       n += 1
       p := symaddr(nx)
     OD
-    p6468(%2B)
-    p6468(x5a74)
+    outb(%2B)
+    outb(x5a74)
     sects[x5a74].i := %FF
     sects[x5a74].g := 0
   END fill
@@ -541,7 +540,7 @@ GLOBAL
     p PSYM
     nx WORD
   ENTRY
-    IF x58f6 <> 0 THEN x5c0e, x5c0d := PUTSEQ(2, #msgnosp[0], 43) FI
+    IF tflag <> 0 THEN x5c0e, x5c0d := PUTSEQ(2, #msgnosp[0], 43) FI
     p := symaddr(sects[x5a74].i)
     DO
       nx := p^.f4
@@ -572,16 +571,16 @@ GLOBAL
   ENTRY
     IF x5ca3 <> 0 THEN RETURN FI
     old := x5a74
-    p9be2(s)
+    setsect(s)
     IF sects[x5a74].i = %FF THEN
-      p9be2(old)
+      setsect(old)
       RETURN
     FI
-    IF x58f6 <> 0 THEN x5c0e, x5c0d := PUTSEQ(2, #msgcall[0], 27) FI
+    IF tflag <> 0 THEN x5c0e, x5c0d := PUTSEQ(2, #msgcall[0], 27) FI
     x5bde := sects[x5a74].g
     x5bb6 := 0
     x5be0 := WORD x5bde * 6
-    x5bbe, x5bae := p52b0(x5be0)
+    x5bbe, x5bae := alloc(x5be0)
     DO
       IF x5bae = 0 THEN
         alllong
@@ -592,7 +591,7 @@ GLOBAL
       x5bba := PQT (#x5bb0^[x5bde])
       r := relax
       IF r = 0 THEN
-        x5bbe, x5bae := p52b0((x5bb8 + x5bbc) * 4 + x5be0)
+        x5bbe, x5bae := alloc((x5bb8 + x5bbc) * 4 + x5be0)
         IF x5bae = 0 THEN
           alllong
           EXIT
@@ -608,12 +607,12 @@ GLOBAL
     OD
     r := fill
     IF r = 0 THEN
-      p6744(%E7)
-      IF x5a08 <> %7D THEN p47d8 FI
+      error(%E7)
+      IF x5a08 <> %7D THEN symovf FI
     ELSE
-      p9b76(x5bb4^[x5bde - 1])
+      addpc(x5bb4^[x5bde - 1])
       IF x5a74 = old THEN
-        p658e(0)
+        advpc(0)
         x5bb2 := 0
       FI
       IF x5bb6 = TRUE THEN
@@ -621,7 +620,7 @@ GLOBAL
         x5bb6 := 0
       FI
     FI
-    p9be2(old)
+    setsect(old)
   END jumpopt
   jumpall PROCEDURE
   LOCAL
@@ -657,13 +656,13 @@ GLOBAL
       k := jumpsize(d, e, c3)
     FI
     IF k
-    CASE 1 THEN longjmp(c2, c3)
-    CASE 2 THEN shortjmp(c2, c3)
+    CASE 1 THEN shortjmp(c2, c3)
+    CASE 2 THEN longjmp(c2, c3)
     ELSE
       IF jflag = 0 THEN
         IF sects[x5a74].g = %FF THEN jumpopt(x5a74) FI
       ELSE
-        shortjmp(c2, c3)
+        longjmp(c2, c3)
         RETURN
       FI
       lab := newlabel
@@ -675,13 +674,13 @@ GLOBAL
       p := symaddr(p^.f2)
       p^.f2 := t
       x5a4c := p312a(x5a4c, %74)
-      p658e(sz)
-      p651e(%27, lab)
+      advpc(sz)
+      outcw(%27, lab)
       IF c2 = TRUE THEN
-        p6468(2)
-        p64d6(%20, x5a18)
+        outb(2)
+        out2(%20, x5a18)
       ELSE
-        p6468(1)
+        outb(1)
       FI
     FI
   END jump
@@ -690,7 +689,7 @@ GLOBAL
     x WORD
   ENTRY
     x := jump(t, c, %DA, 0)
-    p651e(%23, t)
+    outcw(%23, t)
   END jmpdir
 
   jmpcond PROCEDURE (t WORD, c2 BYTE, c3 BYTE, a4 WORD)
@@ -702,7 +701,7 @@ GLOBAL
     r := jump(t, c2, c3, a4)
     IF a4 <> 0 THEN
       IF r <> 0 THEN
-        lab := p57ba
+        lab := newsym
         p := symaddr(lab)
         p^.kind := %82
         p^.f1 := 0
@@ -711,9 +710,9 @@ GLOBAL
         p := symaddr(symaddr(r)^.f2)
         p^.f4 := lab
       FI
-      p668c
+      flush
     ELSE
-      p651e(%23, t)
+      outcw(%23, t)
     FI
   END jmpcond
 
@@ -726,21 +725,21 @@ GLOBAL
     a WORD
   ENTRY
     f := 0
-    p50d2
+    advance
     IF x5a08 = %58 THEN
       IF op = %DB THEN
         p31a4
-        p6744(%5C)
+        error(%5C)
         RETURN
       FI
       x5a18 := BYTE x5a0e
-      p50d2
+      advance
       f := TRUE
     FI
-    ok, a, b, c := p79fe
+    ok, a, b, c := operand3
     IF ok <> TRUE THEN
       p31a4
-      p6744(%5C)
+      error(%5C)
     ELSE
       jmpcond(a, f, op, c)
     FI

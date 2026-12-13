@@ -2,7 +2,7 @@
   the intermediate file of pass 1 (logical unit 7: outb and the words, records and code addresses built on it),
   the errors (error, warn: a record %1B and, with -t, the text on the terminal), the buffers of an instruction (putb,
   putc2) and the two stacks of the expressions (stk, stk2). Names are guesses; names of variables of other modules
-  are placeholders (xADDR), so are the procedures (pADDR). !
+  are placeholders (xADDR). !
 
 output MODULE
 
@@ -29,13 +29,13 @@ EXTERNAL
   putdec PROCEDURE (BYTE INTEGER)
   puthex PROCEDURE (BYTE WORD)
   jumpopt PROCEDURE (BYTE)
-  p78a0 PROCEDURE RETURNS (BYTE)
+  unary PROCEDURE RETURNS (BYTE)
   lbuf ARRAY [256 BYTE]
   x57e0 WORD
   x57e2 BYTE
   iorc BYTE
   curlu BYTE
-  x58f6 BYTE
+  tflag BYTE
   x5a32 WORD
   x5a34 WORD
   x5a46 WORD
@@ -166,7 +166,7 @@ GLOBAL
   ENTRY
     outb(%1B)
     outb(code)
-    IF x58f6 <> 0 THEN
+    IF tflag <> 0 THEN
       putstr(2, #errtxt[0], 6)
       putdec(2, INTEGER code)
       putch(2, %2F)
@@ -246,7 +246,7 @@ GLOBAL
     x5a46 := WORD x5b96
     putb(%17)
     x5a6a := 0
-    r := p78a0
+    r := unary
     IF x5a6a = %FF THEN
       putb(%18)
       x5a6a := 0
