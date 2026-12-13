@@ -73,6 +73,7 @@ Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but 
 | 0x2c6a..0x341e | 0x59f4..0x5f76 | pass2.p (the global data of pass 2, the main loop over the intermediate file) | equal |
 | 0x341e..0x373c | - | pass2b.p (init2, the error lines, the jump opcodes) | equal |
 | 0x373c..0x47f0 | 0x5f76..0x6176 | opnd2.p (the operands, the open expressions) | equal |
+| 0x47f0..0x5efa | 0x6176..0x63de | enc2.p (the encoding of an instruction: bit fields, operands, the forms of optab) | equal |
 
 Names of procedures and variables of pass 2 not written yet are their addresses (pADDR, xADDR).
 
