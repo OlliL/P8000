@@ -339,7 +339,7 @@ GLOBAL
       CASE 3 THEN ladd(#x6498, #x6498, #x6498)
       FI
       IF segmode = TRUE THEN
-        x64a4[1] := WORD (nsects * SIZEOF SEG + %18)
+        x64a4[1] := WORD (BYTE (WORD nsects * WORD (BYTE SIZEOF SEG)) + %18)
       ELSE
         x64a4[1] := %18 + SIZEOF SEG
       FI

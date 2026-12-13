@@ -81,7 +81,7 @@ EXTERNAL
   vflag BYTE
 
 GLOBAL
-  ovbase2 WORD := %8E38
+  ovbase WORD := %8E38
   x59f6 ARRAY [* BYTE] := 'Assembly complete%R'
   x5a08 ARRAY [* BYTE] := '%R'
   x5a09 ARRAY [* BYTE] := '   0 error'

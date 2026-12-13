@@ -75,12 +75,21 @@ Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but 
 | 0x373c..0x47f0 | 0x5f76..0x6176 | opnd2.p (the operands, the open expressions) | equal |
 | 0x47f0..0x5efa | 0x6176..0x63de | enc2.p (the encoding of an instruction: bit fields, operands, the forms of optab) | equal |
 | 0x5efa..0x7682 (as2) | 0x63de..0x65ea | aout2.p (a.out output: object and relocation buffers, relocation records, symbol and segment tables, header) | 35 of 36 equal; p65c6 open (below) |
+| 0x7682..0x7dc2 (as2) | 0x65ea..0x660e | list2.p (the files of pass 2 opened, the listing) | equal |
+| 0x7dc2..0x8108 (as2) | 0x660e..0x669a | io2.p (the I/O of pass 2: errors, get, put, seek, the intermediate file, the listing buffer) | equal |
+| 0x8108..0x8116 (as2) | 0x669a..0x6700 | ov2end.p (pass1 empty, the rest of the data) | equal |
+
+The link of as2 (2026-12-13, by hand: the resident objects of /bin/as, then pass2.o .. ov2end.o, `ld -X -i -e start
+-bb 0x6d00`) gives the text of /lib/as2 but 3 bytes (p65c6, below) and the data of /lib/as2d but the 22 bytes of the
+version line (as2d has `COPYRIGHT by 87wega3.2 . 19`, /bin/as dots there; step 3.3). The text ends at 0x8116 and is
+filled with zeros to 0x8200 by ld.
 
 Names of procedures and variables of pass 2 not written yet are their addresses (pADDR, xADDR).
 
 Open: p65c6 (aout2.p) computes the offset of the code behind the segment table as `ldb rl7,nsects; xorb rh7,rh7;
-ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6; addb rl7,#%18`: no form found yet gives the 16 as a byte loaded after
-nsects (`nsects * 16` gives sllb, `BYTE 16` and `SIZEOF` load it first, a BYTE variable loads it from memory).
+ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6; addb rl7,#%18`. The nearest form found, `WORD (BYTE (WORD nsects * WORD
+(BYTE SIZEOF SEG)) + %18)`, gives `ld r6,#%0010` for the `ldb` (same length; `nsects * 16` gives sllb, `BYTE 16`
+and `SIZEOF` load it first, a BYTE variable loads it from memory).
 
 ## Names
 
