@@ -1,4 +1,4 @@
-! driver.p: /bin/as 0x0f6a..0x1028 (PLZ/SYS), main: the arguments joined into one line (blanks between them, CR
+! driver.p: /bin/as 0x0f6a..0x1028 (PLZ/SYS), pmain: the arguments joined into one line (blanks between them, CR
   at the end, at most 100 characters), handed to asmain without the name of the program. !
 
 driver MODULE
@@ -16,11 +16,12 @@ INTERNAL
   cmdline ARRAY [101 BYTE]
 
 GLOBAL
-  main PROCEDURE (argc WORD, argv ^ARGV)
+  pmain PROCEDURE (argc WORD, argv ^ARGV)
   LOCAL
     i WORD
     p ^BYTE
     n s BYTE
+    x y WORD
   ENTRY
     i := 0
     n := 0
@@ -44,5 +45,5 @@ GLOBAL
     OD
     cmdline[n] := CR
     asmain(#cmdline[s])
-  END main
+  END pmain
 END driver

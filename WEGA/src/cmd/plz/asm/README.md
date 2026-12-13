@@ -25,7 +25,25 @@ the code and of the data).
 | 0x1960..0x1eec | 0x1b14..0x1ce0 | cmdline.p | equal |
 | - | 0x1ce0..0x3600 | stack.s (data only) | equal |
 | 0x1eec..0x2096 | 0x3600..0x394e | files.p | equal |
-| 0x2096..0x2c6e | 0x394e.. | not yet (37 procedures) | |
+| - | 0x394e..0x46dc | optab.s (data only: a table of 4-byte entries, not read yet) | equal |
+| 0x2096..0x250a | 0x46dc..0x46e8 | longops.p | equal |
+| 0x250a..0x2bf2 | 0x46e8..0x59f4 | asmain.p (the global data of as, shared with pass 2) | equal |
+| 0x2bf2..0x2c36 | - | ovmain.p | equal |
+| 0x2c36..0x2c6a | - | endres.s (52 zero bytes in the code) | equal |
+
+The overlay of pass 1 starts at 0x2c6a (code) and 0x59f4 (data: the overlay loader reads the data of pass 2 there).
+
+A probe link of the resident part (2026-12-13): `ld -X -i -e start` of the start-up (crt0 kind zilog), start.o, asov.o
+(with the two self-moves of step 5 put into its assembler output), libc-v19.a, the PLZ modules in the order of the table
+and a stub for the overlay (pass1, pass2, ovend2, ovbase) gives the code 0x0000..0x2c6a and the data 0x0000..0x59f4 of
+/bin/as but for the addresses of the bss (environ, datafile, codefile, the buffers of libc, `_end`), which follow the
+size of the whole data, and the calls of pass2 and ovend2.
+
+## Names
+
+The names are ours (the binaries are stripped). PLZ/SYS puts `_` before a GLOBAL or EXTERNAL name; the PLZ/ASM modules
+write the `_` themselves where they meet a PLZ/SYS module. `_main` is the entry of start.s (called by the start-up), so
+the PLZ main of driver.p is pmain.
 
 ## Not yet
 

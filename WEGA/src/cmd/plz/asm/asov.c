@@ -5,8 +5,8 @@
  * `ld r6,r6` at the start of overlay; increment 170 step 5).
  */
 char *ovfiles[] = { "/lib/as2", "/lib/asz2", "/lib/as2d", "/lib/asz2d" };
-char *codefile;
 char *datafile;
+char *codefile;
 extern int errno;
 
 overlay(base, zflag)
@@ -79,8 +79,8 @@ ovdata(base, zflag)
 						err = 0;
 				}
 			}
-			close(fd);
 		}
+		close(fd);
 	}
 	return (err);
 }

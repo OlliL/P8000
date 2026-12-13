@@ -7,8 +7,8 @@ EXTERNAL
   put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
 
 GLOBAL
-  rc BYTE := %80
-  count WORD := 0
+  prc BYTE := %80
+  pcnt WORD := 0
   width BYTE := 7
   stars ARRAY [* BYTE] := '******************'
   blank BYTE := ' '
@@ -16,36 +16,36 @@ GLOBAL
 
   getrc PROCEDURE RETURNS (r BYTE)
   ENTRY
-    r := rc
+    r := prc
   END getrc
 
-  putc PROCEDURE (lu BYTE, c BYTE)
+  putch PROCEDURE (lu BYTE, c BYTE)
   ENTRY
-    count, rc := put(lu, #c, 1)
-  END putc
+    pcnt, prc := put(lu, #c, 1)
+  END putch
 
-  puts PROCEDURE (lu BYTE, p ^BYTE, n WORD)
+  putstr PROCEDURE (lu BYTE, p ^BYTE, n WORD)
   ENTRY
-    count, rc := put(lu, p, n)
-  END puts
+    pcnt, prc := put(lu, p, n)
+  END putstr
 
   putf PROCEDURE (lu BYTE, p ^BYTE, n BYTE)
   LOCAL
     i BYTE
   ENTRY
     IF width = 0 THEN
-      count, rc := put(lu, p, WORD n)
+      pcnt, prc := put(lu, p, WORD n)
     ELSE
       IF n > width THEN
-        count, rc := put(lu, #stars[0], WORD width)
+        pcnt, prc := put(lu, #stars[0], WORD width)
       ELSE
         i := width
         DO
           IF i <= n THEN EXIT FI
-          count, rc := put(lu, #blank, 1)
+          pcnt, prc := put(lu, #blank, 1)
           i -= 1
         OD
-        count, rc := put(lu, p, WORD n)
+        pcnt, prc := put(lu, p, WORD n)
       FI
     FI
   END putf

@@ -1,5 +1,5 @@
 ! io.s: /bin/as 0x1624..0x16f4 (PLZ/ASM): GETSEQ and PUTSEQ of the bytes (bstream), Exit, the memory of as by brk
-  (getmem, newmem: see the code for the limit %F000), the call of the overlay loader (ovload); the logical units LuTable. !
+  (_getmem, _newmem: see the code for the limit %F000), the call of the overlay loader (_ovload); the logical units LuTable. !
 
 io MODULE
 
@@ -9,16 +9,16 @@ _write PROCEDURE
 _exit PROCEDURE
 _brk PROCEDURE
 _overlay PROCEDURE
-_end WORD
-ovbase WORD
-zflag WORD
+_end LABEL
+_ovbase WORD
+_zflag WORD
 
 GLOBAL
 _LuTable ARRAY [16 WORD] := [%FFFF 0 1 1 %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF]
-memlen WORD := 0
-membase WORD := 0
-newlen WORD := 0
-newbase WORD := 0
+_memlen WORD := 0
+_membase WORD := 0
+_newlen WORD := 0
+_newbase WORD := 0
 curbrk WORD := _end
 ovres WORD := 0
 
@@ -66,26 +66,26 @@ ENTRY
 	call _exit
 END _Exit
 
-getmem PROCEDURE
+_getmem PROCEDURE
 ENTRY
 	push @r15,r5
 	push @r15,r7
 	ld r5,curbrk
 	cp r5,#0
 	jr eq,gm3
-	ld newbase,r5
+	ld _newbase,r5
 	add r5,#%2000
 	jr c,gm1
 	cp r5,#%F000
 	jr c,gm1
 	ld curbrk,r5
 	ld r7,r5
-	ld newlen,#%2000
+	ld _newlen,#%2000
 	jr gm2
 gm1:
 	ld r5,#%F000
 	sub r5,curbrk
-	ld newlen,r5
+	ld _newlen,r5
 	ld r7,#%F000
 	ld curbrk,#0
 gm2:
@@ -94,33 +94,33 @@ gm3:
 	pop r7,@r15
 	pop r5,@r15
 	ret
-END getmem
+END _getmem
 
-newmem PROCEDURE
+_newmem PROCEDURE
 ENTRY
 	push @r15,r5
-	call getmem
-	ld r5,newbase
-	ld membase,r5
-	ld newbase,#0
-	ld r5,newlen
-	ld memlen,r5
-	ld newlen,#0
+	call _getmem
+	ld r5,_newbase
+	ld _membase,r5
+	ld _newbase,#0
+	ld r5,_newlen
+	ld _memlen,r5
+	ld _newlen,#0
 	pop r5,@r15
 	ret
-END newmem
+END _newmem
 
-ovload PROCEDURE
+_ovload PROCEDURE
 ENTRY
 	push @r15,r7
 	push @r15,r6
-	ld r7,#ovbase
-	ld r6,zflag
+	ld r7,#_ovbase
+	ld r6,_zflag
 	call _overlay
 	ld ovres,r2
 	pop r6,@r15
 	pop r7,@r15
 	ret
-END ovload
+END _ovload
 
 END io

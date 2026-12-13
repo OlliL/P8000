@@ -1,0 +1,324 @@
+! asmain.p: /bin/as 0x250a..0x2bf2 (PLZ/SYS) and the global data of as 0x46e8..0x59f4 (shared with pass 2: the
+  loader of the overlay reads the data of pass 2 from 0x59f4 on): the symbol hash (2039 words), the flags of the
+  options, the sections, the memory blocks; copy, the output of numbers, put and get (units 6..9 by bytes, the others
+  by PLZ records), closing, abort and the I/O messages, the symbol addresses, the size of a type. Names of the
+  variables not used in the resident part are placeholders (xADDR). !
+
+asmain MODULE
+
+CONSTANT
+  CR := %0D
+  TRUE := %FF
+  FALSE := 0
+  ALIGN := 1
+
+TYPE
+  TYP RECORD [kind BYTE f2 WORD f4 WORD]
+  PTYP ^TYP
+  WARR ARRAY [1 WORD]
+  BLK RECORD [lim WORD tab ^WARR x WORD]
+  SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
+
+EXTERNAL
+  BPUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
+  PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
+  BGETSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
+  GETSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
+  CLOSE PROCEDURE (BYTE) RETURNS (BYTE)
+  Exit PROCEDURE (BYTE)
+  getmem PROCEDURE
+  ovend PROCEDURE
+  memlen WORD
+  membase WORD
+  newlen WORD
+  newbase WORD
+  wtab WARR
+
+GLOBAL
+  x46e8 WORD
+  jflag BYTE
+  x46ec WORD
+  x46ee WORD
+  fflag BYTE
+  hash ARRAY [2039 WORD]
+  lbuf ARRAY [256 BYTE]
+  x57e0 WORD
+  x57e2 BYTE
+  iorc BYTE
+  curlu BYTE
+  lflag BYTE
+  x57e6 ARRAY [4 BYTE] := [3 4 6 4]
+  x57ea WORD := 1
+  x57ec BYTE := 2
+  x57ed BYTE := TRUE
+  zflag WORD := 0
+  inovl BYTE
+  aflag BYTE
+  pflag BYTE
+  rc BYTE
+  cnt WORD
+  sects ARRAY [15 SECT] := [[0 0 0 0 0 0 0 0 %FF] ...]
+  x58c8 BYTE
+  x58c9 BYTE
+  x58ca ARRAY [4 BYTE] := [2 2 2 2]
+  count WORD := %FFFF
+  blocks ARRAY [6 BLK] := [[%FFFF NIL 0] ...]
+  x58f4 WORD
+  tflag BYTE
+  x58f7 BYTE
+  x58f8 WORD
+  vflag BYTE
+  uflag BYTE
+
+INTERNAL
+  abortmsg ARRAY [* BYTE] := '%RAssembler abort%R'
+  x590d BYTE := %10
+  errbuf ARRAY [* BYTE] := '      error on '
+  m_std ARRAY [* BYTE] := 'standard output'
+  m_src ARRAY [* BYTE] := 'source'
+  m_lst ARRAY [* BYTE] := 'listing'
+  m_obj ARRAY [* BYTE] := 'object'
+  m_int ARRAY [* BYTE] := 'intermediate'
+  m_rel ARRAY [* BYTE] := 'relocation'
+  m_tmp ARRAY [* BYTE] := 'temporary object'
+  m_file ARRAY [* BYTE] := ' file%R'
+  m_read ARRAY [* BYTE] := '%RRead '
+  m_write ARRAY [* BYTE] := '%RWrite'
+  m_seek ARRAY [* BYTE] := '%RSeek '
+  m_open ARRAY [* BYTE] := '%ROpen '
+  bp ^BLK
+  base WORD
+
+GLOBAL
+  dummy1 PROCEDURE
+  ENTRY
+  END dummy1
+
+  dummy2 PROCEDURE
+  ENTRY
+  END dummy2
+
+  quit PROCEDURE (code WORD)
+  ENTRY
+    IF code < 256 THEN Exit(BYTE code) ELSE Exit(TRUE) FI
+  END quit
+
+  zero PROCEDURE RETURNS (r WORD)
+  ENTRY
+    r := 0
+  END zero
+
+  copy PROCEDURE (src ^BYTE, dst ^BYTE, n WORD)
+  ENTRY
+    DO
+      IF n = 0 THEN EXIT FI
+      dst^ := src^
+      dst := INC dst
+      src := INC src
+      n -= 1
+    OD
+  END copy
+
+  putdec3 PROCEDURE (v WORD, p ^BYTE)
+  LOCAL
+    i BYTE
+  ENTRY
+    i := 3
+    p := INC INC INC p
+    DO
+      p^ := BYTE (v MOD 10) + '0'
+      v := v / 10
+      IF i = 0 ORIF v = 0 THEN EXIT FI
+      i -= 1
+      p := DEC p
+    OD
+    DO
+      IF i = 0 THEN EXIT FI
+      p := DEC p
+      p^ := ' '
+      i -= 1
+    OD
+  END putdec3
+
+  puthex2 PROCEDURE (v WORD, p ^BYTE)
+  ENTRY
+    p^ := BYTE ((v / 16) AND %F + '0')
+    IF p^ > '9' THEN p^ += 'A' - '0' - 10 FI
+    p := INC p
+    p^ := BYTE (v AND %F + '0')
+    IF p^ > '9' THEN p^ += 'A' - '0' - 10 FI
+  END puthex2
+
+  shift PROCEDURE (v WORD, n INTEGER) RETURNS (r WORD)
+  ENTRY
+    r := v
+    IF n < 0 THEN
+      DO
+        r := r / 2
+        n += 1
+        IF n = 0 THEN RETURN FI
+      OD
+    ELSE
+      DO
+        IF n = 0 THEN EXIT FI
+        r += r
+        n -= 1
+      OD
+    FI
+  END shift
+
+  shiftr PROCEDURE (v WORD, n INTEGER) RETURNS (r WORD)
+  ENTRY
+    r := shift(v, 0 - n)
+  END shiftr
+
+  put PROCEDURE (lu BYTE, p ^BYTE, n WORD) RETURNS (c WORD, r BYTE)
+  ENTRY
+    IF lu
+      CASE 6 7 8 9 THEN c, r := BPUTSEQ(lu, p, n)
+    ELSE
+      c, r := PUTSEQ(lu, p, n)
+    FI
+  END put
+
+  get PROCEDURE (lu BYTE, p ^BYTE, n WORD) RETURNS (c WORD, r BYTE)
+  ENTRY
+    IF lu
+      CASE 6 7 8 9 THEN c, r := BGETSEQ(lu, p, n)
+    ELSE
+      c, r := GETSEQ(lu, p, n)
+    FI
+  END get
+
+
+  closeall PROCEDURE
+  ENTRY
+    ovend
+    rc := CLOSE(4)
+    rc := CLOSE(6)
+    rc := CLOSE(5)
+    rc := CLOSE(7)
+    rc := CLOSE(8)
+    rc := CLOSE(9)
+  END closeall
+
+  abort PROCEDURE
+  ENTRY
+    closeall
+    cnt, rc := put(2, #abortmsg[0], 17)
+    quit(1)
+  END abort
+
+  fatal PROCEDURE (code BYTE)
+  LOCAL
+    msg ^BYTE
+    len WORD
+    op ^BYTE
+  ENTRY
+    IF code
+      CASE 1 THEN op := #m_open[0]
+      CASE 2 THEN op := #m_read[0]
+      CASE 3 THEN op := #m_write[0]
+      CASE 4 THEN op := #m_seek[0]
+    FI
+    copy(op, #errbuf[0], 6)
+    cnt, rc := put(2, #errbuf[0], 15)
+    IF curlu
+      CASE 2 3 THEN
+        msg := #m_std[0]
+        len := 15
+      CASE 4 THEN
+        msg := #m_src[0]
+        len := 6
+      CASE 5 THEN
+        msg := #m_lst[0]
+        len := 7
+      CASE 6 THEN
+        msg := #m_obj[0]
+        len := 6
+      CASE 7 THEN
+        msg := #m_int[0]
+        len := 12
+      CASE 8 THEN
+        msg := #m_rel[0]
+        len := 10
+      CASE 9 THEN
+        msg := #m_tmp[0]
+        len := 16
+    FI
+    cnt, rc := put(2, msg, len)
+    cnt, rc := put(2, #m_file[0], 6)
+    abort
+  END fatal
+
+  symaddr PROCEDURE (n WORD) RETURNS (r PTYP)
+  ENTRY
+    IF n = 0 THEN
+      r := NIL
+    ELSE
+      IF n < count THEN
+        r := PTYP #wtab[n]
+      ELSE
+        base := count
+        bp := #blocks[0]
+        DO
+          IF bp^.lim > n THEN
+            r := PTYP #bp^.tab^[n - base]
+            EXIT
+          FI
+          base := bp^.lim
+          bp := INC bp
+        OD
+      FI
+    FI
+  END symaddr
+
+  getblk PROCEDURE RETURNS (b WORD, l WORD)
+  ENTRY
+    IF memlen <> 0 THEN
+      b := membase
+      l := memlen
+      memlen := 0
+    ELSE
+      IF newlen = 0 THEN getmem FI
+      IF newlen <> 0 THEN
+        b := newbase
+        l := newlen
+        newlen := 0
+      ELSE
+        b := 0
+        l := 0
+      FI
+    FI
+  END getblk
+
+  tsize PROCEDURE (t WORD, f BYTE) RETURNS (v WORD)
+  LOCAL
+    p PTYP
+  ENTRY
+    IF t
+      CASE %73 THEN v := 1
+      CASE %74 THEN v := 2
+      CASE %75 THEN v := 4
+    ELSE
+      p := symaddr(t)
+      IF p^.kind
+        CASE %76 THEN
+          t := p^.f4
+          v := tsize(p^.f2, FALSE)
+          IF f <> TRUE THEN
+            p := symaddr(t)
+            v := p^.f2 * v
+          FI
+        CASE %77 %7E THEN v := p^.f2
+        CASE %78 THEN v := tsize(p^.f4, f)
+      FI
+    FI
+  END tsize
+
+  align PROCEDURE (n WORD) RETURNS (r WORD)
+  ENTRY
+    IF ALIGN <> 0 THEN r := (n + 1) AND %FFFE ELSE r := n FI
+  END align
+
+END asmain

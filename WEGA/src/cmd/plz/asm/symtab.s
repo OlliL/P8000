@@ -5,7 +5,8 @@
 symtab MODULE
 
 GLOBAL
-h1 ARRAY [* BYTE] := [%00 %00 %00 %00 %00 %00 %00 %00]
+h1 ARRAY [* BYTE] := [%00 %00 %00 %00]
+_wtab ARRAY [* BYTE] := [%00 %00 %00 %00]
 s1 ARRAY [* BYTE] := [%50 %00 %00 %00 %00 %B4 %00 %05 'A' 'R' 'R' 'A' 'Y' %00]
 s2 ARRAY [* BYTE] := [%50 %00 %00 %00 %00 %AC %00 %04 'B' 'Y' 'T' 'E']
 s3 ARRAY [* BYTE] := [%50 %00 %00 %00 %00 %DB %00 %05 'C' 'A' 'L' 'L' 'R' %00]
