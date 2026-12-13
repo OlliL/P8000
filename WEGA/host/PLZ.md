@@ -264,5 +264,8 @@ PLZ/SYS:
 - A variable read again right after it was stored (`x := v` then `IF v CASE`) shows a label between them: a DO
   (oper in instr.p: `DO IF v CASE ... FI EXIT OD`, the EXIT gives no code). An unused local shows only in the size
   of the frame (`dec r15,#14` for `#12`).
+- `256 * WORD b` is `mult rr6,#%0100`, `WORD b * 256` `sll r7,#8`. After `v := ...` the register of v stays taken in
+  the next statement for a WORD variable, not for an element `a[1]`: two WORDs, not an array, where the code shows it
+  (expr.p: x5f86, x5f88).
 - Parameters: the first in r7, the next in r6, r5; BYTE parameters share a register (`rl6`, `rh6`); the callee saves
   them in reverse (`push r6; push r7`), so the frame offsets show the order.

@@ -14,6 +14,7 @@ TYPE
   PB ^BYTE
   LW ARRAY [2 WORD]
   PLW ^LW
+  PW ^WORD
   SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
   PSYM ^SYM
   ENT RECORD [a WORD b WORD c BYTE]
@@ -62,9 +63,10 @@ GLOBAL
   x5f6e WORD
   stk2 ARRAY [10 WORD]
   sp2 BYTE := %FF
-  x5f86 LW
+  x5f86 WORD
+  x5f88 WORD
   x5f8a LW
-  x5f8e PLW := #x5f86
+  x5f8e PW := #x5f86
   x5f90 PLW := #x5f8a
 
 GLOBAL
