@@ -211,6 +211,36 @@ PLZ.IO.N.p of libp.a, written from the member, compiles to the whole member (src
   00 00`), `ldk n,#5; cpirb`; the address table behind, ELSE first.
 - `ARRAY [* BYTE] := '...'` of odd length: the next byte array follows without a pad.
 
+### 7.8 Read off the resident part of /bin/as (step 3.1, 2026-12-13)
+
+PLZ/SYS:
+- A string of two characters is a WORD constant: `ARRAY [2 BYTE] := '.i'` is error 43; write `['.' 'i']`. A list repeats
+  its last value with `...`: `NAME ARRAY [71 BYTE] := [%0D ...]`, records too: `[[%FFFF NIL 0] ...]`.
+- `p := INC INC INC p` is one `inc p,#3` (`p += 3` on a pointer is error 44, `p := p + 3` error 150). A pointer is
+  converted by the name of a pointer type (`PTYP #wtab[n]`); a WORD is not converted into a pointer (error 160).
+- `v += e` evaluates e first and adds the variable from memory: `p^ += 'A' - '0' - 10` is `ldb rh7,#'A'; subb rh7,#'0';
+  decb rh7,#10; addb rh7,@p`; `r += r` is `ld r13,r; add r13,r` (`r := r + r` adds the register to itself).
+- `0 - n` is `xor r13,r13; sub r13,n`; `-n` of a parameter in an argument list is a warning and other code.
+- `n^ > LONG_INTEGER 0` puts the constant into a register pair (`xor r3,r3; xor r2,r2; cpl rr0,rr2`); `n^ > 0` compares
+  with an immediate.
+- `IF n = 0 THEN RETURN FI` as the last statement of a DO keeps `jr eq,end; jr top` (EXIT there becomes one `jr ne,top`).
+- `IF (a ORIF b) ANDIF c` takes parentheses. A CASE may be empty (`CASE %80 THEN` and the next CASE: `jr end`).
+- A procedure called before its definition cannot be in the same module (no forward declaration): the order of the code
+  shows the module bounds (asmain.p, ovmain.p).
+- The EXTERNAL heading of the caller decides the code of the call, not the definition: a BYTE parameter declared WORD
+  by the caller is loaded by `ldk r7,#2`, by `ldb rl7,#%02` where the caller says BYTE.
+- `BYTE code` of a WORD parameter: `ld r7,code; ldb rl7,rl7` (a move of a register to itself).
+- `IF ALIGN <> 0` of a CONSTANT is not folded: `ldb rh7,#1; cpb rh7,#0`.
+
+PLZ/ASM:
+- An EXTERNAL variable is a common of its size (`.comm`): `_end` must be declared as LABEL, not WORD.
+- `$SECTION name_p` puts the following declarations into the code section (zero bytes in the code: endres.s).
+- A string longer than about 80 characters is error 230; a string in a list of bytes is error 120: one character a
+  constant (`[%50 %00 'A' 'R']`).
+- A second entry name: `GLOBAL _BGETSEQ LABEL` and `_BGETSEQ:` in the body; IF/FI on flags and `jr` to labels both
+  work in a procedure.
+- PLZ/SYS writes `_` before GLOBAL and EXTERNAL names; a PLZ/ASM module writes it itself where it meets them.
+
 - Not yet in the catalogue: the options -nd, -nc (what they change in the object), -s, SHORT_INTEGER relations,
   structure comparison, the code of the select for a dense range, procedures with more than one RETURN, nested
   calls in arguments. They are added when a procedure of the originals needs them.
