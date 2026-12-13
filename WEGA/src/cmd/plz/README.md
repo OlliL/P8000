@@ -7,7 +7,7 @@ root"); the language and the tools: `host/PLZ.md`.
 ```
 README.md    this file
 nplz.c       the driver /usr/bin/plz (SCCS /z/joseph/u/nplz.c 1.2; not yet)
-asm/         PLZ/ASM: /bin/as (plzasm 1.6) with its pass 2 (as2, asz2, as2d, asz2d; not yet)
+asm/         PLZ/ASM: /bin/as (plzasm 1.6) with its pass 2 (as2, asz2, as2d, asz2d; being written: asm/README.md)
 sys/         PLZ/SYS: /usr/bin/plzsys (not yet)
 cg/          the code generator (Zilog /plz/cg/...): plzcg, plzcg2, plzcg3 with their d files (not yet);
              plzcg.errs

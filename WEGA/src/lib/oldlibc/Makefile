@@ -186,6 +186,7 @@
 #              ex with v1 (_tolower multiply defined; 2026-12-04)
 #   libc-v19.a the libc of the PLZ programs (Zilog, 11/81 and 12/81; uimage, plz; the others may extend it): only the members of their libc parts, as libc-v1.a
 #              but perror 0_3 behind cuexit and brk behind read (both programs; the place of an older member sbrk.o).
+#              as (05/82) adds execve, between creat and getpid.
 #              No other library takes them: brk moved in libc-v1.a breaks 66 of its users (checkall -b), every other
 #              libc-vN collides (host/recon/libc.py place; owner 2026-12-12)
 #   make        (needs ../libc made, and ccv1, ccv0, ccv0p)
@@ -459,13 +460,13 @@ LIBv18 = rdwr/0_3.o fopen/0_1.o printf/0_3.o doprnt/0_7.o ../libc/build/nonseg/f
 ../libc-v18.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv18)
 
-# the programs of Zilog (uimage, plz; 1981): the members their libc parts link, in the order of libc-v1.a but
-# perror 0_3 behind cuexit and brk behind read (the place of a member sbrk.o)
+# the programs of Zilog (uimage, plz; 1981; as 1982): the members their libc parts link, in the order of libc-v1.a but
+# perror 0_3 behind cuexit and brk behind read (the place of a member sbrk.o); execve (as) between creat and getpid
 LIBv19 = putchar/0_1.o printf/0_3.o doprnt/0_3.o ../libc/build/nonseg/ffltioc.o flsbuf/0_2.o \
 	../libc/build/nonseg/data.o ../libc/build/nonseg/cuexit.o perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
 	length/0_2.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o stty/0_1.o rindex/0_2.o strcmp/0_1.o strlen/0_2.o \
 	../libc/build/nonseg/access.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
-	../libc/build/nonseg/execv.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o \
+	../libc/build/nonseg/execv.o ../libc/build/nonseg/execve.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o \
 	../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/read.o \
 	../libc/build/nonseg/brk.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
 	../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
