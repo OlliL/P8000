@@ -194,7 +194,68 @@ def decl_cases():
 
 
 
+# group 4: expressions. Every binary operator with every kind of operand on both sides (constants of each size and sign,
+# characters, CONSTANT names, a label before and one after the use (open in pass 1: pass 2 computes it), an EXTERNAL
+# name, SIZEOF), unary operators, precedence and parentheses, as an immediate of a byte, word and long instruction and as
+# an address; SEG and OFFSET segmented. One module per operator and context (an error is shown in its line).
+EOPND = ['0', '1', '5', '-5', '%7F', '%FF', '%7FFF', '%FFFF', '%8000', '%12345678', '%FFFFFFFF', "'A'", "'AB'", 'K', 'KN',
+         'SIZEOF REC', 'back', 'fwd', 'xdat', 'other', '33', '16', '32']
+EOPS = ['+', '-', '*', '/', 'MOD', 'SHL', 'SHR', 'LAND', 'LOR', 'LXOR', '=', '<>', '<', '>', '<=', '>=']
+ECTX = [('b', 'ldb rl5,#(%s)'), ('w', 'ld r5,#(%s)'), ('l', 'ldl rr4,#(%s)'), ('a', 'ld r5,%s'), ('bv', 'wval %s')]
+EHEAD = """CONSTANT
+  K := 7
+  KN := -3
+TYPE
+  REC RECORD [a b BYTE w WORD l LONG]
+EXTERNAL
+  xdat WORD
+GLOBAL
+  other WORD
+"""
+
+
+def expr_module(lines, head=''):
+    return 't MODULE\n%s%sGLOBAL\ntproc PROCEDURE\nENTRY\nback:\n%s\nfwd:\n  ret\nEND tproc\nEND t\n' % (
+        head, EHEAD, '\n'.join('  ' + l for l in lines))
+
+
+def expr_cases():
+    step = 'step: as -u -l -o t.o t.s\n'
+    for k, op in enumerate(EOPS):
+        for cn, form in ECTX:
+            # a shift count beyond 40: the original shifts bit by bit as often as the count says (%FFFFFFFF: hours)
+            lines = [form % ('%s %s %s' % (a, op, b)) for a in EOPND for b in EOPND
+                     if op not in ('SHL', 'SHR') or b in ('0', '1', '5', '33', '16', '32', 'K', "'A'", 'SIZEOF REC')]
+            yield ('expr_op%02d_%s' % (k, cn), {'t.s': expr_module(lines)}, step)
+    for cn, form in ECTX:
+        lines = [form % ('%s%s' % (u, a)) for u in ('-', '+', 'LNOT ', '- -', 'LNOT LNOT ', '-(', ) for a in EOPND
+                 if u != '-('] + [form % ('-(%s)' % a) for a in EOPND]
+        yield ('expr_unary_%s' % cn, {'t.s': expr_module(lines)}, step)
+        # precedence: every pair of operators in a op1 b op2 c, and with parentheses
+        lines = []
+        for o1 in EOPS:
+            for o2 in EOPS:
+                lines += [form % ('7 %s 3 %s 2' % (o1, o2)), form % ('(7 %s 3) %s 2' % (o1, o2)),
+                          form % ('7 %s (3 %s 2)' % (o1, o2))]
+        yield ('expr_prec_%s' % cn, {'t.s': expr_module(lines)}, step)
+    # labels and externals in address operands of each kind
+    lines = []
+    for a in ('back', 'fwd', 'xdat', 'other'):
+        for off in ('', '+2', '-2', '+fwd-back', '-back+fwd', '*2', '+%10000'):
+            lines += ['ld r5,%s%s' % (a, off), 'ld r5,%s%s(r3)' % (a, off), 'ld r5,#%s%s' % (a, off), 'jp %s%s' % (a, off),
+                      'lda r5,%s%s' % (a, off)]
+    yield ('expr_addr', {'t.s': expr_module(lines)}, step)
+    lines = []
+    for a in ('back', 'fwd', 'xdat', 'other', '%12345678', '5'):
+        lines += ['ldl rr4,#SEG %s' % a, 'ld r5,#OFFSET %s' % a, 'ldb rl5,#SEG %s' % a, 'ld r5,#SEG %s' % a,
+                  'ldl rr4,#%s' % a, 'ld r5,%s' % a, 'ld r5,<<5>>%s' % a, 'ld r5,|%s|' % a]
+    yield ('expr_seg_ss', {'t.s': expr_module(lines, '$SEGMENTED\n')}, step)
+    yield ('expr_seg_ns', {'t.s': expr_module(lines)}, step)
+
+
+
 def cases():
     yield from op_cases()
     yield from rel_cases()
     yield from decl_cases()
+    yield from expr_cases()
