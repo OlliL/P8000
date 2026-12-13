@@ -2,7 +2,8 @@
 
 Not built yet: the sources are written module by module from the binary and compared with
 `host/recon/plzcmp.py ../../../wega31_root/bin/as@LO-HI MODULE.o` (the original range against the object, addresses
-masked). PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv0` without -O.
+masked; the data of each module against its range of the data, where only the words relocated by ld may differ).
+PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv0` without -O.
 
 ## The resident part of /bin/as (0x0000..0x2c6e, the same in /lib/as2 and /lib/asz2)
 
@@ -18,7 +19,13 @@ the code and of the data).
 | 0x0f6a..0x1028 | 0x01ae..0x0214 | driver.p (main) | equal |
 | 0x1028..0x1624 | 0x0214..0x02a4 | asplzio.p (plzio 810325) | equal |
 | 0x1624..0x16f4 | 0x02a4..0x02d0 | io.s | equal |
-| 0x16f4..0x2c6e | 0x02d0.. | not yet (55 procedures) | |
+| - | 0x02d0..0x03d8 | version.s (data only: copyright, SCCS S8K.VERSION.S, the listing head) | equal |
+| 0x16f4..0x1960 | 0x03d8..0x0404 | putnum.p | equal |
+| - | 0x0404..0x1b14 | symtab.s (data only: the permanent symbol table) | equal |
+| 0x1960..0x1eec | 0x1b14..0x1ce0 | cmdline.p | equal |
+| - | 0x1ce0..0x3600 | stack.s (data only) | equal |
+| 0x1eec..0x2096 | 0x3600..0x394e | files.p | equal |
+| 0x2096..0x2c6e | 0x394e.. | not yet (37 procedures) | |
 
 ## Not yet
 

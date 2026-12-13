@@ -1,0 +1,8 @@
+! stack.s: /bin/as data 0x1ce0..0x3600 (PLZ/ASM, data only): 6432 bytes, used from the end (0x35fe) by pass 1. !
+
+stack MODULE
+
+GLOBAL
+stack ARRAY [6432 BYTE]
+
+END stack

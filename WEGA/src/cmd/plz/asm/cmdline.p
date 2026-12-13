@@ -1,0 +1,226 @@
+! cmdline.p: /bin/as 0x1960..0x1eec (PLZ/SYS): the command line: the options (-u -z -f -j -v -p -^ -@ -i -l -r
+  -d string -o file, upper or lower case), the source name (.s added when missing; .S, .I, .L, .R for an upper case
+  name), the names of the listing, the object, the intermediate and the relocation file; opens the source and the
+  intermediate file. The callers of puts and fopen give the unit as a WORD (ldk r7). !
+
+cmdline MODULE
+
+CONSTANT
+  CR := %0D
+  TRUE := %FF
+  FALSE := 0
+  NAMELEN := 68
+
+TYPE
+  NAME ARRAY [71 BYTE]
+  EXT ARRAY [2 BYTE]
+
+EXTERNAL
+  puts PROCEDURE (WORD ^BYTE WORD)
+  copy PROCEDURE (^BYTE ^BYTE WORD)
+  fopen PROCEDURE (WORD ^BYTE WORD)
+  abort PROCEDURE
+  header ARRAY [48 BYTE]
+  lstname NAME
+  objname NAME
+  relname NAME
+  uflag BYTE
+  zflag WORD
+  fflag BYTE
+  jflag BYTE
+  vflag BYTE
+  pflag BYTE
+  tflag BYTE
+  aflag BYTE
+  lflag BYTE
+
+GLOBAL
+  scan ^BYTE
+  ifname NAME := [CR ...]
+  srcname NAME := [CR ...]
+
+INTERNAL
+  start ^BYTE
+  n WORD
+  ext WORD
+  dirlen WORD
+  iL EXT := ['.' 'i']
+  iU EXT := ['.' 'I']
+  iext ^BYTE := #iL[0]
+  lL EXT := ['.' 'l']
+  lU EXT := ['.' 'L']
+  lext ^BYTE := #lL[0]
+  rL EXT := ['.' 'r']
+  rU EXT := ['.' 'R']
+  rext ^BYTE := #rL[0]
+  outflags WORD := 0
+  unused WORD
+  slen WORD
+  sL EXT := ['.' 's']
+  sU EXT := ['.' 'S']
+  sext ^BYTE := #sL[0]
+  msg0 ARRAY [* BYTE] := '%RASSEMBLER ERROR: '
+  msg1 ARRAY [* BYTE] := '%RINVALID COMMANDLINE OPTION: '
+  msg6 ARRAY [* BYTE] := '%RCOMMAND LINE ERROR: '
+  cbuf ARRAY [NAMELEN BYTE]
+  msg2 ARRAY [* BYTE] := '%RINVALID FILENAME: '
+  msg4 ARRAY [* BYTE] := '%RFILENAME TOO LONG: '
+  aout ARRAY [* BYTE] := 'a.out'
+  tout ARRAY [* BYTE] := 't.out'
+
+  isdelim PROCEDURE RETURNS (r BYTE)
+  ENTRY
+    IF scan^
+      CASE ' ' %09 '(' ')' THEN r := TRUE
+    ELSE
+      r := FALSE
+    FI
+  END isdelim
+
+  iseol PROCEDURE RETURNS (r BYTE)
+  ENTRY
+    IF scan^ = CR ORIF scan^ = ';' THEN r := TRUE ELSE r := FALSE FI
+  END iseol
+
+  getword PROCEDURE (dst ^BYTE, max WORD) RETURNS (k WORD)
+  ENTRY
+    k := 0
+    DO
+      IF iseol = TRUE ORIF isdelim = TRUE THEN
+        dst^ := CR
+        EXIT
+      FI
+      k += 1
+      IF k > max THEN EXIT FI
+      dst^ := scan^
+      dst := INC dst
+      scan := INC scan
+    OD
+  END getword
+
+  error PROCEDURE (code WORD)
+  ENTRY
+    scan := start
+    IF code
+      CASE 1 THEN puts(2, #msg1[0], 29)
+      CASE 6 THEN puts(2, #msg6[0], 21)
+      CASE 2 5 THEN puts(2, #msg2[0], 19)
+      CASE 4 THEN puts(2, #msg4[0], 20)
+    ELSE
+      puts(2, #msg0[0], 18)
+    FI
+    n := getword(#cbuf[0], NAMELEN)
+    puts(2, #cbuf[0], n)
+    abort
+  END error
+
+  skipblanks PROCEDURE
+  ENTRY
+    DO
+      IF isdelim <> TRUE THEN EXIT FI
+      scan := INC scan
+    OD
+  END skipblanks
+
+  basename PROCEDURE (p ^BYTE, m WORD) RETURNS (k WORD)
+  ENTRY
+    k := 0
+    DO
+      IF k > m ORIF p^ = '/' THEN EXIT FI
+      k += 1
+      p := DEC p
+    OD
+    k -= 1
+  END basename
+
+  options PROCEDURE
+  ENTRY
+    DO
+      skipblanks
+      start := scan
+      IF scan^
+        CASE '-' THEN
+          scan := INC scan
+          IF scan^ AND %5F
+            CASE 'U' THEN uflag := TRUE
+            CASE 'Z' THEN zflag := TRUE
+            CASE 'F' THEN fflag := TRUE
+            CASE 'J' THEN jflag := TRUE
+            CASE 'V' THEN
+              vflag := TRUE
+              puts(2, #header[0], 48)
+            CASE 'P' THEN pflag := TRUE
+            CASE '^' THEN tflag := TRUE
+            CASE '@' THEN aflag := TRUE
+            CASE 'I' THEN outflags := outflags OR 1
+            CASE 'L' THEN
+              outflags := outflags OR 2
+              lflag := TRUE
+            CASE 'R' THEN outflags := outflags OR 8
+            CASE 'D' THEN
+              scan := INC scan
+              skipblanks
+              n := getword(#header[18], 19)
+              IF n > 19 THEN EXIT FI
+            CASE 'O' THEN
+              outflags := outflags OR 4
+              scan := INC scan
+              skipblanks
+              n := getword(#objname[0], NAMELEN)
+              IF n > NAMELEN ORIF n = 0 THEN EXIT FI
+              IF basename(#objname[n], n) > 14 THEN EXIT FI
+          ELSE
+            EXIT
+          FI
+        CASE CR THEN
+          RETURN
+      ELSE
+        IF srcname[0] <> CR THEN error(1) FI
+        slen := getword(#srcname[0], NAMELEN)
+        ext := basename(#srcname[slen], slen)
+        dirlen := slen - ext
+        IF srcname[dirlen] >= 'A' ANDIF srcname[dirlen] <= 'Z' THEN
+          sext := #sU[0]
+          iext := #iU[0]
+          lext := #lU[0]
+          rext := #rU[0]
+        FI
+        IF (srcname[slen - 1] = 'S' ORIF srcname[slen - 1] = 's') ANDIF srcname[slen - 2] = '.' THEN
+          slen -= 2
+        ELSE
+          copy(sext, #srcname[slen], 2)
+          ext += 2
+        FI
+        IF NAMELEN - 2 < slen ORIF ext > 14 THEN error(4) FI
+      FI
+      IF scan^ <> CR THEN scan := INC scan FI
+    OD
+    error(1)
+  END options
+
+  cmdline PROCEDURE
+  ENTRY
+    options
+    IF srcname[0] <> CR THEN
+      IF outflags AND 4 = 0 THEN
+        IF zflag = 0 THEN copy(#aout[0], #objname[0], 5) ELSE copy(#tout[0], #objname[0], 5) FI
+      FI
+      IF outflags AND 2 <> 0 THEN
+        copy(#srcname[dirlen], #lstname[0], ext - 2)
+        copy(lext, #lstname[ext - 2], 2)
+      FI
+      IF outflags AND 1 <> 0 THEN
+        copy(#srcname[dirlen], #ifname[0], ext - 2)
+        copy(iext, #ifname[ext - 2], 2)
+      FI
+      IF outflags AND 8 <> 0 THEN
+        copy(#srcname[dirlen], #relname[0], ext - 2)
+        copy(rext, #relname[ext - 2], 2)
+      FI
+      fopen(4, #srcname[0], 0)
+      fopen(7, #ifname[0], 1)
+    ELSE
+      error(5)
+    FI
+  END cmdline
+END cmdline
