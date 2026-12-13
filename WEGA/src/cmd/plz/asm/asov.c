@@ -1,8 +1,7 @@
 /*
  * asov.c: /bin/as 0x0052..0x01de, the overlay loader of as: reads the data of pass 2 (/lib/as2d, /lib/asz2d)
- * into the data space from base on and execs the code (/lib/as2, /lib/asz2). Written from the binary; compiled by
- * ccv0 without -O it is equal but for the moves of a register to itself of the compiler of Zilog (`ld r7,r7`,
- * `ld r6,r6` at the start of overlay; increment 170 step 5).
+ * into the data space from base on and execs the code (/lib/as2, /lib/asz2). Written from the binary; ccv0z without
+ * -O (the moves of a register to itself at the start of overlay, `ld r7,r7`, `ld r6,r6`: OLD_D2Z).
  */
 char *ovfiles[] = { "/lib/as2", "/lib/asz2", "/lib/as2d", "/lib/asz2d" };
 char *datafile;

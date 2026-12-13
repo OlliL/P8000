@@ -3541,3 +3541,16 @@ byte-identical (scratch and tree).
   but codes the jumps. Reserved in constore when the condition of the if has a call and the && has none (csh process:
   the && with lex() reserves nothing in the original). freeparm (maxoff) moves the autos: refuted.
 - checkall -b: 1183 identical, OPEN empty.
+
+## 2026-12-13: v0z, the compiler of Zilog (OLD_D2Z)
+
+- The C parts of the Zilog programs (asov.c in /bin/as, nplz.c, ztoc.1.c) pass a parameter that is already in its
+  argument register by `ld r7,r7`. No version prints it (cc, ccv0, ccv0a, ccv0p, ccv1, ccv1l, ccvm, ccvz: measured on
+  asov.c). In v0 the place is `OLD_D2C` (match3.c, LTYPE: a parameter in the register it is wanted in is taken over).
+- No source form gives the move with ccv0 (asov.c overlay: `register` parameters copy into r14/r13 and back; casts to
+  int, unsigned, char *, `*&base`, parameter types unsigned and char *, the assignment apart: nothing; `base+0`,
+  `zflag|0`: `or r6,#0`; `base = base`: through the frame; char parameters: extsb).
+- First a run-time option `-z` of codgen under `OLD_D2C` (`ccv0 -:2-z`; checkall -b ALL OK); the owner wants no such
+  option: a new version v0z (codgen only, `-DOLD_V0Z`: v0 and `OLD_D2Z`).
+- /bin/as with ccv0z for asov.c: byte-identical. plz and uimage: 12253 differing bytes become 1 each: `length` of
+  libc-v19 (0_2: `i<=512`) where they have `i<=256`; /bin/as links the 512 one (two Zilog libc parts).

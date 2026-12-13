@@ -1,5 +1,5 @@
 # plz: the driver of PLZ/SYS (/usr/bin/plz), a program of Zilog (patched in its strings for WEGA). No source known:
-# written from the binary in nplz.c (its SCCS line: /z/joseph/u/nplz.c 1.2 12/10/81). ccv0 without -O and the stdio.h
+# written from the binary in nplz.c (its SCCS line: /z/joseph/u/nplz.c 1.2 12/10/81). ccv0z without -O and the stdio.h
 # of oldv7, the start-up file of the Zilog programs (crt0.list: kind zilog), libc-v19.a; compare/plz/findings.json.
 # The parts of the PLZ family are in the directories below (README.md); src/cmd/Makefile makes each of them.
 #
@@ -7,7 +7,7 @@
 #   make install PREFIX=dir    install below dir/usr/bin (mode 751, stripped)
 #   make clean
 
-CC = ccv0
+CC = ccv0z
 CAS = cas
 LD = ld
 CFLAGS = -I../../head/oldv7

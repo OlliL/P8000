@@ -65,6 +65,7 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 
 | Time (build stamp) | D12 of the data | Programs (examples) | Compiler |
 |---|---|---|---|
+| no crt0 stamp (Zilog), sources 11/81, 12/81 | packed | plz, uimage, as (asov.c) | v0z |
 | no crt0 stamp, sources 07/82 | packed | chmod, dc, file, kill, mkdir, cron, bc, ranlib, makekey, whereis (30 programs) | v0 (D1 tight) |
 | 10/28/82 .. 11/01/82 (crt0 3.1) | packed | edit (ex), cat, mkstr | edit: v0a; cat, mkstr: v0 |
 | 11/22/82 | packed | lp, lp_ban | v0p |
@@ -204,6 +205,14 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
   whole own code is byte-identical with ccv0p, which has the switch too; ccv0a writes 7 parameter stores `@r15`, D18A). echo (08/12/82), cat (10/29/82), mkstr, at, expand (11/01/82) have no place it touches. So
   the switch came between 07/28/82 and 10/28/82; no program of the tree in between has such a place. (guess) It came
   with the build that stamps crt0 (3.1): every v0 witness has no crt0 stamp, every v0a witness has one.
+
+### v0z (1981, the Zilog programs)
+
+- v0 with `OLD_D2Z` (the block `OLD_V0Z` of `oldcc.h`; `ccv0z`, `/lib/v0z/codgen`; cparse and popt those of v0). The C
+  parts of the Zilog programs without crt0 stamp (SCCS dates 11/81, 12/81): plz (nplz.c), uimage (ztoc.1.c) and the
+  overlay loader of /bin/as (asov.c). A version of its own, not a switch of v0: the programs of 07/82 take such a
+  parameter as it is (v0, `OLD_D2C`). /bin/as is byte-identical with it; plz and uimage differ only in `length` of
+  libc-v19 (`i<=256` there, `i<=512` in /bin/as).
 
 ### v0p (the compiler of the passes)
 
@@ -406,6 +415,8 @@ Where a value goes:
   more, so an operator works on it in place (troff storeline `findr(c>>BYTE)`: `ldb rl7,rh7; extsb r7`; 2026-12-07:
   until then the node kept its name, setbin asked for a scratch node again and again and codgen stopped with
   "expression causes compiler loop").
+  `OLD_D2Z` (v0z only): such a parameter is still moved to itself (`ld r7,r7`), as the compiler of Zilog (1981) does
+  (asov.c overlay of /bin/as, nplz.c addobj, ztoc.1.c readn).
   So does a scratch register a store goes through (`p->m = x` at offset 0, `*p = x`; segmented the pair and its words): the
   next statement loads the pointer again (vc /lib/gopt addallist, initallist, mkhash, mkdomtree: `ldl rr2,_alast`); the shipped
   codgen keeps the name (only an `inc r3,#n` for a nonzero offset loses it). Neutral on cas, the models and the bench.

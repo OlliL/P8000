@@ -268,6 +268,12 @@ match(p, cookie)
 		    p->in.sname && (p->in.sname->sclass != PARAM ? (p->in.rall & MUSTDO) || d2vfirst(p->tn.rval) : (p->in.rall & ~MUSTDO) == p->tn.rval) &&
 #endif
 		    (!(p->in.rall & MUSTDO) || (p->in.rall & ~MUSTDO) == p->tn.rval)) {
+#ifdef OLD_D2Z
+			/* v0z (the compiler of Zilog, 1981: uimage readn, plz addobj, as overlay): a parameter that is already in the
+			   register it is wanted in is still moved there (ld r7,r7) */
+			if (p->in.sname->sclass == PARAM)
+				printf("\tld\t%s,%s\n", rnames[p->tn.rval], rnames[p->tn.rval]);
+#endif
 			symdrop(p->tn.rval);
 			return MDONE;
 		}

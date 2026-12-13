@@ -60,6 +60,12 @@
 #define OLD_D2TC	/* rbusy takes a free word register instead of stopping (reclaim of gopt operand: p->in.sname - symtab) */
 #endif
 
+#ifdef OLD_V0Z
+/* v0z, the compiler of Zilog (1981: uimage, plz, the overlay loader of /bin/as): v0 and */
+#define OLD_V0
+#define OLD_D2Z		/* a parameter already in the register it is wanted in is still moved there: ld r7,r7 (match) */
+#endif
+
 #ifdef OLD_V0A
 /* v0a, the compiler of ex (10/82): v0 and OLD_D3AW, OLD_D3AC, OLD_D2NS (host/OLDCC_PARAMREGS.md); the programs of 07/82 and the libraries
    linked into ex follow v0 */

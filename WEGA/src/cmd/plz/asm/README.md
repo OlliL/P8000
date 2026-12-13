@@ -3,7 +3,7 @@
 Not built yet: the sources are written module by module from the binary and compared with
 `host/recon/plzcmp.py ../../../wega31_root/bin/as@LO-HI MODULE.o` (the original range against the object, addresses
 masked; the data of each module against its range of the data, where only the words relocated by ld may differ).
-PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv0` without -O.
+PLZ/SYS modules (`.p`) by `plz -c`, PLZ/ASM modules (`.s`) by `as -u`, C by `ccv0z` without -O.
 
 ## The resident part of /bin/as (0x0000..0x2c6e, the same in /lib/as2 and /lib/asz2)
 
@@ -14,7 +14,7 @@ the code and of the data).
 |---|---|---|---|
 | 0x0000..0x002a | 0x0000 | start-up, crt0 kind zilog (src/lib/libc/nonseg/crt) | as for uimage, plz |
 | 0x002a..0x0052 | - | start.s | equal |
-| 0x0052..0x01de | 0x0002..0x00aa | asov.c (the overlay loader) | equal but `ld r7,r7; ld r6,r6` (step 5) |
+| 0x0052..0x01de | 0x0002..0x00aa | asov.c (the overlay loader) | equal (ccv0z: `ld r7,r7; ld r6,r6`) |
 | 0x01de..0x0f6a | 0x00aa..0x01ae | libc-v19.a: printf .. cerror (with execve) | libc.py walk: no gap |
 | 0x0f6a..0x1028 | 0x01ae..0x0214 | driver.p (main) | equal |
 | 0x1028..0x1624 | 0x0214..0x02a4 | asplzio.p (plzio 810325) | equal |
@@ -55,9 +55,10 @@ two runs of CASE tables is the start of the next module.
 | 0xb552..0xb56a | 0x6472..0x6d00 | ov1end.p (pass2 and ovend2 empty, the rest of the data) | equal |
 
 The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v19.a and
-the modules in the order of the table, then `strip`, gives /bin/as byte for byte, when asov.o has the two moves of a
-register to itself that the compiler of Zilog puts in and ccv0 does not (`ld r7,r7; ld r6,r6` at the top of the loop
-L10002, put into the assembler output for the probe: step 5 of increment 170). `-bb 0x6d00` puts the bss behind the
+the modules in the order of the table, then `strip`, gives /bin/as byte for byte (the Makefile). asov.c needs ccv0z: the
+compiler of Zilog moves a parameter already in its argument register to itself (`ld r7,r7; ld r6,r6` at the top of the
+loop L10002; OLD_D2Z, host/OLDCC.md). Without them the build crashes: the shared data hold the CASE tables of the
+resident code, whose addresses must stay. `-bb 0x6d00` puts the bss behind the
 largest data of the overlays (the segment table records it: boff 0x6d, OBSS). The names of the procedures are those
 of their modules (the calls between the modules were checked by this link; plzcmp masks the addresses of calls).
 
@@ -69,4 +70,4 @@ the PLZ main of driver.p is pmain.
 
 ## Not yet
 
-A Makefile for /bin/as (it needs asov.c from the compiler of Zilog, step 5); pass 2 (as2, asz2 and their d files).
+Pass 2 (as2, asz2 and their d files).
