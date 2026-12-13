@@ -288,8 +288,8 @@ GLOBAL
     FI
   END setlab
 
-  ! Declares the names of list with the type t: EXTERNAL (sflag 8) only the size; else the address in the current
-    section (the address record once per declaration), the sflag bits, a copy for a LOCAL name (lastlocal); then the
+  ! Declares the names of list with the type t: EXTERNAL (scope 8) only the size; else the address in the current
+    section (the address record once per declaration), the scope bits, a copy for a LOCAL name (lastlocal); then the
     initial values. !
   idalloc PROCEDURE (list WORD, t WORD)
   LOCAL
@@ -429,7 +429,7 @@ GLOBAL
   END checklabdef
 
   ! name PROCEDURE: EXTERNAL only marks it; else curprocid, LOCAL and the directives up to ENTRY, the label of the
-    procedure at lc (made even), its iputeols up to END (the jumps decided first when the section has more than
+    procedure at lc (made even), its lines up to END (the jumps decided first when the section has more than
     %AF open jumps), the local names made visible again. Warning %46 when it cannot be a procedure here. !
   procdef PROCEDURE (n WORD)
   ENTRY
@@ -503,7 +503,7 @@ GLOBAL
     advance
   END procdef
 
-  ! name LABEL: labels declared for the sflag (an external declared again keeps its old value), a LOCAL copy for a
+  ! name LABEL: labels declared for the scope (an external declared again keeps its old value), a LOCAL copy for a
     local one. !
   labeldec PROCEDURE (list WORD)
   LOCAL
@@ -545,7 +545,7 @@ GLOBAL
     OD
   END labeldec
 
-  ! The declarations of a GLOBAL, EXTERNAL or INTERNAL block: data iputeols, directives, labels, name lists with a
+  ! The declarations of a GLOBAL, EXTERNAL or INTERNAL block: data lines, directives, labels, name lists with a
     type (vardecl), LABEL (labeldec) or PROCEDURE (procdef). !
   decls PROCEDURE
   LOCAL

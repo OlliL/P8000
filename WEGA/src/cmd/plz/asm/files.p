@@ -1,103 +1,121 @@
-! files.p: /bin/as 0x1eec..0x2096 (PLZ/SYS): the names of the output files; puts (a string to a unit), getc (the
-  source in symchunk of 512 bytes; at the end %7F twice, then ERR 199), fopen (OPEN with the messages of as). !
+! files.p: /lib/as2 and /lib/asz2 0x7dc2..0x8044 (as2) (PLZ/SYS), module files of the overlay of pass 2 (u8as:
+  e.files.), with its data 0x660e..0x669a (as2): the I/O of pass 2: the errors of a unit (diskeror), open, get, put
+  and seek with their checks, the intermediate file read by bytes and words (getifilebyte, getifileword), the listing
+  buffer (unit 5) !
 
 files MODULE
 
 CONSTANT
-  CR := %0D
-  NAMELEN := 68
+  TRUE := %FF
+  FALSE := 0
 
 EXTERNAL
-  GETSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
-  OPEN PROCEDURE (BYTE ^BYTE BYTE) RETURNS (BYTE)
-  put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   fatal PROCEDURE (BYTE)
-  abort PROCEDURE
-  ioerrn BYTE
+  OPEN PROCEDURE (BYTE ^BYTE BYTE WORD) RETURNS (BYTE)
+  get PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
+  put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
+  SEEK PROCEDURE (BYTE WORD WORD BYTE) RETURNS (BYTE)
   iolun BYTE
+  ioerrn BYTE
+  ifilebuf ARRAY [256 BYTE]
+  ifilecount WORD
+  ifileflg BYTE
+  endofile BYTE
 
 GLOBAL
-  lstfnb ARRAY [71 BYTE] := [CR ...]
-  objfnb ARRAY [73 BYTE] := [CR ...]
-  relfnb ARRAY [71 BYTE] := [CR ...]
-  name4 ARRAY [71 BYTE] := [CR ...]
-
-INTERNAL
-  n WORD
-  eofcnt BYTE
-  nfmsg ARRAY [* BYTE] := '%RFILE NOT FOUND: '
-  p ^BYTE
-  wcount WORD
-  buf ARRAY [512 BYTE]
-  bufn WORD
-  bufp ^BYTE := #buf[0]
-  errmsg ARRAY [* BYTE] := 'ERR 199%R'
+  lfilebuf ARRAY [128 BYTE]
+  lfilecount WORD
 
 GLOBAL
-
-  ! Writes len bytes to the unit lu (fatal error 3 when that fails). !
-  puts PROCEDURE (lu BYTE, s ^BYTE, len WORD)
-  ENTRY
-    IF len <> 0 THEN
-      iolun := lu
-      wcount, ioerrn := put(lu, s, len)
-      IF ioerrn <> %80 THEN fatal(3) FI
-    FI
-  END puts
-
-  ! The next character of the source (unit 4, symchunk of 512 bytes); %7F at the end, "ERR 199" and abort when it is
-    read past the end three times; fatal error 2 for a read error. !
-  getc PROCEDURE RETURNS (c BYTE)
-  ENTRY
-    IF bufn = 0 THEN
-      iolun := 4
-      bufp := #buf[0]
-      bufn, ioerrn := GETSEQ(4, bufp, 512)
-      IF ioerrn <> %80 THEN
-        IF ioerrn = %C9 THEN
-          IF bufn = 0 THEN
-            eofcnt += 1
-            IF eofcnt < 3 THEN
-              c := %7F
-              RETURN
-            ELSE
-              puts(2, #errmsg[0], 8)
-              abort
-            FI
-          FI
-        ELSE
-          fatal(2)
-        FI
-      FI
-    FI
-    c := bufp^
-    bufp := INC bufp
-    bufn -= 1
-  END getc
-
-  ! Opens the unit lu with name and mode: "FILE NOT FOUND" and abort when it is not there; fatal error 1 for any
-    other error (%82 is accepted for the units 7, 8, 9). !
-  fopen PROCEDURE (lu BYTE, name ^BYTE, mode BYTE)
+  diskeror PROCEDURE (lu BYTE, RCODE BYTE, code BYTE)
   ENTRY
     iolun := lu
-    ioerrn := OPEN(lu, name, mode)
-    IF ioerrn
-      CASE %80 THEN
-      CASE %82 THEN
-        IF lu <> 7 ANDIF lu <> 8 ANDIF lu <> 9 THEN fatal(1) FI
-      CASE %C7 THEN
-        puts(2, #nfmsg[0], 17)
-        n := 0
-        p := name
-        DO
-          IF p^ = CR THEN EXIT FI
-          n += 1
-          p := INC p
-        OD
-        puts(2, name, n)
-        abort
+    ioerrn := RCODE
+    fatal(code)
+  END diskeror
+
+  openfile PROCEDURE (lu BYTE, name ^BYTE, mode BYTE, x WORD)
+  LOCAL
+    RCODE BYTE
+  ENTRY
+    RCODE := OPEN(lu, name, mode, x)
+    IF RCODE <> %80 THEN diskeror(lu, RCODE, 1) FI
+  END openfile
+
+  readfile PROCEDURE (lu BYTE, p ^BYTE, n WORD)
+  LOCAL
+    RCODE BYTE
+    RET_BYTE WORD
+  ENTRY
+    endofile := 0
+    RET_BYTE, RCODE := get(lu, p, n)
+    IF RCODE = %C9 THEN
+      endofile := TRUE
     ELSE
-      fatal(1)
+      IF RCODE <> %80 THEN diskeror(lu, RCODE, 2) FI
     FI
-  END fopen
+  END readfile
+
+  writefile PROCEDURE (lu BYTE, p ^BYTE, n WORD)
+  LOCAL
+    RCODE BYTE
+    RET_BYTE WORD
+  ENTRY
+    RET_BYTE, RCODE := put(lu, p, n)
+    IF RCODE <> %80 THEN diskeror(lu, RCODE, 3) FI
+  END writefile
+
+  seekfile PROCEDURE (lu BYTE, w WORD)
+  LOCAL
+    RCODE BYTE
+  ENTRY
+    RCODE := SEEK(lu, 0, w, 0)
+    IF RCODE
+    CASE %80 %C9 THEN
+    ELSE
+      diskeror(lu, RCODE, 4)
+    FI
+  END seekfile
+
+  putifilebyte PROCEDURE (c BYTE)
+  ENTRY
+    ifilebuf[ifilecount] := c
+    ifilecount += 1
+    IF ifilecount = %100 THEN
+      writefile(7, #ifilebuf[0], %100)
+      ifilecount := 0
+      ifileflg := TRUE
+    FI
+  END putifilebyte
+
+  putlfilebyte PROCEDURE (c BYTE)
+  ENTRY
+    lfilebuf[lfilecount] := c
+    lfilecount += 1
+    IF lfilecount = %80 THEN
+      writefile(5, #lfilebuf[0], %80)
+      lfilecount := 0
+    FI
+  END putlfilebyte
+
+  flushlfile PROCEDURE
+  ENTRY
+    writefile(5, #lfilebuf[0], lfilecount)
+  END flushlfile
+
+  getifilebyte PROCEDURE RETURNS (c BYTE)
+  ENTRY
+    IF ifilecount = %100 THEN
+      readfile(7, #ifilebuf[0], %100)
+      ifilecount := 0
+    FI
+    c := ifilebuf[ifilecount]
+    ifilecount += 1
+  END getifilebyte
+
+  getifileword PROCEDURE RETURNS (w WORD)
+  ENTRY
+    w := WORD getifilebyte * 256
+    w := WORD getifilebyte + w
+  END getifileword
 END files

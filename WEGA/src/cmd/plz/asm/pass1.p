@@ -315,7 +315,7 @@ GLOBAL
     c, r := put(lu, #s8k2[0], SIZEOF s8k2 - 2)
   END putsig
 
-  ! A dummy asminstruction of 4 bytes (record %16 0) after an error. !
+  ! A dummy instruction of 4 bytes (record %16 0) after an error. !
   dummyins PROCEDURE
   ENTRY
     advpc(4)

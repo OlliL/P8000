@@ -43,12 +43,12 @@ two runs of CASE tables is the start of the next module.
 | 0x47b0..0x51a8 | 0x5c8a..0x5e28 | scan.p (the scanner) | equal |
 | 0x51a8..0x5834 | 0x5e28..0x5e34 | symbols.p (the symbol table) | equal |
 | 0x5834..0x5af2 | 0x5e34..0x5ea2 | body.p (the frame of a module, statements) | equal |
-| 0x5af2..0x6468 | 0x5ea2..0x5f28 | instr.p (a line, an asminstruction and its operands) | equal |
+| 0x5af2..0x6468 | 0x5ea2..0x5f28 | instr.p (a line, an instruction and its operands) | equal |
 | 0x6468..0x6aee | 0x5f28..0x5f92 | output.p (the intermediate file, the errors, the stacks) | equal |
 | 0x6aee..0x7ae2 | 0x5f92..0x60f6 | expr.p (the expressions) | equal |
-| 0x7ae2..0x7d62 | - | offs.p (offsets in arrays and records, local symchunk) | equal |
+| 0x7ae2..0x7d62 | - | offs.p (offsets in arrays and records, local blocks) | equal |
 | 0x7d62..0x83c6 | 0x60f6..0x6168 | prim.p (the primaries of an expression) | equal |
-| 0x83c6..0x89cc | 0x6168..0x6240 | decl.p (names, constants, local symchunk) | equal |
+| 0x83c6..0x89cc | 0x6168..0x6240 | decl.p (names, constants, local blocks) | equal |
 | 0x89cc..0x98b4 | 0x6240..0x62b4 | types.p (declarations of data and procedures) | equal |
 | 0x98b4..0x9f5a | 0x62b4..0x6306 | inits.p (types, sections, initial values of scalars) | equal |
 | 0x9f5a..0xa44a | 0x6306..0x6352 | arrinit.p (initial values of strings and arrays) | equal |
@@ -70,27 +70,36 @@ Written so far (equal in as2 and asz2, compared with plzcmp; the data equal but 
 
 | Code | Data | Source | State |
 |---|---|---|---|
-| 0x2c6a..0x341e | 0x59f4..0x5f76 | p2main.p (the global data of pass 2, the main loop over the intermediate file) | equal |
-| 0x341e..0x373c | - | pass2b.p (pass2, the error iputeols, the jump opcodes) | equal |
-| 0x373c..0x47f0 | 0x5f76..0x6176 | opnd2.p (the operands, the open expressions) | equal |
-| 0x47f0..0x5efa | 0x6176..0x63de | enc2.p (the encoding of an asminstruction: bit fields, operands, the forms of optab) | equal |
-| 0x5efa..0x7682 (as2) | 0x63de..0x65ea | aout2.p (a.out output: object and relocation buffers, relocation records, symbol and segment tables, plineb) | equal |
-| 0x7682..0x7dc2 (as2) | 0x65ea..0x660e | list2.p (the files of pass 2 opened, the listing) | equal |
-| 0x7dc2..0x8108 (as2) | 0x660e..0x669a | io2.p (the I/O of pass 2: errors, get, put, seek, the intermediate file, the listing buffer) | equal |
-| 0x8108..0x8116 (as2) | 0x669a..0x6700 | ov2end.p (pass1 empty, the rest of the data) | equal |
-| 0x5efa..0x69f6 (asz2) | 0x63de..0x67ba | zobj2.p (zobj output: runs of bytes and words, relocation items, symbols, the head) | equal |
-| 0x69f6..0x712c (asz2) | 0x67ba..0x67de | listz.p (list2.p but inip2f: no relocation file) | equal |
-| 0x712c..0x7480 (asz2) | 0x67de..0x6900 | io2.p, ov2end.p as in as2 | equal |
+| 0x2c6a..0x2d5e | 0x59f4..0x5a16 | p2main.p (p2main, finishobj; the messages) | equal |
+| - | 0x5a16..0x5b8c | p2vars.p (data only: the global data of pass 2) | equal |
+| - | 0x5b8c..0x5eb8 | format.p (data only: the formats of the encoding) | equal |
+| 0x2d5e..0x362c | 0x5eb8..0x5f76 | pass2.p (the location counter, the errors of a line, the main loop over the intermediate file, pass2, the error lines) | equal |
+| 0x362c..0x3722 | - | p2jpr.p (the jump opcodes) | equal |
+| 0x3722..0x47f0 | 0x5f76..0x6176 | getops.p (the operands, the open expressions) | equal |
+| 0x47f0..0x5efa | 0x6176..0x63de | ofile.p (the encoding of an instruction: bit fields, operands, the forms of optab) | equal |
+| 0x5efa..0x7718 (as2) | 0x63de..0x65ea | sout.p (a.out output: object and relocation buffers, relocation records, symbol and segment tables, header; the files of pass 2 opened) | equal |
+| 0x5efa..0x6a82 (asz2) | 0x63de..0x67ba | zobj.p (zobj output: runs of bytes and words, relocation items, symbols, the head; the files opened) | equal |
+| 0x7718..0x7dc2 (as2) | 0x65ea..0x660e | listio.p (the listing) | equal |
+| 0x7dc2..0x8044 (as2) | 0x660e..0x669a | files.p (the I/O of pass 2: errors, get, put, seek, the intermediate file, the listing buffer) | equal |
+| 0x8044..0x8108 (as2) | - | cpuasm.p (small procedures the other modules call, some empty) | equal |
+| 0x8108..0x8116 (as2) | 0x669a..0x6700 | end.two.p (pass1 empty, the rest of the data) | equal |
+| 0x6a82..0x7480 (asz2) | 0x67ba..0x6900 | listio.p, files.p, cpuasm.p, end.two.p as in as2 | equal |
 
-The link of as2 (2026-12-13: the resident objects of /bin/as, then p2main.o .. ov2end.o) gives the text of /lib/as2 and the data of /lib/as2d but the 22 bytes of the
+The modules are those of u8as2 and u8asz2 (the U881 assembler of the cross package, built from the same sources; its
+file symbols give the module names and where each starts, the code at value + 0xf70): e.p2main, e.p2vars, e.format,
+e.pass2., e.p2jpr., e.getops, e.ofile., e.sout.o or e.zobj.o, e.listio, e.files., e.cpuasm, e.end.tw (nm keeps 8
+characters: end.two is a guess). The data of a module from its variables, the data-only modules p2vars and format
+where u8as2 has them (2026-12-13: the split checked by the link, all four files byte-identical).
+
+The link of as2 (2026-12-13: the resident objects of /bin/as, then p2main.o .. end.two.o) gives the text of /lib/as2 and the data of /lib/as2d but the 22 bytes of the
 version line (as2d has `COPYRIGHT by 87wega3.2 . 19`, /bin/as dots there; step 3.3). The text ends at 0x8116 and is
-filled with zeros to 0x8200 by ld. asz2 links the same way with zobj2.o and listz.o for aout2.o and list2.o: its text
+filled with zeros to 0x8200 by ld. asz2 links the same way with zobj.o for sout.o: its text
 equals /lib/asz2 to its end at 0x7480 (the original is filled with zeros to 0x7600, our ld to 0x7500), the data
-equal /lib/asz2d but the version line. The procedures of zobj2.p the other modules call carry the names of aout2.p.
+equal /lib/asz2d but the version line. The procedures of zobj.p the other modules call carry the names of sout.p.
 
 Names of procedures and variables not known yet are their addresses (pADDR, xADDR).
 
-oseek (aout2.p) computes the offset of the code behind the segment table as `ldb rl7,nextsect; xorb rh7,rh7;
+oseek (sout.p) computes the offset of the code behind the segment table as `ldb rl7,nextsect; xorb rh7,rh7;
 ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6; addb rl7,#%18`: the source is `WORD (16 * nextsect + %18)`, the constant
 first (`nextsect * 16` gives sllb; `WORD nextsect * WORD (BYTE 16)` gives `ld r6,#%0010`; `BYTE 16 * nextsect` loads
 the constant first).
@@ -99,7 +108,7 @@ the constant first).
 
 The names are ours (the binaries are stripped). PLZ/SYS puts `_` before a GLOBAL or EXTERNAL name; the PLZ/ASM modules
 write the `_` themselves where they meet a PLZ/SYS module. `_main` is the entry of start.s (called by the start-up), so
-the PLZ main of driver.p is pmain. Step 3.1b gives the variables names and the procedures plineb comments, module by
+the PLZ main of driver.p is pmain. Step 3.1b gives the variables names and the procedures header comments, module by
 module, each step checked by the Makefile build (cmp); DATA.md describes the data (the shared variables, the records,
 the intermediate file, the tokens). Names still of the form xADDR or pADDR are not known yet (their address).
 Many names come from u8as, the U881 assembler of the WEGA cross package built from the same sources (not stripped):

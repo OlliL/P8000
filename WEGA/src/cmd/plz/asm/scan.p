@@ -84,7 +84,7 @@ GLOBAL
   END nextch
 
   ! The symbol table is full: says so once (ovfdone) and skips the rest of the source to the end (%7F), counting
-    its iputeols. !
+    its lines. !
   symovf PROCEDURE
   LOCAL
     RCODE BYTE
@@ -230,7 +230,7 @@ GLOBAL
     FI
   END addch
 
-  ! Searches the token in an operator table (start code, stb0index, length per entry, then the entries): the code of
+  ! Searches the token in an operator table (start code, count, length per entry, then the entries): the code of
     the entry found, %FF when none. !
   oplookup PROCEDURE (t PB, x BYTE) RETURNS (k BYTE)
   LOCAL
@@ -309,7 +309,7 @@ GLOBAL
     OD
   END alnum
 
-  ! Skips the source up to the character c (counting iputeols); warning %C7 at the end of the source. !
+  ! Skips the source up to the character c (counting lines); warning %C7 at the end of the source. !
   skipto PROCEDURE (c BYTE)
   ENTRY
     DO
@@ -476,7 +476,7 @@ GLOBAL
   END gettok
 
   ! Makes the next token the current one (curid, typ, tok, sflags, tvalhi, slocation; lflags bit 0: a new line before
-    it), counts its iputeols into eols, gives a pending warning (tokwarn) and reads the next token. !
+    it), counts its lines into eols, gives a pending warning (tokwarn) and reads the next token. !
   advance PROCEDURE
   ENTRY
     curid := nextid

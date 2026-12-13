@@ -2,7 +2,7 @@
 # /lib/asz2, /lib/asz2d (zobj, -z); increment 170, steps 3.1 and 3.2. The modules in the order of the link: the start-up
 # of the Zilog programs (crt0.list: kind zilog), start.s, the overlay loader asov.c (ccv0z without -O), libc-v20.a, the
 # resident part (driver.p ... endres.s), then the overlay: of pass 1 (pass1.p ... ov1end.p) for /bin/as, of pass 2
-# (pass2.p ... ov2end.p) for the files of pass 2; README.md. ld -i (separate I and D) with the bss at 0x6d00 (-bb
+# (p2main.p ... end.two.p; the modules of u8as) for the files of pass 2; README.md. ld -i (separate I and D) with the bss at 0x6d00 (-bb
 # 0x6d00: behind the data of the overlays). Pass 2 is linked as an overlay (ld -O -i, entry _main) and split by
 # ovsplit (a tool of this build, not of WEGA) into the code file and the data file the loader reads; its resident data
 # take version2.s (the copyright line as in the data files).
@@ -25,13 +25,13 @@ LIBC = ../../../../lib/libc-v20.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 RES = start.o asov.o
-MODS = driver.o asplzio.o io.o version.o putnum.o symtab.o cmdline.o stack.o files.o optab.o longops.o asmain.o \
+MODS = driver.o asplzio.o io.o version.o putnum.o symtab.o cmdline.o stack.o cmdio.o optab.o longops.o asmain.o \
 	ovmain.o endres.o pass1.o jumps.o scan.o symbols.o body.o instr.o output.o expr.o offs.o prim.o decl.o types.o \
 	inits.o arrinit.o ctrl.o ov1end.o
-RES2 = driver.o asplzio.o io.o version2.o putnum.o symtab.o cmdline.o stack.o files.o optab.o longops.o asmain.o \
-	ovmain.o endres.o pass2.o pass2b.o opnd2.o enc2.o
-AOUT2 = aout2.o list2.o io2.o ov2end.o
-ZOBJ2 = zobj2.o listz.o io2.o ov2end.o
+RES2 = driver.o asplzio.o io.o version2.o putnum.o symtab.o cmdline.o stack.o cmdio.o optab.o longops.o asmain.o \
+	ovmain.o endres.o p2main.o p2vars.o format.o pass2.o p2jpr.o getops.o ofile.o
+AOUT2 = sout.o listio.o files.o cpuasm.o end.two.o
+ZOBJ2 = zobj.o listio.o files.o cpuasm.o end.two.o
 
 all: build/as
 
@@ -89,8 +89,8 @@ putnum.o: ../putnum.p
 	cp ../putnum.p . ; $(PLZDRV) -c putnum.p
 cmdline.o: ../cmdline.p
 	cp ../cmdline.p . ; $(PLZDRV) -c cmdline.p
-files.o: ../files.p
-	cp ../files.p . ; $(PLZDRV) -c files.p
+cmdio.o: ../cmdio.p
+	cp ../cmdio.p . ; $(PLZDRV) -c cmdio.p
 longops.o: ../longops.p
 	cp ../longops.p . ; $(PLZDRV) -c longops.p
 asmain.o: ../asmain.p
@@ -129,26 +129,32 @@ ctrl.o: ../ctrl.p
 	cp ../ctrl.p . ; $(PLZDRV) -c ctrl.p
 ov1end.o: ../ov1end.p
 	cp ../ov1end.p . ; $(PLZDRV) -c ov1end.p
+p2main.o: ../p2main.p
+	cp ../p2main.p . ; $(PLZDRV) -c p2main.p
+p2vars.o: ../p2vars.p
+	cp ../p2vars.p . ; $(PLZDRV) -c p2vars.p
+format.o: ../format.p
+	cp ../format.p . ; $(PLZDRV) -c format.p
 pass2.o: ../pass2.p
 	cp ../pass2.p . ; $(PLZDRV) -c pass2.p
-pass2b.o: ../pass2b.p
-	cp ../pass2b.p . ; $(PLZDRV) -c pass2b.p
-opnd2.o: ../opnd2.p
-	cp ../opnd2.p . ; $(PLZDRV) -c opnd2.p
-enc2.o: ../enc2.p
-	cp ../enc2.p . ; $(PLZDRV) -c enc2.p
-aout2.o: ../aout2.p
-	cp ../aout2.p . ; $(PLZDRV) -c aout2.p
-list2.o: ../list2.p
-	cp ../list2.p . ; $(PLZDRV) -c list2.p
-io2.o: ../io2.p
-	cp ../io2.p . ; $(PLZDRV) -c io2.p
-ov2end.o: ../ov2end.p
-	cp ../ov2end.p . ; $(PLZDRV) -c ov2end.p
-zobj2.o: ../zobj2.p
-	cp ../zobj2.p . ; $(PLZDRV) -c zobj2.p
-listz.o: ../listz.p
-	cp ../listz.p . ; $(PLZDRV) -c listz.p
+p2jpr.o: ../p2jpr.p
+	cp ../p2jpr.p . ; $(PLZDRV) -c p2jpr.p
+getops.o: ../getops.p
+	cp ../getops.p . ; $(PLZDRV) -c getops.p
+ofile.o: ../ofile.p
+	cp ../ofile.p . ; $(PLZDRV) -c ofile.p
+sout.o: ../sout.p
+	cp ../sout.p . ; $(PLZDRV) -c sout.p
+listio.o: ../listio.p
+	cp ../listio.p . ; $(PLZDRV) -c listio.p
+files.o: ../files.p
+	cp ../files.p . ; $(PLZDRV) -c files.p
+cpuasm.o: ../cpuasm.p
+	cp ../cpuasm.p . ; $(PLZDRV) -c cpuasm.p
+end.two.o: ../end.two.p
+	cp ../end.two.p . ; $(PLZDRV) -c end.two.p
+zobj.o: ../zobj.p
+	cp ../zobj.p . ; $(PLZDRV) -c zobj.p
 
 # PLZ/ASM
 start.o: ../start.s
@@ -157,8 +163,6 @@ io.o: ../io.s
 	$(AS) -u -o io.o ../io.s
 version.o: ../version.s
 	$(AS) -u -o version.o ../version.s
-version2.o: ../version2.s
-	$(AS) -u -o version2.o ../version2.s
 symtab.o: ../symtab.s
 	$(AS) -u -o symtab.o ../symtab.s
 stack.o: ../stack.s
@@ -167,6 +171,8 @@ optab.o: ../optab.s
 	$(AS) -u -o optab.o ../optab.s
 endres.o: ../endres.s
 	$(AS) -u -o endres.o ../endres.s
+version2.o: ../version2.s
+	$(AS) -u -o version2.o ../version2.s
 
 FORCE:
 

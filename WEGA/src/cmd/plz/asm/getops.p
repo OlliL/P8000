@@ -1,8 +1,8 @@
-! opnd2.p: /lib/as2 and /lib/asz2 0x373c..0x47f0 (PLZ/SYS), the third module of the overlay of pass 2, with its data
-  0x5f76..0x6176: the operands of an asminstruction read from the intermediate file (gettag, getoperand) and the expressions
-  pass 1 left open, computed on a stack of longs (alloperators, logoperators, abop, twoopex). !
+! getops.p: /lib/as2 and /lib/asz2 0x3722..0x47f0 (PLZ/SYS), module getops of the overlay of pass 2 (u8as: e.getops),
+  with its data 0x5f76..0x6176: the operands of an instruction read from the intermediate file (gettag, getoperand)
+  and the expressions pass 1 left open, computed on a stack of longs (alloperators, logoperators, abop, twoopex) !
 
-opnd2 MODULE
+getops MODULE
 
 CONSTANT
   TRUE := %FF
@@ -40,7 +40,6 @@ EXTERNAL
   lge PROCEDURE (PLW PLW) RETURNS (BYTE)
   lle PROCEDURE (PLW PLW) RETURNS (BYTE)
   saverror PROCEDURE (BYTE)
-  expressionerror PROCEDURE
   getifilebyte PROCEDURE RETURNS (BYTE)
   getifileword PROCEDURE RETURNS (WORD)
   symptr PSYM
@@ -69,6 +68,12 @@ GLOBAL
   exdisp WORD
 
 GLOBAL
+  expressionerror PROCEDURE
+  ENTRY
+    instrerrflg := TRUE
+    saverror(%6E)
+  END expressionerror
+
   findsymbol PROCEDURE (n WORD) RETURNS (p PSYM)
   ENTRY
     p := symaddr(n)
@@ -503,4 +508,4 @@ GLOBAL
       operandtype[k] := gettag(itag, #offsetpart[k])
     FI
   END getoperand
-END opnd2
+END getops

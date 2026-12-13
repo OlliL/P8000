@@ -1,6 +1,6 @@
 ! expr.p: /bin/as 0x6aee..0x7ae2 (PLZ/SYS), the eighth module of the overlay of pass 1, with its selects
   0x5f92..0x60f6: the expressions. The parser (oprexpr, relation, sum, term and primary for a primary) writes the
-  expression in postfix into the buffer of the asminstruction; evalexpr reads it back and computes it on the stacks of
+  expression in postfix into the buffer of the instruction; evalexpr reads it back and computes it on the stacks of
   output.p (reduce: constants, relocatable and external values; execop with the LONG operations of longops.p).
   Names are ours (3.1b), the data: DATA.md. !
 
@@ -197,7 +197,7 @@ GLOBAL
     FI
   END topisrel
 
-  ! Applies the operator at inptr when the right operand is a constant (type 0): oprexpr operators, constant op
+  ! Applies the operator at inptr when the right operand is a constant (type 0): unary operators, constant op
     constant, symbol or relocatable plus or minus a constant (type 1). !
   topisnum PROCEDURE
   LOCAL

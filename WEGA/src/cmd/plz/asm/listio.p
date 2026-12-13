@@ -1,9 +1,9 @@
-! list2.p: /lib/as2 0x7682..0x7dc2 (PLZ/SYS), the sixth module of the overlay of pass 2 of as2, with its data
-  0x65ea..0x660e: the files of pass 2 opened (inip2f), the listing: a character (listch), hex bytes and words, the
-  line number, new iputeols and pages, the source iputeols copied from unit 4 (listline), the columns of the address and of
-  the object code (putlist and the callers putlistbyte, putlistword, putlistlong). !
+! listio.p: /lib/as2 0x7718..0x7dc2, /lib/asz2 0x6a82..0x712c (PLZ/SYS), module listio of the overlay of pass 2 (u8as:
+  e.listio), with its data 0x65ea..0x660e (as2): the listing: a character (listch), hex bytes and words, the line
+  number, new lines and pages, the source lines copied from unit 4 (listline), the columns of the address and of the
+  object code (putlist and the callers putlistbyte, putlistword, putlistlong). !
 
-list2 MODULE
+listio MODULE
 
 CONSTANT
   CR := %0D
@@ -11,29 +11,19 @@ CONSTANT
   FALSE := 0
 
 EXTERNAL
-  fopen PROCEDURE (BYTE ^BYTE WORD)
-  SEEK PROCEDURE (BYTE WORD WORD BYTE) RETURNS (BYTE)
   get PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
   putch PROCEDURE (BYTE BYTE)
   convert PROCEDURE (WORD BYTE) RETURNS (^BYTE BYTE)
   zero PROCEDURE RETURNS (WORD)
   dummy2 PROCEDURE
   outputerrpc PROCEDURE (BYTE WORD)
-  ofilerr PROCEDURE (BYTE)
-  readfile PROCEDURE (BYTE ^BYTE WORD)
   putlfilebyte PROCEDURE (BYTE)
   diskeror PROCEDURE (BYTE BYTE)
   secwarntest PROCEDURE
   outputsec PROCEDURE
   plineb ARRAY [48 BYTE]
-  lstfnb ARRAY [71 BYTE]
-  objfnb ARRAY [73 BYTE]
-  relfnb ARRAY [71 BYTE]
-  ifilebuf ARRAY [256 BYTE]
-  ifileflg BYTE
   mlist BYTE
   print BYTE
-  obj BYTE
   errorbuffer ARRAY [20 BYTE]
   errpcbuffer ARRAY [20 WORD]
   errcount BYTE
@@ -61,18 +51,6 @@ GLOBAL
   x65ee WORD
 
 GLOBAL
-  inip2f PROCEDURE
-  ENTRY
-    IF mlist = TRUE THEN fopen(5, #lstfnb[0], 1) FI
-    IF obj = TRUE THEN fopen(6, #objfnb[0], 1) FI
-    fopen(8, #relfnb[0], 1)
-    IF ifileflg = TRUE THEN
-      IF SEEK(7, 0, 0, 0) <> %80 THEN ofilerr(%0E) FI
-      readfile(7, #ifilebuf[0], %100)
-    FI
-    IF SEEK(4, 0, 0, 0) <> %80 THEN ofilerr(%0C) FI
-  END inip2f
-
   listch PROCEDURE (c BYTE)
   ENTRY
     IF listflag = TRUE THEN
@@ -339,4 +317,4 @@ GLOBAL
     IF initcount > 0 THEN nextline FI
     newline := TRUE
   END dumpinit
-END list2
+END listio

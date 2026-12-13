@@ -1,8 +1,8 @@
-! enc2.p: /lib/as2 and /lib/asz2 0x47f0..0x5efa (PLZ/SYS), the fourth module of the overlay of pass 2, with its data
-  0x6176..0x63de: the encoding of an asminstruction: its word built from bit fields (collectbits, collectopcode), the operands by
-  their kind (p4ca2, p518c, getwordfield, p5398), the forms of optab (p5664), the code of a line (translateinstr). !
+! ofile.p: /lib/as2 and /lib/asz2 0x47f0..0x5efa (PLZ/SYS), module ofile of the overlay of pass 2 (u8as: e.ofile.),
+  with its data 0x6176..0x63de: the encoding of an instruction: its word built from bit fields (collectbits,
+  collectopcode), the operands by their kind, the forms of optab, the code of a line (translateinstr) !
 
-enc2 MODULE
+ofile MODULE
 
 CONSTANT
   TRUE := %FF
@@ -704,4 +704,4 @@ GLOBAL
     OD
     assembleinstr
   END translateinstr
-END enc2
+END ofile

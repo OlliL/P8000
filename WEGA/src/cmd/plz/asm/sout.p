@@ -1,9 +1,10 @@
-! aout2.p: /lib/as2 0x5efa..0x7682 (PLZ/SYS), the fifth module of the overlay of pass 2 of as2, with its data
-  0x63de..0x65ea: the output in a.out: the object buffer (unit 6) and the relocation buffer (unit 8), the
-  relocation records, the positions in the object file (SEEK), the symbol table (entries of 14 bytes), the
-  segment table and the plineb (E607 segmented, E711 not), the relocation file copied behind the code. !
+! sout.p: /lib/as2 0x5efa..0x7718 (PLZ/SYS), module sout of the overlay of pass 2 of as2 (u8as: e.sout), with its data
+  0x63de..0x65ea: the output in a.out: the object buffer (unit 6) and the relocation buffer (unit 8), the relocation
+  records, the positions in the object file (SEEK), the symbol table (entries of 14 bytes), the segment table and the
+  header (E607 segmented, E711 not), the relocation file copied behind the code; the files of pass 2 opened
+  (inip2f). !
 
-aout2 MODULE
+sout MODULE
 
 CONSTANT
   TRUE := %FF
@@ -51,6 +52,13 @@ EXTERNAL
   objbuffer ARRAY [128 BYTE]
   currentsection BYTE
   objcount WORD
+  fopen PROCEDURE (BYTE ^BYTE WORD)
+  lstfnb ARRAY [71 BYTE]
+  objfnb ARRAY [73 BYTE]
+  relfnb ARRAY [71 BYTE]
+  ifilebuf ARRAY [256 BYTE]
+  ifileflg BYTE
+  mlist BYTE
 
 GLOBAL
   barrptr PNR
@@ -783,4 +791,16 @@ GLOBAL
     rseek(5, %FF)
     p75ac
   END oputendmod
-END aout2
+
+  inip2f PROCEDURE
+  ENTRY
+    IF mlist = TRUE THEN fopen(5, #lstfnb[0], 1) FI
+    IF obj = TRUE THEN fopen(6, #objfnb[0], 1) FI
+    fopen(8, #relfnb[0], 1)
+    IF ifileflg = TRUE THEN
+      IF SEEK(7, 0, 0, 0) <> %80 THEN ofilerr(%0E) FI
+      readfile(7, #ifilebuf[0], %100)
+    FI
+    IF SEEK(4, 0, 0, 0) <> %80 THEN ofilerr(%0C) FI
+  END inip2f
+END sout

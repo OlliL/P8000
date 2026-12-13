@@ -1,5 +1,5 @@
 ! instr.p: /bin/as 0x5af2..0x6468 (PLZ/SYS), the sixth module of the overlay of pass 1, with its data 0x5ea2..0x5f28:
-  a line of the source (line: a label, a directive, an asminstruction) and an asminstruction with its operands (oper,
+  a line of the source (line: a label, a directive, an instruction) and an instruction with its operands (oper,
   operand, address, makemode), its form looked up in optab by the classes of the operands (matchop, findop, emitop).
   Names are ours (3.1b), the data: DATA.md. !
 
@@ -113,8 +113,8 @@ GLOBAL
     IF oprbuf[n] = 0 THEN r := 1 FI
   END matchop
 
-  ! The optab entry of the asminstruction t whose form matches the operands (its entries: vlo the first, vhi the
-    stb0index); 0 when none. !
+  ! The optab entry of the instruction t whose form matches the operands (its entries: vlo the first, vhi the
+    count); 0 when none. !
   findop PROCEDURE (t WORD) RETURNS (r WORD)
   LOCAL
     i WORD
@@ -144,7 +144,7 @@ GLOBAL
     OD
   END findop
 
-  ! Writes the asminstruction t: the length of its class (2 more for a direct address when segmented, not for a short
+  ! Writes the instruction t: the length of its class (2 more for a direct address when segmented, not for a short
     segment address), the extra byte (xbyte) when it has one, the address record and record %16 with the optab
     index, then opbuffer. Error %5B and a dummy of 4 bytes when no form matches. !
   emitop PROCEDURE (t WORD)
@@ -220,7 +220,7 @@ GLOBAL
     lastlabelid := n
   END deflabel
 
-  ! A list of makemode (kind %65) ORed into one byte (%20 and the byte into opbuffer); error %5C when one repeats. !
+  ! A list of flags (kind %65) ORed into one byte (%20 and the byte into opbuffer); error %5C when one repeats. !
   makemode PROCEDURE
   LOCAL
     f BYTE
@@ -303,7 +303,7 @@ GLOBAL
     FI
   END address
 
-  ! One operand into oprbuf (its class) and opbuffer (its value): # immediate, register pairs and makemode, @ indirect,
+  ! One operand into oprbuf (its class) and opbuffer (its value): # immediate, register pairs and flags, @ indirect,
     condition codes (condcode), registers, an expression or a direct address (%52), addr(reg) (%43). Returns 0
     when the operand is wrong. !
   oper PROCEDURE RETURNS (r BYTE)
@@ -417,7 +417,7 @@ GLOBAL
     FI
   END oper
 
-  ! An asminstruction: its operands (sflags is their number; kind %5E has an extra byte in grp), then emitop. !
+  ! An instruction: its operands (sflags is their number; kind %5E has an extra byte in grp), then emitop. !
   asminstruction PROCEDURE
   LOCAL
     n BYTE
@@ -443,7 +443,7 @@ GLOBAL
     emitop(t)
   END asminstruction
 
-  ! One line of the source: a label (name:), DO, IF, EXIT, REPEAT, JPR/CALLR (jmpop), an asminstruction, a directive,
+  ! One line of the source: a label (name:), DO, IF, EXIT, REPEAT, JPR/CALLR (jmpop), an instruction, a directive,
     a data line (BVAL, WVAL, LVAL); warning %5B for anything else. seencode after the first. !
   line PROCEDURE
   LOCAL

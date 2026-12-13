@@ -1,6 +1,6 @@
 ! ctrl.p: /bin/as 0xa44a..0xb552 (PLZ/SYS), the fifteenth module of the overlay of pass 1, with its data
   0x6352..0x6472: the directives (directive: SECTION, ORG, the listing switches, conditional assembly with its
-  symchunk, CODE/DATA) and the structured statements of PLZ/ASM (IF/ELSE/FI with the condition codes, DO/OD, EXIT,
+  blocks, CODE/DATA) and the structured statements of PLZ/ASM (IF/ELSE/FI with the condition codes, DO/OD, EXIT,
   REPEAT) with their generated labels (makelabel, locate). Names are ours (3.1b), the data: DATA.md. !
 
 ctrl MODULE

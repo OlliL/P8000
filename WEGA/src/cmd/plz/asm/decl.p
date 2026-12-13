@@ -116,7 +116,7 @@ GLOBAL
     FI
   END isdef
 
-  ! The symbol a declaration of n in the sflag m (%10 GLOBAL, 8 EXTERNAL, %80 INTERNAL) takes: aliases followed; a
+  ! The symbol a declaration of n in the scope m (%10 GLOBAL, 8 EXTERNAL, %80 INTERNAL) takes: aliases followed; a
     name defined before gets a fresh symbol (warning %63), except an external declared again, whose old size is
     kept in recs. !
   mchecksame PROCEDURE (n WORD, m BYTE) RETURNS (r WORD)
@@ -162,7 +162,7 @@ GLOBAL
     FI
   END mchecksame
 
-  ! Inside LOCAL: a name declared outside is addlocal (attr %40) and the token becomes a new symbol of that name. !
+  ! Inside LOCAL: a name declared outside is hidden (attr %40) and the token becomes a new symbol of that name. !
   addlocal PROCEDURE
   ENTRY
     IF localdecl <> 0 THEN
@@ -181,7 +181,7 @@ GLOBAL
     FI
   END addlocal
 
-  ! A list of names to idalloc (sflag m): each is dereferenced and marked; returns the list, linked by vlo in the
+  ! A list of names to declare (scope m): each is dereferenced and marked; returns the list, linked by vlo in the
     source order (newnames set). Error %64 for a number or string. !
   names PROCEDURE (m BYTE) RETURNS (r WORD)
   LOCAL

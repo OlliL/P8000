@@ -766,7 +766,7 @@ GLOBAL
   END jmpcond
 
   ! JPR and CALLR (op %DA, %DB), the instructions whose size the assembler chooses: an optional condition code
-    (not for CALLR), then the target; error %5C (and a dummy asminstruction) for a wrong operand. !
+    (not for CALLR), then the target; error %5C (and a dummy instruction) for a wrong operand. !
   jmpop PROCEDURE (op BYTE)
   LOCAL
     f BYTE

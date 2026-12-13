@@ -1,8 +1,8 @@
-! p2main.p: /lib/as2 and /lib/asz2 0x2c6a..0x373c (PLZ/SYS), the first module of the overlay of pass 2, with the
-  global data of pass 2 0x59f4..0x5f76: p2main (the order of pass 2, the summary of the errors), finishobj (the rest of
-  the object buffer), the main loop over the records of the intermediate file, the error iputeols of the listing. !
+! pass2.p: /lib/as2 and /lib/asz2 0x2d5e..0x362c (PLZ/SYS), module pass2 of the overlay of pass 2 (u8as: e.pass2.),
+  with its data 0x5eb8..0x5f76: the location counter, the errors of a line, the main loop over the records of the
+  intermediate file (translate, pass2), the error lines of the listing (outputerrpc) !
 
-p2main MODULE
+pass2 MODULE
 
 CONSTANT
   CR := %0D
@@ -18,18 +18,10 @@ TYPE
   PREC ^REC
 
 EXTERNAL
-  PUTSEQ PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
-  put PROCEDURE (BYTE ^BYTE WORD) RETURNS (WORD BYTE)
-  putdec3 PROCEDURE (WORD ^BYTE)
-  quit PROCEDURE (WORD)
-  closeall PROCEDURE
   zero PROCEDURE RETURNS (WORD)
   putch PROCEDURE (BYTE BYTE)
   putdec PROCEDURE (BYTE INTEGER)
   puthex PROCEDURE (BYTE WORD)
-  symaddr PROCEDURE (WORD) RETURNS (PSYM)
-  inip2f PROCEDURE
-  listinit PROCEDURE
   listerrors PROCEDURE
   oputlocnt PROCEDURE (BYTE WORD)
   listlocntr PROCEDURE
@@ -64,88 +56,40 @@ EXTERNAL
   flushlfile PROCEDURE
   listdecword PROCEDURE (WORD BYTE)
   listword PROCEDURE (WORD)
-  pass2 PROCEDURE
   transjprinst PROCEDURE RETURNS (WORD)
   plineb ARRAY [48 BYTE]
   ERRCNT WORD
   ifilecount WORD
   mlist BYTE
-  longtable ARRAY [4 BYTE]
-  ovfflag WORD
   pcprnt BYTE
   print BYTE
-  RCODE BYTE
-  RET_BYTE WORD
   sectab ARRAY [15 SECT]
-  shorttable ARRAY [4 BYTE]
-  verbose BYTE
-
-GLOBAL
-  ovbase WORD := %8E38
-  x59f6 ARRAY [* BYTE] := 'Assembly complete%R'
-  x5a08 ARRAY [* BYTE] := '%R'
-  x5a09 ARRAY [* BYTE] := '   0 error'
-  x5a13 ARRAY [* BYTE] := 's%R%00'
-  objbuffer ARRAY [128 BYTE]
-  currentsection BYTE := 1
-  currentarea BYTE := 1
-  secwarn WORD
   objcount WORD
+  locntr WORD
+  listcol BYTE
+  errflg BYTE
+  instrerrflg BYTE
+  listflag BYTE
+  lastline BYTE
+  readiline BYTE
+  currentsection BYTE
+  currentarea BYTE
   errorbuffer ARRAY [20 BYTE]
   errpcbuffer ARRAY [20 WORD]
   errcount BYTE
-  instrerrflg BYTE
-  errflg BYTE
-  experr BYTE
   endseg BYTE
-  endofile BYTE
-  locntr WORD
-  list ARRAY [4 BYTE] := [%FF 0 0 %4F]
-  initcount BYTE
   initlimit BYTE
-  x5ae6 WORD
-  listcol BYTE
-  x5ae9 BYTE
-  newline BYTE := TRUE
-  x5aeb BYTE
-  stmtnum WORD := 1
-  stmtcol BYTE := %13
-  bitcount BYTE := %0F
-  sequencecount BYTE := 1
+  newline BYTE
+  stmtcol BYTE
   ttyflag BYTE
-  listflag BYTE := TRUE
   bexflag BYTE
   onelineflag BYTE
   onelncount BYTE
   pageflag BYTE
   repflag BYTE
-  lastline BYTE
-  readiline BYTE
   offsetpart ARRAY [10 REC]
-  operandtype ARRAY [6 BYTE]
-  x5b8c ARRAY [812 BYTE] := [0 0 0 0 0 1 %10 %0F 0 0 1 %0A %0F %24 0 1 %11 %0F %24 0 1 %0A %0F %21 0 1 %0A %0F %1E %1E 1 %0A %0F %27 0 1 %0F
-    %10 0 0 1 %0A %10 %23 0 1 %10 %11 %23 0 1 %0F %40 0 0 1 %0A %40 %23 0 1 %10 %41 %23 0 1 %0F %16 0 0 1 %0A %16
-    %23 0 1 %10 %17 %23 0 1 %0F 3 0 0 1 %3B 3 0 0 1 %3C 3 0 0 1 %3D 3 0 0 1 %0A 3 %23 0 1 %10 3 %23 0 1 %0F 3 %21 0
-    1 %0F 3 %1E %1E 1 %0F 3 %27 0 1 %0A 3 %23 %21 1 %0A 3 %23 %FF %1E %1E 0 0 0 1 %0A 3 %23 %27 1 %10 3 %23 %22 1
-    %10 3 %23 %FF %1F %1F 0 0 0 1 %10 3 %23 %28 2 %0F %1E 0 0 2 %29 0 0 0 2 %0F 5 %31 0 1 %1D 0 0 0 1 %10 3 %0A %FF
-    %0F %0A %17 0 0 1 %0A 3 %0A %FF %0F %0A %17 %24 0 1 %11 3 %0A %FF %0F %0A %18 %24 0 1 %0F 3 %0A %FF %10 %0A %17
-    0 0 1 %0A 3 %0A %FF %10 %0A %17 %23 0 1 %10 3 %0A %FF %11 %0A %18 %23 0 1 %0F 3 %0A %FF %10 %1B 0 0 0 1 %0F 3
-    %3F 0 1 %0F 3 %2E 0 1 %0F 3 %2F 0 1 %0F 3 %30 0 1 %0F 3 %1C %1C 1 %0F 3 %35 0 1 %0F 3 %36 0 1 %0F 3 %37 0 1 %0A
-    %10 %0A %FF %0F %1B 0 0 0 1 %0A %42 %0A %FF %0F %1B 0 0 0 1 %0A %0F %21 0 1 %10 %0F %22 0 1 %0A %10 %20 0 1 %0F
-    %11 %21 0 1 %10 %0F %0A %FF %11 %1B 0 0 0 1 %0F %11 %0A %FF %10 %1B 0 0 0 1 %0A %0F 0 0 9 0 0 0 0 1 %0A %38 5
-    %2A 1 %0A %38 5 %3E 1 %10 3 %0A %FF %11 %0F %12 0 0 1 %0F 3 %0A %FF %11 %10 %0A 0 0 1 %10 3 %0A %FF %11 %0F 4 0
-    0 1 %0F 3 %21 0 1 %10 3 %20 0 1 %11 %10 %23 0 1 %0F %11 %24 0 1 %0F %0A %24 0 1 %0F 7 %33 %38 1 %0F 7 %38 %38 1
-    %0F 5 %2D 0 1 %10 5 %2B 0 1 %10 3 0 0 1 %0A 3 0 0 1 %0F 3 %0A %FF %11 %10 %0C 0 0 %43 %10 %47 7 %FF %4B %11 2
-    %0A 0 %43 %0F %47 7 %FF %3A %10 2 %0A 0 %44 %10 %48 7 %FF %4B %11 2 %12 0 %44 %0F %48 7 %FF %3A %10 2 %11 0 %44
-    %0F %48 7 %FF %3A %10 2 %19 0 %45 %11 %47 7 %FF %4B %10 2 %12 0 %45 %10 %47 7 %FF %3A %0F 2 %11 0 %45 %10 %47 7
-    %FF %3A %0F 2 %19 0 %46 %0A %47 7 %FF %4B %10 2 %12 %FF %25 0 0 0 0 %46 %0A %47 7 %FF %3A %0F 2 %11 %FF %24 0 0
-    0 0 %46 %0A %47 7 %FF %3A %0F 2 %19 %FF %24 0 0 0 0 %46 %12 %47 7 %FF %4B %10 2 %13 %FF %25 0 0 0 0 %46 %11 %47
-    7 %FF %3A %0F 2 %12 %FF %24 0 0 0 0 %46 %11 %47 7 %FF %3A %0F 2 %1A %FF %24 0 0 0 0 %44 %10 %49 7 %FF %3A %0F 2
-    %11 0 %44 %10 %49 7 %FF %3A %0F 2 %19 0 %45 %0F %4A 7 %FF %3A %10 2 %11 0 %45 %0F %4A 7 %FF %3A %10 2 %19 0 %46
-    %0A %4A 7 %FF %3A %10 2 %11 %FF %23 0 0 0 0 %46 %0A %4A 7 %FF %3A %10 2 %19 %FF %23 0 0 0 0 %46 %10 %4A 7 %FF
-    %3A %11 2 %12 %FF %23 0 0 0 0 %46 %10 %4A 7 %FF %3A %11 2 %1A %FF %23 0 0 0 0 %43 %0F %47 7 %FF %3A %0A 2 %0A 0
-    %43 %0F %49 7 %FF %3A %0A 2 %0A 0 %43 %0F %49 7 %FF %3A %10 2 %0A 0 %43 %10 %49 7 %FF %4B %11 2 %0A 0 %43 %0F
-    %49 7 %FF %3A %10 2 %0A 0 %43 %0A %47 7 %FF %3A %15 2 %14 0 %43 %0D %47 7 %FF %3A %15 2 %14 0 0 0]
+
+GLOBAL
   x5eb8 PREC
   x5eba WORD
   x5ebc WORD
@@ -165,29 +109,6 @@ GLOBAL
   x5ef7 ARRAY [* BYTE] := '             **** ERROR '
 
 GLOBAL
-  p2main PROCEDURE
-  ENTRY
-    inip2f
-    listinit
-    pass2
-    listerrors
-    putdec3(ERRCNT, #x5a09[0])
-    IF ERRCNT = 1 THEN x5a13[0] := ' ' FI
-    IF verbose <> 0 ORIF ERRCNT <> 0 THEN RET_BYTE, RCODE := PUTSEQ(2, #x5a08[0], 13) FI
-    IF verbose <> 0 THEN RET_BYTE, RCODE := PUTSEQ(2, #x59f6[0], 18) FI
-    IF mlist <> 0 THEN
-      RET_BYTE, RCODE := PUTSEQ(5, #x5a08[0], 13)
-      RET_BYTE, RCODE := PUTSEQ(5, #x59f6[0], 18)
-    FI
-    closeall
-    quit(ERRCNT)
-  END p2main
-
-  finishobj PROCEDURE
-  ENTRY
-    IF UNIX <> 0 ORIF ovfflag <> 0 THEN RET_BYTE, RCODE := put(6, #objbuffer[0], objcount) FI
-  END finishobj
-
   outputlocntr PROCEDURE (k BYTE, w WORD)
   ENTRY
     IF x5ec2 <> 0 ORIF k <> addrmode ORIF w <> locntr THEN
@@ -424,4 +345,80 @@ GLOBAL
       FI
     OD
   END translate
-END p2main
+
+  pass2 PROCEDURE
+  ENTRY
+    ifilecount := 0
+    objcount := 0
+    IF mlist <> 0 ORIF print <> 0 THEN readiline := TRUE ELSE readiline := 0 FI
+    listcr(2)
+    x5ec4 := 0
+    DO
+      listch(plineb[x5ec4])
+      IF plineb[x5ec4] = CR THEN EXIT FI
+      x5ec4 += 1
+    OD
+    x5ec4 := 0
+    DO
+      listch(x5ec5[x5ec4])
+      x5ec4 += 1
+      IF x5ec4 = 42 THEN EXIT FI
+    OD
+    listcol := 0
+    oputmod
+    oputsyms
+    locntr := 0
+    savlocntr := 0
+    addrmode := 'R'
+    x5ec2 := TRUE
+    translate
+    flushlfile
+  END pass2
+
+  outputerrpc PROCEDURE (code BYTE, line WORD)
+  LOCAL
+    i BYTE
+    f BYTE
+  ENTRY
+    IF listflag = 0 THEN
+      listflag := TRUE
+      f := TRUE
+    ELSE
+      f := 0
+    FI
+    ERRCNT += 1
+    IF readiline = 0 THEN listline(%FFFF) FI
+    IF print = 0 ORIF f = TRUE THEN
+      i := 0
+      DO
+        IF i >= lastline THEN EXIT FI
+        putch(2, plineb[i])
+        IF f = TRUE THEN listch(plineb[i]) FI
+        i += 1
+      OD
+    FI
+    i := 0
+    DO
+      listch(x5ef7[i])
+      IF print = 0 THEN putch(2, x5ef7[i]) FI
+      i += 1
+      IF i = 24 THEN EXIT FI
+    OD
+    listdecword(WORD code, TRUE)
+    IF code = TRUE ORIF pcprnt <> 0 THEN
+      listch('/')
+      listword(line)
+    FI
+    IF print = 0 THEN
+      putdec(2, INTEGER code)
+      IF code = TRUE ORIF pcprnt <> 0 THEN
+        putch(2, '/')
+        puthex(2, line)
+      FI
+      putch(2, CR)
+    FI
+    listcr(1)
+    IF f = TRUE THEN listflag := 0 FI
+    errflg := 0
+  END outputerrpc
+END pass2

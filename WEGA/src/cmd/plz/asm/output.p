@@ -1,6 +1,6 @@
 ! output.p: /bin/as 0x6468..0x6aee (PLZ/SYS), the seventh module of the overlay of pass 1, with its data 0x5f28..0x5f92:
   the intermediate file of pass 1 (logical unit 7: iputbyte and the words, records and code addresses built on it),
-  the errors (error, eolerror: a record %1B and, with -t, the text on the terminal), the buffers of an asminstruction (putb,
+  the errors (error, eolerror: a record %1B and, with -t, the text on the terminal), the buffers of an instruction (putb,
   putc2) and the two stacks of the expressions (exprstack, relstack). Names are guesses; the shared data: DATA.md. !
 
 output MODULE
@@ -146,7 +146,7 @@ GLOBAL
     IF jprflag = 0 THEN outcw(%1C, lc) ELSE outcw(%2A, lc) FI
   END outpc
 
-  ! Writes the asminstruction buffer opbuffer (up to opbufptr) to the intermediate file. !
+  ! Writes the instruction buffer opbuffer (up to opbufptr) to the intermediate file. !
   flushb PROCEDURE
   LOCAL
     p PB
@@ -166,7 +166,7 @@ GLOBAL
     opbufptr := #opbuffer[0]
   END iputopr
 
-  ! Writes the pending new iputeols (eols) as record %15 and a word. !
+  ! Writes the pending new lines (eols) as record %15 and a word. !
   iputeols PROCEDURE
   ENTRY
     IF eols > 0 THEN
@@ -199,7 +199,7 @@ GLOBAL
     errout(code, n)
   END error
 
-  ! A warning: the pending iputeols first (iputeols), then the record as error does. !
+  ! A warning: the pending lines first (iputeols), then the record as error does. !
   eolerror PROCEDURE (code BYTE)
   LOCAL
     n WORD
@@ -209,7 +209,7 @@ GLOBAL
     errout(code, n)
   END eolerror
 
-  ! Appends a byte to the asminstruction buffer opbuffer; error %EC when it is full (once: noerror). !
+  ! Appends a byte to the instruction buffer opbuffer; error %EC when it is full (once: noerror). !
   putb PROCEDURE (c BYTE)
   ENTRY
     IF opbufptr > endopbuf THEN

@@ -72,7 +72,7 @@ GLOBAL
     OD
   END skip2
 
-  ! One statement of the module: GLOBAL, EXTERNAL, INTERNAL (decls with their sflag), CONSTANT, TYPE, a code line
+  ! One statement of the module: GLOBAL, EXTERNAL, INTERNAL (decls with their scope), CONSTANT, TYPE, a code line
     outside a procedure (warning %3E), a data line, a directive. !
   stmt PROCEDURE
   ENTRY

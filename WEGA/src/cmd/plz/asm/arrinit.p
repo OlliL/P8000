@@ -117,7 +117,7 @@ GLOBAL
     IF initmode = 1 THEN ok := 0 FI
   END initscalar
 
-  ! A repeated value: record %40 with a stb0index (255 at most), the code and the expression; returns the stb0index left.
+  ! A repeated value: record %40 with a count (255 at most), the code and the expression; returns the count left.
     !
   putrep PROCEDURE (n WORD, code BYTE, size WORD) RETURNS (r WORD)
   LOCAL

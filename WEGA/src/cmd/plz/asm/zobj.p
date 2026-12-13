@@ -1,10 +1,10 @@
-! zobj2.p: /lib/asz2 0x5efa..0x69f6 (PLZ/SYS), the fifth module of the overlay of pass 2 of asz2, with its data
-  0x63de..0x67ba: the output in zobj (the object of the PLZ tools, -z): the object buffer (unit 6), runs of bytes
-  and of words (records A, space, exclamation mark), the relocation items (B, E, F G H I J, #, $, %, quote), the section, origin
-  and data records, the symbols and sections and the head of the module. The procedures the other modules call
-  carry the names of their counterparts in aout2.p. !
+! zobj.p: /lib/asz2 0x5efa..0x6a82 (PLZ/SYS), module zobj of the overlay of pass 2 of asz2 (u8asz2: e.zobj), with its
+  data 0x63de..0x67ba: the output in zobj (the object of the PLZ tools, -z): the object buffer (unit 6), runs of bytes
+  and of words (records A, space, exclamation mark), the relocation items (B, E, F G H I J, #, $, %, quote), the
+  section, origin and data records, the symbols and sections and the head of the module; the files of pass 2 opened
+  (inip2f: no relocation file). The procedures the other modules call carry the names of sout.p. !
 
-zobj2 MODULE
+zobj MODULE
 
 CONSTANT
   TRUE := %FF
@@ -32,6 +32,14 @@ EXTERNAL
   segmode BYTE
   objbuffer ARRAY [128 BYTE]
   objcount WORD
+  fopen PROCEDURE (BYTE ^BYTE BYTE)
+  SEEK PROCEDURE (BYTE WORD WORD BYTE) RETURNS (BYTE)
+  readfile PROCEDURE (BYTE ^BYTE WORD)
+  lstfnb ARRAY [71 BYTE]
+  objfnb ARRAY [73 BYTE]
+  ifilebuf ARRAY [256 BYTE]
+  ifileflg BYTE
+  mlist BYTE
 
 GLOBAL
   osymcnt WORD
@@ -436,4 +444,15 @@ GLOBAL
     pz6010(3)
     pz5efa(3)
   END oputendmod
-END zobj2
+
+  inip2f PROCEDURE
+  ENTRY
+    IF mlist = TRUE THEN fopen(5, #lstfnb[0], 1) FI
+    IF obj = TRUE THEN fopen(6, #objfnb[0], 1) FI
+    IF ifileflg = TRUE THEN
+      IF SEEK(7, 0, 0, 0) <> %80 THEN ofilerr(%0E) FI
+      readfile(7, #ifilebuf[0], %100)
+    FI
+    IF SEEK(4, 0, 0, 0) <> %80 THEN ofilerr(%0C) FI
+  END inip2f
+END zobj

@@ -93,7 +93,7 @@ GLOBAL
   END offset
 
   ! At the end of a local block: every local name (the list lastlocal, linked by vhi) is taken out of the hashtab (its
-    slot freed) and the outer symbol of that name, addlocal while the block was open, is visible again. !
+    slot freed) and the outer symbol of that name, hidden while the block was open, is visible again. !
   localdelete PROCEDURE
   LOCAL
     found WORD

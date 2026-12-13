@@ -1,5 +1,5 @@
 ! symbols.p: /bin/as 0x51a8..0x5834 (PLZ/SYS), the fourth module of the overlay of pass 1 (no data of its own but the
-  select of find, 0x5e28..0x5e34): the symbol table. The names hashtab into hashtab (2039 words, open addressing, rehash
+  select of find, 0x5e28..0x5e34): the symbol table. The names hash into hashtab (2039 words, open addressing, rehash
   steps on, 0 ends a search, 1 marks a freed slot); a record is 8 bytes and the name, in words from nextpos up to
   symtab_top, then in the symchunk the memory of achunk gives (newblk, grow, borrowsym). Names are ours (3.1b), the data: DATA.md. !
 
@@ -85,7 +85,7 @@ GLOBAL
     FI
   END borrowsym
 
-  ! The hashtab of a counted name: its characters (upper case, minus %DA) summed as words, modulo 2039. !
+  ! The hash of a counted name: its characters (upper case, minus %DA) summed as words, modulo 2039. !
   hashname PROCEDURE (s PB) RETURNS (h WORD)
   LOCAL
     n BYTE
@@ -122,7 +122,7 @@ GLOBAL
     r := 0
   END nohash
 
-  ! Enters the counted name s into the symbol space at nextpos with the hashtab slot h; error %E7 and symovf when the
+  ! Enters the counted name s into the symbol space at nextpos with the hash slot h; error %E7 and symovf when the
     space is full. Returns its index. !
   insert PROCEDURE (s PB, h WORD) RETURNS (r WORD)
   LOCAL
@@ -144,7 +144,7 @@ GLOBAL
     FI
   END insert
 
-  ! Whether the symbol n has the counted name s: a addlocal symbol (attr %40) does not match while sameflag is set; a
+  ! Whether the symbol n has the counted name s: a hidden symbol (attr %40) does not match while sameflag is set; a
     permanent symbol (below lastpsym) matches a name in lower case too. !
   same PROCEDURE (s PB, n WORD) RETURNS (r WORD)
   LOCAL
@@ -198,7 +198,7 @@ GLOBAL
     FI
   END same
 
-  ! Searches the counted name s in hashtab: found and the slot; else the slot to insert it (a freed one first); errors
+  ! Searches the counted name s in hashtab: found and the slot; else the slot to enter it (a freed one first); errors
     %F1, %E7 when the hashtab is full. !
   find PROCEDURE (s PB) RETURNS (found WORD, h WORD)
   LOCAL
