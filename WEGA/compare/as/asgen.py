@@ -254,8 +254,82 @@ def expr_cases():
 
 
 
+# group 5: structured statements and directives. IF with every condition, with and without ELSE; the select IF reg
+# CASE .. with byte, word and long registers and many and repeated values; DO with EXIT and REPEAT, FROM a label of an
+# outer loop; nesting to depth 60; the mistakes (a missing FI or OD, EXIT outside a loop, an unknown label); every
+# directive ($ABS, $REL, $SECTION, $SDEFAULT, $IF/$THEN/$ELSE/$FI, $LISTON/$LISTOFF, $PAGE, $EVEN, $CODE, $DATA, $BEX, $TTY,
+# $SEGMENTED, $NONSEGMENTED) in code and data; BVAL, WVAL, LVAL; numbered labels ($1).
+def stmt_cases():
+    step = 'step: as -u -l -o t.o t.s\n'
+    for seg in ('ns', 'ss'):
+        head = '$SEGMENTED\n' if seg != 'ns' else ''
+        for nm, ccs in (('ifcc', [c for c in CC if c not in ('f', 't')]), ('ifcc_ft', ['f', 't'])):
+            body = []
+            for c in ccs:
+                body += ['IF %s THEN' % c, '  inc r3', 'FI', 'IF %s THEN' % c, '  inc r3', 'ELSE', '  dec r3', 'FI']
+            yield ('stmt_%s_%s' % (seg, nm), {'t.s': module('t', body, head=head)}, step)
+        for reg in ('rl5', 'r5', 'rr4', 'rh5', '@r5', 'r15'):
+            for n in (1, 2, 8, 40, 130):
+                body = ['IF %s' % reg] + sum([['CASE %d THEN' % k, '  inc r3,#%d' % (k % 16 + 1)] for k in range(n)], []) + \
+                    ['CASE 1000 2000 %FFFF THEN', '  nop', 'CASE K K+1 THEN', '  nop', 'ELSE', '  dec r3', 'FI']
+                yield ('stmt_%s_case_%s_%d' % (seg, reg.replace('@', 'i'), n),
+                       {'t.s': module('t', body, head=head + 'CONSTANT\nK := 7\n')}, step)
+        body = ['IF r5', 'CASE 1 THEN', 'CASE 1 THEN', '  nop', 'FI', 'IF r5', 'ELSE', '  nop', 'FI', 'IF rl5', 'CASE 300 THEN',
+                'FI', 'IF r5', 'CASE ext THEN', 'FI', 'IF r5', 'CASE fwdlab THEN', 'FI', 'fwdlab:']
+        yield ('stmt_%s_case_odd' % seg, {'t.s': module('t', body, head=head)}, step)
+        body = ['outer: DO', '  inner: DO', '    IF z THEN EXIT FROM outer FI', '    IF c THEN REPEAT FROM outer FI',
+                '    IF nc THEN EXIT FI', '    IF ov THEN REPEAT FI', '    EXIT FROM inner', '    REPEAT FROM inner', '  OD',
+                '  EXIT', 'OD', 'DO', 'OD', 'DO', '  EXIT', 'OD', 'DO', '  REPEAT', 'OD']
+        yield ('stmt_%s_do' % seg, {'t.s': module('t', body, head=head)}, step)
+        for depth in (5, 20, 40, 60):
+            body = ['IF z THEN'] * depth + ['nop'] + ['FI'] * depth
+            yield ('stmt_%s_nestif_%d' % (seg, depth), {'t.s': module('t', body, head=head)}, step)
+            body = ['DO'] * depth + ['EXIT'] + ['OD'] * depth
+            yield ('stmt_%s_nestdo_%d' % (seg, depth), {'t.s': module('t', body, head=head)}, step)
+            body = sum([['l%d: DO' % k] for k in range(depth)], []) + ['EXIT FROM l0', 'REPEAT FROM l%d' % (depth // 2)] + \
+                ['OD'] * depth
+            yield ('stmt_%s_nestfrom_%d' % (seg, depth), {'t.s': module('t', body, head=head)}, step)
+            body = sum([['IF r%d' % (k % 14 + 1), 'CASE %d THEN' % k] for k in range(depth)], []) + ['nop'] + ['FI'] * depth
+            yield ('stmt_%s_nestcase_%d' % (seg, depth), {'t.s': module('t', body, head=head)}, step)
+    bad = {
+        'nofi': ['IF z THEN', 'nop'], 'nood': ['DO', 'nop'], 'extrafi': ['nop', 'FI'], 'extraod': ['OD'],
+        'exitout': ['EXIT'], 'repeatout': ['REPEAT'], 'fromunknown': ['DO', 'EXIT FROM nolab', 'OD'],
+        'fromnotloop': ['lab:', 'DO', 'EXIT FROM lab', 'OD'], 'elsetwice': ['IF z THEN', 'ELSE', 'ELSE', 'FI'],
+        'casenoif': ['CASE 1 THEN', 'nop'], 'thennoif': ['THEN'], 'ifnothen': ['IF z', 'nop', 'FI'],
+        'ifbadcc': ['IF q THEN', 'FI'], 'odfi': ['DO', 'IF z THEN', 'OD', 'FI'],
+    }
+    for name, body in sorted(bad.items()):
+        yield ('stmt_bad_%s' % name, {'t.s': module('t', body)}, step)
+    # directives
+    dirs = {
+        'abs': ['$ABS', 'nop', '$ABS %100', 'nop', '$REL', 'nop', '$REL %20', 'nop', '$ABS K', 'nop', '$REL'],
+        'section': ['$SECTION s1', 'nop', '$SECTION s2', 'nop', '$SECTION s1', 'nop', '$SDEFAULT', 'nop'],
+        'cond': ['$IF 1 $THEN', 'nop', '$ELSE', 'inc r3', '$FI', '$IF 0 $THEN', 'nop', '$ELSE', 'inc r3', '$FI',
+                 '$IF K = 7 $THEN', '$IF K > 8 $THEN', 'nop', '$FI', '$FI', '$IF 0 $THEN', '$IF 1 $THEN', 'nop', '$ELSE',
+                 'nop', '$FI', '$FI'],
+        'list': ['$LISTOFF', 'nop', 'nop', '$LISTON', 'nop', '$PAGE', 'nop', '$TTY', 'nop', '$BEX', 'nop'],
+        'even': ['bval 1', '$EVEN', 'nop', 'bval 1', 'bval 2', '$EVEN', 'nop'],
+        'codedata': ['$DATA', 'nop', '$CODE', 'nop'],
+        'segswitch': ['$SEGMENTED', 'ld r5,ext', 'call ext', '$NONSEGMENTED', 'ld r5,ext', 'call ext'],
+        'vals': ['bval 1', 'bval %FF', 'bval -1', 'bval 256', 'wval 1', 'wval %FFFF', 'wval -1', 'wval %10000', 'lval 1',
+                 'lval %FFFFFFFF', 'lval -1', 'bval K', 'wval ext', 'lval ext', 'wval fwd', 'lval fwd', 'bval fwd', 'fwd:'],
+        'numlabels': ['$1:', 'jr $2', '$2:', 'jr $1', 'DO', '$3: nop', 'OD'],
+        'condbad': ['$IF 1 $THEN', 'nop', '$ELSE', '$ELSE', '$FI', '$FI', '$THEN', '$IF ext $THEN', '$FI'],
+        'unknown': ['$FOO', '$', '$ABS ext', '$SECTION', '$REL fwd', 'fwd:'],
+    }
+    for name, body in sorted(dirs.items()):
+        yield ('dir_%s' % name, {'t.s': module('t', body, head='CONSTANT\nK := 7\nEXTERNAL\next WORD\n')}, step)
+    # directives outside a procedure: around declarations
+    src = ('t MODULE\n$SECTION d1\nGLOBAL\n  a WORD := 1\n$ABS %200\n  b WORD := 2\n$REL\n$SDEFAULT\n  c WORD := 3\n'
+           '$IF 0 $THEN\n  d WORD\n$ELSE\n  e WORD\n$FI\n$EVEN\n  f BYTE\n$LISTOFF\n  g BYTE\n$LISTON\n  h WORD\n'
+           'tproc PROCEDURE\nENTRY\n  ld r5,a\n  ld r5,b\n  ld r5,e\n  ret\nEND tproc\nEND t\n')
+    yield ('dir_data', {'t.s': src}, step)
+
+
+
 def cases():
     yield from op_cases()
     yield from rel_cases()
     yield from decl_cases()
     yield from expr_cases()
+    yield from stmt_cases()
