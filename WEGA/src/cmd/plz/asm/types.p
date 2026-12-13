@@ -1,0 +1,590 @@
+! types.p: /bin/as 0x89cc..0x98b4 (PLZ/SYS), the twelfth module of the overlay of pass 1, with its selects
+  0x6240..0x62b4: the declarations of data and procedures: ARRAY and RECORD types (arraytype, rectype), a
+  declaration with its initial values (vardecl, declare, init), EXTERNAL names (extdecl), a PROCEDURE (procdef) and
+  the declarations of a module (decls). Its bounds are a guess (declare calls 0x98b4, so that is another module).
+  Names are guesses; names of variables of other modules are placeholders (xADDR), so are the procedures (pADDR). !
+
+types MODULE
+
+CONSTANT
+  TRUE := %FF
+  FALSE := 0
+
+TYPE
+  LW ARRAY [2 WORD]
+  PLW ^LW
+  SYM RECORD [kind f1 BYTE f2 f4 WORD f6 len BYTE]
+  PSYM ^SYM
+  SECT RECORD [a b c WORD d e BYTE f WORD g h BYTE i WORD]
+  PREC ^REC
+  REC RECORD [a WORD b WORD c PREC]
+
+EXTERNAL
+  symaddr PROCEDURE (WORD) RETURNS (PSYM)
+  newsym PROCEDURE RETURNS (WORD)
+  tsize PROCEDURE (WORD BYTE) RETURNS (WORD)
+  isreg PROCEDURE (WORD) RETURNS (BYTE)
+  p312a PROCEDURE (WORD WORD) RETURNS (WORD)
+  error PROCEDURE (BYTE)
+  warn PROCEDURE (BYTE)
+  advance PROCEDURE
+  outpc PROCEDURE
+  skip1 PROCEDURE
+  evalbuf PROCEDURE (PLW) RETURNS (BYTE)
+  names PROCEDURE (BYTE) RETURNS (WORD)
+  isdef PROCEDURE (WORD) RETURNS (BYTE)
+  p98b4 PROCEDURE (WORD) RETURNS (BYTE)
+  p99cc PROCEDURE RETURNS (WORD)
+  p9dde PROCEDURE
+  p9e0c PROCEDURE
+  p9e58 PROCEDURE
+  p9ea4 PROCEDURE (WORD)
+  pa14a PROCEDURE (WORD)
+  expr0 PROCEDURE RETURNS (BYTE)
+  locals PROCEDURE
+  p9cc0 PROCEDURE (BYTE)
+  pab86 PROCEDURE
+  pa38c PROCEDURE
+  pa44a PROCEDURE RETURNS (BYTE)
+  lines PROCEDURE
+  jumpopt PROCEDURE (BYTE)
+  line PROCEDURE
+  unhide PROCEDURE
+  deflabel PROCEDURE
+  advance2 PROCEDURE
+  getsym PROCEDURE RETURNS (WORD)
+  freesym PROCEDURE (WORD)
+  x58f4 PSYM
+  x5a22 WORD
+  x5a24 WORD
+  x5a2a BYTE
+  x5b12 BYTE
+  x6169 BYTE
+  sects ARRAY [15 SECT]
+  x5a07 BYTE
+  x5a08 BYTE
+  x5a11 BYTE
+  x5a2e BYTE
+  x5a42 WORD
+  x5a44 WORD
+  x5a4c WORD
+  x5a4f BYTE
+  x5a52 BYTE
+  x5a58 BYTE
+  x5a65 BYTE
+  x5a74 BYTE
+  x5a7a BYTE
+  x5a7b BYTE
+  x6168 BYTE
+  recs ARRAY [20 REC]
+  x61e2 PREC
+
+GLOBAL
+  arraytype PROCEDURE (t WORD)
+  LOCAL
+    et WORD
+    ok BYTE
+    cur WORD
+    nx WORD
+    dim WORD
+    prev WORD
+    unused WORD
+    p PSYM
+    v LW
+  ENTRY
+    IF x5a7b = %FF THEN warn(%42) FI
+    advance
+    IF x5a08 <> %8B THEN warn(%2B) FI
+    advance
+    cur := 0
+    DO
+      prev := cur
+      ok := evalbuf(#v)
+      IF ok = %FF THEN
+        IF x5a08 = %87 ANDIF x5a65 <> %FF THEN
+          x5a7b := TRUE
+          x5a65 := TRUE
+          advance
+          v[1] := 0
+        ELSE
+          IF x5a08 = %87 THEN warn(%3F) FI
+          IF x5a07 = %54 THEN warn(%32) FI
+          IF cur <> 0 THEN EXIT FI
+          v[1] := 0
+          warn(%41)
+          IF x5a08 <> %8C ANDIF x5a11 <> %8C THEN advance FI
+        FI
+      FI
+      cur := newsym
+      p := symaddr(cur)
+      p^.kind := %7A
+      p^.f1 := 0
+      p^.f2 := v[1]
+      p^.f4 := prev
+    OD
+    prev := 0
+    v[1] := 1
+    DO
+      dim := p^.f2
+      v[1] := v[1] * dim
+      p^.f2 := v[1]
+      nx := p^.f4
+      p^.f4 := prev
+      prev := cur
+      cur := nx
+      IF cur = 0 THEN EXIT FI
+      p := symaddr(cur)
+    OD
+    x5a65 := TRUE
+    et := p99cc
+    advance
+    p := symaddr(t)
+    p^.kind := %76
+    p^.f1 := 0
+    p^.f2 := et
+    p^.f4 := prev
+    IF x5a08 <> %8C THEN warn(%2A) FI
+  END arraytype
+
+  rectype PROCEDURE (t WORD)
+  LOCAL
+    n WORD
+    first WORD
+    sz WORD
+    cur WORD
+    et WORD
+    old WORD
+    nx WORD
+    off WORD
+    last WORD
+    p PSYM
+    nalign BYTE
+  ENTRY
+    IF x5a7b = %FF THEN warn(%42) FI
+    advance
+    IF x5a08 <> %8B THEN warn(%2B) FI
+    advance
+    off := 0
+    first := names(0)
+    cur := first
+    last := 0
+    nalign := 0
+    x5a65 := TRUE
+    DO
+      IF cur = 0 THEN EXIT FI
+      et := p99cc
+      advance
+      sz := tsize(et, 0)
+      DO
+        IF cur = 0 THEN EXIT FI
+        IF isreg(et) <> 0 THEN
+          nalign += 1
+          off := p312a(off, et)
+        FI
+        n := newsym
+        p := symaddr(n)
+        p^.kind := %7B
+        p^.f1 := 0
+        p^.f2 := et
+        p^.f4 := off
+        off := off + sz
+        p := symaddr(cur)
+        nx := p^.f4
+        IF x5a4f = %FF THEN
+          old := cur
+          cur := newsym
+          p := symaddr(old)
+          p^.f1 := 0
+          p^.kind := %6A
+          p^.f2 := x5a44
+          p^.f4 := cur
+          x5a44 := old
+        FI
+        p := symaddr(cur)
+        p^.kind := %69
+        p^.f1 := 4
+        last := cur
+        cur := nx
+        p^.f2 := n
+      OD
+      cur := names(0)
+      p := symaddr(last)
+      p^.f4 := cur
+    OD
+    p := symaddr(t)
+    p^.kind := %77
+    IF nalign = 0 THEN
+      p^.kind := %7E
+    ELSE
+      IF off AND 1 <> 0 THEN off += 1 FI
+    FI
+    p^.f1 := 0
+    p^.f2 := off
+    p^.f4 := first
+    IF x5a08 <> %8C THEN warn(%2A) FI
+  END rectype
+
+  init PROCEDURE (t WORD)
+  LOCAL
+    p PSYM
+    br BYTE
+  ENTRY
+    br := 0
+    IF t
+    CASE %73 THEN p9dde
+    CASE %74 THEN p9e0c
+    CASE %75 THEN p9e58
+    ELSE
+      p := symaddr(t)
+      IF p^.kind = %78 THEN
+        init(p^.f4)
+      ELSE
+        IF p^.kind
+        CASE %76 %77 %7E THEN
+          IF x5a08 = %8B THEN
+            br := TRUE
+            advance
+          FI
+          IF x5a08 = %8C THEN x5a2e := TRUE FI
+          IF p^.kind = %76 THEN pa14a(t) ELSE p9ea4(t) FI
+          IF x5a08 <> %8C ANDIF br = %FF THEN
+            warn(%2A)
+          ELSE
+            IF x5a08 = %8C THEN
+              IF x5a2e = %FF THEN x5a2e := 0 FI
+              IF br <> 0 THEN advance FI
+            FI
+          FI
+        ELSE
+          error(%FF)
+        FI
+      FI
+    FI
+  END init
+
+  setlab PROCEDURE
+  LOCAL
+    p PSYM
+  ENTRY
+    IF x5a42 <> 0 THEN
+      p := symaddr(x5a42)
+      DO
+        IF p^.kind = %6B THEN
+          p^.f4 := x5a4c
+          p^.f6 := sects[x5a74].g
+          EXIT
+        FI
+        p := symaddr(p^.f4)
+      OD
+    FI
+  END setlab
+
+  declare PROCEDURE (list WORD, t WORD)
+  LOCAL
+    k BYTE
+    n2 WORD
+    f2v WORD
+    n WORD
+    f4v WORD
+    unused BYTE
+    first BYTE
+    f1v BYTE
+    cur WORD
+    p PSYM
+    kind BYTE
+  ENTRY
+    first := 0
+    x61e2 := #recs[0]
+    DO
+      IF x61e2^.a = list THEN first := TRUE FI
+      p := symaddr(list)
+      IF p = NIL THEN EXIT FI
+      cur := list
+      list := p^.f4
+      n := cur
+      k := p98b4(t)
+      IF k
+      CASE %76 %77 %7E THEN
+        n := newsym
+        p := symaddr(cur)
+        IF k = %76 THEN p^.kind := %6F ELSE p^.kind := %71 FI
+        p^.f1 := 0
+        p^.f2 := t
+        p^.f4 := n
+        p := symaddr(n)
+        p^.f1 := 0
+      FI
+      p := symaddr(n)
+      p^.kind := %6B
+      IF x5a7a = 8 THEN
+        p^.f1 := p^.f1 AND NOT (%10 OR %80) OR x5a7a OR 4
+        p^.f4 := tsize(t, 0)
+        IF first = %FF THEN
+          IF p^.f4 < x61e2^.b THEN p^.f4 := x61e2^.b FI
+          first := 0
+          IF x61e2^.c <> NIL THEN x61e2 := x61e2^.c FI
+        FI
+        IF x5a58 <> 1 THEN
+          warn(%52)
+          skip1
+        FI
+      ELSE
+        x5a4c := p312a(x5a4c, t)
+        IF x6168 = %FF ANDIF x5a7a <> 8 THEN
+          outpc
+          x6168 := 0
+          IF x5a42 <> 0 THEN setlab FI
+        FI
+        p := symaddr(n)
+        p^.f4 := x5a4c
+        p^.f2 := WORD x5a74
+        p^.f6 := sects[x5a74].g
+        IF isdef(n) <> 0 THEN FI
+        p^.f1 := p^.f1 AND NOT (8 OR %10 OR %80) OR 4 OR x5a7a OR x5a52
+        IF x5a4f = %FF THEN
+          p := symaddr(cur)
+          kind := p^.kind
+          f2v := p^.f2
+          f4v := p^.f4
+          f1v := p^.f1
+          n2 := newsym
+          p := symaddr(n2)
+          p^.kind := kind
+          p^.f2 := f2v
+          p^.f4 := f4v
+          p^.f1 := f1v
+          p := symaddr(cur)
+          IF kind
+          CASE %6F THEN p^.kind := %70
+          CASE %71 THEN p^.kind := %72
+          ELSE
+            p^.kind := %6C
+          FI
+          p^.f4 := n2
+          p^.f1 := 0
+          p^.f2 := x5a44
+          x5a44 := cur
+        FI
+        init(t)
+      FI
+    OD
+  END declare
+  vardecl PROCEDURE (list WORD)
+  LOCAL
+    ok BYTE
+    t WORD
+  ENTRY
+    t := p99cc
+    advance
+    IF x5a08 = %97 THEN
+      IF x5a11 = %68 ANDIF (x5a7b = %FF ORIF x5b12 > 4) THEN
+        x5a58 := 4
+        declare(list, t)
+      ELSE
+        advance
+        IF x5a08 = %8B THEN
+          x5a58 := 2
+          IF t
+          CASE %73 %74 %75 THEN
+            advance
+            declare(list, t)
+            IF x5a08 = %8C THEN advance FI
+          ELSE
+            declare(list, t)
+          FI
+        ELSE
+          x5a58 := 3
+          ok := expr0
+          IF ok = 0 THEN warn(%70) ELSE declare(list, t) FI
+        FI
+      FI
+    ELSE
+      x5a58 := 1
+      IF x5a7b = %FF THEN error(%40) FI
+      declare(list, t)
+    FI
+    x5a7b := 0
+    x5a65 := 0
+  END vardecl
+
+  chk2a PROCEDURE
+  ENTRY
+    IF x5a2a = %FF THEN error(%63) FI
+  END chk2a
+
+  procdef PROCEDURE (n WORD)
+  ENTRY
+    x58f4 := symaddr(n)
+    IF x58f4 = NIL ORIF x58f4^.f4 <> 0 ORIF (x5a24 <> 0 ANDIF x5a7a <> 8) THEN
+      warn(%46)
+      advance
+      RETURN
+    FI
+    IF isdef(n) <> 0 THEN FI
+    IF x5a7a = 8 THEN
+      x58f4^.kind := %6B
+      x58f4^.f1 := x58f4^.f1 AND NOT (%10 OR %80) OR 8 OR 4
+      x58f4^.f4 := 0
+      advance
+      RETURN
+    FI
+    x5a24 := n
+    advance
+    DO
+      locals
+      IF x5a08
+      CASE %A8 THEN EXIT
+      CASE %B6 THEN
+        p9cc0(0)
+        advance
+        EXIT
+      CASE %53 THEN pab86
+      ELSE
+        warn(%46)
+        x5a24 := 0
+        skip1
+        RETURN
+      FI
+    OD
+    DO
+      IF x5a08 <> %53 THEN EXIT FI
+      pab86
+    OD
+    x5a4c := p312a(x5a4c, %74)
+    outpc
+    x58f4 := symaddr(n)
+    IF x58f4^.f1 AND 4 = 0 THEN
+      x58f4^.kind := %6B
+      x58f4^.f1 := x58f4^.f1 AND NOT (%10 OR 8 OR %80) OR x5a7a OR 4 OR (x5a52 AND 1)
+      x58f4^.f2 := WORD x5a74
+      x58f4^.f4 := x5a4c
+      x58f4^.f6 := sects[x5a74].g
+    FI
+    IF sects[x5a74].g > %AF THEN jumpopt(x5a74) FI
+    DO
+      IF x5a08 = %A8 ORIF x5a08 = %7D THEN EXIT FI
+      line
+    OD
+    x5a24 := 0
+    IF x5a08 = %A8 THEN
+      lines
+      outpc
+      advance
+      IF x5a07 = %52 ORIF x5a07 = %54 THEN
+        IF n <> x5a22 THEN error(4) FI
+      ELSE
+        error(%48)
+      FI
+    ELSE
+      error(%5A)
+      skip1
+    FI
+    p9cc0(1)
+    unhide
+    advance
+  END procdef
+
+  extdecl PROCEDURE (list WORD)
+  LOCAL
+    p PSYM
+    cur WORD
+    unused BYTE
+    f1v BYTE
+    n WORD
+  ENTRY
+    x61e2 := #recs[0]
+    DO
+      p := symaddr(list)
+      IF p = NIL THEN EXIT FI
+      cur := list
+      list := p^.f4
+      IF x61e2^.a = cur THEN
+        p^.f4 := x61e2^.b
+        IF x61e2^.c <> NIL THEN x61e2 := x61e2^.c FI
+      ELSE
+        p^.f4 := 0
+      FI
+      IF isdef(cur) = %FF THEN REPEAT FI
+      p^.f1 := p^.f1 AND NOT (8 OR %10 OR %80) OR x5a7a OR x5a52
+      p^.kind := %6B
+      IF x5a4f = %FF THEN
+        p := symaddr(cur)
+        f1v := p^.f1
+        n := newsym
+        p := symaddr(n)
+        p^.kind := %6B
+        p^.f1 := f1v
+        p := symaddr(cur)
+        p^.kind := %6C
+        p^.f1 := 0
+        p^.f4 := n
+        p^.f2 := x5a44
+        x5a44 := cur
+      FI
+    OD
+  END extdecl
+
+  decls PROCEDURE
+  LOCAL
+    unused WORD
+    n WORD
+  ENTRY
+    DO
+      IF x5a08
+      CASE %52 THEN
+        pa38c
+        x5a42 := 0
+      CASE %53 THEN
+        IF pa44a = %FF THEN EXIT FI
+        pab86
+        x5a42 := 0
+      ELSE
+        IF x5a11 = %91 THEN
+          deflabel
+          advance2
+        ELSE
+          lines
+          n := names(x5a7a)
+          x6169 := 0
+          x61e2 := #recs[0]
+          IF x5a08
+          CASE %B3 %D5 %BA %B4 %AC THEN
+            IF n = 0 THEN
+              IF x5a4f <> 0 THEN EXIT FI
+              n := getsym
+              vardecl(n)
+              freesym(n)
+            ELSE
+              chk2a
+              vardecl(n)
+            FI
+          CASE %78 THEN
+            IF n = 0 THEN
+              warn(%63)
+              advance
+            ELSE
+              chk2a
+              vardecl(n)
+            FI
+          CASE %D2 THEN
+            IF n = 0 THEN EXIT FI
+            extdecl(n)
+            advance
+          CASE %C3 THEN
+            IF n = 0 THEN EXIT FI
+            IF x5a4f <> 0 THEN
+              warn(%3C)
+              EXIT
+            FI
+            chk2a
+            procdef(n)
+          ELSE
+            IF n = 0 THEN EXIT FI
+            warn(%3C)
+          FI
+          x5a42 := 0
+        FI
+      FI
+    OD
+  END decls
+END types
