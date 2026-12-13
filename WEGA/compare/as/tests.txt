@@ -1,0 +1,7 @@
+# The hand-written cases of the corpus of as (compare/as/corpus.py); the format: host/recon/casefile.py. Default step:
+# as -u -o t.o t.s
+
+== empty_module
+-- t.s
+t MODULE
+END t

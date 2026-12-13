@@ -8,7 +8,9 @@ A corpus is compare/NAME/corpus.py (NAME, ORIG, PROG, CANDIDATES, optional RC_UN
 main of the original ends without exit), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
 etc/mnttab), ROOT_WRITES (paths of the tree, a directory with a trailing /, that the program may write without a copy:
 every other write into the tree that the case did not put into the layer itself and that is a change at the end fails the
-case; z8k-emu Z8K_WRITELOG), INSTALLED (the candidate lies at its place in the tree, ORIG and
+case; z8k-emu Z8K_WRITELOG), COMPANIONS ({candidate: {path in the tree: path in the repository}}: files that belong to the
+candidate (the passes of /bin/as: /lib/as2 ...), put at their place in the case's layer for that candidate, part of its
+key), INSTALLED (the candidate lies at its place in the tree, ORIG and
 the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
 is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
 directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd), host_setup(),
@@ -919,6 +921,11 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             os.link(os.path.join(progdir, a), dest)
         if not native:
             os.chmod(os.path.join(progdir, cfg.PROG), os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)
+    for path, src in getattr(cfg, 'COMPANIONS', {}).get(side, {}).items():	# files that belong to the candidate
+        dest = os.path.join(overlay, path)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copy2(os.path.join(REPO, src), dest)
+        os.chmod(dest, os.stat(os.path.join(RUNROOT, path)).st_mode & 0o7777)	# the mode of the original
     for f in getattr(cfg, 'ROOT_COPY', []):	# files of the tree a case changes: a copy of its own in the layer
         dest = os.path.join(overlay, f)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -1055,7 +1062,8 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         os.remove(rd + '.udcon')
     used = collect_rootlog(rd, rd + '.rootlog')
     res['tree'] = listing(rd, getattr(cfg, 'normalize', None))
-    lay = layer_listing(overlay, {'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and side != 'orig' else set(),
+    lay = layer_listing(overlay, ({'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and side != 'orig' else set())
+                        | {'/' + p for p in getattr(cfg, 'COMPANIONS', {}).get(side, {})},
                         getattr(cfg, 'normalize', None))
     if lay:	# what the steps wrote into the tree: compared as the files of the case directory
         res['tree'] += ('\n' if res['tree'] else '') + '--- the tree (layer) ---\n' + lay
@@ -1520,7 +1528,8 @@ def main():
                 res[c] = 'n/a'
                 continue
             ckey = mix(okey, json.dumps(r1.get('deps', {}), sort_keys=True), sha1file(path),
-                       *[sha1tree(os.path.join(REPO, d)) for d in getattr(cfg, 'DEPENDS', {}).get(c, [])])
+                       *[sha1tree(os.path.join(REPO, d)) for d in getattr(cfg, 'DEPENDS', {}).get(c, [])],
+                       *[sha1tree(os.path.join(REPO, d)) for d in sorted(getattr(cfg, 'COMPANIONS', {}).get(c, {}).values())])
             ok = None if nocache else store_read('ok', ckey)
             if isinstance(ok, dict) and deps_ok(RUNROOT, ok.get('deps')):
                 res[c] = not msgs

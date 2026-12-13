@@ -79,10 +79,10 @@ int main(int argc, char **argv)
 	hp = hostpath(argv[i], hb, sizeof hb);
 	err = exec_open(hp, &x);
 	if (err) { fprintf(stderr, "z8k-emu: %s: %s\n", argv[i], strerror(err)); return 126; }
+	cover_start(c, argv[i]);	/* the guest path of the program, not its argv[0] (-0) */
 	if (argv0) argv[i] = (char *)argv0;	/* -0: the guest's argv[0] (as a shell would give it), not the path */
 	um_exec(hp);
 	exec_map(c, &x, argv + i, envv);
-	cover_start(c, argv[i]);
 	ktab_cpu = c;
 	ktab_start(argv[i], argv + i);
 	free(x.file);
