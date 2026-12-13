@@ -42,7 +42,8 @@ two runs of CASE tables is the start of the next module.
 | 0x47b0..0x51a8 | 0x5c8a..0x5e28 | scan.p (the scanner) | equal |
 | 0x51a8..0x5834 | 0x5e28..0x5e34 | symbols.p (the symbol table) | equal |
 | 0x5834..0x5af2 | 0x5e34..0x5ea2 | body.p (the frame of a module, statements) | equal |
-| 0x5af2..0xb568 | 0x5ea2..0x6d00 | not yet | |
+| 0x5af2..0x6468 | 0x5ea2..0x5f28 | instr.p (a line, an instruction and its operands) | equal |
+| 0x6468..0xb568 | 0x5f28..0x6d00 | not yet | |
 
 A probe link of the resident part (2026-12-13): `ld -X -i -e start` of the start-up (crt0 kind zilog), start.o, asov.o
 (with the two self-moves of step 5 put into its assembler output), libc-v19.a, the PLZ modules in the order of the table

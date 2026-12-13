@@ -261,5 +261,8 @@ PLZ/SYS:
   read the variable again.
 - `WORD b * 2` is `sll`, `INTEGER b * 4` `sla`; `w / 256` is `srl #8`, `w * 256` `sll #8`. A record of 3 bytes takes 4
   in an array (`#qt^[i]`: `sla #2`).
+- A variable read again right after it was stored (`x := v` then `IF v CASE`) shows a label between them: a DO
+  (oper in instr.p: `DO IF v CASE ... FI EXIT OD`, the EXIT gives no code). An unused local shows only in the size
+  of the frame (`dec r15,#14` for `#12`).
 - Parameters: the first in r7, the next in r6, r5; BYTE parameters share a register (`rl6`, `rh6`); the callee saves
   them in reverse (`push r6; push r7`), so the frame offsets show the order.
