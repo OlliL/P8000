@@ -68,3 +68,5 @@ def generate(g):
         name = 'tree_' + os.path.relpath(p, SRC).replace('/', '_')
         yield g.case(p, prepare_tree, 'step: as -u -l -o t.o t.s\nstep: as -u -z -o z.o t.s\n', name=name, sources=[p])
     yield from casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'as -u -o t.o t.s', first='t.s')
+    # bytes of %80 and more (mkhigh.py writes high.txt: the fixed: lines from the original alone)
+    yield from casefile.generate(g, os.path.join(HERE, 'high.txt'), 'as -u -l -o t.o t.s', first='t.s')
