@@ -17,6 +17,21 @@ def module(name, body, procs='tproc', head=''):
         name, head, procs, '\n'.join('\t' + l for l in body), procs, name)
 
 
+# the fixed: lines of a case for a bug of the original that the shipped build fixes (host/increments/170-plz.md 3.5;
+# host/recon/corpusrun.py, fixed:). ec_fixed: error %EC (236) of a full instruction buffer, which the original never
+# gives (3.5.2): the shipped build lists it in front of the error 110 of the same line; on stdout the line is repeated
+# for each error (its number and the source, cut at 133 characters, then the error)
+def ec_fixed(src, lst='t.l'):
+    lines = src.split('\n')
+    n = next(k for k, l in enumerate(lines) if len(l) > 120 and l.lstrip().startswith('ld r5,#')) + 1
+    head = ('%4d ' % n + lines[n - 1])[:133]
+    e110 = '             **** ERROR     110\\n'
+    return ("fixed: output '%s%s' '%s             **** ERROR     236\\n%s%s'\n" % (head, e110, head, head, e110) +
+            "fixed: output '   1 error ' '   2 errors'\n" +
+            "fixed: output 'as: exit=1' 'as: exit=2'\n" +	# the status is the number of errors
+            "fixed: file %s '             **** ERROR  110\\n' '             **** ERROR  236\\n             **** ERROR  110\\n'\n" % lst +
+            "fixed: file %s '   1 error \\n' '   2 errors\\n'\n" % lst)
+
 @functools.lru_cache(maxsize=None)
 def _ops(mode):
     import casgen
@@ -637,6 +652,7 @@ OPTS += [
 # a source file: CR LF, no last line end, a NUL, bytes above %7F, tabs and form feeds, a line of 300 characters, only
 # blank lines, only a comment
 _U = 'machine: user 100 10\n'
+_LL2 = SMALL.replace('ld r5,#1', 'ld r5,#' + '+'.join(['1'] * 150), 1)
 OPTS += [
     ('io_rodir', {'t.s': SMALL}, _U + 'host: mkdir ro\nhost: cp t.s ro/t.s\nhost: chmod 555 ro\n'
      'step: as -u -l -o ro/t.o ro/t.s\nhost: chmod 755 ro\n'),
@@ -661,7 +677,7 @@ OPTS += [
     ('src_highname', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,#\xe4', 1)}, 'step: as -u -l -o t.o t.s\n'),
     ('src_tabs', {'t.s': SMALL.replace(' ', '\t').replace('ld\tr5,#1', '\x0cld r5,#1\t', 1)}, 'step: as -u -l -o t.o t.s\n'),
     ('src_longline', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,#1 ' + '!' + 'x' * 300 + '!', 1)}, 'step: as -u -l -o t.o t.s\n'),
-    ('src_longline2', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,#' + '+'.join(['1'] * 150), 1)}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_longline2', {'t.s': _LL2}, 'step: as -u -l -o t.o t.s\n' + ec_fixed(_LL2)),
     ('src_blank', {'t.s': '\n\n   \n\t\n'}, 'step: as -u -l -o t.o t.s\n'),
     ('src_comment', {'t.s': '! only a comment !\n'}, 'step: as -u -l -o t.o t.s\n'),
 ]
@@ -775,7 +791,9 @@ def err_cases():
     for name, (body, decls) in sorted(ERRS.items()):
         yield ('err_%s' % name, {'t.s': err_module(body, decls)}, step)
         for k, line in enumerate(body):	# each line alone: the error it gives without the others
-            yield ('err_%s_%02d' % (name, k), {'t.s': err_module([line], decls)}, step)
+            src = err_module([line], decls)
+            fx = ec_fixed(src) if (name, k) == ('longtok', 4) else ''
+            yield ('err_%s_%02d' % (name, k), {'t.s': src}, step + fx)
     yield ('err_endname_wrong', {'t.s': err_module(['nop']).replace('END tproc', 'END other')}, step)
     yield ('err_endmodule_wrong', {'t.s': err_module(['nop']).replace('END t\n', 'END u\n')}, step)
     yield ('err_noend', {'t.s': err_module(['nop']).replace('END t\n', '')}, step)
@@ -863,19 +881,9 @@ def err_cases():
            'pp2 PROCEDURE\nENTRY\n' + ''.join('  ldl rr4,#c%d\n' % k for k in range(1, 6)) +
            '  ld r5,#SIZEOF da\n  ret\nEND pp2\nEND t\n')
     yield ('p1_abslabel', {'t.s': src}, step)
-    # no room left for the table of the jumps (borrowsym fails: alllong, jpr.p, makes every JPR long): the symbol
-    # space nearly full of long names, 300 JPR in a procedure followed by another (measured: 241 names leave room,
-    # 242 run alllong without an error, 243 overflow the table). Only the overflows are cases: the room left depends
-    # on the layout of the build (getmem gives the space from _end on; the shipped build has its bss higher)
-    for names in (243, 250):
-        decls = ''.join('  s%04d%s WORD\n' % (k, 'x' * 110) for k in range(names))
-        body = []
-        for k in range(300):
-            body += ['jpr %sj%03d' % (('', 'nz,')[k % 2], k), 'nop']
-        body += ['j%03d: nop' % k for k in range(300)]
-        src = ('t MODULE\nGLOBAL\n%spp1 PROCEDURE\nENTRY\n%s\n  ret\nEND pp1\npp2 PROCEDURE\nENTRY\n  jpr pp1\n  ret\n'
-               'END pp2\nEND t\n') % (decls, '\n'.join('  ' + l for l in body))
-        yield ('p1_jpr_full_%d' % names, {'t.s': src}, step)
+    # not here: no room left for the table of the jumps (borrowsym fails: alllong, jpr.p, makes every JPR long; measured
+    # with 242 names of 115 characters and 300 JPR): where the symbol space ends depends on the layout of the build
+    # (getmem gives the space from _end on; the shipped build has its bss higher), so no case is at that edge
     # the kind of a section from the end of its name (secstmt, direct.p): _P code, _B kind 2, else data; upper and
     # lower case, the bare suffix, longer names
     body = []
@@ -904,7 +912,7 @@ def err_cases():
     for n in (500, 1000, 2000):
         body = ['lb%04d: nop' % k for k in range(n)] + ['jp lb0000']
         yield ('limit_labels_%d' % n, {'t.s': err_module(body)}, step)
-    for n in (100, 300, 600):
+    for n in (100, 300):	# 600 fill the symbol space: where it ends depends on the layout of the build
         decls = ''.join('  nm%03d%s WORD\n' % (k, 'x' * 100) for k in range(n))
         yield ('limit_longnames_%d' % n, {'t.s': err_module(['nop'], decls)}, step)
     yield ('limit_bigmodule', {'t.s': err_module(['ld r5,#%d' % (k % 7) for k in range(16000)])}, step)

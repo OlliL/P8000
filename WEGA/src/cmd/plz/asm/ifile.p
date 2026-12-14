@@ -40,7 +40,12 @@ EXTERNAL
   locflag BYTE
   locmode BYTE
   nextloc WORD
+#ifdef SHIPPED
+  noerror BYTE
+#else
+  ! a WORD here, a BYTE in pass1.p: the compare reads nostars behind it and never holds !
   noerror WORD
+#endif
   oprexprflag BYTE
   opbuffer ARRAY [128 BYTE]
   endopbuf PB
