@@ -40,9 +40,27 @@ FIELD_FIX = ("fixed: file t.l 'FE90\\x27' '0010\\x27'\n"
              "fixed: file t.o '\\x61\\x05\\xfe\\x90' '\\x61\\x05\\x00\\x10'\n")
 # 3.5.4: p5398 (ofile.p) listed the error word of a long operand with an unset mark (nothing); the shipped build: a blank
 P5398_FIX = "fixed: file t.l 'FFFF \\n' 'FFFF  \\n'\n"
+# 3.5.14: `IF rr4` without CASE (err_select_02): the original jumps to no label (001F from unset memory, error 50);
+# the shipped build jumps to the end of the IF. The object: the original's own for `jr ne,e9` with e9: in front of
+# END tproc (the same bytes, measured 2026-12-14), as windows of the original's object.
+_SEL02_OUT = ("fixed: output '  17   ret\\n             **** ERROR      50\\n' ''\n"
+              "fixed: output '   3 errors' '   2 errors'\n"
+              "fixed: output 'as: exit=3' 'as: exit=2'\n"
+              "fixed: file t.l '0000 5E0E  001F      17   ret\\n' '0000 EE01            17   ret\\n'\n"
+              "fixed: file t.l '             **** ERROR   50\\n0004 9E08  \\n' '0002 9E08  \\n'\n"
+              "fixed: file t.l '0006                 18 END tproc' '0004                 18 END tproc'\n"
+              "fixed: file t.l '   3 errors' '   2 errors'\n")
+SEL02_FIX = _SEL02_OUT + (
+    "fixed: file t.o '\\x00\\x00\\x1a\\x00\\x00' '\\x00\\x00\\x18\\x00\\x00'\n"
+    "fixed: file t.o '\\x00\\x00\\x06\\x00\\x14' '\\x00\\x00\\x04\\x00\\x14'\n"
+    "fixed: file t.o '\\x00\\x00^\\x0e\\x00\\x1f\\x9e\\x08\\x00\\x00\\x00\\x00' '\\x00\\x00\\xee\\x01\\x9e\\x08\\x00\\x00'\n")
 # the fixed: lines that differ with -z (zvariants): the garbage of the original differs there
 ZFIXED = {FIELD_FIX: ("fixed: file t.l 'FE8A\\x27' '0010\\x27'\n"
-                      "fixed: file t.o '\\x21\\xfe\\x8a\\x21' '\\x21\\x00\\x10\\x21'\n")}
+                      "fixed: file t.o '\\x21\\xfe\\x8a\\x21' '\\x21\\x00\\x10\\x21'\n"),
+          SEL02_FIX: _SEL02_OUT + (
+              "fixed: file t.o '\\x03\\x00\\x1at\\x0c' '\\x03\\x00\\x18t\\x0c'\n"
+              "fixed: file t.o '\\x00\\x00\\x06t_' '\\x00\\x00\\x04t_'\n"
+              "fixed: file t.o '\\x00A\\x03!^\\x0e\\x00\\x1f\\x9e\\x08' '\\x00A\\x02!\\xee\\x01\\x9e\\x08'\n")}
 
 @functools.lru_cache(maxsize=None)
 def _ops(mode):
@@ -296,6 +314,15 @@ def decl_cases():
 # an address; SEG and OFFSET segmented. One module per operator and context (an error is shown in its line).
 EOPND = ['0', '1', '5', '-5', '%7F', '%FF', '%7FFF', '%FFFF', '%8000', '%12345678', '%FFFFFFFF', "'A'", "'AB'", 'K', 'KN',
          'SIZEOF REC', 'back', 'fwd', 'xdat', 'other', '33', '16', '32']
+# shift counts the original computes right in both passes (3.5.12)
+SHIFTOK = ('1', '5', '16', 'K', 'SIZEOF REC')
+# divisors of 2 ** 31 and more: the original divides wrong (3.5.13); the cases of div.txt (mkdiv.py)
+DIVBIG = ('-5', '%FFFFFFFF', 'KN')
+
+
+def opnd_ok(op, b):
+    """b as the right operand of op in the generic cases: not the counts and divisors of shift.txt and div.txt"""
+    return b in SHIFTOK if op in ('SHL', 'SHR') else op != '/' or b not in DIVBIG
 EOPS = ['+', '-', '*', '/', 'MOD', 'SHL', 'SHR', 'LAND', 'LOR', 'LXOR', '=', '<>', '<', '>', '<=', '>=']
 ECTX = [('b', 'ldb rl5,#(%s)'), ('w', 'ld r5,#(%s)'), ('l', 'ldl rr4,#(%s)'), ('a', 'ld r5,%s'), ('bv', 'wval %s')]
 EHEAD = """CONSTANT
@@ -315,13 +342,42 @@ def expr_module(lines, head=''):
         head, EHEAD, '\n'.join('  ' + l for l in lines))
 
 
+# 3.5.12: in expr_prec a comparison as a shift count (7 SHR (3 <> 2)): TRUE (%FF..) is a count of 32 or more, which
+# the original divides by 0 (x unchanged, 7), the shipped build gives 0. The code of statements 338..350 (7 SHR (3 o2 2) for
+# o2 <> < > <= >=) as one block: the listing lines of 338, 344 and 350 and the immediate of their instructions.
+PREC_CODE = {'b': lambda v: [0xCD, v], 'bv': lambda v: [0, v], 'w': lambda v: [0x21, 5, 0, v],
+             'a': lambda v: [0x61, 5, 0, v], 'l': lambda v: [0x14, 4, 0, v & 0x80 and v, 0, v],
+             'l_z': lambda v: [0x21, 0x14, 4, 0x22, 0, v & 0x80 and v, 0, v]}
+PREC_LIST = {'b': ('%s CD%02X           %s   ldb rl5,#(7 SHR (3 %s 2))\\n', ('0286', '0292', '029E')),
+             'bv': ('%s 00%02X           %s   wval 7 SHR (3 %s 2)\\n', ('0286', '0292', '029E')),
+             'w': ('%s 2105  00%02X     %s   ld r5,#(7 SHR (3 %s 2))\\n', ('050C', '0524', '053C')),
+             'a': ('%s 6105  00%02X     %s   ld r5,7 SHR (3 %s 2)\\n', ('050C', '0524', '053C')),
+             'l': ('%s 00%02X  \\n', ('0796', '07BA', '07DE'))}
+
+
+def prec_fixed(cn, z=''):
+    """the fixed: lines of expr_prec_CN (3.5.12)"""
+    old = [7, 0xFF, 0xFF, 7, 0, 0] * 2 + [7]
+    new = [0 if k % 6 == 0 else v for k, v in enumerate(old)]
+    enc = PREC_CODE[cn + z]
+    blk = lambda vs: ''.join('\\x%02x' % b for v in vs for b in enc(v))
+    form, addrs = PREC_LIST[cn]
+    lst = ''.join("fixed: file t.l '%s' '%s'\n" % (form % ((a, 7) + ((n, o2) if cn != 'l' else ())),
+                                                     form % ((a, 0) + ((n, o2) if cn != 'l' else ())))
+                  for a, n, o2 in zip(addrs, ('338', '344', '350'), ('<>', '>', '>=')))
+    return lst + "fixed: file t.o '%s' '%s'\n" % (blk(old), blk(new))
+
+
+ZFIXED[prec_fixed('l')] = prec_fixed('l', '_z')
+
+
 def expr_cases():
     step = 'step: as -u -l -o t.o t.s\n'
     for k, op in enumerate(EOPS):
         for cn, form in ECTX:
-            # a shift count beyond 40: the original shifts bit by bit as often as the count says (%FFFFFFFF: hours)
-            lines = [form % ('%s %s %s' % (a, op, b)) for a in EOPND for b in EOPND
-                     if op not in ('SHL', 'SHR') or b in ('0', '1', '5', '33', '16', '32', 'K', "'A'", 'SIZEOF REC')]
+            # the shift counts the original computes right in both passes; 0, 31, 32 and more are the cases of
+            # shift.txt (mkshift.py, 3.5.12); a count beyond 40: the original shifts bit by bit (%FFFFFFFF: hours)
+            lines = [form % ('%s %s %s' % (a, op, b)) for a in EOPND for b in EOPND if opnd_ok(op, b)]
             yield ('expr_op%02d_%s' % (k, cn), {'t.s': expr_module(lines)}, step)
     for cn, form in ECTX:
         lines = [form % ('%s%s' % (u, a)) for u in ('-', '+', 'LNOT ', '- -', 'LNOT LNOT ', '-(', ) for a in EOPND
@@ -333,7 +389,7 @@ def expr_cases():
             for o2 in EOPS:
                 lines += [form % ('7 %s 3 %s 2' % (o1, o2)), form % ('(7 %s 3) %s 2' % (o1, o2)),
                           form % ('7 %s (3 %s 2)' % (o1, o2))]
-        yield ('expr_prec_%s' % cn, {'t.s': expr_module(lines)}, step)
+        yield ('expr_prec_%s' % cn, {'t.s': expr_module(lines)}, step + prec_fixed(cn))
     # labels and externals in address operands of each kind
     lines = []
     for a in ('back', 'fwd', 'xdat', 'other'):
@@ -374,8 +430,7 @@ P1OPND = [o for o in EOPND if o not in ('back', 'fwd')] + ['dA', 'dB', 'dZ', 'SI
 def p1_cases():
     step = 'step: as -u -l -o t.o t.s\n'
     for k, op in enumerate(EOPS):
-        pairs = [(a, b) for a in P1OPND for b in P1OPND
-                 if op not in ('SHL', 'SHR') or b in ('0', '1', '5', '33', '16', '32', 'K', "'A'", 'SIZEOF REC')]
+        pairs = [(a, b) for a in P1OPND for b in P1OPND if opnd_ok(op, b)]
         consts = ['c%03d := %s %s %s' % (n, a, op, b) for n, (a, b) in enumerate(pairs)]
         body = ['ldl rr4,#c%03d' % n for n in range(len(pairs))]
         yield ('p1_const_op%02d' % k, {'t.s': p1_module(consts, [], body)}, step)
@@ -399,7 +454,7 @@ def p1_cases():
              '(dA + 2)']
     for k, op in enumerate(EOPS):
         if op in ('SHL', 'SHR'):
-            pairs = [(a, b) for a in forms for b in ('0', '1', '5')]
+            pairs = [(a, b) for a in forms for b in ('1', '5')]
         else:
             pairs = [(a, b) for a in forms for b in forms]
         consts = ['x%03d := %s %s %s' % (n, a, op, b) for n, (a, b) in enumerate(pairs)]
@@ -407,7 +462,7 @@ def p1_cases():
         src = p1_module(consts, [], body).replace('GLOBAL\n  dZ WORD\n', 'GLOBAL\n  dY WORD\n  dZ WORD\n')
         yield ('p1_fwd_const_op%02d' % k, {'t.s': src}, step)
         codeforms = [f.replace('dZ', 'fwd').replace('dY', 'fwd2').replace('dA', 'back') for f in forms]
-        cpairs = [(a, b) for a in codeforms for b in (codeforms if op not in ('SHL', 'SHR') else ('0', '1', '5'))]
+        cpairs = [(a, b) for a in codeforms for b in (codeforms if op not in ('SHL', 'SHR') else ('1', '5'))]
         body = ['ld r5,#(%s %s %s)' % (a, op, b) for a, b in cpairs] + ['fwd2: nop']
         yield ('p1_fwd_code_op%02d' % k, {'t.s': expr_module(body)}, step)
     # SIZEOF with selectors (typeof, recur.p): fields, indexes, nested, over variables, type names and arrays of
@@ -816,7 +871,7 @@ def err_cases():
         yield ('err_%s' % name, {'t.s': err_module(body, decls)}, step + (FIELD_FIX if name == 'paren' else ''))
         for k, line in enumerate(body):	# each line alone: the error it gives without the others
             src = err_module([line], decls)
-            fx = ec_fixed(src) if (name, k) == ('longtok', 4) else FIELD_FIX if (name, k) in (('paren', 7), ('paren', 8)) else ''
+            fx = ec_fixed(src) if (name, k) == ('longtok', 4) else FIELD_FIX if (name, k) in (('paren', 7), ('paren', 8)) else SEL02_FIX if (name, k) == ('select', 2) else ''
             yield ('err_%s_%02d' % (name, k), {'t.s': src}, step + fx)
     yield ('err_endname_wrong', {'t.s': err_module(['nop']).replace('END tproc', 'END other')}, step)
     yield ('err_endmodule_wrong', {'t.s': err_module(['nop']).replace('END t\n', 'END u\n')}, step)

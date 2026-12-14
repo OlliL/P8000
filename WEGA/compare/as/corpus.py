@@ -72,3 +72,7 @@ def generate(g):
     yield from casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'as -u -o t.o t.s', first='t.s')
     # bytes of %80 and more (mkhigh.py writes high.txt: the fixed: lines from the original alone)
     yield from casefile.generate(g, os.path.join(HERE, 'high.txt'), 'as -u -l -o t.o t.s', first='t.s')
+    # SHL and SHR at every count (mkshift.py writes shift.txt: the fixed: lines from the original and a model)
+    yield from casefile.generate(g, os.path.join(HERE, 'shift.txt'), 'as -u -l -o t.o t.s', first='t.s')
+    # / and MOD by 2 ** 31 and more (mkdiv.py writes div.txt: the fixed: lines from the original and a model)
+    yield from casefile.generate(g, os.path.join(HERE, 'div.txt'), 'as -u -l -o t.o t.s', first='t.s')

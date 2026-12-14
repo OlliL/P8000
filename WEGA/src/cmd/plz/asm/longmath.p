@@ -52,13 +52,31 @@ GLOBAL
   ! r := a / b. !
   ldiv PROCEDURE (a PL, b PL, r PL)
   ENTRY
+#ifdef SHIPPED
+    ! the original: plzcg divides wrong by 2 ** 31 and more (a for a < b); here the quotient is 1 or 0 there !
+    IF LONG_INTEGER b^ < LONG_INTEGER 0 THEN
+      IF a^ >= b^ THEN r^ := 1 ELSE r^ := 0 FI
+    ELSE
+      r^ := a^ / b^
+    FI
+#else
     r^ := a^ / b^
+#endif
   END ldiv
 
   ! r := a MOD b. !
   lmod PROCEDURE (a PL, b PL, r PL)
   ENTRY
+#ifdef SHIPPED
+    ! the original: plzcg divides wrong by 2 ** 31 and more; here the rest is a - b or a there !
+    IF LONG_INTEGER b^ < LONG_INTEGER 0 THEN
+      IF a^ >= b^ THEN r^ := a^ - b^ ELSE r^ := a^ FI
+    ELSE
+      r^ := a^ MOD b^
+    FI
+#else
     r^ := a^ MOD b^
+#endif
   END lmod
 
   ! r := a AND b. !
@@ -119,6 +137,22 @@ GLOBAL
     0: a quirk of the original). !
   lshr PROCEDURE (a PL, n PI, r PL)
   ENTRY
+#ifdef SHIPPED
+    ! the original: no result for a count of 0, a loop as long as the count, a divisor 2 ** 31 the compiler divides
+      wrong and 2 ** 32 and more as 0 (x unchanged); here: x for 0, 0 from 32 on (ABS of %80000000 stays negative),
+      else at most 31 steps by 2 !
+    r^ := a^
+    RET_BYTE := ABS n^
+    IF RET_BYTE >= LONG_INTEGER 32 ORIF RET_BYTE < LONG_INTEGER 0 THEN
+      r^ := 0
+    ELSE
+      DO
+        IF RET_BYTE = LONG_INTEGER 0 THEN EXIT FI
+        IF n^ > LONG_INTEGER 0 THEN r^ := r^ / 2 ELSE r^ := r^ * 2 FI
+        RET_BYTE := RET_BYTE - LONG_INTEGER 1
+      OD
+    FI
+#else
     IF n^ <> 0 THEN
       RET_BYTE := 0
       pow := 1
@@ -129,6 +163,7 @@ GLOBAL
       OD
       IF n^ > LONG_INTEGER 0 THEN r^ := a^ / pow ELSE r^ := a^ * pow FI
     FI
+#endif
   END lshr
 
   ! r := a shifted left by n (lshr by -n). !
