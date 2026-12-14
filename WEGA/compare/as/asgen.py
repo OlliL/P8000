@@ -320,6 +320,14 @@ def expr_cases():
                   'ldl rr4,#%s' % a, 'ld r5,%s' % a, 'ld r5,<<5>>%s' % a, 'ld r5,|%s|' % a]
     yield ('expr_seg_ss', {'t.s': expr_module(lines, '$SEGMENTED\n')}, step)
     yield ('expr_seg_ns', {'t.s': expr_module(lines)}, step)
+    # SEG and OFFSET inside the short form #|..| and of values pass 2 computes (fwd - back), segmented (the cases of
+    # p4ca2, ofile.p, and oputsaddr, zobj.p)
+    lines = []
+    for a in ('back', 'fwd', 'xdat', 'other', '(fwd - back)', '5', '%123456'):
+        lines += ['ld r5,#|SEG %s|' % a, 'ld r5,#|OFFSET %s|' % a, 'ld r5,#|%s|' % a, 'ldb rl5,#|SEG %s|' % a,
+                  'ldb rl5,#|OFFSET %s|' % a, 'ld r5,#OFFSET %s' % a, 'ldb rl5,#OFFSET %s' % a, 'ldl rr4,#|%s|' % a,
+                  'ld r5,|%s|(r3)' % a, 'wval OFFSET %s' % a, 'bval SEG %s' % a]
+    yield ('expr_segshort_ss', {'t.s': expr_module(lines, '$SEGMENTED\n')}, step)
 
 
 
