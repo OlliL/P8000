@@ -426,7 +426,12 @@ GLOBAL
           IF nxt_ch
           CASE %27 THEN EXIT
           CASE %25 THEN n := escape
-          CASE %0D THEN nexteols += 1
+          CASE %0D THEN
+            nexteols += 1
+#ifdef SHIPPED
+            ! after a wrong escape at the line end: read on (else the line end is taken again without end) !
+            n := 0
+#endif
           CASE %7F THEN
             eolerror(%C7)
             EXIT
