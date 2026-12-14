@@ -44,7 +44,7 @@ LINKS = {
     'x': ['crt0.o', 'a2.o', 'b.o', 'u.o', 'libc.a'],
 }
 # PLZ/ASM modules, assembled by the original /bin/as into s.out (.o) and the Zilog format (-z: .z); the links z and
-# zm give the original the .o and plzld the .z (zm: m1.z and m2.o); m3 has $ABS (only the Zilog format has it)
+# zm give the original the .o and plzld the .z (zm: m1.z and m2.o); m3 has $ABS (only the Zilog format has it: no .o)
 ZSRC = {
     'm1.s': '''m1 MODULE
 EXTERNAL
@@ -104,13 +104,27 @@ GLOBAL
 END m2
 ''',
     'm3.s': '''m3 MODULE
+EXTERNAL
+  gw WORD
+  tab ARRAY [4 WORD]
+  subr PROCEDURE
 GLOBAL
 vec PROCEDURE
 ENTRY
-  $ABS %100
-  nop
-  ret
+  $ABS %200
+  ld r2,gw
+  ld r3,tab+2
+  call subr
+  call m3go
+  jr vec
+  $REL
 END vec
+GLOBAL
+m3go PROCEDURE
+ENTRY
+  call vec
+  ret
+END m3go
 END m3
 ''',
 }
@@ -163,8 +177,15 @@ HAND = [
     ('err_window', ['-W', '0x200:0x100', 'b.o', 'u.o'], {}, b'', b'plzld: -W: 0x200:0x100: the end before the start\n', 1),
     ('err_lib', ['-o', 't', 'b.o', 'u.o', '-lnosuch'], {}, b'', b'plzld: -lnosuch: libnosuch.a not found (-L)\n', 1),
     ('err_noobj', ['-o', 't', 'b.c'], {}, b'', b'plzld: b.c: not an object\n', 1),
-    ('err_zabs', ['-o', 't', 'm3.z'], {}, b'',
-     b'plzld: m3.z: an absolute address ($ABS, not supported yet) (Zilog object, offset 0x2c)\n', 1),
+    # $ABS (no original links it): checked by reading against the listing of m3.s and the map of the link
+    ('zabs_ihex', ['-F', 'ihex', '-o', 't', 'm1.z', 'm2.z', 'm3.z'], {'t': b':100000006100003C210100446102004E21030050C8\n:10001000690000525F0000285F00001E9E08210456\n:1000200000006F0400569E086105003C6106005602\n:100030006F05004A9E085F0002009E080005003C14\n:100040000001117068616C6C6F0700010002000311\n:060050000004000000287E\n:100200006102003C6103004C5F0000285F00003683\n:02021000E8F70D\n:00000001FF\n'}, b'', b'', 0),
+    ('zabs_win', ['-F', 'bin', '-W', '0x200:0x211', '-o', 't', 'm1.z', 'm2.z', 'm3.z'],
+     {'t': bytes.fromhex('6102003c6103004c5f0000285f000036e8f7')}, b'',
+     b'plzld: warning, 86 bytes outside the window\n', 0),
+    ('err_zabs_aout', ['-o', 't', 'm1.z', 'm2.z', 'm3.z'], {}, b'',
+     b'plzld: m3.z: bytes at absolute addresses ($ABS) need -F bin or -F ihex\n', 1),
+    ('err_zabs_overlap', ['-t', '0x200', '-F', 'bin', '-o', 't', 'm1.z', 'm2.z', 'm3.z'], {}, b'',
+     b'plzld: m3.z: absolute 0x200..0x211 overlaps the program\nplzld: 1 error, no output\n', 1),
     ('err_aout_addr', ['-o', 't', '-t', '0x123', 'b.o', 'u.o'], {}, b'',
      b'plzld: t: the load module needs the code at a multiple of 0x100\n', 1),
 ]
