@@ -192,6 +192,12 @@ the case: `PATH=/bin:/usr/bin`, `HOME=/`): the corpus compares it as it comes.
 | "Too many string/macro names.", "Out of temp file space.", "Bad storage allocation.", "Cannot divert.", "Exception word list full.", "Zero field width.", "Excessive paper use.", "Cannot create temp file.", "Interrupt" | not tried (limits and signals) | inputs that reach the limits; a signal during the run |
 | `.fp` with a font file: the widths read at offset 26 (KNOWLEDGE.md quirks) | the case typesetter mounts H: original and build alike; the wrong widths are not shown against a right table | a case that shows the widths of a mounted font against the table of the file |
 
+### Read and write errors of files (entered 2026-12-14, owner)
+
+| Feature | Emulator today | Witnesses waiting for it | Needed |
+|---|---|---|---|
+| a write that fails (a full file system: ENOSPC; a file size limit) and a read that fails (EIO) on a file of the case | the files of the guest are host files: `machine: mount DEV DIR` only sets st_dev below DIR, it has no size; no ulimit; EIO only for a block behind the end of an md partition | /bin/as, /lib/as2, /lib/asz2 (170 3.4): the read and write errors of the intermediate and object files (diskeror and its codes); most programs of the corpora: their messages of a failed read or write have no case | to decide here: e.g. `machine: mount DEV DIR size=N` (the bytes below DIR counted, write and creat fail with ENOSPC at N) and a machine line for EIO on reads below DIR; then the cases of every program that checks its reads and writes |
+
 ### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
 
 Devices that the emulator does not support today are built after 175, as drivers of the architecture of
