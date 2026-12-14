@@ -19,13 +19,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def instructions(binary):
-    """{address: text} of the code of binary (nonsegmented)"""
+    """{address: text} of the code of binary (nonsegmented): the text segments only (a program with separate I and D
+    space, E711, has its data at the same addresses: sdis lists them after the text)"""
     out = subprocess.run([sys.executable, os.path.join(HERE, 'sdis.py'), '-l', binary], capture_output=True,
                          text=True).stdout
     ins = {}
+    text = True
     for line in out.split('\n'):
+        h = re.match(r'^// segment table entry .*, (\w+), \d+ bytes', line)
+        if h:
+            text = h.group(1) == 'text'
+            continue
         m = re.match(r'^([0-9a-f]{4}) [0-9a-f ]+\t(.*)$', line)
-        if m:
+        if m and text:
             ins[int(m.group(1), 16)] = m.group(2).replace('\t', ' ')
     return ins
 

@@ -330,6 +330,41 @@ def p1_cases():
     for a in P1OPND + ['1 + 1', 'c000']:
         body += ['$IF %s $THEN' % a, 'nop', '$ELSE', 'ld r0,r0', '$FI']
     yield ('p1_if_operands', {'t.s': p1_module(['c000 := 0'], [], body)}, step)
+    # compound operands: a symbol not yet placed (type 2 on the stack of expr.p), a symbol plus or minus a constant
+    # (type 1: topisnumx), a constant (type 0), on either side of every operator; in CONSTANT (dY dZ are placed later)
+    # and in operands (fwd, fwd2 after the code)
+    forms = ['dZ', 'dY', '(dZ + 2)', '(2 + dY)', '(dZ - 2)', '(dZ - dY)', '(dY + 2 - dZ)', '3', 'xdat', '(xdat + 1)', 'dA',
+             '(dA + 2)']
+    for k, op in enumerate(EOPS):
+        if op in ('SHL', 'SHR'):
+            pairs = [(a, b) for a in forms for b in ('0', '1', '5')]
+        else:
+            pairs = [(a, b) for a in forms for b in forms]
+        consts = ['x%03d := %s %s %s' % (n, a, op, b) for n, (a, b) in enumerate(pairs)]
+        body = ['ldl rr4,#x%03d' % n for n in range(len(pairs))]
+        src = p1_module(consts, [], body).replace('GLOBAL\n  dZ WORD\n', 'GLOBAL\n  dY WORD\n  dZ WORD\n')
+        yield ('p1_fwd_const_op%02d' % k, {'t.s': src}, step)
+        codeforms = [f.replace('dZ', 'fwd').replace('dY', 'fwd2').replace('dA', 'back') for f in forms]
+        cpairs = [(a, b) for a in codeforms for b in (codeforms if op not in ('SHL', 'SHR') else ('0', '1', '5'))]
+        body = ['ld r5,#(%s %s %s)' % (a, op, b) for a, b in cpairs] + ['fwd2: nop']
+        yield ('p1_fwd_code_op%02d' % k, {'t.s': expr_module(body)}, step)
+    # SIZEOF with selectors (typeof, recur.p): fields, indexes, nested, over variables, type names and arrays of
+    # records, in CONSTANT, in operands, in array sizes
+    tdecl = ('TYPE\n  TIN RECORD [fp fq BYTE fr WORD fs LONG]\n  TOUT RECORD [h BYTE i TIN j ARRAY [3 TIN] k ARRAY [2 3 WORD]]\n'
+             '  TAR ARRAY [4 TOUT]\n  TAW ARRAY [5 WORD]\n')
+    vdecl = ['vo TOUT', 'va TAR', 'vw TAW', 'vr ARRAY [3 TOUT]', 'vin TIN', 'vm ARRAY [2 4 LONG]']
+    sels = ['vo', 'vo.h', 'vo.i', 'vo.i.fs', 'vo.j', 'vo.j[1]', 'vo.j[1].fr', 'vo.k', 'vo.k[1]', 'vo.k[1][2]', 'vo.k[1 2]',
+            'va', 'va[2]', 'va[2].i', 'va[2].j[0].fq', 'vw', 'vw[3]', 'vr[1].k[0]', 'vin.fs', 'vm', 'vm[1]', 'vm[1 3]',
+            'TOUT', 'TOUT.i', 'TOUT.j[1]', 'TOUT.k[0]', 'TAR', 'TAR[1]', 'TAR[1].j', 'TIN.fs', 'TAW[2]', 'REC', 'REC.l',
+            'vo.zz', 'vw.a', 'vin[1]', 'vo.j[1][2]']
+    consts = ['z%02d := SIZEOF %s' % (n, x) for n, x in enumerate(sels)]
+    body = ['ldl rr4,#z%02d' % n for n in range(len(sels))] + ['ld r5,#SIZEOF %s' % x for x in sels]
+    decls = vdecl + ['sz%02d ARRAY [SIZEOF %s BYTE]' % (n, x) for n, x in enumerate(sels)]
+    # the variables first, then the constants and the arrays that use them
+    src = ('t MODULE\n%s%sGLOBAL\n%sCONSTANT\n%sGLOBAL\n%stproc PROCEDURE\nENTRY\n%s\n  ret\nEND tproc\nEND t\n' % (
+        EHEAD, tdecl, ''.join('  %s\n' % d for d in vdecl), ''.join('  %s\n' % c for c in consts),
+        ''.join('  %s\n' % d for d in decls[len(vdecl):]), '\n'.join('  ' + l for l in body)))
+    yield ('p1_sizeof_sel', {'t.s': src}, step)
     # label arithmetic: the same section, other sections, externals
     consts = ['l%02d := %s' % (n, e) for n, e in enumerate(
         ['dB - dA', 'dA - dB', 'dZ - dA', 'dA + 2', 'dB - 2', 'dA - xdat', 'xdat - dA', 'xdat - xdat', 'dA + dB',
@@ -377,6 +412,26 @@ def p1_cases():
                 if k % 13 == 0:
                     body.append('callr %s' % t)
             yield ('p1_jpr_mix_%s_%d' % (seg, n), {'t.s': expr_module(body, head)}, step)
+    # jumpopt runs when the next procedure starts (procdef, declare.p) and the section holds more than %AF jumps: a
+    # module of several procedures, the jumps of the first ones to their own labels, to later procedures and back;
+    # filler that pushes some beyond the short form; sections switched between them
+    for seg in ('ns', 'ss'):
+        head = '$SEGMENTED\n' if seg == 'ss' else ''
+        for n, fill in ((180, 0), (180, 40), (300, 23), (400, 9)):
+            procs = []
+            for p in range(4):
+                body = []
+                for k in range(n // 4 if p else n):
+                    t = ('q%d_%03d' % (p, k), 'q%d_%03d' % ((p + 1) % 4, k % 20), 'pr%d' % ((p + 2) % 4), 'xdat',
+                         'q%d_%03d+4' % (p, k))[k % 5]
+                    body.append('jpr %s%s' % (('', 'nz,', 'ult,')[k % 3], t) if k % 9 else 'callr %s' % t)
+                    body += ['nop'] * ((k * fill) % 97 if fill else 0)
+                body += ['q%d_%03d: nop' % (p, k) for k in range(n)]
+                sect = '$SECTION sec%d\n' % (p % 2) if p >= 2 else ''
+                procs.append('%spr%d PROCEDURE\nENTRY\n%s\n  ret\nEND pr%d\n' % (
+                    sect, p, '\n'.join('  ' + l for l in body), p))
+            src = 't MODULE\n%s%sGLOBAL\n%sEND t\n' % (head, EHEAD, ''.join(procs))
+            yield ('p1_jpr_procs_%s_%d_%d' % (seg, n, fill), {'t.s': src}, step)
 
 
 # group 4c: the EPU (as -f): every F mnemonic of the permanent names (pst.s) with every operand form: F and FF registers,
@@ -514,8 +569,14 @@ def opt_cases():
 
 OPTS = []
 for _o in ('', '-u', '-l', '-p', '-f', '-z', '-u -l', '-u -p', '-u -l -p', '-u -z -l', '-u -z -p', '-u -f -l', '-l -u',
-           '-ul', '-u -u', '-x', '-o', '-u -o x.o', '-u -z -o x.o'):
-    _n = _o.replace('-', '').replace(' ', '_') or 'none'
+           '-ul', '-u -u', '-x', '-o', '-u -o x.o', '-u -z -o x.o',
+           # the other options of cmdline.p (options): -j, -v (the version line), -^ (trace), -@, -i (the intermediate
+           # file), -r, -d TITLE (the title of the listing, 19 characters at most), upper case, with -z and -l
+           '-u -j', '-u -v', '-u -^', '-u -@', '-u -i', '-u -r', '-u -i -r -l', '-u -z -i', '-u -z -r', '-u -z -^',
+           '-u -z -@ -l', '-u -@ -l', '-u -@ -p', '-u -^ -l', '-u -v -z', '-U -L', '-u -d T -l', '-u -d Title -l',
+           '-u -d ' + 'T' * 19 + ' -l', '-u -d ' + 'T' * 20 + ' -l', '-u -d -l', '-u -dX -l', '-u -z -d Title -l',
+           '-u -d Title -p'):
+    _n = _o.replace('-', '').replace('^', 'caret').replace('@', 'at').replace(' ', '_') or 'none'
     for _src, _sn in ((SMALL, 'ok'), (SMALLERR, 'err'), (EPU, 'epu')):
         _step = 'step: as %s t.s\n' % _o if '-o' in _o else 'step: as %s -o t.o t.s\n' % _o
         OPTS.append(('opt_%s_%s' % (_n, _sn), {'t.s': _src}, _step))
