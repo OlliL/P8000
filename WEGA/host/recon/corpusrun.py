@@ -76,8 +76,9 @@ the caller: the modes of the files are not in the keys of the store.
                       a quirk of the original that the sources fix under -DSHIPPED (KNOWLEDGE.md, "Quirks fixed in the
                       shipped build"): the candidates are compared with the original's result in which OLD is replaced by NEW
                       (in the output of the steps, or in the file PATH afterwards; escapes as in output is), or the bytes
-                      FROM .. TO-1 of the file are 0; the same for every case: fixed(name, data) of corpus.py (a file
-                      afterwards as the fixed program writes it)
+                      FROM .. TO-1 of the file are 0; file PATH '' 'NEW': a file the original did not write (it stops
+                      before, e.g. a crash the fix removes) with the contents NEW, mode 644; the same for every case:
+                      fixed(name, data) of corpus.py (a file afterwards as the fixed program writes it)
 Compared: per step its output (stdout, then stderr apart; after_step(argv, rc, out, err, dir) of the corpus may cut what the
 original leaves undefined) and exit status, afterwards every entry of the directory: type, mode, size,
 checksum, link count (not owner and times), and every file of the layer over the tree (what the steps wrote into the
@@ -1136,11 +1137,18 @@ def fixed_result(cfg, case, res, rd):
                 stale.append(' '.join(f))
             steps = [s.replace(old, new) for s in steps]
     files = {}
+    create = {}	# file PATH '' 'NEW': written into rd for the listing, removed afterwards
     for f in case['fixed']:
-        if f[0] != 'file':
+        if f[0] == 'file' and f[2] == '':
+            if os.path.lexists(os.path.join(rd, f[1])) or f[1] in create:
+                stale.append(' '.join(f))
+            else:
+                create[f[1]] = _esc(f[3]).encode('latin-1')
+    for f in case['fixed']:
+        if f[0] != 'file' or f[2] == '':
             continue
         p = os.path.join(rd, f[1])
-        data = open(p, 'rb').read() if os.path.isfile(p) else None
+        data = open(p, 'rb').read() if os.path.isfile(p) else create.get(f[1])
         if f[2] == 'zero':
             a, b = int(f[3]), int(f[4])
             op = (lambda d, a=a, b=b: d[:a] + bytes(len(d[a:b])) + d[b:])
@@ -1162,7 +1170,18 @@ def fixed_result(cfg, case, res, rd):
         for op in files.get(rel, []):
             data = op(data)
         return data
-    r = {'steps': steps, 'tree': listing(rd, fix)}
+    made = []
+    try:
+        for rel, data in sorted(create.items()):
+            p = os.path.join(rd, rel)
+            with open(p, 'wb') as fh:
+                fh.write(data)
+            os.chmod(p, 0o644)
+            made.append(p)
+        r = {'steps': steps, 'tree': listing(rd, fix)}
+    finally:
+        for p in made:
+            os.unlink(p)
     lay = layer_listing(rd + '.overlay', set(), fix)	# the original's side: the candidate is not in its layer
     if lay:
         r['tree'] += ('\n' if r['tree'] else '') + '--- the tree (layer) ---\n' + lay
