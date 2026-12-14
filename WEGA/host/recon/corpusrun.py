@@ -10,7 +10,8 @@ etc/mnttab), ROOT_WRITES (paths of the tree, a directory with a trailing /, that
 every other write into the tree that the case did not put into the layer itself and that is a change at the end fails the
 case; z8k-emu Z8K_WRITELOG), COMPANIONS ({candidate: {path in the tree: path in the repository}}: files that belong to the
 candidate (the passes of /bin/as: /lib/as2 ...), put at their place in the case's layer for that candidate, part of its
-key), INSTALLED (the candidate lies at its place in the tree, ORIG and
+key; left out of the listing of the layer while unchanged, a step that removes or replaces one shows as with the
+original), INSTALLED (the candidate lies at its place in the tree, ORIG and
 the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
 is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
 directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd), host_setup(),
@@ -97,6 +98,7 @@ import base64
 import re
 import concurrent.futures
 import fcntl
+import filecmp
 import functools
 import glob
 import hashlib
@@ -1063,7 +1065,9 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     used = collect_rootlog(rd, rd + '.rootlog')
     res['tree'] = listing(rd, getattr(cfg, 'normalize', None))
     lay = layer_listing(overlay, ({'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and side != 'orig' else set())
-                        | {'/' + p for p in getattr(cfg, 'COMPANIONS', {}).get(side, {})},
+                        | {'/' + p for p, src in getattr(cfg, 'COMPANIONS', {}).get(side, {}).items()	# a companion only
+                           if os.path.isfile(os.path.join(overlay, p))	# as copied: removed or replaced, it shows as
+                           and filecmp.cmp(os.path.join(overlay, p), os.path.join(REPO, src), shallow=False)},	# the original's
                         getattr(cfg, 'normalize', None))
     if lay:	# what the steps wrote into the tree: compared as the files of the case directory
         res['tree'] += ('\n' if res['tree'] else '') + '--- the tree (layer) ---\n' + lay

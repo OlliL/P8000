@@ -86,6 +86,33 @@ def blk_lines(seg):
     return lines
 
 
+# the operand fields at and beyond their bounds (the formats of p5664 and its neighbours, ofile.p): bit numbers, shift
+# counts, the counts of INC DEC LDK DJNZ, ports, SC, the immediate of byte instructions, rotate counts
+BOUNDS = ['-1', '0', '1', '2', '3', '7', '8', '9', '15', '16', '17', '31', '32', '33', '255', '256', '%FFFF', 'K']
+
+
+def bound_lines():
+    lines = []
+    for n in BOUNDS:
+        lines += ['bit r4,#%s' % n, 'bitb rh4,#%s' % n, 'set r4,#%s' % n, 'setb rl4,#%s' % n, 'res @r4,#%s' % n,
+                  'resb other,#%s' % n, 'bit other(r5),#%s' % n]
+        for sh in ('sla', 'sra', 'sll', 'srl'):
+            lines += ['%s r4,#%s' % (sh, n), '%sb rh4,#%s' % (sh, n), '%sl rr4,#%s' % (sh, n)]
+        for ro in ('rl', 'rr', 'rlc', 'rrc'):
+            lines += ['%s r4,#%s' % (ro, n), '%sb rl4,#%s' % (ro, n)]
+        lines += ['inc r4,#%s' % n, 'decb rh4,#%s' % n, 'inc other,#%s' % n, 'ldk r4,#%s' % n, 'sc #%s' % n,
+                  'in r4,#%s' % n, 'out #%s,r4' % n, 'inb rh4,#%s' % n, 'sin r4,#%s' % n, 'ldb rh4,#%s' % n,
+                  'addb rl4,#%s' % n, 'cpb rh4,#%s' % n, 'ld r4,#%s' % n, 'ldl rr4,#%s' % n, 'rldb rh4,rl%s' % n[:1],
+                  'ldctl r4,#%s' % n]
+    return lines
+
+
+def bound_cases():
+    for mode in ('ns', 'ss'):
+        head = '$SEGMENTED\n' if mode == 'ss' else ''
+        yield ('opbound_%s' % mode, {'t.s': expr_module(bound_lines(), head)}, 'step: as -u -l -o t.o t.s\n')
+
+
 def blk_cases():
     for mode in ('ns', 'ss'):
         head = '$SEGMENTED\n' if mode == 'ss' else ''
@@ -630,6 +657,19 @@ OPTS += [
     ('src_blank', {'t.s': '\n\n   \n\t\n'}, 'step: as -u -l -o t.o t.s\n'),
     ('src_comment', {'t.s': '! only a comment !\n'}, 'step: as -u -l -o t.o t.s\n'),
 ]
+# the overlay loader (dsasov.c): the files of pass 2 missing, of another format, too short (in the layer of the case,
+# the tree stays as it is)
+for _z, _c, _d in (('', '/lib/as2', '/lib/as2d'), ('_z', '/lib/asz2', '/lib/asz2d')):
+    _st = 'step: as -u%s -o t.o t.s\n' % (' -z' if _z else '')
+    OPTS += [
+        ('ovl_nodata' + _z, {'t.s': SMALL}, 'step: /bin/rm %s\n%s' % (_d, _st)),
+        ('ovl_nocode' + _z, {'t.s': SMALL}, 'step: /bin/rm %s\n%s' % (_c, _st)),
+        ('ovl_baddata' + _z, {'t.s': SMALL}, 'step: /bin/cp /bin/as %s\n%s' % (_d, _st)),
+        ('ovl_shortdata' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s' % (_d, _st)),
+        ('ovl_emptydata' + _z, {'t.s': SMALL}, 'step: /bin/cp /dev/null %s\n%s' % (_d, _st)),
+        ('ovl_badcode' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s' % (_c, _st)),
+        ('ovl_codeasdata' + _z, {'t.s': SMALL}, 'step: /bin/cp %s %s\n%s' % (_c, _d, _st)),
+    ]
 for _k in range(1, 16):
     _f = ('n' * _k) + '.s'
     OPTS.append(('opt_name%02d' % _k, {_f: SMALL}, 'step: as -u -l -o t.o %s\n' % _f))
@@ -768,6 +808,32 @@ def err_cases():
     decls = '$ABS %2000\n  ab ARRAY [4 WORD]\n$REL\n$SECTION sd\n  sv ARRAY [3 REC]\n'
     yield ('abs_jpr', {'t.s': err_module(body + ['ld r5,sv[1].w', 'ld r5,#sv[2].a', 'lda r5,sv[1]'], decls)}, step)
     yield ('abs_jpr_ss', {'t.s': err_module(['$SEGMENTED'] + body + ['ld r5,sv[1].w', 'ld r5,|sv[2].w|'], decls)}, step)
+    # blocks: $CODE outside a procedure (a code block of the module, up to $DATA or END), $DATA inside one (data up to
+    # $CODE, END or the end of the file), doubled, before MODULE; LOCAL names that hide a global variable, label,
+    # procedure or constant (addlocal, declare.p)
+    blocks = {
+        'modcode': 't MODULE\nGLOBAL\n  wv WORD\n$CODE\nlab1: ld r5,#1\n  jp lab1\n  ld r5,wv\n$SECTION cs\n  nop\n'
+                   '$CODE\n  nop\n$DATA\n  w2 WORD := 3\n$CODE\n  ret\n$DATA\nGLOBAL\npp1 PROCEDURE\nENTRY\n  call lab1\n'
+                   '  ret\nEND pp1\nEND t\n',
+        'modcode_end': 't MODULE\nGLOBAL\n  wv WORD\n$CODE\n  ld r5,#1\nEND t\n',
+        'modcode_eof': 't MODULE\nGLOBAL\n  wv WORD\n$CODE\n  ld r5,#1\n',
+        'modcode_first': '$CODE\n  nop\nt MODULE\nGLOBAL\n  wv WORD\nEND t\n',
+        'modcode_double': 't MODULE\n$CODE\n$CODE\n  nop\n$DATA\n$DATA\nGLOBAL\n  wv WORD\nEND t\n',
+        'modcode_dir': 't MODULE\n$CODE\n$LISTON $TTY\n  nop\n$ABS %100\n  nop\n$REL\n$EVEN\n  bval 1\n$EVEN\n  nop\n'
+                       '$IF 1 $THEN\n  nop\n$ELSE\n  halt\n$FI\n$DATA\nEND t\n',
+        'procdata': 't MODULE\nGLOBAL\npp1 PROCEDURE\nENTRY\n  ld r5,dv\n$DATA\n  dv WORD := 1\n  da ARRAY [3 BYTE] := [1 2 3]\n'
+                    '$CODE\n  ld r5,da[1]\n$DATA\n$DATA\n  dw WORD\n$CODE\n  ret\nEND pp1\nEND t\n',
+        'procdata_end': 't MODULE\nGLOBAL\npp1 PROCEDURE\nENTRY\n  nop\n$DATA\n  dv WORD := 1\nEND pp1\nEND t\n',
+        'procdata_eof': 't MODULE\nGLOBAL\npp1 PROCEDURE\nENTRY\n  nop\n$DATA\n  dv WORD := 1\n',
+        'procdata_sect': 't MODULE\nGLOBAL\npp1 PROCEDURE\nENTRY\n  nop\n$DATA\n$SECTION ds_b\n  dv WORD\n$SDEFAULT\n'
+                         '  dw WORD := 2\n$CODE\n  ld r5,dv\n  ret\nEND pp1\nEND t\n',
+        'shadow': 't MODULE\nCONSTANT\n  kc := 5\nGLOBAL\n  gw WORD\n  ga ARRAY [2 WORD]\nq1 PROCEDURE\nENTRY\n  ret\n'
+                  'END q1\npp1 PROCEDURE\nLOCAL\n  gw BYTE\n  q1 WORD\n  ga LONG\n  kc WORD\n  pp1 WORD\nENTRY\n'
+                  '  ld r5,gw\n  ld r5,q1\n  ldl rr4,ga\n  ld r5,kc\n  ret\nEND pp1\npp2 PROCEDURE\nENTRY\n  ld r5,gw\n'
+                  '  call q1\n  ret\nEND pp2\nEND t\n',
+    }
+    for k, src in sorted(blocks.items()):
+        yield ('block_%s' % k, {'t.s': src}, step)
     # comments: ! .. ! anywhere (also over lines, in operands, beside strings), // to the end of the line, an open !
     com = ['! a comment !', 'ld r5,#1 ! after !', 'ld ! between ! r5,#2', 'ld r5,! in ! #3', '! over', 'lines !',
            "ld r5,#'!' ! a string with ! !", 'ld r5,#4 // to the end', '// alone', 'ld r5,#5 / 2 // with a division',
@@ -805,6 +871,7 @@ def cases():
     yield from zvariants(p1_cases())
     yield from zvariants(epu_cases())
     yield from zvariants(blk_cases())
+    yield from zvariants(bound_cases())
     yield from zvariants(stmt_cases())
     yield from opt_cases()
     yield from zvariants(err_cases())

@@ -29,6 +29,7 @@ B = 'src/cmd/plz/asm/build/'
 CANDIDATES = {'wega': B + 'as'}
 COMPANIONS = {'wega': {'lib/as2': B + 'as2', 'lib/as2d': B + 'as2d', 'lib/asz2': B + 'asz2', 'lib/asz2d': B + 'asz2d'}}
 TIMEOUT = 120
+ROOT_WRITES = ['lib/as2', 'lib/as2d', 'lib/asz2', 'lib/asz2d']	# the ovl_ cases remove or replace the files of pass 2
 
 
 SRC = os.path.normpath(os.path.join(HERE, '..', '..', 'src'))
