@@ -58,8 +58,27 @@ def tree_sources():
     return out
 
 
+# the sources the Makefiles assemble with -f (the floating point of libc and libm)
+FLOAT = ('atof.s', 'ecvt.s', 'pow10.s', 'fputil.s', 'sfputil.s')
+
+
+CPP_RE = re.compile(rb'^#', re.M)
+
+
+def cpp_tree(p):
+    """a source with lines of cpp (#ifdef SHIPPED): as gets what /lib/cpp -P gives (plz/asm/Makefile)"""
+    with open(p, 'rb') as fh:
+        return bool(CPP_RE.search(fh.read()))
+
+
 def prepare_tree(src, work):
     shutil.copyfile(src, os.path.join(work, 't.s'))
+    return True
+
+
+def prepare_tree_cpp(src, work):
+    """the source as src.s for the step of cpp (a function of its own: the store keys a prepared directory by its name)"""
+    shutil.copyfile(src, os.path.join(work, 'src.s'))
     return True
 
 
@@ -68,7 +87,10 @@ def generate(g):
         yield g.case(None, functools.partial(casefile.prepare, tuple(sorted(files.items()))), text, name=name, sources=[])
     for p in tree_sources():
         name = 'tree_' + os.path.relpath(p, SRC).replace('/', '_')
-        yield g.case(p, prepare_tree, 'step: as -u -l -o t.o t.s\nstep: as -u -z -o z.o t.s\n', name=name, sources=[p])
+        f = ' -f' if os.path.basename(p) in FLOAT else ''
+        pre = 'step: /lib/cpp -P src.s t.s\n' if cpp_tree(p) else ''	# without -D: the byte-identical build
+        yield g.case(p, prepare_tree_cpp if pre else prepare_tree, pre + 'step: as -u%s -l -o t.o t.s\nstep: as -u%s -z -o z.o t.s\n' % (f, f),
+                     name=name, sources=[p])
     yield from casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'as -u -o t.o t.s', first='t.s')
     # bytes of %80 and more (mkhigh.py writes high.txt: the fixed: lines from the original alone)
     yield from casefile.generate(g, os.path.join(HERE, 'high.txt'), 'as -u -l -o t.o t.s', first='t.s')

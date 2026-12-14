@@ -4,7 +4,7 @@
     host/tools/plzcases.py [--out DIR] [--jobs N] [--names FILE] [PATTERN]
 
 The cases of compare/as (asgen.py; tests.txt, high.txt, shift.txt, div.txt, nest.txt; the PLZ/ASM sources of src/
-as tree_NAME_l and tree_NAME_z, one step each) with one step `as ARGS`: the original /bin/as of the WEGA root runs under the emulator
+as tree_NAME_l and tree_NAME_z, one step each, -f as the Makefiles, a source with #ifdef as /lib/cpp -P gives it) with one step `as ARGS`: the original /bin/as of the WEGA root runs under the emulator
 (paths.py: EMU, WEGA_ROOT) in an empty directory with the input files of the case. Its result with the fixed: lines of
 the case applied (the bugs of the original that the shipped build and plzasmz8000 fix, host/increments/170-plz.md
 3.5; host/recon/corpusrun.py) is written to OUT/NAME (default: host/PLZ/z8000/plzasm/tests/cases, the format:
@@ -37,6 +37,15 @@ import paths  # noqa: E402
 TIMEOUT = 600
 
 
+def guest_cpp(p):
+    """what /lib/cpp -P of the WEGA root (no -D: the byte-identical build) gives for the source p"""
+    with tempfile.TemporaryDirectory(prefix='plzcpp.') as d:
+        shutil.copyfile(p, os.path.join(d, 'src.s'))
+        subprocess.run([paths.EMU, '-r', paths.WEGA_ROOT, '/lib/cpp', '-P', 'src.s', 't.s'], cwd=d, check=True,
+                       timeout=TIMEOUT)
+        return open(os.path.join(d, 't.s'), 'rb').read()
+
+
 def cases(wega):
     asdir = os.path.join(wega, 'compare', 'as')
     sys.path.insert(0, asdir)
@@ -50,9 +59,10 @@ def cases(wega):
                [shlex.split(l[6:]) for l in lines if l.startswith('fixed:')])
     for p in corpus.tree_sources():
         name = 'tree_' + os.path.relpath(p, corpus.SRC).replace('/', '_')
-        files = {'t.s': open(p, 'rb').read()}
-        yield name + '_l', files, ['as -u -l -o t.o t.s'], []
-        yield name + '_z', files, ['as -u -z -o z.o t.s'], []
+        files = {'t.s': guest_cpp(p) if corpus.cpp_tree(p) else open(p, 'rb').read()}
+        f = ' -f' if os.path.basename(p) in corpus.FLOAT else ''	# as the Makefiles assemble it
+        yield name + '_l', files, ['as -u%s -l -o t.o t.s' % f], []
+        yield name + '_z', files, ['as -u%s -z -o z.o t.s' % f], []
     for txt, default in (('tests.txt', 'as -u -o t.o t.s'), ('high.txt', 'as -u -l -o t.o t.s'),
                          ('shift.txt', 'as -u -l -o t.o t.s'), ('div.txt', 'as -u -l -o t.o t.s'),
                          ('nest.txt', 'as -u -l -o t.o t.s')):
