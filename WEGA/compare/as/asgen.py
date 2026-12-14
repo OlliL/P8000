@@ -57,19 +57,6 @@ SEL02_FIX = _SEL02_OUT + (
     "fixed: file t.o '\\x00\\x00\\x1a\\x00\\x00' '\\x00\\x00\\x18\\x00\\x00'\n"
     "fixed: file t.o '\\x00\\x00\\x06\\x00\\x14' '\\x00\\x00\\x04\\x00\\x14'\n"
     "fixed: file t.o '\\x00\\x00^\\x0e\\x00\\x1f\\x9e\\x08\\x00\\x00\\x00\\x00' '\\x00\\x00\\xee\\x01\\x9e\\x08\\x00\\x00'\n")
-# 3.5.17: a name declared again in a LOCAL block gets a symbol without name (error 99, mchecksame); the original puts it
-# on the list of the block and localdelete gives error 255 for it at the END of the procedure (once per such name: the
-# fields a b w l of a LOCAL record, whose names REC of DHEAD declares already); the shipped build skips it.
-def local_fixed(errs, n=4, end=22):
-    word = lambda k: '%4d error%s' % (k, 's' if k > 1 else ' ')
-    e = '             **** ERROR  255/0000\\n'
-    return ("fixed: output '%4d END tproc\\n             **** ERROR     255/      0\\n' ''\n" % end +
-            "fixed: output '%s' '%s'\n" % (word(errs), word(errs - n)) +
-            "fixed: output 'as: exit=%d' 'as: exit=%d'\n" % (errs, errs - n) +
-            "fixed: file t.l '%2d END tproc\\n%s' '%2d END tproc\\n'\n" % (end, e * n, end) +
-            "fixed: file t.l '%s\\n' '%s\\n'\n" % (word(errs), word(errs - n)))
-
-
 # the fixed: lines that differ with -z (zvariants): the garbage of the original differs there
 ZFIXED = {FIELD_FIX: ("fixed: file t.l 'FE8A\\x27' '0010\\x27'\n"
                       "fixed: file t.o '\\x21\\xfe\\x8a\\x21' '\\x21\\x00\\x10\\x21'\n"),
@@ -301,17 +288,13 @@ def decl_cases():
     for name, typ, use, inits in SHAPES:
         for section in ('GLOBAL', 'INTERNAL', 'LOCAL', 'EXTERNAL'):
             sname = section.lower()[:3]
-            lfx = local_fixed(5) if (name, section) == ('rec', 'LOCAL') else ''
-            yield ('decl_%s_%s' % (name, sname), {'t.s': decl_module(section, 'var1 %s' % typ, use % 'var1')}, step + lfx)
-            yield ('decl_%s_%s_multi' % (name, sname), {'t.s': decl_module(section, 'var1 var2 var3 %s' % typ, use % 'var3')},
-                   step + lfx)
+            yield ('decl_%s_%s' % (name, sname), {'t.s': decl_module(section, 'var1 %s' % typ, use % 'var1')}, step)
+            yield ('decl_%s_%s_multi' % (name, sname), {'t.s': decl_module(section, 'var1 var2 var3 %s' % typ, use % 'var3')}, step)
             if section == 'EXTERNAL':
                 continue
             for k, init in enumerate(SCALARS if inits is None else inits):
-                # with [1] (k 2) the record ends with the errors 255 of localdelete too (3.5.17)
                 yield ('decl_%s_%s_i%02d' % (name, sname, k), {'t.s': decl_module(section, 'var1 %s := %s' % (typ, init),
-                                                                                  use % 'var1')},
-                       step + (local_fixed(8) if lfx and k == 2 else ''))
+                                                                                  use % 'var1')}, step)
             if inits is None:
                 yield ('decl_%s_%s_mi' % (name, sname), {'t.s': decl_module(section, 'var1 var2 var3 %s := [1 2 3]' % typ,
                                                                              use % 'var2')}, step)
