@@ -1,0 +1,3 @@
+[submodule "WEGA/host/PLZ"]
+	path = WEGA/host/PLZ
+	url = ../PLZ.git
