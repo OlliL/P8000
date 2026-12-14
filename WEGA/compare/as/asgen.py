@@ -32,6 +32,18 @@ def ec_fixed(src, lst='t.l'):
             "fixed: file %s '             **** ERROR  110\\n' '             **** ERROR  236\\n             **** ERROR  110\\n'\n" % lst +
             "fixed: file %s '   1 error \\n' '   2 errors\\n'\n" % lst)
 
+
+# 3.5.4: field (recur.p) returned an unset frame word after error %66; the shipped build gives 0:
+# the address of the record itself (0010). The garbage is a frame word: it depends on what lies on the stack, so on the
+# environment of the run (under corpusrun FE90, with -z FE8A; a fixed: line that no longer finds it fails visibly)
+FIELD_FIX = ("fixed: file t.l 'FE90\\x27' '0010\\x27'\n"
+             "fixed: file t.o '\\x61\\x05\\xfe\\x90' '\\x61\\x05\\x00\\x10'\n")
+# 3.5.4: p5398 (ofile.p) listed the error word of a long operand with an unset mark (nothing); the shipped build: a blank
+P5398_FIX = "fixed: file t.l 'FFFF \\n' 'FFFF  \\n'\n"
+# the fixed: lines that differ with -z (zvariants): the garbage of the original differs there
+ZFIXED = {FIELD_FIX: ("fixed: file t.l 'FE8A\\x27' '0010\\x27'\n"
+                      "fixed: file t.o '\\x21\\xfe\\x8a\\x21' '\\x21\\x00\\x10\\x21'\n")}
+
 @functools.lru_cache(maxsize=None)
 def _ops(mode):
     import casgen
@@ -333,8 +345,8 @@ def expr_cases():
     for a in ('back', 'fwd', 'xdat', 'other', '%12345678', '5'):
         lines += ['ldl rr4,#SEG %s' % a, 'ld r5,#OFFSET %s' % a, 'ldb rl5,#SEG %s' % a, 'ld r5,#SEG %s' % a,
                   'ldl rr4,#%s' % a, 'ld r5,%s' % a, 'ld r5,<<5>>%s' % a, 'ld r5,|%s|' % a]
-    yield ('expr_seg_ss', {'t.s': expr_module(lines, '$SEGMENTED\n')}, step)
-    yield ('expr_seg_ns', {'t.s': expr_module(lines)}, step)
+    yield ('expr_seg_ss', {'t.s': expr_module(lines, '$SEGMENTED\n')}, step + P5398_FIX)
+    yield ('expr_seg_ns', {'t.s': expr_module(lines)}, step + P5398_FIX)
     # SEG and OFFSET inside the short form #|..| and of values pass 2 computes (fwd - back), segmented (the cases of
     # p4ca2, ofile.p, and oputsaddr, zobj.p)
     lines = []
@@ -342,7 +354,7 @@ def expr_cases():
         lines += ['ld r5,#|SEG %s|' % a, 'ld r5,#|OFFSET %s|' % a, 'ld r5,#|%s|' % a, 'ldb rl5,#|SEG %s|' % a,
                   'ldb rl5,#|OFFSET %s|' % a, 'ld r5,#OFFSET %s' % a, 'ldb rl5,#OFFSET %s' % a, 'ldl rr4,#|%s|' % a,
                   'ld r5,|%s|(r3)' % a, 'wval OFFSET %s' % a, 'bval SEG %s' % a]
-    yield ('expr_segshort_ss', {'t.s': expr_module(lines, '$SEGMENTED\n')}, step)
+    yield ('expr_segshort_ss', {'t.s': expr_module(lines, '$SEGMENTED\n')}, step + P5398_FIX)
 
 
 
@@ -705,7 +717,10 @@ def zvariants(gen):
     for name, files, text in gen:
         yield name, files, text
         if 'as -u' in text and '-z' not in text:
-            yield name + '_z', files, text.replace('as -u', 'as -u -z', 1)
+            zt = text.replace('as -u', 'as -u -z', 1)
+            for a, b in ZFIXED.items():
+                zt = zt.replace(a, b)
+            yield name + '_z', files, zt
 
 
 
@@ -789,10 +804,10 @@ ERRS = {
 def err_cases():
     step = 'step: as -u -l -o t.o t.s\n'
     for name, (body, decls) in sorted(ERRS.items()):
-        yield ('err_%s' % name, {'t.s': err_module(body, decls)}, step)
+        yield ('err_%s' % name, {'t.s': err_module(body, decls)}, step + (FIELD_FIX if name == 'paren' else ''))
         for k, line in enumerate(body):	# each line alone: the error it gives without the others
             src = err_module([line], decls)
-            fx = ec_fixed(src) if (name, k) == ('longtok', 4) else ''
+            fx = ec_fixed(src) if (name, k) == ('longtok', 4) else FIELD_FIX if (name, k) in (('paren', 7), ('paren', 8)) else ''
             yield ('err_%s_%02d' % (name, k), {'t.s': src}, step + fx)
     yield ('err_endname_wrong', {'t.s': err_module(['nop']).replace('END tproc', 'END other')}, step)
     yield ('err_endmodule_wrong', {'t.s': err_module(['nop']).replace('END t\n', 'END u\n')}, step)

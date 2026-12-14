@@ -382,6 +382,10 @@ GLOBAL
     lo WORD
     m BYTE
   ENTRY
+#ifdef SHIPPED
+    ! the original lists the error of p4ca2 or operror below with an unset mark !
+    m := %36
+#endif
     x617c := #offsetpart[k]
     IF operandtype[k] <> %3B THEN
       IF segmode = TRUE THEN p4ca2(k, %22) ELSE operror FI
