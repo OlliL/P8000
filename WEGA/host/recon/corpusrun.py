@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """corpusrun.py - the corpus test of a program (increment 110): the original of the WEGA tree and every candidate on the same
 cases, compared. Usage: corpusrun.py [-c CANDIDATE[,CANDIDATE]] [-k] [-f FILTER] [--nocache] [--show] NAME|DIR   (normally
-host/tools/corpus.sh). --show: only the original, every case printed (steps with output and exit status, the files
+host/tools/corpus.sh). --show: only the original, every case printed (run in parallel, JOBS, printed in order) (steps with output and exit status, the files
 afterwards, the expectations that fail); no store, no candidate: for writing cases.
 
 A corpus is compare/NAME/corpus.py (NAME, ORIG, PROG, CANDIDATES, optional RC_UNDEFINED (the exit status is not compared:
@@ -1454,29 +1454,36 @@ def main():
             for vi, var in enumerate(case['variants'] or [{'env': {}, 'words': []}]):
                 jobs.append((g.name, g.indir, case, vi, var, mix(*([ch, json.dumps(var, sort_keys=True)] + model_key(case) + base))))
     if show:
-        for cname, getin, case, vi, var, okey in jobs:
+        def show_one(job):	# the text of one case; the cases run in parallel, printed in their order
+            cname, getin, case, vi, var, okey = job
+            out = []
             vt = ' '.join(['%s=%s' % kv for kv in var['env'].items()] + var['words'])
             indir = getin()
-            print('=== %s%s' % (cname, ' [%s]' % vt if vt else ''))
+            out.append('=== %s%s' % (cname, ' [%s]' % vt if vt else ''))
             if indir is None:
-                print('    skipped: the original tools cannot prepare it')
-                continue
+                out.append('    skipped: the original tools cannot prepare it')
+                return out
             rdir = os.path.join(work, 'show', '%s.%d' % (cname.replace('/', '_'), vi))
             r = run_case(cfg, indir, case, var, 'orig', None, rdir)
             for st in r['steps']:
-                print('    ' + st.rstrip('\n').replace('\n', '\n    '))
-            print('    files afterwards:\n      ' + (r['tree'].replace('\n', '\n      ') or '(none)'))
+                out.append('    ' + st.rstrip('\n').replace('\n', '\n    '))
+            out.append('    files afterwards:\n      ' + (r['tree'].replace('\n', '\n      ') or '(none)'))
             bad = check_expect(case, r, rdir)
-            print('    expectations: ' + ('FAILED: ' + '; '.join(bad) if bad else 'all hold (%d)' % len(case['expect'])))
+            out.append('    expectations: ' + ('FAILED: ' + '; '.join(bad) if bad else 'all hold (%d)' % len(case['expect'])))
             fx, stale = fixed_result(cfg, case, r, rdir)
             if fx:	# what the candidates are compared with
-                print('    with the quirks fixed:')
+                out.append('    with the quirks fixed:')
                 for st in fx['steps']:
-                    print('    ' + st.rstrip('\n').replace('\n', '\n    '))
-                print('    files afterwards, fixed:\n      ' + (fx['tree'].replace('\n', '\n      ') or '(none)'))
+                    out.append('    ' + st.rstrip('\n').replace('\n', '\n    '))
+                out.append('    files afterwards, fixed:\n      ' + (fx['tree'].replace('\n', '\n      ') or '(none)'))
             if stale:
-                print('    fixed: FAILED: ' + '; '.join(stale))
+                out.append('    fixed: FAILED: ' + '; '.join(stale))
             shutil.rmtree(rdir, ignore_errors=True)
+            return out
+        n = int(os.environ.get('JOBS') or max(1, (os.cpu_count() or 2) - 1))
+        with concurrent.futures.ThreadPoolExecutor(n) as ex:
+            for out in ex.map(show_one, jobs):
+                print('\n'.join(out), flush=True)
         return 0
     t0 = time.monotonic()
     same = {c: 0 for c in cands}

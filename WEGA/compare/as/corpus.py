@@ -2,13 +2,18 @@
 /lib/as2d, /lib/asz2, /lib/asz2d) against the build of src/cmd/plz/asm (its pass 2 at the same places: COMPANIONS). The
 acceptance test of a later C99 version, so it covers the language and the behaviour as completely as it can (owner
 2026-12-13); nothing is random. The cases:
-  op_MODE_K     block K of the instructions host/tools/z8k.py decodes (compare/cas/test/casgen.py), each written as
-                PLZ/ASM and assembled: MODE ns (nonsegmented)
+  the generated cases of asgen.py, by group (the comment of each group there): op, opblk (instructions), rel, jpr,
+                ext, undef (jumps and labels), decl, expr, p1 (what pass 1 evaluates, the sizing of JPR and CALLR), epu,
+                stmt, dir, opt, io, src (options, files, forms of the source), err, limit, comments; most also with -z
+  tree_PATH     every PLZ/ASM source of src/ (a MODULE in a .s file; build directories left out) as t.s, with -l and
+                with -z: what real modules use, besides the generated cases
   the cases of tests.txt (host/recon/casefile.py): written by hand
 How much of the original the corpus reaches: run it with Z8K_COVER=FILE and --show (only the original), then
 host/tools/execcov.py (README.md of this directory)."""
 import functools
 import os
+import re
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,7 +31,33 @@ COMPANIONS = {'wega': {'lib/as2': B + 'as2', 'lib/as2d': B + 'as2d', 'lib/asz2':
 TIMEOUT = 120
 
 
+SRC = os.path.normpath(os.path.join(HERE, '..', '..', 'src'))
+MODULE_RE = re.compile(rb'^\s*\w+\s+module\b', re.I | re.M)
+
+
+def tree_sources():
+    """the PLZ/ASM sources of src/: a .s file with a MODULE line, not in a build directory"""
+    out = []
+    for d, dirs, files in os.walk(SRC):
+        dirs[:] = sorted(x for x in dirs if x != 'build')
+        for f in sorted(files):
+            if f.endswith('.s'):
+                p = os.path.join(d, f)
+                with open(p, 'rb') as fh:
+                    if MODULE_RE.search(fh.read()):
+                        out.append(p)
+    return out
+
+
+def prepare_tree(src, work):
+    shutil.copyfile(src, os.path.join(work, 't.s'))
+    return True
+
+
 def generate(g):
     for name, files, text in asgen.cases():
         yield g.case(None, functools.partial(casefile.prepare, tuple(sorted(files.items()))), text, name=name, sources=[])
+    for p in tree_sources():
+        name = 'tree_' + os.path.relpath(p, SRC).replace('/', '_')
+        yield g.case(p, prepare_tree, 'step: as -u -l -o t.o t.s\nstep: as -u -z -o z.o t.s\n', name=name, sources=[p])
     yield from casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'as -u -o t.o t.s', first='t.s')

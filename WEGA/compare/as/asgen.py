@@ -50,6 +50,48 @@ def op_cases():
                    'step: as -u -o t.o t.s\n')
 
 
+# group 1b: the instructions of the permanent names (pst.s) the table of z8k.py does not give: the block and string
+# instructions, the dynamic shifts, LDM, DJNZB, CLRL, the control registers PSAP and NSP, the condition NT, FLDM and the
+# FF registers; each with right and wrong operands, in a listing (the code or the error of each line)
+def blk_lines(seg):
+    r = ('rr2', 'rr4') if seg else ('r2', 'r4')
+    a1, a2 = '@' + r[0], '@' + r[1]
+    lines = []
+    for b in ('cpsd', 'cpsi', 'cpsdr', 'cpsir'):
+        for m in (b, b + 'b'):
+            lines += ['%s %s,%s,r6,%s' % (m, a1, a2, c) for c in ('eq', 'nt', 'ult', 'nz')]
+            lines += ['%s %s,%s,r6' % (m, a1, a2), '%s rh1,%s,r6,eq' % (m, a2), '%s %s,%s,rr6,eq' % (m, a1, a2)]
+    for b in ('ldd', 'ldi', 'lddr', 'ldir', 'trdb', 'trib', 'trdrb', 'trirb', 'trtdb', 'trtib', 'trtdrb', 'trtirb'):
+        for m in (b, b + 'b') if not b.startswith('tr') else (b,):
+            lines += ['%s %s,%s,r6' % (m, a1, a2), '%s %s,%s,r0' % (m, a1, a2), '%s %s,%s' % (m, a1, a2),
+                      '%s r1,%s,r6' % (m, a2), '%s %s,%s,#3' % (m, a1, a2)]
+    for b in ('ind', 'ini', 'indr', 'inir', 'outd', 'outi', 'otdr', 'otir', 'sind', 'sini', 'sindr', 'sinir', 'soutd',
+              'souti', 'sotdr', 'sotir'):
+        for m in (b, b + 'b'):
+            lines += ['%s %s,@r5,r6' % (m, a1), '%s @r5,%s,r6' % (m, a1), '%s %s,@r0,r6' % (m, a1),
+                      '%s %s,%s' % (m, a1, a2), '%s %s,#5,r6' % (m, a1)]
+    for m, d in (('sda', 'r4'), ('sdab', 'rh4'), ('sdal', 'rr4'), ('sdl', 'r4'), ('sdlb', 'rl4'), ('sdll', 'rr4')):
+        lines += ['%s %s,r6' % (m, d), '%s %s,r0' % (m, d), '%s %s,#2' % (m, d), '%s %s,rr6' % (m, d), '%s %s' % (m, d),
+                  '%s r4,r6' % m, '%s rh4,r6' % m, '%s rr4,r6' % m]
+    for n in ('1', '3', '16', '17', '0'):
+        lines += ['ldm r1,%s,#%s' % (a2, n), 'ldm %s,r1,#%s' % (a2, n), 'ldm r1,other,#%s' % n,
+                  'ldm other,r1,#%s' % n, 'ldm r1,other(r5),#%s' % n, 'ldm other(r5),r1,#%s' % n]
+    lines += ['ldm r14,%s,#3' % a2, 'ldm rr2,%s,#2' % a2]
+    lines += ['djnzb rh1,back', 'djnzb r1,back', 'djnz rh1,back', 'dbjnz rl1,back', 'clrl rr4', 'clrl r4', 'clrl other',
+              'clrl @r4', 'ldctl r1,psap', 'ldctl psap,r1', 'ldctl r1,nsp', 'ldctl nsp,r1', 'ldctl r1,psapseg',
+              'ldctl r1,nspoff', 'jp nt,back', 'ret nt', 'tcc nt,r4', 'IF nt THEN', 'nop', 'FI', 'jr nt,back']
+    lines += ['fldm %s' % o for o in ('', 'f0', 'ff2', 'r4', '@r4', 'f0,@r4', '@r4,f0', 'f0,@r4,#2', '@r4,f0,#2',
+                                    'f0,other,#2', 'ff4,@r4,#3', 'f0,r4,#2')]
+    lines += ['fld %s,%s' % (a, b) for a in ('ff2', 'ff4', 'f0') for b in ('ff2', 'ff4', 'f1', '@r4')]
+    return lines
+
+
+def blk_cases():
+    for mode in ('ns', 'ss'):
+        head = '$SEGMENTED\n' if mode == 'ss' else ''
+        yield ('opblk_%s' % mode, {'t.s': expr_module(blk_lines(mode == 'ss'), head)}, 'step: as -u -f -l -o t.o t.s\n')
+
+
 # group 2: jumps and labels. A relative instruction at a distance of n words of filler (nop, one word) from its label,
 # forward (the instruction, n nops, the label) and backward (the label, n nops, the instruction), n around the bounds of
 # its displacement; chains of k JPR to one label (the optimizer of pass 1 lengthens one, which pushes the others out);
@@ -308,6 +350,79 @@ def p1_cases():
         yield ('p1_jumps_back_%d' % n, {'t.s': expr_module(body)}, step)
         body = ['lab%03d: jp lab%03d' % (k, n - 1 - k) for k in range(n)]
         yield ('p1_jumps_cross_%d' % n, {'t.s': expr_module(body)}, step)
+    # the same for JPR and CALLR, the instructions pass 1 sizes (jpr.p: jumpopt, relax, recheck, growall, jmpcond):
+    # conditions, offsets (label+k), distances that force the long form for some (filler of n words between), targets
+    # backward, forward, in another procedure, external, undefined; segmented and not
+    ccs = ['', 'eq,', 'nz,', 'ult,', 'ov,', 'ge,']
+    for seg in ('ns', 'ss'):
+        head = '$SEGMENTED\n' if seg == 'ss' else ''
+        for n in (176, 300):
+            body = []
+            for k in range(n):
+                body.append('jpr %sjl%03d' % (ccs[k % len(ccs)], k))
+                if k % 7 == 0:
+                    body.append('callr jl%03d' % ((k * 3) % n))
+                if k % 11 == 0:
+                    body += ['nop'] * (k % 5 * 13)
+            body += ['jl%03d: nop' % k for k in range(n)]
+            yield ('p1_jpr_%s_%d' % (seg, n), {'t.s': expr_module(body, head)}, step)
+            body = ['jl%03d: nop' % k for k in range(n)]
+            for k in range(n):
+                body += ['jpr %sjl%03d%s' % (ccs[k % len(ccs)], k, ('', '+2', '-4', '+6')[k % 4])] + ['nop'] * (k % 3)
+            yield ('p1_jpr_back_%s_%d' % (seg, n), {'t.s': expr_module(body, head)}, step)
+            body = []
+            for k in range(n):	# mixed: near and far, other procedures, externals, undefined names, offsets
+                t = ('jl%03d' % ((k * 7) % n), 'xdat', 'tproc', 'jl%03d+2' % k, 'back', 'fwd', 'nolab')[k % 7]
+                body += ['jl%03d: jpr %s%s' % (k, ccs[k % len(ccs)], t)] + ['nop'] * ((k * 37) % 60)
+                if k % 13 == 0:
+                    body.append('callr %s' % t)
+            yield ('p1_jpr_mix_%s_%d' % (seg, n), {'t.s': expr_module(body, head)}, step)
+
+
+# group 4c: the EPU (as -f): every F mnemonic of the permanent names (pst.s) with every operand form: F and FF registers,
+# word, long and byte registers, indirect, immediate, address, indexed, based, the names of the control registers,
+# the flag groups, the exception flags (one and several), the rounding modes, DBL and SGL, FLAGS; the F conditions in
+# JP, JR, RET, TCC, CALL, CALR and IF; each mnemonic in a block of its own (the listing shows each line's code
+# or error), segmented and not, and once without -f
+EPUMN = ['fabs', 'fabsd', 'fabss', 'fadd', 'faddd', 'fadds', 'fclr', 'fcp', 'fcpd', 'fcps', 'fcpx', 'fcpxd', 'fcpxs',
+         'fcpf', 'fcpfx', 'fcpz', 'fcpzx', 'fdiv', 'fdivd', 'fdivs', 'fexm', 'fint', 'fintd', 'fints', 'fld', 'fldd',
+         'flds', 'fldbcd', 'fldctl', 'fldctlb', 'fldil', 'fldiq', 'fldtl', 'fldtq', 'fmul', 'fmuld', 'fmuls', 'fneg',
+         'fnegd', 'fnegs', 'fnorm', 'fnormd', 'fnorms', 'fremstep', 'fresflg', 'frestrap', 'fsetflg', 'fsetmode',
+         'fsettrap', 'fsub', 'fsubd', 'fsubs', 'fsqr', 'fsqrd', 'fsqrs']
+EPUOPND = ['f0', 'f7', 'ff0', 'ff6', 'r4', 'rr4', 'rh4', 'rq4', '@r4', '@rr4', '#%4120', '#%41200000', '#2', 'other', 'other(r4)',
+           'r4(#2)', 'r4(r5)', '|other|']
+EPUNAMES = ['scon', 'pc1', 'pc2', 'traps', 'fflags', 'user', 'fop1', 'fop2', 'ouflg', 'invflg', 'intflg', 'sysflg',
+            'cmpflg', 'inv', 'fov', 'un', 'dz', 'inx', 'de', 'nan', 'ix', 'inv fov', 'un dz inx de nan ix', 'rn', 'rz',
+            'rp', 'rm', 'aff', 'proj', 'rn aff', 'dbl', 'sgl', 'flags']
+FCC = ['feq', 'fneu', 'flt', 'fle', 'fgt', 'fge', 'flu', 'fleu', 'fgu', 'fgeu', 'ford', 'fun']
+
+
+def epu_lines(mn):
+    lines = [mn]
+    for a in EPUOPND + EPUNAMES:
+        lines.append('%s %s' % (mn, a))
+    for a in EPUOPND[:4] + ['r4', '@r4']:
+        for b in EPUOPND + EPUNAMES:
+            lines.append('%s %s,%s' % (mn, a, b))
+    for a in EPUNAMES + ['other', '#2', 'rr4', 'rh4', 'other(r4)', 'r4(#2)', 'r4(r5)']:
+        for b in ('f0', 'r4', '@r4'):
+            lines.append('%s %s,%s' % (mn, a, b))
+    lines += ['%s f0,f1,f2' % mn, '%s f0,@r4,#2' % mn, '%s f0,r4,#4' % mn, '%s @r4,f0,#2' % mn]
+    return lines
+
+
+def epu_cases():
+    step = 'step: as -u -f -l -o t.o t.s\n'
+    for seg in ('ns', 'ss'):
+        head = '$SEGMENTED\n' if seg == 'ss' else ''
+        for mn in EPUMN:
+            yield ('epu_%s_%s' % (seg, mn), {'t.s': expr_module(epu_lines(mn), head)}, step)
+        body = []
+        for c in FCC + ['FEQ', 'nz']:
+            body += ['jp %s,back' % c, 'jr %s,back' % c, 'ret %s' % c, 'tcc %s,r4' % c, 'IF %s THEN' % c, 'nop', 'FI',
+                     'call %s,back' % c, 'calr %s,back' % c, 'jp %s,@r4' % c]
+        yield ('epu_%s_fcc' % seg, {'t.s': expr_module(body, head)}, step)
+    yield ('epu_nof', {'t.s': expr_module(epu_lines('fadd') + ['jp feq,back'])}, 'step: as -u -l -o t.o t.s\n')
 
 
 # group 5: structured statements and directives. IF with every condition, with and without ELSE; the select IF reg
@@ -415,10 +530,44 @@ OPTS += [
     ('opt_othersuffix', {'t.x': SMALL}, 'step: as -u -l -o t.o t.x\n'),
     ('opt_two', {'t.s': SMALL, 'u.s': SMALL.replace('t MODULE', 'u MODULE').replace('END t', 'END u')},
      'step: as -u -o t.o t.s u.s\n'),
-    ('opt_dir', {'t.s': SMALL}, 'host: mkdir d.s\nstep: as -u -o t.o d.s\n'),
+    # not here: a directory as the source: as reads its entries, whose inode numbers come from the host, so its
+    # errors and object differ from run to run
     ('opt_outdir', {'t.s': SMALL}, 'host: mkdir o.o\nstep: as -u -o o.o t.s\n'),
     ('opt_empty', {'t.s': ''}, 'step: as -u -l -o t.o t.s\n'),
     ('opt_nomodule', {'t.s': 'nop\n'}, 'step: as -u -l -o t.o t.s\n'),
+]
+# the files as a user (machine: user 100 10, the kernel's permission rules): a directory without write permission for
+# the object and the listing, an object or listing that cannot be written, a directory that does not exist; the forms of
+# a source file: CR LF, no last line end, a NUL, bytes above %7F, tabs and form feeds, a line of 300 characters, only
+# blank lines, only a comment
+_U = 'machine: user 100 10\n'
+OPTS += [
+    ('io_rodir', {'t.s': SMALL}, _U + 'host: mkdir ro\nhost: cp t.s ro/t.s\nhost: chmod 555 ro\n'
+     'step: as -u -l -o ro/t.o ro/t.s\nhost: chmod 755 ro\n'),
+    ('io_rodir_z', {'t.s': SMALL}, _U + 'host: mkdir ro\nhost: cp t.s ro/t.s\nhost: chmod 555 ro\n'
+     'step: as -u -z -o ro/t.o ro/t.s\nhost: chmod 755 ro\n'),
+    ('io_rodir_obj', {'t.s': SMALL}, _U + 'host: mkdir ro\nhost: chmod 555 ro\nstep: as -u -o ro/t.o t.s\n'
+     'host: chmod 755 ro\n'),
+    ('io_rodir_lst', {'t.s': SMALL}, _U + 'host: mkdir ro\nhost: cp t.s ro/t.s\nhost: chmod 555 ro\n'
+     'step: as -u -l -o t.o ro/t.s\nhost: chmod 755 ro\n'),
+    ('io_rodir_lst_p', {'t.s': SMALL}, _U + 'host: mkdir ro\nhost: cp t.s ro/t.s\nhost: chmod 555 ro\n'
+     'step: as -u -p -o t.o ro/t.s\nhost: chmod 755 ro\n'),
+    ('io_nodir_obj', {'t.s': SMALL}, 'step: as -u -o nodir/t.o t.s\n'),
+    ('io_nodir_obj_z', {'t.s': SMALL}, 'step: as -u -z -o nodir/t.o t.s\n'),
+    ('io_roobj', {'t.s': SMALL}, _U + 'host: cp t.s t.o\nhost: chmod 444 t.o\nstep: as -u -o t.o t.s\n'),
+    ('io_roobj_z', {'t.s': SMALL}, _U + 'host: cp t.s t.o\nhost: chmod 444 t.o\nstep: as -u -z -o t.o t.s\n'),
+    ('io_rolst', {'t.s': SMALL}, _U + 'host: cp t.s t.l\nhost: chmod 444 t.l\nstep: as -u -l -o t.o t.s\n'),
+    ('io_user_ok', {'t.s': SMALL}, _U + 'step: as -u -l -o t.o t.s\n'),
+    ('src_crlf', {'t.s': SMALL.replace('\n', '\r\n')}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_noeol', {'t.s': SMALL.rstrip('\n')}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_nul', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,\x00#1', 1)}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_high', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,#1 ! \xe4\xf6\xfc !', 1)}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_highname', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,#\xe4', 1)}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_tabs', {'t.s': SMALL.replace(' ', '\t').replace('ld\tr5,#1', '\x0cld r5,#1\t', 1)}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_longline', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,#1 ' + '!' + 'x' * 300 + '!', 1)}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_longline2', {'t.s': SMALL.replace('ld r5,#1', 'ld r5,#' + '+'.join(['1'] * 150), 1)}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_blank', {'t.s': '\n\n   \n\t\n'}, 'step: as -u -l -o t.o t.s\n'),
+    ('src_comment', {'t.s': '! only a comment !\n'}, 'step: as -u -l -o t.o t.s\n'),
 ]
 for _k in range(1, 16):
     _f = ('n' * _k) + '.s'
@@ -461,7 +610,7 @@ ERRS = {
     'radix': (['ld r5,#%(17)10', 'ld r5,#%(2)102', 'ld r5,#%(1)0', 'ld r5,#%(0)0', 'ld r5,#%(16)FF', 'ld r5,#%(8)777',
                'ld r5,#%(36)Z', 'ld r5,#%()1', 'ld r5,#%(2', 'ld r5,#%G'], ''),
     'bignum': (['ldl rr4,#4294967296', 'ldl rr4,#99999999999', 'ldl rr4,#%123456789', 'ld r5,#123456'], ''),
-    'strings': (["ld r5,#'%q'", "ld r5,#'%G1'", "ld r5,#'%(300)'", "ld r5,#'%", "ld r5,#'abc", "ld r5,#''", "ld r5,#'%%%'",
+    'strings': (["ld r5,#'%q'", "ld r5,#'%G1'", "ld r5,#'%(300)'", "ld r5,#'abc", "ld r5,#''", "ld r5,#'%%%'",
                  "ld r5,#'%R%L%T%P%Q%%'", "ld r5,#'%41'", "ld r5,#'ABC'"], ''),
     'paren': (['ld r5,#(3+4', 'ld r5,arr(r3', 'ld r5,#((1)', 'ld r5,#)', 'ld r5,arr[1', 'ld r5,arr[', 'ld r5,#arr[]',
                'ld r5,rec.', 'ld r5,rec.zz', 'ld r5,wv[1]', 'ld r5,arr[1 2]', 'ld r5,arr2[1]', 'ld r5,arr2[1 2 3]',
@@ -523,6 +672,15 @@ def err_cases():
     yield ('err_noend', {'t.s': err_module(['nop']).replace('END t\n', '')}, step)
     yield ('err_after_end', {'t.s': err_module(['nop']) + 'nop\nx WORD\n'}, step)
     yield ('err_nested_proc', {'t.s': err_module(['q PROCEDURE', 'ENTRY', 'END q'])}, step)
+    # comments: ! .. ! anywhere (also over lines, in operands, beside strings), // to the end of the line, an open !
+    com = ['! a comment !', 'ld r5,#1 ! after !', 'ld ! between ! r5,#2', 'ld r5,! in ! #3', '! over', 'lines !',
+           "ld r5,#'!' ! a string with ! !", 'ld r5,#4 // to the end', '// alone', 'ld r5,#5 / 2 // with a division',
+           '!!', '! ! nop', 'ld r5,#6 !! nop', 'ld r5,#7 ! // ! nop', 'ld r5,#8 // ! nop']
+    # not here: a wrong escape at the end of the line (ld r5,#'%): the original loops without end (scanner.p, quirks
+    # table of KNOWLEDGE.md); what a step shows up to a timeout depends on the speed, so no case compares it
+    yield ('comments', {'t.s': err_module(com)}, step)
+    yield ('comments_open', {'t.s': err_module(['nop', '! open to the end'])}, step)
+    yield ('comments_head', {'t.s': '! before the module !\n// line\n' + err_module(['nop'])}, step)
     yield ('err_endname_number', {'t.s': err_module(['nop']).replace('END tproc', 'END 5')}, step)
     for n in (20, 21, 25):	# an external declared again: its old size in a table of 20 records per declaration
         names = ' '.join('e%02d' % k for k in range(n))
@@ -549,6 +707,8 @@ def cases():
     yield from zvariants(decl_cases())
     yield from zvariants(expr_cases())
     yield from zvariants(p1_cases())
+    yield from zvariants(epu_cases())
+    yield from zvariants(blk_cases())
     yield from zvariants(stmt_cases())
     yield from opt_cases()
     yield from zvariants(err_cases())
