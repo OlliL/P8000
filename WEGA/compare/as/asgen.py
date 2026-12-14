@@ -254,6 +254,62 @@ def expr_cases():
 
 
 
+# group 4b: the expressions pass 1 evaluates itself (longmath.p, expr.p: execop, topisrel, samesect): CONSTANT, the size
+# of an array, with every operator and operand of group 4; data labels of the module (dA dB, before and after)
+# in differences and sums; the constants used in operands, so their values reach the object
+def p1_module(consts, decls, body):
+    return ('t MODULE\n%sCONSTANT\n%s%sGLOBAL\n%stproc PROCEDURE\nENTRY\nback:\n%s\nfwd:\n  ret\nEND tproc\n'
+            'GLOBAL\n  dZ WORD\nEND t\n') % (
+        EHEAD, ''.join('  %s\n' % c for c in consts), 'GLOBAL\n  dA WORD\n  dB ARRAY [3 WORD]\n',
+        ''.join('  %s\n' % d for d in decls), '\n'.join('  ' + l for l in body))
+
+
+P1OPND = [o for o in EOPND if o not in ('back', 'fwd')] + ['dA', 'dB', 'dZ', 'SIZEOF dB']
+
+
+def p1_cases():
+    step = 'step: as -u -l -o t.o t.s\n'
+    for k, op in enumerate(EOPS):
+        pairs = [(a, b) for a in P1OPND for b in P1OPND
+                 if op not in ('SHL', 'SHR') or b in ('0', '1', '5', '33', '16', '32', 'K', "'A'", 'SIZEOF REC')]
+        consts = ['c%03d := %s %s %s' % (n, a, op, b) for n, (a, b) in enumerate(pairs)]
+        body = ['ldl rr4,#c%03d' % n for n in range(len(pairs))]
+        yield ('p1_const_op%02d' % k, {'t.s': p1_module(consts, [], body)}, step)
+        decls = ['a%03d ARRAY [%s %s %s BYTE]' % (n, a, op, b) for n, (a, b) in enumerate(pairs)]
+        body = ['ld r5,#SIZEOF a%03d' % n for n in range(len(pairs))]
+        yield ('p1_size_op%02d' % k, {'t.s': p1_module([], decls, body)}, step)
+    consts = ['u%03d := %s%s' % (n, u, a) for n, (u, a) in
+              enumerate((u, a) for u in ('-', '+', 'LNOT ', '- -', 'LNOT LNOT ') for a in P1OPND)]
+    consts += ['p%03d := 7 %s 3 %s 2' % (n, o1, o2) for n, (o1, o2) in enumerate((x, y) for x in EOPS for y in EOPS)]
+    consts += ['q%03d := (7 %s 3) %s 2' % (n, o1, o2) for n, (o1, o2) in enumerate((x, y) for x in EOPS for y in EOPS)]
+    body = ['ldl rr4,#%s' % c.split()[0] for c in consts]
+    yield ('p1_const_unary_prec', {'t.s': p1_module(consts, [], body)}, step)
+    body = []	# $IF takes one name or constant (condval, direct.p): every operand, and one expression
+    for a in P1OPND + ['1 + 1', 'c000']:
+        body += ['$IF %s $THEN' % a, 'nop', '$ELSE', 'ld r0,r0', '$FI']
+    yield ('p1_if_operands', {'t.s': p1_module(['c000 := 0'], [], body)}, step)
+    # label arithmetic: the same section, other sections, externals
+    consts = ['l%02d := %s' % (n, e) for n, e in enumerate(
+        ['dB - dA', 'dA - dB', 'dZ - dA', 'dA + 2', 'dB - 2', 'dA - xdat', 'xdat - dA', 'xdat - xdat', 'dA + dB',
+         'dA * 2', 'dA - other', 'other - dA', 'dZ - dB + 1', '(dB - dA) * 3', 'dA = dA', 'dA < dB', 'SIZEOF dB - 2'])]
+    body = ['ldl rr4,#%s' % c.split()[0] for c in consts] + ['ld r5,%s' % c.split()[0] for c in consts]
+    yield ('p1_labels', {'t.s': p1_module(consts, [], body)}, step)
+    body = []
+    for e in ('fwd - back', 'back - fwd', 'dA - back', 'fwd', 'back', 'dB - dA', 'dZ - dA', 'xdat'):
+        body += ['$IF %s $THEN' % e, 'nop', '$ELSE', 'ld r0,r0', '$FI', 'ld r5,#%s' % e]
+    yield ('p1_labels_code', {'t.s': p1_module([], [], body)}, step)
+    # many open jumps in one section: pass 1 decides the jumps (jumpopt) when a section has more than %AF of them
+    for n in (170, 176, 200, 400):
+        body = ['jp lab%03d' % k for k in range(n)] + ['nop'] + ['lab%03d: nop' % k for k in range(n)]
+        yield ('p1_jumps_%d' % n, {'t.s': expr_module(body)}, step)
+        body = ['jr lab%03d' % k for k in range(n)] + ['lab%03d: nop' % k for k in range(n)]
+        yield ('p1_jumps_jr_%d' % n, {'t.s': expr_module(body)}, step)
+        body = ['lab%03d: nop' % k for k in range(n)] + ['jp lab%03d' % k for k in range(n)]
+        yield ('p1_jumps_back_%d' % n, {'t.s': expr_module(body)}, step)
+        body = ['lab%03d: jp lab%03d' % (k, n - 1 - k) for k in range(n)]
+        yield ('p1_jumps_cross_%d' % n, {'t.s': expr_module(body)}, step)
+
+
 # group 5: structured statements and directives. IF with every condition, with and without ELSE; the select IF reg
 # CASE .. with byte, word and long registers and many and repeated values; DO with EXIT and REPEAT, FROM a label of an
 # outer loop; nesting to depth 60; the mistakes (a missing FI or OD, EXIT outside a loop, an unknown label); every
@@ -445,6 +501,11 @@ ERRS = {
     'segaddr': (['$SEGMENTED', 'ld r5,|ext', 'ld r5,|ext+2', 'ld r5,|ext(r3)', 'ld r5,#|ext', 'ld r5,|ext|(r3)',
                  'ld r5,<<3 5', 'ld r5,<<3>5', 'ld r5,<<3>>5'], ''),
     'sections': ([l for k in range(16) for l in ('$SECTION s%02d' % k, 'nop')], ''),
+    # pass 2 (ofilerr, sout.p): code in a section of kind 2 (its name ends in _B) 84; the offset of a short segmented
+    # external above %FF 226; 227 (an external above number 4095) is not reachable: the symbol table is full first
+    'bsssect': (['$SECTION d_b', 'nop', 'wval 1', 'bval 1', '$SECTION d_B', 'lval 1', 'ld r5,#1'], ''),
+    'segshort': (['$SEGMENTED', 'ld r5,|ext+%FF|', 'ld r5,|ext+%100|', 'ld r5,|ext+300|', 'ld r5,|ext+%10000|',
+                  'ld r5,|ext-1|', 'ldl rr4,|ext+%100|'], ''),
     'exprdepth': ([], ''.join('CONSTANT\n  c%d := %s\nGLOBAL\n  a%d ARRAY [%s WORD]\n' % (n, '1+(' * n + '1' + ')' * n,
                                                                                     n, '1+(' * n + '1' + ')' * n)
                               for n in (9, 10, 11))),
@@ -487,6 +548,7 @@ def cases():
     yield from zvariants(rel_cases())
     yield from zvariants(decl_cases())
     yield from zvariants(expr_cases())
+    yield from zvariants(p1_cases())
     yield from zvariants(stmt_cases())
     yield from opt_cases()
     yield from zvariants(err_cases())
