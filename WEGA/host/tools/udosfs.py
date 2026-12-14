@@ -3,6 +3,8 @@
 
   udosfs.py ls IMAGE                 the directory: name, type, properties, records, record length, dates
   udosfs.py cat IMAGE NAME           the data of a file on stdout (records, the last one cut to its byte count)
+  udosfs.py extract IMAGE [DIR]      all entries (including DIRECTORY), metadata in DIR/udosfs.csv; DIR must not exist
+                                     (default: IMAGE without extension)
   udosfs.py format IMAGE [YYMMDD [NAME]]   an empty UDOS data disk (format_disk)
   udosfs.py put IMAGE NAME TYPE RL FILE [YYMMDD]   a file onto the disk: TYPE A, B or P (A: an end mark FFH is added),
                                      RL the record length (hex), the last record filled with FFH (as the coupling
@@ -24,6 +26,8 @@ The format (UDOS Systemhandbuch, chapter 5.2; measured on the UDOS system disk a
   FE/FF the next one (FFFFH: none).
 Numbers of two bytes are low byte first (Z80 order: the record length 100H is stored 00 01); a disk address is
 (sector, track)."""
+import csv
+import os
 import sys
 
 SECT = 256
@@ -93,6 +97,32 @@ class Image:
                 entries.append((name, bool(r[i] & 0x80), (r[i + 1 + n], r[i + 2 + n])))
                 i += 3 + n
         return entries
+
+
+def extract(img, outdir):
+    """write every directory entry and its descriptor to a new directory"""
+    entries = img.directory()
+    names = set()
+    for name, secret, da in entries:
+        if not name or name in ('.', '..') or '/' in name or '\\' in name or '\0' in name:
+            raise ValueError('unsafe UDOS file name: %r' % name)
+        key = name.casefold()
+        if key == 'udosfs.csv' or key in names:
+            raise ValueError('file name conflicts in extraction: %s' % name)
+        names.add(key)
+
+    os.mkdir(outdir)
+    with open(os.path.join(outdir, 'udosfs.csv'), 'x', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['name', 'secret', 'type', 'properties', 'record_length', 'block_length',
+                    'entry', 'records', 'last_record_bytes', 'created', 'changed', 'descriptor'])
+        for name, secret, da in entries:
+            d = img.sector(da)
+            with open(os.path.join(outdir, name), 'xb') as data_file:
+                data_file.write(img.read(d))
+            w.writerow([name, int(secret), '%02X' % d[0x0C], '%02X' % d[0x13], le(d, 0x0F), le(d, 0x11),
+                        le(d, 0x14), le(d, 0x0D), le(d, 0x16), date(d[0x18:0x20]), date(d[0x20:0x28]),
+                        d.hex()])
 
 
 # ---- writing (the model of the 8-bit part, increment 117) -------------------------------------------------------------
@@ -368,6 +398,19 @@ def main():
     if len(sys.argv) < 3:
         print(__doc__)
         return 2
+    if sys.argv[1] == 'extract':
+        if len(sys.argv) not in (3, 4):
+            print(__doc__)
+            return 2
+        image_path = sys.argv[2]
+        outdir = sys.argv[3] if len(sys.argv) == 4 else os.path.splitext(image_path)[0]
+        try:
+            extract(Image(image_path), outdir)
+        except (OSError, ValueError) as e:
+            print('extract: %s' % e, file=sys.stderr)
+            return 1
+        print('extracted %s to %s' % (image_path, outdir))
+        return 0
     if sys.argv[1] == 'format':
         format_disk(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '890509', sys.argv[4] if len(sys.argv) > 4 else '')
         return 0
