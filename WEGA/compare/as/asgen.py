@@ -934,6 +934,8 @@ def err_cases():
         decls = ''.join('  nm%03d%s WORD\n' % (k, 'x' * 100) for k in range(n))
         yield ('limit_longnames_%d' % n, {'t.s': err_module(['nop'], decls)}, step)
     yield ('limit_bigmodule', {'t.s': err_module(['ld r5,#%d' % (k % 7) for k in range(16000)])}, step)
+    # the listing beyond statement 9999 (listdecword, listio.p: four digits; 3.5.6)
+    yield ('limit_bigmodule_l', {'t.s': err_module(['ld r5,#%d' % (k % 7) for k in range(10020)])}, step)
 
 
 

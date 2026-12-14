@@ -85,8 +85,14 @@ GLOBAL
     DO
       x65ea[i] := BYTE (v MOD 10) + %30
       v := v / 10
+#ifdef SHIPPED
+      ! i is a BYTE: the original's i < 0 never holds, a fifth digit is written outside x65ea !
+      IF v = 0 ORIF i = 0 THEN EXIT FI
+      i -= 1
+#else
       i -= 1
       IF v = 0 ORIF i < 0 THEN EXIT FI
+#endif
     OD
     i := 0
     DO
