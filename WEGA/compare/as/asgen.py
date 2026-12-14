@@ -21,16 +21,19 @@ def module(name, body, procs='tproc', head=''):
 # host/recon/corpusrun.py, fixed:). ec_fixed: error %EC (236) of a full instruction buffer, which the original never
 # gives (3.5.2): the shipped build lists it in front of the error 110 of the same line; on stdout the line is repeated
 # for each error (its number and the source, cut at 133 characters, then the error)
-def ec_fixed(src, lst='t.l'):
+def ec_fixed(src, lst='t.l', n=None, errs=1):
+    """n: the line of the long operand (default: the first long ld r5,#); errs: the number of errors of the original"""
     lines = src.split('\n')
-    n = next(k for k, l in enumerate(lines) if len(l) > 120 and l.lstrip().startswith('ld r5,#')) + 1
+    if n is None:
+        n = next(k for k, l in enumerate(lines) if len(l) > 120 and l.lstrip().startswith('ld r5,#')) + 1
     head = ('%4d ' % n + lines[n - 1])[:133]
     e110 = '             **** ERROR     110\\n'
+    word = lambda k: '%4d error%s' % (k, 's' if k > 1 else ' ')
     return ("fixed: output '%s%s' '%s             **** ERROR     236\\n%s%s'\n" % (head, e110, head, head, e110) +
-            "fixed: output '   1 error ' '   2 errors'\n" +
-            "fixed: output 'as: exit=1' 'as: exit=2'\n" +	# the status is the number of errors
+            "fixed: output '%s' '%s'\n" % (word(errs), word(errs + 1)) +
+            "fixed: output 'as: exit=%d' 'as: exit=%d'\n" % (errs, errs + 1) +	# the status is the number of errors
             "fixed: file %s '             **** ERROR  110\\n' '             **** ERROR  236\\n             **** ERROR  110\\n'\n" % lst +
-            "fixed: file %s '   1 error \\n' '   2 errors\\n'\n" % lst)
+            "fixed: file %s '%s\\n' '%s\\n'\n" % (lst, word(errs), word(errs + 1)))
 
 
 # 3.5.4: field (recur.p) returned an unset frame word after error %66; the shipped build gives 0:
@@ -1003,7 +1006,18 @@ def err_cases():
 
 
 
+# the cases whose original overflows its stack (getmem, 3.5.15: "Memory fault", no listing, no object): nest.txt
+# (mknest.py) holds them with the result the fixed program gives
+NEST = {'%s%s' % (n, z) for n in ['stmt_%s_nestcase_%d' % (g, d) for g in ('ns', 'ss') for d in (20, 40, 60)] +
+        ['err_longtok', 'err_longtok_05'] for z in ('', '_z')}
+
+
 def cases():
+    """every case but those of NEST"""
+    return (c for c in all_cases() if c[0] not in NEST)
+
+
+def all_cases():
     yield from zvariants(op_cases())
     yield from zvariants(rel_cases())
     yield from zvariants(decl_cases())

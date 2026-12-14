@@ -27,7 +27,13 @@ ENTRY
 	add r5,#%2000
 	jr c,gm1
 	cp r5,#%F000
+#ifdef SHIPPED
+! a block of %2000 while it ends below %F000, the rest at the end; the original jumps the wrong way round and gives
+  the whole rest at the first call, so the stack keeps only what lies above %F000 (host/increments/170-plz.md 3.5.15) !
+	jr nc,gm1
+#else
 	jr c,gm1
+#endif
 	ld curtop,r5
 	ld r7,r5
 	ld _chlen1,#%2000

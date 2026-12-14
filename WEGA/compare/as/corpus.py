@@ -76,3 +76,6 @@ def generate(g):
     yield from casefile.generate(g, os.path.join(HERE, 'shift.txt'), 'as -u -l -o t.o t.s', first='t.s')
     # / and MOD by 2 ** 31 and more (mkdiv.py writes div.txt: the fixed: lines from the original and a model)
     yield from casefile.generate(g, os.path.join(HERE, 'div.txt'), 'as -u -l -o t.o t.s', first='t.s')
+    # the cases whose original overflows its stack (mknest.py writes nest.txt: the result of the original with getmem
+    # turned, asgen.NEST)
+    yield from casefile.generate(g, os.path.join(HERE, 'nest.txt'), 'as -u -l -o t.o t.s', first='t.s')
