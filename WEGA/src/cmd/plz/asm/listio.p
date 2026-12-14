@@ -18,7 +18,12 @@ EXTERNAL
   dummy2 PROCEDURE
   outputerrpc PROCEDURE (BYTE WORD)
   putlfilebyte PROCEDURE (BYTE)
+#ifdef SHIPPED
+  diskeror PROCEDURE (BYTE BYTE BYTE)
+#else
+  ! two of the three parameters: the code of the fatal error is what rl6 holds !
   diskeror PROCEDURE (BYTE BYTE)
+#endif
   secwarntest PROCEDURE
   outputsec PROCEDURE
   plineb ARRAY [48 BYTE]
@@ -131,7 +136,11 @@ GLOBAL
     IF RCODE = %C9 THEN
       c := CR
     ELSE
+#ifdef SHIPPED
+      IF RCODE <> %80 THEN diskeror(4, RCODE, 2) FI
+#else
       IF RCODE <> %80 THEN diskeror(4, RCODE) FI
+#endif
     FI
   END getsourcechar
 
