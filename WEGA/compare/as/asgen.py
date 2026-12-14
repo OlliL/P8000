@@ -820,7 +820,10 @@ def err_cases():
                'ld r5,#SIZEOF q1', 'ld r5,#SIZEOF tproc', 'ld r5,#SIZEOF q2', 'ld r5,#SIZEOF back', 'ld r5,#SIZEOF fwd',
                'ld r5,#SIZEOF xp', 'ld r5,#SIZEOF q1+2', 'ldl rr4,#SIZEOF q2', 'wval SIZEOF q1', 'ld r5,SIZEOF q1(r3)'))
            + 'fwd: ret\nEND tproc\nq2 PROCEDURE\nENTRY\nnop\nret\nEND q2\nEND t\n')
-    yield ('err_sizeof_label', {'t.s': src}, step)
+    # 3.5.5: the original gives the index of the symbol as the value (0836 of q2, 083B of fwd); the shipped build 0
+    fx = ''.join("fixed: file t.l '%s' '0000'\nfixed: file t.o '%s' '\\x00\\x00'\n" % (v, '\\x%s\\x%s' % (v[:2].lower(), v[2:].lower()))
+                 for v in ('0836', '083B'))
+    yield ('err_sizeof_label', {'t.s': src}, step + fx)
     # the options of $LISTON and $LISTOFF (listctl, direct.p: $TTY the short listing, $BEX): every combination,
     # with code, data, long values, errors and initialised data in each mode; $TTY and $BEX alone
     lo = []

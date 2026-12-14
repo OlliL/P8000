@@ -466,6 +466,10 @@ GLOBAL
           ELSE
             instrerrflg := TRUE
             saverror(%65)
+#ifdef SHIPPED
+            ! the original leaves the index of the symbol as the value !
+            exstack[exindex][1] := 0
+#endif
           FI
         ELSE
           exindex += 1
