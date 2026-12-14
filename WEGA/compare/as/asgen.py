@@ -834,6 +834,45 @@ def err_cases():
     }
     for k, src in sorted(blocks.items()):
         yield ('block_%s' % k, {'t.s': src}, step)
+    # field names in expressions: their offset (kinds %69, %6A of a LOCAL record: evalexpr, expr.p), in CONSTANT,
+    # array sizes, $IF, operands, as an index register's displacement; SIZEOF of a field
+    src = ('t MODULE\nTYPE\n  TRR RECORD [fa BYTE fb WORD fc LONG fd ARRAY [3 WORD] fe BYTE]\n'
+           '  TRN RECORD [na BYTE nb TRR nc WORD]\nGLOBAL\n  rv TRR\n  rn TRN\nCONSTANT\n  c1 := fb\n  c2 := fc + 1\n'
+           '  c3 := fc - fb\n  c4 := fe * 2\n  c5 := nc - nb\n  c6 := fd + SIZEOF TRR\nGLOBAL\n  af ARRAY [fc BYTE]\n'
+           '  ag ARRAY [fe - fa WORD]\npp1 PROCEDURE\nLOCAL\n  lr RECORD [ga BYTE gb LONG gc WORD]\nENTRY\n'
+           + ''.join('  %s\n' % l for l in (
+               'ldl rr4,#c1', 'ldl rr4,#c2', 'ldl rr4,#c3', 'ldl rr4,#c4', 'ldl rr4,#c5', 'ldl rr4,#c6',
+               'ld r5,#fc', 'ld r5,#gb', 'ld r5,#gc - ga', 'ld r5,fb(r3)', 'ld r5,rv(r3)', 'ld r5,rv.fd[1]',
+               'ld r5,#SIZEOF fc', 'ld r5,#SIZEOF af', 'ld r5,#SIZEOF ag', 'ld r5,lr.gc', 'ld r5,rn.nb.fc',
+               '$IF fb $THEN', 'nop', '$FI', '$IF fa $THEN', 'nop', '$ELSE', 'halt', '$FI'))
+           + '  ret\nEND pp1\nEND t\n')
+    yield ('p1_fields', {'t.s': src}, step)
+    # an absolute label (attr 1: defined under $ABS) in an expression pass 1 evaluates (evalexpr: jumpopt of its section
+    # first, then its address): CONSTANT, array sizes and initial values after it, with JPR in the section
+    src = ('t MODULE\nGLOBAL\npp1 PROCEDURE\nENTRY\n  jpr l2\n$ABS %1000\nl1: nop\n  jpr l1\nl2: nop\n$REL\n  ret\n'
+           'END pp1\nCONSTANT\n  c1 := l1\n  c2 := l2 - l1\n  c3 := l2 + 4\nGLOBAL\n  da ARRAY [l2 - l1 BYTE]\n'
+           '  db WORD := l2\n$ABS %2000\n  dx WORD\n$REL\nCONSTANT\n  c4 := dx\n  c5 := dx - l1\nGLOBAL\n'
+           'pp2 PROCEDURE\nENTRY\n' + ''.join('  ldl rr4,#c%d\n' % k for k in range(1, 6)) +
+           '  ld r5,#SIZEOF da\n  ret\nEND pp2\nEND t\n')
+    yield ('p1_abslabel', {'t.s': src}, step)
+    # no room left for the table of the jumps (borrowsym fails: alllong, jpr.p, makes every JPR long): the symbol
+    # space nearly full of long names, 300 JPR in a procedure followed by another (measured: 241 names leave room,
+    # 242 run alllong without an error, 243 on overflow the table)
+    for names in (241, 242, 243, 250):
+        decls = ''.join('  s%04d%s WORD\n' % (k, 'x' * 110) for k in range(names))
+        body = []
+        for k in range(300):
+            body += ['jpr %sj%03d' % (('', 'nz,')[k % 2], k), 'nop']
+        body += ['j%03d: nop' % k for k in range(300)]
+        src = ('t MODULE\nGLOBAL\n%spp1 PROCEDURE\nENTRY\n%s\n  ret\nEND pp1\npp2 PROCEDURE\nENTRY\n  jpr pp1\n  ret\n'
+               'END pp2\nEND t\n') % (decls, '\n'.join('  ' + l for l in body))
+        yield ('p1_jpr_full_%d' % names, {'t.s': src}, step)
+    # the kind of a section from the end of its name (secstmt, direct.p): _P code, _B kind 2, else data; upper and
+    # lower case, the bare suffix, longer names
+    body = []
+    for n in ('sx_p', 'sy_P', 'sz_b', 'sw_B', 's_x', '_p', '_b', 'p_', 'sp', 'sec_pp', 'long_section_name_p'):
+        body += ['$SECTION %s' % n, 'ld r5,#1', 'wval 2']
+    yield ('sect_kinds', {'t.s': err_module(body, '$SECTION gd_p\n  gv WORD := 3\n$SECTION gb_b\n  gb WORD\n')}, step)
     # comments: ! .. ! anywhere (also over lines, in operands, beside strings), // to the end of the line, an open !
     com = ['! a comment !', 'ld r5,#1 ! after !', 'ld ! between ! r5,#2', 'ld r5,! in ! #3', '! over', 'lines !',
            "ld r5,#'!' ! a string with ! !", 'ld r5,#4 // to the end', '// alone', 'ld r5,#5 / 2 // with a division',
