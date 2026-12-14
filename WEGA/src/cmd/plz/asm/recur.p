@@ -60,6 +60,10 @@ GLOBAL
       IF lastlocal = 0 THEN EXIT FI
       symptr := symaddr(lastlocal)
       lastlocal := symptr^.vhi
+#ifdef SHIPPED
+      ! a nameless symbol (a name declared twice, mchecksame) is in no slot of the hashtab (the original: error %FF) !
+      IF symptr^.len AND %7F = 0 THEN REPEAT FI
+#endif
       len := (symptr^.len AND %7F) + 1
       copy(#symptr^.len, tokstr, WORD len)
       found, h := find(tokstr)
