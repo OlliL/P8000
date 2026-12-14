@@ -15,7 +15,8 @@ The cases whose expected result no original gives (the errors) are written by ha
 reading. Written to OUT (default: host/PLZ/ld/tests, the format: tests/README.md there):
 
     base/              the objects and archives of compare/ld/fixtures.py (made by the original cc, ar, ranlib),
-                       crt0.o and libc.a of the WEGA root
+                       crt0.o and libc.a of the WEGA root, the PLZ/ASM modules of ZSRC assembled by the original
+                       as into s.out (.o) and the Zilog format (.z)
     cases/NAME/args, out/, stdout, stderr (when not empty), status
 """
 import argparse
@@ -42,9 +43,82 @@ LINKS = {
     'ro': ['crt0.o', 'r1.o', 'u.o', 'libc.a'],
     'x': ['crt0.o', 'a2.o', 'b.o', 'u.o', 'libc.a'],
 }
+# PLZ/ASM modules, assembled by the original /bin/as into s.out (.o) and the Zilog format (-z: .z); the links z and
+# zm give the original the .o and plzld the .z (zm: m1.z and m2.o); m3 has $ABS (only the Zilog format has it)
+ZSRC = {
+    'm1.s': '''m1 MODULE
+EXTERNAL
+  subr PROCEDURE
+  tab ARRAY [4 WORD]
+  cnt WORD
+GLOBAL
+  gw WORD := 5
+  ptr WORD := gw
+  lp LONG := 70000
+INTERNAL
+  msg ARRAY [5 BYTE] := 'hallo'
+  odd BYTE := 7
+GLOBAL
+main PROCEDURE
+ENTRY
+  ld r0,gw
+  ld r1,#msg
+  ld r2,tab+4
+  ld r3,#tab+6
+  inc cnt,#1
+  call subr
+  call helper
+  ret
+END main
+$SECTION m1x_p
+INTERNAL
+helper PROCEDURE
+ENTRY
+  ld r4,#main
+  ld buf,r4
+  ret
+END helper
+$SECTION m1b_b
+GLOBAL
+  buf WORD
+  big ARRAY [9 BYTE]
+END m1
+''',
+    'm2.s': '''m2 MODULE
+EXTERNAL
+  gw WORD
+  buf WORD
+GLOBAL
+  tab ARRAY [4 WORD] := [1 2 3 4]
+  cnt WORD := 0
+GLOBAL
+subr PROCEDURE
+ENTRY
+  ld r5,gw
+  ld r6,buf
+  ld tab,r5
+  ret
+END subr
+GLOBAL
+  back WORD := subr
+END m2
+''',
+    'm3.s': '''m3 MODULE
+GLOBAL
+vec PROCEDURE
+ENTRY
+  $ABS %100
+  nop
+  ret
+END vec
+END m3
+''',
+}
+LINKS['z'] = LINKS['zm'] = ['m1.o', 'm2.o']
+PLZLD_FILES = {'z': ['m1.z', 'm2.z'], 'zm': ['m1.z', 'm2.o']}
 # (name, link, layout options of plzld, those of the original, image options)
 CASES = []
-for _k in sorted(LINKS):
+for _k in ('c', 'o', 'r', 'ro', 'x'):
     CASES += [('%s_aout' % _k, _k, [], [], []), ('%s_t200' % _k, _k, ['-t', '0x200'], ['-bt', '0x200'], []),
               ('%s_bin' % _k, _k, [], [], ['-F', 'bin']), ('%s_ihex' % _k, _k, [], [], ['-F', 'ihex'])]
 CASES += [
@@ -64,6 +138,15 @@ CASES += [
     ('c_ihex_win', 'c', [], [], ['-F', 'ihex', '-W', '0x1000:0x17ff', '-P', '0x55']),
     ('c_ihex_split', 'c', [], [], ['-F', 'ihex', '-W', '0:0x1fff', '-Z', '0x1000:2']),
     ('c_ihex_t200', 'c', ['-t', '0x200'], ['-bt', '0x200'], ['-F', 'ihex']),
+    ('z_bin', 'z', [], [], ['-F', 'bin']),
+    ('z_ihex', 'z', [], [], ['-F', 'ihex']),
+    ('z_t200_ihex', 'z', ['-t', '0x200'], ['-bt', '0x200'], ['-F', 'ihex']),
+    ('z_d4000_bin', 'z', ['-d', '0x4000'], ['-bd', '0x4000'], ['-F', 'bin', '-W', '0:0x403f']),
+    ('z_i_bin', 'z', ['-i'], ['-i'], ['-F', 'bin']),
+    ('z_i_dspace', 'z', ['-i'], ['-i'], ['-D', '-F', 'bin']),
+    ('z_split', 'z', [], [], ['-F', 'bin', '-W', '0:0x7f', '-Z', '32:2']),
+    ('zm_bin', 'zm', [], [], ['-F', 'bin']),
+    ('zm_ihex', 'zm', [], [], ['-F', 'ihex']),
 ]
 
 # the cases written by hand: (name, args, files afterwards {name: bytes}, stdout, stderr, status)
@@ -80,6 +163,8 @@ HAND = [
     ('err_window', ['-W', '0x200:0x100', 'b.o', 'u.o'], {}, b'', b'plzld: -W: 0x200:0x100: the end before the start\n', 1),
     ('err_lib', ['-o', 't', 'b.o', 'u.o', '-lnosuch'], {}, b'', b'plzld: -lnosuch: libnosuch.a not found (-L)\n', 1),
     ('err_noobj', ['-o', 't', 'b.c'], {}, b'', b'plzld: b.c: not an object\n', 1),
+    ('err_zabs', ['-o', 't', 'm3.z'], {}, b'',
+     b'plzld: m3.z: an absolute address ($ABS, not supported yet) (Zilog object, offset 0x2c)\n', 1),
     ('err_aout_addr', ['-o', 't', '-t', '0x123', 'b.o', 'u.o'], {}, b'',
      b'plzld: t: the load module needs the code at a multiple of 0x100\n', 1),
 ]
@@ -250,7 +335,7 @@ def run(case, base, out):
         outs = {'t' + sfx: b for sfx, b in fs}
     else:
         outs, err = {'t': lm}, b''
-    write_case(out, name, lay + img + ['-o', 't'] + files, outs, b'', err, 0)
+    write_case(out, name, lay + img + ['-o', 't'] + PLZLD_FILES.get(link, files), outs, b'', err, 0)
     return name, None
 
 
@@ -273,6 +358,14 @@ def main():
         shutil.rmtree(w, ignore_errors=True)
     for f in ('crt0.o', 'libc.a'):
         shutil.copy(os.path.join(paths.WEGA_ROOT, 'lib', f), base)
+    for f, src in ZSRC.items():
+        open(os.path.join(base, f), 'w').write(src)
+        m = f[:-2]
+        for opts in ([] if m == 'm3' else [['-o', m + '.o']]) + [['-z', '-o', m + '.z']]:
+            p = subprocess.run([paths.EMU, '-r', paths.WEGA_ROOT, '-0', 'as', '/bin/as', f, '-u'] + opts,
+                               cwd=base, capture_output=True, timeout=TIMEOUT)
+            if p.returncode or b'ERROR' in p.stdout:
+                sys.exit('as %s %s: status %d %s' % (f, ' '.join(opts), p.returncode, p.stdout.decode('latin-1')[-200:]))
     if not a.pattern:
         shutil.rmtree(os.path.join(a.out, 'cases'), ignore_errors=True)
     os.makedirs(os.path.join(a.out, 'cases'), exist_ok=True)
