@@ -17,6 +17,7 @@ PLZDRV = plz
 # src/cmd/Makefile gives another value)
 BSS = 0x6d00
 # SHIP: -DSHIPPED in make shipped of src/cmd (the bugs of the original fixed, host/increments/170-plz.md 3.5)
+# (PLZ/SYS: plz runs cpp; PLZ/ASM: /lib/cpp -P into build/, it leaves the sources unchanged without -DSHIPPED)
 SHIP =
 AS = as
 CC = ccv0z
@@ -172,27 +173,27 @@ zobj.o: ../zobj.p
 
 # PLZ/ASM
 extlib.o: ../extlib.s
-	$(AS) -u -o extlib.o ../extlib.s
+	$(RUN) /lib/cpp -P $(SHIP) ../extlib.s extlib.s && $(AS) -u -o extlib.o extlib.s
 smain.o: ../smain.s
-	$(AS) -u -o smain.o ../smain.s
+	$(RUN) /lib/cpp -P $(SHIP) ../smain.s smain.s && $(AS) -u -o smain.o smain.s
 unixio.o: ../unixio.s
-	$(AS) -u -o unixio.o ../unixio.s
+	$(RUN) /lib/cpp -P $(SHIP) ../unixio.s unixio.s && $(AS) -u -o unixio.o unixio.s
 sstpage.o: ../sstpage.s
-	$(AS) -u -o sstpage.o ../sstpage.s
+	$(RUN) /lib/cpp -P $(SHIP) ../sstpage.s sstpage.s && $(AS) -u -o sstpage.o sstpage.s
 soverlay.o: ../soverlay.s
-	$(AS) -u -o soverlay.o ../soverlay.s
+	$(RUN) /lib/cpp -P $(SHIP) ../soverlay.s soverlay.s && $(AS) -u -o soverlay.o soverlay.s
 version.o: ../version.s
-	$(AS) -u -o version.o ../version.s
+	$(RUN) /lib/cpp -P $(SHIP) ../version.s version.s && $(AS) -u -o version.o version.s
 pst.o: ../pst.s
-	$(AS) -u -o pst.o ../pst.s
+	$(RUN) /lib/cpp -P $(SHIP) ../pst.s pst.s && $(AS) -u -o pst.o pst.s
 symstore.o: ../symstore.s
-	$(AS) -u -o symstore.o ../symstore.s
+	$(RUN) /lib/cpp -P $(SHIP) ../symstore.s symstore.s && $(AS) -u -o symstore.o symstore.s
 tables.o: ../tables.s
-	$(AS) -u -o tables.o ../tables.s
+	$(RUN) /lib/cpp -P $(SHIP) ../tables.s tables.s && $(AS) -u -o tables.o tables.s
 endres.o: ../endres.s
-	$(AS) -u -o endres.o ../endres.s
+	$(RUN) /lib/cpp -P $(SHIP) ../endres.s endres.s && $(AS) -u -o endres.o endres.s
 version2.o: ../version2.s
-	$(AS) -u -o version2.o ../version2.s
+	$(RUN) /lib/cpp -P $(SHIP) ../version2.s version2.s && $(AS) -u -o version2.o version2.s
 
 FORCE:
 
