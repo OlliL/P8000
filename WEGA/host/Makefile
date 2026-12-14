@@ -54,6 +54,12 @@ cc ar binutils cas ld pack:
 popt codgen gopt cparse cpp:
 	$(MAKE) -C cc/$@ all
 
+# the PLZ tools in C99 (the submodule PLZ, github.com/OlliL/PLZ): plzasmz8000, the host candidate of the corpus of as;
+# built from its sources each time (a copy of the tree may bring objects along)
+plz:
+	$(MAKE) -C PLZ clean
+	$(MAKE) -C PLZ all
+
 checkall:
 	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh
 
