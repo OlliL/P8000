@@ -435,6 +435,19 @@ ERRS = {
     'endname': (['nop'], ''),
     'nested_ext': (['ld r5,ext[1]', 'ld r5,ext.a', 'ld r5,#SIZEOF ext', 'jp wv', 'call arr', 'jr ext', 'djnz r3,ext',
                     'calr wv', 'ldr r5,ext', 'callr wv'], ''),
+    # the errors no other case gives, from the condition at each call in the source (1, 11, 43, 82, 171, 172, 183,
+    # 186, 236, 242; 72 below); 33, 71, 180, 181, 229 are not reachable (KNOWLEDGE.md, quirks of /bin/as)
+    'adjacent': (["ld r5,wv%", "ld r5,wv'a'", "ld r5,#'ab'x", "ld r5,#'ab'5", "ld r5,#1 ^"], ''),
+    'typehead': ([], '  a1 ARRAY 4 WORD\n  a2 ARRAY (4 WORD)\n  r1 RECORD a WORD\n'),
+    'typeinit': ([], 'TYPE\n  T1 WORD := 1\n  T2 ARRAY [2 WORD] := [1 2]\nGLOBAL\n'),
+    'ifcond': (['$IF REC $THEN', '$FI', '$IF $LISTON $THEN', '$FI', '$IF ARRAY $THEN', '$FI', '$IF r3 $THEN', '$FI',
+                '$IF tproc $THEN', '$FI'], ''),
+    'segaddr': (['$SEGMENTED', 'ld r5,|ext', 'ld r5,|ext+2', 'ld r5,|ext(r3)', 'ld r5,#|ext', 'ld r5,|ext|(r3)',
+                 'ld r5,<<3 5', 'ld r5,<<3>5', 'ld r5,<<3>>5'], ''),
+    'sections': ([l for k in range(16) for l in ('$SECTION s%02d' % k, 'nop')], ''),
+    'exprdepth': ([], ''.join('CONSTANT\n  c%d := %s\nGLOBAL\n  a%d ARRAY [%s WORD]\n' % (n, '1+(' * n + '1' + ')' * n,
+                                                                                    n, '1+(' * n + '1' + ')' * n)
+                              for n in (9, 10, 11))),
 }
 
 
@@ -449,6 +462,12 @@ def err_cases():
     yield ('err_noend', {'t.s': err_module(['nop']).replace('END t\n', '')}, step)
     yield ('err_after_end', {'t.s': err_module(['nop']) + 'nop\nx WORD\n'}, step)
     yield ('err_nested_proc', {'t.s': err_module(['q PROCEDURE', 'ENTRY', 'END q'])}, step)
+    yield ('err_endname_number', {'t.s': err_module(['nop']).replace('END tproc', 'END 5')}, step)
+    for n in (20, 21, 25):	# an external declared again: its old size in a table of 20 records per declaration
+        names = ' '.join('e%02d' % k for k in range(n))
+        for scope in ('GLOBAL', 'EXTERNAL', 'INTERNAL'):
+            yield ('err_extagain_%s_%d' % (scope.lower(), n),
+                   {'t.s': err_module(['nop'], 'EXTERNAL\n  %s WORD\n%s\n  %s WORD\n' % (names, scope, names))}, step)
     # limits: many names (symbol table and hash), many labels, a long module
     for n in (500, 1000, 2000, 2100, 3000, 5000):
         decls = ''.join('  n%04d WORD\n' % k for k in range(n))
