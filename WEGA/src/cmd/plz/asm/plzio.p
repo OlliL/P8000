@@ -9,6 +9,11 @@ CONSTANT
   CR := %0D
   LF := %0A
     NAMELEN := 68
+#ifdef SHIPPED
+
+TYPE
+  PBY ^BYTE
+#endif
 
 EXTERNAL
   LuTable ARRAY [20 WORD]
@@ -112,14 +117,24 @@ GLOBAL
     len WORD
     w WORD
     ifilebuf ARRAY [256 BYTE]
+#ifdef SHIPPED
+    q PBY
+#endif
   ENTRY
     stb0index := 0
     RCODE := %80
+#ifdef SHIPPED
+    q := PBY (WORD buf)
+#endif
     DO
       IF n = 0 THEN EXIT FI
       IF n > 256 THEN len := 256 ELSE len := n FI
       n := n - len
+#ifdef SHIPPED
+      translate(CR, LF, #q^, #ifilebuf[0], len)
+#else
       translate(CR, LF, buf, #ifilebuf[0], len)
+#endif
       w := write(LuTable[lu], #ifilebuf[0], len)
       IF w = %FFFF THEN
         RCODE := %C6
@@ -127,6 +142,10 @@ GLOBAL
         EXIT
       FI
       stb0index := stb0index + w
+#ifdef SHIPPED
+      ! on to the next block (the original writes the first 256 bytes again) !
+      q := PBY (WORD q + len)
+#endif
     OD
   END PUTSEQ
 
