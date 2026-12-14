@@ -11,7 +11,8 @@ every other write into the tree that the case did not put into the layer itself 
 case; z8k-emu Z8K_WRITELOG), COMPANIONS ({candidate: {path in the tree: path in the repository}}: files that belong to the
 candidate (the passes of /bin/as: /lib/as2 ...), put at their place in the case's layer for that candidate, part of its
 key; left out of the listing of the layer while unchanged, a step that removes or replaces one shows as with the
-original), INSTALLED (the candidate lies at its place in the tree, ORIG and
+original), NATIVE_NA (patterns of case names, fnmatch: cases a native candidate (host) cannot run, e.g. those that change
+files of the tree it does not read; counted as the cases with user:), INSTALLED (the candidate lies at its place in the tree, ORIG and
 the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
 is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
 directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd), host_setup(),
@@ -100,6 +101,7 @@ import re
 import concurrent.futures
 import fcntl
 import filecmp
+import fnmatch
 import functools
 import glob
 import hashlib
@@ -1512,7 +1514,7 @@ def main():
     same = {c: 0 for c in cands}
     bad = []
     skipped = []
-    native_na = {}	# per candidate: the cases with user: (not for a native program)
+    native_na = {}	# per candidate: the cases with user: and those of NATIVE_NA (not for a native program)
     fixed_cases = []	# the cases compared with the original's result with its quirks fixed (fixed:, fixed())
 
     def one(job):
@@ -1554,7 +1556,8 @@ def main():
             fixed_cases.append(label)
         res = {}
         for c, path in cands.items():
-            if c == 'host' and mline(case, 'user') is not None:	# a native program runs as the host user: user: is the emulator's
+            if c == 'host' and (mline(case, 'user') is not None or	# a native program runs as the host user: user: is the emulator's
+                                any(fnmatch.fnmatchcase(cname, p) for p in getattr(cfg, 'NATIVE_NA', ()))):
                 res[c] = 'n/a'
                 continue
             ckey = mix(okey, json.dumps(r1.get('deps', {}), sort_keys=True), sha1file(path),
@@ -1601,7 +1604,7 @@ def main():
         na = native_na.get(c, 0)
         print('%s [%s]: %d of %d inputs identical (%d sources skipped%s%s)' % (
             cfg.NAME, c, same[c], len(jobs) - len(skipped) - na, len(skipped),
-            ', %d with user: not for a native program' % na if na else '',
+            ', %d not for a native program (user:, NATIVE_NA)' % na if na else '',
             ', %d against the original with its quirks fixed' % len(fixed_cases) if fixed_cases else ''), flush=True)
     print('TIME %-8s wall %7.1f   %d cases' % (cfg.NAME, time.monotonic() - t0, len(jobs)))
     return 1 if bad or any(same[c] != len(jobs) - len(skipped) - native_na.get(c, 0) for c in cands) else 0
