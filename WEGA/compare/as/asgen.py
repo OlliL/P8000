@@ -706,6 +706,15 @@ for _z, _c, _d in (('', '/lib/as2', '/lib/as2d'), ('_z', '/lib/asz2', '/lib/asz2
         ('ovl_badcode' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s' % (_c, _st)),
         ('ovl_otherdata' + _z, {'t.s': SMALL}, 'step: /bin/cp /usr/lib/plzcg2 %s\n%s' % (_d, _st)),	# E705, another program
     ]
+# a word of more than 68 characters in a command line error (cmdline.p, error: 69 bytes from a buffer of 68, the 69th
+# is the CR of the next message; 3.5.11): the shipped build writes 68, one line end less before "Assembler abort"
+_CL = "fixed: output '\\n\\nAssembler abort' '\\nAssembler abort'\n"
+OPTS += [
+    ('opt_longoption', {'t.s': SMALL}, 'step: as -u -' + 'q' * 80 + ' t.s\n' + _CL),
+    ('opt_longsource', {'t.s': SMALL}, 'step: as -u -o t.o ' + 'a' * 80 + '.s\n' + _CL),
+    ('opt_option68', {'t.s': SMALL}, 'step: as -u -' + 'q' * 67 + ' t.s\n'),
+    ('opt_option69', {'t.s': SMALL}, 'step: as -u -' + 'q' * 68 + ' t.s\n' + _CL),
+]
 for _k in range(1, 16):
     _f = ('n' * _k) + '.s'
     OPTS.append(('opt_name%02d' % _k, {_f: SMALL}, 'step: as -u -l -o t.o %s\n' % _f))
