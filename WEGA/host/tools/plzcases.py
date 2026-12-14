@@ -3,8 +3,8 @@
 
     host/tools/plzcases.py [--out DIR] [--jobs N] [--names FILE] [PATTERN]
 
-The cases of compare/as (asgen.py; tests.txt, high.txt, shift.txt; the PLZ/ASM sources of src/ as tree_NAME_l and
-tree_NAME_z, one step each) with one step `as ARGS`: the original /bin/as of the WEGA root runs under the emulator
+The cases of compare/as (asgen.py; tests.txt, high.txt, shift.txt, div.txt, nest.txt; the PLZ/ASM sources of src/
+as tree_NAME_l and tree_NAME_z, one step each) with one step `as ARGS`: the original /bin/as of the WEGA root runs under the emulator
 (paths.py: EMU, WEGA_ROOT) in an empty directory with the input files of the case. Its result with the fixed: lines of
 the case applied (the bugs of the original that the shipped build and plzasmz8000 fix, host/increments/170-plz.md
 3.5; host/recon/corpusrun.py) is written to OUT/NAME (default: host/PLZ/z8000/plzasm/tests/cases, the format:
@@ -54,7 +54,8 @@ def cases(wega):
         yield name + '_l', files, ['as -u -l -o t.o t.s'], []
         yield name + '_z', files, ['as -u -z -o z.o t.s'], []
     for txt, default in (('tests.txt', 'as -u -o t.o t.s'), ('high.txt', 'as -u -l -o t.o t.s'),
-                         ('shift.txt', 'as -u -l -o t.o t.s')):
+                         ('shift.txt', 'as -u -l -o t.o t.s'), ('div.txt', 'as -u -l -o t.o t.s'),
+                         ('nest.txt', 'as -u -l -o t.o t.s')):
         for name, files, lines, _exp in casefile.blocks(os.path.join(asdir, txt), first='t.s'):
             steps = [l[5:].strip() for l in lines if l.startswith('step:')] or [default]
             other = [l for l in lines if not l.startswith(('step:', 'expect:', 'fixed:'))]
@@ -67,13 +68,22 @@ def esc(t):
     return t.encode('latin-1').decode('unicode_escape').encode('latin-1')
 
 
-def apply_fixed(fixed, rc, out, files):
+def apply_fixed(fixed, rc, out, err, files):
     """the fixed: lines on the result: output on the text of the step as corpusrun.py writes it ('step 0 as:
-    exit=N' and the standard output), file on the files afterwards; (rc, out, files, [the lines that fix nothing])"""
+    exit=N', the standard output, '-- stderr' and the standard error), file on the files afterwards (file PATH ''
+    'NEW': a file the original did not write); (rc, out, err, files, [the lines that fix nothing])"""
     head = b'step 0 as: exit=%d\n' % rc
-    text = head + out
+    text = head + out + (b'-- stderr\n' + err if err else b'')
     stale = []
     for f in fixed:
+        if f[0] == 'file' and f[2] == '':
+            if f[1] in files:
+                stale.append(' '.join(f))
+            else:
+                files[f[1]] = esc(f[3])
+    for f in fixed:
+        if f[0] == 'file' and f[2] == '':
+            continue
         if f[0] == 'output':
             old, new = esc(f[1]), esc(f[2])
             if old not in text:
@@ -94,8 +104,9 @@ def apply_fixed(fixed, rc, out, files):
             else:
                 files[f[1]] = d.replace(old, new)
     first, _, out = text.partition(b'\n')
+    out, _, err = out.partition(b'-- stderr\n')
     rc = int(first.rsplit(b'=', 1)[1])
-    return rc, out + b'', files, stale
+    return rc, out, err, files, stale
 
 
 def data(v):
@@ -126,12 +137,12 @@ def run(case, emu, root, out):
                                stderr=subprocess.PIPE, timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
             return name, 'timeout of the original (%d s)' % TIMEOUT
-        if p.returncode < 0 or p.stderr:	# the emulator reports a signal of the guest on its standard error
-            return name, 'status %d, standard error: %s' % (p.returncode, p.stderr.decode('latin-1').strip()[:80])
         after = snapshot(d)
-        rc, stdout, after, stale = apply_fixed(fixed, p.returncode, p.stdout, after)
+        rc, stdout, err, after, stale = apply_fixed(fixed, p.returncode, p.stdout, p.stderr, after)
         if stale:
             return name, 'fixed: finds nothing: ' + '; '.join(stale)[:120]
+        if rc < 0 or err:	# the emulator reports a signal of the guest on its standard error
+            return name, 'status %d, standard error: %s' % (rc, err.decode('latin-1').strip()[:80])
         c = os.path.join(out, name)
         shutil.rmtree(c, ignore_errors=True)
         os.makedirs(os.path.join(c, 'in'))
