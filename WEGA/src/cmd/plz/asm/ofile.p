@@ -301,7 +301,12 @@ GLOBAL
             putlistbyte(%33, BYTE v)
           FI
         CASE %34 %38 THEN
+#ifdef SHIPPED
+          ! by the part, as the neighbours (the original selects by the kind: %4A %49 %FF never match) !
+          IF x617c^.bc
+#else
           IF x617c^.kind
+#endif
           CASE %4A THEN
             oputsaddr(9, s, 0)
             putlistbyte(%24, s)
