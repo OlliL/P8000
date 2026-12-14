@@ -733,6 +733,41 @@ def err_cases():
     yield ('err_noend', {'t.s': err_module(['nop']).replace('END t\n', '')}, step)
     yield ('err_after_end', {'t.s': err_module(['nop']) + 'nop\nx WORD\n'}, step)
     yield ('err_nested_proc', {'t.s': err_module(['q PROCEDURE', 'ENTRY', 'END q'])}, step)
+    # SIZEOF of a label or procedure (the postfix %CA, getoperand of pass 2): placed before, later, external, the own
+    src = ('t MODULE\nEXTERNAL\nxp PROCEDURE\nGLOBAL\nq1 PROCEDURE\nENTRY\nnop\nnop\nret\nEND q1\ntproc PROCEDURE\nENTRY\n'
+           'back: nop\n' + ''.join('%s\n' % l for l in (
+               'ld r5,#SIZEOF q1', 'ld r5,#SIZEOF tproc', 'ld r5,#SIZEOF q2', 'ld r5,#SIZEOF back', 'ld r5,#SIZEOF fwd',
+               'ld r5,#SIZEOF xp', 'ld r5,#SIZEOF q1+2', 'ldl rr4,#SIZEOF q2', 'wval SIZEOF q1', 'ld r5,SIZEOF q1(r3)'))
+           + 'fwd: ret\nEND tproc\nq2 PROCEDURE\nENTRY\nnop\nret\nEND q2\nEND t\n')
+    yield ('err_sizeof_label', {'t.s': src}, step)
+    # the options of $LISTON and $LISTOFF (listctl, direct.p: $TTY the short listing, $BEX): every combination,
+    # with code, data, long values, errors and initialised data in each mode; $TTY and $BEX alone
+    lo = []
+    for d in ('$LISTON $TTY', '$LISTOFF $TTY', '$LISTON $BEX', '$LISTOFF $BEX', '$LISTON $TTY $BEX', '$LISTOFF $BEX $TTY',
+              '$LISTON', '$LISTOFF', '$LISTON $TTY $TTY', '$LISTON 5', '$LISTOFF $PAGE', '$TTY', '$BEX'):
+        lo += [d, 'ld r5,#1', 'ldl rr4,#%12345678', 'ld r99,#1', 'lval %12345678', 'bval 1', 'wval 2', 'nop']
+    yield ('dir_listopts', {'t.s': err_module(lo, '  ia ARRAY [6 WORD] := [1 2 3 4 5 6]\n')}, step)
+    yield ('dir_listopts_p', {'t.s': err_module(lo)}, 'step: as -u -p -o t.o t.s\n')
+    yield ('dir_listopts_head', {'t.s': err_module(['nop']).replace('t MODULE\n', '$LISTON $TTY\nt MODULE\n', 1)
+                                 .replace('GLOBAL\n  wv WORD', 'GLOBAL\n$LISTON $BEX\n  wv WORD := 7', 1)}, step)
+    # one initial value for a whole array (initarr, putrep: records of 255 at most, between %13 and %12 beyond):
+    # sizes at the bounds, every element type, more dimensions, records; in the listing modes
+    decls = ''
+    for k, (n, t, v) in enumerate((nt for n in (1, 2, 3, 254, 255, 256, 510, 511, 1000)
+                                   for nt in ((n, 'BYTE', '7'), (n, 'WORD', '%1234'), (n, 'LONG', '%12345678')))):
+        decls += '  ir%02d ARRAY [%d %s] := %s\n' % (k, n, t, v)
+    decls += '  irm1 ARRAY [2 300 BYTE] := 1\n  irm2 ARRAY [3 100 WORD] := 2\n  irr ARRAY [300 REC] := 0\n'
+    for mode in ('', '$LISTON $BEX\n', '$LISTON $TTY\n'):
+        yield ('init_repeat%s' % ('_' + mode[8:11].lower() if mode else ''),
+               {'t.s': err_module(['nop'], mode + decls)}, step)
+    # absolute code in a section that has JPR labels (the records %28 %29 of advpc, ifile.p; gettag of pass 2), and
+    # fields and indexes of data in other sections and absolute places (%45 with a label of each kind)
+    body = ['jpr fw1', 'ld r5,#1', 'fw1: nop', '$ABS %1000', 'jpr fw2', 'ld r5,#2', 'fw2: ld r5,arr[2]', 'ld r5,rec.w',
+            'ld r5,ab[1]', 'ld r5,ab.w', 'ld r5,#ab[1]', 'lda r5,rec.w', 'jpr fw1', '$REL', 'jpr fw3', 'ld r5,ab[3]',
+            'fw3: nop']
+    decls = '$ABS %2000\n  ab ARRAY [4 WORD]\n$REL\n$SECTION sd\n  sv ARRAY [3 REC]\n'
+    yield ('abs_jpr', {'t.s': err_module(body + ['ld r5,sv[1].w', 'ld r5,#sv[2].a', 'lda r5,sv[1]'], decls)}, step)
+    yield ('abs_jpr_ss', {'t.s': err_module(['$SEGMENTED'] + body + ['ld r5,sv[1].w', 'ld r5,|sv[2].w|'], decls)}, step)
     # comments: ! .. ! anywhere (also over lines, in operands, beside strings), // to the end of the line, an open !
     com = ['! a comment !', 'ld r5,#1 ! after !', 'ld ! between ! r5,#2', 'ld r5,! in ! #3', '! over', 'lines !',
            "ld r5,#'!' ! a string with ! !", 'ld r5,#4 // to the end', '// alone', 'ld r5,#5 / 2 // with a division',
