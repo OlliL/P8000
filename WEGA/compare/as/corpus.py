@@ -10,7 +10,9 @@ acceptance test of a later C99 version, so it covers the language and the behavi
   the cases of tests.txt (host/recon/casefile.py): written by hand
 Not in the corpus: what depends on the layout of the build (the room left for the symbols and the jump table at the
 edge: the shipped build has its bss higher), a wrong escape at the line end (the original loops without end), a
-directory as the source (its inode numbers), the read and write errors of the files (owner 2026-12-14).
+directory as the source (its inode numbers), the read and write errors of the files (owner 2026-12-14), `$SECTION 5`
+(the original writes the section into the symbol NIL, over the data of the overlay loader: its result depends on the
+layout; the shipped build gives errors 99 and 91, host/increments/170-plz.md 3.5.9).
 How much of the original the corpus reaches: run it with Z8K_COVER=FILE and --show (only the original), then
 host/tools/execcov.py (README.md of this directory)."""
 import functools

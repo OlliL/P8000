@@ -771,7 +771,7 @@ ERRS = {
                     "  s4 BYTE := 'ab'\n  s5 ARRAY [2 REC] := 'ab'\n  s6 LONG := 'abcde'\n"),
     'procdef': ([], '  p2 PROCEDURE\n  p3 PROCEDURE\n  ENTRY\n  END p4\n  p5 PROCEDURE\n  LOCAL\n  x WORD := 1\n  ENTRY\n'
                     '  END p5\n  tproc PROCEDURE\n  ENTRY\n  END tproc\n'),
-    'section': (['$SECTION 5', '$SECTION wv', '$SECTION ext', '$SECTION K', '$SECTION tproc', '$SECTION s1', '$ABS fwdl',
+    'section': (['$SECTION wv', '$SECTION ext', '$SECTION K', '$SECTION tproc', '$SECTION s1', '$ABS fwdl',
                  '$IF fwdl $THEN', '$FI', '$IF ext $THEN', '$FI', '$IF wv $THEN', '$FI', '$REL ext', 'fwdl:'], ''),
     'datastmt': ([], '  bval 1\n  wval 2\n  lval 3\n'),
     'longtok': (['ld r5,#' + 'a' * 300, 'ld r5,#' + '1' * 300, "ld r5,#'" + 'x' * 300 + "'", 'l' + 'b' * 200 + ':',

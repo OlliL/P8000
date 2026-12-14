@@ -229,6 +229,13 @@ GLOBAL
         FI
       FI
     ELSE
+#ifdef SHIPPED
+      ! no name (a number): the original writes the new section into the symbol NIL, address 0 of the data !
+      IF curid = 0 THEN
+        eolerror(%63)
+        RETURN
+      FI
+#endif
       IF nextsect >= 15 THEN
         error(%BA)
         advance
