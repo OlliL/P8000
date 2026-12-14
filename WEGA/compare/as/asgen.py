@@ -452,7 +452,7 @@ def p1_cases():
     # filler that pushes some beyond the short form; sections switched between them
     for seg in ('ns', 'ss'):
         head = '$SEGMENTED\n' if seg == 'ss' else ''
-        for n, fill in ((180, 0), (180, 40), (300, 23), (400, 9)):
+        for n, fill in ((180, 0), (180, 40), (300, 23)):	# 400 jumps: the table finds room or not by the layout
             procs = []
             for p in range(4):
                 body = []
@@ -676,7 +676,7 @@ for _z, _c, _d in (('', '/lib/as2', '/lib/as2d'), ('_z', '/lib/asz2', '/lib/asz2
         ('ovl_shortdata' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s' % (_d, _st)),
         ('ovl_emptydata' + _z, {'t.s': SMALL}, 'step: /bin/cp /dev/null %s\n%s' % (_d, _st)),
         ('ovl_badcode' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s' % (_c, _st)),
-        ('ovl_codeasdata' + _z, {'t.s': SMALL}, 'step: /bin/cp %s %s\n%s' % (_c, _d, _st)),
+        ('ovl_otherdata' + _z, {'t.s': SMALL}, 'step: /bin/cp /usr/lib/plzcg2 %s\n%s' % (_d, _st)),	# E705, another program
     ]
 for _k in range(1, 16):
     _f = ('n' * _k) + '.s'
@@ -865,8 +865,9 @@ def err_cases():
     yield ('p1_abslabel', {'t.s': src}, step)
     # no room left for the table of the jumps (borrowsym fails: alllong, jpr.p, makes every JPR long): the symbol
     # space nearly full of long names, 300 JPR in a procedure followed by another (measured: 241 names leave room,
-    # 242 run alllong without an error, 243 on overflow the table)
-    for names in (241, 242, 243, 250):
+    # 242 run alllong without an error, 243 overflow the table). Only the overflows are cases: the room left depends
+    # on the layout of the build (getmem gives the space from _end on; the shipped build has its bss higher)
+    for names in (243, 250):
         decls = ''.join('  s%04d%s WORD\n' % (k, 'x' * 110) for k in range(names))
         body = []
         for k in range(300):

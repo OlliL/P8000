@@ -8,6 +8,9 @@ acceptance test of a later C99 version, so it covers the language and the behavi
   tree_PATH     every PLZ/ASM source of src/ (a MODULE in a .s file; build directories left out) as t.s, with -l and
                 with -z: what real modules use, besides the generated cases
   the cases of tests.txt (host/recon/casefile.py): written by hand
+Not in the corpus: what depends on the layout of the build (the room left for the symbols and the jump table at the
+edge: the shipped build has its bss higher), a wrong escape at the line end (the original loops without end), a
+directory as the source (its inode numbers), the read and write errors of the files (owner 2026-12-14).
 How much of the original the corpus reaches: run it with Z8K_COVER=FILE and --show (only the original), then
 host/tools/execcov.py (README.md of this directory)."""
 import functools
@@ -27,7 +30,10 @@ ORIG = 'bin/as'
 PROG = 'as'
 B = 'src/cmd/plz/asm/build/'
 CANDIDATES = {'wega': B + 'as'}
-COMPANIONS = {'wega': {'lib/as2': B + 'as2', 'lib/as2d': B + 'as2d', 'lib/asz2': B + 'asz2', 'lib/asz2d': B + 'asz2d'}}
+# the files of pass 2 come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/as (a shipped build elsewhere,
+# host/increments/170-plz.md 3.5) takes DIR/as2 ...
+_BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B
+COMPANIONS = {'wega': {'lib/as2': _BD + 'as2', 'lib/as2d': _BD + 'as2d', 'lib/asz2': _BD + 'asz2', 'lib/asz2d': _BD + 'asz2d'}}
 TIMEOUT = 120
 ROOT_WRITES = ['lib/as2', 'lib/as2d', 'lib/asz2', 'lib/asz2d']	# the ovl_ cases remove or replace the files of pass 2
 
