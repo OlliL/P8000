@@ -3,10 +3,12 @@
 
     host/tools/plzcases.py [--out DIR] [--jobs N] [--names FILE] [PATTERN]
 
-The cases of compare/as (the generated ones of asgen.py and the hand-written ones of tests.txt) with one step
-`as ARGS`: the original /bin/as of the WEGA root runs under the emulator (paths.py: EMU, WEGA_ROOT) in an empty
-directory with the input files of the case; the result is written to OUT/NAME (default:
-host/PLZ/z8000/plzasm/tests/cases, the format: tests/README.md there):
+The cases of compare/as (asgen.py; tests.txt, high.txt, shift.txt; the PLZ/ASM sources of src/ as tree_NAME_l and
+tree_NAME_z, one step each) with one step `as ARGS`: the original /bin/as of the WEGA root runs under the emulator
+(paths.py: EMU, WEGA_ROOT) in an empty directory with the input files of the case. Its result with the fixed: lines of
+the case applied (the bugs of the original that the shipped build and plzasmz8000 fix, host/increments/170-plz.md
+3.5; host/recon/corpusrun.py) is written to OUT/NAME (default: host/PLZ/z8000/plzasm/tests/cases, the format:
+tests/README.md there):
 
     args      the arguments, one per line (the program name not included)
     in/       the input files
@@ -16,7 +18,7 @@ host/PLZ/z8000/plzasm/tests/cases, the format: tests/README.md there):
 
 Cases the check cannot take are listed in OUT/SKIPPED with the reason: more than one step, a timeout of the
 original (it loops), standard error output (the emulator's
-messages: a crash of the original, its stack overflow). PATTERN: only the cases whose name contains it; --names FILE:
+messages: a crash of the original, its stack overflow), a fixed: line that finds nothing to fix. PATTERN: only the cases whose name contains it; --names FILE:
 only the cases named in FILE (one per line, as SKIPPED lists them: the name up to a colon).
 """
 import argparse
@@ -41,12 +43,59 @@ def cases(wega):
     sys.path.insert(0, os.path.join(wega, 'host', 'recon'))
     import asgen
     import casefile
+    import corpus
     for name, files, text in asgen.cases():
-        yield name, files, [l[5:].strip() for l in text.splitlines() if l.startswith('step:')]
-    for name, files, lines, _exp in casefile.blocks(os.path.join(asdir, 'tests.txt'), first='t.s'):
-        steps = [l[5:].strip() for l in lines if l.startswith('step:')] or ['as -u -o t.o t.s']
-        other = [l for l in lines if not l.startswith(('step:', 'expect:'))]
-        yield name, files, steps + (['?' + l for l in other])
+        lines = text.splitlines()
+        yield (name, files, [l[5:].strip() for l in lines if l.startswith('step:')],
+               [shlex.split(l[6:]) for l in lines if l.startswith('fixed:')])
+    for p in corpus.tree_sources():
+        name = 'tree_' + os.path.relpath(p, corpus.SRC).replace('/', '_')
+        files = {'t.s': open(p, 'rb').read()}
+        yield name + '_l', files, ['as -u -l -o t.o t.s'], []
+        yield name + '_z', files, ['as -u -z -o z.o t.s'], []
+    for txt, default in (('tests.txt', 'as -u -o t.o t.s'), ('high.txt', 'as -u -l -o t.o t.s'),
+                         ('shift.txt', 'as -u -l -o t.o t.s')):
+        for name, files, lines, _exp in casefile.blocks(os.path.join(asdir, txt), first='t.s'):
+            steps = [l[5:].strip() for l in lines if l.startswith('step:')] or [default]
+            other = [l for l in lines if not l.startswith(('step:', 'expect:', 'fixed:'))]
+            yield (name, files, steps + (['?' + l for l in other]),
+                   [shlex.split(l[6:]) for l in lines if l.startswith('fixed:')])
+
+
+def esc(t):
+    """the escapes of a fixed: line (corpusrun.py _esc)"""
+    return t.encode('latin-1').decode('unicode_escape').encode('latin-1')
+
+
+def apply_fixed(fixed, rc, out, files):
+    """the fixed: lines on the result: output on the text of the step as corpusrun.py writes it ('step 0 as:
+    exit=N' and the standard output), file on the files afterwards; (rc, out, files, [the lines that fix nothing])"""
+    head = b'step 0 as: exit=%d\n' % rc
+    text = head + out
+    stale = []
+    for f in fixed:
+        if f[0] == 'output':
+            old, new = esc(f[1]), esc(f[2])
+            if old not in text:
+                stale.append(' '.join(f))
+            text = text.replace(old, new)
+        elif f[2] == 'zero':
+            a, b = int(f[3]), int(f[4])
+            d = files.get(f[1])
+            if d is None or len(d) < b or not any(d[a:b]):
+                stale.append(' '.join(f))
+            else:
+                files[f[1]] = d[:a] + bytes(b - a) + d[b:]
+        else:
+            old, new = esc(f[2]), esc(f[3])
+            d = files.get(f[1])
+            if d is None or old not in d:
+                stale.append(' '.join(f))
+            else:
+                files[f[1]] = d.replace(old, new)
+    first, _, out = text.partition(b'\n')
+    rc = int(first.rsplit(b'=', 1)[1])
+    return rc, out + b'', files, stale
 
 
 def data(v):
@@ -63,7 +112,7 @@ def snapshot(d):
 
 
 def run(case, emu, root, out):
-    name, files, steps = case
+    name, files, steps, fixed = case
     if len(steps) != 1 or not steps[0].startswith('as '):
         return name, 'steps: ' + ' | '.join(steps)
     args = shlex.split(steps[0])[1:]
@@ -80,6 +129,9 @@ def run(case, emu, root, out):
         if p.returncode < 0 or p.stderr:	# the emulator reports a signal of the guest on its standard error
             return name, 'status %d, standard error: %s' % (p.returncode, p.stderr.decode('latin-1').strip()[:80])
         after = snapshot(d)
+        rc, stdout, after, stale = apply_fixed(fixed, p.returncode, p.stdout, after)
+        if stale:
+            return name, 'fixed: finds nothing: ' + '; '.join(stale)[:120]
         c = os.path.join(out, name)
         shutil.rmtree(c, ignore_errors=True)
         os.makedirs(os.path.join(c, 'in'))
@@ -94,8 +146,8 @@ def run(case, emu, root, out):
             shutil.rmtree(c)
             return name, 'removes its input ' + ' '.join(gone)
         open(os.path.join(c, 'args'), 'w').write(''.join(a + '\n' for a in args))
-        open(os.path.join(c, 'stdout'), 'wb').write(p.stdout)
-        open(os.path.join(c, 'status'), 'w').write('%d\n' % p.returncode)
+        open(os.path.join(c, 'stdout'), 'wb').write(stdout)
+        open(os.path.join(c, 'status'), 'w').write('%d\n' % rc)
     return name, None
 
 
