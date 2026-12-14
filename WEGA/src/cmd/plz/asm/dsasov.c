@@ -34,7 +34,12 @@ sasov(base, zflag)
 		msg = "I-space overlay error";
 		break;
 	}
+#ifdef SHIPPED
+	/* errors 1 to 5 are those of the data file: the original names the code file for every error */
+	printf("Overlay file: %s\n%s\n", err < 6 ? datafile : codefile, msg);
+#else
 	printf("Overlay file: %s\n%s\n", codefile, msg);
+#endif
 	if (err < 4)
 		return (err);
 	exit(99);

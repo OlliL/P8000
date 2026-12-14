@@ -753,16 +753,18 @@ OPTS += [
 ]
 # the overlay loader (dsasov.c): the files of pass 2 missing, of another format, too short (in the layer of the case,
 # the tree stays as it is)
+# (3.5.16: the original names the code file also for an error of the data file; the shipped build the data file)
 for _z, _c, _d in (('', '/lib/as2', '/lib/as2d'), ('_z', '/lib/asz2', '/lib/asz2d')):
     _st = 'step: as -u%s -o t.o t.s\n' % (' -z' if _z else '')
+    _df = "fixed: output 'Overlay file: %s\\n' 'Overlay file: %s\\n'\n" % (_c, _d)
     OPTS += [
-        ('ovl_nodata' + _z, {'t.s': SMALL}, 'step: /bin/rm %s\n%s' % (_d, _st)),
+        ('ovl_nodata' + _z, {'t.s': SMALL}, 'step: /bin/rm %s\n%s%s' % (_d, _st, _df)),
         ('ovl_nocode' + _z, {'t.s': SMALL}, 'step: /bin/rm %s\n%s' % (_c, _st)),
-        ('ovl_baddata' + _z, {'t.s': SMALL}, 'step: /bin/cp /bin/as %s\n%s' % (_d, _st)),
-        ('ovl_shortdata' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s' % (_d, _st)),
-        ('ovl_emptydata' + _z, {'t.s': SMALL}, 'step: /bin/cp /dev/null %s\n%s' % (_d, _st)),
+        ('ovl_baddata' + _z, {'t.s': SMALL}, 'step: /bin/cp /bin/as %s\n%s%s' % (_d, _st, _df)),
+        ('ovl_shortdata' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s%s' % (_d, _st, _df)),
+        ('ovl_emptydata' + _z, {'t.s': SMALL}, 'step: /bin/cp /dev/null %s\n%s%s' % (_d, _st, _df)),
         ('ovl_badcode' + _z, {'t.s': SMALL}, 'step: /bin/cp t.s %s\n%s' % (_c, _st)),
-        ('ovl_otherdata' + _z, {'t.s': SMALL}, 'step: /bin/cp /usr/lib/plzcg2 %s\n%s' % (_d, _st)),	# E705, another program
+        ('ovl_otherdata' + _z, {'t.s': SMALL}, 'step: /bin/cp /usr/lib/plzcg2 %s\n%s%s' % (_d, _st, _df)),	# E705, another program
     ]
 # a word of more than 68 characters in a command line error (cmdline.p, error: 69 bytes from a buffer of 68, the 69th
 # is the CR of the next message; 3.5.11): the shipped build writes 68, one line end less before "Assembler abort"
