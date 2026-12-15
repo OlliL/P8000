@@ -16,7 +16,8 @@ reading. Written to OUT (default: host/PLZ/ld/tests, the format: tests/README.md
 
     base/              the objects and archives of compare/ld/fixtures.py (made by the original cc, ar, ranlib),
                        crt0.o and libc.a of the WEGA root, the PLZ/ASM modules of ZSRC assembled by the original
-                       as into s.out (.o) and the Zilog format (.z)
+                       as into s.out (.o) and the Zilog format (.z), the PLZ/SYS modules of PSRC by the
+                       original plzsys and plzcg (.z) and uimage (.o)
     cases/NAME/args, out/, stdout, stderr (when not empty), status
 """
 import argparse
@@ -103,6 +104,21 @@ GLOBAL
   back WORD := subr
 END m2
 ''',
+    'm4.s': '''m4 MODULE
+EXTERNAL
+  _lv LONG
+  _tp WORD
+GLOBAL
+_subr PROCEDURE
+ENTRY
+  ldl rr2,_lv
+  ld r4,_tp
+  ret
+END _subr
+GLOBAL
+  back WORD := _subr
+END m4
+''',
     'm3.s': '''m3 MODULE
 EXTERNAL
   gw WORD
@@ -128,8 +144,95 @@ END m3go
 END m3
 ''',
 }
+# PLZ/SYS modules: the original plzsys and plzcg make the Zilog object (.z), uimage the s.out object (.o) of it
+PSRC = {
+    'p1.p': '''p1 MODULE
+TYPE
+  PB ^BYTE
+  R RECORD [a BYTE b WORD p ^BYTE]
+EXTERNAL
+  outside_name PROCEDURE (WORD PB) RETURNS (WORD)
+  shared ARRAY [4 WORD]
+  subr PROCEDURE
+GLOBAL
+  text ARRAY [* BYTE] := 'hello%R'
+  tp PB := #text[2]
+  names ARRAY [3 PB] := [#'in' #'out' NIL]
+  odd BYTE := 7
+  lv LONG := 70
+  rec ARRAY [2 R] := [[1 2 #text[0]] [3 4 #odd]]
+INTERNAL
+  hidden WORD := 9
+  area ARRAY [40 BYTE]
+  sp ^WORD := #shared[1]
+
+  pick PROCEDURE (w WORD) RETURNS (v WORD)
+  ENTRY
+    IF w
+    CASE 1 4 THEN v := shared[w]
+    CASE 2 THEN v := hidden
+    CASE 1000 THEN v := rec[1].b
+    ELSE v := SIZEOF R
+    FI
+  END pick
+
+GLOBAL
+  a_long_procedure_name PROCEDURE (b BYTE l LONG) RETURNS (v WORD)
+  LOCAL
+    i WORD
+  ENTRY
+    i := 0
+    DO
+      IF i = 3 THEN EXIT FI
+      area[i + 5] := text[i]
+      shared[2] += pick(i)
+      i += 1
+    OD
+    IF b
+    CASE 'a' THEN lv := l
+    CASE 'b' THEN lv := l * 3
+    FI
+    IF l
+    CASE 1 2 THEN hidden := 1
+    CASE 70 THEN hidden := 2
+    FI
+    v := outside_name(hidden, #area[3])
+    subr
+  END a_long_procedure_name
+END p1
+''',
+    'p2.p': '''p2 MODULE
+TYPE
+  PB ^BYTE
+EXTERNAL
+  text ARRAY [8 BYTE]
+  odd BYTE
+  a_long_procedure_name PROCEDURE (BYTE LONG) RETURNS (WORD)
+GLOBAL
+  shared ARRAY [4 WORD] := [1 2 ...]
+  sink BYTE
+  where PB := #text[1]
+
+  outside_name PROCEDURE (w WORD p PB) RETURNS (r WORD)
+  ENTRY
+    sink := p^ + odd
+    text[3] := sink
+    where := #text[4]
+    r := w + shared[3]
+    IF r > 400 THEN r := a_long_procedure_name('b', LONG w) FI
+  END outside_name
+END p2
+''',
+}
 LINKS['z'] = LINKS['zm'] = ['m1.o', 'm2.o']
-PLZLD_FILES = {'z': ['m1.z', 'm2.z'], 'zm': ['m1.z', 'm2.o']}
+LINKS['p'] = LINKS['pm'] = ['p1.o', 'p2.o', 'm4.o']
+PLZLD_FILES = {'z': ['m1.z', 'm2.z'], 'zm': ['m1.z', 'm2.o'], 'p': ['p1.z', 'p2.z', 'm4.z'], 'pm': ['p1.o', 'p2.z', 'm4.z']}
+# records no tool of WEGA writes: a module with the low and the high byte of a word, an offset added to an address in
+# the code section ('E' 'D'), one of them
+HANDOBJ = {
+    'fg.z': bytes.fromhex('02040006' '6667' '0c018f' '0406000006' + b'x_p'.hex() + '0f00' '46211234' '47211234' '450002' '44210002' '450001' '210100' '03'),
+    'fgrel.z': bytes.fromhex('02040002' '6667' '0c018f' '0406000002' + b'x_p'.hex() + '0f00' '4200' '46210000' '03'),
+}
 # (name, link, layout options of plzld, those of the original, image options)
 CASES = []
 for _k in ('c', 'o', 'r', 'ro', 'x'):
@@ -161,6 +264,14 @@ CASES += [
     ('z_split', 'z', [], [], ['-F', 'bin', '-W', '0:0x7f', '-Z', '32:2']),
     ('zm_bin', 'zm', [], [], ['-F', 'bin']),
     ('zm_ihex', 'zm', [], [], ['-F', 'ihex']),
+    ('p_aout', 'p', [], [], []),
+    ('p_bin', 'p', [], [], ['-F', 'bin']),
+    ('p_t200_ihex', 'p', ['-t', '0x200'], ['-bt', '0x200'], ['-F', 'ihex']),
+    ('p_i', 'p', ['-i'], ['-i'], []),
+    ('p_i_dspace', 'p', ['-i'], ['-i'], ['-D', '-F', 'bin']),
+    ('p_d4000_bin', 'p', ['-d', '0x4000'], ['-bd', '0x4000'], ['-F', 'bin']),
+    ('pm_aout', 'pm', [], [], []),
+    ('pm_bin', 'pm', [], [], ['-F', 'bin']),
 ]
 
 # the cases written by hand: (name, args, files afterwards {name: bytes}, stdout, stderr, status)
@@ -186,6 +297,8 @@ HAND = [
      b'plzld: m3.z: bytes at absolute addresses ($ABS) need -F bin or -F ihex\n', 1),
     ('err_zabs_overlap', ['-t', '0x200', '-F', 'bin', '-o', 't', 'm1.z', 'm2.z', 'm3.z'], {}, b'',
      b'plzld: m3.z: absolute 0x200..0x211 overlaps the program\nplzld: 1 error, no output\n', 1),
+    ('zfg_bin', ['-t', '0x200', '-F', 'bin', '-o', 't', 'fg.z'], {'t': bytes.fromhex('341202040101')}, b'', b'', 0),
+    ('err_zfg', ['-o', 't', 'fgrel.z'], {}, b'', b'plzld: fgrel.z: a record not supported yet (Zilog object, offset 0x16)\n', 1),
     ('err_aout_addr', ['-o', 't', '-t', '0x123', 'b.o', 'u.o'], {}, b'',
      b'plzld: t: the load module needs the code at a multiple of 0x100\n', 1),
 ]
@@ -387,6 +500,18 @@ def main():
                                cwd=base, capture_output=True, timeout=TIMEOUT)
             if p.returncode or b'ERROR' in p.stdout:
                 sys.exit('as %s %s: status %d %s' % (f, ' '.join(opts), p.returncode, p.stdout.decode('latin-1')[-200:]))
+    for f, src in PSRC.items():
+        open(os.path.join(base, f), 'w').write(src)
+        m = f[:-2]
+        for c in (['/usr/bin/plzsys', '-o', 'zc.z', f], ['/usr/bin/plzcg', '-o', m + '.zo', 'zc.z'], ['/usr/bin/uimage', m + '.zo', '-o', m + '.o']):
+            p = subprocess.run([paths.EMU, '-r', paths.WEGA_ROOT] + c, cwd=base, capture_output=True, timeout=TIMEOUT)
+            if p.returncode:
+                sys.exit('%s: status %d %s' % (' '.join(c), p.returncode, p.stdout.decode('latin-1')[-300:]))
+        os.rename(os.path.join(base, m + '.zo'), os.path.join(base, m + '.z'))
+        os.unlink(os.path.join(base, 'zc.z'))
+        os.chmod(os.path.join(base, m + '.z'), 0o644)
+    for f, b in HANDOBJ.items():
+        open(os.path.join(base, f), 'wb').write(b)
     if not a.pattern:
         shutil.rmtree(os.path.join(a.out, 'cases'), ignore_errors=True)
     os.makedirs(os.path.join(a.out, 'cases'), exist_ok=True)
