@@ -9,72 +9,38 @@ open (opened 2026-12-06 by the owner; after 169; next since 2026-12-15)
 Every reconstructed source is read once more for the forms that were bent to make the compiler give the bytes of the
 original (`HOWTO_reconstruct.md`: "the odder a form, the less likely it was written"). For each one: the plain form a
 programmer of the time would have written, and the rule of the old compiler that gives the original's code from it
-(an existing switch extended, else a new one, two witnesses). The source keeps the bent form only where no rule is found,
-with the reason in `findings.json`.
+(an existing switch extended, else a new one, two witnesses), or the plausible reason for the change. A source taken from
+elsewhere is as equal to its base as possible.
 
 ## Done when
 
-- Every odd form of the list below has a verdict: plain now (with the switch named), or kept (the reason in
-  `findings.json`, the switch candidate in `compare/NAME/SWITCH_CANDIDATES.md`).
-- No regression: checkall ALL OK, the models of v0/v0p strictly equal, the bench of v0 not worse, `oldcc.sh matrix` of
-  every version touched and `matrix check` clean (`HOWTO_reconstruct.md`, "Evidence rules").
+- Every source has its base recorded (or that it has none), and every place that differs from it an entry with a verdict.
+- Every odd form is plain now (the rule named), or is open in a group of `host/ODD_FORMS.md` with what was tried; the owner decides
+  where the work on the groups stops.
+- checkall ALL OK, every program exact, the models of v0/v0p strictly equal, the bench of v0 not worse, `oldcc.sh matrix` of every
+  version touched and `matrix check` clean (`HOWTO_reconstruct.md`, "Evidence rules"). A function that loses "exact" on the way is
+  judged by the table under "Decided by the owner".
 - `host/SYMPTOMS.md`: the remedies that name a bent form point to the switch instead.
 
 ## Read first
 
-- `host/HOWTO_reconstruct.md`, "Evidence rules" (the order of the remedies, two witnesses, no regression).
-- `host/OLDCC.md`, section 3 (the switches), `host/SYMPTOMS.md` (S-EXPR-ORDER, S-REG-SCRATCH, S-ODD-FORM).
+- `host/ODD_FORMS.md`: the groups, what is known and what was tried.
+- `host/HOWTO_reconstruct.md`, "Evidence rules" (the order of the remedies, two witnesses).
+- `host/OLDCC.md`, section 3 (the switches), `host/SYMPTOMS.md`.
 
 ## How to find them
 
-- The notes of `compare/*/findings.json` that name a source form (2026-12-06: 55 notes; most in cas 9, adb 6, gopt 5,
-  lint1 5, ps 3; lp, lp_ban, upkeep, csh, scodgen, codgen, ex2.13preserve 2 each).
-- In the sources: casts to reach a member or an element by a byte offset (`*(int *)((char *)tab + (j * 10 + 8))`),
-  flat indexes of arrays of arrays (`a[0][i*N+j]`, `(tab + g * 5)[k]`), unreferenced labels, `x = (t = e, t)`, a
-  statement split only for a register, `while (0)`, `if (!a) ; else`.
-- Compare with the source of System III or Plexus where there is one: a form that differs from it without a reason of
-  WEGA is a suspect.
-
-## Known
-
-- Arrays of arrays (2026-12-05, increment 169): banner `p->alpha[0][i*pposs+j]` was bent; `p->alpha[i][j]` is plain again
-  by OLD_D5G in v0; cb and join need OLD_D5GR and OLD_D2M (OLDCC.md, OLDCC_LOG.md 2026-12-05).
-- gopt (vc, the segmented passes; beta2.c, lpinv2.c, reg2.c, live2.c): `BBIT(j, n)` as `*(int *)((char *)betatbl + ((j) *
-  10 + 8))`, `PY(i)` as `*(int *)((char *)edges + ((i) * 4 + 2))`, `GF(i, o, t)` as `*(t *)((char *)gnodes + ((i) * 10 +
-  (o)))`, the stores `*(int *)((char *)betatbl + (i * 10 + 8)) &= ~4096` (lpinv2): a member of an element of a global
-  array of structures by its byte offset. Plain would be `betatbl[j].f`, `edges[i].y`, `gnodes[i].f`: which rule of
-  vc gives the original's address arithmetic for them (OLD_D5S has the v0 form "(index*size + member + index) + address";
-  SYMPTOMS S-EXPR-ORDER remedy 2 names gopt initlive).
-- popt memreg `atoi(&regs[TL + i][len] + 1)` (v0p): tried 2026-12-05 against OLD_D5GR, plain forms do not give it; the
-  form is plain enough and stays unless a rule shows up.
-- Loop and jump forms against popt (2026-12-08, increment 169; `OLDCC_LOG.md` 2026-12-08):
-  - The popt of v1 (`OLD_D20`, `OLD_D52`) was too much for some ccv1 programs: bcheck chkdict, error substitute (ccv1l
-    was taken for the file), lint1 chkstr (`goto yes`, SYMPTOMS S-POPT-MOVE remedy 13) are plain by ccv1p (the popt
-    of v1r = shipped = v0p). Done.
-  - Goto skeletons that were never needed: ld (ccv1, nine) and sld (shipped scc, six) are plain while/for by their
-    own compiler; bcheck ask is plain by ccv1 and ccv1p. Done. A skeleton is not a proof of a rule: try the plain loop
-    first.
-  - The other direction, popt without switches (shipped, v0p, v1r) against the popt of v1 (overlay of /lib/popt with
-    the popt of v1, `OLD_D20` alone, `OLD_D52` alone: `tmp/tmp/v1p/pv`, `ovs_*`): man manual (13 plain forms) and str
-    chktype (while, for) do not change with any of them. str's original keeps `jpr eq,out; jpr body` at the bottom:
-    no popt makes that of a while.
-  - Still to check, plain form by the own compiler first, then against the popts v0, v1, `OLD_D20`, `OLD_D52`: make
-    lookarch (vm), ttyconfig lookup (vm), dqueuer main and dispatch (vq), upkeep change (v0p: `goto start; do ...
-    start: ... while`, "loop not entered at top"), chkout nextcmd and keyword (v0), zmprint phelp (v0), cparse and
-    scparse defid, optim, oalloc (v0p; the switches OLD_D20L, OLD_D20C were dropped for these forms, OLDCC_LOG.md),
-    codgen and scodgen setbin, argscan, match, optim (v0p), csh main, Dword, execute, donice (v1), cas yylex, jpr and
-    gopt clropt, chkcalls (vc), bcheck check (`if (0) { nofile: ... }`: the same by ccv1 and ccv1p).
-- vm words of ccvm (2026-12-09, increment 169 G6; OLDCC.md, "vm"): whois (written from the binary) is byte-identical
-  only with the cparse entries the original had in front of each function. Plain: five unused headers, the forward
-  declarations in front of setstr, `copy(buf, dirname(path))` in oldname. Odd, kept by the owner's decision
-  (2026-12-09) until a rule is found: `int unused;` in find, and twelve unused `extern int w0, ..., w11;` in front of
-  update (any 12 or more entries in front of any, prefix or update give it; 11 do not). Plain would be no such lines:
-  a rule of ccvm that gives the stale words of the cparse heap without the entries (OLD_D1S).
+- Code with a base: the comparison with it (1.2) finds them all, also those nobody noted.
+- Code without a base (step 2): the notes of `findings.json` (2026-12-15: 110 functions with S-ODD-FORM, 89 more whose notes name a
+  goto, an unused local or label, `if (0)` or a special form), and a search of the sources: labels no goto names (66),
+  casts to reach a member by a byte offset, flat indexes of arrays of arrays, `if (0)`, unused locals, a statement split only for a
+  register.
+- An unexplained place: first the other sources (another release may have just this form), then the compiler.
 
 ## Where the findings are kept
 
-Planned with the owner 2026-12-15, nothing of it made yet; the trial (1.0) tests it, then it is adapted before all programs
-get it.
+Planned with the owner 2026-12-15; made so far: `host/ODD_FORMS.md`. The trial (1.0) tests it, then it is adapted before all
+programs get it.
 
 - `compare/NAME/findings.json`, per function a list `deviations`, one entry per place that differs from the base (a function
   can have several):
@@ -91,11 +57,11 @@ get it.
 
   The facts (base, ours, bytes) are entered at once; the group may be missing or provisional, it often shows only at the
   third case. A real change is entered too, with `"verdict": "wega"` and a short reason, so that no place is examined twice.
-- `host/ODD_FORMS.md`, built like `SYMPTOMS.md`: a section per group (`G-...`) with the problem, the supposed cause, its
-  symptom (`S-...`), what was tried, the status. Not in `SYMPTOMS.md`: a symptom is coarser (S-REG-RELOAD holds several
-  groups) and answers "what do I see, what helps"; a group says "this form of the base our compiler does not give, which
-  rule is missing" and is a list of work. When a group is solved, its rule goes to `OLDCC.md` and the symptom points to the
-  switch.
+- `host/ODD_FORMS.md` (made 2026-12-15 with the open points of the former list "Known", as provisional groups), built like
+  `SYMPTOMS.md`: a section per group (`G-...`) with the problem, the supposed cause, its symptom (`S-...`), what was tried, the
+  status. Not in `SYMPTOMS.md`: a symptom is coarser (S-REG-RELOAD holds several groups) and answers "what do I see, what helps";
+  a group says "this form of the base our compiler does not give, which rule is missing" and is a list of work. When a group is
+  solved, its rule goes to `OLDCC.md` and the symptom points to the switch.
 - A script (the pattern: `host/tools/symptoms.py`): makes the overview from the findings (per group the functions, the
   programs, the independent witnesses, the compiler versions; no number is kept by hand); lists the places without a
   group; merges and splits groups; checks that every place of the diff against the base has an entry (a program is done when
@@ -143,10 +109,6 @@ function).
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).
-   Groups seen 2026-12-15 (110 functions with S-ODD-FORM, the segmented copies not counted): a label no goto names, mostly
-   in front of the first statement (troff, m4, lp, cpp, col, dd, SEND); a cast against the folding of constants (fsdb, login, ps);
-   `x[i]-y[i & 0177777]` (eqn); byte offsets (gopt); unused locals for the frame (ld, passwd, whois, sed); goto skeletons
-   (codgen, cparse, cas, sld).
 
 Decided by the owner (2026-12-15):
 

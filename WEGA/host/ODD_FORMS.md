@@ -1,0 +1,105 @@
+# Groups of odd source forms
+
+Work list of increment 171: forms of the base our compilers do not turn into the bytes of the original, so that the source
+was bent. One section per group; `increments/171-odd-forms.md` says how it is kept and worked on.
+
+A group goes by the difference in the bytes; every group here is **provisional** (2026-12-15), made from the notes of the
+`findings.json` and from the list "Known" increment 171 had, before any source was compared with its base. Merge, split or drop
+them as the facts come in. The functions are named by hand until the `deviations` of `findings.json` exist; then a script makes
+them. A function and its segmented copy (codgen/scodgen, cparse/scparse, eqn/neqn, popt/spopt) count once. "Where": 1.2 has a
+base to compare with, 2 has none (the steps of 171).
+
+When a group is solved: its rule to `OLDCC.md`, the remedy of its symptom in `SYMPTOMS.md` to the switch, the section here out.
+
+Not yet sorted: 89 functions of 39 programs whose notes name a goto, an unused local or label, `if (0)` or a special source form
+without S-ODD-FORM (a search over the notes, 2026-12-15).
+
+## G-PARAM-HOME  a label no goto names, in front of a statement
+
+Symptom: S-REG-RELOAD. Where: 1.2, some 2. Status: open; the group with the most programs.
+Problem: the original loads a parameter from its frame home (`ld r1,0(r15)`), ours takes it from its register. Our form: an
+unused label in front of the statement, mostly the first one (`st: s1 = str;`): the compiler forgets the parameters there.
+Functions (37 by their notes, found by a search, not each one read):
+- v0: SEND substr, getn; apropos; at makeuday; chkout main; col emit; crpost get; eqn setfile; getNAME getfrom; getopt; m4
+  lookup; mkstr; spellprog ily; troff mesg, hseg, findr, roman, abc, getcw, setfield; upost get; vls readdir, makename; vnews
+  print_item; whatis. ex2.13preserve mknext (no -O)
+- v0p: codgen readmems, rwprint; cpp slookup, subst; lp main, sitefile
+- others, perhaps another cause: dd main (v1r), lint1 lprt (v1p), ld chk_ranlib (v1), quot main (vm), LOAD puthex
+Known:
+- The knowledge of parameters is `OLD_D3K` (with D3K2, D3KQ, D3KC: OLDCC.md, D3); look there first.
+- troff: the four functions with a static local (mesg, findr, hseg, setfield) all load the parameter at their first
+  statement: does the compiler of 07/82 forget at the label of the static? m4 lookup has no such cause noted.
+- m4 lookup: `if (0) str = 0;` gives the bytes too; `char str[]`, a cast, a blank line do not.
+
+## G-CONST-FOLD  a cast that keeps a constant from being folded
+
+Symptom: S-EXPR-FOLD. Where: 1.2. Status: open.
+Problem: the original computes a constant expression at run time, our cparse folds it. Our form: a pointer cast in the chain.
+Functions: fsdb bcomp `~(long)(char *)ADRMSK`; login utscan `-(long)(char *)sizeof(wtmp)`; ps prcom `ctob((long)(char *)USIZE)`.
+Known: near `OLD_D82` (v1m, nroff: a cast of an integer constant is folded only by optim).
+
+## G-ARRAY-DIFF  the difference of two arrays at one index
+
+Symptom: S-EXPR-FOLD. Where: 1.2 (System III has the plain form). Status: open.
+Problem: `eht[i]-ebase[i]` is folded to 0, the original computes it. Our form: `eht[i]-ebase[i & 0177777]`.
+Functions: eqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile (v0).
+Known: `OLD_D65` (v0a) keeps the difference of two address constants for ex; whether it or a wider rule serves v0 is not
+measured.
+
+## G-GOTO-LAYOUT  loops, switches and blocks written with goto
+
+Symptoms: S-LOOP-LAYOUT, S-POPT-MOVE, S-SWITCH, S-IF-LAYOUT. Status: open; surely several groups, to be split by the bytes.
+Problem: the blocks of the original stand in an order the plain loop or switch does not give. Our form: goto skeletons, blocks
+entered by goto, `if (0) { L: ... }`.
+Functions to check first, the plain form by the own compiler, then against the popts v0, v1, `OLD_D20`, `OLD_D52`:
+- 1.2, as far as the code is of the base: csh main, Dword, execute, donice (v1); make lookarch (vm); cparse defid, optim,
+  oalloc (v0p); codgen setbin, argscan, match, optim (v0p)
+- no base looked for yet: ttyconfig lookup (vm); dqueuer main, dispatch (vq); upkeep change (v0p: `goto start; do ... start: ...
+  while`, "loop not entered at top"); chkout nextcmd, keyword (v0); zmprint phelp (v0); man manual; str chktype; bcheck check
+  (`if (0) { nofile: ... }`: the same by ccv1 and ccv1p)
+- 2: cas yylex, jpr; gopt clropt, chkcalls (vc) and more of gopt
+Known:
+- A skeleton is not a proof of a rule: nine in ld (ccv1), six in sld (shipped scc) and bcheck ask were plain while/for by
+  their own compiler. Try the plain loop first.
+- It can be the version: bcheck chkdict, error substitute, lint1 chkstr were bent until ccv1p (the popt of v1r) was taken;
+  the popt of v1 (`OLD_D20`, `OLD_D52`) was too much for them.
+- The other direction, the popt without switches (shipped, v0p, v1r) against the popt of v1, `OLD_D20` alone, `OLD_D52` alone
+  (2026-12-08, `OLDCC_LOG.md`): man manual (13 plain forms) and str chktype (while, for) do not change with any. The original
+  of str keeps `jpr eq,out; jpr body` at the bottom: no popt makes that of a while.
+- `OLD_D20L` and `OLD_D20C` were dropped in favour of the forms of cparse and codgen optim, oalloc (`OLDCC_LOG.md`).
+- cas yylex and jpr are exact with `OLD_D49`, `OLD_D50`, `OLD_D51` and still odd.
+
+## G-MEMBER-OFFSET  a member of an element of a global array, by its byte offset
+
+Symptom: S-EXPR-ORDER (remedy 2: gopt initlive). Where: 2. Status: open; one program only.
+Problem: the order of the address arithmetic for a member of an element of a global array of structures.
+Our form (gopt beta2.c, lpinv2.c, reg2.c, live2.c; vc): `BBIT(j, n)` as `*(int *)((char *)betatbl + ((j) * 10 + 8))`, `PY(i)` as
+`*(int *)((char *)edges + ((i) * 4 + 2))`, `GF(i, o, t)` as `*(t *)((char *)gnodes + ((i) * 10 + (o)))`, the stores
+`*(int *)((char *)betatbl + (i * 10 + 8)) &= ~4096` (lpinv2). Plain: `betatbl[j].f`, `edges[i].y`, `gnodes[i].f`.
+Known: `OLD_D5S` has the v0 form "(index*size + member + index) + address". Solved neighbours: arrays of arrays in banner, cb
+and join (`OLD_D5G`, `OLD_D5GR`, `OLD_D2M`).
+
+## G-VM-WORDS  unused declarations for the frame words of ccvm
+
+Symptom: S-FRAME-SIZE. Where: 1.2 and 2 (whois). Status: open; kept by the owner's decision (2026-12-09) until a rule is found.
+Problem: a register local gets a frame word by the stale entries of the cparse heap (`OLD_D1S`; OLDCC.md, "vm"), which depend on
+the number of symbol entries in front of the function. Our form: unused declarations that make up the number.
+Functions: whois find (`int unused;`), update (twelve unused `extern int w0, ..., w11;` in front of it: any 12 or more entries
+in front of any, prefix or update; 11 do not); sed execute, dosub (two unused structs of 11 members), fcomp (two function
+declarations); make eqstr (`int unused`: no count gives its word).
+Known: whois also needs five unused headers, the declarations in front of setstr and `copy(buf, dirname(path))` in oldname;
+they are plain. Plain would be a rule that gives the stale words without the entries, or the headers the original had.
+
+## G-FRAME-UNUSED  an unused local for the size or the places of the frame
+
+Symptoms: S-FRAME-SIZE, S-FRAME-ORDER. Status: open; not a single cause, to be split.
+Problem: the frame of the original has words no plain source gives. Our form: an unused local.
+Functions, examples: passwd main (4 bytes), ld index16, main (v1), dfilter main, LOAD cksum, dsum, ps access, nroff caserr,
+casenr (v1m, `OLD_D1S`), cparse defid, codgen p2init, eread, cbgen.
+Known: an unused local can stand in the base (then it is none of this group).
+
+## G-MEMREG  single: popt memreg
+
+Symptom: none named. Where: 1.2 or 2. Status: last.
+`atoi(&regs[TL + i][len] + 1)` (v0p): tried 2026-12-05 against `OLD_D5GR`, plain forms do not give the bytes. The form is
+plain enough.
