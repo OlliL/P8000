@@ -647,6 +647,11 @@ original never writes (`compare/as`, nest.txt). A local run against the byte-ide
 case as a difference; the shipped build (`CORPUS_BIN_WEGA`) or checkall is its test. Behaviour no fix makes defined is
 named in the head comment of `corpus.py` ("Not in the corpus: …").
 
+A host program that always has its fixes, while the build of `src/` is the original byte for byte (the PLZ/SYS tools:
+`compare/plzsys`, `compare/plzcg`): `host_keep()` and `host_fixed()` of `corpus.py`. They are asked only for the candidate
+`host`, and only when its result differs; the rule has to explain every difference by a named bug (`compare/plzsys/plzhost.py`),
+and the run prints how many cases each bug explains. The candidate `wega` is compared as ever.
+
 Behaviour the emulator cannot provide yet (a terminal, a device) is also listed there, until the model exists.
 
 ### Bugs of the original are kept

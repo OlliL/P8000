@@ -16,7 +16,7 @@ files of the tree it does not read; counted as the cases with user:), INSTALLED 
 the paths of ALIASES, in the case's layer over ROOT, z8k-emu Z8K_OVERLAY; the steps call it by that path; a shell script
 is run as execvp() of the libc does it: by /bin/csh when its first byte is #, else by /bin/sh, with $0 that path), IN_TMP (the case
 directory is the guest's /tmp/CASE.N.SIDE, its parent the guest /tmp: for programs that find their directory by pwd), host_setup(),
-generate(), normalize(), after_step(), fixed()) and
+generate(), normalize(), after_step(), fixed(), host_keep(), host_fixed()) and
 the hand-written cases compare/NAME/cases/CASE/ (a file `case`, the starting files in `in/`). The case file (one field per line,
 # a comment line):
   step: WORDS         a run of a WEGA program under the emulator; first word PROG (or a name of ALIASES of the corpus, e.g.
@@ -80,6 +80,11 @@ the caller: the modes of the files are not in the keys of the store.
                       FROM .. TO-1 of the file are 0; file PATH '' 'NEW': a file the original did not write (it stops
                       before, e.g. a crash the fix removes) with the contents NEW, mode 644; the same for every case:
                       fixed(name, data) of corpus.py (a file afterwards as the fixed program writes it)
+A host candidate that always has its fixes, while the build of src/ is the original byte for byte: host_keep(dir) of
+corpus.py gives what is needed of the original's files afterwards (kept with its result), and host_fixed(case, orig, host,
+kept, dir) is asked only for the candidate host and only when its result differs: the name of the fixed bug when every
+difference is one that this bug explains, else None (DIFF as ever). The other candidates are compared as before. The
+numbers of these cases are printed by the name of the bug
 Compared: per step its output (stdout, then stderr apart; after_step(argv, rc, out, err, dir) of the corpus may cut what the
 original leaves undefined) and exit status, afterwards every entry of the directory: type, mode, size,
 checksum, link count (not owner and times), and every file of the layer over the tree (what the steps wrote into the
@@ -1515,6 +1520,7 @@ def main():
     bad = []
     skipped = []
     native_na = {}	# per candidate: the cases with user: and those of NATIVE_NA (not for a native program)
+    known = {}	# the cases of the host candidate whose difference host_fixed() of corpus.py explains: label -> the reason
     fixed_cases = []	# the cases compared with the original's result with its quirks fixed (fixed:, fixed())
 
     def one(job):
@@ -1547,6 +1553,8 @@ def main():
                     fx, stale = fixed_result(cfg, case, ra, rd('orig'))
                     if fx:
                         r1['fixed'] = fx
+                    if hasattr(cfg, 'host_keep'):
+                        r1['keep'] = cfg.host_keep(rd('orig'))
                     if stale:	# a fixed: line that finds nothing of the original's result to fix
                         r1['expect'] = r1['expect'] + ['fixed: %s not in the result' % s for s in stale]
                     store_write('orig', okey, r1)
@@ -1566,6 +1574,8 @@ def main():
             ok = None if nocache else store_read('ok', ckey)
             if isinstance(ok, dict) and deps_ok(RUNROOT, ok.get('deps')):
                 res[c] = not msgs
+                if ok.get('known'):
+                    known[label] = ok['known']
                 continue
             indir = getin()
             if indir is None:
@@ -1574,6 +1584,16 @@ def main():
             r1c = r1.get('fixed') or {'steps': r1['steps'], 'tree': r1['tree']}
             if r1c == {'steps': r2['steps'], 'tree': r2['tree']}:
                 store_write('ok', ckey, {'deps': r2['deps']})
+                res[c] = not msgs
+                if not keep:
+                    shutil.rmtree(rd(c), ignore_errors=True)
+                continue
+            why = None
+            if c == 'host' and hasattr(cfg, 'host_fixed'):
+                why = cfg.host_fixed(cname, r1c, r2, r1.get('keep'), rd(c))
+            if why:
+                store_write('ok', ckey, {'deps': r2['deps'], 'known': why})
+                known[label] = why
                 res[c] = not msgs
                 if not keep:
                     shutil.rmtree(rd(c), ignore_errors=True)
@@ -1600,6 +1620,12 @@ def main():
             if msgs:
                 bad.append(label)
                 print('DIFF %s: %s' % (label, '\n    '.join(msgs)), flush=True)
+    if known:
+        n = {}
+        for why in known.values():
+            n[why] = n.get(why, 0) + 1
+        print('%s [host]: bugs of the original fixed in the host program, checked by host_fixed(): %s' % (
+            cfg.NAME, ', '.join('%s %d' % kv for kv in sorted(n.items()))), flush=True)
     for c in cands:
         na = native_na.get(c, 0)
         print('%s [%s]: %d of %d inputs identical (%d sources skipped%s%s)' % (

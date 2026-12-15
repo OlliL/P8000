@@ -1,5 +1,6 @@
 """Corpus of plzsys (host/recon/corpusrun.py; increment 170, step 4.5): the original /usr/bin/plzsys against the build
-of src/cmd/plz/sys. The acceptance test of a later C99 version too, so it covers the language as completely as it can;
+of src/cmd/plz/sys and the C99 port (host/PLZ/sys, `make -C host plz`; its fixes: plzhost.py). It covers the language as
+completely as it can;
 nothing is random. Compared are the Z code (t.z), the listing (-l) and the list of errors (-e). The cases:
   the modules of plzgen.py (its groups: the comment there), with and without the symbols for the debugger
   err_*         its modules with errors, every error number the compiler gives for a source (not reached: below)
@@ -21,12 +22,19 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
 sys.path.insert(0, HERE)
 import casefile  # noqa: E402
 import plzgen  # noqa: E402
+import plzhost  # noqa: E402
 
 NAME = 'plzsys'
 ORIG = 'usr/bin/plzsys'
 PROG = 'plzsys'
-CANDIDATES = {'wega': 'src/cmd/plz/sys/build/plzsys'}
+# host: the C99 port (host/PLZ/sys), which has fixes the original does not: plzhost.py says which differences are theirs
+CANDIDATES = {'wega': 'src/cmd/plz/sys/build/plzsys', 'host': 'host/PLZ/sys/plzsys'}
 TIMEOUT = 120
+
+
+DEPENDS = {'host': ['compare/plzsys/plzhost.py']}	# the rules belong to the key of the stored results
+host_keep = plzhost.keep
+host_fixed = plzhost.sys_fixed
 
 
 def files(text, name='t.p'):

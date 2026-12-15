@@ -54,7 +54,7 @@ cc ar binutils cas ld pack:
 popt codgen gopt cparse cpp:
 	$(MAKE) -C cc/$@ all
 
-# the PLZ tools in C99 (the submodule PLZ, github.com/OlliL/PLZ): plzasmz8000, the host candidate of the corpus of as;
+# the PLZ tools in C99 (the submodule PLZ, github.com/OlliL/PLZ): the host candidates of the corpora of as, plzsys and plzcg;
 # built from its sources each time (a copy of the tree may bring objects along)
 plz:
 	$(MAKE) -C PLZ clean

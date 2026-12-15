@@ -20,12 +20,15 @@ sys.path.insert(0, os.path.join(HERE, '..', 'plzsys'))
 import casefile  # noqa: E402
 import corpusc  # noqa: E402
 import plzgen  # noqa: E402
+import plzhost  # noqa: E402
 
 NAME = 'plzcg'
 ORIG = 'usr/bin/plzcg'
 PROG = 'plzcg'
 B = 'src/cmd/plz/cg/build/'
-CANDIDATES = {'wega': B + 'plzcg'}
+# host: the C99 port (host/PLZ/z8000/plzcg), the passes in one program, with fixes the original does not have: compare/plzsys/plzhost.py
+CANDIDATES = {'wega': B + 'plzcg', 'host': 'host/PLZ/z8000/plzcg/plzcgz8000'}
+HOST_ENV = {'SOURCE_DATE_EPOCH': '400003600'}	# the date of the listing is UTC then: the time of TIME in its zone
 # the passes come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/plzcg takes DIR/plzcg2 ...
 _BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B
 COMPANIONS = {'wega': dict(('usr/lib/' + f, _BD + f) for f in ('plzcg2', 'plzcg2d', 'plzcg3', 'plzcg3d'))}
@@ -66,6 +69,11 @@ NODE = re.compile(rb'(^|[\r\n])[0-9A-F]{4}: ')
 def normalize(what, data):
     """the trees (-t): each line begins with the address of its node, which depends on the size of the library"""
     return NODE.sub(rb'\1....: ', data) if what.endswith('.l') and isinstance(data, bytes) else data
+
+
+DEPENDS = {'host': ['compare/plzsys/plzhost.py']}	# the rules belong to the key of the stored results
+host_keep = plzhost.keep
+host_fixed = plzhost.cg_fixed
 
 
 STEPS = 'step: plzcg -l -o n.out n.z\nstep: plzcg -l -o s.out s.z\n'
