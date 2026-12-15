@@ -87,7 +87,13 @@ function).
      in a file of its own; `coverage.py` shows it as a column of `src/COVERAGE.md`.
      Candidates that fit equally well (owner): System III, V7, BSD, Plexus, System V, in this order. Plexus stands behind
      because it is a System III port of its own; the developers of ZEUS and Plexus had no exchange.
-   - [ ] 1.2 Every difference: the form of the base put back, built, compared.
+     Rules for it (owner 2026-12-15): (1) the order decides only a real tie; a source that measurably fits better is the
+     base. Where that is Plexus, it means "the closest source, the common ancestor not known", not "taken from Plexus".
+     (2) BSD always with its release; of several that fit equally well the oldest. (3) A source younger than the SCCS date
+     of the WEGA program cannot be its base (it stays useful for comparison).
+   - [ ] 1.2 Every difference: the form of the base put back, built, compared. The direction (owner 2026-12-15): start with
+     the file of the base and take over only the changes the bytes need; comments, layout and order then come from the base.
+     What stays in the diff: real changes, the SCCS line, the corrections under `#ifdef SHIPPED`, odd forms without a rule.
 
      | Result | Meaning |
      |---|---|
