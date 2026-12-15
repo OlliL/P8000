@@ -156,3 +156,15 @@ Decided by the owner (2026-12-15):
 - No fixed number of attempts. Nobody changes a source taken from elsewhere without a reason: either the change has a
   plausible explanation, or the compiler can be adapted. A place without either stays open in its group with what was tried;
   it is not closed as "kept".
+- A function that loses "exact" by a change of a compiler does not prove the change wrong (refines "No regression" of
+  "Evidence rules" for 171). It may be bent itself, or the change is too wide. Every loss is examined:
+
+  | The function that differs now | Meaning |
+  |---|---|
+  | was bent; exact with the form of the base | one more witness for the change; the form of the base stays |
+  | has the form of the base already | against the change: too wide, or it belongs to another compiler version |
+  | was bent; not exact with the form of the base either | open: the rule is not complete, or another one is missing |
+  | has no base (code of WEGA) | weak evidence: the plain form is tried, it does not decide alone |
+
+  The same holds for the switches we have: one that was found with bent sources can be too narrow or wrong. Committed is
+  only a state in which every program is exact again.
