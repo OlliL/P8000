@@ -2,7 +2,7 @@
 
 ## Status
 
-open (opened 2026-12-06 by the owner; after 169)
+open (opened 2026-12-06 by the owner; after 169; next since 2026-12-15)
 
 ## Goal
 

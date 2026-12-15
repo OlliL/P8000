@@ -37,8 +37,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 167 | [The programs of /etc](167-etc.md) | done 2026-12-01 (part of 160) |
 | 168 | [The programs of /usr/lib](168-usr-lib.md) | done 2026-12-04 (part of 160) |
 | 169 | [The programs of /usr/bin](169-usr-bin.md) | done 2026-12-12 (part of 160) |
-| 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | open (next) |
-| 171 | [Odd source forms: a missing compiler switch, not a bent source](171-odd-forms.md) | open (after 169) |
+| 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | done 2026-12-15 |
+| 171 | [Odd source forms: a missing compiler switch, not a bent source](171-odd-forms.md) | open (next) |
 | 172 | [dc and ex: the PLZ order and the names the table lacks](172-dc-plz-order.md) | planned (after 170 and 160) |
 | 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | planned |
 | 180 | [Whole system: self-hosted build, boot in MAME](180-whole-system.md) | open |
