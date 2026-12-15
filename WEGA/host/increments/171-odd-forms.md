@@ -147,4 +147,12 @@ function).
    in front of the first statement (troff, m4, lp, cpp, col, dd, SEND); a cast against the folding of constants (fsdb, login, ps);
    `x[i]-y[i & 0177777]` (eqn); byte offsets (gopt); unused locals for the frame (ld, passwd, whois, sed); goto skeletons
    (codgen, cparse, cas, sld).
-3. Open: whether switches may be changed in 171 without asking each time; after how many attempts a form stays.
+
+Decided by the owner (2026-12-15):
+
+- Switches of the old compilers may be changed and added in 171 without asking each time (the checks of "Evidence rules"
+  stay). A new compiler version only after talking to the owner. No compiler is touched before 1.4: first the groups, then
+  the decision which one comes first.
+- No fixed number of attempts. Nobody changes a source taken from elsewhere without a reason: either the change has a
+  plausible explanation, or the compiler can be adapted. A place without either stays open in its group with what was tried;
+  it is not closed as "kept".
