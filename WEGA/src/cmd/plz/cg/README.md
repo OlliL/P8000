@@ -40,3 +40,6 @@ same entry names (openall, prochdr, procdata, procpet, pass2, pass3), empty wher
 `ld -r` rounded each group up to 256 bytes: pad.s gives these bytes (2 behind cg0, 250 behind cg2, 74 before and 20 behind
 cg3). The passes are linked with `ld -O` and split by ../asm/ovsplit.c (code rounded to 256, for as to 512). Behind cg3
 come ctime, ftime and time of the libc.
+
+The shipped build (`make shipped` in src/cmd) has the bss at 0xaa00 (its libc has more data), and scgov.c writes its messages
+without printf there: with the printf of the guest's libc the code of plzcg2 is larger than 64K.

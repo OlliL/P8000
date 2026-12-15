@@ -71,6 +71,7 @@ Der heutige Stand (die Zahl der Fälle ändert sich, wenn sich Quellen ändern):
 | `cchain`, `scchain` | erzeugt: der ganze Compilertreiber auf jeder C-Quelle, dazu Links aus `cchain/link/` | host |
 | `ld`, `sld`, `gld` | erzeugt aus `fixtures.py` und `test/` | wega, host (gld: host) |
 | `cas`, `casold` | erzeugt: C-Quellen, Opcode-Tabellen, Sprungtests | wega, host (casold: host) |
+| `plzsys`, `plzcg` | erzeugt von `plzsys/plzgen.py`: Module für jeden Operator, Typ und jede Operandenform, Module mit Fehlern; alle PLZ/SYS-Quellen von `src/`; `tests.txt` (Optionen, Dateien) | wega |
 | `dc`, `rm`, `rmdir`, `mv` (mit `cp`, `ln`), `tar` | `tests.txt` | wega |
 
 ---

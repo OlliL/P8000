@@ -12,6 +12,39 @@ char *datafile;
 char *codefile;
 extern int errno;
 
+#ifdef SHIPPED
+/*
+ * The libc of the guest is larger than libc-v20.a: with its printf the code of plzcg2 does not fit into 64K. The same
+ * messages by write.
+ */
+static
+outs(s)
+char *s;
+{
+	register char *p;
+
+	for (p = s; *p; p++)
+		;
+	write(1, s, p - s);
+}
+
+static
+outn(n)
+int n;
+{
+	char c;
+
+	if (n < 0) {
+		outs("-");
+		n = -n;
+	}
+	if (n > 9)
+		outn(n / 10);
+	c = n % 10 + '0';
+	write(1, &c, 1);
+}
+#endif
+
 scgov(base, pass)
 {
 	register int err;
@@ -20,7 +53,13 @@ scgov(base, pass)
 	if ((err = scgdov(base, pass)) == 0) {
 		err = 7;
 		execve(codefile, 0, 0);
+#ifdef SHIPPED
+		outs("errno: ");
+		outn(errno);
+		outs("\n");
+#else
 		printf("errno: %d\n", errno);
+#endif
 	}
 	switch (err) {
 	case 1:
@@ -39,7 +78,15 @@ scgov(base, pass)
 		msg = "I-space overlay error";
 		break;
 	}
+#ifdef SHIPPED
+	outs("Overlay file: ");
+	outs(codefile);
+	outs("\n");
+	outs(msg);
+	outs("\n");
+#else
 	printf("Overlay file: %s\n%s\n", codefile, msg);
+#endif
 	if (err < 4)
 		return (err);
 	exit(99);
@@ -70,7 +117,13 @@ scgdov(base, pass)
 		datafile = ovfiles[5];
 		break;
 	default:
+#ifdef SHIPPED
+		outs("scgdov: bad ovfflag ");
+		outn(pass);
+		outs("\n");
+#else
 		printf("scgdov: bad ovfflag %d\n", pass);
+#endif
 		exit(0);
 	}
 	p = 0;

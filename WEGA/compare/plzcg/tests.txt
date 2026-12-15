@@ -1,0 +1,1725 @@
+# The cases of the corpus of plzcg (compare/plzcg/corpus.py) written by hand: options, files, damaged Z code; the format:
+# host/recon/casefile.py. The options are read by options (OpenFiles.p), the head of the Z code by prochdr (ProcHeader.p).
+
+== plain
+# the object goes to t.out
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg t.z
+expect: file t.out contains ''
+expect: missing t.l
+expect: exit 0
+
+== no-suffix
+# the suffix .z is added
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg t
+expect: file t.out contains ''
+
+== capital
+# a name with .Z: the listing gets .L
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z T.Z
+step: plzcg -l T.Z
+expect: file T.L contains ''
+
+== other-name
+# a Z code file without the suffix: .Z or .z is added
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z u
+step: plzcg u
+expect: output contains 'open'
+
+== opt-l
+# the option -l
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l t.z
+
+== optseg-l
+# the option -l with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -l s.z
+
+== opt-t
+# the option -t
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -t t.z
+
+== optseg-t
+# the option -t with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -t s.z
+
+== opt-v
+# the option -v
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -v t.z
+
+== optseg-v
+# the option -v with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -v s.z
+
+== opt-s
+# the option -s
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -s t.z
+
+== optseg-s
+# the option -s with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -s s.z
+
+== opt-d
+# the option -d
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -d t.z
+
+== optseg-d
+# the option -d with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -d s.z
+
+== opt-l-v
+# the option -l -v
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l -v t.z
+
+== optseg-l-v
+# the option -l -v with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -l -v s.z
+
+== opt-l-t
+# the option -l -t
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l -t t.z
+
+== optseg-l-t
+# the option -l -t with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -l -t s.z
+
+== opt-v-t-l
+# the option -v -t -l
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -v -t -l t.z
+
+== optseg-v-t-l
+# the option -v -t -l with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -v -t -l s.z
+
+== opt-d-l
+# the option -d -l
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -d -l t.z
+
+== optseg-d-l
+# the option -d -l with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -d -l s.z
+
+== opt-L
+# the option -L
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -L t.z
+
+== optseg-L
+# the option -L with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -L s.z
+
+== opt-V
+# the option -V
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -V t.z
+
+== optseg-V
+# the option -V with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -V s.z
+
+== opt-T
+# the option -T
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -T t.z
+
+== optseg-T
+# the option -T with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -T s.z
+
+== opt-S
+# the option -S
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -S t.z
+
+== optseg-S
+# the option -S with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -S s.z
+
+== opt-D
+# the option -D
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -D t.z
+
+== optseg-D
+# the option -D with a segmented module
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u8000s -o s.z t.p
+step: plzcg -D s.z
+
+== out
+# -o: the name of the object
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -o x.o t.z
+step: plzcg -O y t.z
+expect: file x.o same-as y
+expect: missing t.out
+
+== out-none
+# -o without a name
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -o
+step: plzcg t.z -o
+
+== out-dir
+# an object that cannot be made
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -o nix/x t.z
+expect: exit 1
+
+== behind
+# options behind the file
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg t.z -l
+step: plzcg t.z -v -o z.o
+
+== two
+# two files: the last one
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z b.z
+step: plzcg -l t.z b.z
+
+== unknown
+# options that do not exist
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -q t.z
+step: plzcg - t.z
+step: plzcg -- t.z
+step: plzcg -lv t.z
+expect: output contains 'invalid command line option'
+
+== no-args
+# no file
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg
+expect: output contains 'input file not specified'
+expect: exit 1
+
+== only-options
+# options only
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l -v
+expect: output contains 'input file not specified'
+
+== missing
+# no such file
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg nix.z
+step: plzcg -l nix
+expect: output contains 'open'
+expect: exit 1
+
+== semicolon
+# a ; ends the command line
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg t.z ';' -l
+expect: missing t.l
+
+== long-line
+# a command line of more than 100 characters
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v t.z
+step: plzcg -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v -v t.z
+
+== again
+# a second run over the old files
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- u.p
+u MODULE
+END u
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l t.z
+step: /usr/bin/plzsys u.p
+step: plzcg -l -o t.out u.z
+step: plzcg -l t.z
+
+== readonly
+# the object cannot be written (not as root)
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+machine: user 100 100
+host: touch t.out; chmod 444 t.out
+step: plzcg t.z
+expect: exit 1
+
+== empty
+# an empty Z code file
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: : > t.z
+step: plzcg t.z
+expect: output contains 'eof encountered'
+expect: exit 1
+
+== nothing
+# a module without anything
+m MODULE
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l -v t.z
+expect: exit 0
+
+== data-only
+# a module with data only
+m MODULE
+GLOBAL
+  a ARRAY [300 WORD] := [1 2 ...]
+  p ^WORD := #a[5]
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l -v t.z
+
+== proc-only
+# a module with one empty procedure
+m MODULE
+GLOBAL
+  p PROCEDURE
+  ENTRY
+  END p
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: plzcg -l -v t.z
+
+== nd-nc
+# Z code without symbols for the debugger
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -nd -nc t.p
+step: plzcg -l t.z
+
+== u80
+# Z code for the Z80
+m MODULE
+GLOBAL
+  w WORD
+  p PROCEDURE
+  ENTRY
+    w := 1
+  END p
+END m
+-- case
+step: /usr/bin/plzsys t.p
+step: /usr/bin/plzsys -t u80 -o u.z t.p
+step: plzcg u.z
+expect: output contains 'not compiled for z8000'
+expect: exit 1
+
+== cut1
+# Z code cut behind 1 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 1 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== cut5
+# Z code cut behind 5 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 5 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== cut20
+# Z code cut behind 20 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 20 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== cut40
+# Z code cut behind 40 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 40 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== cut60
+# Z code cut behind 60 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 60 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== cut100
+# Z code cut behind 100 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 100 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== cut150
+# Z code cut behind 150 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 150 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== cut200
+# Z code cut behind 200 bytes
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: head -c 200 t.z > c.z
+step: plzcg c.z
+expect: exit 1
+
+== head00
+# byte 0 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=0 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head01
+# byte 1 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=1 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head02
+# byte 2 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=2 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head03
+# byte 3 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=3 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head04
+# byte 4 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=4 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head05
+# byte 5 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=5 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head06
+# byte 6 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=6 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head07
+# byte 7 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=7 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head08
+# byte 8 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=8 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head09
+# byte 9 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=9 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head10
+# byte 10 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=10 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head11
+# byte 11 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=11 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head12
+# byte 12 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=12 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head13
+# byte 13 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=13 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head14
+# byte 14 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=14 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head15
+# byte 15 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=15 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head16
+# byte 16 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=16 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head17
+# byte 17 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=17 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head18
+# byte 18 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=18 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head19
+# byte 19 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=19 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head20
+# byte 20 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=20 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head21
+# byte 21 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=21 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head22
+# byte 22 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=22 conv=notrunc 2>/dev/null
+step: plzcg c.z
+
+== head23
+# byte 23 of the head %EE
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: /usr/bin/plzsys t.p
+host: cp t.z c.z; printf "\356" | dd of=c.z bs=1 seek=23 conv=notrunc 2>/dev/null
+step: plzcg c.z

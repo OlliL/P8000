@@ -13,13 +13,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | [bin](#bin) | 111 | 111 | 0 | 0 | 0 | 0 |
 | [etc](#etc) | 67 | 67 | 0 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 30 | 0 | 0 | 0 | 0 |
-| [usr/bin](#usr-bin) | 145 | 143 | 0 | 0 | 0 | 2 |
-| [usr/lib](#usr-lib) | 197 | 193 | 0 | 0 | 0 | 4 |
+| [usr/bin](#usr-bin) | 145 | 145 | 0 | 0 | 0 | 0 |
+| [usr/lib](#usr-lib) | 197 | 197 | 0 | 0 | 0 | 0 |
 | [usr/sys](#usr-sys) | 28 | 28 | 0 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 86 | 0 | 0 | 0 | 0 |
 | [usr/man](#usr-man) | 506 | 506 | 0 | 0 | 0 | 0 |
-| **all** | 1197 | 1191 | 0 | 0 | 0 | 6 |
+| **all** | 1197 | 1197 | 0 | 0 | 0 | 0 |
 
 <a id="root"></a>
 ## root
@@ -361,8 +361,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/paste` | binary E707 | `src/cmd/paste.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/pcat` | binary E707 | `src/cmd/pcat.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/plz` | binary E707 | `src/cmd/plz` | exact | ccv0z | libc-v19.a |
-| `usr/bin/plzcg` | binary E711 | - | todo | D12 old, D1 loose | - |
-| `usr/bin/plzsys` | binary E711 | - | todo | D12 new?, D1 - | - |
+| `usr/bin/plzcg` | binary E711 | `src/cmd/plz/cg` | exact | ccv0z | libc-v20.a |
+| `usr/bin/plzsys` | binary E711 | `src/cmd/plz/sys` | exact | as | libc-v19.a |
 | `usr/bin/prof` | binary E707 | `src/cmd/prof.c` | exact | ccv0p | libc-v1.a |
 | `usr/bin/prs` | binary E707 | `src/cmd/sccs` | exact | ccv1p | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/ptx` | binary E707 | `src/cmd/ptx.c` | exact | ccv0 | libc-v1.a |
@@ -545,11 +545,11 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/more.help` | text | `src/cmd/more` | exact | ccv1 | libc-v16.a |
 | `usr/lib/news/news` | text | `src/cmd/news` | exact | cc | libc.a |
 | `usr/lib/news/wega` | text | `src/cmd/news` | exact | cc | libc.a |
-| `usr/lib/plzcg.errs` | text | `src/cmd/plz/cg` | exact | - | - |
-| `usr/lib/plzcg2` | binary E705 | - | todo | D12 -, D1 loose | - |
-| `usr/lib/plzcg2d` | binary E705 | - | todo | D12 old, D1 - | - |
-| `usr/lib/plzcg3` | binary E705 | - | todo | D12 -, D1 tight | - |
-| `usr/lib/plzcg3d` | binary E705 | - | todo | D12 old, D1 - | - |
+| `usr/lib/plzcg.errs` | text | `src/cmd/plz/cg` | exact | ccv0z | libc-v20.a |
+| `usr/lib/plzcg2` | binary E705 | `src/cmd/plz/cg` | exact | ccv0z | libc-v20.a |
+| `usr/lib/plzcg2d` | binary E705 | `src/cmd/plz/cg` | exact | ccv0z | libc-v20.a |
+| `usr/lib/plzcg3` | binary E705 | `src/cmd/plz/cg` | exact | ccv0z | libc-v20.a |
+| `usr/lib/plzcg3d` | binary E705 | `src/cmd/plz/cg` | exact | ccv0z | libc-v20.a |
 | `usr/lib/problems/scrb_date` | data | `src/cmd/problems` | exact | cc | libc-v12.a |
 | `usr/lib/problems/seqno` | text | `src/cmd/problems` | exact | cc | libc-v12.a |
 | `usr/lib/problems/strfile` | data | `src/cmd/problems` | exact | cc | libc-v12.a |

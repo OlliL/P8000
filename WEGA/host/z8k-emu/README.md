@@ -107,7 +107,7 @@ of the kernel's tables (processes, inodes, files, texts, terminals, registers: i
 The numbers of WEGA's `sysent.c`; the arguments in r0, r1, ... (a long or a segmented pointer in two registers), the
 results in r4 (r5), on an error the carry set and the error number in r4. Carried out: exit, fork, read, write, open
 (with the kernel's FCREAT, FTRUNC, FEXCL and the mode as third argument), close, wait, creat, link, unlink, exec,
-exece, chdir, time, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
+exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
 ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"), mount, umount, lkdata,
 unlk (granted). Another call prints `unimplemented system call N` and fails with EINVAL.

@@ -1,0 +1,1562 @@
+# The cases of the corpus of plzsys (compare/plzsys/corpus.py) written by hand: options, files, the end of the program; the
+# format: host/recon/casefile.py. The options are read by options, outoption, targetopt and source (P.mainu.p).
+
+== plain
+# without options: only t.z
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys t.p
+expect: exit 0
+expect: missing t.l
+expect: missing t.e
+
+== no-suffix
+# the suffix .p is added
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys t
+
+== no-suffix-l
+# the same with the listing
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l -e t
+
+== capital
+# a source with .P: the other files get capital letters too
+-- T.P
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l -e T.P
+expect: file T.Z contains ''
+expect: file T.L contains ''
+
+== other-suffix
+# a name with another suffix
+-- t.x
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- t.x.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l -e t.x
+expect: file t.x.z contains ''
+
+== dots
+# a name with several dots
+-- a.b.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l a.b.p
+
+== path
+# a source in a directory
+-- d/t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l -e d/t.p
+step: plzsys -l ./d/t.p
+
+== missing
+# no such file
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys nix.p
+step: plzsys -l -e nix
+expect: output contains 'plzsys: file not found: nix.p'
+expect: exit 1
+expect: missing nix.z
+
+== no-args
+# no source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys
+expect: exit 1
+
+== only-options
+# options without a source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l
+step: plzsys -e -l
+
+
+== empty
+# an empty source
+-- t.p
+-- case
+step: plzsys -l -e t.p
+expect: output contains 'plzsys: abort'
+expect: exit 1
+
+== empty-line
+# a source of one empty line
+-- t.p
+
+-- case
+step: plzsys -l -e t.p
+
+== no-newline
+# the last line without its end
+-- x
+-- case
+host: printf "m MODULE\nEND m" > t.p
+step: plzsys -l -e t.p
+expect: exit 0
+
+== opt-l
+# the option -l, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -l t.p
+step: plzsys -l b.p
+
+== optcap-l
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -L t.p
+step: plzsys -L b.p
+
+== opt-e
+# the option -e, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -e t.p
+step: plzsys -e b.p
+
+== optcap-e
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -E t.p
+step: plzsys -E b.p
+
+== opt-v
+# the option -v, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -v t.p
+step: plzsys -v b.p
+expect: output contains 'plzsys 4.2'
+expect: output contains 'symbol table'
+
+== optcap-v
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -V t.p
+step: plzsys -V b.p
+
+== opt-s
+# the option -s, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -s t.p
+step: plzsys -s b.p
+expect: output contains 'HASH TABLE:'
+
+== optcap-s
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -S t.p
+step: plzsys -S b.p
+
+== opt-nd
+# the option -nd, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -nd t.p
+step: plzsys -nd b.p
+
+== optcap-nd
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -ND t.p
+step: plzsys -ND b.p
+
+== opt-nc
+# the option -nc, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -nc t.p
+step: plzsys -nc b.p
+
+== optcap-nc
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -NC t.p
+step: plzsys -NC b.p
+
+== opt-ndnc
+# the option -nd -nc, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -nd -nc t.p
+step: plzsys -nd -nc b.p
+
+== optcap-ndnc
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -ND -NC t.p
+step: plzsys -ND -NC b.p
+
+== opt-lev
+# the option -l -e -v, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -l -e -v t.p
+step: plzsys -l -e -v b.p
+
+== optcap-lev
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -L -E -V t.p
+step: plzsys -L -E -V b.p
+
+== opt-all
+# the option -l -e -v -s -nd, without and with errors in the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -l -e -v -s -nd t.p
+step: plzsys -l -e -v -s -nd b.p
+
+== optcap-all
+# the same in capital letters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -L -E -V -S -ND t.p
+step: plzsys -L -E -V -S -ND b.p
+
+== opt-x
+# -x: the trace of the Z codes
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -x t.p
+step: plzsys -x -l t.p
+
+== opt-x-err
+# -x with errors
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -x b.p
+
+== target-u80
+# -t u80
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t u80 -l t.p
+expect: output contains '***error(S)    60'
+
+== target-u8000s
+# -t u8000s
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t u8000s -l t.p
+
+== target-u8000ns
+# -t u8000ns
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t u8000ns -l t.p
+
+== target-U8000S
+# -t U8000S
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t U8000S -l t.p
+
+== target-U8000NS
+# -t U8000NS
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t U8000NS -l t.p
+
+== target-Z80
+# -t Z80
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t Z80 -l t.p
+expect: output contains 'illegal option: -t Z'
+expect: exit 1
+
+== target-u8000
+# -t u8000
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t u8000 -l t.p
+
+== target-nix
+# -t nix
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t nix -l t.p
+
+== target-ab_SM_4
+# -t ab-SM-4
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t ab-SM-4 -l t.p
+
+== target-_SM_4
+# -t -SM-4
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t -SM-4 -l t.p
+
+== target-u80x
+# -t u80x
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t u80x -l t.p
+
+== target-none
+# -t without a word
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -t
+step: plzsys -t t.p
+step: plzsys t.p -t
+expect: output contains 'plzsys: illegal option: -t'
+
+== target-tight
+# -t without a blank
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -tu80 t.p
+expect: output contains 'illegal option: -tu'
+
+== out
+# -o: the name of the Z code file
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -o x.z t.p
+step: plzsys -o y -l t.p
+step: plzsys -O z.z t.p
+expect: file x.z same-as z.z
+expect: file y contains ''
+expect: missing t.z
+
+== out-none
+# -o without a name
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -o
+step: plzsys t.p -o
+expect: output contains 'illegal option: -o'
+
+== out-dir
+# -o into a directory that is not there
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -o nix/x.z t.p
+expect: output contains 'i/o error zcode file'
+
+== behind
+# options behind the source
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys t.p -l
+step: plzsys t.p -e -l
+expect: file t.l contains ''
+expect: missing t.e
+
+== two
+# two sources: the last one
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -l t.p b.p
+step: plzsys -l b.p t.p
+
+== unknown
+# options that do not exist
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -q t.p
+step: plzsys -n t.p
+step: plzsys -nx t.p
+step: plzsys - t.p
+step: plzsys -- t.p
+step: plzsys -lq t.p
+step: plzsys -le t.p
+expect: output contains 'illegal option: -q'
+expect: output contains 'file not found: q.p'
+
+== semicolon
+# a ; ends the command line
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l 't.p;x'
+step: plzsys -l 't.p' ';' -e
+
+== long-line
+# a command line of more than 100 characters
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e t.p
+step: plzsys -l -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e -e t.p
+expect: output contains 'i/o error source file'
+
+== long-name
+# long file names
+-- abcdefghijkl.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- d/abcdefghijk.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+step: plzsys -l abcdefghijkl.p
+step: plzsys -l d/abcdefghijk.p
+
+== again
+# a second run over the files of the first: shorter, and with errors (the Z code file is emptied)
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -l -e t.p
+host: cp b.p t.p
+step: plzsys -l -e t.p
+expect: file t.e contains ''
+
+== err-deleted
+# without errors the old error file is deleted
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- b.p
+m MODULE
+GLOBAL
+  f PROCEDURE
+  ENTRY
+    nix := 1
+    x: DO
+    EXIT OD
+  END g
+END m
+-- case
+step: plzsys -e b.p
+host: cp t.p b.p
+step: plzsys -e b.p
+expect: missing b.e
+
+== readonly
+# the Z code file cannot be written (not as root)
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+machine: user 100 100
+host: touch t.z; chmod 444 t.z
+step: plzsys t.p
+expect: output contains 'i/o error zcode file'
+
+== unreadable
+# the source cannot be read
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+machine: user 100 100
+host: chmod 0 t.p
+step: plzsys t.p
+host: chmod 644 t.p
+expect: output contains 'file not found'
+
+== listing-long
+# the pages of the listing: 150 lines
+-- x
+-- case
+host: (echo "m MODULE"; echo GLOBAL; i=0; while [ $i -lt 150 ]; do echo "  v$i WORD"; i=$((i+1)); done; echo "END m") > t.p
+step: plzsys -l t.p
+
+== line-long
+# lines of 80, 132, 255, 256 and 600 characters
+-- x
+-- case
+host: (echo 'm MODULE'; echo GLOBAL; for n in 80 132 133 255 256 600; do printf '  v%d WORD ! %s !\n' $n `printf '%*s' $n '' | tr ' ' x`; done; echo 'END m') > t.p
+step: plzsys -l -e t.p
+
+== crlf
+# line ends of CP/M
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+host: sed 's/$/\r/' t.p > c.p
+step: plzsys -l -e c.p
+expect: exit 0
+
+== cr
+# only CR as the line end (the Zilog way)
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+host: tr '\n' '\r' < t.p > c.p
+step: plzsys -l -e c.p
+expect: exit 0
+
+== ctrl-z
+# %1A and 0 behind the module
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+host: (cat t.p; printf '\032\000\000') > c.p
+step: plzsys -l -e c.p
+expect: exit 1
+
+== high
+# bytes above %7F in a comment and a text
+-- t.p
+m MODULE
+TYPE
+  R RECORD [a BYTE b WORD]
+GLOBAL
+  w WORD := 5
+  r R
+  f PROCEDURE (a WORD p ^R) RETURNS (x WORD)
+  LOCAL
+    l LONG
+  ENTRY
+    l := LONG a
+    IF a = 1 THEN x := p^.b ELSE x := w FI
+  END f
+END m
+-- case
+host: printf 'm MODULE ! \344\366 !\nGLOBAL\n t ARRAY [* BYTE] := \047\344\366\374\047\nEND m\n' > c.p
+step: plzsys -l -e c.p
+expect: exit 0
