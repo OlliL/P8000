@@ -20,7 +20,7 @@ INTERNAL
 
 GLOBAL
 
-  p3490 PROCEDURE
+  procpet PROCEDURE
   LOCAL
     v1 BYTE
     v1b BYTE
@@ -41,6 +41,6 @@ GLOBAL
         v1b += 1
       OD
     FI
-  END p3490
+  END procpet
 
 END processpet

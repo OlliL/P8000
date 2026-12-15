@@ -6,6 +6,7 @@
  * known; u8as2 and u8as2d of the cross package carry the same symbol table, so they come from one link too).
  * Header (a.out(5)): magic 2, imsize 4, bss 4, segt 2, syms 2, entry 4, flag 2, codesz 2, unused 2; then the segment
  * table (per segment 16 bytes: segno, coff, doff, boff, code 2, data 2, bss 2, atr 2, unused 4).
+ * A fourth argument n (plz/cg, the passes of plzcg): CODE padded to a multiple of n instead of 512.
  */
 #define HDR	24
 #define SEG	16
@@ -77,11 +78,12 @@ int argc;
 char **argv;
 {
 	char h[HDR + SEG];
-	unsigned text, data, tpad;
+	unsigned text, data, tpad, n;
 	int fd, out, i;
 
-	if (argc != 4)
-		fail("usage: ovsplit in code data");
+	if (argc != 4 && argc != 5)
+		fail("usage: ovsplit in code data [n]");
+	n = argc == 5 ? atoi(argv[4]) : 512;
 	if ((fd = open(argv[1], 0)) < 0)
 		fail("cannot open input");
 	if (read(fd, hdr, HDR + SEG) != HDR + SEG)
@@ -90,7 +92,7 @@ char **argv;
 		fail("not a nonsegmented overlay with one segment");
 	text = get2(hdr + HDR + 4);
 	data = get2(hdr + HDR + 6);
-	tpad = (text + 511) & ~511;
+	tpad = (text + n - 1) / n * n;
 
 	for (i = 0; i < HDR + SEG; i++)
 		h[i] = hdr[i];

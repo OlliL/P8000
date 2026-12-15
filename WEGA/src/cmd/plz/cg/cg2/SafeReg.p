@@ -1,0 +1,47 @@
+! SafeReg.p: /usr/lib/plzcg2 0x5922..0x59d2 (PLZ/SYS), its data 0x65da..0x660c. !
+
+safereg MODULE
+
+TYPE
+  PDESC ^DESC
+  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+
+EXTERNAL
+  p2EC2 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
+  p5E90 PROCEDURE (PDESC BYTE WORD)
+  p5ECE PROCEDURE (PDESC WORD)
+  p5F2E PROCEDURE (PDESC WORD)
+  p5F8E PROCEDURE (PDESC WORD)
+  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  p61CA PROCEDURE (PDESC)
+  x03BC WORD
+  d6662 DESC
+  d66B2 DESC
+
+INTERNAL
+  sccsid ARRAY [* BYTE] := '@[$]SafeReg.p%T1.1 11/05/81 12:19:08 - 87wega3.2c.%00'
+
+GLOBAL
+
+  p5922 PROCEDURE (a1 BYTE)
+  LOCAL
+    v1 PDESC
+    v2 PDESC
+    v3 PDESC
+  ENTRY
+    v1 := #d6662
+    p5ECE(v1, %0202)
+    v2 := p6130(5, 0)
+    p5E90(v2, 4, WORD (-%0C))
+    p5F2E(v2, x03BC)
+    v3 := #d66B2
+    p5F8E(v3, 5)
+    IF a1 = 0 THEN
+      p2EC2(%13, 0, v1, v2, v3, NIL)
+    ELSE
+      p2EC2(%33, 0, v2, v1, v3, NIL)
+    FI
+    p61CA(v2)
+  END p5922
+
+END safereg

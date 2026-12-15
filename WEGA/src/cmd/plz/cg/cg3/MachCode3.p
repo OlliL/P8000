@@ -1,0 +1,81 @@
+! MachCode3.p: /usr/lib/plzcg3 0x6692..0x67ec (PLZ/SYS), its data 0x6ea0..0x70c6. !
+
+machcode3 MODULE
+
+TYPE
+  PB ^BYTE
+  PREGO ^REGO
+  REGO RECORD [kind BYTE b1 BYTE]
+  PADRO ^ADRO
+  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+  OPCT RECORD [b0 BYTE w2 WORD w4 WORD w6 WORD]
+
+EXTERNAL
+  p0B46 PROCEDURE (BYTE)
+  p0B92 PROCEDURE (WORD)
+  p408E PROCEDURE (PB)
+  p465E PROCEDURE (PADRO) RETURNS (BYTE)
+  x70FC ARRAY [21 WORD]
+  x7126 WORD
+
+INTERNAL
+  sccsid ARRAY [* BYTE] := '@[$]MachCode3.p%T1.1 11/05/81 12:43:27 - 87wega3.2c.%00'
+  x6ED4 ARRAY [53 OPCT] := [[1 0 %0100 %1600] [1 %0600 %0700 %FFFF] [5 %2600 %2700 %FFFF] [6 %FFFF %1F00 %FFFF] [2
+      %0C08 %0D08 %FFFF] [2 %0C00 %0D00 %FFFF] [1 %0A00 %0B00 %1000] [%18 %0C01 %0D01 %FFFF] [3 %2A00 %2B00 %FFFF] [1
+      %FFFF %1B00 %1A00] [%17 %B100 %B10A %B107] [3 %2800 %2900 %FFFF] [7 %FFFF %1E00 %FFFF] [8 %FFFF %E000 %FFFF]
+      [%0C %2000 %2100 %1400] [%12 %FFFF %7600 %FFFF] [%0F %C000 %FFFF ...] [%10 %2000 %2100 %1400] [%11 %FFFF %BD00
+      %FFFF] [%13 %FFFF %1C01 %FFFF] [1 %FFFF %1900 %1800] [2 %0C02 %0D02 %FFFF] [%15 %FFFF %8D07 %FFFF] [1 %0400
+      %0500 %FFFF] [%0B %FFFF %1700 %1500] [%0A %FFFF %1300 %1100] [%16 %FFFF %0D09 %FFFF] [9 %FFFF %9E00 %FFFF] [4
+      %B209 %B309 %B30D] [4 %B201 %B301 %B305] [4 %B209 %B309 %B30D] [4 %B201 %B301 %B305] [%0D %2E00 %2F00 %1D00]
+      [%0E %0C05 %0D05 %FFFF] [%14 %FFFF %1C09 %FFFF] [1 %0200 %0300 %1200] [2 %0C04 %0D04 %1C08] [1 %0800 %0900
+      %FFFF] [%19 %BA04 %BB04 %FFFF] [0 %FFFF ...] [0 %FFFF ...] [0 %FFFF ...] [%1A %F000 %F080 %FFFF] [%1B %BA01
+      %BB01 %FFFF] [%1C %BA06 %BB06 %FFFF] [0 %3000 %3100 %3500] [0 %7000 %7100 %7500] [0 %3200 %3300 %3700] [0 %7200
+      %7300 %7700] [0 %FFFF %3400 %FFFF] [0 %FFFF %7400 %FFFF] [%1D %FFFF %1C09 %FFFF] [%13 %FFFF %1C01 %FFFF]]
+  x707C ARRAY [14 WORD] := [%FFFF 0 %8000 0 %4000 %4000 %FFFF %FFFF %FFFF %FFFF %FFFF 0 0 %4000]
+  x7098 ARRAY [* BYTE] := 'GetBin: QuadSize encountered%00%00'
+
+GLOBAL
+
+  p6692 PROCEDURE (a1 BYTE, a2 BYTE) RETURNS (r1 BYTE, r2 WORD)
+  ENTRY
+    IF a1 = 0 THEN a1 := 3 FI
+    r1 := x6ED4[a2].b0
+    IF a1
+    CASE 1 THEN
+      r2 := x6ED4[a2].w2
+    CASE 3 THEN
+      r2 := x6ED4[a2].w4
+    CASE 7 THEN
+      r2 := x6ED4[a2].w6
+    CASE %0F THEN
+      p408E(#x7098[0])
+    FI
+  END p6692
+
+  p6738 PROCEDURE (a1 PREGO, a2 PB) RETURNS (r WORD)
+  ENTRY
+    r := x707C[p465E(PADRO a1)]
+    IF r = %FFFF THEN p408E(a2) FI
+  END p6738
+
+  p6782 PROCEDURE
+  LOCAL
+    v1 WORD
+  ENTRY
+    IF x7126 > 0 THEN
+      IF x7126 > 1 THEN
+        p0B46(%41)
+        p0B46(BYTE x7126)
+      FI
+      p0B46(%21)
+      v1 := 0
+      DO
+        IF v1 = x7126 THEN EXIT FI
+        p0B92(x70FC[v1])
+        v1 += 1
+      OD
+      x7126 := 0
+    FI
+  END p6782
+
+END machcode3

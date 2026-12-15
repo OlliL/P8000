@@ -1,0 +1,132 @@
+program usr/lib/plzcg2 usr/lib/plzcg2d
+include plzcg.res done
+mod Dummy 29b6 29f2 60c0 60f0
+mod Apply 29f2 2f46 60f0 61ea
+mod Augment 2f46 3472 61ea 62e6
+mod Binop 3472 3bf6 62e6 6362
+mod Cases 3bf6 3e3e 6362 639e
+mod ClearReg 3e3e 4120 639e 63ea
+mod Coerce 4120 5922 63ea 65da
+mod SafeReg 5922 59d2 65da 660c
+mod Desc_Const 59d2 5ab0 660c 67c2
+mod Desc 5ab0 620e 67c2 69f6
+mod Displace 620e 6ba4 69f6 6a6a
+mod DumpTree 6ba4 6ec8 6a6a 6eb6
+mod Eval 6ec8 71d8 6eb6 6f4e
+mod FormTab 71d8 7b70 6f4e 846a
+mod Jumps 7b70 7b9c 846a 84a4
+mod LoadStore 7b9c 87f6 84a4 853e
+mod MemoryOps 87f6 88c0 853e 8572
+mod Mimic 88c0 8e68 8572 86aa
+mod Multiple 8e68 9922 86aa 86e8
+mod Multiply 9922 a476 86e8 8728
+mod Conversion a476 a922 8728 8804
+mod Identify a922 ace2 8804 8966
+mod Parse ace2 b182 8966 8e7c
+mod InParm b182 b604 8e7c 8ed4
+mod OutParm b604 be68 8ed4 96e0
+mod Retype be68 c22a 96e0 97bc
+mod Expand c22a cece 97bc 99a8
+mod OperandSor cece cf7a 99a8 99de
+mod Optim cf7a d43c 99de 9a2a
+mod Order d43c d820 9a2a 9ae2
+mod ProcessCod d820 d96e 9ae2 9b1e
+mod Procs d96e dfac 9b1e 9c50
+mod RegMap dfac e6c2 9c50 9d8a
+mod RegNote e6c2 eb92 9d8a 9e60
+mod Shift eb92 ed52 9e60 9ea0
+mod Size ed52 edce 9ea0 9edc
+mod Spec_Const edce edce 9edc 9f82
+mod Spec edce f2ae 9f82 a1a2
+mod StackDepth f2ae f356 a1a2 a202
+mod StmtMatch f356 f356 a202 a23a
+mod ZcodeFilte f356 f4d2 a23a a2a6
+mod ZcodeStora f4d2 fbbc a2a6 a2dc
+mod END_OVL fbbc fbbc a2dc a400
+type PDESC ^DESC
+type DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+type PSPEC ^SPEC
+type SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+type PNODE ^NODE
+type NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+type TMPL ARRAY [7 BYTE]
+type FORM RECORD [b0 BYTE size WORD w4 WORD w6 WORD w8 WORD]
+type PFORM ^FORMS
+type FORMS ARRAY [256 FORM]
+type STK RECORD [p PNODE b2 BYTE w4 WORD]
+type OPAR RECORD [w0 WORD w2 WORD w4 WORD]
+type PREG RECORD [w0 WORD w2 WORD w4 WORD w6 WORD]
+type PRN ^RN
+type RN RECORD [w0 WORD b2 BYTE w4 WORD next PRN]
+var 6642 d6642 DESC
+var 6652 d6652 DESC
+var 6662 d6662 DESC
+var 6672 d6672 DESC
+var 6682 d6682 DESC
+var 6692 d6692 DESC
+var 66a2 d66A2 DESC
+var 66b2 d66B2 DESC
+var 66c2 d66C2 DESC
+var 66d2 d66D2 DESC
+var 66e2 d66E2 DESC
+var 66f2 d66F2 DESC
+var 6702 d6702 DESC
+var 6712 d6712 DESC
+var 6722 d6722 DESC
+var 6732 d6732 DESC
+var 6742 d6742 DESC
+var 6752 d6752 DESC
+var 6762 d6762 DESC
+var 6772 d6772 DESC
+var 6782 d6782 DESC
+var 6792 d6792 DESC
+var 67a2 d67A2 DESC
+var 67b2 d67B2 DESC
+var 9f12 s9F12 SPEC
+var 9f22 s9F22 SPEC
+var 9f32 s9F32 SPEC
+var 9f42 s9F42 SPEC
+var 9f52 s9F52 SPEC
+var 9f62 s9F62 SPEC
+var 9f72 s9F72 SPEC
+var 67f2 x67F2 ARRAY [25 DESC]
+var 9fb2 x9FB2 ARRAY [31 SPEC]
+var 8996 x8996 ARRAY [80 TMPL]
+var 8bc6 x8BC6 ARRAY [80 TMPL]
+var 8df6 x8DF6 ARRAY [9 TMPL]
+var 7002 x7002 FORMS
+var 7a02 x7A02 FORMS
+var 85a2 x85A2 ARRAY [21 STK]
+var 9074 x9074 ARRAY [256 OPAR]
+var 8f14 x8F14 ARRAY [22 PREG]
+var 8fc4 x8FC4 ARRAY [22 PREG]
+var 9dbc x9DBC ARRAY [16 RN]
+var 9e3c x9E3C RN
+var 9e44 x9E44 RN
+var 9e4c x9E4C RN
+extp Main_s8k 29e6 () (a WORD, b WORD)
+n 29b6 openall
+n 29c2 prochdr
+n 29ce procdata
+n 29da procpet
+n d820 pass2
+n 29e6 pass3
+loc 72dc FFF2 v10 PFORM
+type RMAP ARRAY [4 BYTE]
+type SB RECORD [b0 BYTE b1 BYTE]
+type RNG RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE]
+var 9c81 x9C81 ARRAY [21 RMAP]
+var 9cd6 x9CD6 RMAP
+var 9cda x9CDA ARRAY [16 BYTE]
+var 8622 x8622 ARRAY [36 SB]
+var 8837 x8837 ARRAY [40 RNG]
+loc f7d0 FFF3 k BYTE
+loc fa9e FFF1 k BYTE
+loc f134 FFF2 a1 PSPEC
+loc f9d6 FFF0 a1 PNODE
+loc f9fe FFF0 a1 PNODE
+loc db7e FFE6 k BYTE
+proc b236 pB236 (a WORD) (b WORD, c WORD)
+var 6427 x6427 ARRAY [10 ARRAY [2 ARRAY [9 BYTE]]]
+loc 8eac FFF2 off INTEGER
+loc 79a8 FFF0 v3 WORD

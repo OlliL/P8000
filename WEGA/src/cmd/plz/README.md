@@ -9,8 +9,8 @@ README.md    this file
 nplz.c       the driver /usr/bin/plz (SCCS /z/joseph/u/nplz.c 1.2)
 asm/         PLZ/ASM: /bin/as (plzasm 1.6) with its pass 2 (as2, asz2, as2d, asz2d; asm/README.md)
 sys/         PLZ/SYS: /usr/bin/plzsys (plzsys 4.2)
-cg/          the code generator (Zilog /plz/cg/...): plzcg, plzcg2, plzcg3 with their d files (not yet);
-             plzcg.errs
+cg/          the code generator (Zilog /plz/cg/...): /usr/bin/plzcg with its passes plzcg2, plzcg3 and their d files;
+             plzcg.errs (cg/README.md)
 uimage/      zobj to a.out (ztoc.1.c)
 common/      what asm, sys and cg share (PLZ.IO.N.p, io.asm.s, the overlay loader), when the first two use it
 ```

@@ -68,6 +68,13 @@ def has_call(e):
     return e.op == 'call' or any(has_call(x) for x in e.a if isinstance(x, E))
 
 
+def lastcall(e):
+    if not isinstance(e, E):
+        return -1
+    r = max([lastcall(x) for x in e.a if isinstance(x, E)] or [-1])
+    return max(r, e.a[0].pc) if e.op == 'call' else r
+
+
 # ---------------------------------------------------------------- symbols and types
 class Sym:
     def __init__(self, fn):
@@ -77,8 +84,11 @@ class Sym:
         self.defrec, self.mnotes = [], {}
         self.glob, self.hand = [], set()
         self.nm, self.vnames, self.vnotes, self.enums, self.sems, self.semf = {}, {}, {}, {}, {}, {}
-        self.ext, self.refb, self.extp = {}, {}, {}
-        for ln in open(fn):
+        self.ext, self.refb, self.extp, self.own, self.nstk = {}, {}, {}, {}, {}
+        for ln in self.lines(fn):
+            if ln == 'endinclude\n':        # the modules of an included file are made with the first program
+                self.hand |= set(m['name'] for m in self.mods)
+                continue
             ln = ln.split('#@')[0].rstrip()
             if not ln.strip() or ln.lstrip().startswith('#'):
                 continue
@@ -143,6 +153,10 @@ class Sym:
                 self.procs[int(m.group(1), 16)] = p
             elif k == 'loc':
                 self.locs[(int(w[1], 16), int(w[2], 16))] = (w[3], self.ptype(' '.join(w[4:])) if len(w) > 4 else None)
+            elif k == 'nstack':         # nstack PADDR N: the words of parameters on the stack, where the procedure does not use them
+                self.nstk[int(w[1], 16)] = int(w[2])
+            elif k == 'own':            # own PADDR OFF TYPE: the type in the procedure itself; the callers declare the one of loc
+                self.own[(int(w[1], 16), int(w[2], 16))] = self.ptype(' '.join(w[3:]))
             elif k == 'note':
                 self.notes[int(w[1], 16)] = ln.split(None, 2)[2]
             elif k == 'mnote':          # mnote MODULE TEXT: the comment at the head of the module
@@ -152,6 +166,15 @@ class Sym:
             else:
                 sys.exit('%s: %s' % (fn, ln))
         self.canonall()
+
+    def lines(self, fn):
+        for ln in open(fn):
+            if ln.startswith('include '):       # include FILE: beside this file
+                yield from self.lines(os.path.join(os.path.dirname(fn), ln.split()[1]))
+                if 'done' in ln.split()[2:]:
+                    yield 'endinclude\n'
+            else:
+                yield ln
 
     def names(self, s):
         s, _, c = s.partition(';')
@@ -790,7 +813,7 @@ class Prog:
             if v is None:
                 return None
             off += b.a[0] - v
-            t, txt = p.ftype(v), p.fname(v)
+            t, txt = p.ftype(v, True), p.fname(v)
         else:
             t = self.typeof(b, p)
             if t is None:
@@ -973,8 +996,11 @@ class Proc:
             else:
                 self.params.append((off, sz))
         a = 4
-        while a in acc or a + 1 in acc:     # parameters on the stack
-            if a in acc:
+        while a in acc or a + 1 in acc or a < 4 + 2 * g.sym.nstk.get(self.addr, 0):     # parameters on the stack
+            if a not in acc and a + 1 not in acc:
+                self.params.append((a, 2))
+                a += 2
+            elif a in acc:
                 self.params.append((a, acc[a][0]))
                 a += max(acc[a][0], 2)
             else:
@@ -1023,8 +1049,9 @@ class Proc:
         self.locoff = [o for o in sorted(used) if base <= o < 0xFFF4]
         self.locbase = base
 
-    def ftype(self, off):
-        t = self.g.ty.get(('f', self.addr, off))
+    def ftype(self, off, own=False):
+        t = self.g.sym.own.get((self.addr, off)) if own else None
+        t = t or self.g.ty.get(('f', self.addr, off))
         if t is None:
             sz, idx = self.facc.get(off, (2, False))
             for o, s in self.params + self.results:
@@ -1259,7 +1286,10 @@ class Proc:
         if mn in ('ld', 'ldb', 'ldl', 'ldk'):
             sz = {'ld': 2, 'ldb': 1, 'ldl': 4, 'ldk': 2}[mn]
             if o[0].kind == 'reg':
-                self.put(o[0], self.src(o[1], sz))
+                v = self.src(o[1], sz)
+                if mn == 'ldb' and v.op == 'c' and o[1].kind == 'reg' and o[1].b == o[0].b and o[0].b not in self.B:
+                    v = E('tr', (self.getw(o[0].b & 7),), 1)    # BYTE and a constant
+                self.put(o[0], v)
                 return k + 1
             a = self.ea(o[0], sz)
             v = self.src(o[1], sz)
@@ -1408,6 +1438,9 @@ class Proc:
             self.W.pop(n, None)
             self.kill(n)
             self.L.pop(n & ~1, None)
+            if 'w' in t and t['w'].op == 'call' and k and self.ins[k - 1].mn == 'push' and self.ins[k - 1].ops[1].kind == 'reg' and \
+                    self.ins[k + 1].mn == 'ld' and self.ins[k + 1].ops[1].kind == 'reg' and self.ins[k + 1].ops[1].b == n >= 8:
+                t = {'w': E('+', (t['w'], C(0)), 2)}        # f + 0 (or 0 + f): the addition is dropped
             if 'w' in t:
                 self.W[n] = t['w']
             else:
@@ -1511,7 +1544,7 @@ class Proc:
                 for o in q.ins[j].ops:
                     if o.kind == 'x' and o.b == 14 and 4 <= o.a[1] < 0x40:
                         mx = max(mx, (o.a[1] - 2) // 2)
-            q._ns = mx
+            q._ns = max(mx, self.g.sym.nstk.get(q.addr, 0))
         return q._ns
 
     def asmres(self, q, res=None):
@@ -1995,6 +2028,8 @@ class Proc:
         starts = [s for s in starts if s < E1]
         e1 = self.idx(E1) if E1 != epc else end
         beq = {E1} | (eq if e1 == end else set())
+        if E1 == epc and epc in xits and epc not in eq:     # the end of a loop body: a jump behind it is EXIT
+            beq -= {E1}
         out = []
         ebody = []
         self.reset()
@@ -2195,10 +2230,13 @@ class Proc:
                 n = 'INTEGER'
             else:
                 n = want if want == 'SHORT_INTEGER' else 'BYTE'
-            s = '%s %s' % (n, self.txt(e.a[0], None, 9))
+            s = '%s %s' % (n, self.txt(e.a[0], 'SHORT_INTEGER' if op == 'sx' and e.a[0].op == 'tr' else None, 9))
             return '(%s)' % s if prec >= 9 else s
         if op == 'hi':
             return self.txt(E('tr', (E('/', (e.a[0], C(256)), 2),), 1), want, prec)
+        if op == 'neg' and e.a[0].op == 'c':    # a conversion: else the constant were negative
+            s = '%s (-%s)' % ((want if isinstance(want, str) else None) or t or 'WORD', self.txt(e.a[0]))
+            return '(%s)' % s if prec >= 9 else s
         if op in ('neg', 'com', 'abs'):
             s = {'neg': '-', 'com': 'NOT ', 'abs': 'ABS '}[op] + self.txt(
                 e.a[0], {1: 'SHORT_INTEGER', 2: 'INTEGER'}.get(e.sz) if op == 'abs' else None, 9)
@@ -2303,6 +2341,9 @@ class Proc:
         g = self.g
         if c[0] == 'rel':
             _, cc, a, b, sz = c
+            if has_call(a) and has_call(b) and lastcall(a) > lastcall(b):      # in the order of the calls
+                a, b = b, a
+                cc = {'c': 'ugt', 'ugt': 'c', 'nc': 'ule', 'ule': 'nc', 'lt': 'gt', 'gt': 'lt', 'le': 'ge', 'ge': 'le'}.get(cc, cc)
             ta, tb = g.typeof(a, self), g.typeof(b, self)
             if cc in ('lt', 'ge', 'le', 'gt') and sz < 4:
                 w = 'INTEGER' if sz == 2 else 'SHORT_INTEGER'
@@ -2483,7 +2524,8 @@ class Proc:
             if v.op == '+' and y.eq(m) and not x.eq(m) and x.op != 'c':
                 self.w(ind, '%s += %s' % (lv, self.txt(x, t)))
                 return
-            if x.eq(m) and x.f == 'ld' and (a.op in ('ga', 'fa') or x.a[0] is a or x.a[0].op == a.op and x.a[0].a[0] is a.a[0]):
+            if x.eq(m) and x.f == 'ld' and (a.op in ('ga', 'fa') or x.a[0] is a or x.a[0].op == a.op and (
+                    x.a[0].a[0] is a.a[0] or len(a.a) > 1 and isinstance(a.a[1], E) and x.a[0].a[1] is a.a[1] and x.a[0].a[0].eq(a.a[0]))):
                 self.w(ind, '%s %s= %s' % (lv, v.op, self.txt(y, t)))
                 return
         self.w(ind, '%s := %s' % (lv, self.txt(v, t, 0, g.semof(m, self))))
@@ -2502,7 +2544,7 @@ class Proc:
             if ext:
                 s += ' (' + ' '.join(sy.tname(self.ftype(o), self.used_t) for o, x in self.params) + ')'
             else:
-                s += ' (' + ', '.join('%s %s' % (self.fname(o), sy.tname(self.ftype(o), self.used_t)) for o, x in self.params) + ')'
+                s += ' (' + ', '.join('%s %s' % (self.fname(o), sy.tname(self.ftype(o, True), self.used_t)) for o, x in self.params) + ')'
         if self.results:
             if ext:
                 s += ' RETURNS (' + ' '.join(sy.tname(self.ftype(o), self.used_t) for o, x in self.results) + ')'
@@ -2535,11 +2577,11 @@ class Proc:
         for x in sorted(offs):
             if x < o:
                 continue
-            if x > o and x - o > (1 if x & 1 == 0 and o & 1 else 0):
+            if x > o and x - o > (1 if x & 1 == 0 and o & 1 and sy.size(self.ftype(x, True)) > 1 else 0):
                 n += 1
                 d = x - o
                 r.append('u%d %s' % (n, 'WORD' if d == 2 and not o & 1 else 'BYTE' if d == 1 else 'ARRAY [%d BYTE]' % d))
-            t = self.ftype(x)
+            t = self.ftype(x, True)
             r.append('%s %s' % (self.fname(x), sy.tname(t, self.used_t)))
             o = x + sy.size(t)
         if 0xFFF4 - o >= 2:
@@ -2769,7 +2811,8 @@ class Mod:
             if sy.base(b[2]) == 'BYTE':
                 raw = d[a:a + b[1]]
                 z = len(raw.rstrip(b'\0'))
-                if all(32 <= c < 127 or c in (9, 13) or c == 0 and k >= z for k, c in enumerate(raw)) and 2 < len(raw) < 110 \
+                many = len(raw) > 40 and sum(32 <= c < 127 for c in raw) > len(raw) * 2 // 3      # texts of a table, 0 between them
+                if all(32 <= c < 127 or c in (9, 13) or c == 0 and (k >= z or many) for k, c in enumerate(raw)) and 2 < len(raw) < 110 \
                         and len(raw) - z < 3 and raw.strip(b'\0\r\t'):
                     return qstr(raw)
                 if g.sem.get(('g', a)) == 'CHAR' or len(raw) == 2 and all(32 < c < 127 for c in raw):

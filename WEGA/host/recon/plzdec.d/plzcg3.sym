@@ -1,0 +1,108 @@
+program usr/lib/plzcg3 usr/lib/plzcg3d
+include plzcg.res done
+asm 29b6 2a00
+asm 80bc 8500
+mod Dummy 2a00 2a3c 60c0 60f0
+mod CaseTables 2a3c 3462 60f0 6194
+mod CreateInst 3462 396c 6194 61ca
+mod Fixups 396c 40c8 61ca 6548
+mod Format 40c8 4302 6548 6586
+mod Inst 4302 4dc6 6586 6710
+mod List 4dc6 58fe 6710 6a5e
+mod MachCode1 58fe 633a 6a5e 6d04
+mod MachCode2 633a 6692 6d04 6ea0
+mod MachCode3 6692 67ec 6ea0 70c6
+mod ObjectCode 67ec 6a52 70c6 7128
+mod OpndCount 6a52 6dd2 7128 7224
+mod PeepOptim 6dd2 731e 7224 727e
+mod PhaseTwo 731e 7518 727e 72d0
+mod Pred 7518 7898 72d0 7330
+mod ReadSymCod 7898 7d7a 7330 73c6
+mod StmtFixups 7d7a 7e44 73c6 7400
+mod Update 7e44 80bc 7400 743c
+mod END_OVL 80bc 80bc 743c 7470
+extp Main_s8k 731e () (a WORD, b WORD)
+n 2a00 openall
+n 2a0c prochdr
+n 2a18 procdata
+n 2a24 procpet
+n 2a30 pass2
+n 731e pass3
+proc 8100 ctime (t PL) (p PB)
+proc 84d6 time (t PL) (t LONG)
+type PL ^LONG
+type PINST ^INST
+type POPND ^OPND
+type OPND RECORD [kind BYTE]
+type PREGO ^REGO
+type REGO RECORD [kind BYTE b1 BYTE]
+type PADRO ^ADRO
+type ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+type PIDXO ^IDXO
+type IDXO RECORD [kind BYTE b1 BYTE b2 BYTE w4 WORD b6 BYTE w8 WORD]
+type PRXO ^RXO
+type RXO RECORD [kind BYTE b1 BYTE b2 BYTE]
+type INST RECORD [op BYTE b1 BYTE b2 BYTE next PINST w6 WORD prev PINST opnds ARRAY [4 POPND]]
+type CTAB RECORD [w0 PINST w2 PINST w4 WORD]
+type LABT RECORD [w0 WORD w2 WORD w4 WORD]
+type FIXT RECORD [w0 WORD w2 WORD b4 BYTE w6 WORD w8 PINST]
+type OPCT RECORD [b0 BYTE w2 WORD w4 WORD w6 WORD]
+var 6126 x6126 ARRAY [10 CTAB]
+var 61fc x61FC ARRAY [51 LABT]
+var 632e x632E ARRAY [51 FIXT]
+var 65e8 x65E8 ARRAY [16 REGO]
+var 6ed4 x6ED4 ARRAY [53 OPCT]
+var 673f x673F ARRAY [64 BYTE]
+var 677f y677F ARRAY [64 BYTE]
+var 67bf y67BF ARRAY [64 BYTE]
+var 67ff y67FF ARRAY [64 BYTE]
+var 683f y683F ARRAY [64 BYTE]
+var 687f y687F ARRAY [64 BYTE]
+var 68bf y68BF ARRAY [40 BYTE]
+type PPAIR ^PAIR
+type PTRIP ^TRIP
+type TRIP RECORD [w0 WORD w2 WORD w4 WORD]
+var 68ee x68EE ARRAY [96 BYTE]
+loc 4564 FFEC pr PREGO
+loc 4564 FFEE pi PIDXO
+loc 4564 FFF0 pa PADRO
+loc 4564 FFF2 px PRXO
+loc 4688 FFEE pr PREGO
+loc 4688 FFF0 pi PIDXO
+loc 4688 FFF2 px PRXO
+loc 470c FFF0 px PRXO
+loc 470c FFF2 pi PIDXO
+loc 4778 FFF0 pa PADRO
+loc 4778 FFF2 pi PIDXO
+loc 4822 FFEE pa PADRO
+loc 4822 FFF0 pi PIDXO
+loc 48c4 FFF0 pa PADRO
+loc 48c4 FFF2 pi PIDXO
+loc 496e FFEE pa PADRO
+loc 496e FFF0 pi PIDXO
+loc 4a36 FFEE pr PREGO
+loc 4a36 FFF0 pi PIDXO
+loc 4a36 FFF2 px PRXO
+loc 4ab0 FFF0 px PRXO
+loc 4ab0 FFF2 pi PIDXO
+loc 4b12 FFF0 pa PADRO
+loc 4b12 FFF2 pi PIDXO
+loc 4b8e FFF0 pa PADRO
+loc 4b8e FFF2 pi PIDXO
+loc 30e6 FFEC a1 PBW
+loc 31da FFEC a1 PPAIR
+loc 329e FFEE a1 PTRIP
+loc 7a7c FFF0 a1 PBW
+loc 7ac4 FFF0 a1 PPAIR
+loc 7b0c FFF0 a1 PTRIP
+type PBW ^BW
+type BW RECORD [b0 BYTE w2 WORD]
+nstack 58fe 1
+nstack 5d0a 1
+loc 58fe 0004 a8 POPND
+loc 5d0a 0004 a8 POPND
+loc 61be 0004 a8 POPND
+loc 43b0 FFF2 a1 PINST
+loc 4456 FFF0 a1 PINST
+loc 44a6 FFF0 a1 PINST
+loc 44ce FFF0 a1 PINST

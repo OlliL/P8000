@@ -67,7 +67,7 @@ INTERNAL
 
 GLOBAL
 
-  p32D8 PROCEDURE
+  prochdr PROCEDURE
   LOCAL
     v1 BYTE
     v1b BYTE
@@ -130,6 +130,6 @@ GLOBAL
     p3294
     v3 := p0C22
     IF p0C00 <> %0F ORIF p0C00 <> 0 THEN p13F6(%85) FI
-  END p32D8
+  END prochdr
 
 END procheader

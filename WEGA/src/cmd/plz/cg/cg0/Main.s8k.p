@@ -14,12 +14,12 @@ EXTERNAL
   p1176 PROCEDURE
   p11BE PROCEDURE
   p122A PROCEDURE
-  p29B6 PROCEDURE
-  p29C2 PROCEDURE RETURNS (WORD WORD)
-  p2D04 PROCEDURE (PB)
-  p2F9C PROCEDURE
-  p32D8 PROCEDURE
-  p3490 PROCEDURE
+  pass2 PROCEDURE
+  pass3 PROCEDURE RETURNS (WORD WORD)
+  openall PROCEDURE (PB)
+  procdata PROCEDURE
+  prochdr PROCEDURE
+  procpet PROCEDURE
   x0295 ARRAY [36 BYTE]
   x03CF BYTE
 
@@ -44,24 +44,24 @@ GLOBAL
   ENTRY
     IF passno
     CASE 1 THEN
-      p2D04(a1)
+      openall(a1)
       IF x03CF = 1 THEN p0F78(2, #x0295[0]) FI
       p0D00
       p1176
-      p32D8
+      prochdr
       IF x03CF = 1 THEN p0F78(2, #x0E18[0]) FI
-      p2F9C
-      p3490
+      procdata
+      procpet
       p122A
       passno := passno + 1
       overlay
     CASE 2 THEN
       IF x03CF = 1 THEN p0F78(2, #x0E2E[0]) FI
-      p29B6
+      pass2
       passno := passno + 1
       overlay
     CASE 3 THEN
-      v1, v2 := p29C2
+      v1, v2 := pass3
       IF x03CF = 1 THEN
         p0D94(2, v1)
         p0F78(2, #x0E47[0])

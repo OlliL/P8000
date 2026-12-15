@@ -57,7 +57,7 @@ INTERNAL
 
 GLOBAL
 
-  p2D04 PROCEDURE (a1 PB)
+  openall PROCEDURE (a1 PB)
   LOCAL
     v1 PB
   ENTRY
@@ -97,7 +97,7 @@ GLOBAL
       FI
       p064E(%0A, x01FC[%0A])
     FI
-  END p2D04
+  END openall
 
 INTERNAL
 
@@ -144,7 +144,7 @@ INTERNAL
 
 GLOBAL
 
-  p2F9C PROCEDURE
+  procdata PROCEDURE
   LOCAL
     v1 BYTE
     v1b BYTE
@@ -246,6 +246,6 @@ GLOBAL
         p13F6(%79)
       FI
     OD
-  END p2F9C
+  END procdata
 
 END procdatsec

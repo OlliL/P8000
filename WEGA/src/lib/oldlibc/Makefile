@@ -188,7 +188,8 @@
 #              but perror 0_3 behind cuexit and brk behind read (both programs; the place of an older member sbrk.o), and
 #              length 0_5 (i<=256); fakcu (an empty __cleanup for programs without stdio) behind perror, for plzsys.
 #   libc-v20.a the libc of /bin/as (Zilog, 05/82): libc-v19.a with length 0_2 (i<=512) and execve between creat and getpid
-#              (owner 2026-12-13: two libraries, as one archive holds one length).
+#              (owner 2026-12-13: two libraries, as one archive holds one length); also plzcg with its passes (Zilog,
+#              11/81): ctime 0_5, ftime and time for plzcg3 (owner 2026-12-15).
 #              No other library takes them: brk moved in libc-v1.a breaks 66 of its users (checkall -b), every other
 #              libc-vN collides (host/recon/libc.py place; owner 2026-12-12)
 #   make        (needs ../libc made, and ccv1, ccv0, ccv0p)
@@ -475,14 +476,15 @@ LIBv19 = putchar/0_1.o printf/0_3.o doprnt/0_3.o ../libc/build/nonseg/ffltioc.o 
 ../libc-v19.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv19)
 
-# /bin/as (Zilog, 05/82): libc-v19 with length 0_2 and execve between creat and getpid
+# /bin/as (Zilog, 05/82) and plzcg with its passes (11/81): libc-v19 with length 0_2 and execve between creat and getpid;
+# ctime 0_5, ftime and time for plzcg3 (owner 2026-12-15)
 LIBv20 = putchar/0_1.o printf/0_3.o doprnt/0_3.o ../libc/build/nonseg/ffltioc.o flsbuf/0_2.o \
-	../libc/build/nonseg/data.o ../libc/build/nonseg/cuexit.o perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
+	../libc/build/nonseg/data.o ../libc/build/nonseg/cuexit.o ctime/0_5.o perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
 	length/0_2.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o stty/0_1.o rindex/0_2.o strcmp/0_1.o strlen/0_2.o \
 	../libc/build/nonseg/access.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
-	../libc/build/nonseg/execv.o ../libc/build/nonseg/execve.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o \
+	../libc/build/nonseg/execv.o ../libc/build/nonseg/execve.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/ftime.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o \
 	../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/read.o \
-	../libc/build/nonseg/brk.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
+	../libc/build/nonseg/brk.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
 	../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
 ../libc-v20.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv20)
