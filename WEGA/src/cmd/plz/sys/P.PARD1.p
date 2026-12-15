@@ -1,187 +1,241 @@
-! P.PARD1.p: /usr/bin/plzsys 0x7b30..0x7e58 (PLZ/SYS), its data 0x8066..0x8134. !
+! P.PARD1.p: /usr/bin/plzsys 0x7b30..0x7e58 (PLZ/SYS), its data 0x8066..0x8134: the way out of errors, operators,
+  constant expressions (sum) !
 
 pard1 MODULE
+
+CONSTANT
+  IDENT := 1
+  PLUS := 5
+  MINUS := 6
+  STAR := 7
+  SLASH := 8
+  LPAR := 9
+  BPROC := %0A
+  RPAR := %0A
+  EQ := %10
+  LT := %11
+  GT := %12
+  LE := %1E
+  GE := %1F
+  NE := %20
+  ASSIGN := %21
+  ADDTO := %22
+  SUBFROM := %23
+  KIF := %28
+  KFI := %29
+  KDO := %2A
+  KOD := %2B
+  KOR := %2C
+  KAND := %37
+  KABS := %38
+  KDEC := %39
+  KEND := %3A
+  KINC := %3B
+  KMOD := %3C
+  KNOT := %3D
+  KXOR := %3E
+  KCASE := %4C
+  KELSE := %4D
+  KEXIT := %4E
+  KTHEN := %50
+  KTYPE := %51
+  KGLOBAL := %6E
+  KREPEAT := %71
+  KRETURN := %72
+  KCONST := %82
+  KEXTERN := %83
+  KINTERN := %84
+  NONE := %FF
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p507A PROCEDURE RETURNS (POBJ)
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p6ED6 PROCEDURE
-  p73C8 PROCEDURE RETURNS (BYTE)
-  p7404 PROCEDURE (BYTE)
-  p8044 PROCEDURE RETURNS (BYTE WORD)
-  pB618 PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
-  x7862 POBJ
-  x7B10 BYTE
-  x7B17 BYTE
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  lookup PROCEDURE RETURNS (POBJ)
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  next PROCEDURE
+  signalone PROCEDURE RETURNS (BYTE)
+  trace PROCEDURE (BYTE)
+  constterm PROCEDURE RETURNS (BYTE WORD)
+  expr PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
+  tconst POBJ
+  tok BYTE
+  nskipped BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.PARD1.p%T1.1 11/05/81 11:21:56 - 87wega3.2c.%00'
 
 INTERNAL
 
-  p7B30 PROCEDURE
+  ! The next token; only 4 times for one token (a loop of errors). !
+  skip1 PROCEDURE
   ENTRY
-    IF x7B17 >= 4 THEN
-      p6ED6
+    IF nskipped >= 4 THEN
+      next
     ELSE
-      x7B17 += 1
+      nskipped += 1
     FI
-  END p7B30
+  END skip1
 
 GLOBAL
 
-  p7B4E PROCEDURE
+  ! Up to the next class of declarations. !
+  skipdecl PROCEDURE
   ENTRY
-    p7404(4)
-    p4CD2
+    trace(4)
+    empty3
     DO
-      IF x7B10
-      CASE %6E %82 %83 %84 %51 THEN
+      IF tok
+      CASE KGLOBAL KCONST KEXTERN KINTERN KTYPE THEN
         EXIT
       FI
-      p6ED6
+      next
     OD
-    p7B30
-  END p7B4E
+    skip1
+  END skipdecl
 
-  p7B8A PROCEDURE (a1 BYTE)
+  ! Up to the token t. !
+  skipto PROCEDURE (t BYTE)
   ENTRY
-    p7404(5)
-    p4CD2
+    trace(5)
+    empty3
     DO
-      IF a1 = x7B10 THEN EXIT FI
-      p6ED6
+      IF t = tok THEN EXIT FI
+      next
     OD
-    p7B30
-  END p7B8A
+    skip1
+  END skipto
 
-  p7BB8 PROCEDURE
+  ! Up to the next statement; an assignment or call is read on. !
+  skipstmt PROCEDURE
   LOCAL
-    v1 POBJ
-    v2 WORD
+    t POBJ
+    w WORD
   ENTRY
-    p7404(6)
-    p4CD2
-    p7B30
+    trace(6)
+    empty3
+    skip1
     DO
-      IF x7B10
-      CASE %28 %50 %4C %2A %29 %2B %72 %4E %71 %3A THEN
+      IF tok
+      CASE KIF KTHEN KCASE KDO KFI KOD KRETURN KEXIT KREPEAT KEND THEN
         EXIT
-      CASE %4D THEN
-        p6ED6
+      CASE KELSE THEN
+        next
         EXIT
-      CASE %21 %22 %23 THEN
-        p6ED6
-        IF x7B10 = 1 THEN
-          v1 := p507A
-          IF v1 <> NIL ANDIF p63E0(v1) = %0A THEN
-            p6ED6
-            IF x7B10 <> 9 THEN EXIT FI
-            p7B8A(%0A)
-            p6ED6
+      CASE ASSIGN ADDTO SUBFROM THEN
+        next
+        IF tok = IDENT THEN
+          t := lookup
+          IF t <> NIL ANDIF basetype(t) = BPROC THEN
+            next
+            IF tok <> LPAR THEN EXIT FI
+            skipto(RPAR)
+            next
             EXIT
           FI
         FI
-        v1, v2, v2, v2 := pB618(x7862)
+        t, w, w, w := expr(tconst)
         EXIT
       FI
-      p6ED6
+      next
     OD
-  END p7BB8
+  END skipstmt
 
-  p7C56 PROCEDURE RETURNS (r BYTE)
+  ! + - OR XOR, or NONE. !
+  addop PROCEDURE RETURNS (op BYTE)
   ENTRY
-    p7404(%14)
-    p4CD2
-    IF x7B10
-    CASE 5 6 THEN
-      IF p73C8 = 1 THEN p4ABA(0) FI
-      r := x7B10
-      p6ED6
-    CASE %2C %3E THEN
-      r := x7B10
-      p6ED6
+    trace(%14)
+    empty3
+    IF tok
+    CASE PLUS MINUS THEN
+      IF signalone = 1 THEN error(0) FI
+      op := tok
+      next
+    CASE KOR KXOR THEN
+      op := tok
+      next
     ELSE
-      r := %FF
+      op := NONE
     FI
-  END p7C56
+  END addop
 
-  p7CBE PROCEDURE RETURNS (r BYTE)
+  ! * / AND MOD !
+  mulop PROCEDURE RETURNS (op BYTE)
   ENTRY
-    p7404(%13)
-    p4CD2
-    IF x7B10
-    CASE 7 8 %3C %37 THEN
-      r := x7B10
-      p6ED6
+    trace(%13)
+    empty3
+    IF tok
+    CASE STAR SLASH KMOD KAND THEN
+      op := tok
+      next
     ELSE
-      r := %FF
+      op := NONE
     FI
-  END p7CBE
+  END mulop
 
-  p7D08 PROCEDURE RETURNS (r BYTE)
+  ! = <> < > <= >= !
+  relop PROCEDURE RETURNS (op BYTE)
   ENTRY
-    p7404(%12)
-    p4CD2
-    IF x7B10
-    CASE %10 %20 %11 %12 %1E %1F THEN
-      r := x7B10
-      p6ED6
+    trace(%12)
+    empty3
+    IF tok
+    CASE EQ NE LT GT LE GE THEN
+      op := tok
+      next
     ELSE
-      r := %FF
+      op := NONE
     FI
-  END p7D08
+  END relop
 
-  p7D52 PROCEDURE RETURNS (r BYTE)
+  ! + - ABS NOT INC DEC !
+  unaryop PROCEDURE RETURNS (op BYTE)
   ENTRY
-    p7404(%11)
-    p4CD2
-    IF x7B10
-    CASE 5 6 %38 %3D %3B %39 THEN
-      r := x7B10
-      p6ED6
+    trace(%11)
+    empty3
+    IF tok
+    CASE PLUS MINUS KABS KNOT KINC KDEC THEN
+      op := tok
+      next
     ELSE
-      r := %FF
+      op := NONE
     FI
-  END p7D52
+  END unaryop
 
-  p7D9C PROCEDURE RETURNS (r1 BYTE, r2 WORD)
+  ! A constant expression: its value; t NONE: there is none. !
+  constexpr PROCEDURE RETURNS (t BYTE, v WORD)
   LOCAL
-    v1 BYTE
-    v2 WORD
+    op BYTE
+    w WORD
   ENTRY
-    p7404(%0D)
-    p4CD2
-    r1, r2 := p8044
-    IF r1 <> %FF THEN
+    trace(%0D)
+    empty3
+    t, v := constterm
+    IF t <> NONE THEN
       DO
-        v1 := p7C56
-        IF v1 = %FF THEN EXIT FI
-        r1, v2 := p8044
-        IF r1 <> %FF THEN
-          IF v1
-          CASE 5 THEN
-            r2 += v2
-          CASE 6 THEN
-            r2 -= v2
-          CASE %2C THEN
-            r2 := r2 OR v2
-          CASE %3E THEN
-            r2 := r2 XOR v2
+        op := addop
+        IF op = NONE THEN EXIT FI
+        t, w := constterm
+        IF t <> NONE THEN
+          IF op
+          CASE PLUS THEN
+            v += w
+          CASE MINUS THEN
+            v -= w
+          CASE KOR THEN
+            v := v OR w
+          CASE KXOR THEN
+            v := v XOR w
           FI
         ELSE
-          p4AE0(%70)
+          errorp(112)
         FI
       OD
     FI
-  END p7D9C
+  END constexpr
 
 END pard1

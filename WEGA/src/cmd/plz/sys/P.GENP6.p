@@ -1,400 +1,438 @@
-! P.GENP6.p: /usr/bin/plzsys 0x3ef8..0x4930 (PLZ/SYS), its data 0x0546..0x063e. !
+! P.GENP6.p: /usr/bin/plzsys 0x3ef8..0x4930 (PLZ/SYS), its data 0x0546..0x063e: addresses, constants, conversions; the
+  queue of constants that were taken as LONG before their type was known; the list of errors of a line !
 
 genp6 MODULE
+
+CONSTANT
+  OGLOBAL := 0
+  U80 := 0
+  OINTERN := 1
+  BWORD := 2
+  OEXTERN := 2
+  BLONG := 3
+  BSHORT := 4
+  OPARM := 4
+  BINT := 5
+  BLINT := 6
+  OLOCAL := 6
+  BPTR := 7
+  ORESULT := 7
+  BARRAY := 8
+  BRECORD := 9
+  BCONST := %0B
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
   PPB ^PB
 
 EXTERNAL
-  p0BAC PROCEDURE (WORD) RETURNS (WORD)
-  p13E0 PROCEDURE (WORD)
-  p1416 PROCEDURE (WORD)
-  p1452 PROCEDURE (BYTE WORD)
-  p1782 PROCEDURE (WORD PB)
-  p1810 PROCEDURE (BYTE BYTE BYTE WORD)
-  p1868 PROCEDURE
-  p1C98 PROCEDURE (BYTE WORD)
-  p28BA PROCEDURE (PB) RETURNS (WORD)
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p64B4 PROCEDURE (POBJ) RETURNS (BYTE)
-  p7404 PROCEDURE (BYTE)
-  x01D0 BYTE
-  x01D1 BYTE
-  x01D4 WORD
-  x01E0 PB
-  x6554 BYTE
-  x6557 BYTE
-  x785A POBJ
+  msbfirst PROCEDURE (WORD) RETURNS (WORD)
+  putzw PROCEDURE (WORD)
+  putzn PROCEDURE (WORD)
+  store_opc PROCEDURE (BYTE WORD)
+  storew PROCEDURE (WORD PB)
+  store_ext PROCEDURE (BYTE BYTE BYTE WORD)
+  backup PROCEDURE
+  store_pseudo PROCEDURE (BYTE WORD)
+  getw PROCEDURE (PB) RETURNS (WORD)
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  typesize PROCEDURE (POBJ) RETURNS (BYTE)
+  trace PROCEDURE (BYTE)
+  opc1 BYTE
+  opc2 BYTE
+  rand1 WORD
+  ptr1 PB
+  machine BYTE
+  noext BYTE
+  tpointer POBJ
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GENP6.p%T1.1 11/05/81 10:27:01 - 87wega3.2c.%00'
-  x0578 ARRAY [16 PB]
-  x0598 PPB := #x0578[0]
-  x059A PPB := #x0578[0]
-  x059C BYTE
-  x059D ARRAY [5 ARRAY [5 BYTE]] := [[0 %36 %22 %0F 1] [%0C 0 %13 %0D 1] [%23 %35 0 %12 1] [%10 %0E %14 0 1] [1 ...]]
+  longq ARRAY [16 PB]  ! the codes of constants planned as LONG !
+  lqget PPB := #longq[0]
+  lqput PPB := #longq[0]
+  lqcnt BYTE
+  convcode ARRAY [5 ARRAY [5 BYTE]] := [[0 %36 %22 %0F 1] [%0C 0 %13 %0D 1] [%23 %35 0 %12 1] [%10 %0E %14 0 1] [1
+      ...]]  ! the code of a conversion by the sizes from, to !
 
 GLOBAL
 
-  p3EF8 PROCEDURE (a1 WORD)
+  ! The start code of a procedure, n the frame of its locals. !
+  beginproc PROCEDURE (n WORD)
   ENTRY
-    p7404(%F5)
-    p4CD2
-    IF a1 = 0 THEN
-      p1452(%33, a1)
+    trace(%F5)
+    empty3
+    IF n = 0 THEN
+      store_opc(%33, n)
     ELSE
-      p1810(0, %53, %33, a1)
-      p1416(a1)
+      store_ext(0, %53, %33, n)
+      putzn(n)
     FI
-  END p3EF8
+  END beginproc
 
-  p3F42 PROCEDURE (a1 WORD)
+  ! Space for the results of a call. !
+  reserve PROCEDURE (n WORD)
   ENTRY
-    p7404(%F4)
-    p4CD2
-    IF a1
+    trace(%F4)
+    empty3
+    IF n
     CASE 0 THEN
     CASE 2 THEN
-      p1810(0, %92, %91, a1)
+      store_ext(0, %92, %91, n)
     CASE 4 THEN
-      p1810(0, %93, %91, a1)
+      store_ext(0, %93, %91, n)
     ELSE
-      p1810(0, %4E, %91, a1)
-      p1416(a1)
+      store_ext(0, %4E, %91, n)
+      putzn(n)
     FI
-  END p3F42
+  END reserve
 
-  p3FC4 PROCEDURE (a1 PB)
+  ! A constant planned as LONG into the queue; error 236 at 16. !
+  addlong PROCEDURE (p PB)
   ENTRY
-    IF x059C = %10 THEN
-      p4ABA(%EC)
+    IF lqcnt = %10 THEN
+      error(236)
     ELSE
-      x059A^ := a1
-      x059A := INC x059A
-      x059C += 1
+      lqput^ := p
+      lqput := INC lqput
+      lqcnt += 1
     FI
-  END p3FC4
+  END addlong
 
 INTERNAL
 
-  p4002 PROCEDURE RETURNS (r PB)
+  ! The next one from the queue. !
+  nextlong PROCEDURE RETURNS (p PB)
   ENTRY
-    IF x0598 = x059A THEN
-      r := NIL
+    IF lqget = lqput THEN
+      p := NIL
     ELSE
-      r := x0598^
-      x0598 := INC x0598
-      x059C -= 1
+      p := lqget^
+      lqget := INC lqget
+      lqcnt -= 1
     FI
-  END p4002
+  END nextlong
 
 GLOBAL
 
-  p4044 PROCEDURE RETURNS (r BYTE)
+  ! Empties the queue. !
+  clearlongs PROCEDURE RETURNS (empty BYTE)
   ENTRY
-    IF x0598 = x059A THEN
-      r := 1
+    IF lqget = lqput THEN
+      empty := 1
     ELSE
-      r := 0
+      empty := 0
     FI
-    x059C := 0
-    x059A := #x0578[0]
-    x0598 := #x0578[0]
-  END p4044
+    lqcnt := 0
+    lqput := #longq[0]
+    lqget := #longq[0]
+  END clearlongs
 
-  p4090 PROCEDURE (a1 POBJ)
+  ! The type t is known: unless it is LONG the constants of the queue become words and no operations. !
+  fixlongs PROCEDURE (t POBJ)
   LOCAL
-    v1 WORD
-    v2 PB
-    v3 WORD
-    v4 PB
-    v5 BYTE
+    n WORD
+    p PB
+    v WORD
+    q PB
+    e BYTE
   ENTRY
-    IF p63E0(a1)
-    CASE 3 6 THEN
-      v5 := p4044
+    IF basetype(t)
+    CASE BLONG BLINT THEN
+      e := clearlongs
     ELSE
       DO
-        v4 := p4002
-        IF v4 = NIL THEN EXIT FI
-        IF v4^
+        q := nextlong
+        IF q = NIL THEN EXIT FI
+        IF q^
         CASE %3E THEN
-          v4^ := %39
+          q^ := %39
         CASE %3B THEN
-          v4 := INC v4
-          v4^ -= %16
+          q := INC q
+          q^ -= %16
         CASE %41 THEN
-          v4^ := %31
+          q^ := %31
         CASE %42 THEN
-          v4^ := %32
+          q^ := %32
         ELSE
-          v2 := INC INC INC v4
-          v1 := p0BAC(p28BA(v2))
-          IF INTEGER v1 < 0 THEN
-            v3 := NOT v1
-            v4^ := %7E
+          p := INC INC INC q
+          n := msbfirst(getw(p))
+          IF INTEGER n < 0 THEN
+            v := NOT n
+            q^ := %7E
           ELSE
-            v3 := v1
-            v4^ := %7F
+            v := n
+            q^ := %7F
           FI
-          v4 := INC v4
-          IF v3 < %80 THEN
-            p1782(v3 * %0100 + %39, v4)
+          q := INC q
+          IF v < %80 THEN
+            storew(v * %0100 + %39, q)
           ELSE
-            p1782(v3 OR %8000, v4)
+            storew(v OR %8000, q)
           FI
-          p1782(%3939, INC INC v4)
+          storew(%3939, INC INC q)
         FI
       OD
     FI
-  END p4090
+  END fixlongs
 
-  p41B4 PROCEDURE (a1 WORD, a2 WORD, a3 POBJ)
+  ! The code of a constant of the type t. !
+  putconst PROCEDURE (hi WORD, lo WORD, t POBJ)
   LOCAL
-    v1 BYTE
+    b BYTE
   ENTRY
-    p7404(%F2)
-    p4CD2
-    v1 := p63E0(a3)
-    IF v1 = 7 ANDIF x785A^.size = 4 THEN v1 := 3 FI
-    IF x6557 <> 0 ANDIF v1 = %0B THEN v1 := 2 FI
-    IF v1
-    CASE 3 6 %0B THEN
-      IF a1 = 0 ANDIF a2 <= %10 THEN
-        p1810(%3E, BYTE a2 + %80, %3D, a2)
+    trace(%F2)
+    empty3
+    b := basetype(t)
+    IF b = BPTR ANDIF tpointer^.val = 4 THEN b := BLONG FI
+    IF noext <> 0 ANDIF b = BCONST THEN b := BWORD FI
+    IF b
+    CASE BLONG BLINT BCONST THEN
+      IF hi = 0 ANDIF lo <= %10 THEN
+        store_ext(%3E, BYTE lo + %80, %3D, lo)
       ELSE
-        IF a1 = %FFFF ANDIF a2 = %FFFF THEN
-          p1810(%3E, %20, %3D, %FFFF)
+        IF hi = %FFFF ANDIF lo = %FFFF THEN
+          store_ext(%3E, %20, %3D, %FFFF)
         ELSE
-          p1452(%3D, a2)
-          p13E0(a1)
-          p13E0(a2)
+          store_opc(%3D, lo)
+          putzw(hi)
+          putzw(lo)
         FI
       FI
-      IF v1 = %0B THEN p3FC4(x01E0) FI
+      IF b = BCONST THEN addlong(ptr1) FI
     ELSE
-      IF INTEGER a2 >= 0 THEN
-        IF a2 <= %10 THEN
-          p1810(0, BYTE (a2 + %80), %7F, a2)
+      IF INTEGER lo >= 0 THEN
+        IF lo <= %10 THEN
+          store_ext(0, BYTE (lo + %80), %7F, lo)
         ELSE
-          p1452(%7F, a2)
-          p1416(a2)
+          store_opc(%7F, lo)
+          putzn(lo)
         FI
       ELSE
-        IF a2 = %FFFF THEN
-          p1810(0, %20, %7F, %FFFF)
+        IF lo = %FFFF THEN
+          store_ext(0, %20, %7F, %FFFF)
         ELSE
-          p1810(0, %7E, %7F, a2)
-          p1416(NOT a2)
+          store_ext(0, %7E, %7F, lo)
+          putzn(NOT lo)
         FI
       FI
     FI
-  END p41B4
+  END putconst
 
 INTERNAL
 
-  p432C PROCEDURE (a1 WORD)
+  ! The address of an external. !
+  extaddr PROCEDURE (n WORD)
   ENTRY
-    p4CD2
-    p1452(%6F, a1)
-    p1416(a1)
-  END p432C
+    empty3
+    store_opc(%6F, n)
+    putzn(n)
+  END extaddr
 
 GLOBAL
 
-  p4352 PROCEDURE (a1 WORD)
+  ! The address of data of the module. !
+  dataadr PROCEDURE (a WORD)
   ENTRY
-    p7404(%ED)
-    p4CD2
-    IF a1 < %8000 THEN
-      p1452(%70, a1)
-      p1416(a1)
+    trace(%ED)
+    empty3
+    IF a < %8000 THEN
+      store_opc(%70, a)
+      putzn(a)
     ELSE
-      p1810(%3A, 7, %70, a1)
-      p1416(a1 - %8000)
+      store_ext(%3A, 7, %70, a)
+      putzn(a - %8000)
     FI
-  END p4352
+  END dataadr
 
 INTERNAL
 
-  p43B8 PROCEDURE (a1 WORD)
+  ! The address of a local, parameter or result. !
+  frameadr PROCEDURE (a WORD)
   ENTRY
-    p4CD2
-    p1452(%71, a1)
-    p1416(a1)
-  END p43B8
+    empty3
+    store_opc(%71, a)
+    putzn(a)
+  END frameadr
 
 GLOBAL
 
-  p43DE PROCEDURE (a1 POBJ)
+  ! The address of the variable o. !
+  varaddr PROCEDURE (o POBJ)
   ENTRY
-    p7404(%EC)
-    p4CD2
-    IF a1^.kind
-    CASE 1 0 THEN
-      p4352(a1^.size)
-    CASE 2 THEN
-      p432C(a1^.size)
-    CASE 6 4 7 THEN
-      p43B8(a1^.size)
+    trace(%EC)
+    empty3
+    IF o^.kind
+    CASE OINTERN OGLOBAL THEN
+      dataadr(o^.val)
+    CASE OEXTERN THEN
+      extaddr(o^.val)
+    CASE OLOCAL OPARM ORESULT THEN
+      frameadr(o^.val)
     ELSE
-      p4AE0(%FF)
+      errorp(255)
     FI
-  END p43DE
+  END varaddr
 
-  p4450 PROCEDURE (a1 BYTE, a2 WORD)
+  ! An address by its kind: 0 external, 1 data, 2 frame. !
+  addr PROCEDURE (k BYTE, a WORD)
   ENTRY
-    IF a1
+    IF k
     CASE 0 THEN
-      p432C(a2)
+      extaddr(a)
     CASE 1 THEN
-      p4352(a2)
+      dataadr(a)
     CASE 2 THEN
-      p43B8(a2)
+      frameadr(a)
     ELSE
-      p4AE0(%FF)
+      errorp(255)
     FI
-  END p4450
+  END addr
 
-  p449E PROCEDURE
+  ! U8000S: the pointer on the stack made comparable. !
+  segcmp PROCEDURE
   ENTRY
-    IF x01D0 <> %3D THEN p1810(%3B, %24, %24, 0) FI
-  END p449E
+    IF opc1 <> %3D THEN store_ext(%3B, %24, %24, 0) FI
+  END segcmp
 
-  p44C4 PROCEDURE (a1 WORD)
+  ! Adds an offset to the address on the stack. !
+  addoffset PROCEDURE (n WORD)
   LOCAL
-    v1 WORD
+    m WORD
   ENTRY
-    p7404(%F1)
-    p4CD2
-    IF a1 <> 0 THEN
-      v1 := x01D4
-      IF x01D0
+    trace(%F1)
+    empty3
+    IF n <> 0 THEN
+      m := rand1
+      IF opc1
       CASE %69 THEN
-        p1868
-        p44C4(a1 + v1)
+        backup
+        addoffset(n + m)
       CASE %70 THEN
-        p1868
-        p4352(a1 + v1)
+        backup
+        dataadr(n + m)
       CASE %71 THEN
-        p1868
-        p43B8(a1 + v1)
+        backup
+        frameadr(n + m)
       ELSE
-        IF INTEGER a1 > 0 THEN
-          IF INTEGER a1 <= 4 THEN
-            p1810(0, BYTE (a1 - 1 + %21), %69, a1)
+        IF INTEGER n > 0 THEN
+          IF INTEGER n <= 4 THEN
+            store_ext(0, BYTE (n - 1 + %21), %69, n)
           ELSE
-            p1452(%69, a1)
-            p1416(a1)
+            store_opc(%69, n)
+            putzn(n)
           FI
         ELSE
-          IF INTEGER a1 >= -4 THEN
-            p1810(0, BYTE ((-a1) - 1 + %25), %69, a1)
+          IF INTEGER n >= -4 THEN
+            store_ext(0, BYTE ((-n) - 1 + %25), %69, n)
           ELSE
-            p1810(0, %68, %69, a1)
-            p1416(-a1)
+            store_ext(0, %68, %69, n)
+            putzn(-n)
           FI
         FI
       FI
     FI
-  END p44C4
+  END addoffset
 
-  p45D4 PROCEDURE (a1 WORD)
+  ! Multiplies the index by the size of an element. !
+  mulindex PROCEDURE (n WORD)
   LOCAL
-    v1 WORD
+    m WORD
   ENTRY
-    p7404(%EF)
-    p4CD2
-    IF x01D0 = %7F THEN
-      v1 := x01D4
-      p1868
-      p44C4(v1 * a1)
+    trace(%EF)
+    empty3
+    IF opc1 = %7F THEN
+      m := rand1
+      backup
+      addoffset(m * n)
     ELSE
-      p1452(%6E, a1)
-      p1416(a1)
+      store_opc(%6E, n)
+      putzn(n)
     FI
-  END p45D4
+  END mulindex
 
-  p4632 PROCEDURE
+  ! A SHORT_INTEGER made an INTEGER. !
+  extshort PROCEDURE
   ENTRY
-    IF x6554 = 0 THEN
-      p1452(%35, 0)
+    IF machine = U80 THEN
+      store_opc(%35, 0)
     ELSE
-      p1810(%3B, %22, %22, 0)
+      store_ext(%3B, %22, %22, 0)
     FI
-  END p4632
+  END extshort
 
 INTERNAL
 
-  p4664 PROCEDURE (a1 POBJ) RETURNS (r BYTE)
+  ! The size of a type for convcode: 0, 1, 2, 3; pointers 2, structures 4. !
+  sizeclass PROCEDURE (t POBJ) RETURNS (r BYTE)
   ENTRY
-    IF p63E0(a1)
-    CASE 4 THEN
+    IF basetype(t)
+    CASE BSHORT THEN
       r := 2
-    CASE 8 9 THEN
+    CASE BARRAY BRECORD THEN
       r := 4
     ELSE
-      r := p64B4(a1) - 1
+      r := typesize(t) - 1
     FI
-  END p4664
+  END sizeclass
 
 GLOBAL
 
-  p46B6 PROCEDURE (a1 POBJ, a2 POBJ)
+  ! The code of a conversion. !
+  convert PROCEDURE (t1 POBJ, t2 POBJ)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    k2 BYTE
+    k1 BYTE
+    op BYTE
   ENTRY
-    p4CD2
-    v1 := p4664(a2)
-    v1b := p4664(a1)
-    IF v1 > 4 ORIF v1b > 4 THEN
-      p4AE0(%A3)
+    empty3
+    k2 := sizeclass(t2)
+    k1 := sizeclass(t1)
+    IF k2 > 4 ORIF k1 > 4 THEN
+      errorp(163)
     ELSE
-      v2 := x059D[v1b][v1]
-      IF v2
+      op := convcode[k1][k2]
+      IF op
       CASE 0 THEN
       CASE 1 THEN
-        IF a1^.size <> a2^.size THEN p4AE0(%A3) FI
+        IF t1^.val <> t2^.val THEN errorp(163) FI
       CASE %36 THEN
-        p1452(%36, 0)
+        store_opc(%36, 0)
       CASE %22 THEN
-        IF x6554 = 0 THEN
-          p1452(%35, 0)
+        IF machine = U80 THEN
+          store_opc(%35, 0)
         ELSE
-          p1810(%3B, v2, v2, 0)
+          store_ext(%3B, op, op, 0)
         FI
       CASE %23 THEN
-        IF x6554 <> 0 THEN p1810(%3B, v2, v2, 0) FI
+        IF machine <> U80 THEN store_ext(%3B, op, op, 0) FI
       CASE %13 THEN
-        IF x6554 = 0 THEN
-          p1810(%3B, %0C, %0C, 0)
-          p1452(%35, 0)
+        IF machine = U80 THEN
+          store_ext(%3B, %0C, %0C, 0)
+          store_opc(%35, 0)
         ELSE
-          p1810(%3B, v2, v2, 0)
+          store_ext(%3B, op, op, 0)
         FI
       CASE %35 THEN
-        IF x6554 = 0 THEN
-          IF x01D0 = %35 ANDIF x01D1 <> %4A THEN p1868 FI
-          p1C98(%35, 0)
+        IF machine = U80 THEN
+          IF opc1 = %35 ANDIF opc2 <> %4A THEN backup FI
+          store_pseudo(%35, 0)
         FI
-        p1452(%35, 0)
+        store_opc(%35, 0)
       ELSE
-        IF v2 >= %0C ANDIF v2 <= %15 THEN
-          IF v2 = %0D ANDIF p63E0(a1) = 5 THEN v2 := %11 FI
-          p1810(%3B, v2, v2, 0)
+        IF op >= %0C ANDIF op <= %15 THEN
+          IF op = %0D ANDIF basetype(t1) = BINT THEN op := %11 FI
+          store_ext(%3B, op, op, 0)
         ELSE
-          p4AE0(%FA)
+          errorp(250)
         FI
       FI
     FI
-  END p46B6
+  END convert
 
 END genp6

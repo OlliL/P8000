@@ -1,343 +1,376 @@
-! P.PARD6.p: /usr/bin/plzsys 0x9d6a..0xa52e (PLZ/SYS), its data 0x834a..0x83dc. !
+! P.PARD6.p: /usr/bin/plzsys 0x9d6a..0xa52e (PLZ/SYS), its data 0x834a..0x83dc: the list of tokens of the initial
+  values: written and read !
 
 pard6 MODULE
+
+CONSTANT
+  IDENT := 1
+  NUMBER := 2
+  OTYPE := 3
+  OCONST := 8
+  LBRACK := %0B
+  RBRACK := %0C
+  NUMSGN := %0E
+  QUEST := %13
+  DOTS3 := %26
+  KDEC := %39
+  KINC := %3B
+  KNIL := %3F
+  KBYTE := %4B
+  KTYPE := %51
+  KWORD := %52
+  KLONG := %54
+  KINTEGER := %79
+  KLINT := %8E
+  KSINT := %91
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p28BA PROCEDURE (PB) RETURNS (WORD)
-  p290A PROCEDURE (PB WORD)
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p507A PROCEDURE RETURNS (POBJ)
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p644C PROCEDURE (POBJ) RETURNS (POBJ)
-  p64B4 PROCEDURE (POBJ) RETURNS (BYTE)
-  p6C60 PROCEDURE (POBJ) RETURNS (BYTE)
-  p6C80 PROCEDURE RETURNS (POBJ)
-  p6ED6 PROCEDURE
-  p7404 PROCEDURE (BYTE)
-  p7D9C PROCEDURE RETURNS (BYTE WORD)
-  p8908 PROCEDURE (BYTE) RETURNS (POBJ WORD WORD BYTE)
-  p95CC PROCEDURE (POBJ) RETURNS (BYTE)
-  p992A PROCEDURE (BYTE POBJ) RETURNS (BYTE)
-  p9CEA PROCEDURE RETURNS (BYTE)
-  p9D2C PROCEDURE RETURNS (POBJ)
-  pA52E PROCEDURE RETURNS (BYTE POBJ WORD WORD BYTE BYTE)
-  x71BA PB
-  x7222 ARRAY [1000 BYTE]
-  x760A BYTE
-  x785A POBJ
-  x7866 POBJ
-  x7868 POBJ
-  x7B10 BYTE
+  getw PROCEDURE (PB) RETURNS (WORD)
+  putwat PROCEDURE (PB WORD)
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  lookup PROCEDURE RETURNS (POBJ)
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  roottype PROCEDURE (POBJ) RETURNS (POBJ)
+  typesize PROCEDURE (POBJ) RETURNS (BYTE)
+  wrptr PROCEDURE (POBJ) RETURNS (BYTE)
+  getptr PROCEDURE RETURNS (WORD)
+  next PROCEDURE
+  trace PROCEDURE (BYTE)
+  constexpr PROCEDURE RETURNS (BYTE WORD)
+  addrconst PROCEDURE (BYTE) RETURNS (POBJ WORD WORD BYTE)
+  initvalue PROCEDURE (POBJ) RETURNS (BYTE)
+  initlist PROCEDURE (BYTE POBJ) RETURNS (BYTE)
+  rdbyte PROCEDURE RETURNS (BYTE)
+  rdword PROCEDURE RETURNS (WORD)
+  initconv PROCEDURE RETURNS (BYTE POBJ WORD WORD BYTE BYTE)
+  codeptr PB
+  codebuf ARRAY [1000 BYTE]
+  codeend BYTE
+  tpointer POBJ
+  taddr POBJ
+  tstring POBJ
+  tok BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.PARD6.p%T1.1 11/05/81 11:26:36 - 87wega3.2c.%00'
 
 GLOBAL
-  x837C BYTE
+  itok BYTE  ! the current token of the list !
 
 INTERNAL
-  x837E WORD
-  x8380 PB
-  x8382 WORD
+  iwide WORD  ! %8000: the numbers of the run are words, 0: bytes, 1: no run is open !
+  runpos PB  ! the place of the length of a run !
+  runleft WORD
 
 GLOBAL
 
-  p9D6A PROCEDURE
+  ! The next token of the list. !
+  rdtok PROCEDURE
   ENTRY
-    p7404(%72)
-    x837E := 1
-    IF x71BA < #x760A THEN
-      x71BA := INC x71BA
-      x837C := x71BA^
+    trace(%72)
+    iwide := 1
+    IF codeptr < #codeend THEN
+      codeptr := INC codeptr
+      itok := codeptr^
     ELSE
-      p4AE0(%F3)
+      errorp(243)
     FI
-  END p9D6A
+  END rdtok
 
-  p9DB4 PROCEDURE RETURNS (r1 POBJ, r2 POBJ, r3 POBJ, r4 BYTE)
+  ! The address behind a #. !
+  rdaddr PROCEDURE RETURNS (t POBJ, a POBJ, off WORD, kind BYTE)
   ENTRY
-    x837E := 1
-    x71BA := INC x71BA
-    r1 := p6C80
-    r2 := p6C80
-    r3 := p9D2C
-    r4 := p9CEA
-    x837C := x71BA^
-  END p9DB4
+    iwide := 1
+    codeptr := INC codeptr
+    t := POBJ getptr
+    a := POBJ getptr
+    off := rdword
+    kind := rdbyte
+    itok := codeptr^
+  END rdaddr
 
-  p9E12 PROCEDURE RETURNS (r POBJ)
+  ! The next number of a run. !
+  rdnum PROCEDURE RETURNS (v WORD)
   LOCAL
-    v1 WORD
+    w WORD
   ENTRY
-    IF x837E = 1 THEN
-      IF x71BA^ <> 2 THEN p4AE0(%FE) FI
-      x71BA := INC x71BA
-      v1 := WORD p9D2C
-      x8382 := v1 AND %7FFF
-      x837E := v1 AND %8000
+    IF iwide = 1 THEN
+      IF codeptr^ <> 2 THEN errorp(254) FI
+      codeptr := INC codeptr
+      w := rdword
+      runleft := w AND %7FFF
+      iwide := w AND %8000
     FI
-    IF x837E = %8000 THEN
-      r := p9D2C
+    IF iwide = %8000 THEN
+      v := rdword
     ELSE
-      r := POBJ (WORD p9CEA)
+      v := WORD rdbyte
     FI
-    x8382 -= 1
-    IF x8382 = 0 THEN
-      x837C := x71BA^
-      x837E := 1
+    runleft -= 1
+    IF runleft = 0 THEN
+      itok := codeptr^
+      iwide := 1
     ELSE
-      IF x8382 < 0 THEN p4AE0(%F1) FI
+      IF runleft < 0 THEN errorp(241) FI
     FI
-  END p9E12
+  END rdnum
 
-  p9EB8 PROCEDURE RETURNS (r1 PB, r2 WORD, r3 BYTE, r4 WORD)
+  ! The place in the list, !
+  markinit PROCEDURE RETURNS (p PB, wide WORD, t BYTE, left WORD)
   ENTRY
-    r1 := x71BA
-    r2 := x837E
-    r3 := x837C
-    r4 := x8382
-  END p9EB8
+    p := codeptr
+    wide := iwide
+    t := itok
+    left := runleft
+  END markinit
 
-  p9F02 PROCEDURE (a1 PB, a2 WORD, a3 BYTE, a4 WORD)
+  ! back to it. !
+  resetinit PROCEDURE (p PB, wide WORD, t BYTE, left WORD)
   ENTRY
-    x71BA := a1
-    x837E := a2
-    x837C := a3
-    x8382 := a4
-  END p9F02
+    codeptr := p
+    iwide := wide
+    itok := t
+    runleft := left
+  END resetinit
 
 INTERNAL
 
-  p9F42 PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  ! A byte into the list (error 234: full). !
+  wrbyte PROCEDURE (b BYTE) RETURNS (bad BYTE)
   ENTRY
-    p7404(%6F)
-    r := 0
-    IF x71BA < #x760A THEN
-      x71BA^ := a1
-      x71BA := INC x71BA
+    trace(%6F)
+    bad := 0
+    IF codeptr < #codeend THEN
+      codeptr^ := b
+      codeptr := INC codeptr
     ELSE
-      p4AE0(%EA)
-      r := 1
+      errorp(234)
+      bad := 1
     FI
-  END p9F42
+  END wrbyte
 
 GLOBAL
 
-  p9F9A PROCEDURE (a1 POBJ) RETURNS (r BYTE)
+  wrword PROCEDURE (w WORD) RETURNS (bad BYTE)
   LOCAL
-    v1 PB
+    p PB
   ENTRY
-    v1 := PB #a1
-    r := p9F42(v1^)
-    v1 := INC v1
-    r := p9F42(v1^)
-  END p9F9A
+    p := PB #w
+    bad := wrbyte(p^)
+    p := INC p
+    bad := wrbyte(p^)
+  END wrword
 
 INTERNAL
 
-  p9FE2 PROCEDURE RETURNS (r1 BYTE, r2 WORD, r3 WORD, r4 BYTE, r5 BYTE)
+  ! A constant expression. !
+  initconst PROCEDURE RETURNS (op BYTE, v WORD, off WORD, kind BYTE, bad BYTE)
   LOCAL
-    v1 WORD
+    w WORD
   ENTRY
-    r5 := 0
-    r1, v1 := p7D9C
-    r2 := v1
-    r4 := 8
-    r3 := 0
-    IF r1 <> 2 THEN
-      p4ABA(%50)
-      r5 := 1
-      p6ED6
+    bad := 0
+    op, w := constexpr
+    v := w
+    kind := OCONST
+    off := 0
+    IF op <> NUMBER THEN
+      error(80)
+      bad := 1
+      next
     FI
-  END p9FE2
+  END initconst
 
 GLOBAL
 
-  pA03E PROCEDURE RETURNS (r1 BYTE, r2 POBJ, r3 WORD, r4 WORD, r5 BYTE, r6 BYTE)
+  ! One value: constant, #variable, #'text', INC and DEC of it, ?, NIL; %92 and %93 stand for an external variable. !
+  initprim PROCEDURE RETURNS (op BYTE, t POBJ, v WORD, off WORD, kind BYTE, bad BYTE)
   LOCAL
-    v1 WORD
-    v2 POBJ
-    v3 POBJ
+    w WORD
+    base POBJ
+    o POBJ
     u1 WORD
-    v5 BYTE
+    op2 BYTE
   ENTRY
-    p7404(%75)
-    p4CD2
-    r6 := 0
-    IF x7B10
-    CASE %0E THEN
-      p6ED6
-      IF x7B10 = 1 THEN v3 := p507A FI
-      r2, v1, r4, r5 := p8908(0)
-      r3 := v1
-      IF r2 = NIL THEN
-        r6 := 1
-        p4AE0(%50)
+    trace(%75)
+    empty3
+    bad := 0
+    IF tok
+    CASE NUMSGN THEN
+      next
+      IF tok = IDENT THEN o := lookup FI
+      t, w, off, kind := addrconst(0)
+      v := w
+      IF t = NIL THEN
+        bad := 1
+        errorp(80)
       ELSE
-        IF r2 = x7866 THEN
-          r2 := r2^.link
-          IF r3 = %FFFF THEN
-            r3 := WORD v3
-            r1 := %92
+        IF t = taddr THEN
+          t := t^.link
+          IF v = %FFFF THEN
+            v := WORD o
+            op := %92
           ELSE
-            r1 := %0E
+            op := NUMSGN
           FI
         ELSE
-          IF r2 = x7868 THEN
-            r1 := %51
+          IF t = tstring THEN
+            op := KTYPE
           ELSE
-            p4AE0(%FD)
+            errorp(253)
           FI
         FI
       FI
-    CASE %3B %39 THEN
-      v5 := x7B10
-      p6ED6
-      r1, r2, r3, r4, r5, r6 := pA03E
-      IF r6 <> 1 THEN
-        v2 := p644C(r2)
-        IF (r1 = %51 ORIF r1 = %93) ANDIF v2 <> NIL ANDIF v2^.typ = x785A THEN
-          v2 := v2^.link
+    CASE KINC KDEC THEN
+      op2 := tok
+      next
+      op, t, v, off, kind, bad := initprim
+      IF bad <> 1 THEN
+        base := roottype(t)
+        IF (op = KTYPE ORIF op = %93) ANDIF base <> NIL ANDIF base^.typ = tpointer THEN
+          base := base^.link
         ELSE
-          IF r1
-          CASE %0E %92 THEN
+          IF op
+          CASE NUMSGN %92 THEN
           ELSE
-            p4AE0(%97)
-            r6 := 1
+            errorp(151)
+            bad := 1
             RETURN
           FI
         FI
-        IF v5 = %3B THEN
-          r4 += v2^.size
+        IF op2 = KINC THEN
+          off += base^.val
         ELSE
-          r4 -= v2^.size
+          off -= base^.val
         FI
       FI
-    CASE 1 THEN
-      v3 := p507A
-      IF v3 <> NIL ANDIF v3^.kind = 3 THEN
-        r1, r2, r3, r4, r5, r6 := pA52E
+    CASE IDENT THEN
+      o := lookup
+      IF o <> NIL ANDIF o^.kind = OTYPE THEN
+        op, t, v, off, kind, bad := initconv
       ELSE
-        r1, r3, r4, r5, r6 := p9FE2
+        op, v, off, kind, bad := initconst
       FI
-    CASE %3F %13 THEN
-      r1 := x7B10
-      p6ED6
-      IF r1 = %3F THEN
-        r2 := x785A
+    CASE KNIL QUEST THEN
+      op := tok
+      next
+      IF op = KNIL THEN
+        t := tpointer
       ELSE
-        r2 := NIL
+        t := NIL
       FI
-      r3 := 0
-      r4 := 0
-      r5 := 8
-    CASE %4B %91 %52 %79 %54 %8E THEN
-      r1, r2, r3, r4, r5, r6 := pA52E
-    CASE 2 THEN
-      r1, r3, r4, r5, r6 := p9FE2
+      v := 0
+      off := 0
+      kind := OCONST
+    CASE KBYTE KSINT KWORD KINTEGER KLONG KLINT THEN
+      op, t, v, off, kind, bad := initconv
+    CASE NUMBER THEN
+      op, v, off, kind, bad := initconst
     ELSE
-      r1, r3, r4, r5, r6 := p9FE2
+      op, v, off, kind, bad := initconst
     FI
-  END pA03E
+  END initprim
 
 INTERNAL
 
-  pA2E0 PROCEDURE (a1 WORD) RETURNS (r BYTE)
+  ! A number: runs of bytes or words with their length. !
+  wrnum PROCEDURE (n WORD) RETURNS (bad BYTE)
   LOCAL
-    v1 POBJ
+    w WORD
   ENTRY
-    IF a1 > %FF THEN
-      v1 := POBJ %8000
+    IF n > %FF THEN
+      w := %8000
     ELSE
-      v1 := NIL
+      w := 0
     FI
-    IF WORD v1 <> x837E THEN
-      r := p9F42(2)
-      x8380 := x71BA
-      r := p9F9A(v1)
-      x837E := WORD v1
+    IF w <> iwide THEN
+      bad := wrbyte(NUMBER)
+      runpos := codeptr
+      bad := wrword(w)
+      iwide := w
     FI
-    IF x837E = %8000 THEN
-      r := p9F9A(POBJ a1)
+    IF iwide = %8000 THEN
+      bad := wrword(n)
     ELSE
-      r := p9F42(BYTE a1)
+      bad := wrbyte(BYTE n)
     FI
-    p290A(x8380, p28BA(x8380) + 1)
-  END pA2E0
+    putwat(runpos, getw(runpos) + 1)
+  END wrnum
 
 GLOBAL
 
-  pA384 PROCEDURE RETURNS (r BYTE)
+  ! The whole initial value into the list. !
+  readinit PROCEDURE RETURNS (bad BYTE)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
-    v4 BYTE
-    v4b BYTE
+    v WORD
+    depth WORD
+    off WORD
+    op BYTE
+    kind BYTE
     u1 WORD
-    v6 POBJ
-    v7 PB
+    t POBJ
+    p PB
   ENTRY
-    p7404(%6E)
-    r := 0
-    x71BA := #x7222[0]
-    v2 := 0
-    x837E := 1
+    trace(%6E)
+    bad := 0
+    codeptr := #codebuf[0]
+    depth := 0
+    iwide := 1
     DO
-      IF x7B10
-      CASE %0B THEN
-        v2 += 1
-        r := p9F42(x7B10)
-        x837E := 1
-        p6ED6
-      CASE %0C THEN
-        v2 -= 1
-        r := p9F42(x7B10)
-        x837E := 1
-        p6ED6
-      CASE %13 %26 %3F THEN
-        r := p9F42(x7B10)
-        x837E := 1
-        p6ED6
+      IF tok
+      CASE LBRACK THEN
+        depth += 1
+        bad := wrbyte(tok)
+        iwide := 1
+        next
+      CASE RBRACK THEN
+        depth -= 1
+        bad := wrbyte(tok)
+        iwide := 1
+        next
+      CASE QUEST DOTS3 KNIL THEN
+        bad := wrbyte(tok)
+        iwide := 1
+        next
       ELSE
-        v4, v6, v1, v3, v4b, r := pA03E
-        IF r = 0 THEN
-          IF v4
-          CASE %0E %51 %92 %93 THEN
-            x837E := 1
-            r := p9F42(v4)
-            r := p6C60(v6)
-            r := p6C60(POBJ v1)
-            r := p9F9A(POBJ v3)
-            r := p9F42(v4b)
-          CASE 2 THEN
-            r := pA2E0(v1)
+        op, t, v, off, kind, bad := initprim
+        IF bad = 0 THEN
+          IF op
+          CASE NUMSGN KTYPE %92 %93 THEN
+            iwide := 1
+            bad := wrbyte(op)
+            bad := wrptr(t)
+            bad := wrptr(POBJ v)
+            bad := wrword(off)
+            bad := wrbyte(kind)
+          CASE NUMBER THEN
+            bad := wrnum(v)
           ELSE
-            p4AE0(%FB)
+            errorp(251)
           FI
         FI
       FI
-      IF r = 1 ORIF v2 = 0 THEN EXIT FI
+      IF bad = 1 ORIF depth = 0 THEN EXIT FI
     OD
-    v7 := DEC x71BA
-    x71BA := DEC #x7222[0]
-    p9D6A
-  END pA384
+    p := DEC codeptr
+    codeptr := DEC #codebuf[0]
+    rdtok
+  END readinit
 
-  pA4E8 PROCEDURE (a1 POBJ) RETURNS (r BYTE)
+  ! The value of a variable or element of the type t. !
+  inittype PROCEDURE (t POBJ) RETURNS (bad BYTE)
   ENTRY
-    IF p64B4(a1) <> 0 THEN
-      r := p95CC(a1)
+    IF typesize(t) <> 0 THEN
+      bad := initvalue(t)
     ELSE
-      r := p992A(p63E0(a1), a1)
+      bad := initlist(basetype(t), t)
     FI
-  END pA4E8
+  END inittype
 
 END pard6

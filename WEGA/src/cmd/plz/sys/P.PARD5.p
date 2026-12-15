@@ -1,341 +1,363 @@
-! P.PARD5.p: /usr/bin/plzsys 0x94d4..0x9d6a (PLZ/SYS), its data 0x82e2..0x834a. !
+! P.PARD5.p: /usr/bin/plzsys 0x94d4..0x9d6a (PLZ/SYS), its data 0x82e2..0x834a: the initial values: they are first
+  read into codebuf as a list of tokens (readinit), then given to the variables by their types !
 
 pard5 MODULE
+
+CONSTANT
+  BBYTE := 1
+  BWORD := 2
+  BLONG := 3
+  STRTOK := 3
+  BSHORT := 4
+  BINT := 5
+  BLINT := 6
+  BPTR := 7
+  BARRAY := 8
+  BRECORD := 9
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p04A4 PROCEDURE (POBJ POBJ BYTE WORD)
-  p05D4 PROCEDURE (WORD)
-  p062E PROCEDURE (BYTE WORD)
-  p06A4 PROCEDURE (WORD WORD)
-  p071A PROCEDURE (WORD WORD)
-  p075C PROCEDURE (WORD)
-  p07CE PROCEDURE
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p64B4 PROCEDURE (POBJ) RETURNS (BYTE)
-  p67D2 PROCEDURE (POBJ POBJ) RETURNS (BYTE)
-  p6ED6 PROCEDURE
-  p7404 PROCEDURE (BYTE)
-  p7B4E PROCEDURE
-  p8556 PROCEDURE (POBJ WORD)
-  p85F6 PROCEDURE (WORD)
-  p8680 PROCEDURE (POBJ BYTE) RETURNS (BYTE)
-  p9D6A PROCEDURE
-  p9DB4 PROCEDURE RETURNS (POBJ POBJ POBJ BYTE)
-  p9E12 PROCEDURE RETURNS (POBJ)
-  p9EB8 PROCEDURE RETURNS (PB WORD BYTE WORD)
-  p9F02 PROCEDURE (PB WORD BYTE WORD)
-  pA384 PROCEDURE RETURNS (BYTE)
-  pA4E8 PROCEDURE (POBJ) RETURNS (BYTE)
-  x71BA PB
-  x760A BYTE
-  x785A POBJ
-  x7B10 BYTE
-  x7B14 PB
-  x8286 BYTE
-  x837C BYTE
+  dataaddr PROCEDURE (WORD WORD BYTE WORD)
+  dataspace PROCEDURE (WORD)
+  databyte PROCEDURE (BYTE WORD)
+  dataword PROCEDURE (WORD WORD)
+  datalong PROCEDURE (WORD WORD)
+  datarep PROCEDURE (WORD)
+  datastring PROCEDURE
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  typesize PROCEDURE (POBJ) RETURNS (BYTE)
+  compatible PROCEDURE (POBJ POBJ) RETURNS (BYTE)
+  next PROCEDURE
+  trace PROCEDURE (BYTE)
+  skipdecl PROCEDURE
+  fillrest PROCEDURE (POBJ WORD)
+  adddata PROCEDURE (WORD)
+  allocate PROCEDURE (POBJ BYTE) RETURNS (BYTE)
+  rdtok PROCEDURE
+  rdaddr PROCEDURE RETURNS (POBJ POBJ WORD BYTE)
+  rdnum PROCEDURE RETURNS (WORD)
+  markinit PROCEDURE RETURNS (PB WORD BYTE WORD)
+  resetinit PROCEDURE (PB WORD BYTE WORD)
+  readinit PROCEDURE RETURNS (BYTE)
+  inittype PROCEDURE (POBJ) RETURNS (BYTE)
+  codeptr PB
+  codeend BYTE
+  tpointer POBJ
+  tok BYTE
+  ident PB
+  idcount BYTE
+  itok BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.PARD5.p%T1.1 11/05/81 11:25:26 - 87wega3.2c.%00'
 
 INTERNAL
 
-  p94D4 PROCEDURE (a1 BYTE, a2 WORD, a3 BYTE) RETURNS (r BYTE)
+  ! A number for a simple type. !
+  initsimple PROCEDURE (base BYTE, v WORD, isnum BYTE) RETURNS (bad BYTE)
   LOCAL
-    v1 WORD
+    hi WORD
   ENTRY
-    r := 0
-    IF a1
-    CASE 1 4 THEN
-      IF a2 > %FF ANDIF a2 < %FF80 THEN
-        p4AE0(%78)
-        r := 1
+    bad := 0
+    IF base
+    CASE BBYTE BSHORT THEN
+      IF v > %FF ANDIF v < %FF80 THEN
+        errorp(120)
+        bad := 1
       ELSE
-        p062E(BYTE a2, 1)
+        databyte(BYTE v, 1)
       FI
-    CASE 2 5 THEN
-      p06A4(a2, 1)
-    CASE 3 THEN
-      p071A(0, a2)
-    CASE 6 THEN
-      IF a2 < %8000 THEN
-        v1 := 0
+    CASE BWORD BINT THEN
+      dataword(v, 1)
+    CASE BLONG THEN
+      datalong(0, v)
+    CASE BLINT THEN
+      IF v < %8000 THEN
+        hi := 0
       ELSE
-        v1 := %FFFF
+        hi := %FFFF
       FI
-      p071A(v1, a2)
-    CASE 7 THEN
-      IF a3 = 0 THEN
-        IF x785A^.size = 2 THEN
-          p06A4(a2, 1)
+      datalong(hi, v)
+    CASE BPTR THEN
+      IF isnum = 0 THEN
+        IF tpointer^.val = 2 THEN
+          dataword(v, 1)
         ELSE
-          p071A(0, a2)
+          datalong(0, v)
         FI
       ELSE
-        p4AE0(%8D)
-        r := 1
+        errorp(141)
+        bad := 1
       FI
     ELSE
-      p4AE0(%8D)
-      r := 1
+      errorp(141)
+      bad := 1
     FI
-  END p94D4
+  END initsimple
 
 GLOBAL
 
-  p95CC PROCEDURE (a1 POBJ) RETURNS (r BYTE)
+  ! The value of a simple variable: a number, an address, ? or NIL. !
+  initvalue PROCEDURE (t POBJ) RETURNS (bad BYTE)
   LOCAL
-    v1 POBJ
-    v2 POBJ
-    v3 BYTE
-    v3b BYTE
-    v4 POBJ
-    v5 POBJ
+    a WORD
+    off WORD
+    kind BYTE
+    op BYTE
+    t2 POBJ
+    a2 POBJ
   ENTRY
-    p7404(%66)
-    r := 0
-    IF x837C
+    trace(%66)
+    bad := 0
+    IF itok
     CASE %0E %92 THEN
-      IF p63E0(a1) <> 7 THEN
-        p4AE0(%8D)
-        r := 1
+      IF basetype(t) <> BPTR THEN
+        errorp(141)
+        bad := 1
       ELSE
-        v3b := x837C
-        v4, v5, v2, v3 := p9DB4
-        IF p67D2(v4, a1^.link) = 0 THEN
-          p4AE0(%8D)
-          r := 1
+        op := itok
+        t2, a2, off, kind := rdaddr
+        IF compatible(t2, t^.link) = 0 THEN
+          errorp(141)
+          bad := 1
         ELSE
-          IF v3b = %92 THEN
-            v1 := POBJ v5^.size
+          IF op = %92 THEN
+            a := a2^.val
           ELSE
-            v1 := v5
+            a := WORD a2
           FI
-          p04A4(v1, v2, v3, 1)
+          dataaddr(a, off, kind, 1)
         FI
       FI
     CASE %51 %93 THEN
-      v3b := x837C
-      v4, v5, v2, v3 := p9DB4
-      IF p67D2(v4, a1) = 0 THEN
-        p4AE0(%8D)
-        r := 1
+      op := itok
+      t2, a2, off, kind := rdaddr
+      IF compatible(t2, t) = 0 THEN
+        errorp(141)
+        bad := 1
       ELSE
-        IF v3b = %93 THEN
-          v1 := POBJ v5^.size
+        IF op = %93 THEN
+          a := a2^.val
         ELSE
-          v1 := v5
+          a := WORD a2
         FI
-        IF v3 <> 8 ANDIF WORD p64B4(v4) = x785A^.size THEN
-          p04A4(v1, v2, v3, 1)
+        IF kind <> 8 ANDIF WORD typesize(t2) = tpointer^.val THEN
+          dataaddr(a, off, kind, 1)
         ELSE
-          r := p94D4(p63E0(v4), WORD v1 + WORD v2, 0)
+          bad := initsimple(basetype(t2), a + off, 0)
         FI
       FI
     CASE %13 THEN
-      p05D4(a1^.size)
-      p9D6A
+      dataspace(t^.val)
+      rdtok
     CASE %3F THEN
-      p9D6A
-      IF p63E0(a1) <> 7 THEN
-        p4AE0(%8D)
-        r := 1
+      rdtok
+      IF basetype(t) <> BPTR THEN
+        errorp(141)
+        bad := 1
       ELSE
-        p062E(0, x785A^.size)
+        databyte(0, tpointer^.val)
       FI
     CASE %0C %0B THEN
-      p4AE0(%50)
-      r := 1
+      errorp(80)
+      bad := 1
     CASE 2 THEN
-      v1 := p9E12
-      r := p94D4(p63E0(a1), WORD v1, 1)
+      a := rdnum
+      bad := initsimple(basetype(t), a, 1)
     ELSE
-      p4AE0(%FC)
+      errorp(252)
     FI
-  END p95CC
+  END initvalue
 
 INTERNAL
 
-  p97F0 PROCEDURE (a1 BYTE, a2 POBJ) RETURNS (r1 WORD, r2 POBJ, r3 POBJ)
+  ! The first element of a structure (base %10: of the list of variables). !
+  firstelem PROCEDURE (base BYTE, t POBJ) RETURNS (size WORD, elem POBJ, field POBJ)
   ENTRY
-    IF a1 = %10 THEN
-      r1 := WORD x8286 * a2^.size
-      r2 := a2
+    IF base = %10 THEN
+      size := WORD idcount * t^.val
+      elem := t
     ELSE
-      r1 := a2^.size
-      r3 := a2^.link
-      r2 := r3^.typ
+      size := t^.val
+      field := t^.link
+      elem := field^.typ
     FI
-  END p97F0
+  END firstelem
 
-  p9860 PROCEDURE (a1 BYTE, a2 WORD, a3 POBJ, a4 POBJ, a5 POBJ) RETURNS (r1 WORD, r2 POBJ, r3 POBJ)
+  ! The next one. !
+  nextelem PROCEDURE (base BYTE, pos WORD, elem POBJ, field POBJ, t POBJ) RETURNS (newpos WORD, elem2 POBJ, field2 POBJ)
   LOCAL
-    v1 WORD
+    n WORD
   ENTRY
-    IF a1 = 9 THEN
-      r3 := a4^.link
-      IF r3 <> NIL THEN
-        r2 := r3^.typ
-        v1 := r3^.size - a4^.size
+    IF base = BRECORD THEN
+      field2 := field^.link
+      IF field2 <> NIL THEN
+        elem2 := field2^.typ
+        n := field2^.val - field^.val
       ELSE
-        r2 := NIL
-        v1 := a5^.size - a4^.size
+        elem2 := NIL
+        n := t^.val - field^.val
       FI
-      p062E(0, v1 - a3^.size)
-      r1 := a2 + v1
+      databyte(0, n - elem^.val)
+      newpos := pos + n
     ELSE
-      r1 := a3^.size + a2
-      r3 := a4
-      r2 := a3
+      newpos := elem^.val + pos
+      field2 := field
+      elem2 := elem
     FI
-  END p9860
+  END nextelem
 
 GLOBAL
 
-  p992A PROCEDURE (a1 BYTE, a2 POBJ) RETURNS (r BYTE)
+  ! A list [...] for a structure; ... repeats the last value. !
+  initlist PROCEDURE (base BYTE, t POBJ) RETURNS (bad BYTE)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 BYTE
-    v4 PB
-    v5 WORD
-    v6 WORD
-    v7 POBJ
-    v8 POBJ
+    pos WORD
+    size WORD
+    op BYTE
+    p PB
+    wide WORD
+    left WORD
+    elem POBJ
+    field POBJ
   ENTRY
-    p7404(%66)
-    r := 0
-    IF x837C <> %0B THEN
-      p4AE0(%2B)
-      r := 1
+    trace(%66)
+    bad := 0
+    IF itok <> %0B THEN
+      errorp(43)
+      bad := 1
     ELSE
-      v3 := %FF
-      p9D6A
-      v1 := 0
-      v2, v7, v8 := p97F0(a1, a2)
+      op := %FF
+      rdtok
+      pos := 0
+      size, elem, field := firstelem(base, t)
       DO
-        IF x837C = %0C ORIF v1 >= v2 THEN EXIT FI
-        IF x837C = %26 THEN
-          IF a1 = 8 ANDIF v8^.id = PB 1 THEN
-            p4AE0(%52)
-            v1 := v2
+        IF itok = %0C ORIF pos >= size THEN EXIT FI
+        IF itok = %26 THEN
+          IF base = BARRAY ANDIF field^.id = PB 1 THEN
+            errorp(82)
+            pos := size
           ELSE
-            IF v3 = %FF ORIF v3 = %13 THEN
-              p8556(a2, v2 - v1)
+            IF op = %FF ORIF op = %13 THEN
+              fillrest(t, size - pos)
             ELSE
-              IF a1 = 8 ANDIF p63E0(v7) < 7 ANDIF p64B4(v7) <= 2 THEN
-                p075C(v2 - v1)
+              IF base = BARRAY ANDIF basetype(elem) < BPTR ANDIF typesize(elem) <= 2 THEN
+                datarep(size - pos)
               ELSE
                 DO
-                  IF v1 >= v2 ORIF r = 1 THEN EXIT FI
-                  p9F02(v4, v5, v3, v6)
-                  r := pA4E8(v7)
-                  v1, v7, v8 := p9860(a1, v1, v7, v8, a2)
+                  IF pos >= size ORIF bad = 1 THEN EXIT FI
+                  resetinit(p, wide, op, left)
+                  bad := inittype(elem)
+                  pos, elem, field := nextelem(base, pos, elem, field, t)
                 OD
               FI
             FI
-            v1 := v2
+            pos := size
           FI
-          p9D6A
+          rdtok
           EXIT
         FI
-        v4, v5, v3, v6 := p9EB8
-        r := pA4E8(v7)
-        v1, v7, v8 := p9860(a1, v1, v7, v8, a2)
+        p, wide, op, left := markinit
+        bad := inittype(elem)
+        pos, elem, field := nextelem(base, pos, elem, field, t)
       OD
-      IF x837C <> %0C THEN
-        p4AE0(%52)
+      IF itok <> %0C THEN
+        errorp(82)
         DO
-          p9D6A
-          IF x837C = %0C ORIF x71BA >= #x760A THEN EXIT FI
+          rdtok
+          IF itok = %0C ORIF codeptr >= #codeend THEN EXIT FI
         OD
       FI
-      p9D6A
-      IF a1 = 8 ANDIF v8^.id = PB 1 THEN
-        a2^.size := v1
-        v8^.size := v1 / v7^.size
-        IF v1 = 0 THEN p4AE0(2) FI
+      rdtok
+      IF base = BARRAY ANDIF field^.id = PB 1 THEN
+        t^.val := pos
+        field^.val := pos / elem^.val
+        IF pos = 0 THEN errorp(2) FI
       ELSE
-        p8556(a2, v2 - v1)
+        fillrest(t, size - pos)
       FI
     FI
-  END p992A
+  END initlist
 
 INTERNAL
 
-  p9B84 PROCEDURE (a1 POBJ)
+  ! Strings for an ARRAY [* BYTE]. !
+  initstring PROCEDURE (t POBJ)
   LOCAL
-    v1 WORD
-    v2 BYTE
+    n WORD
+    b BYTE
   ENTRY
-    v2 := p63E0(a1^.link^.typ)
-    IF v2 <> 1 ANDIF v2 <> 4 THEN p4ABA(%8C) FI
-    v1 := 0
+    b := basetype(t^.link^.typ)
+    IF b <> BBYTE ANDIF b <> BSHORT THEN error(140) FI
+    n := 0
     DO
-      IF x7B10 <> 3 THEN EXIT FI
-      v1 += WORD x7B14^
-      p07CE
-      p6ED6
+      IF tok <> STRTOK THEN EXIT FI
+      n += WORD ident^
+      datastring
+      next
     OD
-    a1^.size := v1
-    a1^.link^.size := v1
-  END p9B84
+    t^.val := n
+    t^.link^.val := n
+  END initstring
 
 GLOBAL
 
-  p9C0A PROCEDURE (a1 POBJ, a2 BYTE)
+  ! Behind :=, the values of the variables of the list. !
+  initvars PROCEDURE (t POBJ, kind BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    bad BYTE
+    star BYTE
   ENTRY
-    p7404(%65)
-    IF x7B10 = 3 ANDIF p63E0(a1) = 8 ANDIF a1^.link^.id = PB 1 THEN
-      p9B84(a1)
-      v1b := p8680(a1, a2)
+    trace(%65)
+    IF tok = STRTOK ANDIF basetype(t) = BARRAY ANDIF t^.link^.id = PB 1 THEN
+      initstring(t)
+      star := allocate(t, kind)
     ELSE
-      v1 := pA384
-      v1b := p8680(a1, a2)
-      IF v1 = 0 THEN
-        IF x8286 > 1 THEN
-          v1 := p992A(%10, a1)
+      bad := readinit
+      star := allocate(t, kind)
+      IF bad = 0 THEN
+        IF idcount > 1 THEN
+          bad := initlist(%10, t)
         ELSE
-          v1 := pA4E8(a1)
+          bad := inittype(t)
         FI
-        IF v1b = 1 THEN
-          IF v1 = 1 THEN a1^.size := 0 FI
-          p85F6(a1^.size)
+        IF star = 1 THEN
+          IF bad = 1 THEN t^.val := 0 FI
+          adddata(t^.val)
         FI
       ELSE
-        p4AE0(%52)
-        p7B4E
+        errorp(82)
+        skipdecl
       FI
     FI
-  END p9C0A
+  END initvars
 
-  p9CEA PROCEDURE RETURNS (r BYTE)
+  ! From the list of tokens: a byte, !
+  rdbyte PROCEDURE RETURNS (b BYTE)
   ENTRY
-    IF x71BA <= #x760A THEN
-      r := x71BA^
-      x71BA := INC x71BA
+    IF codeptr <= #codeend THEN
+      b := codeptr^
+      codeptr := INC codeptr
     ELSE
-      p4AE0(%F3)
+      errorp(243)
     FI
-  END p9CEA
+  END rdbyte
 
-  p9D2C PROCEDURE RETURNS (r POBJ)
+  ! a word. !
+  rdword PROCEDURE RETURNS (w WORD)
   LOCAL
-    v1 PB
+    p PB
   ENTRY
-    v1 := PB #r
-    v1^ := p9CEA
-    v1 := INC v1
-    v1^ := p9CEA
-  END p9D2C
+    p := PB #w
+    p^ := rdbyte
+    p := INC p
+    p^ := rdbyte
+  END rdword
 
 END pard5

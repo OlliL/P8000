@@ -1,251 +1,266 @@
-! P.HASHLOOK.p: /usr/bin/plzsys 0x4cde..0x5230 (PLZ/SYS), its data 0x655c..0x6e00. !
+! P.HASHLOOK.p: /usr/bin/plzsys 0x4cde..0x5230 (PLZ/SYS), its data 0x655c..0x6e00: the search of names: the names of
+  the module by a hash table, those of a procedure one by one from the last !
 
 hashlook MODULE
+
+CONSTANT
+  OFIELD := 5
+  ODIM := %0B
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p55C8 PROCEDURE
-  p5A70 PROCEDURE
-  p6372 PROCEDURE (PB) RETURNS (PB)
-  p69A4 PROCEDURE (BYTE BYTE)
-  p69E6 PROCEDURE (BYTE PB)
-  p6A40 PROCEDURE (BYTE PB)
-  p6C04 PROCEDURE (PB WORD) RETURNS (PB)
-  p6C32 PROCEDURE (PB PB) RETURNS (WORD)
-  p6C9A PROCEDURE (PB PB BYTE) RETURNS (BYTE)
-  p7404 PROCEDURE (BYTE)
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  endline PROCEDURE
+  giveup PROCEDURE
+  addname PROCEDURE (PB) RETURNS (PB)
+  putchr PROCEDURE (BYTE BYTE)
+  puttext PROCEDURE (BYTE PB)
+  putdec PROCEDURE (BYTE PB)
+  addptr PROCEDURE (PB WORD) RETURNS (PB)
+  subptr PROCEDURE (PB PB) RETURNS (WORD)
+  same PROCEDURE (PB PB BYTE) RETURNS (BYTE)
+  trace PROCEDURE (BYTE)
   Exit PROCEDURE (BYTE)
-  x784C PB
-  x7959 BYTE
-  x7B14 PB
-  x7B18 BYTE
+  strlow PB
+  numwid BYTE
+  ident PB
+  cached BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.HASHLOOK.p%T1.1 11/05/81 10:37:01 - 87wega3.2c.%00'
 
 GLOBAL
-  x6592 POBJ
-  x6594 POBJ
-  x6596 POBJ
-  x6598 POBJ
+  objfirst POBJ  ! the first object of the table !
+  objlast POBJ  ! the last one !
+  objmod POBJ  ! the first one behind the types of the language !
+  objproc POBJ  ! the first one of the procedure; = objmod outside of procedures !
 
 INTERNAL
-  x659A POBJ
-  x659C POBJ
-  x659E POBJ
-  x65A0 ARRAY [1024 WORD] := [%FFFF ...]
-  x6DA0 WORD
-  x6DA2 WORD
-  x6DA4 WORD
-  x6DA6 WORD
-  x6DA8 WORD
-  x6DAA ARRAY [* BYTE] := 'LOOKUPS, HASHLOOKUPS, SYMBOLCOUNT, COLLISIONS/'
-  x6DD8 ARRAY [26 BYTE] := [%2C %20 %4C %4F %43 %41 %4C %5F %53 %54 %52 %49 %4E %47 %5F %43 %4F %4D %50 %41 %52 %45
-      %53 %3A %0D %2F]
-  x6DF2 ARRAY [14 BYTE] := [%0D %48 %41 %53 %48 %20 %54 %41 %42 %4C %45 %3A %0D %2F]
+  lastres POBJ  ! the result of the last search (find), NIL: nothing !
+  lastobj POBJ  ! objlast and !
+  lastlow POBJ  ! the lower bound at the last search !
+  hashtab ARRAY [1024 WORD] := [%FFFF ...]  ! offsets in objtab, %FFFF free !
+  nhash WORD
+  nsyms WORD
+  ncoll WORD
+  nlook WORD
+  ncompare WORD
+  txstat1 ARRAY [* BYTE] := 'LOOKUPS, HASHLOOKUPS, SYMBOLCOUNT, COLLISIONS/'
+  txstat2 ARRAY [* BYTE] := ', LOCAL_STRING_COMPARES:%R/'
+  txhash ARRAY [* BYTE] := '%RHASH TABLE:%R/'
 
 GLOBAL
 
-  p4CDE PROCEDURE (a1 PB, a2 PB, a3 WORD)
+  ! Copies n bytes from p to q. !
+  copy PROCEDURE (p PB, q PB, n WORD)
   ENTRY
     DO
-      IF a3 = 0 THEN EXIT FI
-      a2^ := a1^
-      a3 -= 1
-      a2 := INC a2
-      a1 := INC a1
+      IF n = 0 THEN EXIT FI
+      q^ := p^
+      n -= 1
+      q := INC q
+      p := INC p
     OD
-  END p4CDE
+  END copy
 
-  p4D1E PROCEDURE
+  ! Ends the program with status 1. !
+  quit PROCEDURE
   ENTRY
     Exit(1)
-  END p4D1E
+  END quit
 
 INTERNAL
 
-  p4D32 PROCEDURE (a1 PB) RETURNS (r WORD)
+  ! The hash value of a name: the product of three characters and the length. !
+  hash PROCEDURE (id PB) RETURNS (h WORD)
   LOCAL
-    v1 WORD
-    v2 PB
-    v3 PB
+    n WORD
+    p PB
+    q PB
   ENTRY
-    v1 := WORD a1^
-    IF v1 = 0 THEN
-      r := 0
+    n := WORD id^
+    IF n = 0 THEN
+      h := 0
     ELSE
-      v2 := p6C04(a1, WORD (INTEGER v1 / 2))
-      v3 := p6C04(a1, v1)
-      a1 := INC a1
-      r := (WORD a1^ * WORD v2^ * WORD v3^ + v1) AND %03FF
+      p := addptr(id, WORD (INTEGER n / 2))
+      q := addptr(id, n)
+      id := INC id
+      h := (WORD id^ * WORD p^ * WORD q^ + n) AND %03FF
     FI
-  END p4D32
+  END hash
 
-  p4DC0 PROCEDURE (a1 PB) RETURNS (r1 POBJ, r2 WORD)
+  ! The object of a name in hashtab, or NIL and the free place h. !
+  hashfind PROCEDURE (id PB) RETURNS (o POBJ, h WORD)
   ENTRY
-    x6DA0 += 1
-    r2 := p4D32(a1)
+    nhash += 1
+    h := hash(id)
     DO
-      IF x65A0[r2] = %FFFF THEN
-        r1 := NIL
+      IF hashtab[h] = %FFFF THEN
+        o := NIL
         EXIT
       FI
-      r1 := POBJ p6C04(PB x6592, x65A0[r2])
-      IF p6C9A(a1, r1^.id, 0) = 1 THEN EXIT FI
-      x6DA4 += 1
-      r2 += 1
-      IF r2 >= %0400 THEN r2 := 0 FI
+      o := POBJ addptr(PB objfirst, hashtab[h])
+      IF same(id, o^.id, 0) = 1 THEN EXIT FI
+      ncoll += 1
+      h += 1
+      IF h >= %0400 THEN h := 0 FI
     OD
-  END p4DC0
+  END hashfind
 
 GLOBAL
 
-  p4E54 PROCEDURE
+  ! Error 231 and the end when objects and names meet. !
+  chktable PROCEDURE
   ENTRY
-    IF DEC x784C <= PB INC x6594 THEN
-      p4AE0(%E7)
-      p55C8
-      p55C8
-      p5A70
+    IF DEC strlow <= PB INC objlast THEN
+      errorp(231)
+      endline
+      endline
+      giveup
     FI
-  END p4E54
+  END chktable
 
-  p4E92 PROCEDURE (a1 PB, a2 BYTE) RETURNS (r POBJ)
+  ! A new object; loc 0: its name goes into hashtab (244 when it is there). !
+  newobj PROCEDURE (id PB, loc BYTE) RETURNS (o POBJ)
   LOCAL
-    v1 POBJ
-    v2 WORD
+    old POBJ
+    h WORD
   ENTRY
-    p4CD2
-    x6594 := INC x6594
-    p4E54
-    x6594^.id := p6372(a1)
-    x6594^.typ := NIL
-    x6594^.size := %FFFF
-    x6594^.kind := %FF
-    x6594^.link := NIL
-    r := x6594
-    IF a2 = 0 THEN
-      v1, v2 := p4DC0(a1)
-      IF v1 <> NIL THEN
-        p4ABA(%F4)
+    empty3
+    objlast := INC objlast
+    chktable
+    objlast^.id := addname(id)
+    objlast^.typ := NIL
+    objlast^.val := %FFFF
+    objlast^.kind := %FF
+    objlast^.link := NIL
+    o := objlast
+    IF loc = 0 THEN
+      old, h := hashfind(id)
+      IF old <> NIL THEN
+        error(244)
       ELSE
-        x6DA2 += 1
-        x65A0[v2] := p6C32(PB r, PB x6592)
-        IF x6DA2 >= %0400 THEN p4ABA(%E4) FI
+        nsyms += 1
+        hashtab[h] := subptr(PB o, PB objfirst)
+        IF nsyms >= %0400 THEN error(228) FI
       FI
     FI
-  END p4E92
+  END newobj
 
 INTERNAL
 
-  p4F5A PROCEDURE (a1 POBJ) RETURNS (r POBJ)
+  ! The object of the current identifier, not below low; a second search of the same token takes the result of the
+    first. !
+  find PROCEDURE (low POBJ) RETURNS (o POBJ)
   LOCAL
-    v1 WORD
+    h WORD
   ENTRY
-    p4CD2
-    x6DA6 += 1
-    r := NIL
-    IF x7B18 = 1 ANDIF x659C = x6594 THEN
-      IF x659A = NIL THEN
-        IF x659E <= a1 THEN
-          p7404(%30)
+    empty3
+    nlook += 1
+    o := NIL
+    IF cached = 1 ANDIF lastobj = objlast THEN
+      IF lastres = NIL THEN
+        IF lastlow <= low THEN
+          trace(%30)
           RETURN
         FI
       ELSE
-        IF a1 <= x659A THEN r := x659A FI
-        p7404(%30)
+        IF low <= lastres THEN o := lastres FI
+        trace(%30)
         RETURN
       FI
     FI
-    IF x6598 > x6596 THEN
-      r := x6594
+    IF objproc > objmod THEN
+      o := objlast
       DO
-        IF r < x6598 THEN
-          r := NIL
+        IF o < objproc THEN
+          o := NIL
           EXIT
         FI
-        x6DA8 += 1
-        IF r^.kind <> %0B ANDIF p6C9A(x7B14, r^.id, 0) = 1 ANDIF r^.kind <> 5 THEN EXIT FI
-        r := DEC r
+        ncompare += 1
+        IF o^.kind <> ODIM ANDIF same(ident, o^.id, 0) = 1 ANDIF o^.kind <> OFIELD THEN EXIT FI
+        o := DEC o
       OD
     FI
-    IF r = NIL ANDIF a1 = x6596 THEN
-      r, v1 := p4DC0(x7B14)
+    IF o = NIL ANDIF low = objmod THEN
+      o, h := hashfind(ident)
     FI
-    x659A := r
-    x659E := a1
-    x659C := x6594
-    x7B18 := 1
-    p7404(%31)
-  END p4F5A
+    lastres := o
+    lastlow := low
+    lastobj := objlast
+    cached := 1
+    trace(%31)
+  END find
 
 GLOBAL
 
-  p507A PROCEDURE RETURNS (r POBJ)
+  ! The object of the current identifier, NIL when it is not declared. !
+  lookup PROCEDURE RETURNS (o POBJ)
   ENTRY
-    r := p4F5A(x6596)
-  END p507A
+    o := find(objmod)
+  END lookup
 
-  p5098 PROCEDURE RETURNS (r1 POBJ, r2 BYTE)
+  ! A new object for the current identifier; err 99: declared already, else %FF. !
+  declare PROCEDURE RETURNS (o POBJ, err BYTE)
   ENTRY
-    p4CD2
-    r1 := p4F5A(x6598)
-    IF r1 <> NIL THEN
-      r2 := %63
+    empty3
+    o := find(objproc)
+    IF o <> NIL THEN
+      err := 99
     ELSE
-      r2 := %FF
-      IF x6598 = x6596 THEN
-        r1 := p4E92(x7B14, 0)
+      err := 255
+      IF objproc = objmod THEN
+        o := newobj(ident, 0)
       ELSE
-        r1 := p4E92(x7B14, 1)
+        o := newobj(ident, 1)
       FI
-      x659A := r1
-      x659C := x6594
+      lastres := o
+      lastobj := objlast
     FI
-  END p5098
+  END declare
 
-  p5118 PROCEDURE (a1 BYTE)
+  ! Prints the numbers of the searches and the use of hashtab (-s). !
+  hashstat PROCEDURE (lu BYTE)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 WORD
+    wid BYTE
+    i WORD
+    stop WORD
   ENTRY
-    v1 := x7959
-    x7959 := 7
-    p69E6(a1, #x6DAA[0])
-    p69E6(a1, #x6DD8[0])
-    p6A40(a1, PB x6DA6)
-    p6A40(a1, PB x6DA0)
-    p6A40(a1, PB x6DA2)
-    p6A40(a1, PB x6DA4)
-    p6A40(a1, PB x6DA8)
-    p69E6(a1, #x6DF2[0])
-    v2 := 0
+    wid := numwid
+    numwid := 7
+    puttext(lu, #txstat1[0])
+    puttext(lu, #txstat2[0])
+    putdec(lu, PB nlook)
+    putdec(lu, PB nhash)
+    putdec(lu, PB nsyms)
+    putdec(lu, PB ncoll)
+    putdec(lu, PB ncompare)
+    puttext(lu, #txhash[0])
+    i := 0
     DO
-      IF v2 >= %0400 THEN EXIT FI
-      v3 := v2 + %40
-      IF v3 > %0400 THEN v3 := %0400 + 1 FI
-      p6A40(a1, PB v2)
-      p69A4(a1, %20)
+      IF i >= %0400 THEN EXIT FI
+      stop := i + %40
+      IF stop > %0400 THEN stop := %0400 + 1 FI
+      putdec(lu, PB i)
+      putchr(lu, %20)
       DO
-        IF v2 >= v3 THEN EXIT FI
-        IF x65A0[v2] = %FFFF THEN
-          p69A4(a1, %2E)
+        IF i >= stop THEN EXIT FI
+        IF hashtab[i] = %FFFF THEN
+          putchr(lu, %2E)
         ELSE
-          p69A4(a1, %2A)
+          putchr(lu, %2A)
         FI
-        v2 += 1
+        i += 1
       OD
-      p69A4(a1, %0D)
+      putchr(lu, %0D)
     OD
-    x7959 := v1
-  END p5118
+    numwid := wid
+  END hashstat
 
 END hashlook

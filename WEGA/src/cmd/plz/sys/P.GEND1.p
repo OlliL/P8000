@@ -1,379 +1,403 @@
-! P.GEND1.p: /usr/bin/plzsys 0x0030..0x0838 (PLZ/SYS), its data 0x0036..0x00dc. !
+! P.GEND1.p: /usr/bin/plzsys 0x0030..0x0838 (PLZ/SYS), its data 0x0036..0x00dc: the data sections and the head of the
+  Z code file: a record is collected in recbuf and written by putrec; runs of equal bytes or words (a list with ...)
+  become one record !
 
 gend1 MODULE
+
+CONSTANT
+  U80 := 0
+  U8000S := 1
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p0BF0 PROCEDURE
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p545A PROCEDURE (BYTE PB WORD)
-  x6554 BYTE
-  x6558 BYTE
-  x6E37 BYTE
-  x785A POBJ
-  x7B14 PB
+  setcodes PROCEDURE
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  put PROCEDURE (BYTE PB WORD)
+  machine BYTE
+  debug BYTE
+  luz BYTE
+  tpointer POBJ
+  ident PB
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GEND1.p%T1.1 11/05/81 09:57:19 - 87wega3.2c.%00'
 
 GLOBAL
-  x0068 BYTE := 5
-  x0069 BYTE := 7
-  x006A BYTE := %0A
-  x006B BYTE := %0B
+  rcglobal BYTE := 5  ! the record codes: of a GLOBAL name (setcodes: other ones for the Z80) !
+  rcextern BYTE := 7  ! of an EXTERNAL name !
+  rcintern BYTE := %0A  ! of the module and of the line numbers !
+  rcdebug BYTE := %0B  ! of a debugger symbol !
 
 INTERNAL
-  x006C ARRAY [9 BYTE] := [%FD 0 9 0 ...]
-  x0075 BYTE
+  modhead ARRAY [9 BYTE] := [%FD 0 9 0 ...]  ! U80: the head of the module !
+  moddebug BYTE  ! 1 with debugger records !
   y0076 ARRAY [6 BYTE]
-  x007C BYTE := 5
-  x007E WORD
-  x0080 WORD
-  x0082 WORD
-  x0084 WORD
+  runkind BYTE := 5  ! the open run: 1 bytes, 2 words, 3 space, 5 none !
+  runval WORD
+  runcnt WORD
+  datapos WORD  ! the offset in the data section !
+  zpos WORD  ! the position in the Z code file !
 
 GLOBAL
-  x0086 WORD
-  x0088 WORD
-  x008A WORD
-  x008C WORD
+  lenpos WORD  ! the places filled in at the end (finish): the size of code and data !
+  tabpos WORD  ! the size of the procedure table !
+  datlpos WORD  ! the size of the data !
+  codlpos WORD  ! the size of the code !
 
 INTERNAL
-  x008E ARRAY [20 BYTE]
-  x00A2 PB := #x008E[0]
-  x00A4 WORD
+  recbuf ARRAY [20 BYTE]
+  recptr PB := #recbuf[0]
+  reclen WORD
 
 GLOBAL
 
-  p0030 PROCEDURE
+  ! Empties the record buffer. !
+  recinit PROCEDURE
   ENTRY
-    x00A4 := 0
-    x00A2 := #x008E[0]
-  END p0030
+    reclen := 0
+    recptr := #recbuf[0]
+  END recinit
 
-  p0056 PROCEDURE (a1 BYTE)
+  ! A byte into the record. !
+  putb PROCEDURE (b BYTE)
   ENTRY
-    x00A2^ := a1
-    x00A4 += 1
-    x00A2 := INC x00A2
-    x0084 += 1
-  END p0056
+    recptr^ := b
+    reclen += 1
+    recptr := INC recptr
+    zpos += 1
+  END putb
 
-  p0086 PROCEDURE (a1 WORD)
+  ! A word into the record, the high byte first. !
+  putw PROCEDURE (w WORD)
   ENTRY
-    p0056(BYTE (a1 / %0100))
-    p0056(BYTE a1)
-  END p0086
+    putb(BYTE (w / %0100))
+    putb(BYTE w)
+  END putw
 
-  p00AC PROCEDURE
+  ! Writes the record to the Z code file and empties it. !
+  putrec PROCEDURE
   ENTRY
-    p545A(x6E37, #x008E[0], x00A4)
-    p0030
-  END p00AC
+    put(luz, #recbuf[0], reclen)
+    recinit
+  END putrec
 
 INTERNAL
 
-  p00CC PROCEDURE
+  ! Writes the record and keeps it (for repeated values). !
+  writerec PROCEDURE
   ENTRY
-    p545A(x6E37, #x008E[0], x00A4)
-  END p00CC
+    put(luz, #recbuf[0], reclen)
+  END writerec
 
-  p00E8 PROCEDURE
+  ! Writes the record and the characters of the current identifier. !
+  putname PROCEDURE
   ENTRY
-    p00AC
-    p545A(x6E37, INC x7B14, WORD x7B14^)
-    x0084 += WORD x7B14^
-  END p00E8
+    putrec
+    put(luz, INC ident, WORD ident^)
+    zpos += WORD ident^
+  END putname
 
-  p013A PROCEDURE (a1 BYTE) RETURNS (r WORD)
+  ! The name record of a section, the module name with _ and c (D data, P code, in the case of the module name);
+    returns the position of its size. !
+  putsect PROCEDURE (c BYTE) RETURNS (pos WORD)
   LOCAL
-    v1 PB
+    p PB
   ENTRY
-    p0056(4)
-    p0056(x7B14^ + 5)
-    p0056(0)
-    r := x0084
-    p0086(0)
-    p00E8
-    p0056(%5F)
-    v1 := INC x7B14
-    p0056(a1 AND %DF OR v1^ AND %20)
-    p00AC
-  END p013A
+    putb(4)
+    putb(ident^ + 5)
+    putb(0)
+    pos := zpos
+    putw(0)
+    putname
+    putb(%5F)
+    p := INC ident
+    putb(c AND %DF OR p^ AND %20)
+    putrec
+  END putsect
 
 GLOBAL
 
-  p01BA PROCEDURE
+  ! The head of the Z code file: U80 a fixed head; else the module with the two sections. !
+  puthead PROCEDURE
   ENTRY
-    p4CD2
-    p0BF0
-    IF x6554 = 0 THEN
-      IF x6558 = 1 THEN x0075 := 1 FI
-      p545A(x6E37, #x006C[0], %10)
+    empty3
+    setcodes
+    IF machine = U80 THEN
+      IF debug = 1 THEN moddebug := 1 FI
+      put(luz, #modhead[0], %10)
     ELSE
-      x0082 := 0
-      IF x6554 = 1 THEN
-        p0056(1)
-        p0056(x7B14^ + 4)
-        p0086(0)
+      datapos := 0
+      IF machine = U8000S THEN
+        putb(1)
+        putb(ident^ + 4)
+        putw(0)
       ELSE
-        p0056(2)
-        p0056(x7B14^ + 2)
+        putb(2)
+        putb(ident^ + 2)
       FI
-      x0086 := x0084
-      p0086(0)
-      p00E8
-      p0056(%0C)
-      p0056(7)
-      p0056(%8F)
-      p0056(1)
-      x0088 := x0084
-      p0086(0)
-      IF x6558 = 1 THEN
-        p0056(1)
+      lenpos := zpos
+      putw(0)
+      putname
+      putb(%0C)
+      putb(7)
+      putb(%8F)
+      putb(1)
+      tabpos := zpos
+      putw(0)
+      IF debug = 1 THEN
+        putb(1)
       ELSE
-        p0056(0)
+        putb(0)
       FI
-      p0056(%0A)
-      p0056(1)
-      x008A := p013A(%44)
-      x008C := p013A(%50)
-      p0056(%0D)
-      p0056(0)
-      p0056(%0F)
-      p0056(0)
+      putb(%0A)
+      putb(1)
+      datlpos := putsect(%44)
+      codlpos := putsect(%50)
+      putb(%0D)
+      putb(0)
+      putb(%0F)
+      putb(0)
     FI
-    p0056(x006A)
-    p0056(x7B14^ + 7)
-    p0086(0)
-    p0086(0)
-    p0056(0)
-    p0086(%2F)
-    p00E8
-  END p01BA
+    putb(rcintern)
+    putb(ident^ + 7)
+    putw(0)
+    putw(0)
+    putb(0)
+    putw(%2F)
+    putname
+  END puthead
 
-  p0314 PROCEDURE
+  ! Writes the open run as a record: one or runcnt bytes, words, or space. !
+  flushrun PROCEDURE
   ENTRY
-    IF x0080 <> 0 THEN
-      IF x007C
+    IF runcnt <> 0 THEN
+      IF runkind
       CASE 1 THEN
-        IF x6554 = 0 THEN
-          IF x0080 > 1 THEN
-            p0056(2)
-            p0056(BYTE x0080)
+        IF machine = U80 THEN
+          IF runcnt > 1 THEN
+            putb(2)
+            putb(BYTE runcnt)
           ELSE
-            p0056(0)
+            putb(0)
           FI
         ELSE
-          IF x0080 > 1 THEN
-            p0056(%40)
-            p0056(BYTE x0080)
+          IF runcnt > 1 THEN
+            putb(%40)
+            putb(BYTE runcnt)
           FI
-          p0056(%20)
+          putb(%20)
         FI
-        p0056(BYTE x007E)
+        putb(BYTE runval)
       CASE 2 THEN
-        IF x6554 = 0 THEN
-          IF x0080 > 1 THEN
-            p0056(4)
-            p0056(BYTE x0080)
+        IF machine = U80 THEN
+          IF runcnt > 1 THEN
+            putb(4)
+            putb(BYTE runcnt)
           ELSE
-            p0056(3)
+            putb(3)
           FI
         ELSE
-          IF x0080 > 1 THEN
-            p0056(%40)
-            p0056(BYTE x0080)
+          IF runcnt > 1 THEN
+            putb(%40)
+            putb(BYTE runcnt)
           FI
-          p0056(%21)
+          putb(%21)
         FI
-        p0086(x007E)
+        putw(runval)
       CASE 4 THEN
       CASE 3 THEN
-        IF x6554 = 0 THEN
-          p0056(5)
-          p0086(x0080)
+        IF machine = U80 THEN
+          putb(5)
+          putw(runcnt)
         ELSE
-          p0056(%10)
-          p0086(x0082)
+          putb(%10)
+          putw(datapos)
         FI
       CASE 5 THEN
         RETURN
       ELSE
-        p4AE0(%F9)
+        errorp(249)
       FI
-      p00AC
-      x007C := 5
+      putrec
+      runkind := 5
     FI
-  END p0314
+  END flushrun
 
 INTERNAL
 
-  p0438 PROCEDURE
+  ! Writes a run of %FF or more in pieces of %FF. !
+  splitrun PROCEDURE
   LOCAL
-    v1 WORD
-    v2 BYTE
+    n WORD
+    kind BYTE
   ENTRY
-    IF x0080 >= %FF THEN
-      v1 := x0080
-      v2 := x007C
-      x0080 := %FF
+    IF runcnt >= %FF THEN
+      n := runcnt
+      kind := runkind
+      runcnt := %FF
       DO
-        IF v1 < %FF THEN EXIT FI
-        p0314
-        x007C := v2
-        v1 -= %FF
+        IF n < %FF THEN EXIT FI
+        flushrun
+        runkind := kind
+        n -= %FF
       OD
-      x0080 := v1
-      IF x0080 = 0 THEN x007C := 5 FI
+      runcnt := n
+      IF runcnt = 0 THEN runkind := 5 FI
     FI
-  END p0438
+  END splitrun
 
 GLOBAL
 
-  p04A4 PROCEDURE (a1 POBJ, a2 POBJ, a3 BYTE, a4 WORD)
+  ! n times an address as initial value: kind 0 1 data of this module, 2 external (base the number of the external). !
+  dataaddr PROCEDURE (base WORD, off WORD, kind BYTE, n WORD)
   LOCAL
-    v1 WORD
+    adr WORD
   ENTRY
-    p4CD2
-    p0314
-    v1 := WORD a1 + WORD a2
-    IF x6554 <> 0 THEN
-      IF a3
+    empty3
+    flushrun
+    adr := base + off
+    IF machine <> U80 THEN
+      IF kind
       CASE 0 1 THEN
-        IF x6554 = 1 THEN
-          p0056(%25)
-          p0056(0)
+        IF machine = U8000S THEN
+          putb(%25)
+          putb(0)
         ELSE
-          p0056(%43)
-          p0056(%21)
+          putb(%43)
+          putb(%21)
         FI
-        p0086(v1)
+        putw(adr)
       CASE 2 THEN
-        IF a2 <> NIL THEN
-          p0056(%45)
-          p0086(WORD a2)
+        IF off <> 0 THEN
+          putb(%45)
+          putw(off)
         FI
-        p0056(%23)
-        p0086(WORD a1)
+        putb(%23)
+        putw(base)
       ELSE
-        p4AE0(%F8)
+        errorp(248)
       FI
     ELSE
-      IF a3
+      IF kind
       CASE 0 1 THEN
-        p0056(6)
-        p0086(v1)
+        putb(6)
+        putw(adr)
       CASE 2 THEN
-        p0056(7)
-        p0086(WORD a1)
-        p0086(WORD a2)
+        putb(7)
+        putw(base)
+        putw(off)
       ELSE
-        p4AE0(%F8)
+        errorp(248)
       FI
     FI
-    x0082 += x785A^.size * a4
+    datapos += tpointer^.val * n
     DO
-      IF a4 = 0 THEN EXIT FI
-      a4 -= 1
-      p00CC
+      IF n = 0 THEN EXIT FI
+      n -= 1
+      writerec
     OD
-    p0030
-  END p04A4
+    recinit
+  END dataaddr
 
-  p05D4 PROCEDURE (a1 WORD)
+  ! n bytes of data without a value. !
+  dataspace PROCEDURE (n WORD)
   ENTRY
-    p4CD2
-    IF a1 <> 0 THEN
-      IF x007C = 3 THEN
-        x0080 += a1
+    empty3
+    IF n <> 0 THEN
+      IF runkind = 3 THEN
+        runcnt += n
       ELSE
-        p0314
-        x007C := 3
-        x0080 := a1
+        flushrun
+        runkind := 3
+        runcnt := n
       FI
-      x0082 += a1
+      datapos += n
     FI
-  END p05D4
+  END dataspace
 
-  p062E PROCEDURE (a1 BYTE, a2 WORD)
+  ! n bytes of the value b. !
+  databyte PROCEDURE (b BYTE, n WORD)
   ENTRY
-    p4CD2
-    IF a2 <> 0 THEN
-      IF x007C = 1 ANDIF WORD a1 = x007E THEN
-        x0080 += a2
+    empty3
+    IF n <> 0 THEN
+      IF runkind = 1 ANDIF WORD b = runval THEN
+        runcnt += n
       ELSE
-        p0314
-        x007C := 1
-        x007E := WORD a1
-        x0080 := a2
+        flushrun
+        runkind := 1
+        runval := WORD b
+        runcnt := n
       FI
-      p0438
-      x0082 += a2
+      splitrun
+      datapos += n
     FI
-  END p062E
+  END databyte
 
-  p06A4 PROCEDURE (a1 WORD, a2 WORD)
+  ! n words of the value w. !
+  dataword PROCEDURE (w WORD, n WORD)
   ENTRY
-    p4CD2
-    IF a2 <> 0 THEN
-      IF x007C = 2 ANDIF x007E = a1 THEN
-        x0080 += a2
+    empty3
+    IF n <> 0 THEN
+      IF runkind = 2 ANDIF runval = w THEN
+        runcnt += n
       ELSE
-        p0314
-        x007C := 2
-        x007E := a1
-        x0080 := a2
+        flushrun
+        runkind := 2
+        runval := w
+        runcnt := n
       FI
-      p0438
-      x0082 += a2 * 2
+      splitrun
+      datapos += n * 2
     FI
-  END p06A4
+  END dataword
 
-  p071A PROCEDURE (a1 WORD, a2 WORD)
+  ! A long, the words in the order of the machine. !
+  datalong PROCEDURE (hi WORD, lo WORD)
   ENTRY
-    IF x6554 = 0 THEN
-      p06A4(a2, 1)
-      p06A4(a1, 1)
+    IF machine = U80 THEN
+      dataword(lo, 1)
+      dataword(hi, 1)
     ELSE
-      p06A4(a1, 1)
-      p06A4(a2, 1)
+      dataword(hi, 1)
+      dataword(lo, 1)
     FI
-  END p071A
+  END datalong
 
-  p075C PROCEDURE (a1 WORD)
+  ! The last value once more for n bytes (... in a list). !
+  datarep PROCEDURE (n WORD)
   ENTRY
-    IF x007C
+    IF runkind
     CASE 2 THEN
-      x0080 += a1 / 2
+      runcnt += n / 2
     CASE 1 3 THEN
-      x0080 += a1
+      runcnt += n
     ELSE
-      p4AE0(%F5)
+      errorp(245)
     FI
-    IF x007C <> 3 THEN p0438 FI
-    x0082 += a1
-  END p075C
+    IF runkind <> 3 THEN splitrun FI
+    datapos += n
+  END datarep
 
-  p07CE PROCEDURE
+  ! The current string as data. !
+  datastring PROCEDURE
   ENTRY
-    p4CD2
-    p0314
-    IF x6554 = 0 THEN
-      p0056(1)
-      p0056(x7B14^)
+    empty3
+    flushrun
+    IF machine = U80 THEN
+      putb(1)
+      putb(ident^)
     ELSE
-      p0056(%41)
-      p0056(x7B14^)
-      p0056(%20)
+      putb(%41)
+      putb(ident^)
+      putb(%20)
     FI
-    p00E8
-    x0082 += WORD x7B14^
-  END p07CE
+    putname
+    datapos += WORD ident^
+  END datastring
 
 END gend1

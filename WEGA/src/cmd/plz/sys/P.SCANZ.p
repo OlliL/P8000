@@ -1,127 +1,135 @@
-! P.SCANZ.p: /usr/bin/plzsys 0x71b6..0x7404 (PLZ/SYS), its data 0x7d6a..0x7dae. !
+! P.SCANZ.p: /usr/bin/plzsys 0x71b6..0x7404 (PLZ/SYS), its data 0x7d6a..0x7dae: the parts of the scanner: numbers, the
+  check behind a word !
 
 scanz MODULE
 
+CONSTANT
+  NUMBER := 2
+
 EXTERNAL
-  p4ABA PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p5802 PROCEDURE
-  x6557 BYTE
-  x6ED8 BYTE
-  x7B10 BYTE
-  x7B12 WORD
-  x7B16 BYTE
-  x7B1A BYTE
-  x7B1B BYTE
-  x7B1C ARRAY [478 BYTE]
+  error PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  nextch PROCEDURE
+  noext BYTE
+  nextlen BYTE
+  tok BYTE
+  tokval WORD
+  ch BYTE
+  tokpos BYTE
+  prevch BYTE
+  cclass ARRAY [128 BYTE]
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.SCANZ.p%T1.1 11/05/81 10:41:11 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p71B6 PROCEDURE (a1 BYTE)
+  ! An error at the current character. !
+  scanerr PROCEDURE (err BYTE)
   ENTRY
-    x7B1A := x6ED8 - 1
-    p4ABA(a1)
-  END p71B6
+    tokpos := nextlen - 1
+    error(err)
+  END scanerr
 
-  p71D6 PROCEDURE
+  ! Warning 1 when no delimiter stands behind a word or number. !
+  chkdelim PROCEDURE
   ENTRY
-    p4CD2
-    IF x7B1C[x7B16]
+    empty3
+    IF cclass[ch]
     CASE 6 7 8 3 2 THEN
-      p71B6(1)
+      scanerr(1)
     FI
-  END p71D6
+  END chkdelim
 
-  p720E PROCEDURE
+  decimal PROCEDURE
   LOCAL
-    v1 WORD
-    v2 WORD
+    d WORD
+    v WORD
     u1 WORD
   ENTRY
-    p4CD2
-    x7B10 := 2
-    x7B12 := WORD (x7B16 - %30)
+    empty3
+    tok := NUMBER
+    tokval := WORD (ch - '0')
     DO
-      p5802
-      IF x7B1C[x7B16] <> 8 THEN EXIT FI
-      IF x7B12 > %1999 THEN
-        IF x6557 = 0 THEN
-          p71B6(%F0)
+      nextch
+      IF cclass[ch] <> 8 THEN EXIT FI
+      IF tokval > %1999 THEN
+        IF noext = 0 THEN
+          scanerr(240)
         ELSE
-          p71B6(%0A)
+          scanerr(10)
         FI
-        x7B12 := 0
+        tokval := 0
       FI
-      v2 := x7B12 * %0A
-      v1 := WORD (x7B16 - %30)
-      IF %FFFF - v1 < v2 THEN
-        IF x6557 = 0 THEN
-          p71B6(%F0)
+      v := tokval * %0A
+      d := WORD (ch - '0')
+      IF %FFFF - d < v THEN
+        IF noext = 0 THEN
+          scanerr(240)
         ELSE
-          p71B6(%0A)
+          scanerr(10)
         FI
       FI
-      x7B12 := v2 + v1
+      tokval := v + d
     OD
-    p71D6
-  END p720E
+    chkdelim
+  END decimal
 
-  p72CA PROCEDURE RETURNS (r1 BYTE, r2 BYTE)
+  ! The value of a hexadecimal digit. !
+  digit PROCEDURE RETURNS (v BYTE, bad BYTE)
   ENTRY
-    p4CD2
-    r2 := 0
-    IF x7B1C[x7B16] = 8 THEN
-      r1 := x7B16 - %30
+    empty3
+    bad := 0
+    IF cclass[ch] = 8 THEN
+      v := ch - '0'
     ELSE
-      IF x7B1C[x7B16] = 6 THEN
-        r1 := x7B16 AND %4F - %37
+      IF cclass[ch] = 6 THEN
+        v := ch AND %4F - %37
       ELSE
-        r2 := 1
+        bad := 1
       FI
     FI
-  END p72CA
+  END digit
 
-  p7324 PROCEDURE
+  hexnum PROCEDURE
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    d BYTE
+    bad BYTE
   ENTRY
-    p4CD2
-    x7B10 := 2
-    p5802
-    v1, v1b := p72CA
-    IF v1b = 1 THEN
-      p71B6(%0D)
+    empty3
+    tok := NUMBER
+    nextch
+    d, bad := digit
+    IF bad = 1 THEN
+      scanerr(13)
     ELSE
-      x7B12 := WORD v1
+      tokval := WORD d
       DO
-        p5802
-        v1, v1b := p72CA
-        IF v1b = 1 THEN EXIT FI
-        IF x7B12 > %0FFF THEN
-          IF x6557 = 0 THEN
-            p71B6(%F0)
+        nextch
+        d, bad := digit
+        IF bad = 1 THEN EXIT FI
+        IF tokval > %0FFF THEN
+          IF noext = 0 THEN
+            scanerr(240)
           ELSE
-            p71B6(%10)
+            scanerr(16)
           FI
-          x7B12 := 0
+          tokval := 0
         FI
-        x7B12 := x7B12 * %10 + WORD v1
+        tokval := tokval * %10 + WORD d
       OD
     FI
-    p71D6
-  END p7324
+    chkdelim
+  END hexnum
 
-  p73C8 PROCEDURE RETURNS (r BYTE)
+  ! Whether a + or - has a blank before and none behind it. !
+  signalone PROCEDURE RETURNS (r BYTE)
   ENTRY
-    IF x7B1C[x7B1B] = 4 ANDIF x7B1C[x7B16] <> 4 THEN
+    IF cclass[prevch] = 4 ANDIF cclass[ch] <> 4 THEN
       r := 1
     ELSE
       r := 0
     FI
-  END p73C8
+  END signalone
 
 END scanz

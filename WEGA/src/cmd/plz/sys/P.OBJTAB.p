@@ -1,138 +1,151 @@
-! P.OBJTAB.p: /usr/bin/plzsys 0x6372..0x65ea (PLZ/SYS), its data 0x7818..0x786c. !
+! P.OBJTAB.p: /usr/bin/plzsys 0x6372..0x65ea (PLZ/SYS), its data 0x7818..0x786c: the objects: types, variables,
+  constants, procedures, fields, labels. A type is an object too: link leads to the type it is made of, typ of the
+  last one to its kind (a basic type has its code BBYTE .. in link) !
 
 objtab MODULE
+
+CONSTANT
+  NOBASE := %FF
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p4CD2 PROCEDURE
-  p4CDE PROCEDURE (PB PB WORD)
-  p4E54 PROCEDURE
-  p6C04 PROCEDURE (PB WORD) RETURNS (PB)
-  p7404 PROCEDURE (BYTE)
-  x6594 POBJ
-  x6596 POBJ
-  x6598 POBJ
-  x78F0 PB
-  x78F2 POBJ
+  empty3 PROCEDURE
+  copy PROCEDURE (PB PB WORD)
+  chktable PROCEDURE
+  addptr PROCEDURE (PB WORD) RETURNS (PB)
+  trace PROCEDURE (BYTE)
+  objlast POBJ
+  objmod POBJ
+  objproc POBJ
+  strsave PB
+  objsave POBJ
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.OBJTAB.p%T1.1 11/05/81 10:38:46 - 87wega3.2c.%00'
 
 GLOBAL
-  x784C PB
-  x784E POBJ
-  x7850 POBJ
-  x7852 POBJ
-  x7854 POBJ
-  x7856 POBJ
-  x7858 POBJ
-  x785A POBJ
-  x785C POBJ
-  x785E POBJ
-  x7860 POBJ
-  x7862 POBJ
-  x7864 POBJ
-  x7866 POBJ
-  x7868 POBJ
-  x786A POBJ
+  strlow PB  ! the last name, the names grow down !
+  tbyte POBJ
+  tshort POBJ
+  tword POBJ
+  tint POBJ
+  tlong POBJ
+  tlint POBJ
+  tpointer POBJ
+  tarray POBJ
+  trecord POBJ
+  tproc POBJ
+  tconst POBJ  ! a constant, fits every number !
+  tlabel POBJ
+  taddr POBJ  ! the address of a variable (#v); link its type !
+  tstring POBJ  ! the address of a string !
+  tnil POBJ
 
 GLOBAL
 
-  p6372 PROCEDURE (a1 PB) RETURNS (r PB)
+  ! The name into the table. !
+  addname PROCEDURE (id PB) RETURNS (p PB)
   LOCAL
-    v1 WORD
+    n WORD
   ENTRY
-    p4CD2
-    IF a1 = NIL THEN
-      r := NIL
+    empty3
+    IF id = NIL THEN
+      p := NIL
     ELSE
-      v1 := WORD a1^ + 1
-      x784C := p6C04(x784C, (-v1))
-      p4E54
-      p4CDE(a1, x784C, v1)
-      r := x784C
+      n := WORD id^ + 1
+      strlow := addptr(strlow, (-n))
+      chktable
+      copy(id, strlow, n)
+      p := strlow
     FI
-  END p6372
+  END addname
 
-  p63E0 PROCEDURE (a1 POBJ) RETURNS (r BYTE)
+  ! The code of the kind of a type. !
+  basetype PROCEDURE (t POBJ) RETURNS (b BYTE)
   ENTRY
-    p7404(2)
-    p4CD2
-    IF a1 = NIL ORIF a1 = POBJ 1 THEN
-      r := %FF
+    trace(2)
+    empty3
+    IF t = NIL ORIF t = POBJ 1 THEN
+      b := NOBASE
     ELSE
       DO
-        IF a1^.typ = NIL THEN EXIT FI
-        a1 := a1^.typ
+        IF t^.typ = NIL THEN EXIT FI
+        t := t^.typ
       OD
-      r := BYTE a1^.link
+      b := BYTE t^.link
     FI
-  END p63E0
+  END basetype
 
-  p644C PROCEDURE (a1 POBJ) RETURNS (r POBJ)
+  ! The last object of a chain of types but the kind. !
+  roottype PROCEDURE (t POBJ) RETURNS (o POBJ)
   ENTRY
-    p7404(3)
-    p4CD2
-    r := a1
-    IF r <> NIL ANDIF r^.typ <> NIL THEN
+    trace(3)
+    empty3
+    o := t
+    IF o <> NIL ANDIF o^.typ <> NIL THEN
       DO
-        a1 := r^.typ
-        IF a1^.typ = NIL THEN EXIT FI
-        r := a1
+        t := o^.typ
+        IF t^.typ = NIL THEN EXIT FI
+        o := t
       OD
     FI
-  END p644C
+  END roottype
 
-  p64B4 PROCEDURE (a1 POBJ) RETURNS (r BYTE)
+  ! The size of a type; 0 for structures. !
+  typesize PROCEDURE (t POBJ) RETURNS (r BYTE)
   ENTRY
-    a1 := p644C(a1)
-    IF a1 = NIL THEN
+    t := roottype(t)
+    IF t = NIL THEN
       r := %FF
     ELSE
-      IF a1^.typ = NIL THEN
-        r := BYTE a1^.size
+      IF t^.typ = NIL THEN
+        r := BYTE t^.val
       ELSE
-        r := BYTE a1^.typ^.size
+        r := BYTE t^.typ^.val
       FI
     FI
-  END p64B4
+  END typesize
 
-  p651A PROCEDURE
+  ! The names declared from here on belong to the procedure. !
+  beginproc1 PROCEDURE
   ENTRY
-    p4CD2
-    x6598 := INC x6594
-    x78F0 := x784C
-  END p651A
+    empty3
+    objproc := INC objlast
+    strsave := strlow
+  END beginproc1
 
-  p6548 PROCEDURE
+  ! Behind the heading: what follows is dropped at the end (dropnames, endscope). !
+  beginlocal PROCEDURE
   ENTRY
-    p4CD2
-    x78F2 := x6594
-  END p6548
+    empty3
+    objsave := objlast
+  END beginlocal
 
-  p656C PROCEDURE
+  ! Drops the objects and names of the procedure. !
+  endscope PROCEDURE
   ENTRY
-    p4CD2
-    x6594 := x78F2
-    x6598 := x6596
-    x784C := x78F0
-  END p656C
+    empty3
+    objlast := objsave
+    objproc := objmod
+    strlow := strsave
+  END endscope
 
-  p65A0 PROCEDURE (a1 POBJ)
+  ! The parameters of a procedure lose their names. !
+  noparms PROCEDURE (o POBJ)
   LOCAL
-    v1 POBJ
+    p POBJ
   ENTRY
-    p4CD2
-    v1 := a1^.link
+    empty3
+    p := o^.link
     DO
-      IF v1 = NIL THEN EXIT FI
-      v1^.id := NIL
-      v1 := v1^.link
+      IF p = NIL THEN EXIT FI
+      p^.id := NIL
+      p := p^.link
     OD
-  END p65A0
+  END noparms
 
 END objtab

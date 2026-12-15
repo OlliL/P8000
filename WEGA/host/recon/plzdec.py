@@ -74,6 +74,7 @@ class Sym:
         self.opts = {}
         self.defrec, self.mnotes = [], {}
         self.glob, self.hand = [], set()
+        self.nm, self.vnames, self.vnotes, self.enums, self.sems, self.semf = {}, {}, {}, {}, {}, {}
         self.ext, self.refb, self.extp = {}, {}, {}
         for ln in open(fn):
             ln = ln.split('#@')[0].rstrip()
@@ -90,6 +91,25 @@ class Sym:
                 self.asm.append((int(w[1], 16), int(w[2], 16)))
             elif k == 'hand':           # hand MODULE: its source is written by hand: not written, not compiled
                 self.hand.add(w[1])
+            elif k == 'n':              # n ADDR NAME [P ...] [> R ...] [| L ...] [; TEXT]: names in their order (- none), comment
+                self.names(ln.split(None, 1)[1])
+            elif k == 'v':              # v ADDR NAME [; TEXT]: the name of a variable, its comment
+                a, _, c = ln.split(None, 1)[1].partition(';')
+                a = a.split()
+                self.vnames[int(a[0], 16)] = a[1]
+                if c.strip():
+                    self.vnotes[int(a[0], 16)] = c.strip()
+            elif k == 'enum':           # enum NAME CONST=VALUE ...: constants (a name of its own for CHAR, DEC)
+                for x in w[2:]:
+                    n, v = x.split('=')
+                    self.enums.setdefault(w[1], {})[int(v[1:], 16) if v[0] == '%' else int(v)] = n
+            elif k == 'sem':            # sem ENUM KEY ...: ADDR a variable, PADDR.OFF a frame variable, REC.FIELD a field
+                for x in w[2:]:
+                    a, _, o = x.partition('.')
+                    if a in self.types:
+                        self.semf[(a, o)] = w[1]
+                    else:
+                        self.sems[('f', int(a, 16), int(o, 16)) if o else ('g', int(a, 16))] = w[1]
             elif k == 'glob':           # glob ADDR: used by a module that is not PLZ/SYS
                 self.glob.append((int(w[1], 16), 0))
             elif k == 'ext':            # ext MODULE ADDR TYPE: the type the EXTERNAL declaration of this module gives
@@ -129,6 +149,20 @@ class Sym:
             else:
                 sys.exit('%s: %s' % (fn, ln))
         self.canonall()
+
+    def names(self, s):
+        s, _, c = s.partition(';')
+        s, _, l = s.partition('|')
+        s, _, r = s.partition('>')
+        w = s.split()
+        a = int(w[0], 16)
+        self.nm[a] = (w[2:], r.split(), l.split())
+        if a in self.procs:
+            self.procs[a]['name'] = w[1]
+        else:
+            self.procs[a] = dict(name=w[1], args=None, res=None)
+        if c.strip():
+            self.notes[a] = c.strip()
 
     def canon(self, t):
         """the names of pointer types replaced by what they are (tname gives the name back)"""
@@ -317,6 +351,12 @@ class Prog:
         self.mkvars()
         self.infer()
         self.targets()
+        for a, n in s.vnames.items():
+            if a in self.vars:
+                self.vars[a][0] = n
+            else:
+                print('v %04x %s: no variable' % (a, n))
+        self.semprop()
 
     def order(self):
         return [self.procs[a] for a in sorted(self.procs) if isinstance(self.procs[a], Proc)]
@@ -421,6 +461,7 @@ class Prog:
             if t:
                 self.ty[('f', a, off)] = t
         cons, rels, der, num = [], [], [], []
+        self.cons = cons
         for p in self.order():
             p.walk(cons, rels, der, num)
         # the results of calls whose types are given: what takes them has the same type
@@ -501,6 +542,41 @@ class Prog:
         if k[0] == 'g':
             return 2 if self.vars[k[1]][1] is None else 0
         return 2
+
+    def semprop(self):
+        """the enumerations along assignments, comparisons, calls"""
+        self.sem = dict(self.sym.sems)
+        ch = True
+        while ch:
+            ch = False
+            for a, b, p in self.cons:
+                for x, y in ((a, b), (b, a)):
+                    k = self.key(x, p) if isinstance(x, E) else x
+                    if k is None or k in self.sem or isinstance(x, E) and x.sz != 1:
+                        continue
+                    t = self.semof(y, p) if isinstance(y, E) else self.sem.get(y)
+                    if t:
+                        self.sem[k] = t
+                        ch = True
+
+    def semof(self, e, p):
+        """the enumeration of the value e"""
+        if e.op in ('zx', 'tr'):
+            return self.semof(e.a[0], p)
+        k = self.key(e, p)
+        if k:
+            return self.sem.get(k)
+        if e.op == 'm' and self.sym.semf:
+            b, o, x = self.split(e.a[0])
+            if b.op not in ('ga', 'fa') and not x:
+                t = self.typeof(b, p)
+                if self.isptr(t):
+                    r = self.sym.base(t)[1]
+                    if isinstance(r, str) and not isinstance(self.sym.base(r), str) and self.sym.base(r)[0] == 'rec':
+                        for n, fo, ft in self.sym.fields(r):
+                            if fo == o:
+                                return self.sym.semf.get((r, n))
+        return None
 
     def targets(self):
         """variables for what initialized pointers point to"""
@@ -961,7 +1037,17 @@ class Proc:
                 return o
         return best
 
+    def nth(self, k, i):
+        n = self.g.sym.nm.get(self.addr)
+        return n[k][i] if n and i < len(n[k]) and n[k][i] != '-' else None
+
     def fname(self, off):
+        for k, l in ((0, self.params), (1, self.results)):
+            for i, (o, s) in enumerate(l):
+                if o == off and self.nth(k, i):
+                    return self.nth(k, i)
+        if off in self.locoff and self.nth(2, self.locoff.index(off)):
+            return self.nth(2, self.locoff.index(off))
         n = self.g.sym.locs.get((self.addr, off))
         if n:
             return n[0]
@@ -2005,10 +2091,28 @@ class Proc:
         b = self.g.sym.base(t) if t is not None else None
         return b is not None and not isinstance(b, str) and b[0] == 'ptr'
 
-    def txt(self, e, want=None, prec=0):
+    def cst(self, e, sem):
+        """a constant of the enumeration sem"""
+        v = e.a[0]
+        if sem == 'CHAR' and 32 < v < 127 and v not in (37, 39):
+            return "'%c'" % v
+        if sem == 'CHAR' and v == 32:
+            return "' '"
+        if sem == 'DEC':
+            return str(v)
+        n = self.g.sym.enums.get(sem, {}).get(v)
+        if n:
+            self.used_c.add((n, v))
+        return n
+
+    def txt(self, e, want=None, prec=0, sem=None):
         """the expression as text; want: the type needed"""
         g = self.g
         op = e.op
+        if op == 'c' and sem:
+            n = self.cst(e, sem)
+            if n:
+                return n
         if op == 'c':
             v = e.a[0]
             if want is not None:
@@ -2109,7 +2213,9 @@ class Proc:
                 wt2 = ta
             else:
                 wt2 = None
-            s = '%s %s %s' % (self.txt(a, wt if self.isptr(ta) else None, p), o, self.txt(b, wt if self.isptr(tb) else wt2, p + 1))
+            sm = g.semof(a, self) if op in '+-' else None
+            s = '%s %s %s' % (self.txt(a, wt if self.isptr(ta) else None, p), o,
+                              self.txt(b, wt if self.isptr(tb) else wt2, p + 1, sm if sm == 'CHAR' else None))
             return '(%s)' % s if prec > p else s
         self.err('expression %r' % e)
         return '?' + repr(e).replace(' ', '')
@@ -2160,7 +2266,7 @@ class Proc:
                     l.append('?')
                     continue
                 t = ts[k] if k < len(ts) else None
-                x = self.txt(a, t)
+                x = self.txt(a, t, 0, self.g.sem.get(('f', q.addr, q.params[k][0])) if isinstance(q, Proc) and k < len(q.params) else None)
                 if re.match(r'[-+(]', x) and l:
                     x = x if x[0] == '(' and x.endswith(')') else '(%s)' % x
                     l[-1] += ','
@@ -2184,7 +2290,7 @@ class Proc:
                     ta2 = self.txt(a)
                 return '%s %s %s' % (ta2, REL[cc], self.txt(b, w))
             if b.op == 'c':
-                return '%s %s %s' % (self.txt(a, None, 1), REL[cc], self.txt(b, ta if ta else None, 1))
+                return '%s %s %s' % (self.txt(a, None, 1), REL[cc], self.txt(b, ta if ta else None, 1, g.semof(a, self)))
             if ta is not None and tb is not None and ta != tb:
                 if self.isptr(ta) or self.isptr(tb):
                     if self.isptr(ta) and self.isptr(tb):
@@ -2200,7 +2306,7 @@ class Proc:
         return self.txt(E('m', (a,), sz))
 
     def render(self):
-        self.used_t, self.used_g, self.used_p, self.labs = set(), set(), set(), set()
+        self.used_t, self.used_g, self.used_p, self.labs, self.used_c = set(), set(), set(), set(), set()
         self.lines = []
         self.st(self.merge(self.stmts), 2)
         return self.lines
@@ -2228,7 +2334,15 @@ class Proc:
         return r
 
     def w(self, ind, s):
-        self.lines.append('  ' * ind + s)
+        s = '  ' * ind + s
+        while len(s) > 116:
+            k = max(s.rfind(' ANDIF ', 0, 112), s.rfind(' ORIF ', 0, 112), s.rfind(', ', 0, 112) + 1 if s.count("'") == 0 else 0)
+            if k < 2 * ind + 10:
+                break
+            j = k + (6 if s[k:k + 7] == ' ANDIF ' else 5 if s[k:k + 6] == ' ORIF ' else 0)
+            self.lines.append(s[:j])
+            s = '  ' * ind + '    ' + s[j + 1:]
+        self.lines.append(s)
 
     def st(self, l, ind):
         g = self.g
@@ -2291,7 +2405,7 @@ class Proc:
                 for vals, b in arms:
                     cs = []
                     for x in vals:
-                        cs.append(self.txt(C(x, sz), t))
+                        cs.append(self.txt(C(x, sz), t, 0, g.semof(v, self)))
                     self.w(ind, 'CASE %s THEN' % ' '.join(cs))
                     self.st(b, ind + 1)
                 if els:
@@ -2344,7 +2458,7 @@ class Proc:
             if x.eq(m) and x.f == 'ld' and (a.op in ('ga', 'fa') or x.a[0] is a or x.a[0].op == a.op and x.a[0].a[0] is a.a[0]):
                 self.w(ind, '%s %s= %s' % (lv, v.op, self.txt(y, t)))
                 return
-        self.w(ind, '%s := %s' % (lv, self.txt(v, t)))
+        self.w(ind, '%s := %s' % (lv, self.txt(v, t, 0, g.semof(m, self))))
 
     def heading(self, ext=False):
         sp = self.g.sym.procs.get(self.addr)
@@ -2453,6 +2567,9 @@ class Mod:
             t = g.vtype(a) or {1: 'BYTE', 2: 'WORD', 4: 'LONG'}[g.refs[a].get('sz', 2) or 2]
             ext.append('%s %s' % (g.vars[a][0], sy.tname(t, used_t)))
         out = self.head() + ['%s MODULE' % m['name'].replace('.', '_').lower(), '']
+        uc = sorted(set().union(*[p.used_c for p in self.procs]) if self.procs else [], key=lambda x: (x[1], x[0]))
+        if uc:
+            out += ['CONSTANT'] + ['  %s := %s' % (n, num(v)) for n, v in uc] + ['']
         ts = self.types(used_t)
         if ts:
             out += ['TYPE'] + ['  ' + x for x in ts] + ['']
@@ -2544,7 +2661,14 @@ class Mod:
                 if v[0] == "'":
                     s = re.sub(r'\[\d+ BYTE\]$', '[* BYTE]', s)
                 s += ' := ' + v
-            out.append(('GLOBAL' if a in g.xg else 'INTERNAL', self.wrap(s)))
+            l = self.wrap(s)
+            n = g.sym.vnotes.get(a)
+            if n:
+                if len(l[-1]) + len(n) + 7 <= 116:
+                    l[-1] += '  ! %s !' % n
+                else:
+                    l = [x[2:] for x in para(n, 2)] + l
+            out.append(('GLOBAL' if a in g.xg else 'INTERNAL', l))
             o = a + sz
         return out
 
@@ -2592,6 +2716,8 @@ class Mod:
         d = g.data
         if isinstance(b, str):
             v = int.from_bytes(d[a:a + SIZE[b]], 'big')
+            if b == 'BYTE' and g.sem.get(('g', a)) == 'CHAR' and 32 <= v < 127 and v not in (37, 39):
+                return "'%c'" % v
             if b in ('INTEGER', 'SHORT_INTEGER') and v >> (8 * SIZE[b] - 1):
                 return '-%s' % num((1 << 8 * SIZE[b]) - v)
             return num(v)
@@ -2608,8 +2734,11 @@ class Mod:
         if b[0] == 'arr':
             if sy.base(b[2]) == 'BYTE':
                 raw = d[a:a + b[1]]
-                if all(32 <= c < 127 or c == 13 and k == len(raw) - 1 for k, c in enumerate(raw)) and 2 < len(raw) < 110:
+                if all(32 <= c < 127 or c == 13 or c == 0 and k == len(raw) - 1 for k, c in enumerate(raw)) and 2 < len(raw) < 110 \
+                        and raw.strip(b'\0\r'):
                     return qstr(raw)
+                if g.sem.get(('g', a)) == 'CHAR' or len(raw) == 2 and all(32 < c < 127 for c in raw):
+                    return '[' + ' '.join("'%c'" % c if 32 <= c < 127 and c not in (37, 39) else num(c) for c in raw) + ']'
                 return '[' + blist(raw) + ']'
             es = sy.esize(b[2])
             return '[' + self.lst([self.init(a + k * es, b[2], used_g) for k in range(b[1])]) + ']'

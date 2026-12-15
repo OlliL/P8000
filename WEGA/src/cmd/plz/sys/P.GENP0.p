@@ -1,4 +1,6 @@
-! P.GENP0.p: /usr/bin/plzsys 0x1452..0x1604 (PLZ/SYS), its data 0x019e..0x0228. !
+! P.GENP0.p: /usr/bin/plzsys 0x1452..0x1604 (PLZ/SYS), its data 0x019e..0x0228: store_opc, through which every Z code
+  goes; the last three codes are remembered for the changes of P.GENP2.p to P.GENP4.p (backup takes the last one
+  back). The names pc, file, uflpos, prev_jp, pjqp, lin, stmt0 and stmt_num are those of the trace texts !
 
 genp0 MODULE
 
@@ -6,115 +8,117 @@ TYPE
   PB ^BYTE
 
 EXTERNAL
-  p0C34 PROCEDURE (WORD WORD)
-  p131A PROCEDURE (BYTE)
-  p1680 PROCEDURE (PB)
-  p17BA PROCEDURE
-  p29C8 PROCEDURE (WORD WORD)
-  p4CD2 PROCEDURE
-  p5946 PROCEDURE (WORD WORD)
-  p7404 PROCEDURE (BYTE)
-  p7422 PROCEDURE (PB WORD WORD WORD PB WORD)
-  x010E WORD
-  x0262 PB
-  x0264 WORD
-  x6558 BYTE
-  x71BA PB
+  addline PROCEDURE (WORD WORD)
+  putz PROCEDURE (BYTE)
+  tracegen PROCEDURE (PB)
+  fillufl PROCEDURE
+  fillchain PROCEDURE (WORD WORD)
+  empty3 PROCEDURE
+  delstmt PROCEDURE (WORD WORD)
+  trace PROCEDURE (BYTE)
+  trace6 PROCEDURE (PB WORD WORD WORD PB WORD)
+  stmt_num WORD
+  leftptr PB
+  leftcnt WORD
+  debug BYTE
+  codeptr PB
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GENP0.p%T1.1 11/05/81 10:14:34 - 87wega3.2c.%00'
 
 GLOBAL
-  x01D0 BYTE
-  x01D1 BYTE
-  x01D2 BYTE
-  x01D4 WORD
-  x01D6 WORD
-  x01D8 WORD
-  x01DA WORD
-  x01DC WORD
-  x01DE WORD
-  x01E0 PB
-  x01E2 PB
-  x01E4 PB
-  x01E6 WORD
-  x01E8 WORD
-  x01EA WORD
-  x01EC WORD
-  x01EE BYTE := 1
-  x01F0 WORD
-  x01F2 WORD
-  x01F4 WORD
-  x01F6 WORD
-  x01F8 WORD
-  x01FA WORD
-  x01FC BYTE
-  x01FD BYTE
-  x01FE BYTE
+  opc1 BYTE  ! the last code, the one before, the third last !
+  opc2 BYTE
+  opc3 BYTE
+  rand1 WORD  ! their operands !
+  rand2 WORD
+  rand3 WORD
+  pc1 WORD  ! their positions in the code !
+  pc2 WORD
+  pc3 WORD
+  ptr1 PB  ! their places in the buffer !
+  ptr2 PB
+  ptr3 PB
+  stmt0 WORD  ! the number of the statement whose first code comes (%FFFF none) !
+  lin0 WORD  ! its line !
+  pc WORD
+  leftpc WORD  ! as pc in lhsbuf !
+  file BYTE := 1  ! 1: code goes into codebuf, 0: into lhsbuf !
+  stmt1 WORD  ! the statements that start with the last three codes !
+  stmt2 WORD
+  stmt3 WORD
+  lin1 WORD
+  lin2 WORD
+  lin3 WORD
+  uflpos BYTE  ! the last label has a chain of jumps not yet filled in and is the code 1, 2 or 3 (0: none) !
+  prev_jp BYTE  ! 1 behind a jump: no code is stored !
+  warned BYTE  ! 1: code behind a jump not yet reported !
 
 INTERNAL
-  x01FF ARRAY [* BYTE] := 'STORE_OPC: OPC, RAND:/'
-  x0215 ARRAY [* BYTE] := 'Entering STORE_OPC/'
+  txstore ARRAY [* BYTE] := 'STORE_OPC: OPC, RAND:/'
+  txenter ARRAY [* BYTE] := 'Entering STORE_OPC/'
 
 GLOBAL
 
-  p1452 PROCEDURE (a1 BYTE, a2 WORD)
+  ! Stores a code with its operand for the memory of the last codes; the operand bytes are put by the caller. A label
+    (%37) with a chain of jumps waits (uflpos) until three codes follow. !
+  store_opc PROCEDURE (opc BYTE, rand WORD)
   ENTRY
-    p7404(%F8)
-    p4CD2
-    p7422(#x01FF[0], WORD a1, a2, 0, NIL, 0)
-    p1680(#x0215[0])
-    IF x01FD = 1 ANDIF a1 <> %37 THEN
-      IF x01E6 <> %FFFF THEN
-        p5946(x01E6, x01E8)
-        x010E := x01E6
-        x01E6 := %FFFF
+    trace(%F8)
+    empty3
+    trace6(#txstore[0], WORD opc, rand, 0, NIL, 0)
+    tracegen(#txenter[0])
+    IF prev_jp = 1 ANDIF opc <> %37 THEN
+      IF stmt0 <> %FFFF THEN
+        delstmt(stmt0, lin0)
+        stmt_num := stmt0
+        stmt0 := %FFFF
       FI
     ELSE
-      IF x01FC = 3 THEN
-        p29C8(x01D8, x01DE)
-        x01FC := 0
+      IF uflpos = 3 THEN
+        fillchain(rand3, pc3)
+        uflpos := 0
       ELSE
-        IF x01FC > 0 THEN x01FC += 1 FI
+        IF uflpos > 0 THEN uflpos += 1 FI
       FI
-      IF x01F4 <> %FFFF THEN p0C34(x01F4, x01DE) FI
-      x01E4 := x01E2
-      x01E2 := x01E0
-      x01DE := x01DC
-      x01DC := x01DA
-      IF x01EE = 1 THEN
-        x01E0 := x71BA
-        x01DA := x01EA
+      IF stmt3 <> %FFFF THEN addline(stmt3, pc3) FI
+      ptr3 := ptr2
+      ptr2 := ptr1
+      pc3 := pc2
+      pc2 := pc1
+      IF file = 1 THEN
+        ptr1 := codeptr
+        pc1 := pc
       ELSE
-        x01E0 := x0262
-        x01DA := x01EC
-        x0264 += 1
+        ptr1 := leftptr
+        pc1 := leftpc
+        leftcnt += 1
       FI
-      x01D2 := x01D1
-      x01D1 := x01D0
-      x01D0 := a1
-      x01D8 := x01D6
-      x01D6 := x01D4
-      x01D4 := a2
-      IF x6558 = 1 THEN
-        x01F4 := x01F2
-        x01F2 := x01F0
-        x01FA := x01F8
-        x01F8 := x01F6
-        IF x01EE = 0 ORIF x01D0 = %37 THEN
-          x01F0 := %FFFF
+      opc3 := opc2
+      opc2 := opc1
+      opc1 := opc
+      rand3 := rand2
+      rand2 := rand1
+      rand1 := rand
+      IF debug = 1 THEN
+        stmt3 := stmt2
+        stmt2 := stmt1
+        lin3 := lin2
+        lin2 := lin1
+        IF file = 0 ORIF opc1 = %37 THEN
+          stmt1 := %FFFF
         ELSE
-          x01F0 := x01E6
-          x01E6 := %FFFF
-          x01F6 := x01E8
+          stmt1 := stmt0
+          stmt0 := %FFFF
+          lin1 := lin0
         FI
       FI
-      p131A(a1)
-      IF a1 = %37 ANDIF a2 <> 0 THEN
-        p17BA
-        x01FC := 1
+      putz(opc)
+      IF opc = %37 ANDIF rand <> 0 THEN
+        fillufl
+        uflpos := 1
       FI
     FI
-  END p1452
+  END store_opc
 
 END genp0

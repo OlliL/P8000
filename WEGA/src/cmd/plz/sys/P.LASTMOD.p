@@ -1,4 +1,5 @@
-! P.LASTMOD.p: /usr/bin/plzsys 0x59a2..0x59a2 (PLZ/SYS), its data 0x7184..0x760c. !
+! P.LASTMOD.p: /usr/bin/plzsys 0x59a2..0x59a2 (PLZ/SYS), its data 0x7184..0x760c: the buffers for the code (data only)
+  !
 
 lastmod MODULE
 
@@ -10,15 +11,15 @@ INTERNAL
   y71B8 ARRAY [2 BYTE]
 
 GLOBAL
-  x71BA PB
-  x71BC PB
-  x71BE ARRAY [99 BYTE]
+  codeptr PB  ! the next place in codebuf; afterwards (P.PARD5.p, P.PARD6.p) in the list of initial values !
+  casestk PB  ! the stack of the CASE values, from the end of codebuf down !
+  lhsbuf ARRAY [99 BYTE]  ! the code of the left side of an assignment !
 
 INTERNAL
-  x7221 BYTE
+  lhslast BYTE
 
 GLOBAL
-  x7222 ARRAY [1000 BYTE]
-  x760A BYTE
+  codebuf ARRAY [1000 BYTE]  ! the code of a procedure from 1 !
+  codeend BYTE
 
 END lastmod

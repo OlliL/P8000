@@ -1,204 +1,224 @@
-! P.PARP3.p: /usr/bin/plzsys 0xb434..0xb848 (PLZ/SYS), its data 0x856a..0x85b8. !
+! P.PARP3.p: /usr/bin/plzsys 0xb434..0xb848 (PLZ/SYS), its data 0x856a..0x85b8: one statement; expressions: sum, term,
+  conditions. An expression returns its type (POBJ 1: a condition) and chains of jumps: jtrue, jfalse, last the jump
+  of the last relation !
 
 parp3 MODULE
+
+CONSTANT
+  IDENT := 1
+  KIF := %28
+  KFI := %29
+  KDO := %2A
+  KOD := %2B
+  KEXIT := %4E
+  KORIF := %53
+  KANDIF := %62
+  KREPEAT := %71
+  KRETURN := %72
+  NONE := %FF
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p0CCE PROCEDURE (WORD)
-  p24BA PROCEDURE (BYTE POBJ POBJ POBJ) RETURNS (POBJ)
-  p2CB0 PROCEDURE (WORD WORD) RETURNS (WORD)
-  p2FD8 PROCEDURE (WORD)
-  p313C PROCEDURE (WORD)
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p6C9A PROCEDURE (PB PB BYTE) RETURNS (BYTE)
-  p6ED6 PROCEDURE
-  p7404 PROCEDURE (BYTE)
-  p7BB8 PROCEDURE
-  p7C56 PROCEDURE RETURNS (BYTE)
-  p7CBE PROCEDURE RETURNS (BYTE)
-  pAD3A PROCEDURE
-  pADBE PROCEDURE
-  pADE8 PROCEDURE
-  pAE6C PROCEDURE
-  pAF92 PROCEDURE
-  pB268 PROCEDURE
-  pC2C6 PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
-  pC61C PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
-  x0674 WORD
-  x7862 POBJ
-  x7B10 BYTE
-  x7B14 PB
-  x8510 WORD
+  newstmt PROCEDURE (WORD)
+  binary PROCEDURE (BYTE POBJ POBJ POBJ) RETURNS (POBJ)
+  joinchain PROCEDURE (WORD WORD) RETURNS (WORD)
+  negjump PROCEDURE (WORD)
+  setlabel PROCEDURE (WORD)
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  same PROCEDURE (PB PB BYTE) RETURNS (BYTE)
+  next PROCEDURE
+  trace PROCEDURE (BYTE)
+  skipstmt PROCEDURE
+  addop PROCEDURE RETURNS (BYTE)
+  mulop PROCEDURE RETURNS (BYTE)
+  exitstmt PROCEDURE
+  returnstmt PROCEDURE
+  repeatstmt PROCEDURE
+  dostmt PROCEDURE
+  idstmt PROCEDURE
+  ifstmt PROCEDURE
+  factor PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
+  relation PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
+  nerrors WORD
+  tconst POBJ
+  tok BYTE
+  ident PB
+  loopstart WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.PARP3.p%T1.1 11/05/81 11:31:33 - 87wega3.2c.%00'
 
 GLOBAL
 
-  pB434 PROCEDURE
+  statement PROCEDURE
   ENTRY
-    p7404(%47)
-    p4CD2
-    p0CCE(0)
-    IF x7B10
-    CASE 1 THEN
-      pAF92
-    CASE %28 THEN
-      p6ED6
-      pB268
-    CASE %2A THEN
-      p6ED6
-      pAE6C
-    CASE %72 THEN
-      p6ED6
-      pADBE
-    CASE %4E THEN
-      p6ED6
-      IF x8510 = %FFFF THEN
-        p4AE0(%17)
+    trace(%47)
+    empty3
+    newstmt(0)
+    IF tok
+    CASE IDENT THEN
+      idstmt
+    CASE KIF THEN
+      next
+      ifstmt
+    CASE KDO THEN
+      next
+      dostmt
+    CASE KRETURN THEN
+      next
+      returnstmt
+    CASE KEXIT THEN
+      next
+      IF loopstart = %FFFF THEN
+        errorp(23)
       ELSE
-        pAD3A
+        exitstmt
       FI
-    CASE %71 THEN
-      p6ED6
-      IF x8510 = %FFFF THEN
-        p4AE0(%16)
+    CASE KREPEAT THEN
+      next
+      IF loopstart = %FFFF THEN
+        errorp(22)
       ELSE
-        pADE8
+        repeatstmt
       FI
-    CASE %29 THEN
-      p4ABA(%1E)
-      p6ED6
-    CASE %2B THEN
-      p4ABA(%14)
-      p6ED6
+    CASE KFI THEN
+      error(30)
+      next
+    CASE KOD THEN
+      error(20)
+      next
     ELSE
-      p4ABA(%5A)
-      p7BB8
+      error(90)
+      skipstmt
     FI
-  END pB434
+  END statement
 
-  pB4EE PROCEDURE (a1 POBJ) RETURNS (r POBJ)
+  ! The field of the current identifier. !
+  findfield PROCEDURE (o POBJ) RETURNS (f POBJ)
   ENTRY
-    p7404(%48)
-    p4CD2
+    trace(%48)
+    empty3
     DO
-      IF a1 = NIL ORIF p6C9A(x7B14, a1^.id, 0) = 1 THEN EXIT FI
-      a1 := a1^.link
+      IF o = NIL ORIF same(ident, o^.id, 0) = 1 THEN EXIT FI
+      o := o^.link
     OD
-    r := a1
-  END pB4EE
+    f := o
+  END findfield
 
 INTERNAL
 
-  pB550 PROCEDURE (a1 POBJ) RETURNS (r1 POBJ, r2 WORD, r3 WORD, r4 WORD)
+  ! factor { * / AND MOD factor }; want the type that a constant gets. !
+  term PROCEDURE (want POBJ) RETURNS (t POBJ, jtrue WORD, jfalse WORD, last WORD)
   LOCAL
-    v1 BYTE
-    v2 POBJ
-    v3 WORD
+    op BYTE
+    t2 POBJ
+    nerr WORD
   ENTRY
-    p7404(%49)
-    p4CD2
-    r1, r2, r3, r4 := pC2C6(a1)
-    IF r1 <> NIL THEN
+    trace(%49)
+    empty3
+    t, jtrue, jfalse, last := factor(want)
+    IF t <> NIL THEN
       DO
-        v1 := p7CBE
-        IF v1 = %FF THEN EXIT FI
-        v3 := x0674
-        IF r1 <> x7862 THEN a1 := r1 FI
-        v2, r2, r3, r4 := pC2C6(a1)
-        IF v3 = x0674 THEN
-          IF v2 = NIL THEN
-            p4AE0(%6E)
+        op := mulop
+        IF op = NONE THEN EXIT FI
+        nerr := nerrors
+        IF t <> tconst THEN want := t FI
+        t2, jtrue, jfalse, last := factor(want)
+        IF nerr = nerrors THEN
+          IF t2 = NIL THEN
+            errorp(110)
           ELSE
-            r1 := p24BA(v1, r1, v2, a1)
+            t := binary(op, t, t2, want)
           FI
         FI
       OD
     FI
-  END pB550
+  END term
 
 GLOBAL
 
-  pB618 PROCEDURE (a1 POBJ) RETURNS (r1 POBJ, r2 WORD, r3 WORD, r4 WORD)
+  ! term { + - OR XOR term } !
+  expr PROCEDURE (want POBJ) RETURNS (t POBJ, jtrue WORD, jfalse WORD, last WORD)
   LOCAL
-    v1 BYTE
-    v2 POBJ
-    v3 WORD
+    op BYTE
+    t2 POBJ
+    nerr WORD
   ENTRY
-    p7404(%4A)
-    p4CD2
-    r1, r2, r3, r4 := pB550(a1)
-    IF r1 <> NIL THEN
+    trace(%4A)
+    empty3
+    t, jtrue, jfalse, last := term(want)
+    IF t <> NIL THEN
       DO
-        v1 := p7C56
-        IF v1 = %FF THEN EXIT FI
-        v3 := x0674
-        IF r1 <> x7862 THEN a1 := r1 FI
-        v2, r2, r3, r4 := pB550(a1)
-        IF v3 = x0674 THEN
-          IF v2 = NIL THEN
-            p4AE0(%6E)
+        op := addop
+        IF op = NONE THEN EXIT FI
+        nerr := nerrors
+        IF t <> tconst THEN want := t FI
+        t2, jtrue, jfalse, last := term(want)
+        IF nerr = nerrors THEN
+          IF t2 = NIL THEN
+            errorp(110)
           ELSE
-            r1 := p24BA(v1, r1, v2, a1)
+            t := binary(op, t, t2, want)
           FI
         FI
       OD
     FI
-  END pB618
+  END expr
 
 INTERNAL
 
-  pB6E0 PROCEDURE (a1 POBJ) RETURNS (r1 POBJ, r2 WORD, r3 WORD, r4 WORD)
+  ! relation { ANDIF relation } !
+  andcond PROCEDURE (want POBJ) RETURNS (t POBJ, jtrue WORD, jfalse WORD, last WORD)
   LOCAL
-    v1 WORD
+    j WORD
   ENTRY
-    p7404(%4B)
-    p4CD2
-    r3 := 0
-    r1, r2, v1, r4 := pC61C(a1)
-    IF r1 = POBJ 1 THEN
+    trace(%4B)
+    empty3
+    jfalse := 0
+    t, jtrue, j, last := relation(want)
+    IF t = POBJ 1 THEN
       DO
-        r3 := p2CB0(r3, v1)
-        IF x7B10 <> %62 THEN EXIT FI
-        r3 := p2CB0(r3, r4)
-        p6ED6
-        p313C(r2)
-        r1, r2, v1, r4 := pC61C(a1)
-        IF r1 <> POBJ 1 THEN p4AE0(%6F) FI
+        jfalse := joinchain(jfalse, j)
+        IF tok <> KANDIF THEN EXIT FI
+        jfalse := joinchain(jfalse, last)
+        next
+        setlabel(jtrue)
+        t, jtrue, j, last := relation(want)
+        IF t <> POBJ 1 THEN errorp(111) FI
       OD
-      p2FD8(r4)
+      negjump(last)
     FI
-  END pB6E0
+  END andcond
 
 GLOBAL
 
-  pB794 PROCEDURE (a1 POBJ) RETURNS (r1 POBJ, r2 WORD, r3 WORD, r4 WORD)
+  ! andcond { ORIF andcond } !
+  orcond PROCEDURE (want POBJ) RETURNS (t POBJ, jtrue WORD, jfalse WORD, last WORD)
   LOCAL
-    v1 WORD
+    j WORD
   ENTRY
-    p7404(%4C)
-    p4CD2
-    r2 := 0
-    r1, v1, r3, r4 := pB6E0(a1)
-    IF r1 = POBJ 1 THEN
+    trace(%4C)
+    empty3
+    jtrue := 0
+    t, j, jfalse, last := andcond(want)
+    IF t = POBJ 1 THEN
       DO
-        r2 := p2CB0(r2, v1)
-        IF x7B10 <> %53 THEN EXIT FI
-        r2 := p2CB0(r2, r4)
-        p6ED6
-        p313C(r3)
-        r1, v1, r3, r4 := pB6E0(a1)
-        IF r1 <> POBJ 1 THEN p4AE0(%6F) FI
+        jtrue := joinchain(jtrue, j)
+        IF tok <> KORIF THEN EXIT FI
+        jtrue := joinchain(jtrue, last)
+        next
+        setlabel(jfalse)
+        t, j, jfalse, last := andcond(want)
+        IF t <> POBJ 1 THEN errorp(111) FI
       OD
-      p2FD8(r4)
+      negjump(last)
     FI
-  END pB794
+  END orcond
 
 END parp3

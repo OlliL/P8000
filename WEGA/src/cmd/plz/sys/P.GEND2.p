@@ -1,515 +1,556 @@
-! P.GEND2.p: /usr/bin/plzsys 0x0838..0x1452 (PLZ/SYS), its data 0x00dc..0x019e. !
+! P.GEND2.p: /usr/bin/plzsys 0x0838..0x1452 (PLZ/SYS), its data 0x00dc..0x019e: the end of the Z code file, the
+  records for the debugger (types, names, line numbers) and the emission of code bytes into codebuf !
 
 gend2 MODULE
+
+CONSTANT
+  OGLOBAL := 0
+  U80 := 0
+  BBYTE := 1
+  OINTERN := 1
+  U8000S := 1
+  OEXTERN := 2
+  OPARM := 4
+  BINT := 5
+  OLOCAL := 6
+  BPTR := 7
+  ORESULT := 7
+  BARRAY := 8
+  OCONST := 8
+  BRECORD := 9
+  BPROC := %0A
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p0030 PROCEDURE
-  p0056 PROCEDURE (BYTE)
-  p0086 PROCEDURE (WORD)
-  p00AC PROCEDURE
-  p0314 PROCEDURE
-  p05D4 PROCEDURE (WORD)
-  p4AE0 PROCEDURE (BYTE)
-  p4C86 PROCEDURE
-  p4CD2 PROCEDURE
-  p545A PROCEDURE (BYTE PB WORD)
-  p54DE PROCEDURE (WORD)
-  p5508 PROCEDURE (BYTE BYTE)
-  p58E8 PROCEDURE (WORD WORD)
-  p5946 PROCEDURE (WORD WORD)
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p644C PROCEDURE (POBJ) RETURNS (POBJ)
-  p6A40 PROCEDURE (BYTE PB)
-  p6C32 PROCEDURE (PB PB) RETURNS (WORD)
-  p7404 PROCEDURE (BYTE)
-  pA630 PROCEDURE
-  x0068 BYTE
-  x0069 BYTE
-  x006A BYTE
-  x006B BYTE
-  x0086 WORD
-  x0088 WORD
-  x008A WORD
-  x008C WORD
-  x01E6 WORD
-  x01E8 WORD
-  x01EA WORD
-  x01EC WORD
-  x01EE BYTE
-  x01FD BYTE
-  x01FE BYTE
-  x0262 PB
-  x0674 WORD
-  x6554 BYTE
-  x6558 BYTE
-  x6559 BYTE
-  x655A BYTE
-  x6592 POBJ
-  x6E33 BYTE
-  x6E37 BYTE
-  x6E38 BYTE
-  x6ED6 WORD
-  x71BA PB
-  x71BC PB
-  x71BE ARRAY [99 BYTE]
-  x7222 ARRAY [1000 BYTE]
-  x7684 WORD
-  x81F0 WORD
-  x84DA WORD
+  recinit PROCEDURE
+  putb PROCEDURE (BYTE)
+  putw PROCEDURE (WORD)
+  putrec PROCEDURE
+  flushrun PROCEDURE
+  dataspace PROCEDURE (WORD)
+  errorp PROCEDURE (BYTE)
+  empty1 PROCEDURE
+  empty3 PROCEDURE
+  put PROCEDURE (BYTE PB WORD)
+  seekz PROCEDURE (WORD)
+  copytmp PROCEDURE (BYTE BYTE)
+  addstmt PROCEDURE (WORD WORD)
+  delstmt PROCEDURE (WORD WORD)
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  roottype PROCEDURE (POBJ) RETURNS (POBJ)
+  putdec PROCEDURE (BYTE PB)
+  subptr PROCEDURE (PB PB) RETURNS (WORD)
+  trace PROCEDURE (BYTE)
+  putproctab PROCEDURE
+  rcglobal BYTE
+  rcextern BYTE
+  rcintern BYTE
+  rcdebug BYTE
+  lenpos WORD
+  tabpos WORD
+  datlpos WORD
+  codlpos WORD
+  stmt0 WORD
+  lin0 WORD
+  pc WORD
+  leftpc WORD
+  file BYTE
+  prev_jp BYTE
+  warned BYTE
+  leftptr PB
+  nerrors WORD
+  machine BYTE
+  debug BYTE
+  debugcon BYTE
+  tracing BYTE
+  objfirst POBJ
+  lumsg BYTE
+  luz BYTE
+  lutmp BYTE
+  lineno WORD
+  codeptr PB
+  casestk PB
+  lhsbuf ARRAY [99 BYTE]
+  codebuf ARRAY [1000 BYTE]
+  codesize WORD
+  datasize WORD
+  proctabsize WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GEND2.p%T1.1 11/05/81 10:12:52 - 87wega3.2c.%00'
 
 GLOBAL
-  x010E WORD := 1
+  stmt_num WORD := 1  ! the number of the next statement !
 
 INTERNAL
-  x0110 ARRAY [7 WORD] := [0 2 6 %0A 4 8 %0C]
-  x011E BYTE
-  x011F BYTE
-  x0120 WORD
-  x0122 WORD
-  x0124 ARRAY [2 BYTE]
-  x0126 WORD
-  x0128 BYTE
-  x0129 BYTE := 7
-  x012A WORD
-  x012C WORD
-  x012E ARRAY [2 BYTE] := [%52 0]
-  x0130 ARRAY [10 ARRAY [2 WORD]]
-  x0158 BYTE
+  basecode ARRAY [7 WORD] := [0 2 6 %0A 4 8 %0C]  ! the debugger codes of the types BBYTE .. BLINT !
+  tyrec BYTE  ! the record of a type (puttype): its code !
+  tylen BYTE  ! its length !
+  tynum WORD  ! the number of the type !
+  tyval WORD
+  tyclass ARRAY [2 BYTE]
+  tytype WORD
+  lnrec BYTE  ! the record of line numbers (putline) !
+  lnlen BYTE := 7
+  lnone WORD
+  lnzero WORD
+  lntag ARRAY [2 BYTE] := [%52 0]
+  lines ARRAY [10 ARRAY [2 WORD]]  ! from 1: position and statement !
+  nlines BYTE
   y0159 ARRAY [1 BYTE]
-  x015A BYTE
-  x015B BYTE
-  x015C WORD
-  x015E WORD
-  x0160 ARRAY [2 BYTE]
-  x0162 WORD
-  x0164 PB := PB #x015C
-  x0166 BYTE
-  x0167 BYTE
-  x0168 WORD
-  x016A BYTE := %5F
-  x016B BYTE := %5F
+  nmrec BYTE  ! the record of a name (putsym): its code !
+  nmlen BYTE  ! its length !
+  nmsect WORD  ! its section !
+  nmval WORD  ! its value !
+  nmclass ARRAY [2 BYTE]
+  nmtype WORD  ! the code of its type !
+  nmsectp PB := PB #nmsect  ! the first byte of nmsect !
+  exrec BYTE  ! the record of an EXTERNAL name !
+  exlen BYTE
+  extype WORD
+  underex BYTE := '_'  ! the _ before an external name !
+  undersy BYTE := '_'  ! the _ before a name of a section !
 
 GLOBAL
 
-  p0838 PROCEDURE
+  ! The end record, the code on an even address before it. !
+  endmodule PROCEDURE
   ENTRY
-    p4CD2
-    IF x6554 = 0 THEN
-      p0314
-      p0056(%FF)
+    empty3
+    IF machine = U80 THEN
+      flushrun
+      putb(%FF)
     ELSE
-      IF x81F0 AND 1 <> 0 THEN
-        p05D4(1)
-        x81F0 += 1
+      IF datasize AND 1 <> 0 THEN
+        dataspace(1)
+        datasize += 1
       FI
-      p0314
-      p0056(%0F)
-      p0056(1)
+      flushrun
+      putb(%0F)
+      putb(1)
     FI
-    p00AC
-  END p0838
+    putrec
+  END endmodule
 
 INTERNAL
 
-  p089A PROCEDURE
+  ! The end of the data: rounds codesize up to an even number. !
+  enddata PROCEDURE
   ENTRY
-    p4CD2
-    p0314
-    IF x6554 = 0 THEN
-      p0086(%3BFF)
+    empty3
+    flushrun
+    IF machine = U80 THEN
+      putw(%3BFF)
     ELSE
-      IF x7684 AND 1 <> 0 THEN
-        p0056(%20)
-        p0056(%39)
-        x7684 += 1
+      IF codesize AND 1 <> 0 THEN
+        putb(%20)
+        putb(%39)
+        codesize += 1
       FI
-      p0056(3)
+      putb(3)
     FI
-    p00AC
-  END p089A
+    putrec
+  END enddata
 
-  p08FA PROCEDURE (a1 WORD, a2 WORD)
+  ! Writes w at the position pos of the file. !
+  patch PROCEDURE (pos WORD, w WORD)
   ENTRY
-    p54DE(a1)
-    p0030
-    p0086(a2)
-    p00AC
-  END p08FA
+    seekz(pos)
+    recinit
+    putw(w)
+    putrec
+  END patch
 
 GLOBAL
 
-  p0922 PROCEDURE (a1 WORD, a2 WORD) RETURNS (r BYTE)
+  ! Whether a + b exceeds a word. !
+  overflow PROCEDURE (a WORD, b WORD) RETURNS (r BYTE)
   ENTRY
-    IF a1 + a2 < a1 THEN
+    IF a + b < a THEN
       r := 1
     ELSE
       r := 0
     FI
-  END p0922
+  END overflow
 
-  p0960 PROCEDURE
+  ! The procedure table, the code from the temporary file, then the sizes in the head. !
+  finish PROCEDURE
   ENTRY
-    p4CD2
-    p4C86
-    pA630
-    p5508(x6E37, x6E38)
-    p089A
-    x7684 += x84DA
-    IF x6554 = 0 THEN
-      p54DE(3)
-      p0086(x81F0)
-      p0086(x7684)
-      p0086(x84DA)
-      p00AC
+    empty3
+    empty1
+    putproctab
+    copytmp(luz, lutmp)
+    enddata
+    codesize += proctabsize
+    IF machine = U80 THEN
+      seekz(3)
+      putw(datasize)
+      putw(codesize)
+      putw(proctabsize)
+      putrec
     ELSE
-      IF x6554 = 1 THEN
-        p54DE(x0086 - 2)
-        IF p0922(x81F0, x7684) = 1 THEN
-          p0086(1)
+      IF machine = U8000S THEN
+        seekz(lenpos - 2)
+        IF overflow(datasize, codesize) = 1 THEN
+          putw(1)
         ELSE
-          p0086(0)
+          putw(0)
         FI
       ELSE
-        p54DE(x0086)
+        seekz(lenpos)
       FI
-      p0086(x81F0 + x7684)
-      p00AC
-      p08FA(x0088, x84DA)
-      p08FA(x008A, x81F0)
-      p08FA(x008C, x7684)
+      putw(datasize + codesize)
+      putrec
+      patch(tabpos, proctabsize)
+      patch(datlpos, datasize)
+      patch(codlpos, codesize)
     FI
-  END p0960
+  END finish
 
 INTERNAL
 
-  p0A40 PROCEDURE
+  ! The head of a line number record. !
+  putlines PROCEDURE
   ENTRY
-    p545A(x6E37, #x0128, 1)
-    p545A(x6E37, #x0129, 1)
-    p545A(x6E37, PB #x012A, 2)
-    p545A(x6E37, PB #x012C, 2)
-    p545A(x6E37, #x012E[0], 1)
-  END p0A40
+    put(luz, #lnrec, 1)
+    put(luz, #lnlen, 1)
+    put(luz, PB #lnone, 2)
+    put(luz, PB #lnzero, 2)
+    put(luz, #lntag[0], 1)
+  END putlines
 
-  p0A92 PROCEDURE
+  ! The record of a type. !
+  puttype PROCEDURE
   ENTRY
-    p545A(x6E37, #x011E, 1)
-    p545A(x6E37, #x011F, 1)
-    p545A(x6E37, PB #x0120, 2)
-    p545A(x6E37, PB #x0122, 2)
-    p545A(x6E37, #x0124[0], 1)
-    p545A(x6E37, PB #x0126, 2)
-  END p0A92
+    put(luz, #tyrec, 1)
+    put(luz, #tylen, 1)
+    put(luz, PB #tynum, 2)
+    put(luz, PB #tyval, 2)
+    put(luz, #tyclass[0], 1)
+    put(luz, PB #tytype, 2)
+  END puttype
 
-  p0AF2 PROCEDURE
+  ! The lines of a line number record. !
+  putlntab PROCEDURE
   ENTRY
-    p545A(x6E37, PB #x0130[1][0], 4 * WORD x0158)
-  END p0AF2
+    put(luz, PB #lines[1][0], 4 * WORD nlines)
+  END putlntab
 
-  p0B16 PROCEDURE
+  ! The record of a name. !
+  putsym PROCEDURE
   ENTRY
-    p545A(x6E37, #x015A, 1)
-    p545A(x6E37, #x015B, 1)
-    p545A(x6E37, PB #x015C, 2)
-    p545A(x6E37, PB #x015E, 2)
-    p545A(x6E37, #x0160[0], 1)
-    p545A(x6E37, PB #x0162, 2)
-  END p0B16
+    put(luz, #nmrec, 1)
+    put(luz, #nmlen, 1)
+    put(luz, PB #nmsect, 2)
+    put(luz, PB #nmval, 2)
+    put(luz, #nmclass[0], 1)
+    put(luz, PB #nmtype, 2)
+  END putsym
 
-  p0B76 PROCEDURE
+  ! The record of an external name. !
+  putext PROCEDURE
   ENTRY
-    p545A(x6E37, #x0166, 1)
-    p545A(x6E37, #x0167, 1)
-    p545A(x6E37, PB #x0168, 2)
-  END p0B76
+    put(luz, #exrec, 1)
+    put(luz, #exlen, 1)
+    put(luz, PB #extype, 2)
+  END putext
 
 GLOBAL
 
-  p0BAC PROCEDURE (a1 WORD) RETURNS (r WORD)
+  ! w with its high byte at the lower address (on the U8000 w itself). !
+  msbfirst PROCEDURE (w WORD) RETURNS (r WORD)
   LOCAL
-    v1 PB
+    p PB
   ENTRY
-    v1 := PB #r
-    v1^ := BYTE (a1 / %0100)
-    v1 := INC v1
-    v1^ := BYTE a1
-  END p0BAC
+    p := PB #r
+    p^ := BYTE (w / %0100)
+    p := INC p
+    p^ := BYTE w
+  END msbfirst
 
-  p0BF0 PROCEDURE
+  ! The record codes of the U80 and those of the records. !
+  setcodes PROCEDURE
   ENTRY
-    IF x6554 = 0 THEN
-      x006B := %0D
-      x006A := %0E
-      x0068 := %0F
-      x0069 := %10
+    IF machine = U80 THEN
+      rcdebug := %0D
+      rcintern := %0E
+      rcglobal := %0F
+      rcextern := %10
     FI
-    x011E := x006B
-    x0128 := x006A
-    x0166 := x0069
-  END p0BF0
+    tyrec := rcdebug
+    lnrec := rcintern
+    exrec := rcextern
+  END setcodes
 
-  p0C34 PROCEDURE (a1 WORD, a2 WORD)
+  ! Statement n starts at pc; a full table or the last statement (%8000) writes the record. !
+  addline PROCEDURE (n WORD, pc WORD)
   ENTRY
-    x0158 += 1
-    x0130[x0158][0] := p0BAC(a2 + x7684)
-    IF x0158 >= 9 ORIF a1 AND %8000 <> 0 THEN
-      x012A := p0BAC(1)
-      x0129 := 7 - 2 + 4 * x0158
-      x012E[0] := BYTE (a1 AND %8000 / %0800) + %52
-      p0A40
-      p0AF2
-      x0158 := 0
+    nlines += 1
+    lines[nlines][0] := msbfirst(pc + codesize)
+    IF nlines >= 9 ORIF n AND %8000 <> 0 THEN
+      lnone := msbfirst(1)
+      lnlen := 7 - 2 + 4 * nlines
+      lntag[0] := BYTE (n AND %8000 / %0800) + %52
+      putlines
+      putlntab
+      nlines := 0
     FI
-  END p0C34
+  END addline
 
-  p0CCE PROCEDURE (a1 WORD)
+  ! A new statement gets its number; f %8000: the last one of a procedure. !
+  newstmt PROCEDURE (f WORD)
   ENTRY
-    IF x6558 = 1 THEN
-      IF x01E6 = %FFFF THEN
-        x01E6 := x010E
-        x010E += 1
+    IF debug = 1 THEN
+      IF stmt0 = %FFFF THEN
+        stmt0 := stmt_num
+        stmt_num += 1
       ELSE
-        p5946(x01E6, x01E8)
+        delstmt(stmt0, lin0)
       FI
-      x01E8 := x6ED6
-      p58E8(x01E6, x01E8)
-      x01E6 := x01E6 OR a1
+      lin0 := lineno
+      addstmt(stmt0, lin0)
+      stmt0 := stmt0 OR f
     FI
-  END p0CCE
+  END newstmt
 
 INTERNAL
 
-  p0D32 PROCEDURE (a1 PB) RETURNS (r WORD)
+  ! The number of a type: its place in objtab + 100. !
+  typenum PROCEDURE (t PB) RETURNS (r WORD)
   ENTRY
-    r := p6C32(a1, PB x6592) / %0A + %64
-  END p0D32
+    r := subptr(t, PB objfirst) / %0A + %64
+  END typenum
 
-  p0D70 PROCEDURE (a1 POBJ) RETURNS (r WORD)
+  ! The code of a type for the debugger: a basic type (pointers to them one more) or typenum. !
+  typecode PROCEDURE (t POBJ) RETURNS (r WORD)
   LOCAL
-    v1 BYTE
-    v2 POBJ
+    b BYTE
+    o POBJ
   ENTRY
-    IF a1^.kind = 8 THEN
+    IF t^.kind = OCONST THEN
       r := 0
     ELSE
-      v2 := p644C(a1)
-      r := p0D32(PB v2)
-      v1 := p63E0(v2)
-      IF v1
-      CASE 7 THEN
-        v1 := p63E0(v2^.link)
-        IF v1 >= 1 ANDIF v1 <= 5 THEN r := x0110[v1] + 1 FI
-      CASE %0A THEN
+      o := roottype(t)
+      r := typenum(PB o)
+      b := basetype(o)
+      IF b
+      CASE BPTR THEN
+        b := basetype(o^.link)
+        IF b >= BBYTE ANDIF b <= BINT THEN r := basecode[b] + 1 FI
+      CASE BPROC THEN
         r := %2C
       ELSE
-        IF v1 < 7 THEN r := x0110[v1] FI
+        IF b < BPTR THEN r := basecode[b] FI
       FI
     FI
-  END p0D70
+  END typecode
 
-  p0E2A PROCEDURE (a1 POBJ) RETURNS (r WORD)
+  ! The type of a procedure name: the sizes of its parameters and results. !
+  proctype PROCEDURE (p POBJ) RETURNS (r WORD)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 POBJ
+    nin WORD
+    nout WORD
+    o POBJ
   ENTRY
-    IF p63E0(a1) = %0A THEN
-      v3 := a1^.link
-      v1 := 0
-      v2 := 0
+    IF basetype(p) = BPROC THEN
+      o := p^.link
+      nin := 0
+      nout := 0
       DO
-        IF v3 = NIL THEN EXIT FI
-        IF v3^.kind = 4 THEN
-          v1 += v3^.typ^.size
+        IF o = NIL THEN EXIT FI
+        IF o^.kind = OPARM THEN
+          nin += o^.typ^.val
         ELSE
-          IF v3^.kind = 7 THEN v2 += v3^.typ^.size FI
+          IF o^.kind = ORESULT THEN nout += o^.typ^.val FI
         FI
-        v3 := v3^.link
+        o := o^.link
       OD
-      IF v1 > %7F THEN v1 := %7F FI
-      IF v2 > %7F THEN v2 := %7F FI
-      r := v1 * %80 + %C000 + v2
+      IF nin > %7F THEN nin := %7F FI
+      IF nout > %7F THEN nout := %7F FI
+      r := nin * %80 + %C000 + nout
     ELSE
-      r := p0D70(a1)
+      r := typecode(p)
       IF r > %37 THEN
-        r := a1^.typ^.size
+        r := p^.typ^.val
         IF r > %3FFF THEN r := %3FFF FI
         r += %4000
       FI
     FI
-  END p0E2A
+  END proctype
 
 GLOBAL
 
-  p0F32 PROCEDURE (a1 POBJ, a2 BYTE)
+  ! The records of a type: pointer, record with its fields, array with its dimensions. !
+  dbgtype PROCEDURE (t POBJ, class BYTE)
   LOCAL
-    v1 POBJ
-    v2 WORD
+    dim POBJ
+    w WORD
   ENTRY
-    IF x6558 <> 0 THEN
-      x0120 := p0BAC(p0D32(PB a1))
-      x0124[0] := a2
-      IF p63E0(a1)
-      CASE 7 THEN
-        x0126 := p0D70(a1^.link)
-        IF x0126 > %0C ORIF x0126 AND 1 <> 0 THEN
-          x0126 := p0BAC(x0126)
-          x011F := 7
-          x0124[0] += %41
-          p0A92
+    IF debug <> 0 THEN
+      tynum := msbfirst(typenum(PB t))
+      tyclass[0] := class
+      IF basetype(t)
+      CASE BPTR THEN
+        tytype := typecode(t^.link)
+        IF tytype > %0C ORIF tytype AND 1 <> 0 THEN
+          tytype := msbfirst(tytype)
+          tylen := 7
+          tyclass[0] += %41
+          puttype
         FI
-      CASE 9 THEN
-        x0124[0] += %21
+      CASE BRECORD THEN
+        tyclass[0] += %21
         DO
-          a1 := a1^.link
-          IF a1 = NIL THEN EXIT FI
-          x011F := a1^.id^ + 7
-          x0122 := p0BAC(a1^.size)
-          x0126 := p0BAC(p0D70(a1^.typ))
-          p0A92
-          p545A(x6E37, INC a1^.id, WORD a1^.id^)
+          t := t^.link
+          IF t = NIL THEN EXIT FI
+          tylen := t^.id^ + 7
+          tyval := msbfirst(t^.val)
+          tytype := msbfirst(typecode(t^.typ))
+          puttype
+          put(luz, INC t^.id, WORD t^.id^)
         OD
-      CASE 8 THEN
-        a1 := a1^.link
-        v1 := a1
-        x0124[0] += %31
-        x0122 := p0BAC(v1^.typ^.size)
-        x0126 := p0BAC(p0D70(v1^.typ))
-        x011F := 7
+      CASE BARRAY THEN
+        t := t^.link
+        dim := t
+        tyclass[0] += %31
+        tyval := msbfirst(dim^.typ^.val)
+        tytype := msbfirst(typecode(dim^.typ))
+        tylen := 7
         DO
-          IF v1 = NIL THEN EXIT FI
-          x011F += 2
-          v1 := v1^.link
+          IF dim = NIL THEN EXIT FI
+          tylen += 2
+          dim := dim^.link
         OD
-        p0A92
-        v1 := a1
+        puttype
+        dim := t
         DO
-          IF v1 = NIL THEN EXIT FI
-          v2 := p0BAC(v1^.size)
-          p545A(x6E37, PB #v2, 2)
-          v1 := v1^.link
+          IF dim = NIL THEN EXIT FI
+          w := msbfirst(dim^.val)
+          put(luz, PB #w, 2)
+          dim := dim^.link
         OD
       FI
     FI
-  END p0F32
+  END dbgtype
 
-  p1106 PROCEDURE (a1 POBJ)
+  ! The record of a name, also the EXTERNAL and GLOBAL names the loader needs. !
+  dbgsym PROCEDURE (o POBJ)
   LOCAL
-    v1 PB
-    v2 BYTE
+    id PB
+    under BYTE
   ENTRY
-    p7404(%F7)
-    v2 := 0
-    v1 := a1^.id
-    x015C := 0
-    x015E := a1^.size
-    x0162 := p0D70(a1)
-    x015B := v1^ + 7
-    IF a1^.kind
-    CASE 0 THEN
-      x015A := x0068
-      x0160[0] := 0
-      IF x0162 = %2C THEN x015C := p0BAC(1) FI
-      IF x6554 <> 0 THEN x0162 := p0E2A(a1) FI
-      IF x6554 <> 0 THEN
-        v2 := 1
-        x015B += 1
+    trace(%F7)
+    under := 0
+    id := o^.id
+    nmsect := 0
+    nmval := o^.val
+    nmtype := typecode(o)
+    nmlen := id^ + 7
+    IF o^.kind
+    CASE OGLOBAL THEN
+      nmrec := rcglobal
+      nmclass[0] := 0
+      IF nmtype = %2C THEN nmsect := msbfirst(1) FI
+      IF machine <> U80 THEN nmtype := proctype(o) FI
+      IF machine <> U80 THEN
+        under := 1
+        nmlen += 1
       FI
-    CASE 2 THEN
-      IF x6554 <> 0 THEN x0162 := p0E2A(a1) FI
-      x0168 := p0BAC(x0162)
-      x0167 := v1^ + 2 + 1
-      p0B76
-      p545A(x6E37, #x016A, 1)
-      p545A(x6E37, INC v1, WORD v1^)
+    CASE OEXTERN THEN
+      IF machine <> U80 THEN nmtype := proctype(o) FI
+      extype := msbfirst(nmtype)
+      exlen := id^ + 2 + 1
+      putext
+      put(luz, #underex, 1)
+      put(luz, INC id, WORD id^)
       RETURN
-    CASE 8 THEN
-      IF x6559 = 0 THEN RETURN FI
-      x015A := x006B
-      x0160[0] := 1
+    CASE OCONST THEN
+      IF debugcon = 0 THEN RETURN FI
+      nmrec := rcdebug
+      nmclass[0] := 1
     ELSE
-      IF x6558 = 0 ANDIF x0162 <> %2C THEN RETURN FI
-      x015A := x006B
-      x0160[0] := 2
-      IF a1^.kind
-      CASE 1 THEN
-        x015A := x006A
-        x0160[0] := 1
-        IF x0162 = %2C THEN x015C := p0BAC(1) FI
-      CASE 6 THEN
-        x0164^ := 2
-      CASE 7 THEN
-        x0164^ := 1
-      CASE 4 THEN
+      IF debug = 0 ANDIF nmtype <> %2C THEN RETURN FI
+      nmrec := rcdebug
+      nmclass[0] := 2
+      IF o^.kind
+      CASE OINTERN THEN
+        nmrec := rcintern
+        nmclass[0] := 1
+        IF nmtype = %2C THEN nmsect := msbfirst(1) FI
+      CASE OLOCAL THEN
+        nmsectp^ := 2
+      CASE ORESULT THEN
+        nmsectp^ := 1
+      CASE OPARM THEN
       ELSE
-        p4AE0(%F9)
+        errorp(249)
       FI
     FI
-    x0162 := p0BAC(x0162)
-    x015E := p0BAC(x015E)
-    p0B16
-    IF v2 = 1 THEN p545A(x6E37, #x016B, 1) FI
-    p545A(x6E37, INC v1, WORD v1^)
-  END p1106
+    nmtype := msbfirst(nmtype)
+    nmval := msbfirst(nmval)
+    putsym
+    IF under = 1 THEN put(luz, #undersy, 1) FI
+    put(luz, INC id, WORD id^)
+  END dbgsym
 
-  p131A PROCEDURE (a1 BYTE)
+  ! A byte of Z code: into codebuf, or into lhsbuf while the left side of an assignment is read (file 0); code behind
+    a jump is dropped (warning 8 once). !
+  putz PROCEDURE (b BYTE)
   ENTRY
-    p4CD2
-    IF x655A = 1 THEN p6A40(x6E33, PB (WORD a1)) FI
-    IF x01FD <> 1 THEN
-      x01FE := 1
-      IF x01EE = 0 THEN
-        x0262^ := a1
-        x0262 := INC x0262
-        IF #x71BE[%64] = x0262 THEN
-          p4AE0(%E9)
-          x0262 := #x71BE[0]
+    empty3
+    IF tracing = 1 THEN putdec(lumsg, PB (WORD b)) FI
+    IF prev_jp <> 1 THEN
+      warned := 1
+      IF file = 0 THEN
+        leftptr^ := b
+        leftptr := INC leftptr
+        IF #lhsbuf[%64] = leftptr THEN
+          errorp(233)
+          leftptr := #lhsbuf[0]
         FI
-        x01EC += 1
+        leftpc += 1
       ELSE
-        x71BA^ := a1
-        x71BA := INC x71BA
-        IF x71BA >= x71BC THEN
-          p4AE0(%E8)
-          x71BA := #x7222[1]
+        codeptr^ := b
+        codeptr := INC codeptr
+        IF codeptr >= casestk THEN
+          errorp(232)
+          codeptr := #codebuf[1]
         FI
-        x01EA += 1
+        pc += 1
       FI
     ELSE
-      IF x01FE = 1 THEN
-        IF x0674 = 0 THEN p4AE0(8) FI
-        x01FE := 0
+      IF warned = 1 THEN
+        IF nerrors = 0 THEN errorp(8) FI
+        warned := 0
       FI
     FI
-  END p131A
+  END putz
 
-  p13E0 PROCEDURE (a1 WORD)
+  ! A word of Z code. !
+  putzw PROCEDURE (w WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    hi BYTE
+    lo BYTE
   ENTRY
-    p4CD2
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    p131A(v1)
-    p131A(v1b)
-  END p13E0
+    empty3
+    hi := BYTE (w / %0100)
+    lo := BYTE w
+    putz(hi)
+    putz(lo)
+  END putzw
 
-  p1416 PROCEDURE (a1 WORD)
+  ! A number: below %80 one byte, else two with bit 15. !
+  putzn PROCEDURE (n WORD)
   ENTRY
-    IF a1 < %80 THEN
-      p131A(BYTE a1)
+    IF n < %80 THEN
+      putz(BYTE n)
     ELSE
-      p13E0(a1 OR %8000)
+      putzw(n OR %8000)
     FI
-  END p1416
+  END putzn
 
 END gend2

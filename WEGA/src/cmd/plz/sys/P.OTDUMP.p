@@ -1,109 +1,113 @@
-! P.OTDUMP.p: /usr/bin/plzsys 0x6a40..0x6c32 (PLZ/SYS), its data 0x7926..0x79a6. !
+! P.OTDUMP.p: /usr/bin/plzsys 0x6a40..0x6c32 (PLZ/SYS), its data 0x7926..0x79a6: the dump of the object table
+  (dumping), numbers as text !
 
 otdump MODULE
+
+CONSTANT
+  ODIM := %0B
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p5230 PROCEDURE (WORD PB BYTE BYTE) RETURNS (PB BYTE)
-  p545A PROCEDURE (BYTE PB WORD)
-  p69A4 PROCEDURE (BYTE BYTE)
-  p69C4 PROCEDURE (BYTE PB WORD)
-  p69E6 PROCEDURE (BYTE PB)
-  x655B BYTE
-  x6592 POBJ
-  x6594 POBJ
+  numtext PROCEDURE (WORD PB BYTE BYTE) RETURNS (PB BYTE)
+  put PROCEDURE (BYTE PB WORD)
+  putchr PROCEDURE (BYTE BYTE)
+  putstr PROCEDURE (BYTE PB WORD)
+  puttext PROCEDURE (BYTE PB)
+  dumping BYTE
+  objfirst POBJ
+  objlast POBJ
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.OTDUMP.p%T1.1 11/05/81 10:39:51 - 87wega3.2c.%00'
 
 GLOBAL
-  x7959 BYTE := 4
-  x795A BYTE := %2F
+  numwid BYTE := 4
+  textend BYTE := '/'
 
 INTERNAL
-  x795B ARRAY [* BYTE] := 'GIETiFloCNLSt'
+  kindchar ARRAY [* BYTE] := 'GIETiFloCNLSt'  ! by the kind of an object !
 
 GLOBAL
-  x7968 WORD := %64
+  textmax WORD := %64
 
 INTERNAL
-  x796A ARRAY [18 BYTE]
-  x797C ARRAY [19 BYTE] := [%4F %42 %4A %45 %43 %54 %20 %54 %41 %42 %4C %45 %20 %44 %55 %4D %50 %0D %2F]
-  x798F ARRAY [* BYTE] := 'L=/'
-  x7992 ARRAY [* BYTE] := ' D=/'
-  x7996 ARRAY [* BYTE] := ' C=/'
-  x799A ARRAY [* BYTE] := ' A=/'
-  x799E ARRAY [* BYTE] := ' S=/'
-  x79A2 ARRAY [* BYTE] := ' I=/'
+  numbuf ARRAY [18 BYTE]
+  txdump ARRAY [* BYTE] := 'OBJECT TABLE DUMP%R/'
+  txloc ARRAY [* BYTE] := 'L=/'
+  txtyp ARRAY [* BYTE] := ' D=/'
+  txkind ARRAY [* BYTE] := ' C=/'
+  txval ARRAY [* BYTE] := ' A=/'
+  txlink ARRAY [* BYTE] := ' S=/'
+  txid ARRAY [* BYTE] := ' I=/'
 
 GLOBAL
 
-  p6A40 PROCEDURE (a1 BYTE, a2 PB)
+  putdec PROCEDURE (lu BYTE, n PB)
   LOCAL
-    v1 PB
-    v2 BYTE
+    p PB
+    len BYTE
   ENTRY
-    v1, v2 := p5230(WORD a2, #x796A[0], %0A, x7959)
-    p545A(a1, #x796A[0], WORD v2)
-  END p6A40
+    p, len := numtext(WORD n, #numbuf[0], %0A, numwid)
+    put(lu, #numbuf[0], WORD len)
+  END putdec
 
 INTERNAL
 
-  p6A7C PROCEDURE (a1 BYTE, a2 POBJ)
+  puthex PROCEDURE (lu BYTE, n POBJ)
   LOCAL
-    v1 PB
-    v2 BYTE
+    p PB
+    len BYTE
   ENTRY
-    v1, v2 := p5230(WORD a2, #x796A[0], %10, x7959)
-    p545A(a1, #x796A[0], WORD v2)
-  END p6A7C
+    p, len := numtext(WORD n, #numbuf[0], %10, numwid)
+    put(lu, #numbuf[0], WORD len)
+  END puthex
 
-  p6AB8 PROCEDURE (a1 BYTE, a2 PB)
+  putid PROCEDURE (lu BYTE, p PB)
   LOCAL
-    v1 WORD
+    n WORD
   ENTRY
-    v1 := WORD a2^
-    p69C4(a1, INC a2, v1)
-  END p6AB8
+    n := WORD p^
+    putstr(lu, INC p, n)
+  END putid
 
-  p6AF4 PROCEDURE
+  dumptab PROCEDURE
   LOCAL
-    v1 POBJ
+    o POBJ
   ENTRY
-    IF x655B <> 0 THEN
-      p69E6(5, #x797C[0])
-      v1 := x6592
+    IF dumping <> 0 THEN
+      puttext(5, #txdump[0])
+      o := objfirst
       DO
-        IF v1 > x6594 THEN EXIT FI
-        p69E6(5, #x798F[0])
-        p6A7C(5, v1)
-        p69E6(5, #x7992[0])
-        p6A7C(5, v1^.typ)
-        p69E6(5, #x7996[0])
-        p69A4(5, x795B[v1^.kind])
-        p69E6(5, #x799A[0])
-        p6A7C(5, POBJ v1^.size)
-        p69E6(5, #x799E[0])
-        p6A7C(5, v1^.link)
-        IF v1^.kind <> %0B THEN
-          p69E6(5, #x79A2[0])
-          IF v1^.id <> NIL THEN p6AB8(5, v1^.id) FI
+        IF o > objlast THEN EXIT FI
+        puttext(5, #txloc[0])
+        puthex(5, o)
+        puttext(5, #txtyp[0])
+        puthex(5, o^.typ)
+        puttext(5, #txkind[0])
+        putchr(5, kindchar[o^.kind])
+        puttext(5, #txval[0])
+        puthex(5, POBJ o^.val)
+        puttext(5, #txlink[0])
+        puthex(5, o^.link)
+        IF o^.kind <> ODIM THEN
+          puttext(5, #txid[0])
+          IF o^.id <> NIL THEN putid(5, o^.id) FI
         FI
-        p69A4(5, %0D)
-        v1 := INC v1
+        putchr(5, %0D)
+        o := INC o
       OD
     FI
-  END p6AF4
+  END dumptab
 
 GLOBAL
 
-  p6C04 PROCEDURE (a1 PB, a2 WORD) RETURNS (r PB)
+  addptr PROCEDURE (p PB, n WORD) RETURNS (q PB)
   ENTRY
-    r := PB (WORD a1 + a2)
-  END p6C04
+    q := PB (WORD p + n)
+  END addptr
 
 END otdump

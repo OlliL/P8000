@@ -1,4 +1,5 @@
-! P.inoutu.p: /usr/bin/plzsys 0x5230..0x589c (PLZ/SYS), its data 0x6e00..0x7150. !
+! P.inoutu.p: /usr/bin/plzsys 0x5230..0x589c (PLZ/SYS), its data 0x6e00..0x7150: the files: source, listing, Z code,
+  temporary file, errors; the lines of the listing !
 
 inoutu MODULE
 
@@ -8,13 +9,13 @@ TYPE
   PLINE ^LINE
 
 EXTERNAL
-  p4930 PROCEDURE
-  p4AE0 PROCEDURE (BYTE)
-  p4B3E PROCEDURE (BYTE)
-  p4C86 PROCEDURE
-  p4CD2 PROCEDURE
-  p589C PROCEDURE (PB BYTE) RETURNS (PB)
-  p5A70 PROCEDURE
+  nexterrs PROCEDURE
+  errorp PROCEDURE (BYTE)
+  puterrs PROCEDURE (BYTE)
+  empty1 PROCEDURE
+  empty3 PROCEDURE
+  stars PROCEDURE (PB BYTE) RETURNS (PB)
+  giveup PROCEDURE
   GETSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   PUTSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   OPEN PROCEDURE (BYTE PB BYTE) RETURNS (BYTE)
@@ -24,316 +25,333 @@ EXTERNAL
   BGETSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   BPUTSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   getpid PROCEDURE RETURNS (WORD)
-  x0671 BYTE
-  x0672 BYTE
-  x0674 WORD
-  x0678 BYTE
-  x655A BYTE
-  x655B BYTE
-  x7222 ARRAY [1000 BYTE]
-  x7640 BYTE
-  x7642 WORD
-  x7B16 BYTE
+  iserrp BYTE
+  iswarnp BYTE
+  nerrors WORD
+  newline BYTE
+  tracing BYTE
+  dumping BYTE
+  codebuf ARRAY [1000 BYTE]
+  iorc BYTE
+  iocnt WORD
+  ch BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.inoutu.p%T1.1 11/05/81 10:41:44 - 87wega3.2c.%00'
 
 GLOBAL
-  x6E33 BYTE := 2
+  lumsg BYTE := 2  ! the logical units: messages, the standard output !
 
 INTERNAL
-  x6E34 BYTE := 3
+  lustd BYTE := 3  ! standard error; not opened !
 
 GLOBAL
-  x6E35 BYTE := 4
-  x6E36 BYTE := 5
-  x6E37 BYTE := 6
-  x6E38 BYTE := 7
-  x6E39 BYTE := 8
-  x6E3A WORD := %FFFF
-  x6E3C WORD := %FFFF
+  lusrc BYTE := 4  ! source !
+  lulst BYTE := 5  ! listing !
+  luz BYTE := 6  ! Z code !
+  lutmp BYTE := 7  ! temporary file !
+  luerr BYTE := 8  ! error file !
+  stmtnext WORD := %FFFF  ! the first statement of the line being read, %FFFF none !
+  stmtline WORD := %FFFF  ! of the line before !
 
 INTERNAL
-  x6E3E LINE := [%70 %6C %7A %73 %79 %73 %20 %30 %2E %30 %30 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20
+  line1 LINE := [%70 %6C %7A %73 %79 %73 %20 %30 %2E %30 %30 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20
       %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %0D 0 ...]
 
 GLOBAL
-  x6EC8 PLINE := #x6E3E
+  line PLINE := #line1  ! the line to be printed; the line number and the statement in the first 12 characters !
 
 INTERNAL
-  y6ECA ARRAY [2 BYTE] := [%6E %52]
+  linevers PB := #line1[%14]  ! in the head line: the version !
 
 GLOBAL
-  x6ECC PB := #x6E3E[%0C]
-  x6ECE PB := #x6E3E[7]
+  linetarg PB := #line1[%0C]  ! the target machine !
+  linename PB := #line1[7]  ! the place of the version !
 
 INTERNAL
-  x6ED0 BYTE
+  tostd BYTE  ! 1: errors also on lustd; never set !
 
 GLOBAL
-  x6ED2 WORD := %2A
-  x6ED4 BYTE
-  x6ED6 WORD := 1
-  x6ED8 WORD := %0C
+  linelen WORD := %2A
+  erropt BYTE  ! 1 with -e: errors into a file !
+  lineno WORD := 1
+  nextlen WORD := %0C  ! the length of the line being read: the position of the current character !
 
 INTERNAL
-  x6EDA LINE := [%20 ...]
-  x6F63 BYTE
-  x6F64 BYTE
-  x6F66 PLINE := #x6EDA
-  x6F68 ARRAY [190 BYTE] := [%69 %2F %6F %20 %65 %72 %72 %6F %72 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20
-      %20 %20 %20 %20 %20 %20 %20 %0D %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %20 %0D
-      %73 %74 %61 %6E %64 %61 %72 %64 %20 %6F %75 %74 %70 %75 %74 %20 %20 %20 %20 %0D %73 %74 %61 %6E %64 %61 %72 %64
-      %20 %65 %72 %72 %6F %72 %20 %20 %20 %20 %20 %0D %73 %6F %75 %72 %63 %65 %20 %66 %69 %6C %65 %20 %20 %20 %20 %20
-      %20 %20 %20 %0D %6C %69 %73 %74 %69 %6E %67 %20 %66 %69 %6C %65 %20 %20 %20 %20 %20 %20 %20 %0D %7A %63 %6F %64
-      %65 %20 %66 %69 %6C %65 %20 %20 %20 %20 %20 %20 %20 %20 %20 %0D %74 %65 %6D %70 %6F %72 %61 %72 %79 %20 %66 %69
-      %6C %65 %20 %20 %20 %20 %20 %0D %65 %72 %72 %6F %72 %20 %66 %69 %6C %65 %20 %20 %20 %20 %20 %20 %20 %20 %20 %0D]
-  x7026 ARRAY [9 WORD] := [%6F72 %6F86 %6F9A %6FAE %6FC2 %6FD6 %6FEA %6FFE %7012]
-  x7038 PB := #x6EDA[%0C]
-  x703A ARRAY [256 BYTE]
-  x713A WORD
-  x713C BYTE := %80
-  x713E PB
-  x7140 ARRAY [* BYTE] := '/tmp/p'
-  x7146 ARRAY [10 BYTE] := [%20 %20 %20 %20 %20 %20 %20 %20 %20 0]
+  line2 LINE := [%20 ...]
+  gotcr BYTE  ! the last character was the end of a line !
+  gateof BYTE  ! the end of the file was read !
+  nextline PLINE := #line2  ! the line being read !
+  txioerr ARRAY [* BYTE] := 'i/o error '
+  fnone0 ARRAY [* BYTE] := '                   %R'  ! the names of the files in the order of the logical units !
+  fnone1 ARRAY [* BYTE] := '                   %R'
+  fnstdout ARRAY [* BYTE] := 'standard output    %R'
+  fnstderr ARRAY [* BYTE] := 'standard error     %R'
+  fnsource ARRAY [* BYTE] := 'source file        %R'
+  fnlist ARRAY [* BYTE] := 'listing file       %R'
+  fnz ARRAY [* BYTE] := 'zcode file         %R'
+  fntmp ARRAY [* BYTE] := 'temporary file     %R'
+  fnerr ARRAY [* BYTE] := 'error file         %R'
+  filenames ARRAY [9 PB] := [#fnone0[0] #fnone1[0] #fnstdout[0] #fnstderr[0] #fnsource[0] #fnlist[0] #fnz[0]
+      #fntmp[0] #fnerr[0]]
+  nextptr PB := #line2[%0C]
+  inbuf ARRAY [256 BYTE]
+  incnt WORD
+  inrc BYTE := %80
+  inptr PB
+  tmpname ARRAY [* BYTE] := '/tmp/p'
+  tmpnum ARRAY [* BYTE] := '         %00'
 
 GLOBAL
 
-  p5230 PROCEDURE (a1 WORD, a2 PB, a3 BYTE, a4 BYTE) RETURNS (r1 PB, r2 BYTE)
+  ! The number n as text at p, at least wid characters (blanks before it), stars when it is too long; the character
+    behind it and the length. !
+  numtext PROCEDURE (n WORD, p PB, base BYTE, wid BYTE) RETURNS (q PB, len BYTE)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 PB
-    v4 PB
+    c BYTE
+    b WORD
+    s PB
+    e PB
   ENTRY
-    r2 := 0
-    r1 := a2
-    v2 := WORD a3
-    IF v2 > 1 THEN
+    len := 0
+    q := p
+    b := WORD base
+    IF b > 1 THEN
       DO
-        v1 := BYTE (a1 MOD v2)
-        IF v1 >= %0A THEN
-          v1 += %37
+        c := BYTE (n MOD b)
+        IF c >= %0A THEN
+          c += %37
         ELSE
-          v1 += %30
+          c += %30
         FI
-        r1^ := v1
-        r2 += 1
-        r1 := INC r1
-        a1 := a1 / v2
-        IF a1 = 0 THEN EXIT FI
-        IF a4 <> 0 ANDIF r2 >= a4 THEN
-          r1 := p589C(a2, a4)
+        q^ := c
+        len += 1
+        q := INC q
+        n := n / b
+        IF n = 0 THEN EXIT FI
+        IF wid <> 0 ANDIF len >= wid THEN
+          q := stars(p, wid)
           RETURN
         FI
       OD
       DO
-        IF r2 >= a4 THEN EXIT FI
-        r1^ := %20
-        r1 := INC r1
-        r2 += 1
+        IF len >= wid THEN EXIT FI
+        q^ := %20
+        q := INC q
+        len += 1
       OD
-      v3 := a2
-      v4 := DEC r1
+      s := p
+      e := DEC q
       DO
-        IF v3 >= v4 THEN EXIT FI
-        v1 := v3^
-        v3^ := v4^
-        v4^ := v1
-        v3 := INC v3
-        v4 := DEC v4
+        IF s >= e THEN EXIT FI
+        c := s^
+        s^ := e^
+        e^ := c
+        s := INC s
+        e := DEC e
       OD
     FI
-  END p5230
+  END numtext
 
-  p537A PROCEDURE (a1 BYTE)
+  ! Prints an input or output error (rc of the last operation) and gives up. !
+  chkio PROCEDURE (lu BYTE)
   LOCAL
-    v1 BYTE
+    rc BYTE
     u1 ARRAY [4 BYTE]
   ENTRY
-    IF x7640 <> %80 ANDIF x7640 <> %82 THEN
-      x7642, v1 := PUTSEQ(x6E33, #x6F68[0], %0A)
-      x7642, v1 := PUTSEQ(x6E33, PB x7026[a1], %14)
-      IF x7640 AND %40 <> 0 THEN p5A70 FI
+    IF iorc <> %80 ANDIF iorc <> %82 THEN
+      iocnt, rc := PUTSEQ(lumsg, #txioerr[0], %0A)
+      iocnt, rc := PUTSEQ(lumsg, filenames[lu], %14)
+      IF iorc AND %40 <> 0 THEN giveup FI
     FI
-  END p537A
+  END chkio
 
-  p53E4 PROCEDURE (a1 PB)
+  ! Opens the temporary file /tmp/pPID. !
+  opentmp PROCEDURE (p PB)
   LOCAL
-    v1 PB
-    v2 BYTE
+    q PB
+    n BYTE
   ENTRY
-    v1, v2 := p5230(getpid, #x7146[0], %0A, 0)
-    v1^ := %0D
-    x7640 := OPEN(x6E38, #x7140[0], 1)
-    p537A(x6E38)
-  END p53E4
+    q, n := numtext(getpid, #tmpnum[0], %0A, 0)
+    q^ := %0D
+    iorc := OPEN(lutmp, #tmpname[0], 1)
+    chkio(lutmp)
+  END opentmp
 
-  p543E PROCEDURE
+  ! Deletes it. !
+  deltmp PROCEDURE
   ENTRY
-    x7640 := DELETE(x6E38, #x7140[0])
-  END p543E
+    iorc := DELETE(lutmp, #tmpname[0])
+  END deltmp
 
-  p545A PROCEDURE (a1 BYTE, a2 PB, a3 WORD)
+  ! Writes n bytes; with an error the program ends. !
+  put PROCEDURE (lu BYTE, p PB, n WORD)
   ENTRY
-    IF x0674 = 0 ORIF a1 <> x6E38 ANDIF a1 <> x6E37 ORIF x655A = 1 ORIF x655B = 1 THEN
-      IF a1 = x6E38 ORIF a1 = x6E37 THEN
-        x7642, x7640 := BPUTSEQ(a1, a2, a3)
+    IF nerrors = 0 ORIF lu <> lutmp ANDIF lu <> luz ORIF tracing = 1 ORIF dumping = 1 THEN
+      IF lu = lutmp ORIF lu = luz THEN
+        iocnt, iorc := BPUTSEQ(lu, p, n)
       ELSE
-        x7642, x7640 := PUTSEQ(a1, a2, a3)
+        iocnt, iorc := PUTSEQ(lu, p, n)
       FI
-      p537A(a1)
+      chkio(lu)
     FI
-  END p545A
+  END put
 
-  p54DE PROCEDURE (a1 WORD)
+  ! Sets the position of the Z code file. !
+  seekz PROCEDURE (pos WORD)
   ENTRY
-    x7640 := SEEK(x6E37, 0, a1, 0)
-    p537A(x6E37)
-  END p54DE
+    iorc := SEEK(luz, 0, pos, 0)
+    chkio(luz)
+  END seekz
 
-  p5508 PROCEDURE (a1 BYTE, a2 BYTE)
+  ! Appends the temporary file. !
+  copytmp PROCEDURE (dest BYTE, src BYTE)
   ENTRY
-    x7640 := CLOSE(x6E38)
-    p537A(x6E38)
-    x7640 := OPEN(x6E38, #x7140[0], 0)
-    p537A(x6E38)
+    iorc := CLOSE(lutmp)
+    chkio(lutmp)
+    iorc := OPEN(lutmp, #tmpname[0], 0)
+    chkio(lutmp)
     DO
-      x7642, x7640 := BGETSEQ(a2, #x7222[0], %03E8)
-      IF x7640 = %C9 THEN
-        p545A(a1, #x7222[0], x7642)
+      iocnt, iorc := BGETSEQ(src, #codebuf[0], %03E8)
+      IF iorc = %C9 THEN
+        put(dest, #codebuf[0], iocnt)
         EXIT
       FI
-      p537A(a2)
-      p545A(a1, #x7222[0], x7642)
+      chkio(src)
+      put(dest, #codebuf[0], iocnt)
     OD
-  END p5508
+  END copytmp
 
 INTERNAL
 
-  p5592 PROCEDURE (a1 PB, a2 BYTE)
+  blanks PROCEDURE (p PB, n BYTE)
   ENTRY
     DO
-      IF a2 <= 0 THEN EXIT FI
-      a1^ := %20
-      a2 -= 1
-      a1 := INC a1
+      IF n <= 0 THEN EXIT FI
+      p^ := %20
+      n -= 1
+      p := INC p
     OD
-  END p5592
+  END blanks
 
 GLOBAL
 
-  p55C8 PROCEDURE
+  ! The end of a line: line number and statement, the line into the listing, its errors (also on lumsg and into the
+    error file); the line being read becomes the current one. !
+  endline PROCEDURE
   LOCAL
-    v1 PLINE
-    v2 PB
-    v3 BYTE
+    p PLINE
+    q PB
+    n BYTE
   ENTRY
-    p4C86
-    IF x6ED6 > 1 THEN
-      v2, v3 := p5230(x6ED6 - 1, PB x6EC8, %0A, 4)
-      IF x6E3C = %FFFF THEN
-        p5592(v2, 4)
+    empty1
+    IF lineno > 1 THEN
+      q, n := numtext(lineno - 1, PB line, %0A, 4)
+      IF stmtline = %FFFF THEN
+        blanks(q, 4)
       ELSE
-        v2, v3 := p5230(x6E3C, v2, %0A, 4)
+        q, n := numtext(stmtline, q, %0A, 4)
       FI
     FI
-    p545A(x6E36, PB x6EC8, x6ED2)
-    IF x6ED0 = 1 THEN p545A(x6E34, PB x6EC8, x6ED2) FI
-    IF x0671 = 1 ORIF x0672 = 1 THEN
-      p4B3E(x6E36)
-      IF x6ED0 = 1 THEN
-        p4B3E(x6E34)
+    put(lulst, PB line, linelen)
+    IF tostd = 1 THEN put(lustd, PB line, linelen) FI
+    IF iserrp = 1 ORIF iswarnp = 1 THEN
+      puterrs(lulst)
+      IF tostd = 1 THEN
+        puterrs(lustd)
       ELSE
-        p545A(x6E33, PB x6EC8, x6ED2)
-        p4B3E(x6E33)
+        put(lumsg, PB line, linelen)
+        puterrs(lumsg)
       FI
-      IF x6ED4 = 1 THEN
-        p545A(x6E39, PB x6EC8, x6ED2)
-        p4B3E(x6E39)
+      IF erropt = 1 THEN
+        put(luerr, PB line, linelen)
+        puterrs(luerr)
       FI
     FI
-    IF x6ED6 = 1 THEN p5592(#x6EC8^[8], 4) FI
-    x6ED6 += 1
-    v1 := x6EC8
-    x6EC8 := x6F66
-    x6F66 := v1
-    p4930
-    x6ED2 := x6ED8
-    x6ED8 := %0C
-    x7038 := #x6F66^[%0C]
-    x7038^ := %0D
-    x6E3C := x6E3A
-    x6E3A := %FFFF
-  END p55C8
+    IF lineno = 1 THEN blanks(#line^[8], 4) FI
+    lineno += 1
+    p := line
+    line := nextline
+    nextline := p
+    nexterrs
+    linelen := nextlen
+    nextlen := %0C
+    nextptr := #nextline^[%0C]
+    nextptr^ := %0D
+    stmtline := stmtnext
+    stmtnext := %FFFF
+  END endline
 
 INTERNAL
 
-  p572C PROCEDURE
+  ! The current character into the line being read (at most 120). !
+  linechar PROCEDURE
   ENTRY
-    p4CD2
-    IF x7B16 = %0D THEN x6F63 := 1 FI
-    IF x6ED8 >= %85 THEN
-      x6ED8 -= 1
-      x7038 := DEC x7038
+    empty3
+    IF ch = %0D THEN gotcr := 1 FI
+    IF nextlen >= %85 THEN
+      nextlen -= 1
+      nextptr := DEC nextptr
     FI
-    x7038^ := x7B16
-    x6ED8 += 1
-    x7038 := INC x7038
-  END p572C
+    nextptr^ := ch
+    nextlen += 1
+    nextptr := INC nextptr
+  END linechar
 
-  p5778 PROCEDURE RETURNS (r1 WORD, r2 BYTE, r3 BYTE)
+  ! The next character of the source. !
+  getch PROCEDURE RETURNS (n WORD, rc BYTE, c BYTE)
   ENTRY
-    IF x713A = 0 THEN
+    IF incnt = 0 THEN
       DO
-        IF x713C = %80 THEN
-          x713A, x713C := GETSEQ(x6E35, #x703A[0], %0100)
-          IF x713A > 0 THEN EXIT FI
+        IF inrc = %80 THEN
+          incnt, inrc := GETSEQ(lusrc, #inbuf[0], %0100)
+          IF incnt > 0 THEN EXIT FI
         FI
-        r1 := 0
-        r2 := x713C
+        n := 0
+        rc := inrc
         RETURN
       OD
-      x713E := #x703A[0]
+      inptr := #inbuf[0]
     FI
-    r3 := x713E^
-    x713E := INC x713E
-    x713A -= 1
-    r2 := %80
-    r1 := 1
-  END p5778
+    c := inptr^
+    inptr := INC inptr
+    incnt -= 1
+    rc := %80
+    n := 1
+  END getch
 
 GLOBAL
 
-  p5802 PROCEDURE
+  ! The next character into ch; %0D at the end of the file, then 0. !
+  nextch PROCEDURE
   ENTRY
-    p4CD2
-    IF x6F64 = 1 THEN
-      p4AE0(%C7)
-      x7B16 := %0D
-      p572C
-      p55C8
-      p55C8
-      p5A70
+    empty3
+    IF gateof = 1 THEN
+      errorp(199)
+      ch := %0D
+      linechar
+      endline
+      endline
+      giveup
     FI
-    x7642, x7640, x7B16 := p5778
-    IF x7640 = %C9 THEN
-      IF x6F63 <> 1 THEN
-        x7B16 := %0D
+    iocnt, iorc, ch := getch
+    IF iorc = %C9 THEN
+      IF gotcr <> 1 THEN
+        ch := %0D
       ELSE
-        x7B16 := 0
-        x6F64 := 1
+        ch := 0
+        gateof := 1
       FI
     ELSE
-      p537A(x6E35)
+      chkio(lusrc)
     FI
-    IF x6F63 = 1 THEN
-      x6F63 := 0
-      x0678 := 1
-      p55C8
+    IF gotcr = 1 THEN
+      gotcr := 0
+      newline := 1
+      endline
     FI
-    x7B16 := x7B16 AND %7F
-    p572C
-  END p5802
+    ch := ch AND %7F
+    linechar
+  END nextch
 
 END inoutu

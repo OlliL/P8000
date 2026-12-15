@@ -1,376 +1,405 @@
-! P.PARP2.p: /usr/bin/plzsys 0xad3a..0xb434 (PLZ/SYS), its data 0x84dc..0x856a. !
+! P.PARP2.p: /usr/bin/plzsys 0xad3a..0xb434 (PLZ/SYS), its data 0x84dc..0x856a: the statements: DO, EXIT, REPEAT,
+  RETURN, IF, CASE, labels !
 
 parp2 MODULE
+
+CONSTANT
+  BBYTE := 1
+  BLONG := 3
+  BSHORT := 4
+  BLINT := 6
+  BPTR := 7
+  ORESULT := 7
+  BPROC := %0A
+  OLABEL := %0A
+  KFI := %29
+  KDO := %2A
+  KOD := %2B
+  KEND := %3A
+  KCASE := %4C
+  KELSE := %4D
+  KFROM := %4F
+  KTHEN := %50
+  NONE := %FF
 
 TYPE
   PB ^BYTE
   PW ^WORD
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
   PPOBJ ^POBJ
 
 EXTERNAL
-  p1782 PROCEDURE (WORD PB)
-  p27AA PROCEDURE (WORD)
-  p27F0 PROCEDURE (WORD WORD)
-  p2ADA PROCEDURE (WORD) RETURNS (WORD WORD)
-  p2B6E PROCEDURE (BYTE BYTE WORD WORD)
-  p2CB0 PROCEDURE (WORD WORD) RETURNS (WORD)
-  p2D1E PROCEDURE (BYTE BYTE PW WORD)
-  p30AC PROCEDURE (WORD)
-  p313C PROCEDURE (WORD)
-  p4090 PROCEDURE (POBJ)
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p4E92 PROCEDURE (PB BYTE) RETURNS (POBJ)
-  p507A PROCEDURE RETURNS (POBJ)
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p64B4 PROCEDURE (POBJ) RETURNS (BYTE)
-  p6ED6 PROCEDURE
-  p7404 PROCEDURE (BYTE)
-  p7BB8 PROCEDURE
-  p7D9C PROCEDURE RETURNS (BYTE WORD)
-  pB434 PROCEDURE
-  pB794 PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
-  pB8FE PROCEDURE (POBJ BYTE) RETURNS (POBJ)
-  pBBBE PROCEDURE (POBJ)
-  x01EA WORD
-  x0674 WORD
-  x7222 ARRAY [1000 BYTE]
-  x7862 POBJ
-  x7864 POBJ
-  x7B10 BYTE
-  x7B14 PB
+  storew PROCEDURE (WORD PB)
+  casepush PROCEDURE (WORD)
+  casetable PROCEDURE (WORD WORD)
+  casejump PROCEDURE (WORD) RETURNS (WORD WORD)
+  jumpback PROCEDURE (BYTE BYTE WORD WORD)
+  joinchain PROCEDURE (WORD WORD) RETURNS (WORD)
+  jumpfwd PROCEDURE (BYTE BYTE PW WORD)
+  label PROCEDURE (WORD)
+  setlabel PROCEDURE (WORD)
+  fixlongs PROCEDURE (POBJ)
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  newobj PROCEDURE (PB BYTE) RETURNS (POBJ)
+  lookup PROCEDURE RETURNS (POBJ)
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  typesize PROCEDURE (POBJ) RETURNS (BYTE)
+  next PROCEDURE
+  trace PROCEDURE (BYTE)
+  skipstmt PROCEDURE
+  constexpr PROCEDURE RETURNS (BYTE WORD)
+  statement PROCEDURE
+  orcond PROCEDURE (POBJ) RETURNS (POBJ WORD WORD WORD)
+  call PROCEDURE (POBJ BYTE) RETURNS (POBJ)
+  assignment PROCEDURE (POBJ)
+  pc WORD
+  nerrors WORD
+  codebuf ARRAY [1000 BYTE]
+  tconst POBJ
+  tlabel POBJ
+  tok BYTE
+  ident PB
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.PARP2.p%T1.1 11/05/81 11:30:54 - 87wega3.2c.%00'
 
 GLOBAL
-  x850E WORD
-  x8510 WORD := %FFFF
+  retjumps WORD  ! the jumps of the RETURN !
+  loopstart WORD := %FFFF  ! the start of the innermost loop, %FFFF none !
 
 INTERNAL
-  x8512 WORD
+  loopexits WORD  ! the jumps of its EXIT !
 
 GLOBAL
 
-  pAD3A PROCEDURE
+  ! EXIT [FROM label] !
+  exitstmt PROCEDURE
   LOCAL
-    v1 POBJ
+    o POBJ
   ENTRY
-    p7404(%3D)
-    p4CD2
-    IF x7B10 <> %4F THEN
-      p2D1E(%F8, 2, #x8512, 0)
+    trace(%3D)
+    empty3
+    IF tok <> KFROM THEN
+      jumpfwd(%F8, 2, #loopexits, 0)
     ELSE
-      p6ED6
-      v1 := p507A
-      IF v1 <> NIL ANDIF v1^.kind = %0A THEN
-        p6ED6
-        p2D1E(%F8, 2, PW #v1^.link, 0)
+      next
+      o := lookup
+      IF o <> NIL ANDIF o^.kind = OLABEL THEN
+        next
+        jumpfwd(%F8, 2, PW #o^.link, 0)
       ELSE
-        p4AE0(%18)
-        p6ED6
+        errorp(24)
+        next
       FI
     FI
-  END pAD3A
+  END exitstmt
 
-  pADBE PROCEDURE
+  returnstmt PROCEDURE
   ENTRY
-    p7404(%3E)
-    p4CD2
-    p2D1E(%F8, 2, #x850E, 0)
-  END pADBE
+    trace(%3E)
+    empty3
+    jumpfwd(%F8, 2, #retjumps, 0)
+  END returnstmt
 
-  pADE8 PROCEDURE
+  ! REPEAT [FROM label] !
+  repeatstmt PROCEDURE
   LOCAL
-    v1 POBJ
+    o POBJ
   ENTRY
-    p7404(%45)
-    p4CD2
-    IF x7B10 = %4F THEN
-      p6ED6
-      v1 := p507A
-      IF v1 <> NIL ANDIF v1^.kind = %0A THEN
-        p6ED6
-        p2B6E(%F8, 2, v1^.size, 0)
+    trace(%45)
+    empty3
+    IF tok = KFROM THEN
+      next
+      o := lookup
+      IF o <> NIL ANDIF o^.kind = OLABEL THEN
+        next
+        jumpback(%F8, 2, o^.val, 0)
       ELSE
-        p4AE0(%18)
-        p6ED6
+        errorp(24)
+        next
       FI
     ELSE
-      p2B6E(%F8, 2, x8510, 0)
+      jumpback(%F8, 2, loopstart, 0)
     FI
-  END pADE8
+  END repeatstmt
 
-  pAE6C PROCEDURE
+  ! DO ... OD !
+  dostmt PROCEDURE
   LOCAL
-    v1 WORD
-    v2 WORD
+    exits WORD
+    start WORD
   ENTRY
-    p7404(%3F)
-    p4CD2
-    v1 := x8512
-    v2 := x8510
-    p30AC(0)
-    x8510 := x01EA
-    x8512 := 0
+    trace(%3F)
+    empty3
+    exits := loopexits
+    start := loopstart
+    label(0)
+    loopstart := pc
+    loopexits := 0
     DO
-      IF x7B10 = %2B THEN
-        p2B6E(%F8, 2, x8510, 0)
-        p6ED6
+      IF tok = KOD THEN
+        jumpback(%F8, 2, loopstart, 0)
+        next
         EXIT
       FI
-      IF x7B10 = %3A THEN
-        p4AE0(%15)
+      IF tok = KEND THEN
+        errorp(21)
         EXIT
       FI
-      pB434
+      statement
     OD
-    p313C(x8512)
-    x8512 := v1
-    x8510 := v2
-  END pAE6C
+    setlabel(loopexits)
+    loopexits := exits
+    loopstart := start
+  END dostmt
 
 INTERNAL
 
-  pAF04 PROCEDURE (a1 POBJ)
+  ! label: DO ... OD; the label has the start in val, the jumps of EXIT in link. !
+  labelstmt PROCEDURE (o POBJ)
   LOCAL
-    v1 PPOBJ
+    exits PPOBJ
   ENTRY
-    p7404(%40)
-    p4CD2
-    p6ED6
-    IF x7B10 <> %2A THEN
-      p4AE0(%32)
-      p7BB8
+    trace(%40)
+    empty3
+    next
+    IF tok <> KDO THEN
+      errorp(50)
+      skipstmt
     ELSE
-      p6ED6
-      a1^.size := x01EA
-      a1^.kind := %0A
-      a1^.typ := x7864
-      v1 := #a1^.link
-      v1^ := NIL
-      pAE6C
-      p313C(WORD v1^)
+      next
+      o^.val := pc
+      o^.kind := OLABEL
+      o^.typ := tlabel
+      exits := #o^.link
+      exits^ := NIL
+      dostmt
+      setlabel(WORD exits^)
     FI
-    a1^.id := NIL
-  END pAF04
+    o^.id := NIL
+  END labelstmt
 
 GLOBAL
 
-  pAF92 PROCEDURE
+  ! A statement that begins with a name: a label (not declared), a call, or an assignment. !
+  idstmt PROCEDURE
   LOCAL
-    v1 POBJ
-    v2 POBJ
+    o POBJ
+    p POBJ
   ENTRY
-    p7404(%41)
-    p4CD2
-    v1 := p507A
-    IF v1 <> NIL THEN
-      IF p63E0(v1) = %0A THEN
-        v2 := v1^.link
+    trace(%41)
+    empty3
+    o := lookup
+    IF o <> NIL THEN
+      IF basetype(o) = BPROC THEN
+        p := o^.link
         DO
-          IF v2 = NIL THEN
-            v2 := pB8FE(v1, 0)
+          IF p = NIL THEN
+            p := call(o, 0)
             RETURN
           FI
-          IF v2^.kind = 7 THEN
-            pBBBE(v1)
+          IF p^.kind = ORESULT THEN
+            assignment(o)
             RETURN
           FI
-          v2 := v2^.link
+          p := p^.link
         OD
       FI
-      pBBBE(v1)
+      assignment(o)
     ELSE
-      v1 := p4E92(x7B14, 1)
-      pAF04(v1)
+      o := newobj(ident, 1)
+      labelstmt(o)
     FI
-  END pAF92
+  END idstmt
 
 INTERNAL
 
-  pB03A PROCEDURE (a1 POBJ)
+  ! IF expression CASE ... : the values with their jumps on the stack of P.GENP2.p, the table behind the statements. !
+  selectstmt PROCEDURE (t POBJ)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
-    v4 WORD
-    v5 WORD
-    v6 BYTE
-    v7 WORD
-    v8 WORD
+    n WORD
+    total WORD
+    swref WORD
+    swpc WORD
+    size WORD
+    k BYTE
+    v WORD
+    jumps WORD
   ENTRY
-    p7404(%42)
-    p4CD2
-    v8 := 0
-    p27AA(0)
-    v5 := WORD p64B4(a1)
-    v3, v4 := p2ADA(v5)
-    v2 := 0
+    trace(%42)
+    empty3
+    jumps := 0
+    casepush(0)
+    size := WORD typesize(t)
+    swref, swpc := casejump(size)
+    total := 0
     DO
-      v1 := 0
-      p6ED6
+      n := 0
+      next
       DO
-        IF x7B10 = %50 THEN
-          p6ED6
+        IF tok = KTHEN THEN
+          next
         ELSE
-          v6, v7 := p7D9C
-          p27AA(v7)
-          v1 += 1
-          IF v6 <> %FF THEN
-            IF p63E0(a1)
-            CASE 3 THEN
-              p27AA(0)
+          k, v := constexpr
+          casepush(v)
+          n += 1
+          IF k <> NONE THEN
+            IF basetype(t)
+            CASE BLONG THEN
+              casepush(0)
               REPEAT
-            CASE 6 THEN
-              IF v7 < %8000 THEN
-                p27AA(0)
+            CASE BLINT THEN
+              IF v < %8000 THEN
+                casepush(0)
                 REPEAT
               FI
-              p27AA(%FFFF)
+              casepush(%FFFF)
               REPEAT
-            CASE 1 THEN
-              IF v7 <= %FF THEN REPEAT FI
-              p4AE0(%78)
+            CASE BBYTE THEN
+              IF v <= %FF THEN REPEAT FI
+              errorp(120)
               REPEAT
-            CASE 4 THEN
-              IF v7 <= %7F ORIF v7 >= %FF80 THEN REPEAT FI
-              p4AE0(%78)
+            CASE BSHORT THEN
+              IF v <= %7F ORIF v >= %FF80 THEN REPEAT FI
+              errorp(120)
               REPEAT
             FI
             REPEAT
           FI
-          p4ABA(%71)
-          p7BB8
-          IF x7B10 <> %50 THEN
-            p4AE0(%20)
+          error(113)
+          skipstmt
+          IF tok <> KTHEN THEN
+            errorp(32)
           ELSE
-            p6ED6
+            next
           FI
         FI
         EXIT
       OD
-      p30AC(0)
-      IF v1 = 0 THEN p4AE0(%71) FI
-      p27AA(x01EA)
-      p27AA(v1)
+      label(0)
+      IF n = 0 THEN errorp(113) FI
+      casepush(pc)
+      casepush(n)
       DO
-        IF x7B10
-        CASE %4D %29 %4C %3A THEN
+        IF tok
+        CASE KELSE KFI KCASE KEND THEN
           EXIT
         FI
-        pB434
+        statement
       OD
-      p2D1E(%F8, 2, #v8, 0)
-      v2 += v1
-      IF x7B10
-      CASE %4D %29 %3A THEN
+      jumpfwd(%F8, 2, #jumps, 0)
+      total += n
+      IF tok
+      CASE KELSE KFI KEND THEN
         EXIT
       FI
     OD
-    p30AC(0)
-    IF v3 <> 0 THEN p1782(x01EA - v4 OR %8000, #x7222[v3]) FI
-    p27F0(v5, v2)
-    IF x7B10 = %4D THEN
-      p6ED6
+    label(0)
+    IF swref <> 0 THEN storew(pc - swpc OR %8000, #codebuf[swref]) FI
+    casetable(size, total)
+    IF tok = KELSE THEN
+      next
       DO
-        IF x7B10 = %29 THEN
-          p6ED6
+        IF tok = KFI THEN
+          next
           EXIT
         FI
-        IF x7B10 = %3A THEN
-          p4AE0(%1F)
+        IF tok = KEND THEN
+          errorp(31)
           EXIT
         FI
-        pB434
+        statement
       OD
     ELSE
-      IF x7B10 = %29 THEN
-        p6ED6
+      IF tok = KFI THEN
+        next
       ELSE
-        p4AE0(%1F)
+        errorp(31)
       FI
     FI
-    p313C(v8)
-  END pB03A
+    setlabel(jumps)
+  END selectstmt
 
 GLOBAL
 
-  pB268 PROCEDURE
+  ! IF condition THEN ... ELSE ... FI, or a CASE. !
+  ifstmt PROCEDURE
   LOCAL
-    v1 POBJ
-    v2 WORD
-    v3 WORD
-    v4 WORD
-    v5 WORD
-    v6 BYTE
-    v6b BYTE
-    v7 WORD
+    t POBJ
+    w WORD
+    jfalse WORD
+    last WORD
+    jumps WORD
+    isif BYTE
+    err BYTE
+    nerr WORD
   ENTRY
-    p7404(%44)
-    p4CD2
-    v5 := 0
-    v7 := x0674
-    v1, v3, v2, v4 := pB794(x7862)
-    p4090(v1)
-    v2 := p2CB0(v4, v2)
-    IF x7B10
-    CASE %50 %4C THEN
-      v6b := 0
+    trace(%44)
+    empty3
+    jumps := 0
+    nerr := nerrors
+    t, jfalse, w, last := orcond(tconst)
+    fixlongs(t)
+    w := joinchain(last, w)
+    IF tok
+    CASE KTHEN KCASE THEN
+      err := 0
     ELSE
-      v6b := 1
-      p7BB8
+      err := 1
+      skipstmt
     FI
-    IF x7B10
-    CASE %50 THEN
-      IF v1 <> POBJ 1 ORIF v6b = 1 THEN
-        v6 := 1
-        IF v7 = x0674 THEN p4AE0(%6F) FI
+    IF tok
+    CASE KTHEN THEN
+      IF t <> POBJ 1 ORIF err = 1 THEN
+        isif := 1
+        IF nerr = nerrors THEN errorp(111) FI
       ELSE
-        p313C(v3)
-        v6 := 0
+        setlabel(jfalse)
+        isif := 0
       FI
-      p6ED6
+      next
       DO
-        IF x7B10
-        CASE %4D THEN
-          p2D1E(%F8, 2, #v5, 0)
+        IF tok
+        CASE KELSE THEN
+          jumpfwd(%F8, 2, #jumps, 0)
           EXIT
-        CASE %29 %3A THEN
+        CASE KFI KEND THEN
           EXIT
         FI
-        pB434
+        statement
       OD
-      IF v6 = 0 THEN p313C(v2) FI
-      IF x7B10
-      CASE %4D THEN
-        p6ED6
+      IF isif = 0 THEN setlabel(w) FI
+      IF tok
+      CASE KELSE THEN
+        next
         DO
-          IF x7B10 = %29 THEN
-            p6ED6
+          IF tok = KFI THEN
+            next
             EXIT
           FI
-          IF x7B10 = %3A THEN
-            p4AE0(%1F)
+          IF tok = KEND THEN
+            errorp(31)
             EXIT
           FI
-          pB434
+          statement
         OD
-        p313C(v5)
-      CASE %29 THEN
-        p6ED6
+        setlabel(jumps)
+      CASE KFI THEN
+        next
       ELSE
-        p4AE0(%1F)
+        errorp(31)
       FI
-    CASE %4C THEN
-      IF (v1 = NIL ORIF v1 = POBJ 1 ORIF p63E0(v1) = 7 ORIF v6b = 1) ANDIF v7 = x0674 THEN p4AE0(%6E) FI
-      pB03A(v1)
+    CASE KCASE THEN
+      IF (t = NIL ORIF t = POBJ 1 ORIF basetype(t) = BPTR ORIF err = 1) ANDIF nerr = nerrors THEN
+        errorp(110)
+      FI
+      selectstmt(t)
     ELSE
-      p4AE0(%20)
+      errorp(32)
     FI
-  END pB268
+  END ifstmt
 
 END parp2

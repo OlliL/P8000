@@ -1,4 +1,5 @@
-! P.INOUTZ.p: /usr/bin/plzsys 0x589c..0x59a2 (PLZ/SYS), its data 0x7150..0x7184. !
+! P.INOUTZ.p: /usr/bin/plzsys 0x589c..0x59a2 (PLZ/SYS), its data 0x7150..0x7184: the statement numbers of the listing
+  !
 
 inoutz MODULE
 
@@ -6,47 +7,50 @@ TYPE
   PB ^BYTE
 
 EXTERNAL
-  x6E3A WORD
-  x6E3C WORD
-  x6ED6 WORD
+  stmtnext WORD
+  stmtline WORD
+  lineno WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.INOUTZ.p%T1.1 11/05/81 10:37:51 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p589C PROCEDURE (a1 PB, a2 BYTE) RETURNS (r PB)
+  ! n stars. !
+  stars PROCEDURE (p PB, n BYTE) RETURNS (q PB)
   LOCAL
-    v1 BYTE
+    i BYTE
   ENTRY
-    r := a1
-    v1 := 1
+    q := p
+    i := 1
     DO
-      IF v1 > a2 THEN EXIT FI
-      r^ := %2A
-      r := INC r
-      v1 += 1
+      IF i > n THEN EXIT FI
+      q^ := %2A
+      q := INC q
+      i += 1
     OD
-  END p589C
+  END stars
 
-  p58E8 PROCEDURE (a1 WORD, a2 WORD)
+  ! Statement n starts in line ln. !
+  addstmt PROCEDURE (n WORD, ln WORD)
   ENTRY
-    a1 := a1 AND %7FFF
-    IF a2 = x6ED6 THEN
-      IF x6E3A > a1 THEN x6E3A := a1 FI
+    n := n AND %7FFF
+    IF ln = lineno THEN
+      IF stmtnext > n THEN stmtnext := n FI
     ELSE
-      IF x6ED6 - 1 = a2 ANDIF x6E3C > a1 THEN x6E3C := a1 FI
+      IF lineno - 1 = ln ANDIF stmtline > n THEN stmtline := n FI
     FI
-  END p58E8
+  END addstmt
 
-  p5946 PROCEDURE (a1 WORD, a2 WORD)
+  ! It does not. !
+  delstmt PROCEDURE (n WORD, ln WORD)
   ENTRY
-    a1 := a1 AND %7FFF
-    IF a2 = x6ED6 THEN
-      IF a1 = x6E3A THEN x6E3A := %FFFF FI
+    n := n AND %7FFF
+    IF ln = lineno THEN
+      IF n = stmtnext THEN stmtnext := %FFFF FI
     ELSE
-      IF x6ED6 - 1 = a2 ANDIF a1 = x6E3C THEN x6E3C := %FFFF FI
+      IF lineno - 1 = ln ANDIF n = stmtline THEN stmtline := %FFFF FI
     FI
-  END p5946
+  END delstmt
 
 END inoutz

@@ -1,484 +1,526 @@
-! P.GENP2.p: /usr/bin/plzsys 0x1dc0..0x28ba (PLZ/SYS), its data 0x02ec..0x03d8. !
+! P.GENP2.p: /usr/bin/plzsys 0x1dc0..0x28ba (PLZ/SYS), its data 0x02ec..0x03d8: the codes of variables, operators and
+  calls: a load or store takes the address code before it back and becomes one code with the address !
 
 genp2 MODULE
+
+CONSTANT
+  OGLOBAL := 0
+  BBYTE := 1
+  OINTERN := 1
+  BWORD := 2
+  OEXTERN := 2
+  BLONG := 3
+  BSHORT := 4
+  BINT := 5
+  PLUS := 5
+  BLINT := 6
+  MINUS := 6
+  BPTR := 7
+  STAR := 7
+  SLASH := 8
+  BCONST := %0B
+  KOR := %2C
+  KAND := %37
+  KABS := %38
+  KDEC := %39
+  KINC := %3B
+  KMOD := %3C
+  KNOT := %3D
+  KXOR := %3E
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
   TW ARRAY [2 BYTE]
 
 EXTERNAL
-  p131A PROCEDURE (BYTE)
-  p13E0 PROCEDURE (WORD)
-  p1416 PROCEDURE (WORD)
-  p1452 PROCEDURE (BYTE WORD)
-  p1810 PROCEDURE (BYTE BYTE BYTE WORD)
-  p1868 PROCEDURE
-  p1C98 PROCEDURE (BYTE WORD)
-  p28BA PROCEDURE (PB) RETURNS (WORD)
-  p290A PROCEDURE (PB WORD)
-  p3FC4 PROCEDURE (PB)
-  p41B4 PROCEDURE (WORD WORD POBJ)
-  p44C4 PROCEDURE (WORD)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p67D2 PROCEDURE (POBJ POBJ) RETURNS (BYTE)
-  p7404 PROCEDURE (BYTE)
-  x01D0 BYTE
-  x01D1 BYTE
-  x01D2 BYTE
-  x01D4 WORD
-  x01E0 PB
-  x01E2 PB
-  x01E4 PB
-  x01EA WORD
-  x0674 WORD
-  x71BA PB
-  x71BC PB
-  x7222 ARRAY [1000 BYTE]
-  x7852 POBJ
-  x7862 POBJ
-  x786A POBJ
+  putz PROCEDURE (BYTE)
+  putzw PROCEDURE (WORD)
+  putzn PROCEDURE (WORD)
+  store_opc PROCEDURE (BYTE WORD)
+  store_ext PROCEDURE (BYTE BYTE BYTE WORD)
+  backup PROCEDURE
+  store_pseudo PROCEDURE (BYTE WORD)
+  getw PROCEDURE (PB) RETURNS (WORD)
+  putwat PROCEDURE (PB WORD)
+  addlong PROCEDURE (PB)
+  putconst PROCEDURE (WORD WORD POBJ)
+  addoffset PROCEDURE (WORD)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  compatible PROCEDURE (POBJ POBJ) RETURNS (BYTE)
+  trace PROCEDURE (BYTE)
+  opc1 BYTE
+  opc2 BYTE
+  opc3 BYTE
+  rand1 WORD
+  ptr1 PB
+  ptr2 PB
+  ptr3 PB
+  pc WORD
+  nerrors WORD
+  codeptr PB
+  casestk PB
+  codebuf ARRAY [1000 BYTE]
+  tword POBJ
+  tconst POBJ
+  tnil POBJ
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GENP2.p%T1.1 11/05/81 10:20:42 - 87wega3.2c.%00'
-  x031E ARRAY [3 TW] := [[%79 ...] [%78 ...] [%47 ...]]
-  x0324 ARRAY [3 TW] := [[%7B 6] [%7A 5] [%48 %12]]
-  x032A ARRAY [3 TW] := [[%10 %7D] [0 %7C] [%49 ...]]
-  x0330 ARRAY [3 TW] := [[%73 ...] [%72 ...] [%44 ...]]
-  x0336 ARRAY [3 TW] := [[%75 9] [%74 8] [%45 %13]]
-  x033C ARRAY [3 TW] := [[%77 ...] [%76 ...] [%46 ...]]
+  ldext ARRAY [3 TW] := [['y' 'y'] ['x' 'x'] ['G' 'G']]  ! the codes of a load by size (1, 2, 4 bytes): external !
+  ldglob ARRAY [3 TW] := [[%7B 6] [%7A 5] [%48 %12]]  ! data of the module, the second for addresses from %8000 !
+  ldloc ARRAY [3 TW] := [[%10 %7D] [0 %7C] ['I' 'I']]  ! frame: short offsets, long ones !
+  stext ARRAY [3 TW] := [['s' 's'] ['r' 'r'] ['D' 'D']]  ! the codes of a store !
+  stglob ARRAY [3 TW] := [[%75 9] [%74 8] [%45 %13]]
+  stloc ARRAY [3 TW] := [['w' 'w'] ['v' 'v'] ['F' 'F']]
 
 INTERNAL
 
-  p1DC0 PROCEDURE (a1 BYTE)
+  ! Loads through the address on the stack. !
+  loadind PROCEDURE (size BYTE)
   ENTRY
-    IF a1 = 4 THEN
-      p1452(%3F, 0)
+    IF size = 4 THEN
+      store_opc(%3F, 0)
     ELSE
-      p1452(2 - a1 + %29, 0)
+      store_opc(2 - size + %29, 0)
     FI
-  END p1DC0
+  END loadind
 
 GLOBAL
 
-  p1DF6 PROCEDURE (a1 BYTE)
+  ! Loads the variable whose address the last code gives. !
+  load PROCEDURE (size BYTE)
   LOCAL
-    v1 WORD
-    v2 BYTE
-    v2b BYTE
+    adr WORD
+    k BYTE
+    op BYTE
   ENTRY
-    v1 := x01D4
-    IF a1 = 4 THEN
-      v2 := 2
+    adr := rand1
+    IF size = 4 THEN
+      k := 2
     ELSE
-      v2 := a1 - 1
+      k := size - 1
     FI
-    IF x01D0
+    IF opc1
     CASE %6F THEN
-      p1868
-      p1452(x031E[v2][0], v1)
-      p1416(v1)
+      backup
+      store_opc(ldext[k][0], adr)
+      putzn(adr)
     CASE %70 THEN
-      p1868
-      v2b := x0324[v2][0]
-      IF v1 < %8000 THEN
-        p1452(v2b, v1)
+      backup
+      op := ldglob[k][0]
+      IF adr < %8000 THEN
+        store_opc(op, adr)
       ELSE
-        p1810(%3A, x0324[v2][1], v2b, v1)
-        v1 -= %8000
+        store_ext(%3A, ldglob[k][1], op, adr)
+        adr -= %8000
       FI
-      p1416(v1)
+      putzn(adr)
     CASE %71 THEN
-      p1868
-      v2b := x032A[v2][1]
-      IF v1 < %10 ANDIF a1 <> 4 THEN
-        p1810(0, x032A[v2][0] + BYTE v1, v2b, v1)
+      backup
+      op := ldloc[k][1]
+      IF adr < %10 ANDIF size <> 4 THEN
+        store_ext(0, ldloc[k][0] + BYTE adr, op, adr)
       ELSE
-        p1452(v2b, v1)
-        p1416(v1)
+        store_opc(op, adr)
+        putzn(adr)
       FI
     CASE %69 THEN
-      IF a1 = 4 THEN
-        p1452(%3F, 0)
+      IF size = 4 THEN
+        store_opc(%3F, 0)
       ELSE
-        p1868
-        p1452(2 - a1 + %6C, v1)
-        p1416(v1)
+        backup
+        store_opc(2 - size + %6C, adr)
+        putzn(adr)
       FI
     CASE %6E THEN
-      IF WORD a1 = x01D4 ANDIF a1 <> 4 THEN
-        p1868
-        p1452(2 - a1 + %2D, 0)
+      IF WORD size = rand1 ANDIF size <> 4 THEN
+        backup
+        store_opc(2 - size + %2D, 0)
       ELSE
-        p1DC0(a1)
+        loadind(size)
       FI
     ELSE
-      p1DC0(a1)
+      loadind(size)
     FI
-  END p1DF6
+  END load
 
 INTERNAL
 
-  p1FA8 PROCEDURE (a1 BYTE)
+  ! Stores through the address on the stack. !
+  storeind PROCEDURE (size BYTE)
   ENTRY
-    IF a1 = 4 THEN
-      p1452(%40, 0)
+    IF size = 4 THEN
+      store_opc(%40, 0)
     ELSE
-      p1452(2 - a1 + %2B, 0)
+      store_opc(2 - size + %2B, 0)
     FI
-  END p1FA8
+  END storeind
 
 GLOBAL
 
-  p1FDE PROCEDURE (a1 BYTE)
+  ! Stores into the variable whose address the last code gives. !
+  store PROCEDURE (size BYTE)
   LOCAL
-    v1 WORD
-    v2 BYTE
-    v2b BYTE
+    adr WORD
+    k BYTE
+    op BYTE
   ENTRY
-    v1 := x01D4
-    IF a1 = 4 THEN
-      v2 := 2
+    adr := rand1
+    IF size = 4 THEN
+      k := 2
     ELSE
-      v2 := a1 - 1
+      k := size - 1
     FI
-    IF x01D0
+    IF opc1
     CASE %6F THEN
-      p1868
-      p1452(x0330[v2][0], v1)
-      p1416(v1)
+      backup
+      store_opc(stext[k][0], adr)
+      putzn(adr)
     CASE %70 THEN
-      p1868
-      v2b := x0336[v2][0]
-      IF v1 < %8000 THEN
-        p1452(v2b, v1)
+      backup
+      op := stglob[k][0]
+      IF adr < %8000 THEN
+        store_opc(op, adr)
       ELSE
-        p1810(%3A, x0336[v2][1], v2b, v1)
-        v1 -= %8000
+        store_ext(%3A, stglob[k][1], op, adr)
+        adr -= %8000
       FI
-      p1416(v1)
+      putzn(adr)
     CASE %71 THEN
-      p1868
-      p1452(x033C[v2][0], v1)
-      p1416(v1)
+      backup
+      store_opc(stloc[k][0], adr)
+      putzn(adr)
     CASE %69 THEN
-      IF a1 = 4 THEN
-        p1452(%40, 0)
+      IF size = 4 THEN
+        store_opc(%40, 0)
       ELSE
-        p1868
-        p1452(2 - a1 + %6A, v1)
-        p1416(v1)
+        backup
+        store_opc(2 - size + %6A, adr)
+        putzn(adr)
       FI
     CASE %6E THEN
-      IF WORD a1 = x01D4 ANDIF a1 <> 4 THEN
-        p1868
-        p1452(2 - a1 + %2F, 0)
+      IF WORD size = rand1 ANDIF size <> 4 THEN
+        backup
+        store_opc(2 - size + %2F, 0)
       ELSE
-        p1FA8(a1)
+        storeind(size)
       FI
     ELSE
-      p1FA8(a1)
+      storeind(size)
     FI
-  END p1FDE
+  END store
 
 INTERNAL
 
-  p2152 PROCEDURE (a1 BYTE, a2 BYTE, a3 WORD)
+  ! A code for a structure of n bytes; opx for sizes from %8000. !
+  structcode PROCEDURE (op BYTE, opx BYTE, n WORD)
   ENTRY
-    IF a3 < %8000 THEN
-      IF a3 <> 0 THEN p1452(a1, a3) FI
+    IF n < %8000 THEN
+      IF n <> 0 THEN store_opc(op, n) FI
     ELSE
-      p1810(%3A, a2, a1, a3)
-      a3 -= %8000
+      store_ext(%3A, opx, op, n)
+      n -= %8000
     FI
-    p1416(a3)
-  END p2152
+    putzn(n)
+  END structcode
 
 GLOBAL
 
-  p21B8 PROCEDURE (a1 WORD)
+  ! The address of a structure as its value. !
+  loadstruct PROCEDURE (n WORD)
   ENTRY
-    p2152(%4B, %14, a1)
-  END p21B8
+    structcode(%4B, %14, n)
+  END loadstruct
 
-  p21D6 PROCEDURE (a1 WORD)
+  ! Stores the structure on the stack. !
+  storestruct PROCEDURE (n WORD)
   ENTRY
-    p2152(%4C, %15, a1)
-  END p21D6
+    structcode(%4C, %15, n)
+  END storestruct
 
-  p21F4 PROCEDURE (a1 WORD)
+  ! Copies a structure of n bytes. !
+  copystruct PROCEDURE (n WORD)
   ENTRY
-    p2152(%55, %0A, a1)
-  END p21F4
+    structcode(%55, %0A, n)
+  END copystruct
 
-  p2212 PROCEDURE RETURNS (r1 BYTE, r2 PB, r3 PB)
+  ! Whether the last code is the value of a structure, and its place. !
+  isstruct PROCEDURE RETURNS (r BYTE, start PB, stop PB)
   ENTRY
-    IF x01D0 = %4B THEN
-      r1 := 1
-      r2 := x01E0
-      r3 := DEC x71BA
+    IF opc1 = %4B THEN
+      r := 1
+      start := ptr1
+      stop := DEC codeptr
     ELSE
-      r1 := 0
+      r := 0
     FI
-  END p2212
+  END isstruct
 
-  p2262 PROCEDURE (a1 PB, a2 PB)
+  ! Makes the code start .. stop no operations (a structure value that is not needed), or takes it back. !
+  dropcode PROCEDURE (start PB, stop PB)
   ENTRY
-    IF a1^ <> %3A ANDIF a1^ <> %4B THEN p4AE0(%F7) FI
-    IF a1 = x01E0 THEN
-      p1868
+    IF start^ <> %3A ANDIF start^ <> %4B THEN errorp(247) FI
+    IF start = ptr1 THEN
+      backup
     ELSE
-      IF a1 = x01E2 THEN
-        x01D1 := %4A
+      IF start = ptr2 THEN
+        opc2 := %4A
       ELSE
-        IF a1 = x01E4 THEN x01D2 := %4A FI
+        IF start = ptr3 THEN opc3 := %4A FI
       FI
       DO
-        IF a1 > a2 THEN EXIT FI
-        a1^ := %39
-        a1 := INC a1
+        IF start > stop THEN EXIT FI
+        start^ := %39
+        start := INC start
       OD
     FI
-  END p2262
+  END dropcode
 
-  p22E4 PROCEDURE (a1 BYTE, a2 POBJ, a3 POBJ) RETURNS (r POBJ)
+  ! The code of a unary operator for a value of the type t; constants are computed at once. !
+  unary PROCEDURE (op BYTE, t POBJ, want POBJ) RETURNS (r POBJ)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 BYTE
-    v3b BYTE
+    b BYTE
+    n WORD
+    k BYTE
+    wide BYTE
   ENTRY
-    p7404(%E6)
-    p4CD2
-    r := a2
-    IF r = x7862 THEN
-      v1 := p63E0(a3)
+    trace(%E6)
+    empty3
+    r := t
+    IF r = tconst THEN
+      b := basetype(want)
     ELSE
-      v1 := p63E0(a2)
+      b := basetype(t)
     FI
-    IF a1
-    CASE %3B %39 THEN
-      IF v1 <> 7 ORIF a2 = x786A THEN
-        p4AE0(%97)
+    IF op
+    CASE KINC KDEC THEN
+      IF b <> BPTR ORIF t = tnil THEN
+        errorp(151)
       ELSE
-        a2 := a2^.link
-        IF a1 = %3B THEN
-          p44C4(a2^.size)
+        t := t^.link
+        IF op = KINC THEN
+          addoffset(t^.val)
         ELSE
-          p44C4(-a2^.size)
+          addoffset(-t^.val)
         FI
       FI
     ELSE
-      IF v1 < 7 ORIF v1 = %0B THEN
-        IF x01D0 = %7F THEN
-          v2 := x01D4
-          v3b := x01D0
-          p1868
-          IF a1
-          CASE %38 THEN
-            v2 := WORD (ABS (INTEGER v2))
-          CASE %3D THEN
-            v2 := NOT v2
-          CASE 6 THEN
-            v2 := -v2
+      IF b < BPTR ORIF b = BCONST THEN
+        IF opc1 = %7F THEN
+          n := rand1
+          wide := opc1
+          backup
+          IF op
+          CASE KABS THEN
+            n := WORD (ABS (INTEGER n))
+          CASE KNOT THEN
+            n := NOT n
+          CASE MINUS THEN
+            n := -n
           FI
-          p41B4(0, v2, x7852)
+          putconst(0, n, tword)
         ELSE
-          IF a1
-          CASE %38 THEN
-            v3b := 9
-          CASE %3D THEN
-            v3b := %0B
-          CASE 6 THEN
-            v3b := %0A
+          IF op
+          CASE KABS THEN
+            wide := 9
+          CASE KNOT THEN
+            wide := %0B
+          CASE MINUS THEN
+            wide := %0A
           FI
-          IF v1
-          CASE 3 6 %0B THEN
-            v3 := %16
+          IF b
+          CASE BLONG BLINT BCONST THEN
+            k := %16
           ELSE
-            v3 := 0
+            k := 0
           FI
-          p1810(%3B, v3b + v3, v3b, 0)
-          IF v1 = %0B ANDIF v3 <> 0 THEN p3FC4(x01E0) FI
+          store_ext(%3B, wide + k, wide, 0)
+          IF b = BCONST ANDIF k <> 0 THEN addlong(ptr1) FI
         FI
       ELSE
-        p4AE0(%97)
+        errorp(151)
       FI
     FI
-  END p22E4
+  END unary
 
-  p24BA PROCEDURE (a1 BYTE, a2 POBJ, a3 POBJ, a4 POBJ) RETURNS (r POBJ)
+  ! The code of a binary operator; error 150 for types that do not match. !
+  binary PROCEDURE (op BYTE, t1 POBJ, t2 POBJ, want POBJ) RETURNS (r POBJ)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
-    v2b BYTE
+    b BYTE
+    k BYTE
+    wide BYTE
+    uns BYTE
   ENTRY
-    p7404(%E5)
-    p4CD2
-    IF p67D2(a2, a3) = 0 THEN
-      p4AE0(%96)
+    trace(%E5)
+    empty3
+    IF compatible(t1, t2) = 0 THEN
+      errorp(150)
     ELSE
-      IF a2 = x7862 THEN
-        r := a3
+      IF t1 = tconst THEN
+        r := t2
       ELSE
-        r := a2
+        r := t1
       FI
-      IF r = x7862 THEN
-        v1 := p63E0(a4)
+      IF r = tconst THEN
+        b := basetype(want)
       ELSE
-        v1 := p63E0(r)
+        b := basetype(r)
       FI
-      IF v1
-      CASE 1 2 THEN
-        v2b := 1
-        v2 := 0
-      CASE 5 4 THEN
-        v2b := 0
-        v2 := 0
-      CASE %0B 3 THEN
-        v2b := 1
-        v2 := %16
-      CASE 6 THEN
-        v2b := 0
-        v2 := %16
+      IF b
+      CASE BBYTE BWORD THEN
+        uns := 1
+        wide := 0
+      CASE BINT BSHORT THEN
+        uns := 0
+        wide := 0
+      CASE BCONST BLONG THEN
+        uns := 1
+        wide := %16
+      CASE BLINT THEN
+        uns := 0
+        wide := %16
       ELSE
-        p4AE0(%98)
+        errorp(152)
       FI
-      IF a1
-      CASE 5 THEN
-        IF v2 = 0 THEN
-          p1452(%31, 0)
+      IF op
+      CASE PLUS THEN
+        IF wide = 0 THEN
+          store_opc(%31, 0)
         ELSE
-          p1810(0, %41, %31, 0)
+          store_ext(0, %41, %31, 0)
         FI
-      CASE 6 THEN
-        IF v2 = 0 THEN
-          p1452(%32, 0)
+      CASE MINUS THEN
+        IF wide = 0 THEN
+          store_opc(%32, 0)
         ELSE
-          p1810(0, %42, %32, 0)
+          store_ext(0, %42, %32, 0)
         FI
       ELSE
-        IF a1
-        CASE 7 THEN
-          v1b := 0
-        CASE 8 THEN
-          v1b := 2
-        CASE %3C THEN
-          v1b := 4
-        CASE %37 THEN
-          v1b := 6
-          v2b := 0
-        CASE %2C THEN
-          v1b := 7
-          v2b := 0
-        CASE %3E THEN
-          v1b := 8
-          v2b := 0
+        IF op
+        CASE STAR THEN
+          k := 0
+        CASE SLASH THEN
+          k := 2
+        CASE KMOD THEN
+          k := 4
+        CASE KAND THEN
+          k := 6
+          uns := 0
+        CASE KOR THEN
+          k := 7
+          uns := 0
+        CASE KXOR THEN
+          k := 8
+          uns := 0
         ELSE
-          p4AE0(%FE)
+          errorp(254)
         FI
-        p1810(%3B, v1b + v2b + v2, v1b, 0)
+        store_ext(%3B, k + uns + wide, k, 0)
       FI
-      IF v1 = %0B ANDIF v2 <> 0 THEN p3FC4(x01E0) FI
+      IF b = BCONST ANDIF wide <> 0 THEN addlong(ptr1) FI
     FI
-  END p24BA
+  END binary
 
-  p269C PROCEDURE (a1 POBJ, a2 BYTE)
+  ! The call of the procedure p, size the bytes of its single result. !
+  gencall PROCEDURE (p POBJ, size BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
+    op BYTE
+    op2 BYTE
+    n WORD
   ENTRY
-    p7404(%E1)
-    p4CD2
-    IF a1^.kind
-    CASE 2 THEN
-      IF a2 = 1 THEN
-        v1 := %52
+    trace(%E1)
+    empty3
+    IF p^.kind
+    CASE OEXTERN THEN
+      IF size = 1 THEN
+        op := %52
       ELSE
-        v1 := %51
+        op := %51
       FI
-      p1452(v1, 0)
-      p1416(a1^.size)
-    CASE 1 0 THEN
-      IF a2 = 1 THEN
-        v1 := %A0
-        v1b := %50
+      store_opc(op, 0)
+      putzn(p^.val)
+    CASE OINTERN OGLOBAL THEN
+      IF size = 1 THEN
+        op := %A0
+        op2 := %50
       ELSE
-        v1 := %98
-        v1b := %4F
+        op := %98
+        op2 := %4F
       FI
-      v2 := a1^.size
-      IF v2 <= 8 THEN
-        p1452(BYTE v2 - 1 + v1, 0)
+      n := p^.val
+      IF n <= 8 THEN
+        store_opc(BYTE n - 1 + op, 0)
       ELSE
-        p1452(v1b, 0)
-        p1416(v2)
+        store_opc(op2, 0)
+        putzn(n)
       FI
-      x01D0 := v1
+      opc1 := op
     ELSE
-      p4AE0(%FD)
+      errorp(253)
     FI
-    IF a2 = 4 THEN p1C98(3, 0) FI
-  END p269C
+    IF size = 4 THEN store_pseudo(3, 0) FI
+  END gencall
 
 INTERNAL
 
-  p2788 PROCEDURE RETURNS (r WORD)
+  ! A word from the stack at the end of codebuf. !
+  casepop PROCEDURE RETURNS (r WORD)
   ENTRY
-    x71BC := INC INC x71BC
-    r := p28BA(x71BC)
-  END p2788
+    casestk := INC INC casestk
+    r := getw(casestk)
+  END casepop
 
 GLOBAL
 
-  p27AA PROCEDURE (a1 WORD)
+  ! A word on the stack at the end of codebuf (the values of a CASE). !
+  casepush PROCEDURE (w WORD)
   ENTRY
-    p290A(x71BC, a1)
-    x71BC := DEC DEC x71BC
-    IF x71BC <= x71BA THEN
-      p4AE0(%E8)
-      x71BA := #x7222[1]
+    putwat(casestk, w)
+    casestk := DEC DEC casestk
+    IF casestk <= codeptr THEN
+      errorp(232)
+      codeptr := #codebuf[1]
     FI
-  END p27AA
+  END casepush
 
-  p27F0 PROCEDURE (a1 WORD, a2 WORD)
+  ! The table of a CASE: the values and the jumps to their statements. !
+  casetable PROCEDURE (size WORD, n WORD)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
+    k WORD
+    cnt WORD
+    pc0 WORD
   ENTRY
-    p7404(%E0)
-    p4CD2
-    IF x0674 = 0 THEN
-      IF a1 = 4 THEN
-        v1 := 2
+    trace(%E0)
+    empty3
+    IF nerrors = 0 THEN
+      IF size = 4 THEN
+        k := 2
       ELSE
-        v1 := 2 - a1
+        k := 2 - size
       FI
-      p1C98(%0B, v1)
-      p1416(a2)
+      store_pseudo(%0B, k)
+      putzn(n)
       DO
-        v2 := p2788
-        IF v2 = 0 THEN EXIT FI
-        v3 := p2788
+        cnt := casepop
+        IF cnt = 0 THEN EXIT FI
+        pc0 := casepop
         DO
-          IF v2 = 0 THEN EXIT FI
-          v2 -= 1
-          IF a1 = 1 THEN
-            p131A(BYTE p2788)
+          IF cnt = 0 THEN EXIT FI
+          cnt -= 1
+          IF size = 1 THEN
+            putz(BYTE casepop)
           ELSE
-            IF a1 = 4 THEN p13E0(p2788) FI
-            p13E0(p2788)
+            IF size = 4 THEN putzw(casepop) FI
+            putzw(casepop)
           FI
-          p13E0(v3 - (x01EA + 2))
+          putzw(pc0 - (pc + 2))
         OD
       OD
     FI
-  END p27F0
+  END casetable
 
 END genp2

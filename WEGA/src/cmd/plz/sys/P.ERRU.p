@@ -1,4 +1,5 @@
-! P.ERRU.p: /usr/bin/plzsys 0x4930..0x4c86 (PLZ/SYS), its data 0x063e..0x071e. !
+! P.ERRU.p: /usr/bin/plzsys 0x4930..0x4c86 (PLZ/SYS), its data 0x063e..0x071e: the errors: of the current line and the
+  line before they are kept in lists sorted by their position and printed below the line (puterrs) !
 
 erru MODULE
 
@@ -12,165 +13,173 @@ TYPE
   PLINE ^LINE
 
 EXTERNAL
-  p5230 PROCEDURE (WORD PB BYTE BYTE) RETURNS (PB BYTE)
-  p545A PROCEDURE (BYTE PB WORD)
-  p61BA PROCEDURE (PB)
-  p7404 PROCEDURE (BYTE)
-  x6EC8 PLINE
-  x7B19 BYTE
-  x7B1A BYTE
+  numtext PROCEDURE (WORD PB BYTE BYTE) RETURNS (PB BYTE)
+  put PROCEDURE (BYTE PB WORD)
+  compile PROCEDURE (PB)
+  trace PROCEDURE (BYTE)
+  line PLINE
+  prevpos BYTE
+  tokpos BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.ERRU.p%T1.1 11/05/81 10:36:30 - 87wega3.2c.%00'
-  x066F BYTE
-  x0670 BYTE
+  iserr BYTE  ! the current line has errors, warnings !
+  iswarn BYTE
 
 GLOBAL
-  x0671 BYTE
-  x0672 BYTE
-  x0674 WORD
-  x0676 WORD
-  x0678 BYTE
+  iserrp BYTE  ! the line before !
+  iswarnp BYTE
+  nerrors WORD
+  nwarnings WORD
+  newline BYTE  ! the scanner has passed the end of the line before the current token !
 
 INTERNAL
-  x0679 ARRAY [4 ERRS]
-  x06F6 PERRS := #x0679[0]
-  x06F8 PERRS := #x0679[1]
-  x06FA PERRS := #x0679[2]
-  x06FC PERRS := #x0679[3]
-  x06FE BYTE := %20
-  x06FF BYTE := 9
-  x0700 BYTE := %5E
-  x0701 BYTE := %0D
-  x0702 ARRAY [* BYTE] := '***error(S)  '
-  x070F ARRAY [* BYTE] := '***warning(S)  '
+  errbufs ARRAY [4 ERRS]  ! the number of entries, then the entries from 1 !
+  poscur PERRS := #errbufs[0]  ! the positions and numbers of the errors of the current line !
+  posprev PERRS := #errbufs[1]  ! of the line before !
+  numcur PERRS := #errbufs[2]
+  numprev PERRS := #errbufs[3]
+  blank BYTE := ' '
+  tabchar BYTE := 9
+  caret BYTE := '^'
+  crchar BYTE := %0D
+  txerror ARRAY [* BYTE] := '***error(S)  '
+  txwarn ARRAY [* BYTE] := '***warning(S)  '
 
 GLOBAL
 
-  p4930 PROCEDURE
+  ! The errors of the current line become those of the line before. !
+  nexterrs PROCEDURE
   LOCAL
-    v1 PERRS
-    v2 PERRS
+    p PERRS
+    q PERRS
   ENTRY
-    x0671 := x066F
-    x0672 := x0670
-    x066F := 0
-    x0670 := 0
-    v1 := x06F8
-    x06F8 := x06F6
-    x06F6 := v1
-    v2 := x06FC
-    x06FC := x06FA
-    x06FA := v2
-    x06F6^[0] := 0
-  END p4930
+    iserrp := iserr
+    iswarnp := iswarn
+    iserr := 0
+    iswarn := 0
+    p := posprev
+    posprev := poscur
+    poscur := p
+    q := numprev
+    numprev := numcur
+    numcur := q
+    poscur^[0] := 0
+  END nexterrs
 
 INTERNAL
 
-  p4994 PROCEDURE (a1 BYTE, a2 PBA, a3 PBA, a4 BYTE, a5 PERRS)
+  ! Error err at the position pos into the sorted lists poss, nums (one at a position, 30 a line); warnings are the
+    numbers to 9. Numbers from 241 (errors of the compiler itself) only when there is no other error. !
+  adderr PROCEDURE (err BYTE, nums PBA, flags PBA, pos BYTE, poss PERRS)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    tmp BYTE
+    n BYTE
+    i BYTE
   ENTRY
-    p7404(0)
-    IF (a1 < %F1 ORIF x0674 <= 0) ANDIF a5^[0] < %1E THEN
-      v1b := a5^[0]
-      v2 := 1
+    trace(0)
+    IF (err < 241 ORIF nerrors <= 0) ANDIF poss^[0] < %1E THEN
+      n := poss^[0]
+      i := 1
       DO
-        IF v2 > v1b THEN EXIT FI
-        IF a5^[v2] = a4 THEN RETURN FI
-        IF a5^[v2] > a4 THEN
-          v1 := a5^[v2]
-          a5^[v2] := a4
-          a4 := v1
-          v1 := a2^[v2]
-          a2^[v2] := a1
-          a1 := v1
+        IF i > n THEN EXIT FI
+        IF poss^[i] = pos THEN RETURN FI
+        IF poss^[i] > pos THEN
+          tmp := poss^[i]
+          poss^[i] := pos
+          pos := tmp
+          tmp := nums^[i]
+          nums^[i] := err
+          err := tmp
         FI
-        v2 += 1
+        i += 1
       OD
-      a5^[0] += 1
-      a5^[v2] := a4
-      a2^[v2] := a1
-      IF a1 > 9 THEN
-        x0674 += 1
-        a3^[0] := 1
+      poss^[0] += 1
+      poss^[i] := pos
+      nums^[i] := err
+      IF err > 9 THEN
+        nerrors += 1
+        flags^[0] := 1
       ELSE
-        x0676 += 1
-        a3^[1] := 1
+        nwarnings += 1
+        flags^[1] := 1
       FI
     FI
-  END p4994
+  END adderr
 
 GLOBAL
 
-  p4ABA PROCEDURE (a1 BYTE)
+  ! An error at the current token. !
+  error PROCEDURE (err BYTE)
   ENTRY
-    p4994(a1, PBA x06FA, PBA #x066F, x7B1A, x06F6)
-  END p4ABA
+    adderr(err, PBA numcur, PBA #iserr, tokpos, poscur)
+  END error
 
-  p4AE0 PROCEDURE (a1 BYTE)
+  ! An error at the token before (on the line before when a line end lies between). !
+  errorp PROCEDURE (err BYTE)
   ENTRY
-    IF x0678 = 0 THEN
-      p4994(a1, PBA x06FA, PBA #x066F, x7B19, x06F6)
+    IF newline = 0 THEN
+      adderr(err, PBA numcur, PBA #iserr, prevpos, poscur)
     ELSE
-      p4994(a1, PBA x06FC, PBA #x0671, x7B19, x06F8)
+      adderr(err, PBA numprev, PBA #iserrp, prevpos, posprev)
     FI
-  END p4AE0
+  END errorp
 
 INTERNAL
 
-  p4B28 PROCEDURE (a1 BYTE)
+  ! As errorp; not used. !
+  error2 PROCEDURE (err BYTE)
   ENTRY
-    p4AE0(a1)
-  END p4B28
+    errorp(err)
+  END error2
 
 GLOBAL
 
-  p4B3E PROCEDURE (a1 BYTE)
+  ! The line of the carets, the line with the numbers. !
+  puterrs PROCEDURE (lu BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
-    v3 PB
-    v4 BYTE
-    v5 ARRAY [4 BYTE]
+    i BYTE
+    col BYTE
+    n BYTE
+    p PB
+    len BYTE
+    buf ARRAY [4 BYTE]
   ENTRY
-    v2 := x06F8^[0]
-    v1 := 1
-    v1b := 0
+    n := posprev^[0]
+    i := 1
+    col := 0
     DO
-      IF v1 > v2 THEN EXIT FI
+      IF i > n THEN EXIT FI
       DO
-        IF x06F8^[v1] <= v1b THEN EXIT FI
-        IF x6EC8^[v1b] = 9 THEN
-          p545A(a1, #x06FF, 1)
+        IF posprev^[i] <= col THEN EXIT FI
+        IF line^[col] = 9 THEN
+          put(lu, #tabchar, 1)
         ELSE
-          p545A(a1, #x06FE, 1)
+          put(lu, #blank, 1)
         FI
-        v1b += 1
+        col += 1
       OD
-      p545A(a1, #x0700, 1)
-      v1b += 1
-      v1 += 1
+      put(lu, #caret, 1)
+      col += 1
+      i += 1
     OD
-    p545A(a1, #x0701, 1)
-    IF x0671 = 1 THEN p545A(a1, #x0702[0], %0D) FI
-    IF x0672 = 1 THEN p545A(a1, #x070F[0], %0F) FI
-    v1 := 1
+    put(lu, #crchar, 1)
+    IF iserrp = 1 THEN put(lu, #txerror[0], %0D) FI
+    IF iswarnp = 1 THEN put(lu, #txwarn[0], %0F) FI
+    i := 1
     DO
-      IF v1 > v2 THEN EXIT FI
-      v3, v4 := p5230(WORD x06FC^[v1], #v5[0], %0A, 4)
-      p545A(a1, #v5[0], 4)
-      v1 += 1
+      IF i > n THEN EXIT FI
+      p, len := numtext(WORD numprev^[i], #buf[0], %0A, 4)
+      put(lu, #buf[0], 4)
+      i += 1
     OD
-    p545A(a1, #x0701, 1)
-  END p4B3E
+    put(lu, #crchar, 1)
+  END puterrs
 
-  p4C70 PROCEDURE (a1 PB)
+  ! Calls compile. !
+  start PROCEDURE (args PB)
   ENTRY
-    p61BA(a1)
-  END p4C70
+    compile(args)
+  END start
 
 END erru

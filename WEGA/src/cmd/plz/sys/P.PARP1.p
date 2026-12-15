@@ -1,353 +1,374 @@
-! P.PARP1.p: /usr/bin/plzsys 0xa630..0xad3a (PLZ/SYS), its data 0x8422..0x84dc. !
+! P.PARP1.p: /usr/bin/plzsys 0xa630..0xad3a (PLZ/SYS), its data 0x8422..0x84dc: the procedures: heading, locals, body
+  !
 
 parp1 MODULE
+
+CONSTANT
+  U80 := 0
+  IDENT := 1
+  OEXTERN := 2
+  OTYPE := 3
+  OPARM := 4
+  OLOCAL := 6
+  ORESULT := 7
+  LPAR := 9
+  RPAR := %0A
+  KEND := %3A
+  KENTRY := %60
+  KLOCAL := %61
+  KRETURNS := %7A
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  p0922 PROCEDURE (WORD WORD) RETURNS (BYTE)
-  p0BAC PROCEDURE (WORD) RETURNS (WORD)
-  p0CCE PROCEDURE (WORD)
-  p1106 PROCEDURE (POBJ)
-  p1A42 PROCEDURE
-  p1AC6 PROCEDURE
-  p313C PROCEDURE (WORD)
-  p3DFA PROCEDURE (BYTE BYTE WORD WORD)
-  p3E52 PROCEDURE (BYTE BYTE)
-  p3E8A PROCEDURE (WORD)
-  p3EF8 PROCEDURE (WORD)
-  p4044 PROCEDURE RETURNS (BYTE)
-  p4ABA PROCEDURE (BYTE)
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p4E92 PROCEDURE (PB BYTE) RETURNS (POBJ)
-  p507A PROCEDURE RETURNS (POBJ)
-  p5098 PROCEDURE RETURNS (POBJ BYTE)
-  p545A PROCEDURE (BYTE PB WORD)
-  p63E0 PROCEDURE (POBJ) RETURNS (BYTE)
-  p64B4 PROCEDURE (POBJ) RETURNS (BYTE)
-  p651A PROCEDURE
-  p6548 PROCEDURE
-  p656C PROCEDURE
-  p65A0 PROCEDURE (POBJ)
-  p68FA PROCEDURE
-  p6C9A PROCEDURE (PB PB BYTE) RETURNS (BYTE)
-  p6ED6 PROCEDURE
-  p7404 PROCEDURE (BYTE)
-  p7B4E PROCEDURE
-  p7B8A PROCEDURE (BYTE)
-  p8326 PROCEDURE (WORD BYTE) RETURNS (WORD)
-  p8680 PROCEDURE (POBJ BYTE) RETURNS (BYTE)
-  p885A PROCEDURE (BYTE) RETURNS (POBJ)
-  p8BAC PROCEDURE (POBJ)
-  p8C02 PROCEDURE RETURNS (POBJ)
-  p8CB2 PROCEDURE
-  pB434 PROCEDURE
-  x010E WORD
-  x01EA WORD
-  x0674 WORD
-  x6554 BYTE
-  x6555 BYTE
-  x6556 BYTE
-  x6557 BYTE
-  x6E37 BYTE
-  x7684 WORD
-  x7860 POBJ
-  x7B10 BYTE
-  x7B14 PB
-  x8166 BYTE
-  x8286 BYTE
-  x850E WORD
+  overflow PROCEDURE (WORD WORD) RETURNS (BYTE)
+  msbfirst PROCEDURE (WORD) RETURNS (WORD)
+  newstmt PROCEDURE (WORD)
+  dbgsym PROCEDURE (POBJ)
+  initgen PROCEDURE
+  endgen PROCEDURE
+  setlabel PROCEDURE (WORD)
+  putparm PROCEDURE (BYTE BYTE WORD WORD)
+  putparmcnt PROCEDURE (BYTE BYTE)
+  endproc PROCEDURE (WORD)
+  beginproc PROCEDURE (WORD)
+  clearlongs PROCEDURE RETURNS (BYTE)
+  error PROCEDURE (BYTE)
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  newobj PROCEDURE (PB BYTE) RETURNS (POBJ)
+  lookup PROCEDURE RETURNS (POBJ)
+  declare PROCEDURE RETURNS (POBJ BYTE)
+  put PROCEDURE (BYTE PB WORD)
+  basetype PROCEDURE (POBJ) RETURNS (BYTE)
+  typesize PROCEDURE (POBJ) RETURNS (BYTE)
+  beginproc1 PROCEDURE
+  beginlocal PROCEDURE
+  endscope PROCEDURE
+  noparms PROCEDURE (POBJ)
+  chkfree PROCEDURE
+  same PROCEDURE (PB PB BYTE) RETURNS (BYTE)
+  next PROCEDURE
+  trace PROCEDURE (BYTE)
+  skipdecl PROCEDURE
+  skipto PROCEDURE (BYTE)
+  padding PROCEDURE (WORD BYTE) RETURNS (WORD)
+  allocate PROCEDURE (POBJ BYTE) RETURNS (BYTE)
+  gettype PROCEDURE (BYTE) RETURNS (POBJ)
+  addid PROCEDURE (POBJ)
+  takeid PROCEDURE RETURNS (POBJ)
+  clearids PROCEDURE
+  statement PROCEDURE
+  stmt_num WORD
+  pc WORD
+  nerrors WORD
+  machine BYTE
+  evenalign BYTE
+  bytelow BYTE
+  noext BYTE
+  luz BYTE
+  codesize WORD
+  tproc POBJ
+  tok BYTE
+  ident PB
+  declclass BYTE
+  idcount BYTE
+  retjumps WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.PARP1.p%T1.1 11/05/81 11:30:21 - 87wega3.2c.%00'
 
 GLOBAL
-  x8454 WORD
+  localsize WORD  ! the frame: the offsets of the locals; the parameters are below them !
 
 INTERNAL
-  x8456 WORD
-  x8458 POBJ
-  x845A BYTE := %41
-  x845B BYTE := %21
-  x845C BYTE
-  x845D BYTE
-  x845E ARRAY [1 WORD]
-  x8460 ARRAY [120 BYTE]
-  x84D8 ARRAY [2 BYTE]
+  parmsize WORD
+  parmlast POBJ
+  tabrec BYTE := 'A'
+  tabrec2 BYTE := '!'
+  nin BYTE
+  nout BYTE
+  procadr ARRAY [61 WORD]  ! from 1: the start of the procedures, then (putproctab) the distance from the table !
+  nprocs ARRAY [2 BYTE]  ! a word !
 
 GLOBAL
-  x84DA WORD
+  proctabsize WORD
 
 GLOBAL
 
-  pA630 PROCEDURE
+  ! Writes the table of the procedures. !
+  putproctab PROCEDURE
   LOCAL
-    v1 BYTE
+    i BYTE
   ENTRY
-    v1 := 1
+    i := 1
     DO
-      IF v1 > x84D8[0] THEN EXIT FI
-      x845E[v1] := p0BAC(x845E[v1] + WORD (x84D8[0] - v1) * 2)
-      v1 += 1
+      IF i > nprocs[0] THEN EXIT FI
+      procadr[i] := msbfirst(procadr[i] + WORD (nprocs[0] - i) * 2)
+      i += 1
     OD
-    IF x84D8[0] > 0 THEN
-      IF x6554 <> 0 THEN
-        p545A(x6E37, #x845A, 1)
-        p545A(x6E37, #x84D8[0], 1)
-        p545A(x6E37, #x845B, 1)
+    IF nprocs[0] > 0 THEN
+      IF machine <> U80 THEN
+        put(luz, #tabrec, 1)
+        put(luz, #nprocs[0], 1)
+        put(luz, #tabrec2, 1)
       FI
-      x84DA := WORD x84D8[0] * 2
-      p545A(x6E37, #x8460[0], x84DA)
+      proctabsize := WORD nprocs[0] * 2
+      put(luz, PB #procadr[1], proctabsize)
     FI
-  END pA630
+  END putproctab
 
-  pA6E6 PROCEDURE (a1 BYTE)
+  ! The names of a declaration into the list. !
+  idlist PROCEDURE (loc BYTE)
   LOCAL
-    v1 POBJ
-    v2 BYTE
+    o POBJ
+    err BYTE
   ENTRY
-    p4CD2
-    p7404(%25)
-    p8CB2
+    empty3
+    trace(%25)
+    clearids
     DO
-      IF x7B10 <> 1 THEN EXIT FI
-      v1 := p507A
-      IF v1 <> NIL THEN
-        IF v1^.kind = 3 THEN EXIT FI
-        v1, v2 := p5098
-        IF v2 <> %FF THEN
-          p4ABA(v2)
-          v1 := p4E92(NIL, a1)
+      IF tok <> IDENT THEN EXIT FI
+      o := lookup
+      IF o <> NIL THEN
+        IF o^.kind = OTYPE THEN EXIT FI
+        o, err := declare
+        IF err <> 255 THEN
+          error(err)
+          o := newobj(NIL, loc)
         FI
       ELSE
-        v1 := p4E92(x7B14, a1)
-        v2 := %FF
+        o := newobj(ident, loc)
+        err := 255
       FI
-      p8BAC(v1)
-      p6ED6
+      addid(o)
+      next
     OD
-  END pA6E6
+  END idlist
 
 INTERNAL
 
-  pA77E PROCEDURE
+  ! LOCAL declarations. !
+  locals PROCEDURE
   LOCAL
-    v1 POBJ
-    v2 BYTE
+    t POBJ
+    star BYTE
   ENTRY
-    p7404(%35)
-    p4CD2
+    trace(%35)
+    empty3
     DO
-      IF x7B10 <> %61 THEN EXIT FI
-      p6ED6
+      IF tok <> KLOCAL THEN EXIT FI
+      next
       DO
-        IF x7B10 <> 1 THEN EXIT FI
-        pA6E6(1)
-        v1 := p885A(6)
-        IF v1 <> NIL THEN
-          v2 := p8680(v1, 6)
+        IF tok <> IDENT THEN EXIT FI
+        idlist(1)
+        t := gettype(OLOCAL)
+        IF t <> NIL THEN
+          star := allocate(t, OLOCAL)
         ELSE
-          p4AE0(%3C)
-          IF x7B10 <> %61 ANDIF x7B10 <> %60 THEN p6ED6 FI
+          errorp(60)
+          IF tok <> KLOCAL ANDIF tok <> KENTRY THEN next FI
         FI
       OD
     OD
-  END pA77E
+  END locals
 
-  pA7F4 PROCEDURE (a1 POBJ, a2 BYTE) RETURNS (r1 POBJ, r2 POBJ)
+  ! The names of the list become parameters or results. !
+  setparms PROCEDURE (t POBJ, kind BYTE) RETURNS (first POBJ, last POBJ)
   LOCAL
-    v1 POBJ
-    v2 WORD
+    o POBJ
+    n WORD
   ENTRY
-    p7404(%37)
-    p4CD2
-    v1 := p8C02
-    r1 := v1
+    trace(%37)
+    empty3
+    o := takeid
+    first := o
     DO
-      IF v1 = NIL THEN EXIT FI
-      v1^.typ := a1
-      v1^.kind := a2
-      r2 := v1
-      v1 := p8C02
-      r2^.link := v1
-      IF a2 = 4 THEN
-        v2 := a1^.size
-        x8456 += v2 AND 1 + v2
+      IF o = NIL THEN EXIT FI
+      o^.typ := t
+      o^.kind := kind
+      last := o
+      o := takeid
+      last^.link := o
+      IF kind = OPARM THEN
+        n := t^.val
+        parmsize += n AND 1 + n
       FI
     OD
-  END pA7F4
+  END setparms
 
-  pA88E PROCEDURE (a1 BYTE)
+  ! ( names type ... ): the parameters or results. !
+  parmlist PROCEDURE (kind BYTE)
   LOCAL
-    v1 POBJ
+    t POBJ
     u1 WORD
   ENTRY
-    p7404(%3A)
-    p4CD2
-    IF x7B10 = 9 THEN
-      p6ED6
+    trace(%3A)
+    empty3
+    IF tok = LPAR THEN
+      next
     ELSE
-      p4ABA(%29)
+      error(41)
     FI
     DO
-      IF x7B10 = %0A THEN
-        p6ED6
+      IF tok = RPAR THEN
+        next
         EXIT
       FI
-      pA6E6(1)
-      IF x8286 = 0 THEN
-        IF x8166 = 2 THEN
-          v1 := p4E92(NIL, 1)
-          p8BAC(v1)
+      idlist(1)
+      IF idcount = 0 THEN
+        IF declclass = OEXTERN THEN
+          t := newobj(NIL, 1)
+          addid(t)
         ELSE
-          p4AE0(%49)
-          p7B8A(%0A)
-          x8458^.link := NIL
+          errorp(73)
+          skipto(RPAR)
+          parmlast^.link := NIL
           REPEAT
         FI
       FI
-      v1 := p885A(a1)
-      IF v1 = NIL ORIF x6557 <> 0 ANDIF p64B4(v1) = 0 THEN
-        p4AE0(%4A)
-        p7B8A(%0A)
-        x8458^.link := NIL
+      t := gettype(kind)
+      IF t = NIL ORIF noext <> 0 ANDIF typesize(t) = 0 THEN
+        errorp(74)
+        skipto(RPAR)
+        parmlast^.link := NIL
       ELSE
-        x8458^.link, v1 := pA7F4(v1, a1)
-        x8458 := v1
+        parmlast^.link, t := setparms(t, kind)
+        parmlast := t
       FI
     OD
-  END pA88E
+  END parmlist
 
 GLOBAL
 
-  pA986 PROCEDURE
+  ! A procedure: the heading; unless it is EXTERNAL the locals, the statements, the records of its parameters. !
+  procdecl PROCEDURE
   LOCAL
-    v1 POBJ
-    v2 POBJ
-    v3 WORD
-    v4 WORD
-    v5 WORD
-    v6 WORD
-    v7 BYTE
-    v8 WORD
-    v9 WORD
+    o POBJ
+    p POBJ
+    offin WORD
+    offout WORD
+    n WORD
+    nerr WORD
+    base BYTE
+    size WORD
+    off WORD
   ENTRY
-    p7404(%3B)
-    p4CD2
-    IF x8286 > 1 THEN p4AE0(%46) FI
-    IF x8286 < 1 THEN
-      p4AE0(%FA)
-      p7B4E
+    trace(%3B)
+    empty3
+    IF idcount > 1 THEN errorp(70) FI
+    IF idcount < 1 THEN
+      errorp(250)
+      skipdecl
     ELSE
-      p651A
-      p6ED6
-      v1 := p8C02
-      v1^.typ := x7860
-      v1^.kind := x8166
-      x8458 := v1
-      x8456 := 0
-      IF x7B10 = 9 THEN pA88E(4) FI
-      IF x7B10 = %7A THEN
-        p6ED6
-        pA88E(7)
+      beginproc1
+      next
+      o := takeid
+      o^.typ := tproc
+      o^.kind := declclass
+      parmlast := o
+      parmsize := 0
+      IF tok = LPAR THEN parmlist(OPARM) FI
+      IF tok = KRETURNS THEN
+        next
+        parmlist(ORESULT)
       FI
-      p6548
-      IF x8166 <> 2 THEN
-        p1A42
-        x850E := 0
-        x8454 := 0
-        x010E := 1
-        x84D8[0] += 1
-        v1^.size := WORD x84D8[0]
-        IF x84D8[0] > %3C THEN
-          IF %3C + 1 = x84D8[0] THEN p4AE0(%EF) FI
+      beginlocal
+      IF declclass <> OEXTERN THEN
+        initgen
+        retjumps := 0
+        localsize := 0
+        stmt_num := 1
+        nprocs[0] += 1
+        o^.val := WORD nprocs[0]
+        IF nprocs[0] > %3C THEN
+          IF %3C + 1 = nprocs[0] THEN errorp(239) FI
         ELSE
-          x845E[x84D8[0]] := x7684
+          procadr[nprocs[0]] := codesize
         FI
-        p1106(v1)
-        pA77E
-        x8454 += p8326(x8454, x6555)
-        v4 := x8456 + x8454
-        v3 := v4
-        v2 := v1
-        x845D := 0
-        x845C := 0
+        dbgsym(o)
+        locals
+        localsize += padding(localsize, evenalign)
+        offout := parmsize + localsize
+        offin := offout
+        p := o
+        nout := 0
+        nin := 0
         DO
-          v2 := v2^.link
-          IF v2 = NIL THEN EXIT FI
-          v5 := v2^.typ^.size
-          v5 += v5 AND 1
-          IF v2^.kind = 4 THEN
-            v3 -= v5
-            v2^.size := v3
-            x845C += 1
+          p := p^.link
+          IF p = NIL THEN EXIT FI
+          n := p^.typ^.val
+          n += n AND 1
+          IF p^.kind = OPARM THEN
+            offin -= n
+            p^.val := offin
+            nin += 1
           ELSE
-            v2^.size := v4
-            v4 += v5
-            x845D += 1
+            p^.val := offout
+            offout += n
+            nout += 1
           FI
-          IF x6556 = 0 ANDIF p64B4(v2) = 1 THEN v2^.size += 1 FI
-          p1106(v2)
+          IF bytelow = 0 ANDIF typesize(p) = 1 THEN p^.val += 1 FI
+          dbgsym(p)
         OD
-        IF x6554 <> 0 THEN p3E52(x845C, x845D) FI
-        v2 := v1
+        IF machine <> U80 THEN putparmcnt(nin, nout) FI
+        p := o
         DO
-          v2 := v2^.link
-          IF v2 = NIL THEN EXIT FI
-          IF v2^.kind = 7 THEN
-            v7 := p63E0(v2)
-            v8 := v2^.typ^.size
-            v9 := v2^.size
-            IF x6554 <> 0 THEN p3DFA(7, v7, v8, v9) FI
+          p := p^.link
+          IF p = NIL THEN EXIT FI
+          IF p^.kind = ORESULT THEN
+            base := basetype(p)
+            size := p^.typ^.val
+            off := p^.val
+            IF machine <> U80 THEN putparm(7, base, size, off) FI
           FI
         OD
-        v2 := v1
+        p := o
         DO
-          v2 := v2^.link
-          IF v2 = NIL THEN EXIT FI
-          IF v2^.kind = 4 THEN
-            v7 := p63E0(v2)
-            v8 := v2^.typ^.size
-            v9 := v2^.size
-            IF x6554 <> 0 THEN p3DFA(4, v7, v8, v9) FI
+          p := p^.link
+          IF p = NIL THEN EXIT FI
+          IF p^.kind = OPARM THEN
+            base := basetype(p)
+            size := p^.typ^.val
+            off := p^.val
+            IF machine <> U80 THEN putparm(4, base, size, off) FI
           FI
         OD
-        p3EF8(x8454)
-        IF x7B10 <> %3A THEN
-          IF x7B10 = %60 THEN
-            p6ED6
+        beginproc(localsize)
+        IF tok <> KEND THEN
+          IF tok = KENTRY THEN
+            next
           ELSE
-            p4ABA(%47)
+            error(71)
           FI
           DO
-            IF x7B10 = %3A THEN EXIT FI
-            v6 := x0674
-            pB434
-            IF p4044 = 0 ANDIF x0674 = v6 THEN p4AE0(%F6) FI
+            IF tok = KEND THEN EXIT FI
+            nerr := nerrors
+            statement
+            IF clearlongs = 0 ANDIF nerrors = nerr THEN errorp(246) FI
           OD
         FI
-        p313C(x850E)
-        p0CCE(%8000)
-        p3E8A(x8454 + x8456)
-        p1AC6
-        p6ED6
-        IF x7B10 = 1 THEN
-          IF p6C9A(x7B14, v1^.id, 0) <> 1 THEN p4AE0(4) FI
-          p6ED6
+        setlabel(retjumps)
+        newstmt(%8000)
+        endproc(localsize + parmsize)
+        endgen
+        next
+        IF tok = IDENT THEN
+          IF same(ident, o^.id, 0) <> 1 THEN errorp(4) FI
+          next
         ELSE
-          p4AE0(%48)
+          errorp(72)
         FI
-        IF p0922(x7684, x01EA) = 1 THEN p4AE0(%EE) FI
-        x7684 += x01EA
-        p68FA
+        IF overflow(codesize, pc) = 1 THEN errorp(238) FI
+        codesize += pc
+        chkfree
       FI
-      p656C
-      p65A0(v1)
+      endscope
+      noparms(o)
     FI
-  END pA986
+  END procdecl
 
 END parp1

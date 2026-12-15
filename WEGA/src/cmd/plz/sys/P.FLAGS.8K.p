@@ -1,4 +1,5 @@
-! P.FLAGS.8K.p: /usr/bin/plzsys 0x4cc6..0x4cde (PLZ/SYS), its data 0x6514..0x655c. !
+! P.FLAGS.8K.p: /usr/bin/plzsys 0x4cc6..0x4cde (PLZ/SYS), its data 0x6514..0x655c: the flags of the target machine and
+  of the options !
 
 flags MODULE
 
@@ -7,28 +8,30 @@ TYPE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.FLAGS.8K.p%T1.1 11/05/81 10:36:51 - 87wega3.2c.%00'
-  x6549 ARRAY [* BYTE] := 'U8000NS'
+  txtarget ARRAY [* BYTE] := 'U8000NS'
 
 GLOBAL
-  x6550 PB := #x6549[0]
-  x6552 WORD := 7
-  x6554 BYTE := 2
-  x6555 BYTE := 2
-  x6556 BYTE
-  x6557 BYTE
-  x6558 BYTE := 1
-  x6559 BYTE := 1
-  x655A BYTE
-  x655B BYTE
+  target PB := #txtarget[0]  ! the name of the target machine (-t) for the head of the listing !
+  targetlen WORD := 7
+  machine BYTE := 2  ! U80, U8000S (segmented), U8000NS !
+  evenalign BYTE := 2  ! the alignment of words: 1 none, 2 even addresses !
+  bytelow BYTE  ! 1: a byte on the stack lies at the lower address of its word !
+  noext BYTE  ! %FF for the U80: no LONG, no structures as values !
+  debug BYTE := 1  ! 0 with -nd: no names, types and line numbers for the debugger !
+  debugcon BYTE := 1  ! 0 with -nc: no constants for the debugger !
+  tracing BYTE  ! 1 with -x: the Z code is traced !
+  dumping BYTE  ! not 0: the object table is printed; never set !
 
 GLOBAL
 
-  p4CC6 PROCEDURE
+  ! Empty; called at the end. !
+  empty2 PROCEDURE
   ENTRY
-  END p4CC6
+  END empty2
 
-  p4CD2 PROCEDURE
+  ! Empty; nearly every procedure calls it first. !
+  empty3 PROCEDURE
   ENTRY
-  END p4CD2
+  END empty3
 
 END flags

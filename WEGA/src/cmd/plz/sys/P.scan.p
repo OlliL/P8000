@@ -1,308 +1,337 @@
-! P.scan.p: /usr/bin/plzsys 0x6c80..0x71b6 (PLZ/SYS), its data 0x79dc..0x7d6a. !
+! P.scan.p: /usr/bin/plzsys 0x6c80..0x71b6 (PLZ/SYS), its data 0x79dc..0x7d6a: the scanner: next gives the next token
+  !
 
 scan MODULE
 
+CONSTANT
+  IDENT := 1
+  STRTOK := 3
+  EOFTOK := 4
+  ASSIGN := %21
+  DOTDOT := %24
+  DOTS3 := %26
+  KLONG := %54
+  KLINT := %8E
+  KSINT := %91
+  NONE := %FF
+
 TYPE
   PB ^BYTE
-  POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
   BA ARRAY [256 BYTE]
   PBA ^BA
 
 EXTERNAL
-  p4ABA PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p5802 PROCEDURE
-  p71B6 PROCEDURE (BYTE)
-  p71D6 PROCEDURE
-  p720E PROCEDURE
-  p72CA PROCEDURE RETURNS (BYTE BYTE)
-  p7324 PROCEDURE
-  p7404 PROCEDURE (BYTE)
-  p9D2C PROCEDURE RETURNS (POBJ)
-  x0678 BYTE
-  x6557 BYTE
-  x6ED8 BYTE
+  error PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  nextch PROCEDURE
+  scanerr PROCEDURE (BYTE)
+  chkdelim PROCEDURE
+  decimal PROCEDURE
+  digit PROCEDURE RETURNS (BYTE BYTE)
+  hexnum PROCEDURE
+  trace PROCEDURE (BYTE)
+  rdword PROCEDURE RETURNS (WORD)
+  newline BYTE
+  noext BYTE
+  nextlen BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.scan.p%T1.1 11/05/81 10:43:48 - 87wega3.2c.%00'
-  x7A0D ARRAY [257 BYTE]
-  x7B0E PB
+  idbuf ARRAY [257 BYTE]  ! the length, the characters !
+  idptr PB
 
 GLOBAL
-  x7B10 BYTE := %FF
-  x7B12 WORD := %FFFF
-  x7B14 PB := #x7A0D[0]
-  x7B16 BYTE
-  x7B17 BYTE
-  x7B18 BYTE
-  x7B19 BYTE
-  x7B1A BYTE
-  x7B1B BYTE
-  x7B1C ARRAY [478 BYTE] := [1 0 0 0 0 0 0 0 0 4 4 0 4 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 4 0 5 0 3 0 2 5 5 5 5
+  tok BYTE := %FF  ! the current token !
+  tokval WORD := %FFFF  ! its value: a number, the first two characters of a string !
+  ident PB := #idbuf[0]  ! its characters !
+  ch BYTE  ! the current character !
+  nskipped BYTE  ! skip1 has passed over so many errors !
+  cached BYTE  ! find has searched the token !
+  prevpos BYTE  ! the position of the token before (its column in the line) !
+  tokpos BYTE  ! of the current token !
+  prevch BYTE  ! the character before the token !
+  cclass ARRAY [128 BYTE] := [1 0 0 0 0 0 0 0 0 4 4 0 4 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 4 0 5 0 3 0 2 5 5 5 5
       4 5 5 5 8 8 8 8 8 8 8 8 8 8 4 4 5 5 5 5 0 6 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 5 0 5 5 9 0 6 6 6
-      6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 0 0 0 0 4 5 %0F 1 %2B 1 %2D 1 %2A 1 %2F 1 %28 1 %29 1 %5B 1 %5D 1
-      %2E 1 %23 1 %5E 1 %3D 1 %3C 1 %3E 1 %3F %1E 7 2 %3C %3D 2 %3E %3D 2 %3C %3E 2 %3A %3D 2 %2B %3D 2 %2D %3D 2 %2E
-      %2E %28 5 2 %49 %46 2 %46 %49 2 %44 %4F 2 %4F %44 2 %4F %52 %37 9 3 %41 %4E %44 3 %41 %42 %53 3 %44 %45 %43 3
-      %45 %4E %44 3 %49 %4E %43 3 %4D %4F %44 3 %4E %4F %54 3 %58 %4F %52 3 %4E %49 %4C %4B %0A 4 %42 %59 %54 %45 4
-      %43 %41 %53 %45 4 %45 %4C %53 %45 4 %45 %58 %49 %54 4 %46 %52 %4F %4D 4 %54 %48 %45 %4E 4 %54 %59 %50 %45 4 %57
-      %4F %52 %44 4 %4F %52 %49 %46 4 %4C %4F %4E %47 %5F 4 5 %41 %52 %52 %41 %59 5 %45 %4E %54 %52 %59 5 %4C %4F %43
-      %41 %4C 5 %41 %4E %44 %49 %46 %6E 6 6 %47 %4C %4F %42 %41 %4C 6 %4D %4F %44 %55 %4C %45 6 %52 %45 %43 %4F %52
-      %44 6 %52 %45 %50 %45 %41 %54 6 %52 %45 %54 %55 %52 %4E 6 %53 %49 %5A %45 %4F %46 %79 2 7 %49 %4E %54 %45 %47
-      %45 %52 7 %52 %45 %54 %55 %52 %4E %53 %82 3 8 %43 %4F %4E %53 %54 %41 %4E %54 8 %45 %58 %54 %45 %52 %4E %41 %4C
-      8 %49 %4E %54 %45 %52 %4E %41 %4C %8C 1 9 %50 %52 %4F %43 %45 %44 %55 %52 %45 %8E 2 %0C %4C %4F %4E %47 %5F %49
-      %4E %54 %45 %47 %45 %52 %0C %4C %4F %4E %47 %7F %49 %4E %54 %45 %47 %45 %52 %91 2 %0D %53 %48 %4F %52 %54 %5F
-      %49 %4E %54 %45 %47 %45 %52 %0D %53 %48 %4F %52 %54 %7F %49 %4E %54 %45 %47 %45 %52 0]
+      6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 0 0 0 0 4]  ! the classes of the characters (C..) !
 
 INTERNAL
-  x7CFA ARRAY [15 WORD] := [0 0 %7BD3 %7BE4 %7C0A %7C3E %7C58 %7C84 %7C96 %7CB3 0 0 %7CBF %7CDB 0]
-  x7D18 PBA := PBA #x7B1C[%80]
-  x7D1A PBA := PBA #x7B1C[%A0]
+  opers1 ARRAY [32 BYTE] := [5 %0F 1 %2B 1 %2D 1 %2A 1 %2F 1 %28 1 %29 1 %5B 1 %5D 1 %2E 1 %23 1 %5E 1 %3D 1 %3C 1
+      %3E 1 %3F]  ! the first token code, the number, the length of the words, then the words with their length !
+  opers2 ARRAY [23 BYTE] := [%1E 7 2 %3C %3D 2 %3E %3D 2 %3C %3E 2 %3A %3D 2 %2B %3D 2 %2D %3D 2 %2E ...]
+  words2 ARRAY [17 BYTE] := [%28 5 2 %49 %46 2 %46 %49 2 %44 %4F 2 %4F %44 2 %4F %52]
+  words3 ARRAY [38 BYTE] := [%37 9 3 %41 %4E %44 3 %41 %42 %53 3 %44 %45 %43 3 %45 %4E %44 3 %49 %4E %43 3 %4D %4F
+      %44 3 %4E %4F %54 3 %58 %4F %52 3 %4E %49 %4C]
+  words4 ARRAY [52 BYTE] := [%4B %0A 4 %42 %59 %54 %45 4 %43 %41 %53 %45 4 %45 %4C %53 %45 4 %45 %58 %49 %54 4 %46
+      %52 %4F %4D 4 %54 %48 %45 %4E 4 %54 %59 %50 %45 4 %57 %4F %52 %44 4 %4F %52 %49 %46 4 %4C %4F %4E %47]
+  words5 ARRAY [26 BYTE] := [%5F 4 5 %41 %52 %52 %41 %59 5 %45 %4E %54 %52 %59 5 %4C %4F %43 %41 %4C 5 %41 %4E %44
+      %49 %46]
+  words6 ARRAY [44 BYTE] := [%6E 6 6 %47 %4C %4F %42 %41 %4C 6 %4D %4F %44 %55 %4C %45 6 %52 %45 %43 %4F %52 %44 6
+      %52 %45 %50 %45 %41 %54 6 %52 %45 %54 %55 %52 %4E 6 %53 %49 %5A %45 %4F %46]
+  words7 ARRAY [18 BYTE] := [%79 2 7 %49 %4E %54 %45 %47 %45 %52 7 %52 %45 %54 %55 %52 %4E %53]
+  words8 ARRAY [29 BYTE] := [%82 3 8 %43 %4F %4E %53 %54 %41 %4E %54 8 %45 %58 %54 %45 %52 %4E %41 %4C 8 %49 %4E %54
+      %45 %52 %4E %41 %4C]
+  words9 ARRAY [12 BYTE] := [%8C 1 9 %50 %52 %4F %43 %45 %44 %55 %52 %45]
+  words12 ARRAY [28 BYTE] := [%8E 2 %0C %4C %4F %4E %47 %5F %49 %4E %54 %45 %47 %45 %52 %0C %4C %4F %4E %47 %7F %49
+      %4E %54 %45 %47 %45 %52]
+  words13 ARRAY [31 BYTE] := [%91 2 %0D %53 %48 %4F %52 %54 %5F %49 %4E %54 %45 %47 %45 %52 %0D %53 %48 %4F %52 %54
+      %7F %49 %4E %54 %45 %47 %45 %52 0]
+  ! the tables by the length of the word !
+  words ARRAY [15 PBA] := [NIL NIL PBA #words2[0] PBA #words3[0] PBA #words4[0] PBA #words5[0] PBA #words6[0] PBA
+      #words7[0] PBA #words8[0] PBA #words9[0] NIL NIL PBA #words12[0] PBA #words13[0] NIL]
+  opers PBA := PBA #opers1[0]
+  operpair PBA := PBA #opers2[0]
 
 GLOBAL
 
-  p6C80 PROCEDURE RETURNS (r POBJ)
+  ! An object from the list of initial values. !
+  getptr PROCEDURE RETURNS (o WORD)
   ENTRY
-    r := p9D2C
-  END p6C80
+    o := rdword
+  END getptr
 
-  p6C9A PROCEDURE (a1 PB, a2 PB, a3 BYTE) RETURNS (r BYTE)
+  ! Whether two names are equal; fold %20: q is upper case, p lower case. !
+  same PROCEDURE (p PB, q PB, fold BYTE) RETURNS (r BYTE)
   LOCAL
-    v1 BYTE
+    n BYTE
   ENTRY
-    v1 := a2^
-    IF a2^ <> a1^ THEN
+    n := q^
+    IF q^ <> p^ THEN
       r := 0
     ELSE
       DO
-        IF v1 = 0 THEN
+        IF n = 0 THEN
           r := 1
           EXIT
         FI
-        a2 := INC a2
-        a1 := INC a1
-        IF a2^ XOR a3 <> a1^ THEN
+        q := INC q
+        p := INC p
+        IF q^ XOR fold <> p^ THEN
           r := 0
           EXIT
         FI
-        v1 -= 1
+        n -= 1
       OD
     FI
-  END p6C9A
+  END same
 
 INTERNAL
 
-  p6D16 PROCEDURE RETURNS (r BYTE)
+  ! The character behind a % in a string; 1: the string ends (%'). !
+  escape PROCEDURE RETURNS (ended BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    d BYTE
+    bad BYTE
   ENTRY
-    p4CD2
-    r := 0
-    p5802
-    IF x7B16
-    CASE %52 %72 THEN
-      x7B16 := %0D
-    CASE %4C %6C THEN
-      x7B16 := %0A
-    CASE %50 %70 THEN
-      x7B16 := %0C
-    CASE %54 %74 THEN
-      x7B16 := 9
-    CASE %51 %71 THEN
-      x7B16 := %27
+    empty3
+    ended := 0
+    nextch
+    IF ch
+    CASE 'R' 'r' THEN
+      ch := %0D
+    CASE 'L' 'l' THEN
+      ch := %0A
+    CASE 'P' 'p' THEN
+      ch := %0C
+    CASE 'T' 't' THEN
+      ch := 9
+    CASE 'Q' 'q' THEN
+      ch := %27
     CASE %25 THEN
-      x7B16 := %25
+      ch := %25
     CASE %27 THEN
-      p4ABA(%0C)
-      x7B16 := %25
-      r := 1
+      error(12)
+      ch := %25
+      ended := 1
     ELSE
-      v1, v1b := p72CA
-      IF v1b = 0 THEN
-        p5802
-        x7B16, v1b := p72CA
-        IF v1b = 0 THEN
-          x7B16 += v1 * %10
+      d, bad := digit
+      IF bad = 0 THEN
+        nextch
+        ch, bad := digit
+        IF bad = 0 THEN
+          ch += d * %10
           RETURN
         FI
       FI
-      p71B6(%0C)
+      scanerr(12)
     FI
-  END p6D16
+  END escape
 
-  p6DD6 PROCEDURE
+  ! Adds ch to the token (error 230 at 255 characters). !
+  addch PROCEDURE
   ENTRY
-    p4CD2
-    IF x7B14^ = 0 - 1 THEN
-      p71B6(%E6)
-      x7B14^ := 0
-      x7B0E := INC x7B14
+    empty3
+    IF ident^ = 0 - 1 THEN
+      scanerr(230)
+      ident^ := 0
+      idptr := INC ident
     ELSE
-      x7B0E^ := x7B16
-      x7B14^ += 1
-      x7B0E := INC x7B0E
+      idptr^ := ch
+      ident^ += 1
+      idptr := INC idptr
     FI
-  END p6DD6
+  END addch
 
-  p6E30 PROCEDURE (a1 PBA, a2 BYTE) RETURNS (r BYTE)
+  ! The token code of the current word in a table, %FF none. !
+  keyword PROCEDURE (p PBA, fold BYTE) RETURNS (t BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    size BYTE
+    stop BYTE
+    i BYTE
   ENTRY
-    p4CD2
-    IF a1 = NIL THEN
-      r := %FF
+    empty3
+    IF p = NIL THEN
+      t := NONE
     ELSE
-      r := a1^[0]
-      v1b := a1^[1] + r
-      v1 := a1^[2] + 1
-      v2 := 2
+      t := p^[0]
+      stop := p^[1] + t
+      size := p^[2] + 1
+      i := 2
       DO
-        IF r >= v1b THEN
-          r := %FF
+        IF t >= stop THEN
+          t := NONE
           EXIT
         FI
-        IF p6C9A(x7B14, #a1^[v2], a2) = 1 THEN EXIT FI
-        r += 1
-        v2 += v1
+        IF same(ident, #p^[i], fold) = 1 THEN EXIT FI
+        t += 1
+        i += size
       OD
     FI
-  END p6E30
+  END keyword
 
 GLOBAL
 
-  p6ED6 PROCEDURE
+  ! The next token: blanks and comments are passed over; a word is an identifier or a word of the language
+    (LONG\x7FINTEGER is the old form of LONG_INTEGER); numbers, strings, operators. !
+  next PROCEDURE
   LOCAL
-    v1 BYTE
-    v2 PB
-    v3 BYTE
+    fold BYTE
+    p PB
+    e BYTE
   ENTRY
-    p7404(1)
-    p4CD2
-    x7B1B := x7B16
-    x7B17 := 0
-    x7B18 := 0
-    x7B14^ := 0
-    x7B0E := INC x7B14
-    x0678 := 0
+    trace(1)
+    empty3
+    prevch := ch
+    nskipped := 0
+    cached := 0
+    ident^ := 0
+    idptr := INC ident
+    newline := 0
     DO
-      IF x7B1C[x7B16]
+      IF cclass[ch]
       CASE 4 THEN
-        IF x7B16 = %21 THEN
+        IF ch = '!' THEN
           DO
-            p5802
-            IF x7B16 = %21 THEN EXIT FI
+            nextch
+            IF ch = '!' THEN EXIT FI
           OD
-          p5802
+          nextch
         ELSE
-          IF x7B16 = %3A THEN
-            p5802
-            IF x7B16 <> %3D THEN REPEAT FI
-            p5802
-            x7B10 := %21
+          IF ch = ':' THEN
+            nextch
+            IF ch <> '=' THEN REPEAT FI
+            nextch
+            tok := ASSIGN
             EXIT
           FI
-          p5802
+          nextch
         FI
       CASE 7 6 THEN
         DO
-          p6DD6
-          p5802
-          IF x7B1C[x7B16] < 6 THEN EXIT FI
+          addch
+          nextch
+          IF cclass[ch] < 6 THEN EXIT FI
         OD
-        p71D6
-        IF x7B14^ > %0D THEN
-          x7B10 := 1
-          IF x7B14^ <= %7F THEN EXIT FI
-          x7B14^ := %7F
+        chkdelim
+        IF ident^ > %0D THEN
+          tok := IDENT
+          IF ident^ <= %7F THEN EXIT FI
+          ident^ := %7F
           EXIT
         FI
-        v2 := INC x7B14
-        IF v2^ > %5A THEN
-          v1 := %20
+        p := INC ident
+        IF p^ > %5A THEN
+          fold := %20
         ELSE
-          v1 := 0
+          fold := 0
         FI
-        x7B10 := p6E30(PBA x7CFA[x7B14^], v1)
-        IF x7B10 = %FF THEN x7B10 := 1 FI
-        IF x7B10 = %92 THEN x7B10 := %91 FI
-        IF x7B10 = %8F THEN x7B10 := %8E FI
-        IF x6557 = 0 ORIF x7B10 <> %8E ANDIF x7B10 <> %54 THEN EXIT FI
-        x7B10 := 1
+        tok := keyword(words[ident^], fold)
+        IF tok = NONE THEN tok := IDENT FI
+        IF tok = %92 THEN tok := KSINT FI
+        IF tok = %8F THEN tok := KLINT FI
+        IF noext = 0 ORIF tok <> KLINT ANDIF tok <> KLONG THEN EXIT FI
+        tok := IDENT
         EXIT
       CASE 5 THEN
-        p6DD6
-        p5802
-        IF x7B1C[x7B16] = 5 THEN
-          p6DD6
-          x7B10 := p6E30(x7D1A, 0)
-          IF x7B10 = %24 THEN
-            p5802
-            p6DD6
-            IF x7B16 <> %2E THEN p71B6(%0B) FI
-            x7B10 := %26
-            p5802
+        addch
+        nextch
+        IF cclass[ch] = 5 THEN
+          addch
+          tok := keyword(operpair, 0)
+          IF tok = DOTDOT THEN
+            nextch
+            addch
+            IF ch <> '.' THEN scanerr(11) FI
+            tok := DOTS3
+            nextch
             EXIT
           FI
-          IF x7B10 <> %FF THEN
-            p5802
+          IF tok <> NONE THEN
+            nextch
             EXIT
           FI
-          x7B0E := DEC x7B0E
-          x7B14^ -= 1
+          idptr := DEC idptr
+          ident^ -= 1
         FI
-        x7B10 := p6E30(x7D18, 0)
-        IF x7B10 <> %FF THEN EXIT FI
-        p71B6(%0B)
-        p5802
+        tok := keyword(opers, 0)
+        IF tok <> NONE THEN EXIT FI
+        scanerr(11)
+        nextch
       CASE 8 THEN
-        p720E
+        decimal
         EXIT
       CASE 3 THEN
-        p7324
+        hexnum
         EXIT
       CASE 2 THEN
         DO
-          p5802
-          IF x7B16 = %25 THEN
-            v3 := p6D16
-            IF v3 = 1 THEN
-              p6DD6
+          nextch
+          IF ch = %25 THEN
+            e := escape
+            IF e = 1 THEN
+              addch
               EXIT
             FI
           ELSE
-            IF x7B16 = %27 THEN EXIT FI
+            IF ch = %27 THEN EXIT FI
           FI
-          p6DD6
+          addch
         OD
-        x7B10 := 3
-        p5802
-        p71D6
-        v2 := INC x7B14
-        x7B12 := WORD v2^
-        IF x7B14^
+        tok := STRTOK
+        nextch
+        chkdelim
+        p := INC ident
+        tokval := WORD p^
+        IF ident^
         CASE 0 THEN
-          p71B6(%0E)
+          scanerr(14)
           EXIT
         CASE 1 THEN
           EXIT
         FI
-        v2 := INC v2
-        x7B12 += WORD v2^ * %0100
+        p := INC p
+        tokval += WORD p^ * %0100
         EXIT
       CASE 1 THEN
-        x7B10 := 4
-        x7B16 := %20
+        tok := EOFTOK
+        ch := ' '
         EXIT
       ELSE
-        p71B6(%0F)
-        p5802
+        scanerr(15)
+        nextch
       FI
     OD
-    x7B19 := x7B1A
-    x7B1A := x6ED8 - 2
-  END p6ED6
+    prevpos := tokpos
+    tokpos := nextlen - 2
+  END next
 
 END scan

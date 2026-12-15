@@ -1,4 +1,5 @@
-! Driver.p: /usr/bin/plzsys 0x7a00..0x7abe (PLZ/SYS), its data 0x7f7e..0x8014. !
+! Driver.p: /usr/bin/plzsys 0x7a00..0x7abe (PLZ/SYS), its data 0x7f7e..0x8014: the arguments of the command line
+  joined to one line !
 
 driver MODULE
 
@@ -8,44 +9,45 @@ TYPE
   PWA ^WA
 
 EXTERNAL
-  p4C70 PROCEDURE (PB)
+  start PROCEDURE (PB)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Driver.p%T1.1 11/05/81 10:36:15 - 87wega3.2c.%00'
-  x7FAF ARRAY [101 BYTE]
+  argline ARRAY [101 BYTE]
 
 GLOBAL
 
-  pmain PROCEDURE (a1 WORD, a2 PWA)
+  ! The arguments with blanks between them, %0D at the end; the name of the program is left out. !
+  pmain PROCEDURE (argc WORD, argv PWA)
   LOCAL
-    v1 WORD
-    v2 PB
-    v3 BYTE
-    v3b BYTE
+    i WORD
+    p PB
+    n BYTE
+    n1 BYTE
     u1 ARRAY [4 BYTE]
   ENTRY
-    v1 := 0
-    v3 := 0
-    v3b := 0
+    i := 0
+    n := 0
+    n1 := 0
     lab1: DO
-      IF v1 = 1 THEN v3b := v3 FI
-      IF v1 >= a1 THEN EXIT FI
-      v2 := PB a2^[v1]
-      IF v1 >= 1 THEN
-        x7FAF[v3] := %20
-        v3 += 1
+      IF i = 1 THEN n1 := n FI
+      IF i >= argc THEN EXIT FI
+      p := PB argv^[i]
+      IF i >= 1 THEN
+        argline[n] := %20
+        n += 1
       FI
       DO
-        IF v2^ = 0 THEN EXIT FI
-        IF v3 >= %64 THEN EXIT FROM lab1 FI
-        x7FAF[v3] := v2^
-        v3 += 1
-        v2 := INC v2
+        IF p^ = 0 THEN EXIT FI
+        IF n >= %64 THEN EXIT FROM lab1 FI
+        argline[n] := p^
+        n += 1
+        p := INC p
       OD
-      v1 += 1
+      i += 1
     OD
-    x7FAF[v3] := %0D
-    p4C70(#x7FAF[v3b])
+    argline[n] := %0D
+    start(#argline[n1])
   END pmain
 
 END driver

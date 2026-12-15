@@ -54,7 +54,7 @@ proc c88e unlink (p PB) (rc WORD)
 proc c87e read (fd WORD, p PB, n WORD) (rc WORD)
 proc c89c write (fd WORD, p PB, n WORD) (rc WORD)
 type POBJ ^OBJ
-type OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+type OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 var 6592 x6592 POBJ
 var 6594 x6594 POBJ
 var 6596 x6596 POBJ
@@ -144,3 +144,725 @@ proc 79e6 TRUNC
 proc 7a00 pmain
 glob 7a00
 hand PLZ_IO
+var 7b1c x7B1C [128 BYTE]
+var 7cfa x7CFA [15 PBA]
+var 6f68 x6F68 [10 BYTE]
+var 7026 x7026 [9 PB]
+var 6eca x6ECA PB
+var 768a x768A PB
+var 768e x768E PB
+var 8046 LuTable [20 WORD]
+var 845e x845E [61 WORD]
+var 7b9c x7B9C [32 BYTE]
+var 7bbc x7BBC [23 BYTE]
+var 7cb3 x7CB3 [12 BYTE]
+var 7bd3 x7bd3 [17 BYTE]
+var 7be4 x7be4 [38 BYTE]
+var 7c0a x7c0a [52 BYTE]
+var 7c3e x7c3e [26 BYTE]
+var 7c58 x7c58 [44 BYTE]
+var 7c84 x7c84 [18 BYTE]
+var 7c96 x7c96 [29 BYTE]
+var 7cbf x7cbf [28 BYTE]
+var 7cdb x7cdb [31 BYTE]
+proc 9d2c rdword () (w WORD)
+proc 9f9a wrword (w WORD) (bad BYTE)
+proc 9db4 rdaddr () (t POBJ, a POBJ, off WORD, kind BYTE)
+proc 9e12 rdnum () (v WORD)
+loc a2e0 FFF2 w WORD
+# ---- names, comments (step 4.1b)
+enum TOK IDENT=1 NUMBER=2 STRTOK=3 EOFTOK=4 PLUS=5 MINUS=6 STAR=7 SLASH=8 LPAR=9 RPAR=%0A LBRACK=%0B RBRACK=%0C DOT=%0D NUMSGN=%0E CARET=%0F EQ=%10 LT=%11 GT=%12 QUEST=%13
+enum TOK LE=%1E GE=%1F NE=%20 ASSIGN=%21 ADDTO=%22 SUBFROM=%23 DOTDOT=%24 DOTS3=%26 KIF=%28 KFI=%29 KDO=%2A KOD=%2B KOR=%2C KAND=%37 KABS=%38 KDEC=%39 KEND=%3A KINC=%3B KMOD=%3C KNOT=%3D KXOR=%3E KNIL=%3F
+enum TOK KBYTE=%4B KCASE=%4C KELSE=%4D KEXIT=%4E KFROM=%4F KTHEN=%50 KTYPE=%51 KWORD=%52 KORIF=%53 KLONG=%54 KARRAY=%5F KENTRY=%60 KLOCAL=%61 KANDIF=%62 KGLOBAL=%6E KMODULE=%6F KRECORD=%70 KREPEAT=%71 KRETURN=%72 KSIZEOF=%73
+enum TOK KINTEGER=%79 KRETURNS=%7A KCONST=%82 KEXTERN=%83 KINTERN=%84 KPROC=%8C KLINT=%8E KSINT=%91 NONE=%FF
+enum KIND OGLOBAL=0 OINTERN=1 OEXTERN=2 OTYPE=3 OPARM=4 OFIELD=5 OLOCAL=6 ORESULT=7 OCONST=8 OLABEL=%0A ODIM=%0B OFWDTYP=%0C
+enum BASE BBYTE=1 BWORD=2 BLONG=3 BSHORT=4 BINT=5 BLINT=6 BPTR=7 BARRAY=8 BRECORD=9 BPROC=%0A BCONST=%0B BLABEL=%0C BADDR=%0D BSTRING=%0E BNIL=%0F NOBASE=%FF
+enum CCLASS CBAD=0 CEOF=1 CQUOTE=2 CHEX=3 CDELIM=4 CSPEC=5 CHEXLET=6 CLETTER=7 CDIGIT=8
+enum MACH U80=0 U8000S=1 U8000NS=2
+sem TOK 7b10 OBJ.none
+sem KIND OBJ.kind 8166 859a.FFF1 8680.FFEF 885a.FFF3 8d9e.FFEF
+sem BASE 63e0.FFF1
+sem CHAR 7b16 7b1b 6fe 6ff 700 701 7777 16a 16b 795a 795b 84a 845a 845b 69a4.FFF0
+sem MACH 6554
+sem DEC 4994.FFEB 4aba.FFF3 4ae0.FFF3 4b28.FFF3 71b6.FFF3
+mnote GEND1 the data sections and the head of the Z code file: a record is collected in recbuf and written by putrec; runs of equal bytes or words (a list with ...) become one record
+v 0068 rcglobal ; the record codes: of a GLOBAL name (setcodes: other ones for the Z80)
+v 0069 rcextern ; of an EXTERNAL name
+v 006a rcintern ; of the module and of the line numbers
+v 006b rcdebug ; of a debugger symbol
+v 006c modhead ; U80: the head of the module
+v 007c runkind ; the open run: 1 bytes, 2 words, 3 space, 5 none
+v 007e runval
+v 0080 runcnt
+v 0082 datapos ; the offset in the data section
+v 0084 zpos ; the position in the Z code file
+v 0086 lenpos ; the places filled in at the end (finish): the size of code and data
+v 0088 tabpos ; the size of the procedure table
+v 008a datlpos ; the size of the data
+v 008c codlpos ; the size of the code
+v 008e recbuf
+v 00a2 recptr
+v 00a4 reclen
+n 0030 recinit ; Empties the record buffer.
+n 0056 putb b ; A byte into the record.
+n 0086 putw w ; A word into the record, the high byte first.
+n 00ac putrec ; Writes the record to the Z code file and empties it.
+n 00cc writerec ; Writes the record and keeps it (for repeated values).
+n 00e8 putname ; Writes the record and the characters of the current identifier.
+n 013a putsect c > pos | p ; The name record of a section, the module name with _ and c (D data, P code, in the case of the module name); returns the position of its size.
+n 01ba puthead ; The head of the Z code file: U80 a fixed head; else the module with the two sections.
+n 0314 flushrun ; Writes the open run as a record: one or runcnt bytes, words, or space.
+n 0438 splitrun | n kind ; Writes a run of %FF or more in pieces of %FF.
+n 04a4 dataaddr base off kind n | adr ; n times an address as initial value: kind 0 1 data of this module, 2 external (base the number of the external).
+n 05d4 dataspace n ; n bytes of data without a value.
+n 062e databyte b n ; n bytes of the value b.
+n 06a4 dataword w n ; n words of the value w.
+n 071a datalong hi lo ; A long, the words in the order of the machine.
+n 075c datarep n ; The last value once more for n bytes (... in a list).
+n 07ce datastring ; The current string as data.
+mnote GEND2 the end of the Z code file, the records for the debugger (types, names, line numbers) and the emission of code bytes into codebuf
+v 010e stmt_num ; the number of the next statement
+v 0110 basecode ; the debugger codes of the types BBYTE .. BLINT
+v 011e tyrec ; the record of a type (puttype): its code
+v 011f tylen ; its length
+v 0120 tynum ; the number of the type
+v 0122 tyval
+v 0124 tyclass
+v 0126 tytype
+v 0128 lnrec ; the record of line numbers (putline)
+v 0129 lnlen
+v 012a lnone
+v 012c lnzero
+v 012e lntag
+v 0130 lines ; from 1: position and statement
+v 0158 nlines
+v 015a nmrec ; the record of a name (putsym): its code
+v 015b nmlen ; its length
+v 015c nmsect ; its section
+v 015e nmval ; its value
+v 0160 nmclass
+v 0162 nmtype ; the code of its type
+v 0164 nmsectp ; the first byte of nmsect
+v 0166 exrec ; the record of an EXTERNAL name
+v 0167 exlen
+v 0168 extype
+v 016a underex ; the _ before an external name
+v 016b undersy ; the _ before a name of a section
+n 0838 endmodule ; The end record, the code on an even address before it.
+n 089a enddata ; The end of the data: rounds codesize up to an even number.
+n 08fa patch pos w ; Writes w at the position pos of the file.
+n 0922 overflow a b > r ; Whether a + b exceeds a word.
+n 0960 finish ; The procedure table, the code from the temporary file, then the sizes in the head.
+n 0a40 putlines ; The head of a line number record.
+n 0a92 puttype ; The record of a type.
+n 0af2 putlntab ; The lines of a line number record.
+n 0b16 putsym ; The record of a name.
+n 0b76 putext ; The record of an external name.
+n 0bac msbfirst w > r | p ; w with its high byte at the lower address (on the U8000 w itself).
+n 0bf0 setcodes ; The record codes of the U80 and those of the records.
+n 0c34 addline n pc ; Statement n starts at pc; a full table or the last statement (%8000) writes the record.
+n 0cce newstmt f ; A new statement gets its number; f %8000: the last one of a procedure.
+n 0d32 typenum t > r ; The number of a type: its place in objtab + 100.
+n 0d70 typecode t > r | b o ; The code of a type for the debugger: a basic type (pointers to them one more) or typenum.
+n 0e2a proctype p > r | nin nout o ; The type of a procedure name: the sizes of its parameters and results.
+n 0f32 dbgtype t class | dim w ; The records of a type: pointer, record with its fields, array with its dimensions.
+n 1106 dbgsym o | id under ; The record of a name, also the EXTERNAL and GLOBAL names the loader needs.
+n 131a putz b ; A byte of Z code: into codebuf, or into lhsbuf while the left side of an assignment is read (file 0); code behind a jump is dropped (warning 8 once).
+n 13e0 putzw w | hi lo ; A word of Z code.
+n 1416 putzn n ; A number: below %80 one byte, else two with bit 15.
+mnote GENP0 store_opc, through which every Z code goes; the last three codes are remembered for the changes of P.GENP2.p to P.GENP4.p (backup takes the last one back). The names pc, file, uflpos, prev_jp, pjqp, lin, stmt0 and stmt_num are those of the trace texts
+v 01d0 opc1 ; the last code, the one before, the third last
+v 01d1 opc2
+v 01d2 opc3
+v 01d4 rand1 ; their operands
+v 01d6 rand2
+v 01d8 rand3
+v 01da pc1 ; their positions in the code
+v 01dc pc2
+v 01de pc3
+v 01e0 ptr1 ; their places in the buffer
+v 01e2 ptr2
+v 01e4 ptr3
+v 01e6 stmt0 ; the number of the statement whose first code comes (%FFFF none)
+v 01e8 lin0 ; its line
+v 01ea pc
+v 01ec leftpc ; as pc in lhsbuf
+v 01ee file ; 1: code goes into codebuf, 0: into lhsbuf
+v 01f0 stmt1 ; the statements that start with the last three codes
+v 01f2 stmt2
+v 01f4 stmt3
+v 01f6 lin1
+v 01f8 lin2
+v 01fa lin3
+v 01fc uflpos ; the last label has a chain of jumps not yet filled in and is the code 1, 2 or 3 (0: none)
+v 01fd prev_jp ; 1 behind a jump: no code is stored
+v 01fe warned ; 1: code behind a jump not yet reported
+v 01ff txstore
+v 0215 txenter
+n 1452 store_opc opc rand ; Stores a code with its operand for the memory of the last codes; the operand bytes are put by the caller. A label (%37) with a chain of jumps waits (uflpos) until three codes follow.
+mnote GENP1 the buffer of the code, backup, the code of the left side of an assignment
+v 025a saveopc ; the last code of the left side (endleft)
+v 025c saverand
+v 025e saveptr
+v 0260 savepc
+v 0262 leftptr ; the next place in lhsbuf
+v 0264 leftcnt ; the number of codes in lhsbuf
+v 0266 txnl1
+v 0268 txnl2
+v 026a tx3
+v 026d tx2
+v 0270 tx1
+v 0273 txstate
+v 0290 txlines
+v 02b2 txnl3
+v 02b4 txbackup
+n 1604 dumplast p | i wid ; Trace: the 8 bytes before p.
+n 1680 tracegen p ; Trace: the state of the code generation.
+n 1782 storew w p ; w at p, the high byte first.
+n 17ba fillufl ; Fills in the jumps to the last label (uflpos).
+n 1810 store_ext pre opc kept rand ; A code with a prefix (pre 0: none); kept is remembered as the last code.
+n 1868 backup ; Takes the last code back.
+n 19c6 beginleft ; The code goes into lhsbuf.
+n 19ea endleft ; The code goes into codebuf again; the state of the left side is kept.
+n 1a42 initgen ; The start of a procedure.
+n 1ac6 endgen ; The end of a procedure: the last jumps and lines, the code to the file.
+n 1b5e copycode p stop ; Copies code into codebuf.
+n 1bb4 copyleft | f ; The code of the left side (lhsbuf) behind that of the right side.
+n 1c98 store_pseudo kind n | len ; What is no code for the pc: %0B the head of a CASE table, %35 no code, %37 a label, 2 the link of a chain, 3 the end of a call for the U8000, 4 a byte argument, 5 the size of the results.
+mnote GENP2 the codes of variables, operators and calls: a load or store takes the address code before it back and becomes one code with the address
+v 031e ldext ; the codes of a load by size (1, 2, 4 bytes): external
+v 0324 ldglob ; data of the module, the second for addresses from %8000
+v 032a ldloc ; frame: short offsets, long ones
+v 0330 stext ; the codes of a store
+v 0336 stglob
+v 033c stloc
+n 1dc0 loadind size ; Loads through the address on the stack.
+n 1df6 load size | adr k op ; Loads the variable whose address the last code gives.
+n 1fa8 storeind size ; Stores through the address on the stack.
+n 1fde store size | adr k op ; Stores into the variable whose address the last code gives.
+n 2152 structcode op opx n ; A code for a structure of n bytes; opx for sizes from %8000.
+n 21b8 loadstruct n ; The address of a structure as its value.
+n 21d6 storestruct n ; Stores the structure on the stack.
+n 21f4 copystruct n ; Copies a structure of n bytes.
+n 2212 isstruct > r start stop ; Whether the last code is the value of a structure, and its place.
+n 2262 dropcode start stop ; Makes the code start .. stop no operations (a structure value that is not needed), or takes it back.
+n 22e4 unary op t want > r | b n k wide ; The code of a unary operator for a value of the type t; constants are computed at once.
+n 24ba binary op t1 t2 want > r | b k wide uns ; The code of a binary operator; error 150 for types that do not match.
+n 269c gencall p size | op op2 n ; The call of the procedure p, size the bytes of its single result.
+n 2788 casepop > r ; A word from the stack at the end of codebuf.
+n 27aa casepush w ; A word on the stack at the end of codebuf (the values of a CASE).
+n 27f0 casetable size n | k cnt pc0 ; The table of a CASE: the values and the jumps to their statements.
+mnote GENP3 jumps and labels: the jumps to a place not yet known form a chain through the code (the links behind the jump codes)
+v 040a pjqp ; the chain that the last jump was added to
+v 040c caseop ; the code of a CASE by size
+n 28ba getw p > r | q s ; The word at p.
+n 290a putwat p w | q s ; w at p.
+n 2956 chainnext ref > next pos ; The next jump of a chain and the place of the link.
+n 29c8 fillchain ref adr | w op d at dist pos ; Fills in the jumps of a chain: the distance to adr.
+n 2a9c codeoff p > r ; The offset of a jump code in codebuf (behind its prefix).
+n 2ada casejump size > ref at ; The jump over the statements of a CASE to its table.
+n 2b6e jumpback op size adr n | d w b ; A jump to a known place.
+n 2cb0 joinchain a b > r | n pos ; Joins two chains.
+n 2d1e jumpfwd op size chain n | old d ; A jump to a place not yet known: added to the chain.
+n 2e92 reljump rel signed size > r | op unsop ; The jump of a relation of numbers (taken when the relation is false).
+n 2f48 structjump rel dir n > r | op ; The jump of = or <> of structures of n bytes.
+n 2fd8 negjump ref | op ; Turns the condition of a jump around.
+n 30ac label chain ; A label for the jumps of a chain.
+mnote GENP4 changes of finished code: a label right behind the jump to it, additions to a variable, the store of 0
+n 313c setlabel chain | size off op adr pos atpjqp n ; The place of the jumps of a chain is here; a jump that leads only to the next code is taken out, a conditional jump over a jump is turned around.
+n 336e incvar dir kind size adr ; The code of +1, -1 or 0 to a variable.
+n 33de isincdec dir size > r | kind adr ; v += 1, v -= 1 as one code.
+n 34be isclear size > r | adr kind ; v := 0 as one code.
+n 3562 isinplace size > r | adr n t kind ; v := v + constant as an addition to the variable.
+n 36b8 assign op t | size ; The code of := += -= for a variable of the type t, whose address the last code gives.
+mnote GENP5 the code of a procedure goes to the temporary file, cut into records; constants of LONG type and the tables of CASE get records of their own
+v 04c6 ghrec ; a record without code (putghost)
+v 04c7 ghlen
+v 04c8 ghbyte
+v 04c9 skrec
+v 04ca sklen
+v 04cb sktag
+v 04cc skhi
+v 04cd sklo
+v 04ce cdrec ; the record of code
+v 04cf cdlen
+v 04d2 parec ; the record of a parameter
+v 04d3 palen
+v 04d4 pakind
+v 04d5 pabase
+v 04d6 pasize
+v 04d8 paoff
+v 04da pcrec ; the record of the numbers of parameters
+v 04db pclen
+v 04dc pcin
+v 04dd pcout
+v 04de tx6
+v 04ee tx2err
+v 04fe txcase
+n 37e0 skipnum p > r ; Behind a number of one or two bytes.
+n 381e putcode p n | i ; A record of n bytes of code.
+n 38a0 putcases p size > q | n ; The table of a CASE.
+n 3968 putghost p > q | size ; The record of a code without machine code.
+n 3aea skipwide p > r | op ; Behind a code with the prefix %3E.
+n 3bd2 coderun p > q n ghost | back stop op ; As many codes as fit into a record.
+n 3d62 writecode | p n q ghost ; The code of a procedure in records.
+n 3dfa putparm kind base size off ; The record of a parameter or result.
+n 3e52 putparmcnt nin nout ; The record of their numbers.
+n 3e8a endproc n ; The end code of a procedure, n the size of its frame.
+mnote GENP6 addresses, constants, conversions; the queue of constants that were taken as LONG before their type was known; the list of errors of a line
+v 0578 longq ; the codes of constants planned as LONG
+v 0598 lqget
+v 059a lqput
+v 059c lqcnt
+v 059d convcode ; the code of a conversion by the sizes from, to
+n 3ef8 beginproc n ; The start code of a procedure, n the frame of its locals.
+n 3f42 reserve n ; Space for the results of a call.
+n 3fc4 addlong p ; A constant planned as LONG into the queue; error 236 at 16.
+n 4002 nextlong > p ; The next one from the queue.
+n 4044 clearlongs > empty ; Empties the queue.
+n 4090 fixlongs t | n p v q e ; The type t is known: unless it is LONG the constants of the queue become words and no operations.
+n 41b4 putconst hi lo t | b ; The code of a constant of the type t.
+n 432c extaddr n ; The address of an external.
+n 4352 dataadr a ; The address of data of the module.
+n 43b8 frameadr a ; The address of a local, parameter or result.
+n 43de varaddr o ; The address of the variable o.
+n 4450 addr k a ; An address by its kind: 0 external, 1 data, 2 frame.
+n 449e segcmp ; U8000S: the pointer on the stack made comparable.
+n 44c4 addoffset n | m ; Adds an offset to the address on the stack.
+n 45d4 mulindex n | m ; Multiplies the index by the size of an element.
+n 4632 extshort ; A SHORT_INTEGER made an INTEGER.
+n 4664 sizeclass t > r ; The size of a type for convcode: 0, 1, 2, 3; pointers 2, structures 4.
+n 46b6 convert t1 t2 | k2 k1 op ; The code of a conversion.
+mnote ERRU the errors: of the current line and the line before they are kept in lists sorted by their position and printed below the line (puterrs)
+v 066f iserr ; the current line has errors, warnings
+v 0670 iswarn
+v 0671 iserrp ; the line before
+v 0672 iswarnp
+v 0674 nerrors
+v 0676 nwarnings
+v 0678 newline ; the scanner has passed the end of the line before the current token
+v 0679 errbufs ; the number of entries, then the entries from 1
+v 06f6 poscur ; the positions and numbers of the errors of the current line
+v 06f8 posprev ; of the line before
+v 06fa numcur
+v 06fc numprev
+v 06fe blank
+v 06ff tabchar
+v 0700 caret
+v 0701 crchar
+v 0702 txerror
+v 070f txwarn
+n 4930 nexterrs | p q ; The errors of the current line become those of the line before.
+n 4994 adderr err nums flags pos poss | tmp n i ; Error err at the position pos into the sorted lists poss, nums (one at a position, 30 a line); warnings are the numbers to 9. Numbers from 241 (errors of the compiler itself) only when there is no other error.
+n 4aba error err ; An error at the current token.
+n 4ae0 errorp err ; An error at the token before (on the line before when a line end lies between).
+n 4b28 error2 err ; As errorp; not used.
+n 4b3e puterrs lu | i col n p len buf ; The line of the carets, the line with the numbers.
+n 4c70 start args ; Calls compile.
+mnote firstmod the object table and, from its other end, the characters of the names
+v 0754 objtab ; objects from the start up, names from the end down
+n 4c86 empty1 ; Empty; called before a file is opened and at a line end.
+n 4c92 settab ; The bounds of the table.
+mnote FLAGS the flags of the target machine and of the options
+v 6549 txtarget
+v 6550 target ; the name of the target machine (-t) for the head of the listing
+v 6552 targetlen
+v 6554 machine ; U80, U8000S (segmented), U8000NS
+v 6555 evenalign ; the alignment of words: 1 none, 2 even addresses
+v 6556 bytelow ; 1: a byte on the stack lies at the lower address of its word
+v 6557 noext ; %FF for the U80: no LONG, no structures as values
+v 6558 debug ; 0 with -nd: no names, types and line numbers for the debugger
+v 6559 debugcon ; 0 with -nc: no constants for the debugger
+v 655a tracing ; 1 with -x: the Z code is traced
+v 655b dumping ; not 0: the object table is printed; never set
+n 4cc6 empty2 ; Empty; called at the end.
+n 4cd2 empty3 ; Empty; nearly every procedure calls it first.
+mnote HASHLOOK the search of names: the names of the module by a hash table, those of a procedure one by one from the last
+v 6592 objfirst ; the first object of the table
+v 6594 objlast ; the last one
+v 6596 objmod ; the first one behind the types of the language
+v 6598 objproc ; the first one of the procedure; = objmod outside of procedures
+v 659a lastres ; the result of the last search (find), NIL: nothing
+v 659c lastobj ; objlast and
+v 659e lastlow ; the lower bound at the last search
+v 65a0 hashtab ; offsets in objtab, %FFFF free
+v 6da0 nhash
+v 6da2 nsyms
+v 6da4 ncoll
+v 6da6 nlook
+v 6da8 ncompare
+v 6daa txstat1
+v 6dd8 txstat2
+v 6df2 txhash
+n 4cde copy p q n ; Copies n bytes from p to q.
+n 4d1e quit ; Ends the program with status 1.
+n 4d32 hash id > h | n p q ; The hash value of a name: the product of three characters and the length.
+n 4dc0 hashfind id > o h ; The object of a name in hashtab, or NIL and the free place h.
+n 4e54 chktable ; Error 231 and the end when objects and names meet.
+n 4e92 newobj id loc > o | old h ; A new object; loc 0: its name goes into hashtab (244 when it is there).
+n 4f5a find low > o | h ; The object of the current identifier, not below low; a second search of the same token takes the result of the first.
+n 507a lookup > o ; The object of the current identifier, NIL when it is not declared.
+n 5098 declare > o err ; A new object for the current identifier; err 99: declared already, else %FF.
+n 5118 hashstat lu | wid i stop ; Prints the numbers of the searches and the use of hashtab (-s).
+mnote inoutu the files: source, listing, Z code, temporary file, errors; the lines of the listing
+v 6e33 lumsg ; the logical units: messages, the standard output
+v 6e34 lustd ; standard error; not opened
+v 6e35 lusrc ; source
+v 6e36 lulst ; listing
+v 6e37 luz ; Z code
+v 6e38 lutmp ; temporary file
+v 6e39 luerr ; error file
+v 6e3a stmtnext ; the first statement of the line being read, %FFFF none
+v 6e3c stmtline ; of the line before
+v 6e3e line1
+v 6ec8 line ; the line to be printed; the line number and the statement in the first 12 characters
+v 6eca linevers ; in the head line: the version
+v 6ecc linetarg ; the target machine
+v 6ece linename ; the place of the version
+v 6ed0 tostd ; 1: errors also on lustd; never set
+v 6ed2 linelen
+v 6ed4 erropt ; 1 with -e: errors into a file
+v 6ed6 lineno
+v 6ed8 nextlen ; the length of the line being read: the position of the current character
+v 6eda line2
+v 6f63 gotcr ; the last character was the end of a line
+v 6f64 gateof ; the end of the file was read
+v 6f66 nextline ; the line being read
+v 6f68 txioerr
+v 6f72 fnone0 ; the names of the files in the order of the logical units
+v 6f86 fnone1
+v 6f9a fnstdout
+v 6fae fnstderr
+v 6fc2 fnsource
+v 6fd6 fnlist
+v 6fea fnz
+v 6ffe fntmp
+v 7012 fnerr
+v 7026 filenames
+v 7038 nextptr
+v 703a inbuf
+v 713a incnt
+v 713c inrc
+v 713e inptr
+v 7140 tmpname
+v 7146 tmpnum
+n 5230 numtext n p base wid > q len | c b s e ; The number n as text at p, at least wid characters (blanks before it), stars when it is too long; the character behind it and the length.
+n 537a chkio lu | rc ; Prints an input or output error (rc of the last operation) and gives up.
+n 53e4 opentmp p | q n ; Opens the temporary file /tmp/pPID.
+n 543e deltmp ; Deletes it.
+n 545a put lu p n ; Writes n bytes; with an error the program ends.
+n 54de seekz pos ; Sets the position of the Z code file.
+n 5508 copytmp dest src ; Appends the temporary file.
+n 5592 blanks p n
+n 55c8 endline | p q n ; The end of a line: line number and statement, the line into the listing, its errors (also on lumsg and into the error file); the line being read becomes the current one.
+n 572c linechar ; The current character into the line being read (at most 120).
+n 5778 getch > n rc c ; The next character of the source.
+n 5802 nextch ; The next character into ch; %0D at the end of the file, then 0.
+mnote INOUTZ the statement numbers of the listing
+n 589c stars p n > q | i ; n stars.
+n 58e8 addstmt n ln ; Statement n starts in line ln.
+n 5946 delstmt n ln ; It does not.
+mnote LASTMOD the buffers for the code (data only)
+v 71ba codeptr ; the next place in codebuf; afterwards (P.PARD5.p, P.PARD6.p) in the list of initial values
+v 71bc casestk ; the stack of the CASE values, from the end of codebuf down
+v 71be lhsbuf ; the code of the left side of an assignment
+v 7221 lhslast
+v 7222 codebuf ; the code of a procedure from 1
+v 760a codeend
+mnote mainu the main program: the options, the files, the end
+v 763e listopt ; -l
+v 763f verbose ; -v
+v 7640 iorc
+v 7642 iocnt
+v 7644 errname
+v 7684 codesize
+v 7686 statopt ; -s
+v 7688 argptr
+v 768a pnam1
+v 768c zname ; the name of the Z code file: -o, else the source with .z
+v 768e pnam2
+v 7690 srcname
+v 7692 nameend ; the p of .p at the end of the name
+v 7694 txend
+v 7706 txdata ; the places of the numbers in txend
+v 7708 txcode
+v 770a txnerr
+v 770c txnwarn
+v 770e txfull
+v 7710 txoption
+v 7728 txnofile
+v 7740 txnoname
+v 7755 txabort
+v 7763 txu8000
+v 7768 txsm4
+v 776d txnull
+v 7777 crbyte
+n 59a2 closeall ; Closes the files; deletes the temporary file and, without errors, the error file; with errors the Z code file is emptied.
+n 5a70 giveup | rc n ; Ends the compilation with a message.
+n 5a9e upper c > r
+n 5ad8 match p q n > i ; The number of equal characters (p without regard to case), at most n.
+n 5b2c outoption > ok ; -o: the name of the Z code file.
+n 5b7e keepname p | q ; The name of the error file is kept for its deletion.
+n 5bd2 targetopt > ok | n ; -t: the target machine: U80, U8000S, U8000NS, or a word that ends in -SM-4 (as U8000NS with the byte at the lower address).
+n 5d36 source | p n c addp ; The name of the source (.p or .P is added) and its opening.
+n 5eb4 openfiles | p ; Opens the listing, the Z code file, the error file, the temporary file: the name of the source with l, z, e in place of p.
+n 5fda options | skip c ok p n ; The command line up to the name of the source.
+n 61ba compile args | p n ; The whole compilation, the last line with the numbers, the status.
+mnote OBJTAB the objects: types, variables, constants, procedures, fields, labels. A type is an object too: link leads to the type it is made of, typ of the last one to its kind (a basic type has its code BBYTE .. in link)
+v 784c strlow ; the last name, the names grow down
+v 784e tbyte
+v 7850 tshort
+v 7852 tword
+v 7854 tint
+v 7856 tlong
+v 7858 tlint
+v 785a tpointer
+v 785c tarray
+v 785e trecord
+v 7860 tproc
+v 7862 tconst ; a constant, fits every number
+v 7864 tlabel
+v 7866 taddr ; the address of a variable (#v); link its type
+v 7868 tstring ; the address of a string
+v 786a tnil
+n 6372 addname id > p | n ; The name into the table.
+n 63e0 basetype t > b ; The code of the kind of a type.
+n 644c roottype t > o ; The last object of a chain of types but the kind.
+n 64b4 typesize t > r ; The size of a type; 0 for structures.
+n 651a beginproc1 ; The names declared from here on belong to the procedure.
+n 6548 beginlocal ; Behind the heading: what follows is dropped at the end (dropnames, endscope).
+n 656c endscope ; Drops the objects and names of the procedure.
+n 65a0 noparms o | p ; The parameters of a procedure lose their names.
+mnote OBJTABZ the types of the language, the test of types, the use of the table
+v 78a0 strinit
+v 78a2 typename ; the names of the types of the language
+v 78d0 sizes ; their sizes; addresses have 4 bytes for U8000S
+v 78f0 strsave
+v 78f2 objsave
+v 78f4 minfree ; the least space left
+n 65ea inittypes | o i j b ; The types of the language.
+n 67d2 compatible a b > r | t ; Whether two types fit: the same, a constant and a number, pointers by the names of their targets.
+n 68fa chkfree | n ; The least space left in objtab.
+n 6930 pctfull > r | n pc ; How full the table was, in percent.
+n 69a4 putchr lu c
+n 69c4 putstr lu p n
+n 69e6 puttext lu p | n q ; The text up to a /.
+mnote OTDUMP the dump of the object table (dumping), numbers as text
+v 7959 numwid
+v 795a textend
+v 795b kindchar ; by the kind of an object
+v 7968 textmax
+v 796a numbuf
+v 797c txdump
+v 798f txloc
+v 7992 txtyp
+v 7996 txkind
+v 799a txval
+v 799e txlink
+v 79a2 txid
+n 6a40 putdec lu n | p len
+n 6a7c puthex lu n | p len
+n 6ab8 putid lu p | n
+n 6af4 dumptab | o
+n 6c04 addptr p n > q
+mnote PTR_WORD pointers as words
+n 6c32 subptr p q > r
+n 6c60 wrptr p > r
+mnote scan the scanner: next gives the next token
+v 7a0d idbuf ; the length, the characters
+v 7b0e idptr
+v 7b10 tok ; the current token
+v 7b12 tokval ; its value: a number, the first two characters of a string
+v 7b14 ident ; its characters
+v 7b16 ch ; the current character
+v 7b17 nskipped ; skip1 has passed over so many errors
+v 7b18 cached ; find has searched the token
+v 7b19 prevpos ; the position of the token before (its column in the line)
+v 7b1a tokpos ; of the current token
+v 7b1b prevch ; the character before the token
+v 7b1c cclass ; the classes of the characters (C..)
+v 7b9c opers1 ; the first token code, the number, the length of the words, then the words with their length
+v 7bbc opers2
+v 7bd3 words2
+v 7be4 words3
+v 7c0a words4
+v 7c3e words5
+v 7c58 words6
+v 7c84 words7
+v 7c96 words8
+v 7cb3 words9
+v 7cbf words12
+v 7cdb words13
+v 7cfa words ; the tables by the length of the word
+v 7d18 opers
+v 7d1a operpair
+n 6c80 getptr > o ; An object from the list of initial values.
+n 6c9a same p q fold > r | n ; Whether two names are equal; fold %20: q is upper case, p lower case.
+n 6d16 escape > ended | d bad ; The character behind a % in a string; 1: the string ends (%').
+n 6dd6 addch ; Adds ch to the token (error 230 at 255 characters).
+n 6e30 keyword p fold > t | size stop i ; The token code of the current word in a table, %FF none.
+n 6ed6 next | fold p e ; The next token: blanks and comments are passed over; a word is an identifier or a word of the language (LONG\x7FINTEGER is the old form of LONG_INTEGER); numbers, strings, operators.
+mnote SCANZ the parts of the scanner: numbers, the check behind a word
+n 71b6 scanerr err ; An error at the current character.
+n 71d6 chkdelim ; Warning 1 when no delimiter stands behind a word or number.
+n 720e decimal | d v
+n 72ca digit > v bad ; The value of a hexadecimal digit.
+n 7324 hexnum | d bad
+n 73c8 signalone > r ; Whether a + or - has a blank before and none behind it.
+mnote TRACEU the trace, taken out
+v 7de1 lutrace
+n 7404 trace n ; Empty; the procedures of the parser call it with their number.
+n 7412 trace2 a b ; Empty, not used.
+mnote VERSIONU the version
+v 7e1e version
+v 7e4a versionp
+n 7422 trace6 p a b c q d ; Empty.
+mnote PLZ_IO the PLZ I/O package
+v 8046 LuTable
+v 7e8e fname
+v 7ed3 istemp
+mnote Driver the arguments of the command line joined to one line
+v 7faf argline
+n 7a00 pmain argc argv | i p n n1 ; The arguments with blanks between them, %0D at the end; the name of the program is left out.
+mnote PARD1 the way out of errors, operators, constant expressions (sum)
+n 7b30 skip1 ; The next token; only 4 times for one token (a loop of errors).
+n 7b4e skipdecl ; Up to the next class of declarations.
+n 7b8a skipto t ; Up to the token t.
+n 7bb8 skipstmt | t w ; Up to the next statement; an assignment or call is read on.
+n 7c56 addop > op ; + - OR XOR, or NONE.
+n 7cbe mulop > op ; * / AND MOD
+n 7d08 relop > op ; = <> < > <= >=
+n 7d52 unaryop > op ; + - ABS NOT INC DEC
+n 7d9c constexpr > t v | op w ; A constant expression: its value; t NONE: there is none.
+mnote PARD2 the module and its classes of declarations, constant expressions (factor, term)
+v 8166 declclass ; the class: OGLOBAL, OINTERN, OEXTERN, OTYPE, OCONST
+n 7e58 constprim > t v | o k ; A number, a string of at most two characters, a constant name, SIZEOF.
+n 7f4c constfactor > t v | op ; With unary operators and parentheses.
+n 8044 constterm > t v | op w ; With * / AND MOD.
+n 8124 constdecls | o t err v ; The declarations of a CONSTANT class.
+n 81ce declare1 ; One class of declarations.
+n 825a compmod | id ; The module: NAME MODULE declarations END NAME.
+n 8326 padding pos align > r ; The bytes to the next multiple of align.
+mnote PARD3 the declarations of variables: data, parameters, locals; the types
+v 81ec dimension
+v 81ee nextern ; the number of the next EXTERNAL object in use
+v 81f0 datasize
+n 838e typepad t pos > r | n max ; The bytes before a variable of the type t at pos.
+n 8480 hasgaps t > r | f pos ; Whether a structure has unused bytes.
+n 8556 fillrest t n ; n bytes without a value (0 for a structure with gaps).
+n 859a settypes t kind | o ; Type and kind for all names of the list.
+n 85f6 adddata n ; datasize += n; error 237 beyond 64 KB.
+n 8636 useextern o ; An EXTERNAL object gets its number at its first use.
+n 8680 allocate t kind > star | o n ; The names of the list become variables: their address; star 1: the size is not known yet (ARRAY [* ...]).
+n 8782 simpletype > t ; The name of a type that is no structure, or NIL.
+n 885a gettype kind > t ; A type; kind what is declared with it (OFIELD ..; 9 the target of a pointer or the elements of an array).
+n 88b8 putstring ; The current string as data.
+n 8908 addrconst size > t val off kind | o mode ; Behind a # (size 0): a variable with constant selectors, or a string: its type, its number or address, the offset; behind SIZEOF (size 1).
+n 8a94 vardecls | t star n ; The declarations of a GLOBAL, INTERNAL or EXTERNAL class.
+n 8bac addid o ; An object to the list of the names being declared.
+mnote PARD4 the list of the names being declared, the structured types
+v 8280 dim
+v 8282 idlast
+v 8284 idfirst ; the list of the names being declared
+v 8286 idcount
+n 8c02 takeid > o ; Takes the first name of the list.
+n 8c48 firstid > o
+n 8c72 nextid o > r
+n 8cb2 clearids
+n 8cd4 typedecls | t o err ; The declarations of a TYPE class.
+n 8d9e pointertype kind > t | t2 err named ; ^TYPE, also of a type declared later, or the name of a pointer type.
+n 8f30 chkfield rec ; Error 97 when the record has a field of the name.
+n 8f7c fields rec > size | t o first last pad max a ; The fields of a record.
+n 90e0 recordtype kind > t | n named
+n 9218 arraytype kind > t | ndim k n dimval elem prev named ; ARRAY [n .. TYPE]; [* TYPE] takes its size from the initial values.
+mnote PARD5 the initial values: they are first read into codebuf as a list of tokens (readinit), then given to the variables by their types
+n 94d4 initsimple base v isnum > bad | hi ; A number for a simple type.
+n 95cc initvalue t > bad | a off kind op t2 a2 ; The value of a simple variable: a number, an address, ? or NIL.
+n 97f0 firstelem base t > size elem field ; The first element of a structure (base %10: of the list of variables).
+n 9860 nextelem base pos elem field t > newpos elem2 field2 | n ; The next one.
+n 992a initlist base t > bad | pos size op p wide left elem field ; A list [...] for a structure; ... repeats the last value.
+n 9b84 initstring t | n b ; Strings for an ARRAY [* BYTE].
+n 9c0a initvars t kind | bad star ; Behind :=, the values of the variables of the list.
+n 9cea rdbyte > b ; From the list of tokens: a byte,
+n 9d2c rdword > w | p ; a word.
+mnote PARD6 the list of tokens of the initial values: written and read
+v 837c itok ; the current token of the list
+v 837e iwide ; %8000: the numbers of the run are words, 0: bytes, 1: no run is open
+v 8380 runpos ; the place of the length of a run
+v 8382 runleft
+n 9d6a rdtok ; The next token of the list.
+n 9db4 rdaddr > t a off kind ; The address behind a #.
+n 9e12 rdnum > v | w ; The next number of a run.
+n 9eb8 markinit > p wide t left ; The place in the list,
+n 9f02 resetinit p wide t left ; back to it.
+n 9f42 wrbyte b > bad ; A byte into the list (error 234: full).
+n 9f9a wrword w > bad | p
+n 9fe2 initconst > op v off kind bad | w ; A constant expression.
+n a03e initprim > op t v off kind bad | w base o op2 ; One value: constant, #variable, #'text', INC and DEC of it, ?, NIL; %92 and %93 stand for an external variable.
+n a2e0 wrnum n > bad | w ; A number: runs of bytes or words with their length.
+n a384 readinit > bad | v depth off op kind t p ; The whole initial value into the list.
+n a4e8 inittype t > bad ; The value of a variable or element of the type t.
+mnote PARD7 the type converters of the initial values
+n a52e initconv > op t v off kind bad | t2 ; TYPE value.
+mnote PARP1 the procedures: heading, locals, body
+v 8454 localsize ; the frame: the offsets of the locals; the parameters are below them
+v 8456 parmsize
+v 8458 parmlast
+v 845a tabrec
+v 845b tabrec2
+v 845c nin
+v 845d nout
+v 845e procadr ; from 1: the start of the procedures, then (putproctab) the distance from the table
+v 84d8 nprocs ; a word
+v 84da proctabsize
+n a630 putproctab | i ; Writes the table of the procedures.
+n a6e6 idlist loc | o err ; The names of a declaration into the list.
+n a77e locals | t star ; LOCAL declarations.
+n a7f4 setparms t kind > first last | o n ; The names of the list become parameters or results.
+n a88e parmlist kind | t ; ( names type ... ): the parameters or results.
+n a986 procdecl | o p offin offout n nerr base size off ; A procedure: the heading; unless it is EXTERNAL the locals, the statements, the records of its parameters.
+mnote PARP2 the statements: DO, EXIT, REPEAT, RETURN, IF, CASE, labels
+v 850e retjumps ; the jumps of the RETURN
+v 8510 loopstart ; the start of the innermost loop, %FFFF none
+v 8512 loopexits ; the jumps of its EXIT
+n ad3a exitstmt | o ; EXIT [FROM label]
+n adbe returnstmt
+n ade8 repeatstmt | o ; REPEAT [FROM label]
+n ae6c dostmt | exits start ; DO ... OD
+n af04 labelstmt o | exits ; label: DO ... OD; the label has the start in val, the jumps of EXIT in link.
+n af92 idstmt | o p ; A statement that begins with a name: a label (not declared), a call, or an assignment.
+n b03a selectstmt t | n total swref swpc size k v jumps ; IF expression CASE ... : the values with their jumps on the stack of P.GENP2.p, the table behind the statements.
+n b268 ifstmt | t w jfalse last jumps isif err nerr ; IF condition THEN ... ELSE ... FI, or a CASE.
+mnote PARP3 one statement; expressions: sum, term, conditions. An expression returns its type (POBJ 1: a condition) and chains of jumps: jtrue, jfalse, last the jump of the last relation
+n b434 statement
+n b4ee findfield o > f ; The field of the current identifier.
+n b550 term want > t jtrue jfalse last | op t2 nerr ; factor { * / AND MOD factor }; want the type that a constant gets.
+n b618 expr want > t jtrue jfalse last | op t2 nerr ; term { + - OR XOR term }
+n b6e0 andcond want > t jtrue jfalse last | j ; relation { ANDIF relation }
+n b794 orcond want > t jtrue jfalse last | j ; andcond { ORIF andcond }
+mnote PARP4 calls and assignments
+v 85ea targets ; the types of the variables before the := (a, b := f)
+v 860a targget
+v 860c targput
+v 860e targcnt
+n b848 notargets
+n b87a addtarget t ; Error 233 at 16.
+n b8bc nexttarget > t
+n b8fe call p use > t | o nparm nres size rsize parm res t2 psize w n b ; A call; use 0: as a statement, 1: in an expression (one result), 2: behind :=.
+n bbbe assignment o | t t2 w op nerr size struct p1 p2 ; v := e, v += e, v -= e; a, b := f(...).
+mnote PARP5 variables with their selectors, the factors and relations of expressions
+n be18 selectors t mode > off t2 | dimen d ti n k v b w var ; [...], .field, ^ behind a variable: mode 0 SIZEOF, 1 an address in an initial value (the offset is computed), 2 code.
+n c15c variable o > t | w b ; A variable: its address as code.
+n c220 leftside o > t | w ; What may stand before :=: a variable, or f()^ .
+n c2c6 factor want > t jtrue jfalse last | op k v w o t2 size ; A constant, variable, call, #v, NIL, type converter, ( ... ), unary operator.
+n c61c relation want > t jtrue jfalse last | op signed size t2 a1 a2 b1 b2 s1 s2 w ; expr [ relop expr ]: numbers and pointers, = and <> of structures.
+var 6f72 x6F72 [20 BYTE]
+var 6f86 x6F86 [20 BYTE]
+var 6f9a x6F9A [20 BYTE]
+var 6fae x6FAE [20 BYTE]
+var 6fc2 x6FC2 [20 BYTE]
+var 6fd6 x6FD6 [20 BYTE]
+var 6fea x6FEA [20 BYTE]
+var 6ffe x6FFE [20 BYTE]
+var 7012 x7012 [20 BYTE]
+v 0075 moddebug ; 1 with debugger records

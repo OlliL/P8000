@@ -1,358 +1,376 @@
-! P.GENP1.p: /usr/bin/plzsys 0x1604..0x1dc0 (PLZ/SYS), its data 0x0228..0x02ec. !
+! P.GENP1.p: /usr/bin/plzsys 0x1604..0x1dc0 (PLZ/SYS), its data 0x0228..0x02ec: the buffer of the code, backup, the
+  code of the left side of an assignment !
 
 genp1 MODULE
+
+CONSTANT
+  U80 := 0
 
 TYPE
   PB ^BYTE
   PW ^WORD
 
 EXTERNAL
-  p0BAC PROCEDURE (WORD) RETURNS (WORD)
-  p0C34 PROCEDURE (WORD WORD)
-  p131A PROCEDURE (BYTE)
-  p13E0 PROCEDURE (WORD)
-  p1452 PROCEDURE (BYTE WORD)
-  p29C8 PROCEDURE (WORD WORD)
-  p3D62 PROCEDURE
-  p4AE0 PROCEDURE (BYTE)
-  p4CD2 PROCEDURE
-  p545A PROCEDURE (BYTE PB WORD)
-  p5946 PROCEDURE (WORD WORD)
-  p69E6 PROCEDURE (BYTE PB)
-  p6A40 PROCEDURE (BYTE PB)
-  p6C32 PROCEDURE (PB PB) RETURNS (WORD)
-  p7404 PROCEDURE (BYTE)
-  p7422 PROCEDURE (PB WORD WORD WORD PB WORD)
-  x010E WORD
-  x01D0 BYTE
-  x01D1 BYTE
-  x01D2 BYTE
-  x01D4 WORD
-  x01D6 WORD
-  x01D8 WORD
-  x01DA WORD
-  x01DC WORD
-  x01DE WORD
-  x01E0 PB
-  x01E2 PB
-  x01E4 PB
-  x01E6 WORD
-  x01E8 WORD
-  x01EA WORD
-  x01EC WORD
-  x01EE BYTE
-  x01F0 WORD
-  x01F2 WORD
-  x01F4 WORD
-  x01F6 WORD
-  x01F8 WORD
-  x01FA WORD
-  x01FC BYTE
-  x01FD BYTE
-  x01FE BYTE
-  x040A PW
-  x6554 BYTE
-  x6558 BYTE
-  x655A BYTE
-  x71BA PB
-  x71BC PB
-  x71BE ARRAY [99 BYTE]
-  x7222 ARRAY [1000 BYTE]
-  x760A BYTE
-  x7959 BYTE
-  x7DE1 BYTE
+  msbfirst PROCEDURE (WORD) RETURNS (WORD)
+  addline PROCEDURE (WORD WORD)
+  putz PROCEDURE (BYTE)
+  putzw PROCEDURE (WORD)
+  store_opc PROCEDURE (BYTE WORD)
+  fillchain PROCEDURE (WORD WORD)
+  writecode PROCEDURE
+  errorp PROCEDURE (BYTE)
+  empty3 PROCEDURE
+  put PROCEDURE (BYTE PB WORD)
+  delstmt PROCEDURE (WORD WORD)
+  puttext PROCEDURE (BYTE PB)
+  putdec PROCEDURE (BYTE PB)
+  subptr PROCEDURE (PB PB) RETURNS (WORD)
+  trace PROCEDURE (BYTE)
+  trace6 PROCEDURE (PB WORD WORD WORD PB WORD)
+  stmt_num WORD
+  opc1 BYTE
+  opc2 BYTE
+  opc3 BYTE
+  rand1 WORD
+  rand2 WORD
+  rand3 WORD
+  pc1 WORD
+  pc2 WORD
+  pc3 WORD
+  ptr1 PB
+  ptr2 PB
+  ptr3 PB
+  stmt0 WORD
+  lin0 WORD
+  pc WORD
+  leftpc WORD
+  file BYTE
+  stmt1 WORD
+  stmt2 WORD
+  stmt3 WORD
+  lin1 WORD
+  lin2 WORD
+  lin3 WORD
+  uflpos BYTE
+  prev_jp BYTE
+  warned BYTE
+  pjqp PW
+  machine BYTE
+  debug BYTE
+  tracing BYTE
+  codeptr PB
+  casestk PB
+  lhsbuf ARRAY [99 BYTE]
+  codebuf ARRAY [1000 BYTE]
+  codeend BYTE
+  numwid BYTE
+  lutrace BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.GENP1.p%T1.1 11/05/81 10:17:02 - 87wega3.2c.%00'
-  x025A BYTE
-  x025C WORD
-  x025E PB
-  x0260 WORD
+  saveopc BYTE  ! the last code of the left side (endleft) !
+  saverand WORD
+  saveptr PB
+  savepc WORD
 
 GLOBAL
-  x0262 PB
-  x0264 WORD
+  leftptr PB  ! the next place in lhsbuf !
+  leftcnt WORD  ! the number of codes in lhsbuf !
 
 INTERNAL
-  x0266 ARRAY [2 BYTE] := [%0D %2F]
-  x0268 ARRAY [2 BYTE] := [%0D %2F]
-  x026A ARRAY [* BYTE] := '3:/'
-  x026D ARRAY [* BYTE] := '2:/'
-  x0270 ARRAY [* BYTE] := '1:/'
-  x0273 ARRAY [* BYTE] := 'PC,FILE,UFLPOS,PREV_JP,PJQP^/'
-  x0290 ARRAY [* BYTE] := 'LIN2, LIN1, LIN0, STMT0, STMT_NUM/'
-  x02B2 ARRAY [2 BYTE] := [%0D %2F]
-  x02B4 ARRAY [* BYTE] := 'Entering BACKUP/'
+  txnl1 ARRAY [2 BYTE] := [%0D %2F]
+  txnl2 ARRAY [2 BYTE] := [%0D %2F]
+  tx3 ARRAY [* BYTE] := '3:/'
+  tx2 ARRAY [* BYTE] := '2:/'
+  tx1 ARRAY [* BYTE] := '1:/'
+  txstate ARRAY [* BYTE] := 'PC,FILE,UFLPOS,PREV_JP,PJQP^/'
+  txlines ARRAY [* BYTE] := 'LIN2, LIN1, LIN0, STMT0, STMT_NUM/'
+  txnl3 ARRAY [2 BYTE] := [%0D %2F]
+  txbackup ARRAY [* BYTE] := 'Entering BACKUP/'
 
 INTERNAL
 
-  p1604 PROCEDURE (a1 PB)
+  ! Trace: the 8 bytes before p. !
+  dumplast PROCEDURE (p PB)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    i BYTE
+    wid BYTE
   ENTRY
-    a1 := PB (WORD a1 - 8)
-    v1 := 1
+    p := PB (WORD p - 8)
+    i := 1
     DO
-      IF v1 > 8 THEN EXIT FI
-      p6A40(x7DE1, PB (WORD a1^))
-      a1 := INC a1
-      v1 += 1
+      IF i > 8 THEN EXIT FI
+      putdec(lutrace, PB (WORD p^))
+      p := INC p
+      i += 1
     OD
-    v1b := x7959
-    x7959 := 7
-    p6A40(x7DE1, a1)
-    x7959 := v1b
-    p69E6(x7DE1, #x0266[0])
-  END p1604
+    wid := numwid
+    numwid := 7
+    putdec(lutrace, p)
+    numwid := wid
+    puttext(lutrace, #txnl1[0])
+  END dumplast
 
 GLOBAL
 
-  p1680 PROCEDURE (a1 PB)
+  ! Trace: the state of the code generation. !
+  tracegen PROCEDURE (p PB)
   ENTRY
-    IF x655A = 1 THEN
-      p69E6(x7DE1, a1)
-      p69E6(x7DE1, #x0268[0])
-      p7422(#x026A[0], WORD x01D2, x01D8, x01DE, x01E4, x01F4)
-      p7422(#x026D[0], WORD x01D1, x01D6, x01DC, x01E2, x01F2)
-      p7422(#x0270[0], WORD x01D0, x01D4, x01DA, x01E0, x01F0)
-      p7422(#x0273[0], x01EA, WORD x01EE, WORD x01FC, PB (WORD x01FD), x040A^)
-      p7422(#x0290[0], x01F8, x01F6, x01E8, PB x01E6, x010E)
-      p1604(x71BA)
-      p69E6(x7DE1, #x02B2[0])
+    IF tracing = 1 THEN
+      puttext(lutrace, p)
+      puttext(lutrace, #txnl2[0])
+      trace6(#tx3[0], WORD opc3, rand3, pc3, ptr3, stmt3)
+      trace6(#tx2[0], WORD opc2, rand2, pc2, ptr2, stmt2)
+      trace6(#tx1[0], WORD opc1, rand1, pc1, ptr1, stmt1)
+      trace6(#txstate[0], pc, WORD file, WORD uflpos, PB (WORD prev_jp), pjqp^)
+      trace6(#txlines[0], lin2, lin1, lin0, PB stmt0, stmt_num)
+      dumplast(codeptr)
+      puttext(lutrace, #txnl3[0])
     FI
-  END p1680
+  END tracegen
 
-  p1782 PROCEDURE (a1 WORD, a2 PB)
+  ! w at p, the high byte first. !
+  storew PROCEDURE (w WORD, p PB)
   ENTRY
-    a2^ := BYTE (a1 / %0100)
-    a2 := INC a2
-    a2^ := BYTE a1
-  END p1782
+    p^ := BYTE (w / %0100)
+    p := INC p
+    p^ := BYTE w
+  END storew
 
-  p17BA PROCEDURE
+  ! Fills in the jumps to the last label (uflpos). !
+  fillufl PROCEDURE
   ENTRY
-    IF x01FC
+    IF uflpos
     CASE 0 THEN
     CASE 1 THEN
-      p29C8(x01D4, x01DA)
+      fillchain(rand1, pc1)
     CASE 2 THEN
-      p29C8(x01D6, x01DC)
+      fillchain(rand2, pc2)
     CASE 3 THEN
-      p29C8(x01D8, x01DE)
+      fillchain(rand3, pc3)
     FI
-    x01FC := 0
-  END p17BA
+    uflpos := 0
+  END fillufl
 
-  p1810 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD)
+  ! A code with a prefix (pre 0: none); kept is remembered as the last code. !
+  store_ext PROCEDURE (pre BYTE, opc BYTE, kept BYTE, rand WORD)
   ENTRY
-    IF a1 <> 0 THEN
-      p1452(a1, a4)
-      p131A(a2)
+    IF pre <> 0 THEN
+      store_opc(pre, rand)
+      putz(opc)
     ELSE
-      p1452(a2, a4)
+      store_opc(opc, rand)
     FI
-    IF x01FD <> 1 ORIF a2 = %37 THEN x01D0 := a3 FI
-  END p1810
+    IF prev_jp <> 1 ORIF opc = %37 THEN opc1 := kept FI
+  END store_ext
 
-  p1868 PROCEDURE
+  ! Takes the last code back. !
+  backup PROCEDURE
   ENTRY
-    p7404(%FE)
-    p4CD2
-    p1680(#x02B4[0])
-    IF x01FD <> 1 ANDIF x01D0 <> %4A THEN
-      IF #x7222[1] <= x01E0 ANDIF x01E0 < #x760A THEN
-        x01EA := x01DA
-        x71BA := x01E0
+    trace(%FE)
+    empty3
+    tracegen(#txbackup[0])
+    IF prev_jp <> 1 ANDIF opc1 <> %4A THEN
+      IF #codebuf[1] <= ptr1 ANDIF ptr1 < #codeend THEN
+        pc := pc1
+        codeptr := ptr1
       ELSE
-        x01EC := x01DA
-        x0262 := x01E0
-        x0264 -= 1
+        leftpc := pc1
+        leftptr := ptr1
+        leftcnt -= 1
       FI
-      IF x6558 = 1 THEN
-        IF x01EE = 1 ANDIF x01D0 <> %37 THEN
-          IF x01E6 <> %FFFF THEN
-            p5946(x01E6, x01E8)
-            x010E := x01E6
-            x01E6 := x010E AND %8000 OR x01F0
+      IF debug = 1 THEN
+        IF file = 1 ANDIF opc1 <> %37 THEN
+          IF stmt0 <> %FFFF THEN
+            delstmt(stmt0, lin0)
+            stmt_num := stmt0
+            stmt0 := stmt_num AND %8000 OR stmt1
           ELSE
-            x01E6 := x01F0
-            x01E8 := x01F6
+            stmt0 := stmt1
+            lin0 := lin1
           FI
         FI
-        x01F0 := x01F2
-        x01F2 := x01F4
-        x01F4 := %FFFF
-        x01F6 := x01F8
-        x01F8 := x01FA
+        stmt1 := stmt2
+        stmt2 := stmt3
+        stmt3 := %FFFF
+        lin1 := lin2
+        lin2 := lin3
       FI
-      x01DA := x01DC
-      x01DC := x01DE
-      x01E0 := x01E2
-      x01E2 := x01E4
-      x01D0 := x01D1
-      x01D1 := x01D2
-      x01D2 := %4A
-      x01D4 := x01D6
-      x01D6 := x01D8
-      IF x01FC > 0 THEN x01FC -= 1 FI
-      IF x01E0^ AND %F8 = %F8 THEN
-        x01FD := 1
-        x01D0 := %F8
+      pc1 := pc2
+      pc2 := pc3
+      ptr1 := ptr2
+      ptr2 := ptr3
+      opc1 := opc2
+      opc2 := opc3
+      opc3 := %4A
+      rand1 := rand2
+      rand2 := rand3
+      IF uflpos > 0 THEN uflpos -= 1 FI
+      IF ptr1^ AND %F8 = %F8 THEN
+        prev_jp := 1
+        opc1 := %F8
       FI
     FI
-  END p1868
+  END backup
 
-  p19C6 PROCEDURE
+  ! The code goes into lhsbuf. !
+  beginleft PROCEDURE
   ENTRY
-    p7404(%FD)
-    p4CD2
-    x01EE := 0
-    x01D0 := %4A
-  END p19C6
+    trace(%FD)
+    empty3
+    file := 0
+    opc1 := %4A
+  END beginleft
 
-  p19EA PROCEDURE
+  ! The code goes into codebuf again; the state of the left side is kept. !
+  endleft PROCEDURE
   ENTRY
-    p7404(%FC)
-    p4CD2
-    IF x01EE = 0 THEN
-      x025A := x01D0
-      x025C := x01D4
-      x025E := x01E0
-      x0260 := x01DA
+    trace(%FC)
+    empty3
+    IF file = 0 THEN
+      saveopc := opc1
+      saverand := rand1
+      saveptr := ptr1
+      savepc := pc1
     FI
-    x01EE := 1
-    x01D0 := %4A
-  END p19EA
+    file := 1
+    opc1 := %4A
+  END endleft
 
-  p1A42 PROCEDURE
+  ! The start of a procedure. !
+  initgen PROCEDURE
   ENTRY
-    p7404(%FB)
-    p4CD2
-    x01EA := 0
-    x71BA := #x7222[1]
-    x71BC := #x7222[%03E6]
-    x0262 := #x71BE[0]
-    x01EC := 0
-    x0264 := 0
-    x01D0 := %4A
-    x01FD := 0
-    x01FE := 1
-    x040A := NIL
-    x01FC := 0
-    x01E6 := %FFFF
-    x01F0 := %FFFF
-    x01F2 := %FFFF
-    x01F4 := %FFFF
-  END p1A42
+    trace(%FB)
+    empty3
+    pc := 0
+    codeptr := #codebuf[1]
+    casestk := #codebuf[%03E6]
+    leftptr := #lhsbuf[0]
+    leftpc := 0
+    leftcnt := 0
+    opc1 := %4A
+    prev_jp := 0
+    warned := 1
+    pjqp := NIL
+    uflpos := 0
+    stmt0 := %FFFF
+    stmt1 := %FFFF
+    stmt2 := %FFFF
+    stmt3 := %FFFF
+  END initgen
 
-  p1AC6 PROCEDURE
+  ! The end of a procedure: the last jumps and lines, the code to the file. !
+  endgen PROCEDURE
   ENTRY
-    p7404(%FA)
-    p4CD2
-    p17BA
-    IF x01F4 <> %FFFF THEN p0C34(x01F4, x01DE) FI
-    IF x01F2 <> %FFFF THEN p0C34(x01F2, x01DC) FI
-    IF x01F0 <> %FFFF THEN p0C34(x01F0, x01DA) FI
-    IF x6554 = 0 THEN
-      p545A(7, #x7222[1], p6C32(x71BA, #x7222[1]))
+    trace(%FA)
+    empty3
+    fillufl
+    IF stmt3 <> %FFFF THEN addline(stmt3, pc3) FI
+    IF stmt2 <> %FFFF THEN addline(stmt2, pc2) FI
+    IF stmt1 <> %FFFF THEN addline(stmt1, pc1) FI
+    IF machine = U80 THEN
+      put(7, #codebuf[1], subptr(codeptr, #codebuf[1]))
     ELSE
-      p3D62
+      writecode
     FI
-  END p1AC6
+  END endgen
 
 INTERNAL
 
-  p1B5E PROCEDURE (a1 PB, a2 PB)
+  ! Copies code into codebuf. !
+  copycode PROCEDURE (p PB, stop PB)
   ENTRY
     DO
-      IF a1 >= a2 THEN EXIT FI
-      x71BA^ := a1^
-      x71BA := INC x71BA
-      a1 := INC a1
-      IF x71BA >= x71BC THEN
-        p4AE0(%E8)
-        x71BA := #x7222[1]
+      IF p >= stop THEN EXIT FI
+      codeptr^ := p^
+      codeptr := INC codeptr
+      p := INC p
+      IF codeptr >= casestk THEN
+        errorp(232)
+        codeptr := #codebuf[1]
       FI
     OD
-  END p1B5E
+  END copycode
 
 GLOBAL
 
-  p1BB4 PROCEDURE
+  ! The code of the left side (lhsbuf) behind that of the right side. !
+  copyleft PROCEDURE
   LOCAL
-    v1 BYTE
+    f BYTE
   ENTRY
-    p7404(%F9)
-    p4CD2
-    IF x01FD <> 1 THEN
-      IF x0264 > 0 THEN
-        IF x01EE = 0 THEN
-          x025A := x01D0
-          x025C := x01D4
-          x025E := x01E0
-          x0260 := x01DA
+    trace(%F9)
+    empty3
+    IF prev_jp <> 1 THEN
+      IF leftcnt > 0 THEN
+        IF file = 0 THEN
+          saveopc := opc1
+          saverand := rand1
+          saveptr := ptr1
+          savepc := pc1
         FI
-        p1B5E(#x71BE[0], x025E)
-        x01EA += x0260
-        v1 := x01EE
-        x01EE := 1
-        p1452(x025E^, x025C)
-        x01EE := v1
-        x01D0 := x025A
-        IF x0264 > 1 THEN x01D1 := %4A FI
-        p1B5E(INC x025E, x0262)
-        x01EA += x01EC - x0260 - 1
+        copycode(#lhsbuf[0], saveptr)
+        pc += savepc
+        f := file
+        file := 1
+        store_opc(saveptr^, saverand)
+        file := f
+        opc1 := saveopc
+        IF leftcnt > 1 THEN opc2 := %4A FI
+        copycode(INC saveptr, leftptr)
+        pc += leftpc - savepc - 1
       FI
-      x0262 := #x71BE[0]
-      x01EC := 0
-      x0264 := 0
+      leftptr := #lhsbuf[0]
+      leftpc := 0
+      leftcnt := 0
     FI
-  END p1BB4
+  END copyleft
 
-  p1C98 PROCEDURE (a1 BYTE, a2 WORD)
+  ! What is no code for the pc: %0B the head of a CASE table, %35 no code, %37 a label, 2 the link of a chain, 3 the
+    end of a call for the U8000, 4 a byte argument, 5 the size of the results. !
+  store_pseudo PROCEDURE (kind BYTE, n WORD)
   LOCAL
-    v1 WORD
+    len WORD
   ENTRY
-    IF x01FD <> 1 THEN
-      IF a1
+    IF prev_jp <> 1 THEN
+      IF kind
       CASE %0B THEN
-        p1810(%3A, BYTE a2 + %0B, %4A, 0)
-        v1 := 2
+        store_ext(%3A, BYTE n + %0B, %4A, 0)
+        len := 2
       CASE %35 THEN
-        p1452(%4A, 0)
-        p131A(0)
-        v1 := 2
+        store_opc(%4A, 0)
+        putz(0)
+        len := 2
       CASE %37 THEN
-        p1452(%37, a2)
-        v1 := 1
+        store_opc(%37, n)
+        len := 1
       CASE 2 THEN
-        p13E0(p0BAC(a2))
-        v1 := 2
+        putzw(msbfirst(n))
+        len := 2
       CASE 3 THEN
-        p131A(%4A)
-        p131A(1)
-        v1 := 2
+        putz(%4A)
+        putz(1)
+        len := 2
       CASE 4 THEN
-        IF x6554 = 0 THEN RETURN FI
-        p131A(%4A)
-        p131A(2)
-        v1 := 2
+        IF machine = U80 THEN RETURN FI
+        putz(%4A)
+        putz(2)
+        len := 2
       CASE 5 THEN
-        IF x6554 = 0 THEN RETURN FI
-        p131A(%4A)
-        p131A(4)
-        p13E0(a2)
-        v1 := 4
+        IF machine = U80 THEN RETURN FI
+        putz(%4A)
+        putz(4)
+        putzw(n)
+        len := 4
       ELSE
-        p4AE0(%F1)
+        errorp(241)
       FI
-      IF x01EE = 1 THEN
-        x01EA -= v1
+      IF file = 1 THEN
+        pc -= len
       ELSE
-        x01EC -= v1
+        leftpc -= len
       FI
     FI
-  END p1C98
+  END store_pseudo
 
 END genp1

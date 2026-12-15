@@ -1,30 +1,33 @@
-! P.firstmod.p: /usr/bin/plzsys 0x4c86..0x4cc6 (PLZ/SYS), its data 0x071e..0x6514. !
+! P.firstmod.p: /usr/bin/plzsys 0x4c86..0x4cc6 (PLZ/SYS), its data 0x071e..0x6514: the object table and, from its
+  other end, the characters of the names !
 
 firstmod MODULE
 
 TYPE
   PB ^BYTE
   POBJ ^OBJ
-  OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+  OBJ RECORD [kind BYTE val WORD typ POBJ id PB link POBJ]
 
 EXTERNAL
-  x6592 POBJ
-  x784C PB
+  objfirst POBJ
+  strlow PB
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]P.firstmod.p%T1.1 11/05/81 10:41:32 - 87wega3.2c.%00'
-  x0754 ARRAY [12000 WORD]
+  objtab ARRAY [12000 WORD]  ! objects from the start up, names from the end down !
 
 GLOBAL
 
-  p4C86 PROCEDURE
+  ! Empty; called before a file is opened and at a line end. !
+  empty1 PROCEDURE
   ENTRY
-  END p4C86
+  END empty1
 
-  p4C92 PROCEDURE
+  ! The bounds of the table. !
+  settab PROCEDURE
   ENTRY
-    x6592 := POBJ #x0754[0]
-    x784C := PB #x0754[%5DC0 / 2]
-  END p4C92
+    objfirst := POBJ #objtab[0]
+    strlow := PB #objtab[%5DC0 / 2]
+  END settab
 
 END firstmod
