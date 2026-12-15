@@ -93,10 +93,17 @@ function).
      |---|---|
      | bytes equal | our change was not needed: the form of the base stays, also comments and layout |
      | bytes differ, behaviour differs | a real change of WEGA (or of ZEUS before it): stays |
-     | bytes differ, behaviour equal | a suspect: on the list for 1.3 |
+     | bytes differ, behaviour equal | a suspect: on the list for 1.3 (groups) |
 
-   - [ ] 1.3 The rules for the suspects, by pattern over all programs: the order of the remedies as in "Evidence rules". A
-     programmer may have rewritten a line, too: a pattern in several programs is the sign of a compiler rule.
+   - [ ] 1.3 The suspects in groups (owner 2026-12-15), before any rule is looked for. A group: the problem in one sentence
+     (the form of the base, the form we had to write, what the original does differently in the bytes), the functions and
+     programs, the compiler versions. One form can have several causes (a goto in place of a switch) and one cause several
+     forms: the group goes by the difference in the bytes, the form is only the first sorting. A function and its segmented
+     copy count once. Report to the owner: the table of the groups, sorted by the number of witnesses.
+   - [ ] 1.4 The rules, group by group, from frequent to rare; a report after each group. The order of the remedies as in
+     "Evidence rules". A programmer may have rewritten a line, too: a pattern in several programs is the sign of a compiler
+     rule. The owner may stop when only groups with few witnesses are left; those stay as they are, with the note of their
+     group.
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).
