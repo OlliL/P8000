@@ -1,317 +1,334 @@
-! Displace.p: /usr/lib/plzcg2 0x620e..0x6ba4 (PLZ/SYS), its data 0x69f6..0x6a6a. !
+! Displace.p: /usr/lib/plzcg2 0x620e..0x6ba4 (PLZ/SYS), its data 0x69f6..0x6a6a: address + index: ZDISP !
 
 displace MODULE
 
+CONSTANT
+  IADD := 0
+  SNONE := 0
+  TNONE := 0
+  MIMM := 1
+  MREG := 2
+  WSRC := 2
+  MIR := 3
+  MDA := 4
+  TFRAME := 4
+  MX := 5
+  WADR := 5
+  MBA := 6
+  MBX := 7
+  RLOHALF := %40
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2F6E PROCEDURE (PDESC)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5AEE PROCEDURE (PDESC) RETURNS (BYTE)
-  p5B88 PROCEDURE (PDESC) RETURNS (BYTE)
-  p5BBC PROCEDURE (PDESC) RETURNS (WORD)
-  p5C06 PROCEDURE (PDESC) RETURNS (WORD)
-  p5C5E PROCEDURE (PDESC) RETURNS (WORD)
-  p5CB6 PROCEDURE (PDESC) RETURNS (WORD)
-  p5D42 PROCEDURE (PDESC) RETURNS (WORD)
-  p5D9A PROCEDURE (PDESC BYTE)
-  p5E90 PROCEDURE (PDESC BYTE WORD)
-  p5ECE PROCEDURE (PDESC WORD)
-  p5F2E PROCEDURE (PDESC WORD)
-  p5F5E PROCEDURE (PDESC BYTE)
-  p5F8E PROCEDURE (PDESC WORD)
-  p603A PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pCDA6 PROCEDURE (PNODE PDESC PDESC) RETURNS (PDESC PDESC)
-  pCDFE PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pE352 PROCEDURE (WORD) RETURNS (BYTE)
-  pE50C PROCEDURE (WORD BYTE) RETURNS (WORD)
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pF178 PROCEDURE RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  x03B2 BYTE
-  x03B3 BYTE
-  x03B4 BYTE
-  x03BA WORD
-  x03BC WORD
-  s9F12 SPEC
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  usedesc PROCEDURE (PDESC)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  dmode PROCEDURE (PDESC) RETURNS (BYTE)
+  dtag PROCEDURE (PDESC) RETURNS (BYTE)
+  doff PROCEDURE (PDESC) RETURNS (WORD)
+  dbase PROCEDURE (PDESC) RETURNS (WORD)
+  dreg PROCEDURE (PDESC) RETURNS (WORD)
+  dindex PROCEDURE (PDESC) RETURNS (WORD)
+  dval PROCEDURE (PDESC) RETURNS (WORD)
+  setmode PROCEDURE (PDESC BYTE)
+  settag PROCEDURE (PDESC BYTE WORD)
+  setreg PROCEDURE (PDESC WORD)
+  setindex PROCEDURE (PDESC WORD)
+  setatag PROCEDURE (PDESC BYTE)
+  setval PROCEDURE (PDESC WORD)
+  addval PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  orderdesc PROCEDURE (PNODE PDESC PDESC) RETURNS (PDESC PDESC)
+  orderspc2 PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  isfreereg PROCEDURE (WORD) RETURNS (BYTE)
+  related PROCEDURE (WORD BYTE) RETURNS (WORD)
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  depth PROCEDURE RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  segment BYTE
+  adrsize BYTE
+  idxsize BYTE
+  regfp WORD
+  regfpo WORD
+  sindex SPEC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Displace.p%T1.1 11/05/81 12:09:45 - 87wega3.2c.%00'
 
 INTERNAL
 
-  p620E PROCEDURE (a1 WORD) RETURNS (r BYTE)
+  isfreer PROCEDURE (reg WORD) RETURNS (yes BYTE)
   ENTRY
-    r := pE352(a1)
-  END p620E
+    yes := isfreereg(reg)
+  END isfreer
 
-  p622E PROCEDURE (a1 PDESC) RETURNS (r PDESC)
+  indexreg PROCEDURE (o PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    r := p6130(2, x03B4)
-    v1 := p5CB6(a1)
-    p5ECE(r, v1)
-  END p622E
+    r := newdesc(MREG, idxsize)
+    reg := dindex(o)
+    setreg(r, reg)
+  END indexreg
 
-  p626A PROCEDURE (a1 PDESC) RETURNS (r PDESC)
+  basereg PROCEDURE (o PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    r := p6130(2, x03B4)
-    v1 := p5C06(a1)
-    IF x03B2 = 1 THEN v1 := pE50C(v1, %40) FI
-    p5ECE(r, v1)
-  END p626A
+    r := newdesc(MREG, idxsize)
+    reg := dbase(o)
+    IF segment = 1 THEN reg := related(reg, RLOHALF) FI
+    setreg(r, reg)
+  END basereg
 
-  p62BE PROCEDURE (a1 PDESC, a2 PDESC) RETURNS (r PDESC)
+  dispda PROCEDURE (o PDESC, i PDESC) RETURNS (r PDESC)
   ENTRY
-    IF p5AEE(a2)
-    CASE 1 THEN
-      p603A(a1, p5D42(a2))
+    IF dmode(i)
+    CASE MIMM THEN
+      addval(o, dval(i))
     ELSE
-      pDFAC
-      p2F6E(a1)
-      a2 := p569E(a2, #s9F12)
-      pE044
-      p5D9A(a1, 5)
-      p5F2E(a1, p5C5E(a2))
+      pushregs
+      usedesc(o)
+      i := coerce(i, #sindex)
+      popregs
+      setmode(o, MX)
+      setindex(o, dreg(i))
     FI
-    p61CA(a2)
-    r := a1
-  END p62BE
+    freedesc(i)
+    r := o
+  END dispda
 
-  p635E PROCEDURE (a1 PDESC, a2 PDESC) RETURNS (r PDESC)
+  dispba PROCEDURE (o PDESC, i PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
+    b PDESC
   ENTRY
-    IF p5AEE(a2)
-    CASE 1 THEN
-      p603A(a1, p5D42(a2))
-    CASE 2 THEN
-      p5D9A(a1, 7)
-      p5F2E(a1, p5C5E(a2))
+    IF dmode(i)
+    CASE MIMM THEN
+      addval(o, dval(i))
+    CASE MREG THEN
+      setmode(o, MBX)
+      setindex(o, dreg(i))
     ELSE
-      IF p620E(p5C06(a1)) = 1 THEN
-        v1 := p626A(a1)
-        p2D52(0, x03B4, v1, a2)
-        p61CA(v1)
+      IF isfreer(dbase(o)) = 1 THEN
+        b := basereg(o)
+        gen2(IADD, idxsize, b, i)
+        freedesc(b)
       ELSE
-        pDFAC
-        p2F6E(a1)
-        a2 := p569E(a2, #s9F12)
-        pE044
-        p5D9A(a1, 7)
-        p5F2E(a1, p5C5E(a2))
-      FI
-    FI
-    p61CA(a2)
-    r := a1
-  END p635E
-
-  p645A PROCEDURE (a1 PDESC, a2 PDESC) RETURNS (r PDESC)
-  LOCAL
-    v1 PDESC
-  ENTRY
-    IF p5AEE(a2)
-    CASE 1 THEN
-      p603A(a1, p5D42(a2))
-    CASE 2 THEN
-      v1 := p622E(a1)
-      p2D52(0, x03B4, a2, v1)
-      p61CA(v1)
-      IF p5B88(a1) = 4 ANDIF p5CB6(a1) = x03BC THEN p603A(a1, pF178) FI
-      p5F2E(a1, p5C5E(a2))
-    ELSE
-      IF p620E(p5CB6(a1)) = 1 THEN
-        v1 := p622E(a1)
-        p2D52(0, x03B4, v1, a2)
-        p61CA(v1)
-      ELSE
-        pDFAC
-        p2F6E(a1)
-        a2 := p569E(a2, #s9F12)
-        pE044
-        v1 := p622E(a1)
-        p2D52(0, x03B4, a2, v1)
-        p61CA(v1)
-        IF p5B88(a1) = 4 ANDIF p5CB6(a1) = x03BC THEN p603A(a1, pF178) FI
-        p5F2E(a1, p5C5E(a2))
+        pushregs
+        usedesc(o)
+        i := coerce(i, #sindex)
+        popregs
+        setmode(o, MBX)
+        setindex(o, dreg(i))
       FI
     FI
-    p61CA(a2)
-    r := a1
-  END p645A
+    freedesc(i)
+    r := o
+  END dispba
 
-  p65E0 PROCEDURE (a1 PDESC, a2 PDESC) RETURNS (r PDESC)
+  dispx PROCEDURE (o PDESC, i PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
+    x PDESC
   ENTRY
-    IF p5AEE(a2)
-    CASE 1 THEN
-      p5D9A(a1, 6)
-      p5F8E(a1, p5D42(a2))
-    CASE 2 THEN
-      IF p620E(p5C06(a1)) = 1 THEN
-        v1 := p626A(a1)
-        p2D52(0, x03B4, v1, a2)
-        p61CA(v1)
-      ELSE
-        p5D9A(a1, 7)
-        p5F2E(a1, p5C5E(a2))
-      FI
+    IF dmode(i)
+    CASE MIMM THEN
+      addval(o, dval(i))
+    CASE MREG THEN
+      x := indexreg(o)
+      gen2(IADD, idxsize, i, x)
+      freedesc(x)
+      IF dtag(o) = TFRAME ANDIF dindex(o) = regfpo THEN addval(o, depth) FI
+      setindex(o, dreg(i))
     ELSE
-      IF p620E(p5C06(a1)) = 1 THEN
-        v1 := p626A(a1)
-        p2D52(0, x03B4, v1, a2)
-        p61CA(v1)
+      IF isfreer(dindex(o)) = 1 THEN
+        x := indexreg(o)
+        gen2(IADD, idxsize, x, i)
+        freedesc(x)
       ELSE
-        pDFAC
-        p2F6E(a1)
-        a2 := p569E(a2, #s9F12)
-        pE044
-        p5D9A(a1, 7)
-        p5F2E(a1, p5C5E(a2))
+        pushregs
+        usedesc(o)
+        i := coerce(i, #sindex)
+        popregs
+        x := indexreg(o)
+        gen2(IADD, idxsize, i, x)
+        freedesc(x)
+        IF dtag(o) = TFRAME ANDIF dindex(o) = regfpo THEN addval(o, depth) FI
+        setindex(o, dreg(i))
       FI
     FI
-    p61CA(a2)
-    r := a1
-  END p65E0
+    freedesc(i)
+    r := o
+  END dispx
 
-  p6724 PROCEDURE (a1 PDESC, a2 PDESC) RETURNS (r PDESC)
+  dispir PROCEDURE (o PDESC, i PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
+    b PDESC
   ENTRY
-    IF p5AEE(a2)
-    CASE 1 THEN
-      p603A(a1, p5D42(a2))
-    CASE 2 THEN
-      IF p620E(p5CB6(a1)) = 1 THEN
-        v1 := p622E(a1)
-        p2D52(0, x03B4, v1, a2)
-        p61CA(v1)
+    IF dmode(i)
+    CASE MIMM THEN
+      setmode(o, MBA)
+      setval(o, dval(i))
+    CASE MREG THEN
+      IF isfreer(dbase(o)) = 1 THEN
+        b := basereg(o)
+        gen2(IADD, idxsize, b, i)
+        freedesc(b)
       ELSE
-        v1 := p622E(a1)
-        p2D52(0, x03B4, a2, v1)
-        p61CA(v1)
-        p5F2E(a1, p5C5E(a2))
+        setmode(o, MBX)
+        setindex(o, dreg(i))
       FI
     ELSE
-      IF p620E(p5CB6(a1)) = 1 THEN
-        v1 := p622E(a1)
-        p2D52(0, x03B4, v1, a2)
-        p61CA(v1)
+      IF isfreer(dbase(o)) = 1 THEN
+        b := basereg(o)
+        gen2(IADD, idxsize, b, i)
+        freedesc(b)
       ELSE
-        pDFAC
-        p2F6E(a1)
-        a2 := p569E(a2, #s9F12)
-        pE044
-        v1 := p622E(a1)
-        p2D52(0, x03B4, a2, v1)
-        p61CA(v1)
-        p5F2E(a1, p5C5E(a2))
+        pushregs
+        usedesc(o)
+        i := coerce(i, #sindex)
+        popregs
+        setmode(o, MBX)
+        setindex(o, dreg(i))
       FI
     FI
-    p61CA(a2)
-    r := a1
-  END p6724
+    freedesc(i)
+    r := o
+  END dispir
+
+  dispbx PROCEDURE (o PDESC, i PDESC) RETURNS (r PDESC)
+  LOCAL
+    x PDESC
+  ENTRY
+    IF dmode(i)
+    CASE MIMM THEN
+      addval(o, dval(i))
+    CASE MREG THEN
+      IF isfreer(dindex(o)) = 1 THEN
+        x := indexreg(o)
+        gen2(IADD, idxsize, x, i)
+        freedesc(x)
+      ELSE
+        x := indexreg(o)
+        gen2(IADD, idxsize, i, x)
+        freedesc(x)
+        setindex(o, dreg(i))
+      FI
+    ELSE
+      IF isfreer(dindex(o)) = 1 THEN
+        x := indexreg(o)
+        gen2(IADD, idxsize, x, i)
+        freedesc(x)
+      ELSE
+        pushregs
+        usedesc(o)
+        i := coerce(i, #sindex)
+        popregs
+        x := indexreg(o)
+        gen2(IADD, idxsize, i, x)
+        freedesc(x)
+        setindex(o, dreg(i))
+      FI
+    FI
+    freedesc(i)
+    r := o
+  END dispbx
 
 GLOBAL
 
-  p6892 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  displace PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PSPEC
-    v4 PSPEC
-    v5 PDESC
-    v6 PDESC
-    v7 PDESC
-    v8 PDESC
+    s1 PSPEC
+    s2 PSPEC
+    s3 PSPEC
+    s4 PSPEC
+    o1 PDESC
+    o2 PDESC
+    a PDESC
+    i PDESC
   ENTRY
-    v3 := pEE1A(5, x03B3, 0, 0, 1)
-    v4 := pEE1A(2, x03B4, 0, 0, 1)
-    v1, v2 := pCDFE(a1, v3, v4)
-    pDFAC
-    v5 := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    p2F6E(v5)
-    v6 := p6F2E(pF7D0(a1, 1), v2)
-    pE044
-    v7, v8 := pCDA6(a1, v5, v6)
-    pDFAC
-    p2F6E(v8)
-    v7 := p569E(v7, v3)
-    pE044
-    pDFAC
-    p2F6E(v7)
-    v8 := p569E(v8, v4)
-    pE044
-    IF p5AEE(v7)
-    CASE 4 THEN
-      r := p62BE(v7, v8)
-    CASE 6 THEN
-      r := p635E(v7, v8)
-    CASE 3 THEN
-      r := p65E0(v7, v8)
-    CASE 5 THEN
-      r := p645A(v7, v8)
-    CASE 7 THEN
-      r := p6724(v7, v8)
+    s3 := newspec(WADR, adrsize, SNONE, 0, 1)
+    s4 := newspec(WSRC, idxsize, SNONE, 0, 1)
+    s1, s2 := orderspc2(p, s3, s4)
+    pushregs
+    o1 := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    usedesc(o1)
+    o2 := eval(son(p, 1), s2)
+    popregs
+    a, i := orderdesc(p, o1, o2)
+    pushregs
+    usedesc(i)
+    a := coerce(a, s3)
+    popregs
+    pushregs
+    usedesc(a)
+    i := coerce(i, s4)
+    popregs
+    IF dmode(a)
+    CASE MDA THEN
+      r := dispda(a, i)
+    CASE MBA THEN
+      r := dispba(a, i)
+    CASE MIR THEN
+      r := dispir(a, i)
+    CASE MX THEN
+      r := dispx(a, i)
+    CASE MBX THEN
+      r := dispbx(a, i)
     FI
-    pEEF2(v1)
-    pEEF2(v2)
-  END p6892
+    freespec(s1)
+    freespec(s2)
+  END displace
 
-  p6A1A PROCEDURE (a1 PDESC)
+  ! BX has no constant part: it goes into the index. !
+  fixbx PROCEDURE (o PDESC)
   LOCAL
-    v1 PDESC
-    v2 PDESC
-    v3 WORD
+    x PDESC
+    c PDESC
+    d WORD
   ENTRY
-    IF a1 <> NIL ANDIF p5AEE(a1) = 7 THEN
-      IF p5B88(a1) = 4 ANDIF p5C06(a1) = x03BA THEN
-        v3 := pF178
+    IF o <> NIL ANDIF dmode(o) = MBX THEN
+      IF dtag(o) = TFRAME ANDIF dbase(o) = regfp THEN
+        d := depth
       ELSE
-        v3 := 0
+        d := 0
       FI
-      IF p5D42(a1) + p5BBC(a1) + v3 <> 0 THEN
-        v2 := p6130(1, x03B4)
-        p5F8E(v2, p5D42(a1) + v3)
-        p5E90(v2, p5B88(a1), p5BBC(a1))
-        p5F5E(a1, 0)
-        p5E90(a1, 0, 0)
-        IF p620E(p5CB6(a1)) = 1 THEN
-          v1 := p622E(a1)
-          p2D52(0, x03B4, v1, v2)
-          p61CA(v1)
+      IF dval(o) + doff(o) + d <> 0 THEN
+        c := newdesc(MIMM, idxsize)
+        setval(c, dval(o) + d)
+        settag(c, dtag(o), doff(o))
+        setatag(o, TNONE)
+        settag(o, TNONE, 0)
+        IF isfreer(dindex(o)) = 1 THEN
+          x := indexreg(o)
+          gen2(IADD, idxsize, x, c)
+          freedesc(x)
         ELSE
-          pDFAC
-          p2F6E(a1)
-          v2 := p569E(v2, #s9F12)
-          pE044
-          v1 := p622E(a1)
-          p2D52(0, x03B4, v2, v1)
-          p61CA(v1)
-          p5F2E(a1, p5C5E(v2))
+          pushregs
+          usedesc(o)
+          c := coerce(c, #sindex)
+          popregs
+          x := indexreg(o)
+          gen2(IADD, idxsize, c, x)
+          freedesc(x)
+          setindex(o, dreg(c))
         FI
-        p61CA(v2)
+        freedesc(c)
       FI
     FI
-  END p6A1A
+  END fixbx
 
 END displace

@@ -12,10 +12,41 @@ var 61c4 x61C4 PLTAB
 extp Main_s8k 29c2 () (a WORD, b WORD)
 ext ProcDatSec 01FC ARRAY [11 PB]
 ref 2d04 0210 01FC
-proc 323c p323C () (r PB)
-n 2d04 openall
-n 32d8 prochdr
-n 2f9c procdata
-n 3490 procpet
 n 29b6 pass2
 n 29c2 pass3
+
+# names
+proc 323c p323C () (r WORD)
+sem CHAR 29ce:c 2a08:c 2a42:c 6128 2b98:c
+v 6126 cmdptr
+v 6128 casebit ; ' ': the extension in small letters
+v 612A nameptr ; the next place in namebuf
+v 612C extz
+v 612F nameout
+v 6135 noext
+v 6136 extl
+v 6139 extd
+v 61C2 lastglob
+v 61C4 lasttab
+v 623B tstack
+mnote OpenFiles the command line: options and file names
+n 29ce isend c > yes
+n 2a08 isblank c > yes
+n 2a42 copyname src dst > last next | c ; Up to a blank or the end, a blank behind it.
+n 2ac0 skipblanks
+n 2aee getname lu
+n 2b32 hasz name > yes | p ; 1: the name ends with .z or .Z.
+n 2b98 setext name ext | p ep c ; The extension .z replaced by ext, or ext added; behind a Z in capital letters.
+n 2c62 options ; -o file, -l, -t, -s, -v, -d; a word without - is the Z code file.
+mnote ProcDatSec the files; the data section of the Z code copied into the object file
+n 2d04 openall line | last
+n 2e62 addglob | p
+n 2ec8 addlines n | p k ; A table of statement numbers: the addresses come in pass 3.
+n 2f9c procdata | b n w len kind x attr
+mnote ProcHeader the head of the Z code and of the object file
+n 323c getsect > size | b n
+n 3294 putstack ; The section LOCAL_STACK, segmented and not shared.
+n 32d8 prochdr | kind n b w vers
+mnote ProcessPET the table of the procedures
+n 3490 procpet | b k
+mnote DataPad fills the data of pass 1 up to the length of those of pass 2

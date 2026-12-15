@@ -6,6 +6,12 @@ genp4 MODULE
 CONSTANT
   ADDTO := %22
   SUBFROM := %23
+  QINC := %69
+  QLDAWE := %6F
+  QLDAWL := %71
+  QLDC := %7F
+  QADDMW := %94
+  QSUBMW := %96
 
 TYPE
   PB ^BYTE
@@ -157,8 +163,8 @@ INTERNAL
     IF size = 4 THEN
       r := 0
     ELSE
-      IF opc2 = %7F ANDIF (INTEGER (-1) <= INTEGER rand2 ANDIF INTEGER rand2 <= 1 ORIF size = 1 ANDIF
-          ABS (SHORT_INTEGER rand2) <= 1) ANDIF opc1 >= %6F ANDIF opc1 <= %71 ANDIF rand1 <= %7FFF THEN
+      IF opc2 = QLDC ANDIF (INTEGER (WORD (-1)) <= INTEGER rand2 ANDIF INTEGER rand2 <= 1 ORIF size = 1 ANDIF
+          ABS (SHORT_INTEGER rand2) <= 1) ANDIF opc1 >= QLDAWE ANDIF opc1 <= QLDAWL ANDIF rand1 <= %7FFF THEN
         r := 1
         adr := rand1
         kind := opc1 - %6F
@@ -185,7 +191,7 @@ INTERNAL
     IF size = 4 THEN
       r := 0
     ELSE
-      IF rand2 = 0 ANDIF opc2 = %7F ANDIF opc1 >= %6F ANDIF opc1 <= %71 ANDIF rand1 <= %7FFF THEN
+      IF rand2 = 0 ANDIF opc2 = QLDC ANDIF opc1 >= QLDAWE ANDIF opc1 <= QLDAWL ANDIF rand1 <= %7FFF THEN
         r := 1
         adr := rand1
         kind := opc1 - %6F
@@ -207,7 +213,7 @@ INTERNAL
     t POBJ
     kind BYTE
   ENTRY
-    IF rand1 = rand3 ANDIF opc2 = %69 ANDIF opc1 >= %6F ANDIF opc1 <= %71 ANDIF size <> 4 ANDIF
+    IF rand1 = rand3 ANDIF opc2 = QINC ANDIF opc1 >= QLDAWE ANDIF opc1 <= QLDAWL ANDIF size <> 4 ANDIF
         (opc1 - %6F = (opc3 - %78) / 2 ORIF opc1 - %6F = opc3 - %47) THEN
       r := 1
       n := INTEGER rand2
@@ -235,7 +241,7 @@ INTERNAL
         IF size <> 4 THEN
           store_opc(size + %94, 0)
         ELSE
-          store_ext(%3E, %94, %94, 0)
+          store_ext(%3E, QADDMW, QADDMW, 0)
         FI
       FI
     ELSE
@@ -269,7 +275,7 @@ GLOBAL
         IF size <> 4 THEN
           store_opc(size + %94, 0)
         ELSE
-          store_ext(%3E, %94, %94, 0)
+          store_ext(%3E, QADDMW, QADDMW, 0)
         FI
       FI
     CASE SUBFROM THEN
@@ -277,7 +283,7 @@ GLOBAL
         IF size <> 4 THEN
           store_opc(size + %96, 0)
         ELSE
-          store_ext(%3E, %96, %96, 0)
+          store_ext(%3E, QSUBMW, QSUBMW, 0)
         FI
       FI
     ELSE

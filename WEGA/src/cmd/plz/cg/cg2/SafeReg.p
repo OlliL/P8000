@@ -1,47 +1,55 @@
-! SafeReg.p: /usr/lib/plzcg2 0x5922..0x59d2 (PLZ/SYS), its data 0x65da..0x660c. !
+! SafeReg.p: /usr/lib/plzcg2 0x5922..0x59d2 (PLZ/SYS), its data 0x65da..0x660c: the registers R8 to R13 in the frame !
 
 safereg MODULE
 
+CONSTANT
+  SNONE := 0
+  TFRAME := 4
+  MX := 5
+  ILDM := %13
+  ISTMS := %33
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
 
 EXTERNAL
-  p2EC2 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
-  p5E90 PROCEDURE (PDESC BYTE WORD)
-  p5ECE PROCEDURE (PDESC WORD)
-  p5F2E PROCEDURE (PDESC WORD)
-  p5F8E PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  x03BC WORD
-  d6662 DESC
-  d66B2 DESC
+  gen4raw PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
+  settag PROCEDURE (PDESC BYTE WORD)
+  setreg PROCEDURE (PDESC WORD)
+  setindex PROCEDURE (PDESC WORD)
+  setval PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  regfpo WORD
+  dsaved DESC
+  dconst DESC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]SafeReg.p%T1.1 11/05/81 12:19:08 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p5922 PROCEDURE (a1 BYTE)
+  ! load 0: back. !
+  saveframe PROCEDURE (load BYTE)
   LOCAL
-    v1 PDESC
-    v2 PDESC
-    v3 PDESC
+    o1 PDESC
+    o2 PDESC
+    o3 PDESC
   ENTRY
-    v1 := #d6662
-    p5ECE(v1, %0202)
-    v2 := p6130(5, 0)
-    p5E90(v2, 4, WORD (-%0C))
-    p5F2E(v2, x03BC)
-    v3 := #d66B2
-    p5F8E(v3, 5)
-    IF a1 = 0 THEN
-      p2EC2(%13, 0, v1, v2, v3, NIL)
+    o1 := #dsaved
+    setreg(o1, %0202)
+    o2 := newdesc(MX, SNONE)
+    settag(o2, TFRAME, WORD (-%0C))
+    setindex(o2, regfpo)
+    o3 := #dconst
+    setval(o3, 5)
+    IF load = 0 THEN
+      gen4raw(ILDM, SNONE, o1, o2, o3, NIL)
     ELSE
-      p2EC2(%33, 0, v2, v1, v3, NIL)
+      gen4raw(ISTMS, SNONE, o2, o1, o3, NIL)
     FI
-    p61CA(v2)
-  END p5922
+    freedesc(o2)
+  END saveframe
 
 END safereg

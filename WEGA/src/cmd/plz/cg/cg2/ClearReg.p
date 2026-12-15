@@ -1,114 +1,130 @@
-! ClearReg.p: /usr/lib/plzcg2 0x3e3e..0x4120 (PLZ/SYS), its data 0x639e..0x63ea. !
+! ClearReg.p: /usr/lib/plzcg2 0x3e3e..0x4120 (PLZ/SYS), its data 0x639e..0x63ea: a register to 0, the sign into it,
+  its use for a value !
 
 clearreg MODULE
 
+CONSTANT
+  RHIGH := 0
+  SBYTE := 1
+  MREG := 2
+  SWORD := 3
+  SLONG := 7
+  IEXTS := %0A
+  SQUAD := %0F
+  RWHOLE := %20
+  IXOR := %25
+  RHIHALF := %30
+  RLOHALF := %40
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p5ECE PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  pE50C PROCEDURE (WORD BYTE) RETURNS (WORD)
-  pE560 PROCEDURE (WORD) RETURNS (BYTE)
-  pE592 PROCEDURE (WORD) RETURNS (BYTE)
-  pEF8C PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFB8 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFE4 PROCEDURE (PSPEC) RETURNS (BYTE)
+  fatal PROCEDURE (BYTE)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  setreg PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  related PROCEDURE (WORD BYTE) RETURNS (WORD)
+  regsize PROCEDURE (WORD) RETURNS (BYTE)
+  regnum PROCEDURE (WORD) RETURNS (BYTE)
+  smin PROCEDURE (PSPEC) RETURNS (BYTE)
+  sbyter PROCEDURE (PSPEC) RETURNS (BYTE)
+  snot0 PROCEDURE (PSPEC) RETURNS (BYTE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ClearReg.p%T1.1 11/05/81 12:06:21 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p3E3E PROCEDURE (a1 WORD)
+  clearreg PROCEDURE (reg WORD)
   LOCAL
-    v1 PDESC
+    o PDESC
     u1 WORD
   ENTRY
-    IF a1 = 0 THEN p13F6(%2E) FI
-    IF pE560(a1)
-    CASE 1 THEN
-      v1 := p6130(2, 1)
-      p5ECE(v1, a1)
-      p2D52(%25, 1, v1, v1)
-    CASE 3 THEN
-      v1 := p6130(2, 3)
-      p5ECE(v1, a1)
-      p2D52(%25, 3, v1, v1)
-    CASE 7 THEN
-      v1 := p6130(2, 7)
-      p5ECE(v1, pE50C(a1, %30))
-      p2D52(%25, 3, v1, v1)
-      p5ECE(v1, pE50C(a1, %40))
-      p2D52(%25, 3, v1, v1)
+    IF reg = 0 THEN fatal(46) FI
+    IF regsize(reg)
+    CASE SBYTE THEN
+      o := newdesc(MREG, SBYTE)
+      setreg(o, reg)
+      gen2(IXOR, SBYTE, o, o)
+    CASE SWORD THEN
+      o := newdesc(MREG, SWORD)
+      setreg(o, reg)
+      gen2(IXOR, SWORD, o, o)
+    CASE SLONG THEN
+      o := newdesc(MREG, SLONG)
+      setreg(o, related(reg, RHIHALF))
+      gen2(IXOR, SWORD, o, o)
+      setreg(o, related(reg, RLOHALF))
+      gen2(IXOR, SWORD, o, o)
     FI
-    p61CA(v1)
-  END p3E3E
+    freedesc(o)
+  END clearreg
 
-  p3F4A PROCEDURE (a1 WORD)
+  signext PROCEDURE (reg WORD)
   LOCAL
-    v1 PDESC
+    o PDESC
     u1 WORD
   ENTRY
-    IF a1 = 0 THEN p13F6(%2F) FI
-    IF pE560(a1)
-    CASE 3 THEN
-      v1 := p6130(2, 3)
-      p5ECE(v1, a1)
-      p2D52(%0A, 1, v1, NIL)
-    CASE 7 THEN
-      v1 := p6130(2, 7)
-      p5ECE(v1, a1)
-      p2D52(%0A, 3, v1, NIL)
-    CASE %0F THEN
-      v1 := p6130(2, %0F)
-      p5ECE(v1, pE50C(a1, %30))
-      p2D52(%0A, 7, v1, NIL)
+    IF reg = 0 THEN fatal(47) FI
+    IF regsize(reg)
+    CASE SWORD THEN
+      o := newdesc(MREG, SWORD)
+      setreg(o, reg)
+      gen2(IEXTS, SBYTE, o, NIL)
+    CASE SLONG THEN
+      o := newdesc(MREG, SLONG)
+      setreg(o, reg)
+      gen2(IEXTS, SWORD, o, NIL)
+    CASE SQUAD THEN
+      o := newdesc(MREG, SQUAD)
+      setreg(o, related(reg, RHIHALF))
+      gen2(IEXTS, SLONG, o, NIL)
     ELSE
-      p13F6(%30)
+      fatal(48)
     FI
-    p61CA(v1)
-  END p3F4A
+    freedesc(o)
+  END signext
 
 INTERNAL
 
-  p402E PROCEDURE (a1 WORD) RETURNS (r BYTE)
+  ! R0 .. R7: their halves are registers. !
+  hasbytes PROCEDURE (reg WORD) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
+    grp BYTE
   ENTRY
-    r := 0
-    IF a1 <> 0 THEN
-      v1 := BYTE (a1 / %0100)
-      IF v1 < 2 THEN r := 1 FI
+    yes := 0
+    IF reg <> 0 THEN
+      grp := BYTE (reg / %0100)
+      IF grp < 2 THEN yes := 1 FI
     FI
-  END p402E
+  END hasbytes
 
 GLOBAL
 
-  p4068 PROCEDURE (a1 WORD, a2 PSPEC) RETURNS (r BYTE)
+  ! The register or a larger one that holds it is what s asks for. !
+  fits PROCEDURE (reg WORD, s PSPEC) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    size BYTE
+    min BYTE
   ENTRY
-    r := 0
-    IF a1 <> 0 ANDIF (pEFB8(a2) <> 1 ORIF p402E(a1) <> 0) ANDIF (pEFE4(a2) <> 1 ORIF pE592(a1) <> 0) THEN
-      v1 := pE560(a1)
-      v1b := pEF8C(a2)
+    yes := 0
+    IF reg <> 0 ANDIF (sbyter(s) <> 1 ORIF hasbytes(reg) <> 0) ANDIF (snot0(s) <> 1 ORIF regnum(reg) <> 0) THEN
+      size := regsize(reg)
+      min := smin(s)
       DO
-        IF v1 >= v1b THEN EXIT FI
-        a1 := pE50C(a1, 0)
-        a1 := pE50C(a1, %20)
-        v1 := pE560(a1)
-        IF a1 = 0 THEN RETURN FI
+        IF size >= min THEN EXIT FI
+        reg := related(reg, RHIGH)
+        reg := related(reg, RWHOLE)
+        size := regsize(reg)
+        IF reg = 0 THEN RETURN FI
       OD
-      r := 1
+      yes := 1
     FI
-  END p4068
+  END fits
 
 END clearreg

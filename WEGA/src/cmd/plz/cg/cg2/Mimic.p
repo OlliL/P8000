@@ -1,234 +1,254 @@
-! Mimic.p: /usr/lib/plzcg2 0x88c0..0x8e68 (PLZ/SYS), its data 0x8572..0x86aa. !
+! Mimic.p: /usr/lib/plzcg2 0x88c0..0x8e68 (PLZ/SYS), its data 0x8572..0x86aa: the stack of the Z code machine, from
+  which the trees grow !
 
 mimic MODULE
 
+CONSTANT
+  IADD := 0
+  SNONE := 0
+  WREG := 0
+  SBYTE := 1
+  WSRC := 2
+  SWORD := 3
+  WDEST := 3
+  SLONG := 7
+  IDEC := 8
+  IINC := %0B
+  ILD := %0E
+  ZIAS := %0E
+  SMULT := %10
+  IST := %20
+  ISUB := %23
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
-  STK RECORD [p PNODE b2 BYTE w4 WORD]
-  SB RECORD [b0 BYTE b1 BYTE]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  STK RECORD [p PNODE kind BYTE len WORD]
+  SB RECORD [nsons BYTE act BYTE]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2F6E PROCEDURE (PDESC)
-  p4330 PROCEDURE (PSPEC) RETURNS (PDESC)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5B22 PROCEDURE (PDESC) RETURNS (BYTE)
-  p61CA PROCEDURE (PDESC)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p833E PROCEDURE (PNODE)
-  p87F6 PROCEDURE (PDESC) RETURNS (BYTE)
-  p8854 PROCEDURE (BYTE PDESC PDESC) RETURNS (BYTE)
-  pCCCA PROCEDURE (PNODE PDESC PSPEC PDESC PSPEC) RETURNS (PDESC PSPEC PDESC PSPEC)
-  pCD4E PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pF622 PROCEDURE (PNODE PNODE)
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  x03B3 BYTE
+  fatal PROCEDURE (BYTE)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  usedesc PROCEDURE (PDESC)
+  regdesc PROCEDURE (PSPEC) RETURNS (PDESC)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  dsize PROCEDURE (PDESC) RETURNS (BYTE)
+  freedesc PROCEDURE (PDESC)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  setorder PROCEDURE (PNODE)
+  isstep PROCEDURE (PDESC) RETURNS (BYTE)
+  addmem PROCEDURE (BYTE PDESC PDESC) RETURNS (BYTE)
+  order4 PROCEDURE (PNODE PDESC PSPEC PDESC PSPEC) RETURNS (PDESC PSPEC PDESC PSPEC)
+  orderspec PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  addson PROCEDURE (PNODE PNODE)
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  adrsize BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Mimic.p%T1.1 11/05/81 12:13:58 - 87wega3.2c.%00'
-  x85A2 ARRAY [21 STK]
-  x8620 WORD
-  x8622 ARRAY [36 SB] := [[0 1] [0 1] [1 ...] [1 ...] [2 1] [1 4] [2 4] [2 4] [3 4] [0 1] [2 1] [0 ...] [0 ...] [0
+  opstack ARRAY [21 STK]  ! the trees not used yet: 1 value, 2 with len words behind it, 3 start of a call !
+  nopstack WORD
+  ! by the operator: the sons it takes (%FF: up to the start of the call), what it puts on the stack !
+  arity ARRAY [36 SB] := [[0 1] [0 1] [1 ...] [1 ...] [2 1] [1 4] [2 4] [2 4] [3 4] [0 1] [2 1] [0 ...] [0 ...] [0
       ...] [2 0] [2 1] [1 ...] [1 ...] [1 ...] [2 0] [0 ...] [1 0] [%FF 2] [0 3] [0 ...] [0 ...] [0 5] [1 ...] [0
       ...] [0 ...] [1 ...] [2 0] [2 0] [2 0] [1 ...] [2 4]]
 
 INTERNAL
 
-  p88C0 PROCEDURE (a1 BYTE, a2 PDESC, a3 PDESC)
+  addto PROCEDURE (op BYTE, o1 PDESC, o2 PDESC)
   LOCAL
-    v1 PDESC
-    v2 PSPEC
-    v3 BYTE
-    v3b BYTE
+    o PDESC
+    s1 PSPEC
+    size BYTE
+    inst BYTE
   ENTRY
-    v3 := p5B22(a3)
-    v2 := pEE1A(0, v3, 0, 0, 0)
-    pDFAC
-    p2F6E(a3)
-    p2F6E(a2)
-    v1 := p4330(v2)
-    pE044
-    p2D52(%0E, v3, v1, a2)
-    IF a1 = %0E THEN
-      v3b := 0
+    size := dsize(o2)
+    s1 := newspec(WREG, size, SNONE, 0, 0)
+    pushregs
+    usedesc(o2)
+    usedesc(o1)
+    o := regdesc(s1)
+    popregs
+    gen2(ILD, size, o, o1)
+    IF op = ZIAS THEN
+      inst := IADD
     ELSE
-      v3b := %23
+      inst := ISUB
     FI
-    p2D52(v3b, v3, v1, a3)
-    p2D52(%20, v3, a2, v1)
-    p61CA(v1)
-    pEEF2(v2)
-  END p88C0
+    gen2(inst, size, o, o2)
+    gen2(IST, size, o1, o)
+    freedesc(o)
+    freespec(s1)
+  END addto
 
 GLOBAL
 
-  p897A PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  addassign PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PDESC
-    v4 BYTE
+    s1 PSPEC
+    s2 PSPEC
+    o2 PDESC
+    inst BYTE
   ENTRY
-    p833E(a1)
-    v1 := pEE1A(3, x03B3, 0, 0, 0)
-    v2 := pEE1A(2, pF6C8(a1), 0, 0, 0)
-    v1, v2 := pCD4E(a1, v1, v2)
-    pDFAC
-    r := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    p2F6E(r)
-    v3 := p6F2E(pF7D0(a1, 1), v2)
-    pE044
-    r, v1, v3, v2 := pCCCA(a1, r, v1, v3, v2)
-    pDFAC
-    p2F6E(v3)
-    r := p569E(r, v1)
-    pE044
-    pDFAC
-    p2F6E(r)
-    v3 := p569E(v3, v2)
-    pE044
-    IF p87F6(v3) = 1 THEN
-      IF pF69C(a1) = %0E THEN
-        v4 := %0B
+    setorder(p)
+    s1 := newspec(WDEST, adrsize, SNONE, 0, 0)
+    s2 := newspec(WSRC, nodesize(p), SNONE, 0, 0)
+    s1, s2 := orderspec(p, s1, s2)
+    pushregs
+    r := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    usedesc(r)
+    o2 := eval(son(p, 1), s2)
+    popregs
+    r, s1, o2, s2 := order4(p, r, s1, o2, s2)
+    pushregs
+    usedesc(o2)
+    r := coerce(r, s1)
+    popregs
+    pushregs
+    usedesc(r)
+    o2 := coerce(o2, s2)
+    popregs
+    IF isstep(o2) = 1 THEN
+      IF nodesub(p) = ZIAS THEN
+        inst := IINC
       ELSE
-        v4 := 8
+        inst := IDEC
       FI
-      p2D52(v4, p5B22(v3), r, v3)
+      gen2(inst, dsize(o2), r, o2)
     ELSE
-      IF p8854(pF69C(a1), r, v3) <> 1 THEN p88C0(pF69C(a1), r, v3) FI
+      IF addmem(nodesub(p), r, o2) <> 1 THEN addto(nodesub(p), r, o2) FI
     FI
-    pEEF2(v1)
-    pEEF2(v2)
-    p61CA(v3)
-    p61CA(r)
+    freespec(s1)
+    freespec(s2)
+    freedesc(o2)
+    freedesc(r)
     r := NIL
-  END p897A
+  END addassign
 
 INTERNAL
 
-  p8B34 PROCEDURE (a1 PNODE, a2 WORD) RETURNS (r WORD)
+  popops PROCEDURE (p PNODE, n WORD) RETURNS (len WORD)
   ENTRY
     DO
-      IF a2 = 0 THEN EXIT FI
-      IF x8620 = 0 THEN p13F6(%1A) FI
-      pF622(a1, x85A2[x8620].p)
-      IF x85A2[x8620].b2
+      IF n = 0 THEN EXIT FI
+      IF nopstack = 0 THEN fatal(26) FI
+      addson(p, opstack[nopstack].p)
+      IF opstack[nopstack].kind
       CASE 2 THEN
-        r := x85A2[x8620].w4
+        len := opstack[nopstack].len
       CASE 3 THEN
-        p13F6(%1B)
+        fatal(27)
       ELSE
-        r := 0
+        len := 0
       FI
-      x8620 -= 1
-      a2 -= 1
+      nopstack -= 1
+      n -= 1
     OD
-  END p8B34
+  END popops
 
-  p8BCE PROCEDURE (a1 PNODE) RETURNS (r WORD)
+  popcall PROCEDURE (p PNODE) RETURNS (len WORD)
   LOCAL
-    v1 WORD
+    k WORD
   ENTRY
     DO
-      IF x8620 = 0 THEN
-        r := 0
+      IF nopstack = 0 THEN
+        len := 0
         EXIT
       FI
-      v1 := x8620
-      x8620 -= 1
-      pF622(a1, x85A2[v1].p)
-      IF x85A2[v1].b2
+      k := nopstack
+      nopstack -= 1
+      addson(p, opstack[k].p)
+      IF opstack[k].kind
       CASE 3 THEN
-        r := x85A2[v1].w4
+        len := opstack[k].len
         EXIT
       FI
     OD
-  END p8BCE
+  END popcall
 
-  p8C4E PROCEDURE (a1 PNODE, a2 BYTE, a3 WORD)
+  pushop PROCEDURE (p PNODE, kind BYTE, len WORD)
   ENTRY
-    x8620 += 1
-    IF x8620 > %14 THEN p13F6(%19) FI
-    x85A2[x8620].b2 := a2
-    x85A2[x8620].p := a1
-    IF a2
+    nopstack += 1
+    IF nopstack > %14 THEN fatal(25) FI
+    opstack[nopstack].kind := kind
+    opstack[nopstack].p := p
+    IF kind
     CASE 2 3 THEN
-      x85A2[x8620].w4 := a3
+      opstack[nopstack].len := len
     FI
-  END p8C4E
+  END pushop
 
 GLOBAL
 
-  p8CCA PROCEDURE RETURNS (r BYTE)
+  isempty PROCEDURE RETURNS (yes BYTE)
   ENTRY
-    IF x8620 = 0 THEN
-      r := 1
+    IF nopstack = 0 THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END p8CCA
+  END isempty
 
-  p8CF2 PROCEDURE
+  clearops PROCEDURE
   ENTRY
-    x8620 := 0
-  END p8CF2
+    nopstack := 0
+  END clearops
 
-  p8D04 PROCEDURE (a1 PNODE)
+  pushval PROCEDURE (p PNODE)
   ENTRY
-    p8C4E(a1, 1, 0)
-  END p8D04
+    pushop(p, 1, 0)
+  END pushval
 
-  p8D20 PROCEDURE (a1 PNODE)
+  ! The sons of p from the stack, p onto it. !
+  link PROCEDURE (p PNODE)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
+    len WORD
+    n WORD
+    l WORD
   ENTRY
-    v2 := WORD x8622[pF672(a1)].b0
-    IF v2 = %FF THEN
-      v1 := p8BCE(a1)
+    n := WORD arity[nodeop(p)].nsons
+    IF n = %FF THEN
+      len := popcall(p)
     ELSE
-      v1 := p8B34(a1, v2)
+      len := popops(p, n)
     FI
-    IF x8622[pF672(a1)].b1
+    IF arity[nodeop(p)].act
     CASE 1 THEN
-      p8C4E(a1, 1, 0)
+      pushop(p, 1, 0)
     CASE 5 THEN
     CASE 0 THEN
-      IF p8CCA = 0 THEN p13F6(%1C) FI
+      IF isempty = 0 THEN fatal(28) FI
     CASE 3 THEN
-      p8C4E(a1, 3, pF778(a1))
+      pushop(p, 3, nodeval(p))
     CASE 4 THEN
-      IF pF6C8(a1)
-      CASE 1 THEN
-        v3 := 2
-      CASE 3 THEN
-        v3 := 2
-      CASE 7 THEN
-        v3 := 4
-      CASE %10 THEN
-        v3 := (pF778(a1) + 1) AND %FFFE
+      IF nodesize(p)
+      CASE SBYTE THEN
+        l := 2
+      CASE SWORD THEN
+        l := 2
+      CASE SLONG THEN
+        l := 4
+      CASE SMULT THEN
+        l := (nodeval(p) + 1) AND %FFFE
       FI
-      IF v1 > v3 THEN p8C4E(a1, 2, v1 - v3) FI
+      IF len > l THEN pushop(p, 2, len - l) FI
     CASE 2 THEN
-      IF v1 > 0 THEN p8C4E(a1, 2, v1) FI
+      IF len > 0 THEN pushop(p, 2, len) FI
     FI
-  END p8D20
+  END link
 
 END mimic

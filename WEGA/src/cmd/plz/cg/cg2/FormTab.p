@@ -1,379 +1,397 @@
-! FormTab.p: /usr/lib/plzcg2 0x71d8..0x7b70 (PLZ/SYS), its data 0x6f4e..0x846a. !
+! FormTab.p: /usr/lib/plzcg2 0x71d8..0x7b70 (PLZ/SYS), its data 0x6f4e..0x846a: the parameters and results of the
+  procedure: registers and places in the frame !
 
 formtab MODULE
 
+CONSTANT
+  SNONE := 0
+  SBYTE := 1
+  MREG := 2
+  MIR := 3
+  SWORD := 3
+  TFRAME := 4
+  MX := 5
+  SLONG := 7
+  MSTK := 8
+  IINC := %0B
+  ILD := %0E
+  ILDM := %13
+  IPUSH := %19
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
-  FORM RECORD [b0 BYTE size WORD w4 WORD w6 WORD w8 WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
+  FORM RECORD [num BYTE size WORD pos WORD reg WORD off WORD]
   PFORM ^FORMS
   FORMS ARRAY [256 FORM]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p2E62 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2EC2 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
-  p5D9A PROCEDURE (PDESC BYTE)
-  p5E32 PROCEDURE (PDESC BYTE)
-  p5E62 PROCEDURE (PDESC BYTE)
-  p5E90 PROCEDURE (PDESC BYTE WORD)
-  p5ECE PROCEDURE (PDESC WORD)
-  p5EFE PROCEDURE (PDESC WORD)
-  p5F2E PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  pB1A8 PROCEDURE (WORD)
-  pB85E PROCEDURE
-  pB870 PROCEDURE
-  pB8E8 PROCEDURE (WORD BYTE) RETURNS (WORD WORD)
-  pBA60 PROCEDURE
-  pE560 PROCEDURE (WORD) RETURNS (BYTE)
-  pE632 PROCEDURE (WORD) RETURNS (WORD)
-  pE682 PROCEDURE (WORD) RETURNS (BYTE)
-  x03B2 BYTE
-  x03B3 BYTE
-  x03B8 WORD
-  x03BC WORD
-  x03BE WORD
-  d66F2 DESC
-  d6732 DESC
-  x9B5A WORD
+  fatal PROCEDURE (BYTE)
+  gen2raw PROCEDURE (BYTE BYTE PDESC PDESC)
+  gen4raw PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
+  setmode PROCEDURE (PDESC BYTE)
+  setsize PROCEDURE (PDESC BYTE)
+  setmem PROCEDURE (PDESC BYTE)
+  settag PROCEDURE (PDESC BYTE WORD)
+  setreg PROCEDURE (PDESC WORD)
+  setbase PROCEDURE (PDESC WORD)
+  setindex PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  movesp PROCEDURE (WORD)
+  initstkoff PROCEDURE
+  evenstkoff PROCEDURE
+  takeparm PROCEDURE (WORD BYTE) RETURNS (WORD WORD)
+  initparms PROCEDURE
+  regsize PROCEDURE (WORD) RETURNS (BYTE)
+  bytereg PROCEDURE (WORD) RETURNS (WORD)
+  ishigh PROCEDURE (WORD) RETURNS (BYTE)
+  segment BYTE
+  adrsize BYTE
+  parmbase WORD
+  regfpo WORD
+  regsp WORD
+  dimm3 DESC
+  dimm8 DESC
+  loclen WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]FormTab.p%T1.3 02/03/82 15:16:41 - 87wega3.2c.%00'
   y6F80 ARRAY [126 BYTE]
-  x6FFE BYTE
-  x6FFF BYTE
-  x7000 BYTE
-  x7002 FORMS
-  x7A02 FORMS
-  x8402 WORD
-  x8404 WORD
-  x8406 WORD
+  inframe BYTE  ! always 0: the parameters in registers are saved in the frame !
+  ninparms BYTE
+  nresults BYTE
+  ! the parameters of the procedure from 1: size, place in the Z code, register (%FFFF: on the stack), offset !
+  inparms FORMS
+  results FORMS  ! its results !
+  inlen WORD
+  reslen WORD
+  savelen WORD
 
 GLOBAL
 
-  p71D8 PROCEDURE
+  initforms PROCEDURE
   ENTRY
-    x6FFF := 0
-    x7000 := 0
-    x8402 := 0
-    x8404 := 0
-  END p71D8
+    ninparms := 0
+    nresults := 0
+    inlen := 0
+    reslen := 0
+  END initforms
 
-  p71FC PROCEDURE (a1 BYTE, a2 WORD, a3 WORD)
+  addinparm PROCEDURE (num BYTE, size WORD, pos WORD)
   ENTRY
-    x6FFF += 1
-    x7002[x6FFF].b0 := a1
-    x7002[x6FFF].size := a2
-    x7002[x6FFF].w4 := a3
-    a2 += a2 AND 1
-    x8402 += a2
-  END p71FC
+    ninparms += 1
+    inparms[ninparms].num := num
+    inparms[ninparms].size := size
+    inparms[ninparms].pos := pos
+    size += size AND 1
+    inlen += size
+  END addinparm
 
-  p726C PROCEDURE (a1 BYTE, a2 WORD, a3 WORD)
+  addresult PROCEDURE (num BYTE, size WORD, pos WORD)
   ENTRY
-    x7000 += 1
-    x7A02[x7000].b0 := a1
-    x7A02[x7000].size := a2
-    x7A02[x7000].w4 := a3
-    a2 += a2 AND 1
-    x8404 += a2
-  END p726C
+    nresults += 1
+    results[nresults].num := num
+    results[nresults].size := size
+    results[nresults].pos := pos
+    size += size AND 1
+    reslen += size
+  END addresult
 
-  p72DC PROCEDURE
+  placeforms PROCEDURE
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 WORD
-    v4 WORD
-    v5 WORD
+    k BYTE
+    size WORD
+    reg WORD
+    x5 WORD
+    len WORD
     u1 WORD
-    v7 WORD
-    v8 BYTE
-    v8b BYTE
-    v9 BYTE
-    v10 PFORM
+    off WORD
+    step BYTE
+    n BYTE
+    kind BYTE
+    tab PFORM
   ENTRY
-    v8 := 1
-    v4 := 0
-    v5 := 0
+    step := 1
+    x5 := 0
+    len := 0
     DO
-      IF v8
+      IF step
       CASE 1 THEN
-        v1 := 1
-        pBA60
-        pB85E
-        x8406 := 0
-        v10 := #x7002
-        v8b := x6FFF
-        v9 := 0
+        k := 1
+        initparms
+        initstkoff
+        savelen := 0
+        tab := #inparms
+        n := ninparms
+        kind := 0
       CASE 2 THEN
-        v1 := 1
-        pBA60
-        pB870
-        x8406 := 0
-        v10 := #x7A02
-        v8b := x7000
-        v9 := 1
+        k := 1
+        initparms
+        evenstkoff
+        savelen := 0
+        tab := #results
+        n := nresults
+        kind := 1
       ELSE
         EXIT
       FI
       DO
-        IF v1 > v8b THEN EXIT FI
-        v2 := v10^[v1].size
-        v3, v7 := pB8E8(v2, v9)
-        v10^[v1].w6 := v3
-        IF v3 = %FFFF THEN v10^[v1].w8 := v7 FI
-        v1 += 1
+        IF k > n THEN EXIT FI
+        size := tab^[k].size
+        reg, off := takeparm(size, kind)
+        tab^[k].reg := reg
+        IF reg = %FFFF THEN tab^[k].off := off FI
+        k += 1
       OD
-      v1 := v8b
+      k := n
       DO
-        IF v1 < 1 THEN EXIT FI
-        IF v10^[v1].w6 = %FFFF THEN
-          v1 -= 1
+        IF k < 1 THEN EXIT FI
+        IF tab^[k].reg = %FFFF THEN
+          k -= 1
         ELSE
-          v2 := v10^[v1].size
-          v5 += v2
-          x8406 += v2
-          v10^[v1].w8 := -v5
-          IF v2 = 1 THEN
-            v5 += 1
-            x8406 += 1
+          size := tab^[k].size
+          len += size
+          savelen += size
+          tab^[k].off := -len
+          IF size = 1 THEN
+            len += 1
+            savelen += 1
           FI
-          v1 -= 1
+          k -= 1
         FI
       OD
-      v8 += 1
+      step += 1
     OD
-  END p72DC
+  END placeforms
 
-  p747A PROCEDURE (a1 WORD, a2 WORD)
+  pushparm PROCEDURE (reg WORD, size WORD)
   LOCAL
-    v1 PDESC
+    o1 PDESC
     u1 WORD
-    v3 PDESC
-    v4 PDESC
-    v5 PDESC
-    v6 PDESC
+    sp PDESC
+    o3 PDESC
+    o4 PDESC
+    o5 PDESC
   ENTRY
-    v3 := p6130(8, x03B3)
-    p5E62(v3, 1)
-    p5EFE(v3, x03BE)
-    v1 := p6130(2, pE560(a1))
-    p5ECE(v1, a1)
-    IF a2
+    sp := newdesc(MSTK, adrsize)
+    setmem(sp, 1)
+    setbase(sp, regsp)
+    o1 := newdesc(MREG, regsize(reg))
+    setreg(o1, reg)
+    IF size
     CASE 1 THEN
-      IF pE682(a1) = 1 THEN
-        v4 := p6130(2, 1)
-        p5ECE(v4, pE632(5))
-        p5ECE(v1, pE632(a1))
-        p2E62(%0E, 1, v4, v1)
-        p5ECE(v4, 6)
-        p5E32(v4, 3)
-        p2E62(%19, 3, v3, v4)
-        p61CA(v4)
+      IF ishigh(reg) = 1 THEN
+        o3 := newdesc(MREG, SBYTE)
+        setreg(o3, bytereg(5))
+        setreg(o1, bytereg(reg))
+        gen2raw(ILD, SBYTE, o3, o1)
+        setreg(o3, 6)
+        setsize(o3, SWORD)
+        gen2raw(IPUSH, SWORD, sp, o3)
+        freedesc(o3)
       ELSE
-        a1 += 1
-        p5ECE(v1, a1)
-        p5E32(v1, 3)
-        p2E62(%19, 3, v3, v1)
+        reg += 1
+        setreg(o1, reg)
+        setsize(o1, SWORD)
+        gen2raw(IPUSH, SWORD, sp, o1)
       FI
-      p61CA(v1)
-      p61CA(v3)
+      freedesc(o1)
+      freedesc(sp)
     CASE 2 THEN
-      p2E62(%19, 3, v3, v1)
-      p61CA(v1)
-      p61CA(v3)
+      gen2raw(IPUSH, SWORD, sp, o1)
+      freedesc(o1)
+      freedesc(sp)
     CASE 4 THEN
-      p2E62(%19, 7, v3, v1)
-      p61CA(v1)
-      p61CA(v3)
+      gen2raw(IPUSH, SLONG, sp, o1)
+      freedesc(o1)
+      freedesc(sp)
     CASE 8 THEN
-      p61CA(v1)
-      p61CA(v3)
-      v3 := p6130(2, 3)
-      p5ECE(v3, %0102)
-      v6 := p6130(2, x03B3)
-      IF x03B2 = 1 THEN
-        p5ECE(v6, 2)
+      freedesc(o1)
+      freedesc(sp)
+      sp := newdesc(MREG, SWORD)
+      setreg(sp, %0102)
+      o5 := newdesc(MREG, adrsize)
+      IF segment = 1 THEN
+        setreg(o5, 2)
       ELSE
-        p5ECE(v6, 4)
+        setreg(o5, 4)
       FI
-      v4 := p6130(2, x03B3)
-      p5ECE(v4, x03BE)
-      p2E62(%0E, x03B3, v6, v4)
-      v5 := #d6732
-      p2E62(%0B, x03B3, v6, v5)
-      p5D9A(v6, 3)
-      v5 := #d66F2
-      p2EC2(%13, 0, v6, v3, v5, NIL)
-      p61CA(v3)
-      p61CA(v4)
-      p61CA(v6)
+      o3 := newdesc(MREG, adrsize)
+      setreg(o3, regsp)
+      gen2raw(ILD, adrsize, o5, o3)
+      o4 := #dimm8
+      gen2raw(IINC, adrsize, o5, o4)
+      setmode(o5, MIR)
+      o4 := #dimm3
+      gen4raw(ILDM, SNONE, o5, sp, o4, NIL)
+      freedesc(sp)
+      freedesc(o3)
+      freedesc(o5)
     ELSE
-      p61CA(v1)
-      p61CA(v3)
+      freedesc(o1)
+      freedesc(sp)
     FI
-  END p747A
+  END pushparm
 
-  p7712 PROCEDURE
+  pushparms PROCEDURE
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 WORD
+    k BYTE
+    reg WORD
+    size WORD
     u1 WORD
   ENTRY
-    v1 := x6FFF
+    k := ninparms
     DO
-      IF v1 < 1 THEN EXIT FI
-      v2 := x7002[v1].w6
-      v3 := x7002[v1].size
-      IF v2 = %FFFF THEN
-        v1 -= 1
+      IF k < 1 THEN EXIT FI
+      reg := inparms[k].reg
+      size := inparms[k].size
+      IF reg = %FFFF THEN
+        k -= 1
       ELSE
-        p747A(v2, v3)
-        v1 -= 1
+        pushparm(reg, size)
+        k -= 1
       FI
     OD
-    pB1A8(x8406)
-  END p7712
+    movesp(savelen)
+  END pushparms
 
 INTERNAL
 
-  p7786 PROCEDURE (a1 WORD, a2 WORD, a3 WORD)
+  loadres PROCEDURE (off WORD, reg WORD, size WORD)
   LOCAL
-    v1 BYTE
-    v2 PDESC
-    v3 PDESC
-    v4 PDESC
+    sz BYTE
+    o1 PDESC
+    o2 PDESC
+    o3 PDESC
     u1 WORD
   ENTRY
-    IF a2
+    IF reg
     CASE %0C THEN
-      a2 := %0A
+      reg := %0A
     CASE %0104 THEN
-      a2 := %0102
+      reg := %0102
     CASE %010C THEN
-      a2 := %010A
+      reg := %010A
     CASE %0108 THEN
-      IF a3
+      IF size
       CASE 8 THEN
-        a2 := %0102
+        reg := %0102
       ELSE
-        p13F6(%FF)
+        fatal(255)
       FI
     FI
-    IF a3
+    IF size
     CASE 1 THEN
-      v1 := 1
+      sz := SBYTE
     CASE 2 THEN
-      v1 := 3
+      sz := SWORD
     CASE 4 THEN
-      v1 := 7
+      sz := SLONG
     CASE 8 THEN
-      v1 := 0
+      sz := SNONE
     ELSE
-      p13F6(%FF)
+      fatal(255)
     FI
-    v2 := p6130(2, v1)
-    p5ECE(v2, a2)
-    v3 := p6130(5, v1)
-    a1 := a1 - %0C - x9B5A
-    p5E90(v3, 4, a1)
-    p5F2E(v3, x03BC)
-    IF a3
+    o1 := newdesc(MREG, sz)
+    setreg(o1, reg)
+    o2 := newdesc(MX, sz)
+    off := off - %0C - loclen
+    settag(o2, TFRAME, off)
+    setindex(o2, regfpo)
+    IF size
     CASE 1 THEN
-      p5E32(v2, 3)
-      p5ECE(v2, pE632(a2))
-      p2E62(%0E, 1, v2, v3)
+      setsize(o1, SWORD)
+      setreg(o1, bytereg(reg))
+      gen2raw(ILD, SBYTE, o1, o2)
     CASE 2 4 THEN
-      p2E62(%0E, v1, v2, v3)
+      gen2raw(ILD, sz, o1, o2)
     CASE 8 THEN
-      v4 := #d66F2
-      p2EC2(%13, 0, v2, v3, v4, NIL)
+      o3 := #dimm3
+      gen4raw(ILDM, SNONE, o1, o2, o3, NIL)
     ELSE
-      p13F6(%FF)
+      fatal(255)
     FI
-    p61CA(v2)
-    p61CA(v3)
-  END p7786
+    freedesc(o1)
+    freedesc(o2)
+  END loadres
 
 GLOBAL
 
-  p7932 PROCEDURE
+  loadress PROCEDURE
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 WORD
-    v4 WORD
+    k BYTE
+    reg WORD
+    off WORD
+    size WORD
   ENTRY
-    v1 := 1
+    k := 1
     DO
-      IF v1 > x7000 THEN EXIT FI
-      v2 := x7A02[v1].w6
-      IF v2 = %FFFF THEN EXIT FI
-      v3 := x7A02[v1].w8
-      v4 := x7A02[v1].size
-      p7786(v3, v2, v4)
-      v1 += 1
+      IF k > nresults THEN EXIT FI
+      reg := results[k].reg
+      IF reg = %FFFF THEN EXIT FI
+      off := results[k].off
+      size := results[k].size
+      loadres(off, reg, size)
+      k += 1
     OD
-  END p7932
+  END loadress
 
-  p79A8 PROCEDURE (a1 WORD) RETURNS (r1 WORD, r2 WORD)
+  ! From the place of a variable in the Z code to its offset in the frame. !
+  varoff PROCEDURE (pos WORD) RETURNS (reg WORD, off WORD)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 WORD
-    v4 WORD
+    k BYTE
+    r WORD
+    o WORD
+    p WORD
   ENTRY
-    r1 := %FFFF
-    IF a1 >= 0 ANDIF a1 < x9B5A THEN
-      r2 := %FFF4 - x9B5A + a1
+    reg := %FFFF
+    IF pos >= 0 ANDIF pos < loclen THEN
+      off := %FFF4 - loclen + pos
     ELSE
-      IF a1 >= x9B5A ANDIF x9B5A + x8402 > a1 THEN
-        v1 := 1
+      IF pos >= loclen ANDIF loclen + inlen > pos THEN
+        k := 1
         DO
-          IF v1 > x6FFF THEN EXIT FI
-          v4 := x7002[v1].w4
-          IF v4 <= a1 ANDIF x7002[v1].size + v4 > a1 THEN
-            v3 := x7002[v1].w8
-            v2 := x7002[v1].w6
-            IF INTEGER v3 >= 0 THEN
-              r2 := v3 + x03B8 + (a1 - v4)
+          IF k > ninparms THEN EXIT FI
+          p := inparms[k].pos
+          IF p <= pos ANDIF inparms[k].size + p > pos THEN
+            o := inparms[k].off
+            r := inparms[k].reg
+            IF INTEGER o >= 0 THEN
+              off := o + parmbase + (pos - p)
               RETURN
             FI
-            r2 := v3 - %0C - x9B5A + (a1 - v4)
-            IF x6FFE <> 0 THEN RETURN FI
-            r1 := v2
+            off := o - %0C - loclen + (pos - p)
+            IF inframe <> 0 THEN RETURN FI
+            reg := r
             RETURN
           FI
-          v1 += 1
+          k += 1
         OD
-        p13F6(%FE)
+        fatal(254)
       ELSE
-        IF x9B5A + x8402 <= a1 ANDIF x9B5A + x8402 + x8404 > a1 THEN
-          v1 := 1
+        IF loclen + inlen <= pos ANDIF loclen + inlen + reslen > pos THEN
+          k := 1
           DO
-            IF v1 > x7000 THEN EXIT FI
-            v4 := x7A02[v1].w4
-            IF v4 <= a1 ANDIF x7A02[v1].size + v4 > a1 THEN
-              v3 := x7A02[v1].w8
-              IF INTEGER v3 >= 0 THEN
-                r2 := v3 + x03B8 + (a1 - v4)
+            IF k > nresults THEN EXIT FI
+            p := results[k].pos
+            IF p <= pos ANDIF results[k].size + p > pos THEN
+              o := results[k].off
+              IF INTEGER o >= 0 THEN
+                off := o + parmbase + (pos - p)
                 RETURN
               FI
-              r2 := v3 - %0C - x9B5A + (a1 - v4)
+              off := o - %0C - loclen + (pos - p)
               RETURN
             FI
-            v1 += 1
+            k += 1
           OD
-          p13F6(%FE)
+          fatal(254)
         ELSE
-          p13F6(%FE)
+          fatal(254)
         FI
       FI
     FI
-  END p79A8
+  END varoff
 
 END formtab

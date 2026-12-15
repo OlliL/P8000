@@ -1,4 +1,5 @@
-! OpenFiles.p: /usr/bin/plzcg 0x29ce..0x2d04 (PLZ/SYS), its data 0x60f0..0x618c. !
+! OpenFiles.p: /usr/bin/plzcg 0x29ce..0x2d04 (PLZ/SYS), its data 0x60f0..0x618c: the command line: options and file
+  names !
 
 openfiles MODULE
 
@@ -6,175 +7,179 @@ TYPE
   PB ^BYTE
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  x01FC ARRAY [9 PB]
-  x03CC BYTE
-  x03CD BYTE
-  x03CE BYTE
-  x03CF BYTE
-  x03D0 BYTE
+  fatal PROCEDURE (BYTE)
+  files ARRAY [9 PB]
+  optlist BYTE
+  opttree BYTE
+  optshare BYTE
+  optverb BYTE
+  optdebug BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]OpenFiles.p%T1.1 11/05/81 11:56:39 - 87wega3.2c.%00'
   y6124 ARRAY [2 BYTE]
 
 GLOBAL
-  x6126 PB
+  cmdptr PB
 
 INTERNAL
-  x6128 BYTE := %20
+  casebit BYTE := ' '  ! ' ': the extension in small letters !
 
 GLOBAL
-  x612A PB
-  x612C ARRAY [* BYTE] := '.Z%00'
-  x612F ARRAY [* BYTE] := 't.out%00'
-  x6135 BYTE
-  x6136 ARRAY [* BYTE] := '.L%00'
-  x6139 ARRAY [* BYTE] := '.D%00'
+  nameptr PB  ! the next place in namebuf !
+  extz ARRAY [* BYTE] := '.Z%00'
+  nameout ARRAY [* BYTE] := 't.out%00'
+  noext BYTE
+  extl ARRAY [* BYTE] := '.L%00'
+  extd ARRAY [* BYTE] := '.D%00'
 
 INTERNAL
 
-  p29CE PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  isend PROCEDURE (c BYTE) RETURNS (yes BYTE)
   ENTRY
-    IF a1
-    CASE %3B %0D %20 THEN
-      r := 1
+    IF c
+    CASE ';' %0D ' ' THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END p29CE
+  END isend
 
-  p2A08 PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  isblank PROCEDURE (c BYTE) RETURNS (yes BYTE)
   ENTRY
-    IF a1
-    CASE %20 9 THEN
-      r := 1
+    IF c
+    CASE ' ' 9 THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END p2A08
+  END isblank
 
 GLOBAL
 
-  p2A42 PROCEDURE (a1 PB, a2 PB) RETURNS (r1 PB, r2 PB)
+  ! Up to a blank or the end, a blank behind it. !
+  copyname PROCEDURE (src PB, dst PB) RETURNS (last PB, next PB)
   LOCAL
-    v1 BYTE
+    c BYTE
   ENTRY
     DO
-      v1 := a1^
-      IF p2A08(v1) = 1 ORIF p29CE(v1) = 1 THEN EXIT FI
-      a2^ := v1
-      a1 := INC a1
-      a2 := INC a2
+      c := src^
+      IF isblank(c) = 1 ORIF isend(c) = 1 THEN EXIT FI
+      dst^ := c
+      src := INC src
+      dst := INC dst
     OD
-    a2^ := %20
-    r2 := INC a2
-    r1 := DEC a1
-  END p2A42
+    dst^ := %20
+    next := INC dst
+    last := DEC src
+  END copyname
 
-  p2AC0 PROCEDURE
+  skipblanks PROCEDURE
   ENTRY
     DO
-      IF p2A08(x6126^) <> 1 THEN EXIT FI
-      x6126 := INC x6126
+      IF isblank(cmdptr^) <> 1 THEN EXIT FI
+      cmdptr := INC cmdptr
     OD
-  END p2AC0
+  END skipblanks
 
 INTERNAL
 
-  p2AEE PROCEDURE (a1 BYTE)
+  getname PROCEDURE (lu BYTE)
   ENTRY
-    p2AC0
-    x01FC[a1] := x612A
-    x6126, x612A := p2A42(x6126, x612A)
-  END p2AEE
+    skipblanks
+    files[lu] := nameptr
+    cmdptr, nameptr := copyname(cmdptr, nameptr)
+  END getname
 
 GLOBAL
 
-  p2B32 PROCEDURE (a1 PB) RETURNS (r BYTE)
+  ! 1: the name ends with .z or .Z. !
+  hasz PROCEDURE (name PB) RETURNS (yes BYTE)
   LOCAL
-    v1 PB
+    p PB
   ENTRY
-    r := 0
-    v1 := a1
+    yes := 0
+    p := name
     DO
-      IF v1^ = %20 THEN EXIT FI
-      v1 := INC v1
+      IF p^ = %20 THEN EXIT FI
+      p := INC p
     OD
-    v1 := DEC v1
-    IF v1^ OR %20 = %7A THEN
-      v1 := DEC v1
-      IF v1^ = %2E THEN r := 1 FI
+    p := DEC p
+    IF p^ OR %20 = %7A THEN
+      p := DEC p
+      IF p^ = %2E THEN yes := 1 FI
     FI
-  END p2B32
+  END hasz
 
-  p2B98 PROCEDURE (a1 PB, a2 PB)
+  ! The extension .z replaced by ext, or ext added; behind a Z in capital letters. !
+  setext PROCEDURE (name PB, ext PB)
   LOCAL
-    v1 PB
-    v2 PB
-    v3 BYTE
+    p PB
+    ep PB
+    c BYTE
   ENTRY
-    v1 := a1
+    p := name
     DO
-      IF v1^ = %20 THEN EXIT FI
-      v1 := INC v1
+      IF p^ = %20 THEN EXIT FI
+      p := INC p
     OD
-    v2 := v1
-    v1 := DEC v1
-    IF v1^ = %5A THEN x6128 := 0 FI
-    IF v1^ OR %20 = %7A THEN
-      v1 := DEC v1
-      IF v1^ = %2E THEN
-        x612A := v1
+    ep := p
+    p := DEC p
+    IF p^ = %5A THEN casebit := 0 FI
+    IF p^ OR %20 = %7A THEN
+      p := DEC p
+      IF p^ = %2E THEN
+        nameptr := p
       ELSE
-        x612A := v2
+        nameptr := ep
       FI
     ELSE
-      x612A := v2
+      nameptr := ep
     FI
     DO
-      IF a2^ = 0 THEN EXIT FI
-      v3 := a2^
-      IF v3 <> %2E THEN v3 := v3 OR x6128 FI
-      x612A^ := v3
-      x612A := INC x612A
-      a2 := INC a2
+      IF ext^ = 0 THEN EXIT FI
+      c := ext^
+      IF c <> '.' THEN c := c OR casebit FI
+      nameptr^ := c
+      nameptr := INC nameptr
+      ext := INC ext
     OD
-    x612A^ := %20
-    x612A := INC x612A
-  END p2B98
+    nameptr^ := %20
+    nameptr := INC nameptr
+  END setext
 
-  p2C62 PROCEDURE
+  ! -o file, -l, -t, -s, -v, -d; a word without - is the Z code file. !
+  options PROCEDURE
   ENTRY
     DO
-      IF x6126^
+      IF cmdptr^
       CASE %0D %3B THEN
         EXIT
       CASE %20 9 THEN
       CASE %2D THEN
-        x6126 := INC x6126
-        IF x6126^
+        cmdptr := INC cmdptr
+        IF cmdptr^
         CASE %6F %4F THEN
-          x6126 := INC x6126
-          p2AEE(5)
+          cmdptr := INC cmdptr
+          getname(5)
         CASE %6C %4C THEN
-          x03CC := 1
+          optlist := 1
         CASE %74 %54 THEN
-          x03CD := 1
+          opttree := 1
         CASE %73 %53 THEN
-          x03CE := 1
+          optshare := 1
         CASE %76 %56 THEN
-          x03CF := 1
+          optverb := 1
         CASE %64 %44 THEN
-          x03D0 := 1
+          optdebug := 1
         ELSE
-          p13F6(3)
+          fatal(3)
         FI
       ELSE
-        p2AEE(4)
+        getname(4)
       FI
-      x6126 := INC x6126
+      cmdptr := INC cmdptr
     OD
-  END p2C62
+  END options
 
 END openfiles

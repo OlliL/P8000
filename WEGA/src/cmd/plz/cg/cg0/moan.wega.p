@@ -1,164 +1,176 @@
-! moan.wega.p: /usr/bin/plzcg 0x126a..0x156c (PLZ/SYS), its data 0x0ec8..0x0fb0. !
+! moan.wega.p: /usr/bin/plzcg 0x126a..0x156c (PLZ/SYS), its data 0x0ec8..0x0fb0: the messages; the texts of the
+  numbers come from the file plzcg.errs: numbers, then the text in quotes !
 
 moan MODULE
+
+CONSTANT
+  LUTTY := 2
+  LUOBJ := 5
+  LUERR := 7
+  RCOK := %80
+  RCNFILE := %C7
+  RCEOF := %C9
 
 TYPE
   PB ^BYTE
 
 EXTERNAL
-  p0340 PROCEDURE
-  p05B6 PROCEDURE (BYTE PB) RETURNS (BYTE)
-  p0684 PROCEDURE (BYTE)
-  p076A PROCEDURE (BYTE PB WORD) RETURNS (WORD)
-  p07E6 PROCEDURE (BYTE)
-  p0856 PROCEDURE (BYTE)
-  p0D36 PROCEDURE (BYTE BYTE)
-  p0D94 PROCEDURE (BYTE WORD)
-  p0DE4 PROCEDURE (BYTE WORD)
-  p0F78 PROCEDURE (BYTE PB)
-  p11BE PROCEDURE
-  p1B44 PROCEDURE
-  x02B9 ARRAY [49 BYTE]
-  x03D1 BYTE
+  closeall PROCEDURE
+  tryopen PROCEDURE (BYTE PB) RETURNS (BYTE)
+  closelu PROCEDURE (BYTE)
+  getsome PROCEDURE (BYTE PB WORD) RETURNS (WORD)
+  rewind PROCEDURE (BYTE)
+  truncate PROCEDURE (BYTE)
+  putch PROCEDURE (BYTE BYTE)
+  putdec PROCEDURE (BYTE WORD)
+  puthex PROCEDURE (BYTE WORD)
+  putstr PROCEDURE (BYTE PB)
+  endmem PROCEDURE
+  stop PROCEDURE
+  errname ARRAY [49 BYTE]
+  closing BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]moan.wega.p%T1.1 11/05/81 11:44:03 - 87wega3.2c.%00'
-  x0EFC ARRAY [* BYTE] := 'error abort %00'
-  x0F09 ARRAY [* BYTE] := 'plzcg: %00'
-  x0F11 ARRAY [2 BYTE] := [%20 0]
-  x0F13 ARRAY [* BYTE] := 'plzcg: %00'
-  x0F1B ARRAY [* BYTE] := 'can%Qt open %00'
-  x0F27 ARRAY [* BYTE] := 'eof encountered on %00'
-  x0F3B ARRAY [* BYTE] := 'io error (rio # %%%00'
-  x0F4D ARRAY [* BYTE] := ') on %00'
-  x0F53 ARRAY [* BYTE] := 'temp file%00%00'
+  tabort ARRAY [* BYTE] := 'error abort %00'
+  tprog1 ARRAY [* BYTE] := 'plzcg: %00'
+  tblank ARRAY [2 BYTE] := [%20 0]
+  tprog2 ARRAY [* BYTE] := 'plzcg: %00'
+  topen ARRAY [* BYTE] := 'can%Qt open %00'
+  teof ARRAY [* BYTE] := 'eof encountered on %00'
+  tioerr ARRAY [* BYTE] := 'io error (rio # %%%00'
+  ton ARRAY [* BYTE] := ') on %00'
+  ttemp ARRAY [* BYTE] := 'temp file%00%00'
 
 INTERNAL
 
-  p126A PROCEDURE (a1 BYTE)
+  abortmsg PROCEDURE (code BYTE)
   ENTRY
-    p0F78(2, #x0EFC[0])
-    p0D94(2, WORD a1)
-  END p126A
+    putstr(LUTTY, #tabort[0])
+    putdec(LUTTY, WORD code)
+  END abortmsg
 
-  p1294 PROCEDURE
+  copymsg PROCEDURE
   LOCAL
-    v1 WORD
-    v2 BYTE
+    n WORD
+    c BYTE
   ENTRY
     DO
-      v1 := p076A(7, #v2, 1)
-      IF v1 = 0 THEN RETURN FI
-      IF v2 = %27 THEN EXIT FI
+      n := getsome(LUERR, #c, 1)
+      IF n = 0 THEN RETURN FI
+      IF c = %27 THEN EXIT FI
     OD
     DO
-      v1 := p076A(7, #v2, 1)
-      IF v1 = 0 ORIF v2 = %27 THEN EXIT FI
-      p0D36(2, v2)
+      n := getsome(LUERR, #c, 1)
+      IF n = 0 ORIF c = %27 THEN EXIT FI
+      putch(LUTTY, c)
     OD
-  END p1294
+  END copymsg
 
-  p12EE PROCEDURE RETURNS (r WORD)
+  ! The next number outside of quotes, %FFFF at the end. !
+  nextnum PROCEDURE RETURNS (num WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
+    c BYTE
+    quoted BYTE
+    n WORD
   ENTRY
-    v1b := 0
-    r := 0
+    quoted := 0
+    num := 0
     DO
-      v2 := p076A(7, #v1, 1)
-      IF v2 = 0 THEN
-        r := %FFFF
+      n := getsome(LUERR, #c, 1)
+      IF n = 0 THEN
+        num := %FFFF
         RETURN
       FI
-      IF v1b = 1 THEN
-        IF v1 = %27 THEN v1b := 0 FI
+      IF quoted = 1 THEN
+        IF c = %27 THEN quoted := 0 FI
       ELSE
-        IF v1
-        CASE %30 %31 %32 %33 %34 %35 %36 %37 %38 %39 THEN
+        IF c
+        CASE '0' '1' '2' '3' '4' '5' '6' '7' '8' '9' THEN
           EXIT
         CASE %27 THEN
-          v1b := 1
+          quoted := 1
         FI
       FI
     OD
     DO
-      IF v1
-      CASE %30 %31 %32 %33 %34 %35 %36 %37 %38 %39 THEN
-        r := r * %0A + WORD (v1 - %30)
+      IF c
+      CASE '0' '1' '2' '3' '4' '5' '6' '7' '8' '9' THEN
+        num := num * %0A + WORD (c - '0')
       ELSE
         RETURN
       FI
-      v2 := p076A(7, #v1, 1)
-      IF v2 = 0 THEN EXIT FI
+      n := getsome(LUERR, #c, 1)
+      IF n = 0 THEN EXIT FI
     OD
-    r := %FFFF
-  END p12EE
+    num := %FFFF
+  END nextnum
 
-  p13C6 PROCEDURE (a1 BYTE)
+  ! 255 in the file fits every code. !
+  findmsg PROCEDURE (code BYTE)
   LOCAL
-    v1 WORD
+    num WORD
   ENTRY
     DO
-      v1 := p12EE
-      IF v1 = %FFFF THEN RETURN FI
-      IF WORD a1 = v1 ORIF v1 = %FF THEN EXIT FI
+      num := nextnum
+      IF num = %FFFF THEN RETURN FI
+      IF WORD code = num ORIF num = %FF THEN EXIT FI
     OD
-    p1294
-  END p13C6
+    copymsg
+  END findmsg
 
 GLOBAL
 
-  p13F6 PROCEDURE (a1 BYTE)
+  ! The message of the error, the object file cut to nothing, the end. !
+  fatal PROCEDURE (code BYTE)
   ENTRY
-    x03D1 := 1
-    p07E6(5)
-    p0856(5)
-    p0340
-    IF a1 <> 0 THEN
-      p0F78(2, #x0F09[0])
-      p126A(a1)
+    closing := 1
+    rewind(LUOBJ)
+    truncate(LUOBJ)
+    closeall
+    IF code <> 0 THEN
+      putstr(LUTTY, #tprog1[0])
+      abortmsg(code)
     FI
-    IF p05B6(7, #x02B9[0]) = %80 THEN
-      IF a1 <> 0 THEN p0F78(2, #x0F11[0]) FI
-      p13C6(a1)
-      p0684(7)
+    IF tryopen(LUERR, #errname[0]) = RCOK THEN
+      IF code <> 0 THEN putstr(LUTTY, #tblank[0]) FI
+      findmsg(code)
+      closelu(LUERR)
     FI
-    p0D36(2, %0D)
-    x03D1 := 0
-    p11BE
-    p1B44
-  END p13F6
+    putch(LUTTY, %0D)
+    closing := 0
+    endmem
+    stop
+  END fatal
 
-  p148A PROCEDURE (a1 WORD, a2 PB)
+  ioabort PROCEDURE (rc WORD, name PB)
   ENTRY
-    x03D1 := 1
-    p0F78(2, #x0F13[0])
-    IF a1
-    CASE %C7 THEN
-      p0F78(2, #x0F1B[0])
-    CASE %C9 THEN
-      p0F78(2, #x0F27[0])
+    closing := 1
+    putstr(LUTTY, #tprog2[0])
+    IF rc
+    CASE RCNFILE THEN
+      putstr(LUTTY, #topen[0])
+    CASE RCEOF THEN
+      putstr(LUTTY, #teof[0])
     ELSE
-      p0F78(2, #x0F3B[0])
-      p0DE4(2, a1)
-      p0F78(2, #x0F4D[0])
+      putstr(LUTTY, #tioerr[0])
+      puthex(LUTTY, rc)
+      putstr(LUTTY, #ton[0])
     FI
-    IF a2 = NIL THEN
-      p0F78(2, #x0F53[0])
+    IF name = NIL THEN
+      putstr(LUTTY, #ttemp[0])
     ELSE
       DO
-        IF a2^ = 0 ORIF a2^ = %20 THEN EXIT FI
-        p0D36(2, a2^)
-        a2 := INC a2
+        IF name^ = 0 ORIF name^ = %20 THEN EXIT FI
+        putch(LUTTY, name^)
+        name := INC name
       OD
     FI
-    p0D36(2, %0D)
-    p0340
-    p11BE
-    x03D1 := 0
-    p1B44
-  END p148A
+    putch(LUTTY, %0D)
+    closeall
+    endmem
+    closing := 0
+    stop
+  END ioabort
 
 END moan

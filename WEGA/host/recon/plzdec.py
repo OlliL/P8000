@@ -82,7 +82,7 @@ class Sym:
         self.asm, self.consts, self.torder, self.program, self.raw = [], {}, [], None, []
         self.opts = {}
         self.defrec, self.mnotes = [], {}
-        self.glob, self.hand = [], set()
+        self.glob, self.hand, self.semn = [], set(), []
         self.nm, self.vnames, self.vnotes, self.enums, self.sems, self.semf = {}, {}, {}, {}, {}, {}
         self.ext, self.refb, self.extp, self.own, self.nstk = {}, {}, {}, {}, {}
         for ln in self.lines(fn):
@@ -118,6 +118,10 @@ class Sym:
                     self.enums.setdefault(w[1], {})[int(v[1:], 16) if v[0] == '%' else int(v)] = n
             elif k == 'sem':            # sem ENUM KEY ...: ADDR a variable, PADDR.OFF a frame variable, REC.FIELD a field
                 for x in w[2:]:
+                    if ':' in x:                # ADDR:NAME a parameter, result or local by its name in the n line
+                        a, _, o = x.partition(':')
+                        self.semn.append((w[1], int(a, 16), o))
+                        continue
                     a, _, o = x.partition('.')
                     if a in self.types:
                         self.semf[(a, o)] = w[1]
@@ -380,7 +384,7 @@ class Prog:
             if a in self.vars:
                 self.vars[a][0] = n
             else:
-                print('v %04x %s: no variable' % (a, n))
+                s.hand or print('v %04x %s: no variable' % (a, n))
         self.semprop()
 
     def parts(self, f):
@@ -576,6 +580,13 @@ class Prog:
     def semprop(self):
         """the enumerations along assignments, comparisons, calls"""
         self.sem = dict(self.sym.sems)
+        for t, a, o in self.sym.semn:
+            q = self.procs.get(a)
+            if isinstance(q, Proc):
+                f = [x for x in [y[0] for y in q.params + q.results] + q.locoff if q.fname(x) == o]
+                if not f:
+                    sys.exit('sem %s %04x:%s: no such name' % (t, a, o))
+                self.sem[('f', a, f[0])] = t
         ch = True
         while ch:
             ch = False

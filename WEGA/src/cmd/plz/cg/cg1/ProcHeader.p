@@ -1,6 +1,14 @@
-! ProcHeader.p: /usr/bin/plzcg 0x323c..0x3490 (PLZ/SYS), its data 0x6206..0x625a. !
+! ProcHeader.p: /usr/bin/plzcg 0x323c..0x3490 (PLZ/SYS), its data 0x6206..0x625a: the head of the Z code and of the
+  object file !
 
 procheader MODULE
+
+CONSTANT
+  SNONE := 0
+  RSECT := 4
+  RCASE := %0B
+  RMOD := %0C
+  RSW := %0F
 
 TYPE
   PB ^BYTE
@@ -9,127 +17,128 @@ TYPE
   PPTAB ^PTAB
 
 EXTERNAL
-  p044A PROCEDURE (BYTE)
-  p095C PROCEDURE RETURNS (BYTE)
-  p09AE PROCEDURE RETURNS (WORD)
-  p0B46 PROCEDURE (BYTE)
-  p0B92 PROCEDURE (WORD)
-  p0C00 PROCEDURE RETURNS (BYTE)
-  p0C22 PROCEDURE RETURNS (WORD)
-  p0C6A PROCEDURE (PB BYTE)
-  p0CA2 PROCEDURE (PB BYTE)
-  p0CDA PROCEDURE RETURNS (WORD)
-  p11CE PROCEDURE (WORD BYTE) RETURNS (PPTAB)
-  p13F6 PROCEDURE (BYTE)
-  x020E PB
-  x0210 PB
-  x03B2 BYTE
-  x03C6 WORD
-  x03C8 BYTE
-  x03CA PB
-  x03CE BYTE
-  x03D2 BYTE
-  x03D4 WORD
-  x03D6 WORD
+  setproc PROCEDURE (BYTE)
+  getzb PROCEDURE RETURNS (BYTE)
+  getzw PROCEDURE RETURNS (WORD)
+  putob PROCEDURE (BYTE)
+  putow PROCEDURE (WORD)
+  copyb PROCEDURE RETURNS (BYTE)
+  copyw PROCEDURE RETURNS (WORD)
+  getzn PROCEDURE (PB BYTE)
+  puton PROCEDURE (PB BYTE)
+  where PROCEDURE RETURNS (WORD)
+  alloc PROCEDURE (WORD BYTE) RETURNS (PPTAB)
+  fatal PROCEDURE (BYTE)
+  datasize WORD
+  codesize WORD
+  segment BYTE
+  hasprocs WORD
+  modbyte BYTE
+  modhead PB
+  optshare BYTE
+  newz BYTE
+  datapos WORD
+  codepos WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ProcHeader.p%T1.1 11/05/81 11:57:57 - 87wega3.2c.%00'
-  x623B ARRAY [* BYTE] := 'LOCAL_STACK'
+  tstack ARRAY [* BYTE] := 'LOCAL_STACK'
 
 INTERNAL
 
-  p323C PROCEDURE RETURNS (r PB)
+  getsect PROCEDURE RETURNS (size WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    b BYTE
+    n BYTE
   ENTRY
-    IF p0C00 <> 4 THEN p13F6(%86) FI
-    v1b := p0C00 - 3
-    v1 := p0C00
-    r := PB p0C22
+    IF copyb <> RSECT THEN fatal(134) FI
+    n := copyb - 3
+    b := copyb
+    size := copyw
     DO
-      IF v1b = 0 THEN EXIT FI
-      v1 := p0C00
-      v1b -= 1
+      IF n = 0 THEN EXIT FI
+      b := copyb
+      n -= 1
     OD
-  END p323C
+  END getsect
 
-  p3294 PROCEDURE
+  ! The section LOCAL_STACK, segmented and not shared. !
+  putstack PROCEDURE
   ENTRY
-    IF x03B2 <> 0 ANDIF x03CE <> 1 THEN
-      p0B46(4)
-      p0B46(%0E)
-      p0B46(0)
-      p0B92(0)
-      p0CA2(#x623B[0], %0B)
+    IF segment <> 0 ANDIF optshare <> 1 THEN
+      putob(RSECT)
+      putob(%0E)
+      putob(0)
+      putow(0)
+      puton(#tstack[0], RCASE)
     FI
-  END p3294
+  END putstack
 
 GLOBAL
 
   prochdr PROCEDURE
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
-    v3 WORD
-    v4 BYTE
+    kind BYTE
+    n BYTE
+    b BYTE
+    w WORD
+    vers BYTE
   ENTRY
-    v1 := p0C00
-    v1b := p0C00
-    IF v1
+    kind := copyb
+    n := copyb
+    IF kind
     CASE 1 THEN
-      x03B2 := 1
-      v3 := p09AE
-      v3 := p09AE
-      p0B92(0)
-      p0B92(0)
-      v1b -= 4
+      segment := 1
+      w := getzw
+      w := getzw
+      putow(0)
+      putow(0)
+      n -= 4
     CASE 2 THEN
-      IF x03CE = 1 THEN p13F6(%87) FI
-      x03B2 := 0
-      v3 := p09AE
-      p0B92(0)
-      v1b -= 2
+      IF optshare = 1 THEN fatal(135) FI
+      segment := 0
+      w := getzw
+      putow(0)
+      n -= 2
     ELSE
-      p13F6(%82)
+      fatal(130)
     FI
-    p044A(x03B2)
-    x03CA := PB p11CE(WORD v1b, 0)
-    p0C6A(x03CA, v1b)
-    p0CA2(x03CA, v1b)
-    IF p0C00 <> %0C THEN p13F6(%83) FI
-    v1b := p095C
-    v2 := p095C
-    v4 := p095C
-    IF v4
+    setproc(segment)
+    modhead := PB alloc(WORD n, SNONE)
+    getzn(modhead, n)
+    puton(modhead, n)
+    IF copyb <> RMOD THEN fatal(131) FI
+    n := getzb
+    b := getzb
+    vers := getzb
+    IF vers
     CASE 0 THEN
-      x03D2 := 0
-      v1b += 1
+      newz := 0
+      n += 1
     CASE 1 THEN
-      x03D2 := 1
+      newz := 1
     ELSE
-      p13F6(%84)
+      fatal(132)
     FI
-    p0B46(v1b)
-    p0B46(0)
-    p0B46(1)
-    x03C6 := p0C22
-    x03C8 := p0C00
-    v2 := p0C00
-    IF x03D2 = 1 THEN
-      v2 := p0C00
-      IF v2 <> 1 THEN p13F6(%84) FI
+    putob(n)
+    putob(0)
+    putob(1)
+    hasprocs := copyw
+    modbyte := copyb
+    b := copyb
+    IF newz = 1 THEN
+      b := copyb
+      IF b <> 1 THEN fatal(132) FI
     ELSE
-      p0B46(0)
+      putob(0)
     FI
-    x03D4 := p0CDA
-    x020E := p323C
-    x03D6 := p0CDA
-    x0210 := p323C
-    p3294
-    v3 := p0C22
-    IF p0C00 <> %0F ORIF p0C00 <> 0 THEN p13F6(%85) FI
+    datapos := where
+    datasize := getsect
+    codepos := where
+    codesize := getsect
+    putstack
+    w := copyw
+    IF copyb <> RSW ORIF copyb <> 0 THEN fatal(133) FI
   END prochdr
 
 END procheader

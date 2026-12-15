@@ -1,12 +1,21 @@
-! IO.Level1.p: /usr/bin/plzcg 0x053c..0x08d0 (PLZ/SYS), its data 0x04ea..0x052e. !
+! IO.Level1.p: /usr/bin/plzcg 0x053c..0x08d0 (PLZ/SYS), its data 0x04ea..0x052e: the calls of PLZ.IO with their errors
+  !
 
 io_level1 MODULE
+
+CONSTANT
+  LUZ := 4
+  LUOBJ := 5
+  LUTMP := 6
+  RCOK := %80
+  RCNEW := %82
+  RCEOF := %C9
 
 TYPE
   PB ^BYTE
 
 EXTERNAL
-  p148A PROCEDURE (WORD PB)
+  ioabort PROCEDURE (WORD PB)
   GETSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   PUTSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   OPEN PROCEDURE (BYTE PB BYTE) RETURNS (BYTE)
@@ -15,125 +24,128 @@ EXTERNAL
   TRUNC PROCEDURE (BYTE) RETURNS (BYTE)
   BGETSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
   BPUTSEQ PROCEDURE (BYTE PB WORD) RETURNS (WORD BYTE)
-  x01FC ARRAY [9 PB]
-  x03D1 BYTE
+  files ARRAY [9 PB]
+  closing BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]IO.Level1.p%T1.1 11/05/81 11:40:35 - 87wega3.2c.%00'
-  x051E BYTE
-  x0520 WORD
+  iorc BYTE
+  iocount WORD
 
 INTERNAL
 
-  p053C PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  ! The files read and written in blocks. !
+  isblock PROCEDURE (lu BYTE) RETURNS (yes BYTE)
   ENTRY
-    IF a1
-    CASE 4 6 5 THEN
-      r := 1
+    IF lu
+    CASE LUZ LUTMP LUOBJ THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END p053C
+  END isblock
 
-  p0576 PROCEDURE (a1 BYTE, a2 BYTE)
+  ioerr PROCEDURE (lu BYTE, rc BYTE)
   ENTRY
-    IF a2 <> %80 ANDIF x03D1 <> 1 THEN p148A(WORD a2, x01FC[a1]) FI
-  END p0576
+    IF rc <> RCOK ANDIF closing <> 1 THEN ioabort(WORD rc, files[lu]) FI
+  END ioerr
 
 GLOBAL
 
-  p05B6 PROCEDURE (a1 BYTE, a2 PB) RETURNS (r BYTE)
+  tryopen PROCEDURE (lu BYTE, name PB) RETURNS (rc BYTE)
   ENTRY
-    r := OPEN(a1, a2, 0)
-  END p05B6
+    rc := OPEN(lu, name, 0)
+  END tryopen
 
-  p05DE PROCEDURE (a1 BYTE, a2 PB)
+  openin PROCEDURE (lu BYTE, name PB)
   LOCAL
-    v1 BYTE
+    rc BYTE
   ENTRY
-    v1 := OPEN(a1, a2, 0)
-    IF v1 <> %80 THEN p148A(WORD v1, a2) FI
-  END p05DE
+    rc := OPEN(lu, name, 0)
+    IF rc <> RCOK THEN ioabort(WORD rc, name) FI
+  END openin
 
-  p0612 PROCEDURE (a1 BYTE, a2 PB)
+  ! Reading and writing; RCNEW: made. !
+  openupd PROCEDURE (lu BYTE, name PB)
   LOCAL
-    v1 BYTE
+    rc BYTE
   ENTRY
-    v1 := OPEN(a1, a2, 3)
-    IF v1 <> %80 ANDIF v1 <> %82 THEN p148A(WORD v1, a2) FI
-  END p0612
+    rc := OPEN(lu, name, 3)
+    IF rc <> RCOK ANDIF rc <> RCNEW THEN ioabort(WORD rc, name) FI
+  END openupd
 
-  p064E PROCEDURE (a1 BYTE, a2 PB)
+  openout PROCEDURE (lu BYTE, name PB)
   LOCAL
-    v1 BYTE
+    rc BYTE
   ENTRY
-    v1 := OPEN(a1, a2, 1)
-    IF v1 <> %80 THEN p148A(WORD v1, a2) FI
-  END p064E
+    rc := OPEN(lu, name, 1)
+    IF rc <> RCOK THEN ioabort(WORD rc, name) FI
+  END openout
 
-  p0684 PROCEDURE (a1 BYTE)
+  closelu PROCEDURE (lu BYTE)
   LOCAL
-    v1 BYTE
+    rc BYTE
   ENTRY
-    v1 := CLOSE(a1)
-  END p0684
+    rc := CLOSE(lu)
+  END closelu
 
-  p069E PROCEDURE (a1 BYTE, a2 PB, a3 WORD)
+  putbuf PROCEDURE (lu BYTE, p PB, n WORD)
   ENTRY
-    IF p053C(a1) = 1 THEN
-      x0520, x051E := BPUTSEQ(a1, a2, a3)
+    IF isblock(lu) = 1 THEN
+      iocount, iorc := BPUTSEQ(lu, p, n)
     ELSE
-      x0520, x051E := PUTSEQ(a1, a2, a3)
+      iocount, iorc := PUTSEQ(lu, p, n)
     FI
-    IF x051E <> %80 THEN p0576(a1, x051E) FI
-  END p069E
+    IF iorc <> RCOK THEN ioerr(lu, iorc) FI
+  END putbuf
 
-  p0704 PROCEDURE (a1 BYTE, a2 PB, a3 WORD)
+  getbuf PROCEDURE (lu BYTE, p PB, n WORD)
   ENTRY
-    IF p053C(a1) = 1 THEN
-      x0520, x051E := BGETSEQ(a1, a2, a3)
+    IF isblock(lu) = 1 THEN
+      iocount, iorc := BGETSEQ(lu, p, n)
     ELSE
-      x0520, x051E := GETSEQ(a1, a2, a3)
+      iocount, iorc := GETSEQ(lu, p, n)
     FI
-    IF x051E <> %80 THEN p0576(a1, x051E) FI
-  END p0704
+    IF iorc <> RCOK THEN ioerr(lu, iorc) FI
+  END getbuf
 
-  p076A PROCEDURE (a1 BYTE, a2 PB, a3 WORD) RETURNS (r WORD)
+  ! The end of the file is no error when something was read. !
+  getsome PROCEDURE (lu BYTE, p PB, n WORD) RETURNS (count WORD)
   ENTRY
-    IF p053C(a1) = 1 THEN
-      r, x051E := BGETSEQ(a1, a2, a3)
+    IF isblock(lu) = 1 THEN
+      count, iorc := BGETSEQ(lu, p, n)
     ELSE
-      r, x051E := GETSEQ(a1, a2, a3)
+      count, iorc := GETSEQ(lu, p, n)
     FI
-    IF x051E <> %80 ANDIF (x051E <> %C9 ORIF r <= 0) THEN p0576(a1, x051E) FI
-  END p076A
+    IF iorc <> RCOK ANDIF (iorc <> RCEOF ORIF count <= 0) THEN ioerr(lu, iorc) FI
+  END getsome
 
-  p07E6 PROCEDURE (a1 BYTE)
+  rewind PROCEDURE (lu BYTE)
   ENTRY
-    x051E := SEEK(a1, 0, 0, 0)
-    IF x051E <> %80 THEN p0576(a1, x051E) FI
-  END p07E6
+    iorc := SEEK(lu, 0, 0, 0)
+    IF iorc <> RCOK THEN ioerr(lu, iorc) FI
+  END rewind
 
-  p0818 PROCEDURE (a1 BYTE, a2 WORD, a3 WORD, a4 SHORT_INTEGER)
+  seek PROCEDURE (lu BYTE, hi WORD, lo WORD, mode SHORT_INTEGER)
   ENTRY
-    x051E := SEEK(a1, a2, a3, BYTE a4)
-    IF x051E <> %80 THEN p0576(a1, x051E) FI
-  END p0818
+    iorc := SEEK(lu, hi, lo, BYTE mode)
+    IF iorc <> RCOK THEN ioerr(lu, iorc) FI
+  END seek
 
-  p0856 PROCEDURE (a1 BYTE)
+  truncate PROCEDURE (lu BYTE)
   ENTRY
-    x051E := TRUNC(a1)
-    IF x051E <> %80 THEN p0576(a1, x051E) FI
-  END p0856
+    iorc := TRUNC(lu)
+    IF iorc <> RCOK THEN ioerr(lu, iorc) FI
+  END truncate
 
-  p0882 PROCEDURE (a1 BYTE, a2 PB, a3 WORD) RETURNS (r WORD)
+  getblock PROCEDURE (lu BYTE, p PB, n WORD) RETURNS (count WORD)
   ENTRY
-    r := p076A(a1, a2, a3)
-  END p0882
+    count := getsome(lu, p, n)
+  END getblock
 
-  p08AE PROCEDURE (a1 BYTE, a2 PB, a3 WORD)
+  putblock PROCEDURE (lu BYTE, p PB, n WORD)
   ENTRY
-    p069E(a1, a2, a3)
-  END p08AE
+    putbuf(lu, p, n)
+  END putblock
 
 END io_level1

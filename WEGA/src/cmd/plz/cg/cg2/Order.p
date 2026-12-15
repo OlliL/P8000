@@ -1,151 +1,186 @@
-! Order.p: /usr/lib/plzcg2 0xd43c..0xd820 (PLZ/SYS), its data 0x9a2a..0x9ae2. !
+! Order.p: /usr/lib/plzcg2 0xd43c..0xd820 (PLZ/SYS), its data 0x9a2a..0x9ae2: the side that comes first !
 
 order MODULE
 
+CONSTANT
+  ZLDC := 0
+  ZLD := 1
+  ZLDI := 2
+  ZSTI := 6
+  ZLDA := 9
+  ZIAS := %0E
+  ZBIN := %0F
+  ZUOP := %10
+  ZINC := %11
+  ZCNV := %12
+  ZCJP := %13
+  ZJMP := %14
+  ZSJP := %15
+  ZCALL := %16
+  ZMST := %17
+  ZENT := %18
+  ZRET := %19
+  ZNOP := %1A
+  ZSHIFT := %1B
+  ZLABEL := %1C
+  ZCASE := %1D
+  ZRTNTYP := %1E
+  ZJM := %1F
+  ZJMV := %20
+  ZMOV := %21
+  ZLDM := %22
+  ZSTM := %23
+  ZDISP := %2E
+  ZSUB := %31
+  ZDIV := %33
+  ZMOD := %34
+  ZKCUF := %4E
+
 TYPE
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  pD3C4 PROCEDURE (PNODE)
-  pD3F8 PROCEDURE (PNODE)
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF74C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  pFA26 PROCEDURE (PNODE BYTE)
+  revcomp PROCEDURE (PNODE)
+  swapsons PROCEDURE (PNODE)
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  nodefirst PROCEDURE (PNODE) RETURNS (BYTE)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  setfirst PROCEDURE (PNODE BYTE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Order.p%T1.1 11/05/81 12:16:01 - 87wega3.2c.%00'
 
 GLOBAL
-  x9A5A ARRAY [* BYTE] := '$&%%(%Q)+*-,'
+  revcmp2 ARRAY [* BYTE] := '$&%%(%Q)+*-,'  ! the comparison with its sides exchanged !
 
 GLOBAL
 
-  pD43C PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  ! cost: 0 constant, 1 variable, 2 operator, 3 call; the dearer side first. !
+  order PROCEDURE (p PNODE) RETURNS (cost BYTE)
   LOCAL
-    v1 BYTE
-    v2 PNODE
-    v3 BYTE
-    v3b BYTE
-    v4 BYTE
+    k BYTE
+    q PNODE
+    c1 BYTE
+    c2 BYTE
+    swapped BYTE
   ENTRY
-    IF pF672(a1)
-    CASE 0 9 THEN
-      r := 0
-    CASE 1 THEN
-      r := 1
-    CASE %10 %11 %12 %1B %15 %4E THEN
-      r := pD43C(pF7D0(a1, 0))
-      IF r <> 3 THEN r := 2 FI
-    CASE %0F THEN
-      v3 := pD43C(pF7D0(a1, 0))
-      v3b := pD43C(pF7D0(a1, 1))
-      IF v3b = 3 ORIF v3 < v3b THEN
-        v4 := 1
-        r := v3b
-        v3b := v3
-        v3 := r
-        pD3F8(a1)
+    IF nodeop(p)
+    CASE ZLDC ZLDA THEN
+      cost := 0
+    CASE ZLD THEN
+      cost := 1
+    CASE ZUOP ZINC ZCNV ZSHIFT ZSJP ZKCUF THEN
+      cost := order(son(p, 0))
+      IF cost <> 3 THEN cost := 2 FI
+    CASE ZBIN THEN
+      c1 := order(son(p, 0))
+      c2 := order(son(p, 1))
+      IF c2 = 3 ORIF c1 < c2 THEN
+        swapped := 1
+        cost := c2
+        c2 := c1
+        c1 := cost
+        swapsons(p)
       ELSE
-        v4 := 0
-        r := v3
+        swapped := 0
+        cost := c1
       FI
-      IF r <> 3 THEN r := 2 FI
-      IF pF69C(a1)
-      CASE %31 %33 %34 %2E THEN
-        IF v4 = 1 THEN
-          pFA26(a1, 0)
+      IF cost <> 3 THEN cost := 2 FI
+      IF nodesub(p)
+      CASE ZSUB ZDIV ZMOD ZDISP THEN
+        IF swapped = 1 THEN
+          setfirst(p, 0)
         ELSE
-          pFA26(a1, 1)
+          setfirst(p, 1)
         FI
       ELSE
-        IF v3b = 3 THEN
-          pFA26(a1, 0)
+        IF c2 = 3 THEN
+          setfirst(p, 0)
         ELSE
-          pFA26(a1, 1)
+          setfirst(p, 1)
         FI
       FI
-    CASE %13 THEN
-      v3 := pD43C(pF7D0(a1, 0))
-      v3b := pD43C(pF7D0(a1, 1))
-      IF v3 < v3b THEN
-        r := v3b
-        v3b := v3
-        v3 := r
-        pD3F8(a1)
-        pD3C4(a1)
+    CASE ZCJP THEN
+      c1 := order(son(p, 0))
+      c2 := order(son(p, 1))
+      IF c1 < c2 THEN
+        cost := c2
+        c2 := c1
+        c1 := cost
+        swapsons(p)
+        revcomp(p)
       ELSE
-        r := v3
+        cost := c1
       FI
-      IF v3b = 3 THEN
-        pFA26(a1, 0)
-        pD3C4(a1)
+      IF c2 = 3 THEN
+        setfirst(p, 0)
+        revcomp(p)
       ELSE
-        pFA26(a1, 1)
+        setfirst(p, 1)
       FI
-      r := %FF
-    CASE 2 %22 THEN
-      r := pD43C(pF7D0(a1, 0))
-      IF r
+      cost := %FF
+    CASE ZLDI ZLDM THEN
+      cost := order(son(p, 0))
+      IF cost
       CASE 0 THEN
-        r := 1
+        cost := 1
       CASE 1 THEN
-        r := 2
+        cost := 2
       FI
-    CASE 6 %0E THEN
-      v3 := pD43C(pF7D0(a1, 0))
-      v3b := pD43C(pF7D0(a1, 1))
-      IF v3 < v3b THEN
-        pD3F8(a1)
-        IF pF74C(a1)
+    CASE ZSTI ZIAS THEN
+      c1 := order(son(p, 0))
+      c2 := order(son(p, 1))
+      IF c1 < c2 THEN
+        swapsons(p)
+        IF nodefirst(p)
         CASE 1 THEN
-          pFA26(a1, 0)
+          setfirst(p, 0)
         CASE 0 %FF THEN
-          pFA26(a1, 1)
+          setfirst(p, 1)
         FI
       ELSE
-        IF pF74C(a1) = %FF THEN pFA26(a1, 0) FI
+        IF nodefirst(p) = %FF THEN setfirst(p, 0) FI
       FI
-      r := 3
-    CASE %16 %1E THEN
-      v1 := 0
+      cost := 3
+    CASE ZCALL ZRTNTYP THEN
+      k := 0
       DO
-        v2 := pF7D0(a1, v1)
-        IF v2 = NIL THEN EXIT FI
-        r := pD43C(v2)
-        v1 += 1
+        q := son(p, k)
+        IF q = NIL THEN EXIT FI
+        cost := order(q)
+        k += 1
       OD
-      r := 3
-    CASE %14 %17 %18 %19 %1A %1C %1D THEN
-      r := %FF
-    CASE %20 %1F THEN
-      v3 := pD43C(pF7D0(a1, 0))
-      v3b := pD43C(pF7D0(a1, 1))
-      IF v3 < v3b THEN pD3F8(a1) FI
-      r := %FF
-    CASE %21 THEN
-      v3 := pD43C(pF7D0(a1, 0))
-      v3b := pD43C(pF7D0(a1, 1))
-      IF v3 < v3b THEN
-        pD3F8(a1)
-        pFA26(a1, 1)
+      cost := 3
+    CASE ZJMP ZMST ZENT ZRET ZNOP ZLABEL ZCASE THEN
+      cost := %FF
+    CASE ZJMV ZJM THEN
+      c1 := order(son(p, 0))
+      c2 := order(son(p, 1))
+      IF c1 < c2 THEN swapsons(p) FI
+      cost := %FF
+    CASE ZMOV THEN
+      c1 := order(son(p, 0))
+      c2 := order(son(p, 1))
+      IF c1 < c2 THEN
+        swapsons(p)
+        setfirst(p, 1)
       ELSE
-        pFA26(a1, 0)
+        setfirst(p, 0)
       FI
-      r := %FF
-    CASE %23 THEN
-      v3 := pD43C(pF7D0(a1, 0))
-      v3b := pD43C(pF7D0(a1, 1))
-      IF v3 < v3b THEN
-        pD3F8(a1)
-        pFA26(a1, 1)
+      cost := %FF
+    CASE ZSTM THEN
+      c1 := order(son(p, 0))
+      c2 := order(son(p, 1))
+      IF c1 < c2 THEN
+        swapsons(p)
+        setfirst(p, 1)
       ELSE
-        pFA26(a1, 0)
+        setfirst(p, 0)
       FI
-      r := %FF
+      cost := %FF
     FI
-  END pD43C
+  END order
 
 END order

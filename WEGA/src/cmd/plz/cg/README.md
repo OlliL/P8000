@@ -11,8 +11,22 @@ data of an overlay in a file of its own). plzcg.errs is the file of the WEGA roo
 | cg3 | the overlay of pass 3: jumps and fixups, peephole, machine code, listing, object file |
 
 The names and dates of the modules are those of the SCCS lines; cg0 and cg2 are named there (/plz/cg/cg0/scgov.c,
-/plz/cg/cg2/Coerce.p), cg1 and cg3 are our guess. The names of procedures and variables are still addresses (p1234, x1234:
-step 4.2b).
+/plz/cg/cg2/Coerce.p), cg1 and cg3 are our guess. The operators of the trees (ZLD, ZSTI, ...) have the names of the
+original (the texts of DumpTree.p, option -t), the instructions (ILD, ICPIR, ...) those of its listing (List.p); the names
+of the procedures and variables are ours.
+
+## The passes
+
+Pass 1 (cg1): options, files, the head and the data section from the Z code into the object file, the table of the
+procedures. Pass 2 (cg2), statement by statement: `readtree` (Identify.p, Parse.p, Mimic.p) makes a tree of the Z codes of
+the stack machine; `expand`, `retype`, `optimize`, `order` change it; `eval` goes through it and puts the instructions into
+the temporary file (Apply.p). Where a value is, says a descriptor (Desc.p), where it is wanted a specification (Spec.p);
+`coerce` (Coerce.p) brings it there. Pass 3 (cg3), procedure by procedure: `readproc`, `peephole`, `collect` and `fixjumps`
+(JR or JP), `gencases` (CASE), `putcode` (the machine code), `puttables`; at the end the addresses that were open in the
+object file.
+
+A register has a code (RegMap.p): the upper byte the group (0: R0 to R3), the lower byte the place in it: 2 and 6 (lower
+half of the group: RR0) R0 and R1, 4 RR0, 8 RQ0, 3 and 1 RH0 and RL0, and so on.
 
 The PLZ/SYS sources are written by `host/recon/plzdec.py` from the machine code and the symbol files
 `host/recon/plzdec.d/plzcg.res` (the resident part), `plzcg.sym`, `plzcg2.sym`, `plzcg3.sym`. By hand: PLZ.IO.N.p,

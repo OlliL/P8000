@@ -1,200 +1,207 @@
-! Optim.p: /usr/lib/plzcg2 0xcf7a..0xd43c (PLZ/SYS), its data 0x99de..0x9a2a. !
+! Optim.p: /usr/lib/plzcg2 0xcf7a..0xd43c (PLZ/SYS), its data 0x99de..0x9a2a: multiplication and division by powers of
+  2 !
 
 optim MODULE
 
+CONSTANT
+  ZBIN := %0F
+  ZMUL := %32
+  ZDIV := %33
+  ZMOD := %34
+
 TYPE
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p8CF2 PROCEDURE
-  p8D04 PROCEDURE (PNODE)
-  pCECE PROCEDURE (PNODE) RETURNS (BYTE)
-  pCEFE PROCEDURE (PNODE) RETURNS (BYTE)
-  pCF3C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF510 PROCEDURE (BYTE WORD WORD) RETURNS (PNODE)
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF720 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  pF986 PROCEDURE (PNODE BYTE)
-  pF9AE PROCEDURE (PNODE BYTE)
-  pFA4E PROCEDURE (PNODE WORD)
-  pFA9E PROCEDURE (PNODE BYTE PNODE)
-  x9A5A ARRAY [10 BYTE]
+  clearops PROCEDURE
+  pushval PROCEDURE (PNODE)
+  isconst PROCEDURE (PNODE) RETURNS (BYTE)
+  iszero PROCEDURE (PNODE) RETURNS (BYTE)
+  isone PROCEDURE (PNODE) RETURNS (BYTE)
+  newnode PROCEDURE (BYTE WORD WORD) RETURNS (PNODE)
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesign PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  setsub PROCEDURE (PNODE BYTE)
+  setnsize PROCEDURE (PNODE BYTE)
+  setnval PROCEDURE (PNODE WORD)
+  setson PROCEDURE (PNODE BYTE PNODE)
+  revcmp2 ARRAY [10 BYTE]
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Optim.p%T1.1 11/05/81 12:15:46 - 87wega3.2c.%00'
 
 GLOBAL
-  x9A0E ARRAY [* BYTE] := '$&%%(%Q)+*-,'
+  revcmp1 ARRAY [* BYTE] := '$&%%(%Q)+*-,'
 
 INTERNAL
 
-  pCF7A PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  istwo PROCEDURE (p PNODE) RETURNS (yes BYTE)
   ENTRY
-    IF pCECE(a1) = 1 ANDIF pF778(a1) = 2 THEN
-      r := 1
+    IF isconst(p) = 1 ANDIF nodeval(p) = 2 THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END pCF7A
+  END istwo
 
-  pCFB8 PROCEDURE (a1 PNODE) RETURNS (r1 BYTE, r2 BYTE)
+  ispower PROCEDURE (p PNODE) RETURNS (yes BYTE, n BYTE)
   LOCAL
-    v1 WORD
+    v WORD
   ENTRY
-    r1 := 0
-    IF pCECE(a1) <> 0 ANDIF pF778(a1) >= 2 THEN
-      v1 := pF778(a1)
-      r2 := 0
+    yes := 0
+    IF isconst(p) <> 0 ANDIF nodeval(p) >= 2 THEN
+      v := nodeval(p)
+      n := 0
       DO
-        IF v1 AND 1 <> 0 THEN
-          IF v1 / 2 <> 0 THEN EXIT FI
-          r1 := 1
+        IF v AND 1 <> 0 THEN
+          IF v / 2 <> 0 THEN EXIT FI
+          yes := 1
           EXIT
         FI
-        r2 += 1
-        v1 := v1 / 2
+        n += 1
+        v := v / 2
       OD
     FI
-  END pCFB8
+  END ispower
 
-  pD046 PROCEDURE (a1 BYTE) RETURNS (r WORD)
+  power PROCEDURE (n BYTE) RETURNS (r WORD)
   ENTRY
     r := 1
     DO
-      IF a1 = 0 THEN EXIT FI
+      IF n = 0 THEN EXIT FI
       r += r
-      a1 -= 1
+      n -= 1
     OD
-  END pD046
+  END power
 
-  pD086 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  optmul PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 PNODE
-    v2 BYTE
-    v2b BYTE
-    v3 BYTE
+    q PNODE
+    yes BYTE
+    n BYTE
+    k BYTE
   ENTRY
-    v1 := pF7D0(a1, 1)
-    IF pCEFE(v1) = 1 THEN
-      r := v1
+    q := son(p, 1)
+    IF iszero(q) = 1 THEN
+      r := q
     ELSE
-      IF pCF3C(v1) = 1 THEN
-        r := pF7D0(a1, 0)
+      IF isone(q) = 1 THEN
+        r := son(p, 0)
       ELSE
-        v2, v2b := pCFB8(v1)
-        IF v2 = 1 THEN
-          p8D04(pF7D0(a1, 0))
-          IF pF720(a1) = 1 THEN
-            v3 := %99
+        yes, n := ispower(q)
+        IF yes = 1 THEN
+          pushval(son(p, 0))
+          IF nodesign(p) = 1 THEN
+            k := %99
           ELSE
-            v3 := %9B
+            k := %9B
           FI
-          r := pF510(v3, WORD v2b, 0)
-          p8CF2
-          pF9AE(r, pF6C8(a1))
+          r := newnode(k, WORD n, 0)
+          clearops
+          setnsize(r, nodesize(p))
         ELSE
-          r := a1
+          r := p
         FI
       FI
     FI
-  END pD086
+  END optmul
 
-  pD166 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  optdiv PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 PNODE
-    v2 BYTE
-    v2b BYTE
-    v3 BYTE
+    q PNODE
+    yes BYTE
+    n BYTE
+    k BYTE
   ENTRY
-    v1 := pF7D0(a1, 1)
-    IF pCF3C(v1) = 1 THEN
-      r := pF7D0(a1, 0)
+    q := son(p, 1)
+    IF isone(q) = 1 THEN
+      r := son(p, 0)
     ELSE
-      v2, v2b := pCFB8(v1)
-      IF v2 = 1 THEN
-        p8D04(pF7D0(a1, 0))
-        IF pF720(a1) = 1 THEN
-          v3 := %9A
+      yes, n := ispower(q)
+      IF yes = 1 THEN
+        pushval(son(p, 0))
+        IF nodesign(p) = 1 THEN
+          k := %9A
         ELSE
-          v3 := %9C
+          k := %9C
         FI
-        r := pF510(v3, WORD v2b, 0)
-        p8CF2
-        pF9AE(r, pF6C8(a1))
+        r := newnode(k, WORD n, 0)
+        clearops
+        setnsize(r, nodesize(p))
       ELSE
-        r := a1
+        r := p
       FI
     FI
-  END pD166
+  END optdiv
 
-  pD22E PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  optmod PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 PNODE
-    v2 BYTE
-    v2b BYTE
+    q PNODE
+    yes BYTE
+    n BYTE
   ENTRY
-    v1 := pF7D0(a1, 1)
-    v2, v2b := pCFB8(v1)
-    IF v2 = 1 THEN
-      p8D04(pF7D0(a1, 0))
-      p8D04(pF7D0(a1, 1))
-      pFA4E(pF7D0(a1, 1), pD046(v2b) - 1)
-      r := pF510(%6C, 0, 0)
-      p8CF2
-      pF9AE(r, pF6C8(a1))
+    q := son(p, 1)
+    yes, n := ispower(q)
+    IF yes = 1 THEN
+      pushval(son(p, 0))
+      pushval(son(p, 1))
+      setnval(son(p, 1), power(n) - 1)
+      r := newnode(%6C, 0, 0)
+      clearops
+      setnsize(r, nodesize(p))
     ELSE
-      r := a1
+      r := p
     FI
-  END pD22E
+  END optmod
 
 GLOBAL
 
-  pD2EC PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  optimize PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 BYTE
+    k BYTE
   ENTRY
-    v1 := 0
+    k := 0
     DO
-      IF pF7D0(a1, v1) = NIL THEN EXIT FI
-      pFA9E(a1, v1, pD2EC(pF7D0(a1, v1)))
-      v1 += 1
+      IF son(p, k) = NIL THEN EXIT FI
+      setson(p, k, optimize(son(p, k)))
+      k += 1
     OD
-    r := a1
-    IF pF672(a1)
-    CASE %0F THEN
-      IF pF69C(a1)
-      CASE %32 THEN
-        r := pD086(a1)
-      CASE %33 THEN
-        r := pD166(a1)
-      CASE %34 THEN
-        IF pF720(a1) = 0 THEN r := pD22E(a1) FI
+    r := p
+    IF nodeop(p)
+    CASE ZBIN THEN
+      IF nodesub(p)
+      CASE ZMUL THEN
+        r := optmul(p)
+      CASE ZDIV THEN
+        r := optdiv(p)
+      CASE ZMOD THEN
+        IF nodesign(p) = 0 THEN r := optmod(p) FI
       ELSE
       FI
     FI
-  END pD2EC
+  END optimize
 
-  pD3C4 PROCEDURE (a1 PNODE)
+  revcomp PROCEDURE (p PNODE)
   LOCAL
-    v1 BYTE
+    op BYTE
   ENTRY
-    v1 := pF69C(a1)
-    v1 := x9A5A[v1 - %24]
-    pF986(a1, v1)
-  END pD3C4
+    op := nodesub(p)
+    op := revcmp2[op - %24]
+    setsub(p, op)
+  END revcomp
 
-  pD3F8 PROCEDURE (a1 PNODE)
+  swapsons PROCEDURE (p PNODE)
   LOCAL
-    v1 PNODE
+    q PNODE
   ENTRY
-    v1 := pF7D0(a1, 0)
-    pFA9E(a1, 0, pF7D0(a1, 1))
-    pFA9E(a1, 1, v1)
-  END pD3F8
+    q := son(p, 0)
+    setson(p, 0, son(p, 1))
+    setson(p, 1, q)
+  END swapsons
 
 END optim

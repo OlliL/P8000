@@ -1,148 +1,182 @@
-! Eval.p: /usr/lib/plzcg2 0x6ec8..0x71d8 (PLZ/SYS), its data 0x6eb6..0x6f4e. !
+! Eval.p: /usr/lib/plzcg2 0x6ec8..0x71d8 (PLZ/SYS), its data 0x6eb6..0x6f4e: the code of a tree !
 
 eval MODULE
 
+CONSTANT
+  ZLDC := 0
+  ZLD := 1
+  ZLDI := 2
+  ZSTI := 6
+  ZLDA := 9
+  ZIAS := %0E
+  ZBIN := %0F
+  ZUOP := %10
+  ZCNV := %12
+  ZCJP := %13
+  ZJMP := %14
+  ZSJP := %15
+  ZCALL := %16
+  ZMST := %17
+  ZENT := %18
+  ZRET := %19
+  ZNOP := %1A
+  ZSHIFT := %1B
+  ZLABEL := %1C
+  ZCASE := %1D
+  ZRTNTYP := %1E
+  ZJM := %1F
+  ZJMV := %20
+  ZMOV := %21
+  ZLDM := %22
+  ZSTM := %23
+  ZDISP := %2E
+  ZMUL := %32
+  ZDIV := %33
+  ZMOD := %34
+  ZKCUF := %4E
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p36BE PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p3816 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p3924 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p3BF6 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p3CF8 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p6892 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p6E54 PROCEDURE (PNODE BYTE)
-  p7B9C PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p7E28 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p7E72 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p7ECC PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p7F28 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p8058 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p80E8 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p83D6 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p897A PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p8EAC PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p90D6 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p929C PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p9436 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p968E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p9BBC PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pA27A PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pA80C PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pDA8A PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pDB06 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pDB7E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pDF62 PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pEC3C PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  fatal PROCEDURE (BYTE)
+  binary PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  uneg PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  unary PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  casetab PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  casejump PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  displace PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  dumpnode PROCEDURE (PNODE BYTE)
+  condjump PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  jump PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  label PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  literal PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  variable PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  indirect PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  address PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  assign PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  addassign PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  cmpstack PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  cmpblock PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  moveblock PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  pushblock PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  popblock PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  multiply PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  divide PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  convert PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  enter PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  leave PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  call PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  marker PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  shift PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Eval.p%T1.1 11/05/81 12:10:39 - 87wega3.2c.%00'
 
 INTERNAL
 
-  p6EC8 PROCEDURE (a1 PNODE, a2 BYTE)
+  dumpsons PROCEDURE (p PNODE, n BYTE)
   LOCAL
-    v1 BYTE
-    v2 PNODE
+    k BYTE
+    q PNODE
   ENTRY
-    p6E54(a1, a2)
-    v1 := 0
+    dumpnode(p, n)
+    k := 0
     DO
-      v2 := pF7D0(a1, v1)
-      IF v2 = NIL THEN EXIT FI
-      p6EC8(v2, a2 + 1)
-      v1 += 1
+      q := son(p, k)
+      IF q = NIL THEN EXIT FI
+      dumpsons(q, n + 1)
+      k += 1
     OD
-  END p6EC8
+  END dumpsons
 
 GLOBAL
 
-  p6F16 PROCEDURE (a1 PNODE)
+  dumptree PROCEDURE (p PNODE)
   ENTRY
-    p6EC8(a1, 0)
-  END p6F16
+    dumpsons(p, 0)
+  END dumptree
 
-  p6F2E PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  ! The code of the tree p; s: how its value is wanted. !
+  eval PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    IF pF672(a1)
-    CASE 0 THEN
-      r := p7ECC(a1, a2)
-    CASE 1 THEN
-      r := p7F28(a1, a2)
-    CASE 2 THEN
-      r := p8058(a1, a2)
-    CASE 9 THEN
-      r := p80E8(a1, a2)
-    CASE 6 THEN
-      r := p83D6(a1, a2)
-    CASE %1B THEN
-      r := pEC3C(a1, a2)
-    CASE %0F THEN
-      IF pF69C(a1)
-      CASE %32 THEN
-        r := p9BBC(a1, a2)
-      CASE %33 %34 THEN
-        r := pA27A(a1, a2)
-      CASE %2E THEN
-        r := p6892(a1, a2)
+    IF nodeop(p)
+    CASE ZLDC THEN
+      r := literal(p, s)
+    CASE ZLD THEN
+      r := variable(p, s)
+    CASE ZLDI THEN
+      r := indirect(p, s)
+    CASE ZLDA THEN
+      r := address(p, s)
+    CASE ZSTI THEN
+      r := assign(p, s)
+    CASE ZSHIFT THEN
+      r := shift(p, s)
+    CASE ZBIN THEN
+      IF nodesub(p)
+      CASE ZMUL THEN
+        r := multiply(p, s)
+      CASE ZDIV ZMOD THEN
+        r := divide(p, s)
+      CASE ZDISP THEN
+        r := displace(p, s)
       ELSE
-        r := p36BE(a1, a2)
+        r := binary(p, s)
       FI
-    CASE %10 THEN
-      IF pF69C(a1)
-      CASE %4E THEN
-        r := p3816(a1, a2)
+    CASE ZUOP THEN
+      IF nodesub(p)
+      CASE ZKCUF THEN
+        r := uneg(p, s)
       ELSE
-        r := p3924(a1, a2)
+        r := unary(p, s)
       FI
-    CASE %12 THEN
-      r := pA80C(a1, a2)
-    CASE %13 THEN
-      r := p7B9C(a1, a2)
-    CASE %14 THEN
-      r := p7E28(a1, a2)
-    CASE %16 THEN
-      r := pDB7E(a1, a2)
-    CASE %17 THEN
-      r := pDF62(a1, a2)
-    CASE %18 THEN
-      r := pDA8A(a1, a2)
-    CASE %19 THEN
-      r := pDB06(a1, a2)
-    CASE %1C THEN
-      r := p7E72(a1, a2)
-    CASE %1A THEN
-    CASE %1E THEN
-      r := p6F2E(pF7D0(a1, 0), a2)
-    CASE %15 THEN
-      r := p3CF8(a1, a2)
-    CASE %1D THEN
-      r := p3BF6(a1, a2)
-    CASE %0E THEN
-      r := p897A(a1, a2)
-    CASE %1F THEN
-      r := p90D6(a1, a2)
-    CASE %20 THEN
-      r := p8EAC(a1, a2)
-    CASE %21 THEN
-      r := p929C(a1, a2)
-    CASE %22 THEN
-      r := p9436(a1, a2)
-    CASE %23 THEN
-      r := p968E(a1, a2)
+    CASE ZCNV THEN
+      r := convert(p, s)
+    CASE ZCJP THEN
+      r := condjump(p, s)
+    CASE ZJMP THEN
+      r := jump(p, s)
+    CASE ZCALL THEN
+      r := call(p, s)
+    CASE ZMST THEN
+      r := marker(p, s)
+    CASE ZENT THEN
+      r := enter(p, s)
+    CASE ZRET THEN
+      r := leave(p, s)
+    CASE ZLABEL THEN
+      r := label(p, s)
+    CASE ZNOP THEN
+    CASE ZRTNTYP THEN
+      r := eval(son(p, 0), s)
+    CASE ZSJP THEN
+      r := casejump(p, s)
+    CASE ZCASE THEN
+      r := casetab(p, s)
+    CASE ZIAS THEN
+      r := addassign(p, s)
+    CASE ZJM THEN
+      r := cmpblock(p, s)
+    CASE ZJMV THEN
+      r := cmpstack(p, s)
+    CASE ZMOV THEN
+      r := moveblock(p, s)
+    CASE ZLDM THEN
+      r := pushblock(p, s)
+    CASE ZSTM THEN
+      r := popblock(p, s)
     ELSE
-      p13F6(%55)
+      fatal(85)
     FI
-  END p6F2E
+  END eval
 
 END eval

@@ -44,20 +44,20 @@ mod ZcodeFilte f356 f4d2 a23a a2a6
 mod ZcodeStora f4d2 fbbc a2a6 a2dc
 mod END_OVL fbbc fbbc a2dc a400
 type PDESC ^DESC
-type DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+type DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
 type PSPEC ^SPEC
-type SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+type SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
 type PNODE ^NODE
-type NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+type NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 type TMPL ARRAY [7 BYTE]
-type FORM RECORD [b0 BYTE size WORD w4 WORD w6 WORD w8 WORD]
+type FORM RECORD [num BYTE size WORD pos WORD reg WORD off WORD]
 type PFORM ^FORMS
 type FORMS ARRAY [256 FORM]
-type STK RECORD [p PNODE b2 BYTE w4 WORD]
-type OPAR RECORD [w0 WORD w2 WORD w4 WORD]
-type PREG RECORD [w0 WORD w2 WORD w4 WORD w6 WORD]
+type STK RECORD [p PNODE kind BYTE len WORD]
+type OPAR RECORD [size WORD reg WORD off WORD]
+type PREG RECORD [reg WORD bits WORD test WORD size WORD]
 type PRN ^RN
-type RN RECORD [w0 WORD b2 BYTE w4 WORD next PRN]
+type RN RECORD [reg WORD tag BYTE off WORD next PRN]
 var 6642 d6642 DESC
 var 6652 d6652 DESC
 var 6662 d6662 DESC
@@ -105,16 +105,10 @@ var 9e3c x9E3C RN
 var 9e44 x9E44 RN
 var 9e4c x9E4C RN
 extp Main_s8k 29e6 () (a WORD, b WORD)
-n 29b6 openall
-n 29c2 prochdr
-n 29ce procdata
-n 29da procpet
-n d820 pass2
-n 29e6 pass3
 loc 72dc FFF2 v10 PFORM
 type RMAP ARRAY [4 BYTE]
-type SB RECORD [b0 BYTE b1 BYTE]
-type RNG RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE]
+type SB RECORD [nsons BYTE act BYTE]
+type RNG RECORD [lo BYTE hi BYTE code BYTE how BYTE]
 var 9c81 x9C81 ARRAY [21 RMAP]
 var 9cd6 x9CD6 RMAP
 var 9cda x9CDA ARRAY [16 BYTE]
@@ -130,3 +124,522 @@ proc b236 pB236 (a WORD) (b WORD, c WORD)
 var 6427 x6427 ARRAY [10 ARRAY [2 ARRAY [9 BYTE]]]
 loc 8eac FFF2 off INTEGER
 loc 79a8 FFF0 v3 WORD
+
+# names
+enum ZOP ZLDC=0 ZLD=1 ZLDI=2 ZLDFLD=3 ZLDX=4 ZST=5 ZSTI=6 ZSTFLD=7 ZSTX=8 ZLDA=9 ZIXA=%0A ZCLRM=%0B ZINCM=%0C ZDECM=%0D
+enum ZOP ZIAS=%0E ZBIN=%0F ZUOP=%10 ZINC=%11 ZCNV=%12 ZCJP=%13 ZJMP=%14 ZSJP=%15 ZCALL=%16 ZMST=%17 ZENT=%18 ZRET=%19 ZNOP=%1A ZSHIFT=%1B
+enum ZOP ZLABEL=%1C ZCASE=%1D ZRTNTYP=%1E ZJM=%1F ZJMV=%20 ZMOV=%21 ZLDM=%22 ZSTM=%23 ZEQ=%24 ZLE=%25 ZGE=%26 ZLT=%27 ZGT=%28 ZNE=%29
+enum ZOP ZULE=%2A ZUGE=%2B ZULT=%2C ZUGT=%2D ZDISP=%2E ZISS=%2F ZADD=%30 ZSUB=%31 ZMUL=%32 ZDIV=%33 ZMOD=%34 ZAND=%35 ZIOR=%36 ZXOR=%37
+enum ZOP ZABS=%38 ZNEG=%39 ZNOT=%3A ZDEC=%3B ZS2I=%3C ZB2W=%3D ZW2B=%3E ZW2L=%3F ZL2W=%40 ZB2L=%41 ZL2B=%42 ZI2LI=%43 ZS2LI=%44 ZI2S=%45
+enum ZOP ZLI2S=%46 ZLI2I=%47 ZB2S=%48 ZS2B=%49 ZKCUF=%4E ZSLA=%4F ZSRA=%50 ZSLL=%51 ZSRL=%52
+enum ZREC EINSTR=0 EEND=3 ESTMT=%0C EPARMS=%20
+enum WANT WREG=0 WSRC=2 WDEST=3 WADR=5 WPUSH=6 WSRCI=7 WRPARM=8 WSPARM=9
+enum RELR RHIGH=0 RLOW=%10 RWHOLE=%20 RHIHALF=%30 RLOHALF=%40
+sem MODE DESC.mode 5aee:r 5d9a:mode 6130:mode
+sem SIZE DESC.size 5b22:r 5e32:size 6130:size SPEC.size SPEC.min ee1a:size ee1a:min ef60:r ef8c:r NODE.size f6c8:r f9ae:size e560:size ed52:a ed52:b ed82:size ed82:r e260:size e1be:size
+sem SIZE 2d52:size 2dc6:size 2e62:size 2ec2:size 2d0c:size bb82:size
+sem TAG DESC.tag DESC.atag 5b88:r 5d0e:r 5e90:tag 5f5e:tag NODE.tag f6f4:r f9d6:tag RN.tag e782:tag
+sem IOP 29f2:op 2d0c:op 2d52:op 2dc6:op 2e62:op 2ec2:op 3472:r 38e0:r 351a:op d96e:op
+sem ZOP NODE.op NODE.sub f672:r f69c:r f960:op f986:op 3472:op 38e0:op 8e68:op 7b70:op a476:op a57a:op a656:op 88c0:op 8854:op
+sem WANT SPEC.want ee1a:want ef36:r
+sem RELR e50c:rel
+sem ZREC f3e8:kind
+sem NUM f356:b f3e8:b b054:b aa8a:code a8c0:k d43c:cost a9c0:code 9e5a:sign
+v 621C tsave1
+v 6232 tsave2
+v 6248 tsave3
+v 625E trest1
+v 6277 trest2
+v 6290 trest3
+v 6427 actions ; what coerce does: by what is wanted (W...), mem and mode (M...) of the descriptor
+v 6642 dtos ; the value on top of the stack: @SP
+v 6652 dframe ; mode MSTK with the frame pointer as its base
+v 6662 dsaved ; R8, the first register saved in the frame
+v 6672 dspoff ; the offset half of the stack pointer
+v 6682 dstack ; the operand of PUSH and POP
+v 6692 dsp ; the stack pointer
+v 66A2 dresult ; a result on the stack
+v 66B2 dconst ; a constant; its value is set before use
+v 66C2 dzero
+v 66D2 dimm1
+v 66E2 dimm2
+v 66F2 dimm3
+v 6702 dimm4
+v 6712 dimm6
+v 6722 dimm7
+v 6732 dimm8
+v 6742 dimm15
+v 6752 dcceq
+v 6762 dccne
+v 6772 dcctrue
+v 6782 dccult
+v 6792 dccmi
+v 67A2 dcc ; a condition; set before use
+v 67B2 dlabel ; a label; set before use
+v 67F2 descs ; the descriptors; the list of the free ones starts in element 0
+v 6A9D opnames ; 10 characters by the operator (Z...): the names of the original
+v 6DC7 tgap
+v 6DD1 tnosize
+v 6DDC tbyte
+v 6DE7 tword
+v 6DF2 tlong
+v 6DFD tmult
+v 6E08 tconst
+v 6E13 tflex
+v 6E1E tconv
+v 6E29 tlcall
+v 6E34 tvoid
+v 6E3F twierd
+v 6E4A tg
+v 6E4D te
+v 6E50 tl
+v 6E53 tc
+v 6E56 ts
+v 6E59 tu
+v 6E5C t2nd
+v 6E61 t1st
+v 6E66 tquest
+v 6E6B tcolon
+v 6FFE inframe ; always 0: the parameters in registers are saved in the frame
+v 6FFF ninparms
+v 7000 nresults
+v 7002 inparms ; the parameters of the procedure from 1: size, place in the Z code, register (%FFFF: on the stack), offset
+v 7A02 results ; its results
+v 8402 inlen
+v 8404 reslen
+v 8406 savelen
+v 849A cctab ; the condition codes of ZEQ .. ZUGT
+v 84E4 wantadr
+v 85A2 opstack ; the trees not used yet: 1 value, 2 with len words behind it, 3 start of a call
+v 8620 nopstack
+v 8622 arity ; by the operator: the sons it takes (%FF: up to the start of the call), what it puts on the stack
+v 8837 ranges ; the Z codes with a number in them: first, last, its code in templates, how the number is made
+v 88D7 shorts
+v 8996 templates ; by the Z code: code, how the operands follow, size, tag, sign, operator, suboperator
+v 8BC6 template2
+v 8DF6 template3
+v 8F12 regstaken
+v 8F14 outregs ; the registers for results: number, bits taken, bits that must be free, size
+v 8FC4 inregs ; the registers for parameters
+v 9074 outparms ; the results of a call in a statement
+v 9674 noutparm
+v 9676 curparm
+v 9678 stackoff
+v 9A0E revcmp1
+v 9A5A revcmp2 ; the comparison with its sides exchanged
+v 9B18 outlen
+v 9B1A nout
+v 9B1C newcall
+v 9B5A loclen
+v 9B6F entryseg ; the code of the entry and of the end; %FE: here comes the length of the frame, %FD: the end
+v 9BAA exitseg
+v 9BF0 entryns
+v 9C2E exitns
+v 9C81 taken ; the registers in use: a byte for each group of four, a stack of 21 levels
+v 9CD5 level
+v 9CD6 noted ; the registers with a note (RegNote.p)
+v 9CDA regbits ; the bits by the register code (the lower byte): 1, 3 ... RLn, RHn, 2 Rn, 4 RRn, 8 RQn
+v 9CEA regrel ; other registers of a code: by RHIGH .. RLOHALF
+v 9D3A regsizes
+v 9D4A regnums
+v 9D5A bytetab
+v 9DBC rnotes ; what a register holds: a variable by tag and offset
+v 9E3C notes
+v 9E44 lastnote
+v 9E4C freenote
+v 9F12 sindex ; an index: a word register, not R0
+v 9F22 spush
+v 9F32 slong
+v 9F42 sword
+v 9F52 sbyte
+v 9F62 sregparm
+v 9F72 sstkparm
+v 9FB2 specs ; the specifications; the list of the free ones starts in element 0
+v A1D8 depths ; the bytes on the stack behind the frame, by the nesting of the calls
+v A200 ndepth
+v A236 stmttab
+v A238 stmtno
+v A26F zleft ; the bytes left in the record RNREP
+v A270 ztype
+v A272 zcount ; the place in the Z code
+mnote Dummy the entries of the other passes
+n 29b6 openall
+n 29c2 prochdr
+n 29ce procdata
+n 29da procpet
+n 29e6 pass3
+mnote Apply an instruction into the temporary file; what it does to the notes of the registers
+n 29f2 effects op o1 o2 o3 o4 ; After the instruction: which registers no longer hold what is noted.
+n 2b6c putvalue o | tag base
+n 2c2a putopnd o | mode
+n 2d0c markused op o size ; R8 .. R15 changed: the procedure saves them.
+n 2d52 gen2 op size o1 o2 ; The instruction op.size o1,o2.
+n 2dc6 gen4 op size o1 o2 o3 o4
+n 2e62 gen2raw op size o1 o2 ; Without a change of the notes (entry, parameters).
+n 2ec2 gen4raw op size o1 o2 o3 o4
+mnote Augment the registers of an operand; the registers saved around a call
+n 2f46 putend
+n 2f5a putstart
+n 2f6e usedesc o ; The registers of o are taken.
+n 300e savepair r | hi lo o ; PUSH of those in use.
+n 3164 restpair r | hi lo o
+n 32c0 saveregs | r ; R0 .. R11 in use onto the stack.
+n 3344 restregs s o > r | g s2 ; The result o of the call out of the way, the registers back.
+mnote Binop operators with two operands, ABS, NEG, NOT
+n 3472 binopinst op > r
+n 34ce islogl p > yes ; AND, OR, XOR of LONG: in two halves.
+n 351a twice op o1 o2 | p1 p2
+n 35f4 binspecs p s > s1 s2
+n 36be binary p s > r | s1 s2 o2
+n 3816 uneg p s > r | s1 reg ; ZKCUF.
+n 38e0 uopinst op > r
+n 3924 unary p s > r | s1 o2 size op
+mnote Cases CASE
+n 3bf6 casetab p s > r | n adr size ; The table copied: values and addresses.
+n 3cf8 casejump p s > r | reg s1 o2 o3
+mnote ClearReg a register to 0, the sign into it, its use for a value
+n 3e3e clearreg reg | o
+n 3f4a signext reg | o
+n 402e hasbytes reg > yes | grp ; R0 .. R7: their halves are registers.
+n 4068 fits reg s > yes | size min ; The register or a larger one that holds it is what s asks for.
+mnote Coerce from where a value is (descriptor) to where it is wanted (specification)
+n 4120 lowpart reg size > r | sz
+n 417e takereg s > reg
+n 422e ownreg o > reg ; The register of the address can be used again.
+n 42a0 takeadrreg o s > reg
+n 4330 regdesc s > r | reg ; A new register.
+n 4372 isfree reg s > yes | min
+n 4402 toreg o s > r
+n 448c toind o s > r ; From a register with an address to the place it points to.
+n 44ea toadr o s > r
+n 452a topush o s > r | reg
+n 4674 load o s > r | o2 ; From the notes or by LD.
+n 4720 loadadr o s > r | reg ; LDA
+n 477c fromnote o s > r
+n 479e loadind o s > r | reg
+n 481e pop o s > r | min size sz2 s2 byter
+n 4920 popind o s > r
+n 4956 popbyte o s > r
+n 49a0 overlaps o1 o2 > yes | r1 r2 r3
+n 4a6e storepush o s > r
+n 4b52 tostkparm o s here > r | o2
+n 4ca4 popparmb o s > r | reg o2
+n 4d46 popparmw o s > r
+n 4da2 popparml o s > r
+n 4dfe popparmq o s > r | o2 o3
+n 4e98 popparm o s > r | reg
+n 4f26 moveparm o s size > r | o1 o2 o3 off reg
+n 506e blockparm o s > r | radr rcnt len off o1 o2 o3 s2 ; LDIR
+n 5298 regparm o s > r | size o3
+n 538c adrparm o s > r | reg
+n 53e4 stkparm o s > r | o1 o2 size
+n 55a2 stkparmm o s > r | o1 o2
+n 569e coerce o s > r
+mnote SafeReg the registers R8 to R13 in the frame
+n 5922 saveframe load | o1 o2 o3 ; load 0: back.
+mnote Desc_Const descriptors used everywhere
+n 59d2 initconst
+mnote Desc the descriptor of an operand: mode (M...), size, base and index register, address (tag, off) and constant (atag, val); mem 1: the value is in the memory there, 0: the address itself is the value
+n 5ab0 dcheck o ; next is %FFFF in a descriptor that is in use.
+n 5aee dmode o > r
+n 5b22 dsize o > r
+n 5b56 dmem o > r
+n 5b88 dtag o > r
+n 5bbc doff o > r
+n 5c06 dbase o > r
+n 5c5e dreg o > r
+n 5cb6 dindex o > r
+n 5d0e datag o > r
+n 5d42 dval o > r
+n 5d9a setmode o mode
+n 5e32 setsize o size
+n 5e62 setmem o mem
+n 5e90 settag o tag off
+n 5ece setreg o reg
+n 5efe setbase o reg
+n 5f2e setindex o reg
+n 5f5e setatag o tag
+n 5f8e setval o val
+n 603a addval o val
+n 60e4 initdesc | o
+n 6130 newdesc mode size > r
+n 61ca freedesc o
+mnote Displace address + index: ZDISP
+n 620e isfreer reg > yes
+n 622e indexreg o > r | reg
+n 626a basereg o > r | reg
+n 62be dispda o i > r
+n 635e dispba o i > r | b
+n 645a dispx o i > r | x
+n 65e0 dispir o i > r | b
+n 6724 dispbx o i > r | x
+n 6892 displace p s > r | s1 s2 s3 s4 o1 o2 a i
+n 6a1a fixbx o | x c d ; BX has no constant part: it goes into the index.
+mnote DumpTree the trees in the listing (-t)
+n 6ba4 dumpop p | t
+n 6bde dumpsub p | t
+n 6c24 dumpsize p
+n 6ce6 dumptag p
+n 6d48 dumpsign p
+n 6d8e dumpfirst p
+n 6de2 dumpvals p
+n 6e20 indent n
+n 6e54 dumpnode p n
+mnote Eval the code of a tree
+n 6ec8 dumpsons p n | k q
+n 6f16 dumptree p
+n 6f2e eval p s > r ; The code of the tree p; s: how its value is wanted.
+mnote FormTab the parameters and results of the procedure: registers and places in the frame
+n 71d8 initforms
+n 71fc addinparm num size pos
+n 726c addresult num size pos
+n 72dc placeforms | k size reg x5 len off step n kind tab
+n 747a pushparm reg size | o1 sp o3 o4 o5
+n 7712 pushparms | k reg size
+n 7786 loadres off reg size | sz o1 o2 o3
+n 7932 loadress | k reg off size
+n 79a8 varoff pos > reg off | k r o p ; From the place of a variable in the Z code to its offset in the frame.
+mnote Jumps the conditions of the comparisons
+n 7b70 ccof op > cc
+mnote LoadStore variables, constants, jumps, assignments
+n 7b9c condjump p s > r | s1 s2 o2 o3 size op p1 p2
+n 7e28 jump p s > r
+n 7e72 label p s > r
+n 7eaa wantind want > r
+n 7ecc literal p s > r | v
+n 7f28 variable p s > r | reg off
+n 8058 indirect p s > r | s1
+n 80e8 address p s > r | reg off
+n 8200 dispof o val > r
+n 82a0 longconst o > r | s1 o2 reg
+n 833e setorder p | first p1 p2 ; Which side of an assignment comes first: for the results of calls.
+n 83d6 assign p s > r | s1 s2 s3 s4 s5 o1 o2 dst src o6 size off iscall next
+mnote MemoryOps += and -= in the memory
+n 87f6 isstep o > yes | size v ; 1..16: INC, DEC.
+n 8854 addmem op o1 o2 > done
+mnote Mimic the stack of the Z code machine, from which the trees grow
+n 88c0 addto op o1 o2 | o s1 size inst
+n 897a addassign p s > r | s1 s2 o2 inst
+n 8b34 popops p n > len
+n 8bce popcall p > len | k
+n 8c4e pushop p kind len
+n 8cca isempty > yes
+n 8cf2 clearops
+n 8d04 pushval p
+n 8d20 link p | len n l ; The sons of p from the stack, p onto it.
+mnote Multiple values of any size: comparison, assignment, pushing
+n 8e68 eqcc op > cc
+n 8eac cmpstack p s > r | s1 o1 o2 a1 a2 cnt len
+n 90d6 cmpblock p s > r | s1 s2 o1 o2 cnt
+n 929c moveblock p s > r | s1 s2 o1 o2 dst src cnt
+n 9436 pushblock p s > r | s1 s2 src dst cnt len isparm
+n 968e popblock p s > r | s1 s2 s3 s4 s5 o1 o2 src dst cnt len size off iscall n next
+mnote Multiply MULT and DIV
+n 9922 mulspecs p s > s1 s2 | size dsize byter
+n 9a18 mulopnd o s p > r | reg
+n 9aac mulres o p | reg
+n 9b14 usehigh o | reg
+n 9b74 whole o | reg
+n 9bbc multiply p s > r | s1 s2 o2
+n 9ce0 divfirst o s p > r | reg
+n 9d86 dividend o s p > r | reg
+n 9e5a divisor o sign | reg
+n 9ed6 divres o p | reg ; The quotient in the low, the remainder in the high half.
+n 9f5e udivide o1 o2 p | lo hi size ; An unsigned division by a number with its sign bit set.
+n a124 divspecs p s > s1 s2 | size dsize byter
+n a238 divnum p > r
+n a27a divide p s > r | s1 s2 o2 size v q
+mnote Conversion from one type to another
+n a476 cnvspec op s > r | size min byter
+n a57a cnvreg op o > r | reg
+n a656 cnvcode op o | o2 reg r size
+n a80c convert p s > r | s1 op
+n a8c0 findrange pre b > k
+mnote Identify the next Z code: its prefix and the numbers in it
+n a922 rangeval b lo how > r | v
+n a9c0 shortcode pre b > how code val | k
+n aa8a speccode b > val code
+n ab02 plaincode b > val code
+n ab28 prefixed pre b > how val code
+n ab98 readtree > p parms last | how pre b kind val val2 nres ; One statement: up to the end of its tree.
+mnote Parse the operands of a Z code: the node
+n ace2 findtempl pre b > k
+n ad64 readargs how > v1 v2
+n ae9c negvalue b v > r
+n aeec newcode how pre b val val2 > p | k v1 v2
+n afd0 stmtcode b p > r | v1 v2 k v
+n b054 readforms nin nres > p | k j b num size pos
+mnote InParm the parameters of a call
+n b182 setshort ; The size of an address in three templates: Z8001.
+n b1a8 movesp n | op ; ADD or SUB of the stack pointer.
+n b236 resreg size > reg len
+n b2c4 height p > r | h h2 k q
+n b322 placeparm p k | reg off d size q
+n b44c sortparms p | k j n q q1 ; By the height of their trees: the deepest first.
+n b566 placeparms p > len | k q off size
+mnote OutParm the results of a call
+n b604 callparms p reslen > len | q op q1 reg
+n b790 findouts p | q size
+n b85e initstkoff
+n b870 evenstkoff
+n b89a stkoff size > off
+n b8e8 takeparm size out > reg off | k r bits test ; A register by its size, else a place on the stack.
+n ba60 initparms
+n ba72 placeouts > len | k size reg off
+n bb26 outparams p > len n
+n bb82 regresult reg size > r
+n bbca callresult p o > r | q flags size n reg
+n bce0 nextout o > r size off | reg sz
+n bda2 nextsize > size
+n bde0 resdesc p o > r | flags
+mnote Retype the sizes of constants, conversions and operators
+n be68 cnvfrom p > size
+n beb8 cnvto p > size
+n bf08 constsize p > size
+n bf5e isfixed size > yes
+n bf98 smaller a b > r
+n bfc8 realsize size > r
+n c01e common a b > r
+n c07c sonsize p > size | k q s
+n c136 retype p size | s k
+mnote Expand operators without code of their own as others
+n c22a expand1 p > r | k q
+n c612 expand2 p > r | k q
+n c810 expand3 p > r | k q ; ZLDM, ZSTM, ZMOV of 1, 2 or 4 bytes: simple loads and stores.
+n c9b0 expand4 p > r | k q
+n cbc2 expand p > r | k
+n ccca order4 p o1 s1 o2 s2 > r1 t1 r2 t2
+n cd4e orderspec p s1 s2 > t1 t2
+n cda6 orderdesc p o1 o2 > r1 r2
+n cdfe orderspc2 p s1 s2 > t1 t2
+n ce56 revcomp1 p | op
+n ce8a swapson1 p | q
+mnote OperandSor constants 0 and 1
+n cece isconst p > yes
+n cefe iszero p > yes
+n cf3c isone p > yes
+mnote Optim multiplication and division by powers of 2
+n cf7a istwo p > yes
+n cfb8 ispower p > yes n | v
+n d046 power n > r
+n d086 optmul p > r | q yes n k
+n d166 optdiv p > r | q yes n k
+n d22e optmod p > r | q yes n
+n d2ec optimize p > r | k
+n d3c4 revcomp p | op
+n d3f8 swapsons p | q
+mnote Order the side that comes first
+n d43c order p > cost | k q c1 c2 swapped ; cost: 0 constant, 1 variable, 2 operator, 3 call; the dearer side first.
+mnote ProcessCod the second pass: tree by tree from the Z code to the temporary file
+n d820 pass2 | p q cost o parms last
+mnote Procs entry, end and call of a procedure
+n d96e putframe op reg len
+n d9e6 putcodes p len | op reg n
+n da8a enter p s > r | c
+n db06 leave p s > r | c
+n db7e call p s > r | s1 s2 s3 q k tot n size o2 plen ncalls
+n df62 marker p s > r | v op
+mnote RegMap the registers in use; a register code has the group (0: R0 .. R3) in its upper and the place in the group in its lower byte
+n dfac pushregs
+n e044 popregs
+n e066 newregs
+n e0ce noregs > yes
+n e13e initregs
+n e19a clearnote
+n e1be regloop size byter not0 > first step grp mask
+n e260 findreg size byter not0 > reg | first step grp mask m pass ; A free register; the first time one without a note.
+n e352 isfreereg reg > yes | grp k
+n e3a6 usereg reg outer | grp k n
+n e416 markproc reg | grp
+n e448 freereg reg | grp k
+n e49c notereg reg | grp k
+n e4d2 unnote reg | grp k
+n e50c related reg rel > r | grp k
+n e560 regsize reg > size | grp k
+n e592 regnum reg > r | grp k
+n e5d2 sharebits r1 r2 > yes | g1 g2 k1 k2
+n e632 bytereg n > reg | k grp
+n e682 ishigh reg > yes | k
+mnote RegNote which register holds which variable
+n e6c2 initnotes | k
+n e72c dropnote | n ; None free: the oldest.
+n e782 addnote reg tag off | n
+n e7f0 delnote n before
+n e842 copynote reg src | n
+n e8b6 isreg o > yes
+n e8e6 isvar o > yes | tag atag reg ; A variable without anything added.
+n e9da forgetall
+n e9ea remember reg o
+n ea72 forgetreg reg | n before
+n eaea forgetvar o | n before ; A store: not a simple variable, all are forgotten.
+mnote Shift shifts; a value that is in a register already
+n eb92 notedreg o > r | n
+n ec3c shift p s > r | s1 size op
+mnote Size sizes
+n ed52 larger a b > r
+n ed82 doubled size > r
+mnote Spec_Const specifications used everywhere
+mnote Spec the specification of a value: what is wanted (W...), size, the size the register has at least, byter 1: with halves, not0: not R0; the stack depth
+n edce initspec | s
+n ee1a newspec want size min byter not0 > r
+n eef2 freespec s
+n ef36 swant s > r
+n ef60 ssize s > r
+n ef8c smin s > r
+n efb8 sbyter s > r
+n efe4 snot0 s > r
+n f010 setsreg s reg
+n f038 setsoff s off
+n f060 setslen s len
+n f088 setsbase s base
+n f0b0 sreg s > r
+n f0dc soff s > r
+n f108 slen s > r
+n f134 sbase s > r
+n f160 initdepth
+n f178 depth > r
+n f1a8 adddepth n
+n f1f2 addouter n
+n f240 pushdepth
+n f28c popdepth
+mnote StackDepth the statement numbers
+n f2ae putstmt pos
+n f330 initstmt
+mnote ZcodeFilte the bytes of the Z code without the records around them
+n f356 zcbyte > b
+n f3e8 zcnext > kind b n ; kind: a byte of the Z code or another record.
+mnote ZcodeStora the nodes of the trees
+n f4d2 initzc
+n f4ea zcpos > r
+n f510 newnode k val val2 > p ; From element k of templates; its sons come from the stack.
+n f622 addson p son ; The sons stand backwards.
+n f672 nodeop p > r
+n f69c nodesub p > r
+n f6c8 nodesize p > r
+n f6f4 nodetag p > r
+n f720 nodesign p > r
+n f74c nodefirst p > r
+n f778 nodeval p > r
+n f7a4 nodeval2 p > r
+n f7d0 son p k > r ; From 0, in the order of the Z code.
+n f82c nodereg p > r
+n f858 nodeoff p > r
+n f884 nodedepth p > r
+n f8b0 nodelen p > r
+n f8dc nodesons p > r
+n f908 nodeflags p > r
+n f934 parent p > r
+n f960 setop p op
+n f986 setsub p op
+n f9ae setnsize p size
+n f9d6 setntag p tag
+n f9fe setsign p sign
+n fa26 setfirst p first
+n fa4e setnval p val
+n fa76 setnval2 p val
+n fa9e setson p k q
+n faec setnreg p reg
+n fb14 setnoff p off
+n fb3c setndepth p depth
+n fb64 setnlen p len
+n fb8c addflag p flag

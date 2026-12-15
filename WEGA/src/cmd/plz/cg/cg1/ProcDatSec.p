@@ -1,6 +1,27 @@
-! ProcDatSec.p: /usr/bin/plzcg 0x2d04..0x323c (PLZ/SYS), its data 0x618c..0x6206. !
+! ProcDatSec.p: /usr/bin/plzcg 0x2d04..0x323c (PLZ/SYS), its data 0x618c..0x6206: the files; the data section of the Z
+  code copied into the object file !
 
 procdatsec MODULE
+
+CONSTANT
+  LUZ := 4
+  RSECT := 4
+  LUOBJ := 5
+  RGLOB := 5
+  LUTMP := 6
+  RMISC := 7
+  LULST := 8
+  LUDBG := %0A
+  RLINE := %0A
+  RCASE := %0B
+  RSW := %0F
+  RBYTE := %20
+  RWORD := %21
+  RLONG := %22
+  REXT := %23
+  RREL := %25
+  RNREP := %41
+  ROFFS := %45
 
 TYPE
   PB ^BYTE
@@ -13,237 +34,238 @@ TYPE
   PPTAB ^PTAB
 
 EXTERNAL
-  p05DE PROCEDURE (BYTE PB)
-  p0612 PROCEDURE (BYTE PB)
-  p064E PROCEDURE (BYTE PB)
-  p09AE PROCEDURE RETURNS (WORD)
-  p0B92 PROCEDURE (WORD)
-  p0C00 PROCEDURE RETURNS (BYTE)
-  p0C22 PROCEDURE RETURNS (WORD)
-  p0C44 PROCEDURE (BYTE)
-  p0CDA PROCEDURE RETURNS (WORD)
-  p11CE PROCEDURE (WORD BYTE) RETURNS (PPTAB)
-  p13F6 PROCEDURE (BYTE)
-  p1B54 PROCEDURE
-  p2A42 PROCEDURE (PB PB) RETURNS (PB PB)
-  p2AC0 PROCEDURE
-  p2B32 PROCEDURE (PB) RETURNS (BYTE)
-  p2B98 PROCEDURE (PB PB)
-  p2C62 PROCEDURE
-  x01FC ARRAY [11 PB]
-  x0210 PB
-  x0212 ARRAY [80 BYTE]
-  x03B3 BYTE
-  x03CC BYTE
-  x03CD BYTE
-  x03CE BYTE
-  x03CF BYTE
-  x03D0 BYTE
-  x03D2 BYTE
-  x03D8 PLTAB
-  x03DA PLNK
-  x6126 PB
-  x612A PB
-  x612C ARRAY [3 BYTE]
-  x612F ARRAY [6 BYTE]
-  x6135 BYTE
-  x6136 ARRAY [3 BYTE]
-  x6139 ARRAY [3 BYTE]
+  openin PROCEDURE (BYTE PB)
+  openupd PROCEDURE (BYTE PB)
+  openout PROCEDURE (BYTE PB)
+  getzw PROCEDURE RETURNS (WORD)
+  putow PROCEDURE (WORD)
+  copyb PROCEDURE RETURNS (BYTE)
+  copyw PROCEDURE RETURNS (WORD)
+  copyn PROCEDURE (BYTE)
+  where PROCEDURE RETURNS (WORD)
+  alloc PROCEDURE (WORD BYTE) RETURNS (PPTAB)
+  fatal PROCEDURE (BYTE)
+  checkesc PROCEDURE
+  copyname PROCEDURE (PB PB) RETURNS (PB PB)
+  skipblanks PROCEDURE
+  hasz PROCEDURE (PB) RETURNS (BYTE)
+  setext PROCEDURE (PB PB)
+  options PROCEDURE
+  files ARRAY [11 PB]
+  codesize WORD
+  namebuf ARRAY [80 BYTE]
+  adrsize BYTE
+  optlist BYTE
+  opttree BYTE
+  optshare BYTE
+  optverb BYTE
+  optdebug BYTE
+  newz BYTE
+  linetabs PLTAB
+  globprocs PLNK
+  cmdptr PB
+  nameptr PB
+  extz ARRAY [3 BYTE]
+  nameout ARRAY [6 BYTE]
+  noext BYTE
+  extl ARRAY [3 BYTE]
+  extd ARRAY [3 BYTE]
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ProcDatSec.p%T1.1 11/05/81 11:57:24 - 87wega3.2c.%00'
-  x61C2 PLNK
-  x61C4 PLTAB
+  lastglob PLNK
+  lasttab PLTAB
 
 GLOBAL
 
-  openall PROCEDURE (a1 PB)
+  openall PROCEDURE (line PB)
   LOCAL
-    v1 PB
+    last PB
   ENTRY
-    x03CC := 0
-    x03CD := 0
-    x03CE := 0
-    x03CF := 0
-    x03D0 := 0
-    x6126 := a1
-    x612A := #x0212[0]
-    p2AC0
-    p2C62
-    IF x01FC[4] = NIL THEN p13F6(1) FI
-    IF p2B32(x01FC[4]) = 0 THEN p2B98(x01FC[4], #x612C[0]) FI
-    p05DE(4, x01FC[4])
-    p0612(6, NIL)
-    IF x01FC[5] = NIL THEN
-      x01FC[5] := x612A
-      v1, x612A := p2A42(#x612F[0], x612A)
+    optlist := 0
+    opttree := 0
+    optshare := 0
+    optverb := 0
+    optdebug := 0
+    cmdptr := line
+    nameptr := #namebuf[0]
+    skipblanks
+    options
+    IF files[4] = NIL THEN fatal(1) FI
+    IF hasz(files[4]) = 0 THEN setext(files[4], #extz[0]) FI
+    openin(LUZ, files[4])
+    openupd(LUTMP, NIL)
+    IF files[5] = NIL THEN
+      files[5] := nameptr
+      last, nameptr := copyname(#nameout[0], nameptr)
     ELSE
-      p2B98(x01FC[5], #x6135)
+      setext(files[5], #noext)
     FI
-    p0612(5, x01FC[5])
-    IF x03CC = 1 ORIF x03CD = 1 THEN
-      IF x01FC[8] = NIL THEN
-        x01FC[8] := x612A
-        v1, x612A := p2A42(x01FC[4], x612A)
-        p2B98(x01FC[8], #x6136[0])
+    openupd(LUOBJ, files[5])
+    IF optlist = 1 ORIF opttree = 1 THEN
+      IF files[8] = NIL THEN
+        files[8] := nameptr
+        last, nameptr := copyname(files[4], nameptr)
+        setext(files[8], #extl[0])
       FI
-      p064E(8, x01FC[8])
+      openout(LULST, files[8])
     FI
-    IF x03D0 = 1 THEN
-      IF x01FC[%0A] = NIL THEN
-        x01FC[%0A] := x612A
-        v1, x612A := p2A42(x01FC[4], x612A)
-        p2B98(x01FC[%0A], #x6139[0])
+    IF optdebug = 1 THEN
+      IF files[%0A] = NIL THEN
+        files[%0A] := nameptr
+        last, nameptr := copyname(files[4], nameptr)
+        setext(files[%0A], #extd[0])
       FI
-      p064E(%0A, x01FC[%0A])
+      openout(LUDBG, files[%0A])
     FI
   END openall
 
 INTERNAL
 
-  p2E62 PROCEDURE
+  addglob PROCEDURE
   LOCAL
-    v1 PLNK
+    p PLNK
   ENTRY
-    v1 := PLNK p11CE(4, x03B3)
-    v1^.pos := p0CDA - 4
-    v1^.next := NIL
-    IF x03DA = NIL THEN
-      x03DA := v1
+    p := PLNK alloc(RSECT, adrsize)
+    p^.pos := where - 4
+    p^.next := NIL
+    IF globprocs = NIL THEN
+      globprocs := p
     ELSE
-      x61C2^.next := v1
+      lastglob^.next := p
     FI
-    x61C2 := v1
-  END p2E62
+    lastglob := p
+  END addglob
 
-  p2EC8 PROCEDURE (a1 BYTE)
+  ! A table of statement numbers: the addresses come in pass 3. !
+  addlines PROCEDURE (n BYTE)
   LOCAL
-    v1 PLTAB
-    v2 BYTE
+    p PLTAB
+    k BYTE
   ENTRY
-    v1 := PLTAB p11CE(WORD a1 * 4 + 6, x03B3)
-    v1^.pos := p0CDA
-    v1^.next := NIL
-    v1^.n := a1
-    v2 := 0
+    p := PLTAB alloc(WORD n * 4 + 6, adrsize)
+    p^.pos := where
+    p^.next := NIL
+    p^.n := n
+    k := 0
     DO
-      IF v2 = a1 THEN EXIT FI
-      v1^.tab[v2].val := p09AE
-      v1^.tab[v2].adr := p09AE
-      p0B92(0)
-      p0B92(0)
-      v2 += 1
+      IF k = n THEN EXIT FI
+      p^.tab[k].val := getzw
+      p^.tab[k].adr := getzw
+      putow(0)
+      putow(0)
+      k += 1
     OD
-    IF x03D8 = NIL THEN
-      x03D8 := v1
+    IF linetabs = NIL THEN
+      linetabs := p
     ELSE
-      x61C4^.next := v1
+      lasttab^.next := p
     FI
-    x61C4 := v1
-  END p2EC8
+    lasttab := p
+  END addlines
 
 GLOBAL
 
   procdata PROCEDURE
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
-    v3 BYTE
-    v4 WORD
+    b BYTE
+    n BYTE
+    w WORD
+    len BYTE
+    kind WORD
     u1 WORD
-    v6 WORD
+    x WORD
   ENTRY
-    x03DA := NIL
-    x03D8 := NIL
+    globprocs := NIL
+    linetabs := NIL
     DO
-      p1B54
-      IF p0C00
-      CASE %0F THEN
-        v1 := p0C00
+      checkesc
+      IF copyb
+      CASE RSW THEN
+        b := copyb
         EXIT
-      CASE %41 THEN
-        v1b := p0C00
-        IF p0C00
-        CASE %20 THEN
-        CASE %21 THEN
-          v1b += v1b
-        CASE %22 THEN
-          v1b := v1b * 4
+      CASE RNREP THEN
+        n := copyb
+        IF copyb
+        CASE RBYTE THEN
+        CASE RWORD THEN
+          n += n
+        CASE RLONG THEN
+          n := n * 4
         ELSE
-          p13F6(%78)
+          fatal(120)
         FI
         DO
-          IF v1b = 0 THEN EXIT FI
-          v1 := p0C00
-          v1b -= 1
+          IF n = 0 THEN EXIT FI
+          b := copyb
+          n -= 1
         OD
-      CASE %20 %40 THEN
-        v1 := p0C00
-      CASE %21 %10 %45 %23 THEN
-        v2 := p0C22
-      CASE %22 THEN
-        v2 := p0C22
-        v2 := p0C22
+      CASE RBYTE %40 THEN
+        b := copyb
+      CASE RWORD %10 ROFFS REXT THEN
+        w := copyw
+      CASE RLONG THEN
+        w := copyw
+        w := copyw
       CASE %43 %44 THEN
-      CASE %25 THEN
-        v1 := p0C00
-        v2 := p0C22
-      CASE 7 THEN
-        v3 := p0C00
-        p0C44(v3)
-      CASE %0B THEN
-        v3 := p0C00
-        v2 := p0C22
-        v2 := p0C22
-        v1 := p0C00
-        IF v1 = %52 ORIF v1 = %62 THEN
-          p2EC8((v3 - 5) / 4)
+      CASE RREL THEN
+        b := copyb
+        w := copyw
+      CASE RMISC THEN
+        len := copyb
+        copyn(len)
+      CASE RCASE THEN
+        len := copyb
+        w := copyw
+        w := copyw
+        b := copyb
+        IF b = %52 ORIF b = %62 THEN
+          addlines((len - 5) / 4)
         ELSE
-          p0C44(v3 - 5)
+          copyn(len - 5)
         FI
-      CASE %0A THEN
-        v3 := p0C00
-        v2 := p0C22
-        v2 := p0C22
-        v1 := p0C00
-        IF v1 = 0 THEN
-          v6 := p09AE
-          IF v6 = %2F THEN v6 := %2E FI
-          p0B92(v6)
-          p0C44(v3 - 7)
+      CASE RLINE THEN
+        len := copyb
+        w := copyw
+        w := copyw
+        b := copyb
+        IF b = 0 THEN
+          x := getzw
+          IF x = %2F THEN x := %2E FI
+          putow(x)
+          copyn(len - 7)
         ELSE
-          IF v1 = 1 THEN
-            v6 := p09AE
-            IF x03D2 = 1 THEN
-              IF v6 AND %8000 <> 0 THEN v6 := v6 AND %BFFF FI
+          IF b = 1 THEN
+            x := getzw
+            IF newz = 1 THEN
+              IF x AND %8000 <> 0 THEN x := x AND %BFFF FI
             ELSE
-              IF v6 = %2C THEN v6 := %2B FI
-              IF v6 > %37 THEN v6 := 0 FI
+              IF x = %2C THEN x := %2B FI
+              IF x > %37 THEN x := 0 FI
             FI
-            p0B92(v6)
-            p0C44(v3 - 7)
+            putow(x)
+            copyn(len - 7)
           ELSE
-            p0C44(v3 - 5)
+            copyn(len - 5)
           FI
         FI
-      CASE 5 THEN
-        v3 := p0C00
-        v4 := p0C22
-        IF v4 = 1 THEN p2E62 FI
-        v2 := p0C22
-        v1 := p0C00
-        v6 := p09AE
-        IF x03D2 = 1 THEN
-          IF v6 AND %8000 <> 0 THEN v6 := v6 AND %BFFF FI
+      CASE RGLOB THEN
+        len := copyb
+        kind := copyw
+        IF kind = 1 THEN addglob FI
+        w := copyw
+        b := copyb
+        x := getzw
+        IF newz = 1 THEN
+          IF x AND %8000 <> 0 THEN x := x AND %BFFF FI
         ELSE
-          IF v6 = %2C THEN v6 := %2B FI
-          IF v6 > %37 THEN v6 := 0 FI
+          IF x = %2C THEN x := %2B FI
+          IF x > %37 THEN x := 0 FI
         FI
-        p0B92(v6)
-        p0C44(v3 - 7)
+        putow(x)
+        copyn(len - 7)
       ELSE
-        p13F6(%79)
+        fatal(121)
       FI
     OD
   END procdata

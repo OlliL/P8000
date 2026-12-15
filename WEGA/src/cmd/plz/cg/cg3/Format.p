@@ -1,97 +1,103 @@
-! Format.p: /usr/lib/plzcg3 0x40c8..0x4302 (PLZ/SYS), its data 0x6548..0x6586. !
+! Format.p: /usr/lib/plzcg3 0x40c8..0x4302 (PLZ/SYS), its data 0x6548..0x6586: from the instructions to the machine
+  code !
 
 format MODULE
+
+CONSTANT
+  ICASE := %28
+  ILABEL := %29
+  ISTMT := %2D
 
 TYPE
   PINST ^INST
   POPND ^OPND
   OPND RECORD [kind BYTE]
   PREGO ^REGO
-  REGO RECORD [kind BYTE b1 BYTE]
+  REGO RECORD [kind BYTE reg BYTE]
   PADRO ^ADRO
-  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
-  INST RECORD [op BYTE b1 BYTE b2 BYTE next PINST w6 WORD prev PINST opnds ARRAY [4 POPND]]
+  ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
+  INST RECORD [op BYTE size BYTE len BYTE next PINST none WORD prev PINST opnds ARRAY [4 POPND]]
 
 EXTERNAL
-  p11CE PROCEDURE (WORD BYTE) RETURNS (PREGO)
-  p4302 PROCEDURE (PINST) RETURNS (BYTE)
-  p432C PROCEDURE (PINST) RETURNS (BYTE)
-  p4384 PROCEDURE (PINST) RETURNS (PINST)
-  p43DC PROCEDURE (PINST BYTE) RETURNS (POPND)
-  p58FE PROCEDURE (BYTE BYTE BYTE WORD PREGO PADRO POPND POPND)
-  p5D0A PROCEDURE (BYTE BYTE BYTE WORD PADRO PREGO PADRO POPND)
-  p61BE PROCEDURE (BYTE BYTE BYTE WORD PREGO PREGO PREGO POPND)
-  p6692 PROCEDURE (BYTE BYTE) RETURNS (BYTE WORD)
-  p6782 PROCEDURE
-  p67EC PROCEDURE
-  p6A18 PROCEDURE (BYTE) RETURNS (BYTE)
-  x03B5 BYTE
+  alloc PROCEDURE (WORD BYTE) RETURNS (PREGO)
+  instop PROCEDURE (PINST) RETURNS (BYTE)
+  instsize PROCEDURE (PINST) RETURNS (BYTE)
+  nextinst PROCEDURE (PINST) RETURNS (PINST)
+  operand PROCEDURE (PINST BYTE) RETURNS (POPND)
+  forms1 PROCEDURE (BYTE BYTE BYTE WORD PREGO PADRO POPND POPND)
+  forms2 PROCEDURE (BYTE BYTE BYTE WORD PADRO PREGO PADRO POPND)
+  forms3 PROCEDURE (BYTE BYTE BYTE WORD PREGO PREGO PREGO POPND)
+  getbin PROCEDURE (BYTE BYTE) RETURNS (BYTE WORD)
+  flushwords PROCEDURE
+  initwords PROCEDURE
+  opnds PROCEDURE (BYTE) RETURNS (BYTE)
+  memmask BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Format.p%T1.1 11/05/81 12:41:44 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p40C8 PROCEDURE (a1 PINST)
+  putcode PROCEDURE (i PINST)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
-    v2b BYTE
-    v3 POPND
-    v4 POPND
-    v5 POPND
-    v6 POPND
-    v7 WORD
+    op BYTE
+    size BYTE
+    n BYTE
+    form BYTE
+    o1 POPND
+    o2 POPND
+    o3 POPND
+    o4 POPND
+    code WORD
   ENTRY
-    p67EC
+    initwords
     DO
-      IF a1 = NIL THEN EXIT FI
-      v1 := p4302(a1)
-      IF v1
-      CASE %29 %28 %2D THEN
-        a1 := p4384(a1)
+      IF i = NIL THEN EXIT FI
+      op := instop(i)
+      IF op
+      CASE ILABEL ICASE ISTMT THEN
+        i := nextinst(i)
       ELSE
-        v1b := p432C(a1)
-        v2b, v7 := p6692(v1b, v1)
-        v2 := p6A18(v1)
-        IF v2 > 0 THEN v3 := p43DC(a1, 1) FI
-        IF v2 > 1 THEN v4 := p43DC(a1, 2) FI
-        IF v2 > 2 THEN v5 := p43DC(a1, 3) FI
-        IF v2 > 3 THEN v6 := p43DC(a1, 4) FI
-        IF v2b <= %0C THEN
-          p58FE(v1, v2b, v1b, v7, PREGO v3, PADRO v4, v5, v6)
+        size := instsize(i)
+        form, code := getbin(size, op)
+        n := opnds(op)
+        IF n > 0 THEN o1 := operand(i, 1) FI
+        IF n > 1 THEN o2 := operand(i, 2) FI
+        IF n > 2 THEN o3 := operand(i, 3) FI
+        IF n > 3 THEN o4 := operand(i, 4) FI
+        IF form <= %0C THEN
+          forms1(op, form, size, code, PREGO o1, PADRO o2, o3, o4)
         ELSE
-          IF v2b <= %18 ORIF v2b = %1D THEN
-            p5D0A(v1, v2b, v1b, v7, PADRO v3, PREGO v4, PADRO v5, v6)
+          IF form <= %18 ORIF form = %1D THEN
+            forms2(op, form, size, code, PADRO o1, PREGO o2, PADRO o3, o4)
           ELSE
-            p61BE(v1, v2b, v1b, v7, PREGO v3, PREGO v4, PREGO v5, v6)
+            forms3(op, form, size, code, PREGO o1, PREGO o2, PREGO o3, o4)
           FI
         FI
-        a1 := p4384(a1)
+        i := nextinst(i)
       FI
     OD
-    p6782
-  END p40C8
+    flushwords
+  END putcode
 
-  p4252 PROCEDURE (a1 BYTE, a2 BYTE) RETURNS (r PINST)
+  newinst PROCEDURE (op BYTE, size BYTE) RETURNS (r PINST)
   LOCAL
-    v1 WORD
-    v2 BYTE
+    len WORD
+    k BYTE
   ENTRY
-    v1 := WORD p6A18(a1) * 2 + %0A
-    r := PINST p11CE(v1, x03B5)
-    r^.op := a1
-    r^.b1 := a2
-    r^.b2 := 0
+    len := WORD opnds(op) * 2 + %0A
+    r := PINST alloc(len, memmask)
+    r^.op := op
+    r^.size := size
+    r^.len := 0
     r^.next := NIL
     r^.prev := NIL
-    v2 := 0
+    k := 0
     DO
-      IF p6A18(a1) = v2 THEN EXIT FI
-      r^.opnds[v2] := NIL
-      v2 += 1
+      IF opnds(op) = k THEN EXIT FI
+      r^.opnds[k] := NIL
+      k += 1
     OD
-  END p4252
+  END newinst
 
 END format

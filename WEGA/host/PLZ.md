@@ -274,3 +274,23 @@ PLZ/SYS:
   the link of the whole program shows them (the link of /bin/as found four).
 - Parameters: the first in r7, the next in r6, r5; BYTE parameters share a register (`rl6`, `rh6`); the callee saves
   them in reverse (`push r6; push r7`), so the frame offsets show the order.
+
+### 7.10 Read off plzsys and plzcg (step 4, 2026-12-15)
+
+- `INC p` as an argument or left operand: `lda r7,r13(#n)`; as a statement `p := INC p`: `inc mem,#n`. `INC INC p` is
+  folded.
+- `v += 1`: `inc v,#1`; `v := v + 1`: `ld r,v; inc r,#1; ld v,r`. `v += c` loads v again, `v := v + c` takes a register that
+  holds it; `p^ += c` computes the address once.
+- `INTEGER x / 2` is `sra`, WORD `srl`; `WORD * 2` is `sll`, the scale of an array index and `INTEGER * 2` `sla`; other
+  factors `mult`. `a[i][j]` loads i * row first, with calls in the indices the last one first.
+- A result stored into a variable of its own module, or into an external one at offset 0: directly (`ld mem,r2`); into an
+  external record or array behind offset 0: over the stack (`push @r15,r2; pop mem,@r15`). So the module a variable belongs
+  to can be seen (Desc.Const.p, CloseFiles.p).
+- Arguments: those with code of their own first (calls, conversions of a SHORT_INTEGER variable, elements of an array or
+  record of another module behind offset 0), then the simple ones in their order.
+- `BYTE %FF` as an argument: `ld r7,#%00FF; ldb rl7,rl7`. `WORD (-%0C)`: `ldk r13,#12; neg r13`; without the conversion the
+  constant is negative. `f + 0`: `push @r15,r2; pop r13,@r15; ld r6,r13`, the addition itself is dropped.
+- `f(x) > g(x)`: the left side first, then `cp` of the right one with it.
+- Initial values: the list of one variable holds 1000 bytes (error 234), so a long table is cut into several variables.
+  `ARRAY [n BYTE] := 'text'` of the exact length is error 121 (`[* BYTE]`), a text in a nested array too.
+- A parameter on the stack that the procedure does not use is seen only at its calls.

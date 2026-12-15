@@ -1,6 +1,40 @@
-! List.p: /usr/lib/plzcg3 0x4dc6..0x58fe (PLZ/SYS), its data 0x6710..0x6a5e. !
+! List.p: /usr/lib/plzcg3 0x4dc6..0x58fe (PLZ/SYS), its data 0x6710..0x6a5e: the listing !
 
 list MODULE
+
+CONSTANT
+  TNONE := 0
+  MIMM := 1
+  SBYTE := 1
+  MREG := 2
+  TDATA := 2
+  MIR := 3
+  SWORD := 3
+  TEXT := 3
+  MDA := 4
+  TFRAME := 4
+  MX := 5
+  MBA := 6
+  TPROG := 6
+  MBX := 7
+  SLONG := 7
+  LULST := 8
+  IDIV := 9
+  MLAB := 9
+  IEXTS := %0A
+  MRA := %0A
+  MIMMS := %0B
+  MCC := %0C
+  MSX := %0D
+  ILDA := %0F
+  SQUAD := %0F
+  IMULT := %14
+  ICPIR := %26
+  ISJP := %27
+  ICASE := %28
+  ILDIR := %2B
+  ICPSIR := %2C
+  ISTMT := %2D
 
 TYPE
   PB ^BYTE
@@ -9,461 +43,464 @@ TYPE
   POPND ^OPND
   OPND RECORD [kind BYTE]
   PREGO ^REGO
-  REGO RECORD [kind BYTE b1 BYTE]
+  REGO RECORD [kind BYTE reg BYTE]
   PADRO ^ADRO
-  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+  ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
   PRXO ^RXO
-  RXO RECORD [kind BYTE b1 BYTE b2 BYTE]
-  INST RECORD [op BYTE b1 BYTE b2 BYTE next PINST w6 WORD prev PINST opnds ARRAY [4 POPND]]
+  RXO RECORD [kind BYTE base BYTE index BYTE]
+  INST RECORD [op BYTE size BYTE len BYTE next PINST none WORD prev PINST opnds ARRAY [4 POPND]]
 
 EXTERNAL
-  p0D36 PROCEDURE (BYTE BYTE)
-  p0D68 PROCEDURE (BYTE BYTE)
-  p0D94 PROCEDURE (BYTE WORD)
-  p0DE4 PROCEDURE (BYTE WORD)
-  p0E52 PROCEDURE (BYTE WORD BYTE)
-  p0ED6 PROCEDURE (BYTE WORD BYTE)
-  p0F78 PROCEDURE (BYTE PB)
-  p408E PROCEDURE (PB)
-  p4302 PROCEDURE (PINST) RETURNS (BYTE)
-  p432C PROCEDURE (PINST) RETURNS (BYTE)
-  p4358 PROCEDURE (PINST) RETURNS (BYTE)
-  p4384 PROCEDURE (PINST) RETURNS (PINST)
-  p43DC PROCEDURE (PINST BYTE) RETURNS (POPND)
-  p465E PROCEDURE (PADRO) RETURNS (BYTE)
-  p4688 PROCEDURE (PREGO) RETURNS (BYTE)
-  p470C PROCEDURE (PRXO) RETURNS (BYTE)
-  p4778 PROCEDURE (PADRO) RETURNS (BYTE WORD)
-  p48C4 PROCEDURE (PADRO) RETURNS (BYTE WORD)
-  p6A18 PROCEDURE (BYTE) RETURNS (BYTE)
+  putch PROCEDURE (BYTE BYTE)
+  blanks PROCEDURE (BYTE BYTE)
+  putdec PROCEDURE (BYTE WORD)
+  puthex PROCEDURE (BYTE WORD)
+  putdecw PROCEDURE (BYTE WORD BYTE)
+  puthexw PROCEDURE (BYTE WORD BYTE)
+  putstr PROCEDURE (BYTE PB)
+  badform PROCEDURE (PB)
+  instop PROCEDURE (PINST) RETURNS (BYTE)
+  instsize PROCEDURE (PINST) RETURNS (BYTE)
+  instlen PROCEDURE (PINST) RETURNS (BYTE)
+  nextinst PROCEDURE (PINST) RETURNS (PINST)
+  operand PROCEDURE (PINST BYTE) RETURNS (POPND)
+  opkind PROCEDURE (PADRO) RETURNS (BYTE)
+  opreg PROCEDURE (PREGO) RETURNS (BYTE)
+  opbase PROCEDURE (PRXO) RETURNS (BYTE)
+  oprel PROCEDURE (PADRO) RETURNS (BYTE WORD)
+  opabs PROCEDURE (PADRO) RETURNS (BYTE WORD)
+  opnds PROCEDURE (BYTE) RETURNS (BYTE)
   ctime PROCEDURE (PL) RETURNS (PB)
   time PROCEDURE (PL) RETURNS (LONG)
-  x01FC ARRAY [9 PB]
-  x0295 ARRAY [36 BYTE]
-  x03B3 BYTE
-  x03B4 BYTE
+  files ARRAY [9 PB]
+  version ARRAY [36 BYTE]
+  adrsize BYTE
+  idxsize BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]List.p%T1.1 11/05/81 12:42:25 - 87wega3.2c.%00'
-  x673F ARRAY [* BYTE] := 'ADD     AND     BIT     CALL    CLR     COM     CP      CP      '
-  y677F ARRAY [* BYTE] := 'DEC     DIV     EXTS    INC     JP      JR      LD      LDA     '
-  y67BF ARRAY [* BYTE] := 'LD      LD      LDK     LDM     MULT    NEG     NOP     OR      '
-  y67FF ARRAY [* BYTE] := 'POP     PUSH    PUSH    RET     SLA     SLL     SRA     SRL     '
-  y683F ARRAY [* BYTE] := 'ST      ST      STM     SUB     TEST    XOR     CPIR    SJP     '
-  y687F ARRAY [* BYTE] := 'CASE    LABEL   DJNZ    LDIR    CPSIR                           '
-  y68BF ARRAY [* BYTE] := '                        LDM     LDM     '
-  x68E7 ARRAY [* BYTE] := 'LABEL %00'
-  x68EE ARRAY [* BYTE] :=
+  ! 8 characters by the instruction (I...) !
+  mnemos ARRAY [* BYTE] := 'ADD     AND     BIT     CALL    CLR     COM     CP      CP      '
+  mnemo2 ARRAY [* BYTE] := 'DEC     DIV     EXTS    INC     JP      JR      LD      LDA     '
+  mnemo3 ARRAY [* BYTE] := 'LD      LD      LDK     LDM     MULT    NEG     NOP     OR      '
+  mnemo4 ARRAY [* BYTE] := 'POP     PUSH    PUSH    RET     SLA     SLL     SRA     SRL     '
+  mnemo5 ARRAY [* BYTE] := 'ST      ST      STM     SUB     TEST    XOR     CPIR    SJP     '
+  mnemo6 ARRAY [* BYTE] := 'CASE    LABEL   DJNZ    LDIR    CPSIR                           '
+  mnemo7 ARRAY [* BYTE] := '                        LDM     LDM     '
+  tlabel ARRAY [* BYTE] := 'LABEL %00'
+  ccnames ARRAY [* BYTE] :=
       'FALSE%00LT%00   LE%00   ULE%00  OV%00   MI%00   EQ%00   ULT%00  TRUE%00 GE%00   GT%00   UGT%00  NOV%00  PL%00   NE%00   UGE%00  '
-  x694E LONG
-  x6952 PB
-  x6954 ARRAY [* BYTE] := 'Symbolic Listing of file %00'
-  x696E ARRAY [* BYTE] := '%RGenerated on %00'
-  x697D ARRAY [* BYTE] := '%RProcedure %00'
-  x6989 ARRAY [3 BYTE] := [%0D %0D 0]
-  x698C ARRAY [* BYTE] := '%REnd of Listing%R%00%00'
+  now LONG
+  datetext PB
+  tlist ARRAY [* BYTE] := 'Symbolic Listing of file %00'
+  tgener ARRAY [* BYTE] := '%RGenerated on %00'
+  tproc ARRAY [* BYTE] := '%RProcedure %00'
+  tnl2 ARRAY [3 BYTE] := [%0D %0D 0]
+  tendl ARRAY [* BYTE] := '%REnd of Listing%R%00%00'
 
 INTERNAL
 
-  p4DC6 PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  nextsize PROCEDURE (size BYTE) RETURNS (r BYTE)
   ENTRY
-    IF a1
-    CASE 1 THEN
-      r := 3
-    CASE 3 THEN
-      r := 7
-    CASE 7 THEN
-      r := %0F
+    IF size
+    CASE SBYTE THEN
+      r := SWORD
+    CASE SWORD THEN
+      r := SLONG
+    CASE SLONG THEN
+      r := SQUAD
     FI
-  END p4DC6
+  END nextsize
 
-  p4E0A PROCEDURE (a1 PINST, a2 BYTE) RETURNS (r BYTE)
+  ! The size an operand is printed with: DIV, EXTS, MULT, the searches and LDA have two. !
+  opndsize PROCEDURE (i PINST, k BYTE) RETURNS (size BYTE)
   ENTRY
-    r := p432C(a1)
-    IF p4302(a1)
-    CASE 9 %0A %14 THEN
-      IF a2 = 1 THEN r := p4DC6(r) FI
-    CASE %26 %27 %2B %2C THEN
-      IF a2 = 3 THEN r := 3 FI
-    CASE %0F THEN
-      IF a2 = 1 THEN r := x03B3 FI
+    size := instsize(i)
+    IF instop(i)
+    CASE IDIV IEXTS IMULT THEN
+      IF k = 1 THEN size := nextsize(size) FI
+    CASE ICPIR ISJP ILDIR ICPSIR THEN
+      IF k = 3 THEN size := SWORD FI
+    CASE ILDA THEN
+      IF k = 1 THEN size := adrsize FI
     FI
-  END p4E0A
+  END opndsize
 
-  p4E80 PROCEDURE (a1 PINST)
+  lstop PROCEDURE (i PINST)
   LOCAL
-    v1 BYTE
-    v2 PB
+    n BYTE
+    p PB
   ENTRY
-    v1 := 0
-    v2 := #x673F[WORD p4302(a1) * 8]
+    n := 0
+    p := #mnemos[WORD instop(i) * 8]
     DO
-      IF v2^ = %20 THEN EXIT FI
-      p0D36(8, v2^)
-      v2 := INC v2
-      v1 += 1
+      IF p^ = %20 THEN EXIT FI
+      putch(LULST, p^)
+      p := INC p
+      n += 1
     OD
-    IF p432C(a1)
-    CASE 1 THEN
-      p0D36(8, %42)
-      v1 += 1
-    CASE 7 THEN
-      p0D36(8, %4C)
-      v1 += 1
+    IF instsize(i)
+    CASE SBYTE THEN
+      putch(LULST, 'B')
+      n += 1
+    CASE SLONG THEN
+      putch(LULST, 'L')
+      n += 1
     FI
-    p0D68(8, 7 - v1)
-  END p4E80
+    blanks(LULST, 7 - n)
+  END lstop
 
-  p4F2E PROCEDURE (a1 BYTE, a2 BYTE)
+  lstreg PROCEDURE (reg BYTE, size BYTE)
   ENTRY
-    p0D36(8, %52)
-    IF a2
-    CASE 1 THEN
-      IF a1 < 8 THEN
-        p0D36(8, %48)
+    putch(LULST, 'R')
+    IF size
+    CASE SBYTE THEN
+      IF reg < 8 THEN
+        putch(LULST, 'H')
       ELSE
-        p0D36(8, %4C)
-        a1 := a1 - 8
+        putch(LULST, 'L')
+        reg := reg - 8
       FI
-    CASE 7 THEN
-      p0D36(8, %52)
-    CASE %0F THEN
-      p0D36(8, %51)
+    CASE SLONG THEN
+      putch(LULST, 'R')
+    CASE SQUAD THEN
+      putch(LULST, 'Q')
     FI
-    p0D94(8, WORD a1)
-  END p4F2E
+    putdec(LULST, WORD reg)
+  END lstreg
 
-  p4FBE PROCEDURE (a1 PADRO)
+  lstimm PROCEDURE (o PADRO)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 BYTE
-    v4 WORD
+    tag BYTE
+    n WORD
+    atag BYTE
+    val WORD
   ENTRY
-    p0D36(8, %23)
-    v1, v2 := p4778(a1)
-    IF v1
-    CASE 3 THEN
-      p0D36(8, %45)
-    CASE 2 THEN
-      p0D36(8, %47)
-    CASE 4 THEN
-      p0D36(8, %4C)
-    CASE 6 THEN
-      p0D36(8, %50)
+    putch(LULST, '#')
+    tag, n := oprel(o)
+    IF tag
+    CASE TEXT THEN
+      putch(LULST, 'E')
+    CASE TDATA THEN
+      putch(LULST, 'G')
+    CASE TFRAME THEN
+      putch(LULST, 'L')
+    CASE TPROG THEN
+      putch(LULST, 'P')
     FI
-    IF v1 <> 0 THEN
-      p0D36(8, %3A)
-      p0D94(8, v2)
+    IF tag <> TNONE THEN
+      putch(LULST, ':')
+      putdec(LULST, n)
     FI
-    v3, v4 := p48C4(a1)
-    IF v3 <> 0 THEN
-      IF v1 <> 0 THEN p0D36(8, %2B) FI
-      p0D94(8, v4)
+    atag, val := opabs(o)
+    IF atag <> TNONE THEN
+      IF tag <> TNONE THEN putch(LULST, '+') FI
+      putdec(LULST, val)
     FI
-  END p4FBE
+  END lstimm
 
-  p508C PROCEDURE (a1 PADRO)
+  lstdist PROCEDURE (o PADRO)
   LOCAL
-    v1 BYTE
-    v2 WORD
+    tag BYTE
+    n WORD
   ENTRY
-    v1, v2 := p48C4(a1)
-    IF v1 <> 0 THEN
-      IF SHORT_INTEGER v2 >= 0 THEN
-        p0D36(8, %2B)
-        p0D36(8, %25)
-        p0DE4(8, WORD (INTEGER (SHORT_INTEGER v2)))
+    tag, n := opabs(o)
+    IF tag <> TNONE THEN
+      IF SHORT_INTEGER n >= 0 THEN
+        putch(LULST, '+')
+        putch(LULST, %25)
+        puthex(LULST, WORD (INTEGER (SHORT_INTEGER n)))
       ELSE
-        p0D36(8, %2D)
-        p0D36(8, %25)
-        p0DE4(8, WORD (-(INTEGER (SHORT_INTEGER v2))))
+        putch(LULST, '-')
+        putch(LULST, %25)
+        puthex(LULST, WORD (-(INTEGER (SHORT_INTEGER n))))
       FI
     FI
-  END p508C
+  END lstdist
 
-  p510A PROCEDURE (a1 PADRO)
+  lstlabel PROCEDURE (o PADRO)
   LOCAL
-    v1 BYTE
-    v2 WORD
+    tag BYTE
+    n WORD
   ENTRY
-    v1, v2 := p48C4(a1)
-    IF v1 <> 0 THEN
-      p0F78(8, #x68E7[0])
-      p0D94(8, v2)
+    tag, n := opabs(o)
+    IF tag <> TNONE THEN
+      putstr(LULST, #tlabel[0])
+      putdec(LULST, n)
     FI
-  END p510A
+  END lstlabel
 
-  p5146 PROCEDURE (a1 PADRO)
+  lstcc PROCEDURE (o PADRO)
   LOCAL
-    v1 BYTE
-    v2 WORD
+    tag BYTE
+    n WORD
   ENTRY
-    v1, v2 := p48C4(a1)
-    IF v1 <> 0 ANDIF v2 < %10 THEN p0F78(8, #x68EE[v2 * 6]) FI
-  END p5146
+    tag, n := opabs(o)
+    IF tag <> TNONE ANDIF n < %10 THEN putstr(LULST, #ccnames[n * 6]) FI
+  END lstcc
 
-  p5180 PROCEDURE (a1 PADRO)
+  lstadr PROCEDURE (o PADRO)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 BYTE
-    v4 WORD
+    tag BYTE
+    n WORD
+    atag BYTE
+    val WORD
   ENTRY
-    v1, v2 := p4778(a1)
-    IF v1
-    CASE 3 THEN
-      p0D36(8, %45)
-    CASE 2 THEN
-      p0D36(8, %47)
-    CASE 4 THEN
-      p0D36(8, %4C)
-    CASE 6 THEN
-      p0D36(8, %50)
+    tag, n := oprel(o)
+    IF tag
+    CASE TEXT THEN
+      putch(LULST, 'E')
+    CASE TDATA THEN
+      putch(LULST, 'G')
+    CASE TFRAME THEN
+      putch(LULST, 'L')
+    CASE TPROG THEN
+      putch(LULST, 'P')
     FI
-    IF v1 <> 0 THEN
-      p0D36(8, %3A)
-      p0D94(8, v2)
+    IF tag <> TNONE THEN
+      putch(LULST, ':')
+      putdec(LULST, n)
     FI
-    v3, v4 := p48C4(a1)
-    IF v3 <> 0 THEN
-      IF v1 <> 0 THEN p0D36(8, %2B) FI
-      p0D94(8, v4)
+    atag, val := opabs(o)
+    IF atag <> TNONE THEN
+      IF tag <> TNONE THEN putch(LULST, '+') FI
+      putdec(LULST, val)
     FI
-  END p5180
+  END lstadr
 
-  p5242 PROCEDURE (a1 PREGO, a2 BYTE)
+  lstr PROCEDURE (o PREGO, size BYTE)
   ENTRY
-    p4F2E(p4688(a1), a2)
-  END p5242
+    lstreg(opreg(o), size)
+  END lstr
 
-  p5264 PROCEDURE (a1 PREGO)
+  lstir PROCEDURE (o PREGO)
   ENTRY
-    p0D36(8, %40)
-    p4F2E(p4688(a1), x03B3)
-  END p5264
+    putch(LULST, '@')
+    lstreg(opreg(o), adrsize)
+  END lstir
 
-  p5290 PROCEDURE (a1 PADRO)
+  lstx PROCEDURE (o PADRO)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 BYTE
-    v4 WORD
+    tag BYTE
+    n WORD
+    atag BYTE
+    val WORD
   ENTRY
-    v1, v2 := p4778(a1)
-    IF v1
-    CASE 3 THEN
-      p0D36(8, %45)
-    CASE 2 THEN
-      p0D36(8, %47)
-    CASE 4 THEN
-      p0D36(8, %4C)
-    CASE 6 THEN
-      p0D36(8, %50)
+    tag, n := oprel(o)
+    IF tag
+    CASE TEXT THEN
+      putch(LULST, 'E')
+    CASE TDATA THEN
+      putch(LULST, 'G')
+    CASE TFRAME THEN
+      putch(LULST, 'L')
+    CASE TPROG THEN
+      putch(LULST, 'P')
     FI
-    IF v1 <> 0 THEN
-      p0D36(8, %3A)
-      p0D94(8, v2)
+    IF tag <> TNONE THEN
+      putch(LULST, ':')
+      putdec(LULST, n)
     FI
-    v3, v4 := p48C4(a1)
-    IF v3 <> 0 THEN
-      IF v1 <> 0 THEN p0D36(8, %2B) FI
-      p0D94(8, v4)
+    atag, val := opabs(o)
+    IF atag <> TNONE THEN
+      IF tag <> TNONE THEN putch(LULST, '+') FI
+      putdec(LULST, val)
     FI
-    p0D36(8, %28)
-    p4F2E(p4688(PREGO a1), x03B4)
-    p0D36(8, %29)
-  END p5290
+    putch(LULST, '(')
+    lstreg(opreg(PREGO o), idxsize)
+    putch(LULST, ')')
+  END lstx
 
-  p537C PROCEDURE (a1 PADRO)
+  ! A short address: in bars. !
+  lstsx PROCEDURE (o PADRO)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 BYTE
-    v4 WORD
+    tag BYTE
+    n WORD
+    atag BYTE
+    val WORD
   ENTRY
-    v1, v2 := p4778(a1)
-    p0D36(8, %7C)
-    IF v1
-    CASE 3 THEN
-      p0D36(8, %45)
-    CASE 2 THEN
-      p0D36(8, %47)
-    CASE 4 THEN
-      p0D36(8, %4C)
-    CASE 6 THEN
-      p0D36(8, %50)
+    tag, n := oprel(o)
+    putch(LULST, '|')
+    IF tag
+    CASE TEXT THEN
+      putch(LULST, 'E')
+    CASE TDATA THEN
+      putch(LULST, 'G')
+    CASE TFRAME THEN
+      putch(LULST, 'L')
+    CASE TPROG THEN
+      putch(LULST, 'P')
     FI
-    IF v1 <> 0 THEN
-      p0D36(8, %3A)
-      p0D94(8, v2)
+    IF tag <> TNONE THEN
+      putch(LULST, ':')
+      putdec(LULST, n)
     FI
-    v3, v4 := p48C4(a1)
-    IF v3 <> 0 THEN
-      IF v1 <> 0 THEN p0D36(8, %2B) FI
-      p0D94(8, v4)
+    atag, val := opabs(o)
+    IF atag <> TNONE THEN
+      IF tag <> TNONE THEN putch(LULST, '+') FI
+      putdec(LULST, val)
     FI
-    p0D36(8, %7C)
-    p0D36(8, %28)
-    p4F2E(p4688(PREGO a1), x03B4)
-    p0D36(8, %29)
-  END p537C
+    putch(LULST, '|')
+    putch(LULST, '(')
+    lstreg(opreg(PREGO o), idxsize)
+    putch(LULST, ')')
+  END lstsx
 
-  p5484 PROCEDURE (a1 PRXO)
+  lstba PROCEDURE (o PRXO)
   LOCAL
-    v1 BYTE
-    v2 WORD
-    v3 BYTE
-    v4 WORD
+    tag BYTE
+    n WORD
+    atag BYTE
+    val WORD
   ENTRY
-    p4F2E(p470C(a1), x03B3)
-    p0D36(8, %28)
-    v1, v2 := p4778(PADRO a1)
-    IF v1
-    CASE 3 THEN
-      p0D36(8, %45)
-    CASE 2 THEN
-      p0D36(8, %47)
-    CASE 4 THEN
-      p0D36(8, %4C)
-    CASE 6 THEN
-      p0D36(8, %50)
+    lstreg(opbase(o), adrsize)
+    putch(LULST, '(')
+    tag, n := oprel(PADRO o)
+    IF tag
+    CASE TEXT THEN
+      putch(LULST, 'E')
+    CASE TDATA THEN
+      putch(LULST, 'G')
+    CASE TFRAME THEN
+      putch(LULST, 'L')
+    CASE TPROG THEN
+      putch(LULST, 'P')
     FI
-    IF v1 <> 0 THEN
-      p0D36(8, %3A)
-      p0D94(8, v2)
+    IF tag <> TNONE THEN
+      putch(LULST, ':')
+      putdec(LULST, n)
     FI
-    v3, v4 := p48C4(PADRO a1)
-    IF v3 <> 0 THEN
-      IF v1 <> 0 THEN p0D36(8, %2B) FI
-      p0D94(8, v4)
+    atag, val := opabs(PADRO o)
+    IF atag <> TNONE THEN
+      IF tag <> TNONE THEN putch(LULST, '+') FI
+      putdec(LULST, val)
     FI
-    p0D36(8, %29)
-  END p5484
+    putch(LULST, ')')
+  END lstba
 
-  p5570 PROCEDURE (a1 PRXO)
+  lstbx PROCEDURE (o PRXO)
   ENTRY
-    p4F2E(p470C(a1), x03B3)
-    p0D36(8, %28)
-    p4F2E(p4688(PREGO a1), x03B4)
-    p0D36(8, %29)
-  END p5570
+    lstreg(opbase(o), adrsize)
+    putch(LULST, '(')
+    lstreg(opreg(PREGO o), idxsize)
+    putch(LULST, ')')
+  END lstbx
 
-  p55BA PROCEDURE (a1 PREGO, a2 BYTE)
+  lstopnd PROCEDURE (o PREGO, size BYTE)
   ENTRY
-    IF p465E(PADRO a1)
-    CASE 2 THEN
-      p5242(a1, a2)
-    CASE 1 THEN
-      p4FBE(PADRO a1)
-    CASE %0B THEN
-      p4FBE(PADRO a1)
-    CASE %0C THEN
-      p5146(PADRO a1)
-    CASE 4 THEN
-      p5180(PADRO a1)
-    CASE 5 THEN
-      p5290(PADRO a1)
-    CASE %0D THEN
-      p537C(PADRO a1)
-    CASE 3 THEN
-      p5264(a1)
-    CASE 6 THEN
-      p5484(PRXO a1)
-    CASE 7 THEN
-      p5570(PRXO a1)
-    CASE %0A THEN
-      p508C(PADRO a1)
-    CASE 9 THEN
-      p510A(PADRO a1)
+    IF opkind(PADRO o)
+    CASE MREG THEN
+      lstr(o, size)
+    CASE MIMM THEN
+      lstimm(PADRO o)
+    CASE MIMMS THEN
+      lstimm(PADRO o)
+    CASE MCC THEN
+      lstcc(PADRO o)
+    CASE MDA THEN
+      lstadr(PADRO o)
+    CASE MX THEN
+      lstx(PADRO o)
+    CASE MSX THEN
+      lstsx(PADRO o)
+    CASE MIR THEN
+      lstir(o)
+    CASE MBA THEN
+      lstba(PRXO o)
+    CASE MBX THEN
+      lstbx(PRXO o)
+    CASE MRA THEN
+      lstdist(PADRO o)
+    CASE MLAB THEN
+      lstlabel(PADRO o)
     FI
-  END p55BA
+  END lstopnd
 
 GLOBAL
 
-  p5662 PROCEDURE (a1 PINST, a2 WORD)
+  lstproc PROCEDURE (i PINST, adr WORD)
   LOCAL
     u1 WORD
-    v2 BYTE
-    v3 POPND
-    v4 WORD
-    v5 BYTE
+    k BYTE
+    o POPND
+    stmt WORD
+    new BYTE
   ENTRY
-    v4 := 0
-    v5 := 0
+    stmt := 0
+    new := 0
     DO
-      IF a1 = NIL THEN EXIT FI
-      IF p4302(a1)
-      CASE %2D THEN
-        v4 += 1
-        v5 := 1
-      CASE %28 THEN
+      IF i = NIL THEN EXIT FI
+      IF instop(i)
+      CASE ISTMT THEN
+        stmt += 1
+        new := 1
+      CASE ICASE THEN
       ELSE
-        p0D68(8, 3)
-        p0ED6(8, a2, 5)
-        p0D68(8, 1)
-        IF p4358(a1) = 0 THEN
-          p0D68(8, 2)
+        blanks(LULST, 3)
+        puthexw(LULST, adr, 5)
+        blanks(LULST, 1)
+        IF instlen(i) = 0 THEN
+          blanks(LULST, 2)
         ELSE
-          p0ED6(8, WORD p4358(a1), 2)
+          puthexw(LULST, WORD instlen(i), 2)
         FI
-        IF v5 = 1 THEN
-          p0E52(8, v4, 4)
-          v5 := 0
+        IF new = 1 THEN
+          putdecw(LULST, stmt, 4)
+          new := 0
         ELSE
-          p0D68(8, 4)
+          blanks(LULST, 4)
         FI
-        p0D68(8, 3)
-        p4E80(a1)
-        v2 := 1
+        blanks(LULST, 3)
+        lstop(i)
+        k := 1
         DO
-          IF p6A18(p4302(a1)) < v2 THEN EXIT FI
-          IF v2 > 1 THEN p0D36(8, %2C) FI
-          v3 := p43DC(a1, v2)
-          p55BA(PREGO v3, p4E0A(a1, v2))
-          v2 += 1
+          IF opnds(instop(i)) < k THEN EXIT FI
+          IF k > 1 THEN putch(LULST, ',') FI
+          o := operand(i, k)
+          lstopnd(PREGO o, opndsize(i, k))
+          k += 1
         OD
-        p0D36(8, %0D)
+        putch(LULST, %0D)
       FI
-      a2 += WORD p4358(a1)
-      a1 := p4384(a1)
+      adr += WORD instlen(i)
+      i := nextinst(i)
     OD
-  END p5662
+  END lstproc
 
-  p57E4 PROCEDURE
+  lsthead PROCEDURE
   LOCAL
-    v1 PB
+    p PB
   ENTRY
-    p0F78(8, #x0295[0])
-    p0F78(8, #x6954[0])
-    v1 := x01FC[5]
+    putstr(LULST, #version[0])
+    putstr(LULST, #tlist[0])
+    p := files[5]
     DO
-      IF v1^ = 0 ORIF v1^ = %20 THEN EXIT FI
-      p0D36(8, v1^)
-      v1 := INC v1
+      IF p^ = 0 ORIF p^ = %20 THEN EXIT FI
+      putch(LULST, p^)
+      p := INC p
     OD
-    p0F78(8, #x696E[0])
-    x694E := time(NIL)
-    x6952 := ctime(#x694E)
-    p0F78(8, x6952)
-    p0D36(8, %0D)
-  END p57E4
+    putstr(LULST, #tgener[0])
+    now := time(NIL)
+    datetext := ctime(#now)
+    putstr(LULST, datetext)
+    putch(LULST, %0D)
+  END lsthead
 
-  p5880 PROCEDURE (a1 BYTE)
+  lstpname PROCEDURE (k BYTE)
   ENTRY
-    p0F78(8, #x697D[0])
-    p0D94(8, WORD a1)
-    p0F78(8, #x6989[0])
-  END p5880
+    putstr(LULST, #tproc[0])
+    putdec(LULST, WORD k)
+    putstr(LULST, #tnl2[0])
+  END lstpname
 
-  p58B6 PROCEDURE
+  lstend PROCEDURE
   ENTRY
-    p0F78(8, #x698C[0])
-  END p58B6
+    putstr(LULST, #tendl[0])
+  END lstend
 
-  p58CE PROCEDURE (a1 WORD, a2 WORD, a3 PB)
+  checkmax PROCEDURE (n WORD, max WORD, text PB)
   ENTRY
-    IF a1 > a2 THEN p408E(a3) FI
-  END p58CE
+    IF n > max THEN badform(text) FI
+  END checkmax
 
 END list

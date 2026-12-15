@@ -1,199 +1,219 @@
-! Augment.p: /usr/lib/plzcg2 0x2f46..0x3472 (PLZ/SYS), its data 0x61ea..0x62e6. !
+! Augment.p: /usr/lib/plzcg2 0x2f46..0x3472 (PLZ/SYS), its data 0x61ea..0x62e6: the registers of an operand; the
+  registers saved around a call !
 
 augment MODULE
+
+CONSTANT
+  WREG := 0
+  LUTTY := 2
+  MREG := 2
+  MIR := 3
+  SWORD := 3
+  MX := 5
+  MBA := 6
+  MBX := 7
+  SLONG := 7
+  IPOP := %18
+  IPUSH := %19
+  RHIHALF := %30
+  RLOHALF := %40
 
 TYPE
   PB ^BYTE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
 
 EXTERNAL
-  p0A68 PROCEDURE (BYTE)
-  p0F78 PROCEDURE (BYTE PB)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5AEE PROCEDURE (PDESC) RETURNS (BYTE)
-  p5C06 PROCEDURE (PDESC) RETURNS (WORD)
-  p5C5E PROCEDURE (PDESC) RETURNS (WORD)
-  p5CB6 PROCEDURE (PDESC) RETURNS (WORD)
-  p5ECE PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pE066 PROCEDURE
-  pE0CE PROCEDURE RETURNS (BYTE)
-  pE352 PROCEDURE (WORD) RETURNS (BYTE)
-  pE3A6 PROCEDURE (WORD BYTE)
-  pE50C PROCEDURE (WORD BYTE) RETURNS (WORD)
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pEF60 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEF8C PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFB8 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFE4 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pF1A8 PROCEDURE (INTEGER)
-  x03B2 BYTE
-  x03D0 BYTE
-  d6682 DESC
+  puttb PROCEDURE (BYTE)
+  putstr PROCEDURE (BYTE PB)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  dmode PROCEDURE (PDESC) RETURNS (BYTE)
+  dbase PROCEDURE (PDESC) RETURNS (WORD)
+  dreg PROCEDURE (PDESC) RETURNS (WORD)
+  dindex PROCEDURE (PDESC) RETURNS (WORD)
+  setreg PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  newregs PROCEDURE
+  noregs PROCEDURE RETURNS (BYTE)
+  isfreereg PROCEDURE (WORD) RETURNS (BYTE)
+  usereg PROCEDURE (WORD BYTE)
+  related PROCEDURE (WORD BYTE) RETURNS (WORD)
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  ssize PROCEDURE (PSPEC) RETURNS (BYTE)
+  smin PROCEDURE (PSPEC) RETURNS (BYTE)
+  sbyter PROCEDURE (PSPEC) RETURNS (BYTE)
+  snot0 PROCEDURE (PSPEC) RETURNS (BYTE)
+  adddepth PROCEDURE (INTEGER)
+  segment BYTE
+  optdebug BYTE
+  dstack DESC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Augment.p%T1.1 11/05/81 12:05:07 - 87wega3.2c.%00'
-  x621C ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
-  x6232 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
-  x6248 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
-  x625E ARRAY [* BYTE] := 'RestorePair calls DescC%R%00'
-  x6277 ARRAY [* BYTE] := 'RestorePair calls DescC%R%00'
-  x6290 ARRAY [* BYTE] := 'RestorePair calls DescC%R%00%00'
+  tsave1 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
+  tsave2 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
+  tsave3 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
+  trest1 ARRAY [* BYTE] := 'RestorePair calls DescC%R%00'
+  trest2 ARRAY [* BYTE] := 'RestorePair calls DescC%R%00'
+  trest3 ARRAY [* BYTE] := 'RestorePair calls DescC%R%00%00'
 
 GLOBAL
 
-  p2F46 PROCEDURE
+  putend PROCEDURE
   ENTRY
-    p0A68(%FD)
-  END p2F46
+    puttb(%FD)
+  END putend
 
-  p2F5A PROCEDURE
+  putstart PROCEDURE
   ENTRY
-    p0A68(x03B2)
-  END p2F5A
+    puttb(segment)
+  END putstart
 
-  p2F6E PROCEDURE (a1 PDESC)
+  ! The registers of o are taken. !
+  usedesc PROCEDURE (o PDESC)
   ENTRY
-    IF a1 <> NIL THEN
-      IF p5AEE(a1)
-      CASE 2 THEN
-        pE3A6(p5C5E(a1), 0)
+    IF o <> NIL THEN
+      IF dmode(o)
+      CASE MREG THEN
+        usereg(dreg(o), 0)
       FI
-      IF p5AEE(a1)
-      CASE 5 7 THEN
-        pE3A6(p5CB6(a1), 0)
+      IF dmode(o)
+      CASE MX MBX THEN
+        usereg(dindex(o), 0)
       FI
-      IF p5AEE(a1)
-      CASE 3 6 7 THEN
-        pE3A6(p5C06(a1), 0)
+      IF dmode(o)
+      CASE MIR MBA MBX THEN
+        usereg(dbase(o), 0)
       FI
     FI
-  END p2F6E
+  END usedesc
 
 INTERNAL
 
-  p300E PROCEDURE (a1 WORD)
+  ! PUSH of those in use. !
+  savepair PROCEDURE (r WORD)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 PDESC
+    hi WORD
+    lo WORD
+    o PDESC
   ENTRY
-    v1 := pE50C(a1, %30)
-    v2 := pE50C(a1, %40)
-    IF pE352(v1) + pE352(v2) * 2
+    hi := related(r, RHIHALF)
+    lo := related(r, RLOHALF)
+    IF isfreereg(hi) + isfreereg(lo) * 2
     CASE 0 THEN
-      IF x03D0 = 1 THEN p0F78(2, #x621C[0]) FI
-      v3 := p6130(2, 7)
-      p5ECE(v3, a1)
-      p2D52(%19, 7, #d6682, v3)
-      pF1A8(4)
+      IF optdebug = 1 THEN putstr(LUTTY, #tsave1[0]) FI
+      o := newdesc(MREG, SLONG)
+      setreg(o, r)
+      gen2(IPUSH, SLONG, #dstack, o)
+      adddepth(4)
     CASE 1 THEN
-      IF x03D0 = 1 THEN p0F78(2, #x6232[0]) FI
-      v3 := p6130(2, 3)
-      p5ECE(v3, v2)
-      p2D52(%19, 3, #d6682, v3)
-      pF1A8(2)
+      IF optdebug = 1 THEN putstr(LUTTY, #tsave2[0]) FI
+      o := newdesc(MREG, SWORD)
+      setreg(o, lo)
+      gen2(IPUSH, SWORD, #dstack, o)
+      adddepth(2)
     CASE 2 THEN
-      IF x03D0 = 1 THEN p0F78(2, #x6248[0]) FI
-      v3 := p6130(2, 3)
-      p5ECE(v3, v1)
-      p2D52(%19, 3, #d6682, v3)
-      pF1A8(2)
+      IF optdebug = 1 THEN putstr(LUTTY, #tsave3[0]) FI
+      o := newdesc(MREG, SWORD)
+      setreg(o, hi)
+      gen2(IPUSH, SWORD, #dstack, o)
+      adddepth(2)
     CASE 3 THEN
-      v3 := NIL
+      o := NIL
     FI
-    p61CA(v3)
-  END p300E
+    freedesc(o)
+  END savepair
 
-  p3164 PROCEDURE (a1 WORD)
+  restpair PROCEDURE (r WORD)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 PDESC
+    hi WORD
+    lo WORD
+    o PDESC
   ENTRY
-    v1 := pE50C(a1, %30)
-    v2 := pE50C(a1, %40)
-    IF pE352(v1) + pE352(v2) * 2
+    hi := related(r, RHIHALF)
+    lo := related(r, RLOHALF)
+    IF isfreereg(hi) + isfreereg(lo) * 2
     CASE 0 THEN
-      IF x03D0 = 1 THEN p0F78(2, #x625E[0]) FI
-      v3 := p6130(2, 7)
-      p5ECE(v3, a1)
-      p2D52(%18, 7, v3, #d6682)
-      pF1A8(-4)
+      IF optdebug = 1 THEN putstr(LUTTY, #trest1[0]) FI
+      o := newdesc(MREG, SLONG)
+      setreg(o, r)
+      gen2(IPOP, SLONG, o, #dstack)
+      adddepth(-4)
     CASE 1 THEN
-      IF x03D0 = 1 THEN p0F78(2, #x6277[0]) FI
-      v3 := p6130(2, 3)
-      p5ECE(v3, v2)
-      p2D52(%18, 3, v3, #d6682)
-      pF1A8(-2)
+      IF optdebug = 1 THEN putstr(LUTTY, #trest2[0]) FI
+      o := newdesc(MREG, SWORD)
+      setreg(o, lo)
+      gen2(IPOP, SWORD, o, #dstack)
+      adddepth(-2)
     CASE 2 THEN
-      IF x03D0 = 1 THEN p0F78(2, #x6290[0]) FI
-      v3 := p6130(2, 3)
-      p5ECE(v3, v1)
-      p2D52(%18, 3, v3, #d6682)
-      pF1A8(-2)
+      IF optdebug = 1 THEN putstr(LUTTY, #trest3[0]) FI
+      o := newdesc(MREG, SWORD)
+      setreg(o, hi)
+      gen2(IPOP, SWORD, o, #dstack)
+      adddepth(-2)
     CASE 3 THEN
-      v3 := NIL
+      o := NIL
     FI
-    p61CA(v3)
-  END p3164
+    freedesc(o)
+  END restpair
 
 GLOBAL
 
-  p32C0 PROCEDURE
+  ! R0 .. R11 in use onto the stack. !
+  saveregs PROCEDURE
   LOCAL
-    v1 WORD
+    r WORD
   ENTRY
-    v1 := 8
+    r := 8
     DO
-      IF pE352(v1) = 0 THEN
-        p300E(pE50C(v1, %30))
-        p300E(pE50C(v1, %40))
+      IF isfreereg(r) = 0 THEN
+        savepair(related(r, RHIHALF))
+        savepair(related(r, RLOHALF))
       FI
-      IF v1 = %0208 THEN EXIT FI
-      v1 += %0100
+      IF r = %0208 THEN EXIT FI
+      r += %0100
     OD
-    IF x03B2 = 0 THEN p300E(pE50C(%0308, %30)) FI
-    pE066
-  END p32C0
+    IF segment = 0 THEN savepair(related(%0308, RHIHALF)) FI
+    newregs
+  END saveregs
 
-  p3344 PROCEDURE (a1 PSPEC, a2 PDESC) RETURNS (r PDESC)
+  ! The result o of the call out of the way, the registers back. !
+  restregs PROCEDURE (s PSPEC, o PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
-    v2 PSPEC
+    g WORD
+    s2 PSPEC
   ENTRY
-    pE044
-    IF pE0CE = 1 THEN
-      r := a2
+    popregs
+    IF noregs = 1 THEN
+      r := o
     ELSE
-      v2 := pEE1A(0, pEF60(a1), pEF8C(a1), pEFB8(a1), pEFE4(a1))
-      IF p5AEE(a2) <> 2 THEN
-        pDFAC
-        r := p569E(a2, v2)
-        pE044
+      s2 := newspec(WREG, ssize(s), smin(s), sbyter(s), snot0(s))
+      IF dmode(o) <> MREG THEN
+        pushregs
+        r := coerce(o, s2)
+        popregs
       ELSE
-        r := a2
+        r := o
       FI
-      IF x03B2 = 0 THEN p3164(pE50C(%0308, %30)) FI
-      v1 := %0208
+      IF segment = 0 THEN restpair(related(%0308, RHIHALF)) FI
+      g := %0208
       DO
-        IF pE352(v1) = 0 THEN
-          p3164(pE50C(v1, %40))
-          p3164(pE50C(v1, %30))
+        IF isfreereg(g) = 0 THEN
+          restpair(related(g, RLOHALF))
+          restpair(related(g, RHIHALF))
         FI
-        IF v1 = 8 THEN EXIT FI
-        v1 -= %0100
+        IF g = 8 THEN EXIT FI
+        g -= %0100
       OD
-      pEEF2(v2)
+      freespec(s2)
     FI
-  END p3344
+  END restregs
 
 END augment

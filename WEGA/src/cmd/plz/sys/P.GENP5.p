@@ -3,6 +3,9 @@
 
 genp5 MODULE
 
+CONSTANT
+  QRET := %54
+
 TYPE
   PB ^BYTE
 
@@ -309,7 +312,7 @@ GLOBAL
     IF n = 0 THEN
       store_opc(%34, 0)
     ELSE
-      store_ext(0, %54, %34, n)
+      store_ext(0, QRET, %34, n)
       putzn(n)
     FI
   END endproc

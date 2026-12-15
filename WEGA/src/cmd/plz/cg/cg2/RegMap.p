@@ -1,292 +1,302 @@
-! RegMap.p: /usr/lib/plzcg2 0xdfac..0xe6c2 (PLZ/SYS), its data 0x9c50..0x9d8a. !
+! RegMap.p: /usr/lib/plzcg2 0xdfac..0xe6c2 (PLZ/SYS), its data 0x9c50..0x9d8a: the registers in use; a register code
+  has the group (0: R0 .. R3) in its upper and the place in the group in its lower byte !
 
 regmap MODULE
+
+CONSTANT
+  SBYTE := 1
+  SWORD := 3
+  SLONG := 7
+  SQUAD := %0F
 
 TYPE
   RMAP ARRAY [4 BYTE]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  x03B2 BYTE
-  x03DC ARRAY [256 BYTE]
-  x04DC BYTE
+  fatal PROCEDURE (BYTE)
+  segment BYTE
+  regsused ARRAY [256 BYTE]
+  procno BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]RegMap.p%T1.1 11/05/81 12:17:56 - 87wega3.2c.%00'
-  x9C81 ARRAY [21 RMAP]
-  x9CD5 BYTE
-  x9CD6 RMAP
-  x9CDA ARRAY [16 BYTE] := [0 2 3 1 %0F 8 %0C 4 %FF %20 %30 %10 %F0 %80 %C0 %40]
-  x9CEA ARRAY [80 BYTE] := [0 3 0 0 0 7 2 0 0 %0B 0 0 4 %0F %0A 0 0 0 6 1 %0C 0 0 5 0 0 %0E 9 0 0 0 %0D 0 2 4 2 8 6 4
-      6 0 %0A %0C %0A 8 %0E %0C %0E 0 0 3 0 2 0 7 0 4 0 %0B 0 %0A 0 %0F 0 0 0 1 0 6 0 5 0 %0C 0 9 0 %0E 0 %0D 0]
-  x9D3A ARRAY [16 BYTE] := [0 1 3 1 7 1 3 1 %0F 1 3 1 7 1 3 1]
-  x9D4A ARRAY [16 BYTE] := [0 8 0 0 0 9 1 1 0 %0A 2 2 2 %0B 3 ...]
-  x9D5A ARRAY [16 WORD] := [0 %0202 0 2 0 %0206 0 6 0 %020A 0 %0A 0 %020E 0 %0E]
+  taken ARRAY [21 RMAP]  ! the registers in use: a byte for each group of four, a stack of 21 levels !
+  level BYTE
+  noted RMAP  ! the registers with a note (RegNote.p) !
+  ! the bits by the register code (the lower byte): 1, 3 ... RLn, RHn, 2 Rn, 4 RRn, 8 RQn !
+  regbits ARRAY [16 BYTE] := [0 2 3 1 %0F 8 %0C 4 %FF %20 %30 %10 %F0 %80 %C0 %40]
+  ! other registers of a code: by RHIGH .. RLOHALF !
+  regrel ARRAY [80 BYTE] := [0 3 0 0 0 7 2 0 0 %0B 0 0 4 %0F %0A 0 0 0 6 1 %0C 0 0 5 0 0 %0E 9 0 0 0 %0D 0 2 4 2 8 6
+      4 6 0 %0A %0C %0A 8 %0E %0C %0E 0 0 3 0 2 0 7 0 4 0 %0B 0 %0A 0 %0F 0 0 0 1 0 6 0 5 0 %0C 0 9 0 %0E 0 %0D 0]
+  regsizes ARRAY [16 BYTE] := [0 1 3 1 7 1 3 1 %0F 1 3 1 7 1 3 1]
+  regnums ARRAY [16 BYTE] := [0 8 0 0 0 9 1 1 0 %0A 2 2 2 %0B 3 ...]
+  bytetab ARRAY [16 WORD] := [0 %0202 0 2 0 %0206 0 6 0 %020A 0 %0A 0 %020E 0 %0E]
 
 GLOBAL
 
-  pDFAC PROCEDURE
+  pushregs PROCEDURE
   ENTRY
-    IF x9CD5 >= %14 THEN p13F6(%97) FI
-    x9CD5 += 1
-    x9C81[x9CD5][0] := x9C81[x9CD5 - 1][0]
-    x9C81[x9CD5][1] := x9C81[x9CD5 - 1][1]
-    x9C81[x9CD5][2] := x9C81[x9CD5 - 1][2]
-    x9C81[x9CD5][3] := x9C81[x9CD5 - 1][3]
-  END pDFAC
+    IF level >= %14 THEN fatal(151) FI
+    level += 1
+    taken[level][0] := taken[level - 1][0]
+    taken[level][1] := taken[level - 1][1]
+    taken[level][2] := taken[level - 1][2]
+    taken[level][3] := taken[level - 1][3]
+  END pushregs
 
-  pE044 PROCEDURE
+  popregs PROCEDURE
   ENTRY
-    IF x9CD5 > 0 THEN
-      x9CD5 -= 1
+    IF level > 0 THEN
+      level -= 1
     ELSE
-      p13F6(%98)
+      fatal(152)
     FI
-  END pE044
+  END popregs
 
-  pE066 PROCEDURE
+  newregs PROCEDURE
   ENTRY
-    IF x9CD5 >= %14 THEN p13F6(%97) FI
-    x9CD5 += 1
-    x9C81[x9CD5][0] := x9C81[0][0]
-    x9C81[x9CD5][1] := x9C81[0][1]
-    x9C81[x9CD5][2] := x9C81[0][2]
-    x9C81[x9CD5][3] := x9C81[0][3]
-  END pE066
+    IF level >= %14 THEN fatal(151) FI
+    level += 1
+    taken[level][0] := taken[0][0]
+    taken[level][1] := taken[0][1]
+    taken[level][2] := taken[0][2]
+    taken[level][3] := taken[0][3]
+  END newregs
 
-  pE0CE PROCEDURE RETURNS (r BYTE)
+  noregs PROCEDURE RETURNS (yes BYTE)
   ENTRY
-    IF x9C81[x9CD5][0] = x9C81[0][0] ANDIF x9C81[x9CD5][1] = x9C81[0][1] ANDIF
-        x9C81[x9CD5][2] = x9C81[0][2] ANDIF x9C81[x9CD5][3] = x9C81[0][3] THEN
-      r := 1
+    IF taken[level][0] = taken[0][0] ANDIF taken[level][1] = taken[0][1] ANDIF
+        taken[level][2] = taken[0][2] ANDIF taken[level][3] = taken[0][3] THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END pE0CE
+  END noregs
 
-  pE13E PROCEDURE
+  initregs PROCEDURE
   ENTRY
-    x9CD5 := 0
-    x9C81[0][0] := 0
-    x9C81[0][1] := 0
-    x9C81[0][2] := 0
-    IF x03B2 = 1 THEN
-      x9C81[0][3] := %0F - %10
+    level := 0
+    taken[0][0] := 0
+    taken[0][1] := 0
+    taken[0][2] := 0
+    IF segment = 1 THEN
+      taken[0][3] := %0F - %10
     ELSE
-      x9C81[0][3] := %30 + %C0
+      taken[0][3] := %30 + %C0
     FI
-    x9CD6[0] := 0
-    x9CD6[1] := 0
-    x9CD6[2] := 0
-    x9CD6[3] := 0
-  END pE13E
+    noted[0] := 0
+    noted[1] := 0
+    noted[2] := 0
+    noted[3] := 0
+  END initregs
 
-  pE19A PROCEDURE
+  clearnote PROCEDURE
   ENTRY
-    x9CD6[0] := 0
-    x9CD6[1] := 0
-    x9CD6[2] := 0
-    x9CD6[3] := 0
-  END pE19A
+    noted[0] := 0
+    noted[1] := 0
+    noted[2] := 0
+    noted[3] := 0
+  END clearnote
 
 INTERNAL
 
-  pE1BE PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE) RETURNS (r1 WORD, r2 WORD, r3 WORD, r4 BYTE)
+  regloop PROCEDURE (size BYTE, byter BYTE, not0 BYTE) RETURNS (first WORD, step WORD, grp WORD, mask BYTE)
   ENTRY
-    IF a1
-    CASE 1 THEN
-      r1 := %0F
-      r2 := 2
-    CASE 3 THEN
-      r1 := %0E
-      r2 := 4
-    CASE 7 THEN
-      r1 := %0C
-      r2 := 8
-    CASE %0F THEN
-      r1 := 8
-      r2 := 8
+    IF size
+    CASE SBYTE THEN
+      first := %0F
+      step := 2
+    CASE SWORD THEN
+      first := %0E
+      step := 4
+    CASE SLONG THEN
+      first := %0C
+      step := 8
+    CASE SQUAD THEN
+      first := 8
+      step := 8
     FI
-    IF a2 = 1 THEN
-      r3 := 1
+    IF byter = 1 THEN
+      grp := 1
     ELSE
-      r3 := 3
+      grp := 3
     FI
-    IF a3 = 1 THEN
-      r4 := 3
+    IF not0 = 1 THEN
+      mask := 3
     ELSE
-      r4 := 0
+      mask := 0
     FI
-  END pE1BE
+  END regloop
 
 GLOBAL
 
-  pE260 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE) RETURNS (r WORD)
+  ! A free register; the first time one without a note. !
+  findreg PROCEDURE (size BYTE, byter BYTE, not0 BYTE) RETURNS (reg WORD)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
-    v4 BYTE
-    v4b BYTE
-    v5 BYTE
+    first WORD
+    step WORD
+    grp WORD
+    mask BYTE
+    m BYTE
+    pass BYTE
   ENTRY
-    v5 := 1
+    pass := 1
     DO
-      v1, v2, v3, v4 := pE1BE(a1, a2, a3)
+      first, step, grp, mask := regloop(size, byter, not0)
       DO
-        r := v1
-        v4b := x9C81[x9CD5][v3]
-        IF v3 = 0 THEN v4b := v4b OR v4 FI
-        IF v5 = 1 THEN v4b := x9CD6[v3] OR v4b FI
+        reg := first
+        m := taken[level][grp]
+        IF grp = 0 THEN m := m OR mask FI
+        IF pass = 1 THEN m := noted[grp] OR m FI
         DO
-          IF INTEGER r <= 0 THEN EXIT FI
-          IF x9CDA[r] AND v4b = 0 THEN
-            r += v3 * %0100
+          IF INTEGER reg <= 0 THEN EXIT FI
+          IF regbits[reg] AND m = 0 THEN
+            reg += grp * %0100
             RETURN
           FI
-          r -= v2
+          reg -= step
         OD
-        IF v3 <= 0 THEN EXIT FI
-        v3 -= 1
+        IF grp <= 0 THEN EXIT FI
+        grp -= 1
       OD
-      IF v5 <> 1 THEN EXIT FI
-      v5 := 0
+      IF pass <> 1 THEN EXIT FI
+      pass := 0
     OD
-    r := 0
-  END pE260
+    reg := 0
+  END findreg
 
-  pE352 PROCEDURE (a1 WORD) RETURNS (r BYTE)
+  isfreereg PROCEDURE (reg WORD) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    grp BYTE
+    k BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    IF x9C81[x9CD5][v1] AND x9CDA[v1b] = 0 THEN
-      r := 1
+    grp := BYTE (reg / %0100)
+    k := BYTE reg
+    IF taken[level][grp] AND regbits[k] = 0 THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END pE352
+  END isfreereg
 
-  pE3A6 PROCEDURE (a1 WORD, a2 BYTE)
+  usereg PROCEDURE (reg WORD, outer BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    grp BYTE
+    k BYTE
+    n BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    v2 := x9CD5
-    IF a2 = 1 THEN v2 := v2 - 1 FI
-    x9C81[v2][v1] := x9C81[v2][v1] OR x9CDA[v1b]
-  END pE3A6
+    grp := BYTE (reg / %0100)
+    k := BYTE reg
+    n := level
+    IF outer = 1 THEN n := n - 1 FI
+    taken[n][grp] := taken[n][grp] OR regbits[k]
+  END usereg
 
-  pE416 PROCEDURE (a1 WORD)
+  markproc PROCEDURE (reg WORD)
   LOCAL
-    v1 BYTE
+    grp BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    IF v1 = 2 ORIF v1 = 3 THEN x03DC[x04DC] := 1 FI
-  END pE416
+    grp := BYTE (reg / %0100)
+    IF grp = 2 ORIF grp = 3 THEN regsused[procno] := 1 FI
+  END markproc
 
-  pE448 PROCEDURE (a1 WORD)
+  freereg PROCEDURE (reg WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    grp BYTE
+    k BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    x9C81[x9CD5][v1] := x9C81[x9CD5][v1] AND (NOT x9CDA[v1b])
-  END pE448
+    grp := BYTE (reg / %0100)
+    k := BYTE reg
+    taken[level][grp] := taken[level][grp] AND (NOT regbits[k])
+  END freereg
 
-  pE49C PROCEDURE (a1 WORD)
+  notereg PROCEDURE (reg WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    grp BYTE
+    k BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    x9CD6[v1] := x9CD6[v1] OR x9CDA[v1b]
-  END pE49C
+    grp := BYTE (reg / %0100)
+    k := BYTE reg
+    noted[grp] := noted[grp] OR regbits[k]
+  END notereg
 
-  pE4D2 PROCEDURE (a1 WORD)
+  unnote PROCEDURE (reg WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    grp BYTE
+    k BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    x9CD6[v1] := x9CD6[v1] AND (NOT x9CDA[v1b])
-  END pE4D2
+    grp := BYTE (reg / %0100)
+    k := BYTE reg
+    noted[grp] := noted[grp] AND (NOT regbits[k])
+  END unnote
 
-  pE50C PROCEDURE (a1 WORD, a2 BYTE) RETURNS (r WORD)
+  related PROCEDURE (reg WORD, rel BYTE) RETURNS (r WORD)
   LOCAL
-    v1 WORD
-    v2 BYTE
+    grp WORD
+    k BYTE
   ENTRY
-    v1 := a1 AND %FF00
-    v2 := BYTE a1
-    r := WORD x9CEA[v2 + a2]
-    IF r <> 0 THEN r += v1 FI
-  END pE50C
+    grp := reg AND %FF00
+    k := BYTE reg
+    r := WORD regrel[k + rel]
+    IF r <> 0 THEN r += grp FI
+  END related
 
-  pE560 PROCEDURE (a1 WORD) RETURNS (r BYTE)
+  regsize PROCEDURE (reg WORD) RETURNS (size BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    grp BYTE
+    k BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    r := x9D3A[v1b]
-  END pE560
+    grp := BYTE (reg / %0100)
+    k := BYTE reg
+    size := regsizes[k]
+  END regsize
 
-  pE592 PROCEDURE (a1 WORD) RETURNS (r BYTE)
+  regnum PROCEDURE (reg WORD) RETURNS (r BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    grp BYTE
+    k BYTE
   ENTRY
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE a1
-    r := x9D4A[v1b] + 4 * v1
-  END pE592
+    grp := BYTE (reg / %0100)
+    k := BYTE reg
+    r := regnums[k] + 4 * grp
+  END regnum
 
-  pE5D2 PROCEDURE (a1 WORD, a2 WORD) RETURNS (r BYTE)
+  sharebits PROCEDURE (r1 WORD, r2 WORD) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
-    v2b BYTE
+    g1 BYTE
+    g2 BYTE
+    k1 BYTE
+    k2 BYTE
   ENTRY
-    r := 0
-    v1 := BYTE (a1 / %0100)
-    v1b := BYTE (a2 / %0100)
-    IF v1 = v1b THEN
-      v2 := BYTE a1
-      v2b := BYTE a2
-      IF x9CDA[v2] AND x9CDA[v2b] <> 0 THEN r := 1 FI
+    yes := 0
+    g1 := BYTE (r1 / %0100)
+    g2 := BYTE (r2 / %0100)
+    IF g1 = g2 THEN
+      k1 := BYTE r1
+      k2 := BYTE r2
+      IF regbits[k1] AND regbits[k2] <> 0 THEN yes := 1 FI
     FI
-  END pE5D2
+  END sharebits
 
-  pE632 PROCEDURE (a1 WORD) RETURNS (r WORD)
+  bytereg PROCEDURE (n WORD) RETURNS (reg WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    k BYTE
+    grp BYTE
   ENTRY
-    v1 := BYTE a1
-    v1b := BYTE (a1 / %0100)
-    r := x9D5A[v1]
-    r += WORD v1b * %0100
-  END pE632
+    k := BYTE n
+    grp := BYTE (n / %0100)
+    reg := bytetab[k]
+    reg += WORD grp * %0100
+  END bytereg
 
-  pE682 PROCEDURE (a1 WORD) RETURNS (r BYTE)
+  ishigh PROCEDURE (reg WORD) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
+    k BYTE
   ENTRY
-    r := 0
-    v1 := BYTE a1
-    v1 -= v1 / 4 * 4
-    IF v1 = 3 THEN r := 1 FI
-  END pE682
+    yes := 0
+    k := BYTE reg
+    k -= k / 4 * 4
+    IF k = 3 THEN yes := 1 FI
+  END ishigh
 
 END regmap

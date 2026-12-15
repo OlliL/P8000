@@ -1,251 +1,266 @@
-! MachCode1.p: /usr/lib/plzcg3 0x58fe..0x633a (PLZ/SYS), its data 0x6a5e..0x6d04. !
+! MachCode1.p: /usr/lib/plzcg3 0x58fe..0x633a (PLZ/SYS), its data 0x6a5e..0x6d04: the words of an instruction by its
+  form !
 
 machcode1 MODULE
+
+CONSTANT
+  MIMM := 1
+  SBYTE := 1
+  MREG := 2
+  MIR := 3
+  MDA := 4
+  MX := 5
+  MBA := 6
+  MBX := 7
+  MSX := %0D
+  ISLA := %1C
+  ISLL := %1D
+  ISTMT := %2D
 
 TYPE
   PB ^BYTE
   POPND ^OPND
   OPND RECORD [kind BYTE]
   PREGO ^REGO
-  REGO RECORD [kind BYTE b1 BYTE]
+  REGO RECORD [kind BYTE reg BYTE]
   PADRO ^ADRO
-  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+  ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
 
 EXTERNAL
-  p408E PROCEDURE (PB)
-  p465E PROCEDURE (PADRO) RETURNS (BYTE)
-  p4688 PROCEDURE (PREGO) RETURNS (BYTE)
-  p4822 PROCEDURE (PADRO) RETURNS (WORD)
-  p496E PROCEDURE (PADRO) RETURNS (WORD)
-  p58CE PROCEDURE (WORD WORD PB)
-  p633A PROCEDURE (PREGO) RETURNS (WORD)
-  p63CA PROCEDURE (BYTE PREGO)
-  p6692 PROCEDURE (BYTE BYTE) RETURNS (BYTE WORD)
-  p6738 PROCEDURE (PREGO PB) RETURNS (WORD)
-  p67FE PROCEDURE (WORD)
+  badform PROCEDURE (PB)
+  opkind PROCEDURE (PADRO) RETURNS (BYTE)
+  opreg PROCEDURE (PREGO) RETURNS (BYTE)
+  oprelof PROCEDURE (PADRO) RETURNS (WORD)
+  opabsval PROCEDURE (PADRO) RETURNS (WORD)
+  checkmax PROCEDURE (WORD WORD PB)
+  regbits PROCEDURE (PREGO) RETURNS (WORD)
+  addrfin PROCEDURE (BYTE PREGO)
+  getbin PROCEDURE (BYTE BYTE) RETURNS (BYTE WORD)
+  modeof PROCEDURE (PREGO PB) RETURNS (WORD)
+  putcw PROCEDURE (WORD)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]MachCode1.p%T1.1 11/05/81 12:42:54 - 87wega3.2c.%00'
-  x6A92 ARRAY [* BYTE] := 'Fmt1:invalid mode%00'
-  x6AA4 ARRAY [* BYTE] := 'Fmt2:invalid mode%00'
-  x6AB6 ARRAY [* BYTE] := 'Fmt3:val>16%00'
-  x6AC2 ARRAY [* BYTE] := 'Fmt3:invalid mode%00'
-  x6AD4 ARRAY [* BYTE] := 'Fmt5: val>15%00'
-  x6AE1 ARRAY [* BYTE] := 'Fmt5:invalid mode%00'
-  x6AF3 ARRAY [* BYTE] := 'Fmt6:invalid mode%00'
-  x6B05 ARRAY [* BYTE] := 'Fmt7:invalid mode%00'
-  x6B17 ARRAY [* BYTE] := 'Fmt8:RA>256%00'
-  x6B23 ARRAY [* BYTE] := 'Fmt10:invalid mode%00'
-  x6B36 ARRAY [* BYTE] := 'Fmt11:invalid mode%00'
-  x6B49 ARRAY [* BYTE] := 'Fmt12:eek%00'
-  x6B53 ARRAY [* BYTE] := 'Fmt12:opr2 illegal mode%00'
-  x6B6B ARRAY [* BYTE] := 'FormCode:illegal instruction%00'
-  x6B88 ARRAY [* BYTE] := 'Fmt13:eek%00'
-  x6B92 ARRAY [* BYTE] := 'Fmt13:opr1 illegal mode%00'
-  x6BAA ARRAY [* BYTE] := 'Fmt14%00'
-  x6BB0 ARRAY [* BYTE] := 'Fmt24:Val>255%00'
-  x6BBE ARRAY [* BYTE] := 'Fmt17:Val>15%00'
-  x6BCB ARRAY [* BYTE] := 'Fmt18:bad mode%00'
-  x6BDA ARRAY [* BYTE] := 'Fmt19:bad mode%00'
-  x6BE9 ARRAY [* BYTE] := 'Fmt19:bad mode%00'
-  x6BF8 ARRAY [* BYTE] := 'Fmt20:bad mode%00'
-  x6C07 ARRAY [* BYTE] := 'Fmt24:bad mode%00'
-  x6C16 ARRAY [* BYTE] := 'Fmt24:Val>255%00'
-  x6C24 ARRAY [* BYTE] := 'FormCode:illegal instruction%00'
-  x6C41 ARRAY [* BYTE] := 'FormCode:illegal instruction%00'
+  tf1 ARRAY [* BYTE] := 'Fmt1:invalid mode%00'
+  tf2 ARRAY [* BYTE] := 'Fmt2:invalid mode%00'
+  tf3 ARRAY [* BYTE] := 'Fmt3:val>16%00'
+  tf3b ARRAY [* BYTE] := 'Fmt3:invalid mode%00'
+  tf5 ARRAY [* BYTE] := 'Fmt5: val>15%00'
+  tf5b ARRAY [* BYTE] := 'Fmt5:invalid mode%00'
+  tf6 ARRAY [* BYTE] := 'Fmt6:invalid mode%00'
+  tf7 ARRAY [* BYTE] := 'Fmt7:invalid mode%00'
+  tf8 ARRAY [* BYTE] := 'Fmt8:RA>256%00'
+  tf10 ARRAY [* BYTE] := 'Fmt10:invalid mode%00'
+  tf11 ARRAY [* BYTE] := 'Fmt11:invalid mode%00'
+  tf12 ARRAY [* BYTE] := 'Fmt12:eek%00'
+  tf12b ARRAY [* BYTE] := 'Fmt12:opr2 illegal mode%00'
+  tform1 ARRAY [* BYTE] := 'FormCode:illegal instruction%00'
+  tf13 ARRAY [* BYTE] := 'Fmt13:eek%00'
+  tf13b ARRAY [* BYTE] := 'Fmt13:opr1 illegal mode%00'
+  tf14 ARRAY [* BYTE] := 'Fmt14%00'
+  tf14b ARRAY [* BYTE] := 'Fmt24:Val>255%00'
+  tf17 ARRAY [* BYTE] := 'Fmt17:Val>15%00'
+  tf18 ARRAY [* BYTE] := 'Fmt18:bad mode%00'
+  tf19 ARRAY [* BYTE] := 'Fmt19:bad mode%00'
+  tf19b ARRAY [* BYTE] := 'Fmt19:bad mode%00'
+  tf20 ARRAY [* BYTE] := 'Fmt20:bad mode%00'
+  tf24 ARRAY [* BYTE] := 'Fmt24:bad mode%00'
+  tf24b ARRAY [* BYTE] := 'Fmt24:Val>255%00'
+  tform2 ARRAY [* BYTE] := 'FormCode:illegal instruction%00'
+  tform3 ARRAY [* BYTE] := 'FormCode:illegal instruction%00'
 
 GLOBAL
 
-  p58FE PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD, a5 PREGO, a6 PADRO, a7 POPND, a8 POPND)
+  forms1 PROCEDURE (op BYTE, form BYTE, size BYTE, code WORD, o1 PREGO, o2 PADRO, o3 POPND, o4 POPND)
   LOCAL
-    v1 BYTE
+    r BYTE
     u1 BYTE
-    v2 BYTE
-    v3 WORD
-    v4 WORD
+    f2 BYTE
+    n WORD
+    bits WORD
   ENTRY
-    IF a2
+    IF form
     CASE 1 THEN
-      v4 := p6738(PREGO a6, #x6A92[0])
-      p67FE(WORD p4688(a5) OR a4 OR p633A(PREGO a6) * %10 OR v4)
-      p63CA(a3, PREGO a6)
+      bits := modeof(PREGO o2, #tf1[0])
+      putcw(WORD opreg(o1) OR code OR regbits(PREGO o2) * %10 OR bits)
+      addrfin(size, PREGO o2)
     CASE 2 THEN
-      v4 := p6738(a5, #x6AA4[0])
-      p67FE(p633A(a5) * %10 OR a4 OR v4)
-      p63CA(a3, a5)
+      bits := modeof(o1, #tf2[0])
+      putcw(regbits(o1) * %10 OR code OR bits)
+      addrfin(size, o1)
     CASE 3 THEN
-      v3 := p496E(a6) + p4822(a6)
-      IF v3 > %10 THEN p408E(#x6AB6[0]) FI
-      v4 := p6738(a5, #x6AC2[0])
-      p67FE(p633A(a5) * %10 OR a4 OR v4 OR (v3 - 1))
-      p63CA(a3, a5)
+      n := opabsval(o2) + oprelof(o2)
+      IF n > %10 THEN badform(#tf3[0]) FI
+      bits := modeof(o1, #tf3b[0])
+      putcw(regbits(o1) * %10 OR code OR bits OR (n - 1))
+      addrfin(size, o1)
     CASE 4 THEN
-      p67FE(WORD (p4688(a5) * %10) OR a4)
-      IF a1 = %1D ORIF a1 = %1C THEN
-        p67FE(p496E(a6))
+      putcw(WORD (opreg(o1) * %10) OR code)
+      IF op = ISLL ORIF op = ISLA THEN
+        putcw(opabsval(o2))
       ELSE
-        p67FE(-p496E(a6))
+        putcw(-opabsval(o2))
       FI
     CASE 5 THEN
-      p58CE(p496E(a6), %0F, #x6AD4[0])
-      v4 := p6738(a5, #x6AE1[0])
-      p67FE(p633A(a5) * %10 OR a4 OR p496E(a6) OR v4)
-      p63CA(a3, a5)
+      checkmax(opabsval(o2), %0F, #tf5[0])
+      bits := modeof(o1, #tf5b[0])
+      putcw(regbits(o1) * %10 OR code OR opabsval(o2) OR bits)
+      addrfin(size, o1)
     CASE 6 THEN
-      v4 := p6738(a5, #x6AF3[0])
-      p67FE(p633A(a5) * %10 OR a4 OR v4)
-      p63CA(a3, a5)
+      bits := modeof(o1, #tf6[0])
+      putcw(regbits(o1) * %10 OR code OR bits)
+      addrfin(size, o1)
     CASE 7 THEN
-      v4 := p6738(PREGO a6, #x6B05[0])
-      p67FE(p633A(PREGO a6) * %10 OR a4 OR p496E(PADRO a5) OR v4)
-      p63CA(a3, PREGO a6)
+      bits := modeof(PREGO o2, #tf7[0])
+      putcw(regbits(PREGO o2) * %10 OR code OR opabsval(PADRO o1) OR bits)
+      addrfin(size, PREGO o2)
     CASE 8 THEN
-      p58CE(p496E(a6), %0100, #x6B17[0])
-      p67FE(p496E(PADRO a5) * %0100 OR a4 OR p496E(a6))
+      checkmax(opabsval(o2), %0100, #tf8[0])
+      putcw(opabsval(PADRO o1) * %0100 OR code OR opabsval(o2))
     CASE 9 THEN
-      p67FE(p496E(PADRO a5) OR a4)
+      putcw(opabsval(PADRO o1) OR code)
     CASE %0A THEN
-      v4 := p6738(PREGO a6, #x6B23[0])
-      v1 := p4688(a5)
-      p67FE(p633A(PREGO a6) OR (WORD v1 * %10 OR a4) OR v4)
-      p63CA(a3, PREGO a6)
+      bits := modeof(PREGO o2, #tf10[0])
+      r := opreg(o1)
+      putcw(regbits(PREGO o2) OR (WORD r * %10 OR code) OR bits)
+      addrfin(size, PREGO o2)
     CASE %0B THEN
-      v4 := p6738(a5, #x6B36[0])
-      v1 := p4688(PREGO a6)
-      p67FE(p633A(a5) OR (WORD v1 * %10 OR a4) OR v4)
-      p63CA(a3, a5)
+      bits := modeof(o1, #tf11[0])
+      r := opreg(PREGO o2)
+      putcw(regbits(o1) OR (WORD r * %10 OR code) OR bits)
+      addrfin(size, o1)
     CASE %0C %10 THEN
-      v1 := p4688(a5)
-      IF p465E(a6)
-      CASE 1 3 4 5 %0D 2 THEN
-        a4 := p6738(PREGO a6, #x6B49[0]) OR a4
-      CASE 6 THEN
-        v2, a4 := p6692(a3, %2D)
-      CASE 7 THEN
-        v2, a4 := p6692(a3, %2E)
+      r := opreg(o1)
+      IF opkind(o2)
+      CASE MIMM MIR MDA MX MSX MREG THEN
+        code := modeof(PREGO o2, #tf12[0]) OR code
+      CASE MBA THEN
+        f2, code := getbin(size, ISTMT)
+      CASE MBX THEN
+        f2, code := getbin(size, %2E)
       ELSE
-        p408E(#x6B53[0])
+        badform(#tf12b[0])
       FI
-      p67FE(p633A(PREGO a6) * %10 OR (WORD v1 OR a4))
-      p63CA(a3, PREGO a6)
+      putcw(regbits(PREGO o2) * %10 OR (WORD r OR code))
+      addrfin(size, PREGO o2)
     ELSE
-      p408E(#x6B6B[0])
+      badform(#tform1[0])
     FI
-  END p58FE
+  END forms1
 
-  p5D0A PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD, a5 PADRO, a6 PREGO, a7 PADRO, a8 POPND)
+  forms2 PROCEDURE (op BYTE, form BYTE, size BYTE, code WORD, o1 PADRO, o2 PREGO, o3 PADRO, o4 POPND)
   LOCAL
-    v1 BYTE
+    r BYTE
     u1 BYTE
-    v2 BYTE
-    v3 WORD
+    f2 BYTE
+    n WORD
     u2 WORD
   ENTRY
-    IF a2
+    IF form
     CASE %0D THEN
-      v1 := p4688(a6)
-      IF p465E(a5)
-      CASE 3 4 5 %0D THEN
-        a4 := p6738(PREGO a5, #x6B88[0]) OR a4
-      CASE 6 THEN
-        v2, a4 := p6692(a3, %2F)
-      CASE 7 THEN
-        v2, a4 := p6692(a3, %30)
+      r := opreg(o2)
+      IF opkind(o1)
+      CASE MIR MDA MX MSX THEN
+        code := modeof(PREGO o1, #tf13[0]) OR code
+      CASE MBA THEN
+        f2, code := getbin(size, %2F)
+      CASE MBX THEN
+        f2, code := getbin(size, %30)
       ELSE
-        p408E(#x6B92[0])
+        badform(#tf13b[0])
       FI
-      p67FE(p633A(PREGO a5) * %10 OR (WORD v1 OR a4))
-      p63CA(a3, PREGO a5)
+      putcw(regbits(PREGO o1) * %10 OR (WORD r OR code))
+      addrfin(size, PREGO o1)
     CASE %0E THEN
-      a4 := p6738(PREGO a5, #x6BAA[0]) OR a4
-      p67FE(p633A(PREGO a5) * %10 OR a4)
-      p63CA(a3, PREGO a5)
-      v3 := p496E(PADRO a6) + p4822(PADRO a6)
-      IF a3 = 1 THEN
-        p58CE(v3, %FF, #x6BB0[0])
-        v3 += v3 * %0100
+      code := modeof(PREGO o1, #tf14[0]) OR code
+      putcw(regbits(PREGO o1) * %10 OR code)
+      addrfin(size, PREGO o1)
+      n := opabsval(PADRO o2) + oprelof(PADRO o2)
+      IF size = SBYTE THEN
+        checkmax(n, %FF, #tf14b[0])
+        n += n * %0100
       FI
-      p67FE(v3)
+      putcw(n)
     CASE %0F THEN
-      v1 := p4688(PREGO a5)
-      v3 := p496E(PADRO a6) + p4822(PADRO a6)
-      p67FE(WORD (v1 * %0100) OR a4 OR v3)
+      r := opreg(PREGO o1)
+      n := opabsval(PADRO o2) + oprelof(PADRO o2)
+      putcw(WORD (r * %0100) OR code OR n)
     CASE %11 THEN
-      v1 := p4688(PREGO a5)
-      v3 := p496E(PADRO a6) + p4822(PADRO a6)
-      p58CE(v3, %0F, #x6BBE[0])
-      p67FE(a4 OR v3 OR WORD (v1 * %10))
+      r := opreg(PREGO o1)
+      n := opabsval(PADRO o2) + oprelof(PADRO o2)
+      checkmax(n, %0F, #tf17[0])
+      putcw(code OR n OR WORD (r * %10))
     CASE %12 THEN
-      v1 := p4688(PREGO a5)
-      IF p465E(PADRO a6)
-      CASE 4 5 %0D THEN
-      CASE 6 THEN
-        v2, a4 := p6692(a3, %31)
-      CASE 7 THEN
-        v2, a4 := p6692(a3, %32)
+      r := opreg(PREGO o1)
+      IF opkind(PADRO o2)
+      CASE MDA MX MSX THEN
+      CASE MBA THEN
+        f2, code := getbin(size, %31)
+      CASE MBX THEN
+        f2, code := getbin(size, %32)
       ELSE
-        p408E(#x6BCB[0])
+        badform(#tf18[0])
       FI
-      p67FE(p633A(a6) * %10 OR (WORD v1 OR a4))
-      p63CA(a3, a6)
+      putcw(regbits(o2) * %10 OR (WORD r OR code))
+      addrfin(size, o2)
     CASE %13 THEN
-      v1 := p4688(PREGO a5)
-      v3 := p496E(a7)
-      p67FE(p633A(a6) * %10 OR a4 OR p6738(a6, #x6BDA[0]))
-      p67FE(WORD v1 * %0100 + v3)
-      p63CA(a3, a6)
+      r := opreg(PREGO o1)
+      n := opabsval(o3)
+      putcw(regbits(o2) * %10 OR code OR modeof(o2, #tf19[0]))
+      putcw(WORD r * %0100 + n)
+      addrfin(size, o2)
     CASE %1D THEN
-      v1 := p4688(a6)
-      v3 := p496E(a7)
-      p67FE(p633A(PREGO a5) * %10 OR a4 OR p6738(PREGO a5, #x6BE9[0]))
-      p67FE(WORD v1 * %0100 + v3)
-      p63CA(a3, PREGO a5)
+      r := opreg(o2)
+      n := opabsval(o3)
+      putcw(regbits(PREGO o1) * %10 OR code OR modeof(PREGO o1, #tf19b[0]))
+      putcw(WORD r * %0100 + n)
+      addrfin(size, PREGO o1)
     CASE %14 THEN
-      v1 := p4688(a6)
-      v3 := p496E(a7)
-      p67FE(p633A(PREGO a5) * %10 OR a4 OR p6738(PREGO a5, #x6BF8[0]))
-      p67FE(WORD v1 * %0100 + v3)
-      p63CA(a3, PREGO a5)
+      r := opreg(o2)
+      n := opabsval(o3)
+      putcw(regbits(PREGO o1) * %10 OR code OR modeof(PREGO o1, #tf20[0]))
+      putcw(WORD r * %0100 + n)
+      addrfin(size, PREGO o1)
     CASE %15 THEN
-      p67FE(a4)
+      putcw(code)
     CASE %16 THEN
-      p67FE(WORD p4688(PREGO a5) * %10 OR a4)
-      p67FE(p496E(PADRO a6) + p4822(PADRO a6))
+      putcw(WORD opreg(PREGO o1) * %10 OR code)
+      putcw(opabsval(PADRO o2) + oprelof(PADRO o2))
     CASE %17 THEN
-      p67FE(WORD p4688(PREGO a5) * %10 OR a4)
+      putcw(WORD opreg(PREGO o1) * %10 OR code)
     CASE %18 THEN
-      p67FE(p633A(PREGO a5) * %10 OR a4 OR p6738(PREGO a5, #x6C07[0]))
-      p63CA(a3, PREGO a5)
-      v3 := p496E(PADRO a6) + p4822(PADRO a6)
-      IF a3 = 1 THEN
-        p58CE(v3, %FF, #x6C16[0])
-        v3 += v3 * %0100
+      putcw(regbits(PREGO o1) * %10 OR code OR modeof(PREGO o1, #tf24[0]))
+      addrfin(size, PREGO o1)
+      n := opabsval(PADRO o2) + oprelof(PADRO o2)
+      IF size = SBYTE THEN
+        checkmax(n, %FF, #tf24b[0])
+        n += n * %0100
       FI
-      p67FE(v3)
+      putcw(n)
     ELSE
-      p408E(#x6C24[0])
+      badform(#tform2[0])
     FI
-  END p5D0A
+  END forms2
 
-  p61BE PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD, a5 PREGO, a6 PREGO, a7 PREGO, a8 POPND)
+  forms3 PROCEDURE (op BYTE, form BYTE, size BYTE, code WORD, o1 PREGO, o2 PREGO, o3 PREGO, o4 POPND)
   LOCAL
     u1 ARRAY [8 BYTE]
   ENTRY
-    IF a2
+    IF form
     CASE %19 THEN
-      p67FE(WORD p4688(a6) * %10 OR a4)
-      p67FE(WORD p4688(a7) * %0100 OR WORD p4688(a5) * %10 OR p496E(PADRO a8))
+      putcw(WORD opreg(o2) * %10 OR code)
+      putcw(WORD opreg(o3) * %0100 OR WORD opreg(o1) * %10 OR opabsval(PADRO o4))
     CASE %1A THEN
-      p67FE(WORD p4688(a5) * %0100 OR a4 OR p496E(PADRO a6))
+      putcw(WORD opreg(o1) * %0100 OR code OR opabsval(PADRO o2))
     CASE %1B THEN
-      p67FE(WORD p4688(a6) * %10 OR a4)
-      p67FE(WORD p4688(a7) * %0100 OR WORD p4688(a5) * %10)
+      putcw(WORD opreg(o2) * %10 OR code)
+      putcw(WORD opreg(o3) * %0100 OR WORD opreg(o1) * %10)
     CASE %1C THEN
-      p67FE(WORD p4688(a6) * %10 OR a4)
-      p67FE(WORD p4688(a7) * %0100 OR WORD p4688(a5) * %10 OR p496E(PADRO a8))
+      putcw(WORD opreg(o2) * %10 OR code)
+      putcw(WORD opreg(o3) * %0100 OR WORD opreg(o1) * %10 OR opabsval(PADRO o4))
     ELSE
-      p408E(#x6C41[0])
+      badform(#tform3[0])
     FI
-  END p61BE
+  END forms3
 
 END machcode1

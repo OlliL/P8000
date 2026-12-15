@@ -1,750 +1,788 @@
-! Coerce.p: /usr/lib/plzcg2 0x4120..0x5922 (PLZ/SYS), its data 0x63ea..0x65da. !
+! Coerce.p: /usr/lib/plzcg2 0x4120..0x5922 (PLZ/SYS), its data 0x63ea..0x65da: from where a value is (descriptor) to
+  where it is wanted (specification) !
 
 coerce MODULE
 
+CONSTANT
+  IADD := 0
+  RHIGH := 0
+  SNONE := 0
+  WREG := 0
+  MIMM := 1
+  SBYTE := 1
+  TABS := 1
+  MREG := 2
+  MIR := 3
+  SWORD := 3
+  TFRAME := 4
+  MX := 5
+  MBA := 6
+  MBX := 7
+  SLONG := 7
+  MSTK := 8
+  ILD := %0E
+  ILDA := %0F
+  SQUAD := %0F
+  ILDK := %12
+  ILDM := %13
+  IPOP := %18
+  IPUSH := %19
+  IPUSHI := %1A
+  IST := %20
+  RWHOLE := %20
+  ILDIR := %2B
+  RLOHALF := %40
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2E62 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2EC2 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
-  p4068 PROCEDURE (WORD PSPEC) RETURNS (BYTE)
-  p5AEE PROCEDURE (PDESC) RETURNS (BYTE)
-  p5B22 PROCEDURE (PDESC) RETURNS (BYTE)
-  p5B56 PROCEDURE (PDESC) RETURNS (BYTE)
-  p5C06 PROCEDURE (PDESC) RETURNS (WORD)
-  p5C5E PROCEDURE (PDESC) RETURNS (WORD)
-  p5CB6 PROCEDURE (PDESC) RETURNS (WORD)
-  p5D9A PROCEDURE (PDESC BYTE)
-  p5E32 PROCEDURE (PDESC BYTE)
-  p5E62 PROCEDURE (PDESC BYTE)
-  p5E90 PROCEDURE (PDESC BYTE WORD)
-  p5ECE PROCEDURE (PDESC WORD)
-  p5EFE PROCEDURE (PDESC WORD)
-  p5F2E PROCEDURE (PDESC WORD)
-  p5F5E PROCEDURE (PDESC BYTE)
-  p5F8E PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  pB1A8 PROCEDURE (WORD)
-  pE260 PROCEDURE (BYTE BYTE BYTE) RETURNS (WORD)
-  pE352 PROCEDURE (WORD) RETURNS (BYTE)
-  pE3A6 PROCEDURE (WORD BYTE)
-  pE448 PROCEDURE (WORD)
-  pE50C PROCEDURE (WORD BYTE) RETURNS (WORD)
-  pE560 PROCEDURE (WORD) RETURNS (BYTE)
-  pE5D2 PROCEDURE (WORD WORD) RETURNS (BYTE)
-  pE632 PROCEDURE (WORD) RETURNS (WORD)
-  pEB92 PROCEDURE (PDESC) RETURNS (PDESC)
-  pED52 PROCEDURE (BYTE BYTE) RETURNS (BYTE)
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pEF36 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEF60 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEF8C PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFB8 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFE4 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pF0B0 PROCEDURE (PSPEC) RETURNS (WORD)
-  pF0DC PROCEDURE (PSPEC) RETURNS (WORD)
-  pF108 PROCEDURE (PSPEC) RETURNS (WORD)
-  pF1A8 PROCEDURE (INTEGER)
-  x03B2 BYTE
-  x03B3 BYTE
-  x03B4 BYTE
-  x03BE WORD
-  x03C0 WORD
-  d6652 DESC
-  d6682 DESC
-  d66B2 DESC
-  d66C2 DESC
-  d66F2 DESC
-  s9F32 SPEC
-  s9F42 SPEC
-  s9F52 SPEC
+  fatal PROCEDURE (BYTE)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  gen2raw PROCEDURE (BYTE BYTE PDESC PDESC)
+  gen4raw PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
+  fits PROCEDURE (WORD PSPEC) RETURNS (BYTE)
+  dmode PROCEDURE (PDESC) RETURNS (BYTE)
+  dsize PROCEDURE (PDESC) RETURNS (BYTE)
+  dmem PROCEDURE (PDESC) RETURNS (BYTE)
+  dbase PROCEDURE (PDESC) RETURNS (WORD)
+  dreg PROCEDURE (PDESC) RETURNS (WORD)
+  dindex PROCEDURE (PDESC) RETURNS (WORD)
+  setmode PROCEDURE (PDESC BYTE)
+  setsize PROCEDURE (PDESC BYTE)
+  setmem PROCEDURE (PDESC BYTE)
+  settag PROCEDURE (PDESC BYTE WORD)
+  setreg PROCEDURE (PDESC WORD)
+  setbase PROCEDURE (PDESC WORD)
+  setindex PROCEDURE (PDESC WORD)
+  setatag PROCEDURE (PDESC BYTE)
+  setval PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  movesp PROCEDURE (WORD)
+  findreg PROCEDURE (BYTE BYTE BYTE) RETURNS (WORD)
+  isfreereg PROCEDURE (WORD) RETURNS (BYTE)
+  usereg PROCEDURE (WORD BYTE)
+  freereg PROCEDURE (WORD)
+  related PROCEDURE (WORD BYTE) RETURNS (WORD)
+  regsize PROCEDURE (WORD) RETURNS (BYTE)
+  sharebits PROCEDURE (WORD WORD) RETURNS (BYTE)
+  bytereg PROCEDURE (WORD) RETURNS (WORD)
+  notedreg PROCEDURE (PDESC) RETURNS (PDESC)
+  larger PROCEDURE (BYTE BYTE) RETURNS (BYTE)
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  swant PROCEDURE (PSPEC) RETURNS (BYTE)
+  ssize PROCEDURE (PSPEC) RETURNS (BYTE)
+  smin PROCEDURE (PSPEC) RETURNS (BYTE)
+  sbyter PROCEDURE (PSPEC) RETURNS (BYTE)
+  snot0 PROCEDURE (PSPEC) RETURNS (BYTE)
+  sreg PROCEDURE (PSPEC) RETURNS (WORD)
+  soff PROCEDURE (PSPEC) RETURNS (WORD)
+  slen PROCEDURE (PSPEC) RETURNS (WORD)
+  adddepth PROCEDURE (INTEGER)
+  segment BYTE
+  adrsize BYTE
+  idxsize BYTE
+  regsp WORD
+  regspo WORD
+  dframe DESC
+  dstack DESC
+  dconst DESC
+  dzero DESC
+  dimm3 DESC
+  slong SPEC
+  sword SPEC
+  sbyte SPEC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/Coerce.p%T1.2 02/07/82 11:06:43 - 87wega3.2c.%00'
-  x6427 ARRAY [10 ARRAY [2 ARRAY [9 BYTE]]] := [[[1 2 6 %0F 3 3 3 3 1] [1 1 1 2 2 2 2 2 9]] [[1 ...] ...] [[1 0 6 %0F
-      3 3 3 3 1] [1 1 1 %10 %10 %10 2 2 9]] [[1 1 7 0 0 0 %0E %0E 1] [1 1 1 8 8 8 8 8 %0A]] [[1 0 6 %0F 3 3 3 3 1] [1
-      1 1 %10 %10 %10 %10 %10 9]] [[1 1 7 0 0 0 0 0 1] [1 1 1 8 8 8 8 8 %0A]] [[1 4 4 4 5 5 5 5 1] [1 1 1 %0C %0C %0C
-      %0D %0D 0]] [[1 0 6 %0F 3 3 3 3 1] [1 1 1 2 2 2 2 2 %0B]] [[1 %16 %16 %16 %15 %15 %15 %15 1] [1 1 1 %16 %16 %16
-      %16 %16 %11]] [[1 %17 %17 %17 %18 %18 %18 %18 1] [1 1 1 %19 %19 %19 %1A %1A %12]]]
+  ! what coerce does: by what is wanted (W...), mem and mode (M...) of the descriptor !
+  actions ARRAY [10 ARRAY [2 ARRAY [9 BYTE]]] := [[[1 2 6 %0F 3 3 3 3 1] [1 1 1 2 2 2 2 2 9]] [[1 ...] ...] [[1 0 6
+      %0F 3 3 3 3 1] [1 1 1 %10 %10 %10 2 2 9]] [[1 1 7 0 0 0 %0E %0E 1] [1 1 1 8 8 8 8 8 %0A]] [[1 0 6 %0F 3 3 3 3
+      1] [1 1 1 %10 %10 %10 %10 %10 9]] [[1 1 7 0 0 0 0 0 1] [1 1 1 8 8 8 8 8 %0A]] [[1 4 4 4 5 5 5 5 1] [1 1 1 %0C
+      %0C %0C %0D %0D 0]] [[1 0 6 %0F 3 3 3 3 1] [1 1 1 2 2 2 2 2 %0B]] [[1 %16 %16 %16 %15 %15 %15 %15 1] [1 1 1 %16
+      %16 %16 %16 %16 %11]] [[1 %17 %17 %17 %18 %18 %18 %18 1] [1 1 1 %19 %19 %19 %1A %1A %12]]]
 
 INTERNAL
 
-  p4120 PROCEDURE (a1 WORD, a2 BYTE) RETURNS (r WORD)
+  lowpart PROCEDURE (reg WORD, size BYTE) RETURNS (r WORD)
   LOCAL
-    v1 BYTE
+    sz BYTE
   ENTRY
-    v1 := pE560(a1)
-    r := a1
+    sz := regsize(reg)
+    r := reg
     DO
-      IF v1 <= a2 THEN EXIT FI
-      r := pE50C(r, %40)
-      v1 := pE560(r)
+      IF sz <= size THEN EXIT FI
+      r := related(r, RLOHALF)
+      sz := regsize(r)
     OD
-  END p4120
+  END lowpart
 
-  p417E PROCEDURE (a1 PSPEC) RETURNS (r WORD)
+  takereg PROCEDURE (s PSPEC) RETURNS (reg WORD)
   ENTRY
-    r := pE260(pED52(pEF60(a1), pEF8C(a1)), pEFB8(a1), pEFE4(a1))
-    IF r = 0 THEN p13F6(%38) FI
-    IF pEF8C(a1) > pEF60(a1) THEN r := p4120(r, pEF60(a1)) FI
-    pE3A6(r, 0)
-  END p417E
+    reg := findreg(larger(ssize(s), smin(s)), sbyter(s), snot0(s))
+    IF reg = 0 THEN fatal(56) FI
+    IF smin(s) > ssize(s) THEN reg := lowpart(reg, ssize(s)) FI
+    usereg(reg, 0)
+  END takereg
 
-  p422E PROCEDURE (a1 PDESC) RETURNS (r WORD)
+  ! The register of the address can be used again. !
+  ownreg PROCEDURE (o PDESC) RETURNS (reg WORD)
   ENTRY
-    r := p5C06(a1)
-    IF r = 0 ORIF pE352(r) = 0 THEN r := 0 FI
-    IF r = 0 ANDIF x03B3 = x03B4 THEN
-      r := p5CB6(a1)
-      IF r = 0 ORIF pE352(r) = 0 THEN r := 0 FI
+    reg := dbase(o)
+    IF reg = 0 ORIF isfreereg(reg) = 0 THEN reg := 0 FI
+    IF reg = 0 ANDIF adrsize = idxsize THEN
+      reg := dindex(o)
+      IF reg = 0 ORIF isfreereg(reg) = 0 THEN reg := 0 FI
     FI
-  END p422E
+  END ownreg
 
-  p42A0 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r WORD)
+  takeadrreg PROCEDURE (o PDESC, s PSPEC) RETURNS (reg WORD)
   ENTRY
-    r := p422E(a1)
-    IF p4068(r, a2) = 0 THEN r := 0 FI
-    IF r = 0 THEN r := pE260(x03B3, pEFB8(a2), pEFE4(a2)) FI
-    IF r = 0 THEN p13F6(%38) FI
-    pE3A6(r, 0)
-  END p42A0
+    reg := ownreg(o)
+    IF fits(reg, s) = 0 THEN reg := 0 FI
+    IF reg = 0 THEN reg := findreg(adrsize, sbyter(s), snot0(s)) FI
+    IF reg = 0 THEN fatal(56) FI
+    usereg(reg, 0)
+  END takeadrreg
 
 GLOBAL
 
-  p4330 PROCEDURE (a1 PSPEC) RETURNS (r PDESC)
+  ! A new register. !
+  regdesc PROCEDURE (s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := p417E(a1)
-    r := p6130(2, pEF60(a1))
-    p5ECE(r, v1)
-  END p4330
+    reg := takereg(s)
+    r := newdesc(MREG, ssize(s))
+    setreg(r, reg)
+  END regdesc
 
 INTERNAL
 
-  p4372 PROCEDURE (a1 WORD, a2 PSPEC) RETURNS (r BYTE)
+  isfree PROCEDURE (reg WORD, s PSPEC) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
+    min BYTE
   ENTRY
-    r := 0
-    v1 := pEF8C(a2)
-    IF v1
-    CASE 0 THEN
-      r := 1
-    CASE 1 3 7 %0F THEN
+    yes := 0
+    min := smin(s)
+    IF min
+    CASE SNONE THEN
+      yes := 1
+    CASE SBYTE SWORD SLONG SQUAD THEN
       DO
-        IF a1 = 0 THEN RETURN FI
-        IF pE560(a1) = v1 THEN EXIT FI
-        a1 := pE50C(a1, 0)
-        a1 := pE50C(a1, %20)
+        IF reg = 0 THEN RETURN FI
+        IF regsize(reg) = min THEN EXIT FI
+        reg := related(reg, RHIGH)
+        reg := related(reg, RWHOLE)
       OD
-      IF pE352(a1) = 1 THEN r := 1 FI
+      IF isfreereg(reg) = 1 THEN yes := 1 FI
     FI
-  END p4372
+  END isfree
 
-  p4402 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  toreg PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    IF p4068(p5C5E(a1), a2) <> 1 ORIF p4372(p5C5E(a1), a2) <> 1 THEN
-      r := p4330(a2)
-      p2D52(%0E, pEF60(a2), r, a1)
-      p61CA(a1)
+    IF fits(dreg(o), s) <> 1 ORIF isfree(dreg(o), s) <> 1 THEN
+      r := regdesc(s)
+      gen2(ILD, ssize(s), r, o)
+      freedesc(o)
     ELSE
-      r := a1
+      r := o
     FI
-  END p4402
+  END toreg
 
 GLOBAL
 
-  p448C PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  ! From a register with an address to the place it points to. !
+  toind PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    IF pE560(p5C5E(a1)) = x03B3 THEN
-      r := p6130(3, x03B3)
-      p5EFE(r, p5C5E(a1))
+    IF regsize(dreg(o)) = adrsize THEN
+      r := newdesc(MIR, adrsize)
+      setbase(r, dreg(o))
     ELSE
-      p13F6(%39)
+      fatal(57)
     FI
-    p61CA(a1)
-  END p448C
+    freedesc(o)
+  END toind
 
 INTERNAL
 
-  p44EA PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  toadr PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    r := p6130(2, x03B3)
-    p5ECE(r, p5C06(a1))
-    p61CA(a1)
-  END p44EA
+    r := newdesc(MREG, adrsize)
+    setreg(r, dbase(o))
+    freedesc(o)
+  END toadr
 
-  p452A PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  topush PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
     u1 WORD
   ENTRY
-    IF p5AEE(a1) = 3 ANDIF p5B56(a1) = 0 THEN a1 := p44EA(a1, a2) FI
-    IF p5AEE(a1) = 2 ANDIF p5B22(a1) = 1 THEN
-      a1 := p4402(a1, #s9F52)
-      v1 := p5C5E(a1)
-      v1 := pE50C(v1, %20)
-      p5ECE(a1, v1)
-      p5E32(a1, 3)
+    IF dmode(o) = MIR ANDIF dmem(o) = 0 THEN o := toadr(o, s) FI
+    IF dmode(o) = MREG ANDIF dsize(o) = SBYTE THEN
+      o := toreg(o, #sbyte)
+      reg := dreg(o)
+      reg := related(reg, RWHOLE)
+      setreg(o, reg)
+      setsize(o, SWORD)
     FI
-    IF p5AEE(a1)
-    CASE 1 THEN
-      p2D52(%1A, 3, #d6682, a1)
-      IF p5B22(a1) = 7 THEN p2D52(%1A, 3, #d6682, #d66C2) FI
+    IF dmode(o)
+    CASE MIMM THEN
+      gen2(IPUSHI, SWORD, #dstack, o)
+      IF dsize(o) = SLONG THEN gen2(IPUSHI, SWORD, #dstack, #dzero) FI
     ELSE
-      p2D52(%19, p5B22(a1), #d6682, a1)
+      gen2(IPUSH, dsize(o), #dstack, o)
     FI
-    IF p5B22(a1)
-    CASE 1 3 THEN
-      pF1A8(2)
-    CASE 7 THEN
-      pF1A8(4)
+    IF dsize(o)
+    CASE SBYTE SWORD THEN
+      adddepth(2)
+    CASE SLONG THEN
+      adddepth(4)
     FI
     r := NIL
-    p61CA(a1)
-  END p452A
+    freedesc(o)
+  END topush
 
 GLOBAL
 
-  p4674 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  ! From the notes or by LD. !
+  load PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
+    o2 PDESC
   ENTRY
-    v1 := pEB92(a1)
-    IF v1 = a1 THEN
-      r := p4330(a2)
-      p2D52(%0E, pEF60(a2), r, v1)
-      p61CA(v1)
+    o2 := notedreg(o)
+    IF o2 = o THEN
+      r := regdesc(s)
+      gen2(ILD, ssize(s), r, o2)
+      freedesc(o2)
     ELSE
-      IF pE352(p5C5E(v1)) = 0 THEN
-        r := p4330(a2)
-        p2D52(%0E, pEF60(a2), r, v1)
-        p61CA(v1)
+      IF isfreereg(dreg(o2)) = 0 THEN
+        r := regdesc(s)
+        gen2(ILD, ssize(s), r, o2)
+        freedesc(o2)
       ELSE
-        r := p4402(v1, a2)
+        r := toreg(o2, s)
       FI
     FI
-  END p4674
+  END load
 
 INTERNAL
 
-  p4720 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  ! LDA !
+  loadadr PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := p42A0(a1, a2)
-    r := p6130(2, x03B3)
-    p5ECE(r, v1)
-    p2D52(%0F, 0, r, a1)
-    p61CA(a1)
-  END p4720
+    reg := takeadrreg(o, s)
+    r := newdesc(MREG, adrsize)
+    setreg(r, reg)
+    gen2(ILDA, SNONE, r, o)
+    freedesc(o)
+  END loadadr
 
-  p477C PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  fromnote PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    r := pEB92(a1)
-  END p477C
+    r := notedreg(o)
+  END fromnote
 
-  p479E PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  loadind PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := p42A0(a1, a2)
-    r := p6130(2, x03B3)
-    p5ECE(r, v1)
-    p2D52(%0E, x03B3, r, a1)
-    p5ECE(r, 0)
-    p5D9A(r, 3)
-    p5EFE(r, v1)
-    p61CA(a1)
-  END p479E
+    reg := takeadrreg(o, s)
+    r := newdesc(MREG, adrsize)
+    setreg(r, reg)
+    gen2(ILD, adrsize, r, o)
+    setreg(r, 0)
+    setmode(r, MIR)
+    setbase(r, reg)
+    freedesc(o)
+  END loadind
 
 GLOBAL
 
-  p481E PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  pop PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 BYTE
+    min BYTE
     u1 BYTE
-    v2 BYTE
-    v2b BYTE
-    v3 PSPEC
-    v4 BYTE
+    size BYTE
+    sz2 BYTE
+    s2 PSPEC
+    byter BYTE
   ENTRY
-    v2 := pEF60(a2)
-    v1 := pEF8C(a2)
-    v4 := pEFB8(a2)
-    v2b := v2
-    IF v2b = 1 THEN
-      v2b := 3
-      v4 := 1
+    size := ssize(s)
+    min := smin(s)
+    byter := sbyter(s)
+    sz2 := size
+    IF sz2 = SBYTE THEN
+      sz2 := SWORD
+      byter := 1
     FI
-    v3 := pEE1A(0, v2b, v1, v4, pEFE4(a2))
-    r := p4330(v3)
-    p2D52(%18, v2b, r, a1)
-    IF v2 = 1 THEN
-      p5ECE(r, pE50C(p5C5E(r), %40))
-      p5E32(r, 1)
+    s2 := newspec(WREG, sz2, min, byter, snot0(s))
+    r := regdesc(s2)
+    gen2(IPOP, sz2, r, o)
+    IF size = SBYTE THEN
+      setreg(r, related(dreg(r), RLOHALF))
+      setsize(r, SBYTE)
     FI
-    IF v2b
-    CASE 3 THEN
-      pF1A8(-2)
-    CASE 7 THEN
-      pF1A8(-4)
+    IF sz2
+    CASE SWORD THEN
+      adddepth(-2)
+    CASE SLONG THEN
+      adddepth(-4)
     FI
-    p61CA(a1)
-    pEEF2(v3)
-  END p481E
+    freedesc(o)
+    freespec(s2)
+  END pop
 
 INTERNAL
 
-  p4920 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  popind PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    r := p481E(a1, a2)
-    r := p448C(r, a2)
-  END p4920
+    r := pop(o, s)
+    r := toind(r, s)
+  END popind
 
-  p4956 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  popbyte PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    IF pEF60(a2) = 1 THEN
-      r := p481E(a1, a2)
+    IF ssize(s) = SBYTE THEN
+      r := pop(o, s)
     ELSE
-      r := a1
+      r := o
     FI
-  END p4956
+  END popbyte
 
 GLOBAL
 
-  p49A0 PROCEDURE (a1 PDESC, a2 PDESC) RETURNS (r BYTE)
+  overlaps PROCEDURE (o1 PDESC, o2 PDESC) RETURNS (yes BYTE)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
+    r1 WORD
+    r2 WORD
+    r3 WORD
   ENTRY
-    IF p5AEE(a1) = 8 THEN
-      v1 := p5C06(a1)
+    IF dmode(o1) = MSTK THEN
+      r1 := dbase(o1)
     ELSE
-      p13F6(%3A)
+      fatal(58)
     FI
-    IF p5AEE(a2)
-    CASE 3 6 7 THEN
-      v2 := p5C06(a2)
+    IF dmode(o2)
+    CASE MIR MBA MBX THEN
+      r2 := dbase(o2)
     ELSE
-      v2 := 0
+      r2 := 0
     FI
-    IF p5AEE(a2)
-    CASE 5 7 THEN
-      v3 := p5CB6(a2)
+    IF dmode(o2)
+    CASE MX MBX THEN
+      r3 := dindex(o2)
     ELSE
-      v3 := 0
+      r3 := 0
     FI
-    IF pE5D2(v1, v2) = 1 ORIF pE5D2(v1, v3) = 1 THEN
-      r := 1
+    IF sharebits(r1, r2) = 1 ORIF sharebits(r1, r3) = 1 THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END p49A0
+  END overlaps
 
 INTERNAL
 
-  p4A6E PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  storepush PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    IF p5B22(a1)
-    CASE 1 THEN
-      a1 := p4674(a1, #s9F52)
-      p5E32(a1, 3)
-      p5ECE(a1, pE50C(p5C5E(a1), %20))
-    CASE 7 THEN
-      IF p49A0(#d6652, a1) = 1 THEN a1 := p4674(a1, #s9F32) FI
+    IF dsize(o)
+    CASE SBYTE THEN
+      o := load(o, #sbyte)
+      setsize(o, SWORD)
+      setreg(o, related(dreg(o), RWHOLE))
+    CASE SLONG THEN
+      IF overlaps(#dframe, o) = 1 THEN o := load(o, #slong) FI
     FI
-    p2D52(%19, p5B22(a1), #d6682, a1)
-    IF p5B22(a1)
-    CASE 3 THEN
-      pF1A8(2)
-    CASE 7 THEN
-      pF1A8(4)
+    gen2(IPUSH, dsize(o), #dstack, o)
+    IF dsize(o)
+    CASE SWORD THEN
+      adddepth(2)
+    CASE SLONG THEN
+      adddepth(4)
     FI
-    p61CA(a1)
+    freedesc(o)
     r := NIL
-  END p4A6E
+  END storepush
 
-  p4B52 PROCEDURE (a1 PDESC, a2 PSPEC, a3 WORD) RETURNS (r PDESC)
+  tostkparm PROCEDURE (o PDESC, s PSPEC, here WORD) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
+    o2 PDESC
   ENTRY
-    v1 := p6130(5, p5B22(a1))
-    p5F2E(v1, x03BE)
-    p5E90(v1, 4, pF0DC(a2))
-    IF p5B22(a1)
-    CASE 1 THEN
-      a1 := p4674(a1, #s9F52)
-      p5E32(a1, 3)
-      p5ECE(a1, pE50C(p5C5E(a1), %20))
-    CASE 3 THEN
-      a1 := p4674(a1, #s9F42)
-    CASE 7 THEN
-      a1 := p4674(a1, #s9F32)
+    o2 := newdesc(MX, dsize(o))
+    setindex(o2, regsp)
+    settag(o2, TFRAME, soff(s))
+    IF dsize(o)
+    CASE SBYTE THEN
+      o := load(o, #sbyte)
+      setsize(o, SWORD)
+      setreg(o, related(dreg(o), RWHOLE))
+    CASE SWORD THEN
+      o := load(o, #sword)
+    CASE SLONG THEN
+      o := load(o, #slong)
     FI
-    IF a3 = 0 THEN
-      p2D52(%19, p5B22(a1), #d6682, a1)
+    IF here = 0 THEN
+      gen2(IPUSH, dsize(o), #dstack, o)
     ELSE
-      p2D52(%20, p5B22(a1), v1, a1)
+      gen2(IST, dsize(o), o2, o)
     FI
-    IF a3 = 0 THEN
-      IF p5B22(a1)
-      CASE 3 THEN
-        pF1A8(2)
-      CASE 7 THEN
-        pF1A8(4)
+    IF here = 0 THEN
+      IF dsize(o)
+      CASE SWORD THEN
+        adddepth(2)
+      CASE SLONG THEN
+        adddepth(4)
       FI
     FI
-    p61CA(a1)
-    p61CA(v1)
+    freedesc(o)
+    freedesc(o2)
     r := NIL
-  END p4B52
+  END tostkparm
 
-  p4CA4 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  popparmb PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
-    v2 PDESC
+    reg WORD
+    o2 PDESC
   ENTRY
-    v1 := pF0B0(a2)
-    r := p6130(2, pE560(v1))
-    p5ECE(r, v1)
-    v2 := p6130(5, 3)
-    p5E90(v2, 4, 1)
-    p5F2E(v2, x03BE)
-    p2E62(%0E, 1, r, v2)
-    pB1A8(%FFFE)
-    pF1A8(-2)
-    p61CA(v2)
-    p61CA(a1)
-  END p4CA4
+    reg := sreg(s)
+    r := newdesc(MREG, regsize(reg))
+    setreg(r, reg)
+    o2 := newdesc(MX, SWORD)
+    settag(o2, TFRAME, 1)
+    setindex(o2, regsp)
+    gen2raw(ILD, SBYTE, r, o2)
+    movesp(%FFFE)
+    adddepth(-2)
+    freedesc(o2)
+    freedesc(o)
+  END popparmb
 
-  p4D46 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  popparmw PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    r := p6130(2, 3)
-    p5ECE(r, pF0B0(a2))
-    p2E62(%18, 3, r, a1)
-    pF1A8(-2)
-    p61CA(a1)
-  END p4D46
+    r := newdesc(MREG, SWORD)
+    setreg(r, sreg(s))
+    gen2raw(IPOP, SWORD, r, o)
+    adddepth(-2)
+    freedesc(o)
+  END popparmw
 
-  p4DA2 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  popparml PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
     u1 WORD
   ENTRY
-    r := p6130(2, 7)
-    p5ECE(r, pF0B0(a2))
-    p2E62(%18, 7, r, a1)
-    pF1A8(-4)
-    p61CA(a1)
-  END p4DA2
+    r := newdesc(MREG, SLONG)
+    setreg(r, sreg(s))
+    gen2raw(IPOP, SLONG, r, o)
+    adddepth(-4)
+    freedesc(o)
+  END popparml
 
-  p4DFE PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  popparmq PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
-    v2 PDESC
+    o2 PDESC
+    o3 PDESC
   ENTRY
-    r := p6130(2, 3)
-    p5ECE(r, %0102)
-    v1 := p6130(3, x03B3)
-    p5EFE(v1, x03BE)
-    v2 := #d66F2
-    p2EC2(%13, 0, r, v1, v2, NIL)
-    pB1A8(%FFF8)
-    pF1A8(-8)
-    p61CA(v1)
-    p61CA(a1)
-  END p4DFE
+    r := newdesc(MREG, SWORD)
+    setreg(r, %0102)
+    o2 := newdesc(MIR, adrsize)
+    setbase(o2, regsp)
+    o3 := #dimm3
+    gen4raw(ILDM, SNONE, r, o2, o3, NIL)
+    movesp(%FFF8)
+    adddepth(-8)
+    freedesc(o2)
+    freedesc(o)
+  END popparmq
 
-  p4E98 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  popparm PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := pF0B0(a2)
-    IF pE560(v1)
-    CASE 1 THEN
-      r := p4CA4(a1, a2)
-    CASE 3 THEN
-      r := p4D46(a1, a2)
-    CASE 7 THEN
-      r := p4DA2(a1, a2)
-    CASE %0F THEN
-      r := p4DFE(a1, a2)
+    reg := sreg(s)
+    IF regsize(reg)
+    CASE SBYTE THEN
+      r := popparmb(o, s)
+    CASE SWORD THEN
+      r := popparmw(o, s)
+    CASE SLONG THEN
+      r := popparml(o, s)
+    CASE SQUAD THEN
+      r := popparmq(o, s)
     ELSE
-      p13F6(%3B)
+      fatal(59)
     FI
-  END p4E98
+  END popparm
 
-  p4F26 PROCEDURE (a1 PDESC, a2 PSPEC, a3 BYTE) RETURNS (r PDESC)
+  moveparm PROCEDURE (o PDESC, s PSPEC, size BYTE) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
-    v2 PDESC
-    v3 PDESC
-    v4 WORD
-    v5 WORD
+    o1 PDESC
+    o2 PDESC
+    o3 PDESC
+    off WORD
+    reg WORD
   ENTRY
-    IF a3 = 3 THEN
-      v5 := 2
+    IF size = SWORD THEN
+      reg := 2
     ELSE
-      v5 := 4
+      reg := 4
     FI
-    v4 := pF0DC(a2)
-    v1 := p6130(2, a3)
-    p5ECE(v1, v5)
-    v2 := p6130(3, x03B3)
-    p5EFE(v2, x03BE)
-    p5E62(v2, 1)
-    v3 := p6130(5, a3)
-    p5F2E(v3, x03BE)
-    p5E90(v3, 4, v4)
-    p2E62(%18, a3, v1, v2)
-    IF a3 = 3 THEN
-      pF1A8(-2)
+    off := soff(s)
+    o1 := newdesc(MREG, size)
+    setreg(o1, reg)
+    o2 := newdesc(MIR, adrsize)
+    setbase(o2, regsp)
+    setmem(o2, 1)
+    o3 := newdesc(MX, size)
+    setindex(o3, regsp)
+    settag(o3, TFRAME, off)
+    gen2raw(IPOP, size, o1, o2)
+    IF size = SWORD THEN
+      adddepth(-2)
     ELSE
-      pF1A8(-4)
+      adddepth(-4)
     FI
-    IF v4 <> 0 THEN
-      p2E62(%20, a3, v3, v1)
-      r := v3
-      p61CA(v2)
+    IF off <> 0 THEN
+      gen2raw(IST, size, o3, o1)
+      r := o3
+      freedesc(o2)
     ELSE
-      p2E62(%20, a3, v2, v1)
-      r := v2
-      p61CA(v3)
+      gen2raw(IST, size, o2, o1)
+      r := o2
+      freedesc(o3)
     FI
-    p61CA(v1)
-    p61CA(a1)
-  END p4F26
+    freedesc(o1)
+    freedesc(o)
+  END moveparm
 
-  p506E PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  ! LDIR !
+  blockparm PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
+    radr WORD
+    rcnt WORD
+    len WORD
     u1 WORD
-    v5 WORD
-    v6 PDESC
-    v7 PDESC
-    v8 PDESC
-    v9 PSPEC
+    off WORD
+    o1 PDESC
+    o2 PDESC
+    o3 PDESC
+    s2 PSPEC
   ENTRY
-    v3 := pF108(a2)
-    IF v3
+    len := slen(s)
+    IF len
     CASE 2 THEN
-      r := p4F26(a1, a2, 3)
+      r := moveparm(o, s, SWORD)
     CASE 4 THEN
-      r := p4F26(a1, a2, 7)
+      r := moveparm(o, s, SLONG)
     ELSE
-      v3 += v3 AND 1
-      v9 := pEE1A(0, 3, 3, 1, 0)
-      IF x03B2 = 1 THEN
-        v1 := p417E(#s9F32)
+      len += len AND 1
+      s2 := newspec(WREG, SWORD, SWORD, 1, 0)
+      IF segment = 1 THEN
+        radr := takereg(#slong)
       ELSE
-        v1 := p417E(v9)
+        radr := takereg(s2)
       FI
-      v2 := p417E(v9)
-      pEEF2(v9)
-      v5 := pF0DC(a2)
-      r := p6130(2, x03B3)
-      p5EFE(r, v1)
-      p5ECE(r, v1)
-      v7 := p6130(2, x03B3)
-      p5ECE(v7, x03BE)
-      v6 := p6130(2, 3)
-      p5ECE(v6, v2)
-      v8 := #d66B2
-      p5F5E(v8, 1)
-      p5F8E(v8, v3 / 2)
-      p2E62(%0E, 3, v6, v8)
-      p2E62(%0E, x03B3, r, v7)
-      p5F8E(v8, v3 + v5)
-      IF x03B2 = 1 THEN p5ECE(r, p5C5E(r) + 2) FI
-      p2E62(0, 3, r, v8)
-      p5E62(r, 1)
-      p5D9A(r, 3)
-      p2EC2(%2B, 3, r, a1, v6, NIL)
-      p61CA(v6)
-      p61CA(v7)
-      p61CA(a1)
-      pE448(v2)
-      pE448(v1)
+      rcnt := takereg(s2)
+      freespec(s2)
+      off := soff(s)
+      r := newdesc(MREG, adrsize)
+      setbase(r, radr)
+      setreg(r, radr)
+      o2 := newdesc(MREG, adrsize)
+      setreg(o2, regsp)
+      o1 := newdesc(MREG, SWORD)
+      setreg(o1, rcnt)
+      o3 := #dconst
+      setatag(o3, TABS)
+      setval(o3, len / 2)
+      gen2raw(ILD, SWORD, o1, o3)
+      gen2raw(ILD, adrsize, r, o2)
+      setval(o3, len + off)
+      IF segment = 1 THEN setreg(r, dreg(r) + 2) FI
+      gen2raw(IADD, SWORD, r, o3)
+      setmem(r, 1)
+      setmode(r, MIR)
+      gen4raw(ILDIR, SWORD, r, o, o1, NIL)
+      freedesc(o1)
+      freedesc(o2)
+      freedesc(o)
+      freereg(rcnt)
+      freereg(radr)
     FI
-  END p506E
+  END blockparm
 
-  p5298 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  regparm PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 BYTE
+    size BYTE
     u1 ARRAY [3 BYTE]
-    v3 PDESC
+    o3 PDESC
   ENTRY
-    IF p5AEE(a1) = 3 ANDIF p5B56(a1) = 0 THEN a1 := p44EA(a1, a2) FI
-    IF pF108(a2)
+    IF dmode(o) = MIR ANDIF dmem(o) = 0 THEN o := toadr(o, s) FI
+    IF slen(s)
     CASE 1 THEN
-      v1 := 1
+      size := SBYTE
     CASE 2 THEN
-      v1 := 3
+      size := SWORD
     CASE 4 THEN
-      v1 := 7
+      size := SLONG
     CASE 8 THEN
-      v1 := %0F
+      size := SQUAD
     FI
-    r := p6130(2, v1)
-    p5ECE(r, pF0B0(a2))
-    IF v1 = %0F THEN
-      v3 := #d66F2
-      p2EC2(%13, 0, r, a1, v3, NIL)
+    r := newdesc(MREG, size)
+    setreg(r, sreg(s))
+    IF size = SQUAD THEN
+      o3 := #dimm3
+      gen4raw(ILDM, SNONE, r, o, o3, NIL)
     ELSE
-      p2E62(%0E, v1, r, a1)
+      gen2raw(ILD, size, r, o)
     FI
-    p61CA(a1)
-  END p5298
+    freedesc(o)
+  END regparm
 
-  p538C PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  adrparm PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := pF0B0(a2)
-    r := p6130(2, x03B3)
-    p5ECE(r, v1)
-    p2E62(%0F, 0, r, a1)
-    p61CA(a1)
-  END p538C
+    reg := sreg(s)
+    r := newdesc(MREG, adrsize)
+    setreg(r, reg)
+    gen2raw(ILDA, SNONE, r, o)
+    freedesc(o)
+  END adrparm
 
-  p53E4 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  stkparm PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
     u1 ARRAY [4 BYTE]
-    v3 PDESC
-    v4 PDESC
-    v5 BYTE
+    o1 PDESC
+    o2 PDESC
+    size BYTE
   ENTRY
-    IF p5AEE(a1) = 3 ANDIF p5B56(a1) = 0 THEN a1 := p44EA(a1, a2) FI
-    v5 := p5B22(a1)
-    v3 := p6130(5, v5)
-    p5F2E(v3, x03C0)
-    IF p5AEE(a1)
-    CASE 1 THEN
-      IF v5 = 7 THEN
-        p5E90(v3, 4, pF0DC(a2) + 2)
-        p2D52(%0E, 3, v3, a1)
+    IF dmode(o) = MIR ANDIF dmem(o) = 0 THEN o := toadr(o, s) FI
+    size := dsize(o)
+    o1 := newdesc(MX, size)
+    setindex(o1, regspo)
+    IF dmode(o)
+    CASE MIMM THEN
+      IF size = SLONG THEN
+        settag(o1, TFRAME, soff(s) + 2)
+        gen2(ILD, SWORD, o1, o)
       ELSE
-        IF v5 = 1 THEN
-          v4 := p6130(2, 3)
-          p5ECE(v4, 2)
-          p2D52(%12, 0, v4, a1)
-          p5E32(v4, 1)
-          p5ECE(v4, pE632(1))
-          p5E90(v3, 4, pF0DC(a2))
-          p2D52(%20, 1, v3, v4)
-          p61CA(v4)
+        IF size = SBYTE THEN
+          o2 := newdesc(MREG, SWORD)
+          setreg(o2, 2)
+          gen2(ILDK, SNONE, o2, o)
+          setsize(o2, SBYTE)
+          setreg(o2, bytereg(1))
+          settag(o1, TFRAME, soff(s))
+          gen2(IST, SBYTE, o1, o2)
+          freedesc(o2)
         ELSE
-          p5E90(v3, 4, pF0DC(a2))
-          p2D52(%20, v5, v3, a1)
+          settag(o1, TFRAME, soff(s))
+          gen2(IST, size, o1, o)
         FI
       FI
     ELSE
-      p5E90(v3, 4, pF0DC(a2))
-      p2D52(%20, v5, v3, a1)
+      settag(o1, TFRAME, soff(s))
+      gen2(IST, size, o1, o)
     FI
-    p61CA(v3)
+    freedesc(o1)
     r := NIL
-    p61CA(a1)
-  END p53E4
+    freedesc(o)
+  END stkparm
 
-  p55A2 PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  stkparmm PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PDESC
-    v2 PDESC
+    o1 PDESC
+    o2 PDESC
   ENTRY
-    v1 := p6130(5, p5B22(a1))
-    p5F2E(v1, x03C0)
-    p5E90(v1, 4, pF0DC(a2))
-    v2 := p6130(2, p5B22(a1))
-    IF p5B22(a1)
-    CASE 1 THEN
-      p5ECE(v2, pE632(1))
-    CASE 3 THEN
-      p5ECE(v2, 2)
-    CASE 7 THEN
-      p5ECE(v2, 4)
+    o1 := newdesc(MX, dsize(o))
+    setindex(o1, regspo)
+    settag(o1, TFRAME, soff(s))
+    o2 := newdesc(MREG, dsize(o))
+    IF dsize(o)
+    CASE SBYTE THEN
+      setreg(o2, bytereg(1))
+    CASE SWORD THEN
+      setreg(o2, 2)
+    CASE SLONG THEN
+      setreg(o2, 4)
     FI
-    p2D52(%0E, p5B22(a1), v2, a1)
-    p2D52(%20, p5B22(a1), v1, v2)
-    p61CA(a1)
-    p61CA(v1)
-    p61CA(v2)
+    gen2(ILD, dsize(o), o2, o)
+    gen2(IST, dsize(o), o1, o2)
+    freedesc(o)
+    freedesc(o1)
+    freedesc(o2)
     r := NIL
-  END p55A2
+  END stkparmm
 
 GLOBAL
 
-  p569E PROCEDURE (a1 PDESC, a2 PSPEC) RETURNS (r PDESC)
+  coerce PROCEDURE (o PDESC, s PSPEC) RETURNS (r PDESC)
   ENTRY
-    IF x6427[pEF36(a2)][p5B56(a1)][p5AEE(a1)]
+    IF actions[swant(s)][dmem(o)][dmode(o)]
     CASE 3 THEN
-      r := p4720(a1, a2)
+      r := loadadr(o, s)
     CASE %0E THEN
-      r := p4720(a1, a2)
-      r := p448C(r, a2)
+      r := loadadr(o, s)
+      r := toind(r, s)
     CASE 2 THEN
-      r := p4674(a1, a2)
+      r := load(o, s)
     CASE 6 THEN
-      r := p4402(a1, a2)
+      r := toreg(o, s)
     CASE 7 THEN
-      r := p448C(a1, a2)
+      r := toind(o, s)
     CASE %0F THEN
-      r := p44EA(a1, a2)
+      r := toadr(o, s)
     CASE 8 THEN
-      r := p479E(a1, a2)
+      r := loadind(o, s)
     CASE 4 THEN
-      r := p452A(a1, a2)
+      r := topush(o, s)
     CASE 5 THEN
-      r := p4720(a1, a2)
-      r := p452A(r, a2)
+      r := loadadr(o, s)
+      r := topush(r, s)
     CASE %0C THEN
-      r := p4A6E(a1, a2)
+      r := storepush(o, s)
     CASE %0D THEN
-      r := p4B52(a1, a2, 0)
+      r := tostkparm(o, s, 0)
     CASE 9 THEN
-      r := p481E(a1, a2)
+      r := pop(o, s)
     CASE %0A THEN
-      r := p4920(a1, a2)
+      r := popind(o, s)
     CASE %0B THEN
-      r := p4956(a1, a2)
+      r := popbyte(o, s)
     CASE %10 THEN
-      r := p477C(a1, a2)
+      r := fromnote(o, s)
     CASE 0 THEN
-      r := a1
+      r := o
     CASE %11 THEN
-      r := p4E98(a1, a2)
+      r := popparm(o, s)
     CASE %12 THEN
-      r := p506E(a1, a2)
+      r := blockparm(o, s)
     CASE %13 THEN
-      r := a1
+      r := o
     CASE %15 THEN
-      r := p538C(a1, a2)
+      r := adrparm(o, s)
     CASE %16 THEN
-      r := p5298(a1, a2)
+      r := regparm(o, s)
     CASE %17 THEN
-      r := p53E4(a1, a2)
+      r := stkparm(o, s)
     CASE %18 THEN
-      r := p4720(a1, a2)
-      r := p53E4(a1, a2)
+      r := loadadr(o, s)
+      r := stkparm(o, s)
     CASE %19 THEN
-      r := p55A2(a1, a2)
+      r := stkparmm(o, s)
     CASE %1A THEN
-      r := p4B52(a1, a2, 1)
+      r := tostkparm(o, s, 1)
     ELSE
-      p13F6(%37)
+      fatal(55)
     FI
-  END p569E
+  END coerce
 
 END coerce

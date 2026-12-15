@@ -1,373 +1,399 @@
-! Multiply.p: /usr/lib/plzcg2 0x9922..0xa476 (PLZ/SYS), its data 0x86e8..0x8728. !
+! Multiply.p: /usr/lib/plzcg2 0x9922..0xa476 (PLZ/SYS), its data 0x86e8..0x8728: MULT and DIV !
 
 multiply MODULE
 
+CONSTANT
+  IADD := 0
+  SNONE := 0
+  WREG := 0
+  ZLDC := 0
+  SBYTE := 1
+  MREG := 2
+  WSRC := 2
+  SWORD := 3
+  ICP := 6
+  SLONG := 7
+  IDIV := 9
+  IJR := %0D
+  ILD := %0E
+  RLOW := %10
+  IMULT := %14
+  RWHOLE := %20
+  ISUB := %23
+  ITEST := %24
+  RHIHALF := %30
+  ZDIV := %33
+  ZMOD := %34
+  RLOHALF := %40
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2F6E PROCEDURE (PDESC)
-  p3E3E PROCEDURE (WORD)
-  p3F4A PROCEDURE (WORD)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5AEE PROCEDURE (PDESC) RETURNS (BYTE)
-  p5B22 PROCEDURE (PDESC) RETURNS (BYTE)
-  p5C5E PROCEDURE (PDESC) RETURNS (WORD)
-  p5E32 PROCEDURE (PDESC BYTE)
-  p5ECE PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pCCCA PROCEDURE (PNODE PDESC PSPEC PDESC PSPEC) RETURNS (PDESC PSPEC PDESC PSPEC)
-  pCD4E PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pE3A6 PROCEDURE (WORD BYTE)
-  pE50C PROCEDURE (WORD BYTE) RETURNS (WORD)
-  pE560 PROCEDURE (WORD) RETURNS (BYTE)
-  pED52 PROCEDURE (BYTE BYTE) RETURNS (BYTE)
-  pED82 PROCEDURE (BYTE) RETURNS (BYTE)
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pEF8C PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFB8 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFE4 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF720 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF74C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  d66D2 DESC
-  d66E2 DESC
-  d6702 DESC
-  d6712 DESC
-  d6772 DESC
-  d6782 DESC
-  d6792 DESC
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  usedesc PROCEDURE (PDESC)
+  clearreg PROCEDURE (WORD)
+  signext PROCEDURE (WORD)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  dmode PROCEDURE (PDESC) RETURNS (BYTE)
+  dsize PROCEDURE (PDESC) RETURNS (BYTE)
+  dreg PROCEDURE (PDESC) RETURNS (WORD)
+  setsize PROCEDURE (PDESC BYTE)
+  setreg PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  order4 PROCEDURE (PNODE PDESC PSPEC PDESC PSPEC) RETURNS (PDESC PSPEC PDESC PSPEC)
+  orderspec PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  usereg PROCEDURE (WORD BYTE)
+  related PROCEDURE (WORD BYTE) RETURNS (WORD)
+  regsize PROCEDURE (WORD) RETURNS (BYTE)
+  larger PROCEDURE (BYTE BYTE) RETURNS (BYTE)
+  doubled PROCEDURE (BYTE) RETURNS (BYTE)
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  smin PROCEDURE (PSPEC) RETURNS (BYTE)
+  sbyter PROCEDURE (PSPEC) RETURNS (BYTE)
+  snot0 PROCEDURE (PSPEC) RETURNS (BYTE)
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesign PROCEDURE (PNODE) RETURNS (BYTE)
+  nodefirst PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  dimm1 DESC
+  dimm2 DESC
+  dimm4 DESC
+  dimm6 DESC
+  dcctrue DESC
+  dccult DESC
+  dccmi DESC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Multiply.p%T1.1 11/05/81 12:14:47 - 87wega3.2c.%00'
 
 INTERNAL
 
-  p9922 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r1 PSPEC, r2 PSPEC)
+  mulspecs PROCEDURE (p PNODE, s PSPEC) RETURNS (s1 PSPEC, s2 PSPEC)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    size BYTE
+    dsize BYTE
+    byter BYTE
   ENTRY
-    v1 := pF6C8(a1)
-    IF v1 = 1 THEN
-      v2 := 1
-      v1b := 7
+    size := nodesize(p)
+    IF size = SBYTE THEN
+      byter := 1
+      dsize := SLONG
     ELSE
-      v2 := pEFB8(a2)
-      v1b := pED82(v1)
+      byter := sbyter(s)
+      dsize := doubled(size)
     FI
-    r1 := pEE1A(0, v1, pED52(v1b, pEF8C(a2)), v2, pEFE4(a2))
-    IF v1 = 1 THEN
-      r2 := pEE1A(0, v1, 3, 1, 0)
+    s1 := newspec(WREG, size, larger(dsize, smin(s)), byter, snot0(s))
+    IF size = SBYTE THEN
+      s2 := newspec(WREG, size, SWORD, 1, 0)
     ELSE
-      r2 := pEE1A(2, v1, 0, 0, 0)
+      s2 := newspec(WSRC, size, SNONE, 0, 0)
     FI
-    r1, r2 := pCD4E(a1, r1, r2)
-  END p9922
+    s1, s2 := orderspec(p, s1, s2)
+  END mulspecs
 
-  p9A18 PROCEDURE (a1 PDESC, a2 PSPEC, a3 PNODE) RETURNS (r PDESC)
+  mulopnd PROCEDURE (o PDESC, s PSPEC, p PNODE) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    r := p569E(a1, a2)
-    IF p5B22(r) = 1 THEN
-      v1 := p5C5E(r)
-      v1 := pE50C(v1, %20)
-      IF pF720(a3) = 1 THEN
-        p3F4A(v1)
+    r := coerce(o, s)
+    IF dsize(r) = SBYTE THEN
+      reg := dreg(r)
+      reg := related(reg, RWHOLE)
+      IF nodesign(p) = 1 THEN
+        signext(reg)
       ELSE
-        p3E3E(pE50C(v1, %30))
+        clearreg(related(reg, RHIHALF))
       FI
-      p5ECE(r, v1)
-      p5E32(r, 3)
+      setreg(r, reg)
+      setsize(r, SWORD)
     FI
-  END p9A18
+  END mulopnd
 
-  p9AAC PROCEDURE (a1 PDESC, a2 PNODE)
+  mulres PROCEDURE (o PDESC, p PNODE)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := p5C5E(a1)
-    v1 := pE50C(v1, %40)
-    IF pF6C8(a2) = 1 THEN v1 := pE50C(v1, %40) FI
-    p5ECE(a1, v1)
-    p5E32(a1, pE560(v1))
-  END p9AAC
+    reg := dreg(o)
+    reg := related(reg, RLOHALF)
+    IF nodesize(p) = SBYTE THEN reg := related(reg, RLOHALF) FI
+    setreg(o, reg)
+    setsize(o, regsize(reg))
+  END mulres
 
-  p9B14 PROCEDURE (a1 PDESC)
+  usehigh PROCEDURE (o PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    IF p5AEE(a1) = 2 THEN
-      v1 := p5C5E(a1)
-      IF pE560(v1) = 1 THEN v1 := pE50C(v1, %20) FI
-      IF pE50C(v1, %10) <> 0 THEN RETURN FI
+    IF dmode(o) = MREG THEN
+      reg := dreg(o)
+      IF regsize(reg) = SBYTE THEN reg := related(reg, RWHOLE) FI
+      IF related(reg, RLOW) <> 0 THEN RETURN FI
     FI
-    p2F6E(a1)
-  END p9B14
+    usedesc(o)
+  END usehigh
 
-  p9B74 PROCEDURE (a1 PDESC)
+  whole PROCEDURE (o PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := p5C5E(a1)
-    v1 := pE50C(v1, %20)
-    p5ECE(a1, v1)
-    p5E32(a1, pE560(v1))
-  END p9B74
+    reg := dreg(o)
+    reg := related(reg, RWHOLE)
+    setreg(o, reg)
+    setsize(o, regsize(reg))
+  END whole
 
 GLOBAL
 
-  p9BBC PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  multiply PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PDESC
+    s1 PSPEC
+    s2 PSPEC
+    o2 PDESC
   ENTRY
-    v1, v2 := p9922(a1, a2)
-    pDFAC
-    r := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    p2F6E(r)
-    v3 := p6F2E(pF7D0(a1, 1), v2)
-    pE044
-    r, v1, v3, v2 := pCCCA(a1, r, v1, v3, v2)
-    pDFAC
-    p9B14(v3)
-    r := p9A18(r, v1, a1)
-    pE044
-    p2F6E(r)
-    v3 := p9A18(v3, v2, a1)
-    p9B74(r)
-    p2D52(%14, p5B22(v3), r, v3)
-    p9AAC(r, a1)
-    pEEF2(v1)
-    pEEF2(v2)
-    p61CA(v3)
-  END p9BBC
+    s1, s2 := mulspecs(p, s)
+    pushregs
+    r := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    usedesc(r)
+    o2 := eval(son(p, 1), s2)
+    popregs
+    r, s1, o2, s2 := order4(p, r, s1, o2, s2)
+    pushregs
+    usehigh(o2)
+    r := mulopnd(r, s1, p)
+    popregs
+    usedesc(r)
+    o2 := mulopnd(o2, s2, p)
+    whole(r)
+    gen2(IMULT, dsize(o2), r, o2)
+    mulres(r, p)
+    freespec(s1)
+    freespec(s2)
+    freedesc(o2)
+  END multiply
 
 INTERNAL
 
-  p9CE0 PROCEDURE (a1 PDESC, a2 PSPEC, a3 PNODE) RETURNS (r PDESC)
+  divfirst PROCEDURE (o PDESC, s PSPEC, p PNODE) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    IF pF74C(a3) = 1 ANDIF p5AEE(a1) = 2 THEN
-      r := p569E(a1, a2)
-      v1 := p5C5E(r)
-      v1 := pE50C(v1, %20)
-      IF pF6C8(a3) = 1 THEN v1 := pE50C(v1, %20) FI
-      pE3A6(v1, 0)
+    IF nodefirst(p) = 1 ANDIF dmode(o) = MREG THEN
+      r := coerce(o, s)
+      reg := dreg(r)
+      reg := related(reg, RWHOLE)
+      IF nodesize(p) = SBYTE THEN reg := related(reg, RWHOLE) FI
+      usereg(reg, 0)
     ELSE
-      r := a1
-      p2F6E(r)
+      r := o
+      usedesc(r)
     FI
-  END p9CE0
+  END divfirst
 
-  p9D86 PROCEDURE (a1 PDESC, a2 PSPEC, a3 PNODE) RETURNS (r PDESC)
+  dividend PROCEDURE (o PDESC, s PSPEC, p PNODE) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    r := p569E(a1, a2)
-    v1 := p5C5E(r)
-    v1 := pE50C(v1, %20)
-    IF pF720(a3) = 1 THEN
-      p3F4A(v1)
+    r := coerce(o, s)
+    reg := dreg(r)
+    reg := related(reg, RWHOLE)
+    IF nodesign(p) = 1 THEN
+      signext(reg)
     ELSE
-      p3E3E(pE50C(v1, %30))
+      clearreg(related(reg, RHIHALF))
     FI
-    IF pF6C8(a3) = 1 THEN
-      v1 := pE50C(v1, %20)
-      IF pF720(a3) = 1 THEN
-        p3F4A(v1)
+    IF nodesize(p) = SBYTE THEN
+      reg := related(reg, RWHOLE)
+      IF nodesign(p) = 1 THEN
+        signext(reg)
       ELSE
-        p3E3E(pE50C(v1, %30))
+        clearreg(related(reg, RHIHALF))
       FI
     FI
-    p5ECE(r, v1)
-    p5E32(r, pE560(v1))
-  END p9D86
+    setreg(r, reg)
+    setsize(r, regsize(reg))
+  END dividend
 
-  p9E5A PROCEDURE (a1 PDESC, a2 BYTE)
+  divisor PROCEDURE (o PDESC, sign BYTE)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    IF p5B22(a1) = 1 THEN
-      v1 := p5C5E(a1)
-      v1 := pE50C(v1, %20)
-      IF a2 = 1 THEN
-        p3F4A(v1)
+    IF dsize(o) = SBYTE THEN
+      reg := dreg(o)
+      reg := related(reg, RWHOLE)
+      IF sign = 1 THEN
+        signext(reg)
       ELSE
-        p3E3E(pE50C(v1, %30))
+        clearreg(related(reg, RHIHALF))
       FI
-      p5ECE(a1, v1)
-      p5E32(a1, pE560(v1))
+      setreg(o, reg)
+      setsize(o, regsize(reg))
     FI
-  END p9E5A
+  END divisor
 
-  p9ED6 PROCEDURE (a1 PDESC, a2 PNODE)
+  ! The quotient in the low, the remainder in the high half. !
+  divres PROCEDURE (o PDESC, p PNODE)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := p5C5E(a1)
-    IF pF69C(a2) = %34 THEN
-      v1 := pE50C(v1, %30)
+    reg := dreg(o)
+    IF nodesub(p) = ZMOD THEN
+      reg := related(reg, RHIHALF)
     ELSE
-      v1 := pE50C(v1, %40)
+      reg := related(reg, RLOHALF)
     FI
-    IF pF6C8(a2) = 1 THEN v1 := pE50C(v1, %40) FI
-    p5ECE(a1, v1)
-    p5E32(a1, pE560(v1))
-  END p9ED6
+    IF nodesize(p) = SBYTE THEN reg := related(reg, RLOHALF) FI
+    setreg(o, reg)
+    setsize(o, regsize(reg))
+  END divres
 
-  p9F5E PROCEDURE (a1 PDESC, a2 PDESC, a3 PNODE)
+  ! An unsigned division by a number with its sign bit set. !
+  udivide PROCEDURE (o1 PDESC, o2 PDESC, p PNODE)
   LOCAL
-    v1 PDESC
-    v2 PDESC
-    v3 BYTE
+    lo PDESC
+    hi PDESC
+    size BYTE
   ENTRY
-    v3 := p5B22(a2)
-    v1 := p6130(2, v3)
-    p5ECE(v1, pE50C(p5C5E(a1), %40))
-    v2 := p6130(2, v3)
-    p5ECE(v2, pE50C(p5C5E(a1), %30))
-    p2D52(%24, v3, a2, NIL)
-    p2D52(%0D, 0, #d6792, #d66E2)
-    p2D52(9, v3, a1, a2)
-    IF pF69C(a3) = %33 THEN
-      IF v3 = 7 THEN
-        p2D52(%0D, 0, #d6772, #d6712)
+    size := dsize(o2)
+    lo := newdesc(MREG, size)
+    setreg(lo, related(dreg(o1), RLOHALF))
+    hi := newdesc(MREG, size)
+    setreg(hi, related(dreg(o1), RHIHALF))
+    gen2(ITEST, size, o2, NIL)
+    gen2(IJR, SNONE, #dccmi, #dimm2)
+    gen2(IDIV, size, o1, o2)
+    IF nodesub(p) = ZDIV THEN
+      IF size = SLONG THEN
+        gen2(IJR, SNONE, #dcctrue, #dimm6)
       ELSE
-        p2D52(%0D, 0, #d6772, #d6702)
+        gen2(IJR, SNONE, #dcctrue, #dimm4)
       FI
-      p2D52(6, v3, v1, a2)
-      IF v3 = 7 THEN
-        p2D52(%0D, 0, #d6782, #d66E2)
+      gen2(ICP, size, lo, o2)
+      IF size = SLONG THEN
+        gen2(IJR, SNONE, #dccult, #dimm2)
       ELSE
-        p2D52(%0D, 0, #d6782, #d66D2)
+        gen2(IJR, SNONE, #dccult, #dimm1)
       FI
-      p2D52(0, v3, v2, #d66D2)
-      p2D52(%0E, v3, v1, v2)
+      gen2(IADD, size, hi, #dimm1)
+      gen2(ILD, size, lo, hi)
     ELSE
-      p2D52(%0D, 0, #d6772, #d6702)
-      p2D52(6, v3, v1, a2)
-      p2D52(%0D, 0, #d6782, #d66D2)
-      p2D52(%23, v3, v1, a2)
-      p2D52(%0E, v3, v2, v1)
+      gen2(IJR, SNONE, #dcctrue, #dimm4)
+      gen2(ICP, size, lo, o2)
+      gen2(IJR, SNONE, #dccult, #dimm1)
+      gen2(ISUB, size, lo, o2)
+      gen2(ILD, size, hi, lo)
     FI
-    p61CA(v1)
-    p61CA(v2)
-  END p9F5E
+    freedesc(lo)
+    freedesc(hi)
+  END udivide
 
-  pA124 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r1 PSPEC, r2 PSPEC)
+  divspecs PROCEDURE (p PNODE, s PSPEC) RETURNS (s1 PSPEC, s2 PSPEC)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    size BYTE
+    dsize BYTE
+    byter BYTE
   ENTRY
-    v1 := pF6C8(a1)
-    IF v1 = 1 THEN
-      v2 := 1
-      v1b := 7
+    size := nodesize(p)
+    IF size = SBYTE THEN
+      byter := 1
+      dsize := SLONG
     ELSE
-      v2 := pEFB8(a2)
-      v1b := pED82(v1)
+      byter := sbyter(s)
+      dsize := doubled(size)
     FI
-    r1 := pEE1A(0, v1, pED52(v1, v1b), v2, pEFE4(a2))
-    IF v1 = 1 THEN
-      r2 := pEE1A(0, 1, 3, 1, 0)
+    s1 := newspec(WREG, size, larger(size, dsize), byter, snot0(s))
+    IF size = SBYTE THEN
+      s2 := newspec(WREG, SBYTE, SWORD, 1, 0)
     ELSE
-      IF pF720(a1) = 0 THEN
-        r2 := pEE1A(0, v1, 0, 0, 0)
+      IF nodesign(p) = 0 THEN
+        s2 := newspec(WREG, size, SNONE, 0, 0)
       ELSE
-        r2 := pEE1A(2, v1, 0, 0, 0)
+        s2 := newspec(WSRC, size, SNONE, 0, 0)
       FI
     FI
-    r1, r2 := pCD4E(a1, r1, r2)
-  END pA124
+    s1, s2 := orderspec(p, s1, s2)
+  END divspecs
 
-  pA238 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  divnum PROCEDURE (p PNODE) RETURNS (r PNODE)
   ENTRY
-    IF pF74C(a1) = 1 THEN
-      r := pF7D0(a1, 1)
+    IF nodefirst(p) = 1 THEN
+      r := son(p, 1)
     ELSE
-      r := pF7D0(a1, 0)
+      r := son(p, 0)
     FI
-  END pA238
+  END divnum
 
 GLOBAL
 
-  pA27A PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  divide PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PDESC
-    v4 BYTE
-    v5 INTEGER
-    v6 PNODE
+    s1 PSPEC
+    s2 PSPEC
+    o2 PDESC
+    size BYTE
+    v INTEGER
+    q PNODE
   ENTRY
-    v1, v2 := pA124(a1, a2)
-    pDFAC
-    r := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    r := p9CE0(r, v1, a1)
-    v3 := p6F2E(pF7D0(a1, 1), v2)
-    pE044
-    r, v1, v3, v2 := pCCCA(a1, r, v1, v3, v2)
-    pDFAC
-    p2F6E(v3)
-    r := p9D86(r, v1, a1)
-    pE044
-    p2F6E(r)
-    v3 := p569E(v3, v2)
-    p9E5A(v3, pF720(a1))
-    v4 := pF6C8(a1)
-    IF pF720(a1) = 1 THEN
-      IF v4 = 1 THEN v4 := 3 FI
-      p2D52(9, v4, r, v3)
+    s1, s2 := divspecs(p, s)
+    pushregs
+    r := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    r := divfirst(r, s1, p)
+    o2 := eval(son(p, 1), s2)
+    popregs
+    r, s1, o2, s2 := order4(p, r, s1, o2, s2)
+    pushregs
+    usedesc(o2)
+    r := dividend(r, s1, p)
+    popregs
+    usedesc(r)
+    o2 := coerce(o2, s2)
+    divisor(o2, nodesign(p))
+    size := nodesize(p)
+    IF nodesign(p) = 1 THEN
+      IF size = SBYTE THEN size := SWORD FI
+      gen2(IDIV, size, r, o2)
     ELSE
-      v6 := pA238(a1)
-      IF pF672(v6) = 0 THEN
-        IF pF6C8(a1)
-        CASE 1 THEN
-          v5 := 1
-        CASE 3 THEN
-          v5 := INTEGER pF778(v6)
-        CASE 7 THEN
-          v5 := 1
+      q := divnum(p)
+      IF nodeop(q) = ZLDC THEN
+        IF nodesize(p)
+        CASE SBYTE THEN
+          v := 1
+        CASE SWORD THEN
+          v := INTEGER nodeval(q)
+        CASE SLONG THEN
+          v := 1
         FI
-        IF v5 >= 0 THEN
-          IF v4 = 1 THEN v4 := 3 FI
-          p2D52(9, v4, r, v3)
+        IF v >= 0 THEN
+          IF size = SBYTE THEN size := SWORD FI
+          gen2(IDIV, size, r, o2)
         ELSE
-          p9F5E(r, v3, a1)
+          udivide(r, o2, p)
         FI
       ELSE
-        p9F5E(r, v3, a1)
+        udivide(r, o2, p)
       FI
     FI
-    p9ED6(r, a1)
-    pEEF2(v1)
-    pEEF2(v2)
-    p61CA(v3)
-  END pA27A
+    divres(r, p)
+    freespec(s1)
+    freespec(s2)
+    freedesc(o2)
+  END divide
 
 END multiply

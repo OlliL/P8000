@@ -1,252 +1,270 @@
-! Desc.p: /usr/lib/plzcg2 0x5ab0..0x620e (PLZ/SYS), its data 0x67c2..0x69f6. !
+! Desc.p: /usr/lib/plzcg2 0x5ab0..0x620e (PLZ/SYS), its data 0x67c2..0x69f6: the descriptor of an operand: mode
+  (M...), size, base and index register, address (tag, off) and constant (atag, val); mem 1: the value is in the
+  memory there, 0: the address itself is the value !
 
 desc MODULE
 
+CONSTANT
+  TNONE := 0
+  MIMM := 1
+  TABS := 1
+  MREG := 2
+  MIR := 3
+  MDA := 4
+  MX := 5
+  TLAB := 5
+  MBA := 6
+  MBX := 7
+  MSTK := 8
+  MLAB := 9
+  MCC := %0C
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
+  fatal PROCEDURE (BYTE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Desc.p%T1.1 11/05/81 12:09:22 - 87wega3.2c.%00'
-  x67F2 ARRAY [25 DESC]
+  descs ARRAY [25 DESC]  ! the descriptors; the list of the free ones starts in element 0 !
 
 INTERNAL
 
-  p5AB0 PROCEDURE (a1 PDESC)
+  ! next is %FFFF in a descriptor that is in use. !
+  dcheck PROCEDURE (o PDESC)
   ENTRY
-    IF a1^.next <> %FFFF ANDIF a1^.next <> 0 THEN p13F6(%47) FI
-  END p5AB0
+    IF o^.next <> %FFFF ANDIF o^.next <> 0 THEN fatal(71) FI
+  END dcheck
 
 GLOBAL
 
-  p5AEE PROCEDURE (a1 PDESC) RETURNS (r BYTE)
+  dmode PROCEDURE (o PDESC) RETURNS (r BYTE)
   ENTRY
-    p5AB0(a1)
-    r := a1^.b1
-  END p5AEE
+    dcheck(o)
+    r := o^.mode
+  END dmode
 
-  p5B22 PROCEDURE (a1 PDESC) RETURNS (r BYTE)
+  dsize PROCEDURE (o PDESC) RETURNS (r BYTE)
   ENTRY
-    p5AB0(a1)
-    r := a1^.b2
-  END p5B22
+    dcheck(o)
+    r := o^.size
+  END dsize
 
-  p5B56 PROCEDURE (a1 PDESC) RETURNS (r BYTE)
+  dmem PROCEDURE (o PDESC) RETURNS (r BYTE)
   ENTRY
-    p5AB0(a1)
-    r := a1^.b0
-  END p5B56
+    dcheck(o)
+    r := o^.mem
+  END dmem
 
-  p5B88 PROCEDURE (a1 PDESC) RETURNS (r BYTE)
+  dtag PROCEDURE (o PDESC) RETURNS (r BYTE)
   ENTRY
-    p5AB0(a1)
-    r := a1^.b3
-  END p5B88
+    dcheck(o)
+    r := o^.tag
+  END dtag
 
-  p5BBC PROCEDURE (a1 PDESC) RETURNS (r WORD)
+  doff PROCEDURE (o PDESC) RETURNS (r WORD)
   ENTRY
-    p5AB0(a1)
-    IF a1^.b3 <> 0 THEN
-      r := a1^.w4
+    dcheck(o)
+    IF o^.tag <> TNONE THEN
+      r := o^.off
     ELSE
       r := 0
     FI
-  END p5BBC
+  END doff
 
-  p5C06 PROCEDURE (a1 PDESC) RETURNS (r WORD)
+  dbase PROCEDURE (o PDESC) RETURNS (r WORD)
   ENTRY
-    p5AB0(a1)
-    IF a1^.b1
-    CASE 3 6 7 8 THEN
-      r := a1^.w6
+    dcheck(o)
+    IF o^.mode
+    CASE MIR MBA MBX MSTK THEN
+      r := o^.base
     ELSE
       r := 0
     FI
-  END p5C06
+  END dbase
 
-  p5C5E PROCEDURE (a1 PDESC) RETURNS (r WORD)
+  dreg PROCEDURE (o PDESC) RETURNS (r WORD)
   ENTRY
-    p5AB0(a1)
-    IF a1^.b1
-    CASE 2 THEN
-      r := a1^.w8
+    dcheck(o)
+    IF o^.mode
+    CASE MREG THEN
+      r := o^.reg
     ELSE
       r := 0
     FI
-  END p5C5E
+  END dreg
 
-  p5CB6 PROCEDURE (a1 PDESC) RETURNS (r WORD)
+  dindex PROCEDURE (o PDESC) RETURNS (r WORD)
   ENTRY
-    p5AB0(a1)
-    IF a1^.b1
-    CASE 5 7 THEN
-      r := a1^.w8
+    dcheck(o)
+    IF o^.mode
+    CASE MX MBX THEN
+      r := o^.reg
     ELSE
       r := 0
     FI
-  END p5CB6
+  END dindex
 
-  p5D0E PROCEDURE (a1 PDESC) RETURNS (r BYTE)
+  datag PROCEDURE (o PDESC) RETURNS (r BYTE)
   ENTRY
-    p5AB0(a1)
-    r := a1^.b10
-  END p5D0E
+    dcheck(o)
+    r := o^.atag
+  END datag
 
-  p5D42 PROCEDURE (a1 PDESC) RETURNS (r WORD)
+  dval PROCEDURE (o PDESC) RETURNS (r WORD)
   ENTRY
-    p5AB0(a1)
-    IF a1^.b10
-    CASE 1 5 THEN
-      r := a1^.w12
+    dcheck(o)
+    IF o^.atag
+    CASE TABS TLAB THEN
+      r := o^.val
     ELSE
       r := 0
     FI
-  END p5D42
+  END dval
 
-  p5D9A PROCEDURE (a1 PDESC, a2 BYTE)
+  setmode PROCEDURE (o PDESC, mode BYTE)
   ENTRY
-    p5AB0(a1)
-    IF a2
-    CASE 1 4 %0C THEN
-      a1^.w8 := 0
-      a1^.w6 := 0
-    CASE 3 THEN
-      a1^.w8 := 0
-      a1^.b3 := 0
-      a1^.b10 := 0
-    CASE 5 THEN
-      a1^.w6 := 0
-    CASE 6 THEN
-      a1^.w8 := 0
-    CASE 7 THEN
+    dcheck(o)
+    IF mode
+    CASE MIMM MDA MCC THEN
+      o^.reg := 0
+      o^.base := 0
+    CASE MIR THEN
+      o^.reg := 0
+      o^.tag := TNONE
+      o^.atag := TNONE
+    CASE MX THEN
+      o^.base := 0
+    CASE MBA THEN
+      o^.reg := 0
+    CASE MBX THEN
     FI
-    a1^.b1 := a2
-  END p5D9A
+    o^.mode := mode
+  END setmode
 
-  p5E32 PROCEDURE (a1 PDESC, a2 BYTE)
+  setsize PROCEDURE (o PDESC, size BYTE)
   ENTRY
-    p5AB0(a1)
-    a1^.b2 := a2
-  END p5E32
+    dcheck(o)
+    o^.size := size
+  END setsize
 
-  p5E62 PROCEDURE (a1 PDESC, a2 BYTE)
+  setmem PROCEDURE (o PDESC, mem BYTE)
   ENTRY
-    p5AB0(a1)
-    a1^.b0 := a2
-  END p5E62
+    dcheck(o)
+    o^.mem := mem
+  END setmem
 
-  p5E90 PROCEDURE (a1 PDESC, a2 BYTE, a3 WORD)
+  settag PROCEDURE (o PDESC, tag BYTE, off WORD)
   ENTRY
-    p5AB0(a1)
-    a1^.b3 := a2
-    a1^.w4 := a3
-  END p5E90
+    dcheck(o)
+    o^.tag := tag
+    o^.off := off
+  END settag
 
-  p5ECE PROCEDURE (a1 PDESC, a2 WORD)
+  setreg PROCEDURE (o PDESC, reg WORD)
   ENTRY
-    p5AB0(a1)
-    a1^.w8 := a2
-  END p5ECE
+    dcheck(o)
+    o^.reg := reg
+  END setreg
 
-  p5EFE PROCEDURE (a1 PDESC, a2 WORD)
+  setbase PROCEDURE (o PDESC, reg WORD)
   ENTRY
-    p5AB0(a1)
-    a1^.w6 := a2
-  END p5EFE
+    dcheck(o)
+    o^.base := reg
+  END setbase
 
-  p5F2E PROCEDURE (a1 PDESC, a2 WORD)
+  setindex PROCEDURE (o PDESC, reg WORD)
   ENTRY
-    p5AB0(a1)
-    a1^.w8 := a2
-  END p5F2E
+    dcheck(o)
+    o^.reg := reg
+  END setindex
 
-  p5F5E PROCEDURE (a1 PDESC, a2 BYTE)
+  setatag PROCEDURE (o PDESC, tag BYTE)
   ENTRY
-    p5AB0(a1)
-    a1^.b10 := a2
-  END p5F5E
+    dcheck(o)
+    o^.atag := tag
+  END setatag
 
-  p5F8E PROCEDURE (a1 PDESC, a2 WORD)
+  setval PROCEDURE (o PDESC, val WORD)
   ENTRY
-    p5AB0(a1)
-    IF a1^.b1
-    CASE 1 6 4 5 %0C 7 THEN
-      a1^.b10 := 1
-      a1^.w12 := a2
-    CASE 3 THEN
-      a1^.b1 := 6
-      a1^.b3 := 0
-      a1^.b10 := 1
-      a1^.w12 := a2
-    CASE 9 THEN
-      a1^.b10 := 5
-      a1^.w12 := a2
+    dcheck(o)
+    IF o^.mode
+    CASE MIMM MBA MDA MX MCC MBX THEN
+      o^.atag := TABS
+      o^.val := val
+    CASE MIR THEN
+      o^.mode := MBA
+      o^.tag := TNONE
+      o^.atag := TABS
+      o^.val := val
+    CASE MLAB THEN
+      o^.atag := TLAB
+      o^.val := val
     ELSE
-      p13F6(%48)
+      fatal(72)
     FI
-  END p5F8E
+  END setval
 
-  p603A PROCEDURE (a1 PDESC, a2 WORD)
+  addval PROCEDURE (o PDESC, val WORD)
   ENTRY
-    p5AB0(a1)
-    IF a1^.b1
-    CASE 1 6 4 5 7 THEN
-    CASE 3 THEN
-      a1^.b1 := 6
-      a1^.b10 := 0
-      a1^.b3 := 0
+    dcheck(o)
+    IF o^.mode
+    CASE MIMM MBA MDA MX MBX THEN
+    CASE MIR THEN
+      o^.mode := MBA
+      o^.atag := TNONE
+      o^.tag := TNONE
     ELSE
-      p13F6(%49)
+      fatal(73)
     FI
-    IF a1^.b10 <> 0 THEN
-      a1^.w12 += a2
+    IF o^.atag <> TNONE THEN
+      o^.val += val
     ELSE
-      IF a2 <> 0 THEN
-        a1^.b10 := 1
-        a1^.w12 := a2
+      IF val <> 0 THEN
+        o^.atag := TABS
+        o^.val := val
       FI
     FI
-  END p603A
+  END addval
 
-  p60E4 PROCEDURE
+  initdesc PROCEDURE
   LOCAL
-    v1 PDESC
+    o PDESC
   ENTRY
-    v1 := #x67F2[0]
+    o := #descs[0]
     DO
-      IF v1 = #x67F2[%18] THEN
-        v1^.next := 0
+      IF o = #descs[%18] THEN
+        o^.next := 0
         EXIT
       FI
-      v1^.next := WORD INC v1
-      v1 := INC v1
+      o^.next := WORD INC o
+      o := INC o
     OD
-  END p60E4
+  END initdesc
 
-  p6130 PROCEDURE (a1 BYTE, a2 BYTE) RETURNS (r PDESC)
+  newdesc PROCEDURE (mode BYTE, size BYTE) RETURNS (r PDESC)
   ENTRY
-    r := PDESC x67F2[0].next
-    IF r = NIL THEN p13F6(%46) FI
-    x67F2[0].next := r^.next
-    r^.b0 := 0
-    r^.b1 := a1
-    r^.b2 := a2
-    r^.w6 := 0
-    r^.w8 := 0
-    r^.b3 := 0
-    r^.b10 := 0
+    r := PDESC descs[0].next
+    IF r = NIL THEN fatal(70) FI
+    descs[0].next := r^.next
+    r^.mem := 0
+    r^.mode := mode
+    r^.size := size
+    r^.base := 0
+    r^.reg := 0
+    r^.tag := TNONE
+    r^.atag := TNONE
     r^.next := %FFFF
-  END p6130
+  END newdesc
 
-  p61CA PROCEDURE (a1 PDESC)
+  freedesc PROCEDURE (o PDESC)
   ENTRY
-    IF a1 <> NIL ANDIF a1^.next = %FFFF THEN
-      a1^.next := x67F2[0].next
-      x67F2[0].next := WORD a1
+    IF o <> NIL ANDIF o^.next = %FFFF THEN
+      o^.next := descs[0].next
+      descs[0].next := WORD o
     FI
-  END p61CA
+  END freedesc
 
 END desc

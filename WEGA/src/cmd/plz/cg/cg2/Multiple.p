@@ -1,347 +1,365 @@
-! Multiple.p: /usr/lib/plzcg2 0x8e68..0x9922 (PLZ/SYS), its data 0x86aa..0x86e8. !
+! Multiple.p: /usr/lib/plzcg2 0x8e68..0x9922 (PLZ/SYS), its data 0x86aa..0x86e8: values of any size: comparison,
+  assignment, pushing !
 
 multiple MODULE
 
+CONSTANT
+  IADD := 0
+  SNONE := 0
+  WREG := 0
+  SBYTE := 1
+  SWORD := 3
+  WADR := 5
+  WPUSH := 6
+  IJP := %0C
+  ILD := %0E
+  SMULT := %10
+  ISUB := %23
+  ZEQ := %24
+  ZNE := %29
+  ILDIR := %2B
+  ICPSIR := %2C
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2DC6 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
-  p2F6E PROCEDURE (PDESC)
-  p4330 PROCEDURE (PSPEC) RETURNS (PDESC)
-  p448C PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5C5E PROCEDURE (PDESC) RETURNS (WORD)
-  p5ECE PROCEDURE (PDESC WORD)
-  p5F8E PROCEDURE (PDESC WORD)
-  p61CA PROCEDURE (PDESC)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pBCE0 PROCEDURE (PDESC) RETURNS (PDESC WORD WORD)
-  pBDA2 PROCEDURE RETURNS (WORD)
-  pCDA6 PROCEDURE (PNODE PDESC PDESC) RETURNS (PDESC PDESC)
-  pCDFE PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pF1A8 PROCEDURE (INTEGER)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7A4 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  pF858 PROCEDURE (PNODE) RETURNS (WORD)
-  x03B2 BYTE
-  x03B3 BYTE
-  x03B4 BYTE
-  d6672 DESC
-  d6692 DESC
-  d66A2 DESC
-  d66B2 DESC
-  d6762 DESC
-  d67A2 DESC
-  d67B2 DESC
-  s9F42 SPEC
+  fatal PROCEDURE (BYTE)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  gen4 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
+  usedesc PROCEDURE (PDESC)
+  regdesc PROCEDURE (PSPEC) RETURNS (PDESC)
+  toind PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  dreg PROCEDURE (PDESC) RETURNS (WORD)
+  setreg PROCEDURE (PDESC WORD)
+  setval PROCEDURE (PDESC WORD)
+  freedesc PROCEDURE (PDESC)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  nextout PROCEDURE (PDESC) RETURNS (PDESC WORD WORD)
+  nextsize PROCEDURE RETURNS (WORD)
+  orderdesc PROCEDURE (PNODE PDESC PDESC) RETURNS (PDESC PDESC)
+  orderspc2 PROCEDURE (PNODE PSPEC PSPEC) RETURNS (PSPEC PSPEC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  adddepth PROCEDURE (INTEGER)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  nodeval2 PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  nodeoff PROCEDURE (PNODE) RETURNS (WORD)
+  segment BYTE
+  adrsize BYTE
+  idxsize BYTE
+  dspoff DESC
+  dsp DESC
+  dresult DESC
+  dconst DESC
+  dccne DESC
+  dcc DESC
+  dlabel DESC
+  sword SPEC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Multiple.p%T1.1 11/05/81 12:14:18 - 87wega3.2c.%00'
 
 INTERNAL
 
-  p8E68 PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  eqcc PROCEDURE (op BYTE) RETURNS (cc BYTE)
   ENTRY
-    IF a1
-    CASE %24 THEN
-      r := %0E
-    CASE %29 THEN
-      r := 6
+    IF op
+    CASE ZEQ THEN
+      cc := %0E
+    CASE ZNE THEN
+      cc := 6
     ELSE
-      p13F6(%73)
+      fatal(115)
     FI
-  END p8E68
+  END eqcc
 
 GLOBAL
 
-  p8EAC PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  cmpstack PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
     u1 ARRAY [4 BYTE]
-    v3 PSPEC
-    v4 PDESC
-    v5 PDESC
-    v6 PDESC
-    v7 PDESC
-    v8 PDESC
-    off INTEGER
+    s1 PSPEC
+    o1 PDESC
+    o2 PDESC
+    a1 PDESC
+    a2 PDESC
+    cnt PDESC
+    len INTEGER
   ENTRY
-    a2 := pEE1A(6, %10, 0, 0, 0)
-    pDFAC
-    v4 := p6F2E(pF7D0(a1, 0), a2)
-    pE044
-    pDFAC
-    v5 := p6F2E(pF7D0(a1, 1), a2)
-    pE044
-    v8 := p4330(#s9F42)
-    p5F8E(#d66B2, pF7A4(a1))
-    p2D52(%0E, 3, v8, #d66B2)
-    v3 := pEE1A(0, x03B3, 0, 0, 1)
-    v6 := p4330(v3)
-    v7 := p4330(v3)
-    IF pF7A4(a1) AND 1 = 1 THEN
-      off := INTEGER (pF7A4(a1) + 1)
+    s := newspec(WPUSH, SMULT, SNONE, 0, 0)
+    pushregs
+    o1 := eval(son(p, 0), s)
+    popregs
+    pushregs
+    o2 := eval(son(p, 1), s)
+    popregs
+    cnt := regdesc(#sword)
+    setval(#dconst, nodeval2(p))
+    gen2(ILD, SWORD, cnt, #dconst)
+    s1 := newspec(WREG, adrsize, SNONE, 0, 1)
+    a1 := regdesc(s1)
+    a2 := regdesc(s1)
+    IF nodeval2(p) AND 1 = 1 THEN
+      len := INTEGER (nodeval2(p) + 1)
     ELSE
-      off := INTEGER pF7A4(a1)
+      len := INTEGER nodeval2(p)
     FI
-    p5F8E(#d66B2, WORD off)
-    p2D52(%0E, x03B3, v6, #d6692)
-    p2D52(0, x03B4, #d6672, #d66B2)
-    p2D52(%0E, x03B3, v7, #d6692)
-    p2D52(0, x03B4, #d6672, #d66B2)
-    v6 := p448C(v6, NIL)
-    v7 := p448C(v7, NIL)
-    p2DC6(%2C, 1, v6, v7, v8, #d6762)
-    p5F8E(#d67A2, WORD p8E68(pF69C(a1)))
-    p5F8E(#d67B2, pF778(a1))
-    p2D52(%0C, 0, #d67A2, #d67B2)
-    pF1A8((-off) * 2)
-    pEEF2(v3)
-    p61CA(v4)
-    p61CA(v5)
-    p61CA(v6)
-    p61CA(v7)
-    p61CA(v8)
+    setval(#dconst, WORD len)
+    gen2(ILD, adrsize, a1, #dsp)
+    gen2(IADD, idxsize, #dspoff, #dconst)
+    gen2(ILD, adrsize, a2, #dsp)
+    gen2(IADD, idxsize, #dspoff, #dconst)
+    a1 := toind(a1, NIL)
+    a2 := toind(a2, NIL)
+    gen4(ICPSIR, SBYTE, a1, a2, cnt, #dccne)
+    setval(#dcc, WORD eqcc(nodesub(p)))
+    setval(#dlabel, nodeval(p))
+    gen2(IJP, SNONE, #dcc, #dlabel)
+    adddepth((-len) * 2)
+    freespec(s1)
+    freedesc(o1)
+    freedesc(o2)
+    freedesc(a1)
+    freedesc(a2)
+    freedesc(cnt)
     r := NIL
-  END p8EAC
+  END cmpstack
 
-  p90D6 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  cmpblock PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PDESC
-    v4 PDESC
-    v5 PDESC
+    s1 PSPEC
+    s2 PSPEC
+    o1 PDESC
+    o2 PDESC
+    cnt PDESC
   ENTRY
-    v1 := pEE1A(0, x03B3, 0, 0, 1)
-    v2 := pEE1A(5, x03B3, 0, 0, 1)
-    pDFAC
-    v3 := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    p2F6E(v3)
-    v4 := p6F2E(pF7D0(a1, 1), v1)
-    pE044
-    pDFAC
-    p2F6E(v4)
-    v3 := p569E(v3, v1)
-    v3 := p569E(v3, v2)
-    pE044
-    pDFAC
-    p2F6E(v3)
-    v4 := p569E(v4, v1)
-    v4 := p569E(v4, v2)
-    pE044
-    pDFAC
-    p2F6E(v3)
-    p2F6E(v4)
-    v5 := p4330(#s9F42)
-    p5F8E(#d66B2, pF7A4(a1))
-    p2D52(%0E, 3, v5, #d66B2)
-    pE044
-    p2DC6(%2C, 1, v3, v4, v5, #d6762)
-    p5F8E(#d67A2, WORD p8E68(pF69C(a1)))
-    p5F8E(#d67B2, pF778(a1))
-    p2D52(%0C, 0, #d67A2, #d67B2)
-    pEEF2(v1)
-    pEEF2(v2)
-    p61CA(v3)
-    p61CA(v4)
-    p61CA(v5)
+    s1 := newspec(WREG, adrsize, SNONE, 0, 1)
+    s2 := newspec(WADR, adrsize, SNONE, 0, 1)
+    pushregs
+    o1 := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    usedesc(o1)
+    o2 := eval(son(p, 1), s1)
+    popregs
+    pushregs
+    usedesc(o2)
+    o1 := coerce(o1, s1)
+    o1 := coerce(o1, s2)
+    popregs
+    pushregs
+    usedesc(o1)
+    o2 := coerce(o2, s1)
+    o2 := coerce(o2, s2)
+    popregs
+    pushregs
+    usedesc(o1)
+    usedesc(o2)
+    cnt := regdesc(#sword)
+    setval(#dconst, nodeval2(p))
+    gen2(ILD, SWORD, cnt, #dconst)
+    popregs
+    gen4(ICPSIR, SBYTE, o1, o2, cnt, #dccne)
+    setval(#dcc, WORD eqcc(nodesub(p)))
+    setval(#dlabel, nodeval(p))
+    gen2(IJP, SNONE, #dcc, #dlabel)
+    freespec(s1)
+    freespec(s2)
+    freedesc(o1)
+    freedesc(o2)
+    freedesc(cnt)
     r := NIL
-  END p90D6
+  END cmpblock
 
-  p929C PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  moveblock PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
+    s1 PSPEC
+    s2 PSPEC
     u1 WORD
-    v4 PDESC
-    v5 PDESC
-    v6 PDESC
-    v7 PDESC
-    v8 PDESC
+    o1 PDESC
+    o2 PDESC
+    dst PDESC
+    src PDESC
+    cnt PDESC
   ENTRY
-    v1 := pEE1A(0, x03B3, 0, 0, 1)
-    v2 := pEE1A(5, x03B3, 0, 0, 1)
-    pDFAC
-    v4 := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    p2F6E(v4)
-    v5 := p6F2E(pF7D0(a1, 1), v1)
-    pE044
-    pDFAC
-    p2F6E(v5)
-    v4 := p569E(v4, v1)
-    v4 := p569E(v4, v2)
-    pE044
-    pDFAC
-    p2F6E(v4)
-    v5 := p569E(v5, v1)
-    v5 := p569E(v5, v2)
-    pE044
-    v6, v7 := pCDA6(a1, v4, v5)
-    pDFAC
-    p2F6E(v7)
-    p2F6E(v6)
-    v8 := p4330(#s9F42)
-    p5F8E(#d66B2, pF778(a1))
-    p2D52(%0E, 3, v8, #d66B2)
-    pE044
-    p2DC6(%2B, 1, v6, v7, v8, NIL)
-    pEEF2(v1)
-    pEEF2(v2)
-    p61CA(v6)
-    p61CA(v7)
-    p61CA(v8)
+    s1 := newspec(WREG, adrsize, SNONE, 0, 1)
+    s2 := newspec(WADR, adrsize, SNONE, 0, 1)
+    pushregs
+    o1 := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    usedesc(o1)
+    o2 := eval(son(p, 1), s1)
+    popregs
+    pushregs
+    usedesc(o2)
+    o1 := coerce(o1, s1)
+    o1 := coerce(o1, s2)
+    popregs
+    pushregs
+    usedesc(o1)
+    o2 := coerce(o2, s1)
+    o2 := coerce(o2, s2)
+    popregs
+    dst, src := orderdesc(p, o1, o2)
+    pushregs
+    usedesc(src)
+    usedesc(dst)
+    cnt := regdesc(#sword)
+    setval(#dconst, nodeval(p))
+    gen2(ILD, SWORD, cnt, #dconst)
+    popregs
+    gen4(ILDIR, SBYTE, dst, src, cnt, NIL)
+    freespec(s1)
+    freespec(s2)
+    freedesc(dst)
+    freedesc(src)
+    freedesc(cnt)
     r := NIL
-  END p929C
+  END moveblock
 
-  p9436 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  pushblock PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PDESC
-    v4 PDESC
-    v5 PDESC
-    v6 WORD
-    v7 BYTE
+    s1 PSPEC
+    s2 PSPEC
+    src PDESC
+    dst PDESC
+    cnt PDESC
+    len WORD
+    isparm BYTE
   ENTRY
-    v7 := 0
-    IF pF858(a1) <> %FFFF THEN v7 := 1 FI
-    v1 := pEE1A(0, x03B3, 0, 0, 1)
-    v2 := pEE1A(5, x03B3, 0, 0, 1)
-    pDFAC
-    v3 := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    v3 := p569E(v3, v1)
-    v3 := p569E(v3, v2)
-    pE044
-    pDFAC
-    p2F6E(v3)
-    v5 := p4330(#s9F42)
-    p5F8E(#d66B2, pF778(a1))
-    p2D52(%0E, 3, v5, #d66B2)
-    IF pF778(a1) AND 1 = 1 THEN
-      v6 := pF778(a1) + 1
+    isparm := 0
+    IF nodeoff(p) <> %FFFF THEN isparm := 1 FI
+    s1 := newspec(WREG, adrsize, SNONE, 0, 1)
+    s2 := newspec(WADR, adrsize, SNONE, 0, 1)
+    pushregs
+    src := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    src := coerce(src, s1)
+    src := coerce(src, s2)
+    popregs
+    pushregs
+    usedesc(src)
+    cnt := regdesc(#sword)
+    setval(#dconst, nodeval(p))
+    gen2(ILD, SWORD, cnt, #dconst)
+    IF nodeval(p) AND 1 = 1 THEN
+      len := nodeval(p) + 1
     ELSE
-      v6 := pF778(a1)
+      len := nodeval(p)
     FI
-    IF v7 = 0 THEN
-      p5F8E(#d66B2, v6)
-      p2D52(%23, 3, #d6672, #d66B2)
+    IF isparm = 0 THEN
+      setval(#dconst, len)
+      gen2(ISUB, SWORD, #dspoff, #dconst)
     FI
-    v4 := p4330(v1)
-    p2D52(%0E, x03B3, v4, #d6692)
-    IF v7 = 1 THEN
-      p5F8E(#d66B2, pF858(a1))
-      IF x03B2 = 1 THEN p5ECE(v4, p5C5E(v4) + 2) FI
-      p2D52(0, 3, v4, #d66B2)
-      IF x03B2 = 1 THEN p5ECE(v4, p5C5E(v4) - 2) FI
+    dst := regdesc(s1)
+    gen2(ILD, adrsize, dst, #dsp)
+    IF isparm = 1 THEN
+      setval(#dconst, nodeoff(p))
+      IF segment = 1 THEN setreg(dst, dreg(dst) + 2) FI
+      gen2(IADD, SWORD, dst, #dconst)
+      IF segment = 1 THEN setreg(dst, dreg(dst) - 2) FI
     FI
-    v4 := p448C(v4, NIL)
-    pE044
-    p2DC6(%2B, 1, v4, v3, v5, NIL)
-    IF v7 = 0 THEN pF1A8(INTEGER v6) FI
-    pEEF2(v1)
-    pEEF2(v2)
-    p61CA(v3)
-    p61CA(v4)
-    p61CA(v5)
-    IF v7 = 1 THEN
+    dst := toind(dst, NIL)
+    popregs
+    gen4(ILDIR, SBYTE, dst, src, cnt, NIL)
+    IF isparm = 0 THEN adddepth(INTEGER len) FI
+    freespec(s1)
+    freespec(s2)
+    freedesc(src)
+    freedesc(dst)
+    freedesc(cnt)
+    IF isparm = 1 THEN
       r := NIL
     ELSE
-      r := #d66A2
+      r := #dresult
     FI
-  END p9436
+  END pushblock
 
-  p968E PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  popblock PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PSPEC
-    v4 PSPEC
-    v5 PSPEC
-    v6 PDESC
-    v7 PDESC
-    v8 PDESC
-    v9 PDESC
-    v10 PDESC
-    v11 WORD
-    v12 WORD
-    v13 WORD
-    v14 BYTE
-    v15 WORD
-    v16 WORD
+    s1 PSPEC
+    s2 PSPEC
+    s3 PSPEC
+    s4 PSPEC
+    s5 PSPEC
+    o1 PDESC
+    o2 PDESC
+    src PDESC
+    dst PDESC
+    cnt PDESC
+    len WORD
+    size WORD
+    off WORD
+    iscall BYTE
+    n WORD
+    next WORD
   ENTRY
-    v14 := 0
-    v3 := pEE1A(0, x03B3, 0, 0, 1)
-    v4 := pEE1A(5, x03B3, 0, 0, 1)
-    v5 := pEE1A(6, %10, 0, 0, 0)
-    v1, v2 := pCDFE(a1, v3, v5)
-    pDFAC
-    v6 := p6F2E(pF7D0(a1, 0), v1)
-    pE044
-    pDFAC
-    p2F6E(v6)
-    v7 := p6F2E(pF7D0(a1, 1), v2)
-    pE044
-    v9, v8 := pCDA6(a1, v6, v7)
-    IF v8 = NIL THEN
-      v8, v12, v13 := pBCE0(v8)
-      v14 := 1
+    iscall := 0
+    s3 := newspec(WREG, adrsize, SNONE, 0, 1)
+    s4 := newspec(WADR, adrsize, SNONE, 0, 1)
+    s5 := newspec(WPUSH, SMULT, SNONE, 0, 0)
+    s1, s2 := orderspc2(p, s3, s5)
+    pushregs
+    o1 := eval(son(p, 0), s1)
+    popregs
+    pushregs
+    usedesc(o1)
+    o2 := eval(son(p, 1), s2)
+    popregs
+    dst, src := orderdesc(p, o1, o2)
+    IF src = NIL THEN
+      src, size, off := nextout(src)
+      iscall := 1
     FI
-    pDFAC
-    v9 := p569E(v9, v3)
-    v9 := p569E(v9, v4)
-    pE044
-    pDFAC
-    p2F6E(v9)
-    v10 := p4330(#s9F42)
-    p5F8E(#d66B2, pF778(a1))
-    p2D52(%0E, 3, v10, #d66B2)
-    v8 := p4330(v3)
-    p2D52(%0E, x03B3, v8, #d6692)
-    v8 := p448C(v8, NIL)
-    pE044
-    IF pF778(a1) AND 1 = 1 THEN
-      v11 := pF778(a1) + 1
+    pushregs
+    dst := coerce(dst, s3)
+    dst := coerce(dst, s4)
+    popregs
+    pushregs
+    usedesc(dst)
+    cnt := regdesc(#sword)
+    setval(#dconst, nodeval(p))
+    gen2(ILD, SWORD, cnt, #dconst)
+    src := regdesc(s3)
+    gen2(ILD, adrsize, src, #dsp)
+    src := toind(src, NIL)
+    popregs
+    IF nodeval(p) AND 1 = 1 THEN
+      len := nodeval(p) + 1
     ELSE
-      v11 := pF778(a1)
+      len := nodeval(p)
     FI
-    v16 := pBDA2
-    IF v14 = 1 ANDIF v12 AND 1 = 1 ANDIF v16 = 1 THEN
-      v15 := v11 - 2
-      p5F8E(#d66B2, v15)
+    next := nextsize
+    IF iscall = 1 ANDIF size AND 1 = 1 ANDIF next = 1 THEN
+      n := len - 2
+      setval(#dconst, n)
     ELSE
-      v15 := v11
-      p5F8E(#d66B2, v11)
+      n := len
+      setval(#dconst, len)
     FI
-    p2D52(0, 3, #d6672, #d66B2)
-    p2DC6(%2B, 1, v9, v8, v10, NIL)
-    pF1A8(INTEGER (-v15))
-    pEEF2(v3)
-    pEEF2(v4)
-    pEEF2(v5)
-    p61CA(v8)
-    p61CA(v9)
-    p61CA(v10)
+    gen2(IADD, SWORD, #dspoff, #dconst)
+    gen4(ILDIR, SBYTE, dst, src, cnt, NIL)
+    adddepth(INTEGER (-n))
+    freespec(s3)
+    freespec(s4)
+    freespec(s5)
+    freedesc(src)
+    freedesc(dst)
+    freedesc(cnt)
     r := NIL
-  END p968E
+  END popblock
 
 END multiple

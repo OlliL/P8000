@@ -1,209 +1,222 @@
-! RegNote.p: /usr/lib/plzcg2 0xe6c2..0xeb92 (PLZ/SYS), its data 0x9d8a..0x9e60. !
+! RegNote.p: /usr/lib/plzcg2 0xe6c2..0xeb92 (PLZ/SYS), its data 0x9d8a..0x9e60: which register holds which variable !
 
 regnote MODULE
 
+CONSTANT
+  TNONE := 0
+  MREG := 2
+  TDATA := 2
+  TEXT := 3
+  MDA := 4
+  TFRAME := 4
+  MX := 5
+  MBA := 6
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PRN ^RN
-  RN RECORD [w0 WORD b2 BYTE w4 WORD next PRN]
+  RN RECORD [reg WORD tag BYTE off WORD next PRN]
 
 EXTERNAL
-  p5AEE PROCEDURE (PDESC) RETURNS (BYTE)
-  p5B88 PROCEDURE (PDESC) RETURNS (BYTE)
-  p5BBC PROCEDURE (PDESC) RETURNS (WORD)
-  p5C06 PROCEDURE (PDESC) RETURNS (WORD)
-  p5C5E PROCEDURE (PDESC) RETURNS (WORD)
-  p5CB6 PROCEDURE (PDESC) RETURNS (WORD)
-  p5D0E PROCEDURE (PDESC) RETURNS (BYTE)
-  pE19A PROCEDURE
-  pE49C PROCEDURE (WORD)
-  pE4D2 PROCEDURE (WORD)
-  pE5D2 PROCEDURE (WORD WORD) RETURNS (BYTE)
-  x03BA WORD
-  x03BC WORD
+  dmode PROCEDURE (PDESC) RETURNS (BYTE)
+  dtag PROCEDURE (PDESC) RETURNS (BYTE)
+  doff PROCEDURE (PDESC) RETURNS (WORD)
+  dbase PROCEDURE (PDESC) RETURNS (WORD)
+  dreg PROCEDURE (PDESC) RETURNS (WORD)
+  dindex PROCEDURE (PDESC) RETURNS (WORD)
+  datag PROCEDURE (PDESC) RETURNS (BYTE)
+  clearnote PROCEDURE
+  notereg PROCEDURE (WORD)
+  unnote PROCEDURE (WORD)
+  sharebits PROCEDURE (WORD WORD) RETURNS (BYTE)
+  regfp WORD
+  regfpo WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]RegNote.p%T1.1 11/05/81 12:18:29 - 87wega3.2c.%00'
-  x9DBC ARRAY [16 RN]
+  rnotes ARRAY [16 RN]  ! what a register holds: a variable by tag and offset !
 
 GLOBAL
-  x9E3C RN
+  notes RN
 
 INTERNAL
-  x9E44 RN
-  x9E4C RN
+  lastnote RN
+  freenote RN
 
 GLOBAL
 
-  pE6C2 PROCEDURE
+  initnotes PROCEDURE
   LOCAL
-    v1 BYTE
+    k BYTE
   ENTRY
-    pE19A
-    x9E3C.next := NIL
-    x9E44.next := #x9E3C
-    x9E4C.next := #x9DBC[0]
-    v1 := 0
+    clearnote
+    notes.next := NIL
+    lastnote.next := #notes
+    freenote.next := #rnotes[0]
+    k := 0
     DO
-      IF v1 = %0F THEN EXIT FI
-      x9DBC[v1].next := #x9DBC[v1 + 1]
-      v1 += 1
+      IF k = %0F THEN EXIT FI
+      rnotes[k].next := #rnotes[k + 1]
+      k += 1
     OD
-    x9DBC[%0F].next := NIL
-  END pE6C2
+    rnotes[%0F].next := NIL
+  END initnotes
 
 INTERNAL
 
-  pE72C PROCEDURE
+  ! None free: the oldest. !
+  dropnote PROCEDURE
   LOCAL
-    v1 PRN
+    n PRN
   ENTRY
-    IF x9E4C.next = NIL THEN
-      v1 := x9E3C.next
-      x9E3C.next := v1^.next
-      IF x9E3C.next = NIL THEN x9E44.next := #x9E3C FI
-      v1^.next := x9E4C.next
-      x9E4C.next := v1
+    IF freenote.next = NIL THEN
+      n := notes.next
+      notes.next := n^.next
+      IF notes.next = NIL THEN lastnote.next := #notes FI
+      n^.next := freenote.next
+      freenote.next := n
     FI
-  END pE72C
+  END dropnote
 
-  pE782 PROCEDURE (a1 WORD, a2 BYTE, a3 WORD)
+  addnote PROCEDURE (reg WORD, tag BYTE, off WORD)
   LOCAL
-    v1 PRN
+    n PRN
   ENTRY
-    v1 := x9E4C.next
-    x9E4C.next := v1^.next
-    x9E44.next^.next := v1
-    x9E44.next := v1
-    v1^.next := NIL
-    v1^.w0 := a1
-    v1^.b2 := a2
-    v1^.w4 := a3
-  END pE782
+    n := freenote.next
+    freenote.next := n^.next
+    lastnote.next^.next := n
+    lastnote.next := n
+    n^.next := NIL
+    n^.reg := reg
+    n^.tag := tag
+    n^.off := off
+  END addnote
 
-  pE7F0 PROCEDURE (a1 PRN, a2 PRN)
+  delnote PROCEDURE (n PRN, before PRN)
   ENTRY
-    a2^.next := a1^.next
-    IF a2^.next = NIL THEN x9E44.next := a2 FI
-    a1^.next := x9E4C.next
-    x9E4C.next := a1
-  END pE7F0
+    before^.next := n^.next
+    IF before^.next = NIL THEN lastnote.next := before FI
+    n^.next := freenote.next
+    freenote.next := n
+  END delnote
 
-  pE842 PROCEDURE (a1 WORD, a2 WORD)
+  copynote PROCEDURE (reg WORD, src WORD)
   LOCAL
-    v1 PRN
+    n PRN
   ENTRY
-    v1 := x9E3C.next
+    n := notes.next
     DO
-      IF v1 = NIL THEN EXIT FI
-      IF v1^.w0 = a2 THEN
-        IF x9E4C.next = NIL THEN EXIT FI
-        pE782(a1, v1^.b2, v1^.w4)
+      IF n = NIL THEN EXIT FI
+      IF n^.reg = src THEN
+        IF freenote.next = NIL THEN EXIT FI
+        addnote(reg, n^.tag, n^.off)
       FI
-      v1 := v1^.next
+      n := n^.next
     OD
-  END pE842
+  END copynote
 
-  pE8B6 PROCEDURE (a1 PDESC) RETURNS (r BYTE)
+  isreg PROCEDURE (o PDESC) RETURNS (yes BYTE)
   ENTRY
-    IF p5AEE(a1) = 2 THEN
-      r := 1
+    IF dmode(o) = MREG THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END pE8B6
+  END isreg
 
 GLOBAL
 
-  pE8E6 PROCEDURE (a1 PDESC) RETURNS (r BYTE)
+  ! A variable without anything added. !
+  isvar PROCEDURE (o PDESC) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    tag BYTE
+    atag BYTE
     u1 ARRAY [4 BYTE]
-    v4 WORD
+    reg WORD
   ENTRY
-    r := 0
-    IF p5AEE(a1)
-    CASE 4 THEN
-      v1 := p5B88(a1)
-      v1b := p5D0E(a1)
-      IF (v1 = 2 ORIF v1 = 3) ANDIF v1b = 0 THEN r := 1 FI
-    CASE 5 THEN
-      v1 := p5B88(a1)
-      v1b := p5D0E(a1)
-      v4 := p5CB6(a1)
-      IF v1 = 4 ANDIF v1b = 0 ANDIF v4 = x03BC THEN r := 1 FI
-    CASE 6 THEN
-      v1 := p5B88(a1)
-      v1b := p5D0E(a1)
-      v4 := p5C06(a1)
-      IF v1 = 4 ANDIF v1b = 0 ANDIF v4 = x03BA THEN r := 1 FI
+    yes := 0
+    IF dmode(o)
+    CASE MDA THEN
+      tag := dtag(o)
+      atag := datag(o)
+      IF (tag = TDATA ORIF tag = TEXT) ANDIF atag = TNONE THEN yes := 1 FI
+    CASE MX THEN
+      tag := dtag(o)
+      atag := datag(o)
+      reg := dindex(o)
+      IF tag = TFRAME ANDIF atag = TNONE ANDIF reg = regfpo THEN yes := 1 FI
+    CASE MBA THEN
+      tag := dtag(o)
+      atag := datag(o)
+      reg := dbase(o)
+      IF tag = TFRAME ANDIF atag = TNONE ANDIF reg = regfp THEN yes := 1 FI
     FI
-  END pE8E6
+  END isvar
 
-  pE9DA PROCEDURE
+  forgetall PROCEDURE
   ENTRY
-    pE6C2
-  END pE9DA
+    initnotes
+  END forgetall
 
-  pE9EA PROCEDURE (a1 WORD, a2 PDESC)
+  remember PROCEDURE (reg WORD, o PDESC)
   ENTRY
-    IF pE8E6(a2) = 1 THEN
-      pE72C
-      pE782(a1, p5B88(a2), p5BBC(a2))
-      pE49C(a1)
+    IF isvar(o) = 1 THEN
+      dropnote
+      addnote(reg, dtag(o), doff(o))
+      notereg(reg)
     ELSE
-      IF pE8B6(a2) = 1 THEN
-        pE842(a1, p5C5E(a2))
-        pE49C(a1)
-        pE49C(p5C5E(a2))
+      IF isreg(o) = 1 THEN
+        copynote(reg, dreg(o))
+        notereg(reg)
+        notereg(dreg(o))
       FI
     FI
-  END pE9EA
+  END remember
 
-  pEA72 PROCEDURE (a1 WORD)
+  forgetreg PROCEDURE (reg WORD)
   LOCAL
-    v1 PRN
-    v2 PRN
+    n PRN
+    before PRN
   ENTRY
-    v1 := x9E3C.next
-    v2 := #x9E3C
+    n := notes.next
+    before := #notes
     DO
-      IF v1 = NIL THEN EXIT FI
-      IF pE5D2(v1^.w0, a1) = 1 THEN
-        pE7F0(v1, v2)
-        v1 := v2
+      IF n = NIL THEN EXIT FI
+      IF sharebits(n^.reg, reg) = 1 THEN
+        delnote(n, before)
+        n := before
       FI
-      v2 := v1
-      v1 := v1^.next
+      before := n
+      n := n^.next
     OD
-    pE4D2(a1)
-  END pEA72
+    unnote(reg)
+  END forgetreg
 
-  pEAEA PROCEDURE (a1 PDESC)
+  ! A store: not a simple variable, all are forgotten. !
+  forgetvar PROCEDURE (o PDESC)
   LOCAL
-    v1 PRN
-    v2 PRN
+    n PRN
+    before PRN
   ENTRY
-    IF pE8E6(a1) = 0 THEN
-      pE9DA
+    IF isvar(o) = 0 THEN
+      forgetall
     ELSE
-      v1 := x9E3C.next
-      v2 := #x9E3C
-      pE19A
+      n := notes.next
+      before := #notes
+      clearnote
       DO
-        IF v1 = NIL THEN EXIT FI
-        IF p5B88(a1) = v1^.b2 ANDIF p5BBC(a1) = v1^.w4 THEN
-          pE7F0(v1, v2)
-          v1 := v2
+        IF n = NIL THEN EXIT FI
+        IF dtag(o) = n^.tag ANDIF doff(o) = n^.off THEN
+          delnote(n, before)
+          n := before
         ELSE
-          pE49C(v1^.w0)
+          notereg(n^.reg)
         FI
-        v2 := v1
-        v1 := v1^.next
+        before := n
+        n := n^.next
       OD
     FI
-  END pEAEA
+  END forgetvar
 
 END regnote

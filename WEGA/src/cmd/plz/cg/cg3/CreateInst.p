@@ -1,178 +1,196 @@
-! CreateInst.p: /usr/lib/plzcg3 0x3462..0x396c (PLZ/SYS), its data 0x6194..0x61ca. !
+! CreateInst.p: /usr/lib/plzcg3 0x3462..0x396c (PLZ/SYS), its data 0x6194..0x61ca: instructions from their operands !
 
 createinst MODULE
+
+CONSTANT
+  MIMM := 1
+  TABS := 1
+  TDATA := 2
+  MIR := 3
+  MDA := 4
+  MX := 5
+  TPROG := 6
+  MRA := %0A
+  MCC := %0C
 
 TYPE
   PINST ^INST
   POPND ^OPND
   OPND RECORD [kind BYTE]
   PREGO ^REGO
-  REGO RECORD [kind BYTE b1 BYTE]
+  REGO RECORD [kind BYTE reg BYTE]
   PADRO ^ADRO
-  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
-  INST RECORD [op BYTE b1 BYTE b2 BYTE next PINST w6 WORD prev PINST opnds ARRAY [4 POPND]]
+  ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
+  INST RECORD [op BYTE size BYTE len BYTE next PINST none WORD prev PINST opnds ARRAY [4 POPND]]
 
 EXTERNAL
-  p4252 PROCEDURE (BYTE BYTE) RETURNS (PINST)
-  p44F6 PROCEDURE (PINST BYTE POPND)
-  p453E PROCEDURE (BYTE) RETURNS (PREGO)
-  p4564 PROCEDURE (BYTE) RETURNS (PREGO)
-  p4A36 PROCEDURE (PREGO BYTE)
-  p4B12 PROCEDURE (PADRO BYTE WORD)
-  p4B8E PROCEDURE (PADRO BYTE WORD)
+  newinst PROCEDURE (BYTE BYTE) RETURNS (PINST)
+  setopnd PROCEDURE (PINST BYTE POPND)
+  regopnd PROCEDURE (BYTE) RETURNS (PREGO)
+  newopnd PROCEDURE (BYTE) RETURNS (PREGO)
+  setopreg PROCEDURE (PREGO BYTE)
+  setoprel PROCEDURE (PADRO BYTE WORD)
+  setopabs PROCEDURE (PADRO BYTE WORD)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]CreateInst.p%T1.1 11/05/81 12:41:01 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p3462 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD) RETURNS (r PINST)
+  ! op reg,#val !
+  instri PROCEDURE (op BYTE, size BYTE, reg BYTE, val WORD) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(1)
-    p4B8E(PADRO v2, 1, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p3462
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MIMM)
+    setopabs(PADRO o2, TABS, val)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instri
 
-  p34D6 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 BYTE) RETURNS (r PINST)
+  ! op reg,@reg2 !
+  instrir PROCEDURE (op BYTE, size BYTE, reg BYTE, reg2 BYTE) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(3)
-    p4A36(v2, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p34D6
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MIR)
+    setopreg(o2, reg2)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instrir
 
-  p3548 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD) RETURNS (r PINST)
+  ! op reg,$+dist !
+  instrra PROCEDURE (op BYTE, size BYTE, reg BYTE, dist WORD) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(%0A)
-    p4B8E(PADRO v2, 1, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p3548
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MRA)
+    setopabs(PADRO o2, TABS, dist)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instrra
 
 INTERNAL
 
-  p35BC PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD) RETURNS (r PINST)
+  ! op reg,address in the code !
+  instrpr PROCEDURE (op BYTE, size BYTE, reg BYTE, adr WORD) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(4)
-    p4B12(PADRO v2, 6, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p35BC
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MDA)
+    setoprel(PADRO o2, TPROG, adr)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instrpr
 
 GLOBAL
 
-  p3630 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD) RETURNS (r PINST)
+  ! op reg,address in the data !
+  instrda PROCEDURE (op BYTE, size BYTE, reg BYTE, adr WORD) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(4)
-    p4B12(PADRO v2, 2, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p3630
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MDA)
+    setoprel(PADRO o2, TDATA, adr)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instrda
 
-  p36A4 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 BYTE, a5 BYTE, a6 WORD) RETURNS (r PINST)
+  instcpir PROCEDURE (op BYTE, size BYTE, reg BYTE, radr BYTE, rcnt BYTE, cc WORD) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
-    v3 PREGO
-    v4 PREGO
+    o1 PREGO
+    o2 PREGO
+    o3 PREGO
+    o4 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(3)
-    p4A36(v2, a4)
-    v3 := p453E(a5)
-    v4 := p4564(%0C)
-    p4B8E(PADRO v4, 1, a6)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-    p44F6(r, 3, POPND v3)
-    p44F6(r, 4, POPND v4)
-  END p36A4
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MIR)
+    setopreg(o2, radr)
+    o3 := regopnd(rcnt)
+    o4 := newopnd(MCC)
+    setopabs(PADRO o4, TABS, cc)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+    setopnd(r, 3, POPND o3)
+    setopnd(r, 4, POPND o4)
+  END instcpir
 
 INTERNAL
 
-  p3764 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD, a5 BYTE) RETURNS (r PINST)
+  instrpx PROCEDURE (op BYTE, size BYTE, reg BYTE, adr WORD, ireg BYTE) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(5)
-    p4A36(v2, a5)
-    p4B12(PADRO v2, 6, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p3764
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MX)
+    setopreg(o2, ireg)
+    setoprel(PADRO o2, TPROG, adr)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instrpx
 
 GLOBAL
 
-  p37E6 PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 WORD, a5 BYTE) RETURNS (r PINST)
+  ! op reg,address(ireg) !
+  instrdx PROCEDURE (op BYTE, size BYTE, reg BYTE, adr WORD, ireg BYTE) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p453E(a3)
-    v2 := p4564(5)
-    p4A36(v2, a5)
-    p4B12(PADRO v2, 2, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p37E6
+    r := newinst(op, size)
+    o1 := regopnd(reg)
+    o2 := newopnd(MX)
+    setopreg(o2, ireg)
+    setoprel(PADRO o2, TDATA, adr)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instrdx
 
-  p3868 PROCEDURE (a1 BYTE, a2 BYTE, a3 WORD, a4 BYTE) RETURNS (r PINST)
+  ! op cc,@reg !
+  instjp PROCEDURE (op BYTE, size BYTE, cc WORD, reg BYTE) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p4564(%0C)
-    p4B8E(PADRO v1, 1, a3)
-    v2 := p4564(3)
-    p4A36(v2, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p3868
+    r := newinst(op, size)
+    o1 := newopnd(MCC)
+    setopabs(PADRO o1, TABS, cc)
+    o2 := newopnd(MIR)
+    setopreg(o2, reg)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instjp
 
-  p38E8 PROCEDURE (a1 BYTE, a2 BYTE, a3 WORD, a4 WORD) RETURNS (r PINST)
+  instjr PROCEDURE (op BYTE, size BYTE, cc WORD, dist WORD) RETURNS (r PINST)
   LOCAL
-    v1 PREGO
-    v2 PREGO
+    o1 PREGO
+    o2 PREGO
   ENTRY
-    r := p4252(a1, a2)
-    v1 := p4564(%0C)
-    p4B8E(PADRO v1, 1, a3)
-    v2 := p4564(%0A)
-    p4B8E(PADRO v2, 1, a4)
-    p44F6(r, 1, POPND v1)
-    p44F6(r, 2, POPND v2)
-  END p38E8
+    r := newinst(op, size)
+    o1 := newopnd(MCC)
+    setopabs(PADRO o1, TABS, cc)
+    o2 := newopnd(MRA)
+    setopabs(PADRO o2, TABS, dist)
+    setopnd(r, 1, POPND o1)
+    setopnd(r, 2, POPND o2)
+  END instjr
 
 END createinst

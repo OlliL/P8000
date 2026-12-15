@@ -1,4 +1,5 @@
-! DataPad.p: /usr/bin/plzcg 0x3534..0x3534 (PLZ/SYS), its data 0x6290..0xa52a. !
+! DataPad.p: /usr/bin/plzcg 0x3534..0x3534 (PLZ/SYS), its data 0x6290..0xa52a: fills the data of pass 1 up to the
+  length of those of pass 2 !
 
 datapad MODULE
 

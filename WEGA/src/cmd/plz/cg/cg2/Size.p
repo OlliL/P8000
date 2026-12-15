@@ -1,36 +1,42 @@
-! Size.p: /usr/lib/plzcg2 0xed52..0xedce (PLZ/SYS), its data 0x9ea0..0x9edc. !
+! Size.p: /usr/lib/plzcg2 0xed52..0xedce (PLZ/SYS), its data 0x9ea0..0x9edc: sizes !
 
 size MODULE
 
+CONSTANT
+  SBYTE := 1
+  SWORD := 3
+  SLONG := 7
+  SQUAD := %0F
+
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
+  fatal PROCEDURE (BYTE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Size.p%T1.1 11/05/81 12:19:23 - 87wega3.2c.%00'
 
 GLOBAL
 
-  pED52 PROCEDURE (a1 BYTE, a2 BYTE) RETURNS (r BYTE)
+  larger PROCEDURE (a BYTE, b BYTE) RETURNS (r BYTE)
   ENTRY
-    IF a1 > a2 THEN
-      r := a1
+    IF a > b THEN
+      r := a
     ELSE
-      r := a2
+      r := b
     FI
-  END pED52
+  END larger
 
-  pED82 PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  doubled PROCEDURE (size BYTE) RETURNS (r BYTE)
   ENTRY
-    IF a1
-    CASE 1 THEN
-      r := 3
-    CASE 3 THEN
-      r := 7
-    CASE 7 THEN
-      r := %0F
+    IF size
+    CASE SBYTE THEN
+      r := SWORD
+    CASE SWORD THEN
+      r := SLONG
+    CASE SLONG THEN
+      r := SQUAD
     ELSE
-      p13F6(%AA)
+      fatal(170)
     FI
-  END pED82
+  END doubled
 
 END size

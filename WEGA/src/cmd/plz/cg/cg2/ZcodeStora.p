@@ -1,224 +1,227 @@
-! ZcodeStora.p: /usr/lib/plzcg2 0xf4d2..0xfbbc (PLZ/SYS), its data 0xa2a6..0xa2dc. !
+! ZcodeStora.p: /usr/lib/plzcg2 0xf4d2..0xfbbc (PLZ/SYS), its data 0xa2a6..0xa2dc: the nodes of the trees !
 
 zcodestora MODULE
 
 TYPE
   PB ^BYTE
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
   TMPL ARRAY [7 BYTE]
 
 EXTERNAL
-  p11CE PROCEDURE (WORD BYTE) RETURNS (PNODE)
-  p8D20 PROCEDURE (PNODE)
-  x8996 ARRAY [80 TMPL]
-  xA26F BYTE
-  xA272 WORD
+  alloc PROCEDURE (WORD BYTE) RETURNS (PNODE)
+  link PROCEDURE (PNODE)
+  templates ARRAY [80 TMPL]
+  zleft BYTE
+  zcount WORD
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ZcodeStora.p%T1.1 11/05/81 12:35:43 - 87wega3.2c.%00'
 
 GLOBAL
 
-  pF4D2 PROCEDURE
+  initzc PROCEDURE
   ENTRY
-    xA272 := 0
-    xA26F := 0
-  END pF4D2
+    zcount := 0
+    zleft := 0
+  END initzc
 
-  pF4EA PROCEDURE RETURNS (r WORD)
+  zcpos PROCEDURE RETURNS (r WORD)
   ENTRY
-    r := xA272
-  END pF4EA
+    r := zcount
+  END zcpos
 
-  pF510 PROCEDURE (a1 BYTE, a2 WORD, a3 WORD) RETURNS (r PNODE)
+  ! From element k of templates; its sons come from the stack. !
+  newnode PROCEDURE (k BYTE, val WORD, val2 WORD) RETURNS (p PNODE)
   ENTRY
-    r := p11CE(0, 7)
-    r^.b0 := x8996[a1][5]
-    r^.b1 := x8996[a1][6]
-    r^.b2 := x8996[a1][2]
-    r^.b3 := x8996[a1][3]
-    r^.b4 := x8996[a1][4]
-    r^.b5 := %FF
-    r^.w6 := a2
-    r^.w8 := a3
-    r^.nsons := 0
-    r^.w12 := %FFFF
-    r^.b18 := 0
-    r^.parent := NIL
-    p8D20(r)
-    r := p11CE(WORD r^.nsons * 2 + %16, 0)
-  END pF510
+    p := alloc(0, 7)
+    p^.op := templates[k][5]
+    p^.sub := templates[k][6]
+    p^.size := templates[k][2]
+    p^.tag := templates[k][3]
+    p^.sign := templates[k][4]
+    p^.first := %FF
+    p^.val := val
+    p^.val2 := val2
+    p^.nsons := 0
+    p^.off := %FFFF
+    p^.flags := 0
+    p^.parent := NIL
+    link(p)
+    p := alloc(WORD p^.nsons * 2 + %16, 0)
+  END newnode
 
-  pF622 PROCEDURE (a1 PNODE, a2 PNODE)
+  ! The sons stand backwards. !
+  addson PROCEDURE (p PNODE, son PNODE)
   ENTRY
-    a1^.sons[a1^.nsons] := a2
-    a2^.parent := a1
-    a1^.nsons += 1
-  END pF622
+    p^.sons[p^.nsons] := son
+    son^.parent := p
+    p^.nsons += 1
+  END addson
 
-  pF672 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodeop PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b0
-  END pF672
+    r := p^.op
+  END nodeop
 
-  pF69C PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodesub PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b1
-  END pF69C
+    r := p^.sub
+  END nodesub
 
-  pF6C8 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodesize PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b2
-  END pF6C8
+    r := p^.size
+  END nodesize
 
-  pF6F4 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodetag PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b3
-  END pF6F4
+    r := p^.tag
+  END nodetag
 
-  pF720 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodesign PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b4
-  END pF720
+    r := p^.sign
+  END nodesign
 
-  pF74C PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodefirst PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b5
-  END pF74C
+    r := p^.first
+  END nodefirst
 
-  pF778 PROCEDURE (a1 PNODE) RETURNS (r WORD)
+  nodeval PROCEDURE (p PNODE) RETURNS (r WORD)
   ENTRY
-    r := a1^.w6
-  END pF778
+    r := p^.val
+  END nodeval
 
-  pF7A4 PROCEDURE (a1 PNODE) RETURNS (r WORD)
+  nodeval2 PROCEDURE (p PNODE) RETURNS (r WORD)
   ENTRY
-    r := a1^.w8
-  END pF7A4
+    r := p^.val2
+  END nodeval2
 
-  pF7D0 PROCEDURE (a1 PNODE, k BYTE) RETURNS (r PNODE)
+  ! From 0, in the order of the Z code. !
+  son PROCEDURE (p PNODE, k BYTE) RETURNS (r PNODE)
   ENTRY
-    k := a1^.nsons - k - 1
+    k := p^.nsons - k - 1
     IF SHORT_INTEGER k < 0 THEN
       r := NIL
     ELSE
-      r := a1^.sons[k]
+      r := p^.sons[k]
     FI
-  END pF7D0
+  END son
 
-  pF82C PROCEDURE (a1 PNODE) RETURNS (r WORD)
+  nodereg PROCEDURE (p PNODE) RETURNS (r WORD)
   ENTRY
-    r := a1^.w10
-  END pF82C
+    r := p^.reg
+  END nodereg
 
-  pF858 PROCEDURE (a1 PNODE) RETURNS (r WORD)
+  nodeoff PROCEDURE (p PNODE) RETURNS (r WORD)
   ENTRY
-    r := a1^.w12
-  END pF858
+    r := p^.off
+  END nodeoff
 
-  pF884 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodedepth PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b14
-  END pF884
+    r := p^.depth
+  END nodedepth
 
-  pF8B0 PROCEDURE (a1 PNODE) RETURNS (r WORD)
+  nodelen PROCEDURE (p PNODE) RETURNS (r WORD)
   ENTRY
-    r := a1^.w16
-  END pF8B0
+    r := p^.len
+  END nodelen
 
-  pF8DC PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodesons PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.nsons
-  END pF8DC
+    r := p^.nsons
+  END nodesons
 
-  pF908 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  nodeflags PROCEDURE (p PNODE) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b18
-  END pF908
+    r := p^.flags
+  END nodeflags
 
-  pF934 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  parent PROCEDURE (p PNODE) RETURNS (r PNODE)
   ENTRY
-    r := a1^.parent
-  END pF934
+    r := p^.parent
+  END parent
 
 INTERNAL
 
-  pF960 PROCEDURE (a1 PB, a2 BYTE)
+  setop PROCEDURE (p PB, op BYTE)
   ENTRY
-    a1^ := a2
-  END pF960
+    p^ := op
+  END setop
 
 GLOBAL
 
-  pF986 PROCEDURE (a1 PNODE, a2 BYTE)
+  setsub PROCEDURE (p PNODE, op BYTE)
   ENTRY
-    a1^.b1 := a2
-  END pF986
+    p^.sub := op
+  END setsub
 
-  pF9AE PROCEDURE (a1 PNODE, a2 BYTE)
+  setnsize PROCEDURE (p PNODE, size BYTE)
   ENTRY
-    a1^.b2 := a2
-  END pF9AE
+    p^.size := size
+  END setnsize
 
 INTERNAL
 
-  pF9D6 PROCEDURE (a1 PNODE, a2 BYTE)
+  setntag PROCEDURE (p PNODE, tag BYTE)
   ENTRY
-    a1^.b3 := a2
-  END pF9D6
+    p^.tag := tag
+  END setntag
 
-  pF9FE PROCEDURE (a1 PNODE, a2 BYTE)
+  setsign PROCEDURE (p PNODE, sign BYTE)
   ENTRY
-    a1^.b4 := a2
-  END pF9FE
+    p^.sign := sign
+  END setsign
 
 GLOBAL
 
-  pFA26 PROCEDURE (a1 PNODE, a2 BYTE)
+  setfirst PROCEDURE (p PNODE, first BYTE)
   ENTRY
-    a1^.b5 := a2
-  END pFA26
+    p^.first := first
+  END setfirst
 
-  pFA4E PROCEDURE (a1 PNODE, a2 WORD)
+  setnval PROCEDURE (p PNODE, val WORD)
   ENTRY
-    a1^.w6 := a2
-  END pFA4E
+    p^.val := val
+  END setnval
 
-  pFA76 PROCEDURE (a1 PNODE, a2 WORD)
+  setnval2 PROCEDURE (p PNODE, val WORD)
   ENTRY
-    a1^.w8 := a2
-  END pFA76
+    p^.val2 := val
+  END setnval2
 
-  pFA9E PROCEDURE (a1 PNODE, k BYTE, a3 PNODE)
+  setson PROCEDURE (p PNODE, k BYTE, q PNODE)
   ENTRY
-    k := a1^.nsons - k - 1
-    IF SHORT_INTEGER k >= 0 THEN a1^.sons[k] := a3 FI
-  END pFA9E
+    k := p^.nsons - k - 1
+    IF SHORT_INTEGER k >= 0 THEN p^.sons[k] := q FI
+  END setson
 
-  pFAEC PROCEDURE (a1 PNODE, a2 WORD)
+  setnreg PROCEDURE (p PNODE, reg WORD)
   ENTRY
-    a1^.w10 := a2
-  END pFAEC
+    p^.reg := reg
+  END setnreg
 
-  pFB14 PROCEDURE (a1 PNODE, a2 WORD)
+  setnoff PROCEDURE (p PNODE, off WORD)
   ENTRY
-    a1^.w12 := a2
-  END pFB14
+    p^.off := off
+  END setnoff
 
-  pFB3C PROCEDURE (a1 PNODE, a2 BYTE)
+  setndepth PROCEDURE (p PNODE, depth BYTE)
   ENTRY
-    a1^.b14 := a2
-  END pFB3C
+    p^.depth := depth
+  END setndepth
 
-  pFB64 PROCEDURE (a1 PNODE, a2 WORD)
+  setnlen PROCEDURE (p PNODE, len WORD)
   ENTRY
-    a1^.w16 := a2
-  END pFB64
+    p^.len := len
+  END setnlen
 
-  pFB8C PROCEDURE (a1 PNODE, a2 BYTE)
+  addflag PROCEDURE (p PNODE, flag BYTE)
   ENTRY
-    a1^.b18 := a1^.b18 OR a2
-  END pFB8C
+    p^.flags := p^.flags OR flag
+  END addflag
 
 END zcodestora

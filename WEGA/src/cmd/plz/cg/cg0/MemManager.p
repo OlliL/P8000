@@ -1,4 +1,5 @@
-! MemManager.p: /usr/bin/plzcg 0x1176..0x126a (PLZ/SYS), its data 0x0e84..0x0ec8. !
+! MemManager.p: /usr/bin/plzcg 0x1176..0x126a (PLZ/SYS), its data 0x0e84..0x0ec8: the memory of the records: taken in
+  order, given back as a whole (memmark) !
 
 memmanager MODULE
 
@@ -9,63 +10,64 @@ TYPE
   PPTAB ^PTAB
 
 EXTERNAL
-  p021A PROCEDURE (PB WORD) RETURNS (PB)
-  p0248 PROCEDURE (PB WORD) RETURNS (PB)
-  p0276 PROCEDURE (PB WORD) RETURNS (BYTE)
-  p02B4 PROCEDURE (PB) RETURNS (PB)
-  p02CE PROCEDURE (WORD BYTE) RETURNS (PB)
-  p13F6 PROCEDURE (BYTE)
-  p1BA8 PROCEDURE RETURNS (PB WORD)
-  p1BD8 PROCEDURE
+  addptr PROCEDURE (PB WORD) RETURNS (PB)
+  subptr PROCEDURE (PB WORD) RETURNS (PB)
+  wraps PROCEDURE (PB WORD) RETURNS (BYTE)
+  maxptr PROCEDURE (PB) RETURNS (PB)
+  align PROCEDURE (WORD BYTE) RETURNS (PB)
+  fatal PROCEDURE (BYTE)
+  getmem PROCEDURE RETURNS (PB WORD)
+  freemem PROCEDURE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]MemManager.p%T1.1 11/05/81 11:41:22 - 87wega3.2c.%00'
 
 GLOBAL
-  x0EBA PPTAB
-  x0EBC BYTE
+  procs PPTAB  ! the procedures: number in the Z code (val) and address (adr, pass 3) !
+  nprocs BYTE
 
 INTERNAL
   y0EBD ARRAY [5 BYTE]
-  x0EC2 PB
-  x0EC4 PB
-  x0EC6 PB
+  memptr PB
+  memmark PB
+  memend PB
 
 GLOBAL
 
-  p1176 PROCEDURE
+  initmem PROCEDURE
   LOCAL
-    v1 WORD
+    n WORD
   ENTRY
-    x0EC2, v1 := p1BA8
-    IF p0276(x0EC2, v1) = 1 THEN
-      x0EC6 := p02B4(x0EC2)
+    memptr, n := getmem
+    IF wraps(memptr, n) = 1 THEN
+      memend := maxptr(memptr)
     ELSE
-      x0EC6 := p021A(x0EC2, v1)
+      memend := addptr(memptr, n)
     FI
-  END p1176
+  END initmem
 
-  p11BE PROCEDURE
+  endmem PROCEDURE
   ENTRY
-    p1BD8
-  END p11BE
+    freemem
+  END endmem
 
-  p11CE PROCEDURE (a1 WORD, a2 BYTE) RETURNS (r PPTAB)
+  alloc PROCEDURE (n WORD, mask BYTE) RETURNS (p PPTAB)
   ENTRY
-    x0EC2 := p02CE(WORD x0EC2, a2)
-    r := PPTAB x0EC2
-    IF p0248(x0EC6, a1) < x0EC2 ORIF x0EC2 = NIL THEN p13F6(5) FI
-    x0EC2 := p021A(x0EC2, a1)
-  END p11CE
+    memptr := align(WORD memptr, mask)
+    p := PPTAB memptr
+    IF subptr(memend, n) < memptr ORIF memptr = NIL THEN fatal(5) FI
+    memptr := addptr(memptr, n)
+  END alloc
 
-  p122A PROCEDURE
+  markmem PROCEDURE
   ENTRY
-    x0EC4 := x0EC2
-  END p122A
+    memmark := memptr
+  END markmem
 
-  p124A PROCEDURE
+  ! Everything taken since markmem is free. !
+  resetmem PROCEDURE
   ENTRY
-    x0EC2 := x0EC4
-  END p124A
+    memptr := memmark
+  END resetmem
 
 END memmanager

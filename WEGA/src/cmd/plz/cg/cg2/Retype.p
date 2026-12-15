@@ -1,174 +1,202 @@
-! Retype.p: /usr/lib/plzcg2 0xbe68..0xc22a (PLZ/SYS), its data 0x96e0..0x97bc. !
+! Retype.p: /usr/lib/plzcg2 0xbe68..0xc22a (PLZ/SYS), its data 0x96e0..0x97bc: the sizes of constants, conversions and
+  operators !
 
 retype MODULE
 
+CONSTANT
+  ZLDC := 0
+  SBYTE := 1
+  SWORD := 3
+  SLONG := 7
+  SMULT := %10
+  ZCALL := %16
+  SCONST := %30
+  SFLEX := %31
+  SCONV := %32
+  SLCALL := %33
+  ZS2I := %3C
+  ZB2W := %3D
+  ZW2B := %3E
+  ZW2L := %3F
+  ZL2W := %40
+  ZB2L := %41
+  ZL2B := %42
+  ZI2LI := %43
+  ZS2LI := %44
+  ZI2S := %45
+  ZLI2S := %46
+  ZLI2I := %47
+  ZB2S := %48
+  ZS2B := %49
+  SVOID := %FF
+
 TYPE
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  pF9AE PROCEDURE (PNODE BYTE)
+  fatal PROCEDURE (BYTE)
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  setnsize PROCEDURE (PNODE BYTE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Retype.p%T1.1 11/05/81 12:18:46 - 87wega3.2c.%00'
 
 INTERNAL
 
-  pBE68 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  cnvfrom PROCEDURE (p PNODE) RETURNS (size BYTE)
   ENTRY
-    IF pF69C(a1)
-    CASE %3D %41 %48 %3C %44 %49 THEN
-      r := 1
-    CASE %3E %3F %43 %45 THEN
-      r := 3
-    CASE %40 %42 %46 %47 THEN
-      r := 7
+    IF nodesub(p)
+    CASE ZB2W ZB2L ZB2S ZS2I ZS2LI ZS2B THEN
+      size := SBYTE
+    CASE ZW2B ZW2L ZI2LI ZI2S THEN
+      size := SWORD
+    CASE ZL2W ZL2B ZLI2S ZLI2I THEN
+      size := SLONG
     ELSE
-      p13F6(%A0)
+      fatal(160)
     FI
-  END pBE68
+  END cnvfrom
 
-  pBEB8 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  cnvto PROCEDURE (p PNODE) RETURNS (size BYTE)
   ENTRY
-    IF pF69C(a1)
-    CASE %3E %42 %49 %45 %46 %48 THEN
-      r := 1
-    CASE %3D %40 %3C %47 THEN
-      r := 3
-    CASE %41 %3F %44 %43 THEN
-      r := 7
+    IF nodesub(p)
+    CASE ZW2B ZL2B ZS2B ZI2S ZLI2S ZB2S THEN
+      size := SBYTE
+    CASE ZB2W ZL2W ZS2I ZLI2I THEN
+      size := SWORD
+    CASE ZB2L ZW2L ZS2LI ZI2LI THEN
+      size := SLONG
     ELSE
-      p13F6(%A0)
+      fatal(160)
     FI
-  END pBEB8
+  END cnvto
 
-  pBF08 PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  constsize PROCEDURE (p PNODE) RETURNS (size BYTE)
   ENTRY
-    IF pF672(a1)
-    CASE 0 THEN
-      IF pF778(a1) < %0100 THEN
-        r := %22
+    IF nodeop(p)
+    CASE ZLDC THEN
+      IF nodeval(p) < %0100 THEN
+        size := %22
       ELSE
-        r := %21
+        size := %21
       FI
     ELSE
-      p13F6(%A1)
+      fatal(161)
     FI
-  END pBF08
+  END constsize
 
-  pBF5E PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  isfixed PROCEDURE (size BYTE) RETURNS (yes BYTE)
   ENTRY
-    IF a1
-    CASE 1 3 7 %10 THEN
-      r := 1
+    IF size
+    CASE SBYTE SWORD SLONG SMULT THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END pBF5E
+  END isfixed
 
-  pBF98 PROCEDURE (a1 BYTE, a2 BYTE) RETURNS (r BYTE)
+  smaller PROCEDURE (a BYTE, b BYTE) RETURNS (r BYTE)
   ENTRY
-    IF a1 < a2 THEN
-      r := a1
+    IF a < b THEN
+      r := a
     ELSE
-      r := a2
+      r := b
     FI
-  END pBF98
+  END smaller
 
-  pBFC8 PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  realsize PROCEDURE (size BYTE) RETURNS (r BYTE)
   ENTRY
-    IF a1
+    IF size
     CASE %22 THEN
-      r := 1
+      r := SBYTE
     CASE %21 THEN
-      r := 3
+      r := SWORD
     CASE %20 THEN
-      r := 3
-    CASE 1 3 7 THEN
-      r := a1
+      r := SWORD
+    CASE SBYTE SWORD SLONG THEN
+      r := size
     ELSE
-      p13F6(%A2)
+      fatal(162)
     FI
-  END pBFC8
+  END realsize
 
-  pC01E PROCEDURE (a1 BYTE, a2 BYTE) RETURNS (r BYTE)
+  common PROCEDURE (a BYTE, b BYTE) RETURNS (r BYTE)
   ENTRY
-    IF pBF5E(a2) = 1 THEN
-      r := a2
+    IF isfixed(b) = 1 THEN
+      r := b
     ELSE
-      IF pBF5E(a1) = 1 THEN
-        r := a1
+      IF isfixed(a) = 1 THEN
+        r := a
       ELSE
-        r := pBFC8(pBF98(a1, a2))
+        r := realsize(smaller(a, b))
       FI
     FI
-  END pC01E
+  END common
 
-  pC07C PROCEDURE (a1 PNODE) RETURNS (r BYTE)
+  sonsize PROCEDURE (p PNODE) RETURNS (size BYTE)
   LOCAL
-    v1 BYTE
-    v2 PNODE
-    v3 BYTE
+    k BYTE
+    q PNODE
+    s BYTE
   ENTRY
-    r := %FF
-    v1 := 0
+    size := SVOID
+    k := 0
     DO
-      v2 := pF7D0(a1, v1)
-      IF v2 = NIL THEN EXIT FI
-      v3 := pF6C8(v2)
-      IF v3
-      CASE %32 THEN
-        r := pBEB8(v2)
-      CASE %33 THEN
-        r := 7
-      CASE %30 THEN
-        r := pBF98(r, pBF08(v2))
-      CASE %31 THEN
-        r := pBF98(r, pC07C(v2))
+      q := son(p, k)
+      IF q = NIL THEN EXIT FI
+      s := nodesize(q)
+      IF s
+      CASE SCONV THEN
+        size := cnvto(q)
+      CASE SLCALL THEN
+        size := SLONG
+      CASE SCONST THEN
+        size := smaller(size, constsize(q))
+      CASE SFLEX THEN
+        size := smaller(size, sonsize(q))
       ELSE
-        r := v3
+        size := s
       FI
-      IF pBF5E(r) = 1 THEN EXIT FI
-      v1 += 1
+      IF isfixed(size) = 1 THEN EXIT FI
+      k += 1
     OD
-  END pC07C
+  END sonsize
 
 GLOBAL
 
-  pC136 PROCEDURE (a1 PNODE, a2 BYTE)
+  retype PROCEDURE (p PNODE, size BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    s BYTE
+    k BYTE
   ENTRY
-    IF pF672(a1)
-    CASE %16 THEN
-      IF a2 = %33 THEN pF9AE(a1, 7) FI
-      v1 := %20
+    IF nodeop(p)
+    CASE ZCALL THEN
+      IF size = SLCALL THEN setnsize(p, SLONG) FI
+      s := %20
     ELSE
-      v1 := pF6C8(a1)
-      IF v1
-      CASE %30 THEN
-        pF9AE(a1, pBFC8(a2))
-      CASE %32 THEN
-        v1 := pBE68(a1)
-        pF9AE(a1, pBEB8(a1))
-      CASE %31 THEN
-        v1 := pC01E(a2, pC07C(a1))
-        pF9AE(a1, v1)
+      s := nodesize(p)
+      IF s
+      CASE SCONST THEN
+        setnsize(p, realsize(size))
+      CASE SCONV THEN
+        s := cnvfrom(p)
+        setnsize(p, cnvto(p))
+      CASE SFLEX THEN
+        s := common(size, sonsize(p))
+        setnsize(p, s)
       FI
     FI
-    v1b := 0
+    k := 0
     DO
-      IF pF7D0(a1, v1b) = NIL THEN EXIT FI
-      pC136(pF7D0(a1, v1b), v1)
-      v1b += 1
+      IF son(p, k) = NIL THEN EXIT FI
+      retype(son(p, k), s)
+      k += 1
     OD
-  END pC136
+  END retype
 
 END retype

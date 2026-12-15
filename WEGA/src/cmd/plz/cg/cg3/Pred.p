@@ -1,146 +1,169 @@
-! Pred.p: /usr/lib/plzcg3 0x7518..0x7898 (PLZ/SYS), its data 0x72d0..0x7330. !
+! Pred.p: /usr/lib/plzcg3 0x7518..0x7898 (PLZ/SYS), its data 0x72d0..0x7330: conditions of the peephole !
 
 pred MODULE
+
+CONSTANT
+  TNONE := 0
+  MIMM := 1
+  SBYTE := 1
+  TABS := 1
+  MREG := 2
+  MIR := 3
+  SWORD := 3
+  TFRAME := 4
+  MX := 5
+  MBA := 6
+  SLONG := 7
+  MSX := %0D
 
 TYPE
   POPND ^OPND
   OPND RECORD [kind BYTE]
   PREGO ^REGO
-  REGO RECORD [kind BYTE b1 BYTE]
+  REGO RECORD [kind BYTE reg BYTE]
   PADRO ^ADRO
-  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+  ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
   PRXO ^RXO
-  RXO RECORD [kind BYTE b1 BYTE b2 BYTE]
+  RXO RECORD [kind BYTE base BYTE index BYTE]
 
 EXTERNAL
-  p465E PROCEDURE (PADRO) RETURNS (BYTE)
-  p4688 PROCEDURE (PREGO) RETURNS (BYTE)
-  p470C PROCEDURE (PRXO) RETURNS (BYTE)
-  p4778 PROCEDURE (PADRO) RETURNS (BYTE WORD)
-  p48C4 PROCEDURE (PADRO) RETURNS (BYTE WORD)
+  opkind PROCEDURE (PADRO) RETURNS (BYTE)
+  opreg PROCEDURE (PREGO) RETURNS (BYTE)
+  opbase PROCEDURE (PRXO) RETURNS (BYTE)
+  oprel PROCEDURE (PADRO) RETURNS (BYTE WORD)
+  opabs PROCEDURE (PADRO) RETURNS (BYTE WORD)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Pred.p%T1.1 11/05/81 12:44:23 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p7518 PROCEDURE (a1 POPND, a2 POPND) RETURNS (r BYTE)
+  samereg PROCEDURE (o1 POPND, o2 POPND) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
+    r1 BYTE
+    r2 BYTE
   ENTRY
-    r := 0
-    IF p465E(PADRO a1)
-    CASE 2 3 5 %0D THEN
-      v1 := p4688(PREGO a1)
-    CASE 6 THEN
-      v1 := p470C(PRXO a1)
+    yes := 0
+    IF opkind(PADRO o1)
+    CASE MREG MIR MX MSX THEN
+      r1 := opreg(PREGO o1)
+    CASE MBA THEN
+      r1 := opbase(PRXO o1)
     ELSE
       RETURN
     FI
-    IF p465E(PADRO a2)
-    CASE 2 3 5 %0D THEN
-      v1b := p4688(PREGO a2)
-    CASE 6 THEN
-      v1b := p470C(PRXO a2)
+    IF opkind(PADRO o2)
+    CASE MREG MIR MX MSX THEN
+      r2 := opreg(PREGO o2)
+    CASE MBA THEN
+      r2 := opbase(PRXO o2)
     ELSE
       RETURN
     FI
-    IF v1 = v1b THEN r := 1 FI
-  END p7518
+    IF r1 = r2 THEN yes := 1 FI
+  END samereg
 
-  p75B8 PROCEDURE (a1 POPND) RETURNS (r BYTE)
+  iszero PROCEDURE (o POPND) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
-    v3 WORD
+    tag BYTE
+    atag BYTE
+    n WORD
+    val WORD
   ENTRY
-    r := 0
-    IF p465E(PADRO a1) = 1 THEN
-      v1, v2 := p4778(PADRO a1)
-      IF v1 = 0 ORIF v1 = 4 THEN
-        v1b, v3 := p48C4(PADRO a1)
-        IF v1b = 0 ORIF v1b = 1 THEN
-          IF v2 + v3 = 0 THEN
-            r := 1
+    yes := 0
+    IF opkind(PADRO o) = MIMM THEN
+      tag, n := oprel(PADRO o)
+      IF tag = TNONE ORIF tag = TFRAME THEN
+        atag, val := opabs(PADRO o)
+        IF atag = TNONE ORIF atag = TABS THEN
+          IF n + val = 0 THEN
+            yes := 1
           ELSE
-            r := 0
+            yes := 0
           FI
         FI
       FI
     FI
-  END p75B8
+  END iszero
 
-  p7642 PROCEDURE (a1 POPND) RETURNS (r BYTE)
+  ! 0..15 !
+  isnibble PROCEDURE (o POPND) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
-    v3 WORD
+    tag BYTE
+    atag BYTE
+    n WORD
+    val WORD
   ENTRY
-    r := 0
-    IF p465E(PADRO a1) = 1 THEN
-      v1, v2 := p4778(PADRO a1)
-      v1b, v3 := p48C4(PADRO a1)
-      IF (v1 = 0 ORIF v1 = 4) ANDIF v1b = 1 ANDIF v3 + v2 >= 0 ANDIF v3 + v2 < %10 THEN r := 1 FI
+    yes := 0
+    IF opkind(PADRO o) = MIMM THEN
+      tag, n := oprel(PADRO o)
+      atag, val := opabs(PADRO o)
+      IF (tag = TNONE ORIF tag = TFRAME) ANDIF atag = TABS ANDIF val + n >= 0 ANDIF val + n < %10 THEN
+        yes := 1
+      FI
     FI
-  END p7642
+  END isnibble
 
-  p76D2 PROCEDURE (a1 POPND) RETURNS (r BYTE)
+  is1to16 PROCEDURE (o POPND) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
-    v3 WORD
+    tag BYTE
+    atag BYTE
+    n WORD
+    val WORD
   ENTRY
-    r := 0
-    IF p465E(PADRO a1) = 1 THEN
-      v1, v2 := p4778(PADRO a1)
-      v1b, v3 := p48C4(PADRO a1)
-      IF (v1 = 0 ORIF v1 = 4) ANDIF v1b = 1 ANDIF v3 + v2 > 0 ANDIF v3 + v2 <= %10 THEN r := 1 FI
+    yes := 0
+    IF opkind(PADRO o) = MIMM THEN
+      tag, n := oprel(PADRO o)
+      atag, val := opabs(PADRO o)
+      IF (tag = TNONE ORIF tag = TFRAME) ANDIF atag = TABS ANDIF val + n > 0 ANDIF val + n <= %10 THEN
+        yes := 1
+      FI
     FI
-  END p76D2
+  END is1to16
 
-  p7762 PROCEDURE (a1 POPND, a2 BYTE) RETURNS (r BYTE)
+  ! -1..-16 !
+  isneg16 PROCEDURE (o POPND, size BYTE) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
-    v3 WORD
+    tag BYTE
+    atag BYTE
+    n WORD
+    val WORD
   ENTRY
-    IF p465E(PADRO a1) = 1 THEN
-      v1, v2 := p4778(PADRO a1)
-      v1b, v3 := p48C4(PADRO a1)
-      IF v1 = 0 ANDIF v1b = 1 THEN
-        IF a2
-        CASE 1 THEN
-          v3 := -(v3 OR %FF00)
-        CASE 3 THEN
-          v3 := -v3
-        CASE 7 THEN
+    IF opkind(PADRO o) = MIMM THEN
+      tag, n := oprel(PADRO o)
+      atag, val := opabs(PADRO o)
+      IF tag = TNONE ANDIF atag = TABS THEN
+        IF size
+        CASE SBYTE THEN
+          val := -(val OR %FF00)
+        CASE SWORD THEN
+          val := -val
+        CASE SLONG THEN
           RETURN
         FI
-        IF v3 > 0 ANDIF v3 <= %10 THEN
-          r := 1
+        IF val > 0 ANDIF val <= %10 THEN
+          yes := 1
           RETURN
         FI
       FI
     FI
-    r := 0
-  END p7762
+    yes := 0
+  END isneg16
 
-  p7816 PROCEDURE (a1 POPND) RETURNS (r BYTE)
+  ! As is1to16, without a look at the kind. !
+  valis16 PROCEDURE (o POPND) RETURNS (yes BYTE)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 WORD
-    v3 WORD
+    tag BYTE
+    atag BYTE
+    n WORD
+    val WORD
   ENTRY
-    r := 0
-    v1, v2 := p4778(PADRO a1)
-    v1b, v3 := p48C4(PADRO a1)
-    IF (v1 = 0 ORIF v1 = 4) ANDIF v1b = 1 ANDIF v3 + v2 > 0 ANDIF v3 + v2 <= %10 THEN r := 1 FI
-  END p7816
+    yes := 0
+    tag, n := oprel(PADRO o)
+    atag, val := opabs(PADRO o)
+    IF (tag = TNONE ORIF tag = TFRAME) ANDIF atag = TABS ANDIF val + n > 0 ANDIF val + n <= %10 THEN
+      yes := 1
+    FI
+  END valis16
 
 END pred

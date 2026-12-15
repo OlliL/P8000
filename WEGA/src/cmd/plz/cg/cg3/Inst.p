@@ -1,6 +1,25 @@
-! Inst.p: /usr/lib/plzcg3 0x4302..0x4dc6 (PLZ/SYS), its data 0x6586..0x6710. !
+! Inst.p: /usr/lib/plzcg3 0x4302..0x4dc6 (PLZ/SYS), its data 0x6586..0x6710: the records of the instructions and their
+  operands; the kind (M...) says which record an operand is !
 
 inst MODULE
+
+CONSTANT
+  TNONE := 0
+  MIMM := 1
+  SBYTE := 1
+  MREG := 2
+  MIR := 3
+  SWORD := 3
+  MDA := 4
+  MX := 5
+  MBA := 6
+  MBX := 7
+  SLONG := 7
+  MLAB := 9
+  MRA := %0A
+  MIMMS := %0B
+  MCC := %0C
+  MSX := %0D
 
 TYPE
   PB ^BYTE
@@ -8,431 +27,436 @@ TYPE
   POPND ^OPND
   OPND RECORD [kind BYTE]
   PREGO ^REGO
-  REGO RECORD [kind BYTE b1 BYTE]
+  REGO RECORD [kind BYTE reg BYTE]
   PADRO ^ADRO
-  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+  ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
   PIDXO ^IDXO
-  IDXO RECORD [kind BYTE b1 BYTE b2 BYTE w4 WORD b6 BYTE w8 WORD]
+  IDXO RECORD [kind BYTE reg BYTE tag BYTE off WORD atag BYTE val WORD]
   PRXO ^RXO
-  RXO RECORD [kind BYTE b1 BYTE b2 BYTE]
-  INST RECORD [op BYTE b1 BYTE b2 BYTE next PINST w6 WORD prev PINST opnds ARRAY [4 POPND]]
+  RXO RECORD [kind BYTE base BYTE index BYTE]
+  INST RECORD [op BYTE size BYTE len BYTE next PINST none WORD prev PINST opnds ARRAY [4 POPND]]
   PBW ^BW
-  BW RECORD [b0 BYTE w2 WORD]
+  BW RECORD [val BYTE lab WORD]
 
 EXTERNAL
-  p11CE PROCEDURE (WORD BYTE) RETURNS (PREGO)
-  p6A18 PROCEDURE (BYTE) RETURNS (BYTE)
+  alloc PROCEDURE (WORD BYTE) RETURNS (PREGO)
+  opnds PROCEDURE (BYTE) RETURNS (BYTE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Inst.p%T1.1 11/05/81 12:41:56 - 87wega3.2c.%00'
   y65B5 ARRAY [51 BYTE]
-  x65E8 ARRAY [16 REGO] := [[2 0] [2 1] [2 ...] [2 3] [2 4] [2 5] [2 6] [2 7] [2 8] [2 9] [2 %0A] [2 %0B] [2 %0C] [2
-      %0D] [2 %0E] [2 %0F]]
+  regs ARRAY [16 REGO] := [[2 0] [2 1] [2 ...] [2 3] [2 4] [2 5] [2 6] [2 7] [2 8] [2 9] [2 %0A] [2 %0B] [2 %0C] [2
+      %0D] [2 %0E] [2 %0F]]  ! the operands of the 16 registers !
 
 GLOBAL
 
-  p4302 PROCEDURE (a1 PINST) RETURNS (r BYTE)
+  instop PROCEDURE (i PINST) RETURNS (op BYTE)
   ENTRY
-    r := a1^.op
-  END p4302
+    op := i^.op
+  END instop
 
-  p432C PROCEDURE (a1 PINST) RETURNS (r BYTE)
+  instsize PROCEDURE (i PINST) RETURNS (size BYTE)
   ENTRY
-    r := a1^.b1
-  END p432C
+    size := i^.size
+  END instsize
 
-  p4358 PROCEDURE (a1 PINST) RETURNS (r BYTE)
+  instlen PROCEDURE (i PINST) RETURNS (len BYTE)
   ENTRY
-    r := a1^.b2
-  END p4358
+    len := i^.len
+  END instlen
 
-  p4384 PROCEDURE (a1 PINST) RETURNS (r PINST)
+  nextinst PROCEDURE (i PINST) RETURNS (next PINST)
   ENTRY
-    r := a1^.next
-  END p4384
+    next := i^.next
+  END nextinst
 
 INTERNAL
 
-  p43B0 PROCEDURE (a1 PINST) RETURNS (r PINST)
+  previnst PROCEDURE (i PINST) RETURNS (prev PINST)
   ENTRY
-    r := a1^.prev
-  END p43B0
+    prev := i^.prev
+  END previnst
 
 GLOBAL
 
-  p43DC PROCEDURE (a1 PINST, a2 BYTE) RETURNS (r POPND)
+  ! From 1. !
+  operand PROCEDURE (i PINST, k BYTE) RETURNS (o POPND)
   ENTRY
-    IF p6A18(a1^.op) >= a2 THEN
-      r := a1^.opnds[a2 - 1]
+    IF opnds(i^.op) >= k THEN
+      o := i^.opnds[k - 1]
     ELSE
-      r := NIL
+      o := NIL
     FI
-  END p43DC
+  END operand
 
 INTERNAL
 
-  p4430 PROCEDURE (a1 PB, a2 BYTE)
+  setinstop PROCEDURE (i PB, op BYTE)
   ENTRY
-    a1^ := a2
-  END p4430
+    i^ := op
+  END setinstop
 
-  p4456 PROCEDURE (a1 PINST, a2 BYTE)
+  setisize PROCEDURE (i PINST, size BYTE)
   ENTRY
-    a1^.b1 := a2
-  END p4456
+    i^.size := size
+  END setisize
 
 GLOBAL
 
-  p447E PROCEDURE (a1 PINST, a2 BYTE)
+  setlen PROCEDURE (i PINST, len BYTE)
   ENTRY
-    a1^.b2 := a2
-  END p447E
+    i^.len := len
+  END setlen
 
 INTERNAL
 
-  p44A6 PROCEDURE (a1 PINST, a2 PINST)
+  setnext PROCEDURE (i PINST, next PINST)
   ENTRY
-    a1^.next := a2
-  END p44A6
+    i^.next := next
+  END setnext
 
-  p44CE PROCEDURE (a1 PINST, a2 PINST)
+  setprev PROCEDURE (i PINST, prev PINST)
   ENTRY
-    a1^.prev := a2
-  END p44CE
+    i^.prev := prev
+  END setprev
 
 GLOBAL
 
-  p44F6 PROCEDURE (a1 PINST, a2 BYTE, a3 POPND)
+  setopnd PROCEDURE (i PINST, k BYTE, o POPND)
   ENTRY
-    IF p6A18(a1^.op) >= a2 THEN a1^.opnds[a2 - 1] := a3 FI
-  END p44F6
+    IF opnds(i^.op) >= k THEN i^.opnds[k - 1] := o FI
+  END setopnd
 
-  p453E PROCEDURE (a1 BYTE) RETURNS (r PREGO)
+  regopnd PROCEDURE (reg BYTE) RETURNS (o PREGO)
   ENTRY
-    r := #x65E8[a1]
-  END p453E
+    o := #regs[reg]
+  END regopnd
 
-  p4564 PROCEDURE (a1 BYTE) RETURNS (r PREGO)
+  newopnd PROCEDURE (kind BYTE) RETURNS (o PREGO)
   LOCAL
     pr PREGO
     pi PIDXO
     pa PADRO
     px PRXO
   ENTRY
-    IF a1
-    CASE 3 THEN
-      pr := p11CE(2, 3)
-      pr^.b1 := 0
-      r := pr
-    CASE 1 4 %0A 9 %0C %0B THEN
-      pa := PADRO p11CE(8, 3)
-      pa^.b1 := 0
-      pa^.b4 := 0
-      r := PREGO pa
-    CASE 5 %0D 6 THEN
-      pi := PIDXO p11CE(%0A, 3)
-      pi^.b1 := 0
-      pi^.b2 := 0
-      pi^.b6 := 0
-      r := PREGO pi
-    CASE 7 THEN
-      px := PRXO p11CE(3, 3)
-      px^.b2 := 0
-      px^.b1 := 0
-      r := PREGO px
+    IF kind
+    CASE MIR THEN
+      pr := alloc(2, 3)
+      pr^.reg := 0
+      o := pr
+    CASE MIMM MDA MRA MLAB MCC MIMMS THEN
+      pa := PADRO alloc(8, 3)
+      pa^.tag := TNONE
+      pa^.atag := TNONE
+      o := PREGO pa
+    CASE MX MSX MBA THEN
+      pi := PIDXO alloc(%0A, 3)
+      pi^.reg := 0
+      pi^.tag := TNONE
+      pi^.atag := TNONE
+      o := PREGO pi
+    CASE MBX THEN
+      px := PRXO alloc(3, 3)
+      px^.index := 0
+      px^.base := 0
+      o := PREGO px
     ELSE
-      r := NIL
+      o := NIL
     FI
-    r^.kind := a1
-  END p4564
+    o^.kind := kind
+  END newopnd
 
-  p465E PROCEDURE (a1 PADRO) RETURNS (r BYTE)
+  opkind PROCEDURE (o PADRO) RETURNS (kind BYTE)
   ENTRY
-    r := a1^.kind
-  END p465E
+    kind := o^.kind
+  END opkind
 
-  p4688 PROCEDURE (a1 PREGO) RETURNS (r BYTE)
+  opreg PROCEDURE (o PREGO) RETURNS (reg BYTE)
   LOCAL
     pr PREGO
     pi PIDXO
     px PRXO
   ENTRY
-    IF a1^.kind
-    CASE 2 3 THEN
-      pr := a1
-      r := pr^.b1
-    CASE 5 %0D THEN
-      pi := PIDXO a1
-      r := pi^.b1
-    CASE 7 THEN
-      px := PRXO a1
-      r := px^.b2
+    IF o^.kind
+    CASE MREG MIR THEN
+      pr := o
+      reg := pr^.reg
+    CASE MX MSX THEN
+      pi := PIDXO o
+      reg := pi^.reg
+    CASE MBX THEN
+      px := PRXO o
+      reg := px^.index
     ELSE
-      r := 0
+      reg := 0
     FI
-  END p4688
+  END opreg
 
-  p470C PROCEDURE (a1 PRXO) RETURNS (r BYTE)
+  opbase PROCEDURE (o PRXO) RETURNS (reg BYTE)
   LOCAL
     px PRXO
     pi PIDXO
   ENTRY
-    IF a1^.kind
-    CASE 7 THEN
-      px := a1
-      r := px^.b1
-    CASE 6 THEN
-      pi := PIDXO a1
-      r := pi^.b1
+    IF o^.kind
+    CASE MBX THEN
+      px := o
+      reg := px^.base
+    CASE MBA THEN
+      pi := PIDXO o
+      reg := pi^.reg
     ELSE
-      r := 0
+      reg := 0
     FI
-  END p470C
+  END opbase
 
-  p4778 PROCEDURE (a1 PADRO) RETURNS (r1 BYTE, r2 WORD)
+  ! The part that is relocated. !
+  oprel PROCEDURE (o PADRO) RETURNS (tag BYTE, off WORD)
   LOCAL
     pa PADRO
     pi PIDXO
   ENTRY
-    IF a1^.kind
-    CASE 1 4 %0A 9 THEN
-      pa := a1
-      r1 := pa^.b1
-      IF r1 <> 0 THEN
-        r2 := pa^.w2
+    IF o^.kind
+    CASE MIMM MDA MRA MLAB THEN
+      pa := o
+      tag := pa^.tag
+      IF tag <> TNONE THEN
+        off := pa^.off
       ELSE
-        r2 := 0
+        off := 0
       FI
-    CASE 5 %0D 6 THEN
-      pi := PIDXO a1
-      r1 := pi^.b2
-      IF r1 <> 0 THEN
-        r2 := pi^.w4
+    CASE MX MSX MBA THEN
+      pi := PIDXO o
+      tag := pi^.tag
+      IF tag <> TNONE THEN
+        off := pi^.off
       ELSE
-        r2 := 0
+        off := 0
       FI
     ELSE
-      r1 := 0
-      r2 := 0
+      tag := TNONE
+      off := 0
     FI
-  END p4778
+  END oprel
 
-  p4822 PROCEDURE (a1 PADRO) RETURNS (r WORD)
+  oprelof PROCEDURE (o PADRO) RETURNS (off WORD)
   LOCAL
     pa PADRO
     pi PIDXO
-    v3 BYTE
+    tag BYTE
   ENTRY
-    IF a1^.kind
-    CASE 1 4 %0A 9 THEN
-      pa := a1
-      v3 := pa^.b1
-      IF v3 <> 0 THEN
-        r := pa^.w2
+    IF o^.kind
+    CASE MIMM MDA MRA MLAB THEN
+      pa := o
+      tag := pa^.tag
+      IF tag <> TNONE THEN
+        off := pa^.off
       ELSE
-        r := 0
+        off := 0
       FI
-    CASE 5 %0D 6 THEN
-      pi := PIDXO a1
-      v3 := pi^.b2
-      IF v3 <> 0 THEN
-        r := pi^.w4
+    CASE MX MSX MBA THEN
+      pi := PIDXO o
+      tag := pi^.tag
+      IF tag <> TNONE THEN
+        off := pi^.off
       ELSE
-        r := 0
+        off := 0
       FI
     ELSE
-      r := 0
+      off := 0
     FI
-  END p4822
+  END oprelof
 
-  p48C4 PROCEDURE (a1 PADRO) RETURNS (r1 BYTE, r2 WORD)
+  ! The constant part. !
+  opabs PROCEDURE (o PADRO) RETURNS (tag BYTE, val WORD)
   LOCAL
     pa PADRO
     pi PIDXO
   ENTRY
-    IF a1^.kind
-    CASE 1 4 %0A 9 %0C %0B THEN
-      pa := a1
-      r1 := pa^.b4
-      IF r1 <> 0 THEN
-        r2 := pa^.w6
+    IF o^.kind
+    CASE MIMM MDA MRA MLAB MCC MIMMS THEN
+      pa := o
+      tag := pa^.atag
+      IF tag <> TNONE THEN
+        val := pa^.val
       ELSE
-        r2 := 0
+        val := 0
       FI
-    CASE 5 %0D 6 THEN
-      pi := PIDXO a1
-      r1 := pi^.b6
-      IF r1 <> 0 THEN
-        r2 := pi^.w8
+    CASE MX MSX MBA THEN
+      pi := PIDXO o
+      tag := pi^.atag
+      IF tag <> TNONE THEN
+        val := pi^.val
       ELSE
-        r2 := 0
+        val := 0
       FI
     ELSE
-      r1 := 0
-      r2 := 0
+      tag := TNONE
+      val := 0
     FI
-  END p48C4
+  END opabs
 
-  p496E PROCEDURE (a1 PADRO) RETURNS (r WORD)
+  opabsval PROCEDURE (o PADRO) RETURNS (val WORD)
   LOCAL
     pa PADRO
     pi PIDXO
-    v3 BYTE
+    tag BYTE
   ENTRY
-    IF a1^.kind
-    CASE 1 4 %0A 9 %0C %0B THEN
-      pa := a1
-      v3 := pa^.b4
-      IF v3 <> 0 THEN
-        r := pa^.w6
+    IF o^.kind
+    CASE MIMM MDA MRA MLAB MCC MIMMS THEN
+      pa := o
+      tag := pa^.atag
+      IF tag <> TNONE THEN
+        val := pa^.val
       ELSE
-        r := 0
+        val := 0
       FI
-    CASE 5 %0D 6 THEN
-      pi := PIDXO a1
-      v3 := pi^.b6
-      IF v3 <> 0 THEN
-        r := pi^.w8
+    CASE MX MSX MBA THEN
+      pi := PIDXO o
+      tag := pi^.atag
+      IF tag <> TNONE THEN
+        val := pi^.val
       ELSE
-        r := 0
+        val := 0
       FI
     ELSE
-      r := 0
+      val := 0
     FI
-  END p496E
+  END opabsval
 
-  p4A10 PROCEDURE (a1 PREGO, a2 BYTE)
+  setkind PROCEDURE (o PREGO, kind BYTE)
   ENTRY
-    a1^.kind := a2
-  END p4A10
+    o^.kind := kind
+  END setkind
 
-  p4A36 PROCEDURE (a1 PREGO, a2 BYTE)
+  setopreg PROCEDURE (o PREGO, reg BYTE)
   LOCAL
     pr PREGO
     pi PIDXO
     px PRXO
   ENTRY
-    IF a1^.kind
-    CASE 3 THEN
-      pr := a1
-      pr^.b1 := a2
-    CASE 5 %0D THEN
-      pi := PIDXO a1
-      pi^.b1 := a2
-    CASE 7 THEN
-      px := PRXO a1
-      px^.b2 := a2
+    IF o^.kind
+    CASE MIR THEN
+      pr := o
+      pr^.reg := reg
+    CASE MX MSX THEN
+      pi := PIDXO o
+      pi^.reg := reg
+    CASE MBX THEN
+      px := PRXO o
+      px^.index := reg
     FI
-  END p4A36
+  END setopreg
 
-  p4AB0 PROCEDURE (a1 PRXO, a2 BYTE)
+  setopbas PROCEDURE (o PRXO, reg BYTE)
   LOCAL
     px PRXO
     pi PIDXO
   ENTRY
-    IF a1^.kind
-    CASE 7 THEN
-      px := a1
-      px^.b1 := a2
-    CASE 6 THEN
-      pi := PIDXO a1
-      pi^.b1 := a2
+    IF o^.kind
+    CASE MBX THEN
+      px := o
+      px^.base := reg
+    CASE MBA THEN
+      pi := PIDXO o
+      pi^.reg := reg
     FI
-  END p4AB0
+  END setopbas
 
-  p4B12 PROCEDURE (a1 PADRO, a2 BYTE, a3 WORD)
+  setoprel PROCEDURE (o PADRO, tag BYTE, off WORD)
   LOCAL
     pa PADRO
     pi PIDXO
   ENTRY
-    IF a1^.kind
-    CASE 1 4 %0A 9 THEN
-      pa := a1
-      pa^.b1 := a2
-      pa^.w2 := a3
-    CASE 5 %0D 6 THEN
-      pi := PIDXO a1
-      pi^.b2 := a2
-      pi^.w4 := a3
+    IF o^.kind
+    CASE MIMM MDA MRA MLAB THEN
+      pa := o
+      pa^.tag := tag
+      pa^.off := off
+    CASE MX MSX MBA THEN
+      pi := PIDXO o
+      pi^.tag := tag
+      pi^.off := off
     FI
-  END p4B12
+  END setoprel
 
-  p4B8E PROCEDURE (a1 PADRO, a2 BYTE, a3 WORD)
+  setopabs PROCEDURE (o PADRO, tag BYTE, val WORD)
   LOCAL
     pa PADRO
     pi PIDXO
   ENTRY
-    IF a1^.kind
-    CASE 1 4 %0A 9 %0C %0B THEN
-      pa := a1
-      pa^.b4 := a2
-      pa^.w6 := a3
-    CASE 5 %0D 6 THEN
-      pi := PIDXO a1
-      pi^.b6 := a2
-      pi^.w8 := a3
+    IF o^.kind
+    CASE MIMM MDA MRA MLAB MCC MIMMS THEN
+      pa := o
+      pa^.atag := tag
+      pa^.val := val
+    CASE MX MSX MBA THEN
+      pi := PIDXO o
+      pi^.atag := tag
+      pi^.val := val
     FI
-  END p4B8E
+  END setopabs
 
 INTERNAL
 
-  p4C0A PROCEDURE (a1 BYTE, a2 WORD) RETURNS (r WORD)
+  tabsize PROCEDURE (size BYTE, n WORD) RETURNS (len WORD)
   ENTRY
-    IF a1
-    CASE 1 THEN
-      r := 4 * a2
-    CASE 3 THEN
-      r := 4 * a2
-    CASE 7 THEN
-      r := a2 * 6
+    IF size
+    CASE SBYTE THEN
+      len := 4 * n
+    CASE SWORD THEN
+      len := 4 * n
+    CASE SLONG THEN
+      len := n * 6
     FI
-  END p4C0A
+  END tabsize
 
 GLOBAL
 
-  p4C6E PROCEDURE (a1 BYTE, a2 WORD) RETURNS (r PREGO)
+  newtable PROCEDURE (size BYTE, n WORD) RETURNS (p PREGO)
   LOCAL
     u1 WORD
   ENTRY
-    r := p11CE(p4C0A(a1, a2), 3)
-  END p4C6E
+    p := alloc(tabsize(size, n), 3)
+  END newtable
 
-  p4C9E PROCEDURE (a1 PBW) RETURNS (r PBW)
+  tableof PROCEDURE (o PBW) RETURNS (p PBW)
   ENTRY
-    r := a1
-  END p4C9E
+    p := o
+  END tableof
 
-  p4CC6 PROCEDURE (a1 PINST, a2 PINST)
+  ! The instruction i replaced by those of list. !
+  replace PROCEDURE (i PINST, list PINST)
   LOCAL
-    v1 PINST
-    v2 PINST
+    before PINST
+    after PINST
   ENTRY
-    v1 := a1^.prev
-    v2 := a1^.next
-    v1^.next := a2
-    a2^.prev := v1
+    before := i^.prev
+    after := i^.next
+    before^.next := list
+    list^.prev := before
     DO
-      IF a2^.next = NIL THEN EXIT FI
-      a2 := a2^.next
+      IF list^.next = NIL THEN EXIT FI
+      list := list^.next
     OD
-    a2^.next := v2
-    v2^.prev := a2
-  END p4CC6
+    list^.next := after
+    after^.prev := list
+  END replace
 
-  p4D46 PROCEDURE (a1 PINST) RETURNS (r PINST)
+  ! r: the one before it. !
+  remove PROCEDURE (i PINST) RETURNS (r PINST)
   LOCAL
-    v1 PINST
+    after PINST
   ENTRY
-    r := a1^.prev
-    v1 := a1^.next
-    r^.next := v1
-    v1^.prev := r
-  END p4D46
+    r := i^.prev
+    after := i^.next
+    r^.next := after
+    after^.prev := r
+  END remove
 
-  p4D92 PROCEDURE (a1 PINST, a2 PINST)
+  linkinst PROCEDURE (i PINST, next PINST)
   ENTRY
-    a1^.next := a2
-    a2^.prev := a1
-  END p4D92
+    i^.next := next
+    next^.prev := i
+  END linkinst
 
 END inst

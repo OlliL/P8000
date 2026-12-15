@@ -12,7 +12,7 @@ INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]StmtMatch.p%T1.1 11/05/81 14:35:51 - 87wega3.2c.%00'
 
 GLOBAL
-  xA236 PLTAB
-  xA238 BYTE
+  stmttab PLTAB
+  stmtno BYTE
 
 END stmtmatch

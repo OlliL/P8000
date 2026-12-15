@@ -20,6 +20,19 @@ CONSTANT
   BARRAY := 8
   BRECORD := 9
   BCONST := %0B
+  QS2I := %35
+  QB2W := %36
+  QLDCL := %3D
+  QMST := %4E
+  QENT := %53
+  QDEC := %68
+  QINC := %69
+  QIXA := %6E
+  QLDAWE := %6F
+  QLDAWG := %70
+  QLDAWL := %71
+  QLDC2 := %7E
+  QLDC := %7F
 
 TYPE
   PB ^BYTE
@@ -70,7 +83,7 @@ GLOBAL
     IF n = 0 THEN
       store_opc(%33, n)
     ELSE
-      store_ext(0, %53, %33, n)
+      store_ext(0, QENT, %33, n)
       putzn(n)
     FI
   END beginproc
@@ -87,7 +100,7 @@ GLOBAL
     CASE 4 THEN
       store_ext(0, %93, %91, n)
     ELSE
-      store_ext(0, %4E, %91, n)
+      store_ext(0, QMST, %91, n)
       putzn(n)
     FI
   END reserve
@@ -194,12 +207,12 @@ GLOBAL
     IF b
     CASE BLONG BLINT BCONST THEN
       IF hi = 0 ANDIF lo <= %10 THEN
-        store_ext(%3E, BYTE lo + %80, %3D, lo)
+        store_ext(%3E, BYTE lo + %80, QLDCL, lo)
       ELSE
         IF hi = %FFFF ANDIF lo = %FFFF THEN
-          store_ext(%3E, %20, %3D, %FFFF)
+          store_ext(%3E, %20, QLDCL, %FFFF)
         ELSE
-          store_opc(%3D, lo)
+          store_opc(QLDCL, lo)
           putzw(hi)
           putzw(lo)
         FI
@@ -208,16 +221,16 @@ GLOBAL
     ELSE
       IF INTEGER lo >= 0 THEN
         IF lo <= %10 THEN
-          store_ext(0, BYTE (lo + %80), %7F, lo)
+          store_ext(0, BYTE (lo + %80), QLDC, lo)
         ELSE
-          store_opc(%7F, lo)
+          store_opc(QLDC, lo)
           putzn(lo)
         FI
       ELSE
         IF lo = %FFFF THEN
-          store_ext(0, %20, %7F, %FFFF)
+          store_ext(0, %20, QLDC, %FFFF)
         ELSE
-          store_ext(0, %7E, %7F, lo)
+          store_ext(0, QLDC2, QLDC, lo)
           putzn(NOT lo)
         FI
       FI
@@ -230,7 +243,7 @@ INTERNAL
   extaddr PROCEDURE (n WORD)
   ENTRY
     empty3
-    store_opc(%6F, n)
+    store_opc(QLDAWE, n)
     putzn(n)
   END extaddr
 
@@ -242,10 +255,10 @@ GLOBAL
     trace(%ED)
     empty3
     IF a < %8000 THEN
-      store_opc(%70, a)
+      store_opc(QLDAWG, a)
       putzn(a)
     ELSE
-      store_ext(%3A, 7, %70, a)
+      store_ext(%3A, 7, QLDAWG, a)
       putzn(a - %8000)
     FI
   END dataadr
@@ -256,7 +269,7 @@ INTERNAL
   frameadr PROCEDURE (a WORD)
   ENTRY
     empty3
-    store_opc(%71, a)
+    store_opc(QLDAWL, a)
     putzn(a)
   END frameadr
 
@@ -297,7 +310,7 @@ GLOBAL
   ! U8000S: the pointer on the stack made comparable. !
   segcmp PROCEDURE
   ENTRY
-    IF opc1 <> %3D THEN store_ext(%3B, %24, %24, 0) FI
+    IF opc1 <> QLDCL THEN store_ext(%3B, %24, %24, 0) FI
   END segcmp
 
   ! Adds an offset to the address on the stack. !
@@ -310,28 +323,28 @@ GLOBAL
     IF n <> 0 THEN
       m := rand1
       IF opc1
-      CASE %69 THEN
+      CASE QINC THEN
         backup
         addoffset(n + m)
-      CASE %70 THEN
+      CASE QLDAWG THEN
         backup
         dataadr(n + m)
-      CASE %71 THEN
+      CASE QLDAWL THEN
         backup
         frameadr(n + m)
       ELSE
         IF INTEGER n > 0 THEN
           IF INTEGER n <= 4 THEN
-            store_ext(0, BYTE (n - 1 + %21), %69, n)
+            store_ext(0, BYTE (n - 1 + %21), QINC, n)
           ELSE
-            store_opc(%69, n)
+            store_opc(QINC, n)
             putzn(n)
           FI
         ELSE
           IF INTEGER n >= -4 THEN
-            store_ext(0, BYTE ((-n) - 1 + %25), %69, n)
+            store_ext(0, BYTE ((-n) - 1 + %25), QINC, n)
           ELSE
-            store_ext(0, %68, %69, n)
+            store_ext(0, QDEC, QINC, n)
             putzn(-n)
           FI
         FI
@@ -346,12 +359,12 @@ GLOBAL
   ENTRY
     trace(%EF)
     empty3
-    IF opc1 = %7F THEN
+    IF opc1 = QLDC THEN
       m := rand1
       backup
       addoffset(m * n)
     ELSE
-      store_opc(%6E, n)
+      store_opc(QIXA, n)
       putzn(n)
     FI
   END mulindex
@@ -360,7 +373,7 @@ GLOBAL
   extshort PROCEDURE
   ENTRY
     IF machine = U80 THEN
-      store_opc(%35, 0)
+      store_opc(QS2I, 0)
     ELSE
       store_ext(%3B, %22, %22, 0)
     FI
@@ -401,11 +414,11 @@ GLOBAL
       CASE 0 THEN
       CASE 1 THEN
         IF t1^.val <> t2^.val THEN errorp(163) FI
-      CASE %36 THEN
-        store_opc(%36, 0)
+      CASE QB2W THEN
+        store_opc(QB2W, 0)
       CASE %22 THEN
         IF machine = U80 THEN
-          store_opc(%35, 0)
+          store_opc(QS2I, 0)
         ELSE
           store_ext(%3B, op, op, 0)
         FI
@@ -414,16 +427,16 @@ GLOBAL
       CASE %13 THEN
         IF machine = U80 THEN
           store_ext(%3B, %0C, %0C, 0)
-          store_opc(%35, 0)
+          store_opc(QS2I, 0)
         ELSE
           store_ext(%3B, op, op, 0)
         FI
-      CASE %35 THEN
+      CASE QS2I THEN
         IF machine = U80 THEN
-          IF opc1 = %35 ANDIF opc2 <> %4A THEN backup FI
+          IF opc1 = QS2I ANDIF opc2 <> %4A THEN backup FI
           store_pseudo(%35, 0)
         FI
-        store_opc(%35, 0)
+        store_opc(QS2I, 0)
       ELSE
         IF op >= %0C ANDIF op <= %15 THEN
           IF op = %0D ANDIF basetype(t1) = BINT THEN op := %11 FI

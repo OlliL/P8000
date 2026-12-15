@@ -1,6 +1,10 @@
-! StackDepth.p: /usr/lib/plzcg2 0xf2ae..0xf356 (PLZ/SYS), its data 0xa1a2..0xa202. !
+! StackDepth.p: /usr/lib/plzcg2 0xf2ae..0xf356 (PLZ/SYS), its data 0xa1a2..0xa202: the statement numbers !
 
 stackdepth MODULE
+
+CONSTANT
+  SNONE := 0
+  ISTMT := %2D
 
 TYPE
   PAIR RECORD [val WORD adr WORD]
@@ -8,45 +12,45 @@ TYPE
   PLTAB ^LTAB
   LTAB RECORD [pos WORD next PLTAB n BYTE tab PTAB]
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
 
 EXTERNAL
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p5F8E PROCEDURE (PDESC WORD)
-  x03D8 PLTAB
-  d66B2 DESC
-  xA236 PLTAB
-  xA238 BYTE
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  setval PROCEDURE (PDESC WORD)
+  linetabs PLTAB
+  dconst DESC
+  stmttab PLTAB
+  stmtno BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]StackDepth.p%T1.1 11/05/81 12:32:45 - 87wega3.2c.%00'
 
 GLOBAL
-  xA1D8 ARRAY [20 WORD]
-  xA200 BYTE
+  depths ARRAY [20 WORD]  ! the bytes on the stack behind the frame, by the nesting of the calls !
+  ndepth BYTE
 
 GLOBAL
 
-  pF2AE PROCEDURE (a1 WORD)
+  putstmt PROCEDURE (pos WORD)
   ENTRY
-    IF xA236 <> NIL THEN
-      IF xA236^.n <= xA238 THEN
-        xA236 := xA236^.next
-        xA238 := 0
-        IF xA236 = NIL THEN RETURN FI
+    IF stmttab <> NIL THEN
+      IF stmttab^.n <= stmtno THEN
+        stmttab := stmttab^.next
+        stmtno := 0
+        IF stmttab = NIL THEN RETURN FI
       FI
-      IF xA236^.tab[xA238].val = a1 THEN
-        p5F8E(#d66B2, a1)
-        p2D52(%2D, 0, #d66B2, NIL)
-        xA238 += 1
+      IF stmttab^.tab[stmtno].val = pos THEN
+        setval(#dconst, pos)
+        gen2(ISTMT, SNONE, #dconst, NIL)
+        stmtno += 1
       FI
     FI
-  END pF2AE
+  END putstmt
 
-  pF330 PROCEDURE
+  initstmt PROCEDURE
   ENTRY
-    xA236 := x03D8
-    xA238 := 0
-  END pF330
+    stmttab := linetabs
+    stmtno := 0
+  END initstmt
 
 END stackdepth

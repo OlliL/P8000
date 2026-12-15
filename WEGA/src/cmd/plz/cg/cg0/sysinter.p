@@ -1,4 +1,5 @@
-! sysinter.p: /usr/bin/plzcg 0x1b32..0x1be4 (PLZ/SYS), its data 0x10e2..0x5f36. !
+! sysinter.p: /usr/bin/plzcg 0x1b32..0x1be4 (PLZ/SYS), its data 0x10e2..0x5f36: the memory, the end; what another
+  system would need is empty !
 
 sysinter MODULE
 
@@ -10,53 +11,53 @@ EXTERNAL
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]sysinter.p%T1.1 11/05/81 11:45:33 - 87wega3.2c.%00'
-  x1115 ARRAY [20001 BYTE]
+  heap ARRAY [20001 BYTE]
 
 INTERNAL
 
-  p1B32 PROCEDURE
+  quit PROCEDURE
   ENTRY
     Exit(1)
-  END p1B32
+  END quit
 
 GLOBAL
 
-  p1B44 PROCEDURE
+  stop PROCEDURE
   ENTRY
-    p1B32
-  END p1B44
+    quit
+  END stop
 
-  p1B54 PROCEDURE
+  checkesc PROCEDURE
   ENTRY
-  END p1B54
+  END checkesc
 
 INTERNAL
 
-  p1B60 PROCEDURE RETURNS (r BYTE)
+  sysnul1 PROCEDURE RETURNS (rc BYTE)
   ENTRY
-    r := %80
-  END p1B60
+    rc := %80
+  END sysnul1
 
-  p1B78 PROCEDURE RETURNS (r BYTE)
+  sysnul2 PROCEDURE RETURNS (rc BYTE)
   ENTRY
-    r := %80
-  END p1B78
+    rc := %80
+  END sysnul2
 
-  p1B90 PROCEDURE RETURNS (r BYTE)
+  sysnul3 PROCEDURE RETURNS (rc BYTE)
   ENTRY
-    r := %80
-  END p1B90
+    rc := %80
+  END sysnul3
 
 GLOBAL
 
-  p1BA8 PROCEDURE RETURNS (r1 PB, r2 WORD)
+  getmem PROCEDURE RETURNS (p PB, n WORD)
   ENTRY
-    r1 := #x1115[0]
-    r2 := %4E20
-  END p1BA8
+    p := #heap[0]
+    n := %4E20
+  END getmem
 
-  p1BD8 PROCEDURE
+  freemem PROCEDURE
   ENTRY
-  END p1BD8
+  END freemem
 
 END sysinter

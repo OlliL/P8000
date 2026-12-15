@@ -1,4 +1,4 @@
-! Dummy.p: /usr/lib/plzcg2 0x29b6..0x29f2 (PLZ/SYS), its data 0x60c0..0x60f0. !
+! Dummy.p: /usr/lib/plzcg2 0x29b6..0x29f2 (PLZ/SYS), its data 0x60c0..0x60f0: the entries of the other passes !
 
 dummy MODULE
 

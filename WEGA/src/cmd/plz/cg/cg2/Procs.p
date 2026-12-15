@@ -1,301 +1,314 @@
-! Procs.p: /usr/lib/plzcg2 0xd96e..0xdfac (PLZ/SYS), its data 0x9b1e..0x9c50. !
+! Procs.p: /usr/lib/plzcg2 0xd96e..0xdfac (PLZ/SYS), its data 0x9b1e..0x9c50: entry, end and call of a procedure !
 
 procs MODULE
+
+CONSTANT
+  IADD := 0
+  SNONE := 0
+  ICALL := 3
+  SWORD := 3
+  MDA := 4
+  MSTK := 8
+  IINC := %0B
+  ZLDM := %22
+  ISUB := %23
+  SVOID := %FF
 
 TYPE
   PB ^BYTE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p0A68 PROCEDURE (BYTE)
-  p0AB0 PROCEDURE (WORD)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p32C0 PROCEDURE
-  p3344 PROCEDURE (PSPEC PDESC) RETURNS (PDESC)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5922 PROCEDURE (BYTE)
-  p5E62 PROCEDURE (PDESC BYTE)
-  p5E90 PROCEDURE (PDESC BYTE WORD)
-  p5EFE PROCEDURE (PDESC WORD)
-  p5F8E PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p7712 PROCEDURE
-  p7932 PROCEDURE
-  pB1A8 PROCEDURE (WORD)
-  pB604 PROCEDURE (PNODE WORD) RETURNS (INTEGER)
-  pBBCA PROCEDURE (PNODE PDESC) RETURNS (PDESC)
-  pBDE0 PROCEDURE (PNODE PDESC) RETURNS (PDESC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pE9DA PROCEDURE
-  pF010 PROCEDURE (PSPEC WORD)
-  pF038 PROCEDURE (PSPEC WORD)
-  pF060 PROCEDURE (PSPEC WORD)
-  pF088 PROCEDURE (PSPEC WORD)
-  pF1F2 PROCEDURE (WORD)
-  pF240 PROCEDURE
-  pF28C PROCEDURE
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6F4 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  pF82C PROCEDURE (PNODE) RETURNS (WORD)
-  pF858 PROCEDURE (PNODE) RETURNS (WORD)
-  pF884 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF8B0 PROCEDURE (PNODE) RETURNS (WORD)
-  pF8DC PROCEDURE (PNODE) RETURNS (BYTE)
-  x03B2 BYTE
-  x03BE WORD
-  x03DC ARRAY [256 BYTE]
-  x04DC BYTE
-  d66A2 DESC
-  d66B2 DESC
-  x9B18 WORD
-  s9F22 SPEC
-  s9F62 SPEC
-  s9F72 SPEC
+  puttb PROCEDURE (BYTE)
+  puttw PROCEDURE (WORD)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  saveregs PROCEDURE
+  restregs PROCEDURE (PSPEC PDESC) RETURNS (PDESC)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  saveframe PROCEDURE (BYTE)
+  setmem PROCEDURE (PDESC BYTE)
+  settag PROCEDURE (PDESC BYTE WORD)
+  setbase PROCEDURE (PDESC WORD)
+  setval PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  pushparms PROCEDURE
+  loadress PROCEDURE
+  movesp PROCEDURE (WORD)
+  callparms PROCEDURE (PNODE WORD) RETURNS (INTEGER)
+  callresult PROCEDURE (PNODE PDESC) RETURNS (PDESC)
+  resdesc PROCEDURE (PNODE PDESC) RETURNS (PDESC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  forgetall PROCEDURE
+  setsreg PROCEDURE (PSPEC WORD)
+  setsoff PROCEDURE (PSPEC WORD)
+  setslen PROCEDURE (PSPEC WORD)
+  setsbase PROCEDURE (PSPEC WORD)
+  addouter PROCEDURE (WORD)
+  pushdepth PROCEDURE
+  popdepth PROCEDURE
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodetag PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  nodereg PROCEDURE (PNODE) RETURNS (WORD)
+  nodeoff PROCEDURE (PNODE) RETURNS (WORD)
+  nodedepth PROCEDURE (PNODE) RETURNS (BYTE)
+  nodelen PROCEDURE (PNODE) RETURNS (WORD)
+  nodesons PROCEDURE (PNODE) RETURNS (BYTE)
+  segment BYTE
+  regsp WORD
+  regsused ARRAY [256 BYTE]
+  procno BYTE
+  dresult DESC
+  dconst DESC
+  outlen WORD
+  spush SPEC
+  sregparm SPEC
+  sstkparm SPEC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/Procs.p%T1.2 02/07/82 11:12:52 - 87wega3.2c.%00'
 
 GLOBAL
-  x9B5A WORD
+  loclen WORD
 
 INTERNAL
   y9B5C ARRAY [19 BYTE] := [%FE 8 %0D 6 %19 7 3 %0E 2 %0C %FD 6 %19 7 3 %0E 2 %0C %FD]
-  x9B6F ARRAY [59 BYTE] := [6 %19 7 3 %0E 2 %0C 6 %0E 7 2 %0C 2 %0E %FE 8 %0F %FD 9 %0B 3 2 %0F 1 0 1 0 4 %FE %0B %0D
-      7 %1B 0 %0C 0 1 0 8 %FD 9 %0B 3 2 %0F 1 0 1 0 4 7 %1B 0 %0C 0 1 0 8 %FD]
-  x9BAA ARRAY [70 BYTE] := [6 %0E 7 2 %0E 2 %0C 6 %18 7 2 %0C 3 %0E 7 %1B 0 %0C 0 1 0 8 %FD 6 %18 3 2 0 3 %0F %FE 8
+  ! the code of the entry and of the end; %FE: here comes the length of the frame, %FD: the end !
+  entryseg ARRAY [59 BYTE] := [6 %19 7 3 %0E 2 %0C 6 %0E 7 2 %0C 2 %0E %FE 8 %0F %FD 9 %0B 3 2 %0F 1 0 1 0 4 %FE %0B
+      %0D 7 %1B 0 %0C 0 1 0 8 %FD 9 %0B 3 2 %0F 1 0 1 0 4 7 %1B 0 %0C 0 1 0 8 %FD]
+  exitseg ARRAY [70 BYTE] := [6 %0E 7 2 %0E 2 %0C 6 %18 7 2 %0C 3 %0E 7 %1B 0 %0C 0 1 0 8 %FD 6 %18 3 2 0 3 %0F %FE 8
       %0F 6 %19 3 3 %0F 2 0 6 %19 3 3 %0F 2 %0E 6 %0E 3 2 %0E 2 %0F %FD 6 %19 3 3 %0F 2 %0E 6 %0E 3 2 %0E 2 %0F %FD]
-  x9BF0 ARRAY [62 BYTE] := [6 %19 3 3 %0F 2 %0E 6 %0E 3 2 %0E 2 %0F %FE 8 %0F %FD 6 %18 3 2 %0E 3 %0F 6 %18 3 2 1 3
+  entryns ARRAY [62 BYTE] := [6 %19 3 3 %0F 2 %0E 6 %0E 3 2 %0E 2 %0F %FE 8 %0F %FD 6 %18 3 2 %0E 3 %0F 6 %18 3 2 1 3
       %0F %FE %0B %0F 9 %0C 0 %0C 0 1 0 8 3 1 %FD 6 %18 3 2 %0E 3 %0F 7 %1B 0 %0C 0 1 0 8 %FD]
-  x9C2E ARRAY [24 BYTE] := [6 %0E 3 2 %0F 2 %0E 6 %18 3 2 %0E 3 %0F 7 %1B 0 %0C 0 1 0 8 %FD 0]
+  exitns ARRAY [24 BYTE] := [6 %0E 3 2 %0F 2 %0E 6 %18 3 2 %0E 3 %0F 7 %1B 0 %0C 0 1 0 8 %FD 0]
 
 INTERNAL
 
-  pD96E PROCEDURE (a1 BYTE, a2 BYTE, a3 WORD)
+  putframe PROCEDURE (op BYTE, reg BYTE, len WORD)
   ENTRY
-    IF a3 > 0 THEN
-      IF a3 > %10 THEN
-        IF a1 = %0B THEN
-          a1 := 0
+    IF len > 0 THEN
+      IF len > %10 THEN
+        IF op = IINC THEN
+          op := IADD
         ELSE
-          a1 := %23
+          op := ISUB
         FI
       FI
-      p0A68(a1)
-      p0A68(3)
-      p0A68(2)
-      p0A68(a2)
-      p0A68(1)
-      p0A68(0)
-      p0A68(1)
-      p0AB0(a3)
+      puttb(op)
+      puttb(3)
+      puttb(2)
+      puttb(reg)
+      puttb(1)
+      puttb(0)
+      puttb(1)
+      puttw(len)
     FI
-  END pD96E
+  END putframe
 
-  pD9E6 PROCEDURE (a1 PB, a2 WORD)
+  putcodes PROCEDURE (p PB, len WORD)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    op BYTE
+    reg BYTE
+    n BYTE
   ENTRY
     DO
-      IF a1^
+      IF p^
       CASE %FD THEN
         EXIT
       CASE %FE THEN
-        p0A68(%FF)
-        a1 := INC a1
-        v1 := a1^
-        a1 := INC a1
-        v1b := a1^
-        pD96E(v1, v1b, a2)
-        a1 := INC a1
+        puttb(%FF)
+        p := INC p
+        op := p^
+        p := INC p
+        reg := p^
+        putframe(op, reg, len)
+        p := INC p
       ELSE
-        v2 := a1^
-        a1 := INC a1
-        p0A68(%FF)
+        n := p^
+        p := INC p
+        puttb(%FF)
         DO
-          IF v2 = 0 THEN EXIT FI
-          p0A68(a1^)
-          a1 := INC a1
-          v2 -= 1
+          IF n = 0 THEN EXIT FI
+          puttb(p^)
+          p := INC p
+          n -= 1
         OD
       FI
     OD
-  END pD9E6
+  END putcodes
 
 GLOBAL
 
-  pDA8A PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  enter PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PB
+    c PB
     u1 ARRAY [6 BYTE]
   ENTRY
-    x03DC[x04DC] := 0
-    x9B5A := pF778(a1)
-    pE9DA
-    IF x03B2 = 1 THEN
-      v1 := #x9B6F[0]
+    regsused[procno] := 0
+    loclen := nodeval(p)
+    forgetall
+    IF segment = 1 THEN
+      c := #entryseg[0]
     ELSE
-      v1 := #x9BF0[0]
+      c := #entryns[0]
     FI
-    pD9E6(v1, x9B5A + %0C)
-    p5922(1)
-    p7712
+    putcodes(c, loclen + %0C)
+    saveframe(1)
+    pushparms
     r := NIL
-  END pDA8A
+  END enter
 
-  pDB06 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  leave PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PB
+    c PB
   ENTRY
-    p7932
-    IF x03DC[x04DC] = 1 THEN p5922(0) FI
-    IF x03B2 = 1 THEN
-      v1 := #x9BAA[0]
+    loadress
+    IF regsused[procno] = 1 THEN saveframe(0) FI
+    IF segment = 1 THEN
+      c := #exitseg[0]
     ELSE
-      v1 := #x9C2E[0]
+      c := #exitns[0]
     FI
-    pD9E6(v1, pF778(a1))
-    p0A68(%FC)
+    putcodes(c, nodeval(p))
+    puttb(%FC)
     r := NIL
-    x04DC += 1
-  END pDB06
+    procno += 1
+  END leave
 
-  pDB7E PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  call PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 PSPEC
-    v3 PSPEC
-    v4 PNODE
+    s1 PSPEC
+    s2 PSPEC
+    s3 PSPEC
+    q PNODE
     k BYTE
-    v6 WORD
-    v7 WORD
-    v8 WORD
-    v9 PDESC
-    v10 WORD
-    v11 BYTE
+    tot WORD
+    n WORD
+    size WORD
+    o2 PDESC
+    plen WORD
+    ncalls BYTE
   ENTRY
-    p32C0
-    v1 := #s9F22
-    pF240
-    v10 := WORD pB604(a1, x9B18)
+    saveregs
+    s1 := #spush
+    pushdepth
+    plen := WORD callparms(p, outlen)
     k := 0
-    v11 := 0
+    ncalls := 0
     DO
-      v4 := pF7D0(a1, k)
-      IF v4 = NIL THEN EXIT FI
-      IF pF6C8(v4) = %FF ANDIF k = 0 THEN
+      q := son(p, k)
+      IF q = NIL THEN EXIT FI
+      IF nodesize(q) = SVOID ANDIF k = 0 THEN
         k += 1
       ELSE
-        IF pF884(v4) > 1 ANDIF (pF884(v4) <> 2 ORIF pF672(v4) <> %22) THEN v11 += 1 FI
-        IF v11 > 1 THEN EXIT FI
+        IF nodedepth(q) > 1 ANDIF (nodedepth(q) <> 2 ORIF nodeop(q) <> ZLDM) THEN ncalls += 1 FI
+        IF ncalls > 1 THEN EXIT FI
         k += 1
       FI
     OD
     k := 0
-    v6 := 0
-    v2 := #s9F62
-    v3 := #s9F72
+    tot := 0
+    s2 := #sregparm
+    s3 := #sstkparm
     DO
-      v4 := pF7D0(a1, k)
-      IF v4 = NIL THEN EXIT FI
-      pDFAC
-      r := p6F2E(v4, v1)
+      q := son(p, k)
+      IF q = NIL THEN EXIT FI
+      pushregs
+      r := eval(q, s1)
       IF k = 0 ANDIF r = NIL ORIF r = NIL THEN
         k += 1
-        pE044
+        popregs
       ELSE
-        IF v11 > 1 THEN
-          IF pF82C(v4) <> %FFFF THEN
-            r := p569E(r, v1)
-            v7 := pF8B0(v4)
-            v7 += v7 AND 1
-            v6 += v7
+        IF ncalls > 1 THEN
+          IF nodereg(q) <> %FFFF THEN
+            r := coerce(r, s1)
+            n := nodelen(q)
+            n += n AND 1
+            tot += n
           ELSE
-            pF038(v3, pF858(v4) + v6)
-            pF060(v3, pF8B0(v4))
-            r := p569E(r, v3)
+            setsoff(s3, nodeoff(q) + tot)
+            setslen(s3, nodelen(q))
+            r := coerce(r, s3)
           FI
         ELSE
-          IF pF82C(v4) <> %FFFF THEN
-            pF010(v2, pF82C(v4))
-            pF060(v2, pF8B0(v4))
-            r := p569E(r, v2)
+          IF nodereg(q) <> %FFFF THEN
+            setsreg(s2, nodereg(q))
+            setslen(s2, nodelen(q))
+            r := coerce(r, s2)
           ELSE
-            pF038(v3, pF858(v4))
-            pF060(v3, pF8B0(v4))
-            r := p569E(r, v3)
+            setsoff(s3, nodeoff(q))
+            setslen(s3, nodelen(q))
+            r := coerce(r, s3)
           FI
         FI
-        p61CA(r)
-        pE044
+        freedesc(r)
+        popregs
         k += 1
       FI
     OD
-    IF v11 > 1 THEN
-      k := pF8DC(a1) - 1
-      v8 := v6
+    IF ncalls > 1 THEN
+      k := nodesons(p) - 1
+      size := tot
       DO
         IF SHORT_INTEGER k < 0 THEN EXIT FI
-        v4 := pF7D0(a1, k)
-        IF pF6C8(v4) = %FF ANDIF k = 0 THEN EXIT FI
-        IF pF672(v4) = %22 THEN
+        q := son(p, k)
+        IF nodesize(q) = SVOID ANDIF k = 0 THEN EXIT FI
+        IF nodeop(q) = ZLDM THEN
           k -= 1
         ELSE
-          r := p6130(8, 3)
-          p5E62(r, 1)
-          p5EFE(r, x03BE)
-          IF pF82C(v4) <> %FFFF THEN
-            pF010(v2, pF82C(v4))
-            pF060(v2, pF8B0(v4))
-            pF088(v2, v8)
-            v9 := p569E(r, v2)
-            p61CA(v9)
+          r := newdesc(MSTK, SWORD)
+          setmem(r, 1)
+          setbase(r, regsp)
+          IF nodereg(q) <> %FFFF THEN
+            setsreg(s2, nodereg(q))
+            setslen(s2, nodelen(q))
+            setsbase(s2, size)
+            o2 := coerce(r, s2)
+            freedesc(o2)
           FI
-          v7 := pF8B0(v4)
-          v7 += v7 AND 1
-          v8 -= v7
+          n := nodelen(q)
+          n += n AND 1
+          size -= n
           k -= 1
         FI
       OD
     FI
-    r := p6130(4, 0)
-    p5E90(r, pF6F4(a1), pF778(a1))
-    p2D52(3, 0, r, NIL)
-    p61CA(r)
-    pB1A8(-v10)
-    pF1F2(-v10)
-    r := #d66A2
-    r := pBBCA(a1, r)
-    pF28C
-    r := pBDE0(a1, r)
-    r := p3344(a2, r)
-  END pDB7E
+    r := newdesc(MDA, SNONE)
+    settag(r, nodetag(p), nodeval(p))
+    gen2(ICALL, SNONE, r, NIL)
+    freedesc(r)
+    movesp(-plen)
+    addouter(-plen)
+    r := #dresult
+    r := callresult(p, r)
+    popdepth
+    r := resdesc(p, r)
+    r := restregs(s, r)
+  END call
 
-  pDF62 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  marker PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
-    v2 BYTE
+    v WORD
+    op BYTE
   ENTRY
-    v1 := pF778(a1)
-    p5F8E(#d66B2, v1)
-    IF v1 <= %10 THEN
-      v2 := 8
+    v := nodeval(p)
+    setval(#dconst, v)
+    IF v <= %10 THEN
+      op := 8
     ELSE
-      v2 := %23
+      op := %23
     FI
     r := NIL
-  END pDF62
+  END marker
 
 END procs

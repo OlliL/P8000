@@ -1,6 +1,28 @@
-! ReadSymCod.p: /usr/lib/plzcg3 0x7898..0x7d7a (PLZ/SYS), its data 0x7330..0x73c6. !
+! ReadSymCod.p: /usr/lib/plzcg3 0x7898..0x7d7a (PLZ/SYS), its data 0x7330..0x73c6: the instructions from the temporary
+  file (written by Apply.p) !
 
 readsymcod MODULE
+
+CONSTANT
+  MIMM := 1
+  SBYTE := 1
+  MREG := 2
+  MIR := 3
+  SWORD := 3
+  MDA := 4
+  MX := 5
+  MBA := 6
+  MBX := 7
+  SLONG := 7
+  IDEC := 8
+  MLAB := 9
+  IINC := %0B
+  MIMMS := %0B
+  MCC := %0C
+  MSX := %0D
+  ILDK := %12
+  ILDM := %13
+  ISTM := %22
 
 TYPE
   PAIR RECORD [val WORD adr WORD]
@@ -8,227 +30,228 @@ TYPE
   POPND ^OPND
   OPND RECORD [kind BYTE]
   PREGO ^REGO
-  REGO RECORD [kind BYTE b1 BYTE]
+  REGO RECORD [kind BYTE reg BYTE]
   PADRO ^ADRO
-  ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+  ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
   PRXO ^RXO
-  RXO RECORD [kind BYTE b1 BYTE b2 BYTE]
-  INST RECORD [op BYTE b1 BYTE b2 BYTE next PINST w6 WORD prev PINST opnds ARRAY [4 POPND]]
+  RXO RECORD [kind BYTE base BYTE index BYTE]
+  INST RECORD [op BYTE size BYTE len BYTE next PINST none WORD prev PINST opnds ARRAY [4 POPND]]
   PPAIR ^PAIR
   PTRIP ^TRIP
-  TRIP RECORD [w0 WORD w2 WORD w4 WORD]
+  TRIP RECORD [hi WORD lo WORD lab WORD]
   PBW ^BW
-  BW RECORD [b0 BYTE w2 WORD]
+  BW RECORD [val BYTE lab WORD]
 
 EXTERNAL
-  p09E2 PROCEDURE RETURNS (BYTE)
-  p0A34 PROCEDURE RETURNS (WORD)
-  p13F6 PROCEDURE (BYTE)
-  p4252 PROCEDURE (BYTE BYTE) RETURNS (PINST)
-  p4302 PROCEDURE (PINST) RETURNS (BYTE)
-  p432C PROCEDURE (PINST) RETURNS (BYTE)
-  p44F6 PROCEDURE (PINST BYTE POPND)
-  p453E PROCEDURE (BYTE) RETURNS (PREGO)
-  p4564 PROCEDURE (BYTE) RETURNS (PREGO)
-  p496E PROCEDURE (PADRO) RETURNS (WORD)
-  p4A10 PROCEDURE (PREGO BYTE)
-  p4A36 PROCEDURE (PREGO BYTE)
-  p4AB0 PROCEDURE (PRXO BYTE)
-  p4B12 PROCEDURE (PADRO BYTE WORD)
-  p4B8E PROCEDURE (PADRO BYTE WORD)
-  p4C6E PROCEDURE (BYTE WORD) RETURNS (PREGO)
-  p4C9E PROCEDURE (PBW) RETURNS (PBW)
-  p4D92 PROCEDURE (PINST PINST)
-  p6A18 PROCEDURE (BYTE) RETURNS (BYTE)
-  p6AE8 PROCEDURE (PINST)
-  x03B2 BYTE
-  x03DC ARRAY [256 BYTE]
-  x72B6 BYTE
+  gettb PROCEDURE RETURNS (BYTE)
+  gettw PROCEDURE RETURNS (WORD)
+  fatal PROCEDURE (BYTE)
+  newinst PROCEDURE (BYTE BYTE) RETURNS (PINST)
+  instop PROCEDURE (PINST) RETURNS (BYTE)
+  instsize PROCEDURE (PINST) RETURNS (BYTE)
+  setopnd PROCEDURE (PINST BYTE POPND)
+  regopnd PROCEDURE (BYTE) RETURNS (PREGO)
+  newopnd PROCEDURE (BYTE) RETURNS (PREGO)
+  opabsval PROCEDURE (PADRO) RETURNS (WORD)
+  setkind PROCEDURE (PREGO BYTE)
+  setopreg PROCEDURE (PREGO BYTE)
+  setopbas PROCEDURE (PRXO BYTE)
+  setoprel PROCEDURE (PADRO BYTE WORD)
+  setopabs PROCEDURE (PADRO BYTE WORD)
+  newtable PROCEDURE (BYTE WORD) RETURNS (PREGO)
+  tableof PROCEDURE (PBW) RETURNS (PBW)
+  linkinst PROCEDURE (PINST PINST)
+  opnds PROCEDURE (BYTE) RETURNS (BYTE)
+  setlens PROCEDURE (PINST)
+  segment BYTE
+  regsused ARRAY [256 BYTE]
+  curproc BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ReadSymCod.p%T1.1 11/05/81 12:44:34 - 87wega3.2c.%00'
 
 INTERNAL
 
-  p7898 PROCEDURE (a1 BYTE) RETURNS (r PREGO)
+  readopnd PROCEDURE (op BYTE) RETURNS (o PREGO)
   LOCAL
     u1 WORD
-    v2 BYTE
-    v2b BYTE
-    v3 WORD
-    v4 WORD
-    v5 BYTE
+    tag BYTE
+    atag BYTE
+    n WORD
+    val WORD
+    kind BYTE
   ENTRY
-    v5 := p09E2
-    IF v5 = 2 THEN
-      r := p453E(p09E2)
+    kind := gettb
+    IF kind = MREG THEN
+      o := regopnd(gettb)
     ELSE
-      r := p4564(v5)
+      o := newopnd(kind)
     FI
-    IF v5
-    CASE 6 7 THEN
-      p4AB0(PRXO r, p09E2)
+    IF kind
+    CASE MBA MBX THEN
+      setopbas(PRXO o, gettb)
     FI
-    IF v5
-    CASE 3 5 7 THEN
-      p4A36(r, p09E2)
+    IF kind
+    CASE MIR MX MBX THEN
+      setopreg(o, gettb)
     FI
-    IF v5
-    CASE 1 %0C 4 5 6 9 THEN
-      v2 := p09E2
-      IF v2 <> 0 THEN
-        v3 := p0A34
+    IF kind
+    CASE MIMM MCC MDA MX MBA MLAB THEN
+      tag := gettb
+      IF tag <> 0 THEN
+        n := gettw
       ELSE
-        v3 := 0
+        n := 0
       FI
-      v2b := p09E2
-      IF v2b <> 0 THEN
-        v4 := p0A34
+      atag := gettb
+      IF atag <> 0 THEN
+        val := gettw
       ELSE
-        v4 := 0
+        val := 0
       FI
-      p4B12(PADRO r, v2, v3)
-      p4B8E(PADRO r, v2b, v4)
+      setoprel(PADRO o, tag, n)
+      setopabs(PADRO o, atag, val)
     FI
-    IF v5 = 1 THEN
-      IF a1
-      CASE %0B 8 %13 %22 THEN
-        p4A10(r, %0B)
-      CASE %12 THEN
-        p4A10(r, %0B)
+    IF kind = MIMM THEN
+      IF op
+      CASE IINC IDEC ILDM ISTM THEN
+        setkind(o, MIMMS)
+      CASE ILDK THEN
+        setkind(o, MIMMS)
       FI
     FI
-    IF v5 = 5 ANDIF x03B2 = 1 ANDIF (v2 = 0 ORIF v2 = 4) ANDIF v3 + v4 < %0100 THEN p4A10(r, %0D) FI
-  END p7898
+    IF kind = MX ANDIF segment = 1 ANDIF (tag = 0 ORIF tag = 4) ANDIF n + val < %0100 THEN setkind(o, MSX) FI
+  END readopnd
 
-  p7A20 PROCEDURE (a1 PINST, a2 BYTE)
+  readinst PROCEDURE (i PINST, size BYTE)
   LOCAL
-    v1 PREGO
+    o PREGO
     u1 BYTE
-    v2b BYTE
-    v3 BYTE
+    k BYTE
+    op BYTE
   ENTRY
-    v3 := p4302(a1)
-    v2b := 1
+    op := instop(i)
+    k := 1
     DO
-      IF p6A18(v3) < v2b THEN EXIT FI
-      v1 := p7898(v3)
-      p44F6(a1, v2b, POPND v1)
-      v2b += 1
+      IF opnds(op) < k THEN EXIT FI
+      o := readopnd(op)
+      setopnd(i, k, POPND o)
+      k += 1
     OD
-    p6AE8(a1)
-  END p7A20
+    setlens(i)
+  END readinst
 
-  p7A7C PROCEDURE (a1 PBW, a2 WORD)
-  ENTRY
-    DO
-      IF a2 = 0 THEN EXIT FI
-      a1^.b0 := p09E2
-      a1^.w2 := p0A34
-      a1 := INC a1
-      a2 -= 1
-    OD
-  END p7A7C
-
-  p7AC4 PROCEDURE (a1 PPAIR, a2 WORD)
+  readtabb PROCEDURE (p PBW, n WORD)
   ENTRY
     DO
-      IF a2 = 0 THEN EXIT FI
-      a1^.val := p0A34
-      a1^.adr := p0A34
-      a1 := INC a1
-      a2 -= 1
+      IF n = 0 THEN EXIT FI
+      p^.val := gettb
+      p^.lab := gettw
+      p := INC p
+      n -= 1
     OD
-  END p7AC4
+  END readtabb
 
-  p7B0C PROCEDURE (a1 PTRIP, a2 WORD)
+  readtabw PROCEDURE (p PPAIR, n WORD)
   ENTRY
     DO
-      IF a2 = 0 THEN EXIT FI
-      a1^.w0 := p0A34
-      a1^.w2 := p0A34
-      a1^.w4 := p0A34
-      a1 := INC a1
-      a2 -= 1
+      IF n = 0 THEN EXIT FI
+      p^.val := gettw
+      p^.adr := gettw
+      p := INC p
+      n -= 1
     OD
-  END p7B0C
+  END readtabw
 
-  p7B64 PROCEDURE (a1 PINST)
+  readtabl PROCEDURE (p PTRIP, n WORD)
+  ENTRY
+    DO
+      IF n = 0 THEN EXIT FI
+      p^.hi := gettw
+      p^.lo := gettw
+      p^.lab := gettw
+      p := INC p
+      n -= 1
+    OD
+  END readtabl
+
+  readtable PROCEDURE (i PINST)
   LOCAL
     u1 WORD
-    v2 WORD
-    v3 PREGO
-    v4 PREGO
+    n WORD
+    o PREGO
+    t PREGO
   ENTRY
-    v3 := p7898(p4302(a1))
-    p44F6(a1, 1, POPND v3)
-    v2 := p496E(PADRO v3)
-    IF p432C(a1)
-    CASE 1 THEN
-      v4 := p4C6E(1, v2)
-      p7A7C(p4C9E(PBW v4), v2)
-    CASE 3 THEN
-      v4 := p4C6E(3, v2)
-      p7AC4(PPAIR p4C9E(PBW v4), v2)
-    CASE 7 THEN
-      v4 := p4C6E(7, v2)
-      p7B0C(PTRIP p4C9E(PBW v4), v2)
+    o := readopnd(instop(i))
+    setopnd(i, 1, POPND o)
+    n := opabsval(PADRO o)
+    IF instsize(i)
+    CASE SBYTE THEN
+      t := newtable(SBYTE, n)
+      readtabb(tableof(PBW t), n)
+    CASE SWORD THEN
+      t := newtable(SWORD, n)
+      readtabw(PPAIR tableof(PBW t), n)
+    CASE SLONG THEN
+      t := newtable(SLONG, n)
+      readtabl(PTRIP tableof(PBW t), n)
     FI
-    p44F6(a1, 2, POPND v4)
-  END p7B64
+    setopnd(i, 2, POPND t)
+  END readtable
 
 GLOBAL
 
-  p7C3A PROCEDURE RETURNS (r PINST)
+  ! The save of registers (ISTMS) is left out when no register needs it. !
+  readproc PROCEDURE RETURNS (first PINST)
   LOCAL
-    v1 BYTE
+    op BYTE
     u1 BYTE
-    v2 BYTE
-    v3 PREGO
-    v4 PINST
-    v5 PINST
+    size BYTE
+    o PREGO
+    last PINST
+    i PINST
   ENTRY
-    r := NIL
-    IF p09E2
+    first := NIL
+    IF gettb
     CASE %FD THEN
       RETURN
     CASE %FF THEN
     ELSE
-      p13F6(%8D)
+      fatal(141)
     FI
     DO
-      v1 := p09E2
-      v2 := p09E2
-      IF x72B6 > %FF THEN p13F6(%FF) FI
-      IF v1 = %33 ANDIF x03DC[x72B6] = 0 THEN
-        v3 := p7898(v1)
-        v3 := p7898(v1)
-        v3 := p7898(v1)
-        IF p09E2 <> %FF THEN p13F6(%8E) FI
+      op := gettb
+      size := gettb
+      IF curproc > %FF THEN fatal(255) FI
+      IF op = %33 ANDIF regsused[curproc] = 0 THEN
+        o := readopnd(op)
+        o := readopnd(op)
+        o := readopnd(op)
+        IF gettb <> %FF THEN fatal(142) FI
       ELSE
-        v5 := p4252(v1, v2)
-        IF v1 = %28 THEN
-          p7B64(v5)
+        i := newinst(op, size)
+        IF op = %28 THEN
+          readtable(i)
         ELSE
-          p7A20(v5, v2)
+          readinst(i, size)
         FI
-        IF r = NIL THEN
-          r := v5
+        IF first = NIL THEN
+          first := i
         ELSE
-          p4D92(v4, v5)
+          linkinst(last, i)
         FI
-        v4 := v5
-        IF p09E2
+        last := i
+        IF gettb
         CASE %FD THEN
-          p13F6(%8F)
+          fatal(143)
         CASE %FC THEN
           EXIT
         CASE %FF THEN
         ELSE
-          p13F6(%8E)
+          fatal(142)
         FI
       FI
     OD
-  END p7C3A
+  END readproc
 
 END readsymcod

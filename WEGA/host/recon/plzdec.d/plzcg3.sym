@@ -22,12 +22,6 @@ mod StmtFixups 7d7a 7e44 73c6 7400
 mod Update 7e44 80bc 7400 743c
 mod END_OVL 80bc 80bc 743c 7470
 extp Main_s8k 731e () (a WORD, b WORD)
-n 2a00 openall
-n 2a0c prochdr
-n 2a18 procdata
-n 2a24 procpet
-n 2a30 pass2
-n 731e pass3
 proc 8100 ctime (t PL) (p PB)
 proc 84d6 time (t PL) (t LONG)
 type PL ^LONG
@@ -35,18 +29,18 @@ type PINST ^INST
 type POPND ^OPND
 type OPND RECORD [kind BYTE]
 type PREGO ^REGO
-type REGO RECORD [kind BYTE b1 BYTE]
+type REGO RECORD [kind BYTE reg BYTE]
 type PADRO ^ADRO
-type ADRO RECORD [kind BYTE b1 BYTE w2 WORD b4 BYTE w6 WORD]
+type ADRO RECORD [kind BYTE tag BYTE off WORD atag BYTE val WORD]
 type PIDXO ^IDXO
-type IDXO RECORD [kind BYTE b1 BYTE b2 BYTE w4 WORD b6 BYTE w8 WORD]
+type IDXO RECORD [kind BYTE reg BYTE tag BYTE off WORD atag BYTE val WORD]
 type PRXO ^RXO
-type RXO RECORD [kind BYTE b1 BYTE b2 BYTE]
-type INST RECORD [op BYTE b1 BYTE b2 BYTE next PINST w6 WORD prev PINST opnds ARRAY [4 POPND]]
-type CTAB RECORD [w0 PINST w2 PINST w4 WORD]
-type LABT RECORD [w0 WORD w2 WORD w4 WORD]
-type FIXT RECORD [w0 WORD w2 WORD b4 BYTE w6 WORD w8 PINST]
-type OPCT RECORD [b0 BYTE w2 WORD w4 WORD w6 WORD]
+type RXO RECORD [kind BYTE base BYTE index BYTE]
+type INST RECORD [op BYTE size BYTE len BYTE next PINST none WORD prev PINST opnds ARRAY [4 POPND]]
+type CTAB RECORD [jump PINST table PINST other WORD]
+type LABT RECORD [adr WORD lab WORD jumps WORD]
+type FIXT RECORD [adr WORD lab WORD short BYTE saved WORD inst PINST]
+type OPCT RECORD [form BYTE b WORD w WORD l WORD]
 var 6126 x6126 ARRAY [10 CTAB]
 var 61fc x61FC ARRAY [51 LABT]
 var 632e x632E ARRAY [51 FIXT]
@@ -61,7 +55,7 @@ var 687f y687F ARRAY [64 BYTE]
 var 68bf y68BF ARRAY [40 BYTE]
 type PPAIR ^PAIR
 type PTRIP ^TRIP
-type TRIP RECORD [w0 WORD w2 WORD w4 WORD]
+type TRIP RECORD [hi WORD lo WORD lab WORD]
 var 68ee x68EE ARRAY [96 BYTE]
 loc 4564 FFEC pr PREGO
 loc 4564 FFEE pi PIDXO
@@ -96,7 +90,7 @@ loc 7a7c FFF0 a1 PBW
 loc 7ac4 FFF0 a1 PPAIR
 loc 7b0c FFF0 a1 PTRIP
 type PBW ^BW
-type BW RECORD [b0 BYTE w2 WORD]
+type BW RECORD [val BYTE lab WORD]
 nstack 58fe 1
 nstack 5d0a 1
 loc 58fe 0004 a8 POPND
@@ -106,3 +100,248 @@ loc 43b0 FFF2 a1 PINST
 loc 4456 FFF0 a1 PINST
 loc 44a6 FFF0 a1 PINST
 loc 44ce FFF0 a1 PINST
+
+# names
+sem MODE OPND.kind REGO.kind ADRO.kind IDXO.kind RXO.kind 465e:kind 4564:kind 4a10:kind 6a52:kind 7898:kind
+sem NUM 09e2:b 4f2e:reg 4688:reg 470c:reg
+sem TAG ADRO.tag ADRO.atag IDXO.tag IDXO.atag 4778:tag 48c4:tag 4b12:tag 4b8e:tag
+sem SIZE INST.size 432c:size 4456:size 4252:size 2b98:size 2d04:size 3462:size 34d6:size 3548:size 35bc:size 3630:size 36a4:size 3764:size 37e6:size
+sem SIZE 3868:size 38e8:size 4c0a:size 4c6e:size 4dc6:size 4dc6:r 4e0a:size 4f2e:size 5242:size 55ba:size 58fe:size 5d0a:size 61be:size 63ca:size 6692:size 6a52:size 6dd2:size 6f0a:size 6f5e:size 6fb2:size 7762:size
+sem IOP INST.op 4302:op 4430:op 4252:op 3462:op 34d6:op 3548:op 35bc:op 3630:op 36a4:op 3764:op 37e6:op 3868:op 38e8:op 6692:op 6a18:op 58fe:op 5d0a:op 61be:op 7898:op
+v 6126 cases ; the open tables: the jump (ISJP), its table (ICASE), the label of ELSE
+v 6162 ncases
+v 61FC labels ; address, number, the long jumps in front of it
+v 632E jumps ; the jumps: address, label, 1 when JR reaches, the bytes saved up to here
+v 652C nlabels
+v 652E njumps
+v 65E8 regs ; the operands of the 16 registers
+v 673F mnemos ; 8 characters by the instruction (I...)
+v 677F mnemo2
+v 67BF mnemo3
+v 67FF mnemo4
+v 683F mnemo5
+v 687F mnemo6
+v 68BF mnemo7
+v 68E7 tlabel
+v 68EE ccnames
+v 694E now
+v 6952 datetext
+v 6954 tlist
+v 696E tgener
+v 697D tproc
+v 6989 tnl2
+v 698C tendl
+v 6ED4 opcodes ; by the instruction: the form (fmt1, fmt2, fmt3) and the code for byte, word and long (%FFFF: none)
+v 707C modebits ; by the mode of an operand: the two upper bits of the code, %FFFF: not allowed
+v 7098 tgetbin
+v 70FC words ; the words of code not written yet
+v 7126 nwords
+v 715C opcount ; the number of operands by the instruction
+v 718A lencode ; how to count the length, by the instruction
+v 72B2 first
+v 72B4 chain
+v 72B6 curproc
+v 72B8 procadr
+v 72BA tproc3
+v 73FC curtab
+v 73FE curline
+v 7431 rec6
+v 7435 rec6hi
+v 7436 rec6lo
+v 7437 rec5
+v 743A rec5hi
+v 743B rec5lo
+mnote Dummy the entries of the other passes
+n 2a00 openall
+n 2a0c prochdr
+n 2a18 procdata
+n 2a24 procpet
+n 2a30 pass2
+mnote CaseTables the tables of CASE: the code that searches them (CPIR) and their data, behind the data of the module
+n 2a3c initcases
+n 2a4e addjump i | o ; A jump through a table (ISJP).
+n 2ab6 addtable i lab | k len o tag n ; Its table: the length of the search is known now.
+n 2b98 search size reg radr rcnt n vals adrs > r | i1 i2 ; LDA values; LD count; CPIR; SLA count; LD address; JP @.
+n 2d04 searchl size reg radr rcnt n vals > r | i1 i2 ra2 step ; Long values: a loop with CPL, JR and DJNZ.
+n 2eee gencases data > r | k rval radr rcnt vals adrs size n i o tag last ; data: the place of the tables; r: behind them.
+n 30e6 tableb p n lab | k ; The values backwards, then the addresses.
+n 31da tablew p n lab | k
+n 329e tablel p n lab
+n 3340 puttables | k i o1 o2 tag n
+mnote CreateInst instructions from their operands
+n 3462 instri op size reg val > r | o1 o2 ; op reg,#val
+n 34d6 instrir op size reg reg2 > r | o1 o2 ; op reg,@reg2
+n 3548 instrra op size reg dist > r | o1 o2 ; op reg,$+dist
+n 35bc instrpr op size reg adr > r | o1 o2 ; op reg,address in the code
+n 3630 instrda op size reg adr > r | o1 o2 ; op reg,address in the data
+n 36a4 instcpir op size reg radr rcnt cc > r | o1 o2 o3 o4
+n 3764 instrpx op size reg adr ireg > r | o1 o2
+n 37e6 instrdx op size reg adr ireg > r | o1 o2 ; op reg,address(ireg)
+n 3868 instjp op size cc reg > r | o1 o2 ; op cc,@reg
+n 38e8 instjr op size cc dist > r | o1 o2
+mnote Fixups labels and jumps: JR where it reaches, else JP
+n 396c initfix
+n 398a addlabel adr lab
+n 39ec addjp adr lab i
+n 3a6a findlabel lab > r
+n 3aba setlabels | k ; The numbers of the labels replaced by their places in the table.
+n 3b02 lastlabel > lab
+n 3b42 dumpfix | k m
+n 3bd6 labadr lab > adr
+n 3c0e distance k > r
+n 3c52 shorten | k d ; Counts the bytes saved; a jump not short at first stays long.
+n 3ce4 movejumps | k
+n 3d2c movelabels | k
+n 3d7a patchjumps | k i jr o
+n 3e94 fixjumps > saved
+n 3ed8 collect i start > adr | p lab o tag n ptag n2 ; Two runs: the tables of CASE; addresses, labels, jumps, the targets of calls.
+n 408e badform text ; An instruction that cannot be coded: the text, then error 150.
+mnote Format from the instructions to the machine code
+n 40c8 putcode i | op size n form o1 o2 o3 o4 code
+n 4252 newinst op size > r | len k
+mnote Inst the records of the instructions and their operands; the kind (M...) says which record an operand is
+n 4302 instop i > op
+n 432c instsize i > size
+n 4358 instlen i > len
+n 4384 nextinst i > next
+n 43b0 previnst i > prev
+n 43dc operand i k > o ; From 1.
+n 4430 setinstop i op
+n 4456 setisize i size
+n 447e setlen i len
+n 44a6 setnext i next
+n 44ce setprev i prev
+n 44f6 setopnd i k o
+n 453e regopnd reg > o
+n 4564 newopnd kind > o
+n 465e opkind o > kind
+n 4688 opreg o > reg
+n 470c opbase o > reg
+n 4778 oprel o > tag off ; The part that is relocated.
+n 4822 oprelof o > off | pa pi tag
+n 48c4 opabs o > tag val ; The constant part.
+n 496e opabsval o > val | pa pi tag
+n 4a10 setkind o kind
+n 4a36 setopreg o reg
+n 4ab0 setopbas o reg
+n 4b12 setoprel o tag off
+n 4b8e setopabs o tag val
+n 4c0a tabsize size n > len
+n 4c6e newtable size n > p
+n 4c9e tableof o > p
+n 4cc6 replace i list | before after ; The instruction i replaced by those of list.
+n 4d46 remove i > r | after ; r: the one before it.
+n 4d92 linkinst i next
+mnote List the listing
+n 4dc6 nextsize size > r
+n 4e0a opndsize i k > size ; The size an operand is printed with: DIV, EXTS, MULT, the searches and LDA have two.
+n 4e80 lstop i | n p
+n 4f2e lstreg reg size
+n 4fbe lstimm o | tag n atag val
+n 508c lstdist o | tag n
+n 510a lstlabel o | tag n
+n 5146 lstcc o | tag n
+n 5180 lstadr o | tag n atag val
+n 5242 lstr o size
+n 5264 lstir o
+n 5290 lstx o | tag n atag val
+n 537c lstsx o | tag n atag val ; A short address: in bars.
+n 5484 lstba o | tag n atag val
+n 5570 lstbx o
+n 55ba lstopnd o size
+n 5662 lstproc i adr | k o stmt new
+n 57e4 lsthead | p
+n 5880 lstpname k
+n 58b6 lstend
+n 58ce checkmax n max text
+mnote MachCode1 the words of an instruction by its form
+n 58fe forms1 op form size code o1 o2 o3 o4 | r f2 n bits
+n 5d0a forms2 op form size code o1 o2 o3 o4 | r f2 n
+n 61be forms3 op form size code o1 o2 o3 o4
+mnote MachCode2 the register and the words behind the instruction
+n 633a regbits o > r
+n 63ca addrfin size o | n tag off atag val ; The address or the immediate value of an operand.
+mnote MachCode3 the codes of the instructions
+n 6692 getbin size op > form code
+n 6738 modeof o text > r
+n 6782 flushwords | k
+mnote ObjectCode words and addresses into the object file
+n 67ec initwords
+n 67fe putcw w
+n 683c putcb b
+n 685e putseg val off sect short
+n 6904 putadr val off sect ; An address in a section: 0 code, 1 data, 2 the frame of the procedure (a constant).
+n 6988 putsadr val off sect ; A short segmented address.
+n 69dc putext val num
+n 6a18 opnds op > n
+mnote OpndCount the length of the instructions
+n 6a52 extralen size kind > n ; The bytes an operand takes behind the instruction.
+n 6ae8 setlens i | op n o1 o2
+mnote PeepOptim small improvements
+n 6dd2 mkclear o size > r | i o2 ; LD r,#0: XOR r,r
+n 6eb8 mkldk o1 o2 > r
+n 6f0a mkinc o1 o2 size > r
+n 6f5e mkdec o1 o2 size > r
+n 6fb2 negate o size | n
+n 701e peephole i | r o1 o2 o3 o4 size ; LD #0: XOR; LD #0..15: LDK; ADD and SUB of 0: gone, of 1..16: INC, DEC; LDA r,n(r): INC.
+mnote PhaseTwo the third pass: procedure by procedure from the temporary file to the object file
+n 731e pass3 > code data
+mnote Pred conditions of the peephole
+n 7518 samereg o1 o2 > yes | r1 r2
+n 75b8 iszero o > yes | tag atag n val
+n 7642 isnibble o > yes | tag atag n val ; 0..15
+n 76d2 is1to16 o > yes | tag atag n val
+n 7762 isneg16 o size > yes | tag atag n val ; -1..-16
+n 7816 valis16 o > yes | tag atag n val ; As is1to16, without a look at the kind.
+mnote ReadSymCod the instructions from the temporary file (written by Apply.p)
+n 7898 readopnd op > o | tag atag n val kind
+n 7a20 readinst i size | o k op
+n 7a7c readtabb p n
+n 7ac4 readtabw p n
+n 7b0c readtabl p n
+n 7b64 readtable i | n o t
+n 7c3a readproc > first | op size o last i ; The save of registers (ISTMS) is left out when no register needs it.
+mnote StmtFixups the addresses of the statements
+n 7d7a addstmt adr
+n 7df2 stmtadrs i adr
+mnote Update what the object file gets at its end: addresses of procedures, statement tables, sizes
+n 7e44 initstmts
+n 7e6a putglobs | p k adr
+n 7f38 putlines | p
+n 7faa putsizes code data > r | hi lo
+v 6A92 tf1
+v 6AA4 tf2
+v 6AB6 tf3
+v 6AC2 tf3b
+v 6AD4 tf5
+v 6AE1 tf5b
+v 6AF3 tf6
+v 6B05 tf7
+v 6B17 tf8
+v 6B23 tf10
+v 6B36 tf11
+v 6B49 tf12
+v 6B53 tf12b
+v 6B6B tform1
+v 6B88 tf13
+v 6B92 tf13b
+v 6BAA tf14
+v 6BB0 tf14b
+v 6BBE tf17
+v 6BCB tf18
+v 6BDA tf19
+v 6BE9 tf19b
+v 6BF8 tf20
+v 6C07 tf24
+v 6C16 tf24b
+v 6C24 tform2
+v 6C41 tform3
+v 6D38 tmode
+v 6D4A timrel
+v 6D64 timabs
+v 6D7E tsize
+v 6D8F tdarel
+v 6DA9 txrel
+v 6DC2 tsxrel
+v 6DDC tbarel
+v 6DF6 tunknown

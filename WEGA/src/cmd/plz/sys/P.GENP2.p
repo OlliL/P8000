@@ -20,6 +20,8 @@ CONSTANT
   SLASH := 8
   BCONST := %0B
   KOR := %2C
+  QADD := %31
+  QSUB := %32
   KAND := %37
   KABS := %38
   KDEC := %39
@@ -27,6 +29,23 @@ CONSTANT
   KMOD := %3C
   KNOT := %3D
   KXOR := %3E
+  QLDIL := %3F
+  QSTIL := %40
+  QADDL := %41
+  QSUBL := %42
+  QLDMM := %4B
+  QSTMM := %4C
+  QCALLWG := %4F
+  QCALLBG := %50
+  QCALLWE := %51
+  QCALLBE := %52
+  QMOVM := %55
+  QINC := %69
+  QIXA := %6E
+  QLDAWE := %6F
+  QLDAWG := %70
+  QLDAWL := %71
+  QLDC := %7F
 
 TYPE
   PB ^BYTE
@@ -83,7 +102,7 @@ INTERNAL
   loadind PROCEDURE (size BYTE)
   ENTRY
     IF size = 4 THEN
-      store_opc(%3F, 0)
+      store_opc(QLDIL, 0)
     ELSE
       store_opc(2 - size + %29, 0)
     FI
@@ -105,11 +124,11 @@ GLOBAL
       k := size - 1
     FI
     IF opc1
-    CASE %6F THEN
+    CASE QLDAWE THEN
       backup
       store_opc(ldext[k][0], adr)
       putzn(adr)
-    CASE %70 THEN
+    CASE QLDAWG THEN
       backup
       op := ldglob[k][0]
       IF adr < %8000 THEN
@@ -119,7 +138,7 @@ GLOBAL
         adr -= %8000
       FI
       putzn(adr)
-    CASE %71 THEN
+    CASE QLDAWL THEN
       backup
       op := ldloc[k][1]
       IF adr < %10 ANDIF size <> 4 THEN
@@ -128,15 +147,15 @@ GLOBAL
         store_opc(op, adr)
         putzn(adr)
       FI
-    CASE %69 THEN
+    CASE QINC THEN
       IF size = 4 THEN
-        store_opc(%3F, 0)
+        store_opc(QLDIL, 0)
       ELSE
         backup
         store_opc(2 - size + %6C, adr)
         putzn(adr)
       FI
-    CASE %6E THEN
+    CASE QIXA THEN
       IF WORD size = rand1 ANDIF size <> 4 THEN
         backup
         store_opc(2 - size + %2D, 0)
@@ -154,7 +173,7 @@ INTERNAL
   storeind PROCEDURE (size BYTE)
   ENTRY
     IF size = 4 THEN
-      store_opc(%40, 0)
+      store_opc(QSTIL, 0)
     ELSE
       store_opc(2 - size + %2B, 0)
     FI
@@ -176,11 +195,11 @@ GLOBAL
       k := size - 1
     FI
     IF opc1
-    CASE %6F THEN
+    CASE QLDAWE THEN
       backup
       store_opc(stext[k][0], adr)
       putzn(adr)
-    CASE %70 THEN
+    CASE QLDAWG THEN
       backup
       op := stglob[k][0]
       IF adr < %8000 THEN
@@ -190,19 +209,19 @@ GLOBAL
         adr -= %8000
       FI
       putzn(adr)
-    CASE %71 THEN
+    CASE QLDAWL THEN
       backup
       store_opc(stloc[k][0], adr)
       putzn(adr)
-    CASE %69 THEN
+    CASE QINC THEN
       IF size = 4 THEN
-        store_opc(%40, 0)
+        store_opc(QSTIL, 0)
       ELSE
         backup
         store_opc(2 - size + %6A, adr)
         putzn(adr)
       FI
-    CASE %6E THEN
+    CASE QIXA THEN
       IF WORD size = rand1 ANDIF size <> 4 THEN
         backup
         store_opc(2 - size + %2F, 0)
@@ -233,25 +252,25 @@ GLOBAL
   ! The address of a structure as its value. !
   loadstruct PROCEDURE (n WORD)
   ENTRY
-    structcode(%4B, %14, n)
+    structcode(QLDMM, %14, n)
   END loadstruct
 
   ! Stores the structure on the stack. !
   storestruct PROCEDURE (n WORD)
   ENTRY
-    structcode(%4C, %15, n)
+    structcode(QSTMM, %15, n)
   END storestruct
 
   ! Copies a structure of n bytes. !
   copystruct PROCEDURE (n WORD)
   ENTRY
-    structcode(%55, %0A, n)
+    structcode(QMOVM, %0A, n)
   END copystruct
 
   ! Whether the last code is the value of a structure, and its place. !
   isstruct PROCEDURE RETURNS (r BYTE, start PB, stop PB)
   ENTRY
-    IF opc1 = %4B THEN
+    IF opc1 = QLDMM THEN
       r := 1
       start := ptr1
       stop := DEC codeptr
@@ -310,7 +329,7 @@ GLOBAL
       FI
     ELSE
       IF b < BPTR ORIF b = BCONST THEN
-        IF opc1 = %7F THEN
+        IF opc1 = QLDC THEN
           n := rand1
           wide := opc1
           backup
@@ -389,15 +408,15 @@ GLOBAL
       IF op
       CASE PLUS THEN
         IF wide = 0 THEN
-          store_opc(%31, 0)
+          store_opc(QADD, 0)
         ELSE
-          store_ext(0, %41, %31, 0)
+          store_ext(0, QADDL, QADD, 0)
         FI
       CASE MINUS THEN
         IF wide = 0 THEN
-          store_opc(%32, 0)
+          store_opc(QSUB, 0)
         ELSE
-          store_ext(0, %42, %32, 0)
+          store_ext(0, QSUBL, QSUB, 0)
         FI
       ELSE
         IF op
@@ -437,19 +456,19 @@ GLOBAL
     IF p^.kind
     CASE OEXTERN THEN
       IF size = 1 THEN
-        op := %52
+        op := QCALLBE
       ELSE
-        op := %51
+        op := QCALLWE
       FI
       store_opc(op, 0)
       putzn(p^.val)
     CASE OINTERN OGLOBAL THEN
       IF size = 1 THEN
         op := %A0
-        op2 := %50
+        op2 := QCALLBG
       ELSE
         op := %98
-        op2 := %4F
+        op2 := QCALLWG
       FI
       n := p^.val
       IF n <= 8 THEN

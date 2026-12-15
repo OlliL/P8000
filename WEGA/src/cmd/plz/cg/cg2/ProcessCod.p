@@ -1,104 +1,109 @@
-! ProcessCod.p: /usr/lib/plzcg2 0xd820..0xd96e (PLZ/SYS), its data 0x9ae2..0x9b1e. !
+! ProcessCod.p: /usr/lib/plzcg2 0xd820..0xd96e (PLZ/SYS), its data 0x9ae2..0x9b1e: the second pass: tree by tree from
+  the Z code to the temporary file !
 
 processcod MODULE
 
+CONSTANT
+  LUTTY := 2
+  SVOID := %FF
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p0D36 PROCEDURE (BYTE BYTE)
-  p124A PROCEDURE
-  p1B54 PROCEDURE
-  p2F46 PROCEDURE
-  p2F5A PROCEDURE
-  p59D2 PROCEDURE
-  p60E4 PROCEDURE
-  p6F16 PROCEDURE (PNODE)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  p8CF2 PROCEDURE
-  pAB98 PROCEDURE RETURNS (PNODE BYTE BYTE)
-  pB182 PROCEDURE
-  pBB26 PROCEDURE (PNODE) RETURNS (WORD WORD)
-  pC136 PROCEDURE (PNODE BYTE)
-  pCBC2 PROCEDURE (PNODE) RETURNS (PNODE)
-  pD2EC PROCEDURE (PNODE) RETURNS (PNODE)
-  pD43C PROCEDURE (PNODE) RETURNS (BYTE)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pE13E PROCEDURE
-  pE6C2 PROCEDURE
-  pEDCE PROCEDURE
-  pF160 PROCEDURE
-  pF2AE PROCEDURE (WORD)
-  pF330 PROCEDURE
-  pF4D2 PROCEDURE
-  pF4EA PROCEDURE RETURNS (WORD)
-  x03CD BYTE
-  x03CF BYTE
+  putch PROCEDURE (BYTE BYTE)
+  resetmem PROCEDURE
+  checkesc PROCEDURE
+  putend PROCEDURE
+  putstart PROCEDURE
+  initconst PROCEDURE
+  initdesc PROCEDURE
+  dumptree PROCEDURE (PNODE)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  clearops PROCEDURE
+  readtree PROCEDURE RETURNS (PNODE BYTE BYTE)
+  setshort PROCEDURE
+  outparams PROCEDURE (PNODE) RETURNS (WORD WORD)
+  retype PROCEDURE (PNODE BYTE)
+  expand PROCEDURE (PNODE) RETURNS (PNODE)
+  optimize PROCEDURE (PNODE) RETURNS (PNODE)
+  order PROCEDURE (PNODE) RETURNS (BYTE)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  initregs PROCEDURE
+  initnotes PROCEDURE
+  initspec PROCEDURE
+  initdepth PROCEDURE
+  putstmt PROCEDURE (WORD)
+  initstmt PROCEDURE
+  initzc PROCEDURE
+  zcpos PROCEDURE RETURNS (WORD)
+  opttree BYTE
+  optverb BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ProcessCod.p%T1.1 11/05/81 12:17:07 - 87wega3.2c.%00'
 
 GLOBAL
-  x9B18 WORD
-  x9B1A WORD
-  x9B1C BYTE
+  outlen WORD
+  nout WORD
+  newcall BYTE
 
 GLOBAL
 
   pass2 PROCEDURE
   LOCAL
-    v1 PNODE
-    v2 PNODE
-    v3 BYTE
-    v4 PDESC
-    v5 BYTE
-    v5b BYTE
+    p PNODE
+    q PNODE
+    cost BYTE
+    o PDESC
+    parms BYTE
+    last BYTE
   ENTRY
-    p8CF2
-    pF4D2
-    p2F5A
-    pF160
-    pE13E
-    pE6C2
-    pEDCE
-    p60E4
-    p59D2
-    pF330
-    v5 := 0
-    v5b := 0
-    pB182
+    clearops
+    initzc
+    putstart
+    initdepth
+    initregs
+    initnotes
+    initspec
+    initdesc
+    initconst
+    initstmt
+    parms := 0
+    last := 0
+    setshort
     DO
-      p1B54
-      IF v5 = 0 THEN pF2AE(pF4EA) FI
-      v1, v5, v5b := pAB98
-      IF v5b = 1 THEN EXIT FI
-      IF v5 <> 1 THEN
-        IF x03CD = 1 THEN p6F16(v1) FI
-        v2 := pCBC2(v1)
-        IF v2 <> NIL THEN v1 := v2 FI
-        IF x03CD = 1 THEN p6F16(v1) FI
-        pC136(v1, %FF)
-        IF x03CD = 1 THEN p6F16(v1) FI
-        v1 := pD2EC(v1)
-        IF x03CD = 1 THEN p6F16(v1) FI
-        v3 := pD43C(v1)
-        IF x03CD = 1 THEN p6F16(v1) FI
-        x9B1C := 1
-        x9B18, x9B1A := pBB26(v1)
-        pDFAC
-        v4 := p6F2E(v1, NIL)
-        pE044
-        IF x03CF = 1 THEN p0D36(2, %2B) FI
-        p124A
+      checkesc
+      IF parms = 0 THEN putstmt(zcpos) FI
+      p, parms, last := readtree
+      IF last = 1 THEN EXIT FI
+      IF parms <> 1 THEN
+        IF opttree = 1 THEN dumptree(p) FI
+        q := expand(p)
+        IF q <> NIL THEN p := q FI
+        IF opttree = 1 THEN dumptree(p) FI
+        retype(p, SVOID)
+        IF opttree = 1 THEN dumptree(p) FI
+        p := optimize(p)
+        IF opttree = 1 THEN dumptree(p) FI
+        cost := order(p)
+        IF opttree = 1 THEN dumptree(p) FI
+        newcall := 1
+        outlen, nout := outparams(p)
+        pushregs
+        o := eval(p, NIL)
+        popregs
+        IF optverb = 1 THEN putch(LUTTY, '+') FI
+        resetmem
       FI
     OD
-    p2F46
+    putend
   END pass2
 
 END processcod

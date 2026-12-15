@@ -1,420 +1,448 @@
-! Expand.p: /usr/lib/plzcg2 0xc22a..0xcece (PLZ/SYS), its data 0x97bc..0x99a8. !
+! Expand.p: /usr/lib/plzcg2 0xc22a..0xcece (PLZ/SYS), its data 0x97bc..0x99a8: operators without code of their own as
+  others !
 
 expand MODULE
 
+CONSTANT
+  SBYTE := 1
+  TDATA := 2
+  SWORD := 3
+  TEXT := 3
+  ZLDFLD := 3
+  TFRAME := 4
+  ZLDX := 4
+  ZST := 5
+  SLONG := 7
+  ZSTFLD := 7
+  ZSTX := 8
+  ZIXA := %0A
+  ZCLRM := %0B
+  ZINCM := %0C
+  ZDECM := %0D
+  ZINC := %11
+  ZJM := %1F
+  ZJMV := %20
+  ZMOV := %21
+  ZLDM := %22
+  ZSTM := %23
+  ZEQ := %24
+  ZNE := %29
+  ZDEC := %3B
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p8CF2 PROCEDURE
-  p8D04 PROCEDURE (PNODE)
-  pF510 PROCEDURE (BYTE WORD WORD) RETURNS (PNODE)
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6F4 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF74C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7A4 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  pF986 PROCEDURE (PNODE BYTE)
-  pFA9E PROCEDURE (PNODE BYTE PNODE)
-  x9A0E ARRAY [10 BYTE]
+  clearops PROCEDURE
+  pushval PROCEDURE (PNODE)
+  newnode PROCEDURE (BYTE WORD WORD) RETURNS (PNODE)
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodetag PROCEDURE (PNODE) RETURNS (BYTE)
+  nodefirst PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  nodeval2 PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  setsub PROCEDURE (PNODE BYTE)
+  setson PROCEDURE (PNODE BYTE PNODE)
+  revcmp1 ARRAY [10 BYTE]
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Expand.p%T1.1 11/05/81 12:10:56 - 87wega3.2c.%00'
 
 INTERNAL
 
-  pC22A PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  expand1 PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 BYTE
-    v2 PNODE
+    k BYTE
+    q PNODE
   ENTRY
-    IF pF672(a1)
-    CASE %0A THEN
-      p8D04(pF7D0(a1, 0))
-      p8D04(pF7D0(a1, 1))
-      v2 := pF510(0, pF778(a1), 0)
-      v2 := pF510(%60, 0, 0)
-      r := pF510(%98, 0, 0)
-    CASE 3 THEN
-      p8D04(pF7D0(a1, 0))
-      v2 := pF510(0, pF778(a1), 0)
-      v2 := pF510(%98, 0, 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %0C
-      CASE 1 THEN
-        v1 := %0D
+    IF nodeop(p)
+    CASE ZIXA THEN
+      pushval(son(p, 0))
+      pushval(son(p, 1))
+      q := newnode(0, nodeval(p), 0)
+      q := newnode(%60, 0, 0)
+      r := newnode(%98, 0, 0)
+    CASE ZLDFLD THEN
+      pushval(son(p, 0))
+      q := newnode(0, nodeval(p), 0)
+      q := newnode(%98, 0, 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %0C
+      CASE SBYTE THEN
+        k := %0D
       FI
-      r := pF510(v1, 0, 0)
-    CASE 7 THEN
-      p8D04(pF7D0(a1, 0))
-      p8D04(pF7D0(a1, 1))
-      v2 := pF510(0, pF778(a1), 0)
-      v2 := pF510(%98, 0, 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %1C
-      CASE 1 THEN
-        v1 := %1D
+      r := newnode(k, 0, 0)
+    CASE ZSTFLD THEN
+      pushval(son(p, 0))
+      pushval(son(p, 1))
+      q := newnode(0, nodeval(p), 0)
+      q := newnode(%98, 0, 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %1C
+      CASE SBYTE THEN
+        k := %1D
       FI
-      r := pF510(v1, 0, 0)
-    CASE 4 THEN
-      p8D04(pF7D0(a1, 0))
-      p8D04(pF7D0(a1, 1))
-      IF pF6C8(a1) = 3 THEN v2 := pF510(%99, 1, 0) FI
-      v2 := pF510(%98, 0, 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %0C
-      CASE 1 THEN
-        v1 := %0D
+      r := newnode(k, 0, 0)
+    CASE ZLDX THEN
+      pushval(son(p, 0))
+      pushval(son(p, 1))
+      IF nodesize(p) = SWORD THEN q := newnode(%99, 1, 0) FI
+      q := newnode(%98, 0, 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %0C
+      CASE SBYTE THEN
+        k := %0D
       FI
-      r := pF510(v1, 0, 0)
-    CASE 8 THEN
-      p8D04(pF7D0(a1, 0))
-      p8D04(pF7D0(a1, 1))
-      p8D04(pF7D0(a1, 2))
-      IF pF6C8(a1) = 3 THEN v2 := pF510(%99, 1, 0) FI
-      v2 := pF510(%98, 0, 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %1C
-      CASE 1 THEN
-        v1 := %1D
+      r := newnode(k, 0, 0)
+    CASE ZSTX THEN
+      pushval(son(p, 0))
+      pushval(son(p, 1))
+      pushval(son(p, 2))
+      IF nodesize(p) = SWORD THEN q := newnode(%99, 1, 0) FI
+      q := newnode(%98, 0, 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %1C
+      CASE SBYTE THEN
+        k := %1D
       FI
-      r := pF510(v1, 0, 0)
-    CASE 5 THEN
-      p8D04(pF7D0(a1, 0))
-      IF pF6F4(a1)
-      CASE 2 THEN
-        v1 := %23
-      CASE 3 THEN
-        v1 := %24
-      CASE 4 THEN
-        v1 := %25
+      r := newnode(k, 0, 0)
+    CASE ZST THEN
+      pushval(son(p, 0))
+      IF nodetag(p)
+      CASE TDATA THEN
+        k := %23
+      CASE TEXT THEN
+        k := %24
+      CASE TFRAME THEN
+        k := %25
       FI
-      v2 := pF510(v1, pF778(a1), 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %1C
-      CASE 1 THEN
-        v1 := %1D
-      CASE 7 THEN
-        v1 := %1E
+      q := newnode(k, nodeval(p), 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %1C
+      CASE SBYTE THEN
+        k := %1D
+      CASE SLONG THEN
+        k := %1E
       FI
-      r := pF510(v1, 0, 0)
-    CASE %11 THEN
-      p8D04(pF7D0(a1, 0))
-      IF pF69C(a1)
-      CASE %11 THEN
-        v2 := pF510(0, pF778(a1) + 0, 0)
-      CASE %3B THEN
-        v2 := pF510(0, 0 - pF778(a1), 0)
+      r := newnode(k, 0, 0)
+    CASE ZINC THEN
+      pushval(son(p, 0))
+      IF nodesub(p)
+      CASE ZINC THEN
+        q := newnode(0, nodeval(p) + 0, 0)
+      CASE ZDEC THEN
+        q := newnode(0, 0 - nodeval(p), 0)
       FI
-      r := pF510(%A8, 0, 0)
+      r := newnode(%A8, 0, 0)
     FI
-    p8CF2
-  END pC22A
+    clearops
+  END expand1
 
-  pC612 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  expand2 PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 BYTE
-    v2 PNODE
+    k BYTE
+    q PNODE
   ENTRY
-    IF pF672(a1)
-    CASE %0C THEN
-      v2 := pF510(0, 1, 0)
-      IF pF6F4(a1)
-      CASE 2 THEN
-        v1 := %23
-      CASE 3 THEN
-        v1 := %24
-      CASE 4 THEN
-        v1 := %25
+    IF nodeop(p)
+    CASE ZINCM THEN
+      q := newnode(0, 1, 0)
+      IF nodetag(p)
+      CASE TDATA THEN
+        k := %23
+      CASE TEXT THEN
+        k := %24
+      CASE TFRAME THEN
+        k := %25
       FI
-      v2 := pF510(v1, pF778(a1), 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %39
-      CASE 1 THEN
-        v1 := %3A
+      q := newnode(k, nodeval(p), 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %39
+      CASE SBYTE THEN
+        k := %3A
       FI
-      r := pF510(v1, 0, 0)
-    CASE %0D THEN
-      v2 := pF510(0, 1, 0)
-      IF pF6F4(a1)
-      CASE 2 THEN
-        v1 := %23
-      CASE 3 THEN
-        v1 := %24
-      CASE 4 THEN
-        v1 := %25
+      r := newnode(k, 0, 0)
+    CASE ZDECM THEN
+      q := newnode(0, 1, 0)
+      IF nodetag(p)
+      CASE TDATA THEN
+        k := %23
+      CASE TEXT THEN
+        k := %24
+      CASE TFRAME THEN
+        k := %25
       FI
-      v2 := pF510(v1, pF778(a1), 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %3B
-      CASE 1 THEN
-        v1 := %3C
+      q := newnode(k, nodeval(p), 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %3B
+      CASE SBYTE THEN
+        k := %3C
       FI
-      r := pF510(v1, 0, 0)
-    CASE %0B THEN
-      v2 := pF510(0, 0, 0)
-      IF pF6F4(a1)
-      CASE 2 THEN
-        v1 := %23
-      CASE 3 THEN
-        v1 := %24
-      CASE 4 THEN
-        v1 := %25
+      r := newnode(k, 0, 0)
+    CASE ZCLRM THEN
+      q := newnode(0, 0, 0)
+      IF nodetag(p)
+      CASE TDATA THEN
+        k := %23
+      CASE TEXT THEN
+        k := %24
+      CASE TFRAME THEN
+        k := %25
       FI
-      v2 := pF510(v1, pF778(a1), 0)
-      IF pF6C8(a1)
-      CASE 3 THEN
-        v1 := %1C
-      CASE 1 THEN
-        v1 := %1D
+      q := newnode(k, nodeval(p), 0)
+      IF nodesize(p)
+      CASE SWORD THEN
+        k := %1C
+      CASE SBYTE THEN
+        k := %1D
       FI
-      r := pF510(v1, 0, 0)
+      r := newnode(k, 0, 0)
     FI
-    p8CF2
-  END pC612
+    clearops
+  END expand2
 
-  pC810 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  ! ZLDM, ZSTM, ZMOV of 1, 2 or 4 bytes: simple loads and stores. !
+  expand3 PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 BYTE
-    v2 PNODE
+    k BYTE
+    q PNODE
   ENTRY
-    IF pF672(a1)
-    CASE %22 THEN
-      p8D04(pF7D0(a1, 0))
-      IF pF778(a1)
+    IF nodeop(p)
+    CASE ZLDM THEN
+      pushval(son(p, 0))
+      IF nodeval(p)
       CASE 1 THEN
-        v1 := %0D
+        k := %0D
       CASE 2 THEN
-        v1 := %0C
+        k := %0C
       CASE 4 THEN
-        v1 := %0E
+        k := %0E
       FI
-      r := pF510(v1, 0, 0)
-    CASE %23 THEN
-      p8D04(pF7D0(a1, 0))
-      p8D04(pF7D0(a1, 1))
-      IF pF778(a1)
+      r := newnode(k, 0, 0)
+    CASE ZSTM THEN
+      pushval(son(p, 0))
+      pushval(son(p, 1))
+      IF nodeval(p)
       CASE 1 THEN
-        v1 := %1D
+        k := %1D
       CASE 2 THEN
-        v1 := %1C
+        k := %1C
       CASE 4 THEN
-        v1 := %1E
+        k := %1E
       FI
-      r := pF510(v1, 0, 0)
-    CASE %21 THEN
-      p8D04(pF7D0(a1, 0))
-      IF pF778(a1)
+      r := newnode(k, 0, 0)
+    CASE ZMOV THEN
+      pushval(son(p, 0))
+      IF nodeval(p)
       CASE 1 THEN
-        v1 := %0D
+        k := %0D
       CASE 2 THEN
-        v1 := %0C
+        k := %0C
       CASE 4 THEN
-        v1 := %0E
+        k := %0E
       FI
-      v2 := pF510(v1, 0, 0)
-      p8D04(pF7D0(a1, 1))
-      IF pF778(a1)
+      q := newnode(k, 0, 0)
+      pushval(son(p, 1))
+      IF nodeval(p)
       CASE 1 THEN
-        v1 := %1D
+        k := %1D
       CASE 2 THEN
-        v1 := %1C
+        k := %1C
       CASE 4 THEN
-        v1 := %1E
+        k := %1E
       FI
-      r := pF510(v1, 0, 0)
+      r := newnode(k, 0, 0)
     FI
-    p8CF2
-  END pC810
+    clearops
+  END expand3
 
-  pC9B0 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  expand4 PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 BYTE
-    v2 PNODE
+    k BYTE
+    q PNODE
   ENTRY
-    IF pF672(a1)
-    CASE %20 THEN
-      p8D04(pF7D0(a1, 0))
-      p8D04(pF7D0(a1, 1))
-      IF pF69C(a1)
-      CASE %24 THEN
-        IF pF7A4(a1)
+    IF nodeop(p)
+    CASE ZJMV THEN
+      pushval(son(p, 0))
+      pushval(son(p, 1))
+      IF nodesub(p)
+      CASE ZEQ THEN
+        IF nodeval2(p)
         CASE 1 THEN
-          v1 := %9D
+          k := %9D
         CASE 2 THEN
-          v1 := %9E
+          k := %9E
         CASE 4 THEN
-          v1 := %9F
+          k := %9F
         FI
-      CASE %29 THEN
-        IF pF7A4(a1)
+      CASE ZNE THEN
+        IF nodeval2(p)
         CASE 1 THEN
-          v1 := %A0
+          k := %A0
         CASE 2 THEN
-          v1 := %A1
+          k := %A1
         CASE 4 THEN
-          v1 := %A2
+          k := %A2
         ELSE
         FI
       FI
-      r := pF510(v1, pF778(a1), 0)
-    CASE %1F THEN
-      p8D04(pF7D0(a1, 0))
-      IF pF7A4(a1)
+      r := newnode(k, nodeval(p), 0)
+    CASE ZJM THEN
+      pushval(son(p, 0))
+      IF nodeval2(p)
       CASE 1 THEN
-        v1 := %0D
+        k := %0D
       CASE 2 THEN
-        v1 := %0C
+        k := %0C
       CASE 4 THEN
-        v1 := %0E
+        k := %0E
       FI
-      v2 := pF510(v1, 0, 0)
-      p8D04(pF7D0(a1, 1))
-      v2 := pF510(v1, 0, 0)
-      IF pF69C(a1)
-      CASE %24 THEN
-        IF pF7A4(a1)
+      q := newnode(k, 0, 0)
+      pushval(son(p, 1))
+      q := newnode(k, 0, 0)
+      IF nodesub(p)
+      CASE ZEQ THEN
+        IF nodeval2(p)
         CASE 1 THEN
-          v1 := %9D
+          k := %9D
         CASE 2 THEN
-          v1 := %9E
+          k := %9E
         CASE 4 THEN
-          v1 := %9F
+          k := %9F
         FI
-      CASE %29 THEN
-        IF pF7A4(a1)
+      CASE ZNE THEN
+        IF nodeval2(p)
         CASE 1 THEN
-          v1 := %A0
+          k := %A0
         CASE 2 THEN
-          v1 := %A1
+          k := %A1
         CASE 4 THEN
-          v1 := %A2
+          k := %A2
         ELSE
         FI
       FI
-      r := pF510(v1, pF778(a1), 0)
+      r := newnode(k, nodeval(p), 0)
     FI
-    p8CF2
-  END pC9B0
+    clearops
+  END expand4
 
 GLOBAL
 
-  pCBC2 PROCEDURE (a1 PNODE) RETURNS (r PNODE)
+  expand PROCEDURE (p PNODE) RETURNS (r PNODE)
   LOCAL
-    v1 BYTE
+    k BYTE
     u1 WORD
   ENTRY
-    v1 := 0
+    k := 0
     DO
-      IF pF7D0(a1, v1) = NIL THEN EXIT FI
-      pFA9E(a1, v1, pCBC2(pF7D0(a1, v1)))
-      v1 += 1
+      IF son(p, k) = NIL THEN EXIT FI
+      setson(p, k, expand(son(p, k)))
+      k += 1
     OD
-    IF pF672(a1)
-    CASE 3 4 5 7 8 %0A %11 THEN
-      r := pC22A(a1)
-    CASE %0B %0C %0D THEN
-      r := pC612(a1)
-    CASE %22 %23 %21 THEN
-      IF pF778(a1)
+    IF nodeop(p)
+    CASE ZLDFLD ZLDX ZST ZSTFLD ZSTX ZIXA ZINC THEN
+      r := expand1(p)
+    CASE ZCLRM ZINCM ZDECM THEN
+      r := expand2(p)
+    CASE ZLDM ZSTM ZMOV THEN
+      IF nodeval(p)
       CASE 1 2 4 THEN
-        r := pC810(a1)
+        r := expand3(p)
       ELSE
-        r := a1
+        r := p
       FI
-    CASE %1F %20 THEN
-      IF pF7A4(a1)
+    CASE ZJM ZJMV THEN
+      IF nodeval2(p)
       CASE 1 2 4 THEN
-        r := pC9B0(a1)
+        r := expand4(p)
       ELSE
-        r := a1
+        r := p
       FI
     ELSE
-      r := a1
+      r := p
     FI
-  END pCBC2
+  END expand
 
-  pCCCA PROCEDURE (a1 PNODE, a2 PDESC, a3 PSPEC, a4 PDESC, a5 PSPEC) RETURNS (r1 PDESC, r2 PSPEC, r3 PDESC, r4 PSPEC)
+  order4 PROCEDURE (p PNODE, o1 PDESC, s1 PSPEC, o2 PDESC, s2 PSPEC) RETURNS (r1 PDESC, t1 PSPEC, r2 PDESC, t2 PSPEC)
   ENTRY
-    IF pF74C(a1) = 1 THEN
-      r1 := a2
-      r3 := a4
-      r2 := a3
-      r4 := a5
+    IF nodefirst(p) = 1 THEN
+      r1 := o1
+      r2 := o2
+      t1 := s1
+      t2 := s2
     ELSE
-      r1 := a4
-      r3 := a2
-      r2 := a5
-      r4 := a3
+      r1 := o2
+      r2 := o1
+      t1 := s2
+      t2 := s1
     FI
-  END pCCCA
+  END order4
 
-  pCD4E PROCEDURE (a1 PNODE, a2 PSPEC, a3 PSPEC) RETURNS (r1 PSPEC, r2 PSPEC)
+  orderspec PROCEDURE (p PNODE, s1 PSPEC, s2 PSPEC) RETURNS (t1 PSPEC, t2 PSPEC)
   ENTRY
-    IF pF74C(a1) = 1 THEN
-      r1 := a2
-      r2 := a3
+    IF nodefirst(p) = 1 THEN
+      t1 := s1
+      t2 := s2
     ELSE
-      r1 := a3
-      r2 := a2
+      t1 := s2
+      t2 := s1
     FI
-  END pCD4E
+  END orderspec
 
-  pCDA6 PROCEDURE (a1 PNODE, a2 PDESC, a3 PDESC) RETURNS (r1 PDESC, r2 PDESC)
+  orderdesc PROCEDURE (p PNODE, o1 PDESC, o2 PDESC) RETURNS (r1 PDESC, r2 PDESC)
   ENTRY
-    IF pF74C(a1) = 1 THEN
-      r1 := a2
-      r2 := a3
+    IF nodefirst(p) = 1 THEN
+      r1 := o1
+      r2 := o2
     ELSE
-      r1 := a3
-      r2 := a2
+      r1 := o2
+      r2 := o1
     FI
-  END pCDA6
+  END orderdesc
 
-  pCDFE PROCEDURE (a1 PNODE, a2 PSPEC, a3 PSPEC) RETURNS (r1 PSPEC, r2 PSPEC)
+  orderspc2 PROCEDURE (p PNODE, s1 PSPEC, s2 PSPEC) RETURNS (t1 PSPEC, t2 PSPEC)
   ENTRY
-    IF pF74C(a1) = 1 THEN
-      r1 := a2
-      r2 := a3
+    IF nodefirst(p) = 1 THEN
+      t1 := s1
+      t2 := s2
     ELSE
-      r1 := a3
-      r2 := a2
+      t1 := s2
+      t2 := s1
     FI
-  END pCDFE
+  END orderspc2
 
 INTERNAL
 
-  pCE56 PROCEDURE (a1 PNODE)
+  revcomp1 PROCEDURE (p PNODE)
   LOCAL
-    v1 BYTE
+    op BYTE
   ENTRY
-    v1 := pF69C(a1)
-    v1 := x9A0E[v1 - %24]
-    pF986(a1, v1)
-  END pCE56
+    op := nodesub(p)
+    op := revcmp1[op - %24]
+    setsub(p, op)
+  END revcomp1
 
-  pCE8A PROCEDURE (a1 PNODE)
+  swapson1 PROCEDURE (p PNODE)
   LOCAL
-    v1 PNODE
+    q PNODE
   ENTRY
-    v1 := pF7D0(a1, 0)
-    pFA9E(a1, 0, pF7D0(a1, 1))
-    pFA9E(a1, 1, v1)
-  END pCE8A
+    q := son(p, 0)
+    setson(p, 0, son(p, 1))
+    setson(p, 1, q)
+  END swapson1
 
 END expand

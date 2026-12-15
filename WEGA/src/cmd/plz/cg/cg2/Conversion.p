@@ -1,179 +1,206 @@
-! Conversion.p: /usr/lib/plzcg2 0xa476..0xa922 (PLZ/SYS), its data 0x8728..0x8804. !
+! Conversion.p: /usr/lib/plzcg2 0xa476..0xa922 (PLZ/SYS), its data 0x8728..0x8804: from one type to another !
 
 conversion MODULE
 
+CONSTANT
+  SNONE := 0
+  WREG := 0
+  SBYTE := 1
+  MREG := 2
+  SWORD := 3
+  SLONG := 7
+  IEXTS := %0A
+  RWHOLE := %20
+  IXOR := %25
+  RHIHALF := %30
+  ZS2I := %3C
+  ZB2W := %3D
+  ZW2B := %3E
+  ZW2L := %3F
+  RLOHALF := %40
+  ZL2W := %40
+  ZB2L := %41
+  ZL2B := %42
+  ZI2LI := %43
+  ZS2LI := %44
+  ZI2S := %45
+  ZLI2S := %46
+  ZLI2I := %47
+  ZB2S := %48
+  ZS2B := %49
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
-  RNG RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  RNG RECORD [lo BYTE hi BYTE code BYTE how BYTE]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5C5E PROCEDURE (PDESC) RETURNS (WORD)
-  p5E32 PROCEDURE (PDESC BYTE)
-  p5ECE PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pE50C PROCEDURE (WORD BYTE) RETURNS (WORD)
-  pE560 PROCEDURE (WORD) RETURNS (BYTE)
-  pED52 PROCEDURE (BYTE BYTE) RETURNS (BYTE)
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pEF8C PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFB8 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pEFE4 PROCEDURE (PSPEC) RETURNS (BYTE)
-  pF69C PROCEDURE (PNODE) RETURNS (BYTE)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  x8837 ARRAY [40 RNG]
+  fatal PROCEDURE (BYTE)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  dreg PROCEDURE (PDESC) RETURNS (WORD)
+  setsize PROCEDURE (PDESC BYTE)
+  setreg PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  related PROCEDURE (WORD BYTE) RETURNS (WORD)
+  regsize PROCEDURE (WORD) RETURNS (BYTE)
+  larger PROCEDURE (BYTE BYTE) RETURNS (BYTE)
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  smin PROCEDURE (PSPEC) RETURNS (BYTE)
+  sbyter PROCEDURE (PSPEC) RETURNS (BYTE)
+  snot0 PROCEDURE (PSPEC) RETURNS (BYTE)
+  nodesub PROCEDURE (PNODE) RETURNS (BYTE)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  ranges ARRAY [40 RNG]
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Conversion.p%T1.1 11/05/81 12:08:20 - 87wega3.2c.%00'
 
 INTERNAL
 
-  pA476 PROCEDURE (a1 BYTE, a2 PSPEC) RETURNS (r PSPEC)
+  cnvspec PROCEDURE (op BYTE, s PSPEC) RETURNS (r PSPEC)
   LOCAL
-    v1 BYTE
-    v1b BYTE
-    v2 BYTE
+    size BYTE
+    min BYTE
+    byter BYTE
   ENTRY
-    IF a1
-    CASE %3D %41 %3C %44 THEN
-      v1 := 1
-    CASE %3E %3F %45 %43 THEN
-      v1 := 3
-    CASE %42 %40 %46 %47 THEN
-      v1 := 7
+    IF op
+    CASE ZB2W ZB2L ZS2I ZS2LI THEN
+      size := SBYTE
+    CASE ZW2B ZW2L ZI2S ZI2LI THEN
+      size := SWORD
+    CASE ZL2B ZL2W ZLI2S ZLI2I THEN
+      size := SLONG
     ELSE
-      p13F6(%41)
+      fatal(65)
     FI
-    IF a1
-    CASE %3D %3C THEN
-      v1b := 3
-      v2 := pEFB8(a2)
-    CASE %41 %3F %44 %43 THEN
-      v1b := 7
-      v2 := pEFB8(a2)
-    CASE %40 %47 THEN
-      v1b := 0
-      v2 := pEFB8(a2)
-    CASE %3E %42 %45 %46 THEN
-      v1b := 0
-      v2 := 1
+    IF op
+    CASE ZB2W ZS2I THEN
+      min := SWORD
+      byter := sbyter(s)
+    CASE ZB2L ZW2L ZS2LI ZI2LI THEN
+      min := SLONG
+      byter := sbyter(s)
+    CASE ZL2W ZLI2I THEN
+      min := SNONE
+      byter := sbyter(s)
+    CASE ZW2B ZL2B ZI2S ZLI2S THEN
+      min := SNONE
+      byter := 1
     FI
-    r := pEE1A(0, v1, pED52(pEF8C(a2), v1b), v2, pEFE4(a2))
-  END pA476
+    r := newspec(WREG, size, larger(smin(s), min), byter, snot0(s))
+  END cnvspec
 
-  pA57A PROCEDURE (a1 BYTE, a2 PDESC) RETURNS (r PDESC)
+  cnvreg PROCEDURE (op BYTE, o PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
+    reg WORD
   ENTRY
-    v1 := p5C5E(a2)
-    IF a1
-    CASE %3D %3F %3C %43 THEN
-      v1 := pE50C(v1, %20)
-    CASE %41 %44 THEN
-      v1 := pE50C(v1, %20)
-      v1 := pE50C(v1, %20)
-    CASE %3E %40 %45 %47 THEN
-      v1 := pE50C(v1, %40)
-    CASE %42 %46 THEN
-      v1 := pE50C(v1, %40)
-      v1 := pE50C(v1, %40)
+    reg := dreg(o)
+    IF op
+    CASE ZB2W ZW2L ZS2I ZI2LI THEN
+      reg := related(reg, RWHOLE)
+    CASE ZB2L ZS2LI THEN
+      reg := related(reg, RWHOLE)
+      reg := related(reg, RWHOLE)
+    CASE ZW2B ZL2W ZI2S ZLI2I THEN
+      reg := related(reg, RLOHALF)
+    CASE ZL2B ZLI2S THEN
+      reg := related(reg, RLOHALF)
+      reg := related(reg, RLOHALF)
     ELSE
-      p13F6(%41)
+      fatal(65)
     FI
-    p5ECE(a2, v1)
-    p5E32(a2, pE560(v1))
-    r := a2
-  END pA57A
+    setreg(o, reg)
+    setsize(o, regsize(reg))
+    r := o
+  END cnvreg
 
-  pA656 PROCEDURE (a1 BYTE, a2 PDESC)
+  cnvcode PROCEDURE (op BYTE, o PDESC)
   LOCAL
-    v1 PDESC
-    v2 WORD
-    v3 WORD
-    v4 BYTE
+    o2 PDESC
+    reg WORD
+    r WORD
+    size BYTE
   ENTRY
-    v1 := p6130(2, 0)
-    v2 := p5C5E(a2)
-    IF a1
-    CASE %41 THEN
-      v3 := pE50C(v2, %40)
-      v3 := pE50C(v3, %30)
-      p5ECE(v1, v3)
-      p5E32(v1, 1)
-      p2D52(%25, 1, v1, v1)
+    o2 := newdesc(MREG, SNONE)
+    reg := dreg(o)
+    IF op
+    CASE ZB2L THEN
+      r := related(reg, RLOHALF)
+      r := related(r, RHIHALF)
+      setreg(o2, r)
+      setsize(o2, SBYTE)
+      gen2(IXOR, SBYTE, o2, o2)
     FI
-    IF a1
-    CASE %3D %41 %3F THEN
-      v3 := pE50C(v2, %30)
-      p5ECE(v1, v3)
-      p5E32(v1, pE560(v3))
-      p2D52(%25, pE560(v3), v1, v1)
+    IF op
+    CASE ZB2W ZB2L ZW2L THEN
+      r := related(reg, RHIHALF)
+      setreg(o2, r)
+      setsize(o2, regsize(r))
+      gen2(IXOR, regsize(r), o2, o2)
     FI
-    IF a1
-    CASE %44 THEN
-      v3 := pE50C(v2, %40)
-      v4 := 1
-      p5ECE(v1, v3)
-      p5E32(v1, 3)
-      p2D52(%0A, v4, v1, NIL)
+    IF op
+    CASE ZS2LI THEN
+      r := related(reg, RLOHALF)
+      size := SBYTE
+      setreg(o2, r)
+      setsize(o2, SWORD)
+      gen2(IEXTS, size, o2, NIL)
     FI
-    IF a1
-    CASE %3C %44 %43 THEN
-      p5ECE(v1, v2)
-      p5E32(v1, pE560(v2))
-      v4 := pE560(pE50C(v2, %30))
-      p2D52(%0A, v4, v1, NIL)
+    IF op
+    CASE ZS2I ZS2LI ZI2LI THEN
+      setreg(o2, reg)
+      setsize(o2, regsize(reg))
+      size := regsize(related(reg, RHIHALF))
+      gen2(IEXTS, size, o2, NIL)
     FI
-    p61CA(v1)
-  END pA656
+    freedesc(o2)
+  END cnvcode
 
 GLOBAL
 
-  pA80C PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  convert PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 PSPEC
-    v2 BYTE
+    s1 PSPEC
+    op BYTE
   ENTRY
-    v2 := pF69C(a1)
-    IF v2
-    CASE %48 %49 THEN
-      r := p6F2E(pF7D0(a1, 0), a2)
+    op := nodesub(p)
+    IF op
+    CASE ZB2S ZS2B THEN
+      r := eval(son(p, 0), s)
     ELSE
-      v1 := pA476(v2, a2)
-      pDFAC
-      r := p6F2E(pF7D0(a1, 0), v1)
-      pE044
-      r := p569E(r, v1)
-      r := pA57A(v2, r)
-      pA656(v2, r)
-      pEEF2(v1)
+      s1 := cnvspec(op, s)
+      pushregs
+      r := eval(son(p, 0), s1)
+      popregs
+      r := coerce(r, s1)
+      r := cnvreg(op, r)
+      cnvcode(op, r)
+      freespec(s1)
     FI
-  END pA80C
+  END convert
 
-  pA8C0 PROCEDURE (a1 BYTE, a2 BYTE) RETURNS (r BYTE)
+  findrange PROCEDURE (pre BYTE, b BYTE) RETURNS (k BYTE)
   ENTRY
-    IF a1 = %3E THEN
-      r := %17
+    IF pre = %3E THEN
+      k := %17
     ELSE
-      r := 0
+      k := 0
     FI
     DO
-      IF x8837[r].b1 >= a2 THEN EXIT FI
-      r += 1
+      IF ranges[k].hi >= b THEN EXIT FI
+      k += 1
     OD
-    IF x8837[r].b0 > a2 THEN r := %27 FI
-  END pA8C0
+    IF ranges[k].lo > b THEN k := %27 FI
+  END findrange
 
 END conversion

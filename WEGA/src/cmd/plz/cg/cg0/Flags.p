@@ -1,6 +1,11 @@
-! Flags.p: /usr/bin/plzcg 0x044a..0x053c (PLZ/SYS), its data 0x0382..0x04ea. !
+! Flags.p: /usr/bin/plzcg 0x044a..0x053c (PLZ/SYS), its data 0x0382..0x04ea: the options and what depends on the
+  processor !
 
 flags MODULE
+
+CONSTANT
+  SWORD := 3
+  SLONG := 7
 
 TYPE
   PB ^BYTE
@@ -15,87 +20,88 @@ INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Flags.p%T1.1 11/05/81 11:40:27 - 87wega3.2c.%00'
 
 GLOBAL
-  x03B2 BYTE
-  x03B3 BYTE
-  x03B4 BYTE
-  x03B5 BYTE
-  x03B6 BYTE
+  segment BYTE  ! 1: code for the Z8001 (segmented), 0: Z8002 !
+  adrsize BYTE  ! the size of an address: SWORD or SLONG !
+  idxsize BYTE  ! the size of an index !
+  memmask BYTE  ! the alignment of the records of pass 3 !
+  adrlen BYTE  ! the bytes of an address in an instruction: 2 or 4 !
 
 INTERNAL
-  x03B7 BYTE
+  wordlen BYTE
 
 GLOBAL
-  x03B8 WORD
-  x03BA WORD
-  x03BC WORD
-  x03BE WORD
-  x03C0 WORD
+  parmbase WORD  ! the offset of the first parameter on the stack behind the saved frame pointer !
+  regfp WORD  ! the frame pointer RR12 or R14, as the register codes of RegMap.p !
+  regfpo WORD  ! its offset half: R13 or R14 !
+  regsp WORD  ! the stack pointer RR14 or R15 !
+  regspo WORD  ! its offset half R15 !
 
 INTERNAL
-  x03C2 BYTE
-  x03C3 BYTE
-  x03C4 BYTE
-  x03C5 BYTE
+  numfp BYTE
+  numfpo BYTE
+  numsp BYTE
+  numspo BYTE
 
 GLOBAL
-  x03C6 WORD
-  x03C8 BYTE
-  x03CA PB
-  x03CC BYTE
-  x03CD BYTE
-  x03CE BYTE
-  x03CF BYTE
-  x03D0 BYTE
-  x03D1 BYTE
-  x03D2 BYTE
-  x03D4 WORD
-  x03D6 WORD
-  x03D8 PLTAB
-  x03DA PLNK
-  x03DC ARRAY [256 BYTE]
-  x04DC BYTE
+  hasprocs WORD  ! 0: a module without procedures !
+  modbyte BYTE
+  modhead PB  ! the rest of the head of the module !
+  optlist BYTE  ! -l: the listing !
+  opttree BYTE  ! -t: the trees into the listing !
+  optshare BYTE  ! -s: shared !
+  optverb BYTE  ! -v: messages !
+  optdebug BYTE  ! -d: the debug file !
+  closing BYTE  ! 1: errors of the files are ignored !
+  newz BYTE  ! 1: Z code of plzsys 4 !
+  datapos WORD  ! the places of the two RSECT records in the object file !
+  codepos WORD
+  linetabs PLTAB  ! the tables of the statement numbers (record RCASE, types %52 and %62) !
+  globprocs PLNK  ! the places of the RGLOB records of procedures: their addresses come in pass 3 !
+  regsused ARRAY [256 BYTE]  ! by procedure: 1: it changes a register of the groups 2 and 3, so these are saved !
+  procno BYTE
 
 GLOBAL
 
-  p044A PROCEDURE (a1 BYTE)
+  ! seg: 1 for the Z8001. !
+  setproc PROCEDURE (seg BYTE)
   ENTRY
-    x03B2 := a1
-    IF x03B2 = 1 THEN
-      x03B3 := 7
-      x03B4 := 3
-      x03B6 := 4
-      x03B7 := 2
-      x03B8 := 8
-      x03BA := %0304
-      x03BC := %0306
-      x03BE := %030C
-      x03C0 := %030E
-      x03C2 := %0C
-      x03C3 := %0D
-      x03C4 := %0E
-      x03C5 := %0F
+    segment := seg
+    IF segment = 1 THEN
+      adrsize := SLONG
+      idxsize := SWORD
+      adrlen := 4
+      wordlen := 2
+      parmbase := 8
+      regfp := %0304
+      regfpo := %0306
+      regsp := %030C
+      regspo := %030E
+      numfp := %0C
+      numfpo := %0D
+      numsp := %0E
+      numspo := %0F
     ELSE
-      x03B3 := 3
-      x03B4 := 3
-      x03B6 := 2
-      x03B7 := 2
-      x03B8 := 4
-      x03BA := %030A
-      x03BC := %030A
-      x03BE := %030E
-      x03C0 := %030E
-      x03C2 := %0E
-      x03C3 := %0E
-      x03C4 := %0F
-      x03C5 := %0F
+      adrsize := SWORD
+      idxsize := SWORD
+      adrlen := 2
+      wordlen := 2
+      parmbase := 4
+      regfp := %030A
+      regfpo := %030A
+      regsp := %030E
+      regspo := %030E
+      numfp := %0E
+      numfpo := %0E
+      numsp := %0F
+      numspo := %0F
     FI
-    x03D1 := 0
+    closing := 0
     IF 2
     CASE 2 THEN
-      x03B5 := 3
+      memmask := 3
     CASE 4 THEN
-      x03B5 := 7
+      memmask := 7
     FI
-  END p044A
+  END setproc
 
 END flags

@@ -1,6 +1,12 @@
-! AddrMath.p: /usr/bin/plzcg 0x021a..0x0340 (PLZ/SYS), its data 0x0170..0x01b4. !
+! AddrMath.p: /usr/bin/plzcg 0x021a..0x0340 (PLZ/SYS), its data 0x0170..0x01b4: unsigned arithmetic with pointers !
 
 addrmath MODULE
+
+CONSTANT
+  SNONE := 0
+  SBYTE := 1
+  SWORD := 3
+  SLONG := 7
 
 TYPE
   PB ^BYTE
@@ -10,42 +16,44 @@ INTERNAL
 
 GLOBAL
 
-  p021A PROCEDURE (a1 PB, a2 WORD) RETURNS (r PB)
+  addptr PROCEDURE (p PB, n WORD) RETURNS (r PB)
   ENTRY
-    r := PB (WORD a1 + a2)
-  END p021A
+    r := PB (WORD p + n)
+  END addptr
 
-  p0248 PROCEDURE (a1 PB, a2 WORD) RETURNS (r PB)
+  subptr PROCEDURE (p PB, n WORD) RETURNS (r PB)
   ENTRY
-    r := PB (WORD a1 - a2)
-  END p0248
+    r := PB (WORD p - n)
+  END subptr
 
-  p0276 PROCEDURE (a1 PB, a2 WORD) RETURNS (r BYTE)
+  ! 1: p + n lies behind the end of the address space. !
+  wraps PROCEDURE (p PB, n WORD) RETURNS (yes BYTE)
   ENTRY
-    IF WORD a1 + a2 < WORD a1 THEN
-      r := 1
+    IF WORD p + n < WORD p THEN
+      yes := 1
     ELSE
-      r := 0
+      yes := 0
     FI
-  END p0276
+  END wraps
 
-  p02B4 PROCEDURE (a1 PB) RETURNS (r PB)
+  maxptr PROCEDURE (p PB) RETURNS (r PB)
   ENTRY
     r := PB %FFFF
-  END p02B4
+  END maxptr
 
-  p02CE PROCEDURE (a1 WORD, a2 BYTE) RETURNS (r PB)
+  ! mask SWORD, SLONG: an even address. !
+  align PROCEDURE (p WORD, mask BYTE) RETURNS (r PB)
   ENTRY
-    IF a2
-    CASE 0 1 THEN
-      r := PB a1
-    CASE 3 7 THEN
-      IF LONG a1 AND 1 = 1 THEN
-        r := PB (a1 + 1)
+    IF mask
+    CASE SNONE SBYTE THEN
+      r := PB p
+    CASE SWORD SLONG THEN
+      IF LONG p AND 1 = 1 THEN
+        r := PB (p + 1)
       ELSE
-        r := PB a1
+        r := PB p
       FI
     FI
-  END p02CE
+  END align
 
 END addrmath

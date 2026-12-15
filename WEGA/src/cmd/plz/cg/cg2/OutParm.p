@@ -1,389 +1,404 @@
-! OutParm.p: /usr/lib/plzcg2 0xb604..0xbe68 (PLZ/SYS), its data 0x8ed4..0x96e0. !
+! OutParm.p: /usr/lib/plzcg2 0xb604..0xbe68 (PLZ/SYS), its data 0x8ed4..0x96e0: the results of a call !
 
 outparm MODULE
 
+CONSTANT
+  SBYTE := 1
+  MREG := 2
+  SWORD := 3
+  ZSTI := 6
+  SLONG := 7
+  SQUAD := %0F
+  ZBIN := %0F
+  ZUOP := %10
+  ZCNV := %12
+  ZRTNTYP := %1E
+  ZSTM := %23
+  SVOID := %FF
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
-  OPAR RECORD [w0 WORD w2 WORD w4 WORD]
-  PREG RECORD [w0 WORD w2 WORD w4 WORD w6 WORD]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  OPAR RECORD [size WORD reg WORD off WORD]
+  PREG RECORD [reg WORD bits WORD test WORD size WORD]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  p5ECE PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p747A PROCEDURE (WORD WORD)
-  pB1A8 PROCEDURE (WORD)
-  pB236 PROCEDURE (WORD) RETURNS (WORD WORD)
-  pB566 PROCEDURE (PNODE) RETURNS (WORD)
-  pF1A8 PROCEDURE (INTEGER)
-  pF1F2 PROCEDURE (WORD)
-  pF240 PROCEDURE
-  pF28C PROCEDURE
-  pF672 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7A4 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  pF908 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF934 PROCEDURE (PNODE) RETURNS (PNODE)
-  pFB8C PROCEDURE (PNODE BYTE)
-  d66A2 DESC
-  x9B1A WORD
-  x9B1C BYTE
+  fatal PROCEDURE (BYTE)
+  setreg PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  pushparm PROCEDURE (WORD WORD)
+  movesp PROCEDURE (WORD)
+  resreg PROCEDURE (WORD) RETURNS (WORD WORD)
+  placeparms PROCEDURE (PNODE) RETURNS (WORD)
+  adddepth PROCEDURE (INTEGER)
+  addouter PROCEDURE (WORD)
+  pushdepth PROCEDURE
+  popdepth PROCEDURE
+  nodeop PROCEDURE (PNODE) RETURNS (BYTE)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  nodeval2 PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  nodeflags PROCEDURE (PNODE) RETURNS (BYTE)
+  parent PROCEDURE (PNODE) RETURNS (PNODE)
+  addflag PROCEDURE (PNODE BYTE)
+  dresult DESC
+  nout WORD
+  newcall BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/OutParm.p%T1.2 02/07/82 11:12:14 - 87wega3.2c.%00'
-  x8F12 WORD
-  x8F14 ARRAY [22 PREG] := [[9 %10 %10 1] [%0A %30 %30 2] [%0B %30 %20 1] [%0C %F0 %F0 4] [%0D %70 %40 1] [%0E %F0
+  regstaken WORD
+  outregs ARRAY [22 PREG] := [[9 %10 %10 1] [%0A %30 %30 2] [%0B %30 %20 1] [%0C %F0 %F0 4] [%0D %70 %40 1] [%0E %F0
       %C0 2] [%0F %F0 %80 1] [%0101 %01F0 %0100 1] [%0102 %03F0 %0300 2] [%0103 %03F0 %0200 1] [%0104 %0FF0 %0F00 4]
       [%0105 %07F0 %0400 1] [%0106 %0FF0 %0C00 2] [%0107 %0FF0 %0800 1] [%0108 %FFF0 %FF00 8] [%0109 %1FF0 %1000 1]
       [%010A %3FF0 %3000 2] [%010B %3FF0 %2000 1] [%010C %FFF0 %F000 4] [%010D %4FF0 %4000 1] [%010E %FFF0 %C000 2]
-      [%010F %FFF0 %8000 1]]
-  x8FC4 ARRAY [22 PREG] := [[%010D %4000 %4000 1] [%010E %C000 %C000 2] [%010F %C000 %8000 1] [%010C %F000 %F000 4]
+      [%010F %FFF0 %8000 1]]  ! the registers for results: number, bits taken, bits that must be free, size !
+  inregs ARRAY [22 PREG] := [[%010D %4000 %4000 1] [%010E %C000 %C000 2] [%010F %C000 %8000 1] [%010C %F000 %F000 4]
       [%0109 %D000 %1000 1] [%010A %F000 %3000 2] [%010B %F000 %2000 1] [%0105 %F400 %0400 1] [%0106 %FC00 %0C00 2]
       [%0107 %FC00 %0800 1] [%0104 %FF00 %0F00 4] [%0101 %FD00 %0100 1] [%0102 %FF00 %0300 2] [%0103 %FF00 %0200 1]
       [%0108 %FF00 %FF00 8] [%0D %FF40 %40 1] [%0E %FFC0 %C0 2] [%0F %FFC0 %80 1] [%0C %FFF0 %F0 4] [9 %FFD0 %10 1]
-      [%0A %FFF0 %30 2] [%0B %FFF0 %20 1]]
-  x9074 ARRAY [256 OPAR]
-  x9674 WORD
-  x9676 WORD
-  x9678 WORD
+      [%0A %FFF0 %30 2] [%0B %FFF0 %20 1]]  ! the registers for parameters !
+  outparms ARRAY [256 OPAR]  ! the results of a call in a statement !
+  noutparm WORD
+  curparm WORD
+  stackoff WORD
 
 GLOBAL
 
-  pB604 PROCEDURE (a1 PNODE, a2 WORD) RETURNS (r INTEGER)
+  callparms PROCEDURE (p PNODE, reslen WORD) RETURNS (len INTEGER)
   LOCAL
-    v1 PNODE
-    v2 BYTE
-    v3 PNODE
-    v4 WORD
+    q PNODE
+    op BYTE
+    q1 PNODE
+    reg WORD
   ENTRY
-    v1 := pF934(a1)
-    v2 := pF672(v1)
-    IF v2 = %12 ORIF v2 = %0F ORIF v2 = %1E ORIF v2 = %10 THEN pFB8C(a1, %10) FI
-    IF x9B1C = 0 ANDIF x9B1A > 1 THEN p13F6(%FA) FI
-    IF x9B1C = 1 ANDIF x9B1A > 1 THEN
-      x9B1C := 0
-      x9B1A := 1
-      pFB8C(a1, 1)
-      pB1A8(a2)
-      IF INTEGER a2 > 0 THEN
-        pF28C
-        pF1A8(INTEGER a2)
-        pF240
+    q := parent(p)
+    op := nodeop(q)
+    IF op = ZCNV ORIF op = ZBIN ORIF op = ZRTNTYP ORIF op = ZUOP THEN addflag(p, %10) FI
+    IF newcall = 0 ANDIF nout > 1 THEN fatal(250) FI
+    IF newcall = 1 ANDIF nout > 1 THEN
+      newcall := 0
+      nout := 1
+      addflag(p, 1)
+      movesp(reslen)
+      IF INTEGER reslen > 0 THEN
+        popdepth
+        adddepth(INTEGER reslen)
+        pushdepth
       FI
     ELSE
-      v3 := pF7D0(a1, 0)
-      IF pF6C8(v3) = %FF THEN
-        v4, a2 := pB236(pF7A4(v3))
-        IF INTEGER a2 > 0 THEN
-          pB1A8(a2)
-          pF28C
-          pF1A8(INTEGER a2)
-          pF240
+      q1 := son(p, 0)
+      IF nodesize(q1) = SVOID THEN
+        reg, reslen := resreg(nodeval2(q1))
+        IF INTEGER reslen > 0 THEN
+          movesp(reslen)
+          popdepth
+          adddepth(INTEGER reslen)
+          pushdepth
         FI
-        IF x9B1C = 1 THEN
-          pFB8C(a1, 2)
-          x9B1C := 0
-          x9B1A := 1
+        IF newcall = 1 THEN
+          addflag(p, 2)
+          newcall := 0
+          nout := 1
         ELSE
-          pFB8C(a1, 4)
+          addflag(p, 4)
         FI
       ELSE
-        IF x9B1C = 1 THEN
-          pFB8C(a1, 8)
-          x9B1C := 0
-          x9B1A := 1
+        IF newcall = 1 THEN
+          addflag(p, 8)
+          newcall := 0
+          nout := 1
         ELSE
-          p13F6(%FA)
+          fatal(250)
         FI
       FI
     FI
-    r := INTEGER pB566(a1)
-    pB1A8(WORD r)
-    IF r > 0 THEN
-      pF28C
-      pF1A8(r)
-      pF240
+    len := INTEGER placeparms(p)
+    movesp(WORD len)
+    IF len > 0 THEN
+      popdepth
+      adddepth(len)
+      pushdepth
     FI
-  END pB604
+  END callparms
 
 INTERNAL
 
-  pB790 PROCEDURE (a1 PNODE)
+  findouts PROCEDURE (p PNODE)
   LOCAL
-    v1 PNODE
-    v2 WORD
+    q PNODE
+    size WORD
   ENTRY
-    IF pF672(a1)
-    CASE 6 THEN
-      x9674 += 1
-      IF pF6C8(a1)
-      CASE 1 THEN
-        v2 := 1
-      CASE 3 THEN
-        v2 := 2
-      CASE 7 THEN
-        v2 := 4
+    IF nodeop(p)
+    CASE ZSTI THEN
+      noutparm += 1
+      IF nodesize(p)
+      CASE SBYTE THEN
+        size := 1
+      CASE SWORD THEN
+        size := 2
+      CASE SLONG THEN
+        size := 4
       FI
-      x9074[x9674].w0 := v2
-    CASE %23 THEN
-      x9674 += 1
-      v2 := pF778(a1)
-      x9074[x9674].w0 := v2
+      outparms[noutparm].size := size
+    CASE ZSTM THEN
+      noutparm += 1
+      size := nodeval(p)
+      outparms[noutparm].size := size
     ELSE
       RETURN
     FI
-    v1 := pF7D0(a1, 0)
-    pB790(v1)
-    v1 := pF7D0(a1, 1)
-    pB790(v1)
-  END pB790
+    q := son(p, 0)
+    findouts(q)
+    q := son(p, 1)
+    findouts(q)
+  END findouts
 
 GLOBAL
 
-  pB85E PROCEDURE
+  initstkoff PROCEDURE
   ENTRY
-    x9678 := 0
-  END pB85E
+    stackoff := 0
+  END initstkoff
 
-  pB870 PROCEDURE
+  evenstkoff PROCEDURE
   ENTRY
-    IF x9678 AND 1 = 1 THEN x9678 += 1 FI
-  END pB870
+    IF stackoff AND 1 = 1 THEN stackoff += 1 FI
+  END evenstkoff
 
 INTERNAL
 
-  pB89A PROCEDURE (a1 WORD) RETURNS (r WORD)
+  stkoff PROCEDURE (size WORD) RETURNS (off WORD)
   ENTRY
-    IF a1 > 1 ANDIF x9678 AND 1 = 1 THEN x9678 += 1 FI
-    r := x9678
-    x9678 += a1
-  END pB89A
+    IF size > 1 ANDIF stackoff AND 1 = 1 THEN stackoff += 1 FI
+    off := stackoff
+    stackoff += size
+  END stkoff
 
 GLOBAL
 
-  pB8E8 PROCEDURE (a1 WORD, a2 BYTE) RETURNS (r1 WORD, r2 WORD)
+  ! A register by its size, else a place on the stack. !
+  takeparm PROCEDURE (size WORD, out BYTE) RETURNS (reg WORD, off WORD)
   LOCAL
     u1 WORD
-    v2 BYTE
-    v3 WORD
-    v4 WORD
-    v5 WORD
+    k BYTE
+    r WORD
+    bits WORD
+    test WORD
     u2 WORD
   ENTRY
-    v2 := 0
+    k := 0
     DO
-      IF v2 >= %16 THEN
-        x8F12 := %FFFF
-        r1 := %FFFF
-        r2 := pB89A(a1)
+      IF k >= %16 THEN
+        regstaken := %FFFF
+        reg := %FFFF
+        off := stkoff(size)
         EXIT
       FI
-      IF a1
+      IF size
       CASE 1 THEN
       CASE 2 THEN
       CASE 4 THEN
       CASE 8 THEN
       ELSE
-        x8F12 := %FFFF
-        r1 := %FFFF
-        r2 := pB89A(a1)
+        regstaken := %FFFF
+        reg := %FFFF
+        off := stkoff(size)
         EXIT
       FI
-      IF a2 = 1 ANDIF x8F14[v2].w6 = a1 THEN
-        v3 := x8F14[v2].w0
-        v4 := x8F14[v2].w2
-        v5 := x8F14[v2].w4
-        IF v5 AND x8F12 = 0 THEN
-          r1 := v3
-          x8F12 := x8F12 OR v4
-          r2 := %FFFF
+      IF out = 1 ANDIF outregs[k].size = size THEN
+        r := outregs[k].reg
+        bits := outregs[k].bits
+        test := outregs[k].test
+        IF test AND regstaken = 0 THEN
+          reg := r
+          regstaken := regstaken OR bits
+          off := %FFFF
           EXIT
         FI
       FI
-      IF a2 = 0 ANDIF x8FC4[v2].w6 = a1 THEN
-        v3 := x8FC4[v2].w0
-        v4 := x8FC4[v2].w2
-        v5 := x8FC4[v2].w4
-        IF v5 AND x8F12 = 0 THEN
-          r1 := v3
-          x8F12 := x8F12 OR v4
-          r2 := %FFFF
+      IF out = 0 ANDIF inregs[k].size = size THEN
+        r := inregs[k].reg
+        bits := inregs[k].bits
+        test := inregs[k].test
+        IF test AND regstaken = 0 THEN
+          reg := r
+          regstaken := regstaken OR bits
+          off := %FFFF
           EXIT
         FI
       FI
-      v2 += 1
+      k += 1
     OD
-  END pB8E8
+  END takeparm
 
-  pBA60 PROCEDURE
+  initparms PROCEDURE
   ENTRY
-    x8F12 := %0F
-  END pBA60
+    regstaken := %0F
+  END initparms
 
 INTERNAL
 
-  pBA72 PROCEDURE RETURNS (r WORD)
+  placeouts PROCEDURE RETURNS (len WORD)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 WORD
-    v4 WORD
+    k WORD
+    size WORD
+    reg WORD
+    off WORD
   ENTRY
-    IF x9674 <> 0 THEN
-      pBA60
-      pB85E
-      v1 := x9674
-      r := 0
+    IF noutparm <> 0 THEN
+      initparms
+      initstkoff
+      k := noutparm
+      len := 0
       DO
-        IF INTEGER v1 < 1 THEN EXIT FI
-        v2 := x9074[v1].w0
-        v3, v4 := pB8E8(v2, 1)
-        x9074[v1].w2 := v3
-        x9074[v1].w4 := v4
-        v1 -= 1
+        IF INTEGER k < 1 THEN EXIT FI
+        size := outparms[k].size
+        reg, off := takeparm(size, 1)
+        outparms[k].reg := reg
+        outparms[k].off := off
+        k -= 1
       OD
-      IF v4 = %FFFF THEN
-        r := 0
+      IF off = %FFFF THEN
+        len := 0
       ELSE
-        r := v4 + v2
-        r += r AND 1
+        len := off + size
+        len += len AND 1
       FI
     FI
-  END pBA72
+  END placeouts
 
 GLOBAL
 
-  pBB26 PROCEDURE (a1 PNODE) RETURNS (r1 WORD, r2 WORD)
+  outparams PROCEDURE (p PNODE) RETURNS (len WORD, n WORD)
   ENTRY
-    x9674 := 0
-    pB790(a1)
-    IF x9674 = 0 THEN
-      r1 := 0
-      r2 := 0
+    noutparm := 0
+    findouts(p)
+    IF noutparm = 0 THEN
+      len := 0
+      n := 0
     ELSE
-      r1 := pBA72
-      r2 := x9674
-      x9676 := r2
+      len := placeouts
+      n := noutparm
+      curparm := n
     FI
-  END pBB26
+  END outparams
 
 INTERNAL
 
-  pBB82 PROCEDURE (a1 WORD, a2 BYTE) RETURNS (r PDESC)
+  regresult PROCEDURE (reg WORD, size BYTE) RETURNS (r PDESC)
   ENTRY
-    r := p6130(2, a2)
-    IF a2 = 1 THEN
-      p5ECE(r, a1)
+    r := newdesc(MREG, size)
+    IF size = SBYTE THEN
+      setreg(r, reg)
     ELSE
-      p5ECE(r, a1)
+      setreg(r, reg)
     FI
-  END pBB82
+  END regresult
 
 GLOBAL
 
-  pBBCA PROCEDURE (a1 PNODE, a2 PDESC) RETURNS (r PDESC)
+  callresult PROCEDURE (p PNODE, o PDESC) RETURNS (r PDESC)
   LOCAL
-    v1 PNODE
-    v2 BYTE
-    v2b BYTE
-    v3 WORD
-    v4 WORD
+    q PNODE
+    flags BYTE
+    size BYTE
+    n WORD
+    reg WORD
   ENTRY
-    r := a2
-    v1 := pF7D0(a1, 0)
-    v3 := pF7A4(v1)
-    IF v3
+    r := o
+    q := son(p, 0)
+    n := nodeval2(q)
+    IF n
     CASE 1 THEN
-      v2b := 1
-      v4 := 9
+      size := SBYTE
+      reg := 9
     CASE 2 THEN
-      v2b := 3
-      v4 := %0A
+      size := SWORD
+      reg := %0A
     CASE 4 THEN
-      v2b := 7
-      v4 := %0C
+      size := SLONG
+      reg := %0C
     CASE 8 THEN
-      v2b := %0F
-      v4 := %0108
+      size := SQUAD
+      reg := %0108
     ELSE
       RETURN
     FI
-    v2 := pF908(a1)
-    IF v2 AND 2 = 2 ORIF v2 AND 4 = 4 THEN
-      IF v2 AND %10 = %10 ORIF v2b = %0F THEN
-        p747A(v4, v3)
-        IF v3
+    flags := nodeflags(p)
+    IF flags AND 2 = 2 ORIF flags AND 4 = 4 THEN
+      IF flags AND %10 = %10 ORIF size = SQUAD THEN
+        pushparm(reg, n)
+        IF n
         CASE 1 2 THEN
-          pF1F2(2)
+          addouter(2)
         CASE 4 8 THEN
-          pF1F2(v3)
+          addouter(n)
         FI
       ELSE
-        r := pBB82(v4, v2b)
+        r := regresult(reg, size)
       FI
     FI
-  END pBBCA
+  END callresult
 
-  pBCE0 PROCEDURE (a1 PDESC) RETURNS (r1 PDESC, r2 WORD, r3 WORD)
+  nextout PROCEDURE (o PDESC) RETURNS (r PDESC, size WORD, off WORD)
   LOCAL
-    v1 WORD
-    v2 BYTE
+    reg WORD
+    sz BYTE
   ENTRY
-    IF INTEGER x9676 < 1 THEN p13F6(%F9) FI
-    r2 := x9074[x9676].w0
-    v1 := x9074[x9676].w2
-    r3 := x9074[x9676].w4
-    IF r2
+    IF INTEGER curparm < 1 THEN fatal(249) FI
+    size := outparms[curparm].size
+    reg := outparms[curparm].reg
+    off := outparms[curparm].off
+    IF size
     CASE 1 THEN
-      v2 := 1
+      sz := SBYTE
     CASE 2 THEN
-      v2 := 3
+      sz := SWORD
     CASE 4 THEN
-      v2 := 7
+      sz := SLONG
     CASE 8 THEN
-      v2 := %0F
+      sz := SQUAD
     FI
-    IF v1 <> %FFFF THEN
-      r1 := pBB82(v1, v2)
+    IF reg <> %FFFF THEN
+      r := regresult(reg, sz)
     ELSE
-      r1 := #d66A2
+      r := #dresult
     FI
-    x9676 -= 1
-  END pBCE0
+    curparm -= 1
+  END nextout
 
-  pBDA2 PROCEDURE RETURNS (r WORD)
+  nextsize PROCEDURE RETURNS (size WORD)
   ENTRY
-    IF INTEGER x9676 < 1 THEN
-      r := 0
+    IF INTEGER curparm < 1 THEN
+      size := 0
     ELSE
-      r := x9074[x9676].w0
+      size := outparms[curparm].size
     FI
-  END pBDA2
+  END nextsize
 
-  pBDE0 PROCEDURE (a1 PNODE, a2 PDESC) RETURNS (r PDESC)
+  resdesc PROCEDURE (p PNODE, o PDESC) RETURNS (r PDESC)
   LOCAL
     u1 ARRAY [12 BYTE]
-    v7 BYTE
+    flags BYTE
   ENTRY
-    v7 := pF908(a1)
-    IF v7 AND 1 = 1 THEN
+    flags := nodeflags(p)
+    IF flags AND 1 = 1 THEN
       r := NIL
     ELSE
-      IF v7 AND 2 = 2 ORIF v7 AND 4 = 4 THEN
-        r := a2
+      IF flags AND 2 = 2 ORIF flags AND 4 = 4 THEN
+        r := o
       ELSE
-        IF v7 AND 8 = 8 THEN
-          r := a2
+        IF flags AND 8 = 8 THEN
+          r := o
         ELSE
-          p13F6(%F8)
+          fatal(248)
         FI
       FI
     FI
-  END pBDE0
+  END resdesc
 
 END outparm

@@ -37,7 +37,8 @@ first stored as codes of their own, and the next code takes them back (`backup`)
 the result (`load`, `store`, `unary`, `isincdec`, ...): store_opc remembers the last three codes for that. The code of a
 procedure stays in `codebuf` and goes to the temporary file at its end (P.GENP5.p), the data go to the Z code file at
 once; `finish` appends the one to the other and fills in the sizes. The left side of an assignment is kept in `lhsbuf`
-while the right side is compiled. The meaning of the Z codes: increment 170, step 4.2 (the code generator reads them).
+while the right side is compiled. The Z codes (Q...): named after the templates
+of the code generator (../cg/cg2/Parse.p).
 
 ## The link
 

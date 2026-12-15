@@ -1,172 +1,176 @@
-! Spec.p: /usr/lib/plzcg2 0xedce..0xf2ae (PLZ/SYS), its data 0x9f82..0xa1a2. !
+! Spec.p: /usr/lib/plzcg2 0xedce..0xf2ae (PLZ/SYS), its data 0x9f82..0xa1a2: the specification of a value: what is
+  wanted (W...), size, the size the register has at least, byter 1: with halves, not0: not R0; the stack depth !
 
 spec MODULE
 
+CONSTANT
+  SBYTE := 1
+
 TYPE
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
 
 EXTERNAL
-  p13F6 PROCEDURE (BYTE)
-  xA1D8 ARRAY [20 WORD]
-  xA200 BYTE
+  fatal PROCEDURE (BYTE)
+  depths ARRAY [20 WORD]
+  ndepth BYTE
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Spec.p%T1.1 11/05/81 12:31:40 - 87wega3.2c.%00'
-  x9FB2 ARRAY [31 SPEC]
+  specs ARRAY [31 SPEC]  ! the specifications; the list of the free ones starts in element 0 !
 
 GLOBAL
 
-  pEDCE PROCEDURE
+  initspec PROCEDURE
   LOCAL
-    v1 PSPEC
+    s PSPEC
   ENTRY
-    v1 := #x9FB2[0]
+    s := #specs[0]
     DO
-      IF v1 = #x9FB2[%1E] THEN
-        v1^.next := 0
+      IF s = #specs[%1E] THEN
+        s^.next := 0
         EXIT
       FI
-      v1^.next := WORD INC v1
-      v1 := INC v1
+      s^.next := WORD INC s
+      s := INC s
     OD
-  END pEDCE
+  END initspec
 
-  pEE1A PROCEDURE (a1 BYTE, a2 BYTE, a3 BYTE, a4 BYTE, a5 BYTE) RETURNS (r PSPEC)
+  newspec PROCEDURE (want BYTE, size BYTE, min BYTE, byter BYTE, not0 BYTE) RETURNS (r PSPEC)
   ENTRY
-    r := PSPEC x9FB2[0].next
-    IF r = NIL THEN p13F6(%AF) FI
-    x9FB2[0].next := r^.next
-    r^.b0 := a1
-    r^.b1 := a2
-    r^.b2 := a3
-    r^.b3 := a4
-    r^.b4 := a5
-    r^.w6 := %FFFF
-    r^.w8 := %FFFF
-    r^.w10 := %FFFF
-    r^.w12 := %FFFF
-    IF a2 = 1 THEN r^.b3 := 1 FI
+    r := PSPEC specs[0].next
+    IF r = NIL THEN fatal(175) FI
+    specs[0].next := r^.next
+    r^.want := want
+    r^.size := size
+    r^.min := min
+    r^.byter := byter
+    r^.not0 := not0
+    r^.reg := %FFFF
+    r^.off := %FFFF
+    r^.len := %FFFF
+    r^.base := %FFFF
+    IF size = SBYTE THEN r^.byter := 1 FI
     r^.next := %FFFF
-  END pEE1A
+  END newspec
 
-  pEEF2 PROCEDURE (a1 PSPEC)
+  freespec PROCEDURE (s PSPEC)
   ENTRY
-    IF a1 <> NIL ANDIF a1^.next = %FFFF THEN
-      a1^.next := x9FB2[0].next
-      x9FB2[0].next := WORD a1
+    IF s <> NIL ANDIF s^.next = %FFFF THEN
+      s^.next := specs[0].next
+      specs[0].next := WORD s
     FI
-  END pEEF2
+  END freespec
 
-  pEF36 PROCEDURE (a1 PSPEC) RETURNS (r BYTE)
+  swant PROCEDURE (s PSPEC) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b0
-  END pEF36
+    r := s^.want
+  END swant
 
-  pEF60 PROCEDURE (a1 PSPEC) RETURNS (r BYTE)
+  ssize PROCEDURE (s PSPEC) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b1
-  END pEF60
+    r := s^.size
+  END ssize
 
-  pEF8C PROCEDURE (a1 PSPEC) RETURNS (r BYTE)
+  smin PROCEDURE (s PSPEC) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b2
-  END pEF8C
+    r := s^.min
+  END smin
 
-  pEFB8 PROCEDURE (a1 PSPEC) RETURNS (r BYTE)
+  sbyter PROCEDURE (s PSPEC) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b3
-  END pEFB8
+    r := s^.byter
+  END sbyter
 
-  pEFE4 PROCEDURE (a1 PSPEC) RETURNS (r BYTE)
+  snot0 PROCEDURE (s PSPEC) RETURNS (r BYTE)
   ENTRY
-    r := a1^.b4
-  END pEFE4
+    r := s^.not0
+  END snot0
 
-  pF010 PROCEDURE (a1 PSPEC, a2 WORD)
+  setsreg PROCEDURE (s PSPEC, reg WORD)
   ENTRY
-    a1^.w6 := a2
-  END pF010
+    s^.reg := reg
+  END setsreg
 
-  pF038 PROCEDURE (a1 PSPEC, a2 WORD)
+  setsoff PROCEDURE (s PSPEC, off WORD)
   ENTRY
-    a1^.w8 := a2
-  END pF038
+    s^.off := off
+  END setsoff
 
-  pF060 PROCEDURE (a1 PSPEC, a2 WORD)
+  setslen PROCEDURE (s PSPEC, len WORD)
   ENTRY
-    a1^.w10 := a2
-  END pF060
+    s^.len := len
+  END setslen
 
-  pF088 PROCEDURE (a1 PSPEC, a2 WORD)
+  setsbase PROCEDURE (s PSPEC, base WORD)
   ENTRY
-    a1^.w12 := a2
-  END pF088
+    s^.base := base
+  END setsbase
 
-  pF0B0 PROCEDURE (a1 PSPEC) RETURNS (r WORD)
+  sreg PROCEDURE (s PSPEC) RETURNS (r WORD)
   ENTRY
-    r := a1^.w6
-  END pF0B0
+    r := s^.reg
+  END sreg
 
-  pF0DC PROCEDURE (a1 PSPEC) RETURNS (r WORD)
+  soff PROCEDURE (s PSPEC) RETURNS (r WORD)
   ENTRY
-    r := a1^.w8
-  END pF0DC
+    r := s^.off
+  END soff
 
-  pF108 PROCEDURE (a1 PSPEC) RETURNS (r WORD)
+  slen PROCEDURE (s PSPEC) RETURNS (r WORD)
   ENTRY
-    r := a1^.w10
-  END pF108
+    r := s^.len
+  END slen
 
 INTERNAL
 
-  pF134 PROCEDURE (a1 PSPEC) RETURNS (r WORD)
+  sbase PROCEDURE (s PSPEC) RETURNS (r WORD)
   ENTRY
-    r := a1^.w12
-  END pF134
+    r := s^.base
+  END sbase
 
 GLOBAL
 
-  pF160 PROCEDURE
+  initdepth PROCEDURE
   ENTRY
-    xA200 := 0
-    xA1D8[0] := 0
-  END pF160
+    ndepth := 0
+    depths[0] := 0
+  END initdepth
 
-  pF178 PROCEDURE RETURNS (r WORD)
+  depth PROCEDURE RETURNS (r WORD)
   ENTRY
-    r := xA1D8[xA200]
-  END pF178
+    r := depths[ndepth]
+  END depth
 
-  pF1A8 PROCEDURE (a1 INTEGER)
+  adddepth PROCEDURE (n INTEGER)
   ENTRY
-    xA1D8[xA200] += WORD a1
-    IF INTEGER xA1D8[xA200] < 0 THEN p13F6(%B6) FI
-  END pF1A8
+    depths[ndepth] += WORD n
+    IF INTEGER depths[ndepth] < 0 THEN fatal(182) FI
+  END adddepth
 
-  pF1F2 PROCEDURE (a1 WORD)
+  addouter PROCEDURE (n WORD)
   ENTRY
-    xA1D8[xA200 - 1] += a1
-    IF INTEGER xA1D8[xA200 - 1] < 0 THEN p13F6(%B6) FI
-  END pF1F2
+    depths[ndepth - 1] += n
+    IF INTEGER depths[ndepth - 1] < 0 THEN fatal(182) FI
+  END addouter
 
-  pF240 PROCEDURE
+  pushdepth PROCEDURE
   ENTRY
-    IF xA200 < %13 THEN
-      xA200 += 1
-      xA1D8[xA200] := xA1D8[xA200 - 1]
+    IF ndepth < %13 THEN
+      ndepth += 1
+      depths[ndepth] := depths[ndepth - 1]
     ELSE
-      p13F6(%B4)
+      fatal(180)
     FI
-  END pF240
+  END pushdepth
 
-  pF28C PROCEDURE
+  popdepth PROCEDURE
   ENTRY
-    IF xA200 > 0 THEN
-      xA200 -= 1
+    IF ndepth > 0 THEN
+      ndepth -= 1
     ELSE
-      p13F6(%B5)
+      fatal(181)
     FI
-  END pF28C
+  END popdepth
 
 END spec

@@ -1,118 +1,133 @@
-! ObjectCode.p: /usr/lib/plzcg3 0x67ec..0x6a52 (PLZ/SYS), its data 0x70c6..0x7128. !
+! ObjectCode.p: /usr/lib/plzcg3 0x67ec..0x6a52 (PLZ/SYS), its data 0x70c6..0x7128: words and addresses into the object
+  file !
 
 objectcode MODULE
 
+CONSTANT
+  RBYTE := %20
+  RWORD := %21
+  REXT := %23
+  RREL := %25
+  ISTMS := %33
+  ILDMS := %34
+  RADDR := %42
+  ROFFS := %45
+  RSHORT := %48
+  RSEGOF := %4A
+
 EXTERNAL
-  p0B46 PROCEDURE (BYTE)
-  p0B92 PROCEDURE (WORD)
-  p6782 PROCEDURE
-  x03B2 BYTE
-  x715C ARRAY [46 BYTE]
+  putob PROCEDURE (BYTE)
+  putow PROCEDURE (WORD)
+  flushwords PROCEDURE
+  segment BYTE
+  opcount ARRAY [46 BYTE]
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ObjectCode.p%T1.1 11/05/81 12:43:39 - 87wega3.2c.%00'
 
 GLOBAL
-  x70FC ARRAY [21 WORD]
-  x7126 WORD
+  words ARRAY [21 WORD]  ! the words of code not written yet !
+  nwords WORD
 
 GLOBAL
 
-  p67EC PROCEDURE
+  initwords PROCEDURE
   ENTRY
-    x7126 := 0
-  END p67EC
+    nwords := 0
+  END initwords
 
-  p67FE PROCEDURE (a1 WORD)
+  putcw PROCEDURE (w WORD)
   ENTRY
-    IF %14 + 1 = x7126 THEN p6782 FI
-    x70FC[x7126] := a1
-    x7126 += 1
-  END p67FE
+    IF %14 + 1 = nwords THEN flushwords FI
+    words[nwords] := w
+    nwords += 1
+  END putcw
 
 INTERNAL
 
-  p683C PROCEDURE (a1 BYTE)
+  putcb PROCEDURE (b BYTE)
   ENTRY
-    p6782
-    p0B46(%20)
-    p0B46(a1)
-  END p683C
+    flushwords
+    putob(RBYTE)
+    putob(b)
+  END putcb
 
-  p685E PROCEDURE (a1 WORD, a2 WORD, a3 BYTE, a4 BYTE)
+  putseg PROCEDURE (val WORD, off WORD, sect BYTE, short BYTE)
   ENTRY
-    IF x03B2 = 1 THEN
-      IF a4 = 1 THEN p0B46(%48) FI
-      p0B46(%4A)
-      p0B46(%25)
-      p0B46(a3)
-      p0B92(0)
-      IF a4 = 1 THEN
-        p0B46(%20)
-        p0B46(BYTE (a1 + a2))
+    IF segment = 1 THEN
+      IF short = 1 THEN putob(RSHORT) FI
+      putob(RSEGOF)
+      putob(RREL)
+      putob(sect)
+      putow(0)
+      IF short = 1 THEN
+        putob(RBYTE)
+        putob(BYTE (val + off))
       ELSE
-        p0B46(%21)
-        p0B92(a1 + a2)
+        putob(RWORD)
+        putow(val + off)
       FI
     ELSE
-      p0B46(%21)
-      p0B92(a1 + a2)
+      putob(RWORD)
+      putow(val + off)
     FI
-  END p685E
+  END putseg
 
 GLOBAL
 
-  p6904 PROCEDURE (a1 WORD, a2 WORD, a3 BYTE)
+  ! An address in a section: 0 code, 1 data, 2 the frame of the procedure (a constant). !
+  putadr PROCEDURE (val WORD, off WORD, sect BYTE)
   ENTRY
-    p6782
-    IF a3 = 2 THEN
-      p685E(a1, a2, a3, 0)
+    flushwords
+    IF sect = 2 THEN
+      putseg(val, off, sect, 0)
     ELSE
-      IF a1 <> 0 THEN
-        p0B46(%45)
-        p0B92(a1)
+      IF val <> 0 THEN
+        putob(ROFFS)
+        putow(val)
       FI
-      IF x03B2 = 1 THEN
-        p0B46(%25)
-        p0B46(a3)
+      IF segment = 1 THEN
+        putob(RREL)
+        putob(sect)
       ELSE
-        p0B46(%42)
-        p0B46(a3)
-        p0B46(%21)
+        putob(RADDR)
+        putob(sect)
+        putob(RWORD)
       FI
-      p0B92(a2)
+      putow(off)
     FI
-  END p6904
+  END putadr
 
-  p6988 PROCEDURE (a1 WORD, a2 WORD, a3 BYTE)
+  ! A short segmented address. !
+  putsadr PROCEDURE (val WORD, off WORD, sect BYTE)
   ENTRY
-    p6782
-    IF a3 = 2 THEN
-      p685E(a1, a2, a3, 1)
+    flushwords
+    IF sect = 2 THEN
+      putseg(val, off, sect, 1)
     ELSE
-      IF x03B2 = 1 THEN p0B46(%48) FI
-      p6904(a1, a2, a3)
+      IF segment = 1 THEN putob(RSHORT) FI
+      putadr(val, off, sect)
     FI
-  END p6988
+  END putsadr
 
-  p69DC PROCEDURE (a1 WORD, a2 WORD)
+  putext PROCEDURE (val WORD, num WORD)
   ENTRY
-    p6782
-    IF a1 <> 0 THEN
-      p0B46(%45)
-      p0B92(a1)
+    flushwords
+    IF val <> 0 THEN
+      putob(ROFFS)
+      putow(val)
     FI
-    p0B46(%23)
-    p0B92(a2)
-  END p69DC
+    putob(REXT)
+    putow(num)
+  END putext
 
-  p6A18 PROCEDURE (a1 BYTE) RETURNS (r BYTE)
+  opnds PROCEDURE (op BYTE) RETURNS (n BYTE)
   ENTRY
-    IF a1 = %33 ORIF a1 = %34 THEN
-      r := 3
+    IF op = ISTMS ORIF op = ILDMS THEN
+      n := 3
     ELSE
-      r := x715C[a1]
+      n := opcount[op]
     FI
-  END p6A18
+  END opnds
 
 END objectcode

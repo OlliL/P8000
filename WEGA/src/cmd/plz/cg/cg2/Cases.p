@@ -1,108 +1,120 @@
-! Cases.p: /usr/lib/plzcg2 0x3bf6..0x3e3e (PLZ/SYS), its data 0x6362..0x639e. !
+! Cases.p: /usr/lib/plzcg2 0x3bf6..0x3e3e (PLZ/SYS), its data 0x6362..0x639e: CASE !
 
 cases MODULE
 
+CONSTANT
+  SNONE := 0
+  WREG := 0
+  SBYTE := 1
+  MREG := 2
+  MIR := 3
+  SWORD := 3
+  SLONG := 7
+  ISJP := %27
+  ICASE := %28
+
 TYPE
   PDESC ^DESC
-  DESC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE w4 WORD w6 WORD w8 WORD b10 BYTE w12 WORD next WORD]
+  DESC RECORD [mem BYTE mode BYTE size BYTE tag BYTE off WORD base WORD reg WORD atag BYTE val WORD next WORD]
   PSPEC ^SPEC
-  SPEC RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE w6 WORD w8 WORD w10 WORD w12 WORD next WORD]
+  SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
   PNODE ^NODE
-  NODE RECORD [b0 BYTE b1 BYTE b2 BYTE b3 BYTE b4 BYTE b5 BYTE w6 WORD w8 WORD w10 WORD w12 WORD b14 BYTE w16 WORD b18 BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
+  NODE RECORD [op BYTE sub BYTE size BYTE tag BYTE sign BYTE first BYTE val WORD val2 WORD reg WORD off WORD depth BYTE len WORD flags BYTE nsons BYTE parent PNODE sons ARRAY [10 PNODE]]
 
 EXTERNAL
-  p0A68 PROCEDURE (BYTE)
-  p0AB0 PROCEDURE (WORD)
-  p13F6 PROCEDURE (BYTE)
-  p2D52 PROCEDURE (BYTE BYTE PDESC PDESC)
-  p2DC6 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
-  p569E PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
-  p5ECE PROCEDURE (PDESC WORD)
-  p5EFE PROCEDURE (PDESC WORD)
-  p5F8E PROCEDURE (PDESC WORD)
-  p6130 PROCEDURE (BYTE BYTE) RETURNS (PDESC)
-  p61CA PROCEDURE (PDESC)
-  p6F2E PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
-  pDFAC PROCEDURE
-  pE044 PROCEDURE
-  pE260 PROCEDURE (BYTE BYTE BYTE) RETURNS (WORD)
-  pE3A6 PROCEDURE (WORD BYTE)
-  pEE1A PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
-  pEEF2 PROCEDURE (PSPEC)
-  pF356 PROCEDURE RETURNS (BYTE)
-  pF4EA PROCEDURE RETURNS (WORD)
-  pF6C8 PROCEDURE (PNODE) RETURNS (BYTE)
-  pF778 PROCEDURE (PNODE) RETURNS (WORD)
-  pF7D0 PROCEDURE (PNODE BYTE) RETURNS (PNODE)
-  x03B3 BYTE
-  d66B2 DESC
-  d67B2 DESC
+  puttb PROCEDURE (BYTE)
+  puttw PROCEDURE (WORD)
+  fatal PROCEDURE (BYTE)
+  gen2 PROCEDURE (BYTE BYTE PDESC PDESC)
+  gen4 PROCEDURE (BYTE BYTE PDESC PDESC PDESC PDESC)
+  coerce PROCEDURE (PDESC PSPEC) RETURNS (PDESC)
+  setreg PROCEDURE (PDESC WORD)
+  setbase PROCEDURE (PDESC WORD)
+  setval PROCEDURE (PDESC WORD)
+  newdesc PROCEDURE (BYTE BYTE) RETURNS (PDESC)
+  freedesc PROCEDURE (PDESC)
+  eval PROCEDURE (PNODE PSPEC) RETURNS (PDESC)
+  pushregs PROCEDURE
+  popregs PROCEDURE
+  findreg PROCEDURE (BYTE BYTE BYTE) RETURNS (WORD)
+  usereg PROCEDURE (WORD BYTE)
+  newspec PROCEDURE (BYTE BYTE BYTE BYTE BYTE) RETURNS (PSPEC)
+  freespec PROCEDURE (PSPEC)
+  zcbyte PROCEDURE RETURNS (BYTE)
+  zcpos PROCEDURE RETURNS (WORD)
+  nodesize PROCEDURE (PNODE) RETURNS (BYTE)
+  nodeval PROCEDURE (PNODE) RETURNS (WORD)
+  son PROCEDURE (PNODE BYTE) RETURNS (PNODE)
+  adrsize BYTE
+  dconst DESC
+  dlabel DESC
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]Cases.p%T1.1 11/05/81 12:06:03 - 87wega3.2c.%00'
 
 GLOBAL
 
-  p3BF6 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  ! The table copied: values and addresses. !
+  casetab PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
-    v2 WORD
-    v3 BYTE
+    n WORD
+    adr WORD
+    size BYTE
   ENTRY
-    v3 := pF6C8(a1)
-    v1 := pF778(a1)
-    p5F8E(#d66B2, v1)
-    p2D52(%28, v3, #d66B2, NIL)
+    size := nodesize(p)
+    n := nodeval(p)
+    setval(#dconst, n)
+    gen2(ICASE, size, #dconst, NIL)
     DO
-      IF v1 = 0 THEN EXIT FI
-      IF v3
-      CASE 1 THEN
-        p0A68(pF356)
-      CASE 3 THEN
-        p0A68(pF356)
-        p0A68(pF356)
-      CASE 7 THEN
-        p0A68(pF356)
-        p0A68(pF356)
-        p0A68(pF356)
-        p0A68(pF356)
+      IF n = 0 THEN EXIT FI
+      IF size
+      CASE SBYTE THEN
+        puttb(zcbyte)
+      CASE SWORD THEN
+        puttb(zcbyte)
+        puttb(zcbyte)
+      CASE SLONG THEN
+        puttb(zcbyte)
+        puttb(zcbyte)
+        puttb(zcbyte)
+        puttb(zcbyte)
       FI
-      v2 := WORD pF356 * %0100
-      v2 += WORD pF356
-      p0AB0(pF4EA + v2)
-      v1 -= 1
+      adr := WORD zcbyte * %0100
+      adr += WORD zcbyte
+      puttw(zcpos + adr)
+      n -= 1
     OD
-  END p3BF6
+  END casetab
 
-  p3CF8 PROCEDURE (a1 PNODE, a2 PSPEC) RETURNS (r PDESC)
+  casejump PROCEDURE (p PNODE, s PSPEC) RETURNS (r PDESC)
   LOCAL
-    v1 WORD
-    v2 PSPEC
-    v3 PDESC
-    v4 PDESC
+    reg WORD
+    s1 PSPEC
+    o2 PDESC
+    o3 PDESC
   ENTRY
-    v2 := pEE1A(0, pF6C8(a1), 0, 0, 0)
-    pDFAC
-    r := p6F2E(pF7D0(a1, 0), v2)
-    pE044
-    r := p569E(r, v2)
-    v1 := pE260(x03B3, 0, 1)
-    IF v1 = 0 THEN p13F6(%2B) FI
-    pE3A6(v1, 0)
-    v3 := p6130(3, x03B3)
-    p5EFE(v3, v1)
-    v1 := pE260(3, 0, 0)
-    IF v1 = 0 THEN p13F6(%2B) FI
-    pE3A6(v1, 0)
-    v4 := p6130(2, 3)
-    p5ECE(v4, v1)
-    p5F8E(#d67B2, pF778(a1))
-    p2DC6(%27, pF6C8(a1), r, v3, v4, #d67B2)
-    pEEF2(v2)
-    p61CA(r)
-    p61CA(v3)
-    p61CA(v4)
+    s1 := newspec(WREG, nodesize(p), SNONE, 0, 0)
+    pushregs
+    r := eval(son(p, 0), s1)
+    popregs
+    r := coerce(r, s1)
+    reg := findreg(adrsize, 0, 1)
+    IF reg = 0 THEN fatal(43) FI
+    usereg(reg, 0)
+    o2 := newdesc(MIR, adrsize)
+    setbase(o2, reg)
+    reg := findreg(SWORD, 0, 0)
+    IF reg = 0 THEN fatal(43) FI
+    usereg(reg, 0)
+    o3 := newdesc(MREG, SWORD)
+    setreg(o3, reg)
+    setval(#dlabel, nodeval(p))
+    gen4(ISJP, nodesize(p), r, o2, o3, #dlabel)
+    freespec(s1)
+    freedesc(r)
+    freedesc(o2)
+    freedesc(o3)
     r := NIL
-  END p3CF8
+  END casejump
 
 END cases

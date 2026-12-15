@@ -1,104 +1,116 @@
-! ZcodeFilte.p: /usr/lib/plzcg2 0xf356..0xf4d2 (PLZ/SYS), its data 0xa23a..0xa2a6. !
+! ZcodeFilte.p: /usr/lib/plzcg2 0xf356..0xf4d2 (PLZ/SYS), its data 0xa23a..0xa2a6: the bytes of the Z code without the
+  records around them !
 
 zcodefilte MODULE
 
+CONSTANT
+  EINSTR := 0
+  EEND := 3
+  RENTER := 3
+  ESTMT := %0C
+  RMOD := %0C
+  EPARMS := %20
+  RBYTE := %20
+  RNREP := %41
+
 EXTERNAL
-  p095C PROCEDURE RETURNS (BYTE)
-  p13F6 PROCEDURE (BYTE)
+  getzb PROCEDURE RETURNS (BYTE)
+  fatal PROCEDURE (BYTE)
 
 INTERNAL
   sccsid ARRAY [* BYTE] := '@[$]ZcodeFilte.p%T1.1 11/05/81 12:35:18 - 87wega3.2c.%00'
 
 GLOBAL
-  xA26F BYTE
+  zleft BYTE  ! the bytes left in the record RNREP !
 
 INTERNAL
-  xA270 BYTE
+  ztype BYTE
 
 GLOBAL
-  xA272 WORD
+  zcount WORD  ! the place in the Z code !
 
 GLOBAL
 
-  pF356 PROCEDURE RETURNS (r BYTE)
+  zcbyte PROCEDURE RETURNS (b BYTE)
   ENTRY
-    IF xA26F > 0 THEN
-      r := p095C
-      xA272 += 1
-      xA26F -= 1
+    IF zleft > 0 THEN
+      b := getzb
+      zcount += 1
+      zleft -= 1
     ELSE
       DO
-        IF p095C
+        IF getzb
         CASE 0 THEN
-        CASE 3 THEN
-          p13F6(%C3)
-        CASE %41 THEN
-          xA26F := p095C
-          xA270 := p095C
-          IF xA26F <> 0 THEN
-            r := p095C
-            xA272 += 1
-            xA26F -= 1
+        CASE RENTER THEN
+          fatal(195)
+        CASE RNREP THEN
+          zleft := getzb
+          ztype := getzb
+          IF zleft <> 0 THEN
+            b := getzb
+            zcount += 1
+            zleft -= 1
             EXIT
           FI
-        CASE %20 THEN
-          r := p095C
-          xA272 += 1
+        CASE RBYTE THEN
+          b := getzb
+          zcount += 1
           EXIT
         ELSE
-          p13F6(%C4)
+          fatal(196)
         FI
       OD
     FI
-  END pF356
+  END zcbyte
 
-  pF3E8 PROCEDURE RETURNS (r1 BYTE, r2 BYTE, r3 BYTE)
+  ! kind: a byte of the Z code or another record. !
+  zcnext PROCEDURE RETURNS (kind BYTE, b BYTE, n BYTE)
   ENTRY
-    r1 := 0
-    IF xA26F > 0 THEN
-      r2 := p095C
-      xA272 += 1
-      xA26F -= 1
+    kind := EINSTR
+    IF zleft > 0 THEN
+      b := getzb
+      zcount += 1
+      zleft -= 1
     ELSE
       DO
-        IF p095C
+        IF getzb
         CASE 0 THEN
-        CASE 3 THEN
-          r1 := 3
+        CASE RENTER THEN
+          kind := EEND
           EXIT
-        CASE %41 THEN
-          xA26F := p095C
-          xA270 := p095C
-          IF xA26F <> 0 THEN
-            r2 := p095C
-            xA272 += 1
-            xA26F -= 1
+        CASE RNREP THEN
+          zleft := getzb
+          ztype := getzb
+          IF zleft <> 0 THEN
+            b := getzb
+            zcount += 1
+            zleft -= 1
             EXIT
           FI
-        CASE %20 THEN
-          r2 := p095C
-          xA272 += 1
+        CASE RBYTE THEN
+          b := getzb
+          zcount += 1
           EXIT
-        CASE %0C THEN
-          IF p095C
+        CASE RMOD THEN
+          IF getzb
           CASE 0 THEN
-          CASE 1 3 THEN
-            r1 := %0C
-            r2 := p095C
+          CASE 1 RENTER THEN
+            kind := ESTMT
+            b := getzb
             EXIT
           CASE 2 THEN
-            r1 := %20
-            r2 := p095C
-            r3 := p095C
+            kind := EPARMS
+            b := getzb
+            n := getzb
             EXIT
           ELSE
-            p13F6(%C6)
+            fatal(198)
           FI
         ELSE
-          p13F6(%C5)
+          fatal(197)
         FI
       OD
     FI
-  END pF3E8
+  END zcnext
 
 END zcodefilte
