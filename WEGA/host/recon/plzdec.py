@@ -4,7 +4,7 @@
     plzdec.py SYM [-p ADDR ...] [-m MODULE ...] [-w DIR] [-c] [-u] [-v]
 
 SYM: the symbol file of a program (lines, # starts a comment):
-    program FILE                        the program below the root (usr/bin/plzsys)
+    program FILE [DFILE]                the program below the root (usr/bin/plzsys); DFILE: its data file (usr/lib/plzcg2d)
     mod NAME CLO CHI DLO DHI [SLO]      a module: its code and its data (hex), SLO the start of its string constants and CASE tables
     asm CLO CHI                         code that is not PLZ/SYS
     const NAME VALUE                    a constant (printed in every module that uses its name)
@@ -13,7 +13,7 @@ SYM: the symbol file of a program (lines, # starts a comment):
     proc ADDR NAME [(p T, p T)] [(r T)] a procedure; without the lists they are read off the code
     loc PADDR OFF NAME [TYPE]           a frame variable of the procedure at PADDR (OFF as FFF0)
     note ADDR TEXT                      the comment before the procedure
--p: the procedures at ADDR; -m: the module (default: all); -w: write the modules into DIR; -c: compile them (plz of the
+-p: the procedures at ADDR; -m: the module (default: all); -w: write the modules into DIR; -b: what the module bounds may be; -c: compile them (plz of the
 tree under the emulator) and compare with the original, the relocations resolved with SYM; -u: list what is open.
 """
 import os
@@ -56,6 +56,8 @@ def C(v, sz=2):
 
 
 class Call:
+    res = None          # the results by the heading of the caller (extp)
+
     def __init__(self, addr, args, pc):
         self.addr, self.args, self.pc = addr, args, pc
 
@@ -84,6 +86,7 @@ class Sym:
             k = w[0]
             if k == 'program':
                 self.program = w[1]
+                self.dprogram = w[2] if len(w) > 2 else w[1]
             elif k == 'mod':
                 self.mods.append(dict(name=w[1], clo=int(w[2], 16), chi=int(w[3], 16), dlo=int(w[4], 16), dhi=int(w[5], 16),
                                       slo=int(w[6], 16) if len(w) > 6 else None))
@@ -306,9 +309,8 @@ class Sym:
 class Prog:
     def __init__(self, fn):
         self.sym = s = Sym(fn)
-        self.img = SOut(open(os.path.join(paths.WEGA_ROOT, s.program), 'rb').read())
-        c = self.img.segs[0]['code']
-        self.code, self.data = bytes(self.img.image[:c]), bytes(self.img.image[c:])
+        self.code = self.parts(s.program)[0]
+        self.data = self.parts(s.dprogram)[1]
         self.ins, self.at = [], {}
         buf, pc = z8k.Buf(self.code, 0), 0
         while pc + 2 <= len(self.code):
@@ -357,6 +359,11 @@ class Prog:
             else:
                 print('v %04x %s: no variable' % (a, n))
         self.semprop()
+
+    def parts(self, f):
+        a = SOut(open(os.path.join(paths.WEGA_ROOT, f), 'rb').read())
+        c = a.segs[0]['code']
+        return bytes(a.image[:c]), bytes(a.image[c:])
 
     def order(self):
         return [self.procs[a] for a in sorted(self.procs) if isinstance(self.procs[a], Proc)]
@@ -627,7 +634,7 @@ class Prog:
             if a.op == 'ga' and a.a[0] in self.vars:
                 return ('g', a.a[0])
         if e.op == 'call':
-            q = self.procs.get(e.a[0].addr)
+            q = self.procs.get(e.a[0].addr) if e.a[0].res is None else None
             if isinstance(q, Proc) and e.a[1] < len(q.results):
                 return ('f', q.addr, q.results[e.a[1]][0])
         return None
@@ -666,6 +673,8 @@ class Prog:
             if k:
                 return self.ty.get(k)
             q = self.procs.get(e.a[0].addr)
+            if e.a[0].res is not None:
+                return self.sym.canon(e.a[0].res[e.a[1]][1])
             if isinstance(q, Asm) and q.res and e.a[1] < len(q.res):
                 return q.res[e.a[1]][1]
             return None
@@ -728,6 +737,9 @@ class Prog:
             b, o, x = self.split(l)
             if r.op == 'c':
                 return b, o + r.a[0], x
+            while r.op in '+-' and len(r.a) > 1 and r.a[1].op == 'c' and self.scaled(r.a[0]):
+                o += r.a[1].a[0] if r.op == '+' else -r.a[1].a[0]
+                r = r.a[0]
             return b, o, x + self.terms(r)
         if a.op == '-' and a.a[1].op == 'c':
             b, o, x = self.split(a.a[0])
@@ -1114,13 +1126,19 @@ class Proc:
         if n in self.L:
             return self.L[n]
         if n in self.W and n + 1 in self.W:
-            h, l = self.W[n], self.W[n + 1]
+            return self.pair(self.W[n], self.W[n + 1])
+        raise Bad('%04x: rr%d not known' % (self.pc, n))
+
+    def pair(self, h, l):
+            if h.op == 'lw' and l.op == 'lw' and h.a[0] is l.a[0] and h.a[1] == 0 and l.a[1] == 1:
+                return h.a[0]
+            if h.op == l.op and h.op in '&|^' and h.sz == 2:    # a logical operation, word by word
+                return E(h.op, (self.pair(h.a[0], l.a[0]), self.pair(h.a[1], l.a[1])), 4)
             if h.op == 'c' and l.op == 'c':
                 return C(h.a[0] << 16 | l.a[0], 4)
             if h.op == 'c' and h.a[0] == 0:
                 return E('zx', (l,), 4)
             return E('mk', (h, l), 4)
-        raise Bad('%04x: rr%d not known' % (self.pc, n))
 
     def setw(self, n, e):
         self.L.pop(n & ~1, None)
@@ -1462,8 +1480,12 @@ class Proc:
             self.B.pop(n, None)
             self.B.pop(n + 8, None)
             self.L.pop(n, None)
+        m = g.mod(self.addr)
+        xh = g.sym.extp.get((m and m['name'], addr)) if isinstance(q, Proc) else None
+        if xh:
+            node.res = xh[1]
         if self.used(k + 1):
-            res = q.resreg if isinstance(q, Proc) else self.asmres(q)
+            res = self.asmres(q, xh[1]) if xh else q.resreg if isinstance(q, Proc) else self.asmres(q)
             for j, (off, sz, r) in enumerate(res):
                 m = re.match(r'(r|rl|rh|rr)(\d+)$', r)
                 n = int(m.group(2))
@@ -1492,9 +1514,9 @@ class Proc:
             q._ns = mx
         return q._ns
 
-    def asmres(self, q):
+    def asmres(self, q, res=None):
         r = []
-        for k, (n, t) in enumerate(q.res):
+        for k, (n, t) in enumerate(res if res is not None else q.res):
             sz = self.g.sym.size(t)
             r.append((0, sz, {1: 'rl', 2: 'r', 4: 'rr'}[sz] + str(2 + k)))
         return r
@@ -2311,7 +2333,9 @@ class Proc:
         self.st(self.merge(self.stmts), 2)
         return self.lines
 
-    def resn(self, q):
+    def resn(self, q, n):
+        if n.res is not None:
+            return len(n.res)
         return len(q.res) if isinstance(q, Asm) else len(q.resreg)
 
     def merge(self, l):
@@ -2320,7 +2344,7 @@ class Proc:
         k = 0
         while k < len(l):
             s = l[k]
-            if s[0] == 'asg' and s[3].op == 'call' and self.resn(self.g.procs[s[3].a[0].addr]) > 1:
+            if s[0] == 'asg' and s[3].op == 'call' and self.resn(self.g.procs[s[3].a[0].addr], s[3].a[0]) > 1:
                 n = s[3].a[0]
                 grp = [s]
                 while k + 1 < len(l) and l[k + 1][0] == 'asg' and l[k + 1][3].op == 'call' and l[k + 1][3].a[0] is n:
@@ -2451,6 +2475,10 @@ class Proc:
         t = g.typeof(m, self) or {1: 'BYTE', 2: 'WORD', 4: 'LONG'}[sz]
         if v.op in ('+', '-') and not self.isptr(t):
             x, y = v.a
+            if v.f == 'inc' and x.eq(m) and a.op in ('ga', 'fa'):
+                # ld r,v; inc r; ld v,r: v += 1 would be inc v,#1
+                self.w(ind, '%s := %s' % (lv, self.txt(v, t, 0, g.semof(m, self))))
+                return
             # v += e: e first, then the variable from memory; the address of v computed once
             if v.op == '+' and y.eq(m) and not x.eq(m) and x.op != 'c':
                 self.w(ind, '%s += %s' % (lv, self.txt(x, t)))
@@ -2464,6 +2492,12 @@ class Proc:
         sp = self.g.sym.procs.get(self.addr)
         s = '%s PROCEDURE' % self.pname(self)
         sy = self.g.sym
+        x = sy.extp.get((self.g.cur, self.addr)) if ext else None
+        if x:
+            for k, l in (('', x[0]), (' RETURNS', x[1])):
+                if l:
+                    s += k + ' (' + ' '.join(sy.tname(sy.canon(t), self.used_t) for n, t in l) + ')'
+            return s
         if self.params:
             if ext:
                 s += ' (' + ' '.join(sy.tname(self.ftype(o), self.used_t) for o, x in self.params) + ')'
@@ -2734,8 +2768,9 @@ class Mod:
         if b[0] == 'arr':
             if sy.base(b[2]) == 'BYTE':
                 raw = d[a:a + b[1]]
-                if all(32 <= c < 127 or c == 13 or c == 0 and k == len(raw) - 1 for k, c in enumerate(raw)) and 2 < len(raw) < 110 \
-                        and raw.strip(b'\0\r'):
+                z = len(raw.rstrip(b'\0'))
+                if all(32 <= c < 127 or c in (9, 13) or c == 0 and k >= z for k, c in enumerate(raw)) and 2 < len(raw) < 110 \
+                        and len(raw) - z < 3 and raw.strip(b'\0\r\t'):
                     return qstr(raw)
                 if g.sem.get(('g', a)) == 'CHAR' or len(raw) == 2 and all(32 < c < 127 for c in raw):
                     return '[' + ' '.join("'%c'" % c if 32 <= c < 127 and c not in (37, 39) else num(c) for c in raw) + ']'
@@ -2768,7 +2803,7 @@ def blist(raw):
 
 
 def qstr(raw):
-    return "'" + ''.join({39: '%Q', 37: '%P', 9: '%T', 13: '%R'}.get(c) or (chr(c) if 32 <= c < 127 else '%%%02X' % c) for c in raw) + "'"
+    return "'" + ''.join({39: '%Q', 37: '%%', 9: '%T', 13: '%R'}.get(c) or (chr(c) if 32 <= c < 127 else '%%%02X' % c) for c in raw) + "'"
 
 
 # ---------------------------------------------------------------- compile and compare
@@ -2891,6 +2926,39 @@ def report(g, m, code, data, show):
     return False
 
 
+def bounds(g):
+    """the module bounds: what the data and the calls allow (a procedure is called only behind its definition)"""
+    own, calls = {}, set()
+    for a, p in ((p.addr, p) for p in g.order()):
+        own[a] = set()
+        for k in range(p.lo, p.hi + 1):
+            i = p.ins[k]
+            if i.mn == 'call' and i.ops[0].kind == 'da' and isinstance(g.procs.get(i.ops[0].a[1]), Proc):
+                calls.add((a, i.ops[0].a[1]))
+            if i.mn in ('cpir', 'cpirb'):
+                m = g.mod(p.ins[k - 2].ops[1].a[1], 'd')
+                if m:
+                    own[a].add(m['name'])
+    ms = [m for m in g.sym.mods if m['chi'] > m['clo']]
+    al = sorted(own)
+    for x, y in zip(ms, ms[1:]):
+        if x['chi'] != y['clo']:
+            continue
+        lo = max([a for a in al if x['name'] in own[a]] + [x['clo']])
+        hi = min([a for a in al if y['name'] in own[a]] + [y['chi']])
+        # calls forward inside x or y
+        bad = [(a, b) for a, b in calls if a < b and any(m['clo'] <= a < m['chi'] and m['clo'] <= b < m['chi'] for m in (x, y))]
+        fw = [(a, b) for a, b in calls if a < b and x['clo'] <= a and b < y['chi']]
+        up = min([b for a, b in fw if a < x['chi'] or a < hi and b <= hi] + [hi])
+        dn = max([a for a, b in fw if b >= y['clo']] + [lo])
+        print('%-10s %-10s at %04x, possible (%04x .. %04x]%s' % (x['name'], y['name'], x['chi'], dn, up,
+              ' FORWARD ' + ' '.join('%04x>%04x' % z for z in sorted(bad)) if bad else ''))
+    for n, m in ((m['name'], m) for m in ms):
+        t = [a for a in al if m['clo'] <= a < m['chi'] and own[a] - {n}]
+        if t:
+            print('%s: CASE tables of another module: %s' % (n, ' '.join('%04x' % a for a in t)))
+
+
 def main():
     a = sys.argv[1:]
     if not a:
@@ -2911,6 +2979,8 @@ def main():
             comp = True
         elif x == '-u':
             openl = True
+        elif x == '-b':
+            return bounds(g)
         elif x == '-v':
             show = 40
     if ps:

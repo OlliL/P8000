@@ -1,0 +1,62 @@
+! sysinter.p: /usr/bin/plzcg 0x1b32..0x1be4 (PLZ/SYS), its data 0x10e2..0x5f36. !
+
+sysinter MODULE
+
+TYPE
+  PB ^BYTE
+
+EXTERNAL
+  Exit PROCEDURE (WORD)
+
+INTERNAL
+  sccsid ARRAY [* BYTE] := '@[$]sysinter.p%T1.1 11/05/81 11:45:33 - 87wega3.2c.%00'
+  x1115 ARRAY [20001 BYTE]
+
+INTERNAL
+
+  p1B32 PROCEDURE
+  ENTRY
+    Exit(1)
+  END p1B32
+
+GLOBAL
+
+  p1B44 PROCEDURE
+  ENTRY
+    p1B32
+  END p1B44
+
+  p1B54 PROCEDURE
+  ENTRY
+  END p1B54
+
+INTERNAL
+
+  p1B60 PROCEDURE RETURNS (r BYTE)
+  ENTRY
+    r := %80
+  END p1B60
+
+  p1B78 PROCEDURE RETURNS (r BYTE)
+  ENTRY
+    r := %80
+  END p1B78
+
+  p1B90 PROCEDURE RETURNS (r BYTE)
+  ENTRY
+    r := %80
+  END p1B90
+
+GLOBAL
+
+  p1BA8 PROCEDURE RETURNS (r1 PB, r2 WORD)
+  ENTRY
+    r1 := #x1115[0]
+    r2 := %4E20
+  END p1BA8
+
+  p1BD8 PROCEDURE
+  ENTRY
+  END p1BD8
+
+END sysinter

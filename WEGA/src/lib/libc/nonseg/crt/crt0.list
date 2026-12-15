@@ -262,6 +262,7 @@ dfilter	-			usr/bin/dfilter	old
 uimage	-			usr/bin/uimage	zilog
 plz	-			usr/bin/plz	zilog
 plzsys	-			usr/bin/plzsys	zilog
+plzcg	-			usr/bin/plzcg	zilog
 as	-			bin/as	zilog
 # segmented start-up code (scrt0.s.in): name, pad, revision, stamp, path, template, segment of _environ
 sld	......1981 87wega3.2.	3.2	10/27/83 00:05:16	bin/sld	scrt0	2
