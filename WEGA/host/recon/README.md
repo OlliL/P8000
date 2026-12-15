@@ -18,6 +18,7 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `odis.py NAME` / `odis.py LO HI` | disassemble the original code of a function (NAME: orig and size_orig in findings.json) |
 | `callcmp.py OLD NEW NM` | call-trace comparison of two emulator traces (the functions of findings.json) |
 | `plzdec.py SYM ...` | decompiler of the code of plzcg (increment 170): the PLZ/SYS modules of a program from its machine code and a symbol file (`plzdec.d/plzsys.sym`: module bounds, types, names, comments); `-c` compiles each module with the original tools and compares it, relocations resolved, with the original; `-w DIR` writes the sources |
+| `../tools/plz2c.py CONFIG DIR` | PLZ/SYS modules to C99 (increment 170, step 4.6): the first version of the port of plzsys and plzcg in host/PLZ; the configurations are in `plz2c.d/`. The port is worked on by hand since, so the output is not to be copied over it |
 | `plzcmp.py`, `plzinv.py`, `plzdata.py`, `plzcat.py` | PLZ programs: compared procedure by procedure, the inventory of the root, data as PLZ/ASM declarations, the code pattern catalogue (host/PLZ.md 7) |
 | `zcode.py` | instruction lists and the two normal forms (masked, strict) of the comparison |
 | `strictcmp.py [-m] [-v NAME]` | (`STRICT_CTX=n`: lines of context for -v) every function of our linked program against the original; strict: only code addresses masked (the authority; `-m` is the old masked form) |
