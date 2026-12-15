@@ -73,7 +73,35 @@ with the reason in `findings.json`.
 
 ## Steps
 
-1. The list: every note and every grep hit with program, function, form, the plain form; sorted by mechanism (address
-   arithmetic, operand order, registers, labels).
-2. Per mechanism: the plain form built with the current compilers; what differs, against the switches of OLDCC.md.
-3. A rule found: the switch, the witnesses made plain, the checks of "Done when".
+Planned with the owner 2026-12-15, not started. The aim of step 1 (owner): as equal to the base source as possible; a `diff`
+between the base and the WEGA source shows only the real differences (adaptation to the system, extended or changed
+function).
+
+1. [ ] The base of every source, and the differences to it.
+   - [ ] 1.0 Trial with five programs (m4, dd, eqn, csh, ls): 1.1 and 1.2 complete. Report: the number of differences per
+     outcome of 1.2, what the script did alone, what had to be read, the time. Then the owner decides on cost and benefit
+     before anything else is done.
+   - [ ] 1.1 The base: a script compares every source with all candidates, per function (a program can be mixed). Our sources
+     were mostly copied from System III and look like it for that reason: what counts are the places where the candidates
+     differ from each other and the bytes of the original decide. Recorded: the best fitting source with its release and path,
+     in a file of its own; `coverage.py` shows it as a column of `src/COVERAGE.md`.
+     Candidates that fit equally well (owner): System III, V7, BSD, Plexus, System V, in this order. Plexus stands behind
+     because it is a System III port of its own; the developers of ZEUS and Plexus had no exchange.
+   - [ ] 1.2 Every difference: the form of the base put back, built, compared.
+
+     | Result | Meaning |
+     |---|---|
+     | bytes equal | our change was not needed: the form of the base stays, also comments and layout |
+     | bytes differ, behaviour differs | a real change of WEGA (or of ZEUS before it): stays |
+     | bytes differ, behaviour equal | a suspect: on the list for 1.3 |
+
+   - [ ] 1.3 The rules for the suspects, by pattern over all programs: the order of the remedies as in "Evidence rules". A
+     programmer may have rewritten a line, too: a pattern in several programs is the sign of a compiler rule.
+   - First the programs; then the libraries and the kernel with the same script.
+2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
+   reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).
+   Groups seen 2026-12-15 (110 functions with S-ODD-FORM, the segmented copies not counted): a label no goto names, mostly
+   in front of the first statement (troff, m4, lp, cpp, col, dd, SEND); a cast against the folding of constants (fsdb, login, ps);
+   `x[i]-y[i & 0177777]` (eqn); byte offsets (gopt); unused locals for the frame (ld, passwd, whois, sed); goto skeletons
+   (codgen, cparse, cas, sld).
+3. Open: whether switches may be changed in 171 without asking each time; after how many attempts a form stays.
