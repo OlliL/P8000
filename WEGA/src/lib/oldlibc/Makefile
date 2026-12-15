@@ -186,7 +186,7 @@
 #              ex with v1 (_tolower multiply defined; 2026-12-04)
 #   libc-v19.a the libc of the PLZ programs (Zilog, 11/81 and 12/81; uimage, plz): only the members of their libc parts, as libc-v1.a
 #              but perror 0_3 behind cuexit and brk behind read (both programs; the place of an older member sbrk.o), and
-#              length 0_5 (i<=256).
+#              length 0_5 (i<=256); fakcu (an empty __cleanup for programs without stdio) behind perror, for plzsys.
 #   libc-v20.a the libc of /bin/as (Zilog, 05/82): libc-v19.a with length 0_2 (i<=512) and execve between creat and getpid
 #              (owner 2026-12-13: two libraries, as one archive holds one length).
 #              No other library takes them: brk moved in libc-v1.a breaks 66 of its users (checkall -b), every other
@@ -465,7 +465,7 @@ LIBv18 = rdwr/0_3.o fopen/0_1.o printf/0_3.o doprnt/0_7.o ../libc/build/nonseg/f
 # the programs of Zilog of 1981 (uimage, plz): the members their libc parts link, in the order of libc-v1.a but
 # perror 0_3 behind cuexit and brk behind read (the place of a member sbrk.o); length 0_5
 LIBv19 = putchar/0_1.o printf/0_3.o doprnt/0_3.o ../libc/build/nonseg/ffltioc.o flsbuf/0_2.o \
-	../libc/build/nonseg/data.o ../libc/build/nonseg/cuexit.o perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
+	../libc/build/nonseg/data.o ../libc/build/nonseg/cuexit.o perror/0_3.o ../libc/build/nonseg/fakcu.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
 	length/0_5.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o stty/0_1.o rindex/0_2.o strcmp/0_1.o strlen/0_2.o \
 	../libc/build/nonseg/access.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
 	../libc/build/nonseg/execv.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o \

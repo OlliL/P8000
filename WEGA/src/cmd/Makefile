@@ -68,7 +68,7 @@ SIMPLE=		mv rm rmdir write size strip ranlib sum pr cpio clist cat echo cmp chmo
 
 FILES=		getud putud bcmp bd dump dumpdir restor sync tar gld
 CLEANFILES=	sync.o ar.o  getud.o  putud.o  bcmp.o  bd.o
-SUBDIRS=	remote ps pstat csh sh adb doscopy BOOT0 pburn standalone verify copydisk format cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub fse plz plz/cg plz/uimage plz/asm units news queuer backend problems screen lex sed ctags awk comm.d zmenu
+SUBDIRS=	remote ps pstat csh sh adb doscopy BOOT0 pburn standalone verify copydisk format cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub fse plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu
 
 all: $(PROGS) $(FILES) $(SIMPLE) subdirs
 
@@ -105,7 +105,7 @@ shipped:
 		lex) X="LIBC=/lib/libc.a LIBY=/lib/liby.a" ;; \
 		awk) X="LIBC=/lib/libc.a LIBM=/lib/libm.a" ;; \
 		remote) X="LIBC_V14=" ;; \
-		plz|plz/uimage) X="LIBC=/lib/libc.a" ;; \
+		plz|plz/uimage|plz/sys) X="LIBC=/lib/libc.a" ;; \
 		plz/asm) X="LIBC=/lib/libc.a BSS=0x7000" ;; \
 		zmenu) X="LIBC=/lib/libc.a LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \
 		screen) X="LIBC=/lib/libc.a LIBSCREEN=/usr/lib/libscreen.a LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \

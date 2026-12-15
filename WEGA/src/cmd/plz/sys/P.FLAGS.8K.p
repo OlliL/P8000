@@ -1,0 +1,34 @@
+! P.FLAGS.8K.p: /usr/bin/plzsys 0x4cc6..0x4cde (PLZ/SYS), its data 0x6514..0x655c. !
+
+flags MODULE
+
+TYPE
+  PB ^BYTE
+
+INTERNAL
+  sccsid ARRAY [* BYTE] := '@[$]P.FLAGS.8K.p%T1.1 11/05/81 10:36:51 - 87wega3.2c.%00'
+  x6549 ARRAY [* BYTE] := 'U8000NS'
+
+GLOBAL
+  x6550 PB := #x6549[0]
+  x6552 WORD := 7
+  x6554 BYTE := 2
+  x6555 BYTE := 2
+  x6556 BYTE
+  x6557 BYTE
+  x6558 BYTE := 1
+  x6559 BYTE := 1
+  x655A BYTE
+  x655B BYTE
+
+GLOBAL
+
+  p4CC6 PROCEDURE
+  ENTRY
+  END p4CC6
+
+  p4CD2 PROCEDURE
+  ENTRY
+  END p4CD2
+
+END flags

@@ -1,0 +1,24 @@
+! P.LASTMOD.p: /usr/bin/plzsys 0x59a2..0x59a2 (PLZ/SYS), its data 0x7184..0x760c. !
+
+lastmod MODULE
+
+TYPE
+  PB ^BYTE
+
+INTERNAL
+  sccsid ARRAY [* BYTE] := '@[$]P.LASTMOD.p%T1.1 11/05/81 10:37:56 - 87wega3.2c.%00'
+  y71B8 ARRAY [2 BYTE]
+
+GLOBAL
+  x71BA PB
+  x71BC PB
+  x71BE ARRAY [99 BYTE]
+
+INTERNAL
+  x7221 BYTE
+
+GLOBAL
+  x7222 ARRAY [1000 BYTE]
+  x760A BYTE
+
+END lastmod

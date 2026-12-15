@@ -17,6 +17,8 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `findings.py PROG` | `findings.json`: `compiler`, `measured_at`, per function `file`, `orig`, `size_orig`, `status` from strictcmp, `note` by hand, writes `FINDINGS.md`; through `oldcc.sh findings PROG` |
 | `odis.py NAME` / `odis.py LO HI` | disassemble the original code of a function (NAME: orig and size_orig in findings.json) |
 | `callcmp.py OLD NEW NM` | call-trace comparison of two emulator traces (the functions of findings.json) |
+| `plzdec.py SYM ...` | decompiler of the code of plzcg (increment 170): the PLZ/SYS modules of a program from its machine code and a symbol file (`plzdec.d/plzsys.sym`: module bounds, types, names, comments); `-c` compiles each module with the original tools and compares it, relocations resolved, with the original; `-w DIR` writes the sources |
+| `plzcmp.py`, `plzinv.py`, `plzdata.py`, `plzcat.py` | PLZ programs: compared procedure by procedure, the inventory of the root, data as PLZ/ASM declarations, the code pattern catalogue (host/PLZ.md 7) |
 | `zcode.py` | instruction lists and the two normal forms (masked, strict) of the comparison |
 | `strictcmp.py [-m] [-v NAME]` | (`STRICT_CTX=n`: lines of context for -v) every function of our linked program against the original; strict: only code addresses masked (the authority; `-m` is the old masked form) |
 | `paramreload.py BINARY [-v]` | in each function of a nonsegmented binary (no source needed) the reads of a parameter's frame home while its register still holds it (R; `-v` also the reads of the register, K), with the predecessors of the place; the scan that found `OLD_D3K2` |

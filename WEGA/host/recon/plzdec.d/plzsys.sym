@@ -1,0 +1,146 @@
+program usr/bin/plzsys
+asm 0000 0030
+mod GEND1      0030 0838 0036 00dc
+mod GEND2      0838 1452 00dc 019e
+mod GENP0      1452 1604 019e 0228
+mod GENP1      1604 1dc0 0228 02ec
+mod GENP2      1dc0 28ba 02ec 03d8
+mod GENP3      28ba 313c 03d8 043c
+mod GENP4      313c 37e0 043c 0494
+mod GENP5      37e0 3ef8 0494 0546
+mod GENP6      3ef8 4930 0546 063e
+mod ERRU       4930 4c86 063e 071e
+mod firstmod   4c86 4cc6 071e 6514
+mod FLAGS      4cc6 4cde 6514 655c
+mod HASHLOOK   4cde 5230 655c 6e00
+mod inoutu     5230 589c 6e00 7150
+mod INOUTZ     589c 59a2 7150 7184
+mod LASTMOD    59a2 59a2 7184 760c
+mod mainu      59a2 6372 760c 7818
+mod OBJTAB     6372 65ea 7818 786c
+mod OBJTABZ    65ea 6a40 786c 7926
+mod OTDUMP     6a40 6c32 7926 79a6
+mod PTR_WORD   6c32 6c80 79a6 79dc
+mod scan       6c80 71b6 79dc 7d6a
+mod SCANZ      71b6 7404 7d6a 7dae
+mod TRACEU     7404 7422 7dae 7de2
+mod VERSIONU   7422 743a 7de2 7e4c
+mod PLZ_IO     743a 7a00 7e4c 7f7e
+mod Driver     7a00 7abe 7f7e 8014
+asm 7abe 7b30
+mod PARD1      7b30 7e58 8066 8134
+mod PARD2      7e58 838e 8134 81ba
+mod PARD3      838e 8c02 81ba 824e
+mod PARD4      8c02 94d4 824e 82e2
+mod PARD5      94d4 9d6a 82e2 834a
+mod PARD6      9d6a a52e 834a 83dc
+mod PARD7      a52e a630 83dc 8422
+mod PARP1      a630 ad3a 8422 84dc
+mod PARP2      ad3a b434 84dc 856a
+mod PARP3      b434 b848 856a 85b8
+mod PARP4      b848 be18 85b8 8620
+mod PARP5      be18 c830 8620 86ee
+type PB ^BYTE
+type PW ^WORD
+proc 7abe BGETSEQ (lu BYTE, p PB, n WORD) (n WORD, rc BYTE)
+proc 7ac4 BPUTSEQ (lu BYTE, p PB, n WORD) (n WORD, rc BYTE)
+proc 7afe Exit (rc WORD) ()
+proc c858 getpid () (n WORD)
+proc c83c close (fd WORD) (rc WORD)
+proc c84a creat (p PB, n WORD) (rc WORD)
+proc c85e lseek (fd WORD, o LONG, n WORD) (r LONG)
+proc c870 open (p PB, n WORD) (rc WORD)
+proc c88e unlink (p PB) (rc WORD)
+proc c87e read (fd WORD, p PB, n WORD) (rc WORD)
+proc c89c write (fd WORD, p PB, n WORD) (rc WORD)
+type POBJ ^OBJ
+type OBJ RECORD [kind BYTE size WORD typ POBJ id PB link POBJ]
+var 6592 x6592 POBJ
+var 6594 x6594 POBJ
+var 6596 x6596 POBJ
+var 6598 x6598 POBJ
+var 78a0 x78A0 POBJ
+var 78f2 x78F2 POBJ
+var 784e x784E POBJ
+var 7850 x7850 POBJ
+var 7852 x7852 POBJ
+var 7854 x7854 POBJ
+var 7856 x7856 POBJ
+var 7858 x7858 POBJ
+var 785a x785A POBJ
+var 785c x785C POBJ
+var 785e x785E POBJ
+var 7860 x7860 POBJ
+var 7862 x7862 POBJ
+var 7864 x7864 POBJ
+var 7866 x7866 POBJ
+var 7868 x7868 POBJ
+var 786a x786A POBJ
+var 784c x784C PB
+var 78f0 x78F0 PB
+defrec OBJ
+type BA ARRAY [256 BYTE]
+type WA ARRAY [128 WORD]
+type PBA ^BA
+type PWA ^WA
+loc 4994 FFEA a3 ^BA
+loc 6e30 FFEC a1 ^BA
+var 7b14 x7B14 PB
+proc 6c32 p6C32 (a1 PB, a2 PB) (r WORD)
+type PPOBJ ^POBJ
+var 0130 x0130 [10 2 WORD]
+var 012c x012C WORD
+var 7222 x7222 [1000 BYTE]
+var 760a x760A BYTE
+type ERRS ARRAY [31 BYTE]
+type LINE ARRAY [137 BYTE]
+type PPB ^PB
+var 0679 x0679 [4 ERRS]
+var 06f6 x06F6 ^ERRS
+var 06f8 x06F8 ^ERRS
+var 06fa x06FA ^ERRS
+var 06fc x06FC ^ERRS
+var 6e3e x6E3E LINE
+var 6eda x6EDA LINE
+var 6ec8 x6EC8 ^LINE
+var 6f66 x6F66 ^LINE
+var 0578 x0578 [16 PB]
+var 0598 x0598 PPB
+var 059a x059A PPB
+var 860a x860A PPOBJ
+var 860c x860C PPOBJ
+ext scan 6ed8 BYTE
+ext SCANZ 6ed8 BYTE
+proc 5230 p5230 (a1 WORD, a2 PB, a3 BYTE, a4 BYTE) (r1 PB, r2 BYTE)
+proc 589c p589C (a1 PB, a2 BYTE) (r PB)
+type TW ARRAY [2 BYTE]
+var 8454 x8454 WORD
+var 031e x031E [3 TW]
+var 0324 x0324 [3 TW]
+var 032a x032A [3 TW]
+var 0330 x0330 [3 TW]
+var 0336 x0336 [3 TW]
+var 033c x033C [3 TW]
+ref 131a 7222 71be
+var 059d x059D [5 [5 BYTE]]
+loc 4b3e FFEF v5 [4 BYTE]
+proc 6930 p6930 () (r BYTE)
+extp HASHLOOK 7afe (rc BYTE) ()
+ref a384 7221 7222
+proc 8908 p8908 (a1 BYTE) (r1 POBJ, r2 WORD, r3 WORD, r4 BYTE)
+proc a03e pA03E () (r1 BYTE, r2 POBJ, r3 WORD, r4 WORD, r5 BYTE, r6 BYTE)
+proc 2956 p2956 (a1 WORD) (r1 WORD, r2 WORD)
+proc 28ba p28BA (a1 PB) (r WORD)
+proc 743a tmpfile
+proc 7508 setname
+proc 7580 translate
+proc 75ca GETSEQ
+proc 7642 PUTSEQ
+proc 771c OPEN
+proc 789c SEEK
+proc 7924 DELETE
+proc 7972 CLOSE
+proc 79e6 TRUNC
+proc 7a00 pmain
+glob 7a00
+hand PLZ_IO
