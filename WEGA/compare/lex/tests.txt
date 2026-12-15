@@ -113,8 +113,12 @@ stdin: t.in
 [a-z]+	printf("one\n");
 -- b.l
 [0-9]+	printf("two\n");
+-- c.l
+[A-Z]+	printf("three\n");
 -- case
-step: lex -t t.in b.l
+# lex skips b.l (it counts on twice), reads c.l, then takes a string of the environment as the next name; with two files it
+# would open "", the working directory, and read the inode numbers of the host
+step: lex -t t.in b.l c.l
 
 == bad-syntax
 %%
