@@ -71,6 +71,36 @@ with the reason in `findings.json`.
   update (any 12 or more entries in front of any, prefix or update give it; 11 do not). Plain would be no such lines:
   a rule of ccvm that gives the stale words of the cparse heap without the entries (OLD_D1S).
 
+## Where the findings are kept
+
+Planned with the owner 2026-12-15, nothing of it made yet; the trial (1.0) tests it, then it is adapted before all programs
+get it.
+
+- `compare/NAME/findings.json`, per function a list `deviations`, one entry per place that differs from the base (a function
+  can have several):
+
+  ```json
+  "deviations": [{
+    "base": "s1 = str;",
+    "ours": "st: s1 = str;",
+    "verdict": "suspect",
+    "bytes": "ld r1,0(r15) in place of the register",
+    "group": "G-PARAM-HOME"
+  }]
+  ```
+
+  The facts (base, ours, bytes) are entered at once; the group may be missing or provisional, it often shows only at the
+  third case. A real change is entered too, with `"verdict": "wega"` and a short reason, so that no place is examined twice.
+- `host/ODD_FORMS.md`, built like `SYMPTOMS.md`: a section per group (`G-...`) with the problem, the supposed cause, its
+  symptom (`S-...`), what was tried, the status. Not in `SYMPTOMS.md`: a symptom is coarser (S-REG-RELOAD holds several
+  groups) and answers "what do I see, what helps"; a group says "this form of the base our compiler does not give, which
+  rule is missing" and is a list of work. When a group is solved, its rule goes to `OLDCC.md` and the symptom points to the
+  switch.
+- A script (the pattern: `host/tools/symptoms.py`): makes the overview from the findings (per group the functions, the
+  programs, the independent witnesses, the compiler versions; no number is kept by hand); lists the places without a
+  group; merges and splits groups; checks that every place of the diff against the base has an entry (a program is done when
+  none is missing); shows the diff with the verdict and the group at each place. The sources carry no remarks about it.
+
 ## Steps
 
 Planned with the owner 2026-12-15, not started. The aim of step 1 (owner): as equal to the base source as possible; a `diff`
@@ -101,7 +131,7 @@ function).
      | bytes differ, behaviour differs | a real change of WEGA (or of ZEUS before it): stays |
      | bytes differ, behaviour equal | a suspect: on the list for 1.3 (groups) |
 
-   - [ ] 1.3 The suspects in groups (owner 2026-12-15), before any rule is looked for. A group: the problem in one sentence
+   - [ ] 1.3 The suspects in groups (owner 2026-12-15; "Where the findings are kept"), before any rule is looked for. A group: the problem in one sentence
      (the form of the base, the form we had to write, what the original does differently in the bytes), the functions and
      programs, the compiler versions. One form can have several causes (a goto in place of a switch) and one cause several
      forms: the group goes by the difference in the bytes, the form is only the first sorting. A function and its segmented
