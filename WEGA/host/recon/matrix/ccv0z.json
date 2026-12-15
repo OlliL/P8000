@@ -1,5 +1,5 @@
 {
- "commit": "a25fc611",
+ "commit": "4d3f892f",
  "defined_not_used": [],
  "modules": {
   "src/cmd/plz/asm/build/dsasov.o": {
@@ -58,6 +58,77 @@
    "OLD_D5T": {},
    "OLD_D66": {},
    "OLD_D6C": {},
+   "OLD_D6D": {},
+   "OLD_D6R": {},
+   "OLD_D6S": {},
+   "OLD_D6T": {},
+   "OLD_D84": {},
+   "OLD_D85": {},
+   "OLD_D8L": {}
+  },
+  "src/cmd/plz/cg/build/cg0/scgov.o": {
+   "OLD_CAS": {},
+   "OLD_D10": {},
+   "OLD_D12": {
+    "(data)": 124
+   },
+   "OLD_D13": {},
+   "OLD_D18": {
+    "_scgdov": 1,
+    "_scgov": 1
+   },
+   "OLD_D19K": {},
+   "OLD_D19P": {},
+   "OLD_D1R": {
+    "_scgdov": 4,
+    "_scgov": 4
+   },
+   "OLD_D2C": {
+    "_scgov": 14
+   },
+   "OLD_D2F": {},
+   "OLD_D2G": {},
+   "OLD_D2L": {
+    "_scgdov": 12
+   },
+   "OLD_D2LP": {},
+   "OLD_D2M": {},
+   "OLD_D2MO": {},
+   "OLD_D2N": {},
+   "OLD_D2NW": {},
+   "OLD_D2P": {},
+   "OLD_D2PT": {},
+   "OLD_D2Q": {},
+   "OLD_D2QI": {},
+   "OLD_D2R": {},
+   "OLD_D2T": {
+    "_scgdov": 12
+   },
+   "OLD_D2U": {},
+   "OLD_D2W": {
+    "_scgdov": 3
+   },
+   "OLD_D2W6": {},
+   "OLD_D2WS": {},
+   "OLD_D2Z": {
+    "_scgov": 12
+   },
+   "OLD_D3AR": {},
+   "OLD_D3J": {},
+   "OLD_D3KQ": {},
+   "OLD_D3P": {},
+   "OLD_D4O": {},
+   "OLD_D4R": {},
+   "OLD_D5A": {},
+   "OLD_D5G": {},
+   "OLD_D5GR": {},
+   "OLD_D5S": {},
+   "OLD_D5T": {},
+   "OLD_D66": {},
+   "OLD_D6C": {
+    "(data)": 121,
+    "_scgdov": 7
+   },
    "OLD_D6D": {},
    "OLD_D6R": {},
    "OLD_D6S": {},
