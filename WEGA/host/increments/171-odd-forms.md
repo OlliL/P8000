@@ -76,12 +76,17 @@ the owner keeps of what was handed over (file dates 1989). What it means for 171
 - **unchanged**: no search for a base and no suspects, the source is the original. An unusual form in it is genuine. Where its
   bytes are exact, it is evidence for the compiler; a compiler change that breaks it is wrong or too wide.
 - **derived**: our source is another version made from a genuine one. The genuine file is the base (1.1); only our changes to
-  it can hold odd forms.
+  it can hold odd forms. For `pburn`, `doscopy`, `copydisk`, `format` and the standalone programs the change goes backwards
+  (owner 2026-12-16): the sources handed over are newer versions that were not released yet in WEGA 3.1, ours are taken back
+  from them to the version of 3.1. A difference is thus a later change of the developers undone, not one of WEGA to a base.
+- Complete developments of WEGA (owner 2026-12-16): the standalone programs, `pburn`, `doscopy`, `copydisk`, `format`. No base in
+  System III, V7, BSD or Plexus is looked for, also not for single functions.
 - **decompiled by the developers**: not the original source. Treated like a reconstruction of our own: the base is looked for.
 
 | Sources | Kind |
 |---|---|
 | `cmd/dumpdir.c`, `getud.c`, `putud.c`, `restor.c`, `cmd/BOOT0/*.s` | unchanged |
+| `cmd/fse` | from original sources (owner 2026-12-16), since the first check-in (8823eef0) only the `Makefile` changed; `fsepar.c` is ours, cut down from `fseinst.c` |
 | `cmd/dump.c` | unchanged but for a correction under `SHIPPED` |
 | `cmd/tar.c` | derived: from the version of 12.1.88 (in git: dc4c1a94) to that of 1.8.88 |
 | `cmd/copydisk`, `cmd/format`, `cmd/verify` | 1.6 unchanged; 1.5 derived (`verify` is not on the list of the owner, but is in the copy) |
