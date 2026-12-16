@@ -4,6 +4,7 @@
 Usage: basetry.py [-n] [-j N] [-b TREE:PATH] FILE.c ...      files of src (path from WEGA/)
   -n   report only, the files stay as they are
   -m   without the comments and the layout of the base
+  -M   a file with lines FILE TREE:PATH, the bases of several files
   -b   the base of the (one) file, in place of the search
 Give all files of a directory together: files that fit several trees then take the base of the others.
 
@@ -98,8 +99,29 @@ class Box:
                 x = m.group(2).strip()[1:-1].replace('\\"', '"')
         return (args + ' ' + x).replace('$(SHIPFLAGS)', flags)
 
+    PASS = {'cc/cparse': '-DSEG', 'cc/codgen': '-DSEG', 'cc/popt': '-DSPOPT'}
+
+    def passes(self, d, objs):
+        """the passes of cc are built twice in build/nonseg and build/seg; the old versions differ only in the conditionals, which stay"""
+        res = []
+        seg = self.PASS[os.path.relpath(d, os.path.join(self.src, 'cmd'))]
+        for b, flags in (('nonseg', ''), ('seg', 'CFLAGS="-O -I../../../../../head/oldv7 %s"' % seg)):
+            o = os.path.join(d, 'build', b)
+            os.makedirs(o, exist_ok=True)
+            for x in objs:
+                if os.path.exists(os.path.join(o, x)):
+                    os.remove(os.path.join(o, x))
+            rc, log = sh('make -s -f ../../Makefile %s %s' % (' '.join(objs), flags), o, self.env)
+            if rc or not all(os.path.exists(os.path.join(o, x)) for x in objs):
+                return None, log[-300:]
+            res.append([rb(os.path.join(o, x)) for x in objs])
+        self.first = True
+        return res, ''
+
     def make(self, d, objs):
         """the bytes of the objects, and the names in those `make shipped` builds; None when they do not compile"""
+        if os.path.relpath(d, os.path.join(self.src, 'cmd')) in self.PASS:
+            return self.passes(d, objs)
         res = []
         for ship in ('', self.shipargs(d)):
             for o in objs:
@@ -155,7 +177,7 @@ def nearest(f):
         near, total = {}, {}
         size = {fn: len(t) for fn, t in src.items()}
         for fn, tk in src.items():
-            near[fn] = B.ranked(tk, IDX.get(fn, []))
+            near[fn] = B.ranked(tk, IDX.get(fn, []), f in FORCE and FORCE[f][0] in B.LATE)
             for d, _, tree, p in near[fn]:
                 v = total.setdefault((tree, p), {})
                 v[fn] = min(d, v.get(fn, 10**9))
@@ -263,6 +285,8 @@ def work(f, box, dry):
 
     for fn, tk in src.items():
         r = near[fn]
+        if fn[0] == '(' and base and not any((x[2], x[3]) == base for x in r):       # our file has another name than its base
+            r = B.ranked([(x[0],) for x in tk], [x for x in IDX.get('(%s)' % os.path.basename(base[1]), []) if (x[0], x[1]) == base])
         mine = [x for x in r if base and (x[2], x[3]) == base]
         if not r or not base:        # no base for the file: step 2 of 171
             if fn[0] != '(':
@@ -327,17 +351,19 @@ def work(f, box, dry):
             """a token that went at the start of a line leaves its line break to what stands there now"""
             gone = {n for a, z in ch['cut'] for n in range(a, z)}
             for n in sorted(gone):
-                if n - 1 in gone or not out[n] or '\n' not in out[n][0][2]:
+                if n - 1 in gone or not out[n]:
                     continue
                 new = next((ch[p] for p in (n,) if ch.get(p)), None)
                 if new:
-                    if '/*' not in new[0][2] and new[0][0][0] != '#':       # the depth of our line
+                    if '/*' not in new[0][2] and new[0][0][0] != '#' and ('\n' in out[n][0][2] or not new[0][2]):       # the depth of our line
                         new[0] = new[0][:2] + (out[n][0][2],)
                     continue
                 m = n
                 while m in gone:
                     m += 1
-                if m < len(raw) and out[m] and m not in ch and out[m][0][0][0] != '#' and '\n' not in out[m][0][2]:
+                if m < len(raw) and out[m] and m not in ch and not out[m][0][2] and out[n][0][2].strip(' ') == '':
+                    out[m] = [out[m][0][:2] + (out[n][0][2],)] + out[m][1:]         # the blank in front of a cast
+                if m < len(raw) and out[m] and m not in ch and out[m][0][0][0] != '#' and '\n' in out[n][0][2] and '\n' not in out[m][0][2]:
                     out[m] = [out[m][0][:2] + (out[n][0][2],)] + out[m][1:]
 
         def attempt(hs, every=False):
@@ -387,7 +413,7 @@ def work(f, box, dry):
         wr(place, t)
         orig, err = box.make(d, objs)
     size = sum(len(x) for x in src.values())
-    if base and orig is not None and not NOMERGE and nearest(f)[1][base] <= .25 * size:        # in a file changed more than that a comment of the base can be wrong
+    if base and orig is not None and not NOMERGE and nearest(f)[1].get(base, size) <= .25 * size:        # in a file changed more than that a comment of the base can be wrong
         bp = os.path.join(ROOT[base[0]], base[1])
         tmp = os.path.join(box.src, 'merge.tmp')
         wr(tmp, t)
@@ -450,6 +476,12 @@ def main():
     if '-m' in args:
         NOMERGE = True
         args.remove('-m')
+    if '-M' in args:
+        n = args.index('-M')
+        for line in open(args[n + 1]):
+            x, y = line.split()
+            FORCE[x] = tuple(y.split(':', 1))
+        del args[n:n + 2]
     if '-b' in args:
         n = args.index('-b')
         FORCE[args[-1]] = tuple(args[n + 1].split(':', 1))

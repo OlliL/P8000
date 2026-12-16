@@ -5,8 +5,8 @@ was bent. One section per group; `increments/171-odd-forms.md` says how it is ke
 
 A group goes by the difference in the bytes; every group here is **provisional** (2026-12-15), made from the notes of the
 `findings.json` and from the list "Known" increment 171 had, before any source was compared with its base. Merge, split or drop
-them as the facts come in. The functions are named by hand until the `deviations` of `findings.json` exist; then a script makes
-them. A function and its segmented copy (codgen/scodgen, cparse/scparse, eqn/neqn, popt/spopt) count once. "Where": 1.2 has a
+them as the facts come in. Since 2026-12-16 the functions of 1.2 stand in the `deviations` of the
+`findings.json`; `host/recon/baserec.py check` prints every group with them (the lists below name also those of step 2). A function and its segmented copy (codgen/scodgen, cparse/scparse, eqn/neqn, popt/spopt) count once. "Where": 1.2 has a
 base to compare with, 2 has none (the steps of 171).
 
 When a group is solved: its rule to `OLDCC.md`, the remedy of its symptom in `SYMPTOMS.md` to the switch, the section here out.
@@ -45,7 +45,7 @@ Known: near `OLD_D82` (v1m, nroff: a cast of an integer constant is folded only 
 
 Symptom: S-EXPR-FOLD. Where: 1.2 (System III has the plain form). Status: open.
 Problem: `eht[i]-ebase[i]` is folded to 0, the original computes it. Our form: `eht[i]-ebase[i & 0177777]`.
-Functions: eqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile (v0); the same in neqn, there sqrt too; more regex.c advance (vc? `braelist[i] - braslist[i]`).
+Functions: eqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile (v0); the same in neqn, there sqrt too; more regex.c advance (v1, `braelist[i] - braslist[i]`).
 Known: `OLD_D65` (v0a) keeps the difference of two address constants for ex; whether it or a wider rule serves v0 is not
 measured.
 

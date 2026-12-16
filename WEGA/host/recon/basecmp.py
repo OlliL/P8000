@@ -27,9 +27,10 @@ import paths  # noqa: E402
 
 T, U = os.path.join(paths.P8000, 'tmp'), paths.UNIX_ARCHIVE
 TREES = [('sys3', T + '/sys3')] + [(n, os.path.join(U, n)) for n in (
-    'V7', 'V7addenda', 'V6', 'PWB1', '32V', 'V7M', '1BSD', '2BSD', '3BSD', '4BSD', '4.1cBSD', '2.9BSD', '4.2BSD', 'AUSAM', 'SRI-NOSC')] + [
+    'V7', 'V7addenda', 'V6', 'PWB1', '32V', 'V7M', '1BSD', '2BSD', '3BSD', '4BSD', '4.1cBSD', '2.9BSD', '4.2BSD', '4.3BSD', 'AUSAM', 'SRI-NOSC')] + [
     ('plexus', T + '/plexus'), ('zeus321', T + '/zeus321_root/usr/src'), ('sysv-pdp11', T + '/sysv/sysv-pdp11_usr'),
     ('sysvr2-vax', T + '/sysv/sysvr2-vax')]
+LATE = {'4.3BSD'}         # too young for the programs of 1982 to 1984: only when it is asked for (gld.c, 1988)
 ORDER = {n: i for i, (n, _) in enumerate(TREES)}
 INDEX = os.path.join(paths.RECON_TMP, 'basecmp.pkl')
 TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[A-Za-z_]\w*|\d[\w.]*|<<=|>>=|[-+*/%&|^=!<>]=|&&|\|\||<<|>>|->|\+\+|--|\S')
@@ -174,10 +175,12 @@ def distance(a, b, limit=10**9):
     return len(a) + len(b) - 2 * sum(x.size for x in m.get_matching_blocks())
 
 
-def ranked(tk, cands):
+def ranked(tk, cands, late=False):
     a, res, best = [x[0] for x in tk], [], 10**9
     seen = {}
     for tree, p, b in sorted(cands, key=lambda c: abs(len(c[2]) - len(a))):
+        if tree in LATE and not late:
+            continue
         key = tuple(b)
         if key not in seen:
             seen[key] = distance(a, b, max(best * 2, 60))
@@ -227,7 +230,7 @@ def show(args):
     for fn in (list(src) if args[1] == 'all' else [args[1]]):
         tk = src[fn]
         cands = [c for c in idx.get(fn, []) if len(args) < 3 or c[0] == args[2]]
-        r = ranked(tk, cands)
+        r = ranked(tk, cands, len(args) > 2)
         if not r:
             print('== %s: no candidate, %d tokens' % (fn, len(tk)))
             continue

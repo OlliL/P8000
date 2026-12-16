@@ -1,6 +1,6 @@
 static char ident[] = "  wega   6/22/88 09:30   gld.c  V1.0    (C) ZFT-KEAW";
 /*
- * gld - the loader of the segmented programs (WEGA, ZFT-KEAW; lld.c of contrib/lcc is close to it, a later version: a guess)
+ * gld - the loader of the segmented programs (WEGA, ZFT-KEAW), made from ld.c of 4.3BSD (lld.c of contrib/lcc is close to it, a later version: a guess)
  */
 
 #include <sys/param.h>
@@ -640,9 +640,8 @@ ldrand()
 		}
 		step(tp->ran_off);
 		loc = tp->ran_off;
-		while (tp < tplast && (tp+1)->ran_off == loc){
+		while (tp < tplast && (tp+1)->ran_off == loc)
 			tp++;
-		}
 	}
 	return (symx(nextsym) != nsymt);
 }
@@ -1075,7 +1074,6 @@ fixspec(sym,offset)
 ldrsym(sp, val, type)
 	register struct nlist *sp;
 	long val;
-	char type;
 {
 
 	if (sp == 0)
@@ -1806,13 +1804,13 @@ top:
 	if (sp->size && sp->nibuf) {
 		p = sp->ptr;
 		take = sp->size;
-		if (take > (long)sp->nibuf)
-			take = (long)sp->nibuf;
+		if (take > sp->nibuf)
+			take = sp->nibuf;
 		if (take > n)
 			take = n;
 		n -= take;
 		sp->size -= take;
-		sp->nibuf -= (int)take;
+		sp->nibuf -= take;
 		sp->pos += take;
 		do
 			*loc++ = *p++;
@@ -1820,8 +1818,8 @@ top:
 		sp->ptr = p;
 		goto top;
 	}
-	if (n > (long)p_blksize) {
-		take = n - n % (long)p_blksize;
+	if (n > p_blksize) {
+		take = n - n % p_blksize;
 		lseek(infil, (long)(sp->bno+1)<<p_blkshift, 0);
 		if (take > sp->size || read(infil, loc,(int)take) != take)
 			error(1, "premature EOF");
@@ -1829,7 +1827,7 @@ top:
 		n -= take;
 		sp->size -= take;
 		sp->pos += take;
-		dseek(sp, (long)(sp->bno+1+(take>>p_blkshift))<<p_blkshift, -1L);
+		dseek(sp, (sp->bno+1+(take>>p_blkshift))<<p_blkshift, -1L);
 		goto top;
 	}
 	*loc++ = get(sp);
@@ -1846,16 +1844,16 @@ long loc, s;
 	int n;
 
 	b = loc>>p_blkshift;
-	o = loc&(long)p_blkmask;
+	o = loc&p_blkmask;
 	if (o&01)
 		error(1, "loader error; odd offset");
 	--sp->pno->nuser;
-	if(((p = &page[0])->bno != b) && (p = &page[1])->bno!=b)
+	if((p = &page[0])->bno != b && (p = &page[1])->bno!=b)
 		if (p->nuser==0 || (p = &page[0])->nuser==0) {
 			if  (page[0].nuser==0 && page[1].nuser==0)
 				if (page[0].bno < page[1].bno)
 					p = &page[0];
-			p->bno = (int)b;
+			p->bno = b;
 			lseek(infil, loc & ~(long)p_blkmask, 0);
 			if ((n = read(infil, p->buff, p_blksize)) < 0)
 				n = 0;
@@ -1863,7 +1861,7 @@ long loc, s;
 		} else
 			error(1, "botch: no pages");
 	++p->nuser;
-	sp->bno = (int)b;
+	sp->bno = b;
 	sp->pno = p;
 	if (s != -1) {sp->size = s; sp->pos = 0;}
 	sp->ptr = (char *)(p->buff + o);
@@ -1878,11 +1876,11 @@ STREAM *asp;
 	register STREAM *sp;
 
 	sp = asp;
-	if ((sp->nibuf -= (int)sizeof(char)) < 0) {
+	if ((sp->nibuf -=sizeof(char)) < 0) {
 		dseek(sp, ((long)(sp->bno+1)<<p_blkshift), (long)-1);
 		sp->nibuf -= sizeof(char);
 	}
-	if ((sp->size -= (long)sizeof(char)) <= 0) {
+	if ((sp->size -=sizeof(char)) <= 0) {
 		if (sp->size < 0)
 			error(1, "premature EOF");
 		++fpage.nuser;
@@ -1939,7 +1937,7 @@ char *acp;
 	dseek(&text, 0L, SARMAG);
 	if (text.size <= 0)
 		error(1, "premature EOF");
-	mget((char *)arcmag,2L, &text); 
+	mget((char *)arcmag, SARMAG, &text); 
 	mag=ARMAG;
 	if (strncmp(arcmag,&mag,2))
 		return (0);
@@ -2029,7 +2027,7 @@ long r;
 
 	r--;
 	v += r;
-	v &= ~r;
+	v &= ~(long)r;
 	return(v);
 }
 #define NSAVETAB 8192
@@ -2063,7 +2061,7 @@ bopen(bp, off, bufsize)
 	off_t off;
 {
 
-	bp->b_ptr = bp->b_buf = (char *)malloc(bufsize);
+	bp->b_ptr = bp->b_buf = malloc(bufsize);
 	if (bp->b_ptr == (char *)0)
 		error(1, "ran out of memory (bopen)");
 	bp->b_bufsize = bufsize;

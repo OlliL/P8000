@@ -944,7 +944,7 @@ copy(s) register char *s; {
 
 char *
 strdex(s,c) char *s,c; {
-	while (*s) if (*s++==c) {--s; return(s);}
+	while (*s) if (*s++==c) return(--s);
 	return(0);
 }
 

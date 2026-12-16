@@ -27,7 +27,13 @@
    "file": "cgram1.y",
    "orig": "0x00b4",
    "size_orig": 46,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "savebc": {
    "file": "cgram1.y",
@@ -45,25 +51,49 @@
    "file": "cgram1.y",
    "orig": "0x0174",
    "size_orig": 108,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "adddef": {
    "file": "cgram1.y",
    "orig": "0x01e0",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "swstart": {
    "file": "cgram1.y",
    "orig": "0x0230",
    "size_orig": 32,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "swend": {
    "file": "cgram1.y",
    "orig": "0x0250",
    "size_orig": 194,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "yyparse": {
    "file": "cgram1.y",
@@ -75,25 +105,49 @@
    "file": "xdefs1.c",
    "orig": "0x1374",
    "size_orig": 66,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "mainp1": {
    "file": "scan1.c",
    "orig": "0x13b6",
    "size_orig": 120,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lxstart": {
    "file": "scan1.c",
    "orig": "0x142e",
    "size_orig": 6,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lxclass": {
    "file": "scan1.c",
    "orig": "0x1434",
    "size_orig": 54,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lxenter": {
    "file": "scan1.c",
@@ -105,49 +159,97 @@
    "file": "scan1.c",
    "orig": "0x1494",
    "size_orig": 128,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "sfinit": {
    "file": "scan1.c",
    "orig": "0x1514",
    "size_orig": 42,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "dimtinit": {
    "file": "scan1.c",
    "orig": "0x153e",
    "size_orig": 114,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lxtitle": {
    "file": "scan1.c",
    "orig": "0x15b0",
    "size_orig": 352,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lxmore": {
    "file": "scan1.c",
    "orig": "0x1710",
    "size_orig": 130,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "savestr": {
    "file": "scan1.c",
    "orig": "0x1792",
    "size_orig": 208,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lxstr": {
    "file": "scan1.c",
    "orig": "0x1862",
    "size_orig": 564,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lxcom": {
    "file": "scan1.c",
    "orig": "0x1a96",
    "size_orig": 148,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "yylex": {
    "file": "scan1.c",
@@ -157,13 +259,25 @@
    "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas.",
    "symptoms": [
     "S-JUMP-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
    ]
   },
   "lxres": {
    "file": "scan1.c",
    "orig": "0x2314",
    "size_orig": 308,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "defid": {
    "file": "pftn1.c",
@@ -178,6 +292,26 @@
     "S-LOOP-LAYOUT",
     "S-ODD-FORM",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others; the tables of the symbol"
+    },
+    {
+     "base": "for (temp=type; temp!=0; ...) and the loop of the members",
+     "ours": "loops by goto (dimloop, mstep, mtest)",
+     "verdict": "suspect",
+     "bytes": "the order of the blocks",
+     "group": "G-GOTO-LAYOUT"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int n;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
    ]
   },
   "psave": {
@@ -195,67 +329,133 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
    ]
   },
   "ftnend": {
    "file": "pftn1.c",
    "orig": "0x2c44",
    "size_orig": 366,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "argalloc": {
    "file": "pftn1.c",
    "orig": "0x2db2",
    "size_orig": 330,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "dclargs": {
    "file": "pftn1.c",
    "orig": "0x2efc",
    "size_orig": 584,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "setreg": {
    "file": "pftn1.c",
    "orig": "0x3144",
    "size_orig": 156,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "initpreg": {
    "file": "pftn1.c",
    "orig": "0x31e0",
    "size_orig": 32,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "getpreg": {
    "file": "pftn1.c",
    "orig": "0x3200",
    "size_orig": 202,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "rstruct": {
    "file": "pftn1.c",
    "orig": "0x32ca",
    "size_orig": 172,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "moedef": {
    "file": "pftn1.c",
    "orig": "0x3376",
    "size_orig": 60,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "bstruct": {
    "file": "pftn1.c",
    "orig": "0x33b2",
    "size_orig": 202,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "dclstruct": {
    "file": "pftn1.c",
    "orig": "0x347c",
    "size_orig": 600,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "yyerror": {
    "file": "pftn1.c",
@@ -273,31 +473,61 @@
    "file": "pftn1.c",
    "orig": "0x36ea",
    "size_orig": 56,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "talign": {
    "file": "pftn1.c",
    "orig": "0x3722",
    "size_orig": 170,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "tsize": {
    "file": "pftn1.c",
    "orig": "0x37cc",
    "size_orig": 164,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "inforce": {
    "file": "pftn1.c",
    "orig": "0x3870",
    "size_orig": 188,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "vfdalign": {
    "file": "pftn1.c",
    "orig": "0x392c",
    "size_orig": 68,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "argdebug": {
    "file": "pftn1.c",
@@ -307,6 +537,12 @@
    "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess.",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
    ]
   },
   "buildtree": {
@@ -320,6 +556,19 @@
     "S-FRAME-TEMP",
     "S-SWITCH",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such locals)",
+     "ours": "int a1, a2, a3 in case QUEST and others",
+     "verdict": "suspect",
+     "bytes": "the place of the temporary",
+     "group": "G-FRAME-UNUSED"
+    }
    ]
   },
   "strargs": {
@@ -332,25 +581,49 @@
    "file": "trees1.c",
    "orig": "0x438a",
    "size_orig": 148,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "chkpun": {
    "file": "trees1.c",
    "orig": "0x441e",
    "size_orig": 448,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "stref": {
    "file": "trees1.c",
    "orig": "0x45de",
    "size_orig": 362,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "notlval": {
    "file": "trees1.c",
    "orig": "0x4748",
    "size_orig": 72,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "bcon": {
    "file": "trees1.c",
@@ -368,13 +641,25 @@
    "file": "trees1.c",
    "orig": "0x47ee",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "convert": {
    "file": "trees1.c",
    "orig": "0x483e",
    "size_orig": 140,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "econvert": {
    "file": "trees1.c",
@@ -392,44 +677,93 @@
    "file": "trees1.c",
    "orig": "0x49ca",
    "size_orig": 188,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "ptmatch": {
    "file": "trees1.c",
    "orig": "0x4a86",
    "size_orig": 302,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "tymatch": {
    "file": "trees1.c",
    "orig": "0x4bb4",
    "size_orig": 450,
    "status": "exact",
-   "note": "An eighth register variable p1 as in Plexus: an unused frame word."
+   "note": "An eighth register variable p1 as in Plexus: an unused frame word.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local; Plexus has it)",
+     "ours": "register NODE *p1;",
+     "verdict": "suspect",
+     "bytes": "one register variable more",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
   },
   "makety": {
    "file": "trees1.c",
    "orig": "0x4d76",
    "size_orig": 292,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "block": {
    "file": "trees1.c",
    "orig": "0x4e9a",
    "size_orig": 82,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "lcons": {
    "file": "trees1.c",
    "orig": "0x4eec",
    "size_orig": 56,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "icons": {
    "file": "trees1.c",
    "orig": "0x4f24",
    "size_orig": 74,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "opact": {
    "file": "trees1.c",
@@ -439,37 +773,73 @@
    "note": "PLUS falls through into SUBSR, no break.",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
    ]
   },
   "moditype": {
    "file": "trees1.c",
    "orig": "0x5196",
    "size_orig": 58,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "doszof": {
    "file": "trees1.c",
    "orig": "0x51d0",
    "size_orig": 82,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "prtdcon": {
    "file": "trees1.c",
    "orig": "0x5222",
    "size_orig": 174,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "ecomp": {
    "file": "trees1.c",
    "orig": "0x52d0",
    "size_orig": 72,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "prtree": {
    "file": "trees1.c",
    "orig": "0x5318",
    "size_orig": 458,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "argregs": {
    "file": "trees1.c",
@@ -480,13 +850,25 @@
    "symptoms": [
     "S-SWITCH",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
    ]
   },
   "tempnode": {
    "file": "trees1.c",
    "orig": "0x55b8",
    "size_orig": 86,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "fortarg": {
    "file": "optim1.c",
@@ -536,85 +918,169 @@
    "file": "code1.c",
    "orig": "0x60d8",
    "size_orig": 248,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "openfiles": {
    "file": "code1.c",
    "orig": "0x61d0",
    "size_orig": 376,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "fnfile": {
    "file": "code1.c",
    "orig": "0x6348",
    "size_orig": 106,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "fltlab": {
    "file": "code1.c",
    "orig": "0x63b2",
    "size_orig": 210,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "fhashv": {
    "file": "code1.c",
    "orig": "0x6484",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "newsect": {
    "file": "code1.c",
    "orig": "0x64c2",
    "size_orig": 258,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "sectfull": {
    "file": "code1.c",
    "orig": "0x65c4",
    "size_orig": 36,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "sectadd": {
    "file": "code1.c",
    "orig": "0x65e8",
    "size_orig": 56,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "bstart": {
    "file": "code1.c",
    "orig": "0x6620",
    "size_orig": 162,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "bend": {
    "file": "code1.c",
    "orig": "0x66c2",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "defalign": {
    "file": "code1.c",
    "orig": "0x6726",
    "size_orig": 96,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "getlab": {
    "file": "code1.c",
    "orig": "0x6786",
    "size_orig": 10,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "locctr": {
    "file": "code1.c",
    "orig": "0x6790",
    "size_orig": 92,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "deflab": {
    "file": "code1.c",
    "orig": "0x67ec",
    "size_orig": 30,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "efcode": {
    "file": "code1.c",
@@ -624,37 +1090,73 @@
    "note": "An unused long behind size (4 frame bytes of the original); the name is a guess.",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
    ]
   },
   "bfcode": {
    "file": "code1.c",
    "orig": "0x68b0",
    "size_orig": 456,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "bccode": {
    "file": "code1.c",
    "orig": "0x6a78",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "bfend": {
    "file": "code1.c",
    "orig": "0x6ab6",
    "size_orig": 14,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "defnam": {
    "file": "code1.c",
    "orig": "0x6ac4",
    "size_orig": 104,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "zecode": {
    "file": "code1.c",
    "orig": "0x6b2c",
    "size_orig": 90,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "fldal": {
    "file": "code1.c",
@@ -666,13 +1168,25 @@
    "file": "code1.c",
    "orig": "0x6b9c",
    "size_orig": 84,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "genswitch": {
    "file": "code1.c",
    "orig": "0x6bf0",
    "size_orig": 1116,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "cast": {
    "file": "local1.c",
@@ -684,55 +1198,109 @@
    "file": "local1.c",
    "orig": "0x7094",
    "size_orig": 1118,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "cisreg": {
    "file": "local1.c",
    "orig": "0x74f2",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "offcon": {
    "file": "local1.c",
    "orig": "0x7540",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "incode": {
    "file": "local1.c",
    "orig": "0x7574",
    "size_orig": 160,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "fincode": {
    "file": "local1.c",
    "orig": "0x7614",
    "size_orig": 112,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "cinit": {
    "file": "local1.c",
    "orig": "0x7684",
    "size_orig": 248,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "cprint": {
    "file": "local1.c",
    "orig": "0x777c",
    "size_orig": 336,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "vfdzero": {
    "file": "local1.c",
    "orig": "0x78cc",
    "size_orig": 134,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "exname": {
    "file": "local1.c",
    "orig": "0x7952",
    "size_orig": 134,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "ctype": {
    "file": "local1.c",
@@ -750,7 +1318,13 @@
    "file": "local1.c",
    "orig": "0x7a1e",
    "size_orig": 98,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "isitfloat": {
    "file": "local1.c",
@@ -762,7 +1336,13 @@
    "file": "local1.c",
    "orig": "0x7a9e",
    "size_orig": 138,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   },
   "syserr": {
    "file": "comm1.c",
@@ -1160,6 +1740,96 @@
    "orig": "0x9f04",
    "size_orig": 2,
    "status": "exact"
+  },
+  "(cgram1.y)": {
+   "file": "cgram1.y",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(scan1.c)": {
+   "file": "scan1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(trees1.c)": {
+   "file": "trees1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(pftn1.c)": {
+   "file": "pftn1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(xdefs1.c)": {
+   "file": "xdefs1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(optim1.c)": {
+   "file": "optim1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(comm1.c)": {
+   "file": "comm1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(local1.c)": {
+   "file": "local1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
+  },
+  "(code1.c)": {
+   "file": "code1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
+    }
+   ]
   }
  }
 }

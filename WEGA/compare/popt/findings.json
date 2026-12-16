@@ -9,99 +9,195 @@
    "file": "z21.c",
    "orig": "0x002a",
    "size_orig": 670,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "statline": {
    "file": "z21.c",
    "orig": "0x0322",
    "size_orig": 54,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "input": {
    "file": "z21.c",
    "orig": "0x0358",
    "size_orig": 382,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "jswcheck": {
    "file": "z21.c",
    "orig": "0x02c8",
    "size_orig": 90,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "getline": {
    "file": "z21.c",
    "orig": "0x04d6",
    "size_orig": 252,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "getnum": {
    "file": "z21.c",
    "orig": "0x05d2",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "output": {
    "file": "z21.c",
    "orig": "0x06ba",
    "size_orig": 574,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "dumperr": {
    "file": "z21.c",
    "orig": "0x08f8",
    "size_orig": 50,
    "status": "exact",
-   "note": "Dead code: not called in the original; name guessed."
+   "note": "Dead code: not called in the original; name guessed.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "outerr": {
    "file": "z21.c",
    "orig": "0x092a",
    "size_orig": 58,
    "status": "exact",
-   "note": "Dead code: not called in the original; name guessed."
+   "note": "Dead code: not called in the original; name guessed.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "prefix": {
    "file": "z21.c",
    "orig": "0x0630",
    "size_orig": 138,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "copy": {
    "file": "z21.c",
    "orig": "0x0964",
    "size_orig": 136,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "opsetup": {
    "file": "z21.c",
    "orig": "0x09ec",
    "size_orig": 88,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "cclook": {
    "file": "z21.c",
    "orig": "0x0a44",
    "size_orig": 190,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "oplook": {
    "file": "z21.c",
    "orig": "0x0b02",
    "size_orig": 414,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "refcount": {
    "file": "z21.c",
    "orig": "0x0ca0",
    "size_orig": 378,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "iterate": {
    "file": "z21.c",
    "orig": "0x0e1a",
    "size_orig": 500,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "xjump": {
    "file": "z21.c",
@@ -113,25 +209,56 @@
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "while ((p = p->back) && (test))",
+     "ours": "while (p = p->back) { if (test) continue; break; }",
+     "verdict": "suspect",
+     "bytes": "the order of the blocks",
+     "group": "G-GOTO-LAYOUT"
+    }
    ]
   },
   "insertl": {
    "file": "z21.c",
    "orig": "0x108c",
    "size_orig": 118,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "codemove": {
    "file": "z21.c",
    "orig": "0x1102",
    "size_orig": 484,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "comjump": {
    "file": "z21.c",
    "orig": "0x12e6",
    "size_orig": 86,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "backjmp": {
    "file": "z21.c",
@@ -143,79 +270,164 @@
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "static"
+    },
+    {
+     "base": "while ((p = p->back) && (test))",
+     "ours": "while (p = p->back) { if (test) continue; break; }",
+     "verdict": "suspect",
+     "bytes": "the order of the blocks",
+     "group": "G-GOTO-LAYOUT"
+    }
    ]
   },
   "alloc": {
    "file": "z22.c",
    "orig": "0x2476",
    "size_orig": 94,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "nonlab": {
    "file": "z22.c",
    "orig": "0x244e",
    "size_orig": 40,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "decref": {
    "file": "z22.c",
    "orig": "0x2416",
    "size_orig": 56,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "equstr": {
    "file": "z22.c",
    "orig": "0x3340",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "abs": {
    "file": "z22.c",
    "orig": "0x23a0",
    "size_orig": 20,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "equop": {
    "file": "z22.c",
    "orig": "0x23b4",
    "size_orig": 98,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "clearreg": {
    "file": "z22.c",
    "orig": "0x24d4",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "savereg": {
    "file": "z22.c",
    "orig": "0x24f6",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "findreg": {
    "file": "z22.c",
    "orig": "0x255a",
    "size_orig": 92,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "findbyte": {
    "file": "z22.c",
    "orig": "0x25b6",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "findword": {
    "file": "z22.c",
    "orig": "0x25f4",
    "size_orig": 98,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "findlong": {
    "file": "z22.c",
    "orig": "0x2656",
    "size_orig": 108,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "findcopy": {
    "file": "z22.c",
@@ -225,25 +437,49 @@
    "note": "An unused local word behind r (frame 8); a guess.",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
    ]
   },
   "memreg": {
    "file": "z22.c",
    "orig": "0x270e",
    "size_orig": 416,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "setreg": {
    "file": "z22.c",
    "orig": "0x28ae",
    "size_orig": 218,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "makereg": {
    "file": "z22.c",
    "orig": "0x2988",
    "size_orig": 108,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "dest": {
    "file": "z22.c",
@@ -254,115 +490,229 @@
    "symptoms": [
     "S-SWITCH",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
    ]
   },
   "killreg": {
    "file": "z22.c",
    "orig": "0x2a46",
    "size_orig": 464,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "cleargroup": {
    "file": "z22.c",
    "orig": "0x2c16",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "singop": {
    "file": "z22.c",
    "orig": "0x2c4a",
    "size_orig": 40,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "dualop": {
    "file": "z22.c",
    "orig": "0x2c72",
    "size_orig": 102,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "findslot": {
    "file": "z22.c",
    "orig": "0x2cd8",
    "size_orig": 74,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "isreg": {
    "file": "z22.c",
    "orig": "0x2d22",
    "size_orig": 184,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "ccinval": {
    "file": "z22.c",
    "orig": "0x2dda",
    "size_orig": 30,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "regprefix": {
    "file": "z22.c",
    "orig": "0x2df8",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "repladdr": {
    "file": "z22.c",
    "orig": "0x2e2c",
    "size_orig": 412,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "movedat": {
    "file": "z22.c",
    "orig": "0x2fc8",
    "size_orig": 292,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "redunbr": {
    "file": "z22.c",
    "orig": "0x30ec",
    "size_orig": 170,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "findcon": {
    "file": "z22.c",
    "orig": "0x3196",
    "size_orig": 86,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "compare": {
    "file": "z22.c",
    "orig": "0x31ec",
    "size_orig": 260,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "setcon": {
    "file": "z22.c",
    "orig": "0x32f0",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "setcc": {
    "file": "z22.c",
    "orig": "0x3362",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "natural": {
    "file": "z22.c",
    "orig": "0x3396",
    "size_orig": 64,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "jumpsw": {
    "file": "z22.c",
    "orig": "0x207e",
    "size_orig": 190,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "shortjump": {
    "file": "z22.c",
    "orig": "0x213c",
    "size_orig": 194,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "toofar": {
    "file": "z22.c",
@@ -372,13 +722,25 @@
    "note": "n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open.",
    "symptoms": [
     "S-FRAME-TEMP"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
    ]
   },
   "ilen": {
    "file": "z22.c",
    "orig": "0x224c",
    "size_orig": 262,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "adrlen": {
    "file": "z22.c",
@@ -388,6 +750,12 @@
    "note": "An unused local word (the frame of the original is 8); a guess.",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
    ]
   },
   "rmove": {
@@ -399,33 +767,63 @@
    "symptoms": [
     "S-JUMP-FORM",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
    ]
   },
   "itoa_": {
    "file": "z23.c",
    "orig": "0x3c06",
    "size_orig": 84,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "ovlap": {
    "file": "z23.c",
    "orig": "0x3c5a",
    "size_orig": 1692,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "ishigh": {
    "file": "z23.c",
    "orig": "0x42f6",
    "size_orig": 36,
    "status": "exact",
-   "note": "Dead code behind ovlap; name guessed."
+   "note": "Dead code behind ovlap; name guessed.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "nwords": {
    "file": "z23.c",
    "orig": "0x431a",
    "size_orig": 18,
    "status": "exact",
-   "note": "Dead code behind ovlap; name guessed."
+   "note": "Dead code behind ovlap; name guessed.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "usesreg": {
    "file": "z23.c",
@@ -435,37 +833,73 @@
    "note": "Less usual form: dflt: inside if (reg != r10 && reg != r10 + 1) of MUL.",
    "symptoms": [
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
    ]
   },
   "isused": {
    "file": "z23.c",
    "orig": "0x3838",
    "size_orig": 152,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "markregs": {
    "file": "z23.c",
    "orig": "0x432c",
    "size_orig": 246,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "rename_regs": {
    "file": "z23.c",
    "orig": "0x36d0",
    "size_orig": 252,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "fixldm": {
    "file": "z23.c",
    "orig": "0x37cc",
    "size_orig": 108,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "procopt": {
    "file": "z23.c",
    "orig": "0x33d6",
    "size_orig": 720,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "regof": {
    "file": "z23.c",
@@ -476,19 +910,67 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-REG-VARS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
    ]
   },
   "dumpnodes": {
    "file": "z21.c",
    "orig": "0x0610",
    "size_orig": 32,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   },
   "reverse": {
    "file": "z23.c",
    "orig": "0x3b9a",
    "size_orig": 108,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
+  },
+  "(z21.c)": {
+   "file": "z21.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
+  },
+  "(z22.c)": {
+   "file": "z22.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
+  },
+  "(z23.c)": {
+   "file": "z23.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
+    }
+   ]
   }
  }
 }

@@ -103,8 +103,9 @@ Two more programs with a known history (owner 2026-12-16):
 - `cmd/remote`: the base are the sources Zilog shipped with ZEUS 3.21 (`tmp/zeus321_root/usr/src`, 11/19/84; those of WEGA are
   older, 11/18/83, `local` 02/28/84). Measured: `getfile.c`, `putfile.c`, `remote.c` differ in 3, 5 and 3 places, `local.c` is another
   program text (139 of 146 lines).
-- `cmd/gld.c`: a development of WEGA whose source was not handed over; ours is reconstructed. The developers surely started from
-  the loader of some UNIX (owner; which one is not known): the base is looked for like that of any other program.
+- `cmd/gld.c`: a development of WEGA whose source was not handed over; ours is reconstructed. Its base is `ld.c` of 4.3BSD (found
+  2026-12-16: the page buffers with `p_blkshift`, `p_blksize` and the buffered output with `bufsize` stand there first, 4.2BSD has neither;
+  10 functions equal, 20 changed, 11 rewritten for s.out).
 
 That the files of `c/` are decompiled is a conclusion from the files, nobody told it: `sys1.c` and `tt0` number the blocks of
 the machine code in comments ("b24", "von b3"); the version string of `mkseg.c` has `@i` for the tabs, as a debugger prints
@@ -120,7 +121,7 @@ function).
    - [x] 1.0 Trial with five programs (m4, dd, eqn, csh, ls; 2026-12-16, result below): 1.1 and 1.2 complete. Report: the number of differences per
      outcome of 1.2, what the script did alone, what had to be read, the time. Then the owner decides on cost and benefit
      before anything else is done.
-   - [ ] 1.1 The base: a script compares every source with all candidates, per function (a program can be mixed). Not for the
+   - [x] 1.1 The base (programs): a script compares every source with all candidates, per function (a program can be mixed). Not for the
      unchanged sources of the developers; for the derived ones the base is known ("Sources that come from the WEGA developers"). Our sources
      were mostly copied from System III and look like it for that reason: what counts are the places where the candidates
      differ from each other and the bytes of the original decide. Recorded: the best fitting source with its release and path,
@@ -131,7 +132,7 @@ function).
      base. Where that is Plexus, it means "the closest source, the common ancestor not known", not "taken from Plexus".
      (2) BSD always with its release; of several that fit equally well the oldest. (3) A source younger than the SCCS date
      of the WEGA program cannot be its base (it stays useful for comparison).
-   - [ ] 1.2 Every difference: the form of the base put back, built, compared. The direction (owner 2026-12-15): start with
+   - [x] 1.2 (programs) Every difference: the form of the base put back, built, compared. The direction (owner 2026-12-15): start with
      the file of the base and take over only the changes the bytes need; comments, layout and order then come from the base.
      What stays in the diff: real changes, the SCCS line, the corrections under `#ifdef SHIPPED`, odd forms without a rule.
 
@@ -148,8 +149,11 @@ function).
      15dec83 in a source of 11/18/83): the base can be younger than the WEGA version.
      For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
      Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
-     [x] the directories (acct ... zsc, ex, lint, roff, the loaders); [ ] cparse, codgen, popt, cpp, cc.c; [ ] gld.
-     No base, so all of them step 2: gopt, cas, plz, sld, the queuer, zsc, backend, zmenu and the files with `null` in `bases.json`.
+     [x] the directories (acct ... zsc, ex, lint, roff, the loaders); [x] cparse, codgen, popt (the casts against warnings and
+     the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld. Open: the libraries and the kernel.
+     Result for `src/cmd` (2026-12-16, `baserec.py check`): 3564 functions equal to their base, 814 changed by WEGA or ZEUS, 88 with a suspect
+     form, 537 in files without a base (step 2). Nearly all suspects stand in five groups.
+     No base, so all of them step 2: cc.c, gopt, cas, plz, sld, the queuer, zsc, backend, zmenu and the files with `null` in `bases.json`.
      Comments and layout of the base only where the file differs by a quarter at most, and conditionals only as a whole.
    - [ ] 1.3 The suspects in groups (owner 2026-12-15; "Where the findings are kept"), before any rule is looked for. A group: the problem in one sentence
      (the form of the base, the form we had to write, what the original does differently in the bytes), the functions and

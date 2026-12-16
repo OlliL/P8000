@@ -14,13 +14,25 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "init": {
    "file": "reader3.c",
    "orig": "0x019e",
    "size_orig": 158,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "mainp2": {
    "file": "reader3.c",
@@ -32,79 +44,157 @@
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT",
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "p2compile": {
    "file": "reader3.c",
    "orig": "0x075a",
    "size_orig": 222,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "delay": {
    "file": "reader3.c",
    "orig": "0x0838",
    "size_orig": 278,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "delay1": {
    "file": "reader3.c",
    "orig": "0x094e",
    "size_orig": 132,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "delstrip": {
    "file": "reader3.c",
    "orig": "0x09d2",
    "size_orig": 56,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "delay2": {
    "file": "reader3.c",
    "orig": "0x0a0a",
    "size_orig": 160,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "codgen": {
    "file": "reader3.c",
    "orig": "0x0aaa",
    "size_orig": 76,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "prcook": {
    "file": "reader3.c",
    "orig": "0x0af6",
    "size_orig": 172,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "order": {
    "file": "reader3.c",
    "orig": "0x0ba2",
    "size_orig": 1250,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "store": {
    "file": "reader3.c",
    "orig": "0x1084",
    "size_orig": 342,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "constore": {
    "file": "reader3.c",
    "orig": "0x11da",
    "size_orig": 56,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "markcall": {
    "file": "reader3.c",
    "orig": "0x1212",
    "size_orig": 88,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "stoarg": {
    "file": "reader3.c",
    "orig": "0x126a",
    "size_orig": 82,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "cbranch": {
    "file": "reader3.c",
@@ -115,19 +205,44 @@
    "symptoms": [
     "S-SWITCH",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "if and else for the constant",
+     "ours": "the false case in front of the test, by goto",
+     "verdict": "suspect",
+     "bytes": "the order of the blocks",
+     "group": "G-GOTO-LAYOUT"
+    }
    ]
   },
   "rcount": {
    "file": "reader3.c",
    "orig": "0x15ba",
    "size_orig": 22,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "ffld": {
    "file": "reader3.c",
    "orig": "0x15d0",
    "size_orig": 398,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "oreg2": {
    "file": "reader3.c",
@@ -139,19 +254,37 @@
     "S-FRAME-SIZE",
     "S-SWITCH",
     "S-IF-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "canon": {
    "file": "reader3.c",
    "orig": "0x1884",
    "size_orig": 58,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "argprep": {
    "file": "reader3.c",
    "orig": "0x18be",
    "size_orig": 238,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rddata": {
    "file": "rdr3.c",
@@ -732,19 +865,37 @@
    "status": "exact",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "ttype": {
    "file": "match3.c",
    "orig": "0x5ff6",
    "size_orig": 236,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "setrew": {
    "file": "match3.c",
    "orig": "0x60e2",
    "size_orig": 180,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "match": {
    "file": "match3.c",
@@ -756,25 +907,49 @@
     "S-POPT-MOVE",
     "S-SWITCH",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "expand": {
    "file": "match3.c",
    "orig": "0x6444",
    "size_orig": 498,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "getlr": {
    "file": "match3.c",
    "orig": "0x6636",
    "size_orig": 134,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rbusy": {
    "file": "allo3.c",
    "orig": "0x66bc",
    "size_orig": 214,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "freeparm": {
    "file": "allo3.c",
@@ -785,6 +960,12 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "allo": {
@@ -792,13 +973,25 @@
    "orig": "0x67e8",
    "size_orig": 958,
    "status": "exact",
-   "note": "The words of a temporary for parameters: a float takes 4 (PARMWORDS), of a temporary 2 (TEMPWORDS)."
+   "note": "The words of a temporary for parameters: a float takes 4 (PARMWORDS), of a temporary 2 (TEMPWORDS).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "freetemp": {
    "file": "allo3.c",
    "orig": "0x6ba6",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rclass": {
    "file": "allo3.c",
@@ -809,6 +1002,12 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "allocreg": {
@@ -819,6 +1018,12 @@
    "note": "Form: if / else if / else, no goto.",
    "symptoms": [
     "S-IF-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "freereg": {
@@ -830,6 +1035,12 @@
    "symptoms": [
     "S-LOOP-LAYOUT",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "usable": {
@@ -841,19 +1052,37 @@
    "symptoms": [
     "S-EXPR-FOLD",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "recl2": {
    "file": "allo3.c",
    "orig": "0x6efa",
    "size_orig": 124,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rfree": {
    "file": "allo3.c",
    "orig": "0x6f76",
    "size_orig": 84,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rwprint": {
    "file": "allo3.c",
@@ -864,6 +1093,19 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "the first test",
+     "ours": "top: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter tested in its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "reclaim": {
@@ -874,6 +1116,12 @@
    "note": "Odd form: done in front of the code for a register result, reached by goto from behind it.",
    "symptoms": [
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "pairmate": {
@@ -1237,45 +1485,87 @@
    "file": "regs3.c",
    "orig": "0x910e",
    "size_orig": 8,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "tabfind": {
    "file": "regs3.c",
    "orig": "0x9116",
    "size_orig": 60,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "tabclear": {
    "file": "regs3.c",
    "orig": "0x9152",
    "size_orig": 60,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "fixtemp": {
    "file": "regs3.c",
    "orig": "0x918e",
    "size_orig": 378,
    "status": "exact",
-   "note": "tmptab[i].reg = j = getreg(...); i used for the temporary number first."
+   "note": "tmptab[i].reg = j = getreg(...); i used for the temporary number first.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "tmpcleanup": {
    "file": "regs3.c",
    "orig": "0x9308",
    "size_orig": 236,
    "status": "exact",
-   "note": "The loop test and the end of the table in one for condition; the inner for tests off < 0 with the body inside."
+   "note": "The loop test and the end of the table in one for condition; the inner for tests off < 0 with the body inside.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "tmpdump": {
    "file": "regs3.c",
    "orig": "0x93f4",
    "size_orig": 86,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "fixfld": {
    "file": "regs3.c",
    "orig": "0x944a",
    "size_orig": 200,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "mapregs": {
    "file": "regs3.c",
@@ -1286,67 +1576,133 @@
    "symptoms": [
     "S-EXPR-BIT",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "symuse": {
    "file": "regs3.c",
    "orig": "0x964c",
    "size_orig": 74,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rfreeall": {
    "file": "regs3.c",
    "orig": "0x9696",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rfind": {
    "file": "regs3.c",
    "orig": "0x96e6",
    "size_orig": 60,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rnassign": {
    "file": "regs3.c",
    "orig": "0x9722",
    "size_orig": 170,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rnnullp": {
    "file": "regs3.c",
    "orig": "0x97cc",
    "size_orig": 74,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rnnullcall": {
    "file": "regs3.c",
    "orig": "0x9816",
    "size_orig": 38,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rnnullall": {
    "file": "regs3.c",
    "orig": "0x983c",
    "size_orig": 46,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rnnulll": {
    "file": "regs3.c",
    "orig": "0x986a",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rnnullw": {
    "file": "regs3.c",
    "orig": "0x988c",
    "size_orig": 18,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rnnull": {
    "file": "regs3.c",
    "orig": "0x989e",
    "size_orig": 70,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "nxwork": {
    "file": "regs3.c",
@@ -1357,6 +1713,12 @@
    "symptoms": [
     "S-SWITCH",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "symreg": {
@@ -1368,6 +1730,12 @@
    "symptoms": [
     "S-EXPR-BIT",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "regforsym": {
@@ -1375,38 +1743,74 @@
    "orig": "0xa03a",
    "size_orig": 140,
    "status": "exact",
-   "note": "symreg with its third argument also for the frame pointer symbols."
+   "note": "symreg with its third argument also for the frame pointer symbols.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "fixname": {
    "file": "regs3.c",
    "orig": "0xa0c6",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "oregfix": {
    "file": "regs3.c",
    "orig": "0xa12a",
    "size_orig": 144,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "fcmd": {
    "file": "regs3.c",
    "orig": "0xa1ba",
    "size_orig": 152,
    "status": "exact",
-   "note": "As scmd."
+   "note": "As scmd.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "regreset": {
    "file": "regs3.c",
    "orig": "0xa252",
    "size_orig": 162,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "rcmd": {
    "file": "regs3.c",
    "orig": "0xa2f4",
    "size_orig": 438,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "scmd": {
    "file": "regs3.c",
@@ -1417,6 +1821,12 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
    ]
   },
   "tcmd": {
@@ -1424,19 +1834,37 @@
    "orig": "0xa5de",
    "size_orig": 342,
    "note": "As scmd.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "memname": {
    "file": "regs3.c",
    "orig": "0xa734",
    "size_orig": 120,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "findtemp": {
    "file": "regs3.c",
    "orig": "0xa7ac",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   },
   "gswitch": {
    "file": "lcl3.c",
@@ -1546,6 +1974,336 @@
    "orig": "0xbba2",
    "size_orig": 34,
    "status": "exact"
+  },
+  "(reader3.c)": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d80in": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3acparm": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3ac": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3k2mark": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3k2kept": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3k2first": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3kqwalk": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3kqforget": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "parmwalk": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3kforget": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3kincr": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3qincr": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3words": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d14qarm": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d14larm": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d87call": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3hparm": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d2faandor": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "optpre": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "optpost": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3kreset": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3kjump": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3klabel": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d3jmark": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d12kname": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d12kdata": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d12kcopy": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "d12kout": {
+   "file": "reader3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "(match3.c)": {
+   "file": "match3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "(allo3.c)": {
+   "file": "allo3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "(regs3.c)": {
+   "file": "regs3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
+  },
+  "(optim3.c)": {
+   "file": "optim3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
+    }
+   ]
   }
  }
 }

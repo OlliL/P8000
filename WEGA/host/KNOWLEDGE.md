@@ -405,6 +405,8 @@ option reaches them). Facts:
 
 ### gld on the host (`host/ld/gld.c`, measured with the original `/bin/gld`, gld.c V1.0 06/22/88, ZFT-KEAW)
 
+The source of the WEGA developers was `ld.c` of 4.3BSD (1986; 171, 2026-12-16), made to write s.out; not `sld` and not the `ld` of V7.
+
 `gld.c` writes the same files and messages as `/bin/gld` (`make -C host/ld check`). `gld` is a loader of its own, not the `sld` with another
 mapping: no `-i -r -R -z -M n -d`, no relocation output, no stack segment entry; fixed mapping text segments 0-31, data 32-63, bss and
 commons 64-95. Options (the letters of one argument are scanned one by one): `-L` (a directory attached: `-Ldir`; the rest of the argument

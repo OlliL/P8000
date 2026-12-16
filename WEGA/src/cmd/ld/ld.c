@@ -1049,11 +1049,11 @@ struct buf *b1, *b2;
 			break;
 		}
 		if ((w13 & 8) == 8) {
-			sp =lookloc(lp, w13);
+			sp = lookloc(lp, w13);
 			if (sp->stype == 0x20)
 				w13 = (w13 &01) + (index16(sp) + nlocsym << 4) + 8;
 			else {
-				w12 +=sp->svalue;
+				w12 += sp->svalue;
 				w13 = (w13 &01) + ((sp->stype - 0x21) * 2);
 			}
 		}
@@ -1248,7 +1248,7 @@ struct stream *asp;
 ++
 	p->nuser;
 	sp->bno = b;
-	sp->pno =p;
+	sp->pno = p;
 	sp->ptr =p->buff + o;
 	if (s != -1)
 		sp->size = half(s);

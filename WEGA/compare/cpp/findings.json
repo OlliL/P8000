@@ -7,13 +7,25 @@
    "file": "cpp.c",
    "orig": "0x002a",
    "size_orig": 76,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-B: \"LINE\" in place of the # line"
+    }
+   ]
   },
   "dump": {
    "file": "cpp.c",
    "orig": "0x0076",
    "size_orig": 94,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a test for an empty piece"
+    }
+   ]
   },
   "refill": {
    "file": "cpp.c",
@@ -25,7 +37,13 @@
    "file": "cpp.c",
    "orig": "0x02b4",
    "size_orig": 1332,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the line is told only once (sayflag)"
+    }
+   ]
   },
   "skipbl": {
    "file": "cpp.c",
@@ -43,7 +61,13 @@
    "file": "cpp.c",
    "orig": "0x094c",
    "size_orig": 550,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the level is not counted"
+    }
+   ]
   },
   "equfrm": {
    "file": "cpp.c",
@@ -55,13 +79,25 @@
    "file": "cpp.c",
    "orig": "0x0bae",
    "size_orig": 1002,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a \\ at the end of the line"
+    }
+   ]
   },
   "control": {
    "file": "cpp.c",
    "orig": "0x0f98",
    "size_orig": 574,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "# line as a comment"
+    }
+   ]
   },
   "stsym": {
    "file": "cpp.c",
@@ -97,7 +133,13 @@
    "file": "cpp.c",
    "orig": "0x1342",
    "size_orig": 202,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another test of the first character"
+    }
+   ]
   },
   "slookup": {
    "file": "cpp.c",
@@ -108,6 +150,19 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another test"
+    },
+    {
+     "base": "if (enterf) as the first statement",
+     "ours": "top: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter tested in its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "subst": {
@@ -120,6 +175,15 @@
     "S-REG-RELOAD",
     "S-ODD-FORM",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "base": "the first use of sp",
+     "ours": "top: in front of it",
+     "verdict": "suspect",
+     "bytes": "sp loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "trmdir": {
@@ -150,7 +214,13 @@
    "file": "cpp.c",
    "orig": "0x1792",
    "size_orig": 1180,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-B, the predefined name z8000, no \".\" as a directory"
+    }
+   ]
   },
   "yylex": {
    "file": "cpy.c",

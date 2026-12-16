@@ -14,3 +14,34 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | slookup | 0x140c | Odd form: an unreferenced label top: in front of if (enterf), as in subst. |
 | subst | 0x1492 | Odd form: an unreferenced label top: in front of the first use of sp. A label no jump has named forgets the parameters (OLD_D3K), as in readmems of codgen. A guess at the source, the label makes the bytes. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cc/cpp/cpp.c` | `sys3 usr/src/cmd/cc/pdp11/cpp.c` | cotoken (`V7 usr/src/cmd/cpp/cpp.c`), subst (`V7 usr/src/cmd/cpp/cpp.c`) |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| slookup | `if (enterf) as the first statement` | `top: in front of it` | the parameter tested in its frame home | G-PARAM-HOME |
+| subst | `the first use of sp` | `top: in front of it` | sp loaded from its frame home | G-PARAM-HOME |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| sayline | -B: "LINE" in place of the # line |
+| dump | a test for an empty piece |
+| cotoken | the line is told only once (sayflag) |
+| doincl | the level is not counted |
+| dodef | a \ at the end of the line |
+| control | # line as a comment |
+| lookup | another test of the first character |
+| slookup | another test |
+| main | -B, the predefined name z8000, no "." as a directory |

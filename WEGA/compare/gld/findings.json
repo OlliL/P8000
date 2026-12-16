@@ -1,0 +1,317 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "scc",
+ "binary": "/bin/gld",
+ "functions": {
+  "delexit": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "step": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "ldrand": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "endload": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "ldrsym": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "load2arg": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "outb": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "lookup": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "getarhdr": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "mget": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "dseek": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "getfile": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "libopen": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "error": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "round": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "bopen": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "bcopy": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "bflush1": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "bflushc": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "tracesym": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "main": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "load1arg": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "load1": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "middle": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "load2": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "load2td": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "finishout": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "symwrite": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "setupout": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "symreloc": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  },
+  "readhdr": {
+   "file": "gld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib"
+    }
+   ]
+  }
+ }
+}

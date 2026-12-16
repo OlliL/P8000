@@ -100,6 +100,10 @@ def check(args):
                     continue
                 dev = dev or v.get('deviations', [])
             n['equal'] += same
+            if not same and not any(fn in find[p]['functions'] or 'ls' + fn in find[p]['functions'] for p in progs) and any(
+                    'orig' in x for p in progs for x in find[p]['functions'].values()):
+                n['ours'] = n.get('ours', 0) + 1        # a function of a switch or of SHIPPED: the original has none
+                continue
             if same == bool(dev) and 'SHIPPED' not in ' '.join(x[0] for x in tk):
                 odd += 1
                 print('%s %s: %s (%s)' % (f, fn, 'equal to the base, but with an entry' if same else 'differs, no entry', ' '.join(progs)))
@@ -157,10 +161,11 @@ def main():
             left.setdefault(fn, 0)
         # the programs the file belongs to
         # places basetry.py passes over (a conditional of another build) make a function look equal
-        for fn in list(rep['equal']):
+        for fn in list(rep['equal']) + [x[0] for x in rep['back'] if x[0] not in left and x[0] not in rep['equal']]:
             tree, path = rep.get('other', {}).get(fn, rep['base']).split(' ', 1)
             if fn[0] != '(' and tokens(f).get(fn) not in [x[2] for x in idx.get(fn, []) if x[0] == tree and x[1] == path]:
-                rep['equal'].remove(fn)
+                if fn in rep['equal']:
+                    rep['equal'].remove(fn)
                 if 'SHIPPED' not in ' '.join(tokens(f).get(fn, [])):
                     left[fn] = 1
         own = [k for k in rep['equal'] + list(left) if k[0] != '(']

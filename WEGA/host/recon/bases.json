@@ -244,6 +244,317 @@
  "src/cmd/cb.c": {
   "base": "sys3 usr/src/cmd/cb.c"
  },
+ "src/cmd/cc/codgen/allo3.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
+  "none": [
+   "rbusy",
+   "freeparm",
+   "allo",
+   "freetemp",
+   "rclass",
+   "d2qfree",
+   "d2qidle",
+   "d2rpair",
+   "d2ofree",
+   "d2pair",
+   "allocreg",
+   "freereg",
+   "usable",
+   "rfree",
+   "reclaim"
+  ]
+ },
+ "src/cmd/cc/codgen/match3.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/match.c",
+  "none": [
+   "tshape",
+   "match",
+   "expand"
+  ]
+ },
+ "src/cmd/cc/codgen/optim3.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/optim.c"
+ },
+ "src/cmd/cc/codgen/reader3.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/reader.c",
+  "none": [
+   "d80in",
+   "p2init",
+   "init",
+   "mainp2",
+   "d3acparm",
+   "d3ac",
+   "d3k2mark",
+   "d3k2kept",
+   "d3k2first",
+   "d3kqwalk",
+   "d3kqforget",
+   "parmwalk",
+   "p2compile",
+   "d3kforget",
+   "d3kincr",
+   "delay",
+   "delstrip",
+   "d3qincr",
+   "d3words",
+   "d14qarm",
+   "d14larm",
+   "d87call",
+   "constore",
+   "d3hparm",
+   "oreg2",
+   "argprep",
+   "d2faandor",
+   "optpre",
+   "optpost",
+   "d3kreset",
+   "d3kjump",
+   "d3klabel",
+   "d3jmark",
+   "d12kname",
+   "d12kdata",
+   "d12kcopy",
+   "d12kout"
+  ]
+ },
+ "src/cmd/cc/codgen/regs3.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
+  "none": [
+   "regtabinit",
+   "tabfind",
+   "tabclear",
+   "fixtemp",
+   "tmpcleanup",
+   "tmpdump",
+   "fixfld",
+   "d23drop",
+   "mapregs",
+   "symuse",
+   "rfreeall",
+   "rfind",
+   "rnassign",
+   "rnnullp",
+   "rnnullcall",
+   "rnnullall",
+   "rnnulll",
+   "rnnullw",
+   "rnnull",
+   "nxwork",
+   "d2cforget",
+   "symdrop",
+   "symreg",
+   "regforsym",
+   "fixname",
+   "oregfix",
+   "fcmd",
+   "regreset",
+   "rcmd",
+   "scmd",
+   "tcmd",
+   "memname",
+   "findtemp"
+  ]
+ },
+ "src/cmd/cc/cparse/cgram1.y": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/cgram.y"
+ },
+ "src/cmd/cc/cparse/code1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mdp/code.c",
+  "none": [
+   "main",
+   "openfiles",
+   "fnfile",
+   "fltlab",
+   "fhashv",
+   "newsect",
+   "sectfull",
+   "sectadd",
+   "bstart",
+   "bend",
+   "locctr",
+   "efcode",
+   "d12rput",
+   "bfend",
+   "defnam",
+   "zecode",
+   "lineid",
+   "genswitch"
+  ]
+ },
+ "src/cmd/cc/cparse/comm1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/comm1.c"
+ },
+ "src/cmd/cc/cparse/local1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mdp/local.c",
+  "none": [
+   "clocal",
+   "cisreg",
+   "incode",
+   "cinit",
+   "cprint",
+   "exname",
+   "commdec",
+   "ecode"
+  ]
+ },
+ "src/cmd/cc/cparse/optim1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/optim.c"
+ },
+ "src/cmd/cc/cparse/pftn1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/pftn.c",
+  "other": {
+   "ftnarg": "V7 usr/src/cmd/mip/pftn.c"
+  },
+  "none": [
+   "psavel",
+   "argalloc",
+   "dclargs",
+   "setreg",
+   "initpreg",
+   "getpreg",
+   "argdebug"
+  ]
+ },
+ "src/cmd/cc/cparse/scan1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/scan.c",
+  "none": [
+   "mainp1",
+   "lxstart",
+   "lxclass",
+   "sfinit",
+   "dimtinit",
+   "savestr",
+   "lxcom"
+  ]
+ },
+ "src/cmd/cc/cparse/trees1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/trees.c",
+  "other": {
+   "notlval": "V7 usr/src/cmd/mip/trees.c"
+  },
+  "none": [
+   "stref",
+   "convert",
+   "lcons",
+   "argregs",
+   "tempnode"
+  ]
+ },
+ "src/cmd/cc/cparse/xdefs1.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mip/xdefs.c"
+ },
+ "src/cmd/cc/cpp/cpp.c": {
+  "base": "sys3 usr/src/cmd/cc/pdp11/cpp.c",
+  "other": {
+   "cotoken": "V7 usr/src/cmd/cpp/cpp.c",
+   "subst": "V7 usr/src/cmd/cpp/cpp.c"
+  }
+ },
+ "src/cmd/cc/cpp/cpy.y": {
+  "base": "sys3 usr/src/cmd/cc/pdp11/cpy.y"
+ },
+ "src/cmd/cc/cpp/yylex.c": {
+  "base": "sys3 usr/src/cmd/cc/pdp11/yylex.c"
+ },
+ "src/cmd/cc/popt/z21.c": {
+  "base": "sys3 usr/src/cmd/cc/pdp11/c21.c",
+  "other": {
+   "main": "plexus cmd/cc/c2.d/c20.c",
+   "input": "sys3 usr/src/cmd/cc/pdp11/c20.c",
+   "getline": "sys3 usr/src/cmd/cc/pdp11/c20.c",
+   "getnum": "sys3 usr/src/cmd/cc/pdp11/c20.c",
+   "copy": "sys3 usr/src/cmd/cc/pdp11/c20.c",
+   "refcount": "plexus cmd/cc/c2.d/c20.c",
+   "iterate": "V7 usr/src/cmd/c/c20.c",
+   "xjump": "plexus cmd/cc/c2.d/c20.c",
+   "insertl": "V7 usr/src/cmd/c/c20.c",
+   "comjump": "plexus cmd/cc/c2.d/c20.c",
+   "backjmp": "V7 usr/src/cmd/c/c20.c"
+  },
+  "none": [
+   "jswcheck",
+   "statline",
+   "dumpnodes",
+   "prefix",
+   "output",
+   "dumperr",
+   "outerr",
+   "opsetup",
+   "cclook",
+   "oplook",
+   "d29nx",
+   "d29pv",
+   "d29lab",
+   "d29cut",
+   "d29put",
+   "d29switch",
+   "d51behind",
+   "d51inwin",
+   "d51turnable",
+   "d51backloop",
+   "d51jn",
+   "d51blk",
+   "d51bwd",
+   "d51later",
+   "d52move",
+   "d20outer",
+   "codemove"
+  ]
+ },
+ "src/cmd/cc/popt/z22.c": {
+  "base": "plexus cmd/cc/c2.d/c22.c",
+  "other": {
+   "jumpsw": "V6 usr/source/c/c21.c",
+   "abs": "V7 usr/src/cmd/refer/thash.c"
+  },
+  "none": [
+   "rmove",
+   "shortjump",
+   "toofar",
+   "ilen",
+   "adrlen",
+   "equop",
+   "savereg",
+   "findreg",
+   "findbyte",
+   "findword",
+   "findlong",
+   "findcopy",
+   "memreg",
+   "setreg",
+   "makereg",
+   "dest",
+   "killreg",
+   "cleargroup",
+   "findslot",
+   "isreg",
+   "ccinval",
+   "regprefix",
+   "repladdr",
+   "movedat",
+   "compare",
+   "setcon",
+   "equstr",
+   "natural"
+  ]
+ },
+ "src/cmd/cc/popt/z23.c": {
+  "base": "plexus cmd/cc/c2.d/c23.c",
+  "none": [
+   "procopt",
+   "regof",
+   "rename_regs",
+   "fixldm",
+   "isused",
+   "usesreg",
+   "reverse",
+   "itoa_",
+   "ovlap",
+   "ishigh",
+   "nwords",
+   "markregs"
+  ]
+ },
  "src/cmd/checkcw.c": {
   "base": "sys3 usr/src/cmd/checkcw.c"
  },
@@ -651,6 +962,25 @@
  },
  "src/cmd/getty.c": {
   "base": "sys3 usr/src/cmd/getty.c"
+ },
+ "src/cmd/gld.c": {
+  "base": "4.3BSD usr/src/bin/ld.c",
+  "other": {
+   "bcopy": "2.9BSD usr/net/src/netser/ftp/compat.c"
+  },
+  "none": [
+   "main",
+   "load1arg",
+   "load1",
+   "middle",
+   "load2",
+   "load2td",
+   "finishout",
+   "symwrite",
+   "setupout",
+   "symreloc",
+   "readhdr"
+  ]
  },
  "src/cmd/gpasswd.c": {
   "base": "V7 usr/src/cmd/passwd.c",
