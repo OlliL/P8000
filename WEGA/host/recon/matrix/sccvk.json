@@ -1,38 +1,58 @@
 {
- "commit": "e385ab32",
+ "commit": "8beccf91",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ps/kpa.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
    "OLD_D3": {}
   },
   "src/cmd/ps/kva.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
    "OLD_D3": {}
   },
   "src/cmd/pstat/kpa.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
    "OLD_D3": {}
   },
   "src/cmd/pstat/kva.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
    "OLD_D3": {}
   },
-  "src/cmd/pstat/pstat.o": {
+  "src/uts/dev/mem.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/dev/partab.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/dev/sys.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
    "OLD_D3": {}
   },
   "src/uts/dev/tt0.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
@@ -41,6 +61,7 @@
    }
   },
   "src/uts/dev/tty.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {
@@ -48,7 +69,32 @@
    },
    "OLD_D3": {}
   },
+  "src/uts/sys/acct.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/alloc.o": {
+   "OLD_D1S": {
+    "_getfs": 11,
+    "_update": 10
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/break.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
   "src/uts/sys/debug.o": {
+   "OLD_D1S": {},
    "OLD_D24": {
     "_debug": 41
    },
@@ -58,7 +104,31 @@
    "OLD_D29": {},
    "OLD_D3": {}
   },
+  "src/uts/sys/fio.o": {
+   "OLD_D1S": {
+    "_falloc": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/iget.o": {
+   "OLD_D1S": {
+    "_iput": 13,
+    "_maknode": 4,
+    "_tloop": 7
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
   "src/uts/sys/lock.o": {
+   "OLD_D1S": {
+    "_deadlock": 10,
+    "_unlock": 12
+   },
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
@@ -66,7 +136,41 @@
     "_unlk": 31
    }
   },
+  "src/uts/sys/malloc.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/mkseg.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/nami.o": {
+   "OLD_D1S": {
+    "_schar": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/pipe.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
   "src/uts/sys/sig.o": {
+   "OLD_D1S": {
+    "_issig": 4,
+    "_procxmt": 25
+   },
    "OLD_D24": {
     "_ptrace": 8
    },
@@ -76,7 +180,31 @@
    "OLD_D29": {},
    "OLD_D3": {}
   },
+  "src/uts/sys/slp.o": {
+   "OLD_D1S": {
+    "_expand": 4,
+    "_newproc": 49,
+    "_swtch": 9
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/subr.o": {
+   "OLD_D1S": {
+    "_timeout": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
   "src/uts/sys/sys1.o": {
+   "OLD_D1S": {
+    "_fork": 4,
+    "_wait": 4
+   },
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
@@ -86,6 +214,7 @@
    }
   },
   "src/uts/sys/sys2.o": {
+   "OLD_D1S": {},
    "OLD_D24": {
     "_link": 11,
     "_rdwr": 20
@@ -100,6 +229,9 @@
    }
   },
   "src/uts/sys/sys3.o": {
+   "OLD_D1S": {
+    "_dup": 13
+   },
    "OLD_D24": {
     "_smount": 15
    },
@@ -109,7 +241,31 @@
    "OLD_D29": {},
    "OLD_D3": {}
   },
+  "src/uts/sys/sys4.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/sysent.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
+  "src/uts/sys/text.o": {
+   "OLD_D1S": {
+    "_xfree": 12
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D29": {},
+   "OLD_D3": {}
+  },
   "src/uts/sys/ureg.o": {
+   "OLD_D1S": {},
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D29": {},
@@ -119,6 +275,17 @@
   }
  },
  "switches": {
+  "OLD_D1S": {
+   "builds": [
+    "src/cmd/cc/cparse/build/segvk"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+  },
   "OLD_D24": {
    "builds": [
     "src/cmd/cc/codgen/build/segvk"
