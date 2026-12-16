@@ -8,6 +8,7 @@
    former v1q (host/OLDCC.md, v1j, v1l; here, as the command line of the shipped cc is too short for them). Each switch
    has witnesses in its version (host/OLDCC_SWITCHES_ccv1j.md, _ccv1l.md) */
 #define OLD_D65		/* x - x is not folded to 0 (optim): no such rule yet */
+#define OLD_D2X		/* a long result of a binary operator (not a shift) into the pair of its left operand first */
 #define OLD_D14Q	/* the value of a ?: through a temporary of the parameter area */
 #define OLD_D3		/* the registers at the join label of && and || keep their contents */
 #define OLD_D14L	/* the value of && and || through a temporary */
@@ -89,7 +90,6 @@
 #define OLD_D79		/* a float operator with a left side that needs registers does that side first (prof: lowpc + scale*i) */
 #endif
 #define OLD_D23		/* a zero addend stays: x + 0 (optim) */
-#define OLD_D2X		/* a long result of a binary operator (not a shift) into the pair of its left operand first */
 #define OLD_D3AW	/* before the arguments of a call forget the register of a parameter, only for a parameter that is a whole argument or an address in it (argplace) */
 #define OLD_D2A		/* the value of a long assignment copied into a new pair, which keeps the name (match) */
 #define OLD_D2PT	/* OLD_D2P takes the registers of a TEMP (the value of a switch) too */
@@ -105,6 +105,7 @@
 #ifdef OLD_V0
 /* v0, the programs of 1982 */
 #define OLD_D65		/* x - x is not folded to 0 (optim): no such rule yet */
+#define OLD_D2X		/* a long result of a binary operator (not a shift) into the pair of its left operand first */
 #define OLD_D6S		/* an assignment of a register to itself prints nothing (match) */
 #define OLD_D2MO	/* OLD_D2M for an odd left register but r1: the pair below it when its even half is free or idle */
 #define OLD_D2R		/* a load through a pointer (UNARY MUL, OREG) into the register of its address first (allocreg) */

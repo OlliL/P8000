@@ -606,19 +606,6 @@
    "status": "exact",
    "callers": [
     "0x5aa2"
-   ],
-   "symptoms": [
-    "S-EXPR-BIT"
-   ],
-   "note": "odd form: `(lastcon & ~0177777L) != 0` (the explicit compare keeps the `&` of the long in its pair)",
-   "deviations": [
-    {
-     "base": "lastcon & ~0177777L as the condition",
-     "ours": "(lastcon & ~0177777L) != 0",
-     "verdict": "suspect",
-     "bytes": "the & of the long is computed in its pair",
-     "group": "G-NOT-ZERO"
-    }
    ]
   },
   "lxres": {
@@ -773,20 +760,7 @@
    "orig": "0x576a",
    "size_orig": 80,
    "status": "exact",
-   "callers": [],
-   "symptoms": [
-    "S-EXPR-BIT"
-   ],
-   "note": "odd form: `(c&(c-1)) != 0` (the explicit compare keeps the `&` of the long in its pair)",
-   "deviations": [
-    {
-     "base": "c & (c-1) as the condition",
-     "ours": "(c&(c-1)) != 0",
-     "verdict": "suspect",
-     "bytes": "the & of the long is computed in its pair",
-     "group": "G-NOT-ZERO"
-    }
-   ]
+   "callers": []
   },
   "nncon": {
    "file": "mip/optim.c",

@@ -35,8 +35,6 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 |  | `ccvm` | 1 | make/files.c lookarch |
 | G-HEADER-TYPE (5) | `ccv1` | 4 | icheck.c check, chk, duped, makefree |
 |  | `ccvm` | 1 | fsck.c setup |
-| G-NOT-ZERO (3) | `ccv1p` | 2 | lint/mip/optim.c ispow2; lint/mip/scan.c yylex |
-|  | `ccv1, sccv1` | 1 | libm/pow.c pow |
 | G-REG-KNOWN (3) | `ccv0` | 1 | text/troff.d/t6.c getcw |
 |  | `ccv1p` | 1 | lint/lint.c lprt |
 |  | `ccv1r` | 1 | dd.c main |
@@ -57,7 +55,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 11, `ccvm` 4, `cc` 3, `ccv1p` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1, sccv1` 1, `ccv1r` 1; together 54.
+By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 11, `ccvm` 4, `cc` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1; together 51.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -108,12 +106,6 @@ base with a signed daddr_t in `head/oldv7`.
 
 Where: 1.2. Status: open. Problem: the declaration of the base gives another place in the frame or in the data.
 Functions: write main (`struct stat stbuf`), write.c (`int signum[]`) (v1j).
-
-## G-NOT-ZERO  a condition compared with 0
-
-Where: 1.2. Status: open. Problem: the condition written as a value or as a compare with 0 gives different bytes.
-Functions: lint1 ispow2, yylex (v1p): `(c&(c-1)) != 0` where the base has `c&(c-1)`, the & of the long stays in its pair; libm pow `(l & 1) != 0` (v1): the same with a long;
-codgen mapregs has it too (step 2). One rule perhaps: the & of a long as a condition.
 
 ## G-ADDR-OFFSET  a constant taken off the address or off the index
 

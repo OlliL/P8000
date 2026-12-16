@@ -408,12 +408,10 @@ Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `b
   ((ch = *s) & 0x80)` avoids a copy (sld unpack_run); `cursym.sseg << 8` without a mask, `if ((w12 = ...) & 0xff00)`,
   `if (!(a & b & c))` give the `and` forms (sld load2td); `!c & 0x20` (a precedence bug of the original) gives `ldk 1/0;
   bit` (sld warn_sym_redef).
-  Also: a long `&` as the condition of an `if` is copied through a new pair in ccv1 (`ldl rr4,rr2; and r4,r6; and r5,r7;
-  ldl rr2,rr4; testl rr4`), the original ands in place (`and r2,r6; and r3,r7; testl rr2`, `ldl rr2,lastcon; ldk r3,#0;
-  testl rr2`): write the comparison, `if (c <= 0 || (c & (c - 1)) != 0)`, `if ((lastcon & ~0177777L) != 0)` (lint1 ispow2,
-  yylex; no driver gives it, 12 drivers measured).
-Examples (11, generated): chkin copyfile, chkout wfprintf, codgen mapregs, codgen symreg, gopt sameopnd, lint1 yylex,
-  lint1 ispow2, scodgen mapregs, scodgen symreg, troff ptps, upkeep modify
+  Also: a long `&` as the condition of an `if` is copied through a new pair by the shipped cc (`ldl rr4,rr2; and r4,r6; and r5,r7; ldl rr2,rr4; testl rr4`), the old
+  compilers and in place (OLD_D2X); with the shipped cc the comparison `!= 0` does it.
+Examples (9, generated): chkin copyfile, chkout wfprintf, codgen mapregs, codgen symreg, gopt sameopnd, scodgen mapregs,
+  scodgen symreg, troff ptps, upkeep modify
 
 ### S-EXPR-ORDER  the operands, the address arithmetic or the stores in another order
 Keywords: operand order, order of evaluation, commutative, address arithmetic, index, base, (char *)TAB + offset,

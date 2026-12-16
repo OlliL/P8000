@@ -3602,3 +3602,9 @@ byte-identical (scratch and tree).
 - The five functions of the group stood in exactly the versions without OLD_D8L ("not measured" for the segmented ones). With it 1346 compiles of all drivers equal, with the form of
   the base in libc tzset, endopen, libPW __advance, tbl makeline, kernel core; whois gmatch lost its `(char)(scc == 0)` too. LIB1, LIB2 identical.
 - For 171: a rule of v0 and v1 that is missing in a later old version is to be tried there first.
+
+## 2026-12-16: OLD_D2X in v0 and v1 (171, step 1.4, G-NOT-ZERO)
+
+- ccv0p gave the form of the base (`if (c & (c-1))`) the bytes of the original. Taking its switches out one by one: OLD_D2X. Put into v1 it had no effect: its code stood inside
+  OLD_D2R; now in allocreg for both. (The "12 drivers measured" of S-EXPR-BIT had not seen ccv0p, or not this form.)
+- Measured: 1346 compiles of all drivers equal, with lint1 ispow2, yylex and libm pow in the form of the base. Tried in vk: tt0.c ttioctl differs, with wrong code; not taken there.

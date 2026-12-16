@@ -84,16 +84,7 @@
   },
   "pow": {
    "file": "pow.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "the condition without a compare",
-     "ours": "(...) != 0",
-     "verdict": "suspect",
-     "bytes": "the & stays in its place",
-     "group": "G-NOT-ZERO"
-    }
-   ]
+   "status": "exact"
   }
  }
 }

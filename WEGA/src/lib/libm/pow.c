@@ -24,7 +24,7 @@ double arg1, arg2;
 		if(l != arg2)
 			goto domain;
 		temp = exp(arg2 * log(-arg1));
-		if((l & 1) != 0)
+		if(l & 1)
 			temp = -temp;
 		return(temp);
 	}

@@ -559,6 +559,14 @@ allocreg(p, cookie)
 	    szty(p->in.sname->stype) == 2 ? getreg(cls, want, RJAM, (struct sym *)0) : -1;
 	if (r == -1)
 #endif
+#ifdef OLD_D2X
+	/* v1, not segmented (as v0 above): a long result of a binary operator into the pair of its left operand (lint1 ispow2,
+	   libm pow: the & as a condition) */
+	r = cls == RCPAIR && want == -1 && optype(p->in.op) == BITYPE && p->in.op != LS && p->in.op != RS &&
+	    p->in.op != ASG LS && p->in.op != ASG RS && p->in.left->in.op == REG && szty(p->in.left->in.type) == 2 ?
+	    freereg(p, want, cookie) : -1;
+	if (r == -1)
+#endif
 	r = getreg(cls, want, RJAM, p->in.sname);
 #endif
 	if (r == -1) {

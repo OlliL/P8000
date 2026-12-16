@@ -17,14 +17,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/lib/libm/pow.c` | `sys3 usr/src/lib/libm/pow.c` |  |
 | `src/lib/libmp/pow.c` | `4.2BSD usr/src/usr.lib/libmp/pow.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| pow | `the condition without a compare` | (...) != 0 | the & stays in its place | G-NOT-ZERO |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |

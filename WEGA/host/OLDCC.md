@@ -449,8 +449,11 @@ Where a value goes:
   free or idle; segmented (vc) also when an odd word register is wanted (cas iputloc), as `OLD_D2QO`. Segmented (vc): through base and index (`ldl rr2,rr4(r2)`) into the pair of an even index, also when another
   pair is wanted (a copy follows; cas seekout); of an odd index (`ldl rr2,rr6(r3)`) into the pair below it when the even half is free or idle
   or the index is the low half of a product in that pair (gopt prcgraph).
-- v0p `OLD_D2X` (allocreg): a long result of a binary operator goes into the pair of its left operand first (defalign); not
-  for shifts, whose count register would get the operand's pair.
+- v0, v0a, v0z, v0p, v1, v1c, v1r, v1j, v1l, not segmented, and vc, `OLD_D2X` (allocreg): a long result of a binary operator goes into the pair of its left operand
+  first; not for shifts, whose count register would get the operand's pair. The shipped codgen takes a new pair for a condition (`if (l & 1)`: `ldl rr4,rr2; and r4,..; ldl rr2,rr4;
+  testl rr4`), the old one works in place (`and r2,..; testl rr2`). Witnesses: cparse defalign (v0p), lint1 ispow2, yylex (v1p: the codgen of v1r), libm pow (v1), in the form of the base. v0, v0a and v0z
+  by inheritance (neutral, 2026-12-16). Not in the segmented v1 (its scodgen works in place without it) and not in vk: kernel ttioctl (`(tp->t_lflag & 0xffffL)^arg`) is a
+  counter-witness, our code with it is even wrong (`xor r3,r3`). vl: neutral, no witness, not taken.
 - vc `OLD_D2S` (allo3.c): a word in an odd register widened to long (SCONV) takes the lighter (rweight) of the pair getreg
   gives and its own pair, when its even half is free or idle: cas symtype (`unsigned n; ip->s_2 = n;`: r3 into rr2,
   `ldk r2,#0`); locadv (r7: getreg gives rr2, lighter than rr6, r7 keeps the parameter); asmins (r1: rr2 before rr0); not
