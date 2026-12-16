@@ -347,7 +347,7 @@
      "ours": "sv: svargv = argv;",
      "verdict": "suspect",
      "bytes": "argv loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },

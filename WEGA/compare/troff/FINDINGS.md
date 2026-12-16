@@ -74,12 +74,12 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| (n3.c) | `hseg: the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-PARAM-HOME |
+| (n3.c) | `hseg: the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
 | (n4.c) | `roman, abc: the statement of the base` | `nz: in front of it` | the parameter loaded from its frame home | G-PARAM-HOME |
-| mesg | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-PARAM-HOME |
-| findr | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-PARAM-HOME |
-| getcw | `the base without a label` | `ft: in front of g0:` | i is not known at g0 | G-PARAM-HOME |
-| setfield | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-PARAM-HOME |
+| mesg | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
+| findr | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
+| getcw | `the base without a label` | `ft: in front of g0:` | i is not known at g0 | G-REG-KNOWN |
+| setfield | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -33,8 +33,8 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| readdir | `the fopen as the first statement` | `open: in front of it` | dir loaded from its frame home | G-PARAM-HOME |
-| makename | `dp = dfile; fp = dir;` | `start: in front of fp = dir` | dir loaded from its frame home | G-PARAM-HOME |
+| readdir | `the fopen as the first statement` | `open: in front of it` | dir loaded from its frame home | G-STATIC-LOCAL |
+| makename | `dp = dfile; fp = dir;` | `start: in front of fp = dir` | dir loaded from its frame home | G-STATIC-LOCAL |
 
 ### Changed by WEGA (or by ZEUS before it)
 

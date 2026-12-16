@@ -1510,7 +1510,7 @@
      "ours": "if (!any ..) s: ... else if (digit ..) n: ... else goto",
      "verdict": "suspect",
      "bytes": "the order of the blocks: inc and the digit test stand behind the next statement",
-     "group": "G-GOTO-LAYOUT"
+     "group": "G-DIGIT-TEST"
     }
    ]
   },
@@ -1778,7 +1778,7 @@
      "ours": "the second test with goto n",
      "verdict": "suspect",
      "bytes": "the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original",
-     "group": "G-GOTO-LAYOUT"
+     "group": "G-DIGIT-TEST"
     }
    ]
   },

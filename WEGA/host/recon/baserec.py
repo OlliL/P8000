@@ -3,6 +3,8 @@
 
 Usage: baserec.py check [PREFIX ...]      the files of bases.json against their base: functions that differ without an entry, entries
                                           where nothing differs; the groups with their functions
+       baserec.py groups [-w]             the suspects by group and by the driver the Makefile compiles the source with today;
+                                          -w: into the table of host/ODD_FORMS.md
        baserec.py VERDICTS FILE.c ...     the files of src as given to basetry.py; VERDICTS: a text file, one line each:
   (PROG also as DIR/STEM, sh/test, where the name alone stands for two files)
   PROG FUNC: REASON                       the places left of the function are real changes (wega)
@@ -17,6 +19,7 @@ a program without findings.json gets one. Prints the functions that differ and h
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -82,6 +85,61 @@ def basetry_genuine():
     return basetry.GENUINE
 
 
+def drivers(f, seen={}):
+    """the drivers the Makefile of a source calls for it (make -n), or None"""
+    top, d = os.path.join(paths.REPO, 'src'), os.path.dirname(os.path.join(paths.REPO, f))
+    name = os.path.basename(f)
+    while not os.path.exists(os.path.join(d, 'Makefile')):
+        d = os.path.dirname(d)
+    one = d == os.path.join(top, 'cmd')         # the Makefile of all programs: only the object, not every directory
+    for obj in ([name[:-1] + 'o'],) if one else ([], [name[:-1] + 'o']):    # not every program is in the first target
+        key = (d, *obj)
+        if key not in seen:
+            seen[key] = subprocess.run(['make', '-C', d, '-n', '-B'] + obj, text=True, stdout=subprocess.PIPE,
+                                       stderr=subprocess.DEVNULL).stdout
+        res = re.findall(r'(?m)(?:^|[;&]\s*)(s?cc(?:v\w+)?)\s[^;\n]*-[cS]\s[^;\n]*?(?<![\w.])' + re.escape(name) + r'(?!\w)', seen[key])
+        if res:
+            break
+    return ', '.join(sorted(set(res), key=lambda x: (x[0] == 's', x))) or None
+
+
+BEGIN, END = '<!-- baserec.py groups: begin -->', '<!-- baserec.py groups: end -->'
+
+
+def groups(write):
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        group = check([])
+    res, total = [], {}
+    for g, fs in group.items():
+        by = {}
+        for x in fs:
+            f, fn = x.rsplit(' ', 1)
+            path = f if f.startswith('src/') else 'src/cmd/' + f
+            by.setdefault(drivers(path) or '?', []).append('%s %s' % (re.sub(r'^(src/lib/|src/)', '', f), fn))
+        res.append((len(fs), g, by))
+        for d, v in by.items():
+            total[d] = total.get(d, 0) + len(v)
+    out = ['| Group | Driver | Functions | Where |', '|---|---|---:|---|']
+    for n, g, by in sorted(res, key=lambda x: (-x[0], x[1])):
+        for i, (d, v) in enumerate(sorted(by.items(), key=lambda x: (-len(x[1]), x[0]))):
+            files = {}
+            for x in v:
+                f, fn = x.rsplit(' ', 1)
+                files.setdefault(f, []).append(fn)
+            out.append('| %s | `%s` | %d | %s |' % ('%s (%d)' % (g, n) if not i else '', d, len(v),
+                                                    '; '.join('%s %s' % (f, ', '.join(x)) for f, x in files.items())))
+    out += ['', 'By driver: ' + ', '.join('`%s` %d' % x for x in sorted(total.items(), key=lambda x: (-x[1], x[0])))
+            + '; together %d.' % sum(total.values())]
+    if not write:
+        return print('\n'.join(out))
+    p = os.path.join(HERE, '..', 'ODD_FORMS.md')
+    t = open(p).read()
+    a, b = t.index(BEGIN) + len(BEGIN), t.index(END)
+    open(p, 'w').write(t[:a] + '\n' + '\n'.join(out) + '\n' + t[b:])
+
+
 def check(args):
     import basecmp as B
     idx, find = B.load(), findings()
@@ -127,11 +185,15 @@ def check(args):
     print('%s; %d functions without a right entry' % (', '.join('%s %d' % x for x in n.items()), odd))
     for g, fs in sorted(group.items(), key=lambda x: -len(x[1])):
         print('  %-16s %3d  %s' % (g, len(fs), ', '.join(fs)))
+    return group
 
 
 def main():
     if sys.argv[1] == 'check':
-        return check(sys.argv[2:])
+        check(sys.argv[2:])
+        return
+    if sys.argv[1] == 'groups':
+        return groups('-w' in sys.argv[2:])
     lines = {}
     for line in open(sys.argv[1]):
         line = line.rstrip('\n')

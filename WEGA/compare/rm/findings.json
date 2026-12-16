@@ -16,7 +16,7 @@
      "ours": "!yes()",
      "verdict": "suspect",
      "bytes": "another code for the test",
-     "group": "G-NOT-ZERO"
+     "group": "G-IF-VALUE"
     }
    ]
   },

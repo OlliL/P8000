@@ -42,26 +42,26 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| break_handler | (no base) | `register int foo1,foo2;` | words more in the frame | G-FRAME-UNUSED |
+| break_handler | (no base) | `register int foo1,foo2;` | words more in the frame | G-REG-SLOT |
 | core | `return(u.u_error==0)` | `return((char)(u.u_error==0))` | the truth value is extended from a byte | G-TRUTH-BYTE |
-| deadlock | (no base) | `long unused;` | words more in the frame | G-FRAME-UNUSED |
-| dup | (no such local) | `int foo1,foo2,foo3;` | words more in the frame | G-FRAME-UNUSED |
-| expand | (no such local) | `int k;` | words more in the frame | G-FRAME-UNUSED |
-| falloc | (no such local) | `struct file *fp1;` | words more in the frame | G-FRAME-UNUSED |
-| fork | (no such local) | `int foo,foo2;` | words more in the frame | G-FRAME-UNUSED |
-| getfs | (no such local) | `struct filsys *fp1;` | words more in the frame | G-FRAME-UNUSED |
-| iput | (no such local) | `long unbenutzt and i_unbenutzt` | words more in the frame | G-FRAME-UNUSED |
-| issig | (no such local) | `int foo1;` | words more in the frame | G-FRAME-UNUSED |
-| maknode | (no such local) | `struct inode *ip1;` | words more in the frame | G-FRAME-UNUSED |
-| newproc | (no such local) | `long undef;` | words more in the frame | G-FRAME-UNUSED |
-| procxmt | (no such local) | `int foo1, foo2;` | words more in the frame | G-FRAME-UNUSED |
-| schar | (no such local) | `int foo;` | words more in the frame | G-FRAME-UNUSED |
-| swtch | (no such local) | `int undef1, undef2, undef3;` | words more in the frame | G-FRAME-UNUSED |
-| tloop | (no such local) | `int unbenutzt, u2, u3, u4, u5;` | words more in the frame | G-FRAME-UNUSED |
-| unlock | (no base) | `long unused1, unused2;` | words more in the frame | G-FRAME-UNUSED |
-| update | (no such local) | `struct buf *bp1;` | words more in the frame | G-FRAME-UNUSED |
-| wait | (no such local) | `int foo,foo2;` | words more in the frame | G-FRAME-UNUSED |
-| xfree | (no such local) | `char a[8];` | words more in the frame | G-FRAME-UNUSED |
+| deadlock | (no base) | `long unused;` | words more in the frame | G-REG-SLOT |
+| dup | (no such local) | `int foo1,foo2,foo3;` | words more in the frame | G-REG-SLOT |
+| expand | (no such local) | `int k;` | words more in the frame | G-REG-SLOT |
+| falloc | (no such local) | `struct file *fp1;` | words more in the frame | G-REG-SLOT |
+| fork | (no such local) | `int foo,foo2;` | words more in the frame | G-REG-SLOT |
+| getfs | (no such local) | `struct filsys *fp1;` | words more in the frame | G-REG-SLOT |
+| iput | (no such local) | `long unbenutzt and i_unbenutzt` | words more in the frame | G-REG-SLOT |
+| issig | (no such local) | `int foo1;` | words more in the frame | G-REG-SLOT |
+| maknode | (no such local) | `struct inode *ip1;` | words more in the frame | G-REG-SLOT |
+| newproc | (no such local) | `long undef;` | words more in the frame | G-REG-SLOT |
+| procxmt | (no such local) | `int foo1, foo2;` | words more in the frame | G-REG-SLOT |
+| schar | (no such local) | `int foo;` | words more in the frame | G-REG-SLOT |
+| swtch | (no such local) | `int undef1, undef2, undef3;` | words more in the frame | G-REG-SLOT |
+| tloop | (no such local) | `int unbenutzt, u2, u3, u4, u5;` | words more in the frame | G-REG-SLOT |
+| unlock | (no base) | `long unused1, unused2;` | words more in the frame | G-REG-SLOT |
+| update | (no such local) | `struct buf *bp1;` | words more in the frame | G-REG-SLOT |
+| wait | (no such local) | `int foo,foo2;` | words more in the frame | G-REG-SLOT |
+| xfree | (no such local) | `char a[8];` | words more in the frame | G-REG-SLOT |
 
 ### Changed by WEGA (or by ZEUS before it)
 

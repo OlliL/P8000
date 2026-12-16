@@ -29,5 +29,5 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| get | `the read as the first statement` | `rd: in front of it` | ifile loaded from its frame home | G-PARAM-HOME |
+| get | `the read as the first statement` | `rd: in front of it` | ifile loaded from its frame home | G-STATIC-LOCAL |
 | put | `&obuf[fil][optr[fil]] -1` | `&obuf[fil][optr[fil]-1]` | the 1 is taken off the index, not off the address | G-ADDR-OFFSET |

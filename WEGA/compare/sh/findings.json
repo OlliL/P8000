@@ -792,7 +792,7 @@
      "ours": "INT unused;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },

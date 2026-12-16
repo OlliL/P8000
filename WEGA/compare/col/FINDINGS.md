@@ -28,4 +28,4 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| emit | `the first statement` | `st: in front of it` | s loaded from its frame home | G-PARAM-HOME |
+| emit | `the first statement` | `st: in front of it` | s loaded from its frame home | G-STATIC-LOCAL |

@@ -30,7 +30,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| main | `ibc = ibs;` | `sync: ibc = ibs;` | ibs to r2, where ibc stood; ours keeps ibc in r2 (both are globals, no parameter) | G-PARAM-HOME |
+| main | `ibc = ibs;` | `sync: ibc = ibs;` | ibs to r2, where ibc stood; ours keeps ibc in r2 (both are globals, no parameter) | G-REG-KNOWN |
 
 ### Changed by WEGA (or by ZEUS before it)
 

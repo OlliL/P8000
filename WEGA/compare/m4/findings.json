@@ -129,7 +129,7 @@
      "ours": "st: s1 = str;",
      "verdict": "suspect",
      "bytes": "str loaded from its frame home at the first statement",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },

@@ -46,7 +46,7 @@
      "ours": "int foo;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -93,7 +93,7 @@
      "ours": "int foo1;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -177,7 +177,7 @@
      "ours": "int foo1, foo2;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -314,7 +314,7 @@
      "ours": "int foo1,foo2,foo3;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -671,7 +671,7 @@
      "ours": "struct filsys *fp1;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -688,7 +688,7 @@
      "ours": "struct buf *bp1;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -745,7 +745,7 @@
      "ours": "struct file *fp1;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -812,7 +812,7 @@
      "ours": "long unbenutzt and i_unbenutzt",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -849,7 +849,7 @@
      "ours": "int unbenutzt, u2, u3, u4, u5;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -866,7 +866,7 @@
      "ours": "struct inode *ip1;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1033,7 +1033,7 @@
      "ours": "int undef1, undef2, undef3;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1050,7 +1050,7 @@
      "ours": "long undef;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1067,7 +1067,7 @@
      "ours": "int k;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1104,7 +1104,7 @@
      "ours": "int foo,foo2;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1131,7 +1131,7 @@
      "ours": "int foo,foo2;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1208,7 +1208,7 @@
      "ours": "char a[8];",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1471,7 +1471,7 @@
      "ours": "register int foo1,foo2;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1484,7 +1484,7 @@
      "ours": "long unused;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1497,7 +1497,7 @@
      "ours": "long unused1, unused2;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   }

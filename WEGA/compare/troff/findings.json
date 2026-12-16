@@ -168,7 +168,7 @@
      "ours": "st: in front of it",
      "verdict": "suspect",
      "bytes": "the parameter loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },
@@ -1045,7 +1045,7 @@
      "ours": "st: in front of it",
      "verdict": "suspect",
      "bytes": "the parameter loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },
@@ -1901,7 +1901,7 @@
      "ours": "ft: in front of g0:",
      "verdict": "suspect",
      "bytes": "i is not known at g0",
-     "group": "G-PARAM-HOME"
+     "group": "G-REG-KNOWN"
     }
    ]
   },
@@ -2674,7 +2674,7 @@
      "ours": "st: in front of it",
      "verdict": "suspect",
      "bytes": "the parameter loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },
@@ -2779,7 +2779,7 @@
      "ours": "st: in front of it",
      "verdict": "suspect",
      "bytes": "the parameter loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },

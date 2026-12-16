@@ -310,7 +310,7 @@
      "ours": "int n;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -567,7 +567,7 @@
      "ours": "int a1, a2, a3 in case QUEST and others",
      "verdict": "suspect",
      "bytes": "the place of the temporary",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-FRAME-OTHER"
     }
    ]
   },
@@ -713,7 +713,7 @@
      "ours": "register NODE *p1;",
      "verdict": "suspect",
      "bytes": "one register variable more",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-FRAME-OTHER"
     }
    ]
   },

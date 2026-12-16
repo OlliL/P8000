@@ -41,8 +41,8 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| xjump | `while ((p = p->back) && (test))` | `while (p = p->back) { if (test) continue; break; }` | the order of the blocks | G-GOTO-LAYOUT |
-| backjmp | `while ((p = p->back) && (test))` | `while (p = p->back) { if (test) continue; break; }` | the order of the blocks | G-GOTO-LAYOUT |
+| xjump | `while ((p = p->back) && (test))` | `while (p = p->back) { if (test) continue; break; }` | the order of the blocks | G-WHILE-AND |
+| backjmp | `while ((p = p->back) && (test))` | `while (p = p->back) { if (test) continue; break; }` | the order of the blocks | G-WHILE-AND |
 
 ### Changed by WEGA (or by ZEUS before it)
 

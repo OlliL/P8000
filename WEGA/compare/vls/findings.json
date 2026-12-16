@@ -94,7 +94,7 @@
      "ours": "open: in front of it",
      "verdict": "suspect",
      "bytes": "dir loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },
@@ -160,7 +160,7 @@
      "ours": "start: in front of fp = dir",
      "verdict": "suspect",
      "bytes": "dir loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },

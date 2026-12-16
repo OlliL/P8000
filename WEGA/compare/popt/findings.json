@@ -220,7 +220,7 @@
      "ours": "while (p = p->back) { if (test) continue; break; }",
      "verdict": "suspect",
      "bytes": "the order of the blocks",
-     "group": "G-GOTO-LAYOUT"
+     "group": "G-WHILE-AND"
     }
    ]
   },
@@ -281,7 +281,7 @@
      "ours": "while (p = p->back) { if (test) continue; break; }",
      "verdict": "suspect",
      "bytes": "the order of the blocks",
-     "group": "G-GOTO-LAYOUT"
+     "group": "G-WHILE-AND"
     }
    ]
   },

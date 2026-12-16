@@ -40,7 +40,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | prcom | `ctob(USIZE)` | `ctob((long)(char *)USIZE)` | the constant computed at run time | G-CONST-FOLD |
-| access | (no such local) | `a char * that is not used` | one word more in the frame | G-FRAME-UNUSED |
+| access | (no such local) | `a char * that is not used` | one word more in the frame | G-REG-SLOT |
 
 ### Changed by WEGA (or by ZEUS before it)
 

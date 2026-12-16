@@ -39,4 +39,4 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 |---|---|---|---|---|
 | yylex | `lastcon & ~0177777L as the condition` | (lastcon & ~0177777L) != 0 | the & of the long is computed in its pair | G-NOT-ZERO |
 | ispow2 | `c & (c-1) as the condition` | (c&(c-1)) != 0 | the & of the long is computed in its pair | G-NOT-ZERO |
-| lprt | `lnp->flgs = ...;` | `flgs: in front of it` | the register of lnp is free | G-PARAM-HOME |
+| lprt | `lnp->flgs = ...;` | `flgs: in front of it` | the register of lnp is free | G-REG-KNOWN |

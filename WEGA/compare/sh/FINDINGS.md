@@ -55,7 +55,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| e3 | (no such local) | `INT unused;` | one word more in the frame | G-FRAME-UNUSED |
+| e3 | (no such local) | `INT unused;` | one word more in the frame | G-REG-SLOT |
 
 ### Changed by WEGA (or by ZEUS before it)
 

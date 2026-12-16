@@ -30,7 +30,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| print_item | `the test of f as the first statement` | `again: in front of it` | f tested in its frame home | G-PARAM-HOME |
+| print_item | `the test of f as the first statement` | `again: in front of it` | f tested in its frame home | G-STATIC-LOCAL |
 
 ### Changed by WEGA (or by ZEUS before it)
 

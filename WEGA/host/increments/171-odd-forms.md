@@ -165,13 +165,18 @@ function).
      about 125 with a suspect form, 1020 in files without a base (step 2), 47 in genuine sources of the kernel. Nearly all suspects stand in five groups.
      No base, so all of them step 2: cc.c, gopt, cas, plz, sld, the queuer, zsc, backend, zmenu and the files with `null` in `bases.json`.
      Comments and layout of the base only where the file differs by a quarter at most, and conditionals only as a whole.
-   - [ ] 1.3 The suspects in groups (owner 2026-12-15; "Where the findings are kept"), before any rule is looked for. A group: the problem in one sentence
+   - [x] 1.3 The suspects in groups (owner 2026-12-15; "Where the findings are kept"), before any rule is looked for. A group: the problem in one sentence
      (the form of the base, the form we had to write, what the original does differently in the bytes), the functions and
      programs, the compiler versions. One form can have several causes (a goto in place of a switch) and one cause several
      forms: the group goes by the difference in the bytes, the form is only the first sorting. A function and its segmented
      copy count once. Report to the owner: the table of the groups, sorted by the number of witnesses.
      The groups are kept apart by who compiles (2026-12-16): only a form in a source built by one of our old compilers can be the sign of a
      missing rule. Where the original cc or scc of WEGA 3.1 builds it (adb, gld), our form is a real change or not yet the right source form.
+     Also by the driver the Makefile uses today (owner 2026-12-16): `baserec.py groups -w`, the table in `ODD_FORMS.md`.
+     Result (2026-12-16): 117 functions in 25 groups. Four hold 70 of them: G-REG-SLOT 31 (unused frame words, as many as register
+     locals have; Zilog's code above all), G-ARRAY-DIFF 16 (v0), G-STATIC-LOCAL 12 (v0, no counter-example), G-PARAM-HOME 11.
+     The kernel is an exception to the line above: the shipped scc builds it only with the bent forms, and its objects are older.
+     Proposed order of 1.4: G-STATIC-LOCAL, G-ARRAY-DIFF (each one driver, one condition), then G-REG-SLOT.
    - [ ] 1.4 The rules, group by group, from frequent to rare; a report after each group. The order of the remedies as in
      "Evidence rules". A programmer may have rewritten a line, too: a pattern in several programs is the sign of a compiler
      rule. The owner may stop when only groups with few witnesses are left; those stay as they are, with the note of their

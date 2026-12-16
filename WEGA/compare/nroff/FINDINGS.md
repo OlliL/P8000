@@ -59,8 +59,8 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| caserr | (no such local) | `int j;` | one word more in the frame | G-VM-WORDS |
-| casenr | (no such local) | `int k;` | one word more in the frame | G-VM-WORDS |
+| caserr | (no such local) | `int j;` | one word more in the frame | G-REG-SLOT |
+| casenr | (no such local) | `int k;` | one word more in the frame | G-REG-SLOT |
 
 ### Changed by WEGA (or by ZEUS before it)
 

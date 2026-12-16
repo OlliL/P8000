@@ -21,7 +21,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| main | `yes() == 0` | `!yes()` | another code for the test | G-NOT-ZERO |
+| main | `yes() == 0` | `!yes()` | another code for the test | G-IF-VALUE |
 
 ### Changed by WEGA (or by ZEUS before it)
 

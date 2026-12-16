@@ -84,7 +84,7 @@
      "ours": "st: in front of it",
      "verdict": "suspect",
      "bytes": "s loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },

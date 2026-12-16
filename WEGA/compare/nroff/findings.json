@@ -1176,7 +1176,7 @@
      "ours": "int j;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-VM-WORDS"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1197,7 +1197,7 @@
      "ours": "int k;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-VM-WORDS"
+     "group": "G-REG-SLOT"
     }
    ]
   },

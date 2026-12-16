@@ -920,7 +920,7 @@
      "ours": "int unused;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-VM-WORDS"
+     "group": "G-REG-SLOT"
     }
    ]
   },

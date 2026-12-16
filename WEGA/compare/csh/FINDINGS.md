@@ -58,8 +58,8 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 |---|---|---|---|---|
 | _doprnt | (no base) | `goto lo, lx; if (c == 'd') case 'D':` | as ls | G-GOTO-LAYOUT |
 | main | (no base: code of WEGA) | `the loop over the name with goto tst, up, z, nx` | the order of the blocks; plain for, while, do-while, for (;;) and a nested if give another one | G-GOTO-LAYOUT |
-| execute | `if (any(cp[0], "-") && (digit(*++cp) \|\| any(cp[0], "+-"))) ...; else ...;` | `if (!any ..) s: ... else if (digit ..) n: ... else goto` | the order of the blocks: inc and the digit test stand behind the next statement | G-GOTO-LAYOUT |
-| donice | `if (*v == 0 && digit(*cp) \|\| *v == 0 && any(cp[0], "+-")) { ... }` | `the second test with goto n` | the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original | G-GOTO-LAYOUT |
+| execute | `if (any(cp[0], "-") && (digit(*++cp) \|\| any(cp[0], "+-"))) ...; else ...;` | `if (!any ..) s: ... else if (digit ..) n: ... else goto` | the order of the blocks: inc and the digit test stand behind the next statement | G-DIGIT-TEST |
+| donice | `if (*v == 0 && digit(*cp) \|\| *v == 0 && any(cp[0], "+-")) { ... }` | `the second test with goto n` | the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original | G-DIGIT-TEST |
 
 ### Changed by WEGA (or by ZEUS before it)
 

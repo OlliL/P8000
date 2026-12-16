@@ -53,7 +53,7 @@
      "ours": "INT t;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -86,7 +86,7 @@
      "ours": "INT i;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },

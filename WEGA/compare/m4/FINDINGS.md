@@ -32,7 +32,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| lookup | `s1 = str;` | `st: s1 = str;` | str loaded from its frame home at the first statement | G-PARAM-HOME |
+| lookup | `s1 = str;` | `st: s1 = str;` | str loaded from its frame home at the first statement | G-STATIC-LOCAL |
 
 ### Changed by WEGA (or by ZEUS before it)
 

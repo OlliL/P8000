@@ -22,7 +22,7 @@
      "ours": "int foo1; char *foo2;",
      "verdict": "suspect",
      "bytes": "words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -35,7 +35,7 @@
      "ours": "char *foo;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -48,7 +48,7 @@
      "ours": "char *foo;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     },
     {
      "base": "if (sign = *p == '-'), if (daylight = *p != '\\0')",
@@ -98,7 +98,7 @@
      "ours": "char *foo;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -171,7 +171,7 @@
      "ours": "char *foo1;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -208,7 +208,7 @@
      "ours": "int unused;",
      "verdict": "suspect",
      "bytes": "one word more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -225,7 +225,7 @@
      "ours": "long l;",
      "verdict": "suspect",
      "bytes": "two words more in the frame",
-     "group": "G-FRAME-UNUSED"
+     "group": "G-REG-SLOT"
     }
    ]
   },

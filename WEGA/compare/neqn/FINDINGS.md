@@ -82,7 +82,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | eqnbox | `eht[p1]-ebase[p1], eht[p2]-ebase[p2]` | `ebase[p1 & 0177777], ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
 | fromto | `eht[p2]-ebase[p2] (twice)` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
 | putout | `eht[p1] - ebase[p1]` | `eht[p1] - ebase[p1 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| setfile | `svargv = argv;` | `sv: svargv = argv;` | argv loaded from its frame home | G-PARAM-HOME |
+| setfile | `svargv = argv;` | `sv: svargv = argv;` | argv loaded from its frame home | G-STATIC-LOCAL |
 | matrix | `eht[lp[j]]-ebase[lp[j]]` | `eht[lp[j]]-ebase[lp[j] & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
 | boverb | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
 | lpile | `eht[yyval]-ebase[yyval]` | `eht[yyval]-ebase[yyval & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |

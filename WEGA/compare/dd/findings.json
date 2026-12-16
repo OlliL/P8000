@@ -53,7 +53,7 @@
      "ours": "sync: ibc = ibs;",
      "verdict": "suspect",
      "bytes": "ibs to r2, where ibc stood; ours keeps ibc in r2 (both are globals, no parameter)",
-     "group": "G-PARAM-HOME"
+     "group": "G-REG-KNOWN"
     }
    ]
   },

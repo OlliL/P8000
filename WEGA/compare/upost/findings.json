@@ -95,7 +95,7 @@
      "ours": "rd: in front of it",
      "verdict": "suspect",
      "bytes": "ifile loaded from its frame home",
-     "group": "G-PARAM-HOME"
+     "group": "G-STATIC-LOCAL"
     }
    ]
   },

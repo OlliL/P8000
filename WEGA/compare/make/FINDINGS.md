@@ -42,7 +42,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | lookarch | `a loop around symscan` | `a loop by goto` | popt turns the loop | G-GOTO-LAYOUT |
-| eqstr | (no such local) | `int unused;` | one word more in the frame | G-VM-WORDS |
+| eqstr | (no such local) | `int unused;` | one word more in the frame | G-REG-SLOT |
 
 ### Changed by WEGA (or by ZEUS before it)
 

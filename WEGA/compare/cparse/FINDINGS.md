@@ -54,9 +54,9 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | defid | `for (temp=type; temp!=0; ...) and the loop of the members` | `loops by goto (dimloop, mstep, mtest)` | the order of the blocks | G-GOTO-LAYOUT |
-| defid | (no such local) | `int n;` | one word more in the frame | G-FRAME-UNUSED |
-| buildtree | (no such locals) | `int a1, a2, a3 in case QUEST and others` | the place of the temporary | G-FRAME-UNUSED |
-| tymatch | (no such local; Plexus has it) | `register NODE *p1;` | one register variable more | G-FRAME-UNUSED |
+| defid | (no such local) | `int n;` | one word more in the frame | G-REG-SLOT |
+| buildtree | (no such locals) | `int a1, a2, a3 in case QUEST and others` | the place of the temporary | G-FRAME-OTHER |
+| tymatch | (no such local; Plexus has it) | `register NODE *p1;` | one register variable more | G-FRAME-OTHER |
 
 ### Changed by WEGA (or by ZEUS before it)
 
