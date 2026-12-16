@@ -1476,24 +1476,13 @@
    "size_orig": 1352,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: \"source\" with output redirection is an error; nice with a \"-\" argument (as donice). Source form of the nice test: if (!any(cp[0], \"-\")) { s: nice(7) ... } else if (digit(*++cp)) { n: nice(getn(cp)) ... } else if (any(cp[0], \"+-\")) goto n; else goto s; (the plain && || form, the negated form and the then part first give other block orders).",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-IF-LAYOUT"
-   ],
+   "note": "WEGA: \"source\" with output redirection is an error; nice with a \"-\" argument (as donice).",
    "deviations": [
     {
      "base": "nice: any(cp[0], \"+-\"), nice(4)",
      "ours": "source with a redirection is an error; nice: \"-\" then a digit or sign, nice(7)",
      "verdict": "wega",
      "reason": "changed function"
-    },
-    {
-     "base": "if (any(cp[0], \"-\") && (digit(*++cp) || any(cp[0], \"+-\"))) ...; else ...;",
-     "ours": "if (!any ..) s: ... else if (digit ..) n: ... else goto",
-     "verdict": "suspect",
-     "bytes": "the order of the blocks: inc and the digit test stand behind the next statement",
-     "group": "G-DIGIT-TEST"
     }
    ]
   },
@@ -1744,24 +1733,13 @@
    "size_orig": 108,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: nice 7 without argument; only -N (digit or sign after the -). Source form: if (*v == 0 && digit(*cp)) { n: nice(getn(cp)); return (1); } if (*v == 0 && any(cp[0], \"+-\")) goto n; (the loop inversion of popt then puts the digit test behind the jump of nice(7), as the original). The plain condition (*v == 0 && digit(*cp) || *v == 0 && any(cp[0], \"+-\")) gives the same code but for the order of the blocks (2026-12-16).",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT"
-   ],
+   "note": "WEGA: nice 7 without argument; only -N (digit or sign after the -).",
    "deviations": [
     {
      "base": "any(cp[0], \"+-\"), nice(4)",
      "ours": "\"-\" then a digit or sign, nice(7)",
      "verdict": "wega",
      "reason": "changed function"
-    },
-    {
-     "base": "if (*v == 0 && digit(*cp) || *v == 0 && any(cp[0], \"+-\")) { ... }",
-     "ours": "the second test with goto n",
-     "verdict": "suspect",
-     "bytes": "the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original",
-     "group": "G-DIGIT-TEST"
     }
    ]
   },

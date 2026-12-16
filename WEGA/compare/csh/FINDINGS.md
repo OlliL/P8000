@@ -22,9 +22,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | echo | 0x3cda | WEGA: -n and the escapes \b \c \f \n \r \t \\ \0nnn (also behind ESC); an escape suppresses the blank after the word; flush at the end. The local x is never used (its frame word is in the original). |
 | unsetenv | 0x3fa0 | 4.1BSD csh, as in WEGA. |
 | psecs | 0x74de | WEGA: " real-time," or "" behind the time (time -v); printf("") kept. |
-| execute | 0x76d4 | WEGA: "source" with output redirection is an error; nice with a "-" argument (as donice). Source form of the nice test: if (!any(cp[0], "-")) { s: nice(7) ... } else if (digit(*++cp)) { n: nice(getn(cp)) ... } else if (any(cp[0], "+-")) goto n; else goto s; (the plain && \|\| form, the negated form and the then part first give other block orders). |
+| execute | 0x76d4 | WEGA: "source" with output redirection is an error; nice with a "-" argument (as donice). |
 | exportpath | 0x880e | WEGA: every directory gets a ":" behind it, also the last (a trailing colon in PATH). |
-| donice | 0x8972 | WEGA: nice 7 without argument; only -N (digit or sign after the -). Source form: if (*v == 0 && digit(*cp)) { n: nice(getn(cp)); return (1); } if (*v == 0 && any(cp[0], "+-")) goto n; (the loop inversion of popt then puts the digit test behind the jump of nice(7), as the original). The plain condition (*v == 0 && digit(*cp) \|\| *v == 0 && any(cp[0], "+-")) gives the same code but for the order of the blocks (2026-12-16). |
+| donice | 0x8972 | WEGA: nice 7 without argument; only -N (digit or sign after the -). |
 | ptimes | 0x8bea | WEGA: the long words with time -v; the percentage as 5 * secs / (3 * sec) (100/60 reduced in the source). |
 
 ## Differences from the base
@@ -49,15 +49,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/csh/sh.sem.c` | `2.9BSD usr/src/ucb/oldcsh/sh.sem.c` |  |
 | `src/cmd/csh/sh.set.c` | `2.9BSD usr/src/ucb/oldcsh/sh.set.c` |  |
 | `src/cmd/csh/sh.wait.c` | `2.9BSD usr/src/ucb/oldcsh/sh.wait.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| execute | `if (any(cp[0], "-") && (digit(*++cp) \|\| any(cp[0], "+-"))) ...; else ...;` | `if (!any ..) s: ... else if (digit ..) n: ... else goto` | the order of the blocks: inc and the digit test stand behind the next statement | G-DIGIT-TEST |
-| donice | `if (*v == 0 && digit(*cp) \|\| *v == 0 && any(cp[0], "+-")) { ... }` | `the second test with goto n` | the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original | G-DIGIT-TEST |
 
 ### Changed by WEGA (or by ZEUS before it)
 

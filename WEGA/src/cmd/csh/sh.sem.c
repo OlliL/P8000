@@ -236,16 +236,14 @@ execute(t, pipein, pipeout)
 			nice(-10);
 */
 			cp = t->t_dcom[1];
-			if (!any(cp[0], "-")) {
-s:
+			if (!any(cp[0], "-"))
 				nice(7), lshift(t->t_dcom, 1);
-			} else if (digit(*++cp)) {
-n:
+			else if (digit(*++cp))
 				nice(getn(cp)), lshift(t->t_dcom, 2);
-			} else if (any(cp[0], "+-"))
-				goto n;
+			else if (any(cp[0], "+-"))
+				nice(getn(cp)), lshift(t->t_dcom, 2);
 			else
-				goto s;
+				nice(7), lshift(t->t_dcom, 1);
 			t->t_dflg = FPAR | FREDO;
 			execute(t);
 			exitstat();

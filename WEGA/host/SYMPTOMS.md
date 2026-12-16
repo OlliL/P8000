@@ -555,12 +555,12 @@ Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
   A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
   silently takes the stdio.h of the WEGA root, scan.c then differs everywhere).
-Examples (45, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
+Examples (43, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
   nextcmd, chmog change, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match, codgen optim,
-  cparse optim, cparse oalloc, csh Dword, csh execute, csh donice, dd match, dqueuer main, dqueuer dispatch, error
-  substitute, gopt clropt, man manual, objsu longsym, od putn, prs printflags, quot main, scodgen mainp2, scodgen
-  tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim, scparse optim, scparse oalloc, sh copy,
-  spellprog vowel, ttyconfig lookup, upkeep change, vls command, whois modify, zmprint phelp
+  cparse optim, cparse oalloc, csh Dword, dd match, dqueuer main, dqueuer dispatch, error substitute, gopt clropt, man
+  manual, objsu longsym, od putn, prs printflags, quot main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen
+  argscan, scodgen match, scodgen optim, scparse optim, scparse oalloc, sh copy, spellprog vowel, ttyconfig lookup,
+  upkeep change, vls command, whois modify, zmprint phelp
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
 Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test, dead jump, xjump, break target,
@@ -572,7 +572,8 @@ Remedy:
      body` at the bottom, no popt makes that of a while). Try the plain while/for first: the skeletons of ld (ccv1) and
      sld (shipped scc) were plain loops all the time (2026-12-08).
   2. `while ((p = p->back) && c) continue;`: `continue;` as the empty body keeps the back jump, `;` does not (popt xjump, backjmp: the loop of c2 but for this word; see 5).
-     Try it before any skeleton with goto or break. The step in each arm, `if (c) { ...; i++; } else i++;`, does the same for a step (csh main).
+     Try it before any skeleton with goto or break. The same block written twice for `goto` into the one copy: popt merges them and places
+     the rest as the original (csh donice, execute; ls _doprnt). The step in each arm, `if (c) { ...; i++; } else i++;`, does the same for a step (csh main).
   3. `for (;;)` with the break on top is turned by the compiler; a `top:` label with `goto end` keeps the order.
   4. for against while: another target for continue (rsmerge).
   5. `for (; c; )` against `while (c)` (the entry jump, the test behind the body; codgen mainp2); `while (c) continue;`
@@ -598,10 +599,10 @@ Remedy:
   12. No form of the file turns it: the neighbour compiler for that one file (error errorsubr.c by ccv1l: substitute's
      `while (*cp)` keeps its test at the top, every other function of the file is the same by ccv1 and ccv1l; as auxf
      of the SCCS block by ccv1l).
-Examples (25, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
-  codgen optim, cparse optim, csh donice, dd match, dqueuer main, dqueuer dispatch, gopt chkcalls, local main, man
-  manual, quot main, scodgen mainp2, scodgen argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse optim,
-  str chktype, upkeep change, zmprint phelp
+Examples (24, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
+  codgen optim, cparse optim, dd match, dqueuer main, dqueuer dispatch, gopt chkcalls, local main, man manual, quot
+  main, scodgen mainp2, scodgen argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse optim, str chktype,
+  upkeep change, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
@@ -656,11 +657,10 @@ Remedy:
   5. The same skip block after several conditions of a loop (`d = d->next; close(fd); continue;`): the original keeps the
      first copy, one `if (A) {skip} else if (B) {skip} else if (C) {skip}` chain gives that; `A || B || C` or a goto lay it out
      elsewhere (dqueuer sched); also chmog change: `if (A && chmod()) perror; else if (chown()) perror; else continue;`.
-Examples (31, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, chmog change,
+Examples (30, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, chmog change,
   codgen oreg2, codgen rddata, codgen regargs, codgen shtemp, codgen conput, codgen sucomp, codgen allocreg, cparse
-  oalloc, csh execute, dqueuer sched, gopt map, gopt prmat, gopt checkops, gopt vnumber, scodgen oreg2, scodgen rddata,
-  scodgen regargs, scodgen shtemp, scodgen conput, scodgen sucomp, scodgen allocreg, scparse oalloc, sh assign, sld
-  ins_block
+  oalloc, dqueuer sched, gopt map, gopt prmat, gopt checkops, gopt vnumber, scodgen oreg2, scodgen rddata, scodgen
+  regargs, scodgen shtemp, scodgen conput, scodgen sucomp, scodgen allocreg, scparse oalloc, sh assign, sld ins_block
 
 ### S-TAIL  a common tail is shared (or kept twice)
 Keywords: tail merging, common tail, shared tail, merged, copy, which copy stays, comjump, xjump, rmove, D11,

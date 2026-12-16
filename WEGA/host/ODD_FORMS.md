@@ -32,7 +32,6 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 |  | `ccv1p` | 1 | lint/lint.c lprt |
 |  | `ccv1r` | 1 | dd.c main |
 | G-ADDR-OFFSET (2) | `ccv0` | 2 | cref/crpost.c put; cref/upost.c put |
-| G-DIGIT-TEST (2) | `ccv1` | 2 | csh/sh.sem.c execute; csh/sh.wait.c donice |
 | G-FRAME-OTHER (2) | `ccv0p` | 2 | cc/cparse/trees1.c buildtree, tymatch |
 | G-NEG-ZERO (2) | `ccv0` | 2 | text/eqn.d/shift.c bshiftb, shift2 |
 | G-REGISTER (2) | `cc` | 1 | adb/main.c main |
@@ -47,7 +46,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 7, `ccv1` 5, `cc` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1, `ccvm` 1; together 37.
+By driver: `ccv0` 13, `ccv0p` 7, `cc` 3, `ccv1` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1, `ccvm` 1; together 35.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -111,16 +110,10 @@ acctdusg swapd `(int)` (v1j). Status: open, single.
 - G-STRING-COND, exrecover main (v0p): `eq(argv[1], "-r")` in an &&: our compiler jumps on the string constant without a test.
 - G-PTR-DIFF, exrecover enter (v0p): the size as a difference of pointers in the base, multiplied out in ours.
 
-## G-DIGIT-TEST  the test for a digit stands behind the next jump
-
-Symptom: S-POPT-MOVE. Where: 1.2. Status: open. Functions: csh donice, execute (v1). The plain conditions (`*v == 0 && digit(*cp) || *v == 0 && any(cp[0], "+-")`;
-`any(cp[0], "-") && (digit(*++cp) || any(cp[0], "+-"))`) give the code of the original but for the place of one run of blocks: in the original the test for the digit stands
-behind the next unconditional jump. Two witnesses of one kind in one program.
-
 ## G-GOTO-LAYOUT  loops, switches and blocks written with goto
 
 Symptoms: S-LOOP-LAYOUT, S-POPT-MOVE, S-SWITCH, S-IF-LAYOUT. Status: step 1 solved (2026-12-16), no rule of the compiler among them; step 2 open.
-Solved, all by a plain form found by script over the natural spellings: make lookarch, cparse defid, codgen cbranch (the form of the base), csh main, ls and csh
+Solved, all by a plain form found by script over the natural spellings: make lookarch, cparse defid, codgen cbranch (the form of the base), csh main, donice, execute, ls and csh
 _doprnt. What was taken for proven by "the plain forms do not give it" was a handful of forms tried by hand.
 Step 2, to be done the same way:
 - no base looked for yet: ttyconfig lookup (vm); dqueuer main, dispatch (vq); upkeep change (v0p: `goto start; do ... start: ... while`, "loop not entered at top");

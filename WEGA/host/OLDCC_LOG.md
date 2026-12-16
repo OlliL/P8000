@@ -3623,3 +3623,4 @@ byte-identical (scratch and tree).
 - All combinations of natural spellings by script (20 to 90 for a function), compared function by function: make lookarch (11 of 90 exact: for (;;), while), cparse defid (6 of 48: the two loops of the base),
   codgen cbranch (2 of 36: the if and else of the base), ls and csh _doprnt (9 of 35), csh main (12 of 18 of the last round). 1346 compiles equal, models strictly equal.
 - lookarch without its goto label: eqstr needs `int unused` no more (OLD_D1S counts the label). defid: the unused `n` is replaced by the locals of the base (k, cname, oname).
+- The same day csh donice (6 of 69 forms) and execute (7 of 21): the block of the base stays, WEGA put a copy for the digit in front of it; with `||` in one condition the order of the blocks is another.
