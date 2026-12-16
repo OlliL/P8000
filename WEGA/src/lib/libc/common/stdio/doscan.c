@@ -191,11 +191,7 @@ int *eofptr;
 {
 	register ch;
 	register char *optr;
-#ifndef SEG
-	int unused, ignstp;
-#else
 	int ignstp;
-#endif
 
 	*eofptr = 0;
 	optr = ptr;
@@ -238,7 +234,6 @@ _getccl(s)
 register char *s;
 {
 	register c, t;
-	long l;
 
 	t = 0;
 	if (*s == '^') {

@@ -20,7 +20,6 @@ char sys1wstr[] = "@[$]sys1.c		Rev : 4.1	09/28/83 00:28:52";
 #include <sys/sysinfo.h>
 #include <sys/systm.h>
 #include <sys/state.h>
-#include <sys/file.h>
 #include <sys/inode.h>
 #include <sys/dir.h>
 #include <sys/mmu.h>
@@ -629,7 +628,6 @@ exit(rv)
  */
 wait()
 {
-	int foo,foo2;
 	register f;
 	register struct proc *p;
 
@@ -684,7 +682,6 @@ register struct proc *p;
  */
 fork()
 {
-	int foo,foo2;
 	register struct proc *p1, *p2;
 	register a;
 	register n;

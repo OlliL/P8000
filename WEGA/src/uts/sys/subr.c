@@ -26,6 +26,8 @@ char subrwstr[] = "@[$]subr.c		Rev : 4.1 	08/27/83 11:58:09";
 #include <sys/user.h>
 #include <sys/buf.h>
 #include <sys/callo.h>
+#include <sys/filsys.h>
+#include <sys/text.h>
 
 /*
  * Bmap defines the structure of file system storage
@@ -243,7 +245,6 @@ caddr_t arg;
 	register struct callo *p1, *p2;
 	register int t;
 	register int s;
-	long foo1,foo2;
 
 	t = tim;
 	p1 = &callout[0];

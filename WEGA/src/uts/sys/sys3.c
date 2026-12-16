@@ -16,6 +16,7 @@
 char sys3wstr[] = "@[$]sys3.c		Rev : 4.1 	08/27/83 11:59:28";
 
 #include <sys/param.h>
+#include <sys/proc.h>
 #include <sys/sysinfo.h>
 #include <sys/systm.h>
 #include <sys/mount.h>
@@ -122,7 +123,6 @@ dup()
 		int	fdes2;
 	} *uap;
 	register i, m;
-	int foo1,foo2,foo3;
 
 	uap = (struct a *)u.u_ap;
 	m = uap->fdes & ~077;

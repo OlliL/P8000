@@ -288,8 +288,6 @@ struct file *
 falloc()
 {
 	register struct file *fp;
-	struct file *fp1;		/* nicht notwendig;==> */
-					/* BYTE-KOMPATIBILITAET*/
 	register i;
 
 	i = ufalloc(0);

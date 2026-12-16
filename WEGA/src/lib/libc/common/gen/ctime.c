@@ -153,11 +153,9 @@ gmtime(tim)
 long *tim;
 {
 	register int d0, d1;
-	int foo1;
 	long hms, day;
 	register int *tp;
 	static struct tm xtime;
-	char *foo2;
 
 	/*
 	 * break initial number into days
@@ -218,7 +216,6 @@ struct tm *t;
 {
 	register char *cp, *ncp;
 	register int *tp;
-	char *foo;
 
 	cp = cbuf;
 	for(ncp = "Day Mon 00 00:00:00 1900\n"; *cp++ = *ncp++;);
@@ -270,7 +267,6 @@ tzset()
 {
 	register char *p, *q;
 	register int n;
-	char *foo;
 	int sign;
 	char *getenv();
 

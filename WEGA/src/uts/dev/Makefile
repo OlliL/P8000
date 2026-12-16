@@ -1,5 +1,6 @@
 # uts/dev: the device drivers, library LIB2 (usr/sys/dev/LIB2), and the sources shipped beside it.
-# Compiled with the segmented scc. The drivers of the optional devices (mt, rd, udev1 ... udev6) are dummy objects from *.d.s,
+# The modules of Zilog (with a version string) by sccvk, the compiler of the kernel (../../../host/OLDCC.md), those of
+# WEGA by scc. The drivers of the optional devices (mt, rd, udev1 ... udev6) are dummy objects from *.d.s,
 # as in the shipped LIB2. koppel.s, disk.s, the dummies: original assembler (as -u); clist.s: assembler for cas (cas -u).
 #
 #   make                       build LIB2
@@ -31,14 +32,32 @@ LIB2: $(OBJ) arhdr.s ../mkar.sh
 	sh ../mkar.sh LIB2 arhdr.o $(OBJ)
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(SCCVK) $(CFLAGS) -c $<
 
-# compiled by the code generator of the kernel (sccvk, see ../../../host/OLDCC.md)
-tty.o: tty.c
-	$(SCCVK) $(CFLAGS) -c tty.c
+# the modules of WEGA (no version string): the shipped scc
+bio.o: bio.c
+	$(CC) $(CFLAGS) -c bio.c
 
-tt0.o: tt0.c
-	$(SCCVK) $(CFLAGS) -c tt0.c
+cpu2.o: cpu2.c
+	$(CC) $(CFLAGS) -c cpu2.c
+
+dump.o: dump.c
+	$(CC) $(CFLAGS) -c dump.c
+
+fd.o: fd.c
+	$(CC) $(CFLAGS) -c fd.c
+
+lp.o: lp.c
+	$(CC) $(CFLAGS) -c lp.c
+
+md.o: md.c
+	$(CC) $(CFLAGS) -c md.c
+
+siok.o: siok.c
+	$(CC) $(CFLAGS) -c siok.c
+
+ud.o: ud.c
+	$(CC) $(CFLAGS) -c ud.c
 
 koppel.o: koppel.s
 	$(AS) -u -o $@ koppel.s

@@ -184,7 +184,7 @@ function).
      - [x] G-STATIC-LOCAL (2026-12-16): `OLD_D3SL`, for v0, v0a, v0z, v0p and vc; 17 unused labels gone (`OLDCC_LOG.md`).
      - [x] G-ARRAY-DIFF (2026-12-16): `OLD_D65` was a switch of ex, now the missing x-x rule of v0, v1 and vq (OLD_D68 went into it); the masks gone in eqn, neqn, more. The
        shipped cc has the fault, so those three have an `#ifdef SHIPPED` at the declaration. G-NEG-ZERO looked at, stays open.
-     - [ ] G-REG-SLOT
+     - [x] G-REG-SLOT (2026-12-16): `OLD_D1S` in vl (libc) and vk (the kernel modules of Zilog); 8 functions of other programs stay open.
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).

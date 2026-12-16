@@ -149,7 +149,6 @@ register struct inode *ip;
 {
 	register struct inode *ip1;
 	register h_index, i_unbenutzt;
-	long unbenutzt;
 
 	if(ip->i_count == 1) {
 		ip->i_flag |= ILOCK;
@@ -288,7 +287,6 @@ daddr_t bn;
 	register i;
 	register struct buf *bp;
 	register daddr_t *bap;
-	int unbenutzt, u2, u3, u4, u5;
 	daddr_t nb;
 
 	bp = NULL;
@@ -320,7 +318,6 @@ struct inode *
 maknode(mode)
 {
 	register struct inode *ip;
-	struct inode *ip1;
 
 	ip = ialloc(u.u_pdir->i_dev);
 	if(ip == NULL) {

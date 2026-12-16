@@ -7,7 +7,7 @@
 #   make install PREFIX=dir
 #   make clean
 
-SCC = sccvk
+SCC = scc
 SCCVK = sccvk
 CAS = cas
 SLD = sld

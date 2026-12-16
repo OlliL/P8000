@@ -168,8 +168,8 @@ char	*popt		= "/lib/popt";
 #else
 #ifdef OLD_VL
 /* ccvl, sccvl (nonsegvl, segvl): the shipped passes with the code generator of libc.a and slibc.a in /lib/vl
-   (and the scparse of the time: the shipped one with OLD_D25) */
-char	*cparse		= SEG("/lib/cparse", "/lib/vl/scparse");
+   (and the cparse of the time: that of vm, OLD_D1S; scparse: OLD_D25 and OLD_D1S) */
+char	*cparse		= SEG("/lib/vm/cparse", "/lib/vl/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/vl/codgen", "/lib/vl/scodgen");
 char	*popt		= SEG("/lib/popt", "/lib/spopt");

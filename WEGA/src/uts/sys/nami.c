@@ -225,7 +225,6 @@ out:
 schar()
 {
 	register int ret;
-	int foo;
 	
 	ret = (int)*u.u_dirp.l++;
 	return(ret);

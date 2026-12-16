@@ -20,7 +20,6 @@ char slpwstr[] = "@[$]slp.c		Rev : 4.2	10/02/83 05:55:35";
 #include <sys/systm.h>
 #include <sys/dir.h>
 #include <sys/state.h>
-#include <sys/conf.h>
 #include <sys/proc.h>
 #include <sys/mmu.h>
 #include <sys/s.out.h>
@@ -30,6 +29,8 @@ char slpwstr[] = "@[$]slp.c		Rev : 4.2	10/02/83 05:55:35";
 #include <sys/file.h>
 #include <sys/buf.h>
 #include <sys/user.h>
+#include <sys/filsys.h>
+#include <sys/ino.h>
 
 #define SQSIZE 0100
 struct proc *slpque[SQSIZE+1];
@@ -288,7 +289,6 @@ swtch()
 {
 	register n;
 	register struct proc *p, *q;
-	int undef1, undef2, undef3;
 	struct proc  *pp, *pq;
 
 	if (u.u_procp != &proc[0]) {
@@ -345,11 +345,10 @@ loop:
 
 newproc()
 {
-	long undef;
-	struct proc *rpp, *rip;
-	int n;
 	register a1, a2;
 	register struct proc *p, *up;
+	struct proc *rpp, *rip;
+	int n;
 
 	p = NULL;
 retry:
@@ -429,7 +428,6 @@ expand(newsize)
 	register i, n;
 	register struct proc *p;
 	register a1, a2;
-	int k;
 
 	p = u.u_procp;
 	n = p->p_size;

@@ -22,16 +22,14 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 <!-- baserec.py groups: begin -->
 | Group | Driver | Functions | Where |
 |---|---|---:|---|
-| G-REG-SLOT (31) | `scc` | 12 | ps/ps.c access; uts/sys/alloc.c getfs, update; uts/sys/fio.c falloc; uts/sys/iget.c iput, tloop, maknode; uts/sys/nami.c schar; uts/sys/slp.c swtch, newproc, expand; uts/sys/text.c xfree |
-|  | `ccvl, sccvl` | 7 | libc/common/gen/ctime.c gmtime, asctime, tzset; libc/common/gen/getgrent.c getgrent; libc/common/gen/qsort.c qs1; libc/common/stdio/doscan.c _instr, _getccl |
-|  | `sccvk` | 5 | uts/sys/sig.c issig, procxmt; uts/sys/sys1.c wait, fork; uts/sys/sys3.c dup |
-|  | `cc` | 2 | adb/access.c chkget, chkmap |
+| G-PARAM-HOME (9) | `ccv0` | 6 | apropos.c apropos; ex/expreserve.c mknext, notify; getNAME.c getfrom; spell/spell.c ily; whatis.c whatis |
+|  | `ccv0p` | 3 | cc/cpp/cpp.c slookup; find.c scomp; mkstr.c main |
+| G-REG-SLOT (8) | `cc` | 2 | adb/access.c chkget, chkmap |
 |  | `ccv1m` | 2 | text/roff.d/n4.c caserr, casenr |
 |  | `ccv0p` | 1 | cc/cparse/pftn1.c defid |
 |  | `ccv1` | 1 | sh/test.c e3 |
 |  | `ccvm` | 1 | make/files.c eqstr |
-| G-PARAM-HOME (9) | `ccv0` | 6 | apropos.c apropos; ex/expreserve.c mknext, notify; getNAME.c getfrom; spell/spell.c ily; whatis.c whatis |
-|  | `ccv0p` | 3 | cc/cpp/cpp.c slookup; find.c scomp; mkstr.c main |
+|  | `scc` | 1 | ps/ps.c access |
 | G-CONST-FOLD (6) | `ccvm` | 4 | fsdb.c put, getblk, puta, bcomp |
 |  | `ccv1` | 1 | login.c utscan |
 |  | `scc` | 1 | ps/ps.c prcom |
@@ -65,7 +63,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `scc` 13, `ccv0p` 12, `ccv1` 12, `ccvl, sccvl` 9, `ccvm` 9, `sccvk` 6, `cc` 3, `ccv1p` 3, `ccv1, sccv1` 2, `ccv1j` 2, `ccv1m` 2, `ccv1r` 1; together 87.
+By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 12, `ccvm` 9, `cc` 3, `ccv1p` 3, `ccv1, sccv1` 2, `ccv1j` 2, `ccv1m` 2, `ccvl, sccvl` 2, `scc` 2, `ccv1r` 1, `sccvk` 1; together 64.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -213,9 +211,9 @@ heap, and how many do depends on the symbols in front of the function, so on the
 easily the sum of some locals.
 - The unused locals of alloc, fio, iget and slp stand already in the sources of the WEGA developers (one with the comment "not necessary, byte
   compatibility"): their compiler did not give these bytes either.
-- Tried 2026-11-28 (`OLDCC_LOG.md`): a segmented scparse with `OLD_D1S` (sccvm). sld came nearer but not exact, lock.c kept the frames of
-  the shipped scc. Both have no base, so their symbols in front of a function are a guess. Not tried: the kernel files and libc with a base.
-- Measured: none of scc, sccv1, sccv1c, sccvc, sccvk, sccvl gives nami, sig, subr or sys3 without these locals.
+- libc solved (2026-12-16): `OLD_D1S` in vl, the unused locals gone; slibc calloc keeps `int spare`.
+- The kernel solved (2026-12-16): `OLD_D1S` in vk, all its modules of Zilog by sccvk, no unused local left (`OLDCC_REGSLOTS.md`).
+- Left with a base: adb chkget, chkmap (cc), ps access (scc), cparse defid (v0p), sh e3 (v1), make eqstr (vm), nroff caserr, casenr (v1m).
 - vm: whois find (`int unused;`), update (twelve unused `extern int w0, ..., w11;` in front: 12 or more entries, 11 do not), five unused headers;
   sed execute, dosub (two unused structs of 11 members), fcomp (two function declarations); make eqstr (no count gives its word). v1m: nroff
   caserr, casenr. Kept by the owner's decision (2026-12-09) until a rule is found.
@@ -225,6 +223,7 @@ easily the sum of some locals.
 ## G-FRAME-OTHER  the place of a temporary, a register variable more
 
 cparse buildtree (three unused ints in inner blocks), tymatch (an unused register variable; Plexus has it) (v0p). Status: open.
+Step 2: kernel break_handler (vk, `register int foo1,foo2,b;`: b is the third register, the first two are not used).
 
 ## G-MEMREG  single: popt memreg
 

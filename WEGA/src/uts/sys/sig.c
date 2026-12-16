@@ -107,7 +107,6 @@ issig()
 {
 	register n;
 	register struct proc *p, *q;
-	int foo1;
 
 	p = u.u_procp;
 	while(p->p_sig) {
@@ -228,9 +227,9 @@ struct proc *p;
  */
 core()
 {
+	char s;
 	register struct inode *ip;
 	register i;
-	char s;
 	extern schar();
 
 	if (u.u_uid != u.u_ruid)
@@ -382,7 +381,6 @@ procxmt()
 	register int i;
 	register *p;
 	register struct text *xp;
-	int foo1, foo2;
 
 	if (ipc.ip_lock != u.u_procp->p_pid)
 		return(0);

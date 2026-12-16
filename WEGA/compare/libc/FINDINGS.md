@@ -46,13 +46,6 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | _endopen | `rw = mode[1] == '+'` | `rw = (char)(mode[1] == '+')` | the truth value is extended from a byte | G-TRUTH-BYTE |
-| _getccl | (no such local) | `long l;` | two words more in the frame | G-REG-SLOT |
-| _instr | (no such local) | `int unused;` | one word more in the frame | G-REG-SLOT |
-| asctime | (no such local) | `char *foo;` | one word more in the frame | G-REG-SLOT |
-| getgrent | (no such local) | `char *foo;` | one word more in the frame | G-REG-SLOT |
-| gmtime | (no such locals) | `int foo1; char *foo2;` | words more in the frame | G-REG-SLOT |
-| qs1 | (no such local) | `char *foo1;` | one word more in the frame | G-REG-SLOT |
-| tzset | (no such local) | `char *foo;` | one word more in the frame | G-REG-SLOT |
 | tzset | `if (sign = *p == '-'), if (daylight = *p != '\0')` | `sign = (char)(p[0] == '-'), daylight = (char)(*p != '\0')` | the truth value is extended from a byte | G-TRUTH-BYTE |
 
 ### Changed by WEGA (or by ZEUS before it)
@@ -64,9 +57,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | _endopen | rw and r+ are the same |
 | _filbuf | _ptr is unsigned char * in the stdio.h of WEGA: a cast |
 | _flsbuf | _ptr is unsigned char * in the stdio.h of WEGA: casts |
-| _getccl | a long local |
 | _innum | without floating point (doscan calls the conversion elsewhere) |
-| _instr | the arguments from the registers |
 | abs | an if in place of ?: |
 | execat | a path that starts with - is none |
 | execvp | the shell of a script (whichshell) |

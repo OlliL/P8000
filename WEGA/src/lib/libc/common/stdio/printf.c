@@ -93,12 +93,9 @@ register char *fmt;
 char *fmt;
 #endif
 {
-#ifndef SEG
-	register int x, n = 0;
-#endif /* ! SEG */
 	FILE _strbuf;
 #ifndef SEG
-	long l;
+	register int x, n = 0;
 	int regs[5];
 #else
 	struct { int r0, r1; } regs;

@@ -297,7 +297,6 @@ dev_t dev;
 {
 	register struct mount *mp;
 	register struct filsys *fp;
-	struct filsys *fp1;		/* ??? 4 Byte */
 
 	for(mp = &mount[0]; mp < &mount[Nmount]; mp++)
 	if(mp->m_bufp != NULL && mp->m_dev == dev) {
@@ -327,7 +326,6 @@ update()
 	register struct inode *ip;
 	register struct mount *mp;
 	register struct buf *bp;
-	struct buf *bp1;		/* 4 Byte recomp ???? */
 	struct filsys *fp;
 	int fcw;
 

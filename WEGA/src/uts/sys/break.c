@@ -27,6 +27,7 @@ char breakwstr[] = "@[$]break.c		Rev : 4.1	08/27/83 11:54:02";
 #include <sys/s.out.h>
 #include <sys/user.h>
 #include <sys/map.h>
+#include <sys/text.h>
 
 sbreak()
 {

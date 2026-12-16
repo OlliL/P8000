@@ -75,6 +75,29 @@ fetch, readhash; mail main, copyback, sendrmt; gpasswd notify; nonsegmented libc
 Unused words of another kind (no register local in the function; not counted here): ld slookup, pslookup, index16 (v1,
 `int spare`), gpasswd catlist (`int unused`); popt findcopy, adrlen (v0p, "an unused local word", guesses).
 
+## libc and the kernel (2026-12-16)
+
+The compiler of libc.a and slibc.a (vl, 08/83 and 09/83) has the rule too, in both halves: with `OLD_D1S` in cparse and scparse the members ctime, getgrent,
+qsort, doscan and printf come out without their unused locals, the frames of all others are as before. 330 functions, 14 frames wrong by the shipped pair without those
+locals, 2 with the rule and the headers of today: printf (an unused `long l` of sprintf, not known as one, gone too) and slibc calloc, right with two more
+declarations in front of the file (`int spare` stays). ctime.c is right with 0, 37 or 74 extra declarations only (0 .. 75 tried): no chance.
+
+The kernel objects of Zilog (the files with a `wstr` stamp of 08/83 .. 10/83), scparse with `OLD_D1S`, the unused locals taken out, K dummies in front:
+
+| Files | Frames |
+|---|---|
+| acct, alloc, debug, fio, iget, malloc, mkseg, nami, pipe, sys4, text; tty, tt0, sys, mem, partab | all right with the headers of today (iget: 10 functions, 3 with words, tloop 10 bytes) |
+| sys1, sys3 | right with one header changed, one solution each: sys1 without file.h, sys3 with proc.h |
+| break, sys2, ureg | right with any one of 17 to 34 changes; taken (a guess, near the base): break with text.h, sys2 and ureg without buf.h |
+| subr | timeout had an unused `long foo1,foo2` of the developers; right without it with filsys.h and text.h (a guess; 3 of 172 tried) |
+| sig | right at once with `char s;` in front of the register locals of core |
+| slp | the register locals of newproc first, and a header list: 30 of 3336 tried give the object; taken (a guess): without conf.h, with filsys.h, ino.h |
+| lock | `off_t lb, ub;` first in lkdata, and a header list: 28 of 3760; taken (a guess): without buf.h, with ino.h, stat.h |
+
+The modules of WEGA (no stamp, the sources of the developers: main, machdep, prf, rdwri, timer, trap; bio, blockdev, md, mt, siok, ttydev, ...) do not fit:
+they are built by the shipped scc. callo.h must stay in lock.c: its common `callout` is in the object. LIB1 and LIB2 are identical with the originals.
+ps.c (scc) access: a scparse with the rule does not give its unused word for any number of declarations (0 .. 37).
+
 ## Measured
 
 - No feature of the source separates the functions with words from those without: not the name of the register local, not

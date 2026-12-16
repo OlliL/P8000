@@ -22,7 +22,6 @@ char uregwstr[] = "@[$]ureg.c		Rev : 4.1 	08/27/83 12:01:05";
 #include <sys/inode.h>
 #include <sys/dir.h>
 #include <sys/mmu.h>
-#include <sys/buf.h>
 #include <sys/conf.h>
 #include <sys/proc.h>
 #include <sys/s.out.h>

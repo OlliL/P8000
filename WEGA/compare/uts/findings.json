@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
- "compiler": "scc; debug, lock, sig, sys1, sys2, sys3, ureg, tt0, tty: sccvk",
+ "compiler": "sccvk for the modules of Zilog (with a version string); scc for those of WEGA (machdep, main, prf, rdwri, timer, trap; bio, cpu2, dump, fd, lp, md, siok, ud)",
  "binary": "uts",
  "functions": {
   "sysacct": {
@@ -40,13 +40,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int foo;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -87,13 +80,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int foo1;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -171,13 +157,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int foo1, foo2;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -308,13 +287,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int foo1,foo2,foo3;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -665,13 +637,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "struct filsys *fp1;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -682,13 +647,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "struct buf *bp1;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -739,13 +697,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "struct file *fp1;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -806,13 +757,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "long unbenutzt and i_unbenutzt",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -838,37 +782,11 @@
   },
   "tloop": {
    "file": "iget.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int unbenutzt, u2, u3, u4, u5;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "maknode": {
    "file": "iget.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "struct inode *ip1;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "wdir": {
    "file": "iget.c",
@@ -1027,13 +945,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int undef1, undef2, undef3;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1044,13 +955,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "long undef;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1061,13 +965,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int k;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1098,13 +995,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int foo,foo2;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1125,13 +1015,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int foo,foo2;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1202,13 +1085,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "char a[8];",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
     }
    ]
   },
@@ -1464,42 +1340,15 @@
   },
   "break_handler": {
    "file": "sys/break.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "(no base)",
-     "ours": "register int foo1,foo2;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "deadlock": {
    "file": "sys/lock.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "(no base)",
-     "ours": "long unused;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "unlock": {
    "file": "sys/lock.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "(no base)",
-     "ours": "long unused1, unused2;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   }
  }
 }

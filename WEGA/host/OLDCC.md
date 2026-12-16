@@ -225,9 +225,11 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
 ### vk: the compiler of the kernel objects
 
 The objects of `/wega` (`usr/sys/sys/LIB1`, `usr/sys/dev/LIB2`) were made by an older scc. `sccvk` (`-DSCC -DOLD_VK` in `src/cmd/cc`) runs `/lib/vk/scparse`
-(built in `src/cmd/cc/cparse/build/segvk`, `OLD_D25`), `/lib/vk/scodgen` (`src/cmd/cc/codgen/build/segvk`, `OLD_VK` in `oldcc.h` = `OLD_D3` and `OLD_D24`) and the
+(built in `src/cmd/cc/cparse/build/segvk`, `OLD_D25` and `OLD_D1S`), `/lib/vk/scodgen` (`src/cmd/cc/codgen/build/segvk`, `OLD_VK` in `oldcc.h` = `OLD_D3` and `OLD_D24`) and the
 `/lib/vk/spopt` (`src/cmd/cc/popt/build/segvk`: the shipped spopt with `OLD_D29`). No source form gives them; sccv1 (v1 scparse and spopt) is further away. Witnesses (identical):
-ureg, sys1, tt0 (D3), sig, sys2, sys3, debug (D24, D25), lock (D3), tty (D29). Also kva.c and kpa.c of /bin/ps (08/25/83, the crash dump modules; ps.c itself by the shipped scc), and pstat.c of /bin/pstat (11/18/83, without -O; its kva.c and kpa.c with -O as in ps). The `make install` of `src/uts` is identical in all 31 files, `wega` and `LIB2` included.
+ureg, sys1, tt0 (D3), sig, sys2, sys3, debug (D24, D25), lock (D3), tty (D29), and with D1S all modules of Zilog, those with a version string (20 in sys, also mem, partab, sys of dev), without an unused local (alloc, fio,
+iget, lock, nami, sig, slp, sys1, sys3, text had some; which headers stand in front counts: `OLDCC_REGSLOTS.md`). The modules of WEGA itself (no version string: machdep, main, prf, rdwri, timer, trap, the drivers) are
+of the shipped scc; backup, printfv, syscall and rint differ with sccvk. Also kva.c and kpa.c of /bin/ps (08/25/83, the crash dump modules; ps.c itself by the shipped scc), also in /bin/pstat (pstat.c, 11/18/83, without -O, by the shipped scc). The `make install` of `src/uts` is identical in all 31 files, `wega` and `LIB2` included.
 
 - Switches: `OLDCC_SWITCHES_sccvk.md`; section 3.
 
@@ -235,7 +237,7 @@ ureg, sys1, tt0 (D3), sig, sys2, sys3, debug (D24, D25), lock (D3), tty (D29). A
 
 The C members of `/lib/libc.a` and `/lib/slibc.a` (sources 08/83 and 09/83) come out of the shipped cc and scc except a few;
 their compiler was the shipped one a little earlier. `ccvl` and `sccvl` (`-DOLD_VL` in `src/cmd/cc`, built in
-`build/nonsegvl`, `build/segvl`) run the shipped cparse, gopt and popt (spopt), `/lib/vl/scparse` (the shipped one with `OLD_D25`) and `/lib/vl/codgen`,
+`build/nonsegvl`, `build/segvl`) run `/lib/vm/cparse` (the shipped one with `OLD_D1S`), the shipped gopt and popt (spopt), `/lib/vl/scparse` (the shipped one with `OLD_D25` and `OLD_D1S`) and `/lib/vl/codgen`,
 `/lib/vl/scodgen` (`src/cmd/cc/codgen/build/nonsegvl`, `build/segvl`; `OLD_VL` in `oldcc.h` = `OLD_D53`, `OLD_D57` and `OLD_D24`).
 All 206 C members of the two libraries come out exact; the source forms they need are in the sources (doprnt: `_pfile != NULL &&
 ferror(_pfile)` and the block `lng:` behind the cases `O X U D l`; segmon: `char *mkseg()`, `sr[0].sr_seg`, `(i = i + 1) <=
@@ -347,7 +349,7 @@ Each class: the form in the code, the pass, the mechanism, the switch, the witne
   `tb`; both byte-identical by the order of the declarations, 2026-11-24).
 - Not reproduced: one unexplained frame word in main, endload, slookup, pslookup, index16 of ld (kept as `int spare`);
   cas `putins` 12 bytes against 14, libc nlist and length 2 bytes smaller, fseek 14 against 20.
-- vm (`OLD_D1S`, cparse, `lookup`): register slots of 11/83: a register local gets an unused frame word when its
+- vm, v1m, vl, vk (`OLD_D1S`, cparse, `lookup`): register slots, 07/83 to 11/83: a register local gets an unused frame word when its
   symbol entry is a reused one with a stale `sfldc` (section vm; make, diff, mail, nl, ar, cpio; `OLDCC_REGSLOTS.md`).
   Not reproduced: slibc calloc (segmented, kept as `int spare`).
 

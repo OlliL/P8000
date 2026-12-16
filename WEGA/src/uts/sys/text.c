@@ -71,7 +71,6 @@ register struct proc *p;
  */
 xfree()
 {
-	char a[8];	/* fill stack region */
 	register struct text *xp;
 	register struct inode *ip;
 	int s;

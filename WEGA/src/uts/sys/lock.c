@@ -21,7 +21,6 @@ char lockwstr[] = "@[$]lock.c		Rev : 4.1 	08/27/83 11:55:14";
 #include <sys/systm.h>
 #include <sys/dir.h>
 #include <sys/mmu.h>
-#include <sys/buf.h>
 #include <sys/conf.h>
 #include <sys/proc.h>
 #include <sys/s.out.h>
@@ -30,6 +29,8 @@ char lockwstr[] = "@[$]lock.c		Rev : 4.1 	08/27/83 11:55:14";
 #include <sys/callo.h>
 #include <sys/inode.h>
 #include <sys/file.h>
+#include <sys/ino.h>
+#include <sys/stat.h>
 
 extern int Nflock;
 struct inode *lkfront();
@@ -52,10 +53,10 @@ struct a {
 long
 lkdata()
 {
+	off_t lb, ub;
 	register struct inode *ip;
 	register struct locklist *prev;
 	register struct locklist *lp;
-	off_t lb, ub;
 	struct a *uap;
 	int rflag;
 
@@ -250,7 +251,6 @@ deadlock(lp)
 register struct locklist *lp;
 {
 	register struct locklist *wp;
-	long unused;		/* in the frame of the original */
 
 	while (lp->ll_proc->p_stat == SSLEEP) {
 		if ((wp = (struct locklist *)lp->ll_proc->p_wchan) < locklist || wp >= &locklist[Nflock])
@@ -272,7 +272,6 @@ register struct inode *ip;
 {
 	register struct locklist *lp;
 	register struct locklist *prev;
-	long unused1, unused2;	/* in the frame of the original */
 	int i, n;
 
 	if (ip->i_locklist == NULL)

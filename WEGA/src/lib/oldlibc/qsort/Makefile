@@ -13,7 +13,7 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o
 0_2.o: ../../libc/common/gen/qsort.c
 	$(CCV0P) -O -c ../../libc/common/gen/qsort.c ; mv qsort.o 0_2.o
 
-# 0_3 (upkeep 11/83): 0_2 without the unused local foo2 (qs1 of the original has a frame 2 bytes smaller), ccv0p
+# 0_3 (upkeep 11/83): the same text as 0_2 since the unused local of qs1 is gone (the word comes from OLD_D1S), ccv0p
 0_3.o: 0_3.c
 	$(CCV0P) -O -c 0_3.c
 

@@ -3578,3 +3578,14 @@ byte-identical (scratch and tree).
 - Measured with -S, sources and compilers before against now: 1330 compiles of every old driver, 3 without output (files made at build time), all equal but popt z22.c
   (OLD_D3SL above) and the sources of codgen itself; the plain form in eqn, neqn (15 functions) and more re_exec.
 - OLD_D23 for v0, v0a, v0z, tried for eqn bshiftb, shift2 (`-VERT(...)`): neutral on all, the two functions do not come; not taken (no witness).
+
+## 2026-12-16: OLD_D1S in vl and measured for vk (171, step 1.4, G-REG-SLOT)
+
+- The scratch scparse of 2026-11-28 (sccvm) was tried on sld and lock.c only, both without a base. Now on every file of the kernel and of libc, measured by the frame size
+  cparse writes into the .I file (`[`), with 0 .. 119 dummy declarations in front: the table in OLDCC_REGSLOTS.md.
+- vl: OLD_D1S taken (ccvl: /lib/vm/cparse; sccvl: scparse). 206 compiles of libc equal; printf sprintf with `FILE _strbuf;` as the first declaration. The other users of
+  these sources (oldlibc, oldslibc) are equal but qsort 0_2, which no library takes.
+- vk: the codgen and spopt of vk give every stamped file of the kernel, also those built by scc so far (sccvk = one compiler for all of Zilog's kernel). Not changed yet.
+- vk, taken the same day (owner): OLD_D1S in scparse of segvk, every module with a version string by sccvk, the unused locals out, the headers of seven files changed
+  (OLDCC_REGSLOTS.md). Found by running all single and double changes of the header list, then every move of one declaration with 0 .. 36 dummies in front. LIB1, LIB2 identical.
+- pstat.c: by scc the same code as by sccvk before; with OLD_D1S a word too many. Now scc.

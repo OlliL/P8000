@@ -1,5 +1,5 @@
 # uts/sys: the kernel proper, library LIB1 (usr/sys/sys/LIB1).
-# Compiled with the segmented scc.
+# The modules of Zilog (with a version string) by sccvk, the compiler of the kernel (../../../host/OLDCC.md), those of WEGA by scc.
 #
 #   make                       build LIB1
 #   make install PREFIX=dir    install below dir (default /)
@@ -25,29 +25,26 @@ LIB1: $(OBJ) arhdr.s ../mkar.sh
 	sh ../mkar.sh LIB1 arhdr.o $(OBJ)
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(SCCVK) $(CFLAGS) -c $<
 
-# compiled by the code generator of the kernel (sccvk, see ../../../host/OLDCC.md)
-sys1.o: sys1.c
-	$(SCCVK) $(CFLAGS) -c sys1.c
+# the modules of WEGA (no version string): the shipped scc
+machdep.o: machdep.c
+	$(CC) $(CFLAGS) -c machdep.c
 
-sig.o: sig.c
-	$(SCCVK) $(CFLAGS) -c sig.c
+main.o: main.c
+	$(CC) $(CFLAGS) -c main.c
 
-sys2.o: sys2.c
-	$(SCCVK) $(CFLAGS) -c sys2.c
+prf.o: prf.c
+	$(CC) $(CFLAGS) -c prf.c
 
-sys3.o: sys3.c
-	$(SCCVK) $(CFLAGS) -c sys3.c
+rdwri.o: rdwri.c
+	$(CC) $(CFLAGS) -c rdwri.c
 
-debug.o: debug.c
-	$(SCCVK) $(CFLAGS) -c debug.c
+timer.o: timer.c
+	$(CC) $(CFLAGS) -c timer.c
 
-ureg.o: ureg.c
-	$(SCCVK) $(CFLAGS) -c ureg.c
-
-lock.o: lock.c
-	$(SCCVK) $(CFLAGS) -c lock.c
+trap.o: trap.c
+	$(CC) $(CFLAGS) -c trap.c
 
 install: LIB1
 	test -d $(PREFIX)/usr || mkdir $(PREFIX)/usr

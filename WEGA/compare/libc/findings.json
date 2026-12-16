@@ -15,41 +15,16 @@
   },
   "gmtime": {
    "file": "common/gen/ctime.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "(no such locals)",
-     "ours": "int foo1; char *foo2;",
-     "verdict": "suspect",
-     "bytes": "words more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "asctime": {
    "file": "common/gen/ctime.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "(no such local)",
-     "ours": "char *foo;",
-     "verdict": "suspect",
-     "bytes": "one word more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "tzset": {
    "file": "common/gen/ctime.c",
    "status": "exact",
    "deviations": [
-    {
-     "base": "(no such local)",
-     "ours": "char *foo;",
-     "verdict": "suspect",
-     "bytes": "one word more in the frame",
-     "group": "G-REG-SLOT"
-    },
     {
      "base": "if (sign = *p == '-'), if (daylight = *p != '\\0')",
      "ours": "sign = (char)(p[0] == '-'), daylight = (char)(*p != '\\0')",
@@ -91,16 +66,7 @@
   },
   "getgrent": {
    "file": "common/gen/getgrent.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "(no such local)",
-     "ours": "char *foo;",
-     "verdict": "suspect",
-     "bytes": "one word more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "ltol3": {
    "file": "common/gen/l3.c",
@@ -164,16 +130,7 @@
   },
   "qs1": {
    "file": "common/gen/qsort.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "(no such local)",
-     "ours": "char *foo1;",
-     "verdict": "suspect",
-     "bytes": "one word more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "_doscan": {
    "file": "common/stdio/doscan.c",
@@ -197,37 +154,11 @@
   },
   "_instr": {
    "file": "common/stdio/doscan.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the arguments from the registers"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int unused;",
-     "verdict": "suspect",
-     "bytes": "one word more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "_getccl": {
    "file": "common/stdio/doscan.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "a long local"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "long l;",
-     "verdict": "suspect",
-     "bytes": "two words more in the frame",
-     "group": "G-REG-SLOT"
-    }
-   ]
+   "status": "exact"
   },
   "_endopen": {
    "file": "common/stdio/endopen.c",
