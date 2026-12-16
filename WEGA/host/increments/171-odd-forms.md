@@ -76,10 +76,10 @@ the owner keeps of what was handed over (file dates 1989). What it means for 171
 - **unchanged**: no search for a base and no suspects, the source is the original. An unusual form in it is genuine. Where its
   bytes are exact, it is evidence for the compiler; a compiler change that breaks it is wrong or too wide.
 - **derived**: our source is another version made from a genuine one. The genuine file is the base (1.1); only our changes to
-  it can hold odd forms. For `pburn`, `doscopy`, `copydisk`, `format` and the standalone programs the change goes backwards
+  it can hold odd forms. For `pburn`, `doscopy`, `copydisk`, `format`, `verify` and the standalone programs the change goes backwards
   (owner 2026-12-16): the sources handed over are newer versions that were not released yet in WEGA 3.1, ours are taken back
   from them to the version of 3.1. A difference is thus a later change of the developers undone, not one of WEGA to a base.
-- Complete developments of WEGA (owner 2026-12-16): the standalone programs, `pburn`, `doscopy`, `copydisk`, `format`. No base in
+- Complete developments of WEGA (owner 2026-12-16): the standalone programs, `pburn`, `doscopy`, `copydisk`, `format`, `verify`. No base in
   System III, V7, BSD or Plexus is looked for, also not for single functions.
 - **decompiled by the developers**: not the original source. Treated like a reconstruction of our own: the base is looked for.
 
@@ -89,7 +89,7 @@ the owner keeps of what was handed over (file dates 1989). What it means for 171
 | `cmd/fse` | from original sources (owner 2026-12-16), since the first check-in (8823eef0) only the `Makefile` changed; `fsepar.c` is ours, cut down from `fseinst.c` |
 | `cmd/dump.c` | unchanged but for a correction under `SHIPPED` |
 | `cmd/tar.c` | derived: from the version of 12.1.88 (in git: dc4c1a94) to that of 1.8.88 |
-| `cmd/copydisk`, `cmd/format`, `cmd/verify` | 1.6 unchanged; 1.5 derived (`verify` is not on the list of the owner, but is in the copy) |
+| `cmd/copydisk`, `cmd/format`, `cmd/verify` | 1.6 unchanged; 1.5 derived |
 | `cmd/doscopy` | 1.3 unchanged; 1.0 and 1.1 derived |
 | `cmd/pburn` | 1.4: four of the six files as first checked in (1988/89), `pb.cmdline.c` and `pb.devud.c` added 2026; 2.1, 2.3, 2.6 derived. Not in the copy: checked against git only |
 | `cmd/standalone` | `sa.cat.c`, `sa.install.c`, `sa.mkfs.c`, `sa.timer.c` unchanged; `sa.function.s`, `sa.verify.c` derived; `sa.diags`: files with and without changes since 1989, to be sorted one by one |
@@ -97,6 +97,14 @@ the owner keeps of what was handed over (file dates 1989). What it means for 171
 | `uts/dev` | `blockdev.c`, `chardev.c`, `disk.s`, `dump.c`, `fd.c`, `koppel.s`, `md.c`, `mt.c`, `mt.d.s`, `rd.d.s`, `ttydev.c`, `ud.c`, `udev1.d.s` ... `udev6.d.s` unchanged; `bio.c`, `cpu2.c`, `lp.c`, `siok.c` derived (a few lines) |
 | `uts/sys` | `machdep.c`, `main.c`, `prf.c`, `rdwri.c`, `timer.c`, `trap.c` unchanged |
 | `uts/sys`: `alloc.c`, `debug.c`, `fio.c`, `iget.c`, `malloc.c`, `mkseg.c`, `pipe.c`, `slp.c`, `sys1.c`, `text.c`; `uts/dev`: `mem.c`, `partab.c`, `sys.c`, `tt0.c`, `tty.c` | decompiled by the developers (directory `c/` of the copy, "part 2" of the kernel in git, 2008), later changed here until the bytes were equal |
+
+Two more programs with a known history (owner 2026-12-16):
+
+- `cmd/remote`: the base are the sources Zilog shipped with ZEUS 3.21 (`tmp/zeus321_root/usr/src`, 11/19/84; those of WEGA are
+  older, 11/18/83, `local` 02/28/84). Measured: `getfile.c`, `putfile.c`, `remote.c` differ in 3, 5 and 3 places, `local.c` is another
+  program text (139 of 146 lines).
+- `cmd/gld.c`: a development of WEGA whose source was not handed over; ours is reconstructed. The developers surely started from
+  the loader of some UNIX (owner; which one is not known): the base is looked for like that of any other program.
 
 That the files of `c/` are decompiled is a conclusion from the files, nobody told it: `sys1.c` and `tt0` number the blocks of
 the machine code in comments ("b24", "von b3"); the version string of `mkseg.c` has `@i` for the tabs, as a debugger prints
