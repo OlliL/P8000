@@ -191,7 +191,7 @@ function).
      - [x] G-HEADER-TYPE (2026-12-16): no compiler: daddr_t was a long in sys/param.h up to 04/83 (`src/head/oldv7/sys/param.h`: icheck, df); fsck needed nothing.
      - [x] G-WHILE-AND (2026-12-16): a source form, `continue;` for `;` as the empty body (popt xjump, backjmp).
      - [x] G-GOTO-LAYOUT, step 1 (2026-12-16): five source forms, no rule; the plain forms by script, defid and cbranch as in the base; two unused locals gone with them.
-     Full checkall with corpora: after several groups (owner 2026-12-16), per group `checkall -b` at most. Not yet run with corpora: D82, D8L, D2X, the old sys/param.h.
+     Full checkall with corpora: after several groups (owner 2026-12-16), per group `checkall -b` at most. Full run ALL OK 2026-12-16 at 06ef08be (D1S in libc and kernel, D82, D8L, D2X, the old sys/param.h). Since then not run with corpora: the source forms of G-WHILE-AND and G-GOTO-LAYOUT (objects equal).
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).
