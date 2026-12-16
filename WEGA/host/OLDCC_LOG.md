@@ -3614,3 +3614,6 @@ byte-identical (scratch and tree).
 - The loop of c2 `while ((p = p->back) && p->op==LABEL);`: with the codgen, cparse and popt of every other version not the bytes either. 11 source forms: `continue;` as the body gives
   them, for both loops of xjump and for backjmp, the whole z21.s equal. A jump to the continue label keeps that label alive, so popt cannot turn the conditional jump in front of
   the back jump round. No rule: the removal of OLD_D20B (2026-11-03) stands.
+- Why no rule (2026-12-16): the sources at hand have `;` in xjump and backjmp, every one of them (39 copies of c2 in the archives), so `continue;` is a conclusion from the bytes, not a find. But
+  ccv0p itself tells the two apart elsewhere: cpp trmdir `while (p>s && *--p!='/');`, four loops of cotoken and `_system` 0_1 are exact with `;`, the text of their base, and differ with
+  `continue;`. A compiler that treated `;` as `continue;` would break them.
