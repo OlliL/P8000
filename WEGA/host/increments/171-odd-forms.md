@@ -199,6 +199,15 @@ function).
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).
+   How (owner 2026-12-16):
+   - [x] 2.1 The candidates: `host/recon/oddscan.py -b` reads them from the tokens of the sources (a label no goto names, a goto into a block, a cast of a cast, a mask of all bits, `if (0)`;
+     weaker: an unused local, three gotos or more, a loop by goto), from S-ODD-FORM and from words in the notes. S-ODD-FORM alone has 29 of the functions without a base, the scan finds 176 more or less
+     sure ones, and 370 functions have no entry at all. In a function with a base only what the base has not. First run: 5843 functions, 325 found, 59 with a sure sign.
+   - [ ] 2.2 Program by program, the small ones first, then ld and sld, the libraries, the kernel, last popt, codgen and cparse. For each function:
+     the plain file with every driver of the time first; then the natural spellings by script; a rule of the compiler only with several witnesses.
+   - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
+   - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.
+   - A new kind of odd form found on the way goes into `oddscan.py`.
 
 Result of the trial (2026-12-16):
 
