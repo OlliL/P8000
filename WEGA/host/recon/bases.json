@@ -516,6 +516,99 @@
  "src/cmd/error/errortouch.c": {
   "base": "4BSD usr/src/cmd/error/errortouch.c"
  },
+ "src/cmd/ex/ex.c": {
+  "base": "plexus cmd/plx/ex/ex.c"
+ },
+ "src/cmd/ex/ex_addr.c": {
+  "base": "plexus cmd/plx/ex/ex_addr.c"
+ },
+ "src/cmd/ex/ex_cmds.c": {
+  "base": "plexus cmd/plx/ex/ex_cmds.c"
+ },
+ "src/cmd/ex/ex_cmds2.c": {
+  "base": "plexus cmd/plx/ex/ex_cmds2.c"
+ },
+ "src/cmd/ex/ex_cmdsub.c": {
+  "base": "plexus cmd/plx/ex/ex_cmdsub.c"
+ },
+ "src/cmd/ex/ex_data.c": {
+  "base": "plexus cmd/plx/ex/ex_data.c"
+ },
+ "src/cmd/ex/ex_get.c": {
+  "base": "plexus cmd/plx/ex/ex_get.c"
+ },
+ "src/cmd/ex/ex_io.c": {
+  "base": "plexus cmd/plx/ex/ex_io.c"
+ },
+ "src/cmd/ex/ex_put.c": {
+  "base": "plexus cmd/plx/ex/ex_put.c"
+ },
+ "src/cmd/ex/ex_re.c": {
+  "base": "plexus cmd/plx/ex/ex_re.c"
+ },
+ "src/cmd/ex/ex_set.c": {
+  "base": "plexus cmd/plx/ex/ex_set.c"
+ },
+ "src/cmd/ex/ex_subr.c": {
+  "base": "plexus cmd/plx/ex/ex_subr.c"
+ },
+ "src/cmd/ex/ex_temp.c": {
+  "base": "plexus cmd/plx/ex/ex_temp.c"
+ },
+ "src/cmd/ex/ex_tty.c": {
+  "base": "plexus cmd/plx/ex/ex_tty.c"
+ },
+ "src/cmd/ex/ex_unix.c": {
+  "base": "plexus cmd/plx/ex/ex_unix.c"
+ },
+ "src/cmd/ex/ex_v.c": {
+  "base": "plexus cmd/plx/ex/ex_v.c"
+ },
+ "src/cmd/ex/ex_vadj.c": {
+  "base": "plexus cmd/plx/ex/ex_vadj.c"
+ },
+ "src/cmd/ex/ex_vget.c": {
+  "base": "plexus cmd/plx/ex/ex_vget.c"
+ },
+ "src/cmd/ex/ex_vmain.c": {
+  "base": "plexus cmd/plx/ex/ex_vmain.c"
+ },
+ "src/cmd/ex/ex_voper.c": {
+  "base": "plexus cmd/plx/ex/ex_voper.c"
+ },
+ "src/cmd/ex/ex_vops.c": {
+  "base": "plexus cmd/plx/ex/ex_vops.c"
+ },
+ "src/cmd/ex/ex_vops2.c": {
+  "base": "plexus cmd/plx/ex/ex_vops2.c"
+ },
+ "src/cmd/ex/ex_vops3.c": {
+  "base": "plexus cmd/plx/ex/ex_vops3.c"
+ },
+ "src/cmd/ex/ex_vput.c": {
+  "base": "plexus cmd/plx/ex/ex_vput.c"
+ },
+ "src/cmd/ex/ex_vwind.c": {
+  "base": "plexus cmd/plx/ex/ex_vwind.c"
+ },
+ "src/cmd/ex/exbss.c": {
+  "base": null
+ },
+ "src/cmd/ex/expreserve.c": {
+  "base": "plexus cmd/plx/ex/expreserve.c"
+ },
+ "src/cmd/ex/exrecbss.c": {
+  "base": null
+ },
+ "src/cmd/ex/exrecover.c": {
+  "base": "plexus cmd/plx/ex/exrecover.c"
+ },
+ "src/cmd/ex/popen.c": {
+  "base": "plexus cmd/plx/ex/popen.c"
+ },
+ "src/cmd/ex/printf.c": {
+  "base": null
+ },
  "src/cmd/expand.c": {
   "base": "2BSD src/expand.c"
  },
@@ -602,6 +695,30 @@
  "src/cmd/labelit.c": {
   "base": "sys3 usr/src/cmd/labelit.c"
  },
+ "src/cmd/ld/copyname.c": {
+  "base": null
+ },
+ "src/cmd/ld/ld.c": {
+  "base": "V7 usr/src/cmd/ld.c",
+  "none": [
+   "reg_sect_addr",
+   "load_header",
+   "ranlib_scan",
+   "middle",
+   "place_sec",
+   "init_entry",
+   "high_byte",
+   "readhdr",
+   "put_int_buf",
+   "swap_quad"
+  ]
+ },
+ "src/cmd/ld/printname.c": {
+  "base": null
+ },
+ "src/cmd/ld/symbols.c": {
+  "base": null
+ },
  "src/cmd/lex/header.c": {
   "base": "sys3 usr/src/cmd/lex/header.c"
  },
@@ -628,6 +745,48 @@
  },
  "src/cmd/link.c": {
   "base": "sys3 usr/src/cmd/link.c"
+ },
+ "src/cmd/lint/lerror.c": {
+  "base": "sys3 usr/src/cmd/lint/lerror.c"
+ },
+ "src/cmd/lint/lerror2.c": {
+  "base": "sys3 usr/src/cmd/lint/lerror2.c"
+ },
+ "src/cmd/lint/lint.c": {
+  "base": "sys3 usr/src/cmd/lint/lint.c"
+ },
+ "src/cmd/lint/lpass2.c": {
+  "base": "sys3 usr/src/cmd/lint/lpass2.c"
+ },
+ "src/cmd/lint/mip/cgram.y": {
+  "base": "sys3 usr/src/cmd/lint/mip/cgram.y"
+ },
+ "src/cmd/lint/mip/comm1.c": {
+  "base": "sys3 usr/src/cmd/lint/mip/comm1.c"
+ },
+ "src/cmd/lint/mip/messages.c": {
+  "base": "sys3 usr/src/cmd/lint/mip/messages.c"
+ },
+ "src/cmd/lint/mip/optim.c": {
+  "base": "sys3 usr/src/cmd/lint/mip/optim.c"
+ },
+ "src/cmd/lint/mip/pftn.c": {
+  "base": "sys3 usr/src/cmd/lint/mip/pftn.c"
+ },
+ "src/cmd/lint/mip/scan.c": {
+  "base": "sys3 usr/src/cmd/lint/mip/scan.c"
+ },
+ "src/cmd/lint/mip/trees.c": {
+  "base": "sys3 usr/src/cmd/lint/mip/trees.c"
+ },
+ "src/cmd/lint/mip/xdefs.c": {
+  "base": "sys3 usr/src/cmd/lint/mip/xdefs.c"
+ },
+ "src/cmd/lint/msgbuf.c": {
+  "base": "sys3 usr/src/cmd/lint/msgbuf.c"
+ },
+ "src/cmd/lint/msgbuf2.c": {
+  "base": "sys3 usr/src/cmd/lint/msgbuf2.c"
  },
  "src/cmd/login.c": {
   "base": "sys3 usr/src/cmd/login.c",
@@ -820,6 +979,29 @@
  "src/cmd/prof.c": {
   "base": "V7 usr/src/cmd/prof.c"
  },
+ "src/cmd/ps/kpa.c": {
+  "base": null
+ },
+ "src/cmd/ps/kva.c": {
+  "base": null
+ },
+ "src/cmd/ps/ps.c": {
+  "base": "plexus cmd/ps.c",
+  "other": {
+   "nothing": "4BSD usr/src/cmd/lpr/lpd.c"
+  },
+  "none": [
+   "k_lseek"
+  ]
+ },
+ "src/cmd/pstat/pstat.c": {
+  "base": "V7 usr/src/cmd/pstat.c",
+  "none": [
+   "swapb",
+   "getnum",
+   "dotty"
+  ]
+ },
  "src/cmd/ptx.c": {
   "base": "sys3 usr/src/cmd/ptx.c"
  },
@@ -874,6 +1056,18 @@
  },
  "src/cmd/regcmp.c": {
   "base": "sys3 usr/src/cmd/regcmp.c"
+ },
+ "src/cmd/remote/getfile.c": {
+  "base": "zeus321 getfile.c"
+ },
+ "src/cmd/remote/local.c": {
+  "base": null
+ },
+ "src/cmd/remote/putfile.c": {
+  "base": "zeus321 putfile.c"
+ },
+ "src/cmd/remote/remote.c": {
+  "base": "zeus321 remote.c"
  },
  "src/cmd/reset.c": {
   "base": null
@@ -1137,6 +1331,30 @@
  "src/cmd/size.c": {
   "base": "sys3 usr/src/cmd/size.c"
  },
+ "src/cmd/sld/copyname.c": {
+  "base": null
+ },
+ "src/cmd/sld/dump.c": {
+  "base": null
+ },
+ "src/cmd/sld/ext.c": {
+  "base": null
+ },
+ "src/cmd/sld/ld.c": {
+  "base": null
+ },
+ "src/cmd/sld/ldm.c": {
+  "base": null
+ },
+ "src/cmd/sld/printname.c": {
+  "base": null
+ },
+ "src/cmd/sld/swap.c": {
+  "base": null
+ },
+ "src/cmd/sld/symbols.c": {
+  "base": null
+ },
  "src/cmd/sleep.c": {
   "base": "sys3 usr/src/cmd/sleep.c"
  },
@@ -1327,6 +1545,276 @@
  "src/cmd/text/neqn.d/text.c": {
   "base": "32V usr/src/cmd/neqn/text.c"
  },
+ "src/cmd/text/roff.d/bldtab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/bldtab.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftB.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftB.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftBC.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftBC.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftC.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftC.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftCE.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftCE.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftCI.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftCI.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftCK.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftCK.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftCS.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftCS.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftCW.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftCW.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftG.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftG.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftGI.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftGI.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftGM.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftGM.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftGR.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftGR.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftI.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftI.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftL.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftL.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftLI.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftLI.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftPA.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftPA.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftPB.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftPB.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftPI.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftPI.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftR.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftR.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftS.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftS.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftSB.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftSB.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftSI.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftSI.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftSM.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftSM.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftUD.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftUD.c"
+ },
+ "src/cmd/text/roff.d/fonts.d/ftXM.c": {
+  "base": "V7 usr/src/cmd/troff/font/ftXM.c"
+ },
+ "src/cmd/text/roff.d/hytab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/hytab.c"
+ },
+ "src/cmd/text/roff.d/n1.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n1.c"
+ },
+ "src/cmd/text/roff.d/n10.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n10.c"
+ },
+ "src/cmd/text/roff.d/n2.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n2.c"
+ },
+ "src/cmd/text/roff.d/n3.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n3.c"
+ },
+ "src/cmd/text/roff.d/n4.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n4.c"
+ },
+ "src/cmd/text/roff.d/n5.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n5.c"
+ },
+ "src/cmd/text/roff.d/n6.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n6.c"
+ },
+ "src/cmd/text/roff.d/n7.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n7.c"
+ },
+ "src/cmd/text/roff.d/n8.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n8.c"
+ },
+ "src/cmd/text/roff.d/n9.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n9.c"
+ },
+ "src/cmd/text/roff.d/ni.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/ni.c"
+ },
+ "src/cmd/text/roff.d/nii.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/nii.c"
+ },
+ "src/cmd/text/roff.d/ntab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/ntab.c"
+ },
+ "src/cmd/text/roff.d/suftab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/suftab.c"
+ },
+ "src/cmd/text/roff.d/suftabmake.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/suftabmake.c"
+ },
+ "src/cmd/text/roff.d/terms.d/maketerms.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/maketerms.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab2631-c.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab2631-c.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab2631-e.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab2631-e.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab2631.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab2631.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab300-12.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab300-12.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab300.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab300.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab300s-12.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab300s-12.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab300s.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab300s.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab37.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab37.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab382.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab382.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab4000A.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab4000A.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab450-12.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab450-12.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab450.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab450.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tab832.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tab832.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tabX.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tabX.c"
+ },
+ "src/cmd/text/roff.d/terms.d/taba1.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/taba1.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tablp.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tablp.c"
+ },
+ "src/cmd/text/roff.d/terms.d/tabtn300.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/terms.d/tabtn300.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab300-12.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab300-12.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab300.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab300.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab300s-12.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab300s-12.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab300s.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab300s.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab37.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab37.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab450-12-8.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab450-12-8.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab450-12.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab450-12.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab450.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab450.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tab832.c": {
+  "base": "V7 usr/src/cmd/troff/term/tab832.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/taba1.c": {
+  "base": "V7 usr/src/cmd/troff/term/taba1.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tablp.c": {
+  "base": "V7 usr/src/cmd/troff/term/tablp.c"
+ },
+ "src/cmd/text/roff.d/termv7.d/tabtn300.c": {
+  "base": "V7 usr/src/cmd/troff/term/tabtn300.c"
+ },
+ "src/cmd/text/roffv7.d/hytab.c": {
+  "base": "V7 usr/src/cmd/troff/hytab.c"
+ },
+ "src/cmd/text/roffv7.d/n1.c": {
+  "base": "V7 usr/src/cmd/troff/n1.c"
+ },
+ "src/cmd/text/roffv7.d/n10.c": {
+  "base": "V7 usr/src/cmd/troff/n10.c"
+ },
+ "src/cmd/text/roffv7.d/n2.c": {
+  "base": "V7 usr/src/cmd/troff/n2.c"
+ },
+ "src/cmd/text/roffv7.d/n3.c": {
+  "base": "V7 usr/src/cmd/troff/n3.c"
+ },
+ "src/cmd/text/roffv7.d/n4.c": {
+  "base": "V7 usr/src/cmd/troff/n4.c"
+ },
+ "src/cmd/text/roffv7.d/n5.c": {
+  "base": "V7 usr/src/cmd/troff/n5.c"
+ },
+ "src/cmd/text/roffv7.d/n6.c": {
+  "base": "V7 usr/src/cmd/troff/n6.c"
+ },
+ "src/cmd/text/roffv7.d/n7.c": {
+  "base": "V7 usr/src/cmd/troff/n7.c"
+ },
+ "src/cmd/text/roffv7.d/n8.c": {
+  "base": "V7 usr/src/cmd/troff/n8.c"
+ },
+ "src/cmd/text/roffv7.d/n9.c": {
+  "base": "V7 usr/src/cmd/troff/n9.c"
+ },
+ "src/cmd/text/roffv7.d/ni.c": {
+  "base": "V7 usr/src/cmd/troff/ni.c"
+ },
+ "src/cmd/text/roffv7.d/nii.c": {
+  "base": "V7 usr/src/cmd/troff/nii.c"
+ },
+ "src/cmd/text/roffv7.d/ntab.c": {
+  "base": "V7 usr/src/cmd/troff/ntab.c"
+ },
+ "src/cmd/text/roffv7.d/suftab.c": {
+  "base": "V7 usr/src/cmd/troff/suftab.c"
+ },
+ "src/cmd/text/roffv7.d/t10.c": {
+  "base": "V7 usr/src/cmd/troff/t10.c"
+ },
+ "src/cmd/text/roffv7.d/t6.c": {
+  "base": "V7 usr/src/cmd/troff/t6.c"
+ },
+ "src/cmd/text/roffv7.d/tab3.c": {
+  "base": "V7 usr/src/cmd/troff/tab3.c"
+ },
  "src/cmd/text/tbl.d/t..c": {
   "base": "sys3 usr/src/cmd/text/tbl.d/t..c"
  },
@@ -1395,6 +1883,51 @@
  },
  "src/cmd/text/tbl.d/tv.c": {
   "base": "sys3 usr/src/cmd/text/tbl.d/tv.c"
+ },
+ "src/cmd/text/troff.d/hytab.c": {
+  "base": "V7 usr/src/cmd/troff/hytab.c"
+ },
+ "src/cmd/text/troff.d/n1.c": {
+  "base": "V7 usr/src/cmd/troff/n1.c"
+ },
+ "src/cmd/text/troff.d/n2.c": {
+  "base": "V7 usr/src/cmd/troff/n2.c"
+ },
+ "src/cmd/text/troff.d/n3.c": {
+  "base": "V7 usr/src/cmd/troff/n3.c"
+ },
+ "src/cmd/text/troff.d/n4.c": {
+  "base": "V7 usr/src/cmd/troff/n4.c"
+ },
+ "src/cmd/text/troff.d/n5.c": {
+  "base": "V7 usr/src/cmd/troff/n5.c"
+ },
+ "src/cmd/text/troff.d/n7.c": {
+  "base": "V7 usr/src/cmd/troff/n7.c"
+ },
+ "src/cmd/text/troff.d/n8.c": {
+  "base": "V7 usr/src/cmd/troff/n8.c"
+ },
+ "src/cmd/text/troff.d/n9.c": {
+  "base": "V7 usr/src/cmd/troff/n9.c"
+ },
+ "src/cmd/text/troff.d/ni.c": {
+  "base": "V7 usr/src/cmd/troff/ni.c"
+ },
+ "src/cmd/text/troff.d/nii.c": {
+  "base": "V7 usr/src/cmd/troff/nii.c"
+ },
+ "src/cmd/text/troff.d/suftab.c": {
+  "base": "V7 usr/src/cmd/troff/suftab.c"
+ },
+ "src/cmd/text/troff.d/t10.c": {
+  "base": "V7 usr/src/cmd/troff/t10.c"
+ },
+ "src/cmd/text/troff.d/t6.c": {
+  "base": "V7 usr/src/cmd/troff/t6.c"
+ },
+ "src/cmd/text/troff.d/tab3.c": {
+  "base": "V7 usr/src/cmd/troff/tab3.c"
  },
  "src/cmd/time.c": {
   "base": "V7 usr/src/cmd/time.c",

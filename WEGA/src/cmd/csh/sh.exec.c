@@ -188,7 +188,6 @@ texec(f, t)
 			bad = 0;
 			vp = lastsh;
 			vp[0] = adrof("shell") ? value("shell") : SHELLPATH;
-#ifdef OTHERSH
 			if (ff != -1) {
 				for (i = 0; i < 80; i++) {
 					if ((n = read(ff, &buf[i], 1)) > 0) {

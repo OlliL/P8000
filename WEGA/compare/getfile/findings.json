@@ -39,6 +39,12 @@
    "note": "getfile.c 1.7 of ZEUS 3.21 (tmp/zeus321_root/usr/src, Zilog 11/19/84) set back to 1.6: the version line; the scanf of the 1.6 quirk passes c, not &c (twice).",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "scanf gets the value of c, not its address (corrected by Zilog in 3.21)"
+    }
    ]
   },
   "time_out": {

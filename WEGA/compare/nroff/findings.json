@@ -43,7 +43,13 @@
     "0x0000"
    ],
    "note": "WEGA: printf of 'can't find compacted tmp file %s' in front of the prstr",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a message; setret; an int in place of a register"
+    }
+   ]
   },
   "setsignals": {
    "file": "n1.c",
@@ -516,7 +522,13 @@
     "0x1b8a"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done1": {
    "file": "n2.c",
@@ -530,7 +542,13 @@
     "0x60b6"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done2": {
    "file": "n2.c",
@@ -1151,6 +1169,15 @@
    "note": "an unused int j in front of the register local: the frame word of OLD_D1S (odd form)",
    "symptoms": [
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "int j;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-VM-WORDS"
+    }
    ]
   },
   "casenr": {
@@ -1163,6 +1190,15 @@
    "note": "an unused int k between the register locals: keeps its frame words behind caserr's (odd form)",
    "symptoms": [
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "int k;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-VM-WORDS"
+    }
    ]
   },
   "caseaf": {

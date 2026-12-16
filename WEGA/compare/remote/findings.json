@@ -36,7 +36,13 @@
    "callers": [
     "0x1220"
    ],
-   "note": "2.8 sets c_cc[VTIME] to 10 (2.10 of ZEUS: 0)"
+   "note": "2.8 sets c_cc[VTIME] to 10 (2.10 of ZEUS: 0)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "VTIME is 10"
+    }
+   ]
   },
   "xparent": {
    "file": "remote.c",

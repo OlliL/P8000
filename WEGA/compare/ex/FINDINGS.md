@@ -31,3 +31,51 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | _align | 0xe57e | WEGA printf.c: as doprnt 0_7. |
 | _doprnt | 0xe5d4 | WEGA printf.c: a smaller _doprnt (no file, putchar, no floating point, no sign handling, no (null); a precision prints one 0). |
 | _atoip | 0xe8fa | WEGA printf.c. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/ex/ex.c` | `plexus cmd/plx/ex/ex.c` |  |
+| `src/cmd/ex/ex_addr.c` | `plexus cmd/plx/ex/ex_addr.c` |  |
+| `src/cmd/ex/ex_cmds.c` | `plexus cmd/plx/ex/ex_cmds.c` |  |
+| `src/cmd/ex/ex_cmds2.c` | `plexus cmd/plx/ex/ex_cmds2.c` |  |
+| `src/cmd/ex/ex_cmdsub.c` | `plexus cmd/plx/ex/ex_cmdsub.c` |  |
+| `src/cmd/ex/ex_get.c` | `plexus cmd/plx/ex/ex_get.c` |  |
+| `src/cmd/ex/ex_io.c` | `plexus cmd/plx/ex/ex_io.c` |  |
+| `src/cmd/ex/ex_put.c` | `plexus cmd/plx/ex/ex_put.c` |  |
+| `src/cmd/ex/ex_re.c` | `plexus cmd/plx/ex/ex_re.c` |  |
+| `src/cmd/ex/ex_set.c` | `plexus cmd/plx/ex/ex_set.c` |  |
+| `src/cmd/ex/ex_subr.c` | `plexus cmd/plx/ex/ex_subr.c` |  |
+| `src/cmd/ex/ex_temp.c` | `plexus cmd/plx/ex/ex_temp.c` |  |
+| `src/cmd/ex/ex_tty.c` | `plexus cmd/plx/ex/ex_tty.c` |  |
+| `src/cmd/ex/ex_unix.c` | `plexus cmd/plx/ex/ex_unix.c` |  |
+| `src/cmd/ex/ex_v.c` | `plexus cmd/plx/ex/ex_v.c` |  |
+| `src/cmd/ex/ex_vadj.c` | `plexus cmd/plx/ex/ex_vadj.c` |  |
+| `src/cmd/ex/ex_vget.c` | `plexus cmd/plx/ex/ex_vget.c` |  |
+| `src/cmd/ex/ex_vmain.c` | `plexus cmd/plx/ex/ex_vmain.c` |  |
+| `src/cmd/ex/ex_voper.c` | `plexus cmd/plx/ex/ex_voper.c` |  |
+| `src/cmd/ex/ex_vops.c` | `plexus cmd/plx/ex/ex_vops.c` |  |
+| `src/cmd/ex/ex_vops2.c` | `plexus cmd/plx/ex/ex_vops2.c` |  |
+| `src/cmd/ex/ex_vops3.c` | `plexus cmd/plx/ex/ex_vops3.c` |  |
+| `src/cmd/ex/ex_vput.c` | `plexus cmd/plx/ex/ex_vput.c` |  |
+| `src/cmd/ex/ex_vwind.c` | `plexus cmd/plx/ex/ex_vwind.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | ./.exrc is read too |
+| commands | the command cshell (csh in place of sh) |
+| error1 | longret of the system in place of longjmp |
+| getach | an odd byte of the input |
+| rop | a file without the right to write is read only |
+| source | ret_buf of the system |
+| sTTY | without TIOCSETN |
+| set | the size of the window |
+| getblock | the error of the temporary file ends the program |
+| unixex | the name of the shell |
+| filter | the name of the shell |
+| vmain | the line is checked against the last one before the jump |

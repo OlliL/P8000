@@ -428,7 +428,14 @@
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "setret of the system in place of setjmp"
+     "reason": "-k, the number of the arguments, the limit of the addresses"
+    },
+    {
+     "base": "REG INT argc;",
+     "ours": "INT argc;",
+     "verdict": "suspect",
+     "bytes": "the parameter lies in the frame",
+     "group": "G-REGISTER"
     }
    ]
   },

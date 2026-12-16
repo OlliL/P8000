@@ -294,7 +294,7 @@
   },
   "main": {
    "status": "exact",
-   "file": "te2.c",
+   "file": "main.c",
    "orig": "0x1c80",
    "size_orig": 932,
    "deviations": [

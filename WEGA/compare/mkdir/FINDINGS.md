@@ -6,3 +6,11 @@ Against /bin/mkdir, built with ccv0. 2 functions: 2 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/mkdir.c` | `sys3 usr/src/cmd/mkdir.c` |  |

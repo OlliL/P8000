@@ -522,7 +522,7 @@ chkstr( i, j, type ) TWORD type; {
 		for( ; (kk = dimtab[k] ) >= 0; ++k ){
 			if( kk >= SYMTSZ ){
 				cerror( "gummy structure" );
-				return( 1 );
+				return(1);
 				}
 			if( kk == i ) return( 1 );
 			switch( stab[kk].stype ){
@@ -536,7 +536,7 @@ chkstr( i, j, type ) TWORD type; {
 					WERROR(
 					MESSAGE( 65 ),
 					stab[kk].sname, stab[i].sname );
-					return( 1 );
+					return(1);
 					}
 				}
 			}

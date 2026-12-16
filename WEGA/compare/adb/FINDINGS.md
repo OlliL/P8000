@@ -70,6 +70,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 |---|---|---|---|---|
 | chkget | (no such local) | `INT t;` | one word more in the frame | G-FRAME-UNUSED |
 | chkmap | (no such local) | `INT i;` | one word more in the frame | G-FRAME-UNUSED |
+| main | `REG INT argc;` | `INT argc;` | the parameter lies in the frame | G-REGISTER |
 
 ### Changed by WEGA (or by ZEUS before it)
 
@@ -108,7 +109,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | inkdot | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | nullfn | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | error | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
-| main | setret of the system in place of setjmp |
+| main | -k, the number of the arguments, the limit of the addresses |
 | subpcs | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | getsig | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | runpcs | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |

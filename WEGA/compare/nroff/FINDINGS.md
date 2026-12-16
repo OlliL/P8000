@@ -17,3 +17,55 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | casenr | 0x3954 | an unused int k between the register locals: keeps its frame words behind caserr's (odd form) |
 | casead | 0x3c14 | the case blocks behind the ret (setup.py took one for a function: casena starts at 0x3c76) |
 | ptout1 | 0x78a2 | the codes "\000\033", "\000\007", "\000\013" are cut at the null byte by the cparse of 07/83 (OLD_D83): ESC, BEL, VT never written (quirk) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/text/roff.d/n1.c` | `sys3 usr/src/cmd/text/roff.d/n1.c` |  |
+| `src/cmd/text/roff.d/n10.c` | `sys3 usr/src/cmd/text/roff.d/n10.c` |  |
+| `src/cmd/text/roff.d/n2.c` | `sys3 usr/src/cmd/text/roff.d/n2.c` |  |
+| `src/cmd/text/roff.d/n3.c` | `sys3 usr/src/cmd/text/roff.d/n3.c` |  |
+| `src/cmd/text/roff.d/n4.c` | `sys3 usr/src/cmd/text/roff.d/n4.c` |  |
+| `src/cmd/text/roff.d/n5.c` | `sys3 usr/src/cmd/text/roff.d/n5.c` |  |
+| `src/cmd/text/roff.d/n6.c` | `sys3 usr/src/cmd/text/roff.d/n6.c` |  |
+| `src/cmd/text/roff.d/n7.c` | `sys3 usr/src/cmd/text/roff.d/n7.c` |  |
+| `src/cmd/text/roff.d/n8.c` | `sys3 usr/src/cmd/text/roff.d/n8.c` |  |
+| `src/cmd/text/roff.d/n9.c` | `sys3 usr/src/cmd/text/roff.d/n9.c` |  |
+| `src/cmd/text/roffv7.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
+| `src/cmd/text/roffv7.d/n10.c` | `V7 usr/src/cmd/troff/n10.c` |  |
+| `src/cmd/text/roffv7.d/n2.c` | `V7 usr/src/cmd/troff/n2.c` |  |
+| `src/cmd/text/roffv7.d/n3.c` | `V7 usr/src/cmd/troff/n3.c` |  |
+| `src/cmd/text/roffv7.d/n4.c` | `V7 usr/src/cmd/troff/n4.c` |  |
+| `src/cmd/text/roffv7.d/n5.c` | `V7 usr/src/cmd/troff/n5.c` |  |
+| `src/cmd/text/roffv7.d/n6.c` | `V7 usr/src/cmd/troff/n6.c` |  |
+| `src/cmd/text/roffv7.d/n7.c` | `V7 usr/src/cmd/troff/n7.c` |  |
+| `src/cmd/text/roffv7.d/n8.c` | `V7 usr/src/cmd/troff/n8.c` |  |
+| `src/cmd/text/roffv7.d/n9.c` | `V7 usr/src/cmd/troff/n9.c` |  |
+| `src/cmd/text/troff.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
+| `src/cmd/text/troff.d/n2.c` | `V7 usr/src/cmd/troff/n2.c` |  |
+| `src/cmd/text/troff.d/n3.c` | `V7 usr/src/cmd/troff/n3.c` |  |
+| `src/cmd/text/troff.d/n4.c` | `V7 usr/src/cmd/troff/n4.c` |  |
+| `src/cmd/text/troff.d/n5.c` | `V7 usr/src/cmd/troff/n5.c` |  |
+| `src/cmd/text/troff.d/n7.c` | `V7 usr/src/cmd/troff/n7.c` |  |
+| `src/cmd/text/troff.d/n8.c` | `V7 usr/src/cmd/troff/n8.c` |  |
+| `src/cmd/text/troff.d/n9.c` | `V7 usr/src/cmd/troff/n9.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| caserr | (no such local) | `int j;` | one word more in the frame | G-VM-WORDS |
+| casenr | (no such local) | `int k;` | one word more in the frame | G-VM-WORDS |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | a message; setret; an int in place of a register |
+| done | longret of the system in place of longjmp |
+| done1 | longret of the system in place of longjmp |

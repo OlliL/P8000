@@ -28,7 +28,7 @@
    "callers": []
   },
   "main": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0042",
    "size_orig": 502,
    "status": "exact",
@@ -38,7 +38,7 @@
    ]
   },
   "exp": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0238",
    "size_orig": 78,
    "status": "exact",
@@ -51,7 +51,7 @@
    ]
   },
   "e1": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0286",
    "size_orig": 134,
    "status": "exact",
@@ -62,7 +62,7 @@
    ]
   },
   "e2": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x030c",
    "size_orig": 86,
    "status": "exact",
@@ -72,7 +72,7 @@
    ]
   },
   "e3": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0362",
    "size_orig": 1216,
    "status": "exact",
@@ -82,7 +82,7 @@
    ]
   },
   "mk": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0822",
    "size_orig": 60,
    "status": "exact",
@@ -95,7 +95,7 @@
    ]
   },
   "nxtarg": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x085e",
    "size_orig": 52,
    "status": "exact",
@@ -108,7 +108,7 @@
    ]
   },
   "f0892": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0892",
    "size_orig": 88,
    "status": "exact",
@@ -116,7 +116,7 @@
    "callers": []
   },
   "or": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x08ea",
    "size_orig": 68,
    "status": "exact",
@@ -124,7 +124,7 @@
    "callers": []
   },
   "not": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x092e",
    "size_orig": 46,
    "status": "exact",
@@ -132,7 +132,7 @@
    "callers": []
   },
   "glob": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x095c",
    "size_orig": 26,
    "status": "exact",
@@ -140,7 +140,7 @@
    "callers": []
   },
   "print": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0976",
    "size_orig": 12,
    "status": "exact",
@@ -148,7 +148,7 @@
    "callers": []
   },
   "mtime": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0982",
    "size_orig": 42,
    "status": "exact",
@@ -156,7 +156,7 @@
    "callers": []
   },
   "atime": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x09ac",
    "size_orig": 42,
    "status": "exact",
@@ -164,7 +164,7 @@
    "callers": []
   },
   "ctime": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x09d6",
    "size_orig": 42,
    "status": "exact",
@@ -172,7 +172,7 @@
    "callers": []
   },
   "user": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0a00",
    "size_orig": 30,
    "status": "exact",
@@ -180,7 +180,7 @@
    "callers": []
   },
   "ino": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0a1e",
    "size_orig": 30,
    "status": "exact",
@@ -188,7 +188,7 @@
    "callers": []
   },
   "group": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0a3c",
    "size_orig": 28,
    "status": "exact",
@@ -196,7 +196,7 @@
    "callers": []
   },
   "links": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0a58",
    "size_orig": 30,
    "status": "exact",
@@ -204,7 +204,7 @@
    "callers": []
   },
   "size": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0a76",
    "size_orig": 48,
    "status": "exact",
@@ -212,7 +212,7 @@
    "callers": []
   },
   "perm": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0aa6",
    "size_orig": 46,
    "status": "exact",
@@ -220,7 +220,7 @@
    "callers": []
   },
   "type": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0ad4",
    "size_orig": 32,
    "status": "exact",
@@ -228,7 +228,7 @@
    "callers": []
   },
   "exeq": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0af4",
    "size_orig": 30,
    "status": "exact",
@@ -236,7 +236,7 @@
    "callers": []
   },
   "ok": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0b12",
    "size_orig": 218,
    "status": "exact",
@@ -244,7 +244,7 @@
    "callers": []
   },
   "mklong": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0bec",
    "size_orig": 60,
    "status": "exact",
@@ -254,7 +254,7 @@
    ]
   },
   "cpio": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0c28",
    "size_orig": 702,
    "status": "exact",
@@ -265,7 +265,7 @@
    ]
   },
   "bintochar": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0ee6",
    "size_orig": 118,
    "status": "exact",
@@ -275,7 +275,7 @@
    ]
   },
   "newer": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0f5c",
    "size_orig": 14,
    "status": "exact",
@@ -283,7 +283,7 @@
    "callers": []
   },
   "scomp": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0f6a",
    "size_orig": 56,
    "status": "exact",
@@ -300,7 +300,7 @@
    ]
   },
   "doex": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x0fa2",
    "size_orig": 186,
    "status": "exact",
@@ -308,7 +308,7 @@
    "callers": []
   },
   "getunum": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x105c",
    "size_orig": 338,
    "status": "exact",
@@ -318,7 +318,7 @@
    ]
   },
   "descend": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x11ae",
    "size_orig": 702,
    "status": "exact",
@@ -336,7 +336,7 @@
    ]
   },
   "gmatch": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x146c",
    "size_orig": 44,
    "status": "exact",
@@ -346,7 +346,7 @@
    ]
   },
   "amatch": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x1498",
    "size_orig": 208,
    "status": "exact",
@@ -357,7 +357,7 @@
    ]
   },
   "umatch": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x1568",
    "size_orig": 50,
    "status": "exact",
@@ -365,7 +365,7 @@
    "callers": []
   },
   "bwrite": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x159a",
    "size_orig": 134,
    "status": "exact",
@@ -375,7 +375,7 @@
    ]
   },
   "writehdr": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x1620",
    "size_orig": 120,
    "status": "exact",
@@ -385,7 +385,7 @@
    ]
   },
   "chgreel": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x1698",
    "size_orig": 202,
    "status": "exact",
@@ -396,7 +396,7 @@
    ]
   },
   "pr": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x1762",
    "size_orig": 22,
    "status": "exact",
@@ -413,7 +413,7 @@
    ]
   },
   "popen": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x1778",
    "size_orig": 186,
    "status": "exact",
@@ -424,7 +424,7 @@
    ]
   },
   "pclose": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x1832",
    "size_orig": 136,
    "status": "exact",
@@ -435,7 +435,7 @@
    ]
   },
   "fgets": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x18ba",
    "size_orig": 112,
    "status": "exact",
@@ -447,7 +447,7 @@
    ]
   },
   "fputs": {
-   "file": "",
+   "file": "find.c",
    "orig": "0x192a",
    "size_orig": 74,
    "status": "exact",

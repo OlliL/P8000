@@ -28,3 +28,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | oalloc | 0x8cb2 | Odd form: if (A) { both: ... } else if (B) goto both; the block behind the first test (OLD_D20C removed). |
 | tyreduce | 0x929a | The dimension through a long local (4 frame bytes of the original); the name off is a guess. |
 | lookup | 0x9638 | One unused int between i and n (a frame word of the original); the name j is a guess. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/lint/mip/comm1.c` | `sys3 usr/src/cmd/lint/mip/comm1.c` |  |

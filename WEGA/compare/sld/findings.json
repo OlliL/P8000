@@ -7,7 +7,13 @@
    "file": "ld.c",
    "orig": "0x0a5c",
    "size_orig": 94,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "init_signals": {
    "file": "ld.c",
@@ -23,13 +29,25 @@
    "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "eq": {
    "file": "ld.c",
    "orig": "0x3a30",
    "size_orig": 88,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "table16_entry": {
    "file": "symbols.c",
@@ -63,7 +81,13 @@
    "file": "swap.c",
    "orig": "0x6620",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "copy_leafname": {
    "file": "ldm.c",
@@ -79,6 +103,12 @@
    "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "add": {
@@ -107,19 +137,37 @@
    "file": "ld.c",
    "orig": "0x2cbc",
    "size_orig": 144,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "init_entry": {
    "file": "ld.c",
    "orig": "0x2346",
    "size_orig": 184,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "load_header": {
    "file": "ld.c",
    "orig": "0x14a4",
    "size_orig": 188,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "get_block": {
    "file": "ext.c",
@@ -131,7 +179,13 @@
    "file": "ld.c",
    "orig": "0x22a4",
    "size_orig": 162,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "cp8c": {
    "file": "copyname.c",
@@ -195,7 +249,13 @@
    "file": "ld.c",
    "orig": "0x3408",
    "size_orig": 176,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "endload": {
    "file": "ld.c",
@@ -206,6 +266,12 @@
    "symptoms": [
     "S-SWITCH",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "lookup_name": {
@@ -230,7 +296,13 @@
    "file": "ld.c",
    "orig": "0x1696",
    "size_orig": 604,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "setupout": {
    "file": "ld.c",
@@ -241,13 +313,25 @@
    "symptoms": [
     "S-EXPR-BYTE",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "main": {
    "file": "ld.c",
    "orig": "0x078c",
    "size_orig": 720,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "scan_options": {
    "file": "ld.c",
@@ -293,7 +377,13 @@
    "file": "ldm.c",
    "orig": "0x44e6",
    "size_orig": 1154,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "scan_m_opt": {
    "file": "ldm.c",
@@ -311,7 +401,13 @@
    "file": "ld.c",
    "orig": "0x18f2",
    "size_orig": 1700,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "ins_block": {
    "file": "ldm.c",
@@ -352,13 +448,25 @@
    "file": "ld.c",
    "orig": "0x2e4c",
    "size_orig": 42,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "put_int_buf": {
    "file": "ld.c",
    "orig": "0x3a88",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "warn_sym_redef": {
    "file": "ld.c",
@@ -382,13 +490,25 @@
    "file": "ld.c",
    "orig": "0x1364",
    "size_orig": 320,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "reg_sect_addr": {
    "file": "ld.c",
    "orig": "0x1070",
    "size_orig": 378,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "load2arg": {
    "file": "ld.c",
@@ -398,13 +518,25 @@
    "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "getfile": {
    "file": "ld.c",
    "orig": "0x3144",
    "size_orig": 708,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "load2": {
    "file": "ld.c",
@@ -414,6 +546,12 @@
    "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "mget": {
@@ -450,7 +588,13 @@
    "file": "ld.c",
    "orig": "0x1560",
    "size_orig": 260,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "split_seg": {
    "file": "ld.c",
@@ -472,6 +616,12 @@
    "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "patch_hdr": {
@@ -484,7 +634,13 @@
    "file": "ld.c",
    "orig": "0x2dde",
    "size_orig": 110,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "mput": {
    "file": "ld.c",
@@ -500,6 +656,12 @@
    "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
    ]
   },
   "mlist_add": {
@@ -624,6 +786,16 @@
    "orig": "0x702a",
    "size_orig": 52,
    "status": "exact"
+  },
+  "(ld.c)": {
+   "file": "ld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   }
  }
 }

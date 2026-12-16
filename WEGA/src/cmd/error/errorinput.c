@@ -11,7 +11,8 @@ int	language;
 
 Errorclass	onelong();
 Errorclass	cpp();
-Errorclass	ccom();	/* Richie Compiler for 11 */
+Errorclass	ccom();
+Errorclass	richieccom();	/* Richie Compiler for 11 */
 Errorclass	lint0();
 Errorclass	lint1();
 Errorclass	lint2();

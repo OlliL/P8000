@@ -13,3 +13,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | getfile.c 1.7 of ZEUS 3.21 (tmp/zeus321_root/usr/src, Zilog 11/19/84) set back to 1.6: the version line; the scanf of the 1.6 quirk passes c, not &c (twice). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/remote/getfile.c` | `zeus321 getfile.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | scanf gets the value of c, not its address (corrected by Zilog in 3.21) |

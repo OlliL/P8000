@@ -217,6 +217,11 @@ char **argv;
 		fprintf(stderr, "ps: no namelist\n");
 		done(1);
 	}
+#ifdef	vax
+	nl[0].n_value = ((int)nl[0].n_value & 0x3fffffff);
+	nl[1].n_value = ((int)nl[1].n_value & 0x3fffffff);
+	nl[2].n_value = ((int)nl[2].n_value & 0x3fffffff);
+#endif
 	/* info from running kernel (proc table, swplo, Nproc) read from coref */
 	if ((mem = open(coref, 0)) < 0) {
 		fprintf(stderr, "ps: no mem\n");
@@ -361,6 +366,9 @@ long	round(a,b)
 	return(w);
 }
 
+#ifdef pdp11
+#endif
+
 
 typedef unsigned pos;
 struct map {
@@ -425,7 +433,7 @@ int puid,found;
 			*tp++ = '\0';
 		goto gotu;
 	} else {
-		addr = ((long)mproc.p_addr+swplo)<<9;
+		addr = (mproc.p_addr+swplo)<<9;
 		file = swap;
 		l_lseek(file, addr, 0);
 	}
@@ -502,11 +510,11 @@ gotu:
 	datsiz = ctob((long)u.u_dsize);
 	stksiz = ctob((long)u.u_ssize);
 	septxt = u.u_sep;
-	datmap.b1 = (septxt ? 0 : round(txtsiz,256L));
+	datmap.b1 = (septxt ? 0 : round(txtsiz,TXTRNDSIZ));
 	datmap.e1=datmap.b1+datsiz;
 	datmap.f1 = ctob((long)(char *)USIZE)+addr;
-	datmap.b2 = 0x10000L-stksiz;
-	datmap.e2 = 0x10000L;
+	datmap.b2 = stackbas(stksiz);
+	datmap.e2 = stacktop(stksiz);
 	datmap.f2 = ctob((long)(char *)USIZE)+(datmap.e1-datmap.b1)+addr;
 	/* the arguments: the user stack holds a pointer to them in its last word */
 	addr += ctob((long)mproc.p_size) - BSIZE;
@@ -598,14 +606,14 @@ getbyte(adr, cp)
 	long	adr;
 	char	*cp;
 {
-	return(access(adr,1,cp));
+	return((int)access(adr,1,cp));
 }
 
 getword(adr, cp)
 	long	adr;
 	char	*cp;
 {
-	return(access(adr,sizeof(int*),cp));
+	return((int)access(adr,sizeof(int*),cp));
 }
 
 access(aadr,size,buf)
@@ -895,4 +903,5 @@ int puid;
 /* an empty function (a ret in the original) */
 nothing()
 {
+	;
 }

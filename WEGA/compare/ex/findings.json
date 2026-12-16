@@ -14,7 +14,13 @@
    "orig": "0x005e",
    "size_orig": 872,
    "status": "exact",
-   "note": "WEGA edit: ./.exrc is sourced when there is no EXINIT, before $HOME/.exrc."
+   "note": "WEGA edit: ./.exrc is sourced when there is no EXINIT, before $HOME/.exrc.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "./.exrc is read too"
+    }
+   ]
   },
   "init": {
    "file": "ex.c",
@@ -110,7 +116,13 @@
    "file": "ex_cmds.c",
    "orig": "0x08ae",
    "size_orig": 2838,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the command cshell (csh in place of sh)"
+    }
+   ]
   },
   "cmdreg": {
    "file": "ex_cmds2.c",
@@ -152,7 +164,13 @@
    "file": "ex_cmds2.c",
    "orig": "0x1544",
    "size_orig": 180,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "fixol": {
    "file": "ex_cmds2.c",
@@ -423,7 +441,13 @@
    "orig": "0x2ae4",
    "size_orig": 264,
    "status": "exact",
-   "note": "WEGA edit: after read(0, &lastc, 1) lastc &= 0177400; swab(&lastc, &lastc, 2) (the byte lies in the high half of the int on the Z8000)."
+   "note": "WEGA edit: after read(0, &lastc, 1) lastc &= 0177400; swab(&lastc, &lastc, 2) (the byte lies in the high half of the int on the Z8000).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an odd byte of the input"
+    }
+   ]
   },
   "gettty": {
    "file": "ex_get.c",
@@ -489,7 +513,13 @@
    "orig": "0x3368",
    "size_orig": 144,
    "status": "exact",
-   "note": "WEGA edit: after the fstat \" [File is read only]\" when the mode & 0700 is 0400."
+   "note": "WEGA edit: after the fstat \" [File is read only]\" when the mode & 0700 is 0400.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a file without the right to write is read only"
+    }
+   ]
   },
   "rop2": {
    "file": "ex_io.c",
@@ -543,7 +573,13 @@
    "file": "ex_io.c",
    "orig": "0x3922",
    "size_orig": 270,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "ret_buf of the system"
+    }
+   ]
   },
   "clrstats": {
    "file": "ex_io.c",
@@ -788,7 +824,13 @@
    "orig": "0x474a",
    "size_orig": 32,
    "status": "exact",
-   "note": "WEGA edit: stty(i, &tty), not ioctl TIOCSETN."
+   "note": "WEGA edit: stty(i, &tty), not ioctl TIOCSETN.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without TIOCSETN"
+    }
+   ]
   },
   "noonl": {
    "file": "ex_put.c",
@@ -921,7 +963,13 @@
    "orig": "0x55f0",
    "size_orig": 614,
    "status": "exact",
-   "note": "WEGA edit: after the TABSTOP check, the option window calls vsetsiz(value(WINDOW)); setwind()."
+   "note": "WEGA edit: after the TABSTOP check, the option window calls vsetsiz(value(WINDOW)); setwind().",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the size of the window"
+    }
+   ]
   },
   "setend": {
    "file": "ex_set.c",
@@ -1318,7 +1366,13 @@
    "orig": "0x65e8",
    "size_orig": 300,
    "status": "exact",
-   "note": "WEGA edit: 'Tmp file too large' is fatal (error0, merror, close(io), setty(normf) when inopen, cleanup(1), exit(1))."
+   "note": "WEGA edit: 'Tmp file too large' is fatal (error0, merror, close(io), setty(normf) when inopen, cleanup(1), exit(1)).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the error of the temporary file ends the program"
+    }
+   ]
   },
   "blkio": {
    "file": "ex_temp.c",
@@ -1451,7 +1505,13 @@
    "orig": "0x729c",
    "size_orig": 318,
    "status": "exact",
-   "note": "WEGA edit: a fifth parameter, the name of the shell; runs svalue(SHELL) for sh, else /bin/csh (the cshell command)."
+   "note": "WEGA edit: a fifth parameter, the name of the shell; runs svalue(SHELL) for sh, else /bin/csh (the cshell command).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the name of the shell"
+    }
+   ]
   },
   "unixwt": {
    "file": "ex_unix.c",
@@ -1463,7 +1523,13 @@
    "file": "ex_unix.c",
    "orig": "0x7412",
    "size_orig": 256,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the name of the shell"
+    }
+   ]
   },
   "recover": {
    "file": "ex_unix.c",
@@ -1782,7 +1848,13 @@
    "orig": "0x922e",
    "size_orig": 2456,
    "status": "exact",
-   "note": "WEGA edit (^F): the lines to move in a block variable (int n), ^F does not move beyond dol."
+   "note": "WEGA edit (^F): the lines to move in a block variable (int n), ^F does not move beyond dol.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the line is checked against the last one before the jump"
+    }
+   ]
   },
   "grabtag": {
    "file": "ex_vmain.c",

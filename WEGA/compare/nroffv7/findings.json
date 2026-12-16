@@ -45,6 +45,12 @@
    "note": "`int i, j;` where V7 has `register i, j;` (setret keeps no register variables)",
    "symptoms": [
     "S-REG-VARS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a message; setret; an int in place of a register"
+    }
    ]
   },
   "catch": {
@@ -448,7 +454,13 @@
     "0x14c6"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done1": {
    "file": "n2.c",
@@ -462,7 +474,13 @@
     "0x4ea4"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done2": {
    "file": "n2.c",
@@ -2521,7 +2539,13 @@
     "0x0438"
    ],
    "note": "WEGA's: the terminal table is an s.out file: the header read as struct s_exec, the segment table skipped (lseek by s_segt), the size of the strings from s_imsize (V7: an a.out header of 8 ints)",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the file of the terminal is an s.out"
+    }
+   ]
   },
   "twdone": {
    "file": "n10.c",

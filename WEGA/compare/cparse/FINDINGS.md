@@ -29,3 +29,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | tyreduce | 0x9156 | The dimension through a long local (4 frame bytes of the original); the name off is a guess. |
 | lookup | 0x94e8 | One unused int between i and n (a frame word of the original); the name j is a guess. |
 | sputc | 0x9ece | Own module (the name sym2.c is a guess): putnames reaches sputc by long calls in reach, and calr cannot leave its module. Nothing else in the original tells where the file begins. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/lint/mip/comm1.c` | `sys3 usr/src/cmd/lint/mip/comm1.c` |  |

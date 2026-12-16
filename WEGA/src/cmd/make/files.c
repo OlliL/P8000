@@ -394,9 +394,6 @@ getobj()
 	if( !goodmagic(objhead.s_magic) )
 			fatal1("%s is not an object module", arhead.ar_name);
 	skip = objhead.s_imsize;
-#ifdef vax
-	skip += objhead.a_trsize + objhead.a_drsize;
-#else
 	if(! (objhead.s_flag & SF_STRIP) )
 		skip *= 2;
 	skip += objhead.s_segt;

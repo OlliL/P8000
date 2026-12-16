@@ -2058,6 +2058,12 @@
    "note": "WEGA's: `struct s_exec hd` (not used but for its size) and lseek(k, sizeof(hd) + sizeof(int)): 26 where V7 has 16; how the 26 was written is not in the bytes. The font files of /usr/lib/font have their widths at 40 (24 of the header, 16 of the segment table): quirk, KNOWLEDGE.md",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the width table is an s.out"
+    }
    ]
   },
   "casecs": {

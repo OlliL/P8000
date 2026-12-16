@@ -16,3 +16,27 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | yylex | 0x44c6 | odd form: `(lastcon & ~0177777L) != 0` (the explicit compare keeps the `&` of the long in its pair) |
 | ispow2 | 0x576a | odd form: `(c&(c-1)) != 0` (the explicit compare keeps the `&` of the long in its pair) |
 | lprt | 0x751a | odd form: an unreferenced label `flgs:` in front of `lnp->flgs = ...` (codgen forgets lnp in r2; the value takes r2, lnp r3); a guess |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/lint/lerror.c` | `sys3 usr/src/cmd/lint/lerror.c` |  |
+| `src/cmd/lint/lint.c` | `sys3 usr/src/cmd/lint/lint.c` |  |
+| `src/cmd/lint/mip/cgram.y` | `sys3 usr/src/cmd/lint/mip/cgram.y` |  |
+| `src/cmd/lint/mip/optim.c` | `sys3 usr/src/cmd/lint/mip/optim.c` |  |
+| `src/cmd/lint/mip/pftn.c` | `sys3 usr/src/cmd/lint/mip/pftn.c` |  |
+| `src/cmd/lint/mip/scan.c` | `sys3 usr/src/cmd/lint/mip/scan.c` |  |
+| `src/cmd/lint/mip/trees.c` | `sys3 usr/src/cmd/lint/mip/trees.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| yylex | `lastcon & ~0177777L as the condition` | (lastcon & ~0177777L) != 0 | the & of the long is computed in its pair | G-NOT-ZERO |
+| ispow2 | `c & (c-1) as the condition` | (c&(c-1)) != 0 | the & of the long is computed in its pair | G-NOT-ZERO |
+| lprt | `lnp->flgs = ...;` | `flgs: in front of it` | the register of lnp is free | G-PARAM-HOME |

@@ -121,7 +121,7 @@ read_dir()
 		mesg("No news", 0);
 	else
 
-	/* Sort the elements of n_list in decreasing time order */
+	/* Sort the elements of n_list by name */
 	for (i=1; i<n_count; i++)
 		for (j=0; j<i; j++)
 			if (strcmp (n_list[j].n_name, n_list[i].n_name) > 0) {

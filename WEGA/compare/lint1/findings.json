@@ -610,7 +610,16 @@
    "symptoms": [
     "S-EXPR-BIT"
    ],
-   "note": "odd form: `(lastcon & ~0177777L) != 0` (the explicit compare keeps the `&` of the long in its pair)"
+   "note": "odd form: `(lastcon & ~0177777L) != 0` (the explicit compare keeps the `&` of the long in its pair)",
+   "deviations": [
+    {
+     "base": "lastcon & ~0177777L as the condition",
+     "ours": "(lastcon & ~0177777L) != 0",
+     "verdict": "suspect",
+     "bytes": "the & of the long is computed in its pair",
+     "group": "G-NOT-ZERO"
+    }
+   ]
   },
   "lxres": {
    "file": "mip/scan.c",
@@ -768,7 +777,16 @@
    "symptoms": [
     "S-EXPR-BIT"
    ],
-   "note": "odd form: `(c&(c-1)) != 0` (the explicit compare keeps the `&` of the long in its pair)"
+   "note": "odd form: `(c&(c-1)) != 0` (the explicit compare keeps the `&` of the long in its pair)",
+   "deviations": [
+    {
+     "base": "c & (c-1) as the condition",
+     "ours": "(c&(c-1)) != 0",
+     "verdict": "suspect",
+     "bytes": "the & of the long is computed in its pair",
+     "group": "G-NOT-ZERO"
+    }
+   ]
   },
   "nncon": {
    "file": "mip/optim.c",
@@ -1028,6 +1046,15 @@
    "note": "odd form: an unreferenced label `flgs:` in front of `lnp->flgs = ...` (codgen forgets lnp in r2; the value takes r2, lnp r3); a guess",
    "symptoms": [
     "S-REG-SCRATCH"
+   ],
+   "deviations": [
+    {
+     "base": "lnp->flgs = ...;",
+     "ours": "flgs: in front of it",
+     "verdict": "suspect",
+     "bytes": "the register of lnp is free",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "lmerge": {

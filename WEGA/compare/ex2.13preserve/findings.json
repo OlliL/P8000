@@ -89,6 +89,15 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "the first statement",
+     "ours": "top: in front of it",
+     "verdict": "suspect",
+     "bytes": "cp loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "f0418": {
@@ -111,6 +120,15 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "struct passwd *pp = getpwuid(uid);",
+     "ours": "top: pp = getpwuid(uid);",
+     "verdict": "suspect",
+     "bytes": "uid loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "f04f0": {

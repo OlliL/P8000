@@ -15,3 +15,20 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | expreserve.c of Plexus (cmd/plx/ex) with the WEGA sccsid; ccv0 without -O: the prologue at the end of each function (the jr form of codgen alone), cp #0 in place of test. libc-v11 with getpwuid 0_2, getpwent 0_2, popen 0_2 (popen.c by ccv0 -O), fgets 0_2, fdopen 0_2, atoi 0_1, chown, dup2. |
 | mknext | 0x036c | An unreferenced label `top:` in front of the first statement (odd form): ccv0 loads cp again from its home there as the original does. |
 | notify | 0x0422 | `struct passwd *pp = getpwuid(uid);` of Plexus split into a declaration and `top: pp = getpwuid(uid);` (odd form): the original loads uid from its home. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/ex/expreserve.c` | `plexus cmd/plx/ex/expreserve.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| mknext | `the first statement` | `top: in front of it` | cp loaded from its frame home | G-PARAM-HOME |
+| notify | `struct passwd *pp = getpwuid(uid);` | `top: pp = getpwuid(uid);` | uid loaded from its frame home | G-PARAM-HOME |

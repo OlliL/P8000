@@ -284,6 +284,12 @@
    "note": "WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home.",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "ints in the nonsegmented build (SEG)"
+    }
    ]
   },
   "__cclass": {

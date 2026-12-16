@@ -4,6 +4,7 @@
 Usage: baserec.py check [PREFIX ...]      the files of bases.json against their base: functions that differ without an entry, entries
                                           where nothing differs; the groups with their functions
        baserec.py VERDICTS FILE.c ...     the files of src as given to basetry.py; VERDICTS: a text file, one line each:
+  (PROG also as DIR/STEM, sh/test, where the name alone stands for two files)
   PROG FUNC: REASON                       the places left of the function are real changes (wega)
   PROG *: REASON                          the same for every function of the program without a line of its own
   PROG nobase: -                          the base basetry.py found is another program of the same names
@@ -61,6 +62,8 @@ def programs(find, f, own):
         sd = SRCDIR[p]
         if sd and sd != 'src/cmd' and not os.path.normpath(f).startswith(sd + '/'):
             continue
+        if os.path.dirname(f) != 'src/cmd' and os.path.exists(os.path.join(paths.REPO, 'src', 'cmd', p + '.c')):
+            continue        # sh/test.c is not the program test
         fs = d['functions']
         has = [k for k in own if k in fs and os.path.basename(fs[k].get('file') or name) == name]
         # a name like main.c stands in many directories: without SRCDIR the directory must be named like the program
@@ -93,6 +96,8 @@ def check(args):
             dev = []
             for p in progs:
                 v = find[p]['functions'].get(fn) or find[p]['functions'].get('ls' + fn, {})     # ls has its printf as lsprintf
+                if v.get('file') and os.path.basename(v['file']) != os.path.basename(f):
+                    continue
                 dev = dev or v.get('deviations', [])
             n['equal'] += same
             if same == bool(dev) and 'SHIPPED' not in ' '.join(x[0] for x in tk):
@@ -127,6 +132,14 @@ def main():
     bases = json.load(open(BASES)) if os.path.exists(BASES) else {}
     find = findings()
     cov, dirty, used = coverage(), set(), set()
+    import basecmp as B
+    idx, cache = B.load(), {}
+
+    def tokens(f):
+        if f not in cache:
+            cache[f] = {k: [x[0] for x in v] for k, v in B.functions(os.path.join(paths.REPO, f)).items()}
+        return cache[f]
+
     for f in sys.argv[2:]:
         rep = json.load(open(os.path.join(paths.RECON_TMP, 'basetry', 'report', f.replace('/', '_') + '.json')))
         name, stem = os.path.basename(f), os.path.splitext(os.path.basename(f))[0]
@@ -143,6 +156,13 @@ def main():
         for fn in rep['none']:
             left.setdefault(fn, 0)
         # the programs the file belongs to
+        # places basetry.py passes over (a conditional of another build) make a function look equal
+        for fn in list(rep['equal']):
+            tree, path = rep.get('other', {}).get(fn, rep['base']).split(' ', 1)
+            if fn[0] != '(' and tokens(f).get(fn) not in [x[2] for x in idx.get(fn, []) if x[0] == tree and x[1] == path]:
+                rep['equal'].remove(fn)
+                if 'SHIPPED' not in ' '.join(tokens(f).get(fn, [])):
+                    left[fn] = 1
         own = [k for k in rep['equal'] + list(left) if k[0] != '(']
         progs = programs(find, f, own)
         if len(progs) > 1 and stem in progs and os.path.dirname(f) == 'src/cmd':
@@ -166,7 +186,8 @@ def main():
             progs = [stem]
             stem = old
         for fn, n in left.items():
-            key = [k for k in ((p, fn) for p in [stem] + progs) if k in lines] or [k for k in ((p, '*') for p in [stem] + progs) if k in lines]
+            who = [up + '/' + stem, stem] + progs
+            key = [k for k in ((p, fn) for p in who) if k in lines] or [k for k in ((p, '*') for p in who) if k in lines]
             if key:
                 used.add(key[0])
                 dev = [dict(x) for x in lines[key[0]]]

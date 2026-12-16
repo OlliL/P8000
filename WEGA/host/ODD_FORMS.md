@@ -45,7 +45,7 @@ Known: near `OLD_D82` (v1m, nroff: a cast of an integer constant is folded only 
 
 Symptom: S-EXPR-FOLD. Where: 1.2 (System III has the plain form). Status: open.
 Problem: `eht[i]-ebase[i]` is folded to 0, the original computes it. Our form: `eht[i]-ebase[i & 0177777]`.
-Functions: eqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile (v0).
+Functions: eqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile (v0); the same in neqn, there sqrt too; more regex.c advance (vc? `braelist[i] - braslist[i]`).
 Known: `OLD_D65` (v0a) keeps the difference of two address constants for ex; whether it or a wider rule serves v0 is not
 measured.
 
@@ -67,11 +67,29 @@ base with a signed daddr_t in `head/oldv7`.
 Where: 1.2. Status: open. Problem: the declaration of the base gives another place in the frame or in the data.
 Functions: write main (`struct stat stbuf`), write.c (`int signum[]`) (v1j).
 
+## G-NOT-ZERO  a condition compared with 0
+
+Where: 1.2. Status: open. Problem: the condition written as a value or as a compare with 0 gives different bytes.
+Functions: lint1 ispow2, yylex (v1p): `(c&(c-1)) != 0` where the base has `c&(c-1)`, the & of the long stays in its pair; rm main (v1): `!yes()`
+where the base has `yes() == 0` (it can be a change of WEGA).
+
+## G-ADDR-OFFSET  a constant taken off the address or off the index
+
+Where: 1.2. Status: open. Problem: `&obuf[fil][optr[fil]] -1` of the base is computed from the address, the original takes the 1 off the index:
+`&obuf[fil][optr[fil]-1]`. Functions: cref upost put, crpost put (v0). A change of WEGA is possible: both have the same text.
+
+## G-CAST  a cast the base has not
+
+Where: 1.2. Status: open; perhaps two causes. Functions: tbl makeline `(char)(... == '\\')` (the truth value extended from a byte); acctdusg swapd `(int)` (v1j).
+
 ## Single places of 1.2
 
 - G-PARAM-COPY, cal jan1 (v0): the base uses the register copy y of the parameter yr throughout; the original uses r7 in two places.
-- G-REGISTER, fsdb main (v1): four register variables in the base, one in the original.
-- G-NOT-ZERO, rm main (v1): `yes() == 0` of the base gives other bytes than `!yes()`. It can be a change of WEGA.
+- G-REGISTER, fsdb main (v1): four register variables in the base, one in the original; adb main (cc): the parameter argc is no register variable.
+- G-IF-NEST, spell s (v0): one condition with && in the base, two ifs in the original.
+- G-ASSIGN-ORDER, sccs putline xrm: `Xiop = Xcreate = 0` in the base, the two names the other way round in the original.
+- G-STRING-COND, exrecover main (v0p): `eq(argv[1], "-r")` in an &&: our compiler jumps on the string constant without a test.
+- G-PTR-DIFF, exrecover enter (v0p): the size as a difference of pointers in the base, multiplied out in ours.
 
 ## G-GOTO-LAYOUT  loops, switches and blocks written with goto
 

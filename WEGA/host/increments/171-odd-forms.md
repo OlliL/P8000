@@ -148,7 +148,9 @@ function).
      15dec83 in a source of 11/18/83): the base can be younger than the WEGA version.
      For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
      Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
-     [ ] the directories; [ ] the passes and `cas`; [ ] gld.
+     [x] the directories (acct ... zsc, ex, lint, roff, the loaders); [ ] cparse, codgen, popt, cpp, cc.c; [ ] gld.
+     No base, so all of them step 2: gopt, cas, plz, sld, the queuer, zsc, backend, zmenu and the files with `null` in `bases.json`.
+     Comments and layout of the base only where the file differs by a quarter at most, and conditionals only as a whole.
    - [ ] 1.3 The suspects in groups (owner 2026-12-15; "Where the findings are kept"), before any rule is looked for. A group: the problem in one sentence
      (the form of the base, the form we had to write, what the original does differently in the bytes), the functions and
      programs, the compiler versions. One form can have several causes (a goto in place of a switch) and one cause several

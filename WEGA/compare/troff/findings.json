@@ -45,6 +45,12 @@
    "note": "`int i, j;` where V7 has `register i, j;` (as troffv7)",
    "symptoms": [
     "S-REG-VARS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a message; setret; an int in place of a register"
+    }
    ]
   },
   "catch": {
@@ -155,6 +161,15 @@
     "S-REG-RELOAD",
     "S-ODD-FORM",
     "S-REG-SCRATCH"
+   ],
+   "deviations": [
+    {
+     "base": "the first statement",
+     "ours": "st: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "prstrfl": {
@@ -469,7 +484,13 @@
     "0x1568"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done1": {
    "file": "n2.c",
@@ -483,7 +504,13 @@
     "0x573a"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done2": {
    "file": "n2.c",
@@ -1011,6 +1038,15 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "the first statement",
+     "ours": "st: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "fnumb": {
@@ -1858,6 +1894,15 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "the base without a label",
+     "ours": "ft: in front of g0:",
+     "verdict": "suspect",
+     "bytes": "i is not known at g0",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "xbits": {
@@ -2090,6 +2135,12 @@
    "note": "WEGA's: `struct s_exec hd` and lseek(k, sizeof(hd) + sizeof(int)): 26 where V7 has 16, as troffv7 (quirk: the font tables lie at 40, KNOWLEDGE.md)",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the width table is an s.out"
+    }
    ]
   },
   "casecs": {
@@ -2616,6 +2667,15 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "the first statement",
+     "ours": "st: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "ptinit": {
@@ -2709,6 +2769,32 @@
    ],
    "note": "",
    "symptoms": []
+  },
+  "(n3.c)": {
+   "file": "n3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "hseg: the first statement",
+     "ours": "st: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
+   ]
+  },
+  "(n4.c)": {
+   "file": "n4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "roman, abc: the statement of the base",
+     "ours": "nz: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
+   ]
   }
  },
  "note": "V7 troff of 07/26/82, ccv0 (its cparse with OLD_D85), libc-v1, the old cas -H: byte-identical (2026-12-12). The order of the commons (PLZ, -H) needs three fitted rules, troff their witness: OLD_D85 of v0 (two labels more for each function; zmprint declares five names for it), the frame constants ~L1, ~L2 without a slot, a name in slot 1861 of the table (TRACE); host/OLDCC.md D17, D85."

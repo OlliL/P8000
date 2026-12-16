@@ -223,7 +223,13 @@ char	*argv[];
 	char filename[50];
 	char *sbrk();
 
+#ifdef STANDALONE
+	lfname = "lost+found";
+	if (argv[0][0] == '\0')
+		argc = getargv ("fsck", &argv, 0);
+#else
 	sync();
+#endif
 	while(--argc > 0 && **++argv == '-') {
 		switch(*++*argv) {
 			case 't':
@@ -274,9 +280,10 @@ char	*argv[];
 		memsize -= 1024;
 	if(memsize < 2*sizeof(BUFAREA))
 		errexit("Can't get memory\n");
-#define SIG_IGN	(int (*)())1
-	if (signal(SIGINT, SIG_IGN) != SIG_IGN)
-		signal(SIGINT, catch);
+#ifndef STANDALONE
+	if(signal(SIGINT,(int (*)())1) != (int (*)())1)
+		signal(SIGINT,catch);
+#endif
 	if(argc) {		/* arg list has file names */
 		while(argc-- > 0)
 			check(*argv++);
@@ -597,7 +604,9 @@ char *dev;
 		time(&superblk.s_time);
 		sbdirty();
 	}
+#endif
 	ckfini();
+#ifndef STANDALONE
 	sync();
 	if(dfile.mod && hotroot) {
 		printf("\n***** BOOT WEGA (NO SYNC!) *****\n");
@@ -605,6 +614,7 @@ char *dev;
 			fprintf(dfp,"\n***** BOOT WEGA (NO SYNC!) *****\n");
 		for(;;);
 	}
+#endif
 	if(dfile.mod)
 		{
 		printf("\n***** FILE SYSTEM WAS MODIFIED *****\n");

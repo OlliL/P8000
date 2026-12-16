@@ -828,14 +828,6 @@ struct lbuf *ap;
 	    strncat (fname, p->ln.namep, 98);
 	else
 	    strncat (fname, p->ln.lname, 14);
-#ifndef UCB
-	if (Fflg) {
-	    if (p->ltype == 'd')
-		strcat (fname, "]");
-	    else if (!nopad)
-		strcat (fname, " ");
-	}
-#else
 	if (Fflg) {
 	    if (p->ltype == 'd')
 		strcat (fname, "/");
@@ -844,7 +836,6 @@ struct lbuf *ap;
 	    else
 		strcat (fname, " ");
 	}
-#endif
 	printf ("%s", fname);
 	free(ap);
 }

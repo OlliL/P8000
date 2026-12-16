@@ -24,3 +24,35 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | kvtop | 0x198c | register order seg, attr, off, base (sccvk gives seg r1).; the limit test differs from the MMU (U8010 data sheet 3.1.2, 5.4: offsets 0 .. 256 N + 255, with DIRW 256 N .. 65535): kvtop takes off > (N + 1) << 8 as outside (the offset (N + 1) << 8 passes) and, with DIRW, off < (256 - N) << 8; the emulator's /dev/kmem follows the MMU (host/z8k-emu/drv_mm.c), so a dump and the live kernel can differ at a limit (2026-11-29) |
 | kvseek | 0x1a6c | bug kept: tests getmmu() == -1, but getmmu returns 0 on an error: an unreadable table is not reported here (kvtop then answers -1 for every address, mmuok being 0). |
 | kpseek | 0x1ad2 | odd form: return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/ps/ps.c` | `plexus cmd/ps.c` | nothing (`4BSD usr/src/cmd/lpr/lpd.c`) |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| prcom | `ctob(USIZE)` | `ctob((long)(char *)USIZE)` | the constant computed at run time | G-CONST-FOLD |
+| access | (no such local) | `a char * that is not used` | one word more in the frame | G-FRAME-UNUSED |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | -k, the help |
+| prcom | the segments of the Z8001 (mmu); the arguments from the stack |
+| getbyte | a long offset and a buffer |
+| getword | a long offset and a buffer |
+| access | a long offset and a buffer |
+| within | long in place of pos |
+| uopt | the function of the library is getpwnam |
+| l_lseek | -k |
+| k_lseek | not in the base |
+| przom | the letters through a pointer |

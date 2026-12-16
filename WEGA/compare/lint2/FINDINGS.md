@@ -13,3 +13,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | chkcompat | 0x02e6 | the multiply-declared test as in System III, `(q->decflag&LDI) && (r.l.decflag&(LDI\|LIB))`: OLD_D80 of v1 gives back the register of q behind the one-bit test, so r.l.decflag takes r2 as in the original (host/OLDCC.md D80, 2026-12-12; before: the odd form `if( !(q->decflag&LDI) ) ; else if( ... )`). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/lint/lerror2.c` | `sys3 usr/src/cmd/lint/lerror2.c` |  |
+| `src/cmd/lint/lpass2.c` | `sys3 usr/src/cmd/lint/lpass2.c` |  |

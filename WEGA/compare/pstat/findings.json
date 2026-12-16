@@ -1,0 +1,127 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "sccvk",
+ "binary": "/bin/pstat",
+ "functions": {
+  "main": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "doinode": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "putf": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "dotext": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "doproc": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "dousr": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "oatoi": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "dofil": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "(pstat.c)": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "swapb": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "getnum": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  },
+  "dotty": {
+   "file": "pstat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
+    }
+   ]
+  }
+ }
+}

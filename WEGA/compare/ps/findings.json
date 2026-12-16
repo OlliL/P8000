@@ -21,6 +21,12 @@
    "note": "From Plexus ps.c: -k kcore (memf = coref = optarg) new, the cases s and c gone from the switch (s: and c: stay in the getopt string), Nproc (sizeof int) read before swplo.",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-k, the help"
+    }
    ]
   },
   "getdev": {
@@ -67,6 +73,19 @@
    "symptoms": [
     "S-EXPR-FOLD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the segments of the Z8001 (mmu); the arguments from the stack"
+    },
+    {
+     "base": "ctob(USIZE)",
+     "ours": "ctob((long)(char *)USIZE)",
+     "verdict": "suspect",
+     "bytes": "the constant computed at run time",
+     "group": "G-CONST-FOLD"
+    }
    ]
   },
   "getbyte": {
@@ -75,7 +94,13 @@
    "size_orig": 20,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a long offset and a buffer"
+    }
+   ]
   },
   "getword": {
    "file": "ps.c",
@@ -83,7 +108,13 @@
    "size_orig": 20,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a long offset and a buffer"
+    }
+   ]
   },
   "access": {
    "file": "ps.c",
@@ -96,6 +127,19 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a long offset and a buffer"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "a char * that is not used",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
    ]
   },
   "within": {
@@ -109,6 +153,12 @@
    "symptoms": [
     "S-EXPR-BYTE",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "long in place of pos"
+    }
    ]
   },
   "done": {
@@ -133,7 +183,13 @@
    "size_orig": 470,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the function of the library is getpwnam"
+    }
+   ]
   },
   "getunam": {
    "file": "ps.c",
@@ -161,6 +217,12 @@
    "note": "odd form: -k: return after a good kvseek, the error falls into the lseek part (no else).",
    "symptoms": [
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-k"
+    }
    ]
   },
   "r_read": {
@@ -177,7 +239,13 @@
    "size_orig": 52,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "prtim": {
    "file": "ps.c",
@@ -198,6 +266,12 @@
    "symptoms": [
     "S-FRAME-ORDER",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the letters through a pointer"
+    }
    ]
   },
   "nothing": {

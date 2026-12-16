@@ -48,6 +48,7 @@ struct nlist setup[] = {
 
 char	*myname;
 int	fc;
+
 int	inof;
 int	txtf;
 int	prcf;

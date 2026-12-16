@@ -8,6 +8,10 @@ MSG		ENDPCS;
 MSG		BADWAIT;
 
 
+/* breakpoints */
+
+
+
 
 
 
@@ -90,6 +94,7 @@ runpcs(runmode, execsig)
 endpcs()
 {
 	REG BKPTR	bkptr;
+
 	IF pid
 	THEN IF segflg==1
 	     THEN sptrace(EXIT,pid,0L,0);
@@ -141,6 +146,7 @@ BKPTR	bkptr;
 #ifdef DEBUG
 	printf("exbkpt: %d\n",bkptr->count);
 #endif
+
 	bkptloc = bkptr->loc;
 	IF segflg==1
 	THEN sptrace(WIUSER,pid,itol(bkptloc.a_segno<<8,shorten(bkptloc.a_offset)),bkptr->ins);
@@ -165,6 +171,7 @@ doexec()
 	STRING		argl[MAXARG];
 	CHAR		args[LINSIZ];
 	STRING		p, *ap, filnam;
+
 	ap=argl; p=args;
 	*ap++=symfil;
 	REP	IF rdc()==EOR THEN break; FI
@@ -191,6 +198,7 @@ doexec()
 BKPTR	scanbkpt(adr, runmode)
 {
 	REG BKPTR	bkptr;
+
 	FOR bkptr=bkpthead; bkptr; bkptr=bkptr->nxtbkpt
 	DO IF runmode != SINGLE
 	   THEN IF bkptr->flag ANDF adr->a_segno==bkptr->loc.a_segno ANDF bkptr->loc.a_offset==adr->a_offset
@@ -207,6 +215,7 @@ delbp()
 {
 	INT		a;
 	REG BKPTR	bkptr;
+
 	FOR bkptr=bkpthead; bkptr; bkptr=bkptr->nxtbkpt
 	DO IF bkptr->flag
 	   THEN IF segflg==1
@@ -301,5 +310,3 @@ readregs()
 	   OD
 	OD
 }
-
-

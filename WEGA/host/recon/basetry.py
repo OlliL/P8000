@@ -3,6 +3,7 @@
 
 Usage: basetry.py [-n] [-j N] [-b TREE:PATH] FILE.c ...      files of src (path from WEGA/)
   -n   report only, the files stay as they are
+  -m   without the comments and the layout of the base
   -b   the base of the (one) file, in place of the search
 Give all files of a directory together: files that fit several trees then take the base of the others.
 
@@ -215,6 +216,7 @@ def locked(f):
 
 
 LOCK = None
+NOMERGE = False
 
 
 def shipped(raw):
@@ -297,11 +299,16 @@ def work(f, box, dry):
                 if any(re.search(r'"@\[\$\]|"@\(#\)', t) for t in ours + theirs):
                     continue
             # our tokens outside of the function between the first and the last of the place stay out of it
+            cond = [t for t in ours if re.match(r'#(if|else|elif|endif)', t)]
+            if cond or not whole(theirs) or not whole(ours):       # a part of a conditional on its own makes no sense
+                parts = True
+            else:
+                parts = False
             if not ours and theirs[0] == '|':     # a flag that stands elsewhere in ours: it would be there twice
                 theirs_only = True
             else:
                 theirs_only = False
-            hunks.append({'pos': pos, 'skip': theirs_only, 'cut': [(n, n + 1) for n in at[k:l]], 'new': [br[n] for n in bt[i:j]],
+            hunks.append({'pos': pos, 'skip': theirs_only or parts, 'part': parts, 'cut': [(n, n + 1) for n in at[k:l]], 'new': [br[n] for n in bt[i:j]],
                           'base': ' '.join(theirs), 'ours': ' '.join(ours)})
         if not hunks:
             if not any(x[0] == fn for x in rep['left']):
@@ -324,17 +331,17 @@ def work(f, box, dry):
                     continue
                 new = next((ch[p] for p in (n,) if ch.get(p)), None)
                 if new:
-                    if '\n' not in new[0][2]:
+                    if '/*' not in new[0][2] and new[0][0][0] != '#':       # the depth of our line
                         new[0] = new[0][:2] + (out[n][0][2],)
                     continue
                 m = n
                 while m in gone:
                     m += 1
-                if m < len(raw) and out[m] and m not in ch and '\n' not in out[m][0][2]:
+                if m < len(raw) and out[m] and m not in ch and out[m][0][0][0] != '#' and '\n' not in out[m][0][2]:
                     out[m] = [out[m][0][:2] + (out[n][0][2],)] + out[m][1:]
 
-        def attempt(hs):
-            if any(h['skip'] for h in hs):
+        def attempt(hs, every=False):
+            if any(h['skip'] for h in hs) and not every:
                 for h in hs:
                     h.setdefault('res', 'bytes differ')
                 return False
@@ -357,7 +364,7 @@ def work(f, box, dry):
                 h['res'] = 'no object' if got is None else 'bytes differ'
             return False
 
-        if not any(h['skip'] for h in hunks) and attempt(hunks):
+        if not any(h['skip'] and not h['part'] for h in hunks) and attempt(hunks, True):
             rep['back'] += [(fn, h['base'][:300], h['ours'][:300]) for h in hunks]
             continue
         left = hunks
@@ -365,7 +372,7 @@ def work(f, box, dry):
             left = []
             for h in hunks:
                 (rep['back'].append((fn, h['base'][:300], h['ours'][:300])) if attempt([h]) else left.append(h))
-            for width in range(2, 7):       # a place can need its neighbours (a brace, a name)
+            for width in range(2, 7 if len(left) < 40 else 3):       # a place can need its neighbours (a brace, a name)
                 n = 0
                 while n + width <= len(left):
                     w = left[n:n + width]
@@ -379,15 +386,16 @@ def work(f, box, dry):
     if orig is None:
         wr(place, t)
         orig, err = box.make(d, objs)
-    if base and orig is not None:
+    size = sum(len(x) for x in src.values())
+    if base and orig is not None and not NOMERGE and nearest(f)[1][base] <= .25 * size:        # in a file changed more than that a comment of the base can be wrong
         bp = os.path.join(ROOT[base[0]], base[1])
         tmp = os.path.join(box.src, 'merge.tmp')
         wr(tmp, t)
         r = subprocess.run([sys.executable, os.path.join(HERE, 'basecmp.py'), 'merge', tmp, bp], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         if not r.returncode:
             m = r.stdout.decode('latin1')
-            size = lambda x: sum(1 for y in difflib.unified_diff(rd(bp).split('\n'), x.split('\n'), n=0) if y[0] in '+-')
-            rep['diff'] = [size(rd(os.path.join(paths.REPO, f))), size(t), size(m)]
+            lines_of = lambda x: sum(1 for y in difflib.unified_diff(rd(bp).split('\n'), x.split('\n'), n=0) if y[0] in '+-')
+            rep['diff'] = [lines_of(rd(os.path.join(paths.REPO, f))), lines_of(t), lines_of(m)]
             if rep['diff'][2] < rep['diff'][1]:
                 rep['comments'] = r.stderr.decode('latin1')
                 t = m
@@ -401,6 +409,19 @@ def work(f, box, dry):
         wr(os.path.join(paths.REPO, f), t)
         rep['written'] = True
     return rep
+
+
+def whole(ts):
+    """are the conditionals in these tokens complete, each #if with its #endif"""
+    n = 0
+    for t in ts:
+        if t.startswith('#if'):
+            n += 1
+        elif re.match(r'#(else|elif|endif)', t) and not n:
+            return False
+        elif t.startswith('#endif'):
+            n -= 1
+    return not n
 
 
 def raw_line(raw, n):
@@ -420,12 +441,15 @@ def one(arg):
 
 
 def main():
-    global IDX
+    global IDX, NOMERGE
     args, jobs = sys.argv[1:], 4
     dry = '-n' in args
     if '-j' in args:
         jobs = int(args[args.index('-j') + 1])
         del args[args.index('-j'):args.index('-j') + 2]
+    if '-m' in args:
+        NOMERGE = True
+        args.remove('-m')
     if '-b' in args:
         n = args.index('-b')
         FORCE[args[-1]] = tuple(args[n + 1].split(':', 1))

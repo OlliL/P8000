@@ -36,7 +36,9 @@ struct symbol *lastsym;
 int symindex;
 struct symbol *hshtab[2341];
 struct local local[1000];
-struct symbol *p_etext, *p_edata, *p_end;
+struct symbol *p_etext;
+struct symbol *p_edata;
+struct symbol *p_end;
 struct symbol *entrypt;
 int trace;	/* -T: print each argument and the symbol count at the end */
 int xflag;
@@ -65,7 +67,9 @@ int fdtotal;	/* -r: sum of the data sizes in the files (fdsize) */
 int comsize;
 int bsize;
 int ssize;	/* size of the local symbols of the output in bytes */
-int ctrel, cdrel, cbrel;
+int ctrel;
+int cdrel;
+int cbrel;
 char *pname;
 struct buf toutb;
 struct buf tmpoutb;
@@ -98,7 +102,7 @@ delexit()
 	if (trace)
 		limit_msg();
 	unlink("l.out");
-	if (!delarg) {
+	if (delarg==0) {
 		if (!arflag || !nundef) {
 			mode = ~umask(0) & 0x1ff;
 			chmod(ofilename, mode);
@@ -112,14 +116,11 @@ delexit()
 /* main: entry of ld: the signals, the program name (s* gives swapped output), the option scan of pass one over the
    arguments, then pass two (endload) (sld main, Plexus main; 0x009c..0x0370 of /bin/ld) */
 main(argc, argv)
-int argc;
 char **argv;
 {
-	register int c;
-	register int i;
-	register char *ap;
-	register char **p;
+	register int c, i; 
 	int num;
+	register char *ap, **p;
 	int found;
 	int vscan;
 	char save;
@@ -148,16 +149,15 @@ char **argv;
 			printf("%s:\n", *p);
 		filname = 0;
 		ap = *p++;
-		if (ap[0] == '-') {
-			for (i = 1; ap[i] != 0; i++)
+		if (*ap == '-') {
+			for (i = 1; ap[i]; i++)
 				switch (ap[i]) {
 				case 'o':
-					c++;
-					if (c >= argc)
+					if (++c >= argc)
 						error(2, "Bad output file");
 					ofilename = *p++;
 					ofilfnd++;
-					break;
+					continue;
 				case 'e':
 				case 'u':
 					c++;
@@ -167,7 +167,7 @@ char **argv;
 					enter(sp);
 					if (ap[i] == 'e')
 						entrypt = lastsym;
-					break;
+					continue;
 				case 'v':
 					c++;
 					if (c >= argc)
@@ -196,14 +196,14 @@ char **argv;
 					goto next;
 				case 'X':
 					Xflag++;
-					break;
+					continue;
 				case 'S':
 					Sflag++;
-					break;
+					continue;
 				case 'r':
 					rflag++;
 					arflag++;
-					break;
+					continue;
 				case 's':
 					sflag++;
 				case 'x':
@@ -211,13 +211,13 @@ char **argv;
 					break;
 				case 'd':
 					dflag++;
-					break;
+					continue;
 				case 'i':
 					iflag++;
-					break;
+					continue;
 				case 'O':
 					oflag++;
-					break;
+					continue;
 				case 'T':
 					trace++;
 					break;
@@ -311,11 +311,9 @@ endload(argc, argv)
 int argc;
 char **argv;
 {
-	register int c;
-	register int i;
-	register char *ap;
-	register char **p;
+	register int c, i; 
 	int dnum;
+	register char *ap, **p;
 
 	filname = 0;
 	middle();
@@ -328,7 +326,7 @@ char **argv;
 		if (trace)
 			printf("%s:\n", ap);
 		if (*ap == '-') {
-			for (i = 1; ap[i] != 0; i++)
+			for (i = 1; ap[i]; i++)
 				switch (ap[i]) {
 				case 'b':
 				case 't':
@@ -338,8 +336,8 @@ char **argv;
 				case 'o':
 				case 'u':
 				case 'v':
-					c++;
-					p++;
+					++c;
+					++p;
 					break;
 				case 'N':
 					i++;
@@ -347,7 +345,7 @@ char **argv;
 				case 'l':
 					i--;
 					ap[i] = '-';
-					load2arg(ap + i);
+					load2arg(&ap[ i]);
 					goto next;
 				}
 		} else
@@ -422,14 +420,14 @@ char *acp;
 		load1(0, 0L);
 		break;
 	case 1:
-		for (n = 1; load_header(n); n = ((archdr.asize + 27) >> 1) + n)
+		for (n = 1; load_header(n); n = ((archdr.asize + sizeof(archdr) + 1) >> 1) + n)
 			;
 		break;
 	case 2:
 		lock_rlbuf();
 		rlcnt = archdr.asize / 12;
 		rltab = (struct rlent *)ensure_buf(archdr.asize);
-		lseek(infil, 28L, 0);
+		lseek(infil, (long)(sizeof(filhdr.fmagic)+sizeof(archdr)), 0);
 		read(infil, rltab, rlcnt * 12);
 		chk_ranlib(rltab, rlcnt);
 		while (ranlib_scan())
@@ -439,7 +437,7 @@ char *acp;
 		break;
 	case 3:
 		error(0, "out of date (warning)");
-		for (n = ((archdr.asize + 27) >> 1) + 1; load_header(n); n = ((archdr.asize + 27) >> 1) + n)
+		for (n = 1+ ((archdr.asize +sizeof(archdr)+1) >> 1); load_header(n); n = ((archdr.asize + sizeof(archdr) + 1) >> 1) + n)
 			;
 		break;
 	}
@@ -499,16 +497,16 @@ int ranlib_scan()
 
 /* add: sum of two words, error(1) with the message a when the sum is 0x10000 or more (sld
    add, Plexus add; 0x089a..0x08cc of /bin/ld) */
-add(x, y, a)
-int x, y;
-char *a;
+add( a,b,s)
+int a, b;
+char *s;
 {
-	long s;
+	long r;
 
-	s = (long)(unsigned)x + (long)(unsigned)y;
-	if (s >= 0x10000)
-		error(1, a);
-	return(s);
+	r = (long)(unsigned)a +(unsigned)b;
+	if (r >= 0200000)
+		error(1,s);
+	return(r);
 }
 
 /* load1: pass one for one object (a = 1 for an archive member): read the header and the symbol table, enter the
@@ -516,7 +514,6 @@ char *a;
    removed again). The putc forms with (char) casts: see warn_sym_redef (sld load1, Plexus load1; 0x08cc..0x0b6e
    of /bin/ld) */
 load1(libflg, c)
-int libflg;
 long c;
 {
 	register struct symbol *sp;
@@ -536,7 +533,7 @@ long c;
 	savindex = symindex;
 	if ((filhdr.relflg & 1) == 1) {
 		error(1, "No relocation bits");
-		goto done;
+		return(0);
 	}
 	c = ((unsigned long)((unsigned)(hdrsz + segtsz) >> 1) + filhdr.ftsize + filhdr.fdsize) + c;
 	dseek(&text, c, filhdr.ssize);
@@ -557,8 +554,8 @@ long c;
 		symreloc();
 		if (enter(lookup_name()))
 			continue;
-		sp = lastsym;
-		if (sp->stype != ' ') {
+		if ((
+		sp = lastsym)->stype != ' ') {
 			if (libflg)
 				warn_sym_redef(sp, &cursym);
 			continue;
@@ -787,7 +784,7 @@ setupout()
 		filhdr.ftsize = fttotal;
 		filhdr.fdsize = fdtotal;
 	}
-	filhdr.ssize = sflag ? 0 : ssize + symindex * 14;
+	filhdr.ssize = sflag ? 0 : ( ssize + (sizeof cursym) *symindex);
 	if (entrypt) {
 		if (entrypt->stype != '"')
 			error(1, "Entry point not in text");
@@ -808,21 +805,20 @@ setupout()
 		swap_quad(&seg);
 	}
 	mput(&toutb, &hdr, 0x18);
-	mput(&toutb, &seg, 0x10);
+	mput(&toutb, (int *) &seg, 0x10);
 }
 
 /* tcreat: create the temporary file (flag 1) or the output file and open it for the buffer out (sld tcreat, Plexus
    tcreat; 0x120e..0x12a8 of /bin/ld) */
 tcreat(buf, tempflg)
 struct buf *buf;
-int tempflg;
 {
 	register int ufd;
 	char *nam;
 
-	nam = tempflg ? tfname : ofilename;
-	ufd = creat(nam, 0x1b6);
-	if (ufd < 0) {
+	nam = ( tempflg ? tfname : ofilename);
+	if ((
+	ufd = creat(nam, 0666)) < 0) {
 		if (tempflg)
 			error(2, "cannot create temp");
 		else {
@@ -894,7 +890,7 @@ char *acp;
 
 	cp = acp;
 	if (getfile(cp) == 0) {
-		while (*cp != 0)
+		while (*cp)
 			cp++;
 		for (;;) {
 			if (cp < acp)
@@ -908,10 +904,10 @@ char *acp;
 	} else {
 		lp = libp;
 		while (*lp != -1) {
-			dseek(&text, *lp, 26);
-			mget(&archdr, 26);
+			dseek(&text, *lp, sizeof archdr);
+			mget((int *)&archdr, sizeof archdr);
 			mkfsym(archdr.aname);
-			load2(*lp + 13);
+			load2(*lp + (sizeof archdr) / 2);
 			lp++;
 		}
 		lp++;
@@ -958,7 +954,7 @@ long a;
 				continue;
 			if (Xflag && cursym.sname[0] == 0x4c)
 				continue;
-			put_sym(&soutb, &cursym);
+			put_sym(&soutb, (int *) &cursym);
 			continue;
 		}
 		sp = *lookup_name();
@@ -972,8 +968,7 @@ long a;
 			if (lp >= &local[1000])
 				error(2, "Local symbol overflow");
 			lp->locindex = symno;
-			lp->locsymbol = (int)sp;
-			lp++;
+			lp++->locsymbol =sp;
 			continue;
 		}
 		if (cursym.stype == sp->stype && cursym.svalue == sp->svalue)
@@ -1002,9 +997,7 @@ long a;
    output (q) and with -r the relocation to r (sld load2td, Plexus load2td; 0x172e..0x194a of /bin/ld) */
 load2td(lp, creloc, b1, b2)
 struct local *lp;
-int creloc;
-struct buf *b1;
-struct buf *b2;
+struct buf *b1, *b2;
 {
 	register int w13;
 	register int w14;
@@ -1044,7 +1037,7 @@ struct buf *b2;
 		w14 = w13;
 		if (n8swap)
 			w12 = swap(w12);
-		switch (w13 & 0x0e) {
+		switch (w13 &016) {
 		case 2:
 			w12 += ctrel;
 			break;
@@ -1056,12 +1049,12 @@ struct buf *b2;
 			break;
 		}
 		if ((w13 & 8) == 8) {
-			sp = (struct symbol *)lookloc(lp, w13);
+			sp =lookloc(lp, w13);
 			if (sp->stype == 0x20)
-				w13 = (w13 & 1) + (index16(sp) + nlocsym << 4) + 8;
+				w13 = (w13 &01) + (index16(sp) + nlocsym << 4) + 8;
 			else {
-				w12 += (int)sp->svalue;
-				w13 = (w13 & 1) + ((sp->stype - 0x21) * 2);
+				w12 +=sp->svalue;
+				w13 = (w13 &01) + ((sp->stype - 0x21) * 2);
 			}
 		}
 		if (n8swap)
@@ -1134,7 +1127,7 @@ finishout()
 		copy(&routb);
 		copy(&doutb);
 	}
-	if (!sflag) {
+	if (sflag==0) {
 		if (!xflag)
 			copy(&soutb);
 		put_all();
@@ -1159,9 +1152,9 @@ struct buf *buf;
 	unsigned char *q;
 
 	flush(buf);
-	lseek(f = buf->fildes, 0L, 0);
-	while ((n = read(f, tmpoutb.iobuf, 256)) > 1) {
-		q = (unsigned char *)tmpoutb.iobuf;
+	lseek(f = buf->fildes, (long)0, 0);
+	while ((n = read(f, tmpoutb.iobuf, sizeof(doutb.iobuf))) > 1) {
+		q = (int *)tmpoutb.iobuf;
 		do
 			put_int_buf(*q++, &toutb);
 		while (--n);
@@ -1182,31 +1175,30 @@ unsigned x;
 /* mget: read n bytes of the text stream into p (sld mget, Plexus mget; 0x1a9a..0x1b0a of /bin/ld) */
 mget(aloc, an)
 int *aloc;
-int an;
 {
-	register int *loc;
-	register n;
-	register int *p;
+	register *loc, n;
+	register *p;
 
 	n = an;
 	n >>= 1;
 	loc = aloc;
-	text.nibuf -= n;
-	if (text.nibuf >= 0) {
-		text.size -= n;
-		if (text.size > 0) {
+	if ((
+	text.nibuf -= n) >= 0) {
+		if ((
+		text.size -= n) > 0) {
 			p = text.ptr;
 			do
 				*loc++ = *p++;
 			while (--n);
 			text.ptr = p;
 			return;
-		}
+		} else
 		text.size += n;
 	}
 	text.nibuf += n;
-	do
+	do {
 		*loc++ = get(&text);
+	}
 	while (--n);
 }
 
@@ -1214,9 +1206,8 @@ int an;
 mput(buf, aloc, an)
 struct buf *buf;
 int *aloc;
-int an;
 {
-	register int *loc;
+	register *loc;
 	register n;
 
 	loc = aloc;
@@ -1228,49 +1219,47 @@ int an;
 
 /* dseek: position the input stream sp at the word v of the file with n bytes to read: find or fill one of the two
    pages (sld dseek, Plexus dseek; 0x1b38..0x1c5a of /bin/ld) */
-dseek(asp, v, n)
+dseek(asp, aloc, s)
+long aloc;
 struct stream *asp;
-long v;
-int n;
 {
 	register struct stream *sp;
 	register struct page *p;
-	long hi, lo;
-	int nw;
+	long b, o;
+	int n;
 
-	hi = v >> 8;
-	lo = v & 0xff;
+	b = aloc >> 8;
+	o = aloc & 0377;
 	sp = asp;
-	sp->pno->nuser -= 1;
-	if ((p = &page[0])->bno == hi || (p = &page[1])->bno == hi)
-		goto common;
+	--
+	sp->pno->nuser;
+	if ((p = &page[0])->bno!=b && (p = &page[1])->bno!=b)
 	if (p->nuser == 0 || (p = &page[0])->nuser == 0) {
-		if (page[0].nuser == 0 && page[1].nuser == 0 && page[0].bno < page[1].bno)
+		if (page[0].nuser == 0 && page[1].nuser == 0)
+				if ( page[0].bno < page[1].bno)
 			p = &page[0];
-		p->bno = hi;
-		lseek(infil, (v & 0xffffff00L) << 1, 0);
-		nw = read(infil, p->buff, 0x200) >> 1;
-		if (nw < 0)
-			nw = 0;
-		p->nibuf = nw;
+		p->bno = b;
+		lseek(infil, (aloc & ~0377L) << 1, 0);
+		if ((n = read(infil, (char *) p->buff, 512) >> 1) < 0)
+			n = 0;
+		p->nibuf = n;
 	} else
 		error(2, "No pages");
-common:
-	p->nuser += 1;
-	sp->bno = hi;
-	sp->pno = (struct pghdr *)p;
-	sp->ptr = (int *)((char *)p->buff + (lo << 1));
-	if (n != -1)
-		sp->size = half(n);
-	if ((sp->nibuf = p->nibuf - lo) <= 0)
+++
+	p->nuser;
+	sp->bno = b;
+	sp->pno =p;
+	sp->ptr =p->buff + o;
+	if (s != -1)
+		sp->size = half(s);
+	if ((sp->nibuf = p->nibuf -o) <= 0)
 		sp->size = 0;
 }
 
 /* half: a byte count in words (unsigned) (sld half, Plexus half; 0x1c5a..0x1c6c of /bin/ld) */
 half(i)
-int i;
 {
-	return((i >> 1) & 0x7fff);
+	return((i >> 1) &077777);
 }
 
 /* get: next word of the input stream p; "Premature EOF" when the stream is exhausted (sld get, Plexus get;
@@ -1288,9 +1277,11 @@ struct stream *asp;
 	if (--sp->size <= 0) {
 		if (sp->size < 0)
 			error(2, premeof);
-		fpage.nuser++;
-		sp->pno->nuser--;
-		sp->pno = &fpage;
+		++
+		fpage.nuser;
+		--
+		sp->pno->nuser;
+		sp->pno = (struct page *) &fpage;
 	}
 	return(*sp->ptr++);
 }
@@ -1320,11 +1311,11 @@ char *acp;
 
 	cp = acp;
 	infil = -1;
-	archdr.aname[0] = 0;
-	filname = acp;
+	archdr.aname[0] = '\0';
+	filname = cp;
 	if (cp[0] == '-' && cp[1] == 'l') {
 		filname = libpath;
-		if (cp[2] == 0)
+		if (cp[2] == '\0')
 			cp = "-lc";
 		p = rindex(libname, '/') + 4;
 		strncpy(p, cp + 2, &libname[18] - p);
@@ -1358,13 +1349,13 @@ char *acp;
 	if (text.size <= 0)
 		error(2, premeof);
 	if (get(&text) != -155)
-		return 0;
-	dseek(&text, 1L, 0x1a);
+		return( 0);
+	dseek(&text, 1L, sizeof archdr);
 	if (text.size <= 0)
-		return 1;
-	mget(&archdr, 0x1a);
-	if (strncmp(archdr.aname, symdef, 14))
-		return 1;
+		return( 1);
+	mget((int *)&archdr, sizeof archdr);
+	if (strncmp(archdr.aname, symdef, 14) != 0)
+		return( 1);
 	fstat(infil, &st);
 	if (st.mtime > archdr.atime)
 		return 3;
@@ -1374,15 +1365,9 @@ char *acp;
 /* error: print a message with the program name and the file (archive member) name; level 2 stops ld, level 1
    marks an error (sld error, Plexus error; 0x1e86..0x1f22 of /bin/ld) */
 error(n, s, a, b, c, d, e)
-int n;
 char *s;
-int a;
-int b;
-int c;
-int d;
-int e;
 {
-	if (!errlev)
+	if (errlev==0)
 		fprintf(stderr, "%s: ", pname);
 	if (filname) {
 		fprintf(stderr, "%s", filname);
@@ -1401,14 +1386,12 @@ int e;
    lookloc, Plexus lookloc; 0x1f22..0x1f64 of /bin/ld) */
 lookloc(alp, r)
 struct local *alp;
-int r;
 {
-	register struct local *clp;
-	register struct local *lp;
+	register struct local *clp, *lp;
 	register sn;
 
 	lp = alp;
-	sn = (r >> 4) & 0x0fff;
+	sn = (r >> 4) & 07777;
 	clp = local;
 	while (clp < lp) {
 		if (clp->locindex == sn)
@@ -1502,7 +1485,8 @@ long a;
 
 /* eq: 1 when the strings are equal, else 0 (sld eq, Plexus eq; 0x21f2..0x221e of /bin/ld) */
 eq(s1, s2)
-char *s1, *s2;
+char *s1; 
+char *s2;
 {
 	for (;;) {
 		if (*s1 == *s2++) {
@@ -1517,7 +1501,6 @@ char *s1, *s2;
 /* putw: put a word into the output buffer p byte by byte, high byte first (the byte order of the output does not
    depend on the machine) (Plexus putw puts the word whole; 0x221e..0x226e of /bin/ld) */
 putw(w, b)
-int w;
 register struct buf *b;
 {
 	*b->xnext++ = w >> 8;
@@ -1525,8 +1508,7 @@ register struct buf *b;
 	if (b->nleft <= 0)
 		flush(b);
 	*b->xnext++ = w;
-	b->nleft--;
-	if (b->nleft <= 0)
+	if (--b->nleft <= 0)
 		flush(b);
 }
 
@@ -1546,11 +1528,11 @@ register struct buf *b;
 {
 	register n;
 
-	n = (char *)b->xnext - (char *)b->iobuf;
-	if (n > 0) {
-		if (write(b->fildes, b->iobuf, n) != n)
+	if ((
+
+	n = (char *)b->xnext - (char *)b->iobuf) > 0)
+		if (write(b->fildes, (char *) b->iobuf, n) != n)
 			error(2, "output error");
-	}
 	b->xnext = b->iobuf;
 	b->nleft = 0x100;
 }

@@ -43,4 +43,5 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | main | the function of the library is getgrnam |
 | regex | not in the base |
 | _zregex | not in the base |
+| __advance | ints in the nonsegmented build (SEG) |
 | regcmp | its own stack (REGS) |

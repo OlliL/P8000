@@ -14,3 +14,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | xlucent | 0x0042 | 2.8 sets c_cc[VTIME] to 10 (2.10 of ZEUS: 0) |
 | watch_for_abort | 0x0470 | own_table took total_abort as part of it (no call names total_abort: only signal) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/remote/remote.c` | `zeus321 remote.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| xlucent | VTIME is 10 |
