@@ -39,15 +39,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/lib/libc/common/stdio/setbuf.c` | `V7 usr/src/libc/stdio/setbuf.c` |  |
 | `src/lib/libc/common/stdio/ungetc.c` | `V7 usr/src/libc/stdio/ungetc.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| _endopen | `rw = mode[1] == '+'` | `rw = (char)(mode[1] == '+')` | the truth value is extended from a byte | G-TRUTH-BYTE |
-| tzset | `if (sign = *p == '-'), if (daylight = *p != '\0')` | `sign = (char)(p[0] == '-'), daylight = (char)(*p != '\0')` | the truth value is extended from a byte | G-TRUTH-BYTE |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |

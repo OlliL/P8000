@@ -1025,21 +1025,7 @@
    "size_orig": 236,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "`shortl = (char)(table[i][c].col[0]=='\\\\')`: the original has tcc; extsb r3 in front of the word store; System III has no cast",
-   "symptoms": [
-    "S-EXPR-BYTE",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "table[i][c].col[0]=='\\\\'",
-     "ours": "(char)(...)",
-     "verdict": "suspect",
-     "bytes": "the truth value is extended from a byte",
-     "group": "G-TRUTH-BYTE"
-    }
-   ]
+   "callers": []
   },
   "fullwide": {
    "file": "tu.c",

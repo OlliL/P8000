@@ -277,7 +277,7 @@ core()
 	} else
 		u.u_error = EACCES;
 	iput(ip);
-	return((char)(u.u_error==0));
+	return(u.u_error==0);
 }
 
 /*

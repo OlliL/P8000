@@ -23,16 +23,7 @@
   },
   "tzset": {
    "file": "common/gen/ctime.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "if (sign = *p == '-'), if (daylight = *p != '\\0')",
-     "ours": "sign = (char)(p[0] == '-'), daylight = (char)(*p != '\\0')",
-     "verdict": "suspect",
-     "bytes": "the truth value is extended from a byte",
-     "group": "G-TRUTH-BYTE"
-    }
-   ]
+   "status": "exact"
   },
   "execvp": {
    "file": "common/gen/execvp.c",
@@ -167,13 +158,6 @@
     {
      "verdict": "wega",
      "reason": "rw and r+ are the same"
-    },
-    {
-     "base": "rw = mode[1] == '+'",
-     "ours": "rw = (char)(mode[1] == '+')",
-     "verdict": "suspect",
-     "bytes": "the truth value is extended from a byte",
-     "group": "G-TRUTH-BYTE"
     }
    ]
   },

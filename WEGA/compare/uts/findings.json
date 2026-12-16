@@ -120,13 +120,6 @@
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "return(u.u_error==0)",
-     "ours": "return((char)(u.u_error==0))",
-     "verdict": "suspect",
-     "bytes": "the truth value is extended from a byte",
-     "group": "G-TRUTH-BYTE"
     }
    ]
   },

@@ -381,7 +381,7 @@ Remedy:
   1. The type: `unsigned` parameter (putbits), `unsigned` char (asmimm), `register unsigned i`.
   2. `code = code - 0x3C` (int) against `code -= 0x3C` (byte) (asmfield); `(unsigned char)5` as argument (opsub).
   3. `c1 &= 0377` on a char loads and stores it back (bcmp); a char compared with 0x80 is a byte compare with -128 (file).
-  4. `(char)(a == b)` gives `tcc; extsb r2` in front of a word store (tail, ctime tzset); `(char)n + '0'` narrows
+  4. `tcc; extsb r2` for the value of a compare of a char: every old compiler does it (OLD_D8L), not the shipped cc (there `(char)(a == b)`); `(char)n + '0'` narrows
      before the add (popt findbyte).
   5. A compare signed in the original where the type is unsigned: `(long)` casts (df alloc against `daddr_t`).
   6. `(char)f(x) == 'c'` gives `cpb`; `x >> 8` on an int gives `ldb rl,rh; extsb` (an additional `(int)(char)` gives a
@@ -391,10 +391,9 @@ Remedy:
      extension), a plain int `exts` (sld).
   8. PLZ/SYS: a constant times a BYTE variable: `16 * b` gives `ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6`, `b * 16`
      gives `sllb`, `WORD b * WORD (BYTE 16)` gives `ld r6,#%0010`, `BYTE 16 * b` loads the constant first (as oseek).
-Examples (26, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
+Examples (25, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
   asmimm, cas putbits, df alloc, file english, gopt aliasm, icheck check, icheck chk, icheck duped, icheck makefree,
-  more checkf, more readch, od cput, ps within, setlp number, sld setupout, tbl makeline, units get, whois oldname,
-  whois gmatch
+  more checkf, more readch, od cput, ps within, setlp number, sld setupout, units get, whois oldname, whois gmatch
 
 ### S-EXPR-BIT  `bit` against `and; test`, and other test forms
 Keywords: bit, and, test, tcc, testl, comparison, != 0, == 0, mask, flag test, cp, compare as statement, testb, addl,
@@ -797,7 +796,7 @@ Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forc
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
-Examples (122, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
+Examples (121, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
   bcheck tstbit, cas yylex, cas jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen eread, codgen
   efcode, codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen freereg, codgen reclaim,
   codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen parminit, codgen mapregs, codgen nxwork, codgen
@@ -810,9 +809,9 @@ Examples (122, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND
   scodgen freereg, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen rsreturn, scodgen rsmatch, scodgen parminit,
   scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen optim, scparse defid, scparse psavel, scparse
   buildtree, scparse argregs, scparse optim, scparse oalloc, script main, sed fcomp, sed execute, sed dosub, sld
-  endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings main, tbl makeline, text setopt, text
-  dostty, text_nf setopt, text_nf dostty, troff roman, troff abc, troff getcw, uimage putsym, uimage readhdr, uimage
-  setsects, uimage process, upkeep readc, uusend makedir, whois gmatch
+  endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings main, text setopt, text dostty, text_nf
+  setopt, text_nf dostty, troff roman, troff abc, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage
+  process, upkeep readc, uusend makedir, whois gmatch
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

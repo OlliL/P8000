@@ -36,14 +36,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/uts/sys/sys4.c` | `sys3 usr/src/uts/vax/os/sys4.c` | ftime (`V7 usr/sys/sys/sys4.c`), stime (`V7 usr/sys/sys/sys4.c`), chmod (`V7 usr/sys/sys/sys4.c`), nosys (`V7 usr/sys/sys/trap.c`), nullsys (`sys3 usr/src/uts/pdp11/os/trap.c`), utssys (`sys3 usr/src/uts/vax/os/utssys.c`) |
 | `src/uts/sys/text.c` | `V7 usr/sys/sys/text.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| core | `return(u.u_error==0)` | `return((char)(u.u_error==0))` | the truth value is extended from a byte | G-TRUTH-BYTE |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |

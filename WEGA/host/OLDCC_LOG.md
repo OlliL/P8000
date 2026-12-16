@@ -3596,3 +3596,9 @@ byte-identical (scratch and tree).
   `~(long)ADRMSK` without the pointer cast. cparse, scparse, codgen, popt models strictly equal; bench 171 of 175 as before.
 - ps.c (11/18/83): the natural form needs a scparse with D82 behind the shipped scodgen. Tried as a segmented vm (D82, D1S): prcom right, access not (its unused word, 37
   numbers of declarations, 10 forms). No new version for one witness.
+
+## 2026-12-16: OLD_D8L in vm, v1m, vl, vk and the segmented v1 (171, step 1.4, G-TRUTH-BYTE)
+
+- The five functions of the group stood in exactly the versions without OLD_D8L ("not measured" for the segmented ones). With it 1346 compiles of all drivers equal, with the form of
+  the base in libc tzset, endopen, libPW __advance, tbl makeline, kernel core; whois gmatch lost its `(char)(scc == 0)` too. LIB1, LIB2 identical.
+- For 171: a rule of v0 and v1 that is missing in a later old version is to be tried there first.

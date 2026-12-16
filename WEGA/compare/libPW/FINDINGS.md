@@ -23,14 +23,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/lib/libPW/xmsg.c` | `sys3 usr/src/lib/libPW/xmsg.c` |  |
 | `src/lib/libcurses/move.c` | `2.9BSD usr/src/lib/curses/move.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| __advance | `__cclass(ep, *lp++, ep[-1]==(CCL\|RNGE)) (three times)` | (char)(ep[-1]==(CCL\|RNGE)) | the truth value is extended from a byte | G-TRUTH-BYTE |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |

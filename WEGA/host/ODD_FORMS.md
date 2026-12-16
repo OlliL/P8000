@@ -35,10 +35,6 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 |  | `ccvm` | 1 | make/files.c lookarch |
 | G-HEADER-TYPE (5) | `ccv1` | 4 | icheck.c check, chk, duped, makefree |
 |  | `ccvm` | 1 | fsck.c setup |
-| G-TRUTH-BYTE (5) | `ccvl, sccvl` | 2 | libc/common/gen/ctime.c tzset; libc/common/stdio/endopen.c _endopen |
-|  | `ccv1, sccv1` | 1 | libPW/regex.c __advance |
-|  | `ccvm` | 1 | text/tbl.d/tu.c makeline |
-|  | `sccvk` | 1 | uts/sys/sig.c core |
 | G-NOT-ZERO (3) | `ccv1p` | 2 | lint/mip/optim.c ispow2; lint/mip/scan.c yylex |
 |  | `ccv1, sccv1` | 1 | libm/pow.c pow |
 | G-REG-KNOWN (3) | `ccv0` | 1 | text/troff.d/t6.c getcw |
@@ -61,7 +57,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 11, `ccvm` 5, `cc` 3, `ccv1p` 3, `ccv1, sccv1` 2, `ccv1j` 2, `ccv1m` 2, `ccvl, sccvl` 2, `scc` 2, `ccv1r` 1, `sccvk` 1; together 59.
+By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 11, `ccvm` 4, `cc` 3, `ccv1p` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1, sccv1` 1, `ccv1r` 1; together 54.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -123,13 +119,6 @@ codgen mapregs has it too (step 2). One rule perhaps: the & of a long as a condi
 
 Where: 1.2. Status: open. Problem: `&obuf[fil][optr[fil]] -1` of the base is computed from the address, the original takes the 1 off the index:
 `&obuf[fil][optr[fil]-1]`. Functions: cref upost put, crpost put (v0). A change of WEGA is possible: both have the same text.
-
-## G-TRUTH-BYTE  the value of a compare as a byte
-
-Where: 1.2. Status: open; several witnesses of one kind in four sources (2026-12-16), a good candidate for a rule.
-Problem: where the value of a compare is stored or passed (`rw = mode[1] == '+'`), the original extends it from a byte (`tcc; extsb`),
-ours has the word at once. Our form: `(char)(a == b)`. Functions: libc endopen, tzset (vl); libPW __advance, three times (v1); tbl makeline (v0); kernel sig core (vk).
-Known: the copy of regex.c in acct (v1j) has the same three places and needs no cast there, with v1 it does: the rule differs between v1 and v1j.
 
 ## G-CAST  a cast the base has not
 

@@ -6,13 +6,6 @@ Against /usr/bin/tbl, built with ccvm. 88 functions: 88 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
-
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
-
-| Function | Address | Note |
-|---|---|---|
-| makeline | 0x49b0 | `shortl = (char)(table[i][c].col[0]=='\\')`: the original has tcc; extsb r3 in front of the word store; System III has no cast |
 
 ## Differences from the base
 
@@ -41,11 +34,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/text/tbl.d/tt.c` | `sys3 usr/src/cmd/text/tbl.d/tt.c` |  |
 | `src/cmd/text/tbl.d/tu.c` | `sys3 usr/src/cmd/text/tbl.d/tu.c` |  |
 | `src/cmd/text/tbl.d/tv.c` | `sys3 usr/src/cmd/text/tbl.d/tv.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| makeline | `table[i][c].col[0]=='\\'` | (char)(...) | the truth value is extended from a byte | G-TRUTH-BYTE |

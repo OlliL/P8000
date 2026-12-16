@@ -7,7 +7,7 @@ int cr, type, shortl;
 type = thish(i,c);
 if (type==0) return;
 cr=c;
-shortl = (char)(table[i][c].col[0]=='\\');
+shortl = (table[i][c].col[0]=='\\');
 if (c>0 && !shortl && thish(i,c-1) == type)return;
 if (shortl==0)
 	for(cr=c; cr < ncol && (ctype(i,cr)=='s'||type==thish(i,cr)); cr++);

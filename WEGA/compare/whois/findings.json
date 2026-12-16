@@ -435,7 +435,7 @@
    "callers": [
     "0x0a26"
    ],
-   "note": "the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; \"Missing ]\" goes to the standard output; case 0 `return ((char)(scc == 0))`: the extsb behind the tcc of the original (as tbl makeline). Equal masked (2026-12-07)",
+   "note": "the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; \"Missing ]\" goes to the standard output",
    "symptoms": [
     "S-FRAME-ORDER",
     "S-SWITCH",

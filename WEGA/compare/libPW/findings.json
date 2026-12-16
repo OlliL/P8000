@@ -259,13 +259,6 @@
     {
      "verdict": "wega",
      "reason": "ints in the nonsegmented build (SEG)"
-    },
-    {
-     "base": "__cclass(ep, *lp++, ep[-1]==(CCL|RNGE)) (three times)",
-     "ours": "(char)(ep[-1]==(CCL|RNGE))",
-     "verdict": "suspect",
-     "bytes": "the truth value is extended from a byte",
-     "group": "G-TRUTH-BYTE"
     }
    ]
   },

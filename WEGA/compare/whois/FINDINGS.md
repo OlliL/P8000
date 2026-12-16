@@ -29,5 +29,5 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | prefix | 0x0faa | tolow(*a++) != tolow(*b++): the right operand is evaluated first |
 | update | 0x0ff2 | quirks: an empty data base gets the entry twice (once before the loop, once as not found); chown(file, 3) without the group (r5 holds it); odd form (increment 171): twelve unused `extern int` in front of update, the entries its vm words need; no plain form with that many entries found (guessed) |
 | warning | 0x1178 | four parameters (the 4th unused); 's': the second argument is the message, 'S' and 'c': fprintf(stderr, third, second) |
-| gmatch | 0x11ce | the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; "Missing ]" goes to the standard output; case 0 `return ((char)(scc == 0))`: the extsb behind the tcc of the original (as tbl makeline). Equal masked (2026-12-07) |
+| gmatch | 0x11ce | the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; "Missing ]" goes to the standard output |
 | unlock | 0x1370 | the parameter is never used; intr and main call it without an argument |

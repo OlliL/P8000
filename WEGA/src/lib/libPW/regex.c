@@ -228,10 +228,10 @@ char *alp, *aep;
 	case NCCL|RNGE:
 		__getrnge(&lcnt,&dcnt,(ep + (*ep&0377)));
 		while(lcnt--)
-			if(!__cclass(ep,*lp++,(char)(ep[-1]==(CCL|RNGE)))) return(0);
+			if(!__cclass(ep,*lp++,ep[-1]==(CCL|RNGE))) return(0);
 		curlp = lp;
 		while(dcnt--)
-			if(!__cclass(ep,*lp++,(char)(ep[-1]==(CCL|RNGE)))) break;
+			if(!__cclass(ep,*lp++,ep[-1]==(CCL|RNGE))) break;
 		if (dcnt < 0) lp++;
 		ep += (*ep + 2);
 		goto star;
@@ -295,7 +295,7 @@ char *alp, *aep;
 
 	case CCL|PLUS:
 	case NCCL|PLUS:
-		if (!__cclass(ep,*lp++,(char)(ep[-1]==(CCL|PLUS)))) return(0);
+		if (!__cclass(ep,*lp++,ep[-1]==(CCL|PLUS))) return(0);
 	case CCL|STAR:
 	case NCCL|STAR:
 		curlp = lp;
