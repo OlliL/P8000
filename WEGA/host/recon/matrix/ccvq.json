@@ -1,5 +1,5 @@
 {
- "commit": "aa8eed70",
+ "commit": "557a95e8",
  "defined_not_used": [],
  "modules": {
   "src/cmd/queuer/acfdigest.o": {
@@ -66,7 +66,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
+   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
   }
  },
  "version": "ccvq"

@@ -1,5 +1,5 @@
 {
- "commit": "aa8eed70",
+ "commit": "557a95e8",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -99,7 +99,9 @@
     "_search": 2,
     "_setup": 48
    },
-   "OLD_D82": {},
+   "OLD_D82": {
+    "_setup": 50
+   },
    "OLD_D8L": {}
   },
   "src/cmd/fsdb.o": {
@@ -156,7 +158,9 @@
    "OLD_D8L": {}
   },
   "src/cmd/make/files.o": {
-   "OLD_D1S": {},
+   "OLD_D1S": {
+    "_eqstr": 8
+   },
    "OLD_D82": {},
    "OLD_D8L": {}
   },
@@ -662,7 +666,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
+   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
   },
   "OLD_D82": {
    "builds": [
@@ -673,7 +677,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
+   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
   },
   "OLD_D8L": {
    "builds": [
@@ -684,7 +688,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
+   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
   }
  },
  "version": "ccvm"
