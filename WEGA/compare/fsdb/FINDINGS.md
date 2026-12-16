@@ -36,6 +36,6 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | What |
 |---|---|
 | main | the messages; two sectors (setret) |
-| put | as the others |
+| put | case 4 stores a long: *(long *)bptr |
 | err | longret of the system in place of longjmp |
 | fprnt | major and minor decimal, from other bytes of the address |

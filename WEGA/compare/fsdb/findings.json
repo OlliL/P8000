@@ -98,7 +98,7 @@
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "as the others"
+     "reason": "case 4 stores a long: *(long *)bptr"
     }
    ]
   },
