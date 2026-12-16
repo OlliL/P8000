@@ -45,7 +45,6 @@ main(argc, argv)
 {
 	char addon = 0;
 
-start:	/* not jumped to: as in the original, argv is forgotten here and loaded from its frame home (OLD_D3K) */
 	argc--, progname = *argv++;
 	if (argc > 1 && argv[0][0] == '-')
 		addon++, argc--, argv++;

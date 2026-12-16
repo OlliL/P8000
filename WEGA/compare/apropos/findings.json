@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccv0p",
  "binary": "/usr/bin/apropos",
  "functions": {
   "start": {
@@ -47,21 +47,10 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "unreferenced label st: in front of calloc: ccv0 reads argv from its frame home there, as the original (as whatis)",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the spelling of the message"
-    },
-    {
-     "base": "calloc(...) as the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "argv loaded from its frame home",
-     "group": "G-PARAM-HOME"
     }
    ]
   },

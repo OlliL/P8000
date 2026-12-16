@@ -24,7 +24,6 @@ getfrom(name)
 	register char *cp;
 	int i = 0;
 
-st:
 	if (freopen(name, "r", stdin) == 0) {
 		perror(name);
 		exit(1);

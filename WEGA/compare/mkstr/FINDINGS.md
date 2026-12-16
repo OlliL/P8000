@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | exact 2026-11-23 (phase B, a source form): an unused label in front of "argc--, progname = *argv++" (OLD_D3K forgets the parameters at a label no jump names: argv is loaded from its frame home, ld r2,%0000(r15)). The same in libc calloc (oldlibc/calloc/0_1.c, a label in front of num *= size: mult rr2,%0000(r15)). The globals declared in the order of the bss of the original. Not an older compiler: ccv0 as it is. |
+| main | 0x0042 | The globals are declared in the order of the bss of the original. |
 
 ## Differences from the base
 
@@ -21,11 +21,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/mkstr.c` | `2BSD src/mkstr.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| main | `argc--, progname = *argv++;` | `start: in front of it` | argv loaded from its frame home | G-PARAM-HOME |

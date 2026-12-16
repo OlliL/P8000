@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccv0p",
  "binary": "/usr/bin/getNAME",
  "functions": {
   "start": {
@@ -47,20 +47,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "unreferenced label st: in front of freopen: ccv0 reads the parameter name from its frame home there, as the original (as whatis and apropos of 11/01/82); the first .SH behind .TH is taken as the section NAME, whatever its name (kept)",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-QUIRK"
-   ],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter name loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
-   ]
+   "note": "the first .SH behind .TH is taken as the section NAME, whatever its name (kept)"
   },
   "trimln": {
    "file": "getNAME.c",

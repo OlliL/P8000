@@ -35,7 +35,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | cbgen | 0x460e | Odd form: two unused register variables behind the parameters. |
 | special | 0x471a | Exact with cparse OLD_D6D: the base of a direct switch stays a long (bcon cuts it to int otherwise), sub r2,#32769. One witness, on the owner's word. |
 | main | 0x4868 | The forwarder of mainp2 at 0x4868: PCC form, called by the start code. |
-| notoff | 0x49c0 | Form: four parameters as in the PCC, cp unused. The original stores only off: OLD_D3J gives only a long parameter its home after it came back at a label (d3jmark); one witness, taken on the owner's word. |
+| notoff | 0x49c0 | Four parameters as in the PCC, cp unused. |
 | sucomp | 0x49f0 | Form found by search over the combinations: plain if / else everywhere and an else chain in place of the returns in the BITYPE case; a conditional expression or a return changes which copy of ld r2,fl stays (xjump and comjump of popt). |
 | rallo | 0x5222 | RET tests the types the other way round. |
 | setbin | 0x54c4 | Form: no goto; the test of istnode(l) with niceuty, offstar and order written out in the first if and at the end. popt moves the blocks. |

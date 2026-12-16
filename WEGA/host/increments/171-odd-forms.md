@@ -192,7 +192,8 @@ function).
      - [x] G-WHILE-AND (2026-12-16): a source form, `continue;` for `;` as the empty body (popt xjump, backjmp).
      - [x] G-GOTO-LAYOUT, step 1 (2026-12-16): five source forms, no rule; the plain forms by script, defid and cbranch as in the base; two unused locals gone with them.
      - [x] G-DIGIT-TEST (2026-12-16): source forms: the block of the base with a copy of it in front (csh donice, execute).
-     Full checkall with corpora: after several groups (owner 2026-12-16), per group `checkall -b` at most. Full run ALL OK 2026-12-16 at 06ef08be (D1S in libc and kernel, D82, D8L, D2X, the old sys/param.h). Since then not run with corpora: the source forms of G-WHILE-AND, G-GOTO-LAYOUT and G-DIGIT-TEST (objects equal).
+     - [x] G-PARAM-HOME, step 1 (2026-12-16): four programs had the wrong driver (ccv0 for ccv0p and back), `OLD_D3KR` new, `OLD_D3K2` refined, `OLD_D19P` in v0p.
+     Full checkall with corpora: after several groups (owner 2026-12-16), per group `checkall -b` at most. Full run ALL OK 2026-12-16 at 06ef08be (D1S in libc and kernel, D82, D8L, D2X, the old sys/param.h). Since then not run with corpora: the source forms of G-WHILE-AND, G-GOTO-LAYOUT and G-DIGIT-TEST (objects equal); D3KR, D3K2, D19P, the drivers of five programs.
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).

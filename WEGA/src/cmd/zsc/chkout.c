@@ -50,7 +50,6 @@ char **argv;
 
 	rel = 0;
 	lev = 0;
-again:	/* not used; the original reads argv from its home here */
 	progname = *argv++;
 	argc--;
 	if (argc == 0)

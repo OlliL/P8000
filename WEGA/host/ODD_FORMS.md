@@ -22,8 +22,6 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 <!-- baserec.py groups: begin -->
 | Group | Driver | Functions | Where |
 |---|---|---:|---|
-| G-PARAM-HOME (9) | `ccv0` | 6 | apropos.c apropos; ex/expreserve.c mknext, notify; getNAME.c getfrom; spell/spell.c ily; whatis.c whatis |
-|  | `ccv0p` | 3 | cc/cpp/cpp.c slookup; find.c scomp; mkstr.c main |
 | G-REG-SLOT (6) | `cc` | 2 | adb/access.c chkget, chkmap |
 |  | `ccv1m` | 2 | text/roff.d/n4.c caserr, casenr |
 |  | `ccv1` | 1 | sh/test.c e3 |
@@ -46,7 +44,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 7, `cc` 3, `ccv1` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1, `ccvm` 1; together 35.
+By driver: `ccv0` 7, `ccv0p` 4, `cc` 3, `ccv1` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1, `ccvm` 1; together 26.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -54,16 +52,9 @@ where the same version has counter-examples or none.
 
 ## G-PARAM-HOME  a label no goto names, in front of a statement
 
-Symptom: S-REG-RELOAD. Where: 1.2, some 2. Status: open; not one cause. The functions with a static local are solved (`OLD_D3SL`, 2026-12-16).
-Problem: the original loads a parameter from its frame home (`ld r1,0(r15)`), ours takes it from its register. Our form: an unused label in
-front of the statement: the compiler forgets the parameters there (`OLD_D3K`).
-- behind a branch that returns (`if (...) return(...);`, then the parameter): spell ily, troff roman and abc (v0), find scomp (v0p)
-- at the first statement, no static: apropos, whatis, getNAME getfrom (v0), mkstr main (v0p, the same by v0), ex2.13preserve mknext, notify (v0
-  without -O). All are programs of Berkeley. Not a large array in the frame: 28 functions of v0 with one are exact without a label.
-- v0p: cpp slookup
-- step 2: chkout main, getopt (v0), lp main (v0p), LOAD puthex, ld chk_ranlib (v1), quot main (vm)
-Known: the knowledge of parameters is `OLD_D3K` (with D3K2, D3KQ, D3KC: OLDCC.md, D3); look there first. at makeuday had such a label
-without need (2026-12-16).
+Symptom: S-REG-RELOAD. Where: 2. Status: step 1 solved (2026-12-16): `OLD_D3SL`, `OLD_D3KR`, the return of a call in `OLD_D3K2`, and the wrong driver (apropos, whatis, getNAME, ex2.13preserve are of
+ccv0p, mkstr of ccv0).
+Step 2, still with the label: lp main (v0p, `top:`), comm.d SEND (v0, two `l:`), LOAD puthex, ld chk_ranlib (v1), quot main (vm). Try the other drivers of the time first.
 
 ## G-REG-KNOWN  a register is forgotten that is not a parameter
 

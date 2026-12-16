@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | an unused label in front of progname = *argv++ (the original reads argv from its home there, as codgen does behind a label); the usage message is an initialised array usage[] (one string for its five uses). |
+| main | 0x0042 | the usage message is an initialised array usage[] (one string for its five uses). |
 | doit | 0x01a2 | names guessed. An open error path returns without closing the chkfile (cannot create lockfile). |
 | putline | 0x06ba | if (!eflag) keyword(...); else wfprintf(...): the keyword() block first. The frame has 2 bytes more than the parameters: an unused local. line = line + 1 (not line++: ld/inc/ld). |
 | wfprintf | 0x071e | the three stack arguments copied through r0: ccv0 with OLD_D2LP (OLD_D2L does not take the parameter in r2; its witness). ferror(fp) != 0 gives the tcc of the original. |

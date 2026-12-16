@@ -344,11 +344,7 @@ regargs(tot)
 		}
 #endif
 		n = rfind(reg, cls);
-#ifdef OLD_D3J
-		if ((!n || n->sym != s || (n->flags & RSD3J)) && cls < RCFLOAT) {
-#else
 		if ((!n || n->sym != s) && cls < RCFLOAT) {
-#endif
 			int k;
 
 			if (lo > reg)

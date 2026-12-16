@@ -286,7 +286,6 @@ mknext(cp)
 	char *dcp;
 	struct stat stb;
 
-top:
 	dcp = cp + strlen(cp) - 1;
 	while (isdigit(*dcp))
 		dcp--;
@@ -313,12 +312,10 @@ notify(uid, fname, flag)
 	int uid;
 	char *fname;
 {
-	struct passwd *pp;
+	struct passwd *pp = getpwuid(uid);
 	register FILE *mf;
 	char cmd[BUFSIZ];
 
-top:
-	pp = getpwuid(uid);
 	if (pp == NULL)
 		return;
 	sprintf(cmd, "mail %s", pp->pw_name);

@@ -493,7 +493,6 @@ register char s;
 {
 	if(s == '+')
 		return(a > b);
-minus:	/* not jumped to: as in the original, s is forgotten here (OLD_D3K) */
 	if(s == '-')
 		return(a < (b * -1));
 	return(a == b);

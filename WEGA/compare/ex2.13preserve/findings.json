@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0 (no -O)",
+ "compiler": "ccv0p (no -O)",
  "binary": "/usr/lib/ex2.13preserve",
  "functions": {
   "f0000": {
@@ -84,20 +84,6 @@
    "status": "exact",
    "callers": [
     "0x013e"
-   ],
-   "note": "An unreferenced label `top:` in front of the first statement (odd form): ccv0 loads cp again from its home there as the original does.",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "top: in front of it",
-     "verdict": "suspect",
-     "bytes": "cp loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
    ]
   },
   "f0418": {
@@ -115,20 +101,6 @@
    "status": "exact",
    "callers": [
     "0x013e"
-   ],
-   "note": "`struct passwd *pp = getpwuid(uid);` of Plexus split into a declaration and `top: pp = getpwuid(uid);` (odd form): the original loads uid from its home.",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "struct passwd *pp = getpwuid(uid);",
-     "ours": "top: pp = getpwuid(uid);",
-     "verdict": "suspect",
-     "bytes": "uid loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
    ]
   },
   "f04f0": {

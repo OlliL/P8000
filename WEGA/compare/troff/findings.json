@@ -1050,12 +1050,7 @@
    "size_orig": 78,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the label nz: behind `if(!i)return(...)`: the original loads i and f again for the calls of roman0",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ]
+   "callers": []
   },
   "roman0": {
    "file": "n4.c",
@@ -1075,12 +1070,7 @@
    "size_orig": 46,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the label nz: in the else branch: the original loads i and f again for the call of abc0",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ]
+   "callers": []
   },
   "abc0": {
    "file": "n4.c",
@@ -2729,19 +2719,6 @@
   "(n3.c)": {
    "file": "n3.c",
    "status": "exact"
-  },
-  "(n4.c)": {
-   "file": "n4.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "roman, abc: the statement of the base",
-     "ours": "nz: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
-   ]
   }
  },
  "note": "V7 troff of 07/26/82, ccv0 (its cparse with OLD_D85), libc-v1, the old cas -H: byte-identical (2026-12-12). The order of the commons (PLZ, -H) needs three fitted rules, troff their witness: OLD_D85 of v0 (two labels more for each function; zmprint declares five names for it), the frame constants ~L1, ~L2 without a slot, a name in slot 1861 of the table (TRACE); host/OLDCC.md D17, D85."

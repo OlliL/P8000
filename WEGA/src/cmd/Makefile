@@ -268,7 +268,7 @@ clist.o: clist.c
 clist: crt0-clist.o clist.o $(LIBC_V2)
 	$(LD) -e start -o $@ crt0-clist.o clist.o $(LIBC_V2)
 
-# cat, mkstr: ccv0p (byte-identical with ccv0 too; 10/82, 11/82 next to lp, lp_ban 11/22/82)
+# cat: ccv0p (byte-identical with ccv0 too; 10/82, 11/82 next to lp, lp_ban 11/22/82); mkstr: ccv0 (main)
 cat.o: cat.c
 	$(CCV0P) $(CFLAGS) $(OLDV7) -c cat.c
 cat: crt0-cat.o cat.o $(LIBC_V11)
@@ -753,7 +753,7 @@ find: crt0-find.o find.o $(LIBC_V7)
 	$(LD) -e start -o $@ crt0-find.o find.o $(LIBC_V7)
 
 mkstr.o: mkstr.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c mkstr.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c mkstr.c
 mkstr: crt0-mkstr.o mkstr.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-mkstr.o mkstr.o $(LIBC_V11)
 
@@ -986,9 +986,9 @@ daytime.o: daytime.c
 daytime: crt0-daytime.o daytime.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-daytime.o daytime.o $(LIBC_V1)
 
-# getNAME: 3BSD getNAME.c (System III has none) with the WEGA sccsid; ccv0, oldv7, crt0 stamp1, libc-v11 (getNAME.c 1.1 11/01/82)
+# getNAME: 3BSD getNAME.c (System III has none) with the WEGA sccsid; ccv0p, oldv7, crt0 stamp1, libc-v11 (getNAME.c 1.1 11/01/82)
 getNAME.o: getNAME.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c getNAME.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c getNAME.c
 getNAME: crt0-getNAME.o getNAME.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-getNAME.o getNAME.o $(LIBC_V11)
 
@@ -998,9 +998,9 @@ talk.o: talk.c
 talk: crt0-talk.o talk.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-talk.o talk.o $(LIBC_V1)
 
-# apropos: 3BSD apropos.c (System III has none) with the WEGA sccsid, "appropriate" spelt right; ccv0, oldv7, crt0 stamp1, libc-v11 (apropos.c 1.2 11/01/82)
+# apropos: 3BSD apropos.c (System III has none) with the WEGA sccsid, "appropriate" spelt right; ccv0p, oldv7, crt0 stamp1, libc-v11 (apropos.c 1.2 11/01/82)
 apropos.o: apropos.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c apropos.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c apropos.c
 apropos: crt0-apropos.o apropos.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-apropos.o apropos.o $(LIBC_V11)
 
@@ -1050,7 +1050,7 @@ at: crt0-at.o at.o $(LIBC_V11)
 
 
 whatis.o: whatis.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c whatis.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c whatis.c
 whatis: crt0-whatis.o whatis.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-whatis.o whatis.o $(LIBC_V11)
 

@@ -515,7 +515,6 @@ rmove()
 			setreg(RT1, TQ);
 			goto clr_cc;
 		}
-	clr_tail:
 		t = dest(p);
 		setreg(RT1, t);
 	clr_cc:

@@ -288,16 +288,7 @@
    "size_orig": 56,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "minus: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
-   ]
+   "callers": []
   },
   "doex": {
    "file": "find.c",

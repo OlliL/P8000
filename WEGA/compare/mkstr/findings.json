@@ -49,22 +49,7 @@
     "0x0000"
    ],
    "name": "main",
-   "note": "exact 2026-11-23 (phase B, a source form): an unused label in front of \"argc--, progname = *argv++\" (OLD_D3K forgets the parameters at a label no jump names: argv is loaded from its frame home, ld r2,%0000(r15)). The same in libc calloc (oldlibc/calloc/0_1.c, a label in front of num *= size: mult rr2,%0000(r15)). The globals declared in the order of the bss of the original. Not an older compiler: ccv0 as it is.",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-DATA-BSS",
-    "S-LIB-MEMBER",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "base": "argc--, progname = *argv++;",
-     "ours": "start: in front of it",
-     "verdict": "suspect",
-     "bytes": "argv loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
-   ]
+   "note": "The globals are declared in the order of the bss of the original."
   },
   "process": {
    "file": "src/cmd/mkstr.c",

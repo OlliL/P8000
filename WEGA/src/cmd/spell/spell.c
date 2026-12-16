@@ -257,7 +257,7 @@ char *ep,*d,*a;
 	if(ep[-1]=='i')
 		return(i_to_y(ep,d,a,lev));
 	else
-L:		return(strip(ep,d,a,lev));
+		return(strip(ep,d,a,lev));
 }
 
 ncy(ep,d,a,lev)

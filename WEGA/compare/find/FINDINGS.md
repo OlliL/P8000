@@ -15,14 +15,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/find.c` | `sys3 usr/src/cmd/find.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| scomp | `the first statement` | `minus: in front of it` | the parameter loaded from its frame home | G-PARAM-HOME |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |

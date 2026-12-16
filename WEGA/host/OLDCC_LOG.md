@@ -3624,3 +3624,12 @@ byte-identical (scratch and tree).
   codgen cbranch (2 of 36: the if and else of the base), ls and csh _doprnt (9 of 35), csh main (12 of 18 of the last round). 1346 compiles equal, models strictly equal.
 - lookarch without its goto label: eqstr needs `int unused` no more (OLD_D1S counts the label). defid: the unused `n` is replaced by the locals of the base (k, cname, oname).
 - The same day csh donice (6 of 69 forms) and execute (7 of 21): the block of the base stays, WEGA put a copy for the digit in front of it; with `||` in one condition the order of the blocks is another.
+
+## 2026-12-16: G-PARAM-HOME (171, step 1.4): drivers, OLD_D3KR, the return of a call
+
+- apropos, whatis, getNAME and expreserve load a parameter again into the register it stands in: the way of v0p. The whole files are exact by ccv0p without their labels; mkstr by ccv0. Linked and
+  compared: identical. mknext needed `cp + (strlen(cp) - 1)`: OLD_D19P, taken out of v0p before for want of a witness, is back.
+- ily, roman, abc: a return of a call in front of the label; 429 compiles of v0 equal.
+- slookup, scomp: tried for v0p: OLD_D3K2 (only the first two): notoff, innum, find mk differ, neither solved; no register below r6: freereg, notoff, mk differ; every parameter beside register parameters: 22
+  files differ; r4, r5 beside register parameters: none, and the special case for notoff is not needed any more. 488 compiles of v0, v0a, v0z, v0p, vc equal.
+- Every label without a goto tried again: chkout main needs none; dead ones out of zmenu, popt z22.c, gopt dom2.c.

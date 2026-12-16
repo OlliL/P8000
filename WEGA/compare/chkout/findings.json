@@ -36,11 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "an unused label in front of progname = *argv++ (the original reads argv from its home there, as codgen does behind a label); the usage message is an initialised array usage[] (one string for its five uses).",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-DATA-STRINGS"
-   ]
+   "note": "the usage message is an initialised array usage[] (one string for its five uses)."
   },
   "doit": {
    "file": "chkout.c",

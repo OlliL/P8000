@@ -135,20 +135,7 @@
    "size_orig": 44,
    "status": "exact",
    "kind": "candidate",
-   "callers": [],
-   "note": "An unused label in the else (`else L: return(strip(...))`): the original reloads all four parameters there (S-REG-RELOAD 1).",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
-   "deviations": [
-    {
-     "base": "else return(strip(...))",
-     "ours": "else L: return(strip(...))",
-     "verdict": "suspect",
-     "bytes": "all four parameters loaded from their frame homes",
-     "group": "G-PARAM-HOME"
-    }
-   ]
+   "callers": []
   },
   "ncy": {
    "file": "spell.c",

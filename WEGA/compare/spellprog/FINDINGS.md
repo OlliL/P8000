@@ -15,7 +15,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x00fe | V7 spell.c (unix-history-archive V7/usr/src/cmd/spell), the WEGA sccsid in front of the include. libc-v1 has tolower/0_2 alone in place of toupper/0_1 (owner 2026-12-01): the libc part is equal. |
 | s | 0x040a | `if(*ep=='s') if(ep[-1]=='s') return(0);` nested (V7: `&&`): the original reloads a and lev from the frame for strip. |
 | an | 0x043c | `return(0)` in braces (`if(...) { return(0); }`): the block, not a single statement, makes the old compiler reload a and lev (`ld r6,2(r15); ld r5,0(r15)`) for putsuf. |
-| ily | 0x04b2 | An unused label in the else (`else L: return(strip(...))`): the original reloads all four parameters there (S-REG-RELOAD 1). |
 
 ## Differences from the base
 
@@ -32,4 +31,3 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | s | `one condition with &&` | `two ifs` | another order of the blocks | G-IF-NEST |
-| ily | `else return(strip(...))` | `else L: return(strip(...))` | all four parameters loaded from their frame homes | G-PARAM-HOME |

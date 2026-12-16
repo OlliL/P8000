@@ -106,10 +106,6 @@ rsbuild()
 	if (rsfree)
 		rsrelease(rsfree);
 	n = rsfree = rspool;
-#ifdef OLD_D3J
-	for (last = n; last; last = last->next)
-		last->flags &= ~RSD3J;
-#endif
 #ifdef OLD_D2W
 	for (r = R2; r <= R6; n = n->next, r += 2) {	/* the pairs in the order of rweight: rr2 rr0 rr4 rr6 */
 		n->cls = RCPAIR;

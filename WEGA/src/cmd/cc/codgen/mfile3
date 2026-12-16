@@ -213,7 +213,6 @@ extern char ascii[];		/* the ascii table (names of the symbols) */
 #define RKVAR	8	/* the register holds the symbol a getreg asked for */
 /* struct rs: flags */
 #define RSCONST	0x8000	/* the register holds a constant (fpsym1, off = the value; 'C' of expand); nothing tests it; rsprint prints bit 15 */
-#define RSD3J	0x4000	/* OLD_D3J: given back to a parameter after a jump (d3jmark) */
 #define RSD3H	0x2000	/* OLD_D3H: given out inside a condition */
 #define RSASG	0x0400	/* OLD_D2FA: named by the assignment of a computed value */
 /* struct tmpent: flags */
@@ -227,7 +226,7 @@ struct rs {
 	char kind;	/* RKTEMP, RKVAR */
 	char busy;	/* use count */
 	long	off;		/* frame offset of the symbol it holds */
-	int	flags;		/* RSCONST, RSD3J, RSD3H, RSASG */
+	int	flags;		/* RSCONST, RSD3H, RSASG */
 	struct rs *next;
 	struct sym *sym;
 };

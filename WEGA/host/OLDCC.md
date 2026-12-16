@@ -532,6 +532,11 @@ All in codgen.
   codgen (there word registers only); at a label only a later jump names, or none, it is forgotten (twords), unless the
   function ends right behind that label. Such a register is not a scratch one for the tree (tshape, istnode): an operator
   copies it first (fixclass).
+- v0, v0a, v0z, v0p, vc `OLD_D3KR` (d3klabel): in a function with register parameters (copied at the entry: `ld r14,r7`) the parameter that came in r4 or r5 (rr4) is forgotten at every
+  label and loaded from its frame home; those in r7, r6, r3, r2 follow `OLD_D3J`. Witnesses (v0p), two of them the text of System III: cpp slookup (enterf), find scomp (s); codgen notoff: its long
+  `off` gets a home, cp in r3 does not (until 2026-12-16 a special case of `OLD_D3J` for long parameters). Why r4, r5: not known. v0, v0a, v0z, vc by inheritance, neutral.
+- v0, v0a, v0z (part of `OLD_D3K2`): behind a jump that ends a return of a call (`if (c) return f(x); else return g(a, b);`) no parameter comes back at the label. Witnesses: spell ily, troff roman, abc, the
+  text of V7 each. Behind a return with another value the first two come back (troff roman0).
 - v0, v0a, v0z, v0p, vc `OLD_D3SL` (rddata, d12kcopy, main): the label of a static local (`Ln:` in the data of the function, not `Ln: ` of a
   double constant) counts as a label no jump has named: at the start of the body every parameter is forgotten and comes from its frame
   home. Witnesses with the source of the base: col emit, crpost and upost get, m4 lookup, eqn and neqn setfile, troff mesg, findr, hseg,
@@ -809,7 +814,7 @@ src/cmd/ex/shrink.sh made them.
 The old cc evaluates the left operand of `+`, `==`, `>` first when both are calls; the shipped cc the right one. Our sources of cparse
 write these operands in the order that gives the bytes (`argregs`, `rmconv`, `clocal`).
 
-- v0 cparse `OLD_D19P` (clocal, local1.c; v0a takes this cparse): a chain on a pointer, `(ptr ± a) ± b`, becomes `ptr ± (a ± b)`: the integer terms
+- v0, v0p cparse `OLD_D19P` (clocal, local1.c; v0a takes the cparse of v0; v0p: witness ex2.13preserve mknext, 2026-12-16): a chain on a pointer, `(ptr ± a) ± b`, becomes `ptr ± (a ± b)`: the integer terms
   are combined first and the pointer is added last (ex vrep `cursor + cnt - 1`: `ld r2,cnt; dec r2,#1; add r2,cursor`;
   vishft and viin `tp + j * WCOLS - shft`; vzop `p - i - 1` as `p - (i + 1)`; save, vremote, vup with array addresses).
   ex 342 -> 348, bench 137 -> 139; the v0 programs of the tree and the v0p models unchanged. No pcc of the unix

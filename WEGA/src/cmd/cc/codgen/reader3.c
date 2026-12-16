@@ -109,6 +109,9 @@ int optpre(), optpost();
 #endif
 #ifdef OLD_D3K
 void d3kjump(), d3kreset();
+#ifdef OLD_D3KR
+extern int d3kregs;
+#endif
 int d3klabel();
 static int d3kpend;		/* a label waits for its rsfreeall (main) */
 #ifdef OLD_D3SL
@@ -117,7 +120,8 @@ extern void d3slook();
 #endif
 static int d3jdead;		/* v0p: the record before was an unconditional jump */
 #ifdef OLD_D3K2
-static int d3jret;		/* v0: that jump ends a return with a value */
+static int d3jret;		/* v0: that jump ends a return with a value (2: of a call) */
+static int d3kcall();
 static int d3jlastret;		/* the last expression was a return value */
 #endif
 #endif
@@ -235,6 +239,9 @@ init()
 	regmask = (regtop - 1) & ~1;
 	regreset(0);
 	nparmtab = 0;
+#ifdef OLD_D3KR
+	d3kregs = 0;
+#endif
 	parmtab[nparmtab].sym = 0;
 	parmtab[nparmtab].reg = -1;
 	regtabinit();
@@ -357,7 +364,7 @@ reread:
 #endif
 			p = eread();
 #ifdef OLD_D3K2
-			d3jlastret = p->in.op == RET;
+			d3jlastret = p->in.op == RET ? 1 + d3kcall(p) : 0;
 #endif
 #ifdef OLD_D12K
 			fwalk(p, d12kname, 0);	/* the double constants of the statement go out in front of its code */
@@ -2315,7 +2322,6 @@ static struct d3j {
 	int	reg[4], cls[4];
 	struct sym *sym[4];
 } d3jtab[D3JMAX];
-static void d3jmark();
 extern void rfree(), rsreturn();
 #endif
 
@@ -2419,7 +2425,7 @@ d3klabel(lab, dead)
 		if (j->lab == lab)
 			break;
 	if (j == &d3jtab[D3JMAX])
-		return 1;
+		goto out;
 	j->lab = -1;
 	for (n = rsuse; n; n = next) {	/* a parameter not known at every jump is forgotten */
 		next = n->next;
@@ -2437,32 +2443,40 @@ d3klabel(lab, dead)
 	if (dead)
 		for (i = 0; i < j->n; i++) {
 #ifdef OLD_D3K2
-			if (d3jret && !d3k2first(j->sym[i]))
-				continue;	/* v0: behind a return with a value only the first two (troff roman0) */
+			if (d3jret && (d3jret > 1 || !d3k2first(j->sym[i])))
+				continue;	/* v0: behind a return with a value only the first two (troff roman0), of a call none (spell ily, troff roman) */
 #endif
 			r = getreg(j->cls[i], j->reg[i], 0, j->sym[i]);
 			if (r == j->reg[i]) {
 				rfree(r, j->cls[i] == RCPAIR ? LONG : j->cls[i] == RCBYTE ? CHAR : INT);
-				/* a long parameter keeps its home, not a pointer (a pair in segmented code: gopt canopt) */
-				if (j->cls[i] == RCPAIR && !ISPTR(j->sym[i]->stype))
-					d3jmark(j->cls[i], r);
 			}
+		}
+#endif
+#ifdef OLD_D3KR
+out:
+	/* in a function with register parameters the parameter in r4, r5 is forgotten at every label (cpp slookup, find scomp,
+	   codgen notoff) */
+	if (d3kregs)
+		for (n = rsuse; n; n = next) {
+			next = n->next;
+			if (n->cls <= RCPAIR && n->busy <= 0 && n->sym && n->sym->sclass == PARAM && (n->reg == R4 || n->reg == R5))
+				rsreturn(n->cls, n->reg);
 		}
 #endif
 	return 1;
 }
 
-#ifdef OLD_D3J
-/* the node of (cls, reg) got its parameter back at a label: it still needs its home in the frame (regargs) */
-static void
-d3jmark(cls, reg)
-	int cls, reg;
+#ifdef OLD_D3K2
+/* a call in the tree p */
+static int
+d3kcall(p)
+	register NODE *p;
 {
-	register struct rs *n;
-
-	for (n = rsuse; n; n = n->next)
-		if (n->cls == cls && n->reg == reg)
-			n->flags |= RSD3J;
+	if (callop(p->in.op))
+		return 1;
+	if (optype(p->in.op) == LTYPE)
+		return 0;
+	return d3kcall(p->in.left) || optype(p->in.op) == BITYPE && d3kcall(p->in.right);
 }
 #endif
 #endif

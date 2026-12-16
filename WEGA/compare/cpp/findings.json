@@ -145,23 +145,11 @@
    "file": "cpp.c",
    "orig": "0x140c",
    "size_orig": 134,
-   "note": "Odd form: an unreferenced label top: in front of if (enterf), as in subst.",
    "status": "exact",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "another test"
-    },
-    {
-     "base": "if (enterf) as the first statement",
-     "ours": "top: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter tested in its frame home",
-     "group": "G-PARAM-HOME"
     }
    ]
   },

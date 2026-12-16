@@ -29,7 +29,6 @@ apropos(argv)
 	char *gotit;
 	register char **vp;
 
-st:
 	gotit = (char *) calloc(1, blklen(argv));
 	while (fgets(buf, sizeof buf, stdin) != NULL)
 		for (vp = argv; *vp; vp++)

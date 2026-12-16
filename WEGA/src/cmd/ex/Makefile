@@ -11,8 +11,8 @@
 # (../xstr.c) are programs of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty on WEGA.
 # printf.c is WEGA's printf (printf and doprnt of the libc of the time printing by putchar), not pprintf.c of Plexus.
 #
-# ex2.13preserve: expreserve.c of Plexus with the WEGA sccsid; ccv0 without -O (the original has the frames and jumps of
-# codgen alone), the old cas, libc-v11; two unreferenced labels `top:` (mknext, notify: the parameter loaded from its home).
+# ex2.13preserve: expreserve.c of Plexus with the WEGA sccsid; ccv0p without -O (the original has the frames and jumps of
+# codgen alone), the old cas, libc-v11.
 #
 #   make                       ex, ex2.13strings and ex2.13preserve
 #   make install PREFIX=dir    install dir/bin/ex (links edit, vi, view), dir/lib/ex2.13strings, dir/usr/lib/ex2.13preserve
@@ -94,8 +94,8 @@ ex$(VERSION)preserve: crt0-ex$(VERSION)preserve.o expreserve.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-ex$(VERSION)preserve.o expreserve.o $(LIBC_V11)
 
 expreserve.o: expreserve.c
-	$(CCV0) $(SHIP) $(OLDV7) -S expreserve.c
-	$(CCV0) -c expreserve.s ; rm -f expreserve.s
+	$(CCV0P) $(SHIP) $(OLDV7) -S expreserve.c
+	$(CCV0P) -c expreserve.s ; rm -f expreserve.s
 
 crt0-ex$(VERSION)preserve.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ex$(VERSION)preserve > $@

@@ -191,7 +191,6 @@ int i, (*f)();
 {
 
 	if(!i)return((*f)('0' | nrbits));
-nz:
 	if(nform == 'i')return(roman0(i,f,"ixcmz","vldw"));
 	else return(roman0(i,f,"IXCMZ","VLDW"));
 }
@@ -222,7 +221,6 @@ int i, (*f)();
 {
 	if(!i)return((*f)('0' | nrbits));
 	else
-nz:
 		return(abc0(i-1,f));
 }
 abc0(i,f)

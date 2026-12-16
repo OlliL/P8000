@@ -2,6 +2,9 @@
  * wrt3.c - text of the head of a function, its parameters
  */
 #include "mfile3"
+#ifdef OLD_D3KR
+int d3kregs;		/* the register parameters of the function */
+#endif
 
 extern int mcountlab;
 extern int structlab;
@@ -121,6 +124,9 @@ parminit(p)
 				printf("%s,", rnames[r]);
 			}
 			if (p->tn.lval < 0) {
+#ifdef OLD_D3KR
+				d3kregs++;
+#endif
 				if (sz == 2)
 					putchar('r');
 				printf("%s\n", rnames[-p->tn.lval]);

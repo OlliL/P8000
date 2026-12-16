@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccv0p",
  "binary": "/usr/bin/whatis",
  "functions": {
   "start": {
@@ -46,19 +46,6 @@
    "callers": [
     "0x0000",
     "0x0042"
-   ],
-   "note": "unreferenced label st: in front of the first statement: ccv0 reads argv from its frame home there (OLD_D3K), as the original",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "argv loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
    ]
   },
   "match": {

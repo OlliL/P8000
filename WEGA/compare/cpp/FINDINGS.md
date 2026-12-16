@@ -6,13 +6,6 @@ Against /lib/cpp, built with ccv0p, commit 51e6f11f. 26 functions: 26 exact, 0 m
 
 exact: no difference in `strictcmp -c`, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES_<VERSION>.md`.
 
-## Exact, with a note
-
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
-
-| Function | Address | Note |
-|---|---|---|
-| slookup | 0x140c | Odd form: an unreferenced label top: in front of if (enterf), as in subst. |
 
 ## Differences from the base
 
@@ -21,14 +14,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/cc/cpp/cpp.c` | `sys3 usr/src/cmd/cc/pdp11/cpp.c` | cotoken (`V7 usr/src/cmd/cpp/cpp.c`), subst (`V7 usr/src/cmd/cpp/cpp.c`) |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| slookup | `if (enterf) as the first statement` | `top: in front of it` | the parameter tested in its frame home | G-PARAM-HOME |
 
 ### Changed by WEGA (or by ZEUS before it)
 
