@@ -67,6 +67,36 @@ programs get it.
   group; merges and splits groups; checks that every place of the diff against the base has an entry (a program is done when
   none is missing); shows the diff with the verdict and the group at each place. The sources carry no remarks about it.
 
+## Sources that come from the WEGA developers
+
+Some sources in `src/` are not reconstructed: the owner got them from a developer of WEGA. List of the owner for `src/cmd`
+(2026-12-16); the kernel, the boot programs, `doscopy`, `copydisk`, `format` and `verify` compared file by file with the copy
+the owner keeps of what was handed over (file dates 1989). What it means for 171:
+
+- **unchanged**: no search for a base and no suspects, the source is the original. An unusual form in it is genuine. Where its
+  bytes are exact, it is evidence for the compiler; a compiler change that breaks it is wrong or too wide.
+- **derived**: our source is another version made from a genuine one. The genuine file is the base (1.1); only our changes to
+  it can hold odd forms.
+- **decompiled by the developers**: not the original source. Treated like a reconstruction of our own: the base is looked for.
+
+| Sources | Kind |
+|---|---|
+| `cmd/dumpdir.c`, `getud.c`, `putud.c`, `restor.c`, `cmd/BOOT0/*.s` | unchanged |
+| `cmd/dump.c` | unchanged but for a correction under `SHIPPED` |
+| `cmd/tar.c` | derived: from the version of 12.1.88 (in git: dc4c1a94) to that of 1.8.88 |
+| `cmd/copydisk`, `cmd/format`, `cmd/verify` | 1.6 unchanged; 1.5 derived (`verify` is not on the list of the owner, but is in the copy) |
+| `cmd/doscopy` | 1.3 unchanged; 1.0 and 1.1 derived |
+| `cmd/pburn` | 1.4: four of the six files as first checked in (1988/89), `pb.cmdline.c` and `pb.devud.c` added 2026; 2.1, 2.3, 2.6 derived. Not in the copy: checked against git only |
+| `cmd/standalone` | `sa.cat.c`, `sa.install.c`, `sa.mkfs.c`, `sa.timer.c` unchanged; `sa.function.s`, `sa.verify.c` derived; `sa.diags`: files with and without changes since 1989, to be sorted one by one |
+| `uts/conf` | `conf.c`, `event.s`, `fpe.s`, `mch.s`, `wpar.c`, `bconf.c`, `bfd.c`, `bmch.s`, `bmd.c`, `bmisc.c`, `boot.c`, `brm.s`, `bsys.c`, `bud.s` unchanged; `u.s` derived |
+| `uts/dev` | `blockdev.c`, `chardev.c`, `disk.s`, `dump.c`, `fd.c`, `koppel.s`, `md.c`, `mt.c`, `mt.d.s`, `rd.d.s`, `ttydev.c`, `ud.c`, `udev1.d.s` ... `udev6.d.s` unchanged; `bio.c`, `cpu2.c`, `lp.c`, `siok.c` derived (a few lines) |
+| `uts/sys` | `machdep.c`, `main.c`, `prf.c`, `rdwri.c`, `timer.c`, `trap.c` unchanged |
+| `uts/sys`: `alloc.c`, `debug.c`, `fio.c`, `iget.c`, `malloc.c`, `mkseg.c`, `pipe.c`, `slp.c`, `sys1.c`, `text.c`; `uts/dev`: `mem.c`, `partab.c`, `sys.c`, `tt0.c`, `tty.c` | decompiled by the developers (directory `c/` of the copy, "part 2" of the kernel in git, 2008), later changed here until the bytes were equal |
+
+That the files of `c/` are decompiled is a conclusion from the files, nobody told it: `sys1.c` and `tt0` number the blocks of
+the machine code in comments ("b24", "von b3"); the version string of `mkseg.c` has `@i` for the tabs, as a debugger prints
+them; `mem.c` has the test of `cpass()` the wrong way round; `slp.c` lacks a comparison with `runout`.
+
 ## Steps
 
 Planned with the owner 2026-12-15, not started. The aim of step 1 (owner): as equal to the base source as possible; a `diff`
@@ -77,7 +107,8 @@ function).
    - [ ] 1.0 Trial with five programs (m4, dd, eqn, csh, ls): 1.1 and 1.2 complete. Report: the number of differences per
      outcome of 1.2, what the script did alone, what had to be read, the time. Then the owner decides on cost and benefit
      before anything else is done.
-   - [ ] 1.1 The base: a script compares every source with all candidates, per function (a program can be mixed). Our sources
+   - [ ] 1.1 The base: a script compares every source with all candidates, per function (a program can be mixed). Not for the
+     unchanged sources of the developers; for the derived ones the base is known ("Sources that come from the WEGA developers"). Our sources
      were mostly copied from System III and look like it for that reason: what counts are the places where the candidates
      differ from each other and the bytes of the original decide. Recorded: the best fitting source with its release and path,
      in a file of its own; `coverage.py` shows it as a column of `src/COVERAGE.md`.

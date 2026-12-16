@@ -769,7 +769,8 @@ Results (all byte-identical to the objects shipped with WEGA, see
 - `scc -O -c` reproduces kernel LIB2 members lp, bio, mem, partab, sys, md, ud,
   fd and `conf/wpar.o`.
 - `cc -c` and `cc -O -c` both reproduce `conf/bstart.o`.
-- Of the owner's hand decompilations, `mem.c`, `partab.c` and `sys.c` compile to
+- Of the hand decompilations (by the WEGA developers, completed by the owner; list of the developers' sources:
+  `increments/171-odd-forms.md`), `mem.c`, `partab.c` and `sys.c` compile to
   objects identical to the shipped ones (so those three are in fact exact).
 - `tty.c` differs (our copy is the owner's revised "4.2+" source), `udev*.o` in
   LIB2 are only dummy objects (`dev/Makefile`: "use dummy objects").
