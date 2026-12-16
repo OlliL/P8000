@@ -235,7 +235,7 @@
    "callers": [
     "0x06ba"
    ],
-   "note": "a goto loop (loop/next/test): a keyword skips 3 characters straight to the test, the others share the print of %c and p++; the while and for forms are laid out otherwise by popt.",
+   "note": "`for (p = line; *p; )`: a keyword adds 3 and goes on with `continue`, the others share the print of %c or (an unknown letter) only the p++ by `goto next`; `for (...; p++)` with p += 2 differs (2026-12-16, until then a loop of three gotos).",
    "symptoms": [
     "S-LOOP-LAYOUT"
    ]

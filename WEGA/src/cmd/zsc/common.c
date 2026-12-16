@@ -267,41 +267,37 @@ char *line;
 		wfprintf(out, "%s", line);
 		return;
 	}
-	p = line;
-	goto test;
-loop:
-	if (*p == '$' && p[2] == '$') {
-		switch (p[1]) {
-		case 'R':
-			wfprintf(out, "%d.%d", rel, lev);
-			break;
-		case 'M':
-			wfprintf(out, "%s", outname);
-			break;
-		case 'D':
-			t = time(0);
-			tm = localtime(&t);
-			wfprintf(out, "%02d/%02d/%02d %02d:%02d:%02d", tm->tm_mon + 1, tm->tm_mday, tm->tm_year,
-			    tm->tm_hour, tm->tm_min, tm->tm_sec);
-			break;
-		case 'Z':
-			wfprintf(out, "%s", what);
-			break;
-		case 'W':
-			wfprintf(out, "%s%s\t%d.%d", what, outname, rel, lev);
-			break;
-		default:
-			wfprintf(out, "%c", *p);
-			goto next;
+	for (p = line; *p; ) {
+		if (*p == '$' && p[2] == '$') {
+			switch (p[1]) {
+			case 'R':
+				wfprintf(out, "%d.%d", rel, lev);
+				break;
+			case 'M':
+				wfprintf(out, "%s", outname);
+				break;
+			case 'D':
+				t = time(0);
+				tm = localtime(&t);
+				wfprintf(out, "%02d/%02d/%02d %02d:%02d:%02d", tm->tm_mon + 1, tm->tm_mday, tm->tm_year,
+				    tm->tm_hour, tm->tm_min, tm->tm_sec);
+				break;
+			case 'Z':
+				wfprintf(out, "%s", what);
+				break;
+			case 'W':
+				wfprintf(out, "%s%s\t%d.%d", what, outname, rel, lev);
+				break;
+			default:
+				wfprintf(out, "%c", *p);
+				goto next;
+			}
+			kwflag++;
+			p += 3;
+			continue;
 		}
-		kwflag++;
-		p += 3;
-		goto test;
-	} else
 		wfprintf(out, "%c", *p);
 next:
-	p++;
-test:
-	if (*p)
-		goto loop;
+		p++;
+	}
 }

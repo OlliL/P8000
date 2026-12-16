@@ -21,3 +21,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | readchk | 0x0e4a | if (rel && (rel == r && lev == l)): the inner && in parentheses gives the r3 of the original with cc (without them r2); chkout (ccv0) is the same with both. |
 | apply | 0x0fec | nested if (cmd != *) if (curline >= n1) switch ... else putline, else putline: the registers of the original switch with cc; the same code for ccv0 (chkout) as the && form. |
 | setnames | 0x124a | sprintf(outname, "%s/%s", dir, basename(chkname)) and strcpy(outname, basename(chkname)): the call as argument, no variable q (the frame of the original). |
+| keyword | 0x13ec | `for (p = line; *p; )`: a keyword adds 3 and goes on with `continue`, the others share the print of %c or (an unknown letter) only the p++ by `goto next`; `for (...; p++)` with p += 2 differs (2026-12-16, until then a loop of three gotos). |

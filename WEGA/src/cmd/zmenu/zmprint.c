@@ -236,36 +236,13 @@ phelp()
 	len = strlen(head);
 	if ((n = 80 - len) > 0)
 		strncat(head, blank, n);
-again:
-	if (fgets(line, 80, fp) == NULL) {
-		if (i == 0)
-			printf("Help file for this menu is empty.\n");
-out:
-		return (1);
-	}
-	row = 1;
-	len = strlen(line);
-	if ((n = 80 - len) > 0) {
-		len--;
-		line[len] = '\0';
-		strncat(line, blank, ++n);
-	} else
-		line[80] = '\0';
-	printf("========================================");
-	printf("========================================\n");
-	printf("HELP SCREENS FOR %s\n", file);
-page:
-	i++;
-	printf("\n.----------------------------------------");
-	printf("----------------------------------------.\n");
-	printf("|%s|\n", head);
-	printf("|%s|\n", blank);
-	if (row) {
-		printf("|%s|\n", line);
+	for (;;) {
+		if (fgets(line, 80, fp) == NULL) {
+			if (i == 0)
+				printf("Help file for this menu is empty.\n");
+			return (1);
+		}
 		row = 1;
-	} else
-		row = 0;
-	while (fgets(line, 80, fp) != NULL) {
 		len = strlen(line);
 		if ((n = 80 - len) > 0) {
 			len--;
@@ -273,35 +250,58 @@ page:
 			strncat(line, blank, ++n);
 		} else
 			line[80] = '\0';
-		printf("|%s|\n", line);
-		if (++row >= 17)
-			break;
-	}
-	if (row < 17) {
-		for (; row < 17; row++)
+		printf("========================================");
+		printf("========================================\n");
+		printf("HELP SCREENS FOR %s\n", file);
+		for (;;) {
+			i++;
+			printf("\n.----------------------------------------");
+			printf("----------------------------------------.\n");
+			printf("|%s|\n", head);
 			printf("|%s|\n", blank);
-		printf("|%s|\n", blank);
-		printf("|%s|\n", blank);
-		printf("|Depress RETURN to continue ('b' will res");
-		printf("tart) :                                 |\n");
-		printf("|%s|\n", blank);
-		printf("|%s|\n", blank);
-		printf(".----------------------------------------");
-		printf("----------------------------------------.\n");
-		goto out;
+			if (row) {
+				printf("|%s|\n", line);
+				row = 1;
+			} else
+				row = 0;
+			while (fgets(line, 80, fp) != NULL) {
+				len = strlen(line);
+				if ((n = 80 - len) > 0) {
+					len--;
+					line[len] = '\0';
+					strncat(line, blank, ++n);
+				} else
+					line[80] = '\0';
+				printf("|%s|\n", line);
+				if (++row >= 17)
+					break;
+			}
+			if (row < 17) {
+				for (; row < 17; row++)
+					printf("|%s|\n", blank);
+				printf("|%s|\n", blank);
+				printf("|%s|\n", blank);
+				printf("|Depress RETURN to continue ('b' will res");
+				printf("tart) :                                 |\n");
+				printf("|%s|\n", blank);
+				printf("|%s|\n", blank);
+				printf(".----------------------------------------");
+				printf("----------------------------------------.\n");
+				return (1);
+			}
+			printf("|%s|\n", blank);
+			printf("|%s|\n", blank);
+			printf("|Depress RETURN for more ('b' will restar");
+			printf("t; 'x' will exit) :                     |\n");
+			printf("|%s|\n", blank);
+			printf("|%s|\n", blank);
+			printf(".----------------------------------------");
+			printf("----------------------------------------.\n");
+			if (i % 2 == 0)
+				break;
+			row = 0;
+		}
 	}
-	printf("|%s|\n", blank);
-	printf("|%s|\n", blank);
-	printf("|Depress RETURN for more ('b' will restar");
-	printf("t; 'x' will exit) :                     |\n");
-	printf("|%s|\n", blank);
-	printf("|%s|\n", blank);
-	printf(".----------------------------------------");
-	printf("----------------------------------------.\n");
-	if (i % 2 == 0)
-		goto again;
-	row = 0;
-	goto page;
 }
 
 /*

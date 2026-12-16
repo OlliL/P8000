@@ -57,7 +57,7 @@ Solved, all by a plain form found by script over the natural spellings: make loo
 _doprnt. What was taken for proven by "the plain forms do not give it" was a handful of forms tried by hand.
 Step 2, to be done the same way:
 - no base looked for yet: ttyconfig lookup (vm); dqueuer main, dispatch (vq);
-  chkout nextcmd, keyword (v0); zmprint phelp (v0); man manual; str chktype
+  chkout nextcmd (v0); man manual; str chktype
 - codgen setbin, argscan, match, optim, cparse optim, oalloc (v0p); cas yylex, jpr (exact with `OLD_D49`, `OLD_D50`, `OLD_D51` and still odd); gopt clropt, chkcalls (vc) and more of gopt
 Known:
 - The forms to vary: for, while, for (;;), do; the step in the head or in each arm (`if (c) { ...; i++; } else i++;`); `;` or `continue;` as the empty body; a compare and its
@@ -131,8 +131,14 @@ easily the sum of some locals.
 | upkeep change | goto into a do loop | `for (;;)` with the test and the return inside, `i = 0` in front and at the end |
 | bcheck check | `if (0)` around the error exits | the exits written out, one `goto bad` |
 | LOAD puthex | label `l:` | `if (digits == 0) return;` |
+| chkin, chkout keyword | a loop of gotos (loop, next, test) | `for (p = line; *p; )` with `continue` and one `goto next`; the same form by ccv0 and cc |
+| zmprint phelp | goto again, page, out | two nested `for (;;)`, the return (1) twice |
 | LOAD dsum | unused local `j` | none needed: the driver is ccvm, not cc (11/18/83, as the other programs of vm) |
 
 The unused locals of adb (delbp, setbp, symcopy, printtrace, chkmap) and 30 more are the authors': the sources of Plexus, V7 or BSD declare them too (`oddscan.py` leaves them out).
 Unused locals without such a source that no driver and no number of symbol entries (0 .. 36, vm) makes superfluous stay: dfilter main, flow readtrace, gpasswd catlist, man runcmd, quot main,
 shut broadcast, LOAD cksum, problems (str, getfield). problems getfield alone would do by ccvm with 6 entries, but str.c of the same program and day is not of vm.
+
+Looked at and kept: dqueuer dispatch (`goto next` into the step and the empty `else ;`: of about 110 forms without them the nearest, `off = best.rq_next = req.rq_next; continue;`, differs in the target of one jump,
+which goes to the load of the step in the original: the authors' goto); zmenu main (the block `submenu:` stands behind the branch of the `!` command in the original too; the label `top:` is needed for the numbers in
+the symbol table); nroff caserr, casenr (0 .. 39 entries in front of 12 functions: in front of caserr 32, 34, 35, 36 give caserr, 33 casenr, none both).
