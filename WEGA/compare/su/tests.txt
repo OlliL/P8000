@@ -4,6 +4,7 @@
 # src: as root no password; with arguments the shell runs them
 -- case
 machine: user 0 0
+machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su bin -c 'echo hello'
 
@@ -11,12 +12,14 @@ step: su bin -c 'echo hello'
 # src: without a name: wega
 -- case
 machine: user 0 0
+machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su wega -c 'echo x'
 
 == root-id-env
 -- case
 machine: user 0 0
+machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su bin -c 'echo $HOME $PATH'
 
@@ -24,6 +27,7 @@ step: su bin -c 'echo $HOME $PATH'
 # src: "-": the environment of the user (HOME, PATH, TERM), a login shell
 -- case
 machine: user 0 0
+machine: time 600000000
 env: TERM=P8
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su - bin -c 'echo $HOME $PATH $TERM'
@@ -33,6 +37,7 @@ step: su - bin -c 'echo $HOME $PATH $TERM'
 # under -DSHIPPED: TERM= stays empty
 -- case
 machine: user 0 0
+machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su - adm -c 'echo $TERM'
 fixed: output 'h\013......1981 87wega3.2.' ''
@@ -41,12 +46,14 @@ fixed: output 'h\013......1981 87wega3.2.' ''
 # src: "Unknown id: %s"
 -- case
 machine: user 0 0
+machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su nosuch
 
 == unknown-user
 -- case
 machine: user 100 100
+machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su nosuch
 
@@ -54,6 +61,7 @@ step: su nosuch
 # src: a user is asked the password on /dev/tty: "Sorry"
 -- case
 machine: user 100 100
+machine: time 600000000
 machine: console
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su wega -c 'echo x'
@@ -63,6 +71,7 @@ operator: at 'Password:' type 'wrong\r'
 # src: an entry with x as password
 -- case
 machine: user 100 100
+machine: time 600000000
 machine: console
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su bin -c 'echo x'
