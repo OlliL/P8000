@@ -117,7 +117,7 @@ Planned with the owner 2026-12-15, not started. The aim of step 1 (owner): as eq
 between the base and the WEGA source shows only the real differences (adaptation to the system, extended or changed
 function).
 
-1. [ ] The base of every source, and the differences to it.
+1. [x] The base of every source, and the differences to it.
    - [x] 1.0 Trial with five programs (m4, dd, eqn, csh, ls; 2026-12-16, result below): 1.1 and 1.2 complete. Report: the number of differences per
      outcome of 1.2, what the script did alone, what had to be read, the time. Then the owner decides on cost and benefit
      before anything else is done.
@@ -177,7 +177,7 @@ function).
      locals have; Zilog's code above all), G-ARRAY-DIFF 16 (v0), G-STATIC-LOCAL 12 (v0, no counter-example), G-PARAM-HOME 11.
      The kernel is an exception to the line above: the shipped scc builds it only with the bent forms, and its objects are older.
      Proposed order of 1.4: G-STATIC-LOCAL, G-ARRAY-DIFF (each one driver, one condition), then G-REG-SLOT.
-   - [ ] 1.4 The rules, group by group, from frequent to rare; a report after each group. The order of the remedies as in
+   - [x] 1.4 The rules, group by group, from frequent to rare; a report after each group. The order of the remedies as in
      "Evidence rules". A programmer may have rewritten a line, too: a pattern in several programs is the sign of a compiler
      rule. The owner may stop when only groups with few witnesses are left; those stay as they are, with the note of their
      group.
