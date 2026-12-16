@@ -2,7 +2,7 @@
 
 ## Status
 
-open (opened 2026-12-06 by the owner; after 169; next since 2026-12-15)
+active (opened 2026-12-06 by the owner; the trial 1.0 done 2026-12-16; next: the owner decides on cost and benefit)
 
 ## Goal
 
@@ -117,7 +117,7 @@ between the base and the WEGA source shows only the real differences (adaptation
 function).
 
 1. [ ] The base of every source, and the differences to it.
-   - [ ] 1.0 Trial with five programs (m4, dd, eqn, csh, ls): 1.1 and 1.2 complete. Report: the number of differences per
+   - [x] 1.0 Trial with five programs (m4, dd, eqn, csh, ls; 2026-12-16, result below): 1.1 and 1.2 complete. Report: the number of differences per
      outcome of 1.2, what the script did alone, what had to be read, the time. Then the owner decides on cost and benefit
      before anything else is done.
    - [ ] 1.1 The base: a script compares every source with all candidates, per function (a program can be mixed). Not for the
@@ -153,6 +153,27 @@ function).
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).
+
+Result of the trial (2026-12-16):
+
+| Program | Base | Functions equal to it | Real changes | Suspects |
+|---|---|---:|---:|---|
+| m4 | V7 `cmd/m4` | 37 of 39 | 1 | 1 G-PARAM-HOME |
+| dd | System III `cmd/dd.c` (Plexus the same) | 10 of 12 | 2 | 1 G-PARAM-HOME |
+| eqn | System III `cmd/text/eqn.d` (Plexus the same) | 47 of 57 | 0 | 10 G-ARRAY-DIFF, 2 G-NEG-ZERO, 1 G-PARAM-HOME |
+| csh | 2.9BSD `ucb/oldcsh` (before Plexus: two places decided by the bytes) | 244 of 270 | 26 | 4 G-GOTO-LAYOUT (one of them is `_doprnt`, the same text as in ls) |
+| ls | 4BSD `cmd/ls/ucbls.c` (the true ancestor lies between 2BSD and 4BSD) | 7 of 18 | 11 | 1 G-GOTO-LAYOUT |
+
+- Real changes: functions; suspects: places. Every function that differs has its `deviations` (`basecmp.py check`).
+- Three forms were bent without need and are back in the form of the base, the bytes equal: csh exportpath (the loop), csh getpwent
+  (the place of an `#ifndef`), ls pputchar (one condition in place of two ifs). ls main had S-ODD-FORM for what the base has.
+- `host/recon/basecmp.py`: `rank` (the base, per function), `diff`, `check`, `merge` (comments and layout of the base; the tokens stay
+  ours). Alone it finds the base and all differences; read by hand: the reason of each difference, and what `merge` proposes
+  (a comment of the base can be wrong for ours: ls `cdfirst`). The trees are searched by the name of the function, so a base of
+  another file name is found (ls in ucbls.c).
+- The diff of ls to its base stays large (806 lines): 257 without the own printf at the end of the file.
+- What is left, counted by the script over `src/cmd` (a function that stands twice counts once): 5838 functions, 3278 equal to a source
+  at hand, 1456 differ from the one of the same name, 1104 have none of that name. Most of those that differ: cparse 92, codgen 86, popt 50.
 
 Decided by the owner (2026-12-15):
 

@@ -29,6 +29,8 @@ Known:
 - The knowledge of parameters is `OLD_D3K` (with D3K2, D3KQ, D3KC: OLDCC.md, D3); look there first.
 - troff: the four functions with a static local (mesg, findr, hseg, setfield) all load the parameter at their first
   statement: does the compiler of 07/82 forget at the label of the static? m4 lookup has no such cause noted.
+- dd main (v1r) is no parameter: `if (ibc != ibs) ... ibc = ibs;`, both globals. The original takes r2, where ibc stands, for the
+  value of ibs, as if the old value of the variable that is assigned were forgotten first (a guess, not tested).
 - m4 lookup: `if (0) str = 0;` gives the bytes too; `char str[]`, a cast, a blank line do not.
 
 ## G-CONST-FOLD  a cast that keeps a constant from being folded
@@ -45,6 +47,12 @@ Problem: `eht[i]-ebase[i]` is folded to 0, the original computes it. Our form: `
 Functions: eqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile (v0).
 Known: `OLD_D65` (v0a) keeps the difference of two address constants for ex; whether it or a wider rule serves v0 is not
 measured.
+
+## G-NEG-ZERO  0 - x in place of -x
+
+Symptom: S-EXPR-FOLD. Where: 1.2 (System III has `-VERT(...) - b2`). Status: open; found in the trial of 171 (2026-12-16).
+Problem: the original negates and then adds the constant 0 (`neg r2; add r2,#0`), ours for `-x` negates only. Our form: `0 - x`.
+Functions: eqn bshiftb, shift2 (v0).
 
 ## G-GOTO-LAYOUT  loops, switches and blocks written with goto
 
@@ -67,6 +75,9 @@ Known:
   (2026-12-08, `OLDCC_LOG.md`): man manual (13 plain forms) and str chktype (while, for) do not change with any. The original
   of str keeps `jpr eq,out; jpr body` at the bottom: no popt makes that of a while.
 - `OLD_D20L` and `OLD_D20C` were dropped in favour of the forms of cparse and codgen optim, oalloc (`OLDCC_LOG.md`).
+- csh donice and execute (v1, 2026-12-16): the plain conditions (`*v == 0 && digit(*cp) || *v == 0 && any(cp[0], "+-")`;
+  `any(cp[0], "-") && (digit(*++cp) || any(cp[0], "+-"))`) give the code of the original but for the place of one run of blocks:
+  in the original the test for the digit stands behind the next unconditional jump. Two witnesses of one kind in one program.
 - cas yylex and jpr are exact with `OLD_D49`, `OLD_D50`, `OLD_D51` and still odd.
 
 ## G-MEMBER-OFFSET  a member of an element of a global array, by its byte offset

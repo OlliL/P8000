@@ -7,7 +7,45 @@ static char sccsid[] = "@[$]ls.c\t1.7  02/23/83 23:37:28 - 87wega3.2";
  * Modified by Bill Joy UCB May/August 1977
  * Modified by Dave Presotto BTL Feb/80
  * Modified by Bill Joy and Mark Horton Summer 1980
- * Modified by Paul Fronberg June 1982 (SYS III)
+ *
+ * this version of ls is designed for graphic terminals and to
+ * list directories with lots of files in them compactly.
+ * It supports three variants for listings:
+ *
+ *	1) Columnar output.
+ *	2) Stream output.
+ *	3) Old one per line format.
+ *
+ * Columnar output is the default.
+ * If, however, the standard output is not a teletype, the default
+ * is one-per-line.
+ *
+ * With columnar output, the items are sorted down the columns.
+ * We use columns only for a directory we are interpreting.
+ * Thus, in particular, we do not use columns for
+ *
+ *	ls /usr/bin/p*
+ *
+ * This version of ls also prints non-printing characters as '?' if
+ * the standard output is a teletype.
+ *
+ * Flags relating to these and other new features are:
+ *
+ *	-m	force stream output.
+ *
+ *	-1	force one entry per line, e.g. to a teletype
+ *
+ *	-q	force non-printings to be '?'s, e.g. to a file
+ *
+ *	-C	force columnar output, e.g. into a file
+ *
+ *	-n	like -l, but user/group id's in decimal rather than
+ *		looking in /etc/passwd to save time
+ *
+ *	-F	turns on the "flagging" of executables and directories
+ *
+ *	-R	causes ls to recurse through the branches of the subtree
+ *		ala find
  */
 
 #include <sys/param.h>
@@ -129,6 +167,7 @@ char *argv[];
 		else if (cp[0] == 'f')
 			Fflg = 1;
 	}
+
 	while (--argc > 0 && *argv[1] == '-') {
 		argv++;
 		while (*++*argv) switch (**argv) {
@@ -253,7 +292,11 @@ char *argv[];
 		}
 	}
 	if (Fflg)
+#ifdef UCB
 		fixedwidth++;
+#else
+		fixedwidth += 2;
+#endif
 	if (fflg) {
 		aflg++;
 		lflg = 0;
@@ -298,7 +341,7 @@ char *argv[];
 		ep = *epp;
 		if (ep->ltype=='d' && dflg==0 || fflg)
 			pdirectory(ep->ln.namep, (argc>1), slastp);
-		else
+		else 
 			pentry(ep);
 	}
 	/* -R: print subdirectories found */
@@ -333,6 +376,7 @@ struct lbuf **lp;
 	if (!Cflg)
 		filewidth = MAXFILEWIDTH;
 	colwidth = fixedwidth + filewidth;
+	/* Taken out because it appears this is done below in pem. */
 	if (tabflg) {
 		if (colwidth <= 8)
 			colwidth = 8;
@@ -393,6 +437,10 @@ pem(slp, lp)
 
 /*
  * pputchar: like putchar but knows how to handle control chars.
+ * CAUTION: if you make ctrl chars print in ^x notation, or any
+ * other notation which is wider than one character, the column
+ * nature of things (such as files with 14 letter names) will be
+ * messed up.  Weigh this carefully!
  */
 pputchar(c)
 	char c;
@@ -406,8 +454,7 @@ pputchar(c)
 			outcol = 0;
 			break;
 		default:
-			if (qflg)
-				if (c < ' ' || c >= 0177)
+			if (qflg && (c < ' ' || c >= 0177))
 					c = '?';
 			outcol++;
 			break;
@@ -467,6 +514,11 @@ column()
 	} while (outcol % colwidth);
 }
 
+
+/*
+ * nblock: the number of 512 byte blocks a size byte file takes up.
+ * (Note: the number stays 512 no matter what BUFSIZ or the filesystem uses.)
+ */
 long
 nblock(size)
 long size;

@@ -547,12 +547,14 @@ char **val;
 	register char *p, *dir;
 
 	exppath[0] = 0;
-	do {
+	for(;;) {
 		dir = *val;
 		if (!eq(dir, "."))
 			strcat(exppath, dir);
 		strcat(exppath, ":");
-	} while ((dir = *++val) && !eq(dir, ")"));
+		if (!(dir = *++val) || eq(dir, ")"))
+			break;
+	}
 	setenv("PATH", exppath);
 }
 #endif

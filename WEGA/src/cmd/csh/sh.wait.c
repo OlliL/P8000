@@ -116,6 +116,10 @@ donice(v)
 
 	v++, cp = *v++;
 	if (cp == 0) {
+/*
+		nice(20);
+		nice(-10);
+*/
 		nice(7);
 		return (1);
 	}

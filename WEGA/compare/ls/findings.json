@@ -2,6 +2,7 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "ccv1",
  "binary": "/bin/ls",
+ "base": "4BSD usr/src/cmd/ls",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -36,9 +37,15 @@
    "callers": [
     "0x0000"
    ],
-   "note": "odd: pwdf is still opened (/etc/passwd, or /etc/group with gflg, which -l sets) but never read: the names come from getpwuid and getgrgid in pentry.",
-   "symptoms": [
-    "S-ODD-FORM"
+   "note": "pwdf is opened (/etc/passwd, or /etc/group with gflg, which -l sets) and never read: left over from the base (4BSD), whose getname read it; the names come from getpwuid and getgrgid in pentry.",
+   "symptoms": [],
+   "deviations": [
+    {
+     "base": "the links ll and lr, -b, fixedwidth 2",
+     "ours": "links by the last letter l, x, f; -D, -o, -g; fixedwidth 1",
+     "verdict": "wega",
+     "reason": "other options; if in place of switch as in 2BSD: the switch gives other bytes"
+    }
    ]
   },
   "pdirectory": {
@@ -50,6 +57,14 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "base": "collects the subdirectories of -R",
+     "ours": "(nothing)",
+     "verdict": "wega",
+     "reason": "done in pentry"
+    }
    ]
   },
   "pem": {
@@ -60,6 +75,14 @@
    "kind": "proven",
    "callers": [
     "0x0408"
+   ],
+   "deviations": [
+    {
+     "base": "<= 9, <= 17",
+     "ours": "<= 8, <= 16",
+     "verdict": "wega",
+     "reason": "other width"
+    }
    ]
   },
   "pputchar": {
@@ -72,6 +95,14 @@
     "0x0888",
     "0x0c30",
     "0x0f10"
+   ],
+   "deviations": [
+    {
+     "base": "bflg: octal output",
+     "ours": "(nothing)",
+     "verdict": "wega",
+     "reason": "no option -b; the rest as in 2BSD"
+    }
    ]
   },
   "newline": {
@@ -144,6 +175,14 @@
    "kind": "proven",
    "callers": [
     "0x0408"
+   ],
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "Dflg ||",
+     "verdict": "wega",
+     "reason": "-D"
+    }
    ]
   },
   "gstat": {
@@ -156,6 +195,14 @@
     "0x0000",
     "0x0042",
     "0x0908"
+   ],
+   "deviations": [
+    {
+     "base": "S_IFMPB, S_IFMPC",
+     "ours": "S_IFIFO; -D",
+     "verdict": "wega",
+     "reason": "System III files; -D"
+    }
    ]
   },
   "compar": {
@@ -176,6 +223,14 @@
     "0x0000",
     "0x0042",
     "0x04b2"
+   ],
+   "deviations": [
+    {
+     "base": "getname()",
+     "ours": "getpwuid, getgrgid; the list of -R; the name by strncat",
+     "verdict": "wega",
+     "reason": "changed function"
+    }
    ]
   },
   "lsprintf": {
@@ -194,6 +249,14 @@
    "note": "name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (KNOWLEDGE.md, quirks).",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
+    }
    ]
   },
   "_align": {
@@ -202,7 +265,15 @@
    "size_orig": 92,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
+    }
+   ]
   },
   "_doprnt": {
    "file": "ls.c",
@@ -217,6 +288,21 @@
    "note": "own: integers and strings only, the output through pputchar, the flag - only; a precision > 0 prints a 0 in front. The l conversions as goto (lo, lx) and if (c == d) case D: the original compares the value of c = *fmt++ three times in a row.",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
+    },
+    {
+     "base": "(no base)",
+     "ours": "goto lo, lx; if (c == 'd') case 'D':",
+     "verdict": "suspect",
+     "bytes": "c compared three times in a row",
+     "group": "G-GOTO-LAYOUT"
+    }
    ]
   },
   "_atoip": {
@@ -227,6 +313,14 @@
    "kind": "proven",
    "callers": [
     "0x0f10"
+   ],
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
+    }
    ]
   }
  }

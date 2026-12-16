@@ -93,8 +93,8 @@ getpwent()
 #endif
 	p = pwskip(p);
 	passwd.pw_dir = p;
-#ifndef BBGETPW
 	p = pwskip(p);
+#ifndef BBGETPW
 	passwd.pw_shell = p;
  	while(*p && *p != '\n') p++;
 	*p = '\0';

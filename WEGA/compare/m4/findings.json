@@ -2,6 +2,7 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "ccv0",
  "binary": "/usr/bin/m4",
+ "base": "V7 usr/src/cmd/m4",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -35,6 +36,14 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "base": "install(\"unix\", eoa)",
+     "ours": "install(\"wega\", eoa)",
+     "verdict": "wega",
+     "reason": "the predefined name of the system"
+    }
    ]
   },
   "catchsig": {
@@ -114,6 +123,15 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "s1 = str;",
+     "ours": "st: s1 = str;",
+     "verdict": "suspect",
+     "bytes": "str loaded from its frame home at the first statement",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "install": {

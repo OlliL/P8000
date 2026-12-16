@@ -2,6 +2,7 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "ccv1r (its popt without the v1 switches); libc-v13 (libc-v10 with open 0_1)",
  "binary": "/bin/dd",
+ "base": "sys3 usr/src/cmd",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -40,6 +41,21 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "files=, chkres() behind open and creat, ioctl(ibf, 0x6300, files)",
+     "verdict": "wega",
+     "reason": "files on tape, the state of a device; another text of the message on zero counts"
+    },
+    {
+     "base": "ibc = ibs;",
+     "ours": "sync: ibc = ibs;",
+     "verdict": "suspect",
+     "bytes": "ibs to r2, where ibc stood; ours keeps ibc in r2 (both are globals, no parameter)",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "flsh": {
@@ -159,6 +175,14 @@
    "note": "name guessed; written from the code: stat of the file that failed, perror(ddname) and exit(1) when stat fails, the reserv(1) message for a character device with mode 0. ddname[] = \"dd\" is a global behind number (the data in front of the strings, as the original), not a literal.",
    "symptoms": [
     "S-DATA-STRINGS"
+   ],
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "the function and ddname[]",
+     "verdict": "wega",
+     "reason": "new function, no base; that \"dd\" is an array and no literal follows from the place in the data"
+    }
    ]
   }
  },

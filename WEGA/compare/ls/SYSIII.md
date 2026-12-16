@@ -4,6 +4,9 @@
 (columns, -C -F -R -m -x), in the form of Plexus' `cmd/plx/bls.c` ("Modified by Paul Fronberg June 1982 (SYS III)").
 Measured 2026-11-25.
 
+Base (2026-12-16, increment 171): 4BSD `cmd/ls/ucbls.c`, from which bls.c was made; where the two differ (nblock, the messages)
+WEGA has the form of 4BSD.
+
 ## Lines
 
 Lines without comments and blanks that also stand in the file.
@@ -36,4 +39,3 @@ Lines without comments and blanks that also stand in the file.
 
 - `_doprnt`, the l conversions: `if ((c = *fmt++) == 'o') goto lo; if (c == 'x') goto lx; if (c == 'd') case 'D':
   base = 10;` with the blocks of O and X in front (the original compares the value three times in a row).
-- pputchar: `if (qflg) if (c < ' ' || c >= 0177) c = '?';` (bls tests the character first).

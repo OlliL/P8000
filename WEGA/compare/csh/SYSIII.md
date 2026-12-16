@@ -1,5 +1,8 @@
 # csh against Plexus
 
+Base (2026-12-16, increment 171): 2.9BSD `ucb/oldcsh`, nearer than Plexus: sh.exp.c (`syntax` with three arguments) and sh.glob.c
+(`open(gpath, 0)`) are as there. The test of `status` in sh.sem.c is the older one of 2BSD, 3BSD and Plexus.
+
 System III has no csh. `/bin/csh` of WEGA (SCCS lines 08/10/83, crt0 08/11/83) is Plexus' `cmd/plx/csh` (the Berkeley
 csh of 2.7BSD, `csh.mk`) as WEGA changed it; its `printf.c` is not Plexus' but the small printf of WEGA's ls. Measured
 2026-11-26.

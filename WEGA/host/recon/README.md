@@ -16,6 +16,7 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `progcfg.py` | loads the program configuration |
 | `findings.py PROG` | `findings.json`: `compiler`, `measured_at`, per function `file`, `orig`, `size_orig`, `status` from strictcmp, `note` by hand, writes `FINDINGS.md`; through `oldcc.sh findings PROG` |
 | `odis.py NAME` / `odis.py LO HI` | disassemble the original code of a function (NAME: orig and size_orig in findings.json) |
+| `basecmp.py rank/diff/check/merge` | the base of our sources (increment 171): every function against the function of the same name in System III, V7, BSD, Plexus, System V; what differs; the entries of `findings.json` checked; comments and layout of the base taken over |
 | `callcmp.py OLD NEW NM` | call-trace comparison of two emulator traces (the functions of findings.json) |
 | `plzdec.py SYM ...` | decompiler of the code of plzcg (increment 170): the PLZ/SYS modules of a program from its machine code and a symbol file (`plzdec.d/plzsys.sym`: module bounds, types, names, comments); `-c` compiles each module with the original tools and compares it, relocations resolved, with the original; `-w DIR` writes the sources |
 | `../tools/plz2c.py CONFIG DIR` | PLZ/SYS modules to C99 (increment 170, step 4.6): the first version of the port of plzsys and plzcg in host/PLZ; the configurations are in `plz2c.d/`. The port is worked on by hand since, so the output is not to be copied over it |

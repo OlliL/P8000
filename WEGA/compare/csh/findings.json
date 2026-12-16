@@ -2,6 +2,7 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "/bin/ccv1",
  "binary": "/bin/csh",
+ "base": "2.9BSD usr/src/ucb/oldcsh",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -37,7 +38,15 @@
    "file": "getpwent.c",
    "orig": "0x01fc",
    "size_orig": 220,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "passwd.pw_quota = 0;",
+     "ours": "(nothing)",
+     "verdict": "wega",
+     "reason": "no such member in the pwd.h of the system"
+    }
+   ]
   },
   "getpwnam": {
    "file": "getpwnam.c",
@@ -56,25 +65,64 @@
    "orig": "0x0344",
    "size_orig": 48,
    "status": "exact",
-   "note": "printf.c of csh is the printf/_doprnt of ls (WEGA), through putchar."
+   "note": "printf.c of csh is the printf/_doprnt of ls (WEGA), through putchar.",
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
+    }
+   ]
   },
   "_align": {
    "file": "printf.c",
    "orig": "0x0374",
    "size_orig": 92,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
+    }
+   ]
   },
   "_doprnt": {
    "file": "printf.c",
    "orig": "0x03d0",
    "size_orig": 874,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
+    },
+    {
+     "base": "(no base)",
+     "ours": "goto lo, lx; if (c == 'd') case 'D':",
+     "verdict": "suspect",
+     "bytes": "as ls",
+     "group": "G-GOTO-LAYOUT"
+    }
+   ]
   },
   "_atoip": {
    "file": "printf.c",
    "orig": "0x073a",
    "size_orig": 122,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "verdict": "wega",
+     "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
+    }
+   ]
   },
   "main": {
    "file": "sh.c",
@@ -88,6 +136,21 @@
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "**av = '-' as the mark of an interactive shell",
+     "ours": "intrflg; the environment as lowercase variables; /etc/cshprofile",
+     "verdict": "wega",
+     "reason": "new functions"
+    },
+    {
+     "base": "(no base: code of WEGA)",
+     "ours": "the loop over the name with goto tst, up, z, nx",
+     "verdict": "suspect",
+     "bytes": "the order of the blocks; plain for, while, do-while, for (;;) and a nested if give another one",
+     "group": "G-GOTO-LAYOUT"
+    }
    ]
   },
   "importpath": {
@@ -106,7 +169,15 @@
    "file": "sh.c",
    "orig": "0x0d38",
    "size_orig": 440,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "jmp_buf",
+     "ours": "ret_buf",
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
   },
   "goodbye": {
    "file": "sh.c",
@@ -130,7 +201,15 @@
    "file": "sh.c",
    "orig": "0x0fd6",
    "size_orig": 494,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "jmp_buf; printprompt always",
+     "ours": "ret_buf; if (prompt)",
+     "verdict": "wega",
+     "reason": "as srcunit; prompt is a global"
+    }
+   ]
   },
   "dosource": {
    "file": "sh.c",
@@ -297,6 +376,14 @@
    "note": "WEGA: a script without a shell alias is run by the shell of its first line (#!/path, #!sh, #!csh, # alone: csh, else sh); a #!/path is copied over the string vp[0] points to (the value of $shell or the constant \"/bin/csh\"): a bug of the original, kept.",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "base": "one character read, OTHERSH",
+     "ours": "the first line read: #!/path, #!sh, #!csh",
+     "verdict": "wega",
+     "reason": "the shell of a script by its first line"
+    }
    ]
   },
   "execash": {
@@ -483,13 +570,29 @@
    "file": "sh.func.c",
    "orig": "0x3330",
    "size_orig": 64,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "execl(\"/usr/bin/login\", ...)",
+     "verdict": "wega",
+     "reason": "another place of login"
+    }
+   ]
   },
   "donewgrp": {
    "file": "sh.func.c",
    "orig": "0x3370",
    "size_orig": 82,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "islogin()",
+     "verdict": "wega",
+     "reason": "only in a login shell"
+    }
+   ]
   },
   "islogin": {
    "file": "sh.func.c",
@@ -532,7 +635,15 @@
    "file": "sh.func.c",
    "orig": "0x3552",
    "size_orig": 2,
-   "note": "WEGA: the empty builtin of the name ESC B (guessed function name)."
+   "note": "WEGA: the empty builtin of the name ESC B (guessed function name).",
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "doesc()",
+     "verdict": "wega",
+     "reason": "the empty builtin of the name ESC B"
+    }
+   ]
   },
   "dobreak": {
    "file": "sh.func.c",
@@ -544,7 +655,15 @@
    "file": "sh.func.c",
    "orig": "0x3568",
    "size_orig": 112,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "ignoreexit",
+     "verdict": "wega",
+     "reason": "new variable"
+    }
+   ]
   },
   "doforeach": {
    "file": "sh.func.c",
@@ -608,6 +727,14 @@
    "note": "WEGA: the cases if( and while( (ZIF2, ZWHILE2: unreadc of the \"(\" then as if and while); the switch value in a local i.",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "base": "switch (srchx(aword))",
+     "ours": "switch (i = srchx(aword)), ZIF2, ZWHILE2",
+     "verdict": "wega",
+     "reason": "the words \"if(\" and \"while(\"; without i the frame is smaller"
+    }
    ]
   },
   "getword": {
@@ -615,7 +742,15 @@
    "orig": "0x3ae2",
    "size_orig": 308,
    "status": "exact",
-   "note": "WEGA: ( and ) end a word and are skipped."
+   "note": "WEGA: ( and ) end a word and are skipped.",
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "( and ) end a word",
+     "verdict": "wega",
+     "reason": "as search"
+    }
+   ]
   },
   "toend": {
    "file": "sh.func.c",
@@ -649,6 +784,14 @@
    "note": "WEGA: -n and the escapes \\b \\c \\f \\n \\r \\t \\\\ \\0nnn (also behind ESC); an escape suppresses the blank after the word; flush at the end. The local x is never used (its frame word is in the original).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "-n and the escapes; the unused local x",
+     "verdict": "wega",
+     "reason": "new functions; x belongs to the frame"
+    }
    ]
   },
   "dosetenv": {
@@ -667,14 +810,16 @@
    "status": "exact",
    "file": "sh.func.c",
    "orig": "0x3f80",
-   "size_orig": 32
+   "size_orig": 32,
+   "base": "4BSD usr/src/cmd/csh"
   },
   "unsetenv": {
    "status": "exact",
    "file": "sh.func.c",
    "orig": "0x3fa0",
    "size_orig": 106,
-   "note": "4.1BSD csh, as in WEGA."
+   "note": "4.1BSD csh, as in WEGA.",
+   "base": "4BSD usr/src/cmd/csh"
   },
   "doumask": {
    "file": "sh.func.c",
@@ -686,7 +831,15 @@
    "file": "sh.glob.c",
    "orig": "0x408e",
    "size_orig": 174,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "agargv[GAVSIZ]",
+     "ours": "agargv[GAVSIZ + 1]",
+     "verdict": "wega",
+     "reason": "one more, as dobackp: the frame says so"
+    }
+   ]
   },
   "ginit": {
    "file": "sh.glob.c",
@@ -800,7 +953,15 @@
    "file": "sh.glob.c",
    "orig": "0x4b02",
    "size_orig": 212,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "apargv[GAVSIZ + 2]",
+     "ours": "apargv[GAVSIZ + 3]",
+     "verdict": "wega",
+     "reason": "as glob"
+    }
+   ]
   },
   "backeval": {
    "file": "sh.glob.c",
@@ -1196,7 +1357,15 @@
    "file": "sh.parse.c",
    "orig": "0x69b4",
    "size_orig": 122,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "jmp_buf",
+     "ours": "ret_buf",
+     "verdict": "wega",
+     "reason": "as srcunit"
+    }
+   ]
   },
   "asyntax": {
    "file": "sh.parse.c",
@@ -1281,7 +1450,15 @@
    "orig": "0x74de",
    "size_orig": 132,
    "status": "exact",
-   "note": "WEGA: \" real-time,\" or \"\" behind the time (time -v); printf(\"\") kept."
+   "note": "WEGA: \" real-time,\" or \"\" behind the time (time -v); printf(\"\") kept.",
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "\" real-time,\"",
+     "verdict": "wega",
+     "reason": "time -v"
+    }
+   ]
   },
   "p2dig": {
    "file": "sh.print.c",
@@ -1323,6 +1500,21 @@
    "symptoms": [
     "S-POPT-MOVE",
     "S-IF-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "base": "nice: any(cp[0], \"+-\"), nice(4)",
+     "ours": "source with a redirection is an error; nice: \"-\" then a digit or sign, nice(7)",
+     "verdict": "wega",
+     "reason": "changed function"
+    },
+    {
+     "base": "if (any(cp[0], \"-\") && (digit(*++cp) || any(cp[0], \"+-\"))) ...; else ...;",
+     "ours": "if (!any ..) s: ... else if (digit ..) n: ... else goto",
+     "verdict": "suspect",
+     "bytes": "the order of the blocks: inc and the digit test stand behind the next statement",
+     "group": "G-GOTO-LAYOUT"
+    }
    ]
   },
   "doio": {
@@ -1335,7 +1527,15 @@
    "file": "sh.sem.c",
    "orig": "0x7d9a",
    "size_orig": 118,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "error(\"No more processes\")",
+     "ours": "a message, await(), error(\"\")",
+     "verdict": "wega",
+     "reason": "waits for the children"
+    }
+   ]
   },
   "mypipe": {
    "file": "sh.sem.c",
@@ -1522,7 +1722,15 @@
    "orig": "0x880e",
    "size_orig": 110,
    "status": "exact",
-   "note": "WEGA: every directory gets a \":\" behind it, also the last (a trailing colon in PATH)."
+   "note": "WEGA: every directory gets a \":\" behind it, also the last (a trailing colon in PATH).",
+   "deviations": [
+    {
+     "base": "\":\" between the directories",
+     "ours": "\":\" behind every directory",
+     "verdict": "wega",
+     "reason": "changed function"
+    }
+   ]
   },
   "secs": {
    "file": "sh.wait.c",
@@ -1540,7 +1748,15 @@
    "file": "sh.wait.c",
    "orig": "0x88ac",
    "size_orig": 198,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "the option -v",
+     "verdict": "wega",
+     "reason": "time -v"
+    }
+   ]
   },
   "donice": {
    "file": "sh.wait.c",
@@ -1548,10 +1764,25 @@
    "size_orig": 108,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: nice 7 without argument; only -N (digit or sign after the -). Source form: if (*v == 0 && digit(*cp)) { n: nice(getn(cp)); return (1); } if (*v == 0 && any(cp[0], \"+-\")) goto n; (the loop inversion of popt then puts the digit test behind the jump of nice(7), as the original).",
+   "note": "WEGA: nice 7 without argument; only -N (digit or sign after the -). Source form: if (*v == 0 && digit(*cp)) { n: nice(getn(cp)); return (1); } if (*v == 0 && any(cp[0], \"+-\")) goto n; (the loop inversion of popt then puts the digit test behind the jump of nice(7), as the original). The plain condition (*v == 0 && digit(*cp) || *v == 0 && any(cp[0], \"+-\")) gives the same code but for the order of the blocks (2026-12-16).",
    "symptoms": [
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "base": "any(cp[0], \"+-\"), nice(4)",
+     "ours": "\"-\" then a digit or sign, nice(7)",
+     "verdict": "wega",
+     "reason": "changed function"
+    },
+    {
+     "base": "if (*v == 0 && digit(*cp) || *v == 0 && any(cp[0], \"+-\")) { ... }",
+     "ours": "the second test with goto n",
+     "verdict": "suspect",
+     "bytes": "the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original",
+     "group": "G-GOTO-LAYOUT"
+    }
    ]
   },
   "pwait": {
@@ -1565,7 +1796,15 @@
    "orig": "0x8bea",
    "size_orig": 182,
    "status": "exact",
-   "note": "WEGA: the long words with time -v; the percentage as 5 * secs / (3 * sec) (100/60 reduced in the source)."
+   "note": "WEGA: the long words with time -v; the percentage as 5 * secs / (3 * sec) (100/60 reduced in the source).",
+   "deviations": [
+    {
+     "base": "-",
+     "ours": "the long words; 5 * x / 3",
+     "verdict": "wega",
+     "reason": "time -v"
+    }
+   ]
   },
   "endwait": {
    "file": "sh.wait.c",
