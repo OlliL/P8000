@@ -383,7 +383,7 @@ Remedy:
   3. `c1 &= 0377` on a char loads and stores it back (bcmp); a char compared with 0x80 is a byte compare with -128 (file).
   4. `tcc; extsb r2` for the value of a compare of a char: every old compiler does it (OLD_D8L), not the shipped cc (there `(char)(a == b)`); `(char)n + '0'` narrows
      before the add (popt findbyte).
-  5. A compare signed in the original where the type is unsigned: `(long)` casts (df alloc against `daddr_t`).
+  5. A compare signed in the original where the type is unsigned: an older header: daddr_t is a long in the sys/param.h up to 04/83 (`src/head/oldv7/sys`; df, icheck).
   6. `(char)f(x) == 'c'` gives `cpb`; `x >> 8` on an int gives `ldb rl,rh; extsb` (an additional `(int)(char)` gives a
      second `extsb`, dqueuer backmgr); `putc((int)*str++, f)` gives `extsb
      r6; ld r7,r6`; `if ((c = *str++) < '0' || c > '9')` keeps c in rl3 (doprnt).
@@ -391,9 +391,9 @@ Remedy:
      extension), a plain int `exts` (sld).
   8. PLZ/SYS: a constant times a BYTE variable: `16 * b` gives `ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6`, `b * 16`
      gives `sllb`, `WORD b * WORD (BYTE 16)` gives `ld r6,#%0010`, `BYTE 16 * b` loads the constant first (as oseek).
-Examples (25, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
-  asmimm, cas putbits, df alloc, file english, gopt aliasm, icheck check, icheck chk, icheck duped, icheck makefree,
-  more checkf, more readch, od cput, ps within, setlp number, sld setupout, units get, whois oldname, whois gmatch
+Examples (20, generated): adb within, bcmp main, cas opoff, cas opsub, cas opadd, cas ohdrinit, cas asmfield, cas
+  asmimm, cas putbits, file english, gopt aliasm, more checkf, more readch, od cput, ps within, setlp number, sld
+  setupout, units get, whois oldname, whois gmatch
 
 ### S-EXPR-BIT  `bit` against `and; test`, and other test forms
 Keywords: bit, and, test, tcc, testl, comparison, != 0, == 0, mask, flag test, cp, compare as statement, testb, addl,

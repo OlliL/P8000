@@ -25,14 +25,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/fsck.c` | `V7M src/cmd/fsck.c` | dostate (`sys3 usr/src/cmd/fsck.c`), dolncnt (`sys3 usr/src/cmd/fsck.c`) |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| setup | (ino_t) casts | (daddr_t) | a long compare | G-HEADER-TYPE |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |

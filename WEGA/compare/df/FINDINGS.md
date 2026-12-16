@@ -14,7 +14,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | as System III, with the table of getnmount (M, Mp, nmount: names guessed) instead of M[NMOUNT] and the division of the read count. |
 | printit | 0x021e | WEGA: no ustat; the free blocks counted with alloc in both branches, sync first. |
-| alloc | 0x0320 | WEGA: (long)b >= (long)sblock.s_fsize (not under SHIPPED): the original compares signed, daddr_t of the sys/param.h of WEGA is unsigned long; an older param.h with long is likely (a guess), the cast gives the bytes. |
 | getnmount | 0x042e | name guessed (no symbols); written from the code: nlist("/wega") of _Nmount, read from /dev/kmem, calloc of the table; the test after calloc is mp == 0 (the parameter, not *mp: a bug of the original, kept). |
 
 ## Differences from the base

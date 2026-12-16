@@ -269,13 +269,6 @@
     {
      "verdict": "wega",
      "reason": "-f: the messages also into /tmp/fsck.err"
-    },
-    {
-     "base": "(ino_t) casts",
-     "ours": "(daddr_t)",
-     "verdict": "suspect",
-     "bytes": "a long compare",
-     "group": "G-HEADER-TYPE"
     }
    ]
   },

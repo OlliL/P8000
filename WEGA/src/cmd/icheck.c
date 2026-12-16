@@ -206,7 +206,7 @@ char *file;
 #endif
 	if(!dflg) {
 		n = 0;
-		for(d=sblock.s_isize; (long)d<(long)sblock.s_fsize; d++)
+		for(d=sblock.s_isize; d<sblock.s_fsize; d++)
 			if(!duped(d)) {
 				if(mflg)
 					printf("%ld missing\n", d);
@@ -294,12 +294,12 @@ register struct dinode *ip;
 }
 
 chk(bno, s)
-long bno;
+daddr_t bno;
 char *s;
 {
 	register n;
 
-	if (bno<sblock.s_isize || bno>=(long)sblock.s_fsize) {
+	if (bno<sblock.s_isize || bno>=sblock.s_fsize) {
 		printf("%ld bad; inode=%u, class=%s\n", bno, ino, s);
 		return(1);
 	}
@@ -316,7 +316,7 @@ char *s;
 duped(bno)
 daddr_t bno;
 {
-	long d;
+	daddr_t d;
 	register m, n;
 
 	if(dflg)
@@ -422,7 +422,7 @@ makefree()
 	char flg[MAXFN];
 	int adr[MAXFN];
 	register i, j;
-	long f, d;
+	daddr_t f, d;
 	int m, n;
 
 	n = sblock.s_n;
@@ -464,7 +464,7 @@ makefree()
 	for(; d > 0; d -= sblock.s_n)
 	for(i=0; i<sblock.s_n; i++) {
 		f = d - adr[i];
-		if(f < (long)sblock.s_fsize && f >= sblock.s_isize)
+		if(f < sblock.s_fsize && f >= sblock.s_isize)
 			if(!duped(f))
 				bfree(f);
 	}

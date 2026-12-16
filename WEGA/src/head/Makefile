@@ -1,5 +1,5 @@
 # head: the headers of the WEGA root (usr/include, usr/include/sys, usr/include/local), as they are, mode 444 as the
-# originals. oldv7, oldcptr and oldnfile40 are the headers of the old compilers (the stdio.h of their time ...): they are
+# originals. oldv7, oldcptr and oldnfile40 are the headers of the old compilers (the stdio.h and sys/param.h of their time ...): they are
 # used by the builds of src only and not installed.
 #
 #   make install PREFIX=dir    install below dir/usr/include

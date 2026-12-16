@@ -33,8 +33,6 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-GOTO-LAYOUT (5) | `ccv0p` | 2 | cc/codgen/reader3.c cbranch; cc/cparse/pftn1.c defid |
 |  | `ccv1` | 2 | csh/sh.c main; ls.c _doprnt |
 |  | `ccvm` | 1 | make/files.c lookarch |
-| G-HEADER-TYPE (5) | `ccv1` | 4 | icheck.c check, chk, duped, makefree |
-|  | `ccvm` | 1 | fsck.c setup |
 | G-REG-KNOWN (3) | `ccv0` | 1 | text/troff.d/t6.c getcw |
 |  | `ccv1p` | 1 | lint/lint.c lprt |
 |  | `ccv1r` | 1 | dd.c main |
@@ -55,7 +53,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 11, `ccvm` 4, `cc` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1; together 51.
+By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 7, `cc` 3, `ccvm` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1; together 46.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -94,13 +92,6 @@ Problem: the original negates and then adds the constant 0 (`neg r2; add r2,#0`)
 Measured (2026-12-16): the pair `neg; add #0` stands in the whole WEGA root only at these two places; `OLD_D23` in v0 (a zero addend stays) changes
 nothing, and the other functions of v0 negate with `neg` alone. A change of WEGA (`0 - VERT`) is as likely as a rule.
 Functions: eqn bshiftb, shift2 (v0).
-
-## G-HEADER-TYPE  a type of the headers the program was built with
-
-Where: 1.2. Status: open; no question of the compiler (a guess): the headers.
-Problem: V7 and System III declare with `daddr_t`, the original compares and divides signed; in the headers we build with daddr_t is
-unsigned. Our form: `long` and casts. Functions: icheck check, chk, duped, makefree (v1); fsck setup (vm, `ino_t`). To try: the source of the
-base with a signed daddr_t in `head/oldv7`.
 
 ## G-DECL-ORDER  a declaration at another place
 

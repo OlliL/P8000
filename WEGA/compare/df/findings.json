@@ -70,10 +70,6 @@
    "kind": "proven",
    "callers": [
     "0x021e"
-   ],
-   "note": "WEGA: (long)b >= (long)sblock.s_fsize (not under SHIPPED): the original compares signed, daddr_t of the sys/param.h of WEGA is unsigned long; an older param.h with long is likely (a guess), the cast gives the bytes.",
-   "symptoms": [
-    "S-EXPR-BYTE"
    ]
   },
   "bread": {

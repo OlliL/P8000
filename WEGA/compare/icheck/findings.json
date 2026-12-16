@@ -46,19 +46,6 @@
    "callers": [
     "0x0000",
     "0x0042"
-   ],
-   "note": "`(long)d < (long)sblock.s_fsize`: the signed compare of the original, as chk.",
-   "symptoms": [
-    "S-EXPR-BYTE"
-   ],
-   "deviations": [
-    {
-     "base": "d < sblock.s_fsize",
-     "ours": "(long)d < (long)sblock.s_fsize",
-     "verdict": "suspect",
-     "bytes": "a signed compare; daddr_t is unsigned in the header of the build",
-     "group": "G-HEADER-TYPE"
-    }
    ]
   },
   "pass1": {
@@ -87,19 +74,6 @@
    "callers": [
     "0x0106",
     "0x03ba"
-   ],
-   "note": "`long bno` and `(long)sblock.s_fsize`: the original compares signed, daddr_t of the sys/param.h of WEGA is unsigned long (as df alloc).",
-   "symptoms": [
-    "S-EXPR-BYTE"
-   ],
-   "deviations": [
-    {
-     "base": "daddr_t bno; bno >= sblock.s_fsize",
-     "ours": "long bno; (long)sblock.s_fsize",
-     "verdict": "suspect",
-     "bytes": "signed",
-     "group": "G-HEADER-TYPE"
-    }
    ]
   },
   "duped": {
@@ -112,19 +86,6 @@
     "0x0106",
     "0x0620",
     "0x0938"
-   ],
-   "note": "`long d` (daddr_t of V7): the signed / and % of the original.",
-   "symptoms": [
-    "S-EXPR-BYTE"
-   ],
-   "deviations": [
-    {
-     "base": "daddr_t d",
-     "ours": "long d",
-     "verdict": "suspect",
-     "bytes": "signed / and %",
-     "group": "G-HEADER-TYPE"
-    }
    ]
   },
   "alloc": {
@@ -178,19 +139,6 @@
    "kind": "proven",
    "callers": [
     "0x0106"
-   ],
-   "note": "`long f, d` and `(long)sblock.s_fsize`: signed compares and %, as chk.",
-   "symptoms": [
-    "S-EXPR-BYTE"
-   ],
-   "deviations": [
-    {
-     "base": "daddr_t f, d; sblock.s_fsize",
-     "ours": "long f, d; (long)sblock.s_fsize",
-     "verdict": "suspect",
-     "bytes": "signed",
-     "group": "G-HEADER-TYPE"
-    }
    ]
   }
  }

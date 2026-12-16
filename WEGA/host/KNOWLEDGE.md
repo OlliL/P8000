@@ -2034,6 +2034,7 @@ with the original member: `.s` with `/bin/as` (PLZ/ASM; `-u`, `-f` tried), `.s` 
 - The archive as a whole is byte-identical too (2026-11-05, `arhdr.s`, `mkar.sh`). Result: 175 of the 179 members identical (`/lib/libc.a` holds 179 objects and `Library.SC`); the 4 others are kept as cas sources in
   the compiler vl (a little older than the shipped cc; `host/OLDCC.md`, "vl: the compiler of libc.a and slibc.a"); since
   2026-11-15 every C member of libc.a and slibc.a is built from C by vl.
+- `daddr_t` of `sys/param.h`: `long` up to 04/83 (icheck 03/11/83 and df 04/23/83 compare and divide signed), `unsigned long` from 08/83 (the kernel, 08/27/83: badblock, bmap, namei, ulimit; fsck 11/18/83). `sys/types.h` has `long` to this day. Every other C source with `sys/param.h` compiles the same with both (2026-12-16). The old one: `src/head/oldv7/sys/param.h`.
 - `printf` needs the stdio.h of `src/head/oldv7` with the shipped cc: `char *_ptr`, so `extsb` behind putc. check.sh tries it.
 - Source forms that gave these members (2026-11-04):
   - Arguments come in registers: printf and scanf copy them into a local array `regs[5]` and hand it over beside the address of the first
