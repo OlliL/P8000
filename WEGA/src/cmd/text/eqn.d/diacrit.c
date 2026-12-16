@@ -9,7 +9,7 @@ diacrit(p1, type) int p1, type; {
 	t = oalloc();
 	effps = EFFPS(ps);
 	nrwid(p1, effps, p1);
-	printf(".nr 10 %du\n", VERT(max(eht[p1]-ebase[p1 & 0177777]-6*ps,0)));	/* vertical shift if high */
+	printf(".nr 10 %du\n", VERT(max(eht[p1]-ebase[p1]-6*ps,0)));	/* vertical shift if high */
 	printf(".if \\n(ct>1 .nr 10 \\n(10+\\s%d.25m\\s0\n", effps);
 	printf(".nr %d \\s%d.1m\\s0\n", t, effps);	/* horiz shift if high */
 	printf(".if \\n(ct>1 .nr %d \\s%d.15m\\s0\n", t, effps);

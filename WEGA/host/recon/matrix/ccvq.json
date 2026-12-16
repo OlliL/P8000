@@ -1,63 +1,63 @@
 {
- "commit": "4d3f892f",
+ "commit": "94dc332e",
  "defined_not_used": [],
  "modules": {
   "src/cmd/queuer/acfdigest.o": {
-   "OLD_D68": {}
+   "OLD_D65": {}
   },
   "src/cmd/queuer/backmgr.o": {
-   "OLD_D68": {
+   "OLD_D65": {
     "_backmgr": 88
    }
   },
   "src/cmd/queuer/dqueuer.o": {
-   "OLD_D68": {
+   "OLD_D65": {
     "_dispatch": 22
    }
   },
   "src/cmd/queuer/icom.o": {
-   "OLD_D68": {
+   "OLD_D65": {
     "_setstat": 15
    }
   },
   "src/cmd/queuer/misc.o": {
-   "OLD_D68": {}
+   "OLD_D65": {}
   },
   "src/cmd/queuer/nq.o": {
-   "OLD_D68": {}
+   "OLD_D65": {}
   },
   "src/cmd/queuer/qparse.o": {
-   "OLD_D68": {}
+   "OLD_D65": {}
   },
   "src/cmd/queuer/summary.o": {
-   "OLD_D68": {
+   "OLD_D65": {
     "_summary": 11
    }
   },
   "src/cmd/queuer/xq.o": {
-   "OLD_D68": {
+   "OLD_D65": {
     "_main": 37
    }
   },
   "src/cmd/queuer/xqmod/acfdigest.o": {
-   "OLD_D68": {}
+   "OLD_D65": {}
   },
   "src/cmd/queuer/xqmod/icom.o": {
-   "OLD_D68": {
+   "OLD_D65": {
     "_setstat": 15
    }
   },
   "src/cmd/queuer/xqmod/misc.o": {
-   "OLD_D68": {}
+   "OLD_D65": {}
   },
   "src/cmd/queuer/xqmod/summary.o": {
-   "OLD_D68": {
+   "OLD_D65": {
     "_summary": 11
    }
   }
  },
  "switches": {
-  "OLD_D68": {
+  "OLD_D65": {
    "builds": [
     "src/cmd/cc/codgen/build/nonsegvq"
    ],
@@ -66,7 +66,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "eae2ae35d6a752c34a25b865a7cb098c4572512f"
+   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
   }
  },
  "version": "ccvq"

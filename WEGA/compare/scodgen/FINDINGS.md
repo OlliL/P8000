@@ -20,7 +20,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | readsyms | 0x1b32 | One unused word in the frame. |
 | readtab | 0x1bfe | Left: ld r5,2(r15) for (int)n behind the test of n, ours from r5 (step 6). |
 | readnums | 0x1c3a | Odd form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs. |
-| readmems | 0x1cdc | Odd form: an unreferenced label in front of the first test: the old compiler forgets the parameter at a label no jump has named, which gives the test in the frame. What the authors wrote there is not known. |
 | sortsyms | 0x1e90 | Exact with rweight { 3, 4, 2, 3, ... } of v0 and OLD_D2G: an idle r0 does not win a tie of weight. |
 | mapnm | 0x208e | Exact with rweight { 3, 4, 2, 3, ... } of v0. |
 | eread | 0x244e | Odd form: op is reused for its type class; if (op == 0x73) erflag = 1 can never hold (quirk table); three unused register variables. |
@@ -53,7 +52,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | allocreg | 0x6eda | Form: if / else if / else, no goto. |
 | freereg | 0x6ff6 | Odd form: the found code inside the first loop, the second loop tests at the top with a return inside. |
 | usable | 0x7114 | (rv >> 8) - 1 + 1 keeps add r2,#0: cparse folds it to x + 0 and the optim of codgen v0p does not take a zero away (OLD_D23). |
-| rwprint | 0x72b0 | Odd form: an unreferenced label in front of the first test, as readmems. |
 | reclaim | 0x733e | Odd form: done in front of the code for a register result, reached by goto from behind it. |
 | newnode | 0x78b8 | m->reg = n->reg = n->reg * 2 in case 2 and 6: the tail is merged behind the first load, as in the original. |
 | rsinsert | 0x7928 | Exact with OLD_D3J forgetting all jump records at a label no jump has named (d3klabel); one witness, taken on the owner's word. No else return: with another mode a and b are not set (quirk table). |
@@ -93,14 +91,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/cc/codgen/match3.c` | `sys3 usr/src/cmd/cc/pcc/mip/match.c` |  |
 | `src/cmd/cc/codgen/optim3.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
 | `src/cmd/cc/codgen/regs3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| rwprint | `the first test` | `top: in front of it` | the parameter tested in its frame home | G-PARAM-HOME |
 
 ### Changed by WEGA (or by ZEUS before it)
 

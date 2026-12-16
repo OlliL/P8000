@@ -1,6 +1,6 @@
 # queuer: the files of the spooler queue in /usr/spool/queuer (the files of the WEGA root; no source in System III, Plexus or 4.4BSD):
 # config (the configuration of dqueuer) and logfile (empty), and the program dqueuer (etc/dqueuer: no source known,
-# written from the binary, 2.x 09/12/83; ccvq: the shipped passes with the codgen of OLD_D68, libc-v12; byte-identical) and xq
+# written from the binary, 2.x 09/12/83; ccvq: the shipped passes with the codgen of OLD_D65, libc-v12; byte-identical) and xq
 # (usr/bin/xq: xq.c 2.1 11/18/83, no source known, written from the binary; ccvq, split I/D, the shipped libc (-lc of the
 # guest); the modules acfdigest, summary, icom, misc as dqueuer's, with the stamps of their get of 11/18/83 (-DNQXQ, objects
 # in xqmod/)) and nq (usr/bin/nq, its hard link usr/bin/lpr: nq.c 2.6 11/18/83, no source known, written from the binary;

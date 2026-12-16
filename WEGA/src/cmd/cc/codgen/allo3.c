@@ -768,7 +768,6 @@ rwprint(rw)
 		0,
 	};
 
-top:
 	if (rw == RNULL) {
 		printf("RNULL");
 		return;

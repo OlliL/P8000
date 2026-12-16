@@ -117,20 +117,6 @@
     "0x0cb2",
     "0x0dcc",
     "0x0e88"
-   ],
-   "note": "odd form: an unreferenced label st: in front of the first statement (s1 = str): ccv0 reads str from its frame home there (OLD_D3K), as the original (`ld r1,%0000(r15)`); `if (0) str = 0;` in front gives it too; char str[], a cast, the blank line do not. As whatis, col emit (2026-12-08).",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "s1 = str;",
-     "ours": "st: s1 = str;",
-     "verdict": "suspect",
-     "bytes": "str loaded from its frame home at the first statement",
-     "group": "G-STATIC-LOCAL"
-    }
    ]
   },
   "install": {

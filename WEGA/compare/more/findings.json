@@ -452,12 +452,7 @@
    "size_orig": 558,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "braslist[i & 0177777]: the original computes braelist[i] - braslist[i]; written plainly every compiler folds the difference to 0 (codgen optim x - x, treeeq compares the array names by value only: KNOWLEDGE.md quirks /bin/cc); the mask changes the tree and codgen drops it.",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-QUIRK"
-   ]
+   "callers": []
   },
   "backref": {
    "file": "regex.c",
@@ -477,16 +472,7 @@
   },
   "advance": {
    "file": "regex.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "braelist[i] - braslist[i]",
-     "ours": "the index masked by & 0177777",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "status": "exact"
   }
  }
 }

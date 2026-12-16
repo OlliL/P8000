@@ -19,6 +19,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | rmove | 0x13ba | Left: three jp in the original where ours has jr: the old cas, D17, as in popt. |
 | toofar | 0x2230 | n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open. |
 | adrlen | 0x2388 | The loop over the operand only with SPOPT; a blank advances s, not p (as in popt). |
+| findbyte | 0x261c | hi and lo, and the patterns of findword, findlong and regprefix, are static in front of the function, not in it: with a static local ccv0p would load n from its frame home (OLD_D3SL), the original does not. |
 | findcopy | 0x2728 | An unused local word behind r (frame 8); a guess. |
 | dest | 0x2a5a | Dead code of the original: the second test sub == 0 in the EXTS case (quirks table). |
 | movedat | 0x302c | Quirk: *prev = 0 through a pointer not set and hd not cleared (quirk table). The subops by a switch. |

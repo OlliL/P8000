@@ -97,11 +97,7 @@
    "size_orig": 424,
    "status": "exact",
    "callers": [],
-   "note": "Dead code in lp (nobody calls it; lp_ban and text print /etc/sitefile on the title page). An unreferenced label `top:` in front of the first statement (odd form, under #ifdef V25): ccv0p forgets the parameters there (OLD_D3K) and loads s from its frame home as the original does; without it ours takes the register (3 attempts of plain forms first). With an empty /etc/sitefile (or none) len is 0 and `120 / len` divides by zero (the emulator gives 0: four empty lines).",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ]
+   "note": "Dead code in lp (nobody calls it; lp_ban and text print /etc/sitefile on the title page). With an empty /etc/sitefile (or none) len is 0 and `120 / len` divides by zero (the emulator gives 0: four empty lines)."
   },
   "quit": {
    "file": "backend.c",

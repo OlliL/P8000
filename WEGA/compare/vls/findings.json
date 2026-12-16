@@ -80,21 +80,10 @@
    "callers": [
     "0x026e"
    ],
-   "note": "an unreferenced label (open:) in front of the fopen: the original loads dir from its frame word",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the width of the names; messages on the screen"
-    },
-    {
-     "base": "the fopen as the first statement",
-     "ours": "open: in front of it",
-     "verdict": "suspect",
-     "bytes": "dir loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
     }
    ]
   },
@@ -146,21 +135,10 @@
    "callers": [
     "0x030c"
    ],
-   "note": "an unreferenced label (start:) in front of fp = dir: the original loads dir from its frame word",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "a / only where none stands"
-    },
-    {
-     "base": "dp = dfile; fp = dir;",
-     "ours": "start: in front of fp = dir",
-     "verdict": "suspect",
-     "bytes": "dir loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
     }
    ]
   },

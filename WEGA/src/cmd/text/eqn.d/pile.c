@@ -55,7 +55,7 @@ lpile(type, p1, p2) int type, p1, p2; {
 		continue;
 		}
 	}
-	printf("\\v'%du'\\h'%du*\\n(%du'\n", eht[yyval]-ebase[yyval & 0177777]+gap, 
+	printf("\\v'%du'\\h'%du*\\n(%du'\n", eht[yyval]-ebase[yyval]+gap, 
 		type!='R' ? 1 : 0, yyval);
 	for( i=p1; i<p2; i++ )
 		ofree(lp[i]);

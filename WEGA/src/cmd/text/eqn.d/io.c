@@ -106,7 +106,7 @@ putout(p1) int p1; {
 	eqnht = eht[p1];
 	printf(".ds %d \\x'0'", p1);
 	/* suppposed to leave room for a subscript or superscript */
-	before = eht[p1] - ebase[p1 & 0177777] - VERT((ps*6*12)/10);
+	before = eht[p1] - ebase[p1] - VERT((ps*6*12)/10);
 	if (before > 0)
 		printf("\\x'0-%du'", before);
 	printf("\\f%c\\s%d\\*(%d%s\\s\\n(99\\f\\n(98",
@@ -146,7 +146,6 @@ setfile(argc, argv) int argc; char *argv[]; {
 	static char *nullstr = "-";
 
 	svargc = --argc;
-sv:
 	svargv = argv;
 	while (svargc > 0 && svargv[1][0] == '-') {
 		switch (svargv[1][1]) {

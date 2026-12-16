@@ -156,20 +156,9 @@
     "0x0464",
     "0x1512"
    ],
-   "note": "the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static); besides `chmod(ttyp,mode & ~022)`: the original copies mode into r6 and masks there (ld r6,r2; and r6,#), ccv0 masks in r2 and copies. A codgen question (owner).",
+   "note": "`chmod(ttyp,mode & ~022)`: the original copies mode into r6 and masks there (ld r6,r2; and r6,#), ccv0 masks in r2 and copies. A codgen question (owner).",
    "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM",
     "S-REG-SCRATCH"
-   ],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
-    }
    ]
   },
   "prstrfl": {
@@ -968,12 +957,7 @@
    "size_orig": 142,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the label st: in front of `if(p)q = p;` (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static)",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ]
+   "callers": []
   },
   "casepm": {
    "file": "n3.c",
@@ -1033,20 +1017,6 @@
    "kind": "proven",
    "callers": [
     "0x53d8"
-   ],
-   "note": "the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static)",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
-    }
    ]
   },
   "fnumb": {
@@ -2662,20 +2632,6 @@
    "kind": "proven",
    "callers": [
     "0x0754"
-   ],
-   "note": "the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static)",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
-    }
    ]
   },
   "ptinit": {
@@ -2772,16 +2728,7 @@
   },
   "(n3.c)": {
    "file": "n3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "hseg: the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
-    }
-   ]
+   "status": "exact"
   },
   "(n4.c)": {
    "file": "n4.c",

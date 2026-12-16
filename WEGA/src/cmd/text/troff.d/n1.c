@@ -411,7 +411,6 @@ int f;
 {
 	static int mode;
 
-st:
 	if(!f){
 		stat(ttyp,cbuf);
 		mode = ((struct stat *)(cbuf))->st_mode;

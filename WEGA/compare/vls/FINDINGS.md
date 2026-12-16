@@ -12,9 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| readdir | 0x030c | an unreferenced label (open:) in front of the fopen: the original loads dir from its frame word |
 | pentry | 0x0512 | buf[0] = '\0' and strncat (not strncpy as ucbls.c): the libc part has strncat behind strcat |
-| makename | 0x05b4 | an unreferenced label (start:) in front of fp = dir: the original loads dir from its frame word |
 | command | 0x0a14 | the code of the new directory after the switch: RIGHT and LEFT break, the other cases return; if (ep == NULL) return (codemove puts the rest behind the cases); returns a value only for the colon |
 | getwd | 0x0de6 | the copy of the struct argument dir for cat(name, dir) takes r1: OLD_D66 of v0 not for a destination without offset (the top of the stack), 2026-12-08 |
 | wsavescrn | 0x16ce | libscreen-v1: the copy of the window takes r6 for scrn->_y[i]; exact by OLD_D2WS (v0), see compare/vnews/findings.json |
@@ -26,15 +24,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/screen/vls.c` | `2BSD src/ls.c` | getwd (`4BSD usr/src/lib/libjobs/getwd.c`), cat (`2BSD src/net/sub.c`) |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| readdir | `the fopen as the first statement` | `open: in front of it` | dir loaded from its frame home | G-STATIC-LOCAL |
-| makename | `dp = dfile; fp = dir;` | `start: in front of fp = dir` | dir loaded from its frame home | G-STATIC-LOCAL |
 
 ### Changed by WEGA (or by ZEUS before it)
 

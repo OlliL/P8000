@@ -201,12 +201,7 @@
    "file": "rdr3.c",
    "orig": "0x1cdc",
    "size_orig": 436,
-   "note": "Odd form: an unreferenced label in front of the first test: the old compiler forgets the parameter at a label no jump has named, which gives the test in the frame. What the authors wrote there is not known.",
-   "status": "exact",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ]
+   "status": "exact"
   },
   "sortsyms": {
    "file": "rdr3.c",
@@ -963,23 +958,11 @@
    "file": "allo3.c",
    "orig": "0x72b0",
    "size_orig": 142,
-   "note": "Odd form: an unreferenced label in front of the first test, as readmems.",
    "status": "exact",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "the first test",
-     "ours": "top: in front of it",
-     "verdict": "suspect",
-     "bytes": "the parameter tested in its frame home",
-     "group": "G-PARAM-HOME"
     }
    ]
   },

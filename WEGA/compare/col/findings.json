@@ -73,19 +73,6 @@
    "callers": [
     "0x0000",
     "0x0042"
-   ],
-   "note": "unreferenced label st: in front of the first statement: ccv0 reads s from its frame home there (OLD_D3K), as the original",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
-   "deviations": [
-    {
-     "base": "the first statement",
-     "ours": "st: in front of it",
-     "verdict": "suspect",
-     "bytes": "s loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
-    }
    ]
   },
   "incr": {

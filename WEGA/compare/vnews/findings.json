@@ -98,21 +98,10 @@
    "callers": [
     "0x06d6"
    ],
-   "note": "an unreferenced label (again:) in front of if (f == NULL): the original tests f from its frame word (test %0000(r15)), without the label the parameter is known in r7 (test r7)",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the text page by page on the screen"
-    },
-    {
-     "base": "the test of f as the first statement",
-     "ours": "again: in front of it",
-     "verdict": "suspect",
-     "bytes": "f tested in its frame home",
-     "group": "G-STATIC-LOCAL"
     }
    ]
   },

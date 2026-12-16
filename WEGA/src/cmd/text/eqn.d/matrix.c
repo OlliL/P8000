@@ -29,7 +29,7 @@ matrix(p1) int p1; {
 		hb = b = 0;
 		j = p1 + k;
 		for( i=0; i<ncol; i++ ) {
-			hb = max(hb, eht[lp[j]]-ebase[lp[j] & 0177777]);
+			hb = max(hb, eht[lp[j]]-ebase[lp[j]]);
 			b = max(b, ebase[lp[j]]);
 			j += nrow + 2;
 		}

@@ -197,7 +197,6 @@ get(ifile) int ifile;
 		return(*ibuf++);
 	}
 
-rd:
 	if(nread = read(ifile,buf,512)){
 		if(nread < 0)goto err;
 

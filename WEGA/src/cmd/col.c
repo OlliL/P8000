@@ -261,7 +261,6 @@ emit (s, lineno)
 	register char *p;
 	static int gflag = 0;
 
-st:
 	if (*s) {
 		if (gflag) {
 			putchar (SI);

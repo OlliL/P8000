@@ -12,11 +12,9 @@
 
 ## Changes for the bytes
 
-- `eht[i]-ebase[i]` is written `eht[i]-ebase[i & 0177777]` at its ten places (diacrit, eqnbox, fromto, putout, matrix,
-  boverb, lpile): every compiler here folds the plain form to 0 (host/KNOWLEDGE.md, quirks of /bin/cc; OLDCC.md D65),
-  the original computes it; as neqn (compare/neqn/SYSIII.md).
+- Only for the shipped build (-DSHIPPED; e.h, glob.c): ebase is `&ebase0[1]`: the shipped cc folds `eht[i]-ebase[i]` to 0
+  (host/KNOWLEDGE.md, quirks of /bin/cc; every height would be 0).
 - shift.c bshiftb, shift2: `0 - VERT(...)` for `-VERT(...)` (the original has `neg r2; add r2,#0`).
-- io.c setfile: the label `sv:` in front of `svargv = argv` (the original loads argv from its frame home).
 
 ## Open
 

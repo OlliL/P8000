@@ -163,7 +163,6 @@ print_item (f)
 	struct passwd *pw;
 	struct passwd *getpwuid();
 
-again:
 	if (f == NULL) {
 		return;
 	}

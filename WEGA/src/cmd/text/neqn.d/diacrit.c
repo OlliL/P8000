@@ -8,7 +8,7 @@ diacrit(p1, type) int p1, type; {
 	c = oalloc();
 	t = oalloc();
 	nrwid(p1, ps, p1);
-	printf(".nr 10 %du\n", max(eht[p1]-ebase[p1 & 0177777]-VERT(2),0));
+	printf(".nr 10 %du\n", max(eht[p1]-ebase[p1]-VERT(2),0));
 	switch(type) {
 		case VEC:	/* vec */
 		case DYAD:	/* dyad */

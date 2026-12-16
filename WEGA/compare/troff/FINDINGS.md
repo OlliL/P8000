@@ -14,11 +14,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | `int i, j;` where V7 has `register i, j;` (as troffv7) |
 | catch | 0x0390 | reached through signal only |
-| mesg | 0x0624 | the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static); besides `chmod(ttyp,mode & ~022)`: the original copies mode into r6 and masks there (ld r6,r2; and r6,#), ccv0 masks in r2 and copies. A codgen question (owner). |
+| mesg | 0x0624 | `chmod(ttyp,mode & ~022)`: the original copies mode into r6 and masks there (ld r6,r2; and r6,#), ccv0 masks in r2 and copies. A codgen question (owner). |
 | caseso | 0x0eb4 | exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen. |
 | casedi | 0x2064 | exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen. |
-| hseg | 0x2308 | the label st: in front of `if(p)q = p;` (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static) |
-| findr | 0x26fa | the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static) |
 | roman | 0x285c | the label nz: behind `if(!i)return(...)`: the original loads i and f again for the calls of roman0 |
 | roman0 | 0x28aa | behind `if(!i)return(0);` the original loads onesp and fivesp from their frame homes and keeps i and f: v0 OLD_D3K2, behind a return with a value only the first two parameters (2026-12-12). |
 | abc | 0x2996 | the label nz: in the else branch: the original loads i and f again for the call of abc0 |
@@ -31,7 +29,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | chkpn | 0x573a | exact with the v0 switches of 2026-12-12 (OLDCC_SWITCHES_ccv0.md names the switch); was a register choice of codgen. |
 | dilook | 0x61d4 | ccv0 indexes right; the shipped cc loses the column index (KNOWLEDGE.md, /lib/codgen): written in steps under SHIPPED |
 | setov | 0x63d6 | the two addresses of a local array element pair in r2 and r3 and the sum in r7: v0 OLD_D5A for a register preference passed down (`makem(-((w[k]+w[k+1])/2))`, 2026-12-12). |
-| setfield | 0x67e6 | the label st: (an unreferenced label in front of the first use of the parameter: the original takes it from its frame home there. The four functions of troff with a static local (mesg, findr, hseg, setfield) all do so at their first statement: the compiler of 07/82 seems to forget the parameters at the label of the static) |
 | ptps | 0x6fc0 | `(!(mpts & DBL))^(!(j & 0200))` of V7: the original has bit r13,#7; ldk r3,#0; tcc ne,r3, the value of `(j & 0200) != 0`: v0 OLD_D84 (a slip of the codgen of 07/82, quirk; 2026-12-12). |
 
 ## Differences from the base
@@ -74,12 +71,8 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| (n3.c) | `hseg: the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
 | (n4.c) | `roman, abc: the statement of the base` | `nz: in front of it` | the parameter loaded from its frame home | G-PARAM-HOME |
-| mesg | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
-| findr | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
 | getcw | `the base without a label` | `ft: in front of g0:` | i is not known at g0 | G-REG-KNOWN |
-| setfield | `the first statement` | `st: in front of it` | the parameter loaded from its frame home | G-STATIC-LOCAL |
 
 ### Changed by WEGA (or by ZEUS before it)
 

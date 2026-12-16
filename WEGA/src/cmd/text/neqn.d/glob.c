@@ -17,7 +17,11 @@ int	eqline;	/* line where eqn started */
 int	svargc;
 char	**svargv;
 int	eht[100];
+#ifdef SHIPPED
+int	ebase0[101];	/* e.h */
+#else
 int	ebase[100];
+#endif
 int	lfont[100];
 int	rfont[100];
 int	eqnreg;	/* register where final string appears */

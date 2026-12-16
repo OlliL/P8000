@@ -465,7 +465,6 @@ char *str;
 	register struct nlist *np;
 	static struct nlist nodef;
 
-st:
 	s1 = str;
 	for (hshval = 0; *s1; )
 		hshval += *s1++;

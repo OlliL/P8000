@@ -169,22 +169,7 @@
    "file": "cpp.c",
    "orig": "0x1492",
    "size_orig": 640,
-   "note": "Odd form: an unreferenced label top: in front of the first use of sp. A label no jump has named forgets the parameters (OLD_D3K), as in readmems of codgen. A guess at the source, the label makes the bytes.",
-   "status": "exact",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "base": "the first use of sp",
-     "ours": "top: in front of it",
-     "verdict": "suspect",
-     "bytes": "sp loaded from its frame home",
-     "group": "G-PARAM-HOME"
-    }
-   ]
+   "status": "exact"
   },
   "trmdir": {
    "file": "cpp.c",

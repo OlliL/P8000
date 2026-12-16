@@ -484,7 +484,8 @@
      "verdict": "wega",
      "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
     }
-   ]
+   ],
+   "note": "hi and lo, and the patterns of findword, findlong and regprefix, are static in front of the function, not in it: with a static local ccv0p would load n from its frame home (OLD_D3SL), the original does not."
   },
   "findword": {
    "file": "z22.c",

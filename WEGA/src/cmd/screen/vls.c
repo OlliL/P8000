@@ -197,7 +197,6 @@ char *dir;
 	register int j, width;
 	register struct lbuf *ep;
 
-open:
 	if ((dirf = fopen(dir, "r")) == NULL) {
 		mesg("%s unreadable\n", dir);
 		return(0);
@@ -322,7 +321,6 @@ char *dir, *file;
 	register int i;
 
 	dp = dfile;
-start:
 	fp = dir;
 	while (*fp)
 		*dp++ = *fp++;

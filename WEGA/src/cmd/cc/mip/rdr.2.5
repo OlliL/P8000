@@ -18,6 +18,34 @@ int stflag = 2;
 long stpos = 0;
 int firstsect = 1;
 
+#ifdef OLD_D3SL
+int d3slabel;		/* the data in front of the function hold the label of a static local */
+
+/* look for a line "Ln:" in the data (a double constant has "Ln: ") */
+void
+d3slook(s, n)
+	register char *s;
+	register int n;
+{
+	static int st;		/* 0: the start of a line, 1: L, 2: a digit, 3: the colon, 4: another line */
+	register int c;
+
+	while (--n >= 0) {
+		c = *s++;
+		if (c == '\n') {
+			if (st == 3)
+				d3slabel = 1;
+			st = 0;
+		} else if (st == 0)
+			st = c == 'L' ? 1 : 4;
+		else if (st < 3 && c >= '0' && c <= '9')
+			st = 2;
+		else
+			st = st == 2 && c == ':' ? 3 : 4;
+	}
+}
+#endif
+
 /* copy a section of the data file to the output */
 int
 rddata()
@@ -44,6 +72,9 @@ rddata()
 		got = fread(buf, 1, chunk, dfile);
 		if (got != chunk)
 			return 0;
+#ifdef OLD_D3SL
+		d3slook(buf, chunk);
+#endif
 		got = fwrite(buf, 1, chunk, stdout);
 		if (got != chunk)
 			return 0;
@@ -163,7 +194,6 @@ readmems(n)
 	long base;
 	int k, rem, dest, cnt;
 
-top:
 	if (n <= 0)
 		return;
 	fread(mem, 6, n, stfile);

@@ -12,17 +12,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| diacrit | 0x05ee | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
-| eqnbox | 0x0716 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
-| fromto | 0x09f2 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
 | integral | 0x0d3e | behind `p1 != 0 && p2 != 0` p2 stays in r5 as in the original: OLD_D3K2 keeps the parameters the condition names (2026-12-08; before ccv0 reloaded it from its frame home). Source forms tried before: typed parameters, `p1 && p2`, the negated \|\|, braces. |
-| putout | 0x10a2 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
-| setfile | 0x1234 | the label sv: in front of `svargv = argv`: the original loads argv from its frame home behind `svargc = --argc` |
-| matrix | 0x1c20 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
-| boverb | 0x1f8c | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
-| lpile | 0x24a6 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
 | setsize | 0x2bd8 | `atoi(p+1)`: lda r7,1(r7) as the original, by the v0 rule that a parameter is no scratch register as the left operand of + or - (allocreg gives the sum its register; 2026-12-08). Tried before: &p[1], 1+p, casts, char p[] (inc), a register p (lda r7,1(r14)). |
-| sqrt | 0x2d44 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
 
 ## Differences from the base
 
@@ -71,19 +62,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/text/neqn.d/size.c` | `32V usr/src/cmd/neqn/size.c` |  |
 | `src/cmd/text/neqn.d/sqrt.c` | `32V usr/src/cmd/neqn/sqrt.c` |  |
 | `src/cmd/text/neqn.d/text.c` | `32V usr/src/cmd/neqn/text.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| diacrit | `eht[p1]-ebase[p1]` | `eht[p1]-ebase[p1 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| eqnbox | `eht[p1]-ebase[p1], eht[p2]-ebase[p2]` | `ebase[p1 & 0177777], ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| fromto | `eht[p2]-ebase[p2] (twice)` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| putout | `eht[p1] - ebase[p1]` | `eht[p1] - ebase[p1 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| setfile | `svargv = argv;` | `sv: svargv = argv;` | argv loaded from its frame home | G-STATIC-LOCAL |
-| matrix | `eht[lp[j]]-ebase[lp[j]]` | `eht[lp[j]]-ebase[lp[j] & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| boverb | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| lpile | `eht[yyval]-ebase[yyval]` | `eht[yyval]-ebase[yyval & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
-| sqrt | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |

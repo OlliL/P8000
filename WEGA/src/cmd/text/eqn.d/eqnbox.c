@@ -7,8 +7,8 @@ eqnbox(p1, p2, lu) {
 
 	yyval = p1;
 	b = max(ebase[p1], ebase[p2]);
-	eht[yyval] = h = b + max(eht[p1]-ebase[p1 & 0177777], 
-		eht[p2]-ebase[p2 & 0177777]);
+	eht[yyval] = h = b + max(eht[p1]-ebase[p1], 
+		eht[p2]-ebase[p2]);
 	ebase[yyval] = b;
 	if(dbg)printf(".\te:eb: S%d <- S%d S%d; b=%d, h=%d\n", 
 		yyval, p1, p2, b, h);

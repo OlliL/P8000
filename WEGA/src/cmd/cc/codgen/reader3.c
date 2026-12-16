@@ -104,13 +104,17 @@ static void d14larm();
 #ifdef OLD_D12K
 int d12kname();
 #endif
-#if defined(OLD_D24) || defined(OLD_D63) || defined(OLD_D65)
+#if defined(OLD_D24) || defined(OLD_D63)
 int optpre(), optpost();
 #endif
 #ifdef OLD_D3K
 void d3kjump(), d3kreset();
 int d3klabel();
 static int d3kpend;		/* a label waits for its rsfreeall (main) */
+#ifdef OLD_D3SL
+extern int d3slabel;
+extern void d3slook();
+#endif
 static int d3jdead;		/* v0p: the record before was an unconditional jump */
 #ifdef OLD_D3K2
 static int d3jret;		/* v0: that jump ends a return with a value */
@@ -331,6 +335,13 @@ reread:
 				minreg = regE;
 			if (maxreg > regF)
 				maxreg = regF;
+#ifdef OLD_D3SL
+			if (d3slabel) {		/* the label of a static local is one no jump has named: the parameters are forgotten */
+				if (nparm <= 0)
+					d3kpend = 1;
+				d3slabel = 0;
+			}
+#endif
 			continue;
 		case '.':
 			/* compile code for an expression */
@@ -933,7 +944,7 @@ codgen(p, cookie)
 	   order may call codgen recursively */
 	/* cookie is used to describe the context */
 	for (;;) {
-#if defined(OLD_D24) || defined(OLD_D63) || defined(OLD_D65)
+#if defined(OLD_D24) || defined(OLD_D63)
 		fwalk(p, optpre, 0);
 		p = optim(p);
 		fwalk(p, optpost, 0);
@@ -2246,28 +2257,16 @@ d2faandor(p)
 }
 #endif
 
-#if defined(OLD_D24) || defined(OLD_D63) || defined(OLD_D65)
+#if defined(OLD_D24) || defined(OLD_D63)
 /* fwalk in front of optim (mip/optim.2.5) for the older versions: a conversion the older optim keeps is hidden from rmconv
    as PCONV (no record of cparse has one): vk, vl, vc (OLD_D24) one between a pointer and a non-pointer, v1 (OLD_D63) a
-   float widened to double; v0a (OLD_D65): the difference of two address constants of different names is no x-x of optim
-   (treeeq compares lval and rval of an ICON, not its name): the right one gets rval 1 until optpost */
+   float widened to double */
 int
 optpre(p)
 	register NODE *p;
 {
 	register int t, u;
-#ifdef OLD_D65
-	register NODE *a, *b;
-#endif
 
-#ifdef OLD_D65
-	if (p->in.op == MINUS && p->in.left->in.op == UNARY AND && p->in.right->in.op == UNARY AND &&
-			(a = p->in.left->in.left)->in.op == NAME && (b = p->in.right->in.left)->in.op == NAME &&
-			a->in.sname != 0 && b->in.sname != 0 && b->tn.rval == 0 && a->in.sname != b->in.sname) {
-		b->tn.rval = 1;	/* optim makes the NAME an ICON */
-		return 0;
-	}
-#endif
 	if (p->in.op != SCONV)
 		return 0;
 	t = p->in.type;
@@ -2291,12 +2290,6 @@ optpost(p)
 {
 	register NODE *a;
 
-#ifdef OLD_D65
-	if (p->in.op == ICON && p->in.sname != 0 && p->tn.rval == 1) {
-		p->tn.rval = 0;
-		return 0;
-	}
-#endif
 	if (p->in.op != PCONV)
 		return 0;
 	p->in.op = SCONV;
@@ -2558,6 +2551,9 @@ d12kcopy(n)
 				continue;
 			}
 		}
+#ifdef OLD_D3SL
+		d3slook(line, strlen(line));
+#endif
 		if (fwrite(line, 1, strlen(line), stdout) != strlen(line))
 			return 0;
 	}

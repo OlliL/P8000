@@ -138,7 +138,6 @@ int i;
 	register j;
 	static int numerr;
 
-st:
 	if(i == 0)return(-1);
 	for(j=0;j<NN;j++){
 		if(i == r[j])break;

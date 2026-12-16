@@ -78,7 +78,7 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | 02/11/83 (libl: member date of allprint.o in /lib/libl.a), 07/26/83 (ld) | packed | libl, ld | v1 (the popt with `OLD_D20`; libl also `OLD_D52`): the two popts were in use side by side, no date line |
 | 08/22/83 | padded | rsh (sh) | v1 (service.c of sh: vm) |
 | 08/31/83 .. 09/01/83 | padded | kdb, fsdb | vm |
-| 09/12/83 | padded | dqueuer; chkin, gpasswd | dqueuer: vq (the shipped passes with the codgen of OLD_D68); chkin, gpasswd: shipped |
+| 09/12/83 | padded | dqueuer; chkin, gpasswd | dqueuer: vq (the shipped passes with the codgen of OLD_D65); chkin, gpasswd: shipped |
 | 09/23/83 .. 01/03/84 | padded | newgrp, adb, setlp, sld (scc), mkfs, stty, getty, UGETTY | shipped (D1 loose) |
 | 10/25/83, 11/22/83 | packed | find, upkeep | v0p (upkeep with the shipped headers, its libc-v7 members ccv0p) |
 | 11/16/83 .. 11/18/83 (SCCS lines `87wega3.2`) | padded | mail, ar, cmp, cpio, diff, du, egrep, fsck, getfile, grep, make, nl, nm, pr, putfile, remote, ttyconfig, who | vm (D1 register slots); ps, pstat (segmented): vk; ncheck: shipped |
@@ -188,7 +188,7 @@ v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r wi
 - Switches: `OLDCC_SWITCHES_ccv0.md` (codgen: the block `OLD_V0` of `oldcc.h`, which v0a, v0p and vc take too; none
   in popt). cparse: `OLD_D85` (two labels more for each function; not in v0p). Not `OLD_D1`, not `OLD_D3`. cas: the old one (D17).
 - Byte-identical modules of libc-v1.a from C: getpwuid 0_2, getpwent 0_2, fdopen 0_2, isatty 0_1, stty 0_1, ftell 0_1, readsym 0_1, system 0_1, swap 0_2, printf 0_3, fseek 0_2.
-- Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 139 of 153 functions equal, 188 differing lines.
+- Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 171 of 175 functions equal, 107 differing lines.
 - Byte-identical: `/bin/dc`, `/usr/bin/ranlib`, `/bin/sum`, `/bin/mkdir` (the address form of `OLD_D5S`), `/bin/bc` (yacc output of bc.y), `/bin/chkout` (07/23/82; its witness of `OLD_D2LP` and `OLD_D19K`).
 
 ### v0a (10/82, ex)
@@ -285,8 +285,8 @@ short, unsigned, unions, enums, statics of a function) give the object of the ZE
 ### vq: the codgen of the spooler programs (09/12/83)
 
 dqueuer (09/12/83, crt0 3.2, padded, D1 loose: the shipped generation) subtracts the frame offsets of `OFFSET` of a first
-member at run time, which no other codgen of WEGA does (D68). `ccvq` (`-DOLD_VQ` in `src/cmd/cc`, `build/nonsegvq`) runs
-the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen (built as `build/nonseg`) with `OLD_D68`. Its
+member at run time, as v0 and v1 do (D65), the shipped codgen not. `ccvq` (`-DOLD_VQ` in `src/cmd/cc`, `build/nonsegvq`) runs
+the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen (built as `build/nonseg`) with `OLD_D65`. Its
 users: dqueuer (nq, xq and lpr have the same idiom in setstat of icom.c).
 
 ### The old scc of cas
@@ -527,6 +527,12 @@ All in codgen.
   codgen (there word registers only); at a label only a later jump names, or none, it is forgotten (twords), unless the
   function ends right behind that label. Such a register is not a scratch one for the tree (tshape, istnode): an operator
   copies it first (fixclass).
+- v0, v0a, v0z, v0p, vc `OLD_D3SL` (rddata, d12kcopy, main): the label of a static local (`Ln:` in the data of the function, not `Ln: ` of a
+  double constant) counts as a label no jump has named: at the start of the body every parameter is forgotten and comes from its frame
+  home. Witnesses with the source of the base: col emit, crpost and upost get, m4 lookup, eqn and neqn setfile, troff mesg, findr, hseg,
+  setfield (v0), cpp subst (v0p); without one: vls readdir, makename, vnews print_item (v0), codgen rwprint, readmems, lp sitefile (v0p). Not
+  settled: a static in an inner block (here: forgotten at the start of the function too; no witness). In v0a, v0z and vc no function shows it.
+  popt findbyte, findword, findlong, regprefix (v0p) keep their parameter: their patterns are static in front of the function (no base).
 - v0 (not v0p, `OLD_D3KC` sets the v0p side): a parameter wanted in its own register (also as the address of a load into it, also the REG that an indirection of a parameter has become: `ldb rl7,@r7`, spell skipv) is taken as it is, no copy (`ld r7,4(r7)`,
   `isatty`: no `ld r2,r7`); otherwise it is copied first (`ld r2,r7; ld r13,2(r2)`); a name in a scratch register is taken only when no lighter one is free (`ld r2,r3; ld r13,2(r2)`, dc 3 places); `&&` and `||` keep long parameters too (fseek); an idle pair
   that holds a parameter is not taken for a new pair; not as the left operand of a `+` or `-` that would work on it in
@@ -984,13 +990,20 @@ goes against memory. Witness: itcompare of libcisam.a and slibcisam.a (FLOATTYPE
 v0p (not vc) has it too (2026-12-09): prof and sprof `actime += np->time` (a double += a float member) convert the float
 into a register first (`fld` of the float, then `fadd` of the registers), not `fadd` with the float in memory.
 
-### D65 The difference of two address constants
+### D65 x - x is not folded
 
-v0a `OLD_D65` (codgen, optpre/optpost of reader3.c, not in mip): the optim of codgen takes `x - x` for 0 (the WEGA rule of
-the MINUS case), and treeeq compares an ICON by lval and rval, not by its name; so `&a - &b` of two different globals at
-offset 0 is 0 in v0, v0p, v1 and the shipped codgen (wrong code; KNOWLEDGE.md quirks). The compiler of ex computes it
-(`ld r2,#_linebuf; sub r2,#_genbuf; add r2,r13`). optpre gives the right NAME rval 1 in front of optim (the ICON it
-becomes is then no copy of the left one), optpost gives it 0 again. Witness: ex dosub (`loc2 = sp + (linebuf - genbuf)`).
+v0 (v0a, v0z, v0p, vc), v1 (v1c, v1j, v1l, v1r, segmented v1 and v1c), vq `OLD_D65` (codgen; the MINUS case of mip/optim.2.5 under PASS3, an
+exception in mip, increment 155): the rule "`x - x` is 0" is not there; `(x+a)-(x+b)` is `a-b` is. The shipped codgen has both, and its treeeq
+compares an ICON by lval and rval, not by its name, so `&a - &b` and `a[i] - b[i]` of two global arrays at one index are 0 there (wrong code; KNOWLEDGE.md
+quirks). The optim of the portable compiler in the Plexus sources has neither.
+- Two names: ex dosub (`loc2 = sp + (linebuf - genbuf)`, v0a); eqn and neqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile, neqn sqrt
+  (`eht[i]-ebase[i]`, v0); more re_exec (`braelist[i] - braslist[i]`, v1). All with the text of the base.
+- Two constants: the frame offsets of `OFFSET(s, m)` (`(char *)&s.m - (char *)&s`, after `(x+a)-(x+b)` an ICON K - ICON K) are subtracted at run time:
+  `ld r3,#K; sub r3,#K`, which popt writes `sub r3,r3`. With the offset on the right of the long addend (`off + (long)OFF(s, m)`) the argument is built in its
+  pair at once (`ld r5,r3; exts rr4; addl rr4,off`); `(long)OFF + off` builds it in another pair and moves it. dqueuer dispatch, backmgr, summary, setstat
+  (nq, xq, lpr too; vq; no source form replaces it, about 190 measured, OLDCC_LOG.md 2026-12-01).
+- `(x+a)-(x+b)` stays in v0p and v1: lp, lp_ban (v0p), lp_nf, text, text_nf (v1) main `ld r4,#%3C; sub r4,#%24`.
+vk and vl: not measured. Until 2026-12-16 the part of vq was a switch of its own, OLD_D68.
 
 ### D66 The base register of a structure copy
 
@@ -1017,18 +1030,6 @@ v1l `OLD_D67S` (lcl3.c gswitch, with OLD_D67): the register of the switch value,
 behind the bodies, is taken there (busy), so OLD_D67 does not give it back with its free mate (lex space: the table address in
 the free r7, `cpir r6,@r7,r2`); when the bodies have given it back (usescape: the `||` and the temporaries), the dispatch takes rr2
 (`cpir r6,@r2,r3`). In the bodies OLD_D67 gives the idle TEMP back (usescape `c -= '0'` in r2, not r7). OLD_D2T without its getreg.
-
-### D68 x - x of two constants stays
-
-vq `OLD_D68` (codgen, the x-x rule of the MINUS case of mip/optim.2.5 under PASS3; an exception in mip, increment 155):
-`x - x` is not taken for 0 when both operands are constants (ICON). The frame offsets of `OFFSET(s, m)` of the first member
-(`(char *)&s.m - (char *)&s`, after `(x+a)-(x+b)` an ICON K - ICON K; in a condition the tree goes through optim again as
-that) are subtracted at run time: `ld r3,#K; sub r3,#K`, which popt writes `sub r3,r3`. With the offset on the right
-of the long addend (`off + (long)OFF(s, m)`) the argument is built in its pair at once (`ld r5,r3; exts rr4; addl
-rr4,off`), as the original; `(long)OFF + off` builds it in another pair and moves it. Witnesses: dqueuer dispatch,
-backmgr, summary, setstat (the only places of the idiom in WEGA: dqueuer, nq, xq, lpr). No source form replaces it
-(about 190 measured, OLDCC_LOG.md 2026-12-01): every compiler of WEGA folds the pair. Every other codgen build is
-byte-identical with and without it.
 
 ### D69 A float argument and a float right side
 

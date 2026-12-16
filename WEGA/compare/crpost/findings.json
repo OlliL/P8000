@@ -72,19 +72,6 @@
    "kind": "proven",
    "callers": [
     "0x013e"
-   ],
-   "note": "An unreferenced label rd: in front of the read: the original reloads ifile from its frame home for read (as upost get; v0 forgets the parameters at a label no jump names; OLD_D3K).",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
-   "deviations": [
-    {
-     "base": "the read as the first statement",
-     "ours": "rd: in front of it",
-     "verdict": "suspect",
-     "bytes": "ifile loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
-    }
    ]
   },
   "put": {

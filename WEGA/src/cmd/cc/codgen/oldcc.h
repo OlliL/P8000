@@ -7,6 +7,7 @@
 /* v1j, the compiler of the acct programs of 01/04/83, and v1l, that of lex and regcmp (01/14/83) and of the users of the
    former v1q (host/OLDCC.md, v1j, v1l; here, as the command line of the shipped cc is too short for them). Each switch
    has witnesses in its version (host/OLDCC_SWITCHES_ccv1j.md, _ccv1l.md) */
+#define OLD_D65		/* x - x is not folded to 0 (optim): no such rule yet */
 #define OLD_D14Q	/* the value of a ?: through a temporary of the parameter area */
 #define OLD_D3		/* the registers at the join label of && and || keep their contents */
 #define OLD_D14L	/* the value of && and || through a temporary */
@@ -73,7 +74,6 @@
 #define OLD_D3AW	/* OLD_D3A only for a parameter that is a whole argument or an address in it (argplace) */
 #define OLD_D3AC	/* an int parameter converted to a char is taken from its frame home (its low byte; delay) */
 #define OLD_D2NS	/* a word stored to a global is not remembered in its register (rnassign) */
-#define OLD_D65		/* the difference of two address constants of different names is not folded to 0 (optpre) */
 #define OLD_D18A	/* OLD_D18 not for the stores of the parameters at offset 0: @fp (regargs; ex) */
 #endif
 
@@ -104,6 +104,7 @@
 
 #ifdef OLD_V0
 /* v0, the programs of 1982 */
+#define OLD_D65		/* x - x is not folded to 0 (optim): no such rule yet */
 #define OLD_D6S		/* an assignment of a register to itself prints nothing (match) */
 #define OLD_D2MO	/* OLD_D2M for an odd left register but r1: the pair below it when its even half is free or idle */
 #define OLD_D2R		/* a load through a pointer (UNARY MUL, OREG) into the register of its address first (allocreg) */
@@ -124,6 +125,7 @@
 #define OLD_D2T		/* the register of a TEMP (the value of a switch) counts as free for OLD_D2L between its uses */
 #define OLD_D6R		/* the count register of cpir in neither half of rr0 (gswitch) */
 #define OLD_D3K		/* a parameter stays known in its register at a label a jump has named, and behind && and || */
+#define OLD_D3SL	/* the label of a static local counts as a label no jump has named: the parameters are forgotten at the start of the body */
 #define OLD_D2V		/* OLD_D2R only when no lighter register is free (the address register competes by weight) */
 #define OLD_D2M		/* a word multiplied through a pair: the pair of its even register (allocreg) */
 #define OLD_D2P		/* OLD_D2L for pairs: an idle pair (rr0, rr2) that holds a name is free when it weighs less */

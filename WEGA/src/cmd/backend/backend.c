@@ -655,9 +655,6 @@ char *s;
 	FILE *fp;
 	static char buf[256];
 
-#ifdef V25
-top:
-#endif
 	if (s)
 		str = s;
 	else {

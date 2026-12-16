@@ -3554,3 +3554,27 @@ byte-identical (scratch and tree).
   option: a new version v0z (codgen only, `-DOLD_V0Z`: v0 and `OLD_D2Z`).
 - /bin/as with ccv0z for asov.c: byte-identical. plz and uimage: 12253 differing bytes become 1 each: `length` of
   libc-v19 (0_2: `i<=512`) where they have `i<=256`; /bin/as links the 512 one (two Zilog libc parts).
+
+## 2026-12-16: OLD_D3SL, the label of a static local (171, step 1.4, G-STATIC-LOCAL)
+
+- Found by grouping the functions that needed an unused label: in v0 all with a static local that use a parameter at the start need it; 28
+  functions with a large array in the frame do not. The note of 2026-11-03 ("the old cparse writes a record for it", not tested; "popt has to be read against it") was the lead.
+- cparse writes the data of a static with its label into the data file, and codgen copies them at the head of the function. The switch takes such
+  a label as an L record in front of the first statement. (guess) The old cparse had one file for data and code.
+- Measured with -S, sources with the labels and the codgen before against sources without them and the new codgen: 394 compiles of ccv0, ccv0a, ccv0z, ccv0p,
+  sccvc; 369 compared, 25 not (files made at build time); equal but for popt z22.c (nonseg, seg): findbyte, findword, findlong, regprefix. None of them
+  has a base; with the static in front of the function popt and spopt are exact. So v0p takes the switch, too: cpp subst has the static in the base.
+- Models strictly equal: popt, spopt 73, codgen 209, scodgen 210, cparse, scparse 179. Bench 170 -> 171 of 175, 108 -> 107 lines.
+- 17 unused labels went out of the sources.
+
+## 2026-12-16: OLD_D65 widened, no x-x rule in v0, v1 and vq (171, step 1.4, G-ARRAY-DIFF)
+
+- The optim of the pcc in the Plexus sources has no rules for `x - x` and `(x+a)-(x+b)`; the comment in ours says WEGA. Hypothesis: the older codgens have none.
+  First form: the whole block left out of the MINUS case for v0, v0a, v0z, v0p, vc, v1, v1c, v1r, v1j, v1l, segmented v1 and v1c. The compiles of my test were equal, but
+  checkall failed in lp, lp_ban, lp_nf, text, text_nf: the test had missed backend.c (a copy made by the rule of the Makefile). The original has
+  `ld r4,#%3C; sub r4,#%24` for OFFSET(s, m): `(x+a)-(x+b)` is `a-b` there.
+- Second form: only `x - x` left out, constants too. That is what OLD_D68 of vq did for constants; vq with it: all 13 compiles equal. One switch, OLD_D65; OLD_D68,
+  optpre and optpost of OLD_D65 are gone.
+- Measured with -S, sources and compilers before against now: 1330 compiles of every old driver, 3 without output (files made at build time), all equal but popt z22.c
+  (OLD_D3SL above) and the sources of codgen itself; the plain form in eqn, neqn (15 functions) and more re_exec.
+- OLD_D23 for v0, v0a, v0z, tried for eqn bshiftb, shift2 (`-VERT(...)`): neutral on all, the two functions do not come; not taken (no witness).

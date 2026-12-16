@@ -609,7 +609,6 @@ filep p;
 	static filep q;
 
 	acc = 0;
-st:
 	if(p)q = p;
 	while(1){
 		i = rbf0(q);

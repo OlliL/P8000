@@ -19,6 +19,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | rmove | 0x13b6 | The long jp of the old cas (OLDCC.md D17): gone with a test cas. Odd form: the TST arm inside the block behind goto cp_chk. |
 | toofar | 0x21fe | n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open. |
 | adrlen | 0x2352 | An unused local word (the frame of the original is 8); a guess. |
+| findbyte | 0x25b6 | hi and lo, and the patterns of findword, findlong and regprefix, are static in front of the function, not in it: with a static local ccv0p would load n from its frame home (OLD_D3SL), the original does not. |
 | findcopy | 0x26c2 | An unused local word behind r (frame 8); a guess. |
 | dest | 0x29f4 | Dead code of the original: the second test sub == 0 in the EXTS case (quirks table). |
 | regof | 0x36a6 | Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it. |

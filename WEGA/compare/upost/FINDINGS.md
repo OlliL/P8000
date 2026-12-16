@@ -12,7 +12,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| get | 0x02c6 | An unreferenced label rd: in front of the read: the original reloads ifile from its frame home for read (v0 forgets the parameters at a label no jump names; OLD_D3K). |
 | put | 0x0320 | o = &obuf[fil][optr[fil]-1] in place of System III's &obuf[fil][optr[fil]] - 1 (both places): the original adds obuf[fil] last. |
 
 ## Differences from the base
@@ -29,5 +28,4 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| get | `the read as the first statement` | `rd: in front of it` | ifile loaded from its frame home | G-STATIC-LOCAL |
 | put | `&obuf[fil][optr[fil]] -1` | `&obuf[fil][optr[fil]-1]` | the 1 is taken off the index, not off the address | G-ADDR-OFFSET |

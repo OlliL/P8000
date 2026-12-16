@@ -56,20 +56,19 @@ Cause: a rule of the old compiler: see the switches of the version in `OLDCC_SWI
   `OLDCC.md`, section 3.
 Remedy: collect the kind in `compare/NAME/SWITCH_CANDIDATES.md` (`HOWTO_reconstruct.md`, Phase B), a trace of the pass
   (`KDBG` printf in a copy), an existing switch extended, a new switch last; `oldcc.sh matrix VERSION` and checkall after.
-Examples (108, generated): acctwtmp fseek, cas iputexpr, cas opmatch, cas yylex, cas main, cas escape, cas symreloc, cas
+Examples (107, generated): acctwtmp fseek, cas iputexpr, cas opmatch, cas yylex, cas main, cas escape, cas symreloc, cas
   stabp, cas itabp, cas stenter, cas exprreloc, cas ohdrinit, cas symtype, cas stabout, cas asmword, cas error, cas jpr,
   cas jprange, cas jpput, cas jrput, cas optim, cas jdeps, cas jiter, cas lstsync, chkout wfprintf, chkout readchk,
   chkout getat, chkout setnames, code main, codgen sortsyms, codgen special, codgen notoff, codgen freeparm, codgen
   rclass, codgen usable, codgen rsinsert, codgen scmd, codgen optim, codgen rmconv, cparse defid, cparse optim, cparse
-  oalloc, cpp subst, csh Dword, date main, dd match, eqn setsize, ex getone, ex setty, ex gTTY, ex dosub, gopt asgfold,
-  gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt domspace, gopt initopts, gopt islive, gopt
-  setlbit, gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt solvelive, gopt constfold, gopt canopt, gopt
-  clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt insrtstmpmove, gopt mkconstopnd, gopt
-  insrtopstmp, gopt insrtlpdef, gopt nodeno, gopt prcgraph, mkstr main, neqn setsize, od cput, od putn, paste main, popt
-  xjump, popt backjmp, regcmp regcmp, scodgen sortsyms, scodgen special, scodgen notoff, scodgen freeparm, scodgen
-  rclass, scodgen usable, scodgen rsinsert, scodgen scmd, scodgen optim, scodgen rmconv, scparse defid, scparse optim,
-  scparse oalloc, sh copy, sh assign, sh await, spopt xjump, spopt backjmp, time main, units main, units convr, units
-  init, units getflt
+  oalloc, csh Dword, date main, dd match, eqn setsize, ex getone, ex setty, ex gTTY, ex dosub, gopt asgfold, gopt
+  tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt domspace, gopt initopts, gopt islive, gopt setlbit,
+  gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt solvelive, gopt constfold, gopt canopt, gopt clearblocks, gopt
+  marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt insrtstmpmove, gopt mkconstopnd, gopt insrtopstmp, gopt
+  insrtlpdef, gopt nodeno, gopt prcgraph, mkstr main, neqn setsize, od cput, od putn, paste main, popt xjump, popt
+  backjmp, regcmp regcmp, scodgen sortsyms, scodgen special, scodgen notoff, scodgen freeparm, scodgen rclass, scodgen
+  usable, scodgen rsinsert, scodgen scmd, scodgen optim, scodgen rmconv, scparse defid, scparse optim, scparse oalloc,
+  sh copy, sh assign, sh await, spopt xjump, spopt backjmp, time main, units main, units convr, units init, units getflt
 
 ### S-COMP-LIMIT  the old compiler stops, or a name goes missing
 Keywords: Symbol table out of space, Symbol redefined, empty label, /*~~:*/, _::, 8 characters, identifier length,
@@ -295,7 +294,7 @@ Examples (71, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, ad
   main
 
 ### S-REG-RELOAD  a value is loaded again from the frame (or kept in its register)
-Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, goto label,
+Keywords: reload, loaded again, from the frame, home, parameter, label, unreferenced label, unused label, static local, goto label,
   forgets, if (0), dead code, D3, D3J, D3K, D3B, knowledge, known in register, loop label, type of the use, cast,
   regforsym, (unsigned)
 Seen: the original reloads a parameter or a variable from its frame home (`ld r2,%0000(r15)`) where ours uses the
@@ -303,7 +302,9 @@ Seen: the original reloads a parameter or a variable from its frame home (`ld r2
 Cause: what codgen knows of a register at a statement: at a label no jump names the old compiler forgets the parameters
   (OLD_D3K), at a label of several jumps it keeps only what all of them knew (OLD_D3J); behind `&&`, `||`; behind a store.
 Remedy:
-  1. An unreferenced label in front of the statement (readmems, rwprint, subst, slookup, mkstr, chkout main, dd main).
+  1. v0, v0p: a static local in the function: the parameters are forgotten at its start (OLD_D3SL; col emit, m4 lookup, cpp subst). The other way
+     round, the original keeps the parameter: the static belongs in front of the function (popt findbyte).
+     No static: an unreferenced label in front of the statement (slookup, mkstr, chkout main, dd main).
   2. Dead code that keeps a parameter in the frame: `if (0) a = 0;` at the start (mkleaf, deledge, qmkstore).
   3. A block reached by goto: `if (0) { L: ... }` (the code behind a label is entered without the knowledge).
   4. `(p = expr)->field = 0;` reloads p behind it (mkhash, mkdomtree).
@@ -321,19 +322,17 @@ Remedy:
   10. v0 behind the `?:` (OLD_D3KQ): the first parameter stays known, the second unless the statement names it outside
      the `?:` (eqn move: amt from its home), and those the `?:` names; the others are forgotten (eqn paren: `rightc` from
      its home and r5 a scratch register; max, bshiftb, nrwid, m4; 2026-12-09).
-Examples (101, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
-  adb stfind, adb exform, adb findsym, apropos apropos, bcheck chkdict, chkout main, codgen readmems, codgen notoff,
-  codgen freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit, cpp slookup,
-  cpp subst, crpost get, dd main, eqn setfile, eqn move, eqn paren, eqn shift2, ex2.13preserve mknext, ex2.13preserve
-  notify, getNAME getfrom, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash, gopt
-  mkleaf, gopt aliasm, gopt testbit, gopt checkops, gopt initaffect, gopt initallist, gopt addallist, gopt deledge, gopt
-  mkdomtree, gopt domspace, gopt islive, gopt vnumber, gopt canopt, gopt qmkstore, gopt clropt, gopt fillindvar, gopt
-  chklpdefs, gopt buildgraph, gopt setedges, gopt canshare, ld chk_ranlib, lp main, lp sitefile, lp_ban main, lp_ban
-  sitefile, m4 lookup, mkstr main, neqn integral, neqn setfile, scodgen readmems, scodgen notoff, scodgen freeparm,
-  scodgen rclass, scodgen rwprint, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib, spellprog
-  s, spellprog an, spellprog ize, spellprog y_to_e, spellprog ily, spellprog bility, spellprog skipv, troff mesg, troff
-  hseg, troff findr, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont, troff setfield,
-  upost get, vls readdir, vls makename, vnews print_item, whatis whatis, whois getline, whois setstr
+Examples (81, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
+  adb stfind, adb exform, adb findsym, apropos apropos, bcheck chkdict, chkout main, codgen notoff, codgen freeparm,
+  codgen rclass, codgen rsinsert, codgen scmd, codgen rmconv, cpp slookup, dd main, eqn move, eqn paren, eqn shift2,
+  ex2.13preserve mknext, ex2.13preserve notify, getNAME getfrom, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad,
+  gopt readmems, gopt mkhash, gopt mkleaf, gopt aliasm, gopt testbit, gopt checkops, gopt initaffect, gopt initallist,
+  gopt addallist, gopt deledge, gopt mkdomtree, gopt domspace, gopt islive, gopt vnumber, gopt canopt, gopt qmkstore,
+  gopt clropt, gopt fillindvar, gopt chklpdefs, gopt buildgraph, gopt setedges, gopt canshare, ld chk_ranlib, lp main,
+  lp_ban main, mkstr main, neqn integral, scodgen notoff, scodgen freeparm, scodgen rclass, scodgen rsinsert, scodgen
+  scmd, scodgen rmconv, sh assign, sld chk_ranlib, spellprog s, spellprog an, spellprog ize, spellprog y_to_e, spellprog
+  ily, spellprog bility, spellprog skipv, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont,
+  whatis whatis, whois getline, whois setstr
 
 <a id="expressions"></a>
 ## Expressions
@@ -348,13 +347,12 @@ Remedy:
   1. A pointer cast in the chain keeps the constant: `-(long)(char *)sizeof(x)` (login utscan), `ctob((long)(char *)USIZE)`.
   2. `(rv >> 8) - 1 + 1` keeps the zero addend (usable, OLD_D23). `0 - x` gives `neg r2; add r2,#0` where `-x` gives `neg` alone
      (eqn bshiftb, shift2: `0 - VERT(...)`).
-  3. `braslist[i & 0177777]` keeps the difference of two arrays (more re_exec); `eht[i]-ebase[i & 0177777]` the difference
-     of two array elements at one index, which is folded to 0 as well (neqn, ten places; KNOWLEDGE.md quirks of /bin/cc); a constant switch
+  3. The difference of two arrays (`&a - &b`, `a[i] - b[i]`): v0 and v1 compute it (OLD_D65); the shipped cc folds it to 0; a constant switch
      `switch (sizeof(x))` keeps the load of its value (cas igetaddr, putrow).
   4. `t == STRTY ? (int)dimtab[s+1] : 0` (the conversion in the then arm; cparse instk); if/else in place of `?:` for
      constants written to the frame (`ld 8(r15),#1`, `clr`; codgen); `return (a && b)` gives the `ldk r2,#0` of the
      value (cparse treeeq).
-  5. Solved by a compiler (dqueuer, 2026-12-01, OLDCC.md D68, ccvq) after no source form did it: the original has `ld r2,#K; sub r2,r2; ld r5,r2; exts rr4` for `OFFSET(s, m)` of the
+  5. Solved by a compiler (dqueuer, 2026-12-01, OLDCC.md D65, ccvq) after no source form did it: the original has `ld r2,#K; sub r2,r2; ld r5,r2; exts rr4` for `OFFSET(s, m)` of the
      FIRST member of a frame struct (x - x of two equal frame ICONs, the left load stays), every other member gives
      `ld r2,#K+n; sub r2,#K` (as ours). All our compilers (shipped cc, ccv0, v0p, v0a, v1, v1c, v1j, v1l, v1r, vc, vl, vm, vz) fold
      the equal pair to `ldk r5,#0`; no form of about 250 measured does it: `(char *)&s.m - (char *)&s` with every cast
@@ -368,11 +366,9 @@ Remedy:
   6. A long ANDed with a small constant gets `ldk r2,#0` for its high word (`and r2,#0`, popt); the original has none:
      the mask has the high word 0xffff, whose and codgen leaves out: `n & ~0xfff8` (also `0xffff0007L`, `~0xfff8L`)
      for `n & 7` (bcheck tstbit; setbit and clrbit beside it have `n & 7`). Casts, `7L`, `7 & n` change nothing.
-Examples (37, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse
-  defid, cparse optim, dqueuer backmgr, dqueuer summary, dqueuer setstat, eqn diacrit, eqn eqnbox, eqn fromto, eqn
-  putout, eqn matrix, eqn boverb, eqn lpile, eqn bshiftb, ex dosub, fsdb bcomp, gopt vnumber, login utscan, more
-  re_exec, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn matrix, neqn boverb, neqn lpile, neqn sqrt, ps
-  prcom, scodgen usable, scodgen optim, scparse defid, scparse optim
+Examples (21, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse
+  defid, cparse optim, dqueuer backmgr, dqueuer summary, dqueuer setstat, eqn bshiftb, ex dosub, fsdb bcomp, gopt
+  vnumber, login utscan, ps prcom, scodgen usable, scodgen optim, scparse defid, scparse optim
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
@@ -800,41 +796,37 @@ Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forc
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
-Examples (153, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
-  bcheck tstbit, cas yylex, cas jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen readmems,
-  codgen eread, codgen efcode, codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen
-  freereg, codgen rwprint, codgen reclaim, codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen
-  parminit, codgen mapregs, codgen nxwork, codgen symreg, codgen gswitch, codgen clocal, codgen optim, cparse defid,
-  cparse psavel, cparse buildtree, cparse argregs, cparse optim, cparse oalloc, cpp slookup, cpp subst, csh main, dd
-  main, dfilter main, eqn diacrit, eqn eqnbox, eqn fromto, eqn putout, eqn setfile, eqn matrix, eqn boverb, eqn lpile,
-  eqn bshiftb, eqn shift2, ex2.13preserve mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt deledge, gopt
-  tstlbit, ld index16, ld chk_ranlib, ld main, login main, login utscan, lp main, lp sitefile, lp_ban main, lp_ban
-  sitefile, lp_nf setopt, m4 lookup, make eqstr, neqn diacrit, neqn eqnbox, neqn fromto, neqn putout, neqn setfile, neqn
-  matrix, neqn boverb, neqn lpile, neqn sqrt, nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps
-  prcom, ps access, ps l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch, scodgen rddata, scodgen readnums,
-  scodgen readmems, scodgen eread, scodgen efcode, scodgen gencall, scodgen cbgen, scodgen argscan, scodgen match,
-  scodgen freereg, scodgen rwprint, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen rsreturn, scodgen rsmatch,
+Examples (124, generated): LOAD puthex, LOAD cksum, LOAD dsum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict,
+  bcheck tstbit, cas yylex, cas jpr, codgen p2init, codgen cbranch, codgen rddata, codgen readnums, codgen eread, codgen
+  efcode, codgen zzzcode, codgen gencall, codgen cbgen, codgen argscan, codgen match, codgen freereg, codgen reclaim,
+  codgen regjam, codgen getreg, codgen rsreturn, codgen rsmatch, codgen parminit, codgen mapregs, codgen nxwork, codgen
+  symreg, codgen gswitch, codgen clocal, codgen optim, cparse defid, cparse psavel, cparse buildtree, cparse argregs,
+  cparse optim, cparse oalloc, cpp slookup, csh main, dd main, dfilter main, eqn bshiftb, eqn shift2, ex2.13preserve
+  mknext, ex2.13preserve notify, fsdb bcomp, gopt cmwalk, gopt deledge, gopt tstlbit, ld index16, ld chk_ranlib, ld
+  main, login main, login utscan, lp main, lp_ban main, lp_nf setopt, make eqstr, nroff caserr, nroff casenr, passwd
+  main, popt rmove, popt usesreg, ps prcom, ps access, ps l_lseek, ps przom, ps kpseek, scodgen p2init, scodgen cbranch,
+  scodgen rddata, scodgen readnums, scodgen eread, scodgen efcode, scodgen gencall, scodgen cbgen, scodgen argscan,
+  scodgen match, scodgen freereg, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen rsreturn, scodgen rsmatch,
   scodgen parminit, scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen optim, scparse defid,
   scparse psavel, scparse buildtree, scparse argregs, scparse optim, scparse oalloc, script main, sed fcomp, sed
   execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings main, tbl makeline,
-  text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff hseg, troff findr, troff roman, troff abc,
-  troff getcw, troff setfield, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, uusend
-  makedir, whois gmatch
+  text setopt, text dostty, text_nf setopt, text_nf dostty, troff roman, troff abc, troff getcw, uimage putsym, uimage
+  readhdr, uimage setsects, uimage process, upkeep readc, uusend makedir, whois gmatch
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
   says so.
-Examples (96, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
+Examples (95, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
   main, cas opoff, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen eread, codgen efcode,
   codgen rsinsert, codgen regjam, codgen tcopy, codgen clocal, cpio chartobin, csh texec, csplit compile, ctags pfnote,
   ctags yylex, cu main, datem main, datem date, daytime main, df getnmount, error unquote, ex dosub, expr rel, expr
   compile, file plzcom, file english, getNAME getfrom, getfile main, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt
   readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb
-  main, look main, ls lsprintf, m4 doshift, more checkf, more re_exec, nm datasize, nroffv7 dilook, passwd main, plz
-  main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen
-  eread, scodgen efcode, scodgen rsinsert, scodgen regjam, scodgen tcopy, scodgen clocal, script main, sh rplnode, sh
-  execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook,
-  uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois modify, whois field, whois any,
-  whois update, whois unlock
+  main, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz doload,
+  plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen eread, scodgen efcode,
+  scodgen rsinsert, scodgen regjam, scodgen tcopy, scodgen clocal, script main, sh rplnode, sh execscr, spopt dest,
+  spopt movedat, strings main, talk main, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr,
+  uimage setsects, uimage process, uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois
+  unlock

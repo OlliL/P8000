@@ -24,7 +24,13 @@ extern int	eqline;	/* line where eqn started */
 extern int	svargc;
 extern char	**svargv;
 extern int	eht[];
+#ifdef SHIPPED
+/* the shipped cc takes the addresses of two arrays for equal and eht[i]-ebase[i] for 0; not when one is not the start of its array */
+extern int	ebase0[];
+#define	ebase	(&ebase0[1])
+#else
 extern int	ebase[];
+#endif
 extern int	lfont[];
 extern int	rfont[];
 extern int	yyval;

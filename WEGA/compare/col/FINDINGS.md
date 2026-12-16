@@ -6,13 +6,6 @@ Against /usr/bin/col, built with ccv0. 7 functions: 7 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
-
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
-
-| Function | Address | Note |
-|---|---|---|
-| emit | 0x049c | unreferenced label st: in front of the first statement: ccv0 reads s from its frame home there (OLD_D3K), as the original |
 
 ## Differences from the base
 
@@ -21,11 +14,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/col.c` | `sys3 usr/src/cmd/col.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| emit | `the first statement` | `st: in front of it` | s loaded from its frame home | G-STATIC-LOCAL |

@@ -52,21 +52,7 @@
    "size_orig": 296,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[p1]-ebase[p1]",
-     "ours": "eht[p1]-ebase[p1 & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "eqnbox": {
    "file": "eqnbox.c",
@@ -74,21 +60,7 @@
    "size_orig": 284,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[p1]-ebase[p1], eht[p2]-ebase[p2]",
-     "ours": "ebase[p1 & 0177777], ebase[p2 & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "setfont": {
    "file": "font.c",
@@ -138,21 +110,7 @@
    "size_orig": 654,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[p2]-ebase[p2] (twice)",
-     "ours": "eht[p2]-ebase[p2 & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "funny": {
    "file": "funny.c",
@@ -254,21 +212,7 @@
    "size_orig": 240,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[p1] - ebase[p1]",
-     "ours": "eht[p1] - ebase[p1 & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "max": {
    "file": "io.c",
@@ -335,20 +279,6 @@
    "kind": "proven",
    "callers": [
     "0x0e16"
-   ],
-   "note": "the label sv: in front of `svargv = argv`: the original loads argv from its frame home behind `svargc = --argc`",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "svargv = argv;",
-     "ours": "sv: svargv = argv;",
-     "verdict": "suspect",
-     "bytes": "argv loaded from its frame home",
-     "group": "G-STATIC-LOCAL"
-    }
    ]
   },
   "yyerror": {
@@ -579,21 +509,7 @@
    "size_orig": 696,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[lp[j]]-ebase[lp[j]]",
-     "ours": "eht[lp[j]]-ebase[lp[j] & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "move": {
    "file": "move.c",
@@ -611,21 +527,7 @@
    "size_orig": 362,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[p2]-ebase[p2]",
-     "ours": "eht[p2]-ebase[p2 & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "paren": {
    "file": "paren.c",
@@ -653,21 +555,7 @@
    "size_orig": 896,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[yyval]-ebase[yyval]",
-     "ours": "eht[yyval]-ebase[yyval & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "bshiftb": {
    "file": "shift.c",
@@ -739,21 +627,7 @@
    "size_orig": 154,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form)",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "eht[p2]-ebase[p2]",
-     "ours": "eht[p2]-ebase[p2 & 0177777]",
-     "verdict": "suspect",
-     "bytes": "computes the difference; the plain form is folded to 0",
-     "group": "G-ARRAY-DIFF"
-    }
-   ]
+   "callers": []
   },
   "text": {
    "file": "text.c",

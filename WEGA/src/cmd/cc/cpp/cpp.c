@@ -858,7 +858,6 @@ subst(p,sp) register char *p; struct symtab *sp; {
 	char *actual[MAXFRM]; /* actual[n] is text of nth actual */
 	char acttxt[BUFSIZ]; /* space for actuals */
 
-top:
 	if (0==(vp=sp->value)) return(p);
 	if ((p-macforw)<=macdam) {
 		if (++maclvl>symsiz && !rflag) {

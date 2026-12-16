@@ -12,7 +12,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| lookup | 0x0bd2 | odd form: an unreferenced label st: in front of the first statement (s1 = str): ccv0 reads str from its frame home there (OLD_D3K), as the original (`ld r1,%0000(r15)`); `if (0) str = 0;` in front gives it too; char str[], a cast, the blank line do not. As whatis, col emit (2026-12-08). |
 | doshift | 0x0e72 | prints "m4: shift not yet implemented" (V7; kept) |
 | yylex | 0x1628 | The walker cut it in two (0x1628, 0x166a); one function. |
 | yyparse | 0x1734 | the first actions behind the switch (evalval = $1, = 0, the \|\| of longs) take rr2 as the original by OLD_D2PT in v0 (2026-12-08; before rr0, the switch value idle in r3; OLD_D2PO of v0p does not give it in v0). |
@@ -25,14 +24,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/m4/m4.c` | `V7 usr/src/cmd/m4/m4.c` |  |
 | `src/cmd/m4/m4y.y` | `V7 usr/src/cmd/m4/m4y.y` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| lookup | `s1 = str;` | `st: s1 = str;` | str loaded from its frame home at the first statement | G-STATIC-LOCAL |
 
 ### Changed by WEGA (or by ZEUS before it)
 

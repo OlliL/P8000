@@ -13,7 +13,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | slookup | 0x140c | Odd form: an unreferenced label top: in front of if (enterf), as in subst. |
-| subst | 0x1492 | Odd form: an unreferenced label top: in front of the first use of sp. A label no jump has named forgets the parameters (OLD_D3K), as in readmems of codgen. A guess at the source, the label makes the bytes. |
 
 ## Differences from the base
 
@@ -30,7 +29,6 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | slookup | `if (enterf) as the first statement` | `top: in front of it` | the parameter tested in its frame home | G-PARAM-HOME |
-| subst | `the first use of sp` | `top: in front of it` | sp loaded from its frame home | G-PARAM-HOME |
 
 ### Changed by WEGA (or by ZEUS before it)
 

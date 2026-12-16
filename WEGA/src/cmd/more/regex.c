@@ -84,7 +84,13 @@ static char sccsid[] = "@[$]regex.c	1.1  03/31/83 09:24:41 - 87wega3.2";
 #define	ESIZE	512
 #define	NBRA	9
 
+#ifdef SHIPPED
+/* the shipped cc takes the addresses of two arrays for equal and braelist[i] - braslist[i] for 0; not when one is not the start of its array */
+static	char	expbuf[ESIZE], *bras0[NBRA+1], *braelist[NBRA];
+#define	braslist	(&bras0[1])
+#else
 static	char	expbuf[ESIZE], *braslist[NBRA], *braelist[NBRA];
+#endif
 static	char	circf;
 
 /*
@@ -309,7 +315,7 @@ advance(lp, ep)
 			if (braelist[i = *ep++] == 0)
 				return(-1);
 			if (backref(i, lp)) {
-				lp += braelist[i] - braslist[i & 0177777];
+				lp += braelist[i] - braslist[i];
 				continue;
 			}
 			return(0);
@@ -318,7 +324,7 @@ advance(lp, ep)
 			if (braelist[i = *ep++] == 0)
 				return(-1);
 			curlp = lp;
-			ct = braelist[i] - braslist[i & 0177777];
+			ct = braelist[i] - braslist[i];
 			while (backref(i, lp))
 				lp += ct;
 			while (lp >= curlp) {

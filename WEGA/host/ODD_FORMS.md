@@ -30,11 +30,8 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 |  | `ccv0p` | 1 | cc/cparse/pftn1.c defid |
 |  | `ccv1` | 1 | sh/test.c e3 |
 |  | `ccvm` | 1 | make/files.c eqstr |
-| G-ARRAY-DIFF (16) | `ccv0` | 15 | text/eqn.d/diacrit.c diacrit; text/eqn.d/eqnbox.c eqnbox; text/eqn.d/fromto.c fromto; text/eqn.d/io.c putout; text/eqn.d/matrix.c matrix; text/eqn.d/over.c boverb; text/eqn.d/pile.c lpile; text/neqn.d/diacrit.c diacrit; text/neqn.d/eqnbox.c eqnbox; text/neqn.d/fromto.c fromto; text/neqn.d/io.c putout; text/neqn.d/matrix.c matrix; text/neqn.d/over.c boverb; text/neqn.d/pile.c lpile; text/neqn.d/sqrt.c sqrt |
-|  | `ccv1` | 1 | more/regex.c advance |
-| G-STATIC-LOCAL (12) | `ccv0` | 12 | col.c emit; cref/crpost.c get; cref/upost.c get; m4/m4.c lookup; screen/vls.c readdir, makename; screen/vnews.c print_item; text/eqn.d/io.c setfile; text/neqn.d/io.c setfile; text/troff.d/n1.c mesg; text/troff.d/n4.c findr; text/troff.d/n9.c setfield |
-| G-PARAM-HOME (11) | `ccv0` | 6 | apropos.c apropos; ex/expreserve.c mknext, notify; getNAME.c getfrom; spell/spell.c ily; whatis.c whatis |
-|  | `ccv0p` | 5 | cc/codgen/allo3.c rwprint; cc/cpp/cpp.c slookup, subst; find.c scomp; mkstr.c main |
+| G-PARAM-HOME (9) | `ccv0` | 6 | apropos.c apropos; ex/expreserve.c mknext, notify; getNAME.c getfrom; spell/spell.c ily; whatis.c whatis |
+|  | `ccv0p` | 3 | cc/cpp/cpp.c slookup; find.c scomp; mkstr.c main |
 | G-CONST-FOLD (6) | `ccvm` | 4 | fsdb.c put, getblk, puta, bcomp |
 |  | `ccv1` | 1 | login.c utscan |
 |  | `scc` | 1 | ps/ps.c prcom |
@@ -68,32 +65,22 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 40, `ccv0p` 14, `ccv1` 13, `scc` 13, `ccvl, sccvl` 9, `ccvm` 9, `sccvk` 6, `cc` 3, `ccv1p` 3, `ccv1, sccv1` 2, `ccv1j` 2, `ccv1m` 2, `ccv1r` 1; together 117.
+By driver: `ccv0` 13, `scc` 13, `ccv0p` 12, `ccv1` 12, `ccvl, sccvl` 9, `ccvm` 9, `sccvk` 6, `cc` 3, `ccv1p` 3, `ccv1, sccv1` 2, `ccv1j` 2, `ccv1m` 2, `ccv1r` 1; together 87.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
 where the same version has counter-examples or none.
 
-## G-STATIC-LOCAL  a parameter is forgotten in a function with a static local (v0)
+## G-PARAM-HOME  a label no goto names, in front of a statement
 
-Symptom: S-REG-RELOAD. Where: 1.2. Status: open, the best candidate for a rule: one driver, one condition, no counter-example.
-Problem: the original loads a parameter from its frame home (`ld r1,0(r15)`) at its first use, ours takes it from its register. Our form: a
-label no goto names in front of that statement (`st: s1 = str;`): the compiler forgets the parameters there (`OLD_D3K`).
-Functions: the table; troff hseg (its entry stands under `(n3.c)`) belongs to them.
-Measured (2026-12-16): in the programs of v0 every function with a static local that uses a parameter in its first statements needs the label.
-A large array in the frame is not the cause: 28 functions with one (at main, bc bundle, cut main, troff ptout, ...) are exact without a label.
-Explanation (a guess): cparse writes the label of the static (`L15:`) in front of the function, and the old codgen took it for a label
-no jump names. Only v0: ccv0p loads a parameter from its frame home again with and without a static (upkeep show).
-Known: m4 lookup: `if (0) str = 0;` gives the bytes too; `char str[]`, a cast, a blank line do not.
-
-## G-PARAM-HOME  the same difference without a static local
-
-Symptom: S-REG-RELOAD. Where: 1.2, some 2. Status: open; not one cause.
+Symptom: S-REG-RELOAD. Where: 1.2, some 2. Status: open; not one cause. The functions with a static local are solved (`OLD_D3SL`, 2026-12-16).
+Problem: the original loads a parameter from its frame home (`ld r1,0(r15)`), ours takes it from its register. Our form: an unused label in
+front of the statement: the compiler forgets the parameters there (`OLD_D3K`).
 - behind a branch that returns (`if (...) return(...);`, then the parameter): spell ily, troff roman and abc (v0), find scomp (v0p)
 - at the first statement, no static: apropos, whatis, getNAME getfrom (v0), mkstr main (v0p, the same by v0), ex2.13preserve mknext, notify (v0
-  without -O). All are programs of Berkeley. Not the array in the frame (see above).
-- v0p: codgen rwprint, cpp subst (both with a static local, but v0p), slookup
-- step 2: chkout main, getopt (v0), codgen readmems, lp main, sitefile (v0p), LOAD puthex, ld chk_ranlib (v1), quot main (vm)
+  without -O). All are programs of Berkeley. Not a large array in the frame: 28 functions of v0 with one are exact without a label.
+- v0p: cpp slookup
+- step 2: chkout main, getopt (v0), lp main (v0p), LOAD puthex, ld chk_ranlib (v1), quot main (vm)
 Known: the knowledge of parameters is `OLD_D3K` (with D3K2, D3KQ, D3KC: OLDCC.md, D3); look there first. at makeuday had such a label
 without need (2026-12-16).
 
@@ -111,18 +98,12 @@ Problem: the original computes a constant expression at run time, our cparse fol
 Functions: fsdb bcomp, put, getblk, puta `~(long)(char *)ADRMSK`; login utscan `-(long)(char *)sizeof(wtmp)`; ps prcom `ctob((long)(char *)USIZE)`.
 Known: near `OLD_D82` (v1m, nroff: a cast of an integer constant is folded only by optim).
 
-## G-ARRAY-DIFF  the difference of two arrays at one index
-
-Symptom: S-EXPR-FOLD. Where: 1.2 (System III has the plain form). Status: open.
-Problem: `eht[i]-ebase[i]` is folded to 0, the original computes it. Our form: `eht[i]-ebase[i & 0177777]`.
-Functions: eqn diacrit, eqnbox, fromto, putout, matrix, boverb, lpile (v0); the same in neqn, there sqrt too; more regex.c advance (v1, `braelist[i] - braslist[i]`).
-Known: `OLD_D65` (v0a) keeps the difference of two address constants for ex; whether it or a wider rule serves v0 is not
-measured.
-
 ## G-NEG-ZERO  0 - x in place of -x
 
 Symptom: S-EXPR-FOLD. Where: 1.2 (System III has `-VERT(...) - b2`). Status: open; found in the trial of 171 (2026-12-16).
 Problem: the original negates and then adds the constant 0 (`neg r2; add r2,#0`), ours for `-x` negates only. Our form: `0 - x`.
+Measured (2026-12-16): the pair `neg; add #0` stands in the whole WEGA root only at these two places; `OLD_D23` in v0 (a zero addend stays) changes
+nothing, and the other functions of v0 negate with `neg` alone. A change of WEGA (`0 - VERT`) is as likely as a rule.
 Functions: eqn bshiftb, shift2 (v0).
 
 ## G-HEADER-TYPE  a type of the headers the program was built with

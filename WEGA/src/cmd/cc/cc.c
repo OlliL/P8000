@@ -153,7 +153,7 @@ char	*codgen		= "/lib/codgen";
 char	*popt		= "/lib/popt";
 #else
 #ifdef OLD_VQ
-/* ccvq (nonsegvq): the shipped passes with the codgen of the spooler programs (dqueuer, nq, xq, lpr) in /lib/vq (OLD_D68) */
+/* ccvq (nonsegvq): the shipped passes with the codgen of the spooler programs (dqueuer, nq, xq, lpr) in /lib/vq (OLD_D65) */
 char	*cparse		= "/lib/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/vq/codgen";

@@ -22,7 +22,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | initterm | 0x17dc | buf and clearbuf static (in the data of the original); savetty (name guessed) keeps the flags for reset_tty. |
 | readch | 0x1972 | char (no extsb of the value); end_it on a read error other than EINTR. |
 | reset_tty | 0x1dcc | WEGA: the flags of the start (savetty) back. |
-| re_exec | 0x20b6 | braslist[i & 0177777]: the original computes braelist[i] - braslist[i]; written plainly every compiler folds the difference to 0 (codgen optim x - x, treeeq compares the array names by value only: KNOWLEDGE.md quirks /bin/cc); the mask changes the tree and codgen drops it. |
 
 ## Differences from the base
 
@@ -32,14 +31,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/more/more.c` | `plexus cmd/plx/more/more.c` |  |
 | `src/cmd/more/regex.c` | `4BSD usr/src/libc/gen/regex.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| advance | `braelist[i] - braslist[i]` | `the index masked by & 0177777` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
 
 ### Changed by WEGA (or by ZEUS before it)
 

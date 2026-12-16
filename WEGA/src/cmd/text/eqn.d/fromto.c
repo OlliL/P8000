@@ -26,9 +26,9 @@ fromto(p1, p2, p3) int p1, p2, p3; {
 	printf(".ds %d ", yyval);	/* bottom of middle box */
 	if( p2>0 ) {
 		printf("\\v'%du'\\h'\\n(%du-\\n(%du/2u'\\s%d\\*(%d\\s%d", 
-			eht[p2]-ebase[p2 & 0177777]+b1, yyval, p2, pss, p2, EFFPS(ps));
+			eht[p2]-ebase[p2]+b1, yyval, p2, pss, p2, EFFPS(ps));
 		printf("\\h'-\\n(%du-\\n(%du/2u'\\v'%du'\\\n", 
-			yyval, p2, -(eht[p2]-ebase[p2 & 0177777]+b1));
+			yyval, p2, -(eht[p2]-ebase[p2]+b1));
 	}
 	printf("\\h'\\n(%du-\\n(%du/2u'\\*(%d\\h'\\n(%du-\\n(%du/2u'\\\n", 
 		yyval, p1, p1, yyval, p1);

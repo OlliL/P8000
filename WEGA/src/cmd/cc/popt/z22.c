@@ -998,11 +998,12 @@ char *s;
 	return -1;
 }
 
+static char hi[] = "rhx", lo[] = "rlx";
+
 static int
 findbyte(n)
 int n;
 {
-	static char hi[] = "rhx", lo[] = "rlx";
 	int r;
 
 	hi[2] = (char)n + '0';
@@ -1013,11 +1014,12 @@ int n;
 	return findreg(0, lo);
 }
 
+static char pat[] = "rxx";
+
 static int
 findword(n)
 int n;
 {
-	static char pat[] = "rxx";
 	int r;
 
 	if (n < 10) {
@@ -1035,21 +1037,22 @@ int n;
 	return -1;
 }
 
+static char lpat[] = "rrxx";
+
 static int
 findlong(n)
 int n;
 {
-	static char pat[] = "rrxx";
 	int r;
 
 	if (n < 10) {
-		pat[2] = (char)n + '0';
-		pat[3] = 0;
+		lpat[2] = (char)n + '0';
+		lpat[3] = 0;
 	} else {
-		pat[2] = '1';
-		pat[3] = (char)((n - 10) & 0xf) + '0';
+		lpat[2] = '1';
+		lpat[3] = (char)((n - 10) & 0xf) + '0';
 	}
-	r = findreg(TL, pat);
+	r = findreg(TL, lpat);
 	if (r >= 0)
 		return r;
 	r = findword(n);
@@ -1433,13 +1436,13 @@ char *s;
 	return 0;
 }
 
+static char *pfx[] = { "rh", "rl", "rr", "r" };
+
 static char *
 regprefix(n, type)
 int n;
 int type;
 {
-	static char *pfx[] = { "rh", "rl", "rr", "r" };
-
 	switch (type) {
 	case TB:
 		return n > 8 ? pfx[0] : pfx[1];
