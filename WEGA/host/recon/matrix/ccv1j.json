@@ -1,5 +1,5 @@
 {
- "commit": "94dc332e",
+ "commit": "8bf17cef",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcms.o": {
@@ -44,6 +44,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/acctcon2.o": {
@@ -64,6 +65,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/acctdisk.o": {
@@ -82,6 +84,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/acctdusg.o": {
@@ -123,6 +126,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/acctmerg.o": {
@@ -155,6 +159,7 @@
    },
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/accton.o": {
@@ -175,6 +180,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/acctprc1.o": {
@@ -213,6 +219,7 @@
     "_main": 6
    },
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/acctprc2.o": {
@@ -243,6 +250,7 @@
    "OLD_D75": {
     "_output": 4
    },
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/acctwtmp.o": {
@@ -261,6 +269,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/fwtmp.o": {
@@ -285,6 +294,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/cat.o": {
@@ -307,6 +317,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/devtolin.o": {
@@ -331,6 +342,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/expand.o": {
@@ -353,6 +365,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/lintodev.o": {
@@ -373,6 +386,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/namtouid.o": {
@@ -395,6 +409,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/pnpsplit.o": {
@@ -421,6 +436,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/regcmp.o": {
@@ -452,6 +468,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/regex.o": {
@@ -489,6 +506,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {
     "___advance": 26
    }
@@ -513,6 +531,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/lib/uidtonam.o": {
@@ -535,6 +554,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/acct/wtmpfix.o": {
@@ -562,6 +582,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/rmdir.o": {
@@ -584,6 +605,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   },
   "src/cmd/write.o": {
@@ -608,6 +630,7 @@
    "OLD_D73": {},
    "OLD_D74": {},
    "OLD_D75": {},
+   "OLD_D82": {},
    "OLD_D8L": {}
   }
  },
@@ -621,7 +644,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D12": {
    "builds": [
@@ -632,7 +655,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D14L": {
    "builds": [
@@ -777,6 +800,17 @@
    "same_binary": false,
    "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
   },
+  "OLD_D82": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
+  },
   "OLD_D8L": {
    "builds": [
     "src/cmd/cc/cparse/build/nonsegv1"
@@ -786,7 +820,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   }
  },
  "version": "ccv1j"

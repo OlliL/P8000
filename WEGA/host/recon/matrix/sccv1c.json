@@ -1,5 +1,5 @@
 {
- "commit": "94dc332e",
+ "commit": "8bf17cef",
  "defined_not_used": [],
  "modules": {
   "src/lib/libcisam/build/seg/audit.o": {
@@ -22,7 +22,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/btree.o": {
    "OLD_D1": {
@@ -46,7 +48,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/buf.o": {
    "OLD_D1": {
@@ -68,7 +72,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/build.o": {
    "OLD_D1": {
@@ -85,7 +91,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/isdef.o": {
    "OLD_D1": {},
@@ -101,7 +109,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/isperror.o": {
    "OLD_D1": {
@@ -119,7 +129,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/item.o": {
    "OLD_D1": {
@@ -150,7 +162,9 @@
    "OLD_D63": {
     "_itcompare": 4
    },
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/key.o": {
    "OLD_D1": {
@@ -173,7 +187,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/lock.o": {
    "OLD_D1": {
@@ -191,7 +207,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/node.o": {
    "OLD_D1": {
@@ -208,7 +226,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/open.o": {
    "OLD_D1": {
@@ -231,7 +251,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/read.o": {
    "OLD_D1": {
@@ -252,7 +274,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/supp.o": {
    "OLD_D1": {
@@ -274,7 +298,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libcisam/build/seg/util.o": {
    "OLD_D1": {
@@ -297,7 +323,9 @@
    "OLD_D52": {},
    "OLD_D62": {},
    "OLD_D63": {},
-   "OLD_D65": {}
+   "OLD_D65": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   }
  },
  "switches": {
@@ -310,7 +338,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D12": {
    "builds": [
@@ -321,7 +349,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D20": {
    "builds": [
@@ -343,7 +371,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D2CT": {
    "builds": [
@@ -432,6 +460,28 @@
    ],
    "same_binary": false,
    "sources": "e9be8eb7a7bb6ee3e6c213eedf90446fce764f6b"
+  },
+  "OLD_D82": {
+   "builds": [
+    "src/cmd/cc/cparse/build/segv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
+  },
+  "OLD_D8L": {
+   "builds": [
+    "src/cmd/cc/cparse/build/segv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   }
  },
  "version": "sccv1c"

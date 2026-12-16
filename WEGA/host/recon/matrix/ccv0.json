@@ -1,5 +1,5 @@
 {
- "commit": "94dc332e",
+ "commit": "8bf17cef",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/lib/copyn.o": {
@@ -57,6 +57,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -114,6 +115,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -179,6 +181,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -250,6 +253,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -334,6 +338,7 @@
    "OLD_D6T": {
     "_makeutime": 25
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -395,6 +400,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -475,6 +481,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -581,6 +588,7 @@
     "(data)": 16,
     "_yylex": 27
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -658,6 +666,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -713,6 +722,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -795,6 +805,7 @@
    "OLD_D6T": {
     "_main": 49
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -885,6 +896,7 @@
    "OLD_D6T": {
     "_who": 8
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -951,6 +963,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1012,6 +1025,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1104,6 +1118,7 @@
     "(data)": 14,
     "_main": 42
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1181,6 +1196,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1236,6 +1252,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1324,6 +1341,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1409,6 +1427,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1488,6 +1507,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1559,6 +1579,7 @@
    "OLD_D6T": {
     "_main": 59
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1623,6 +1644,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1749,6 +1771,7 @@
    "OLD_D6T": {
     "_commnds": 220
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -1997,6 +2020,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2085,6 +2109,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2194,6 +2219,7 @@
    "OLD_D6T": {
     "_backsl": 74
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2314,6 +2340,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2377,6 +2404,7 @@
    "OLD_D6T": {
     "_main": 31
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2432,6 +2460,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2500,6 +2529,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2567,6 +2597,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2637,6 +2668,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2735,6 +2767,7 @@
     "_english": 17,
     "_type": 97
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2796,6 +2829,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2858,6 +2892,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2911,6 +2946,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -2976,6 +3012,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3067,6 +3104,7 @@
    "OLD_D6T": {
     "_main": 53
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3127,6 +3165,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3184,6 +3223,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3241,6 +3281,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3407,6 +3448,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3494,6 +3536,7 @@
    "OLD_D6T": {
     "_yylex": 16
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3545,6 +3588,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3611,6 +3655,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3673,6 +3718,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3731,6 +3777,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3808,6 +3855,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3867,6 +3915,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -3978,6 +4027,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4039,6 +4089,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4094,6 +4145,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4176,6 +4228,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4308,6 +4361,7 @@
    "OLD_D6T": {
     "_command": 24
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4395,6 +4449,7 @@
    "OLD_D6T": {
     "_print_item": 18
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4469,6 +4524,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4572,6 +4628,7 @@
    "OLD_D6T": {
     "_cmdin": 13
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4630,6 +4687,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4830,6 +4888,7 @@
     "_es": 9,
     "_vowel": 9
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4907,6 +4966,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -4981,6 +5041,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5048,6 +5109,7 @@
    "OLD_D6T": {
     "_main": 37
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5108,6 +5170,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5159,6 +5222,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5258,6 +5322,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5326,6 +5391,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {
@@ -5387,6 +5453,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5454,6 +5521,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5511,6 +5579,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5573,6 +5642,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5646,6 +5716,7 @@
    "OLD_D6T": {
     "_globfont": 6
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5709,6 +5780,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5776,6 +5848,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5827,6 +5900,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -5895,6 +5969,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6001,6 +6076,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6080,6 +6156,7 @@
    "OLD_D6T": {
     "_yylex": 24
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6140,6 +6217,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6197,6 +6275,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6267,6 +6346,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6335,6 +6415,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6402,6 +6483,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6482,6 +6564,7 @@
     "(data)": 12,
     "_paren": 57
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6557,6 +6640,7 @@
    "OLD_D6T": {
     "_lpile": 11
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6634,6 +6718,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6704,6 +6789,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6772,6 +6858,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6840,6 +6927,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6899,6 +6987,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -6956,6 +7045,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7018,6 +7108,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7091,6 +7182,7 @@
    "OLD_D6T": {
     "_globfont": 6
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7154,6 +7246,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7211,6 +7304,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7262,6 +7356,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7326,6 +7421,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7426,6 +7522,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7505,6 +7602,7 @@
    "OLD_D6T": {
     "_yylex": 24
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7565,6 +7663,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7622,6 +7721,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7692,6 +7792,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7752,6 +7853,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7811,6 +7913,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7887,6 +7990,7 @@
     "(data)": 12,
     "_paren": 47
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -7960,6 +8064,7 @@
    "OLD_D6T": {
     "_lpile": 11
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8025,6 +8130,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8095,6 +8201,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8157,6 +8264,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8222,6 +8330,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8273,6 +8382,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8395,6 +8505,7 @@
     "_getch": 31,
     "_main": 37
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8481,6 +8592,7 @@
    "OLD_D6T": {
     "_pchar": 16
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8617,6 +8729,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8753,6 +8866,7 @@
     "_atoi1": 25,
     "_fnumb": 11
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8865,6 +8979,7 @@
     "_casead": 8,
     "_caseif": 26
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -8973,6 +9088,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9074,6 +9190,7 @@
    "OLD_D6T": {
     "_vowel": 6
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9162,6 +9279,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9213,6 +9331,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9264,6 +9383,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9315,6 +9435,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9391,6 +9512,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {
     "_ptps": 8
    },
@@ -9509,6 +9631,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9560,6 +9683,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9617,6 +9741,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9674,6 +9799,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9739,6 +9865,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9797,6 +9924,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9864,6 +9992,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -9940,6 +10069,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10028,6 +10158,7 @@
    "OLD_D6T": {
     "_main": 7
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10120,6 +10251,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10216,6 +10348,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10335,6 +10468,7 @@
     "_keyword": 20,
     "_readchk": 14
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10434,6 +10568,7 @@
     "_history": 8,
     "_main": 16
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10499,6 +10634,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10560,6 +10696,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10617,6 +10754,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10674,6 +10812,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10746,6 +10885,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10805,6 +10945,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10858,6 +10999,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10915,6 +11057,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -10966,6 +11109,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11023,6 +11167,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11078,6 +11223,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11135,6 +11281,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11192,6 +11339,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11260,6 +11408,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11315,6 +11464,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11376,6 +11526,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11442,6 +11593,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11501,6 +11653,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11561,6 +11714,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11614,6 +11768,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11671,6 +11826,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11734,6 +11890,7 @@
    "OLD_D6T": {
     "_atol": 8
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11792,6 +11949,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11867,6 +12025,7 @@
    "OLD_D6T": {
     "_execvp": 13
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11931,6 +12090,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -11994,6 +12154,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12055,6 +12216,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12116,6 +12278,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12179,6 +12342,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12243,6 +12407,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12300,6 +12465,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12361,6 +12527,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12418,6 +12585,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12477,6 +12645,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12532,6 +12701,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12589,6 +12759,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12646,6 +12817,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12703,6 +12875,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12760,6 +12933,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12823,6 +12997,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12883,6 +13058,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -12948,6 +13124,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13009,6 +13186,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13064,6 +13242,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13126,6 +13305,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13187,6 +13367,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13242,6 +13423,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13305,6 +13487,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13358,6 +13541,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13415,6 +13599,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13476,6 +13661,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13536,6 +13722,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13599,6 +13786,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13661,6 +13849,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13718,6 +13907,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13775,6 +13965,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13843,6 +14034,7 @@
    "OLD_D6T": {
     "_getkey": 9
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -13904,6 +14096,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -14006,6 +14199,7 @@
    "OLD_D6T": {
     "_wmvcursor": 18
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -14097,6 +14291,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -14186,6 +14381,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -14255,6 +14451,7 @@
    "OLD_D6T": {
     "_tgoto": 26
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -14314,6 +14511,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -14351,7 +14549,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D13": {
    "builds": [
@@ -14384,7 +14582,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D19P": {
    "builds": [
@@ -14395,7 +14593,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D1R": {
    "builds": [
@@ -14725,7 +14923,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D5A": {
    "builds": [
@@ -14813,7 +15011,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D6D": {
    "builds": [
@@ -14824,7 +15022,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D6R": {
    "builds": [
@@ -14859,7 +15057,18 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "7005a1c7554e30915ab22b9df90a30f5c6ba9033"
+   "sources": "90b1551d5357cfce2b0633d89c53f11c900f9211"
+  },
+  "OLD_D82": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D84": {
    "builds": [
@@ -14881,7 +15090,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D8L": {
    "builds": [
@@ -14892,7 +15101,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   }
  },
  "version": "ccv0"

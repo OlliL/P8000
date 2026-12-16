@@ -1,5 +1,5 @@
 {
- "commit": "94dc332e",
+ "commit": "8bf17cef",
  "defined_not_used": [],
  "modules": {
   "src/cmd/bcheck.o": {
@@ -35,6 +35,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -55,6 +56,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -76,6 +78,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -94,6 +97,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -112,6 +116,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {
     "_alldigits": 1,
@@ -141,6 +146,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -162,6 +168,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -184,6 +191,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -204,6 +212,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -220,6 +229,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -236,6 +246,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -269,6 +280,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -294,6 +306,7 @@
    "OLD_D80": {
     "_chkcompat": 2
    },
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -308,6 +321,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -324,6 +338,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -340,6 +355,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -359,6 +375,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -409,6 +426,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -435,6 +453,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -468,6 +487,7 @@
    },
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -482,6 +502,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -503,6 +524,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   },
@@ -531,6 +553,7 @@
    "OLD_D62": {},
    "OLD_D65": {},
    "OLD_D80": {},
+   "OLD_D82": {},
    "OLD_D87": {},
    "OLD_D8L": {}
   }
@@ -545,7 +568,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D12": {
    "builds": [
@@ -556,7 +579,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D3": {
    "builds": [
@@ -646,6 +669,17 @@
    "same_binary": false,
    "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
   },
+  "OLD_D82": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
+  },
   "OLD_D87": {
    "builds": [
     "src/cmd/cc/codgen/build/nonsegv1"
@@ -666,7 +700,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   }
  },
  "version": "ccv1p"

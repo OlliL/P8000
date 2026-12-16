@@ -1,5 +1,5 @@
 {
- "commit": "94dc332e",
+ "commit": "8bf17cef",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ex/ex.o": {
@@ -70,6 +70,7 @@
    "OLD_D6T": {
     "_main": 49
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -139,6 +140,7 @@
     "(data)": 17,
     "_address": 35
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -205,6 +207,7 @@
     "(data)": 41,
     "_commands": 103
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -296,6 +299,7 @@
     "_endcmd": 7,
     "_newline": 11
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -400,6 +404,7 @@
     "_zop": 25,
     "_zop2": 25
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -449,6 +454,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -530,6 +536,7 @@
    "OLD_D6T": {
     "_gettty": 32
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -621,6 +628,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -758,6 +766,7 @@
     "_flush1": 22,
     "_listchar": 9
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -896,6 +905,7 @@
     "_comprhs": 10,
     "_dosub": 23
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {
     "_advance": 11
@@ -968,6 +978,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1125,6 +1136,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1227,6 +1239,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1289,6 +1302,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {
     "_gettmode": 6
@@ -1356,6 +1370,7 @@
    "OLD_D6T": {
     "_unix0": 35
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1422,6 +1437,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1546,6 +1562,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1638,6 +1655,7 @@
    "OLD_D6T": {
     "_getesc": 5
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1725,6 +1743,7 @@
     "_vmain": 101,
     "_vzop": 12
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -1824,6 +1843,7 @@
    "OLD_D6T": {
     "_operate": 107
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {
     "_edge": 6
@@ -1916,6 +1936,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -2011,6 +2032,7 @@
     "(data)": 12,
     "_vgetline": 41
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {
     "_vgetline": 6
@@ -2108,6 +2130,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -2240,6 +2263,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -2346,6 +2370,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -2395,6 +2420,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -2444,6 +2470,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -2531,6 +2558,7 @@
    "OLD_D6T": {
     "__doprnt": 50
    },
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   },
@@ -2580,6 +2608,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D85": {},
    "OLD_D8L": {}
   }
@@ -2616,7 +2645,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D13": {
    "builds": [
@@ -2660,7 +2689,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D19P": {
    "builds": [
@@ -2671,7 +2700,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D1R": {
    "builds": [
@@ -2968,7 +2997,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D5A": {
    "builds": [
@@ -3056,7 +3085,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D6D": {
    "builds": [
@@ -3067,7 +3096,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D6R": {
    "builds": [
@@ -3102,7 +3131,18 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "7005a1c7554e30915ab22b9df90a30f5c6ba9033"
+   "sources": "90b1551d5357cfce2b0633d89c53f11c900f9211"
+  },
+  "OLD_D82": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D85": {
    "builds": [
@@ -3113,7 +3153,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D8L": {
    "builds": [
@@ -3124,7 +3164,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   }
  },
  "version": "ccv0a"

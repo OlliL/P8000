@@ -1,5 +1,5 @@
 {
- "commit": "94dc332e",
+ "commit": "8bf17cef",
  "defined_not_used": [],
  "modules": {
   "src/cmd/plz/asm/build/dsasov.o": {
@@ -65,6 +65,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -140,6 +141,7 @@
    "OLD_D6R": {},
    "OLD_D6S": {},
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -287,6 +289,7 @@
     "(data)": 20,
     "_main": 27
    },
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -436,6 +439,7 @@
     "_readhdr": 20
    },
    "OLD_D6T": {},
+   "OLD_D82": {},
    "OLD_D84": {},
    "OLD_D85": {},
    "OLD_D8L": {}
@@ -473,7 +477,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D13": {
    "builds": [
@@ -506,7 +510,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D19P": {
    "builds": [
@@ -517,7 +521,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D1R": {
    "builds": [
@@ -858,7 +862,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D5A": {
    "builds": [
@@ -946,7 +950,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D6D": {
    "builds": [
@@ -957,7 +961,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D6R": {
    "builds": [
@@ -992,7 +996,18 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "7005a1c7554e30915ab22b9df90a30f5c6ba9033"
+   "sources": "90b1551d5357cfce2b0633d89c53f11c900f9211"
+  },
+  "OLD_D82": {
+   "builds": [
+    "src/cmd/cc/cparse/build/nonsegv0"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D84": {
    "builds": [
@@ -1014,7 +1029,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D8L": {
    "builds": [
@@ -1025,7 +1040,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   }
  },
  "version": "ccv0z"

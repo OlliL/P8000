@@ -1,5 +1,5 @@
 {
- "commit": "94dc332e",
+ "commit": "8bf17cef",
  "defined_not_used": [],
  "modules": {
   "src/cmd/yacc/y1.o": {
@@ -32,7 +32,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/cmd/yacc/y2.o": {
    "OLD_D1": {
@@ -59,7 +61,9 @@
    "OLD_D65": {},
    "OLD_D80": {
     "_setup": 8
-   }
+   },
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/cmd/yacc/y3.o": {
    "OLD_D1": {
@@ -86,7 +90,9 @@
    "OLD_D65": {},
    "OLD_D80": {
     "_hideprod": 5
-   }
+   },
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/cmd/yacc/y4.o": {
    "OLD_D1": {
@@ -110,7 +116,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/any.o": {
    "OLD_D1": {},
@@ -124,7 +132,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/anystr.o": {
    "OLD_D1": {
@@ -140,7 +150,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/bal.o": {
    "OLD_D1": {
@@ -156,7 +168,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/cat.o": {
    "OLD_D1": {
@@ -172,7 +186,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/clean.o": {
    "OLD_D1": {},
@@ -186,7 +202,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/curdir.o": {
    "OLD_D1": {
@@ -205,7 +223,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/dname.o": {
    "OLD_D1": {
@@ -221,7 +241,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/fatal.o": {
    "OLD_D1": {},
@@ -237,7 +259,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/fdfopen.o": {
    "OLD_D1": {
@@ -253,7 +277,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/giveup.o": {
    "OLD_D1": {},
@@ -267,7 +293,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/imatch.o": {
    "OLD_D1": {},
@@ -281,7 +309,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/index.o": {
    "OLD_D1": {
@@ -297,7 +327,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/lockit.o": {
    "OLD_D1": {
@@ -315,7 +347,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/logname.o": {
    "OLD_D1": {},
@@ -329,7 +363,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/move.o": {
    "OLD_D1": {
@@ -347,7 +383,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/patoi.o": {
    "OLD_D1": {
@@ -363,7 +401,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/patol.o": {
    "OLD_D1": {},
@@ -377,7 +417,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/regcmp.o": {
    "OLD_D1": {
@@ -399,7 +441,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/regex.o": {
    "OLD_D1": {
@@ -426,7 +470,11 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {
+    "___advance": 25
+   }
   },
   "src/lib/libPW/build/seg/rename.o": {
    "OLD_D1": {},
@@ -440,7 +488,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/repeat.o": {
    "OLD_D1": {
@@ -456,7 +506,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/repl.o": {
    "OLD_D1": {},
@@ -470,7 +522,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/satoi.o": {
    "OLD_D1": {
@@ -486,7 +540,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/setsig.o": {
    "OLD_D1": {
@@ -504,7 +560,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/sname.o": {
    "OLD_D1": {
@@ -520,7 +578,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/strend.o": {
    "OLD_D1": {},
@@ -534,7 +594,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/substr.o": {
    "OLD_D1": {
@@ -550,7 +612,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/trnslat.o": {
    "OLD_D1": {
@@ -566,7 +630,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/userdir.o": {
    "OLD_D1": {
@@ -582,7 +648,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/userexit.o": {
    "OLD_D1": {},
@@ -596,7 +664,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/username.o": {
    "OLD_D1": {
@@ -612,7 +682,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/verify.o": {
    "OLD_D1": {
@@ -628,7 +700,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xalloc.o": {
    "OLD_D1": {
@@ -654,7 +728,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xcreat.o": {
    "OLD_D1": {
@@ -672,7 +748,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xlink.o": {
    "OLD_D1": {},
@@ -688,7 +766,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xmsg.o": {
    "OLD_D1": {
@@ -706,7 +786,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xopen.o": {
    "OLD_D1": {
@@ -722,7 +804,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xpipe.o": {
    "OLD_D1": {},
@@ -736,7 +820,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xunlink.o": {
    "OLD_D1": {},
@@ -750,7 +836,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/xwrite.o": {
    "OLD_D1": {
@@ -768,7 +856,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/zero.o": {
    "OLD_D1": {},
@@ -782,7 +872,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libPW/build/seg/zeropad.o": {
    "OLD_D1": {
@@ -798,7 +890,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libl/build/seg/allprint.s.o": {
    "OLD_D1": {},
@@ -818,7 +912,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libl/build/seg/main.o": {
    "OLD_D1": {},
@@ -832,7 +928,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libl/build/seg/reject.o": {
    "OLD_D1": {},
@@ -848,7 +946,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libl/build/seg/yyless.o": {
    "OLD_D1": {
@@ -866,7 +966,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libl/build/seg/yywrap.o": {
    "OLD_D1": {},
@@ -880,7 +982,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/asin.o": {
    "OLD_D1": {},
@@ -897,7 +1001,9 @@
     "_asin": 11
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/atan.o": {
    "OLD_D1": {},
@@ -917,7 +1023,9 @@
     "_satan": 6
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/exp.o": {
    "OLD_D1": {},
@@ -935,7 +1043,9 @@
     "_exp": 5
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/fmod.o": {
    "OLD_D1": {},
@@ -951,7 +1061,9 @@
     "_fmod": 3
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/gamma.o": {
    "OLD_D1": {
@@ -974,7 +1086,9 @@
     "_pos": 8
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/hypot.o": {
    "OLD_D1": {},
@@ -990,7 +1104,9 @@
     "_hypot": 8
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/j0.o": {
    "OLD_D1": {},
@@ -1009,7 +1125,9 @@
     "_y0": 6
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/j1.o": {
    "OLD_D1": {},
@@ -1028,7 +1146,9 @@
     "_y1": 6
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/jn.o": {
    "OLD_D1": {},
@@ -1045,7 +1165,9 @@
     "_yn": 10
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/log.o": {
    "OLD_D1": {},
@@ -1063,7 +1185,9 @@
     "_log": 7
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/pow.o": {
    "OLD_D1": {},
@@ -1079,7 +1203,9 @@
     "_pow": 12
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/sin.o": {
    "OLD_D1": {},
@@ -1098,7 +1224,9 @@
     "_sinus": 7
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/sinh.o": {
    "OLD_D1": {
@@ -1119,7 +1247,9 @@
     "_sinh": 6
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/tan.o": {
    "OLD_D1": {},
@@ -1137,7 +1267,9 @@
     "_tan": 11
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libm/build/seg/tanh.o": {
    "OLD_D1": {},
@@ -1153,7 +1285,9 @@
     "_tanh": 8
    },
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/gcd.o": {
    "OLD_D1": {},
@@ -1167,7 +1301,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/madd.o": {
    "OLD_D1": {},
@@ -1181,7 +1317,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/mdiv.o": {
    "OLD_D1": {},
@@ -1197,7 +1335,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/mout.o": {
    "OLD_D1": {
@@ -1215,7 +1355,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/msqrt.o": {
    "OLD_D1": {},
@@ -1231,7 +1373,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/mult.o": {
    "OLD_D1": {},
@@ -1245,7 +1389,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/pow.o": {
    "OLD_D1": {},
@@ -1261,7 +1407,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libmp/build/seg/util.o": {
    "OLD_D1": {},
@@ -1277,7 +1425,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libscreen/build/seg/io.o": {
    "OLD_D1": {},
@@ -1291,7 +1441,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libscreen/build/seg/mesg.o": {
    "OLD_D1": {},
@@ -1305,7 +1457,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libscreen/build/seg/mvcursor.o": {
    "OLD_D1": {},
@@ -1319,7 +1473,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libscreen/build/seg/scrn.o": {
    "OLD_D1": {},
@@ -1337,7 +1493,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libtermlib/build/seg/termcap.o": {
    "OLD_D1": {
@@ -1361,7 +1519,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libtermlib/build/seg/tgoto.o": {
    "OLD_D1": {
@@ -1379,7 +1539,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libtermlib/build/seg/tputs.o": {
    "OLD_D1": {
@@ -1395,7 +1557,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/libu8000/build/seg/disasm.o": {
    "OLD_D1": {
@@ -1414,7 +1578,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/liby/build/seg/main.s.o": {
    "OLD_D1": {},
@@ -1428,7 +1594,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   },
   "src/lib/liby/build/seg/yyerror.s.o": {
    "OLD_D1": {},
@@ -1442,7 +1610,9 @@
    "OLD_D61": {},
    "OLD_D62": {},
    "OLD_D65": {},
-   "OLD_D80": {}
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
   }
  },
  "switches": {
@@ -1455,7 +1625,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D12": {
    "builds": [
@@ -1466,7 +1636,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D20": {
    "builds": [
@@ -1499,7 +1669,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   },
   "OLD_D2CW": {
    "builds": [
@@ -1577,6 +1747,28 @@
    ],
    "same_binary": false,
    "sources": "e9be8eb7a7bb6ee3e6c213eedf90446fce764f6b"
+  },
+  "OLD_D82": {
+   "builds": [
+    "src/cmd/cc/cparse/build/segv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
+  },
+  "OLD_D8L": {
+   "builds": [
+    "src/cmd/cc/cparse/build/segv1"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "f85d8038069f4ee874169fa99cb9540548135dce"
   }
  },
  "version": "sccv1"
