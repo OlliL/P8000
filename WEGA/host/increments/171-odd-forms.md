@@ -150,7 +150,11 @@ function).
      For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
      Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
      [x] the directories (acct ... zsc, ex, lint, roff, the loaders); [x] cparse, codgen, popt (the casts against warnings and
-     the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld. Open: the sources derived from those of the developers (tar, pburn, doscopy, copydisk, format, verify, standalone), the libraries, the kernel.
+     the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld. Open: the libraries, the kernel.
+     Not needed (owner 2026-12-16): the sources derived from those of the developers (tar, pburn, doscopy, copydisk, format, verify,
+     standalone): their base is known, and the original cc and scc build them, so they say nothing about a rule of the old compilers.
+     Left out (owner 2026-12-16): `src/lib/old*` (oldlibc, oldslibc, oldlibPW, oldcurses, oldtermlib): only helpers for the byte-identical build, they go
+     when there is a new WEGA version one day.
      Result for `src/cmd` (2026-12-16, `baserec.py check`): 3564 functions equal to their base, 814 changed by WEGA or ZEUS, 88 with a suspect
      form, 537 in files without a base (step 2). Nearly all suspects stand in five groups.
      No base, so all of them step 2: cc.c, gopt, cas, plz, sld, the queuer, zsc, backend, zmenu and the files with `null` in `bases.json`.
@@ -160,6 +164,8 @@ function).
      programs, the compiler versions. One form can have several causes (a goto in place of a switch) and one cause several
      forms: the group goes by the difference in the bytes, the form is only the first sorting. A function and its segmented
      copy count once. Report to the owner: the table of the groups, sorted by the number of witnesses.
+     The groups are kept apart by who compiles (2026-12-16): only a form in a source built by one of our old compilers can be the sign of a
+     missing rule. Where the original cc or scc of WEGA 3.1 builds it (adb, gld), our form is a real change or not yet the right source form.
    - [ ] 1.4 The rules, group by group, from frequent to rare; a report after each group. The order of the remedies as in
      "Evidence rules". A programmer may have rewritten a line, too: a pattern in several programs is the sign of a compiler
      rule. The owner may stop when only groups with few witnesses are left; those stay as they are, with the note of their
