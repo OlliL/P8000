@@ -13,6 +13,58 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
+| `src/cmd/acct/lib/substr.c` | `sys3 usr/src/cmd/acct/lib/substr.c` |  |
 | `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
 | `src/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
+| `src/cmd/sccs/lib/auxf.c` | `sys3 usr/src/cmd/sccs/lib/auxf.c` |  |
+| `src/cmd/sccs/lib/chkid.c` | `sys3 usr/src/cmd/sccs/lib/chkid.c` |  |
+| `src/cmd/sccs/lib/chksid.c` | `sys3 usr/src/cmd/sccs/lib/chksid.c` |  |
+| `src/cmd/sccs/lib/date_ab.c` | `sys3 usr/src/cmd/sccs/lib/date_ab.c` |  |
+| `src/cmd/sccs/lib/date_ba.c` | `sys3 usr/src/cmd/sccs/lib/date_ba.c` |  |
+| `src/cmd/sccs/lib/del_ab.c` | `sys3 usr/src/cmd/sccs/lib/del_ab.c` |  |
+| `src/cmd/sccs/lib/del_ba.c` | `sys3 usr/src/cmd/sccs/lib/del_ba.c` |  |
+| `src/cmd/sccs/lib/dodelt.c` | `sys3 usr/src/cmd/sccs/lib/dodelt.c` |  |
+| `src/cmd/sccs/lib/dofile.c` | `sys3 usr/src/cmd/sccs/lib/dofile.c` |  |
+| `src/cmd/sccs/lib/dohist.c` | `sys3 usr/src/cmd/sccs/lib/dohist.c` |  |
+| `src/cmd/sccs/lib/doie.c` | `sys3 usr/src/cmd/sccs/lib/doie.c` |  |
+| `src/cmd/sccs/lib/dolist.c` | `sys3 usr/src/cmd/sccs/lib/dolist.c` |  |
+| `src/cmd/sccs/lib/eqsid.c` | `sys3 usr/src/cmd/sccs/lib/eqsid.c` |  |
+| `src/cmd/sccs/lib/flushto.c` | `sys3 usr/src/cmd/sccs/lib/flushto.c` |  |
+| `src/cmd/sccs/lib/fmterr.c` | `sys3 usr/src/cmd/sccs/lib/fmterr.c` |  |
+| `src/cmd/sccs/lib/getline.c` | `sys3 usr/src/cmd/sccs/lib/getline.c` |  |
+| `src/cmd/sccs/lib/logname.c` | `sys3 usr/src/cmd/sccs/lib/logname.c` |  |
+| `src/cmd/sccs/lib/newstats.c` | `sys3 usr/src/cmd/sccs/lib/newstats.c` |  |
+| `src/cmd/sccs/lib/permiss.c` | `sys3 usr/src/cmd/sccs/lib/permiss.c` |  |
+| `src/cmd/sccs/lib/pf_ab.c` | `sys3 usr/src/cmd/sccs/lib/pf_ab.c` |  |
+| `src/cmd/sccs/lib/putline.c` | `sys3 usr/src/cmd/sccs/lib/putline.c` |  |
+| `src/cmd/sccs/lib/rdmod.c` | `sys3 usr/src/cmd/sccs/lib/rdmod.c` |  |
+| `src/cmd/sccs/lib/setup.c` | `sys3 usr/src/cmd/sccs/lib/setup.c` |  |
+| `src/cmd/sccs/lib/sid_ab.c` | `sys3 usr/src/cmd/sccs/lib/sid_ab.c` |  |
+| `src/cmd/sccs/lib/sid_ba.c` | `sys3 usr/src/cmd/sccs/lib/sid_ba.c` |  |
+| `src/cmd/sccs/lib/sidtoser.c` | `sys3 usr/src/cmd/sccs/lib/sidtoser.c` |  |
+| `src/cmd/sccs/lib/sinit.c` | `sys3 usr/src/cmd/sccs/lib/sinit.c` |  |
+| `src/cmd/sccs/lib/stats_ab.c` | `sys3 usr/src/cmd/sccs/lib/stats_ab.c` |  |
+| `src/cmd/sccs/src/delta.c` | `sys3 usr/src/cmd/sccs/src/delta.c` |  |
 | `src/cmd/text/eqn.d/move.c` | `sys3 usr/src/cmd/text/eqn.d/move.c` |  |
+| `src/cmd/text/neqn.d/move.c` | `32V usr/src/cmd/neqn/move.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| xrm | `Xiop = Xcreate = 0` | `the two names the other way round` | the order of the stores | G-ASSIGN-ORDER |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| delta | setret; the file is checked for errors |
+| getdiff | the name skiplines |
+| doixg | alloc and free in place of alloca |
+| pf_ab | alloc and free in place of alloca |
+| addq | the first element of the queue on its own |
+| remq | the first element of the queue on its own |
+| setkeep | the first element of the queue on its own |
+| chkix | the first element of the queue on its own |

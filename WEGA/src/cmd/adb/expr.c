@@ -18,6 +18,7 @@ MSG		BADSEG;
 
 
 
+
 expr(a)
 {	/* term | term dyadic expr |  */
 	INT		rc;
@@ -229,6 +230,7 @@ item(a)
 }
 
 /* service routines for expression reading */
+
 readsym()
 {
 	REG char	*p;
@@ -246,7 +248,6 @@ SYMPTR	lookupsym(symstr)
 STRING	symstr;
 {
 	SYMPTR		symp;
-
 	symset();
 	WHILE (symp=symget())
 	DO
@@ -312,6 +313,7 @@ CHAR		c;
 		s3[0]=c;
 		FOR i=1; s3[i] = *s2++; i++
 		DO OD
+
 		return(eqstr(s1,s3));
 	FI
 	return(FALSE);

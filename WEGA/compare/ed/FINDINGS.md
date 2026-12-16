@@ -6,3 +6,19 @@ Against /bin/ed, built with ccv1. 63 functions: 63 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/ed/ed.c` | `sys3 usr/src/cmd/ed/ed.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | setret of the system in place of setjmp |
+| error | longret of the system in place of longjmp |
+| eopen | no test of the directory of the file |

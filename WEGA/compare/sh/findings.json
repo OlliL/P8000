@@ -14,7 +14,13 @@
    "file": "args.c",
    "orig": "0x0042",
    "size_orig": 446,
-   "note": "WEGA: loginsh = -1 when argv[0] starts with \"-\", else 0."
+   "note": "WEGA: loginsh = -1 when argv[0] starts with \"-\", else 0.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the - in front of the name of a login shell"
+    }
+   ]
   },
   "setargs": {
    "status": "exact",
@@ -45,7 +51,13 @@
    "file": "args.c",
    "orig": "0x02d0",
    "size_orig": 94,
-   "note": "WEGA: not LOCAL, after useargs (execscr calls it)."
+   "note": "WEGA: not LOCAL, after useargs (execscr calls it).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not local"
+    }
+   ]
   },
   "malloc": {
    "status": "exact",
@@ -117,7 +129,13 @@
    "status": "exact",
    "file": "error.c",
    "orig": "0x0bc8",
-   "size_orig": 54
+   "size_orig": 54,
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done": {
    "status": "exact",
@@ -278,7 +296,13 @@
    "status": "exact",
    "file": "te2.c",
    "orig": "0x1c80",
-   "size_orig": 932
+   "size_orig": 932,
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
   },
   "chkpr": {
    "status": "exact",
@@ -417,14 +441,26 @@
    "file": "name.c",
    "orig": "0x27ac",
    "size_orig": 28,
-   "note": "WEGA: the builtin unset (guessed names unsetnam, rmnode, rplnode, parent, anc, side): the name leaves the binary tree of names; the first three levels of the tree may not be removed (\"Node may not be removed\")."
+   "note": "WEGA: the builtin unset (guessed names unsetnam, rmnode, rplnode, parent, anc, side): the name leaves the binary tree of names; the first three levels of the tree may not be removed (\"Node may not be removed\").",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "rmnode": {
    "status": "exact",
    "file": "name.c",
    "orig": "0x27c8",
    "size_orig": 208,
-   "note": "WEGA (see unsetnam)."
+   "note": "WEGA (see unsetnam).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "rplnode": {
    "status": "exact",
@@ -434,6 +470,12 @@
    "note": "WEGA (see unsetnam): the in-order predecessor is copied into the removed node with strcpy over its strings (a longer name or value overwrites memory: a bug of the original, kept).",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "newline": {
@@ -540,6 +582,12 @@
    "note": "WEGA (guessed name): on ENOEXEC the shell of the first line runs the script (#!/path, #!sh, #!csh; # alone csh, no # sh); a non-ASCII byte or another #! is an error. For #!/path the path is copied through the pointer shell, which is not set on that path (an uninitialised local: a bug of the original, kept).",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "postclr": {
@@ -684,7 +732,13 @@
    "status": "exact",
    "file": "xec.c",
    "orig": "0x3c6a",
-   "size_orig": 2452
+   "size_orig": 2452,
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "unset; the empty builtin ESC B"
+    }
+   ]
   },
   "execexp": {
    "status": "exact",
@@ -731,6 +785,15 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-LIB-MEMBER"
+   ],
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "INT unused;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
    ]
   },
   "tio": {
@@ -750,6 +813,26 @@
    "file": "test.c",
    "orig": "0x4c0c",
    "size_orig": 46
+  },
+  "exfile": {
+   "file": "main.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
+  },
+  "execs": {
+   "file": "service.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a script is run by the shell of its first line (execscr); longret"
+    }
+   ]
   }
  },
  "libc": "libc-v9 (extended for sh 2026-11-26): the libc part equals the original"

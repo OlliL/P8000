@@ -116,7 +116,7 @@ char **argv;
 	strcpy(dirname, firstdir);
 	savey = 2;
 	savex = 0;
-	for (i = 0; i < argc; i++) {
+	for (i=0; i < argc; i++) {
 		chdir(firstdir);
 		argv++;
 		width = strlen(*argv);
@@ -130,10 +130,10 @@ char **argv;
 	colwidth = fixedwidth + filewidth;
 	qsort(firstp, lastp - firstp, sizeof *lastp, compar);
 	slastp = lastp;
-	for (epp = firstp; epp < slastp; epp++) {
+	for (epp=firstp; epp<slastp; epp++) {
 		chdir(firstdir);
 		ep = *epp;
-		if (ep->ltype == 'd') {
+		if (ep->ltype=='d') {
 			if (chdir(ep->ln.namep)) {
 				mesg("Cannot change directory", 0);
 				quit();
@@ -203,7 +203,7 @@ open:
 		return(0);
 	}
 	for(;;) {
-		if (fread((char *)&dentry, sizeof(dentry), 1, dirf) != 1)
+		if (fread(&dentry, sizeof(dentry), 1, dirf) != 1)
 			break;
 		if (dentry.d_ino==0
 		 || dentry.d_name[0]=='.' &&  (dentry.d_name[1]=='\0'
@@ -568,7 +568,6 @@ char *str;
 }
 
 pmode(aflag, buf)
-char *buf;
 {
 	register int **mp;
 
@@ -692,7 +691,7 @@ cat(name, dir)
 char *name;
 struct direct dir;
 {
-	register i, j;
+	register int i, j;
 
 	i = -1;
 	while (dir.d_name[++i] != 0 && i < DIRSIZ)

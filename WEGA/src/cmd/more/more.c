@@ -304,7 +304,7 @@ int *clearfirst;
 
     /* Try to see whether it is an ASCII file */
 
-    switch (c | *f->_ptr << 8) {
+    switch ((c | *f->_ptr << 8) & 0177777) {
     case 0x505:
     case 0x507:
     case 0x511:
@@ -1532,6 +1532,6 @@ onsusp ()
     signal (SIGTSTP, onsusp);
     set_tty ();
     if (inwait)
-	    longret (restore);
+	    longjmp (restore);
 }
 #endif

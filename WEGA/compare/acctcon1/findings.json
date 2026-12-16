@@ -58,7 +58,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA (acctcon1.c 1.4): ' ' and '.' count as characters of a name, only '\\0' ends it (System III: ' ' ends it too)."
+   "note": "WEGA (acctcon1.c 1.4): ' ' and '.' count as characters of a name, only '\\0' ends it (System III: ' ' ends it too).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a blank and a point are valid in the name of a line"
+    }
+   ]
   },
   "fixup": {
    "file": "acctcon1.c",
@@ -153,6 +159,12 @@
    "kind": "proven",
    "callers": [
     "0x044e"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format of the name"
+    }
    ]
   },
   "pnpsplit": {
@@ -164,7 +176,13 @@
    "callers": [
     "0x044e"
    ],
-   "note": "WEGA pnpsplit of 03/83 (src/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form."
+   "note": "WEGA pnpsplit of 03/83 (src/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the holidays are read from /usr/lib/acct/holidays"
+    }
+   ]
   },
   "checkhol": {
    "file": "lib/pnpsplit2.c",
@@ -174,6 +192,12 @@
    "kind": "proven",
    "callers": [
     "0x0778"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another message"
+    }
    ]
   },
   "ssh": {

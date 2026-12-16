@@ -14,3 +14,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | WEGA: cflag = 1 behind the options (C is the only language: -a, -c, -e are gone, the usage still names them); the temporary files /tmp/crtNa (index 9 instead of 13); ctab and cign by default |
 | flags | 0x06be | WEGA: the cases a, c, e removed (an unrecognized flag now, quirk, KNOWLEDGE.md) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cref/acts.c` | `sys3 usr/src/cmd/cref/acts.c` |  |
+| `src/cmd/cref/dr.c` | `sys3 usr/src/cmd/cref/dr.c` |  |
+| `src/cmd/cref/put.c` | `sys3 usr/src/cmd/cref/put.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | cflag as the default |
+| init | names of 9 characters |
+| flags | without -a |

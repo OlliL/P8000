@@ -216,6 +216,7 @@ char *blk;
 	return(i);
 }
 
+
 gwrblk(blk, len, fn)
 char *blk;
 unsigned len;

@@ -1,0 +1,37 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "cc",
+ "binary": "/bin/uucp",
+ "functions": {
+  "main": {
+   "file": "uucp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name; a test of the name"
+    }
+   ]
+  },
+  "copy": {
+   "file": "uucp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
+   ]
+  },
+  "versys": {
+   "file": "versys.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
+   ]
+  }
+ }
+}

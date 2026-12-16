@@ -15,3 +15,24 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | richieccom | 0x075c | WEGA: richieccom of 4.1cBSD (errorinput.c 1.7) behind ccom of 4BSD, called in eaterrors behind ccom; reg as register. |
 | unquote | 0x0c16 | WEGA's own (the name is a guess): a line that starts with a quoted word loses the quotes; eaterrors calls it on each line first. Quirk: the pcc form "x.c", line 3: becomes x.c, line 3: and ccom no longer finds it. |
 | substitute | 0x1996 | the loop keeps its test at the top by ccv1p (the popt without OLD_D20; ccv1 inverts it, ccv1l gives the same as ccv1p) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/error/errorfilter.c` | `4BSD usr/src/cmd/error/errorfilter.c` |  |
+| `src/cmd/error/errorinput.c` | `4BSD usr/src/cmd/error/errorinput.c` | richieccom (`4.1cBSD usr/src/ucb/error/errorinput.c`) |
+| `src/cmd/error/errormain.c` | `4BSD usr/src/cmd/error/errormain.c` |  |
+| `src/cmd/error/errorpi.c` | `4BSD usr/src/cmd/error/errorpi.c` |  |
+| `src/cmd/error/errorsubr.c` | `4BSD usr/src/cmd/error/errorsubr.c` |  |
+| `src/cmd/error/errortouch.c` | `4BSD usr/src/cmd/error/errortouch.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| eaterrors | unquote; the messages of cc (richieccom) |
+| richieccom | register variables |
+| unquote | not in the base |

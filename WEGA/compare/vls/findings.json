@@ -43,7 +43,13 @@
     "0x0000"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "pdirectory": {
    "file": "vls.c",
@@ -57,7 +63,13 @@
     "0x0a14"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "readdir": {
    "file": "vls.c",
@@ -71,6 +83,19 @@
    "note": "an unreferenced label (open:) in front of the fopen: the original loads dir from its frame word",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the width of the names; messages on the screen"
+    },
+    {
+     "base": "the fopen as the first statement",
+     "ours": "open: in front of it",
+     "verdict": "suspect",
+     "bytes": "dir loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "gstat": {
@@ -86,7 +111,13 @@
     "0x0a14"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "pentry": {
    "file": "vls.c",
@@ -98,7 +129,13 @@
     "0x05fe"
    ],
    "note": "buf[0] = '\\0' and strncat (not strncpy as ucbls.c): the libc part has strncat behind strcat",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "makename": {
    "file": "vls.c",
@@ -112,6 +149,19 @@
    "note": "an unreferenced label (start:) in front of fp = dir: the original loads dir from its frame word",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a / only where none stands"
+    },
+    {
+     "base": "dp = dfile; fp = dir;",
+     "ours": "start: in front of fp = dir",
+     "verdict": "suspect",
+     "bytes": "dir loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "pem": {
@@ -126,7 +176,13 @@
     "0x026e"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "compar": {
    "file": "vls.c",
@@ -136,7 +192,13 @@
    "kind": "candidate",
    "callers": [],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "newline": {
    "file": "vls.c",
@@ -152,7 +214,13 @@
     "0x0898"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "column": {
    "file": "vls.c",
@@ -164,7 +232,13 @@
     "0x0512"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "setcol": {
    "file": "vls.c",
@@ -177,7 +251,13 @@
     "0x05fe"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "vls": {
    "file": "vls.c",
@@ -190,7 +270,13 @@
     "0x0042"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "command": {
    "file": "vls.c",
@@ -205,6 +291,12 @@
    "note": "the code of the new directory after the switch: RIGHT and LEFT break, the other cases return; if (ep == NULL) return (codemove puts the rest behind the cases); returns a value only for the colon",
    "symptoms": [
     "S-POPT-MOVE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
    ]
   },
   "word": {
@@ -218,7 +310,13 @@
     "0x0a14"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "pmode": {
    "file": "vls.c",
@@ -228,7 +326,13 @@
    "kind": "proven",
    "callers": [],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "select": {
    "file": "vls.c",
@@ -238,7 +342,13 @@
    "kind": "proven",
    "callers": [],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "longlist": {
    "file": "vls.c",
@@ -248,7 +358,13 @@
    "kind": "proven",
    "callers": [],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "getwd": {
    "file": "vls.c",
@@ -263,6 +379,12 @@
    "note": "the copy of the struct argument dir for cat(name, dir) takes r1: OLD_D66 of v0 not for a destination without offset (the top of the stack), 2026-12-08",
    "symptoms": [
     "S-REG-SCRATCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "opens the directories itself; from pwd"
+    }
    ]
   },
   "cat": {
@@ -275,7 +397,13 @@
     "0x0de6"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "quit": {
    "file": "vls.c",
@@ -288,7 +416,13 @@
     "0x0042"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from ls"
+    }
+   ]
   },
   "goraw": {
    "file": "libscreen-v1.a(io)",

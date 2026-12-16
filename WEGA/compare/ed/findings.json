@@ -83,6 +83,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
    ]
   },
   "commands": {
@@ -197,6 +203,12 @@
     "0x1cc8",
     "0x2376",
     "0x26a8"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
    ]
   },
   "getchr": {
@@ -525,7 +537,13 @@
    "size_orig": 318,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no test of the directory of the file"
+    }
+   ]
   },
   "eclose": {
    "file": "ed.c",

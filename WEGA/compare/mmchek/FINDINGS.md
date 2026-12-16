@@ -14,3 +14,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | yylex | 0x0042 | lex output of the System III chekl.l (lex of WEGA), unchanged; yylook, yyback, yyinput, yyoutput, yyunput are the ncform of that lex |
 | main | 0x0f16 | System III chekmain.c with the WEGA sccsid (@[$]chekmain.c 1.1 08/19/83) in front of xxxvers; System III links -lPW too, which adds nothing |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/text/mmchek/chekl.l` | `sys3 usr/src/cmd/text/mmchek/chekl.l` |  |
+| `src/cmd/text/mmchek/chekmain.c` | `sys3 usr/src/cmd/text/mmchek/chekmain.c` |  |

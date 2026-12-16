@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: setbuf(stdout, NULL) (the array stdbuf stays, unused); /usr/lib/news; setret/longret for setjmp/longjmp"
+   "note": "WEGA: setbuf(stdout, NULL) (the array stdbuf stays, unused); /usr/lib/news; setret/longret for setjmp/longjmp",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the output without a buffer"
+    }
+   ]
   },
   "read_dir": {
    "file": "news.c",
@@ -58,6 +64,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "counts the lines"
+    }
    ]
   },
   "all_news": {
@@ -77,6 +89,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret; stops after a page (more)"
+    }
    ]
   },
   "late_news": {
@@ -112,7 +130,13 @@
    "size_orig": 18,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "more": {
    "file": "news.c",
@@ -121,7 +145,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA's own (not in System III): the pause after 22 lines (bell, \"<CR> to continue\", stdin read up to a newline); the names more and lines are guesses; char c: at the end of stdin the loop does not end (quirk, KNOWLEDGE.md)"
+   "note": "WEGA's own (not in System III): the pause after 22 lines (bell, \"<CR> to continue\", stdin read up to a newline); the names more and lines are guesses; char c: at the end of stdin the loop does not end (quirk, KNOWLEDGE.md)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   }
  }
 }

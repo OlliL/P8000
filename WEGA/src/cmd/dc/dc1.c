@@ -589,7 +589,7 @@ struct blk *ddivd,*ddivr;
 	p = salloc(0);
 	if(length(ddivr) == 0){
 		pushp(ddivr);
-		{printf("divide by 0\n"); return((struct blk *)1); }
+		errorrt("divide by 0\n");
 	}
 	divsign = remsign = 0;
 	divr = ddivr;

@@ -18,3 +18,23 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | add_func | 0x088c | the message of a failed calloc goes to stderr as "ctags: too many functions to sort" (3BSD: printf) |
 | yylex | 0x0c2c | ftags.lex written from the lex tables of the binary (the DFA decoded and compared state by state, 283 states); the BEGIN FUNC in front of the rules shares its code with the end of the last action. Quirk: a keyword line without a name leaves the scanner in NAME: the newline is not matched (lex puts it out on stdout) and the name comes from the next line, the pattern joins both lines |
 | append | 0x0ce4 | names of ftags.lex guessed (fline: line is the buffer of ctags.c, whose `char line[4096]` lies in the bss) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/ctags/ctags.c` | `3BSD usr/src/cmd/ctags.c` |  |
+| `src/cmd/ctags/yywrap.c` | `sys3 usr/src/cmd/awk/main.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | -w; sort by a command; the file is closed |
+| find_funcs | Fortran |
+| isfortran | not in the base |
+| F_funcs | not in the base |
+| pfnote | not in the base |
+| add_func | the message to stderr |

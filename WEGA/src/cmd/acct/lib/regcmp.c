@@ -34,8 +34,6 @@
 #endif
 
 PINT	*__sp_;
-PINT	__rpop();
-char	*malloc();
 char	*__stmax;
 int	__i_size;
 char *
@@ -55,7 +53,7 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 	register int n, f;
 	register c;
 	register char *ep, *sp;
-	PINT *adx;
+	int *adx;
 	int i,cflg;
 	char *lastep, *sep, *eptr;
 	char bracket[NBRA], *bracketp;
@@ -63,7 +61,7 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 	int cclcnt;
 	char stack[SSIZE];
 
-	__sp_ = (PINT *)stack;
+	__sp_ = (int *)stack;
 	*__sp_ = -1;
 	__stmax = &stack[SSIZE];
 
@@ -269,13 +267,12 @@ __size(strg) char *strg;
 	i = 1;
 	while(*strg++) i++;
 	return(i);
-}
-PINT __rpop() {
+} __rpop() {
 	return (*__sp_ == -1)?0:*__sp_--;
 }
 __rpush(ptr) char *ptr;
 {
-	if (++__sp_ > (PINT *)__stmax) return(0);
-	*__sp_ = (PINT)ptr;
+	if (++__sp_ > (int *)__stmax) return(0);
+	*__sp_ = (int)ptr;
 	return(1);
 }

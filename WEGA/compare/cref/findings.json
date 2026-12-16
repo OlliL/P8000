@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: cflag = 1 behind the options (C is the only language: -a, -c, -e are gone, the usage still names them); the temporary files /tmp/crtNa (index 9 instead of 13); ctab and cign by default"
+   "note": "WEGA: cflag = 1 behind the options (C is the only language: -a, -c, -e are gone, the usage still names them); the temporary files /tmp/crtNa (index 9 instead of 13); ctab and cign by default",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "cflag as the default"
+    }
+   ]
   },
   "driver": {
    "file": "dr.c",
@@ -58,6 +64,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "names of 9 characters"
+    }
    ]
   },
   "error": {
@@ -106,7 +118,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA: the cases a, c, e removed (an unrecognized flag now, quirk, KNOWLEDGE.md)"
+   "note": "WEGA: the cases a, c, e removed (an unrecognized flag now, quirk, KNOWLEDGE.md)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without -a"
+    }
+   ]
   },
   "compile": {
    "file": "dr.c",

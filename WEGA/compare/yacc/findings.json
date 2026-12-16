@@ -101,6 +101,12 @@
    "note": "WEGA: error() of System III split by the type of its argument (segmented: a pointer is 32 bits, an int 16): error (a1 char *, 56 calls), errori (int, 8), errorc (char, 1), errorii (two ints, 2); the names of the three new ones are guesses",
    "symptoms": [
     "S-DATA-STRINGS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "two arguments"
+    }
    ]
   },
   "errori": {
@@ -109,7 +115,13 @@
    "status": "exact",
    "kind": "proven",
    "file": "y1.c",
-   "note": "WEGA's own, see error (name guessed)"
+   "note": "WEGA's own, see error (name guessed)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the type of its argument (errori)"
+    }
+   ]
   },
   "errorc": {
    "orig": "0:08a4",
@@ -117,7 +129,13 @@
    "status": "exact",
    "kind": "candidate",
    "file": "y1.c",
-   "note": "WEGA's own, see error (name guessed)"
+   "note": "WEGA's own, see error (name guessed)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the type of its argument (errori)"
+    }
+   ]
   },
   "errorii": {
    "orig": "0:0908",
@@ -125,7 +143,13 @@
    "status": "exact",
    "kind": "candidate",
    "file": "y1.c",
-   "note": "WEGA's own, see error (name guessed)"
+   "note": "WEGA's own, see error (name guessed)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the type of its argument (errori)"
+    }
+   ]
   },
   "aryfil": {
    "orig": "0:096e",
@@ -169,7 +193,13 @@
    "size_orig": 22,
    "status": "exact",
    "kind": "candidate",
-   "file": "y1.c"
+   "file": "y1.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the type of its argument (errori)"
+    }
+   ]
   },
   "f0_0aa0": {
    "orig": "0:0aa0",
@@ -421,6 +451,12 @@
    "note": "The && test of the default action: r6 for nontrst[].tvalue and r7 for the next index, both by OLD_D80 in sccv1 (2026-12-09).",
    "symptoms": [
     "S-REG-SCRATCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the types of its arguments (errorc, errori, errorii)"
+    }
    ]
   },
   "f0_1a54": {
@@ -523,7 +559,13 @@
    "size_orig": 236,
    "status": "exact",
    "kind": "proven",
-   "file": "y2.c"
+   "file": "y2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the types of its arguments (errorc, errori, errorii)"
+    }
+   ]
   },
   "f0_2600": {
    "orig": "0:2600",
@@ -818,7 +860,13 @@
    "size_orig": 144,
    "status": "exact",
    "kind": "candidate",
-   "file": "y2.c"
+   "file": "y2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the types of its arguments (errorc, errori, errorii)"
+    }
+   ]
   },
   "f0_35be": {
    "orig": "0:35be",
@@ -1138,14 +1186,26 @@
    "size_orig": 356,
    "status": "exact",
    "kind": "proven",
-   "file": "y4.c"
+   "file": "y4.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the types of its arguments (errori, errorii)"
+    }
+   ]
   },
   "stin": {
    "orig": "0:515e",
    "size_orig": 530,
    "status": "exact",
    "kind": "proven",
-   "file": "y4.c"
+   "file": "y4.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "error by the types of its arguments (errori, errorii)"
+    }
+   ]
   },
   "nxti": {
    "orig": "0:5370",

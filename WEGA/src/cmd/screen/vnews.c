@@ -38,7 +38,7 @@ int bottom;
 
 extern char *crmsg, *pgmsg, *qmsg;
 
-main(argc, argv)
+main (argc, argv)
 int argc;
 char **argv;
 {
@@ -120,7 +120,8 @@ read_dir()
 	if (n_count == 0)
 		mesg("No news", 0);
 	else
-	/* Sort the elements of n_list by name */
+
+	/* Sort the elements of n_list in decreasing time order */
 	for (i=1; i<n_count; i++)
 		for (j=0; j<i; j++)
 			if (strcmp (n_list[j].n_name, n_list[i].n_name) > 0) {
@@ -137,8 +138,6 @@ read_dir()
 initialize()
 {
 	extern _exit();
-	int quit();
-
 	if (signal (SIGQUIT, SIG_IGN) != SIG_IGN)
 		signal (SIGQUIT, _exit);
 	umask (022);

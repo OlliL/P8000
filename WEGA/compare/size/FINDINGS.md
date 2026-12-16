@@ -15,6 +15,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/size.c` | `sys3 usr/src/cmd/size.c` |  |
 | `src/cmd/text/eqn.d/size.c` | `sys3 usr/src/cmd/text/eqn.d/size.c` |  |
+| `src/cmd/text/neqn.d/size.c` | `32V usr/src/cmd/neqn/size.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

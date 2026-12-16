@@ -95,8 +95,11 @@
    ],
    "deviations": [
     {
-     "verdict": "wega",
-     "reason": "-x, -c, -b, -u, -g, -k"
+     "base": "(no such local)",
+     "ours": "INT unused;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
     }
    ]
   },

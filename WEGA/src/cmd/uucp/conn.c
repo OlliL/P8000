@@ -434,7 +434,7 @@ char *flds[];
 	register char *cp;
 	register ret, i;
 
-	if (setret(Sjbuf))
+	if (setjmp(Sjbuf))
 		return(FAIL);
 	signal(SIGALRM, alarmtr);
 	dkphone = 0;
@@ -515,7 +515,7 @@ char *flds[];
 int nf, fn;
 {
 	char *want, *altern;
-	extern char *uucpindex();
+	extern char *index();
 	int k, ok;
 
 	ASSERT(nf > 4, "TOO FEW LOG FIELDS %d", nf);

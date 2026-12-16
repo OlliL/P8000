@@ -17,3 +17,25 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | relop | 0x2c8c | OLD_D80 of v1 (host/OLDCC.md D80): behind the one-bit test x.optr->tval&NUM, a term of the && chain, r2 of x.optr goes back; y.optr takes r2 and x.optr is loaded again |
 | assign | 0x3612 | OLD_D80 of v1: behind the one-bit test y.optr->tval&STR (the whole condition) the register it loaded goes back |
 | instat | 0x3d6a | OLD_D80 of v1 (the ! form of yacc) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/awk/awk.g.y` | `V7 usr/src/cmd/awk/awk.g.y` |  |
+| `src/cmd/awk/awk.lx.l` | `V7 usr/src/cmd/awk/awk.lx.l` |  |
+| `src/cmd/awk/b.c` | `V7 usr/src/cmd/awk/b.c` |  |
+| `src/cmd/awk/lib.c` | `V7 usr/src/cmd/awk/lib.c` |  |
+| `src/cmd/awk/main.c` | `V7 usr/src/cmd/awk/main.c` |  |
+| `src/cmd/awk/parse.c` | `V7 usr/src/cmd/awk/parse.c` |  |
+| `src/cmd/awk/run.c` | `V7 usr/src/cmd/awk/run.c` |  |
+| `src/cmd/awk/token.c` | `V7 usr/src/cmd/awk/token.c` |  |
+| `src/cmd/awk/tran.c` | `V7 usr/src/cmd/awk/tran.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| getsval | the format with a long |

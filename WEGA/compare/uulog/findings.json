@@ -125,6 +125,12 @@
    "callers": [
     "0x0000",
     "0x002a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns the status"
+    }
    ]
   },
   "isalock": {
@@ -175,7 +181,13 @@
    "size_orig": 72,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without the call of time"
+    }
+   ]
   },
   "gnamef": {
    "file": "gnamef.c",

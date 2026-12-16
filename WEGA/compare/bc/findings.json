@@ -63,7 +63,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA rewrote bundle(a) of System III (p = &a walks the arguments on the stack): the arguments a1..a5 come in registers, so bundle copies them into regs[5] and xbundle takes the rest from &args from the sixth element on (the form of printf in the libc)."
+   "note": "WEGA rewrote bundle(a) of System III (p = &a walks the arguments on the stack): the arguments a1..a5 come in registers, so bundle copies them into regs[5] and xbundle takes the rest from &args from the sixth element on (the form of printf in the libc).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "xbundle": {
    "file": "bc.y",
@@ -75,6 +81,12 @@
    "note": "guessed name: the body of bundle (called by calr from bundle; the binary is stripped).",
    "symptoms": [
     "S-JUMP-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "routput": {

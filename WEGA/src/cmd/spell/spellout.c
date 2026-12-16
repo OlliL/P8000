@@ -18,7 +18,7 @@ char **argv;
 		argv++;
 	}
 	if(argc<=1) {
-		fprintf(stderr, "spellout: arg count\n");
+		fprintf(stderr,"spellout: arg count\n");
 		exit(1);
 	}
 	if(!prime(argc,argv)) {

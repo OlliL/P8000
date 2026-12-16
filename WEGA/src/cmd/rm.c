@@ -83,7 +83,8 @@ char arg[];
 		if(rflg) {
 			if (access(arg, 02) < 0) {
 				if (fflg==0)
-					printf("%s not changed\n", arg);errcode++;
+					printf("%s not changed\n", arg);
+					errcode++;
 				return;
 			}
 			if(iflg && level!=0) {

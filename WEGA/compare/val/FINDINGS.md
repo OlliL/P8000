@@ -14,3 +14,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
+| `src/cmd/sccs/lib/auxf.c` | `sys3 usr/src/cmd/sccs/lib/auxf.c` |  |
+| `src/cmd/sccs/src/val.c` | `sys3 usr/src/cmd/sccs/src/val.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| addq | without the & of the queue |
+| remq | without the & of the queue |
+| setkeep | without the & of the queue |

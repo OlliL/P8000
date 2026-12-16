@@ -73,7 +73,13 @@
    "size_orig": 2396,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
   },
   "fgetchk": {
    "file": "src/admin.c",
@@ -339,6 +345,15 @@
    "kind": "proven",
    "callers": [
     "0x0f4c"
+   ],
+   "deviations": [
+    {
+     "base": "Xiop = Xcreate = 0",
+     "ours": "the two names the other way round",
+     "verdict": "suspect",
+     "bytes": "the order of the stores",
+     "group": "G-ASSIGN-ORDER"
+    }
    ]
   },
   "auxf": {

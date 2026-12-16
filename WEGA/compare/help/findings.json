@@ -46,6 +46,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret; fewer register variables"
+    }
    ]
   },
   "ask": {

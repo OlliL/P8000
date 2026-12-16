@@ -36,7 +36,7 @@ char	*__braelist[NBRA];
 char	*__loc1;
 int	__bravar[NBRA];
 int	*__st[SSIZE + 1];
-PINT	*__eptr_,*__lptr_;
+int	*__eptr_,*__lptr_;
 PINT	__execute(), __advance();
 char	*_zregex();
 int	__cflg;
@@ -92,21 +92,19 @@ char **stk;
 	}
 	if (!__cflg) return (addrl==(char *)cur)?(char *)0:(char *)cur;
 	else return (char *)cur;
-}
-
-PINT __execute(addrc,addrl)
+} __execute(addrc,addrl)
 char *addrc,*addrl;
 {
 	register char *p1, *p2, c;
-	PINT i;
+	int i;
 
 	p1 = addrl;
 	p2 = addrc;
-	__eptr_ = (PINT *)&__st[SSIZE];
-	__lptr_ = (PINT *)&__st[0];
+	__eptr_ = (int *)&__st[SSIZE];
+	__lptr_ = (int *)&__st[0];
 	if (*p2==CIRCFL) {
 		__loc1 = p1;
-		return (i=__advance(p1,++p2))?i:(PINT)addrl;
+		return (i=__advance(p1,++p2))?i:(int)addrl;
 	}
 	/* fast check for first character */
 	if (*p2==CCHR) {
@@ -114,28 +112,26 @@ char *addrc,*addrl;
 		do {
 			if (*p1!=c)
 				continue;
-			__eptr_ = (PINT *)&__st[SSIZE];
-			__lptr_ = (PINT *)&__st[0];
+			__eptr_ = (int *)&__st[SSIZE];
+			__lptr_ = (int *)&__st[0];
 			if (i=__advance(p1, p2))  {
 				__loc1 = p1;
 				return(i);
 			}
 		} while (*p1++);
-		return((PINT)addrl);
+		return((int)addrl);
 	}
 	/* regular algorithm */
 	do {
-	__eptr_ = (PINT *)&__st[SSIZE];
-	__lptr_ = (PINT *)&__st[0];
+	__eptr_ = (int *)&__st[SSIZE];
+	__lptr_ = (int *)&__st[0];
 		if (i=__advance(p1, p2))  {
 			__loc1 = p1;
 			return(i);
 		}
 	} while (*p1++);
-	return((PINT)addrl);
-}
-
-PINT __advance(alp, aep)
+	return((int)addrl);
+} __advance(alp, aep)
 {
 	register char *lp, *ep, *curlp;
 	char *sep,*dp;
@@ -159,7 +155,7 @@ PINT __advance(alp, aep)
 		return(0);
 
 	case EGRP|RNGE:
-		return((PINT)lp);
+		return((int)lp);
 	case EGRP:
 	case GRP:
 		ep++;
@@ -169,7 +165,7 @@ PINT __advance(alp, aep)
 		__xpop(0);
 	case EGRP|PLUS:
 		__xpush(0,++ep);
-		return((PINT)lp);
+		return((int)lp);
 
 	case CDOT:
 		if (*lp++)
@@ -184,14 +180,13 @@ PINT __advance(alp, aep)
 
 	case CEOF:
 		__cflg = 1;
-		return((PINT)lp);
+		return((int)lp);
 
 	case TGRP:
 	case TGRP|A768:
 	case TGRP|A512:
 	case TGRP|A256:
-		i = (((ep[-1]&03)<<8) + (*ep)&0377);
-		ep++;
+		i = (((ep[-1]&03)<<8) + (*ep++)&0377);
 		__xpush(0,ep + i + 2);
 		gflg = 1;
 		__getrnge(&lcnt,&dcnt,&ep[i]);
@@ -229,10 +224,10 @@ PINT __advance(alp, aep)
 	case NCCL|RNGE:
 		__getrnge(&lcnt,&dcnt,(ep + (*ep&0377)));
 		while(lcnt--)
-			if(!__cclass(ep,*lp++,(char)(ep[-1]==(CCL|RNGE)))) return(0);
+			if(!__cclass(ep,*lp++,ep[-1]==(CCL|RNGE))) return(0);
 		curlp = lp;
 		while(dcnt--)
-			if(!__cclass(ep,*lp++,(char)(ep[-1]==(CCL|RNGE)))) break;
+			if(!__cclass(ep,*lp++,ep[-1]==(CCL|RNGE))) break;
 		if (dcnt < 0) lp++;
 		ep += (*ep + 2);
 		goto star;
@@ -284,8 +279,7 @@ PINT __advance(alp, aep)
 	case SGRP|A512:
 	case SGRP|A256:
 	case SGRP:
-		i = (((ep[-1]&03) << 8) + (*ep&0377));
-		ep++;
+		i = (((ep[-1]&03) << 8) + (*ep++&0377));
 		__xpush(0,ep + i);
 		__xpush(1,curlp=lp);
 		while (i=__advance(lp,ep))
@@ -296,7 +290,7 @@ PINT __advance(alp, aep)
 
 	case CCL|PLUS:
 	case NCCL|PLUS:
-		if (!__cclass(ep,*lp++,(char)(ep[-1]==(CCL|PLUS)))) return(0);
+		if (!__cclass(ep,*lp++,ep[-1]==(CCL|PLUS))) return(0);
 	case CCL|STAR:
 	case NCCL|STAR:
 		curlp = lp;
@@ -347,16 +341,16 @@ __cclass(aset, ac, af)
 __xpush(i,p) int i; char *p;
 {
 	if (__lptr_ >= __eptr_) {write(2,"stack overflow\n",15);exit(1);}
-	if (i) *__lptr_++ = (PINT)p;
-	else   *__eptr_-- = (PINT)p;
+	if (i) *__lptr_++ = (int)p;
+	else   *__eptr_-- = (int)p;
 	return(1);
 }
 __xpop(i) int i;
 {
 	if (i)
-		return (__lptr_ < (PINT *)&__st[0])?0:*--__lptr_;
+		return (__lptr_ < (int *)&__st[0])?0:*--__lptr_;
 	else
-		return (__eptr_ > (PINT *)&__st[SSIZE])?0:*++__eptr_;
+		return (__eptr_ > (int *)&__st[SSIZE])?0:*++__eptr_;
 }
 __getrnge(i,j,k) int *i,*j; char *k;
 {

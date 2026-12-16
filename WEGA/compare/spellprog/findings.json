@@ -84,6 +84,15 @@
    "note": "`if(*ep=='s') if(ep[-1]=='s') return(0);` nested (V7: `&&`): the original reloads a and lev from the frame for strip.",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "base": "one condition with &&",
+     "ours": "two ifs",
+     "verdict": "suspect",
+     "bytes": "another order of the blocks",
+     "group": "G-IF-NEST"
+    }
    ]
   },
   "an": {
@@ -130,6 +139,15 @@
    "note": "An unused label in the else (`else L: return(strip(...))`): the original reloads all four parameters there (S-REG-RELOAD 1).",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "base": "else return(strip(...))",
+     "ours": "else L: return(strip(...))",
+     "verdict": "suspect",
+     "bytes": "all four parameters loaded from their frame homes",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "ncy": {

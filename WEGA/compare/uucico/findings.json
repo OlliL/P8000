@@ -19,6 +19,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the line, its speed and the time zone"
+    }
    ]
   },
   "cleanup": {
@@ -44,6 +50,12 @@
     "0x5fe6",
     "0x620e",
     "0x69de"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the line gets its old speed"
+    }
    ]
   },
   "onintr": {
@@ -111,7 +123,13 @@
    "size_orig": 12,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "pskip": {
    "file": "cico.c",
@@ -134,6 +152,12 @@
    "callers": [
     "0x0000",
     "0x002a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
    ]
   },
   "rmesg": {
@@ -185,6 +209,12 @@
    "callers": [
     "0x0000",
     "0x002a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a time limit of 45 seconds"
+    }
    ]
   },
   "fptcl": {
@@ -195,6 +225,12 @@
    "kind": "proven",
    "callers": [
     "0x1e88"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
    ]
   },
   "blptcl": {
@@ -264,6 +300,12 @@
    "kind": "proven",
    "callers": [
     "0x212c"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the file is not closed"
+    }
    ]
   },
   "ckdev": {
@@ -305,6 +347,12 @@
    "kind": "proven",
    "callers": [
     "0x24b4"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
    ]
   },
   "clsacu": {
@@ -327,6 +375,12 @@
    "kind": "proven",
    "callers": [
     "0x2450"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "five attempts for the lock"
+    }
    ]
   },
   "finds": {
@@ -347,6 +401,12 @@
    "kind": "proven",
    "callers": [
     "0x212c"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name; ends on -2"
+    }
    ]
   },
   "fixline": {
@@ -358,6 +418,12 @@
    "callers": [
     "0x25aa",
     "0x28e6"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format"
+    }
    ]
   },
   "expect": {
@@ -368,6 +434,12 @@
    "kind": "proven",
    "callers": [
     "0x2b20"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret; debug output"
+    }
    ]
   },
   "alarmtr": {
@@ -376,7 +448,13 @@
    "size_orig": 12,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "sendthem": {
    "file": "conn.c",
@@ -386,6 +464,12 @@
    "kind": "proven",
    "callers": [
     "0x2b20"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "CTRL/Z and NL"
+    }
    ]
   },
   "genbrk": {
@@ -396,6 +480,12 @@
    "kind": "proven",
    "callers": [
     "0x2f2c"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the speed as a parameter"
+    }
    ]
   },
   "notin": {
@@ -424,7 +514,13 @@
    "size_orig": 358,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output; a RR is sent on demand"
+    }
+   ]
   },
   "pkaccept": {
    "file": "pk0.c",
@@ -432,7 +528,13 @@
    "size_orig": 898,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
   },
   "pkread": {
    "file": "pk0.c",
@@ -440,7 +542,13 @@
    "size_orig": 396,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
   },
   "pkwrite": {
    "file": "pk0.c",
@@ -448,7 +556,13 @@
    "size_orig": 518,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
   },
   "pksack": {
    "file": "pk0.c",
@@ -464,7 +578,13 @@
    "size_orig": 416,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
   },
   "pkclose": {
    "file": "pk0.c",
@@ -472,7 +592,13 @@
    "size_orig": 360,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
   },
   "pkreset": {
    "file": "pk0.c",
@@ -528,7 +654,13 @@
    "size_orig": 794,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a test in place of the assertion"
+    }
+   ]
   },
   "pkdata": {
    "file": "pk1.c",
@@ -536,7 +668,13 @@
    "size_orig": 210,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
   },
   "pkrstart": {
    "file": "pk1.c",
@@ -568,7 +706,13 @@
    "size_orig": 12,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "pkcget": {
    "file": "pk1.c",
@@ -576,7 +720,13 @@
    "size_orig": 184,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret; debug output; the limit of the loop"
+    }
+   ]
   },
   "generror": {
    "file": "pk1.c",
@@ -592,7 +742,13 @@
    "size_orig": 12,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "gturnon": {
    "file": "gio.c",
@@ -600,7 +756,13 @@
    "size_orig": 138,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "gturnoff": {
    "file": "gio.c",
@@ -608,7 +770,13 @@
    "size_orig": 50,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "gwrmsg": {
    "file": "gio.c",
@@ -616,7 +784,13 @@
    "size_orig": 202,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "grdmsg": {
    "file": "gio.c",
@@ -624,7 +798,13 @@
    "size_orig": 174,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "gwrdata": {
    "file": "gio.c",
@@ -632,7 +812,13 @@
    "size_orig": 260,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "grddata": {
    "file": "gio.c",
@@ -640,7 +826,13 @@
    "size_orig": 228,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "grdblk": {
    "file": "gio.c",
@@ -648,7 +840,13 @@
    "size_orig": 272,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
   },
   "gwrblk": {
    "file": "gio.c",
@@ -746,6 +944,12 @@
    "kind": "proven",
    "callers": [
     "0x6070"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
    ]
   },
   "gename": {
@@ -767,6 +971,12 @@
    "kind": "proven",
    "callers": [
     "0x51ec"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the number is written at the end"
+    }
    ]
   },
   "guinfo": {
@@ -888,6 +1098,12 @@
     "0x65c2",
     "0x6620",
     "0x67ba"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns the status"
+    }
    ]
   },
   "isalock": {
@@ -946,6 +1162,12 @@
    "kind": "proven",
    "callers": [
     "0x0e32"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without the call of time"
+    }
    ]
   },
   "xuucico": {
@@ -1047,6 +1269,12 @@
    "callers": [
     "0x5cf0",
     "0x5fe6"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
    ]
   },
   "callback": {
@@ -1068,6 +1296,12 @@
    "kind": "proven",
    "callers": [
     "0x0e32"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output; without the second test of the mode"
+    }
    ]
   },
   "getargs": {
@@ -1135,6 +1369,12 @@
    "callers": [
     "0x0000",
     "0x002a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the mode 0440"
+    }
    ]
   },
   "ulkseq": {
@@ -1157,6 +1397,12 @@
    "callers": [
     "0x0000",
     "0x002a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "7 bits"
+    }
    ]
   },
   "omsg": {
@@ -1279,6 +1525,12 @@
    "kind": "proven",
    "callers": [
     "0x28e6"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "stalarm": {
@@ -1287,7 +1539,43 @@
    "size_orig": 12,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "(gio.c)": {
+   "file": "gio.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret and longret of the system; the DLE in front of a packet without the driver; debug output"
+    }
+   ]
+  },
+  "(pk0.c)": {
+   "file": "pk0.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
+  },
+  "(pk1.c)": {
+   "file": "pk1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "debug output"
+    }
+   ]
   }
  }
 }

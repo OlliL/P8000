@@ -14,3 +14,10 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
+| `src/cmd/sccs/src/help.c` | `sys3 usr/src/cmd/sccs/src/help.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| findprt | setret; fewer register variables |

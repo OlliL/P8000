@@ -159,7 +159,7 @@ char *s1, *f1, *s2, *f2;
 	char dfile[NAMESIZE];
 	char file1[MAXFULLNAME], file2[MAXFULLNAME];
 	FILE *cfp;
-	extern char *uucpindex();
+	extern char *index();
 	extern FILE *gtcfile();
 
 	type = 0;

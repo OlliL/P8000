@@ -13,10 +13,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
+| `src/cmd/sh/test.c` | `sys3 usr/src/cmd/sh/test.c` |  |
 | `src/cmd/test.c` | `V7 usr/src/cmd/test.c` | tio (`sysvr2-vax src/cmd/sh/test.c`), ftype (`sysvr2-vax src/cmd/sh/test.c`) |
 
-### Changed by WEGA (or by ZEUS before it)
+### Suspect
 
-| Function | What |
-|---|---|
-| e3 | -x, -c, -b, -u, -g, -k |
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| e3 | (no such local) | `INT unused;` | one word more in the frame | G-FRAME-UNUSED |

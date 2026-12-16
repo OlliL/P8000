@@ -14,3 +14,38 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x002a | 3BSD main with the changes of WEGA: fprintf for the unknown flag, notify only when ret != 0, stcico = 1 behind the S line of a remote output, sleep(5) in front of xuucico; PATH with /z/bin. |
 | cmdok | 0x0988 | WEGA: the commands are the lines of /usr/lib/uucp/L-cmd (fgets, the newline cut by a loop over 512 bytes); the local char **ptr of the Cmds[] version stays unused (the frame has its word at 4); Cmds[] stays in the data, unused. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/uucp/cpmv.c` | `3BSD usr/src/cmd/uucp/cpmv.c` |  |
+| `src/cmd/uucp/expfile.c` | `3BSD usr/src/cmd/uucp/expfile.c` |  |
+| `src/cmd/uucp/gename.c` | `3BSD usr/src/cmd/uucp/gename.c` |  |
+| `src/cmd/uucp/getprm.c` | `3BSD usr/src/cmd/uucp/getprm.c` |  |
+| `src/cmd/uucp/getpwinfo.c` | `3BSD usr/src/cmd/uucp/getpwinfo.c` |  |
+| `src/cmd/uucp/gnamef.c` | `3BSD usr/src/cmd/uucp/gnamef.c` |  |
+| `src/cmd/uucp/lastpart.c` | `3BSD usr/src/cmd/uucp/lastpart.c` |  |
+| `src/cmd/uucp/logent.c` | `3BSD usr/src/cmd/uucp/logent.c` |  |
+| `src/cmd/uucp/prefix.c` | `3BSD usr/src/cmd/uucp/prefix.c` |  |
+| `src/cmd/uucp/sdmail.c` | `3BSD usr/src/cmd/uucp/sdmail.c` |  |
+| `src/cmd/uucp/shio.c` | `3BSD usr/src/cmd/uucp/shio.c` |  |
+| `src/cmd/uucp/ulockf.c` | `3BSD usr/src/cmd/uucp/ulockf.c` |  |
+| `src/cmd/uucp/uucpname.c` | `3BSD usr/src/cmd/uucp/uucpname.c` |  |
+| `src/cmd/uucp/uuxqt.c` | `3BSD usr/src/cmd/uucp/uuxqt.c` |  |
+| `src/cmd/uucp/xqt.c` | `3BSD usr/src/cmd/uucp/xqt.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | by fprintf; cico is started |
+| cmdok | not in the base |
+| mkdirs | index under another name |
+| getseq | the number is written at the end |
+| rmlock | returns the status |
+| ultouch | without the call of time |
+| getprm | index under another name |
+| split | index under another name |

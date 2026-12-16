@@ -139,6 +139,7 @@ shlist:	SHELLINE   = { $$ = $1;  prevshp = $1; }
 
 %%
 
+/*	@(#)lex.c	3.1	*/
 
 #include "ctype.h"
 CHARSTAR zznextc;	/* zero if need another line; otherwise points to next char */

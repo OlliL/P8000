@@ -2,7 +2,7 @@ static char Version[] = "@[$]remote.c\t2.8  11/18/83 14:18:50 - 87wega3.2";
 /*
  *	remote
  *
- *	written by Eric SmithEric Smith
+ *	written by Eric Smith
  *	Copyright 1980 Zilog, Inc.
  *
  *	modified to include multiple systems by Steven Parkes 8/20/81

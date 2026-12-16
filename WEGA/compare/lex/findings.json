@@ -35,6 +35,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f"
+    }
    ]
   },
   "get1core": {
@@ -103,6 +109,12 @@
     "0x03fe",
     "0x063e",
     "0x3dba"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another message, no test for -1"
+    }
    ]
   },
   "yyerror": {
@@ -423,6 +435,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the blanks of the output"
+    }
    ]
   },
   "nextstate": {
@@ -495,6 +513,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the blanks of the output"
+    }
    ]
   },
   "rprint": {
@@ -559,7 +583,13 @@
    "size_orig": 362,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the blanks of the output"
+    }
+   ]
   },
   "rhd1": {
    "file": "header.c",

@@ -118,6 +118,7 @@ ADDR	*ap;
 	THEN	errflg=(space&DSP?BADDAT:BADTXT);
 	FI
 	return(w);
+
 }
 
 chkmap(adr,space)
@@ -126,7 +127,6 @@ chkmap(adr,space)
 {
 	REG MAPPTR amap;
 	INT		i;
-
 	amap=((space&DSP?&datmap:&txtmap));
 	IF segflg ANDF adr->a_segno!=curseg ANDF adr->a_segno!=amap->seg
 	THEN IF !(space&DSP)
@@ -140,7 +140,7 @@ chkmap(adr,space)
 	THEN IF segflg ANDF adr->a_segno==curseg THEN adr->a_segno = amap->seg; FI
 	     IF within(*adr,amap->b2,amap->e2,amap->seg)
 	     THEN adr->a_offset = amap->f2+stksiz-(maxstor-adr->a_offset);
-	     ELSE errflg=(space&DSP?BADDAT:BADTXT);  return(0);
+	     ELSE errflg=(space&DSP?BADDAT:BADTXT); return(0);
 	     FI
 	ELSE adr->a_offset += (amap->f1)-(amap->b1);
 	FI

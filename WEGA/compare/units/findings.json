@@ -39,6 +39,12 @@
    "note": "WEGA: the sccsid, /usr/lib/units, printf(\"Initializing the units table\\n\") behind signal(8, fperr). The double argument first: OLD_D69 in v1l (2026-12-08; SWITCH_CANDIDATES.md K1).",
    "symptoms": [
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a message"
+    }
    ]
   },
   "units": {
@@ -110,6 +116,12 @@
    "note": "WEGA: char c (System III int c); the copy loop of a unit without value counts with a fourth int j (the name a guess; the frame offsets, which bincmp masked, 2026-12-09); printf of %u instead of %l. The compare without rounding: OLD_D62 in v1l (2026-12-08).",
    "symptoms": [
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "other types and formats"
+    }
    ]
   },
   "getflt": {
@@ -141,6 +153,12 @@
    "note": "WEGA: char get() (declared at the top), the end of the input by feof(inp) instead of c == EOF (System III: int, EOF)",
    "symptoms": [
     "S-EXPR-BYTE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a char; feof"
+    }
    ]
   },
   "hash": {

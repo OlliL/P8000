@@ -15,3 +15,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | fcomp | 0x0214 | `int rline(), cmp();` in front of main (two forward declarations of functions fcomp calls first): the two entries give the frame words of ccvm (OLDCC.md, vm); a guess among equivalent forms with two entries |
 | execute | 0x1878 | struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented |
 | dosub | 0x1b2c | struct spare1 (11 int members, unused) behind <regexp.h> and struct spare2 (likewise) in front of dosub: 12 symbol entries each give the frame words of ccvm (OLDCC.md, vm; measured: 12 dummy entries at these two places, a struct of 11 members the same); which declarations the original had is not in the bytes: a form among equivalent ones, the names invented |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/sed/sed0.c` | `sys3 usr/src/cmd/sed/sed0.c` |  |
+| `src/cmd/sed/sed1.c` | `sys3 usr/src/cmd/sed/sed1.c` |  |

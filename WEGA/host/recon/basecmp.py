@@ -7,8 +7,6 @@ Usage: basecmp.py index                    read the candidate trees again (else 
        basecmp.py rank -a NAME             all functions (else only those where the base of the program is not among the best)
        basecmp.py diff NAME FUNC [TREE]    the differences of one function to its best candidate (or the best one of TREE);
                                            FUNC `all`: of every function that is not equal
-       basecmp.py check [PREFIX ...]       the files of bases.json (baserec.py) against their base: functions that differ without an
-                                           entry in the "deviations" of a findings.json, entries where nothing differs; the groups
        basecmp.py merge OURS BASE          our file with the comments and the layout of BASE wherever the code is the same, to stdout;
                                            the tokens stay ours (checked); comments of ours that go are listed on stderr
 
@@ -17,7 +15,6 @@ the owner for a tie (System III, V7, BSD, Plexus, System V; of BSD the oldest fi
 copied from says nothing about the original: what counts are the places where the candidates differ and the bytes decide.
 """
 import difflib
-import json
 import os
 import pickle
 import re
@@ -245,44 +242,6 @@ def show(args):
                 print('  line %d: base [%s] ours [%s]' % (tk[min(k, len(tk) - 1)][1], ' '.join(b[i:j]), ' '.join(a[k:l])))
 
 
-def check(args):
-    idx, comp = load(), os.path.join(paths.REPO, 'compare')
-    bases = json.load(open(os.path.join(HERE, 'bases.json')))
-    devs = {}
-    for p in os.listdir(comp):
-        f = os.path.join(comp, p, 'findings.json')
-        for fn, v in (json.load(open(f)).get('functions', {}) if os.path.exists(f) else {}).items():
-            if v.get('deviations'):
-                devs.setdefault((os.path.basename(v.get('file') or p + '.c'), fn), []).append((p, v['deviations']))
-    n = {'equal': 0, 'wega': 0, 'no base': 0}
-    group, odd = {}, 0
-    for f, b in bases.items():
-        if args and not any(f.startswith(a) for a in args):
-            continue
-        name = os.path.basename(f)
-        for fn, tk in functions(os.path.join(paths.REPO, f)).items():
-            if fn[0] == '(':
-                continue
-            if not b.get('base'):
-                n['no base'] += 1
-                continue
-            tree, path = b.get('other', {}).get(fn, b['base']).split(' ', 1)
-            same = [x[0] for x in tk] in [x[2] for x in idx.get(fn, []) if x[0] == tree and x[1] == path]
-            dev = devs.get((name, fn)) or devs.get((name, 'ls' + fn), [])     # ls has its printf under the name lsprintf
-            n['equal'] += same
-            if same == bool(dev) and 'SHIPPED' not in ' '.join(x[0] for x in tk):
-                odd += 1
-                print('%s %s: %s' % (f, fn, 'equal to the base, but with an entry' if same else 'differs, no entry'))
-            if dev and not same:
-                sus = {x['group'] for x in dev[0][1] if x['verdict'] == 'suspect'}
-                n['wega'] += not sus
-                for g in sus:
-                    group.setdefault(g, []).append('%s %s' % (name, fn))
-    print('%d files: %s; %d functions without a right entry' % (len(bases), ', '.join('%s %d' % x for x in n.items()), odd))
-    for g, fs in sorted(group.items(), key=lambda x: -len(x[1])):
-        print('  %-16s %3d  %s' % (g, len(fs), ', '.join(fs)))
-
-
 RAW = re.compile(r'(?P<ws>\s+)|(?P<com>/\*.*?\*/)|(?P<str>"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\')|(?P<tok>[A-Za-z_]\w*|\d[\w.]*|<<=|>>=|[-+*/%&|^=!<>]=|&&|\|\||<<|>>|->|\+\+|--|.)', re.S)
 PRE = re.compile(r'#(?:\\\n|/\*.*?\*/|[^\n])*', re.S)
 
@@ -321,9 +280,25 @@ def tail(pre):
     return m.group(0) if m else ''
 
 
+MONTH = {m: i for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split(), 1)}
+
+
+def dates(text):
+    """the dates in a text as (year, month, day): 12/28/82, 4/83, 15dec83, 15 Dec 1983, June 1983"""
+    res = []
+    for m in re.finditer(r'\b(\d{1,2})/(\d{1,2})/(?:19)?([78]\d)\b', text):
+        res.append((int(m.group(3)), int(m.group(1)), int(m.group(2))))
+    for m in re.finditer(r'(?<![/\d])(\d{1,2})/(?:19)?([78]\d)\b(?!/)', text):
+        res.append((int(m.group(2)), int(m.group(1)), 0))
+    for m in re.finditer(r'(?i)\b(\d{0,2})[ -]?(%s)[a-z]*\.?[ -]?(?:\d{1,2},? +)?(?:19)?([78]\d)\b' % '|'.join(MONTH), text):
+        res.append((int(m.group(3)), MONTH[m.group(2).lower()], int(m.group(1) or 0)))
+    return res
+
+
 def merge(args):
     (a, enda), (b, endb) = [raw(open(f, encoding='latin1').read()) for f in args]
     out, lost, missing = [], [], []
+    own = max([x for t in a if '87wega' in t[0] for x in dates(t[0])] or [None])
     ops = difflib.SequenceMatcher(None, [x[0] for x in b], [x[0] for x in a], autojunk=False).get_opcodes()
     changed = False
     for op, i, j, k, l in ops:
@@ -339,6 +314,8 @@ def merge(args):
                         m -= 1
                     take = m > 0
                 if take and '/*' in pa and '/*' not in pb:
+                    take = False
+                if take and own and any(x > own for x in dates(pb)):      # the note of a later change
                     take = False
                 pre = pb if take else pa
                 if take and n == 0 and changed and not pb.startswith('\n') and '\n' in pa:
@@ -363,6 +340,6 @@ def merge(args):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('index', 'rank', 'diff', 'merge', 'check'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('index', 'rank', 'diff', 'merge'):
         sys.exit(__doc__)
-    {'index': lambda a: build(), 'rank': rank, 'diff': show, 'merge': merge, 'check': check}[sys.argv[1]](sys.argv[2:])
+    {'index': lambda a: build(), 'rank': rank, 'diff': show, 'merge': merge}[sys.argv[1]](sys.argv[2:])

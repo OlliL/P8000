@@ -73,6 +73,12 @@
    "kind": "proven",
    "callers": [
     "0x0c4a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "unquote; the messages of cc (richieccom)"
+    }
    ]
   },
   "erroradd": {
@@ -126,7 +132,13 @@
    "callers": [
     "0x02e4"
    ],
-   "note": "WEGA: richieccom of 4.1cBSD (errorinput.c 1.7) behind ccom of 4BSD, called in eaterrors behind ccom; reg as register."
+   "note": "WEGA: richieccom of 4.1cBSD (errorinput.c 1.7) behind ccom of 4BSD, called in eaterrors behind ccom; reg as register.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "register variables"
+    }
+   ]
   },
   "lint0": {
    "file": "errorinput.c",
@@ -218,6 +230,12 @@
    "note": "WEGA's own (the name is a guess): a line that starts with a quoted word loses the quotes; eaterrors calls it on each line first. Quirk: the pcc form \"x.c\", line 3: becomes x.c, line 3: and ccom no longer finds it.",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "main": {

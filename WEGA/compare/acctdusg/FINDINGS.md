@@ -17,3 +17,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | swapd | 0x0448 | `switch((int)p)`: System III's `switch(p)` on a pointer does not compile (invalid type for switch expression); the cast gives the code of the original. |
 | charge | 0x0498 | `nchrg && ((statb.st_size) && (statb.st_mode&S_IFMT) == S_IFDIR)` (grouped): st_size stays in rr2, the mode goes to r4 as in the original; ungrouped, nested ifs, != 0: r2 (2026-12-02). |
 | inblks | 0x05ec | exact by ccv1j (2026-12-02). Before: ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. Tried: `1L + bytes/512L`, int constants, an if with two returns (worse), parentheses: no effect. Phase B. 2026-12-02 (phase B): the ?: condition `bytes % 512L` keeps rr4 busy in every v1 (ldl rr2,rr4 / rmove around the divl of the then arm); the original divides in place with rr6 still taken as bytes. Tried further: != 0L, > 0L, (long), !!, (0, x), cast of the whole ?:, the arms in other forms, if with returns (3 copies), a local; `(int)(bytes % 512L)` and `&& 1` drop the copies but reload rr6 and take the result from rr6 (DIFF 6..8). Compiler (the register state behind a long ?: condition). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| swapd | `the value as it is` | (int) in front of it | another conversion | G-CAST |

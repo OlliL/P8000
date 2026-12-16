@@ -143,7 +143,9 @@ function).
 
      Tools (2026-12-16): `host/recon/basetry.py` puts every place back into the form of the base, alone and with its neighbours, compiles
      and keeps what leaves the object the same (and what `make shipped` still compiles with the same names); `baserec.py` writes the
-     bases (`host/recon/bases.json`) and the verdicts read by hand into the `findings.json`; `basecmp.py check` says what is missing.
+     bases (`host/recon/bases.json`) and the verdicts read by hand into the `findings.json`; `baserec.py check` says what is missing.
+     A comment of the base with a date later than the SCCS date of our file is not taken over (owner 2026-12-16, putfile.c: the note of
+     15dec83 in a source of 11/18/83): the base can be younger than the WEGA version.
      For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
      Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
      [ ] the directories; [ ] the passes and `cas`; [ ] gld.
@@ -170,7 +172,7 @@ Result of the trial (2026-12-16):
 | csh | 2.9BSD `ucb/oldcsh` (before Plexus: two places decided by the bytes) | 244 of 270 | 26 | 4 G-GOTO-LAYOUT (one of them is `_doprnt`, the same text as in ls) |
 | ls | 4BSD `cmd/ls/ucbls.c` (the true ancestor lies between 2BSD and 4BSD) | 7 of 18 | 11 | 1 G-GOTO-LAYOUT |
 
-- Real changes: functions; suspects: places. Every function that differs has its `deviations` (`basecmp.py check`).
+- Real changes: functions; suspects: places. Every function that differs has its `deviations` (`baserec.py check`).
 - Three forms were bent without need and are back in the form of the base, the bytes equal: csh exportpath (the loop), csh getpwent
   (the place of an `#ifndef`), ls pputchar (one condition in place of two ifs). ls main had S-ODD-FORM for what the base has.
 - `host/recon/basecmp.py`: `rank` (the base, per function), `diff`, `check`, `merge` (comments and layout of the base; the tokens stay

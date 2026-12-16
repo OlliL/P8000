@@ -32,9 +32,6 @@ MSG		BADCOM;
 
 
 
-
-
-
 /* command decoding */
 
 command(buf,defcom)
@@ -59,7 +56,7 @@ CHAR		defcom;
 	symtype = ESYM;
 	REP
 	IF adrflg=expr(0)
-	THEN	dot=expv;
+	THEN dot=expv;
 		ditto=dot;
 	FI
 	adrval=dot;
@@ -111,7 +108,7 @@ CHAR		defcom;
 			    {/*reset map data*/
 			    INT		fcount;
 			    MAP		*smap;
-			    UNION{MAP *m; L_INT *mp;} amap;
+			    UNION{MAP *m; L_INT *mp;}amap;
 
 			    IF eqcom THEN error(BADEQ); FI
 			    smap=(itype&DSP?&datmap:&txtmap);
@@ -245,3 +242,4 @@ CHAR		defcom;
 	IF buf THEN lp=savlp; ELSE lp--; FI
 	return(adrflg ANDF dot.a_offset!=0);
 }
+

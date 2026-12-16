@@ -15,3 +15,32 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | read_dir | 0x00aa | the items sorted by name (strcmp), not by time as in news.c |
 | print_item | 0x02fc | an unreferenced label (again:) in front of if (f == NULL): the original tests f from its frame word (test %0000(r15)), without the label the parameter is known in r7 (test r7) |
 | wsavescrn | 0x0e40 | libscreen-v1: the copy of the window takes r6 for scrn->_y[i] (`ld r6,%0012(r6)` beside a free r7); no source form gave it (braces, while, a label, *(p + j), parentheses, j before i, about 144 expression forms; ccv0a, ccv0p the same); exact since 2026-12-08 by the v0 switch OLD_D2WS (a word that splits a pair takes rr6 before rr4, not in a switch dispatch; OLDCC.md) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/screen/vnews.c` | `sys3 usr/src/cmd/news.c` | main (`V7 usr/src/cmd/rmdir.c`) |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| print_item | `the test of f as the first statement` | `again: in front of it` | f tested in its frame home | G-PARAM-HOME |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | a full screen program on curses made from news |
+| read_dir | a full screen program on curses made from news |
+| initialize | a full screen program on curses made from news |
+| print_item | the text page by page on the screen |
+| list | a full screen program on curses made from news |
+| vnews | a full screen program on curses made from news |
+| command | a full screen program on curses made from news |
+| quit | a full screen program on curses made from news |

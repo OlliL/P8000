@@ -24,4 +24,23 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
+| `src/cmd/acct/acctcom.c` | `sys3 usr/src/cmd/acct/acctcom.c` |  |
+| `src/cmd/acct/lib/devtolin.c` | `sys3 usr/src/cmd/acct/lib/devtolin.c` |  |
+| `src/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
+| `src/cmd/acct/lib/lintodev.c` | `sys3 usr/src/cmd/acct/lib/lintodev.c` |  |
+| `src/cmd/acct/lib/regcmp.c` | `sys3 usr/src/cmd/acct/lib/regcmp.c` |  |
+| `src/cmd/acct/lib/regex.c` | `sys3 usr/src/cmd/acct/lib/regex.c` |  |
+| `src/cmd/acct/lib/substr.c` | `sys3 usr/src/cmd/acct/lib/substr.c` |  |
+| `src/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
+| `src/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
+| `src/cmd/acct/lib/uidtonam.c` | `sys3 usr/src/cmd/acct/lib/uidtonam.c` |  |
 | `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the function of the library is getgrnam |
+| regex | not in the base |
+| _zregex | not in the base |
+| regcmp | its own stack (REGS) |

@@ -6,3 +6,17 @@ Against /usr/lib/acct/acctprc1, built with ccv1j. 12 functions: 12 exact, 0 mask
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/acct/acctprc1.c` | `sys3 usr/src/cmd/acct/acctprc1.c` |  |
+| `src/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
+| `src/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
+| `src/cmd/acct/lib/pnpsplit.c` | `sys3 usr/src/cmd/acct/lib/pnpsplit.c` |  |
+| `src/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
+| `src/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
+| `src/cmd/acct/lib/uidtonam.c` | `sys3 usr/src/cmd/acct/lib/uidtonam.c` |  |

@@ -19,6 +19,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "by fprintf and fread"
+    }
    ]
   },
   "cleanup": {

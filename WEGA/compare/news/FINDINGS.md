@@ -14,3 +14,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | WEGA: setbuf(stdout, NULL) (the array stdbuf stays, unused); /usr/lib/news; setret/longret for setjmp/longjmp |
 | more | 0x0806 | WEGA's own (not in System III): the pause after 22 lines (bell, "<CR> to continue", stdin read up to a newline); the names more and lines are guesses; char c: at the end of stdin the loop does not end (quirk, KNOWLEDGE.md) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/news/news.c` | `sys3 usr/src/cmd/news.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the output without a buffer |
+| initialize | counts the lines |
+| print_item | setret; stops after a page (more) |
+| onintr | longret of the system in place of longjmp |
+| more | not in the base |

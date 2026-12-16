@@ -1,4 +1,9 @@
 static char sccsid[] = "@[$]pcs.c\t3.2  08/25/83 09:48:59 - 87wega3.2";
+/*
+ *
+ *	UNIX debugger
+ *
+ */
 
 #include "defs.h"
 
@@ -9,8 +14,7 @@ MSG		EXBKPT;
 MSG		NOPCS;
 MSG		BADMOD;
 
-/* breakpoints */
-
+extern L_INT		loopcnt;
 
 
 
@@ -23,7 +27,6 @@ subpcs(modif)
 	INT		runmode;
 	REG BKPTR	bkptr;
 	STRING		comptr;
-
 	execsig=0; loopcnt=cntval;
 
 	switch(modif) {
@@ -103,3 +106,4 @@ subpcs(modif)
 	FI
 	printpc();
 }
+

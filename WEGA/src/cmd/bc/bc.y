@@ -464,7 +464,7 @@ loop:
 int b_space [ b_sp_max ];
 int * b_sp_nxt = { b_space };
 
-int	bdebug = 0;
+int bdebug = 0;
 bundle(a, a1, a2, a3, a4, a5, args){
 	int regs[5];
 

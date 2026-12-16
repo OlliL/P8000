@@ -18,3 +18,45 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | command | 0x0a14 | the code of the new directory after the switch: RIGHT and LEFT break, the other cases return; if (ep == NULL) return (codemove puts the rest behind the cases); returns a value only for the colon |
 | getwd | 0x0de6 | the copy of the struct argument dir for cat(name, dir) takes r1: OLD_D66 of v0 not for a destination without offset (the top of the stack), 2026-12-08 |
 | wsavescrn | 0x16ce | libscreen-v1: the copy of the window takes r6 for scrn->_y[i]; exact by OLD_D2WS (v0), see compare/vnews/findings.json |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/screen/vls.c` | `2BSD src/ls.c` | getwd (`4BSD usr/src/lib/libjobs/getwd.c`), cat (`2BSD src/net/sub.c`) |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| readdir | `the fopen as the first statement` | `open: in front of it` | dir loaded from its frame home | G-PARAM-HOME |
+| makename | `dp = dfile; fp = dir;` | `start: in front of fp = dir` | dir loaded from its frame home | G-PARAM-HOME |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | a full screen program on curses made from ls |
+| pdirectory | a full screen program on curses made from ls |
+| readdir | the width of the names; messages on the screen |
+| gstat | a full screen program on curses made from ls |
+| pentry | a full screen program on curses made from ls |
+| makename | a / only where none stands |
+| pem | a full screen program on curses made from ls |
+| compar | a full screen program on curses made from ls |
+| newline | a full screen program on curses made from ls |
+| column | a full screen program on curses made from ls |
+| setcol | a full screen program on curses made from ls |
+| vls | a full screen program on curses made from ls |
+| command | a full screen program on curses made from ls |
+| word | a full screen program on curses made from ls |
+| pmode | a full screen program on curses made from ls |
+| select | a full screen program on curses made from ls |
+| longlist | a full screen program on curses made from ls |
+| getwd | opens the directories itself; from pwd |
+| cat | a full screen program on curses made from ls |
+| quit | a full screen program on curses made from ls |

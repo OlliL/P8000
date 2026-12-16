@@ -16,3 +16,20 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | s | 0x040a | `if(*ep=='s') if(ep[-1]=='s') return(0);` nested (V7: `&&`): the original reloads a and lev from the frame for strip. |
 | an | 0x043c | `return(0)` in braces (`if(...) { return(0); }`): the block, not a single statement, makes the old compiler reload a and lev (`ld r6,2(r15); ld r5,0(r15)`) for putsuf. |
 | ily | 0x04b2 | An unused label in the else (`else L: return(strip(...))`): the original reloads all four parameters there (S-REG-RELOAD 1). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/spell/spell.c` | `V7 usr/src/cmd/spell/spell.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| s | `one condition with &&` | `two ifs` | another order of the blocks | G-IF-NEST |
+| ily | `else return(strip(...))` | `else L: return(strip(...))` | all four parameters loaded from their frame homes | G-PARAM-HOME |

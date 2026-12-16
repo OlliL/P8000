@@ -65,6 +65,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-e with -n is refused"
+    }
    ]
   },
   "get": {
@@ -73,7 +79,13 @@
    "size_orig": 1160,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret; -l"
+    }
+   ]
   },
   "newsid": {
    "file": "src/get.c",
@@ -227,7 +239,13 @@
    "size_orig": 240,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "alloc and free in place of alloca"
+    }
+   ]
   },
   "del_ab": {
    "file": "lib/del_ab.c",
@@ -335,7 +353,13 @@
    "size_orig": 300,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "alloc and free in place of alloca"
+    }
+   ]
   },
   "date_ab": {
    "file": "lib/date_ab.c",
@@ -375,7 +399,13 @@
    "size_orig": 194,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the first element of the queue on its own"
+    }
+   ]
   },
   "remq": {
    "file": "lib/rdmod.c",
@@ -383,7 +413,13 @@
    "size_orig": 98,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the first element of the queue on its own"
+    }
+   ]
   },
   "setkeep": {
    "file": "lib/rdmod.c",
@@ -391,7 +427,13 @@
    "size_orig": 94,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the first element of the queue on its own"
+    }
+   ]
   },
   "chkix": {
    "file": "lib/rdmod.c",
@@ -399,7 +441,13 @@
    "size_orig": 226,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the first element of the queue on its own"
+    }
+   ]
   },
   "setup": {
    "file": "lib/setup.c",
@@ -503,7 +551,16 @@
    "size_orig": 30,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "base": "Xiop = Xcreate = 0",
+     "ours": "the two names the other way round",
+     "verdict": "suspect",
+     "bytes": "the order of the stores",
+     "group": "G-ASSIGN-ORDER"
+    }
+   ]
   },
   "auxf": {
    "file": "lib/auxf.c",

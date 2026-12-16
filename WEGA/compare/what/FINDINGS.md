@@ -6,3 +6,11 @@ Against /usr/bin/what, built with ccv1. 4 functions: 4 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/sccs/src/what.c` | `sys3 usr/src/cmd/sccs/src/what.c` |  |

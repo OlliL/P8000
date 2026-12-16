@@ -73,7 +73,13 @@
    "size_orig": 1288,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
   },
   "enter": {
    "file": "src/comb.c",
@@ -147,7 +153,13 @@
    "size_orig": 240,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "alloc and free in place of alloca"
+    }
+   ]
   },
   "del_ab": {
    "file": "lib/del_ab.c",
@@ -333,7 +345,16 @@
    "size_orig": 30,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "base": "Xiop = Xcreate = 0",
+     "ours": "the two names the other way round",
+     "verdict": "suspect",
+     "bytes": "the order of the stores",
+     "group": "G-ASSIGN-ORDER"
+    }
+   ]
   },
   "auxf": {
    "file": "lib/auxf.c",

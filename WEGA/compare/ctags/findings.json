@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "3BSD main with the changes of Zilog: \"Usage: ctags [-awu]\", the fgrep line of -u without blanks (as 4BSD), fclose and \"mv %s OTAGS ; sort OTAGS > %s ; rm OTAGS\" for -u at the end"
+   "note": "3BSD main with the changes of Zilog: \"Usage: ctags [-awu]\", the fgrep line of -u without blanks (as 4BSD), fclose and \"mv %s OTAGS ; sort OTAGS > %s ; rm OTAGS\" for -u at the end",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-w; sort by a command; the file is closed"
+    }
+   ]
   },
   "init": {
    "file": "ctags.c",
@@ -59,7 +65,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "3BSD find_funcs with the Fortran branch (isfortran: F_funcs, else C_funcs); the names of isfortran, F_funcs, pfnote guessed (4BSD has pfnote)"
+   "note": "3BSD find_funcs with the Fortran branch (isfortran: F_funcs, else C_funcs); the names of isfortran, F_funcs, pfnote guessed (4BSD has pfnote)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "Fortran"
+    }
+   ]
   },
   "isfortran": {
    "file": "ctags.c",
@@ -69,6 +81,12 @@
    "kind": "proven",
    "callers": [
     "0x023a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "F_funcs": {
@@ -79,6 +97,12 @@
    "kind": "proven",
    "callers": [
     "0x023a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "pfnote": {
@@ -91,6 +115,12 @@
    "note": "quirk: the pattern is copied twice (strcpy, then a loop that copies it again to find its end for the $)",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "C_funcs": {
@@ -122,7 +152,13 @@
    "callers": [
     "0x03d4"
    ],
-   "note": "the message of a failed calloc goes to stderr as \"ctags: too many functions to sort\" (3BSD: printf)"
+   "note": "the message of a failed calloc goes to stderr as \"ctags: too many functions to sort\" (3BSD: printf)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the message to stderr"
+    }
+   ]
   },
   "free_tree": {
    "file": "ctags.c",

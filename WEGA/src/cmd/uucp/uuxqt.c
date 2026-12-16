@@ -360,7 +360,6 @@ char *xfile;
  *	char *xc, *cmd;
  *
  *	return 0 - ok | 1 nok
- *	WEGA: the commands are the lines of /usr/lib/uucp/L-cmd (Cmds[] is kept, unused)
  */
 
 cmdok(xc, cmd)

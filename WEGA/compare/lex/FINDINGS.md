@@ -6,3 +6,24 @@ Against /usr/bin/lex, built with ccv1l. 60 functions: 60 exact, 0 masked, 0 open
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/lex/header.c` | `sys3 usr/src/cmd/lex/header.c` |  |
+| `src/cmd/lex/lmain.c` | `sys3 usr/src/cmd/lex/main.c` |  |
+| `src/cmd/lex/sub1.c` | `sys3 usr/src/cmd/lex/sub1.c` |  |
+| `src/cmd/lex/sub2.c` | `sys3 usr/src/cmd/lex/sub2.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | -f |
+| myalloc | another message, no test for -1 |
+| cgoto | the blanks of the output |
+| layout | the blanks of the output |
+| chd1 | the blanks of the output |

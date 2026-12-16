@@ -20,7 +20,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "3BSD main with the changes of WEGA: fprintf for the unknown flag, notify only when ret != 0, stcico = 1 behind the S line of a remote output, sleep(5) in front of xuucico; PATH with /z/bin."
+   "note": "3BSD main with the changes of WEGA: fprintf for the unknown flag, notify only when ret != 0, stcico = 1 behind the S line of a remote output, sleep(5) in front of xuucico; PATH with /z/bin.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "by fprintf; cico is started"
+    }
+   ]
   },
   "cleanup": {
    "file": "uuxqt.c",
@@ -91,7 +97,13 @@
     "0x0000",
     "0x002a"
    ],
-   "note": "WEGA: the commands are the lines of /usr/lib/uucp/L-cmd (fgets, the newline cut by a loop over 512 bytes); the local char **ptr of the Cmds[] version stays unused (the frame has its word at 4); Cmds[] stays in the data, unused."
+   "note": "WEGA: the commands are the lines of /usr/lib/uucp/L-cmd (fgets, the newline cut by a loop over 512 bytes); the local char **ptr of the Cmds[] version stays unused (the frame has its word at 4); Cmds[] stays in the data, unused.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "notify": {
    "file": "uuxqt.c",
@@ -152,7 +164,13 @@
    "size_orig": 152,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
+   ]
   },
   "gename": {
    "file": "gename.c",
@@ -173,6 +191,12 @@
    "kind": "proven",
    "callers": [
     "0x0d30"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the number is written at the end"
+    }
    ]
   },
   "guinfo": {
@@ -276,6 +300,12 @@
     "0x0700",
     "0x0d78",
     "0x18aa"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns the status"
+    }
    ]
   },
   "isalock": {
@@ -326,7 +356,13 @@
    "size_orig": 72,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without the call of time"
+    }
+   ]
   },
   "xuucico": {
    "file": "xqt.c",
@@ -382,6 +418,12 @@
    "callers": [
     "0x0000",
     "0x002a"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
    ]
   },
   "split": {
@@ -390,7 +432,13 @@
    "size_orig": 190,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "index under another name"
+    }
+   ]
   },
   "gnamef": {
    "file": "gnamef.c",

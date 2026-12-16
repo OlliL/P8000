@@ -108,7 +108,7 @@ char *wkpre;
 	struct stat stbuf;
 	char filename[MAXFULLNAME], wrktype, *wrkvec[20];
 	extern (*Rdmsg)(), (*Wrmsg)();
-	extern char *uucpindex(), *lastpart();
+	extern char *index(), *lastpart();
 	int status = 1, i;
 	int mailopt;
 	int ret;
@@ -647,7 +647,7 @@ fptcl(str)
 char *str;
 {
 	struct Proto *p;
-	extern char *uucpindex();
+	extern char *index();
 
 	for (p = Ptbl; p->P_id != '\0'; p++) {
 		if (uucpindex(str, p->P_id) != NULL) {

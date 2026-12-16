@@ -14,3 +14,20 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | get | 0x042a | An unreferenced label rd: in front of the read: the original reloads ifile from its frame home for read (as upost get; v0 forgets the parameters at a label no jump names; OLD_D3K). |
 | put | 0x0484 | o = &obuf[optr-1] in place of System III's &obuf[optr] - 1 (both places): the original loads optr first (as upost put). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cref/crpost.c` | `sys3 usr/src/cmd/cref/crpost.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| get | `the read as the first statement` | `rd: in front of it` | ifile loaded from its frame home | G-PARAM-HOME |
+| put | `&obuf[fil][optr[fil]] -1` | `&obuf[fil][optr[fil]-1]` | the 1 is taken off the index, not off the address | G-ADDR-OFFSET |

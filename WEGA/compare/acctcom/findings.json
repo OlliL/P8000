@@ -34,7 +34,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: getgrnam (System III calls the undefined getgrname for -g name)."
+   "note": "WEGA: getgrnam (System III calls the undefined getgrname for -g name).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the function of the library is getgrnam"
+    }
+   ]
   },
   "dofile": {
    "file": "acctcom.c",
@@ -234,7 +240,13 @@
    "size_orig": 40,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "_zregex": {
    "file": "libPW/regex.c",
@@ -246,6 +258,12 @@
    "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop.",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "__execute": {
@@ -311,7 +329,13 @@
    "size_orig": 1178,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "its own stack (REGS)"
+    }
+   ]
   },
   "__size": {
    "file": "libPW/regcmp.c",

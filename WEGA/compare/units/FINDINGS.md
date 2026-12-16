@@ -17,3 +17,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | init | 0x053e | WEGA: char c (System III int c); the copy loop of a unit without value counts with a fourth int j (the name a guess; the frame offsets, which bincmp masked, 2026-12-09); printf of %u instead of %l. The compare without rounding: OLD_D62 in v1l (2026-12-08). |
 | getflt | 0x078c | `d*10.` before `(double)c` and the value of getflt() kept in f0 for d/getflt(): OLD_D77 in v1l (2026-12-09; the float need orders a float operator). |
 | get | 0x08e6 | WEGA: char get() (declared at the top), the end of the input by feof(inp) instead of c == EOF (System III: int, EOF) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/units/units.c` | `32V usr/src/cmd/units.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | a message |
+| init | other types and formats |
+| get | a char; feof |

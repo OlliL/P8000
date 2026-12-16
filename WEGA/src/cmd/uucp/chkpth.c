@@ -95,7 +95,7 @@ rdpth(u)
 struct userpath *u;
 {
 	char buf[BUFSIZ + 1], *pbuf[BUFSIZ + 1], *pc, **cp;
-	extern char *calloc(), *uucpindex();
+	extern char *calloc(), *index();
 	FILE *uf;
 
 	if ((uf = fopen(USERFILE, "r")) == NULL) {

@@ -15,3 +15,35 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
 | `src/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
+| `src/cmd/sccs/lib/auxf.c` | `sys3 usr/src/cmd/sccs/lib/auxf.c` |  |
+| `src/cmd/sccs/lib/chkid.c` | `sys3 usr/src/cmd/sccs/lib/chkid.c` |  |
+| `src/cmd/sccs/lib/chksid.c` | `sys3 usr/src/cmd/sccs/lib/chksid.c` |  |
+| `src/cmd/sccs/lib/date_ba.c` | `sys3 usr/src/cmd/sccs/lib/date_ba.c` |  |
+| `src/cmd/sccs/lib/del_ba.c` | `sys3 usr/src/cmd/sccs/lib/del_ba.c` |  |
+| `src/cmd/sccs/lib/dofile.c` | `sys3 usr/src/cmd/sccs/lib/dofile.c` |  |
+| `src/cmd/sccs/lib/dohist.c` | `sys3 usr/src/cmd/sccs/lib/dohist.c` |  |
+| `src/cmd/sccs/lib/flushto.c` | `sys3 usr/src/cmd/sccs/lib/flushto.c` |  |
+| `src/cmd/sccs/lib/fmterr.c` | `sys3 usr/src/cmd/sccs/lib/fmterr.c` |  |
+| `src/cmd/sccs/lib/getline.c` | `sys3 usr/src/cmd/sccs/lib/getline.c` |  |
+| `src/cmd/sccs/lib/logname.c` | `sys3 usr/src/cmd/sccs/lib/logname.c` |  |
+| `src/cmd/sccs/lib/newstats.c` | `sys3 usr/src/cmd/sccs/lib/newstats.c` |  |
+| `src/cmd/sccs/lib/putline.c` | `sys3 usr/src/cmd/sccs/lib/putline.c` |  |
+| `src/cmd/sccs/lib/sid_ab.c` | `sys3 usr/src/cmd/sccs/lib/sid_ab.c` |  |
+| `src/cmd/sccs/lib/sid_ba.c` | `sys3 usr/src/cmd/sccs/lib/sid_ba.c` |  |
+| `src/cmd/sccs/lib/sinit.c` | `sys3 usr/src/cmd/sccs/lib/sinit.c` |  |
+| `src/cmd/sccs/lib/stats_ab.c` | `sys3 usr/src/cmd/sccs/lib/stats_ab.c` |  |
+| `src/cmd/sccs/src/admin.c` | `sys3 usr/src/cmd/sccs/src/admin.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| xrm | `Xiop = Xcreate = 0` | `the two names the other way round` | the order of the stores | G-ASSIGN-ORDER |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| admin | setret of the system in place of setjmp |

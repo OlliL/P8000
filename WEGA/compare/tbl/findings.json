@@ -1030,6 +1030,15 @@
    "symptoms": [
     "S-EXPR-BYTE",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "table[i][c].col[0]=='\\\\'",
+     "ours": "(char)(...)",
+     "verdict": "suspect",
+     "bytes": "the truth value is extended from a byte",
+     "group": "G-CAST"
+    }
    ]
   },
   "fullwide": {

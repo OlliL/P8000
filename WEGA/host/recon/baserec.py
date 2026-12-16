@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """baserec.py - write down what basetry.py found and what was read (increment 171).
 
-Usage: baserec.py VERDICTS FILE.c ...     the files of src as given to basetry.py; VERDICTS: a text file, one line each:
+Usage: baserec.py check [PREFIX ...]      the files of bases.json against their base: functions that differ without an entry, entries
+                                          where nothing differs; the groups with their functions
+       baserec.py VERDICTS FILE.c ...     the files of src as given to basetry.py; VERDICTS: a text file, one line each:
   PROG FUNC: REASON                       the places left of the function are real changes (wega)
   PROG *: REASON                          the same for every function of the program without a line of its own
+  PROG nobase: -                          the base basetry.py found is another program of the same names
   PROG FUNC !GROUP | BASE | OURS | BYTES  a suspect (host/ODD_FORMS.md); FUNC is (FILE.c) for text outside of functions
 
 PROG: the name of the program, or of the file without its suffix. Writes host/recon/bases.json (per source file the base, the
@@ -36,7 +39,78 @@ def coverage():
     return res
 
 
+def findings():
+    find = {}
+    for p in sorted(os.listdir(COMP)):
+        f = os.path.join(COMP, p, 'findings.json')
+        if os.path.exists(f):
+            d = json.load(open(f))
+            if 'functions' in d:
+                find[p] = d
+    return find
+
+
+def programs(find, f, own):
+    """the programs whose findings.json has the functions of the file"""
+    name, res = os.path.basename(f), []
+    for p, d in find.items():
+        if p not in SRCDIR:
+            c = os.path.join(COMP, p, 'progcfg.py')
+            m = re.search(r"^SRCDIR\s*=\s*'([^']*)'", open(c).read(), re.M) if os.path.exists(c) else None
+            SRCDIR[p] = os.path.normpath(m.group(1)) if m else None
+        sd = SRCDIR[p]
+        if sd and sd != 'src/cmd' and not os.path.normpath(f).startswith(sd + '/'):
+            continue
+        fs = d['functions']
+        has = [k for k in own if k in fs and os.path.basename(fs[k].get('file') or name) == name]
+        # a name like main.c stands in many directories: without SRCDIR the directory must be named like the program
+        if has and len(has) >= .5 * len(own) and any(os.path.basename(fs[k].get('file') or '') == name for k in has):
+            res.append(p)
+    return res
+
+
+SRCDIR = {}
+
+
+def check(args):
+    import basecmp as B
+    idx, find = B.load(), findings()
+    n, group, odd = {'equal': 0, 'wega': 0, 'no base': 0}, {}, 0
+    for f, b in json.load(open(BASES)).items():
+        if args and not any(f.startswith(a) for a in args):
+            continue
+        fs = {fn: tk for fn, tk in B.functions(os.path.join(paths.REPO, f)).items() if fn[0] != '('}
+        if not b.get('base'):
+            n['no base'] += len(fs)
+            continue
+        stem, up = os.path.splitext(os.path.basename(f))[0], os.path.basename(os.path.dirname(f))
+        progs = programs(find, f, list(fs)) or [p for p in (stem, up) if p in find]
+        if stem in progs and os.path.dirname(f) == 'src/cmd':
+            progs = [stem]
+        for fn, tk in fs.items():
+            tree, path = b.get('other', {}).get(fn, b['base']).split(' ', 1)
+            same = [x[0] for x in tk] in [x[2] for x in idx.get(fn, []) if x[0] == tree and x[1] == path]
+            dev = []
+            for p in progs:
+                v = find[p]['functions'].get(fn) or find[p]['functions'].get('ls' + fn, {})     # ls has its printf as lsprintf
+                dev = dev or v.get('deviations', [])
+            n['equal'] += same
+            if same == bool(dev) and 'SHIPPED' not in ' '.join(x[0] for x in tk):
+                odd += 1
+                print('%s %s: %s (%s)' % (f, fn, 'equal to the base, but with an entry' if same else 'differs, no entry', ' '.join(progs)))
+            if dev and not same:
+                sus = {x['group'] for x in dev if x['verdict'] == 'suspect'}
+                n['wega'] += not sus
+                for g in sus:
+                    group.setdefault(g, []).append('%s %s' % (f.replace('src/cmd/', ''), fn))
+    print('%s; %d functions without a right entry' % (', '.join('%s %d' % x for x in n.items()), odd))
+    for g, fs in sorted(group.items(), key=lambda x: -len(x[1])):
+        print('  %-16s %3d  %s' % (g, len(fs), ', '.join(fs)))
+
+
 def main():
+    if sys.argv[1] == 'check':
+        return check(sys.argv[2:])
     lines = {}
     for line in open(sys.argv[1]):
         line = line.rstrip('\n')
@@ -51,13 +125,7 @@ def main():
             fn, reason = rest.split(': ', 1)
             lines.setdefault((prog, fn), []).insert(0, {'verdict': 'wega', 'reason': reason})
     bases = json.load(open(BASES)) if os.path.exists(BASES) else {}
-    find = {}
-    for p in os.listdir(COMP):
-        f = os.path.join(COMP, p, 'findings.json')
-        if os.path.exists(f):
-            d = json.load(open(f))
-            if 'functions' in d:
-                find[p] = d
+    find = findings()
     cov, dirty, used = coverage(), set(), set()
     for f in sys.argv[2:]:
         rep = json.load(open(os.path.join(paths.RECON_TMP, 'basetry', 'report', f.replace('/', '_') + '.json')))
@@ -76,17 +144,27 @@ def main():
             left.setdefault(fn, 0)
         # the programs the file belongs to
         own = [k for k in rep['equal'] + list(left) if k[0] != '(']
-        has = lambda d, k: k in d['functions'] and os.path.basename(d['functions'][k].get('file') or name) == name
-        progs = [p for p, d in find.items() if any(os.path.basename(v.get('file') or '') == name for v in d['functions'].values())
-                 and own and sum(has(d, k) for k in own) >= .7 * len(own)]
+        progs = programs(find, f, own)
         if len(progs) > 1 and stem in progs and os.path.dirname(f) == 'src/cmd':
             progs = [stem]
         if not progs and stem in find:
             progs = [stem]
-        if not progs and os.path.dirname(f) == 'src/cmd' and left:
-            b, c = cov.get(stem, ('?', '?'))
+        if not rep.get('base') or (stem, 'nobase') in lines:
+            used.add((stem, 'nobase'))
+            bases[f] = {'base': None}
+            continue
+        up = os.path.basename(os.path.dirname(f))
+        if not progs and left and up != 'cmd':       # a program of several files without findings.json, or none that names the file
+            progs = [x for x in (stem, up) if x in find][:1]
+            stem2 = stem if stem in cov else up
+        else:
+            stem2 = stem
+        if not progs and left and stem2 in cov:
+            stem, old = stem2, stem
+            b, c = cov[stem]
             find[stem] = {'schema': 'functions: name -> file, status; only those that differ from the base (increment 171).', 'compiler': c, 'binary': b, 'functions': {}}
             progs = [stem]
+            stem = old
         for fn, n in left.items():
             key = [k for k in ((p, fn) for p in [stem] + progs) if k in lines] or [k for k in ((p, '*') for p in [stem] + progs) if k in lines]
             if key:
@@ -104,7 +182,7 @@ def main():
                 fs = find[p]['functions']
                 v = fs.get(fn)
                 if v is None:
-                    if fn[0] != '(' and len(fs) and any('orig' in x for x in fs.values()):
+                    if len(progs) > 1 and fn[0] != '(' and len(fs) and any('orig' in x for x in fs.values()):
                         continue        # this program does not have the function
                     v = fs[fn] = {'file': name, 'status': 'exact'}
                 v['deviations'] = dev

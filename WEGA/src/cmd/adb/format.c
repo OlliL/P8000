@@ -113,7 +113,7 @@ STRING		ifp;
 		svar[0].a_segno=dot.a_segno;
 		svar[0].a_offset=wx;
 		modifier = *fp++;
-		dotinc=(longpr?4:2);
+		dotinc=(longpr?4:2);;
 
 		IF charpos()==0 ANDF modifier!='a' THEN printf("%16m"); FI
 
@@ -229,13 +229,14 @@ STRING		ifp;
 		FI
 		fcount--; endline();
 	OD
+
 	return(fp);
 }
 
 unox()
 {
 	INT		rc, status, unixpid;
-	STRING		argp = lp;
+	STRING		argp lp;
 
 	WHILE lastc!=EOR DO rdc(); OD
 	IF (unixpid=fork())==0
@@ -251,6 +252,7 @@ unox()
 	FI
 }
 
+
 printesc(c)
 {
 	c &= STRIP;
@@ -262,7 +264,7 @@ printesc(c)
 
 ADDR	*inkdot(incr)
 {
-	static ADDR	newdot = { 0 };
+	static ADDR	newdot;
 
 	newdot=dot;
 	newdot.a_offset=incr+dot.a_offset;

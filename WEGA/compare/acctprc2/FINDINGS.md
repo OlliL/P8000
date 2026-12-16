@@ -15,3 +15,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | System III acctprc2.c, built since 2026-12-02 (ccv1r), in OPEN of checkall; KCORE: acctdef.h has a default for WEGA (clicks/4, a guess; 2, 8, 16 change nothing in the differing blocks). |
 | enter | 0x008c | OLD_D69 (setasop takes the right side first when it needs a float register), ccv1j. |
 | output | 0x038e | OLD_D75 (ccv1j): a store to a member of a global keeps a float register that holds another member (f0 .. f3). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/acct/acctprc2.c` | `sys3 usr/src/cmd/acct/acctprc2.c` |  |

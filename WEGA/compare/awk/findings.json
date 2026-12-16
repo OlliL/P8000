@@ -430,7 +430,13 @@
    "kind": "proven",
    "callers": [],
    "note": "WEGA: a whole number by sprintf(s, \"%.20ld\", (long)vp->fval) (V7: \"%.20g\" of the float)",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format with a long"
+    }
+   ]
   },
   "checkval": {
    "file": "tran.c",

@@ -45,7 +45,7 @@ char *argv[];
 	char xsys[8], local[8];
 	FILE *fprx, *fpc, *fpd, *fp;
 	FILE *xqtstr();
-	extern char *getprm(), *uucpindex(), *lastpart();
+	extern char *getprm(), *index(), *lastpart();
 	int uid, ret;
 	char redir = '\0';
 

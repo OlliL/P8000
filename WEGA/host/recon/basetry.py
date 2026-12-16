@@ -15,13 +15,14 @@ Output: per file the base, the places put back, and the places left, which have 
 """
 import difflib
 import json
+import multiprocessing
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
-from queue import Queue
+from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -103,19 +104,18 @@ class Box:
             for o in objs:
                 if os.path.exists(os.path.join(d, o)):
                     os.remove(os.path.join(d, o))
-            r = subprocess.run('make -s %s %s' % (' '.join(objs), ship), shell=True, cwd=d, env=self.env, stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT, encoding='latin1')
-            if r.returncode or not all(os.path.exists(os.path.join(d, o)) for o in objs):
+            rc, log = sh('make -s %s %s' % (' '.join(objs), ship), d, self.env)
+            if rc or not all(os.path.exists(os.path.join(d, o)) for o in objs):
                 if not ship or self.first is None:
                     if ship:
                         self.first = False
                         res.append(None)
                         continue
-                    return None, r.stdout[-300:]
+                    return None, log[-300:]
                 if self.first is False:
                     res.append(None)
                     continue
-                return None, 'shipped: ' + r.stdout[-300:]
+                return None, 'shipped: ' + log[-300:]
             bs = [rb(os.path.join(d, o)) for o in objs]
             # the shipped cc may make other code of the same source: there only the names have to be the same
             res.append([sorted(set(re.findall(rb'_[A-Za-z0-9_]+', x))) for x in bs] if ship else bs)
@@ -124,6 +124,18 @@ class Box:
         if self.first is None:
             self.first = True
         return res, ''
+
+
+def sh(cmd, d, env, limit=30):
+    """(status, output); a broken source can send the old cparse into an endless loop: it is killed after the limit"""
+    p = subprocess.Popen(cmd, shell=True, cwd=d, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         encoding='latin1', start_new_session=True)
+    try:
+        return (lambda out: (p.returncode, out))(p.communicate(timeout=limit)[0])
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        p.communicate()
+        return 1, 'time limit'
 
 
 def rb(f):
@@ -188,14 +200,21 @@ def base_of(f):
     return best, near
 
 
-def locked():
-    """SHIPPED and every other name a Makefile sets with -D: a conditional on it belongs to another build"""
-    out = subprocess.run('git ls-files | grep -E "Makefile|\\.(sh|mk|py)$" | xargs grep -ohE -e "-D[A-Za-z_][A-Za-z0-9_]*"', shell=True,
-                         cwd=paths.REPO, stdout=subprocess.PIPE, encoding='latin1').stdout
-    return re.compile(r'\b(SHIPPED|%s)\b' % '|'.join(sorted({x[2:] for x in out.split()} - {'void'})))
+def locked(f):
+    """SHIPPED and every name set with -D in the Makefiles of the directory, of src/cmd or of host: a conditional on it belongs to another build"""
+    d, ms = os.path.dirname(f), []
+    while d.startswith('src/'):
+        ms.append(d + '/*')
+        d = os.path.dirname(d)
+    out = subprocess.run(['git', 'ls-files'] + [":(glob)" + m for m in ms] + ['host/*'], cwd=paths.REPO, stdout=subprocess.PIPE, encoding='latin1').stdout.split('\n')
+    names = {'SHIPPED'}
+    for m in out:
+        if re.search(r'Makefile|\.(sh|mk)$', m):
+            names |= set(re.findall(r'-D([A-Za-z_][A-Za-z0-9_]*)', rd(os.path.join(paths.REPO, m))))
+    return re.compile(r'\b(%s)\b' % '|'.join(sorted(names - {'void'})))
 
 
-LOCK = locked()
+LOCK = None
 
 
 def shipped(raw):
@@ -212,6 +231,8 @@ def shipped(raw):
 
 
 def work(f, box, dry):
+    global LOCK
+    LOCK = locked(f)
     raw, end = B.raw(rd(os.path.join(paths.REPO, f)))
     name = os.path.basename(f)
     num = [(x[0], n) for n, x in enumerate(raw)]
@@ -270,6 +291,8 @@ def work(f, box, dry):
             pos = at[k] if k < len(at) else (at[-1] + 1 if at else 0)
             if any(t[0] == '#' and LOCK.search(t) or re.search(r'"@\[\$\]|"@\(#\)', t) for t in ours + theirs) or pos in keep or set(at[k:l]) & keep:
                 if any(t[0] == '#' and LOCK.search(t) for t in ours) or pos in keep or set(at[k:l]) & keep:
+                    if 'SHIPPED' not in ' '.join(x[0] for x in raw[max(0, pos - 300):pos + len(ours)]):
+                        rep['left'].append((fn, ' '.join(theirs)[:700], ' '.join(ours)[:700], 'locked', raw_line(raw, pos)))
                     continue
                 if any(re.search(r'"@\[\$\]|"@\(#\)', t) for t in ours + theirs):
                     continue
@@ -281,7 +304,8 @@ def work(f, box, dry):
             hunks.append({'pos': pos, 'skip': theirs_only, 'cut': [(n, n + 1) for n in at[k:l]], 'new': [br[n] for n in bt[i:j]],
                           'base': ' '.join(theirs), 'ours': ' '.join(ours)})
         if not hunks:
-            rep['equal'].append(fn)
+            if not any(x[0] == fn for x in rep['left']):
+                rep['equal'].append(fn)
             continue
         if orig is None:
             wr(place, text([x for n in range(len(raw)) for x in out[n]]))
@@ -291,6 +315,23 @@ def work(f, box, dry):
                 return rep
             box.orig = orig
             rep['shipped'] = box.first
+
+        def lines(ch):
+            """a token that went at the start of a line leaves its line break to what stands there now"""
+            gone = {n for a, z in ch['cut'] for n in range(a, z)}
+            for n in sorted(gone):
+                if n - 1 in gone or not out[n] or '\n' not in out[n][0][2]:
+                    continue
+                new = next((ch[p] for p in (n,) if ch.get(p)), None)
+                if new:
+                    if '\n' not in new[0][2]:
+                        new[0] = new[0][:2] + (out[n][0][2],)
+                    continue
+                m = n
+                while m in gone:
+                    m += 1
+                if m < len(raw) and out[m] and m not in ch and '\n' not in out[m][0][2]:
+                    out[m] = [out[m][0][:2] + (out[n][0][2],)] + out[m][1:]
 
         def attempt(hs):
             if any(h['skip'] for h in hs):
@@ -303,6 +344,7 @@ def work(f, box, dry):
                 ch[h['pos']] = ch[h['pos']] + h['new']
             got, err = variant(ch)
             if got == orig:
+                lines(ch)
                 for a, z in ch.pop('cut'):
                     out[a] = []
                 for n, t in ch.items():
@@ -365,6 +407,18 @@ def raw_line(raw, n):
     return 1 + sum(x[2].count('\n') + x[1].count('\n') for x in raw[:n + 1])
 
 
+def start(ids):
+    global BOX
+    BOX = Box(ids.get())
+
+
+def one(arg):
+    try:
+        return work(arg[0], BOX, arg[1])
+    except Exception as e:
+        return {'file': arg[0], 'error': repr(e)}
+
+
 def main():
     global IDX
     args, jobs = sys.argv[1:], 4
@@ -382,21 +436,11 @@ def main():
     IDX = B.load()
     directories(files)
     os.makedirs(os.path.join(WORK, 'report'), exist_ok=True)
-    q = Queue()
-    for n in range(min(jobs, len(files))):
-        q.put(Box(n))
-
-    def one(f):
-        box = q.get()
-        try:
-            return work(f, box, dry)
-        except Exception as e:
-            return {'file': f, 'error': repr(e)}
-        finally:
-            q.put(box)
-
-    with ThreadPoolExecutor(jobs) as ex:
-        for rep in ex.map(one, files):
+    ids = multiprocessing.Queue()
+    for n in range(jobs):
+        ids.put(n)
+    with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context('fork'), initializer=start, initargs=(ids,)) as ex:
+        for rep in ex.map(one, [(f, dry) for f in files]):
             with open(os.path.join(WORK, 'report', rep['file'].replace('/', '_') + '.json'), 'w') as h:
                 json.dump(rep, h, indent=1)
             if 'error' in rep:

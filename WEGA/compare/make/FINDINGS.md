@@ -19,3 +19,41 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | lookarch | 0x2a76 | WEGA: the entry point of an object archive by symscan (libc); "if(!eqstr(..)) continue;" and a goto loop around symscan: with a back jump to the loop head popt turns the loop (D7); nc = LONGNAME (127) for the entry point of an object archive (the long names of s.out) |
 | eqstr | 0x2d34 | odd form: int unused (1 frame word of the original that ccvm does not give: files.c would need 2 permanent symbol entries fewer in front of eqstr, which ones is not in the bytes; host/OLDCC_REGSLOTS.md) |
 | doshell | 0x2dfe | WEGA: csh gets -cf / -cfe |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/make/doname.c` | `sys3 usr/src/cmd/make/doname.c` |  |
+| `src/cmd/make/dosys.c` | `sys3 usr/src/cmd/make/dosys.c` |  |
+| `src/cmd/make/dyndep.c` | `sys3 usr/src/cmd/make/dyndep.c` |  |
+| `src/cmd/make/files.c` | `sys3 usr/src/cmd/make/files.c` |  |
+| `src/cmd/make/gram.y` | `sys3 usr/src/cmd/make/gram.y` |  |
+| `src/cmd/make/main.c` | `sys3 usr/src/cmd/make/main.c` |  |
+| `src/cmd/make/misc.c` | `sys3 usr/src/cmd/make/misc.c` |  |
+| `src/cmd/make/prtmem.c` | `sys3 usr/src/cmd/make/prtmem.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| lookarch | `a loop around symscan` | `a loop by goto` | popt turns the loop | G-GOTO-LAYOUT |
+| eqstr | (no such local) | `int unused;` | one word more in the frame | G-VM-WORDS |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| intrupt | isreg |
+| isreg | not in the base |
+| trychk | not in the base |
+| is_chk | not in the base |
+| get | the source is fetched by CHKOUT too |
+| exit | _cleanup |
+| lookarch | the entry point of an object in a library by symscan (s.out); names up to 127 |
+| getobj | s.out |
+| doshell | the options of csh |

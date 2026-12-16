@@ -14,3 +14,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | prime | 0x0042 | prime() of spell.h (fopen "ri", the hash table) |
 | main | 0x00fe | System III spellin.c without notusedVER, the WEGA sccsid; the messages by fprintf(stderr, "...") (System III: fwrite of the char arrays errmsg1, errmsg2); ccv0, oldv7, libc-v1 |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/spell/spellin.c` | `V7 usr/src/cmd/spell/spellin.c` |  |

@@ -54,6 +54,26 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/text/eqn.d/size.c` | `sys3 usr/src/cmd/text/eqn.d/size.c` |  |
 | `src/cmd/text/eqn.d/sqrt.c` | `sys3 usr/src/cmd/text/eqn.d/sqrt.c` |  |
 | `src/cmd/text/eqn.d/text.c` | `sys3 usr/src/cmd/text/eqn.d/text.c` |  |
+| `src/cmd/text/neqn.d/diacrit.c` | `32V usr/src/cmd/neqn/diacrit.c` |  |
+| `src/cmd/text/neqn.d/e.y` | `32V usr/src/cmd/neqn/e.y` |  |
+| `src/cmd/text/neqn.d/eqnbox.c` | `32V usr/src/cmd/neqn/eqnbox.c` |  |
+| `src/cmd/text/neqn.d/font.c` | `32V usr/src/cmd/neqn/font.c` |  |
+| `src/cmd/text/neqn.d/fromto.c` | `32V usr/src/cmd/neqn/fromto.c` |  |
+| `src/cmd/text/neqn.d/funny.c` | `32V usr/src/cmd/neqn/funny.c` |  |
+| `src/cmd/text/neqn.d/integral.c` | `32V usr/src/cmd/neqn/integral.c` |  |
+| `src/cmd/text/neqn.d/io.c` | `32V usr/src/cmd/neqn/io.c` |  |
+| `src/cmd/text/neqn.d/lex.c` | `32V usr/src/cmd/neqn/lex.c` |  |
+| `src/cmd/text/neqn.d/lookup.c` | `32V usr/src/cmd/neqn/lookup.c` |  |
+| `src/cmd/text/neqn.d/mark.c` | `32V usr/src/cmd/neqn/mark.c` |  |
+| `src/cmd/text/neqn.d/matrix.c` | `32V usr/src/cmd/neqn/matrix.c` |  |
+| `src/cmd/text/neqn.d/move.c` | `32V usr/src/cmd/neqn/move.c` |  |
+| `src/cmd/text/neqn.d/over.c` | `32V usr/src/cmd/neqn/over.c` |  |
+| `src/cmd/text/neqn.d/paren.c` | `32V usr/src/cmd/neqn/paren.c` |  |
+| `src/cmd/text/neqn.d/pile.c` | `32V usr/src/cmd/neqn/pile.c` |  |
+| `src/cmd/text/neqn.d/shift.c` | `32V usr/src/cmd/neqn/shift.c` |  |
+| `src/cmd/text/neqn.d/size.c` | `32V usr/src/cmd/neqn/size.c` |  |
+| `src/cmd/text/neqn.d/sqrt.c` | `32V usr/src/cmd/neqn/sqrt.c` |  |
+| `src/cmd/text/neqn.d/text.c` | `32V usr/src/cmd/neqn/text.c` |  |
 
 ### Suspect
 

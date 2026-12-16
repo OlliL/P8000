@@ -111,7 +111,6 @@ SYMPTR	symget()
 {
 	INT	n;
 	REG INT	rc;
-
 	IF symnxt >= symend
 	THEN	rc=symread(); symrqd=TRUE;
 	ELSE	rc=TRUE;
@@ -123,7 +122,7 @@ SYMPTR	symget()
 	FI
 	IF nsyms>0 ANDF rc THEN symcopy(symnxt, 0); FI
 	symnxt += n;
-	return((nsyms>0 ANDF rc) ? symnxt-n : 0);
+	return((nsyms>0 && rc) ? symnxt-n : 0);
 }
 
 symread()

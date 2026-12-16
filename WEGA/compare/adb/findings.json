@@ -14,13 +14,25 @@
    "file": "access.c",
    "orig": "0x0042",
    "size_orig": 26,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "get": {
    "file": "access.c",
    "orig": "0x005c",
    "size_orig": 26,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "chkget": {
    "file": "access.c",
@@ -30,6 +42,19 @@
    "note": "The local t is never used (its frame word is in the original).",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "ADDR"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "INT t;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
    ]
   },
   "access": {
@@ -37,14 +62,33 @@
    "orig": "0x0094",
    "size_orig": 790,
    "status": "exact",
-   "note": "WEGA: addresses are ADDR (segment, offset); -k: the kernel through /dev/kmem or a crash dump (kvseek, kpseek of kva.c/kpa.c), the physical memory through /dev/mem for addresses above 64K; ptrace/sptrace; lseek is not declared long (its result is an int)."
+   "note": "WEGA: addresses are ADDR (segment, offset); -k: the kernel through /dev/kmem or a crash dump (kvseek, kpseek of kva.c/kpa.c), the physical memory through /dev/mem for addresses above 64K; ptrace/sptrace; lseek is not declared long (its result is an int).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "chkmap": {
    "file": "access.c",
    "orig": "0x03aa",
    "size_orig": 298,
    "status": "exact",
-   "note": "WEGA: the map of another segment is changed with a message ('?' map changing to segment); the stack segment (curseg) by stksiz/maxstor. The local i is never used."
+   "note": "WEGA: the map of another segment is changed with a message ('?' map changing to segment); the stack segment (curseg) by stksiz/maxstor. The local i is never used.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "segments"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "INT i;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
   },
   "within": {
    "file": "access.c",
@@ -54,6 +98,12 @@
    "note": "WEGA: the segment must match; the bounds unsigned.",
    "symptoms": [
     "S-EXPR-BYTE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
    ]
   },
   "command": {
@@ -61,26 +111,50 @@
    "orig": "0x04fe",
    "size_orig": 1800,
    "status": "exact",
-   "note": "WEGA: > into a register writes the user block through ptrace/sptrace (uaddr from u_state, pc as segment and offset); ?* and /* checked against the symbol type (symtype); w/W write the long as two words. symtype = ESYM stands before REP (the loop goes back behind it)."
+   "note": "WEGA: > into a register writes the user block through ptrace/sptrace (uaddr from u_state, pc as segment and offset); ?* and /* checked against the symbol type (symtype); w/W write the long as two words. symtype = ESYM stands before REP (the loop goes back behind it).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "expr": {
    "file": "expr.c",
    "orig": "0x0c06",
    "size_orig": 260,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "term": {
    "file": "expr.c",
    "orig": "0x0d0a",
    "size_orig": 296,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "item": {
    "file": "expr.c",
    "orig": "0x0e32",
    "size_orig": 1210,
    "status": "exact",
-   "note": "WEGA: hex with % (0x too), the radix of $x/$d (ibase), <<seg>>offset, long names truncated to 7 with a message, no local names; the variables 0..2 and e are addresses (svar)."
+   "note": "WEGA: hex with % (0x too), the radix of $x/$d (ibase), <<seg>>offset, long names truncated to 7 with a message, no local names; the variables 0..2 and e are addresses (svar).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "readsym": {
    "file": "expr.c",
@@ -90,44 +164,86 @@
    "note": "A name longer than 127 characters makes the loop endless (readchar is called only while there is room): a bug of the original, kept.",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
    ]
   },
   "lookupsym": {
    "file": "expr.c",
    "orig": "0x1316",
    "size_orig": 74,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "convdig": {
    "file": "expr.c",
    "orig": "0x1360",
    "size_orig": 92,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "symchar": {
    "file": "expr.c",
    "orig": "0x13bc",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "varchk": {
    "file": "expr.c",
    "orig": "0x140c",
    "size_orig": 114,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "chkloc": {
    "file": "expr.c",
    "orig": "0x147e",
    "size_orig": 10,
    "status": "exact",
-   "note": "WEGA: local names are not implemented; the function only says so."
+   "note": "WEGA: local names are not implemented; the function only says so.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "eqsym": {
    "file": "expr.c",
    "orig": "0x1488",
    "size_orig": 96,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "stfind": {
    "file": "findfn.c",
@@ -170,7 +286,13 @@
    "file": "format.c",
    "orig": "0x1c3e",
    "size_orig": 346,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "exform": {
    "file": "format.c",
@@ -181,6 +303,12 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
    ]
   },
   "unox": {
@@ -193,20 +321,38 @@
    "file": "format.c",
    "orig": "0x2260",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "inkdot": {
    "file": "format.c",
    "orig": "0x22b0",
    "size_orig": 68,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "nullfn": {
    "file": "format.c",
    "orig": "0x22f4",
    "size_orig": 2,
    "status": "exact",
-   "note": "An empty function behind printesc (guessed name)."
+   "note": "An empty function behind printesc (guessed name).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "eol": {
    "file": "input.c",
@@ -260,7 +406,13 @@
    "file": "main.c",
    "orig": "0x2488",
    "size_orig": 30,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "fault": {
    "file": "main.c",
@@ -272,7 +424,13 @@
    "file": "main.c",
    "orig": "0x24c6",
    "size_orig": 534,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
   },
   "done": {
    "file": "main.c",
@@ -410,7 +568,13 @@
    "file": "pcs.c",
    "orig": "0x3194",
    "size_orig": 448,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "printtrace": {
    "file": "print.c",
@@ -471,7 +635,13 @@
    "file": "runpcs.c",
    "orig": "0x39fa",
    "size_orig": 28,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "runpcs": {
    "file": "runpcs.c",
@@ -484,61 +654,121 @@
     "S-SWITCH",
     "S-IF-LAYOUT",
     "S-TAIL"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
    ]
   },
   "endpcs": {
    "file": "runpcs.c",
    "orig": "0x3c0e",
    "size_orig": 98,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "setup": {
    "file": "runpcs.c",
    "orig": "0x3c70",
    "size_orig": 256,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "execbkpt": {
    "file": "runpcs.c",
    "orig": "0x3d70",
    "size_orig": 264,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "doexec": {
    "file": "runpcs.c",
    "orig": "0x3e78",
    "size_orig": 250,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "scanbkpt": {
    "file": "runpcs.c",
    "orig": "0x3f72",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "delbp": {
    "file": "runpcs.c",
    "orig": "0x3fd6",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "setbp": {
    "file": "runpcs.c",
    "orig": "0x403a",
    "size_orig": 186,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "bpwait": {
    "file": "runpcs.c",
    "orig": "0x40f4",
    "size_orig": 204,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "readregs": {
    "file": "runpcs.c",
    "orig": "0x41c0",
    "size_orig": 288,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "setsym": {
    "file": "setup.c",
@@ -595,20 +825,38 @@
    "file": "sym.c",
    "orig": "0x4c40",
    "size_orig": 70,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "localsym": {
    "file": "sym.c",
    "orig": "0x4c86",
    "size_orig": 8,
    "status": "exact",
-   "note": "WEGA: returns 0 (no local symbols)."
+   "note": "WEGA: returns 0 (no local symbols).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "psymoff": {
    "file": "sym.c",
    "orig": "0x4c8e",
    "size_orig": 132,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "findsym": {
    "file": "sym.c",
@@ -620,6 +868,12 @@
     "S-REG-SCRATCH",
     "S-REG-RELOAD",
     "S-IF-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
    ]
   },
   "nextsym": {
@@ -627,33 +881,63 @@
    "orig": "0x4e0a",
    "size_orig": 2,
    "status": "exact",
-   "note": "WEGA: empty (the local symbols of Plexus are gone)."
+   "note": "WEGA: empty (the local symbols of Plexus are gone).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "symset": {
    "file": "sym.c",
    "orig": "0x4e0c",
    "size_orig": 68,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "symget": {
    "file": "sym.c",
    "orig": "0x4e50",
    "size_orig": 162,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "symread": {
    "file": "sym.c",
    "orig": "0x4ef2",
    "size_orig": 232,
    "status": "exact",
-   "note": "WEGA: long names (a length byte with the high bit and more 14-byte entries)."
+   "note": "WEGA: long names (a length byte with the high bit and more 14-byte entries).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "symcopy": {
    "file": "sym.c",
    "orig": "0x4fda",
    "size_orig": 124,
    "status": "exact",
-   "note": "WEGA: the name of a symbol into symname, a long name from the following entries or from the file (guessed name). The locals i, j, k, l are never used."
+   "note": "WEGA: the name of a symbol into symname, a long name from the following entries or from the file (guessed name). The locals i, j, k, l are never used.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "fpcvt": {
    "file": "fpcvt.s",
@@ -670,6 +954,106 @@
    "note": "The _cnvt of the oldlibc (no _hexchar), under another name (_acnvt, guessed): the libc's cnvt is linked too.",
    "symptoms": [
     "S-LIB-MEMBER"
+   ]
+  },
+  "(access.c)": {
+   "file": "access.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(command.c)": {
+   "file": "command.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(expr.c)": {
+   "file": "expr.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(format.c)": {
+   "file": "format.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(input.c)": {
+   "file": "input.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(message.c)": {
+   "file": "message.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(pcs.c)": {
+   "file": "pcs.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(runpcs.c)": {
+   "file": "runpcs.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(sym.c)": {
+   "file": "sym.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
+  },
+  "(version.c)": {
+   "file": "version.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
    ]
   }
  }

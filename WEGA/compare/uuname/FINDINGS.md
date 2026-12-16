@@ -6,3 +6,12 @@ Against /bin/uuname, built with cc. 2 functions: 2 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/uucp/uucpname.c` | `3BSD usr/src/cmd/uucp/uucpname.c` |  |
+| `src/cmd/uucp/uuname.c` | `3BSD usr/src/cmd/uucp/uuname.c` |  |

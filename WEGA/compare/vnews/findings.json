@@ -43,7 +43,13 @@
     "0x0000"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from news"
+    }
+   ]
   },
   "read_dir": {
    "file": "vnews.c",
@@ -56,7 +62,13 @@
     "0x0042"
    ],
    "note": "the items sorted by name (strcmp), not by time as in news.c",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from news"
+    }
+   ]
   },
   "initialize": {
    "file": "vnews.c",
@@ -69,7 +81,13 @@
     "0x0042"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from news"
+    }
+   ]
   },
   "print_item": {
    "file": "vnews.c",
@@ -83,6 +101,19 @@
    "note": "an unreferenced label (again:) in front of if (f == NULL): the original tests f from its frame word (test %0000(r15)), without the label the parameter is known in r7 (test r7)",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the text page by page on the screen"
+    },
+    {
+     "base": "the test of f as the first statement",
+     "ours": "again: in front of it",
+     "verdict": "suspect",
+     "bytes": "f tested in its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "list": {
@@ -96,7 +127,13 @@
     "0x06d6"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from news"
+    }
+   ]
   },
   "vnews": {
    "file": "vnews.c",
@@ -109,7 +146,13 @@
     "0x0042"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from news"
+    }
+   ]
   },
   "command": {
    "file": "vnews.c",
@@ -121,7 +164,13 @@
     "0x0650"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from news"
+    }
+   ]
   },
   "quit": {
    "file": "vnews.c",
@@ -134,7 +183,13 @@
     "0x0650"
    ],
    "note": "",
-   "symptoms": []
+   "symptoms": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a full screen program on curses made from news"
+    }
+   ]
   },
   "goraw": {
    "file": "libscreen-v1.a(io)",

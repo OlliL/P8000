@@ -18,3 +18,29 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | errorii | 0:0908 | WEGA's own, see error (name guessed) |
 | setup | 0:19c6 | The && test of the default action: r6 for nontrst[].tvalue and r7 for the next index, both by OLD_D80 in sccv1 (2026-12-09). |
 | hideprod | 0:4b90 | rr2 for foutput behind `if (!(levprd[i] & REDFLAG))`: OLD_D80 in sccv1 (2026-12-09). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/yacc/y1.c` | `sys3 usr/src/cmd/yacc/y1.c` |  |
+| `src/cmd/yacc/y2.c` | `sys3 usr/src/cmd/yacc/y2.c` |  |
+| `src/cmd/yacc/y3.c` | `sys3 usr/src/cmd/yacc/y3.c` |  |
+| `src/cmd/yacc/y4.c` | `sys3 usr/src/cmd/yacc/y4.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| error | two arguments |
+| errori | error by the type of its argument (errori) |
+| errorc | error by the type of its argument (errori) |
+| errorii | error by the type of its argument (errori) |
+| cpres | error by the type of its argument (errori) |
+| setup | error by the types of its arguments (errorc, errori, errorii) |
+| defin | error by the types of its arguments (errorc, errori, errorii) |
+| cpyact | error by the types of its arguments (errorc, errori, errorii) |
+| gin | error by the types of its arguments (errori, errorii) |
+| stin | error by the types of its arguments (errori, errorii) |

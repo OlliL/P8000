@@ -15,7 +15,6 @@ L_INT	round(a,b)
 L_INT		a, b;
 {
 	L_INT		w;
-
 	w = ((a+b-1)/b)*b;
 	return(w);
 }
@@ -124,3 +123,4 @@ done()
 	endpcs();
 	exit(exitflg);
 }
+

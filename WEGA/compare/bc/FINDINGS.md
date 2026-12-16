@@ -15,3 +15,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | bundle | 0x0490 | WEGA rewrote bundle(a) of System III (p = &a walks the arguments on the stack): the arguments a1..a5 come in registers, so bundle copies them into regs[5] and xbundle takes the rest from &args from the sixth element on (the form of printf in the libc). |
 | xbundle | 0x04be | guessed name: the body of bundle (called by calr from bundle; the binary is stripped). |
 | yyinit | 0x06c2 | a quirk of the original: yyerror("cannot open input file") comes before ss = sargv[1], so the message names the null pointer, (null). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/bc/bc.y` | `4BSD usr/src/cmd/bc.y` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| bundle | not in the base |
+| xbundle | not in the base |

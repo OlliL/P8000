@@ -6,3 +6,22 @@ Against /bin/uulog, built with cc. 19 functions: 19 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/uucp/gnamef.c` | `3BSD usr/src/cmd/uucp/gnamef.c` |  |
+| `src/cmd/uucp/prefix.c` | `3BSD usr/src/cmd/uucp/prefix.c` |  |
+| `src/cmd/uucp/ulockf.c` | `3BSD usr/src/cmd/uucp/ulockf.c` |  |
+| `src/cmd/uucp/uulog.c` | `3BSD usr/src/cmd/uucp/uulog.c` |  |
+| `src/cmd/uucp/xqt.c` | `3BSD usr/src/cmd/uucp/xqt.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| rmlock | returns the status |
+| ultouch | without the call of time |

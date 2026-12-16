@@ -11,7 +11,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA calls reopen first."
+   "note": "WEGA calls reopen first.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the file is opened again; setret"
+    }
+   ]
   },
   "checkf": {
    "file": "more.c",
@@ -24,6 +30,12 @@
    "symptoms": [
     "S-EXPR-BYTE",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a pipe is recognised; the magic numbers of s.out"
+    }
    ]
   },
   "putch": {
@@ -40,7 +52,13 @@
    "size_orig": 344,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
   },
   "onquit": {
    "file": "more.c",
@@ -48,7 +66,13 @@
    "size_orig": 142,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "end_it": {
    "file": "more.c",
@@ -73,7 +97,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA (name guessed): unless the standard error is open for reading and writing it is reopened on its terminal (ttyname, freopen r+); without one the message Can't reopen stderr for reading on the standard output and exit 5; then unbuffered."
+   "note": "WEGA (name guessed): unless the standard error is open for reading and writing it is reopened on its terminal (ttyname, freopen r+); without one the message Can't reopen stderr for reading on the standard output and exit 5; then unbuffered.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "printf": {
    "file": "more.c",
@@ -85,6 +115,12 @@
    "note": "WEGA: the five register arguments into an array and xprintf (name guessed) with the place of the stack arguments; no return (a return(expr) gives the frame word).",
    "symptoms": [
     "S-EXPR-CALL"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "xprintf": {
@@ -97,6 +133,12 @@
    "note": "Plexus printf with the switch to the stack arguments after five.",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "printd": {
@@ -146,7 +188,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: no percentage for a fifo (ispipe)."
+   "note": "WEGA: no percentage for a fifo (ispipe).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another prompt"
+    }
+   ]
   },
   "getline": {
    "file": "more.c",
@@ -202,7 +250,13 @@
    "size_orig": 910,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no 0 at the end of the arguments of execute"
+    }
+   ]
   },
   "colon": {
    "file": "more.c",
@@ -226,7 +280,13 @@
    "size_orig": 142,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no 0 at the end of the arguments of execute"
+    }
+   ]
   },
   "search": {
    "file": "more.c",
@@ -243,7 +303,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: execl with three arguments (the callers pass no 0); the standard input from the standard error when it is no terminal."
+   "note": "WEGA: execl with three arguments (the callers pass no 0); the standard input from the standard error when it is no terminal.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments one by one; the input is opened again"
+    }
+   ]
   },
   "skiplns": {
    "file": "more.c",
@@ -271,6 +337,12 @@
    "note": "buf and clearbuf static (in the data of the original); savetty (name guessed) keeps the flags for reset_tty.",
    "symptoms": [
     "S-DATA-BSS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "static names; the flags are kept"
+    }
    ]
   },
   "readch": {
@@ -283,6 +355,12 @@
    "note": "char (no extsb of the value); end_it on a read error other than EINTR.",
    "symptoms": [
     "S-EXPR-BYTE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "ends by end_it; a char"
+    }
    ]
   },
   "ttyin": {
@@ -291,7 +369,13 @@
    "size_orig": 624,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "expand": {
    "file": "more.c",
@@ -315,7 +399,13 @@
    "size_orig": 102,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "set_tty": {
    "file": "more.c",
@@ -332,7 +422,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: the flags of the start (savetty) back."
+   "note": "WEGA: the flags of the start (savetty) back.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the flags of the start"
+    }
+   ]
   },
   "rdline": {
    "file": "more.c",
@@ -378,6 +474,19 @@
    "status": "exact",
    "kind": "proven",
    "callers": []
+  },
+  "advance": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "braelist[i] - braslist[i]",
+     "ours": "the index masked by & 0177777",
+     "verdict": "suspect",
+     "bytes": "computes the difference; the plain form is folded to 0",
+     "group": "G-ARRAY-DIFF"
+    }
+   ]
   }
  }
 }
