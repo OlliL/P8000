@@ -1957,30 +1957,26 @@ cbranch(p, true, false)
 			d3words();
 #endif
 		return;
-	isfalse:
-		if (false >= 0)
-			cbgen(0, false, 'I');
-		goto done;
-	asgn: {
-		NODE *c;
-
-		c = tcopy(p->in.right);
-		order(p, FOREFF);
-		p = c;
-	}
 	case ICON:
-		/* x = constant: the truth value is known */
-		if (p->tn.lval == 0 && p->in.sname == 0)
-			goto isfalse;
-		/* addresses of C objects are never 0 */
-		if (true >= 0)
-			cbgen(0, true, 'I');
-	done:
+	icon:
+		if (p->tn.lval || p->in.sname) {
+			/* addresses of C objects are never 0 */
+			if (true >= 0)
+				cbgen(0, true, 'I');
+		} else if (false >= 0)
+			cbgen(0, false, 'I');
 		p->in.op = FREE;
 		return;
 	case ASSIGN:
-		if (p->in.right->in.op == ICON)
-			goto asgn;
+		/* WEGA: x = constant: the truth value is known */
+		if (p->in.right->in.op == ICON) {
+			NODE *c;
+
+			c = tcopy(p->in.right);
+			order(p, FOREFF);
+			p = c;
+			goto icon;
+		}
 	default: {
 		int t;
 #ifdef OLD_D80

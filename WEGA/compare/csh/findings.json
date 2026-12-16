@@ -99,13 +99,6 @@
      "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
-    },
-    {
-     "base": "(no base)",
-     "ours": "goto lo, lx; if (c == 'd') case 'D':",
-     "verdict": "suspect",
-     "bytes": "as ls",
-     "group": "G-GOTO-LAYOUT"
     }
    ]
   },
@@ -129,12 +122,9 @@
    "size_orig": 1194,
    "status": "exact",
    "lines": 0,
-   "note": "WEGA: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc. Odd form (2026-11-26): the lowercase loop written with gotos (i = 0; goto tst; up: set ...; continue; z: if (name[i] <= 'Z') ...; nx: i++; tst: if (name[i] == 0) goto up; if (name[i] < 'A') goto nx; goto z;): the loop inversion of popt then gives the original's layout (set and the clear loop between the entry jump and the body, the test and the 'A' compare at the bottom); the plain for, continue, nested if, while, do-while and for (;;) forms give the plain inversion.",
+   "note": "WEGA: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc.",
    "symptoms": [
-    "S-FRAME-ORDER",
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM"
+    "S-FRAME-ORDER"
    ],
    "deviations": [
     {
@@ -142,13 +132,6 @@
      "ours": "intrflg; the environment as lowercase variables; /etc/cshprofile",
      "verdict": "wega",
      "reason": "new functions"
-    },
-    {
-     "base": "(no base: code of WEGA)",
-     "ours": "the loop over the name with goto tst, up, z, nx",
-     "verdict": "suspect",
-     "bytes": "the order of the blocks; plain for, while, do-while, for (;;) and a nested if give another one",
-     "group": "G-GOTO-LAYOUT"
     }
    ]
   },

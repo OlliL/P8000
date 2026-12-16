@@ -3617,3 +3617,9 @@ byte-identical (scratch and tree).
 - Why no rule (2026-12-16): the sources at hand have `;` in xjump and backjmp, every one of them (39 copies of c2 in the archives), so `continue;` is a conclusion from the bytes, not a find. But
   ccv0p itself tells the two apart elsewhere: cpp trmdir `while (p>s && *--p!='/');`, four loops of cotoken and `_system` 0_1 are exact with `;`, the text of their base, and differ with
   `continue;`. A compiler that treated `;` as `continue;` would break them.
+
+## 2026-12-16: the goto skeletons of step 1 were plain forms (171, G-GOTO-LAYOUT)
+
+- All combinations of natural spellings by script (20 to 90 for a function), compared function by function: make lookarch (11 of 90 exact: for (;;), while), cparse defid (6 of 48: the two loops of the base),
+  codgen cbranch (2 of 36: the if and else of the base), ls and csh _doprnt (9 of 35), csh main (12 of 18 of the last round). 1346 compiles equal, models strictly equal.
+- lookarch without its goto label: eqstr needs `int unused` no more (OLD_D1S counts the label). defid: the unused `n` is replaced by the locals of the base (k, cname, oname).

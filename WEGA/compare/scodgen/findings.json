@@ -110,11 +110,12 @@
    "file": "reader3.c",
    "orig": "0x12d0",
    "size_orig": 766,
-   "note": "Odd form: the false case of the constant and the assignment in front of the test that reaches them, by goto; the switch cases of the constant reach the free at their end.",
    "status": "exact",
-   "symptoms": [
-    "S-SWITCH",
-    "S-ODD-FORM"
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the conditions of float; an assignment of a constant as a condition"
+    }
    ]
   },
   "rcount": {

@@ -976,23 +976,23 @@ int nreg;
 				ap = stkap;
 			goto conv_int;
 		case 'O':
-		lo:
 			base = 8;
 			goto lng;
 		case 'X':
-		lx:
 			base = 16;
+			goto lng;
+		case 'D':
+			base = 10;
 			goto lng;
 		case 'l':
 			if (fmtlen == 0)
 				goto fin;
 			fmtlen--;
 			if ((c = *fmt++) == 'o')
-				goto lo;
-			if (c == 'x')
-				goto lx;
-			if (c == 'd')
-		case 'D':
+				base = 8;
+			else if (c == 'x')
+				base = 16;
+			else if (c == 'd')
 				base = 10;
 		lng:
 			if (nreg < 5)

@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | yylex | 0x1b2a | The long jp of the old cas (OLDCC.md D17): gone with a test cas. |
-| defid | 0x2448 | Odd form: the step of the SMEMB loop as goto mstep; with mstep: cp1 -= sizeof(int); goto mtest; behind the goto mismatch. One unused int behind cp2; its name is a guess. The dimension loop is a goto loop: the entry's store cross-jumps to the store of the step (OLD_D20X removed). |
+| defid | 0x2448 | k, cname and oname are not used (a guess): they stand in the base, whose own compare loop is a strcmp here; with them and memp in the block the frame is that of the original. |
 | psavel | 0x2c0e | Odd form: *(long *)(ip = &paramstk[paramno]) = l; ip is not used again (the original saves r14 and leaves it unused). |
 | argdebug | 0x397a | Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess. |
 | buildtree | 0x3984 | Odd form: case QUEST: { int a1, a2, a3; ... } gives the temporary at 0x12. Unused words at the function level and in the STREF block; these names are guesses. |
@@ -52,8 +52,6 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| defid | `for (temp=type; temp!=0; ...) and the loop of the members` | `loops by goto (dimloop, mstep, mtest)` | the order of the blocks | G-GOTO-LAYOUT |
-| defid | (no such local) | `int n;` | one word more in the frame | G-REG-SLOT |
 | buildtree | (no such locals) | `int a1, a2, a3 in case QUEST and others` | the place of the temporary | G-FRAME-OTHER |
 | tymatch | (no such local; Plexus has it) | `register NODE *p1;` | one register variable more | G-FRAME-OTHER |
 

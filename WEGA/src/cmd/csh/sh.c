@@ -44,24 +44,16 @@ main(c, av)
 			name[j] = 0;
 			val = getenv(name);
 			i = 0;
-			goto tst;
-up:
+			while (name[i])
+				if (name[i] >= 'A' && name[i] <= 'Z') {
+					name[i] += 'a' - 'A';
+					i++;
+				} else
+					i++;
 			set(name, val);
 			ep++;
 			for (i = 0; i < 20; i++)
 				name[i] = 0;
-			continue;
-z:
-			if (name[i] <= 'Z')
-				name[i] += 'a' - 'A';
-nx:
-			i++;
-tst:
-			if (name[i] == 0)
-				goto up;
-			if (name[i] < 'A')
-				goto nx;
-			goto z;
 		}
 	}
 	hp = getenv("HOME");

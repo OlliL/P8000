@@ -276,25 +276,15 @@
     "0x0e84",
     "0x17b4"
    ],
-   "note": "own: integers and strings only, the output through pputchar, the flag - only; a precision > 0 prints a 0 in front. The l conversions as goto (lo, lx) and if (c == d) case D: the original compares the value of c = *fmt++ three times in a row.",
-   "symptoms": [
-    "S-SWITCH"
-   ],
    "deviations": [
     {
      "base": "-",
      "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
-    },
-    {
-     "base": "(no base)",
-     "ours": "goto lo, lx; if (c == 'd') case 'D':",
-     "verdict": "suspect",
-     "bytes": "c compared three times in a row",
-     "group": "G-GOTO-LAYOUT"
     }
-   ]
+   ],
+   "note": "own: integers and strings only, the output through pputchar, the flag - only; a precision > 0 prints a 0 in front."
   },
   "_atoip": {
    "file": "ls.c",

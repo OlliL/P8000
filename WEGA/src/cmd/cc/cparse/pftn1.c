@@ -60,10 +60,6 @@ defid( q, class )  NODE *q; {
 	int scl;
 	int dsym, ddef;
 	int slev, temp;
-	int len;
-	char *cp1, *cp2;	/* cp1 also walks over paramstk */
-	int n;
-# define PSYM (*(struct symtab **)cp1)
 
 	if( q == NIL ) return;  /* an error was detected */
 
@@ -105,43 +101,16 @@ defid( q, class )  NODE *q; {
 	/* test (and possibly adjust) dimensions */
 	dsym = p->dimoff;
 	ddef = q->fn.cdim;
-	temp = type;
-	goto dimtest;
-dimloop:
-	{
+	for( temp=type; temp&TMASK; temp = DECREF(temp) ){
 		if( ISARY(temp) ){
-			if( dimtab[dsym] ){
-				if( dimtab[ddef]!=0 && dimtab[dsym] != dimtab[ddef] ){
-				mismatch:	/* WEGA: this block stands here in the original */
-				/* WEGA: members and structure names have their own name space */
-				if( ( (class==MOU || class==MOS || class&FIELD) && (scl==MOU || scl==MOS || scl&FIELD) ) ||
-						( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ||
-						( (class==UNAME || class==STNAME) && (scl==MOU || scl==MOS || class&FIELD) ) ){
-					p->sflags |= SMEMB;
-					cp1 = (char *) &paramstk[paramno-1];
-					mtest:
-					while( PSYM ){
-						if( PSYM->sclass == STNAME || PSYM->sclass == UNAME ) break;
-						if( PSYM->sflags&SMEMB && !strcmp( &ntab[p->sname], &ntab[PSYM->sname] ) ){
-							uerror( "redeclaration1 of: %s", &ntab[p->sname] );
-							break;
-							}
-						goto mstep;
-						}
-					p = (struct symtab *) copysym( &idp );
-					goto enter;
-					}
-					goto redecl;
-					}
+			if( dimtab[dsym] == 0 ) dimtab[dsym] = dimtab[ddef];
+			else if( dimtab[ddef]!=0 && dimtab[dsym] != dimtab[ddef] ){
+				goto mismatch;
 				}
-			else dimtab[dsym] = dimtab[ddef];
 			++dsym;
 			++ddef;
 			}
 		}
-	temp = DECREF(temp);
-dimtest:
-	if( temp&TMASK ) goto dimloop;
 
 	/* check that redeclarations are to the same structure */
 	if( (temp==STRTY||temp==UNIONTY||temp==ENUMTY) && p->sizoff != q->fn.csiz &&
@@ -239,13 +208,31 @@ dimtest:
 		;  /* mismatch.. */
 
 		}
-	goto mismatch;
 
-	mstep:
-	cp1 -= sizeof(int);
-	goto mtest;
+	mismatch:
+	/* allow nonunique structure/union member names */
+	/* WEGA: members and structure names have their own name space */
 
-	redecl:
+	if( ( (class==MOU || class==MOS || class&FIELD) && (scl==MOU || scl==MOS || scl&FIELD) ) ||
+			( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ||
+			( (class==UNAME || class==STNAME) && (scl==MOU || scl==MOS || class&FIELD) ) ){/* make a new entry */
+		int k;
+		struct symtab ** memp;
+		char * cname, * oname;
+		p->sflags |= SMEMB;
+		/* determine if name has occurred in this structure/union */
+		for( memp = (struct symtab **) &paramstk[paramno-1];
+			/* while */ *memp && (*memp)->sclass != STNAME
+				&& (*memp)->sclass != UNAME;
+			/* iterate */ --memp){
+			if( (*memp)->sflags & SMEMB && !strcmp( &ntab[p->sname], &ntab[(*memp)->sname] ) ){
+				uerror( "redeclaration1 of: %s", &ntab[p->sname] );
+				break;
+				}
+			}
+		p = (struct symtab *) copysym( &idp ); /* update p and idp to new entry */
+		goto enter;
+		}
 	if( blevel > slev && class != EXTERN && !( class == LABEL && slev >= 2 ) ){
 		idp = (struct symtab *) hide( p ); q->tn.rval = (int) idp;
 		p = idp;
@@ -318,6 +305,9 @@ dimtest:
 		p->slevel = 0;
 		if( blevel ) refid( idp );
 		if( blevel ){ /* the name goes to the globals at the top of ntab */
+			int len;
+			char *cp1, *cp2;
+
 			len = strlen( &ntab[p->sname] ) + 1;
 			ntab_globals -= len;
 			cp1 = &ntab[ntab_globals];

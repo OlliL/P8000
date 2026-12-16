@@ -201,22 +201,10 @@
    "orig": "0x12bc",
    "size_orig": 766,
    "status": "exact",
-   "note": "Odd form: the false case of the constant and the assignment in front of the test that reaches them, by goto; the switch cases of the constant reach the free at their end.",
-   "symptoms": [
-    "S-SWITCH",
-    "S-ODD-FORM"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "if and else for the constant",
-     "ours": "the false case in front of the test, by goto",
-     "verdict": "suspect",
-     "bytes": "the order of the blocks",
-     "group": "G-GOTO-LAYOUT"
     }
    ]
   },

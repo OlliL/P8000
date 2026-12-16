@@ -277,36 +277,14 @@
    "file": "pftn1.c",
    "orig": "0x2448",
    "size_orig": 1946,
-   "note": "Odd form: the step of the SMEMB loop as goto mstep; with mstep: cp1 -= sizeof(int); goto mtest; behind the goto mismatch. One unused int behind cp2; its name is a guess. The dimension loop is a goto loop: the entry's store cross-jumps to the store of the step (OLD_D20X removed).",
    "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE",
-    "S-EXPR-FOLD",
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM",
-    "S-COMP-SWITCH"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "as the others; the tables of the symbol"
-    },
-    {
-     "base": "for (temp=type; temp!=0; ...) and the loop of the members",
-     "ours": "loops by goto (dimloop, mstep, mtest)",
-     "verdict": "suspect",
-     "bytes": "the order of the blocks",
-     "group": "G-GOTO-LAYOUT"
-    },
-    {
-     "base": "(no such local)",
-     "ours": "int n;",
-     "verdict": "suspect",
-     "bytes": "one word more in the frame",
-     "group": "G-REG-SLOT"
     }
-   ]
+   ],
+   "note": "k, cname and oname are not used (a guess): they stand in the base, whose own compare loop is a strcmp here; with them and memp in the block the frame is that of the original."
   },
   "psave": {
    "file": "pftn1.c",

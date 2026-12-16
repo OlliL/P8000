@@ -14,7 +14,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | p2init | 0x002a | Odd form: two register variables without use; strcpy and strcat through a local x, setbuf through a local b (frame words). |
 | mainp2 | 0x023c | The main loop is a for without init and step, the blank skipping of case C a while with continue: both decide what popt moves (OLDCC_LOG 2026-11-03). |
-| cbranch | 0x12bc | Odd form: the false case of the constant and the assignment in front of the test that reaches them, by goto; the switch cases of the constant reach the free at their end. |
 | oreg2 | 0x175e | One unused register variable. if (ql->rval < 0) { ... } else stw = 0, the short case last. |
 | rddata | 0x19ac | Odd form: ok is set and never read; if/else for constants written to the frame. |
 | readsyms | 0x1b64 | One unused word in the frame. |
@@ -91,14 +90,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/cc/codgen/optim3.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
 | `src/cmd/cc/codgen/reader3.c` | `sys3 usr/src/cmd/cc/pcc/mip/reader.c` |  |
 | `src/cmd/cc/codgen/regs3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| cbranch | `if and else for the constant` | `the false case in front of the test, by goto` | the order of the blocks | G-GOTO-LAYOUT |
 
 ### Changed by WEGA (or by ZEUS before it)
 

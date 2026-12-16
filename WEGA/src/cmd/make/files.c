@@ -311,29 +311,31 @@ register CHARSTAR filename;
 		*q++ = CNULL;
 	while(getarch())
 	{
-		if(!objarch)
-		{
-			if( !eqstr(arhead.ar_name, s, nc))
-				continue;
-	out:
-			clarch();
-			return(arhead.ar_date);
-		}
-		else
+		if(objarch)
 		{
 			getobj();
 			objentry.nl_name = s;
-	next:
-			symscan(&objentry, arfd);
-			if(objentry.nl_type == 0)
-				continue;
-			if( !(objentry.nl_type & N_EXT) ||
-			    !(objentry.nl_type & ~N_EXT) && !objentry.nl_value)
-				goto next;
-			for(i = 0; i < 14; i++)
-				archmem[i] = arhead.ar_name[i];
-			archmem[++i] = 0;
-			goto out;
+			for(;;)
+			{
+				symscan(&objentry, arfd);
+				if(objentry.nl_type == 0)
+					break;
+				if( (objentry.nl_type & N_EXT)
+				   && ((objentry.nl_type & ~N_EXT) || objentry.nl_value))
+				{
+					for(i = 0; i < 14; i++)
+						archmem[i] = arhead.ar_name[i];
+					archmem[++i] = 0;
+					clarch();
+					return(arhead.ar_date);
+				}
+			}
+		}
+
+		else if( eqstr(arhead.ar_name, s, nc))
+		{
+			clarch();
+			return(arhead.ar_date);
 		}
 	}
 
@@ -406,7 +408,6 @@ register CHARSTAR a, b;
 register int n;
 {
 	register int i;
-	int unused;	/* a word of the frame of the original, not used */
 	for(i = 0 ; i < n ; ++i)
 		if(*a++ != *b++)
 			return(NO);

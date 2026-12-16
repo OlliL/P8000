@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | printf | 0x0344 | printf.c of csh is the printf/_doprnt of ls (WEGA), through putchar. |
-| main | 0x07b4 | WEGA: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc. Odd form (2026-11-26): the lowercase loop written with gotos (i = 0; goto tst; up: set ...; continue; z: if (name[i] <= 'Z') ...; nx: i++; tst: if (name[i] == 0) goto up; if (name[i] < 'A') goto nx; goto z;): the loop inversion of popt then gives the original's layout (set and the clear loop between the entry jump and the body, the test and the 'A' compare at the bottom); the plain for, continue, nested if, while, do-while and for (;;) forms give the plain inversion. |
+| main | 0x07b4 | WEGA: the environment imported as lowercase shell variables (block local ep, val; the register v, cp declared behind name and i, j: their slots); prompt and intrflg (guessed name, for the **av = '-' of Berkeley) are globals of sh.c; /etc/cshprofile before .cshrc. |
 | Dword | 0x1492 | The ret block behind the pack loop as in Berkeley (popt OLD_D20 moves it to the goto ret of case '\n', as the original). |
 | texec | 0x2222 | WEGA: a script without a shell alias is run by the shell of its first line (#!/path, #!sh, #!csh, # alone: csh, else sh); a #!/path is copied over the string vp[0] points to (the value of $shell or the constant "/bin/csh"): a bug of the original, kept. |
 | doesc | 0x3552 | WEGA: the empty builtin of the name ESC B (guessed function name). |
@@ -56,8 +56,6 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| _doprnt | (no base) | `goto lo, lx; if (c == 'd') case 'D':` | as ls | G-GOTO-LAYOUT |
-| main | (no base: code of WEGA) | `the loop over the name with goto tst, up, z, nx` | the order of the blocks; plain for, while, do-while, for (;;) and a nested if give another one | G-GOTO-LAYOUT |
 | execute | `if (any(cp[0], "-") && (digit(*++cp) \|\| any(cp[0], "+-"))) ...; else ...;` | `if (!any ..) s: ... else if (digit ..) n: ... else goto` | the order of the blocks: inc and the digit test stand behind the next statement | G-DIGIT-TEST |
 | donice | `if (*v == 0 && digit(*cp) \|\| *v == 0 && any(cp[0], "+-")) { ... }` | `the second test with goto n` | the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original | G-DIGIT-TEST |
 

@@ -16,8 +16,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | trychk | 0x1ff6 | WEGA, not in System III (the chkout tree, file+): the name is a guess |
 | is_chk | 0x2012 | WEGA, not in System III (the chkout tree, file+): the name is a guess |
 | get | 0x237c | WEGA: a file+ of the chkout tree first ($(CHKOUT) $(CHKFLAGS), -v for RELEASE), the sccs file only else; no IS_OFF(GET) test |
-| lookarch | 0x2a76 | WEGA: the entry point of an object archive by symscan (libc); "if(!eqstr(..)) continue;" and a goto loop around symscan: with a back jump to the loop head popt turns the loop (D7); nc = LONGNAME (127) for the entry point of an object archive (the long names of s.out) |
-| eqstr | 0x2d34 | odd form: int unused (1 frame word of the original that ccvm does not give: files.c would need 2 permanent symbol entries fewer in front of eqstr, which ones is not in the bytes; host/OLDCC_REGSLOTS.md) |
 | doshell | 0x2dfe | WEGA: csh gets -cf / -cfe |
 
 ## Differences from the base
@@ -34,15 +32,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/make/main.c` | `sys3 usr/src/cmd/make/main.c` |  |
 | `src/cmd/make/misc.c` | `sys3 usr/src/cmd/make/misc.c` |  |
 | `src/cmd/make/prtmem.c` | `sys3 usr/src/cmd/make/prtmem.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| lookarch | `a loop around symscan` | `a loop by goto` | popt turns the loop | G-GOTO-LAYOUT |
-| eqstr | (no such local) | `int unused;` | one word more in the frame | G-REG-SLOT |
 
 ### Changed by WEGA (or by ZEUS before it)
 

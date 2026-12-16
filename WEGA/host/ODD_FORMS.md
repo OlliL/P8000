@@ -24,15 +24,10 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 |---|---|---:|---|
 | G-PARAM-HOME (9) | `ccv0` | 6 | apropos.c apropos; ex/expreserve.c mknext, notify; getNAME.c getfrom; spell/spell.c ily; whatis.c whatis |
 |  | `ccv0p` | 3 | cc/cpp/cpp.c slookup; find.c scomp; mkstr.c main |
-| G-REG-SLOT (8) | `cc` | 2 | adb/access.c chkget, chkmap |
+| G-REG-SLOT (6) | `cc` | 2 | adb/access.c chkget, chkmap |
 |  | `ccv1m` | 2 | text/roff.d/n4.c caserr, casenr |
-|  | `ccv0p` | 1 | cc/cparse/pftn1.c defid |
 |  | `ccv1` | 1 | sh/test.c e3 |
-|  | `ccvm` | 1 | make/files.c eqstr |
 |  | `scc` | 1 | ps/ps.c access |
-| G-GOTO-LAYOUT (5) | `ccv0p` | 2 | cc/codgen/reader3.c cbranch; cc/cparse/pftn1.c defid |
-|  | `ccv1` | 2 | csh/sh.c main; ls.c _doprnt |
-|  | `ccvm` | 1 | make/files.c lookarch |
 | G-REG-KNOWN (3) | `ccv0` | 1 | text/troff.d/t6.c getcw |
 |  | `ccv1p` | 1 | lint/lint.c lprt |
 |  | `ccv1r` | 1 | dd.c main |
@@ -52,7 +47,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 10, `ccv1` 7, `cc` 3, `ccvm` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1; together 44.
+By driver: `ccv0` 13, `ccv0p` 7, `ccv1` 5, `cc` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1, `ccvm` 1; together 37.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -118,33 +113,27 @@ acctdusg swapd `(int)` (v1j). Status: open, single.
 
 ## G-DIGIT-TEST  the test for a digit stands behind the next jump
 
-Symptom: S-POPT-MOVE. Where: 1.2. Status: open. Functions: csh donice, execute (v1), details under G-GOTO-LAYOUT.
+Symptom: S-POPT-MOVE. Where: 1.2. Status: open. Functions: csh donice, execute (v1). The plain conditions (`*v == 0 && digit(*cp) || *v == 0 && any(cp[0], "+-")`;
+`any(cp[0], "-") && (digit(*++cp) || any(cp[0], "+-"))`) give the code of the original but for the place of one run of blocks: in the original the test for the digit stands
+behind the next unconditional jump. Two witnesses of one kind in one program.
 
 ## G-GOTO-LAYOUT  loops, switches and blocks written with goto
 
-Symptoms: S-LOOP-LAYOUT, S-POPT-MOVE, S-SWITCH, S-IF-LAYOUT. Status: open; surely several groups, to be split by the bytes.
-Problem: the blocks of the original stand in an order the plain loop or switch does not give. Our form: goto skeletons, blocks
-entered by goto, `if (0) { L: ... }`.
-Functions to check first, the plain form by the own compiler, then against the popts v0, v1, `OLD_D20`, `OLD_D52`:
-- 1.2, as far as the code is of the base: csh main (v1), ls _doprnt (v1; the same text in csh); make lookarch (vm); cparse defid, optim,
-  oalloc (v0p); codgen cbranch, setbin, argscan, match, optim (v0p)
-- no base looked for yet: ttyconfig lookup (vm); dqueuer main, dispatch (vq); upkeep change (v0p: `goto start; do ... start: ...
-  while`, "loop not entered at top"); chkout nextcmd, keyword (v0); zmprint phelp (v0); man manual; str chktype; bcheck check
-  (`if (0) { nofile: ... }`: the same by ccv1 and ccv1p)
-- 2: cas yylex, jpr; gopt clropt, chkcalls (vc) and more of gopt
+Symptoms: S-LOOP-LAYOUT, S-POPT-MOVE, S-SWITCH, S-IF-LAYOUT. Status: step 1 solved (2026-12-16), no rule of the compiler among them; step 2 open.
+Solved, all by a plain form found by script over the natural spellings: make lookarch, cparse defid, codgen cbranch (the form of the base), csh main, ls and csh
+_doprnt. What was taken for proven by "the plain forms do not give it" was a handful of forms tried by hand.
+Step 2, to be done the same way:
+- no base looked for yet: ttyconfig lookup (vm); dqueuer main, dispatch (vq); upkeep change (v0p: `goto start; do ... start: ... while`, "loop not entered at top");
+  chkout nextcmd, keyword (v0); zmprint phelp (v0); man manual; str chktype; bcheck check (`if (0) { nofile: ... }`: the same by ccv1 and ccv1p)
+- codgen setbin, argscan, match, optim, cparse optim, oalloc (v0p); cas yylex, jpr (exact with `OLD_D49`, `OLD_D50`, `OLD_D51` and still odd); gopt clropt, chkcalls (vc) and more of gopt
 Known:
-- A skeleton is not a proof of a rule: nine in ld (ccv1), six in sld (shipped scc) and bcheck ask were plain while/for by
-  their own compiler. Try the plain loop first.
-- It can be the version: bcheck chkdict, error substitute, lint1 chkstr were bent until ccv1p (the popt of v1r) was taken;
-  the popt of v1 (`OLD_D20`, `OLD_D52`) was too much for them.
-- The other direction, the popt without switches (shipped, v0p, v1r) against the popt of v1, `OLD_D20` alone, `OLD_D52` alone
-  (2026-12-08, `OLDCC_LOG.md`): man manual (13 plain forms) and str chktype (while, for) do not change with any. The original
-  of str keeps `jpr eq,out; jpr body` at the bottom: no popt makes that of a while.
-- `OLD_D20L` and `OLD_D20C` were dropped in favour of the forms of cparse and codgen optim, oalloc (`OLDCC_LOG.md`).
-- csh donice and execute (v1, 2026-12-16): the plain conditions (`*v == 0 && digit(*cp) || *v == 0 && any(cp[0], "+-")`;
-  `any(cp[0], "-") && (digit(*++cp) || any(cp[0], "+-"))`) give the code of the original but for the place of one run of blocks:
-  in the original the test for the digit stands behind the next unconditional jump. Two witnesses of one kind in one program.
-- cas yylex and jpr are exact with `OLD_D49`, `OLD_D50`, `OLD_D51` and still odd.
+- The forms to vary: for, while, for (;;), do; the step in the head or in each arm (`if (c) { ...; i++; } else i++;`); `;` or `continue;` as the empty body; a compare and its
+  negation, `&&` split or not; the code of two places written twice (popt merges it: the cases O, X of _doprnt) or once with a goto; the place of the block (at the end, as the base has it).
+- A goto label is an entry of the symbol table: with `OLD_D1S` it moves the unused frame words of the functions behind it (make: lookarch without its label, and eqstr
+  needs no unused local any more).
+- It can be the version: bcheck chkdict, error substitute, lint1 chkstr were bent until ccv1p (the popt of v1r) was taken; the popt of v1 (`OLD_D20`, `OLD_D52`) was too much for them.
+- The other direction, the popt without switches (shipped, v0p, v1r) against the popt of v1, `OLD_D20` alone, `OLD_D52` alone (2026-12-08, `OLDCC_LOG.md`): man manual (13
+  plain forms) and str chktype (while, for) do not change with any. The original of str keeps `jpr eq,out; jpr body` at the bottom.
 
 ## G-MEMBER-OFFSET  a member of an element of a global array, by its byte offset
 
@@ -176,7 +165,7 @@ easily the sum of some locals.
   compatibility"): their compiler did not give these bytes either.
 - libc solved (2026-12-16): `OLD_D1S` in vl, the unused locals gone; slibc calloc keeps `int spare`.
 - The kernel solved (2026-12-16): `OLD_D1S` in vk, all its modules of Zilog by sccvk, no unused local left (`OLDCC_REGSLOTS.md`).
-- Left with a base: adb chkget, chkmap (cc), ps access (scc), cparse defid (v0p), sh e3 (v1), make eqstr (vm), nroff caserr, casenr (v1m).
+- Left with a base: adb chkget, chkmap (cc), ps access (scc), sh e3 (v1), nroff caserr, casenr (v1m).
 - vm: whois find (`int unused;`), update (twelve unused `extern int w0, ..., w11;` in front: 12 or more entries, 11 do not), five unused headers;
   sed execute, dosub (two unused structs of 11 members), fcomp (two function declarations); make eqstr (no count gives its word). v1m: nroff
   caserr, casenr. Kept by the owner's decision (2026-12-09) until a rule is found.

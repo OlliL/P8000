@@ -14,7 +14,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | p2init | 0x002a | Odd form: two register variables without use; strcpy and strcat through a local x, setbuf through a local b (frame words). |
 | mainp2 | 0x023c | The main loop is a for without init and step, the blank skipping of case C a while with continue: both decide what popt moves (OLDCC_LOG 2026-11-03). |
-| cbranch | 0x12d0 | Odd form: the false case of the constant and the assignment in front of the test that reaches them, by goto; the switch cases of the constant reach the free at their end. |
 | oreg2 | 0x1772 | One unused register variable. if (ql->rval < 0) { ... } else stw = 0, the short case last. |
 | rddata | 0x197a | Odd form: ok is set and never read; if/else for constants written to the frame. |
 | readsyms | 0x1b32 | One unused word in the frame. |
@@ -99,6 +98,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | (allo3.c) | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | (match3.c) | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | (regs3.c) | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
+| cbranch | the conditions of float; an assignment of a constant as a condition |
 | tshape | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | ttype | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | setrew | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
