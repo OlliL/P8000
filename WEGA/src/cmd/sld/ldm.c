@@ -188,15 +188,13 @@ int x;
 		prev = i;
 		i = mlist[i].mnext;
 	}
-	if (i != mlhead || k != 0)
-		goto insmid;
-	mlist[mlcnt].mnext = mlhead;
-	mlhead = mlcnt;
-	goto newent;
-insmid:
-	mlist[mlcnt].mnext = mlist[prev].mnext;
-	mlist[prev].mnext = mlcnt;
-newent:
+	if (i == mlhead && k == 0) {
+		mlist[mlcnt].mnext = mlhead;
+		mlhead = mlcnt;
+	} else {
+		mlist[mlcnt].mnext = mlist[prev].mnext;
+		mlist[prev].mnext = mlcnt;
+	}
 	k = mlcnt;
 	mlcnt++;
 	mlist[k].mname = y;
@@ -544,9 +542,8 @@ int lay_out()
 	p2head = 0;
 	max = maxseg;
 	cnt = 0;
-	k = 0;
-	while (k <= max) {
-		if (reslist[k].res > 500)
+	for (k = 0; k <= max; k++, cnt++) {
+		if (reslist[k].res > 500) {
 			if (reslist[k].res != 2000) {
 				alloc_resv(l1, &cnt, k, &delta);
 				cnt--;
@@ -568,8 +565,7 @@ int lay_out()
 					}
 				}
 			}
-		k++;
-		cnt++;
+		}
 	}
 	max = maxseg;
 	k = 0;
@@ -1057,65 +1053,61 @@ struct p2seg *p;
 	struct p1seg *rec;
 
 	cur = p;
-head:
-	if (idx == -1)
-		goto done;
-	if (p != cur)
-		goto done;
-	if (type == 0x74) {
-		rec = get_block(idx);
-		n = rec->s_code;
-		q = rec->tbase;
-		idx = rec->xtnext;
-		cur = get_block(idx)->ncode;
-		lseek(tmpoutb.fildes, q, 0);
-	} else {
-		rec = get_block(idx);
-		n = rec->s_data;
-		q = rec->dbase;
-		idx = rec->datnext;
-		cur = get_block(idx)->ndata;
-		lseek(doutb.fildes, q, 0);
-	}
-	if (rflag) {
-		lseek(troutb.fildes, q, 0);
-		lseek(droutb.fildes, q, 0);
-	}
-	ncopied += n;
-	while (n) {
-		if ((unsigned)n > 0x200) {
-			n = n - 0x200;
-			m = 0x200;
-		} else {
-			m = n;
-			n = 0;
-		}
-		if (type == 0x74) {
-			if (read(tmpoutb.fildes, buf, m) < 1)
-				error(2, "i/o error reading from tmpoutb");
-		} else {
-			if (read(doutb.fildes, buf, m) < 1)
-				error(2, "i/o error reading from doutb");
-		}
-		mput(&toutb, buf, m);
-		if (rflag) {
+	for (;;) {
+		while (idx != -1 && p == cur) {
 			if (type == 0x74) {
-				if (m != read(troutb.fildes, buf, m))
-					error(2, "eof error on trout.b");
+				rec = get_block(idx);
+				n = rec->s_code;
+				q = rec->tbase;
+				idx = rec->xtnext;
+				cur = get_block(idx)->ncode;
+				lseek(tmpoutb.fildes, q, 0);
 			} else {
-				if (m != read(droutb.fildes, buf, m))
-					error(2, "eof error on droutb");
+				rec = get_block(idx);
+				n = rec->s_data;
+				q = rec->dbase;
+				idx = rec->datnext;
+				cur = get_block(idx)->ndata;
+				lseek(doutb.fildes, q, 0);
 			}
-			mput(&routb, buf, m);
+			if (rflag) {
+				lseek(troutb.fildes, q, 0);
+				lseek(droutb.fildes, q, 0);
+			}
+			ncopied += n;
+			while (n) {
+				if ((unsigned)n > 0x200) {
+					n = n - 0x200;
+					m = 0x200;
+				} else {
+					m = n;
+					n = 0;
+				}
+				if (type == 0x74) {
+					if (read(tmpoutb.fildes, buf, m) < 1)
+						error(2, "i/o error reading from tmpoutb");
+				} else {
+					if (read(doutb.fildes, buf, m) < 1)
+						error(2, "i/o error reading from doutb");
+				}
+				mput(&toutb, buf, m);
+				if (rflag) {
+					if (type == 0x74) {
+						if (m != read(troutb.fildes, buf, m))
+							error(2, "eof error on trout.b");
+					} else {
+						if (m != read(droutb.fildes, buf, m))
+							error(2, "eof error on droutb");
+					}
+					mput(&routb, buf, m);
+				}
+			}
 		}
-	}
-	goto head;
-done:
-	seg_pad(p, type);
-	if (idx != -1) {
+		seg_pad(p, type);
+		if (idx == -1)
+			break;
 		p = cur;
 		ncopied = 0;
-		goto head;
 	}
 	ncopied = 0;
 	return 0;

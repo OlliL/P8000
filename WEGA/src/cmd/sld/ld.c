@@ -59,81 +59,76 @@ char **argv;
 	i = 1;
 	curarg = argv + 1;
 	for (;;) {
-		while (i < argc) {
+		for (; i < argc; i++) {
 			filname = 0;
 			s = *curarg++;
-			if (s[0] != '-')
-				goto lib;
-			j = 1;
-		optchar:
-			if (s[j] == 0)
-				goto next;
-			switch (s[j]) {
-			case 'f':
-				savei = i;
-				i = -1;
-				savep = curarg;
-				savev = argv;
-				savec = argc;
-				argv = cmdav;
-				argc = cmdac;
-				curarg = argv;
-				incmd++;
-				break;
-			case 'A':
-				j++;
-			case 'e':
-			case 'o':
-			case 'u':
-				i++;
-				curarg++;
-				j++;
-				goto optchar;
-			case 'l':
-				load1arg(s + (j - 1));
-				break;
-			case 'b':
-			case 't':
-				if (mcnt)
-					error(2, "Cannot use -t or -b options with -M");
-				tbflag = 1;
-				i++;
-				if (i >= argc)
-					error(2, "-%c: arg missing", s[j]);
-				if (reg_sect_addr(s + j, *curarg))
-					j++;
-				curarg++;
-				j++;
-				goto optchar;
-			case 'M':
-				if (tbflag)
-					error(2, "Cannot use -t or -b options with -M");
-				mcnt++;
-				scan_m_opt(s + j, &i, argc);
-				break;
-			default:
-				error(2, "-%c: bad flag", s[j]);
-				break;
-			case 'N':
-			case 'O':
-			case 'R':
-			case 'S':
-			case 'T':
-			case 'X':
-			case 'd':
-			case 'i':
-			case 'r':
-			case 's':
-			case 'w':
-			case 'x':
-			case 'z':
-				break;
-			}
-			goto next;
-		lib:
-			load1arg(s);
-next:
-			i++;
+			if (s[0] == '-') {
+				for (j = 1; s[j]; ) {
+					switch (s[j]) {
+					case 'f':
+						savei = i;
+						i = -1;
+						savep = curarg;
+						savev = argv;
+						savec = argc;
+						argv = cmdav;
+						argc = cmdac;
+						curarg = argv;
+						incmd++;
+						break;
+					case 'A':
+						j++;
+					case 'e':
+					case 'o':
+					case 'u':
+						i++;
+						curarg++;
+						j++;
+						continue;
+					case 'l':
+						load1arg(s + (j - 1));
+						break;
+					case 'b':
+					case 't':
+						if (mcnt)
+							error(2, "Cannot use -t or -b options with -M");
+						tbflag = 1;
+						i++;
+						if (i >= argc)
+							error(2, "-%c: arg missing", s[j]);
+						if (reg_sect_addr(s + j, *curarg))
+							j++;
+						curarg++;
+						j++;
+						continue;
+					case 'M':
+						if (tbflag)
+							error(2, "Cannot use -t or -b options with -M");
+						mcnt++;
+						scan_m_opt(s + j, &i, argc);
+						break;
+					default:
+						error(2, "-%c: bad flag", s[j]);
+						break;
+					case 'N':
+					case 'O':
+					case 'R':
+					case 'S':
+					case 'T':
+					case 'X':
+					case 'd':
+					case 'i':
+					case 'r':
+					case 's':
+					case 'w':
+					case 'x':
+					case 'z':
+						break;
+					}
+					break;
+				}
+			} else
+				load1arg(s);
 		}
 		if (incmd == 0)
 			break;
@@ -187,129 +182,127 @@ char **argv;
 	argc--;
 	argv++;
 	for (;;) {
-		while (argc > 0) {
+		for (; argc > 0; argc--, argv++) {
 			if (**argv == '-')
-			switch ((*argv)[1]) {
-	case 'f':
-				if (fflag)
-					error(2, "Duplicate -f flags");
-				if (argc <= 1)
-					error(2, "Bad command file");
-				argv++;
-				cmdfile = (char **)*argv;
-				argc--;
-				savev = argv;
-				savec = argc;
-				read_words(cmdfile);
-				argv = cmdav - 1;
-				argc = cmdac + 1;
-				fflag++;
-				incmd++;
-				goto next;
-	case 'X':
-				Xflag++;
-				goto next;
-	case 'S':
-				Sflag++;
-				goto next;
-	case 'R':
-				if (sscanf(*argv, "-R%d", &v0a) < 1)
-					error(2, "invalid syntax for R option");
-				nrflag++;
-				resv_seg(v0a, 'r');
-				goto next;
-	case 'r':
-				rflag++;
-				arflag++;
-				goto next;
-	case 's':
-				sflag++;
-	case 'x':
-				xflag++;
-				goto next;
-	case 'e':
-	case 'u':
-				if (argc <= 1)
-					error(2, "Bad 'use' or 'entry'");
-				p = (char **)slookup(argv[1]);
-				enter(p);
-				if ((*argv)[1] == 'e')
-					entrypt = lastsym;
-				goto skip2;
-	case 'd':
-				dflag++;
-				goto next;
-	case 'i':
-				iflag++;
-				bseg = 1;
-				dseg = 1;
-				if (maxseg == 0)
-					maxseg++;
-				goto next;
-	case 'O':
-				Oflag++;
-				goto next;
-	case 'o':
-				if (argc <= 1)
-					error(2, "Bad output file");
-				argv++;
-				ofilename = *argv;
-				if (access(ofilename, 0) == 0) {
-					if (access(ofilename, 2) != 0)
-						error(2, "%s is write protected", ofilename);
-				}
-				argc--;
-				ofilfnd++;
-				goto next;
-	case 'A':
-				if (argc <= 1)
-					error(2, "Need size specification");
-				switch ((*argv)[2]) {
-		case 's':
-					if (sscanf(argv[1], "%d", &v08) != 1)
-						error(2, "Unable to convert symbol table size specification");
-					if ((long)(unsigned)v08 + 2 << 4 > 0xfff8L)
-						error(2, "Symbol table size specification is too big");
-					nsym = v08;
-					resize_symtab(v08);
-					goto skip2;
-		case 'p':
-					if (sscanf(argv[1], "%d", &v08) != 1)
-						error(2, "Unable to convert pass 1 segment table size specification");
-					if ((long)(unsigned)v08 + 2 << 2 > 0xfff8L)
-						error(2, "Pass 1 segment table size specification is too big");
-					maxblk = v08;
-					goto skip2;
-		default:
-					error(2, "Invalid character after -A");
-				}
-skip2:
-				argc--;
-				argv++;
-				goto next;
-	case 'w':
-				wflag++;
-				goto next;
-	case 'z':
-				resv_seg(0x7f, 's');
-				zflag = 1;
-				goto next;
-	case 'N':
-				switch ((*argv)[2]) {
-		case 'l':
-					nlflag = 1;
+				switch ((*argv)[1]) {
+				case 'f':
+					if (fflag)
+						error(2, "Duplicate -f flags");
+					if (argc <= 1)
+						error(2, "Bad command file");
+					argv++;
+					cmdfile = (char **)*argv;
+					argc--;
+					savev = argv;
+					savec = argc;
+					read_words(cmdfile);
+					argv = cmdav - 1;
+					argc = cmdac + 1;
+					fflag++;
+					incmd++;
 					break;
-		case 's':
-					nlflag = 0;
+				case 'X':
+					Xflag++;
 					break;
-		default:
-					error(2, "-N%c :bad argument (l or s)", (*argv)[2]);
+				case 'S':
+					Sflag++;
+					break;
+				case 'R':
+					if (sscanf(*argv, "-R%d", &v0a) < 1)
+						error(2, "invalid syntax for R option");
+					nrflag++;
+					resv_seg(v0a, 'r');
+					break;
+				case 'r':
+					rflag++;
+					arflag++;
+					break;
+				case 's':
+					sflag++;
+				case 'x':
+					xflag++;
+					break;
+				case 'e':
+				case 'u':
+					if (argc <= 1)
+						error(2, "Bad 'use' or 'entry'");
+					p = (char **)slookup(argv[1]);
+					enter(p);
+					if ((*argv)[1] == 'e')
+						entrypt = lastsym;
+					argc--;
+					argv++;
+					break;
+				case 'd':
+					dflag++;
+					break;
+				case 'i':
+					iflag++;
+					bseg = 1;
+					dseg = 1;
+					if (maxseg == 0)
+						maxseg++;
+					break;
+				case 'O':
+					Oflag++;
+					break;
+				case 'o':
+					if (argc <= 1)
+						error(2, "Bad output file");
+					argv++;
+					ofilename = *argv;
+					if (access(ofilename, 0) == 0) {
+						if (access(ofilename, 2) != 0)
+							error(2, "%s is write protected", ofilename);
+					}
+					argc--;
+					ofilfnd++;
+					break;
+				case 'A':
+					if (argc <= 1)
+						error(2, "Need size specification");
+					switch ((*argv)[2]) {
+					case 's':
+						if (sscanf(argv[1], "%d", &v08) != 1)
+							error(2, "Unable to convert symbol table size specification");
+						if ((long)(unsigned)v08 + 2 << 4 > 0xfff8L)
+							error(2, "Symbol table size specification is too big");
+						nsym = v08;
+						resize_symtab(v08);
+						break;
+					case 'p':
+						if (sscanf(argv[1], "%d", &v08) != 1)
+							error(2, "Unable to convert pass 1 segment table size specification");
+						if ((long)(unsigned)v08 + 2 << 2 > 0xfff8L)
+							error(2, "Pass 1 segment table size specification is too big");
+						maxblk = v08;
+						break;
+					default:
+						error(2, "Invalid character after -A");
+					}
+					argc--;
+					argv++;
+					break;
+				case 'w':
+					wflag++;
+					break;
+				case 'z':
+					resv_seg(0x7f, 's');
+					zflag = 1;
+					break;
+				case 'N':
+					switch ((*argv)[2]) {
+					case 'l':
+						nlflag = 1;
+						break;
+					case 's':
+						nlflag = 0;
+						break;
+					default:
+						error(2, "-N%c :bad argument (l or s)", (*argv)[2]);
+					}
+					break;
 				}
-				goto next;
-			}
-next:
-			argc--;
-			argv++;
 		}
 		if (incmd-- == 0)
 			break;
@@ -1034,44 +1027,40 @@ char *b;
 	t = local;
 	a += (unsigned)(hdrsz + segtsz) / 2;
 	dseek(&text, a + filhdr.tsize + filhdr.dsize, filhdr.ssize);
-	k = 0;
-	while (text.size > 0) {
+	for (k = 0; text.size > 0; k += n) {
 		n = read_entry_hdr() + 1;
 		map_sym();
 		c = cursym.stype;
 		if (Sflag) {
 			d = c & 0x1f;
 			if (d == 1 || d > 4)
-				goto next;
+				continue;
 		}
 		if ((c & 0x20) == 0) {
 			if (sflag || xflag)
-				goto next;
-			if (Xflag && cursym.sname[0] == 0x4c)
-				goto next;
+				continue;
+			if (Xflag && cursym.sname[0] == 'L')
+				continue;
 			put_sym(&soutb, &cursym);
-			goto next;
+			continue;
 		}
 		rec = *lookup_name();
 		if (!rec)
 			error(2, "internal error: symbol not found");
-		if (cursym.stype != 0x20)
-			goto other;
-		if (t >= (struct local *)&symtab)
-			error(2, "Local symbol overflow");
-		t->locindex = k;
-		t->locsymbol = rec;
-		t++;
-		goto next;
-other:
+		if (cursym.stype == 0x20) {
+			if (t >= (struct local *)&symtab)
+				error(2, "Local symbol overflow");
+			t->locindex = k;
+			t->locsymbol = rec;
+			t++;
+			continue;
+		}
 		if (rec->stype == cursym.stype && cursym.svalue == rec->svalue)
-			goto next;
+			continue;
 		if (put_name(cursym.sname) < 8)
 			putchar(9);
 		putchar(9);
 		error(1, "- Multiply defined");
-next:
-		k += n;
 	}
 	load2seg(a, t);
 }
@@ -1140,11 +1129,10 @@ struct buf *r;
 
 	flag = 0;
 
-top:
-	{
+	for (;;) {
 		if (--text.size <= 0) {
 			if (text.size < 0)
-				goto end;
+				break;
 			text.size++;
 			w12 = get(&text);
 		} else if (--text.nibuf < 0) {
@@ -1164,133 +1152,117 @@ top:
 			w13 = get(&reloc);
 		} else
 			w13 = *reloc.ptr++;
-	if (swapflg) {
-		w12 = swap_bytes(w12);
-		w13 = swap_bytes(w13);
+		if (swapflg) {
+			w12 = swap_bytes(w12);
+			w13 = swap_bytes(w13);
+		}
+		if (!(w13 & 8)) {
+			switch (((w13 & 8) ? w13 : (w13 >> 4)) & 7) {
+			case 2:
+				if (!(w13 & 1))
+					error(2, "bad segmented bit in relocation word");
+				cursym.stype = ((w13 & 7) >> 1) + 1;
+				cursym.svalue = (long)(w12 & 0xff);
+				cursym.sseg = (unsigned)w13 >> 8;
+				map_sym();
+				if ((w12 = (int)cursym.svalue) & 0xff00)
+					error(2, "short segmented offset too large");
+				w12 += ((int)(cursym.svalue >> 16)) & 0xff00;
+				w13 = (cursym.sseg << 8) + (w13 & 0xff);
+				break;
+			case 1:
+				if (!(w13 & 1))
+					error(2, "bad segmented bit in relocation word");
+				w10 = w12;
+				cursym.sseg = (unsigned)w13 >> 8;
+				cursym.stype = ((w13 & 7) >> 1) + 1;
+				cursym.svalue = (long)w12;
+				map_sym();
+				w10 = (w10 & 0x8000) | (int)(cursym.svalue >> 16);
+				if (swapflg)
+					w10 = swap_bytes(w10);
+				put_int_buf(w10, q);
+				w11 = w13;
+				flag = 1;
+				continue;
+			case 0:
+				if ((w13 & 0xe) != 0) {
+					if (flag && ((w13 != 0xff0f) & w11 & 0xff0f)) {
+						w13 &= 0xf0;
+						w13 |= w11 & 0xff0f;
+					}
+					cursym.sseg = (unsigned)w13 >> 8;
+					cursym.stype = ((w13 & 7) >> 1) + 1;
+					cursym.svalue = (long)w12;
+					map_sym();
+				}
+				if (flag) {
+					flag = 0;
+					w11 = (cursym.sseg << 8) + (w11 & 0xff);
+					if (swapflg)
+						w11 = swap_bytes(w11);
+					if (rflag)
+						put_int_buf(w11, r);
+				}
+				if ((w13 & 0xe) != 0) {
+					w12 = (int)cursym.svalue;
+					w13 = (cursym.sseg << 8) + (w13 & 0xff);
+				}
+				break;
+			default:
+				error(2, "unrecognized relocation address type");
+			}
+		} else {
+			e = lookloc(p, w13);
+			if (e->stype == 0x20)
+				w13 = (((w13 & 8) ? w13 : (w13 >> 4)) & 7) + ((index16(e) + nsymf) << 4) + 8;
+			else
+				switch (((w13 & 8) ? w13 : (w13 >> 4)) & 7) {
+				case 2:
+					w13 = (e->stype - 0x21) * 2 + 0x21;
+					w13 = (e->sseg << 8) + (w13 & 0xff);
+					if ((w12 = ((int)e->svalue + 0xff) & w12) & 0xff00)
+						error(2, "short segment offset too large");
+					w12 += ((int)(e->svalue >> 16)) & 0xff00;
+					break;
+				case 1:
+					if (!(w13 & 1))
+						error(2, "bad segmented bit in relocation word");
+					w10 = (w12 & 0x8000) | ((int)(e->svalue >> 16) & 0xff00);
+					if (swapflg)
+						w10 = swap_bytes(w10);
+					put_int_buf(w10, q);
+					save = e;
+					flag = 1;
+					continue;
+				case 0:
+					if (flag) {
+						flag = 0;
+						if (e != save)
+							error(2, "mismatched segment & offset relocation words");
+						w11 = (e->stype - 0x21) * 2 + 0x11;
+						w11 = (e->sseg << 8) + (w11 & 0xff);
+						if (swapflg)
+							w11 = swap_bytes(w11);
+						if (rflag)
+							put_int_buf(w11, r);
+					}
+					w13 = (e->stype - 0x21) * 2 + 1;
+					w13 = (e->sseg << 8) + (w13 & 0xff);
+					w12 = w12 + (int)e->svalue;
+					break;
+				default:
+					error(2, "unrecognized relocation address type");
+				}
+		}
+		if (swapflg) {
+			w12 = swap_bytes(w12);
+			w13 = swap_bytes(w13);
+		}
+		put_int_buf(w12, q);
+		if (rflag)
+			put_int_buf(w13, r);
 	}
-	if (!(w13 & 8)) {
-	switch (((w13 & 8) ? w13 : (w13 >> 4)) & 7) {
-	case 2:
-	if (!(w13 & 1))
-		error(2, "bad segmented bit in relocation word");
-	cursym.stype = ((w13 & 7) >> 1) + 1;
-	cursym.svalue = (long)(w12 & 0xff);
-	cursym.sseg = (unsigned)w13 >> 8;
-	map_sym();
-	if ((w12 = (int)cursym.svalue) & 0xff00)
-		error(2, "short segmented offset too large");
-addhi:
-	w12 += ((int)(cursym.svalue >> 16)) & 0xff00;
-setseg:
-	w13 = (cursym.sseg << 8) + (w13 & 0xff);
-emit:
-	if (swapflg) {
-		w12 = swap_bytes(w12);
-		w13 = swap_bytes(w13);
-	}
-	put_int_buf(w12, q);
-	if (rflag)
-		put_int_buf(w13, r);
-	goto top;
-		break;
-	case 1:
-	if (!(w13 & 1))
-		error(2, "bad segmented bit in relocation word");
-	w10 = w12;
-	cursym.sseg = (unsigned)w13 >> 8;
-	cursym.stype = ((w13 & 7) >> 1) + 1;
-	cursym.svalue = (long)w12;
-	map_sym();
-	w10 = (w10 & 0x8000) | (int)(cursym.svalue >> 16);
-	if (swapflg)
-		w10 = swap_bytes(w10);
-	put_int_buf(w10, q);
-	w11 = w13;
-	flag = 1;
-	goto top;
-	case 0:
-	if ((w13 & 0xe) == 0)
-		goto pairchk;
-	if (!flag)
-		goto mapsym;
-	if (!((w13 != 0xff0f) & w11 & 0xff0f))
-		goto mapsym;
-	w13 &= 0xf0;
-	w13 |= w11 & 0xff0f;
-mapsym:
-	cursym.sseg = (unsigned)w13 >> 8;
-	cursym.stype = ((w13 & 7) >> 1) + 1;
-	cursym.svalue = (long)w12;
-	map_sym();
-pairchk:
-	if (!flag)
-		goto symdone;
-	flag = 0;
-	w11 = (cursym.sseg << 8) + (w11 & 0xff);
-	if (swapflg)
-		w11 = swap_bytes(w11);
-	if (rflag)
-		put_int_buf(w11, r);
-symdone:
-	if ((w13 & 0xe) == 0)
-		goto emit;
-	w12 = (int)cursym.svalue;
-	goto setseg;
-	default:
-		error(2, "unrecognized relocation address type");
-	}
-	goto emit;
-	} else {
-		e = lookloc(p, w13);
-		if (e->stype != 0x20)
-			goto extsym;
-		w13 = (((w13 & 8) ? w13 : (w13 >> 4)) & 7) + ((index16(e) + nsymf) << 4) + 8;
-		goto emit;
-	}
-
-extsym:
-	switch (((w13 & 8) ? w13 : (w13 >> 4)) & 7) {
-	case 2:
-	w13 = (e->stype - 0x21) * 2 + 0x21;
-	w13 = (e->sseg << 8) + (w13 & 0xff);
-	if ((w12 = ((int)e->svalue + 0xff) & w12) & 0xff00)
-		error(2, "short segment offset too large");
-	w12 += ((int)(e->svalue >> 16)) & 0xff00;
-	goto emit;
-		break;
-	case 1:
-	if (!(w13 & 1))
-		error(2, "bad segmented bit in relocation word");
-	w10 = (w12 & 0x8000) | ((int)(e->svalue >> 16) & 0xff00);
-	if (swapflg)
-		w10 = swap_bytes(w10);
-	put_int_buf(w10, q);
-	save = e;
-	flag = 1;
-	goto top;
-	case 0:
-	if (!flag)
-		goto extoff;
-	flag = 0;
-	if (e != save)
-		error(2, "mismatched segment & offset relocation words");
-	w11 = (e->stype - 0x21) * 2 + 0x11;
-	w11 = (e->sseg << 8) + (w11 & 0xff);
-	if (swapflg)
-		w11 = swap_bytes(w11);
-	if (rflag)
-		put_int_buf(w11, r);
-extoff:
-	w13 = (e->stype - 0x21) * 2 + 1;
-	w13 = (e->sseg << 8) + (w13 & 0xff);
-	w12 = w12 + (int)e->svalue;
-	goto emit;
-	default:
-		error(2, "unrecognized relocation address type");
-	}
-	goto emit;
-	}end:
-	;
 }
 
 /* finishout: write the remaining parts of the output and patch the header (0x2cbc..0x2d4c of /bin/sld) */

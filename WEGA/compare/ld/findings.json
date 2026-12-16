@@ -401,7 +401,7 @@
    "orig": "0x294e",
    "size_orig": 136,
    "status": "exact",
-   "note": "Odd form: the label known that no goto names and the register variable r without use: they give the registers of the original (r3 for q2, r14 saved but unused).",
+   "note": "`if (q2 == 0) continue;` in front of the test of the type (as in sld); the register variable r is not used: it saves r14 as the original.",
    "symptoms": [
     "S-REG-SCRATCH",
     "S-REG-RELOAD",

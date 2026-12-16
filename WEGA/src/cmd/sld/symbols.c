@@ -382,17 +382,15 @@ int n;
 	struct symbol *q2;
 
 	q = (char *)p;
-	e = p + n;
-	for (; p < e; p++) {
+	for (e = p + n; p < e; p++) {
 		if ((char *)p >= q) {
 			if ((p->rname[0] & 0x80) != 0)
 				q = p->rname + (p->rname[0] & 0x7f);
 			q2 = *pslookup(p->rname);
-			if (q2 != 0) {
-			known:
-				if (q2->stype != 0x20)
-					warn_sym_redef(0, q2);
-			}
+			if (q2 == 0)
+				continue;
+			if (q2->stype != 0x20)
+				warn_sym_redef(0, q2);
 		}
 	}
 }

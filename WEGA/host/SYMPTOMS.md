@@ -793,7 +793,7 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
   Before that the whole file without the odd form by every neighbour driver (lp: ccv0, not ccv0p, 2026-12-16); for an unused label in an `if (c) { ... }`
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
-Examples (106, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
+Examples (105, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
   yylex, cas jpr, codgen p2init, codgen rddata, codgen readnums, codgen eread, codgen efcode, codgen zzzcode, codgen
   gencall, codgen cbgen, codgen argscan, codgen match, codgen freereg, codgen reclaim, codgen regjam, codgen getreg,
   codgen rsreturn, codgen rsmatch, codgen parminit, codgen mapregs, codgen nxwork, codgen symreg, codgen gswitch, codgen
@@ -804,9 +804,9 @@ Examples (106, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst,
   cbgen, scodgen argscan, scodgen match, scodgen freereg, scodgen reclaim, scodgen regjam, scodgen getreg, scodgen
   rsreturn, scodgen rsmatch, scodgen parminit, scodgen mapregs, scodgen nxwork, scodgen symreg, scodgen clocal, scodgen
   optim, scparse psavel, scparse buildtree, scparse argregs, scparse optim, scparse oalloc, script main, sed fcomp, sed
-  execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, sld chk_ranlib, strings main, text setopt,
-  text dostty, text_nf setopt, text_nf dostty, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage
-  process, upkeep readc, uusend makedir, whois setstr, whois gmatch
+  execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, text setopt, text dostty,
+  text_nf setopt, text_nf dostty, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep
+  readc, uusend makedir, whois setstr, whois gmatch
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

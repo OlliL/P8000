@@ -3657,3 +3657,4 @@ byte-identical (scratch and tree).
   in the sources of Plexus.
 - whois: 11 new symbol entries in front of find (0 .. 79 measured in front of nine functions) replace the forward declarations in front of setstr and the twelve externs in front of update. The
   functions declared in front bring no new entries. find keeps `int unused`.
+- sld: ldm.c, symbols.c and dump.c without their unused locals by sccvk and sccvl, 0 .. 39 entries in front: at best 3, 4 and 1 functions differ. The result of 2026-11-28 (sccvm) holds: shipped scc, the spares stay.

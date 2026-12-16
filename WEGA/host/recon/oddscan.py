@@ -116,7 +116,8 @@ def scan(tk):
     s = ' '.join(t)
     c = r'\( (?:(?:unsigned|int|char|long|short|struct \w+|INT|daddr_t|caddr_t) ?)+(?:\* ?)*\) '
     for m in re.finditer(c + c, s):
-        add('castcast', m.group(0).strip())
+        if not re.match(r'\( (unsigned )?long \) \( unsigned \)|\( int \) \( char \)', m.group(0)):      # the plain way to extend without and with the sign
+            add('castcast', m.group(0).strip())
     for y in decl:
         if t.count(y) == 1:
             add('unused', y)

@@ -12,21 +12,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| endload | 0x11ea | Odd form: only case f has its body in the switch; the other cases jump to blocks behind it (bt/consume, nn, ll, mm), so the switch register r2 (a TEMP held from the evaluation to the dispatch) is free there; an unreachable load2arg(a) behind case R kills the TEMP before the dispatch (the cpir count then takes r6). Dead code: that call. |
+| endload | 0x11ea | The bodies of the cases stand behind the switch (goto bt, consume, nn, ll, mm): in the switch the register of its value is not free, the original uses r2 there; of 860 forms (every subset of the five inside, every order) no other fits. `if (1) goto next; load2arg(a);` of case 'R': a dead call that keeps the block in its place. |
 | setupout | 0x2056 | Odd form: ((unsigned)p->torig & 0xffffL): spopt turns and r4,#0 into ldk r4,#0 and drops the first ldk of the conversion (ld r5,r2; ldk r4,#0). |
 | load2arg | 0x23fe | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
 | load2 | 0x2492 | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
-| load2td | 0x27d8 | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
+| load2td | 0x27d8 | A loop with two switches, case 1 goes on with `continue`, the store of both words behind them (2026-12-16, until then written as the jumps of the binary). Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S); no driver and no number of entries gives it (host/OLDCC_LOG.md 2026-11-28, 2026-12-16). |
 | lookloc | 0x34b8 | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
 | readhdr | 0x3516 | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
 | flush | 0x3ac6 | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
 | swab12 | 0x3b1e | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
-| lay_out | 0x4a16 | Odd form: if (reslist[k].res > 500) if (reslist[k].res != 2000) {...}: nested ifs where && would clear the register knowledge of codgen (the original keeps r2, r3); as chk_ranlib of ld. |
+| lay_out | 0x4a16 | `for (...; k++, cnt++) { if (res > 500) { if (res != 2000) { ... } } }`: && clears the register knowledge of codgen (the original keeps r2, r3); u0 .. u4 are not used. |
 | ins_block | 0x5a2c | Odd form: if (size <= ...) { switch } instead of continue; case 4: goto gotblk (its code is there once); the then part of case 3 is a label setdat in front of case 3, reached by goto (its code stands in front of the test in the original). |
 | list_move_after | 0x642e | Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm). |
 | slookup | 0x6b5a | As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original). |
 | pslookup | 0x6b84 | As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original). |
-| chk_ranlib | 0x6f46 | Odd form: label known that no goto names. |
+| chk_ranlib | 0x6f46 | `if (q2 == 0) continue;` in front of the test of the type: with && or a nested if codgen knows q2 in its register (2026-12-16, until then a label no goto named). |
 | table16_entry | 0x6fd0 | Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word. |
 | index16 | 0x70ce | Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word. |
 

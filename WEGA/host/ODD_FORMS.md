@@ -42,7 +42,7 @@ where the same version has counter-examples or none.
 
 Symptom: S-REG-RELOAD. Where: 2. Status: step 1 solved (2026-12-16): `OLD_D3SL`, `OLD_D3KR`, the return of a call in `OLD_D3K2`, and the wrong driver (apropos, whatis, getNAME, ex2.13preserve are of
 ccv0p, mkstr of ccv0).
-Step 2, still with the label: comm.d SEND (v0, two `l:`, no plain form found), ld chk_ranlib (v1), quot main (vm). Try the other drivers of the time first.
+Step 2, still with the label: comm.d SEND (v0, two `l:`, no plain form found).
 
 ## G-CONST-FOLD  a cast that keeps a constant from being folded
 
@@ -133,6 +133,9 @@ easily the sum of some locals.
 | LOAD puthex | label `l:` | `if (digits == 0) return;` |
 | chkin, chkout keyword | a loop of gotos (loop, next, test) | `for (p = line; *p; )` with `continue` and one `goto next`; the same form by ccv0 and cc |
 | zmprint phelp | goto again, page, out | two nested `for (;;)`, the return (1) twice |
+| ld, sld chk_ranlib | label `known:` | `if (q2 == 0) continue;` |
+| sld load2td | 14 labels, 17 gotos (the jumps of the binary) | `for (;;)` with two switches, `break` and `continue` |
+| sld main, scan_options, load2, copy_blocks, mlist_add | goto next, optchar, lib, skip2, head, done, insmid | loops with `continue` and `break`, if and else |
 | LOAD dsum | unused local `j` | none needed: the driver is ccvm, not cc (11/18/83, as the other programs of vm) |
 
 The unused locals of adb (delbp, setbp, symcopy, printtrace, chkmap) and 30 more are the authors': the sources of Plexus, V7 or BSD declare them too (`oddscan.py` leaves them out).
@@ -142,3 +145,5 @@ shut broadcast, LOAD cksum, problems (str, getfield). problems getfield alone wo
 Looked at and kept: dqueuer dispatch (`goto next` into the step and the empty `else ;`: of about 110 forms without them the nearest, `off = best.rq_next = req.rq_next; continue;`, differs in the target of one jump,
 which goes to the load of the step in the original: the authors' goto); zmenu main (the block `submenu:` stands behind the branch of the `!` command in the original too; the label `top:` is needed for the numbers in
 the symbol table); nroff caserr, casenr (0 .. 39 entries in front of 12 functions: in front of caserr 32, 34, 35, 36 give caserr, 33 casenr, none both).
+sld endload (the bodies behind the switch) and ins_block (`goto gotblk`, `goto setdat` in front of case 3: 21 other forms, the nearest 12 lines apart) keep their gotos; the unused locals of sld stay
+(sccvk, sccvl with 0 .. 39 entries: none right for a whole file).

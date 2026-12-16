@@ -14,7 +14,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x009c | Odd form: unused local num for the frame of the original. |
 | slookup | 0x26ac | As Plexus slookup: return(lookup_name()) (its return temporary is the frame word). |
-| chk_ranlib | 0x294e | Odd form: the label known that no goto names and the register variable r without use: they give the registers of the original (r3 for q2, r14 saved but unused). |
+| chk_ranlib | 0x294e | `if (q2 == 0) continue;` in front of the test of the type (as in sld); the register variable r is not used: it saves r14 as the original. |
 | index16 | 0x2b04 | Odd form: unused local spare for the frame of the original (sld index16, built by the shipped scc, has the same word: in the common source, a guess). |
 
 ## Differences from the base
