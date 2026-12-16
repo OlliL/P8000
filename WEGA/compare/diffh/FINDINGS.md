@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x01ee | WEGA 1.3 against System III: `int status` (0, 1 when two lines differ), exit(status) at the end; the end written `if(s0!=NULL||s1!=NULL) {..}` (the code of the original: one exit for both ways); guessed form. |
+| main | 0x01ee | WEGA 1.3 against System III: `int status` (0, 1 when two lines differ), exit(status) at the end; the end written `if(s0!=NULL\|\|s1!=NULL) {..}` (the code of the original: one exit for both ways); guessed form. |
 | easysynch | 0x0318 | every `return(output(..))` of System III is `{ output(..); return(1); }` (popt joins the four tails into one `call output; ldk r2,#1`); output returns no value. |
 | output | 0x044e | WEGA 1.3: no `return(1)` at the end (frame 14, not 16). |
 | cmp | 0x05d6 | WEGA 1.3: without the debug print of System III; `int debug` is gone too (the data is 2 bytes shorter). |

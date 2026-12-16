@@ -6,14 +6,6 @@ Against /lib/scodgen, built with ccv0p (assumption: the same compiler as cparse 
 
 exact: no difference in `strictcmp -c`, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES_<VERSION>.md`.
 
-## Open
-
-None.
-
-## Masked
-
-None.
-
 ## Exact, with a note
 
 Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
@@ -71,7 +63,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | rsfreeall | 0x8436 | Form: case 1 ends with goto ret into case 3, case 2 falls through, no default. |
 | rsmerge | 0x84d6 | The chars gone1, gone2, drop1, drop2 on the frame; while loops, a for gives another target for continue; q = rsexcl = p->next in a chain. |
 | rsmatch | 0x86c4 | Odd form: the step of the first search in front of its loop, by goto. |
-| syserror | 0x8824 | Dead code: no caller; name guessed; pulls perror and errlst into the program. |
+| syserr | 0x8824 | Dead code: no caller; name guessed; pulls perror and errlst into the program. |
 | tcopy | 0x8d00 | Quirk: the second rbusy has two arguments (quirk table). |
 | endline | 0x8f06 | The pointer assigned inside the first test: if (*(cp = &ftitle[n - 1]) == '"'). |
 | parminit | 0x8f58 | Odd form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval). |
@@ -89,4 +81,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | buildstar | 0xb3fe | clocal after the switch, also for STAR and UAND; no default. |
 | optim | 0xb592 | Odd forms: the MINUS loop as a goto loop with its test inside the if; if (...) { zapleft: ... } if (...) goto zapleft; the joined and folded trees are tested again. OLD_D20L and OLD_D20C removed. |
 | conval | 0xbb8e | The body of ULT stands in front of ULE. |
-| convelim | 0xbeda | Exact: OLD_D3J, the record ] between a jump and a label does not count. |
+| rmconv | 0xbeda | Exact: OLD_D3J, the record ] between a jump and a label does not count. |

@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1r",
+ "compiler": "ccv1j",
  "binary": "/usr/lib/acct/acctdusg",
  "functions": {
   "f0000": {
@@ -139,12 +139,12 @@
    "file": "",
    "orig": "0x05ec",
    "size_orig": 56,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0498"
    ],
-   "note": "ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. Tried: `1L + bytes/512L`, int constants, an if with two returns (worse), parentheses: no effect. Phase B. 2026-12-02 (phase B): the ?: condition `bytes % 512L` keeps rr4 busy in every v1 (ldl rr2,rr4 / rmove around the divl of the then arm); the original divides in place with rr6 still taken as bytes. Tried further: != 0L, > 0L, (long), !!, (0, x), cast of the whole ?:, the arms in other forms, if with returns (3 copies), a local; `(int)(bytes % 512L)` and `&& 1` drop the copies but reload rr6 and take the result from rr6 (DIFF 6..8). Compiler (the register state behind a long ?: condition).",
+   "note": "exact by ccv1j (2026-12-02). Before: ours 4 bytes longer: ccv1r keeps rr4 in rr2 around the divl of `bytes/512L` in the `?:` (the original divides rr4 in place); built since 2026-12-02 (src/cmd/acct/Makefile), in OPEN of checkall. Tried: `1L + bytes/512L`, int constants, an if with two returns (worse), parentheses: no effect. Phase B. 2026-12-02 (phase B): the ?: condition `bytes % 512L` keeps rr4 busy in every v1 (ldl rr2,rr4 / rmove around the divl of the then arm); the original divides in place with rr6 still taken as bytes. Tried further: != 0L, > 0L, (long), !!, (0, x), cast of the whole ?:, the arms in other forms, if with returns (3 copies), a local; `(int)(bytes % 512L)` and `&& 1` drop the copies but reload rr6 and take the result from rr6 (DIFF 6..8). Compiler (the register state behind a long ?: condition).",
    "symptoms": [
     "S-REG-RELOAD"
    ]

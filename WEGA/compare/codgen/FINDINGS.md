@@ -6,14 +6,6 @@ Against /lib/codgen, built with ccv0p (assumption: the same compiler as cparse a
 
 exact: no difference in `strictcmp -c`, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES_<VERSION>.md`.
 
-## Open
-
-None.
-
-## Masked
-
-None.
-
 ## Exact, with a note
 
 Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
@@ -36,7 +28,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | efcode | 0x28f6 | Odd form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table). |
 | regsave | 0x2b48 | if (tot) around the integer registers only; the float registers are saved also when tot is 0. |
 | regargs | 0x2c0e | Form: if / else if / else as in the SEG branch, no goto. One unused frame word. |
-| zzzcode | 0x2edc | Odd form: if (u == 3 || u == 13) ; in ZT, for a cp of the original without a jump behind it; a register holds a type there (u). |
+| zzzcode | 0x2edc | Odd form: if (u == 3 \|\| u == 13) ; in ZT, for a cp of the original without a jump behind it; a register holds a type there (u). |
 | rmove | 0x3cf2 | The two searches end in the cerror, found jumps past it; no second test of t and f. |
 | shtemp | 0x3e8e | One conditional expression with two logical arms. |
 | conput | 0x3fda | bad oreg goes to the end, it is the first arm of an else if. |
@@ -70,7 +62,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | rsfreeall | 0x815e | Form: case 1 ends with goto ret into case 3, case 2 falls through, no default. |
 | rsmerge | 0x81fe | The chars gone1, gone2, drop1, drop2 on the frame; while loops, a for gives another target for continue; q = rsexcl = p->next in a chain. |
 | rsmatch | 0x83ec | Odd form: the step of the first search in front of its loop, by goto. |
-| syserror | 0x854c | Dead code: no caller; name guessed; pulls perror and errlst into the program. |
+| syserr | 0x854c | Dead code: no caller; name guessed; pulls perror and errlst into the program. |
 | tcopy | 0x8a24 | Quirk: the second rbusy has two arguments (quirk table). |
 | endline | 0x8c22 | The pointer assigned inside the first test: if (*(cp = &ftitle[n - 1]) == '"'). |
 | parminit | 0x8c74 | Odd form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval). |
@@ -88,4 +80,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | buildstar | 0xafe4 | clocal after the switch, also for STAR and UAND; no default. |
 | optim | 0xb178 | Odd forms: the MINUS loop as a goto loop with its test inside the if; if (...) { zapleft: ... } if (...) goto zapleft; the joined and folded trees are tested again. OLD_D20L and OLD_D20C removed. |
 | conval | 0xb774 | The body of ULT stands in front of ULE. |
-| convelim | 0xba7c | Exact: OLD_D3J, the record ] between a jump and a label does not count. |
+| rmconv | 0xba7c | Exact: OLD_D3J, the record ] between a jump and a label does not count. |

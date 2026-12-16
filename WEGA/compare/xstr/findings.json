@@ -217,5 +217,5 @@
    ]
   }
  },
- "note": "open: the libc order (fgets), see main"
+ "note": "solved, the program is byte-identical. Before: open: the libc order (fgets), see main"
 }

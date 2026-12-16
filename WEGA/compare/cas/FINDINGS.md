@@ -6,14 +6,6 @@ Against /bin/cas, built with sccvc (scparse, scodgen with OLD_VC, spopt with OLD
 
 exact: no difference in `strictcmp -c`, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES_<VERSION>.md`.
 
-## Open
-
-None.
-
-## Masked
-
-None.
-
 ## Exact, with a note
 
 Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
@@ -32,7 +24,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | pstlook | 0x3b06 | Source: `register int h` between the two pointers, no `q` (r11 in the original). |
 | pstcmp | 0x3b6a | Source: `if ((c = isupper(s[i]) ? tolower(s[i]) : s[i]) != t[i]) goto bad;` with `bad: return(-1);` at the end. |
 | casechk | 0x3be0 | Source: `if (upper ? islower(s[i]) : isupper(s[i])) return(-1);`. |
-| symreloc | 0x41d6 | Source: the inner cases in the order 1, 0, 2. Left: the merged tail `v |= ... << 16` stays at the second copy in the original. Cluster K12. |
+| symreloc | 0x41d6 | Source: the inner cases in the order 1, 0, 2. Left: the merged tail `v \|= ... << 16` stays at the second copy in the original. Cluster K12. |
 | stalloc | 0x457a | Source: the address as one expression `(char *)TAB + offset`. |
 | italloc | 0x4618 | Source: the address as one expression `(char *)TAB + offset`. |
 | namalloc | 0x46b6 | Source: the address as one expression `(char *)TAB + offset`. |
@@ -41,13 +33,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | stenter | 0x479e | Cluster K12. Cluster K12. |
 | setsym | 0x4926 | Source: `(char *)italloc(n) - (char *)ITAB` in both cases (the original subtracts the offset of ITAB through a register, `ld r2,#%30; sub r3,r2`; the two cases share their tail). |
 | stlook | 0x4996 | Source: `for (;;) { if ((p = stabp(i)) == 0) return (0); ... }`. |
-| exprreloc | 0x4fb2 | Source: case 0x24 as `if (v & 8) v |= 0; else v |= 0;` (the compare without a jump: both bits are 0, likely macros). Exact under popt OLD_D20S (vc): the `return (0L)` of the outer default stays in front of the exit. |
+| exprreloc | 0x4fb2 | Source: case 0x24 as `if (v & 8) v \|= 0; else v \|= 0;` (the compare without a jump: both bits are 0, likely macros). Exact under popt OLD_D20S (vc): the `return (0L)` of the outer default stays in front of the exit. |
 | exprval | 0x50b6 | Source: `v = -x` (unary minus; `0 - x` gives another sequence). |
 | opoff | 0x543c | Quirk of the original: `^O` of a constant passes `(unsigned char)value` where mknode1 takes a long (KNOWLEDGE.md, quirks). |
-| opsub | 0x59fc | Source: `if (rt == 3 && lt == 5 || rt == 5 && lt == 5)` with `(unsigned char)5` (the original passes the 5 as a byte). |
-| opadd | 0x5ccc | Source: as opsub, `if (rt == 3 && lt == 5 || rt == 5 && lt == 3)` with `(unsigned char)5`. |
+| opsub | 0x59fc | Source: `if (rt == 3 && lt == 5 \|\| rt == 5 && lt == 5)` with `(unsigned char)5` (the original passes the 5 as a byte). |
+| opadd | 0x5ccc | Source: as opsub, `if (rt == 3 && lt == 5 \|\| rt == 5 && lt == 3)` with `(unsigned char)5`. |
 | p2tag | 0x5fc2 | Source: case 11 `x = igetw(); x += lcaux[cursec][cursub].la_0;` (the original keeps the value of the call in x first). |
-| ohdrinit | 0x6394 | Source: `register unsigned i`, `p->sg_atr = p->sg_atr | SG_...` (the original loads, ors and stores). Left: `lctab[i][1]` with the constant offset folded into the address in the original (cluster K-IDX). |
+| ohdrinit | 0x6394 | Source: `register unsigned i`, `p->sg_atr = p->sg_atr \| SG_...` (the original loads, ors and stores). Left: `lctab[i][1]` with the constant offset folded into the address in the original (cluster K-IDX). |
 | symtype | 0x66cc | The int value widened to long stays in the pair of its register in the original (`ldk r2,#0` to r3), sccvc takes rr4 (OLD_D2X is for binary operators only; left for the end). Cluster K5. |
 | stabout | 0x6952 | Cluster K12. Cluster K12. |
 | symadjust | 0x6cb2 | Source: the address as one expression `(char *)TAB + offset`. |
@@ -57,7 +49,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | asmimm | 0x7958 | Source: `c0` unsigned (the original shifts `c0 >> 4` logically). |
 | asmrel | 0x7d7c | Source: an unused register variable between v and idx (its register r10 is saved in the original). |
 | putbits | 0x7f1c | Source: the parameter `n` unsigned (the original compares `nbits + n > 16` without sign). |
-| rangechk | 0x7fa6 | Source: one `if` with `||` for both tests (the original has one `return (0)`). |
+| rangechk | 0x7fa6 | Source: one `if` with `\|\|` for both tests (the original has one `return (0)`). |
 | igetexpr | 0x7fee | Source: case 37 as the cases 35 and 36, `l = igetexpr(); return (opseg(l));` (the copy to rr10 is dead in front of the exit and goes). |
 | sgetexpr | 0x8146 | As igetexpr. |
 | sgetnode | 0x8358 | Source: no `return (np)` behind the switch (quirk: the value of the last call is still in rr2; in the default case, after error, np is not returned at all). |

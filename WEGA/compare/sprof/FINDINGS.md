@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | prof.c (07/82) for the mon.out of segmon(3): long symbol values (N_CODE|N_SEG), the mon.out header with the number of segments, a table of 10 segment buffers (sbuf: the name a guess, its bss place by the PLZ hash of as; shdr, segh, stab, segp fit too), the time of a tick goes to the first symbol it overlaps (break); no -v, no range options; tv = nl[j].value as a statement of its own (the compare reads it again). The EPU code by v0p OLD_D63, OLD_D78, OLD_D79 and the compare of OLD_D22 forgetting its register (2026-12-09). |
+| main | 0x0042 | prof.c (07/82) for the mon.out of segmon(3): long symbol values (N_CODE\|N_SEG), the mon.out header with the number of segments, a table of 10 segment buffers (sbuf: the name a guess, its bss place by the PLZ hash of as; shdr, segh, stab, segp fit too), the time of a tick goes to the first symbol it overlaps (break); no -v, no range options; tv = nl[j].value as a statement of its own (the compare reads it again). The EPU code by v0p OLD_D63, OLD_D78, OLD_D79 and the compare of OLD_D22 forgetting its register (2026-12-09). |
 | min | 0x0662 | as prof |
 | max | 0x0672 | as prof |
 | valcmp | 0x0682 | as prof, the values long |

@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -23,7 +23,7 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -31,7 +31,7 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 112,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -41,7 +41,7 @@
    "file": "",
    "orig": "0x00b2",
    "size_orig": 336,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",

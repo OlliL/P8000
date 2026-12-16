@@ -13,5 +13,5 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | the work behind the usage check in an else block: if (optind >= argc) { fprintf; exit(1); } else { ... }: the jump behind exit(1) lets popt move the return (0) there, keep the last loop with its test on top and put the body of the mnttab loop at the end (measured with poptrace.sh, 2026-12-08); the message of a missing /etc/mnttab names df (taken over with getnmount of df; kept). The bss word behind nfiles: an unreferenced int (the name checked a guess). |
-| uidindex | 0x0796 | guessed name: the slot of a uid in du (uid -1 is free); the two tests as two ifs (one || takes r5 in the second test) |
+| uidindex | 0x0796 | guessed name: the slot of a uid in du (uid -1 is free); the two tests as two ifs (one \|\| takes r5 in the second test) |
 | getnmount | 0x07f2 | getnmount of df with close(kfd) in front of the return; tests mp, not the result of calloc (as df; kept) |

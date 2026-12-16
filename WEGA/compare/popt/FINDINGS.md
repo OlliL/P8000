@@ -6,14 +6,6 @@ Against /lib/popt, built with ccv0p, commit 4a78a352. 73 functions: 73 exact, 0 
 
 exact: no difference in `strictcmp -c`, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES_<VERSION>.md`.
 
-## Open
-
-None.
-
-## Masked
-
-None.
-
 ## Exact, with a note
 
 Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.

@@ -253,7 +253,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
     }
@@ -269,7 +269,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
     }
@@ -292,7 +292,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
     },
@@ -317,7 +317,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf of the ls of WEGA (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf of the ls of WEGA (no base in the releases at hand)"
     }

@@ -1199,5 +1199,5 @@
    "callers": []
   }
  },
- "note": "open: 13 bytes (setup, hideprod registers). Built 2026-12-05: sccv1 -O -I src/head/oldv7, linked by sld -i -z -e start with scrt0 (template with the _environ common) and a library slibc-v11 with malloc 0_4 in place of 0_2 (not in the tree: a new slibc-vN is the owner's); the header differs in the bss of segment 1 (original 45280, rounded to 0xD100; ours 45190). Increment 169 has the details."
+ "note": "solved, the program is byte-identical. Before: open: 13 bytes (setup, hideprod registers). Built 2026-12-05: sccv1 -O -I src/head/oldv7, linked by sld -i -z -e start with scrt0 (template with the _environ common) and a library slibc-v11 with malloc 0_4 in place of 0_2 (not in the tree: a new slibc-vN is the owner's); the header differs in the bss of segment 1 (original 45280, rounded to 0xD100; ours 45190). Increment 169 has the details."
 }

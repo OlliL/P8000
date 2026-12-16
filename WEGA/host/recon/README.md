@@ -4,7 +4,7 @@ Used by the programs of `src/cmd` with a `tools/` directory. The layout of such 
 
 - `progcfg.py`: the configuration (NAME, ORIG, OWN_LIM, ... see `progcfg.py` here); the corpus is `corpus.py` beside it;
 - `findings.json`: per function file, orig, size_orig, status, and a note only for an odd source form, a guessed name,
-  dead code; `FINDINGS.md` is generated from it (`findings.py NAME`);
+  dead code; `FINDINGS.md` is generated from it (`findings.py NAME`; `findings.py -w`: of all programs, nothing measured);
 - `SYSIII.md` (where it exists): what the source has that System III has not, what is WEGA's.
 
 Nothing in `tools/` runs: the scripts are here and take the program by name (`RECON_PROG=NAME`, a name or a

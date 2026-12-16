@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| cgotofn | 0x0eba | OLD_D87 of v1 (host/OLDCC.md D87): the && without a call on the left of the || of a condition with member() calls takes a word of temporary space the jumps do not use (frame 0x9B2) |
+| cgotofn | 0x0eba | OLD_D87 of v1 (host/OLDCC.md D87): the && without a call on the left of the \|\| of a condition with member() calls takes a word of temporary space the jumps do not use (frame 0x9B2) |
 | getsval | 0x1f48 | WEGA: a whole number by sprintf(s, "%.20ld", (long)vp->fval) (V7: "%.20g" of the float) |
 | relop | 0x2c8c | OLD_D80 of v1 (host/OLDCC.md D80): behind the one-bit test x.optr->tval&NUM, a term of the && chain, r2 of x.optr goes back; y.optr takes r2 and x.optr is loaded again |
 | assign | 0x3612 | OLD_D80 of v1: behind the one-bit test y.optr->tval&STR (the whole condition) the register it loaded goes back |

@@ -15,3 +15,29 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | pwdf is opened (/etc/passwd, or /etc/group with gflg, which -l sets) and never read: left over from the base (4BSD), whose getname read it; the names come from getpwuid and getgrgid in pentry. |
 | lsprintf | 0x0e84 | name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (KNOWLEDGE.md, quirks). |
 | _doprnt | 0x0f10 | own: integers and strings only, the output through pputchar, the flag - only; a precision > 0 prints a 0 in front. The l conversions as goto (lo, lx) and if (c == d) case D: the original compares the value of c = *fmt++ three times in a row. |
+
+## Differences from the base
+
+Base: 4BSD usr/src/cmd/ls (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
+
+### suspect
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| _doprnt | (no base) | `goto lo, lx; if (c == 'd') case 'D':` | c compared three times in a row | G-GOTO-LAYOUT |
+
+### wega
+
+| Function | Base | Ours | Reason |
+|---|---|---|---|
+| main | `the links ll and lr, -b, fixedwidth 2` | `links by the last letter l, x, f; -D, -o, -g; fixedwidth 1` | other options; if in place of switch as in 2BSD: the switch gives other bytes |
+| pdirectory | `collects the subdirectories of -R` | (nothing) | done in pentry |
+| pem | `<= 9, <= 17` | `<= 8, <= 16` | other width |
+| pputchar | `bflg: octal output` | (nothing) | no option -b; the rest as in 2BSD |
+| readdir | (nothing) | `Dflg \|\|` | -D |
+| gstat | `S_IFMPB, S_IFMPC` | `S_IFIFO; -D` | System III files; -D |
+| pentry | `getname()` | `getpwuid, getgrgid; the list of -R; the name by strncat` | changed function |
+| lsprintf | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |
+| _align | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |
+| _doprnt | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |
+| _atoip | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |

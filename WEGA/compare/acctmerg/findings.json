@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "?",
+ "compiler": "ccv1j",
  "binary": "/usr/lib/acct/acctmerg",
  "functions": {
   "start": {
@@ -31,7 +31,7 @@
    "file": "acctmerg.c",
    "orig": "0x0042",
    "size_orig": 284,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
@@ -41,7 +41,7 @@
    "file": "acctmerg.c",
    "orig": "0x015e",
    "size_orig": 116,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -52,7 +52,7 @@
    "file": "acctmerg.c",
    "orig": "0x01d2",
    "size_orig": 142,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -63,7 +63,7 @@
    "file": "acctmerg.c",
    "orig": "0x0260",
    "size_orig": 184,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x01d2"
@@ -73,7 +73,7 @@
    "file": "acctmerg.c",
    "orig": "0x0318",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -85,7 +85,7 @@
    "file": "acctmerg.c",
    "orig": "0x0342",
    "size_orig": 210,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -97,7 +97,7 @@
    "file": "acctmerg.c",
    "orig": "0x0414",
    "size_orig": 144,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -109,7 +109,7 @@
    "file": "lib/copyn.c",
    "orig": "0x04a4",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x01d2"

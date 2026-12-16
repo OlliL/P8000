@@ -69,7 +69,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
     }
@@ -83,7 +83,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
     }
@@ -97,7 +97,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
     },
@@ -118,7 +118,7 @@
    "deviations": [
     {
      "base": "-",
-     "ours": "the own printf, the same text as in ls (no base in the releases at hand)",
+     "ours": "(own)",
      "verdict": "wega",
      "reason": "the own printf, the same text as in ls (no base in the releases at hand)"
     }

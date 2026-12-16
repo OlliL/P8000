@@ -26,3 +26,25 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | bshiftb | 0x2b7c | `shval = 0 - VERT(...) - b2` in place of `-VERT(...)` of System III: the original has ld r2,r3; neg r2; add r2,#0 (the zero addend of 0 - x) |
 | shift2 | 0x2ecc | exact by OLD_D2NW of v0 (2026-12-09): a word register keeps no name after an assignment, so `VERT((effps2*6)/2)` goes to rr2 (r3 idle from the store of b3); `supsh = 0 - VERT(...) - b3` as in bshiftb |
 | setsize | 0x3272 | `atoi(p+1)`: lda r7,1(r7) as the original, by the v0 rule that a parameter is no scratch register as the left operand of + or - (2026-12-08); as neqn setsize. |
+
+## Differences from the base
+
+Base: sys3 usr/src/cmd/text/eqn.d (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
+
+### suspect
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| diacrit | `eht[p1]-ebase[p1]` | `eht[p1]-ebase[p1 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| eqnbox | `eht[p1]-ebase[p1]` | `eht[p1]-ebase[p1 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| eqnbox | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| fromto | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| fromto | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| putout | `eht[p1] - ebase[p1]` | `eht[p1] - ebase[p1 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| setfile | `svargv = argv;` | `sv: svargv = argv;` | argv loaded from its frame home | G-PARAM-HOME |
+| matrix | `eht[lp[j]]-ebase[lp[j]]` | `eht[lp[j]]-ebase[lp[j] & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| boverb | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| boverb | `eht[p2]-ebase[p2]` | `eht[p2]-ebase[p2 & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| lpile | `eht[yyval]-ebase[yyval]` | `eht[yyval]-ebase[yyval & 0177777]` | computes the difference; the plain form is folded to 0 | G-ARRAY-DIFF |
+| bshiftb | `shval = -VERT(...) - b2` | `shval = 0 - VERT(...) - b2` | neg r2; add r2,#0: the addend 0 stays | G-NEG-ZERO |
+| shift2 | `supsh = -VERT(...) - b3` | `supsh = 0 - VERT(...) - b3` | neg r2; add r2,#0: the addend 0 stays | G-NEG-ZERO |

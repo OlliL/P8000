@@ -15,3 +15,20 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | WEGA: files= (ioctl(ibf, 0x6300, files) before skip), chkres after the open/creat messages, the zero count message. The unused label sync: in front of ibc = ibs makes the compiler forget ibc in r2, so ibs goes to r2 as in the original (a forced form). |
 | match | 0x04d6 | exact with the popt of v1r without OLD_D20 (2026-11-24): the loop keeps its test on top. |
 | chkres | 0x07ec | name guessed; written from the code: stat of the file that failed, perror(ddname) and exit(1) when stat fails, the reserv(1) message for a character device with mode 0. ddname[] = "dd" is a global behind number (the data in front of the strings, as the original), not a literal. |
+
+## Differences from the base
+
+Base: sys3 usr/src/cmd (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
+
+### suspect
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| main | `ibc = ibs;` | `sync: ibc = ibs;` | ibs to r2, where ibc stood; ours keeps ibc in r2 (both are globals, no parameter) | G-PARAM-HOME |
+
+### wega
+
+| Function | Base | Ours | Reason |
+|---|---|---|---|
+| main | (nothing) | `files=, chkres() behind open and creat, ioctl(ibf, 0x6300, files)` | files on tape, the state of a device; another text of the message on zero counts |
+| chkres | (nothing) | `the function and ddname[]` | new function, no base; that "dd" is an array and no literal follows from the place in the data |

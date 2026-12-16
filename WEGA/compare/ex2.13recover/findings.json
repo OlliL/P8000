@@ -1,13 +1,13 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccv0p",
  "binary": "/usr/lib/ex2.13recover",
  "functions": {
   "f0000": {
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -23,7 +23,7 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -31,12 +31,12 @@
    "file": "",
    "orig": "0x0042",
    "size_orig": 458,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000"
    ],
-   "note": "main (exrecover.c of Plexus + WEGA sccsid 10/29/82 14:45:46): `eq(argv[1], \"-r\")` of ex.h; every compiler of the tree (the shipped cc too) emits an unconditional jump to false for the string constant in `&&` (codgen, cbranch of a named constant), the original tests argv[1] and calls strcmp; both \"-r\" are in its data, so the source has eq(). Phase B (codgen). Owner 2026-12-02: phase B; the libc of recover (cuexit < ctime 0_2 < getenv, qsort behind isatty: no version fits, ex needs getenv < cuexit) stays open.",
+   "note": "exact (the program is byte-identical, ccv0p, libc-v18; increment 172). Before: main (exrecover.c of Plexus + WEGA sccsid 10/29/82 14:45:46): `eq(argv[1], \"-r\")` of ex.h; every compiler of the tree (the shipped cc too) emits an unconditional jump to false for the string constant in `&&` (codgen, cbranch of a named constant), the original tests argv[1] and calls strcmp; both \"-r\" are in its data, so the source has eq(). Phase B (codgen). Owner 2026-12-02: phase B; the libc of recover (cuexit < ctime 0_2 < getenv, qsort behind isatty: no version fits, ex needs getenv < cuexit) stays open.",
    "symptoms": [
     "S-COMP-VERSION"
    ]
@@ -45,7 +45,7 @@
    "file": "",
    "orig": "0x020c",
    "size_orig": 66,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -59,7 +59,7 @@
    "file": "",
    "orig": "0x024e",
    "size_orig": 380,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -70,7 +70,7 @@
    "file": "",
    "orig": "0x03ca",
    "size_orig": 232,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x024e"
@@ -80,7 +80,7 @@
    "file": "",
    "orig": "0x04b2",
    "size_orig": 80,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -88,7 +88,7 @@
    "file": "",
    "orig": "0x0502",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -99,7 +99,7 @@
    "file": "",
    "orig": "0x0574",
    "size_orig": 212,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0502"
@@ -109,7 +109,7 @@
    "file": "",
    "orig": "0x0648",
    "size_orig": 124,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0574"
@@ -119,7 +119,7 @@
    "file": "",
    "orig": "0x06c4",
    "size_orig": 2,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
    "callers": []
   },
@@ -127,7 +127,7 @@
    "file": "",
    "orig": "0x06c6",
    "size_orig": 442,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -138,7 +138,7 @@
    "file": "",
    "orig": "0x0880",
    "size_orig": 198,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0000",
@@ -149,7 +149,7 @@
    "file": "",
    "orig": "0x0946",
    "size_orig": 4,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0880"
@@ -159,7 +159,7 @@
    "file": "",
    "orig": "0x094a",
    "size_orig": 22,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0880"
@@ -169,7 +169,7 @@
    "file": "",
    "orig": "0x0960",
    "size_orig": 98,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0880"
@@ -179,7 +179,7 @@
    "file": "",
    "orig": "0x09c2",
    "size_orig": 178,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0960"
@@ -189,7 +189,7 @@
    "file": "",
    "orig": "0x0a74",
    "size_orig": 66,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x09c2"
@@ -199,7 +199,7 @@
    "file": "",
    "orig": "0x0ab6",
    "size_orig": 54,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [
     "0x0946",

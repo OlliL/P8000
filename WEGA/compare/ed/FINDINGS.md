@@ -12,4 +12,3 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| putline | 0x1b0e | odd form: the loop as goto (loop/out/more) with the return in front of the --nl part; the while loop of System III gives the usual layout (test at the bottom). |

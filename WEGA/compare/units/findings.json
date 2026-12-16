@@ -166,5 +166,5 @@
   "K1": "see compare/units/SWITCH_CANDIDATES.md: OLD_D69 (v1j) makes main exact",
   "K2": "see compare/units/SWITCH_CANDIDATES.md: OLD_D62 makes convr and init exact; getflt open (no switch, no source form found)"
  },
- "note": "open: with OLD_D62 and OLD_D69 added to v1l only getflt is left (SWITCH_CANDIDATES.md); the library: libc-v3 with fltioc 0_4 in front, ungetc, atof, ecvt 0_2, pow10 0_1, strcpy 0_1, ctype_, signal"
+ "note": "solved, the program is byte-identical. Before: open: with OLD_D62 and OLD_D69 added to v1l only getflt is left (SWITCH_CANDIDATES.md); the library: libc-v3 with fltioc 0_4 in front, ungetc, atof, ecvt 0_2, pow10 0_1, strcpy 0_1, ctype_, signal"
 }
