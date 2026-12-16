@@ -121,11 +121,8 @@
    "note": "`switch((int)p)`: System III's `switch(p)` on a pointer does not compile (invalid type for switch expression); the cast gives the code of the original.",
    "deviations": [
     {
-     "base": "the value as it is",
-     "ours": "(int) in front of it",
-     "verdict": "suspect",
-     "bytes": "another conversion",
-     "group": "G-CAST"
+     "verdict": "wega",
+     "reason": "switch((int)p): a switch on a pointer does not compile with any cc of WEGA"
     }
    ]
   },

@@ -1966,7 +1966,11 @@ cbranch(p, true, false)
 		return;
 	case ICON:
 	icon:
+#ifdef OLD_D88
+		if (p->tn.lval || p->in.sname || p->tn.rval < 0) {
+#else
 		if (p->tn.lval || p->in.sname) {
+#endif
 			/* addresses of C objects are never 0 */
 			if (true >= 0)
 				cbgen(0, true, 'I');

@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | exact (the program is byte-identical, ccv0p, libc-v18; increment 172). Before: main (exrecover.c of Plexus + WEGA sccsid 10/29/82 14:45:46): `eq(argv[1], "-r")` of ex.h; every compiler of the tree (the shipped cc too) emits an unconditional jump to false for the string constant in `&&` (codgen, cbranch of a named constant), the original tests argv[1] and calls strcmp; both "-r" are in its data, so the source has eq(). Phase B (codgen). Owner 2026-12-02: phase B; the libc of recover (cuexit < ctime 0_2 < getenv, qsort behind isatty: no version fits, ex needs getenv < cuexit) stays open. |
+| main | 0x0042 | eq(argv[1], "-r") of ex.h: the shipped cc takes the string constant in the && for 0 (a vi -r that lists nothing), so the shipped build has strcmp alone. |
 
 ## Differences from the base
 
@@ -21,12 +21,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/ex/exrecover.c` | `plexus cmd/plx/ex/exrecover.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| main | `argc > 1 && eq(argv[1], "-r")` | `argc > 1 && argv[1] && ("-r", 1) && strcmp(argv[1], "-r") == 0` | the string constant in && is not tested | G-STRING-COND |
-| enter | `the size as the difference of two pointers` | `the size multiplied out with casts` | another order of the product | G-PTR-DIFF |

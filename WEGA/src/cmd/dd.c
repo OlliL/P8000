@@ -343,7 +343,6 @@ char **argv;
 			if(ibc != ibs) {
 				nipr++;
 				if(cflag&SYNC)
-			sync:	/* unused: the compiler forgets ibc in r2 (the original takes r2 for ibs) */
 					ibc = ibs;
 			} else
 				nifr++;

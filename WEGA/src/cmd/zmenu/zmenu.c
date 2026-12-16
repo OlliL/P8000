@@ -180,6 +180,7 @@ char **argv;
 		exit(1);
 	}
 	for (;;) {
+top:
 		rewind(fp);
 		vheader(nhdr, fp);
 		if (wrkdir[0]) {

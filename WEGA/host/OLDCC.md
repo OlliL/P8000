@@ -817,6 +817,8 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 - v0, v0p cparse `OLD_D19P` (clocal, local1.c; v0a takes the cparse of v0; v0p: witness ex2.13preserve mknext, 2026-12-16): a chain on a pointer, `(ptr ± a) ± b`, becomes `ptr ± (a ± b)`: the integer terms
   are combined first and the pointer is added last (ex vrep `cursor + cnt - 1`: `ld r2,cnt; dec r2,#1; add r2,cursor`;
   vishft and viin `tp + j * WCOLS - shft`; vzop `p - i - 1` as `p - (i + 1)`; save, vremote, vup with array addresses).
+  Since 2026-12-16 also behind a subscript of the value of a pointer (`&obuf[optr] - 1`: `ld r2,optr; dec r2,#1; add r2,obuf`; crpost and upost put, the text of System III); not of an array (popt memreg). v0p: also
+  exrecover enter `fp - count + NENTRY - 1`.
   ex 342 -> 348, bench 137 -> 139; the v0 programs of the tree and the v0p models unchanged. No pcc of the unix
   history archive (V7, 32V, 2.9BSD .. 4.4BSD, V8 .. V10, SunOS) has it.
 - v0 cparse `OLD_D19K` (oconvert, trees1.c): the two pointers of a difference are not converted to int (shipped: an SCONV
@@ -1185,6 +1187,12 @@ the value of `(r & 2^n) != 0`: the condition codes of the bit test are not negat
 troff ptps `(!(mpts & DBL))^(!(j & 0200))` of V7 (j in r13); the global mpts takes the branches as before. One witness
 (no other program of v0 has the form; checkall -b 2026-12-12).
 
+
+### D88 A string constant as a condition is true
+
+v0, v0a, v0z, v0p, vc `OLD_D88` (codgen, cbranch): `eq(argv[1], "-r")` of ex.h, `((a) && (b) && strcmp(a, b) == 0)`: the string constant is an ICON with the number of its label in rval and no name; the shipped codgen
+takes it for 0 and jumps to the false label (a bug, KNOWLEDGE.md quirks), the old one goes on, as the portable compiler (`p->lval || p->name[0]`). One witness with the text of the base: ex2.13recover
+main (v0p). v1 and later: not measured.
 
 ### D85 Two labels more for each function
 

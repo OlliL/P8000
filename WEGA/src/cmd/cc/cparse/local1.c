@@ -36,13 +36,14 @@ clocal(p) NODE *p; {
 	o = p->in.op;
 
 #ifdef OLD_D19P
-	/* v0, v0p: (ptr lo a) o b is ptr lo (a op b): the integer terms of a chain on a pointer are combined first, the
-	   pointer comes last (ex vrep cursor + cnt - 1, vishft tp + j * WCOLS - shft, vzop p - i - 1) */
-	if( (o == PLUS || o == MINUS) && ISPTR(p->in.type) && (l->in.op == PLUS || l->in.op == MINUS) &&
+	/* v0, v0p: (ptr lo a) o b is ptr lo (a op b): the integer terms of a chain on a pointer (a SUBSR of the value of a
+	   pointer too: &p[i] - 1) are combined first, the pointer comes last (ex vrep cursor + cnt - 1, vishft tp + j * WCOLS - shft, vzop p - i - 1) */
+	if( (o == PLUS || o == MINUS) && ISPTR(p->in.type) && (l->in.op == PLUS || l->in.op == MINUS ||
+			l->in.op == SUBSR && (l->in.left->in.op == NAME || l->in.left->in.op == UNARY MUL || l->in.left->in.op == REG)) &&
 			ISPTR(l->in.type) && ISPTR(l->in.left->in.type) && !ISPTR(l->in.right->in.type) && !ISPTR(r->in.type) ){
 		NODE *ptr = l->in.left;
 
-		x = l->in.op;
+		x = l->in.op == SUBSR ? PLUS : l->in.op;
 		l->in.left = l->in.right;
 		l->in.right = r;
 		l->in.op = x == o ? PLUS : MINUS;

@@ -6,13 +6,6 @@ Against /usr/lib/cref/crpost, built with ccv0. 7 functions: 7 exact, 0 masked, 0
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
-
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
-
-| Function | Address | Note |
-|---|---|---|
-| put | 0x0484 | o = &obuf[optr-1] in place of System III's &obuf[optr] - 1 (both places): the original loads optr first (as upost put). |
 
 ## Differences from the base
 
@@ -21,11 +14,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/cref/crpost.c` | `sys3 usr/src/cmd/cref/crpost.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| put | `&obuf[fil][optr[fil]] -1` | `&obuf[fil][optr[fil]-1]` | the 1 is taken off the index, not off the address | G-ADDR-OFFSET |

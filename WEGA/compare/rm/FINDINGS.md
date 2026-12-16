@@ -13,15 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/rm.c` | `V7 usr/src/cmd/rm.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| main | `yes() == 0` | `!yes()` | another code for the test | G-IF-VALUE |
+| `src/cmd/rm.c` | `V7 usr/src/cmd/rm.c` | main (`sys3 usr/src/cmd/rm.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

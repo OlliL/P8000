@@ -430,7 +430,8 @@
  "src/cmd/cc/cparse/trees1.c": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/trees.c",
   "other": {
-   "notlval": "V7 usr/src/cmd/mip/trees.c"
+   "notlval": "V7 usr/src/cmd/mip/trees.c",
+   "tymatch": "plexus cmd/cc/pcc.d/mip/trees.c"
   },
   "none": [
    "stref",
@@ -1406,7 +1407,10 @@
   "base": "V7 usr/src/cmd/rm.c",
   "none": [
    "interact"
-  ]
+  ],
+  "other": {
+   "main": "sys3 usr/src/cmd/rm.c"
+  }
  },
  "src/cmd/rmdir.c": {
   "base": "sys3 usr/src/cmd/rmdir.c"
@@ -2477,7 +2481,7 @@
   "base": null
  },
  "src/cmd/write.c": {
-  "base": "sys3 usr/src/cmd/write.c"
+  "base": "V7 usr/src/cmd/write.c"
  },
  "src/cmd/xargs.c": {
   "base": "sys3 usr/src/cmd/xargs.c",

@@ -23,19 +23,12 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/fsdb.c` | `sys3 usr/src/cmd/fsdb.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| main | `register for cptr, c, iptr` | `bp only` | the variables lie in the frame | G-REGISTER |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |
 |---|---|
 | main | the messages; two sectors (setret) |
+| main | cptr and iptr are no register variables (every compiler would give them registers) |
 | put | case 4 stores a long: *(long *)bptr |
 | err | longret of the system in place of longjmp |
 | fprnt | major and minor decimal, from other bytes of the address |

@@ -17,7 +17,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | psavel | 0x2c0e | Odd form: *(long *)(ip = &paramstk[paramno]) = l; ip is not used again (the original saves r14 and leaves it unused). |
 | argdebug | 0x397a | Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess. |
 | buildtree | 0x3984 | Odd form: case QUEST: { int a1, a2, a3; ... } gives the temporary at 0x12. Unused words at the function level and in the STREF block; these names are guesses. |
-| tymatch | 0x4bc6 | An eighth register variable p1 as in Plexus: an unused frame word. |
+| tymatch | 0x4bc6 | p1 is not used: it stands in Plexus, whose code with it is not here. |
 | opact | 0x4f80 | PLUS falls through into SUBSR, no break. |
 | argregs | 0x54f4 | Odd form: the bodies in front of the dispatch with goto sw, a switch of two cases, the case of 4 as an if behind it. |
 | optim | 0x566e | Odd form: the MINUS loop as a goto loop with its test inside the if (no switch of popt needed, OLD_D20L removed); the constant folding a while with a goto into its body; the joined and folded trees are tested again. |
@@ -42,7 +42,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/cc/cparse/optim1.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
 | `src/cmd/cc/cparse/pftn1.c` | `sys3 usr/src/cmd/cc/pcc/mip/pftn.c` | ftnarg (`V7 usr/src/cmd/mip/pftn.c`) |
 | `src/cmd/cc/cparse/scan1.c` | `sys3 usr/src/cmd/cc/pcc/mip/scan.c` |  |
-| `src/cmd/cc/cparse/trees1.c` | `sys3 usr/src/cmd/cc/pcc/mip/trees.c` | notlval (`V7 usr/src/cmd/mip/trees.c`) |
+| `src/cmd/cc/cparse/trees1.c` | `sys3 usr/src/cmd/cc/pcc/mip/trees.c` | notlval (`V7 usr/src/cmd/mip/trees.c`), tymatch (`plexus cmd/cc/pcc.d/mip/trees.c`) |
 | `src/cmd/cc/cparse/xdefs1.c` | `sys3 usr/src/cmd/cc/pcc/mip/xdefs.c` |  |
 | `src/cmd/lint/mip/comm1.c` | `sys3 usr/src/cmd/lint/mip/comm1.c` |  |
 
@@ -53,7 +53,6 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | buildtree | (no such locals) | `int a1, a2, a3 in case QUEST and others` | the place of the temporary | G-FRAME-OTHER |
-| tymatch | (no such local; Plexus has it) | `register NODE *p1;` | one register variable more | G-FRAME-OTHER |
 
 ### Changed by WEGA (or by ZEUS before it)
 

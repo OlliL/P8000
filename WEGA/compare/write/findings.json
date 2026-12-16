@@ -10,13 +10,6 @@
     {
      "verdict": "wega",
      "reason": "the messages; a terminal without a name"
-    },
-    {
-     "base": "struct stat stbuf behind the other locals",
-     "ours": "in front of them",
-     "verdict": "suspect",
-     "bytes": "the place in the frame",
-     "group": "G-DECL-ORDER"
     }
    ]
   },
@@ -37,19 +30,6 @@
     {
      "verdict": "wega",
      "reason": "printf in place of fprintf(stderr"
-    }
-   ]
-  },
-  "(write.c)": {
-   "file": "write.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "base": "int signum[] behind the other globals",
-     "ours": "in front of them",
-     "verdict": "suspect",
-     "bytes": "the place in the data",
-     "group": "G-DECL-ORDER"
     }
    ]
   }

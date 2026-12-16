@@ -80,20 +80,7 @@
    "size_orig": 50,
    "status": "exact",
    "kind": "candidate",
-   "callers": [],
-   "note": "`if(*ep=='s') if(ep[-1]=='s') return(0);` nested (V7: `&&`): the original reloads a and lev from the frame for strip.",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ],
-   "deviations": [
-    {
-     "base": "one condition with &&",
-     "ours": "two ifs",
-     "verdict": "suspect",
-     "bytes": "another order of the blocks",
-     "group": "G-IF-NEST"
-    }
-   ]
+   "callers": []
   },
   "an": {
    "file": "spell.c",

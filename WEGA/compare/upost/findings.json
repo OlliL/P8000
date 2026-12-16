@@ -94,16 +94,6 @@
    "kind": "proven",
    "callers": [
     "0x00f2"
-   ],
-   "note": "o = &obuf[fil][optr[fil]-1] in place of System III's &obuf[fil][optr[fil]] - 1 (both places): the original adds obuf[fil] last.",
-   "deviations": [
-    {
-     "base": "&obuf[fil][optr[fil]] -1",
-     "ours": "&obuf[fil][optr[fil]-1]",
-     "verdict": "suspect",
-     "bytes": "the 1 is taken off the index, not off the address",
-     "group": "G-ADDR-OFFSET"
-    }
    ]
   },
   "flsh": {

@@ -67,11 +67,9 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/text/neqn.d/sqrt.c` | `32V usr/src/cmd/neqn/sqrt.c` |  |
 | `src/cmd/text/neqn.d/text.c` | `32V usr/src/cmd/neqn/text.c` |  |
 
-### Suspect
+### Changed by WEGA (or by ZEUS before it)
 
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| bshiftb | `shval = -VERT(...) - b2` | `shval = 0 - VERT(...) - b2` | neg r2; add r2,#0: the addend 0 stays | G-NEG-ZERO |
-| shift2 | `supsh = -VERT(...) - b3` | `supsh = 0 - VERT(...) - b3` | neg r2; add r2,#0: the addend 0 stays | G-NEG-ZERO |
+| Function | What |
+|---|---|
+| bshiftb | 0 - VERT(...) for -VERT(...): the same function negates elsewhere without adding 0 |
+| shift2 | 0 - VERT(...) for -VERT(...), as bshiftb |

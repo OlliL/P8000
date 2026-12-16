@@ -580,9 +580,9 @@ date.o: date.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c date.c
 date: crt0-date.o date.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-date.o date.o $(LIBC_V6)
-# dd: System III dd.c as WEGA changed it (files=, chkres: the message of reserv(1), the zero count message); ddname behind number (the place of the string), an unused label sync: (ibc = ibs in r2), libc-v13 (open 0_1)
+# dd: System III dd.c as WEGA changed it (files=, chkres: the message of reserv(1), the zero count message); ddname behind number (the place of the string); ccv1j, libc-v13 (open 0_1)
 dd.o: dd.c
-	$(CCV1R) $(CFLAGS) $(OLDV7) -c dd.c
+	$(CCV1J) $(CFLAGS) $(OLDV7) -c dd.c
 dd: crt0-dd.o dd.o $(LIBC_V13)
 	$(LD) -e start -o $@ crt0-dd.o dd.o $(LIBC_V13)
 # regcmp: System III regcmp.c (char %s[] = {, the WEGA sccsid), ccv1; libPW-v1.a: its regcmp 0_1 is the source of the

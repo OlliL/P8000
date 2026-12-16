@@ -126,6 +126,7 @@
 #define OLD_D2T		/* the register of a TEMP (the value of a switch) counts as free for OLD_D2L between its uses */
 #define OLD_D6R		/* the count register of cpir in neither half of rr0 (gswitch) */
 #define OLD_D3K		/* a parameter stays known in its register at a label a jump has named, and behind && and || */
+#define OLD_D88		/* a string constant as a condition is true (cbranch) */
 #define OLD_D3KR	/* in a function with register parameters the parameter in r4, r5 is forgotten at every label (d3klabel) */
 #define OLD_D3SL	/* the label of a static local counts as a label no jump has named: the parameters are forgotten at the start of the body */
 #define OLD_D2V		/* OLD_D2R only when no lighter register is free (the address register competes by weight) */

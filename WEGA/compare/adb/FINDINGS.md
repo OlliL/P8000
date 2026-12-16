@@ -70,7 +70,6 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 |---|---|---|---|---|
 | chkget | (no such local) | `INT t;` | one word more in the frame | G-REG-SLOT |
 | chkmap | (no such local) | `INT i;` | one word more in the frame | G-REG-SLOT |
-| main | `REG INT argc;` | `INT argc;` | the parameter lies in the frame | G-REGISTER |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -36,19 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "exact (the program is byte-identical, ccv0p, libc-v18; increment 172). Before: main (exrecover.c of Plexus + WEGA sccsid 10/29/82 14:45:46): `eq(argv[1], \"-r\")` of ex.h; every compiler of the tree (the shipped cc too) emits an unconditional jump to false for the string constant in `&&` (codgen, cbranch of a named constant), the original tests argv[1] and calls strcmp; both \"-r\" are in its data, so the source has eq(). Phase B (codgen). Owner 2026-12-02: phase B; the libc of recover (cuexit < ctime 0_2 < getenv, qsort behind isatty: no version fits, ex needs getenv < cuexit) stays open.",
-   "symptoms": [
-    "S-COMP-VERSION"
-   ],
-   "deviations": [
-    {
-     "base": "argc > 1 && eq(argv[1], \"-r\")",
-     "ours": "argc > 1 && argv[1] && (\"-r\", 1) && strcmp(argv[1], \"-r\") == 0",
-     "verdict": "suspect",
-     "bytes": "the string constant in && is not tested",
-     "group": "G-STRING-COND"
-    }
-   ]
+   "note": "eq(argv[1], \"-r\") of ex.h: the shipped cc takes the string constant in the && for 0 (a vi -r that lists nothing), so the shipped build has strcmp alone."
   },
   "error": {
    "file": "exrecover.c",
@@ -83,15 +71,6 @@
    "kind": "proven",
    "callers": [
     "0x024e"
-   ],
-   "deviations": [
-    {
-     "base": "the size as the difference of two pointers",
-     "ours": "the size multiplied out with casts",
-     "verdict": "suspect",
-     "bytes": "another order of the product",
-     "group": "G-PTR-DIFF"
-    }
    ]
   },
   "qucmp": {

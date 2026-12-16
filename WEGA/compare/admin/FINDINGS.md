@@ -34,16 +34,9 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/sccs/lib/stats_ab.c` | `sys3 usr/src/cmd/sccs/lib/stats_ab.c` |  |
 | `src/cmd/sccs/src/admin.c` | `sys3 usr/src/cmd/sccs/src/admin.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| xrm | `Xiop = Xcreate = 0` | `the two names the other way round` | the order of the stores | G-ASSIGN-ORDER |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |
 |---|---|
 | admin | setret of the system in place of setjmp |
+| xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |

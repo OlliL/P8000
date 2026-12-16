@@ -26,25 +26,13 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 |  | `ccv1m` | 2 | text/roff.d/n4.c caserr, casenr |
 |  | `ccv1` | 1 | sh/test.c e3 |
 |  | `scc` | 1 | ps/ps.c access |
-| G-REG-KNOWN (3) | `ccv0` | 1 | text/troff.d/t6.c getcw |
+| G-REG-KNOWN (2) | `ccv0` | 1 | text/troff.d/t6.c getcw |
 |  | `ccv1p` | 1 | lint/lint.c lprt |
-|  | `ccv1r` | 1 | dd.c main |
-| G-ADDR-OFFSET (2) | `ccv0` | 2 | cref/crpost.c put; cref/upost.c put |
-| G-FRAME-OTHER (2) | `ccv0p` | 2 | cc/cparse/trees1.c buildtree, tymatch |
-| G-NEG-ZERO (2) | `ccv0` | 2 | text/eqn.d/shift.c bshiftb, shift2 |
-| G-REGISTER (2) | `cc` | 1 | adb/main.c main |
-|  | `ccvm` | 1 | fsdb.c main |
-| G-ASSIGN-ORDER (1) | `ccv1` | 1 | sccs/lib/putline.c xrm |
-| G-CAST (1) | `ccv1j` | 1 | acct/acctdusg.c swapd |
 | G-CONST-FOLD (1) | `scc` | 1 | ps/ps.c prcom |
-| G-DECL-ORDER (1) | `ccv1j` | 1 | write.c main |
-| G-IF-NEST (1) | `ccv0` | 1 | spell/spell.c s |
-| G-IF-VALUE (1) | `ccv1` | 1 | rm.c main |
+| G-FRAME-OTHER (1) | `ccv0p` | 1 | cc/cparse/trees1.c buildtree |
 | G-PARAM-COPY (1) | `ccv0` | 1 | cal.c jan1 |
-| G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
-| G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 7, `ccv0p` 4, `cc` 3, `ccv1` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1, `ccvm` 1; together 26.
+By driver: `cc` 2, `ccv0` 2, `ccv1m` 2, `scc` 2, `ccv0p` 1, `ccv1` 1, `ccv1p` 1; together 11.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -56,50 +44,11 @@ Symptom: S-REG-RELOAD. Where: 2. Status: step 1 solved (2026-12-16): `OLD_D3SL`,
 ccv0p, mkstr of ccv0).
 Step 2, still with the label: lp main (v0p, `top:`), comm.d SEND (v0, two `l:`), LOAD puthex, ld chk_ranlib (v1), quot main (vm). Try the other drivers of the time first.
 
-## G-REG-KNOWN  a register is forgotten that is not a parameter
-
-Where: 1.2. Status: open; three places, three versions, one form.
-- dd main (v1r): `if (ibc != ibs) ... ibc = ibs;`, both globals. The original takes r2, where ibc stands, for the value of ibs, as if
-  the old value of the assigned variable were forgotten first (a guess, not tested).
-- lint1 lprt (v1p): the register of lnp is free. troff getcw (v0): i is not known at the label g0.
-
 ## G-CONST-FOLD  a cast that keeps a constant from being folded
 
 Symptom: S-EXPR-FOLD. Where: 1.2. Status: solved by `OLD_D82` for login and fsdb (2026-12-16); one place left.
 ps prcom (the shipped scc): `ctob((long)(char *)USIZE)`. With a scparse with `OLD_D82` (and `OLD_D1S`), the shipped scodgen and spopt, `ctob((long)USIZE)` gives the
 bytes: a segmented vm? Against it: the unused word of access (G-REG-SLOT) comes with no number of declarations in front (0 .. 36, 10 forms of the function).
-
-## G-NEG-ZERO  0 - x in place of -x
-
-Symptom: S-EXPR-FOLD. Where: 1.2 (System III has `-VERT(...) - b2`). Status: open; found in the trial of 171 (2026-12-16).
-Problem: the original negates and then adds the constant 0 (`neg r2; add r2,#0`), ours for `-x` negates only. Our form: `0 - x`.
-Measured (2026-12-16): the pair `neg; add #0` stands in the whole WEGA root only at these two places; `OLD_D23` in v0 (a zero addend stays) changes
-nothing, and the other functions of v0 negate with `neg` alone. A change of WEGA (`0 - VERT`) is as likely as a rule.
-Functions: eqn bshiftb, shift2 (v0).
-
-## G-DECL-ORDER  a declaration at another place
-
-Where: 1.2. Status: open. Problem: the declaration of the base gives another place in the frame or in the data.
-Functions: write main (`struct stat stbuf`), write.c (`int signum[]`) (v1j).
-
-## G-ADDR-OFFSET  a constant taken off the address or off the index
-
-Where: 1.2. Status: open. Problem: `&obuf[fil][optr[fil]] -1` of the base is computed from the address, the original takes the 1 off the index:
-`&obuf[fil][optr[fil]-1]`. Functions: cref upost put, crpost put (v0). A change of WEGA is possible: both have the same text.
-
-## G-CAST  a cast the base has not
-
-acctdusg swapd `(int)` (v1j). Status: open, single.
-
-## Single places of 1.2
-
-- G-IF-VALUE, rm main (v1): `!yes()` where the base has `yes() == 0` (it can be a change of WEGA).
-- G-PARAM-COPY, cal jan1 (v0): the base uses the register copy y of the parameter yr throughout; the original uses r7 in two places.
-- G-REGISTER, fsdb main (v1): four register variables in the base, one in the original; adb main (cc): the parameter argc is no register variable.
-- G-IF-NEST, spell s (v0): one condition with && in the base, two ifs in the original.
-- G-ASSIGN-ORDER, sccs putline xrm: `Xiop = Xcreate = 0` in the base, the two names the other way round in the original.
-- G-STRING-COND, exrecover main (v0p): `eq(argv[1], "-r")` in an &&: our compiler jumps on the string constant without a test.
-- G-PTR-DIFF, exrecover enter (v0p): the size as a difference of pointers in the base, multiplied out in ours.
 
 ## G-GOTO-LAYOUT  loops, switches and blocks written with goto
 
@@ -129,6 +78,24 @@ Our form (gopt beta2.c, lpinv2.c, reg2.c, live2.c; vc): `BBIT(j, n)` as `*(int *
 Known: `OLD_D5S` has the v0 form "(index*size + member + index) + address". Solved neighbours: arrays of arrays in banner, cb
 and join (`OLD_D5G`, `OLD_D5GR`, `OLD_D2M`).
 
+## What is left of step 1
+
+Tried for every one (2026-12-16): the form of the base with the 15 nonsegmented or 6 segmented drivers, then source forms; for the frame words 0 .. 74 declarations in front.
+
+| Function | Driver | Ours | Known |
+|---|---|---|---|
+| adb chkget, chkmap | cc | an unused INT | built by ccvm (D1S; the sources are of 08/83 and 09/83) access.c has one wrong at best (chkget, with 1 or 2 more declarations), all others of adb fit with 4 or 5: a lead, no proof |
+| nroff caserr, casenr | ccv1m | int j; int k | without both casenr is right and only caserr wrong, so k is needed for j alone; 16 other declarations of caserr do not help |
+| sh e3 | ccv1 | INT unused | traced before (`OLDCC_LOG.md`, 2026-11-28) |
+| ps access | scc | char *wp | no number of declarations with D1S |
+| ps prcom | scc | (long)(char *)USIZE | see G-CONST-FOLD |
+| troff getcw | ccv0 | an unused label | i (r7) is forgotten at g0, a label one goto and the code in front reach |
+| lint1 lprt | ccv1p | an unused label | `lnp->lid = id; lnp->flgs = ...`: the value takes r2, where lnp stood |
+| cparse buildtree | ccv0p | three unused ints | the temporary of case QUEST lies three words higher |
+| cal jan1 | ccv0 | yr for y in two places | the original compares r7 (yr) right behind `y = yr`, later r4 (y): as if the codgen knew for one statement that r7 holds y too |
+
+popt memreg (no base): `atoi(&regs[TL + i][len] + 1)` is plain; the rule of `OLD_D19P` for a subscript is only for the value of a pointer, or memreg differs (16 other forms tried).
+
 ## G-REG-SLOT  unused words in the frame, as many as register locals have
 
 Symptoms: S-FRAME-SIZE, S-FRAME-ORDER. Where: 1.2 and 2. Status: open; the largest group, over eight drivers. It holds the former G-VM-WORDS
@@ -156,13 +123,3 @@ easily the sum of some locals.
 - Step 2, not compared with the register locals: passwd main, dfilter main, LOAD cksum, dsum, codgen p2init, eread, cbgen. ld index16 (v1) has no register local: it is
   none of this group.
 
-## G-FRAME-OTHER  the place of a temporary, a register variable more
-
-cparse buildtree (three unused ints in inner blocks), tymatch (an unused register variable; Plexus has it) (v0p). Status: open.
-Step 2: kernel break_handler (vk, `register int foo1,foo2,b;`: b is the third register, the first two are not used).
-
-## G-MEMREG  single: popt memreg
-
-Symptom: none named. Where: 1.2 or 2. Status: last.
-`atoi(&regs[TL + i][len] + 1)` (v0p): tried 2026-12-05 against `OLD_D5GR`, plain forms do not give the bytes. The form is
-plain enough.

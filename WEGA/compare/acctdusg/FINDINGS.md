@@ -25,10 +25,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 
-### Suspect
+### Changed by WEGA (or by ZEUS before it)
 
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| swapd | `the value as it is` | (int) in front of it | another conversion | G-CAST |
+| Function | What |
+|---|---|
+| swapd | switch((int)p): a switch on a pointer does not compile with any cc of WEGA |

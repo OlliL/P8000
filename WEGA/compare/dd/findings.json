@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1r (its popt without the v1 switches); libc-v13 (libc-v10 with open 0_1)",
+ "compiler": "ccv1j; libc-v13 (libc-v10 with open 0_1)",
  "binary": "/bin/dd",
  "functions": {
   "start": {
@@ -36,26 +36,15 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: files= (ioctl(ibf, 0x6300, files) before skip), chkres after the open/creat messages, the zero count message. The unused label sync: in front of ibc = ibs makes the compiler forget ibc in r2, so ibs goes to r2 as in the original (a forced form).",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ],
    "deviations": [
     {
      "base": "(nothing)",
      "ours": "files=, chkres() behind open and creat, ioctl(ibf, 0x6300, files)",
      "verdict": "wega",
      "reason": "files on tape, the state of a device; another text of the message on zero counts"
-    },
-    {
-     "base": "ibc = ibs;",
-     "ours": "sync: ibc = ibs;",
-     "verdict": "suspect",
-     "bytes": "ibs to r2, where ibc stood; ours keeps ibc in r2 (both are globals, no parameter)",
-     "group": "G-REG-KNOWN"
     }
-   ]
+   ],
+   "note": "WEGA: files= (ioctl(ibf, 0x6300, files) before skip), chkres after the open/creat messages, the zero count message."
   },
   "flsh": {
    "file": "dd.c",

@@ -37,17 +37,10 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/text/eqn.d/move.c` | `sys3 usr/src/cmd/text/eqn.d/move.c` |  |
 | `src/cmd/text/neqn.d/move.c` | `32V usr/src/cmd/neqn/move.c` |  |
 
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| xrm | `Xiop = Xcreate = 0` | `the two names the other way round` | the order of the stores | G-ASSIGN-ORDER |
-
 ### Changed by WEGA (or by ZEUS before it)
 
 | Function | What |
 |---|---|
 | comb | setret of the system in place of setjmp |
 | doixg | alloc and free in place of alloca |
+| xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |

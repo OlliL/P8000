@@ -223,9 +223,8 @@ char *ep,*d,*a;
 {
 	if(lev>DLEV+1)
 		return(0);
-	if(*ep=='s')
-		if(ep[-1]=='s')
-			return(0);
+	if(*ep=='s'&&ep[-1]=='s')
+		return(0);
 	return(strip(ep,d,a,lev));
 }
 

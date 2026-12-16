@@ -13,7 +13,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x00fe | V7 spell.c (unix-history-archive V7/usr/src/cmd/spell), the WEGA sccsid in front of the include. libc-v1 has tolower/0_2 alone in place of toupper/0_1 (owner 2026-12-01): the libc part is equal. |
-| s | 0x040a | `if(*ep=='s') if(ep[-1]=='s') return(0);` nested (V7: `&&`): the original reloads a and lev from the frame for strip. |
 | an | 0x043c | `return(0)` in braces (`if(...) { return(0); }`): the block, not a single statement, makes the old compiler reload a and lev (`ld r6,2(r15); ld r5,0(r15)`) for putsuf. |
 
 ## Differences from the base
@@ -23,11 +22,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/spell/spell.c` | `V7 usr/src/cmd/spell/spell.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| s | `one condition with &&` | `two ifs` | another order of the blocks | G-IF-NEST |

@@ -10,13 +10,6 @@
     {
      "verdict": "wega",
      "reason": "other usage lines"
-    },
-    {
-     "base": "yes() == 0",
-     "ours": "!yes()",
-     "verdict": "suspect",
-     "bytes": "another code for the test",
-     "group": "G-IF-VALUE"
     }
    ]
   },

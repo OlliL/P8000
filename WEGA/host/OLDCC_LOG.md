@@ -3633,3 +3633,9 @@ byte-identical (scratch and tree).
 - slookup, scomp: tried for v0p: OLD_D3K2 (only the first two): notoff, innum, find mk differ, neither solved; no register below r6: freereg, notoff, mk differ; every parameter beside register parameters: 22
   files differ; r4, r5 beside register parameters: none, and the special case for notoff is not needed any more. 488 compiles of v0, v0a, v0z, v0p, vc equal.
 - Every label without a goto tried again: chkout main needs none; dead ones out of zmenu, popt z22.c, gopt dom2.c.
+
+## 2026-12-16: the rest of step 1 in one pass (171)
+
+- The form of the base by all 15 drivers first: dd is exact by ccv1j without its label (ccv1r before); spell s by the new rule of OLD_D3K2; rm main needed nothing. write.c has the order of V7, not of System III.
+- OLD_D19P behind a subscript, first for every one: popt memreg differs; only for the value of a pointer (NAME, UNARY MUL, REG): 429 compiles equal. OLD_D88: 488 equal.
+- A label without a goto taken out of zmenu changed no code and broke the binary: zmenu is not stripped and its label symbols are numbered. Equal .s with the labels masked is not enough for zmenu, bd, bcmp.

@@ -183,7 +183,7 @@ put(fil,string,n)
 
 	if((i = optr[fil] + n - 512) >= 0) {
 		n -= i;
-		o = &obuf[fil][optr[fil]-1];
+		o = &obuf[fil][optr[fil]] -1;
 		while(--n >= 0)
 			*++o = *++string;
 		optr[fil] = 512;
@@ -191,7 +191,7 @@ put(fil,string,n)
 		n = i;
 	}
 
-	o = &obuf[fil][optr[fil]-1];
+	o = &obuf[fil][optr[fil]] -1;
 	optr[fil] += n;
 
 	while(--n >= 0) {

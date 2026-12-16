@@ -575,11 +575,8 @@
    ],
    "deviations": [
     {
-     "base": "shval = -VERT(...) - b2",
-     "ours": "shval = 0 - VERT(...) - b2",
-     "verdict": "suspect",
-     "bytes": "neg r2; add r2,#0: the addend 0 stays",
-     "group": "G-NEG-ZERO"
+     "verdict": "wega",
+     "reason": "0 - VERT(...) for -VERT(...): the same function negates elsewhere without adding 0"
     }
    ]
   },
@@ -608,11 +605,8 @@
    ],
    "deviations": [
     {
-     "base": "supsh = -VERT(...) - b3",
-     "ours": "supsh = 0 - VERT(...) - b3",
-     "verdict": "suspect",
-     "bytes": "neg r2; add r2,#0: the addend 0 stays",
-     "group": "G-NEG-ZERO"
+     "verdict": "wega",
+     "reason": "0 - VERT(...) for -VERT(...), as bshiftb"
     }
    ]
   },

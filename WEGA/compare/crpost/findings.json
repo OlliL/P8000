@@ -82,16 +82,6 @@
    "kind": "proven",
    "callers": [
     "0x013e"
-   ],
-   "note": "o = &obuf[optr-1] in place of System III's &obuf[optr] - 1 (both places): the original loads optr first (as upost put).",
-   "deviations": [
-    {
-     "base": "&obuf[fil][optr[fil]] -1",
-     "ours": "&obuf[fil][optr[fil]-1]",
-     "verdict": "suspect",
-     "bytes": "the 1 is taken off the index, not off the address",
-     "group": "G-ADDR-OFFSET"
-    }
    ]
   },
   "flsh": {

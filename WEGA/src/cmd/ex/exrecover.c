@@ -74,7 +74,11 @@ main(argc, argv)
 	/*
 	 * If given only a -r argument, then list the saved files.
 	 */
-	if (argc == 2 && argv[1] && ("-r", 1) && strcmp(argv[1], "-r") == 0) {
+#ifdef SHIPPED		/* the shipped cc takes a string constant as a condition for 0 */
+	if (argc == 2 && strcmp(argv[1], "-r") == 0) {
+#else
+	if (argc == 2 && eq(argv[1], "-r")) {
+#endif
 		listfiles(mydir);
 		exit(0);
 	}
@@ -318,7 +322,7 @@ enter(fp, fname, count)
 		 *
 		 * (I wonder if this code has ever run?)
 		 */
-		fl = (struct svfile *)((char *)fp - (count * sizeof *fp - (NENTRY - 1) * sizeof *fp));
+		fl = fp - count + NENTRY - 1;
 		curtime = fl->sf_time;
 		for (f = fl; --f > fp-count; )
 			if (f->sf_time < curtime)

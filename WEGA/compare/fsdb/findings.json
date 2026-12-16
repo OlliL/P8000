@@ -43,11 +43,8 @@
      "reason": "the messages; two sectors (setret)"
     },
     {
-     "base": "register for cptr, c, iptr",
-     "ours": "bp only",
-     "verdict": "suspect",
-     "bytes": "the variables lie in the frame",
-     "group": "G-REGISTER"
+     "verdict": "wega",
+     "reason": "cptr and iptr are no register variables (every compiler would give them registers)"
     }
    ]
   },

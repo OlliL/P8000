@@ -673,21 +673,14 @@
    "file": "trees1.c",
    "orig": "0x4bc6",
    "size_orig": 450,
-   "note": "An eighth register variable p1 as in Plexus: an unused frame word.",
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "as the others"
-    },
-    {
-     "base": "(no such local; Plexus has it)",
-     "ours": "register NODE *p1;",
-     "verdict": "suspect",
-     "bytes": "one register variable more",
-     "group": "G-FRAME-OTHER"
     }
-   ]
+   ],
+   "note": "p1 is not used: it stands in Plexus, whose code with it is not here."
   },
   "makety": {
    "file": "trees1.c",
