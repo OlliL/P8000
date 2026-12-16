@@ -1,5 +1,5 @@
 {
- "commit": "8bf17cef",
+ "commit": "aa8eed70",
  "defined_not_used": [],
  "modules": {
   "src/lib/libcisam/build/nonseg/audit.o": {
@@ -14,6 +14,7 @@
     "_isaudit": 2
    },
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {
     "_isaudit": 2
@@ -40,6 +41,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {
     "_btcurrent": 2
    },
@@ -68,6 +70,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {},
    "OLD_D3W": {},
@@ -87,6 +90,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {},
    "OLD_D3W": {},
@@ -105,6 +109,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {},
    "OLD_D3W": {},
@@ -125,6 +130,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {},
    "OLD_D3W": {},
@@ -150,6 +156,7 @@
    "OLD_D2PW": {
     "_itpress": 2
    },
+   "OLD_D2X": {},
    "OLD_D3": {
     "_itpress": 22
    },
@@ -179,6 +186,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {
     "_kycompare": 2
    },
@@ -199,6 +207,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {
     "_lkopenlock": 4
    },
@@ -220,6 +229,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {},
    "OLD_D3W": {},
@@ -243,6 +253,7 @@
    },
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {
     "_isopen": 18
    },
@@ -270,6 +281,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {},
    "OLD_D3W": {},
@@ -294,6 +306,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {
     "_freefile": 2
@@ -321,6 +334,7 @@
    "OLD_D20": {},
    "OLD_D2CT": {},
    "OLD_D2PW": {},
+   "OLD_D2X": {},
    "OLD_D3": {},
    "OLD_D3H": {},
    "OLD_D3W": {},
@@ -375,7 +389,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D2PW": {
    "builds": [
@@ -386,7 +400,18 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
+  },
+  "OLD_D2X": {
+   "builds": [
+    "src/cmd/cc/codgen/build/nonsegv1c"
+   ],
+   "error": null,
+   "from": [
+    "-D"
+   ],
+   "same_binary": false,
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D3": {
    "builds": [
@@ -397,7 +422,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D3H": {
    "builds": [
@@ -408,7 +433,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D3W": {
    "builds": [
@@ -419,7 +444,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D52": {
    "builds": [
@@ -441,7 +466,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D63": {
    "builds": [
@@ -452,7 +477,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D65": {
    "builds": [
@@ -463,7 +488,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f573fc38342834a5f5fe14a1e5cb8db1c26e489e"
+   "sources": "5828eef30a339507cde8e35f970fb4d8e6864448"
   },
   "OLD_D82": {
    "builds": [
