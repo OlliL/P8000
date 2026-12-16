@@ -1,5 +1,5 @@
 {
- "commit": "4d3f892f",
+ "commit": "e385ab32",
  "defined_not_used": [],
  "modules": {
   "src/lib/libc/build/seg/a64l.o": {
@@ -644,10 +644,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:38"
+    "src/cmd/cc/codgen/oldcc.h:39"
    ],
    "same_binary": false,
-   "sources": "ab2d983c878874ec3e19d3c14c308c550c923939"
+   "sources": "e9be8eb7a7bb6ee3e6c213eedf90446fce764f6b"
   },
   "OLD_D25": {
    "builds": [
@@ -658,20 +658,9 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f2578554b7edd974feeea6b4deffd76ef1c0dcc2"
+   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
   },
   "OLD_D53": {
-   "builds": [
-    "src/cmd/cc/codgen/build/segvl"
-   ],
-   "error": null,
-   "from": [
-    "src/cmd/cc/codgen/oldcc.h:36"
-   ],
-   "same_binary": false,
-   "sources": "ab2d983c878874ec3e19d3c14c308c550c923939"
-  },
-  "OLD_D57": {
    "builds": [
     "src/cmd/cc/codgen/build/segvl"
    ],
@@ -680,7 +669,18 @@
     "src/cmd/cc/codgen/oldcc.h:37"
    ],
    "same_binary": false,
-   "sources": "ab2d983c878874ec3e19d3c14c308c550c923939"
+   "sources": "e9be8eb7a7bb6ee3e6c213eedf90446fce764f6b"
+  },
+  "OLD_D57": {
+   "builds": [
+    "src/cmd/cc/codgen/build/segvl"
+   ],
+   "error": null,
+   "from": [
+    "src/cmd/cc/codgen/oldcc.h:38"
+   ],
+   "same_binary": false,
+   "sources": "e9be8eb7a7bb6ee3e6c213eedf90446fce764f6b"
   }
  },
  "version": "sccvl"

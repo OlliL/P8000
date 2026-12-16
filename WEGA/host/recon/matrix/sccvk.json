@@ -1,5 +1,5 @@
 {
- "commit": "4d3f892f",
+ "commit": "e385ab32",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ps/kpa.o": {
@@ -125,10 +125,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:44"
+    "src/cmd/cc/codgen/oldcc.h:45"
    ],
    "same_binary": false,
-   "sources": "ab2d983c878874ec3e19d3c14c308c550c923939"
+   "sources": "e9be8eb7a7bb6ee3e6c213eedf90446fce764f6b"
   },
   "OLD_D25": {
    "builds": [
@@ -139,7 +139,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "f2578554b7edd974feeea6b4deffd76ef1c0dcc2"
+   "sources": "ea7278b038e0a95270f610cc74bcae55552cf08b"
   },
   "OLD_D29": {
    "builds": [
@@ -150,7 +150,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "067b981bec3b570f191aa340bf0143d157872999"
+   "sources": "355e9f9b9d6a4e45d466b34c042ec3416f2eae1c"
   },
   "OLD_D3": {
    "builds": [
@@ -158,10 +158,10 @@
    ],
    "error": null,
    "from": [
-    "src/cmd/cc/codgen/oldcc.h:43"
+    "src/cmd/cc/codgen/oldcc.h:44"
    ],
    "same_binary": false,
-   "sources": "ab2d983c878874ec3e19d3c14c308c550c923939"
+   "sources": "e9be8eb7a7bb6ee3e6c213eedf90446fce764f6b"
   }
  },
  "version": "sccvk"
