@@ -8,7 +8,7 @@ Looked for in the tokens of a function, without the branches of our own switches
   label       a label no goto names                 into      a goto into a block from outside of it
   castcast    a cast of a cast                      if0       if (0), while (0)
   comma       a string and a constant: ("x", 1)     mask      & 0177777 (all bits of an int)
-  self        x = x                                 unused    a local that is not used
+  self        x = x                                 unused    a local that is not used (nor declared in a function of the same name elsewhere)
   gotos       three goto or more                    back      a goto back to a label (a loop without for, while)
   note        S-ODD-FORM, or a word like odd, goto, unused, guess in the note of the findings
 The first two lines are nearly always ours, the others can be the authors'. It finds only what is known: a strange order or a variable too many is not seen.
@@ -135,6 +135,18 @@ def scan(tk):
     return r
 
 
+def declares(tk, name):
+    """the function has a declaration with this name: a type in front of it in the same statement"""
+    for i, x in enumerate(tk):
+        if x == name:
+            j = i
+            while j and tk[j - 1] not in (';', '{', '}', ')'):
+                j -= 1
+            if tk[j] in TYPES | {'struct', 'static'} and '=' not in tk[j:i]:
+                return True
+    return False
+
+
 def main():
     import json
     import basecmp as B
@@ -143,7 +155,7 @@ def main():
     v, withbase = '-v' in av, '-b' in av
     pre = [a if a.startswith('src/') else 'src/' + a for a in av if a[0] != '-']
     find, bases, genuine = R.findings(), json.load(open(R.BASES)), R.basetry_genuine()
-    idx = B.load() if withbase else {}
+    idx = B.load()
     out, tot = [], 0
     for f, b in sorted(bases.items()):
         p = os.path.join(paths.REPO, f)
@@ -174,6 +186,11 @@ def main():
                     continue
                 o = scan(base)
                 r = {k: x for k, x in r.items() if k != 'gotos' and len(x) > len(o.get(k, []))}
+            if 'unused' in r:               # the authors' own: a function of this name in any tree declares it too
+                old = [branch([y[0] if isinstance(y, tuple) else y for y in x[2]]) for x in idx.get(fn, [])]
+                r['unused'] = [y for y in r['unused'] if not any(declares(o, y) for o in old)]
+                if not r['unused']:
+                    del r['unused']
             if 'S-ODD-FORM' in e.get('symptoms', []) or not has and WORD.search(e.get('note', '')):
                 r['note'] = [e.get('note', '')[:150].replace('\n', ' ')]
             tot += 1

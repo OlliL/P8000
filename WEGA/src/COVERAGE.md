@@ -270,7 +270,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `usr/bin/LOAD` | binary E707 | `src/cmd/comm.d` | exact | ccv0 | libc.a |
+| `usr/bin/LOAD` | binary E707 | `src/cmd/comm.d` | exact | ccvm | libc.a |
 | `usr/bin/SEND` | binary E707 | `src/cmd/comm.d` | exact | ccv0 | libc-v1.a |
 | `usr/bin/acctcom` | binary E707 | `src/cmd/acct` | exact | ccv1 | a1.a, libc-v4.a |
 | `usr/bin/admin` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |

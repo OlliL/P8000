@@ -81,7 +81,7 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | 09/12/83 | padded | dqueuer; chkin, gpasswd | dqueuer: vq (the shipped passes with the codgen of OLD_D65); chkin, gpasswd: shipped |
 | 09/23/83 .. 01/03/84 | padded | newgrp, adb, setlp, sld (scc), mkfs, stty, getty, UGETTY | shipped (D1 loose) |
 | 10/25/83, 11/22/83 | packed | find, upkeep | v0p (upkeep with the shipped headers, its libc-v7 members ccv0p) |
-| 11/16/83 .. 11/18/83 (SCCS lines `87wega3.2`) | padded | mail, ar, cmp, cpio, diff, du, egrep, fsck, getfile, grep, make, nl, nm, pr, putfile, remote, ttyconfig, who | vm (D1 register slots); ps, pstat (segmented): vk; ncheck: shipped |
+| 11/16/83 .. 11/18/83 (SCCS lines `87wega3.2`) | padded | mail, ar, cmp, cpio, diff, du, egrep, fsck, getfile, grep, make, nl, nm, pr, putfile, remote, ttyconfig, who, LOAD (stamp blanked, 11/18/83 in ZEUS) | vm (D1 register slots); ps, pstat (segmented): vk; ncheck: shipped |
 | 02/28/84 (SCCS line overwritten) | padded | local | vz (a Zilog binary: the cparse and libc of 1984, those of ZEUS 3.21) |
 | no stamp, built late | packed | cpp (12/82), cparse, scparse, codgen, scodgen (sources 10/06/83), popt, spopt (03/83), clist | v0p |
 | no stamp | packed | gopt (03/83), cas (07/83) | vc |
@@ -255,7 +255,7 @@ the shipped cparse with `OLD_D1S` (`lookup` in sym1.c does not clear `sfldc` of 
 malloc'd and can be a freed one whose `sfldc` still holds the 1 of a register parameter, and `oalloc` then gives the
 register local a frame word). Built by cc with the libc of stage 1 as the other old passes (the malloc decides which entries are stale: those of
 `libc-v7.a`, linked into the shipped cparse, and of `/lib/libc.a` give the same words, measured on the test set). Which local gets a word depends on every symbol entry made before it in the file (`OLDCC_REGSLOTS.md`).
-Built by vm and byte-identical: ar, cmp, cpio, diff, du, egrep (from egrep.y by the yacc of WEGA), getfile, grep, mail (rmail), make, nl, nm, pr, putfile, remote, who, fsck, ttyconfig, kdb (08/83). Source forms it needs: ttyconfig `<sgtty.h>` and `<utmp.h>` (21 entries; a guess among equivalent header sets) and `register fd, i` behind `st` in readdev; make's defs includes the headers of files.c (pwd.h, ar.h, s.out.h, nlist.h);
+Built by vm and byte-identical: ar, cmp, cpio, diff, du, egrep (from egrep.y by the yacc of WEGA), getfile, grep, mail (rmail), make, nl, nm, pr, putfile, remote, who, fsck, ttyconfig, LOAD, kdb (08/83). Source forms it needs: ttyconfig `<sgtty.h>` and `<utmp.h>` (21 entries; a guess among equivalent header sets) and `register fd, i` behind `st` in readdev; make's defs includes the headers of files.c (pwd.h, ar.h, s.out.h, nlist.h);
 make files.c eqstr keeps an `int unused`, mail an unused `<sys/dir.h>` (the entries in front of the first function that
 are not in the bytes). Older than 11/83: sh service.c (08/22/83; the rest of sh is v1) has the words of vm in await,
 mactrim, scan and gsort; with an unused `<sgtty.h>` and two function declarations in front of the first function (a

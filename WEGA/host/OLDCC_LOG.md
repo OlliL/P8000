@@ -3651,3 +3651,9 @@ byte-identical (scratch and tree).
 - LOAD cksum, dsum: the unused locals stay; ccvm with two symbols in front gives dsum without one, not cksum, and the stamp is of 11/83 (cc).
 - A comparison of .s files must keep the targets of the jumps (the place of the label in its function), not mask them: a first form of upkeep change with `i = 0` at the top of the loop had equal
   instructions, but `continue` then cleared i (one byte in the binary, checkall -b); it would never have printed "huh ?".
+- LOAD: ccvm, not cc. With puthex in its plain form the whole of LOAD.c (1.3, 11/18/83) is equal by ccvm without an entry more or less, dsum without its unused local (before, with the label, the
+  count in front had to be 2, 38, 72 or 75). cksum keeps its unused x (an auto, not a register variable: not a word of vm).
+- adb (08/25/83, 09/28/83) stays with cc: ccvm or ccvl would make the unused local of _date, delbp and setbp superfluous but adds a word in endpcs, printfregs (every count 0 .. 75); the locals are
+  in the sources of Plexus.
+- whois: 11 new symbol entries in front of find (0 .. 79 measured in front of nine functions) replace the forward declarations in front of setstr and the twelve externs in front of update. The
+  functions declared in front bring no new entries. find keeps `int unused`.

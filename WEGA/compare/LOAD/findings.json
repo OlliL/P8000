@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
- "compiler": "?",
+ "compiler": "ccvm",
  "binary": "/usr/bin/LOAD",
  "functions": {
   "start": {
@@ -105,11 +105,10 @@
    "callers": [
     "0x025e"
    ],
-   "note": "the name a guess; `(buf[i] << 0) & 017` as the original (sla r3,#0); register buf, i, sum (procopt: r1, r5; r12 kept); an unused local j (frame 14)",
+   "note": "the name a guess; `(buf[i] << 0) & 017` as the original (sla r3,#0); register buf, i, sum (procopt: r1, r5; r12 kept); the word of the frame behind them is one of ccvm (D1 register slots), an unused local until 2026-12-16",
    "symptoms": [
     "S-REG-VARS",
-    "S-FRAME-SIZE",
-    "S-ODD-FORM"
+    "S-FRAME-SIZE"
    ]
   },
   "gettype": {

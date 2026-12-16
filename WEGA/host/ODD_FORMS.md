@@ -117,7 +117,7 @@ easily the sum of some locals.
 - libc solved (2026-12-16): `OLD_D1S` in vl, the unused locals gone; slibc calloc keeps `int spare`.
 - The kernel solved (2026-12-16): `OLD_D1S` in vk, all its modules of Zilog by sccvk, no unused local left (`OLDCC_REGSLOTS.md`).
 - Left with a base: adb chkget, chkmap (cc), ps access (scc), sh e3 (v1), nroff caserr, casenr (v1m).
-- vm: whois find (`int unused;`), update (twelve unused `extern int w0, ..., w11;` in front: 12 or more entries, 11 do not), five unused headers;
+- vm: whois find (`int unused;`), setstr, update (eleven unused `extern int w0, ..., w10;` in front of find; no plain header fits), five unused headers;
   sed execute, dosub (two unused structs of 11 members), fcomp (two function declarations); make eqstr (no count gives its word). v1m: nroff
   caserr, casenr. Kept by the owner's decision (2026-12-09) until a rule is found.
 - Step 2, not compared with the register locals: passwd main, dfilter main, LOAD cksum, dsum, codgen p2init, eread, cbgen. ld index16 (v1) has no register local: it is
@@ -131,3 +131,8 @@ easily the sum of some locals.
 | upkeep change | goto into a do loop | `for (;;)` with the test and the return inside, `i = 0` in front and at the end |
 | bcheck check | `if (0)` around the error exits | the exits written out, one `goto bad` |
 | LOAD puthex | label `l:` | `if (digits == 0) return;` |
+| LOAD dsum | unused local `j` | none needed: the driver is ccvm, not cc (11/18/83, as the other programs of vm) |
+
+The unused locals of adb (delbp, setbp, symcopy, printtrace, chkmap) and 30 more are the authors': the sources of Plexus, V7 or BSD declare them too (`oddscan.py` leaves them out).
+Unused locals without such a source that no driver and no number of symbol entries (0 .. 36, vm) makes superfluous stay: dfilter main, flow readtrace, gpasswd catlist, man runcmd, quot main,
+shut broadcast, LOAD cksum, problems (str, getfield). problems getfield alone would do by ccvm with 6 entries, but str.c of the same program and day is not of vm.

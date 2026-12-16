@@ -206,7 +206,8 @@ function).
    - [ ] 2.2 Program by program, the small ones first, then ld and sld, the libraries, the kernel, last popt, codgen and cparse. For each function:
      the plain file with every driver of the time first; then the natural spellings by script; a rule of the compiler only with several witnesses.
      - [x] backend, comm.d, bcheck, dfilter, upkeep, objdu (2026-12-16): four solved by a plain form or the right driver (`host/ODD_FORMS.md`, "Step 2"); SEND substr and getn keep their label.
-     - [ ] whois find, update (the vm words); the other small programs.
+     - [x] whois, the other single programs, the unused locals of all small programs (2026-12-16): LOAD by ccvm, whois with one odd line for two, 37 unused locals are in the sources elsewhere.
+     - [ ] zmenu, zmprint, the queuer, zsc, ps, pstat, uucp, screen, sh, csh, text (what `oddscan.py -b` still lists there).
      - Compare .s files with the targets of the jumps; the finished program decides.
    - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
    - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.

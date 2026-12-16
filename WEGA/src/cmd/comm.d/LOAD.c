@@ -82,7 +82,6 @@ register char *buf;
 int n;
 {
 	register int i, sum;
-	int j;
 
 	sum = 0;
 	for (i = 0; i < n; i++)

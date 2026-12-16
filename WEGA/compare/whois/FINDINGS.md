@@ -24,10 +24,10 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | oldname | 0x0cee | `do q--; while (*q != '/');` (cpb on the byte); copy(buf, dirname(path)) without a local: the original has no vm word for one |
 | find | 0x0d70 | odd form (increment 171): an unused `int unused;` gives e the vm word of the original (OLDCC.md: a word that no count gives stays an unused local) |
 | setfield | 0x0e42 | strlen(*pe) + strlen(val) + 2 in one expression (the right call first, the left one into a temporary); vm words (OLDCC.md, "vm"): ccvm gives the register locals the unused frame words of the original only with the cparse entries in front of the original (the five headers) |
-| setstr | 0x0f0c | `*pp = calloc(..); if (*pp == 0)` as two statements; the forward declarations of any, update, warning, gmatch, lock, unlock, chown, chmod in front of setstr give its vm word |
+| setstr | 0x0f0c | `*pp = calloc(..); if (*pp == 0)` as two statements; vm words (OLDCC.md, "vm"): eleven new entries between oldname and setstr give those of setstr and update (11 in front of find, 11 or 12 in front of setstr, 48 in front of oldname); taken as eleven unused `extern int` in front of find (odd form, increment 171). No header of WEGA that a whois would include has that many; of all 85 only <disasm.h> and <sys/text.h> fit. Until 2026-12-16 two lines with 8 and 12 names. |
 | any | 0x0f8a | dead: never called |
 | prefix | 0x0faa | tolow(*a++) != tolow(*b++): the right operand is evaluated first |
-| update | 0x0ff2 | quirks: an empty data base gets the entry twice (once before the loop, once as not found); chown(file, 3) without the group (r5 holds it); odd form (increment 171): twelve unused `extern int` in front of update, the entries its vm words need; no plain form with that many entries found (guessed) |
+| update | 0x0ff2 | quirks: an empty data base gets the entry twice (once before the loop, once as not found); chown(file, 3) without the group (r5 holds it); its vm words need the eleven entries in front of find (see setstr) |
 | warning | 0x1178 | four parameters (the 4th unused); 's': the second argument is the message, 'S' and 'c': fprintf(stderr, third, second) |
 | gmatch | 0x11ce | the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; "Missing ]" goes to the standard output |
 | unlock | 0x1370 | the parameter is never used; intr and main call it without an argument |

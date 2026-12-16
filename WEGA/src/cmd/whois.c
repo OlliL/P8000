@@ -574,6 +574,12 @@ char *path;
 	return (buf);
 }
 
+/*
+ * Eleven unused externs: the cparse table entries the vm words of setstr and
+ * update need (increment 171, compare/whois/findings.json).
+ */
+extern int	w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10;
+
 find(flag, name)
 int flag;
 char *name;
@@ -636,8 +642,6 @@ char *val;
 	*pe = new;
 }
 
-int	any(), update(), warning(), gmatch(), lock(), unlock(), chown(), chmod();
-
 setstr(pp, a, b)
 char **pp;
 char *a, *b;
@@ -678,12 +682,6 @@ register char *a, *b;
 			return (0);
 	return (1);
 }
-
-/*
- * Twelve unused externs: the cparse table entries the vm words of update
- * need (increment 171, compare/whois/findings.json).
- */
-extern int	w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11;
 
 update(entry, name)
 char *entry, *name;

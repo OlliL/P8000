@@ -2,7 +2,7 @@
 # emulator over V.24 in the standard T format. LOAD (an s.out file into the emulator) and SEND (the memory of the U8000
 # emulator as an s.out file, send.1); U8SEND of the book (the U881/882 emulator) is not in WEGA 3.1. Both are binaries
 # of Zilog (ZEUS 3.21 has them with "Zilog Inc" in the SCCS lines; WEGA patched those lines).
-# LOAD: no source anywhere: written from the binary. LOAD.c 1.3 11/18/83 (ZEUS; the line blanked in WEGA), the shipped cc,
+# LOAD: no source anywhere: written from the binary. LOAD.c 1.3 11/18/83 (ZEUS; the line blanked in WEGA), ccvm,
 # the shipped libc.a; crt0 of kind blank (crt0.list). The sccsid of malloc.c in the libc part is blanked too: patched
 # into the linked program (dd, as putud in ../Makefile), not in make shipped.
 # SEND: no source in WEGA 3.1, System III, Plexus or the unix-history-archive: written from the binary. SEND.c 1.2
@@ -14,8 +14,8 @@
 #   make clean
 
 CC = ccv0
-# LOAD: the shipped cc and libc.a; SHIP: -DSHIPPED in make shipped
-CCS = cc
+# LOAD: ccvm and the shipped libc.a; SHIP: -DSHIPPED in make shipped
+CCVM = ccvm
 SHIP =
 LIBCS = /lib/libc.a
 CAS = cas
@@ -59,7 +59,7 @@ getch.o: getch.c
 	$(CC) $(CFLAGS) -c getch.c
 
 LOAD.o: LOAD.c
-	$(CCS) -O $(SHIP) -c LOAD.c
+	$(CCVM) -O $(SHIP) -c LOAD.c
 
 install: SEND
 	mkdir -p $(PREFIX)/usr/bin
