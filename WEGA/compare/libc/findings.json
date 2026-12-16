@@ -355,6 +355,86 @@
      "reason": "the arguments in registers"
     }
    ]
+  },
+  "_filbuf": {
+   "file": "common/stdio/filbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "_flsbuf": {
+   "file": "common/stdio/flsbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
+  },
+  "fflush": {
+   "file": "common/stdio/flsbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
+  },
+  "fseek": {
+   "file": "common/stdio/fseek.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
+  },
+  "ftell": {
+   "file": "common/stdio/ftell.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "rewind": {
+   "file": "common/stdio/rew.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "setbuf": {
+   "file": "common/stdio/setbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "ungetc": {
+   "file": "common/stdio/ungetc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
   }
  }
 }

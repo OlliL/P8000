@@ -77,13 +77,16 @@ def programs(find, f, own):
 SRCDIR = {}
 
 
+def basetry_genuine():
+    import basetry
+    return basetry.GENUINE
+
+
 def check(args):
     import basecmp as B
     idx, find = B.load(), findings()
     n, group, odd = {'equal': 0, 'wega': 0, 'no base': 0}, {}, 0
     for f, b in json.load(open(BASES)).items():
-        if f.startswith('src/uts/'):      # built by the original scc, the text is of the WEGA developers: only the base is kept
-            continue
         if args and not any(f.startswith(a) for a in args):
             continue
         fs = {fn: tk for fn, tk in B.functions(os.path.join(paths.REPO, f)).items() if fn[0] != '('}
@@ -93,6 +96,9 @@ def check(args):
         stem, up = os.path.splitext(os.path.basename(f))[0], os.path.basename(os.path.dirname(f))
         progs = programs(find, f, list(fs)) or [p for p in (stem, up) if p in find]
         if f.startswith(('src/lib/', 'src/uts/')):
+            if basetry_genuine().match(f):
+                n['developers'] = n.get('developers', 0) + len(fs)
+                continue
             progs = [p for p in (f.split('/')[2], 'uts') if p in find and f.startswith('src/uts/') == (p == 'uts')]
         if stem in progs and os.path.dirname(f) == 'src/cmd':
             progs = [stem]
@@ -242,8 +248,9 @@ def main():
     with open(BASES, 'w') as h:
         json.dump(dict(sorted(bases.items())), h, indent=1)
         h.write('\n')
-    for k in sorted(set(lines) - used):
-        print('line not used: %s %s' % k)
+    rest = sorted(set(lines) - used)
+    if rest:
+        print('%d lines not used: %s' % (len(rest), ', '.join('%s %s' % k for k in rest[:8])))
     print('%d files, %d programs written' % (len(sys.argv) - 2, len(dirty)))
 
 

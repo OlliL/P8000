@@ -50,6 +50,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | load1arg | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | load_header | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | ranlib_scan | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
+| add | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | load1 | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | place_sec | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | setupout | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
@@ -61,6 +62,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | finishout | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | copy | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | high_byte | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
+| mget | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
+| mput | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
+| dseek | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
+| half | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
+| get | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | getfile | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | error | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | lookloc | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |

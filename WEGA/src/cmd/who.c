@@ -13,6 +13,7 @@ struct passwd *pw;
 struct passwd *getpwuid();
 
 char *ttyname(), *strrchr(), *ctime(), *strcpy();
+struct group *getgrgid();
 main(argc, argv)
 char **argv;
 {

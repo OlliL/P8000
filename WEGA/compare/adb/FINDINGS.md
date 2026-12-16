@@ -53,7 +53,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/adb/access.c` | `V7 usr/src/cmd/adb/access.c` |  |
 | `src/cmd/adb/command.c` | `V7 usr/src/cmd/adb/command.c` |  |
 | `src/cmd/adb/expr.c` | `V7 usr/src/cmd/adb/expr.c` |  |
-| `src/cmd/adb/format.c` | `V7 usr/src/cmd/adb/format.c` |  |
+| `src/cmd/adb/format.c` | `sys3 usr/src/cmd/adb/pdp11/format.c` |  |
 | `src/cmd/adb/input.c` | `V7 usr/src/cmd/adb/input.c` |  |
 | `src/cmd/adb/main.c` | `V7 usr/src/cmd/adb/main.c` |  |
 | `src/cmd/adb/message.c` | `V7 usr/src/cmd/adb/message.c` |  |
@@ -105,6 +105,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | eqsym | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | scanform | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | exform | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
+| unox | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | printesc | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | inkdot | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | nullfn | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |

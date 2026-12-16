@@ -83,7 +83,8 @@ Where: 1.2. Status: open. Problem: `&obuf[fil][optr[fil]] -1` of the base is com
 
 Where: 1.2. Status: open; several witnesses of one kind in four sources (2026-12-16), a good candidate for a rule.
 Problem: where the value of a compare is stored or passed (`rw = mode[1] == '+'`), the original extends it from a byte (`tcc; extsb`),
-ours has the word at once. Our form: `(char)(a == b)`. Functions: libc endopen, tzset (vl); libPW __advance, three times (v1); tbl makeline (v0).
+ours has the word at once. Our form: `(char)(a == b)`. Functions: libc endopen, tzset (vl); libPW __advance, three times (v1); tbl makeline (v0); kernel sig core (vk).
+Known: the copy of regex.c in acct (v1j) has the same three places and needs no cast there, with v1 it does: the rule differs between v1 and v1j.
 
 ## G-CAST  a cast the base has not
 
@@ -152,6 +153,13 @@ Problem: the frame of the original has words no plain source gives. Our form: an
 Functions, examples: passwd main (4 bytes), ld index16, main (v1), dfilter main, LOAD cksum, dsum, ps access, nroff caserr,
 casenr (v1m, `OLD_D1S`), cparse defid, codgen p2init, eread, cbgen.
 Known: an unused local can stand in the base (then it is none of this group).
+
+Step 1 (2026-12-16): the largest group, 30 functions with a base, and most of them in two places only: the members of libc (vl: ctime gmtime,
+asctime, tzset; getgrent; qsort qs1; doscan _instr, _getccl) and the kernel (vk and files the shipped scc gives too: alloc getfs, update; fio
+falloc; iget iput, tloop, maknode; nami schar; sig issig, procxmt; slp swtch, newproc, expand; sys1 wait, fork; sys3 dup; text xfree; without
+a base break_handler, deadlock, unlock). Both come from Zilog. Measured: none of scc, sccv1, sccv1c, sccvc, sccvk, sccvl gives nami, sig, subr or
+sys3 without these locals. To try first (a guess): `OLD_D1S` of vm (a register local gets a frame word that is not used) was never measured in
+the segmented versions (OLDCC.md): perhaps vk and vl need it, and the locals go.
 
 ## G-MEMREG  single: popt memreg
 

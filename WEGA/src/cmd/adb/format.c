@@ -229,14 +229,13 @@ STRING		ifp;
 		FI
 		fcount--; endline();
 	OD
-
 	return(fp);
 }
 
 unox()
 {
 	INT		rc, status, unixpid;
-	STRING		argp lp;
+	STRING		argp = lp;
 
 	WHILE lastc!=EOR DO rdc(); OD
 	IF (unixpid=fork())==0
@@ -252,7 +251,6 @@ unox()
 	FI
 }
 
-
 printesc(c)
 {
 	c &= STRIP;
@@ -264,7 +262,7 @@ printesc(c)
 
 ADDR	*inkdot(incr)
 {
-	static ADDR	newdot;
+	static ADDR	newdot ;
 
 	newdot=dot;
 	newdot.a_offset=incr+dot.a_offset;

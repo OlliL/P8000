@@ -44,7 +44,7 @@ char **list;
 }
 
 main(argc, argv)
-char *argv[];
+char **argv[];
 {
 	char *p;
 	int i;
@@ -60,16 +60,15 @@ char *argv[];
 	int c;
 	int pwlen;
 	FILE *tf;
-	char *gf;
+	FILE *gf;
 	int z;
 
 	lk.lkwhnce = 0;
 	lk.lklen = 0L;
 	mode = LKEXCLUSIVE|LKEXP;
 	lk.lkoff = 0L;
-
 	insist = 0;
-	if(argc < 2) {
+	if (argc < 2) {
 		if ((grp = getgrgid(getgid())) == NULL) {
 			printf("usage: gpasswd group-name\n");
 			goto bex;
@@ -107,47 +106,43 @@ tryagn:
 	ok = 0;
 	flags = 0;
 	p = pwbuf;
-	while(c = *p++){
-		if(c>='a' && c<='z')
+	while (c = *p++) {
+		if (c >= 'a' && c <= 'z')
 			flags |= 2;
-		else if(c>='A' && c<='Z')
+		else if (c >= 'A' && c <= 'Z')
 			flags |= 4;
-		else if(c>='0' && c<='9')
+		else if (c >= '0' && c <= '9')
 			flags |= 1;
 		else
 			flags |= 8;
 	}
-	if(flags >=7 && pwlen>= 4)
+	if (flags >= 7 && pwlen >= 4)
 		ok = 1;
-	if(((flags==2)||(flags==4)) && pwlen>=6)
+	if (((flags == 2) ||( flags == 4)) && pwlen >= 6)
 		ok = 1;
-	if(((flags==3)||(flags==5)||(flags==6))&&pwlen>=5)
+	if (((flags == 3) ||( flags == 5) ||( flags == 6)) && pwlen >= 5)
 		ok = 1;
-
-	if((ok==0) && (insist<2)){
-		if(flags==1)
+	if ((ok==0) && ( insist < 2)) {
+		if (flags == 1)
 			printf("Please use at least one non-numeric character.\n");
 		else
 			printf("Please use a longer password.\n");
 		insist++;
 		goto tryagn;
 	}
-
-	if (strcmp(pwbuf,getpass("Retype new password:")) != 0) {
-		printf ("Mismatch - password unchanged.\n");
+	if (strcmp(pwbuf, getpass("Retype new password:")) != 0) {
+		printf("Mismatch - password unchanged.\n");
 		goto bex;
 	}
-
 	time(&salt);
 	salt += getpid();
-
 	saltc[0] = salt & 077;
-	saltc[1] = (salt>>6) & 077;
-	for(i=0;i<2;i++){
+	saltc[1] = (salt >> 6) & 077;
+	for (i = 0; i < 2; i++) {
 		c = saltc[i] + '.';
-		if(c>'9')
+		if (c > '9')
 			c += 7;
-		if(c>'Z')
+		if (c > 'Z')
 			c += 6;
 		saltc[i] = c;
 	}
@@ -156,8 +151,8 @@ tryagn:
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
 	tname = mktemp(temp);
-	close(creat(temp,0600));
-	if((tf=fopen(temp,"w")) == NULL) {
+	close(creat(temp, 0600));
+	if ((tf = fopen(temp, "w")) == NULL) {
 		printf("Cannot create temporary file\n");
 		goto bex;
 	}
@@ -173,7 +168,7 @@ tryagn:
 		if (strcmp(gr->gr_name, gname) == 0) {
 			g = getgid();
 			u = getuid();
-			if(u != 0 && g != gr->gr_gid) {
+			if (u != 0 && g != gr->gr_gid) {
 				printf("Permission denied.\n");
 				goto out;
 			}
@@ -203,10 +198,8 @@ tryagn:
 	fclose(gf);
 	chmod(grfile, 0644);
 	notify(buf);
-
 out:
 	unlink(temp);
-
 bex:
 	exit(1);	/* sic: also after a change */
 }

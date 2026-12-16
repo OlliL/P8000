@@ -142,7 +142,6 @@ creat()
  */
 copen(mode, arg)
 register mode;
-int arg;
 {
 	register struct inode *ip;
 	register struct file *fp;

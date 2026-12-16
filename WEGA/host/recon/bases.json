@@ -100,7 +100,7 @@
   "base": null
  },
  "src/cmd/adb/format.c": {
-  "base": "V7 usr/src/cmd/adb/format.c",
+  "base": "sys3 usr/src/cmd/adb/pdp11/format.c",
   "other": {
    "(format.c)": "2.9BSD usr/contrib/jove/format.c"
   },
@@ -2889,13 +2889,13 @@
   "base": "sys3 usr/src/lib/libc/vax/stdio/fgets.c"
  },
  "src/lib/libc/common/stdio/filbuf.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/filbuf.c"
+  "base": "V7 usr/src/libc/stdio/filbuf.c"
  },
  "src/lib/libc/common/stdio/findiop.c": {
   "base": "sys3 usr/src/lib/libc/vax/stdio/findiop.c"
  },
  "src/lib/libc/common/stdio/flsbuf.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/flsbuf.c"
+  "base": "V7 usr/src/libc/stdio/flsbuf.c"
  },
  "src/lib/libc/common/stdio/fltioc.c": {
   "base": null
@@ -2913,10 +2913,10 @@
   "base": "sys3 usr/src/lib/libc/vax/stdio/freopen.c"
  },
  "src/lib/libc/common/stdio/fseek.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/fseek.c"
+  "base": "V7 usr/src/libc/stdio/fseek.c"
  },
  "src/lib/libc/common/stdio/ftell.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/ftell.c"
+  "base": "V7 usr/src/libc/stdio/ftell.c"
  },
  "src/lib/libc/common/stdio/getchar.c": {
   "base": "sys3 usr/src/lib/libc/vax/stdio/getchar.c"
@@ -2949,17 +2949,17 @@
   "base": "sys3 usr/src/lib/libc/vax/stdio/rdwr.c"
  },
  "src/lib/libc/common/stdio/rew.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/rew.c"
+  "base": "V7 usr/src/libc/stdio/rew.c"
  },
  "src/lib/libc/common/stdio/scanf.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/scanf.c",
+  "base": "V7 usr/src/libc/stdio/scanf.c",
   "none": [
    "scanf",
    "fscanf"
   ]
  },
  "src/lib/libc/common/stdio/setbuf.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/setbuf.c"
+  "base": "V7 usr/src/libc/stdio/setbuf.c"
  },
  "src/lib/libc/common/stdio/strout.c": {
   "base": "V7 usr/src/libc/stdio/strout.c"
@@ -2974,7 +2974,7 @@
   "base": "sys3 usr/src/lib/libc/vax/stdio/tmpnam.c"
  },
  "src/lib/libc/common/stdio/ungetc.c": {
-  "base": "sys3 usr/src/lib/libc/vax/stdio/ungetc.c"
+  "base": "V7 usr/src/libc/stdio/ungetc.c"
  },
  "src/lib/libc/nonseg/gen/mon.c": {
   "base": "sys3 usr/src/lib/libc/pdp11/gen/mon.c"
@@ -3321,10 +3321,17 @@
   "base": "V7 usr/sys/dev/sys.c"
  },
  "src/uts/dev/tt0.c": {
-  "base": "sys3 usr/src/uts/pdp11/io/tt0.c"
+  "base": "sys3 usr/src/uts/pdp11/io/tt0.c",
+  "none": [
+   "ttout"
+  ]
  },
  "src/uts/dev/tty.c": {
-  "base": "sys3 usr/src/uts/pdp11/io/tty.c"
+  "base": "sys3 usr/src/uts/pdp11/io/tty.c",
+  "none": [
+   "ttchkopen",
+   "ttchkclose"
+  ]
  },
  "src/uts/dev/ttydev.c": {
   "base": null
@@ -3360,9 +3367,9 @@
   "base": null
  },
  "src/uts/sys/acct.c": {
-  "base": "V7 usr/sys/sys/acct.c",
+  "base": "sys3 usr/src/uts/vax/os/acct.c",
   "other": {
-   "acct": "sys3 usr/src/uts/pdp11/os/acct.c"
+   "syslock": "V7 usr/sys/sys/acct.c"
   }
  },
  "src/uts/sys/alloc.c": {
@@ -3382,7 +3389,10 @@
   "other": {
    "ihinit": "2.9BSD usr/net/sys/sys/iget.c",
    "ifind": "2.9BSD usr/net/sys/sys/iget.c"
-  }
+  },
+  "none": [
+   "iexpand"
+  ]
  },
  "src/uts/sys/lock.c": {
   "base": null
@@ -3428,10 +3438,15 @@
   "base": "V7 usr/sys/sys/subr.c"
  },
  "src/uts/sys/sys1.c": {
-  "base": "sys3 usr/src/uts/pdp11/os/sys1.c"
+  "base": "sys3 usr/src/uts/pdp11/os/sys1.c",
+  "none": [
+   "exece",
+   "getxfile",
+   "setregs"
+  ]
  },
  "src/uts/sys/sys2.c": {
-  "base": "sys3 usr/src/uts/pdp11/os/sys2.c",
+  "base": "sys3 usr/src/uts/vax/os/sys2.c",
   "other": {
    "link": "V7 usr/sys/sys/sys2.c"
   }
@@ -3441,7 +3456,12 @@
   "other": {
    "fcntl": "sys3 usr/src/uts/pdp11/os/sys3.c",
    "ioctl": "sys3 usr/src/uts/pdp11/os/sys3.c"
-  }
+  },
+  "none": [
+   "stty",
+   "gtty",
+   "mdmctl"
+  ]
  },
  "src/uts/sys/sys4.c": {
   "base": "sys3 usr/src/uts/vax/os/sys4.c",
@@ -3452,7 +3472,11 @@
    "nosys": "V7 usr/sys/sys/trap.c",
    "nullsys": "sys3 usr/src/uts/pdp11/os/trap.c",
    "utssys": "sys3 usr/src/uts/vax/os/utssys.c"
-  }
+  },
+  "none": [
+   "sprofil",
+   "bpt"
+  ]
  },
  "src/uts/sys/sysent.c": {
   "base": null

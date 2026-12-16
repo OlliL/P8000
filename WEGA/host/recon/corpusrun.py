@@ -94,7 +94,8 @@ The files of the tree (ROOT) a run or a preparation reads through the emulator a
 the result: a result or prepared input whose files have changed since is made again; the candidate's key holds them too.
 ROOT_FILES and prep_files remain for files read outside the emulator.
 Store (WEGA/.corpus, or CORPUS_DB): results/orig/KEY (the original's result; computed twice, kept only when both are
-equal), results/ok/KEY (a candidate was identical), inputs/KEY (prepared starting files), locks/. Every use sets the
+equal), results/ok/KEY (a candidate was identical), inputs/KEY (prepared starting files; KEY.made: the mark of this making, an
+original's result of another making is made again), locks/. Every use sets the
 time of an entry: host/tools/corpus_prune.py removes what a full run of checkall has not used. Keys: case (case file and in/ by names and contents) + variant +
 original binary + ROOT_FILES + emulator + this runner -> original; + candidate binary + DEPENDS -> candidate. Written by rename;
 one run computes a key at a time (flock).
@@ -1331,6 +1332,9 @@ class Generated:
             with open(d + '.deps.tmp', 'w') as f:
                 f.write(deps)
             os.replace(d + '.deps.tmp', d + '.deps')
+            with open(d + '.made.tmp', 'w') as f:	# which making of the input it is: an archive holds the time it was made
+                f.write(os.urandom(8).hex())
+            os.replace(d + '.made.tmp', d + '.made')
             os.replace(tmp, d)
             return d
 
@@ -1354,6 +1358,15 @@ class Generated:
                     return val
                 return False
         return False
+
+
+def made_of(indir):
+    """the mark of a prepared input (None: a case of the corpus itself, or made before there were marks): a result of the
+    original counts only for the making of the input it ran on"""
+    try:
+        return open(indir + '.made').read()
+    except OSError:
+        return None
 
 
 class Gen:
@@ -1535,6 +1548,25 @@ def main():
         def cached():
             r = None if nocache else store_read('orig', okey)
             return r if r is not None and deps_ok(RUNROOT, r.get('deps')) else None
+        def original(indir):
+            """runs the original twice and keeps its result; a text when it is unstable"""
+            ra = run_case(cfg, indir, case, var, 'orig', None, rd('orig'))
+            rb = run_case(cfg, indir, case, var, 'orig', None, rd('orig2'))
+            if ra != rb:
+                return 'UNSTABLE original: ' + explain(ra, rb)[0]
+            shutil.rmtree(rd('orig2'), ignore_errors=True)
+            r1 = ra
+            r1['expect'] = check_expect(case, ra, rd('orig'))
+            fx, stale = fixed_result(cfg, case, ra, rd('orig'))
+            if fx:
+                r1['fixed'] = fx
+            if hasattr(cfg, 'host_keep'):
+                r1['keep'] = cfg.host_keep(rd('orig'))
+            if stale:	# a fixed: line that finds nothing of the original's result to fix
+                r1['expect'] = r1['expect'] + ['fixed: %s not in the result' % s for s in stale]
+            r1['made'] = made_of(indir)
+            store_write('orig', okey, r1)
+            return r1
         r1 = cached()
         if r1 is None:
             with KeyLock(okey):
@@ -1543,21 +1575,9 @@ def main():
                     indir = getin()
                     if indir is None:
                         return label, None, {}
-                    ra = run_case(cfg, indir, case, var, 'orig', None, rd('orig'))
-                    rb = run_case(cfg, indir, case, var, 'orig', None, rd('orig2'))
-                    if ra != rb:
-                        return label, ['UNSTABLE original: ' + explain(ra, rb)[0]], {c: False for c in cands}
-                    shutil.rmtree(rd('orig2'), ignore_errors=True)
-                    r1 = ra
-                    r1['expect'] = check_expect(case, ra, rd('orig'))
-                    fx, stale = fixed_result(cfg, case, ra, rd('orig'))
-                    if fx:
-                        r1['fixed'] = fx
-                    if hasattr(cfg, 'host_keep'):
-                        r1['keep'] = cfg.host_keep(rd('orig'))
-                    if stale:	# a fixed: line that finds nothing of the original's result to fix
-                        r1['expect'] = r1['expect'] + ['fixed: %s not in the result' % s for s in stale]
-                    store_write('orig', okey, r1)
+                    r1 = original(indir)
+                    if isinstance(r1, str):
+                        return label, [r1], {c: False for c in cands}
         if r1.get('expect'):
             msgs.append('EXPECT failed on the original: ' + '; '.join(r1['expect']))
         if r1.get('fixed'):
@@ -1580,6 +1600,13 @@ def main():
             indir = getin()
             if indir is None:
                 return label, None, {}
+            if r1.get('made') != made_of(indir):	# the input was made again since the original ran (corpus_prune.py took it away): other times in it
+                with KeyLock(okey):
+                    r1 = cached()
+                    if r1 is None or r1.get('made') != made_of(indir):
+                        r1 = original(indir)
+                if isinstance(r1, str):
+                    return label, [r1], {c: False for c in cands}
             r2 = run_case(cfg, indir, case, var, c, path, rd(c))
             r1c = r1.get('fixed') or {'steps': r1['steps'], 'tree': r1['tree']}
             if r1c == {'steps': r2['steps'], 'tree': r2['tree']}:

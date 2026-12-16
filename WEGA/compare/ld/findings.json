@@ -79,19 +79,37 @@
    "file": "ld.c",
    "orig": "0x1a9a",
    "size_orig": 112,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "dseek": {
    "file": "ld.c",
    "orig": "0x1b38",
    "size_orig": 290,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "get": {
    "file": "ld.c",
    "orig": "0x1c6c",
    "size_orig": 118,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "error": {
    "file": "ld.c",
@@ -109,7 +127,13 @@
    "file": "ld.c",
    "orig": "0x1c5a",
    "size_orig": 18,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "high_byte": {
    "file": "ld.c",
@@ -251,7 +275,13 @@
    "file": "ld.c",
    "orig": "0x1b0a",
    "size_orig": 46,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "put_sym": {
    "file": "symbols.c",
@@ -263,7 +293,13 @@
    "file": "ld.c",
    "orig": "0x089a",
    "size_orig": 50,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "unpack_run": {
    "file": "copyname.c",

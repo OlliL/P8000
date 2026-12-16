@@ -117,8 +117,8 @@ char **argv;
 	}
 	fstat(fileno(pfile), &stbuf);
 	fread((char *)&h, sizeof(struct hdr), 1, pfile);
-	lowpc = h.lowpc;
-	highpc = h.highpc;
+	lowpc = (unsigned)h.lowpc;
+	highpc = (unsigned)h.highpc;
 	bufs = stbuf.st_size - sizeof(struct hdr) - h.ncount*sizeof(struct cnt);
 	fread((char *)cbuf, sizeof(struct cnt), h.ncount, pfile);
 	pfpos = ftell(pfile);

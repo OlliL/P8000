@@ -378,6 +378,16 @@
      "reason": "xalloc in place of alloca"
     }
    ]
+  },
+  "__xpop": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "PINT, the pointer for both builds (SEG)"
+    }
+   ]
   }
  }
 }

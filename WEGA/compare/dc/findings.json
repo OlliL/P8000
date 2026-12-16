@@ -1,0 +1,17 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccv0",
+ "binary": "/bin/dc",
+ "functions": {
+  "div": {
+   "file": "dc1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the message and the return written out"
+    }
+   ]
+  }
+ }
+}

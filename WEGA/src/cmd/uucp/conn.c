@@ -515,7 +515,7 @@ char *flds[];
 int nf, fn;
 {
 	char *want, *altern;
-	extern char *index();
+	extern char *uucpindex();
 	int k, ok;
 
 	ASSERT(nf > 4, "TOO FEW LOG FIELDS %d", nf);

@@ -12,6 +12,7 @@ extern	int dobreak();
 extern	int docontin();
 extern	int doecho();
 extern	int doelse();
+extern	int doesc();
 extern	int doend();
 extern	int doendif();
 extern	int doendsw();
@@ -40,6 +41,7 @@ extern	int doswitch();
 extern	int dotime();
 #ifndef V6
 extern	int doumask();
+extern	int dounsetenv();
 #endif
 extern	int dowhile();
 extern	int dozip();

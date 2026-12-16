@@ -315,7 +315,13 @@
    "file": "format.c",
    "orig": "0x21b6",
    "size_orig": 170,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length"
+    }
+   ]
   },
   "printesc": {
    "file": "format.c",

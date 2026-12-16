@@ -226,7 +226,6 @@ struct proc *p;
  * user.h area followed by the entire
  * data+stack segments.
  */
-int
 core()
 {
 	register struct inode *ip;
@@ -257,7 +256,7 @@ core()
 		u.u_segflg = 0;
 		if(!u.u_segmented) {
 			i = u.u_procp->p_size-USIZE;
-			estabur(0, i, 0, 1 );
+			estabur((unsigned)0, i, 0, RO );
 			u.u_base.left = USEGW;
 			u.u_base.right = 0;
 			u.u_count = ctob(i);
@@ -292,7 +291,7 @@ unsigned sp;
 {
 	register j, si, i;
 	register struct proc *p;
-	register int a;
+	register a;
 
 	if(sp >= ctob(256-(u.u_ssize-1)))
 		return(0);
@@ -412,7 +411,7 @@ procxmt()
 		i = (int)ipc.ip_addr.right;
 		if (i<0 || (unsigned)i >= ctob(USIZE))
 			goto error;
-		ipc.ip_data = (long)((physadr)&u)->r[i>>1];
+		ipc.ip_data = ((physadr)&u)->r[i>>1];
 		break;
 
 	/* write user I */
@@ -480,7 +479,7 @@ procxmt()
 				u.u_state->s_pcseg = (int)ipc.ip_addr.left;					
 			u.u_state->s_pc = (int)ipc.ip_addr.right;
 		}
-		u.u_procp->p_sig = 0L;
+		u.u_procp->p_sig = 0;
 		if (ipc.ip_data)
 			psignal(u.u_procp, ipc.ip_data);
 		return(1);

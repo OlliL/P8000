@@ -1,0 +1,1505 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "scc; debug, lock, sig, sys1, sys2, sys3, ureg, tt0, tty: sccvk",
+ "binary": "uts",
+ "functions": {
+  "sysacct": {
+   "file": "acct.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "acct": {
+   "file": "acct.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(acct.c)": {
+   "file": "acct.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "schar": {
+   "file": "nami.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int foo;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "uchar": {
+   "file": "nami.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(nami.c)": {
+   "file": "nami.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "signal": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "issig": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int foo1;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "stop": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "psig": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "fsig": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "core": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "return(u.u_error==0)",
+     "ours": "return((char)(u.u_error==0))",
+     "verdict": "suspect",
+     "bytes": "the truth value is extended from a byte",
+     "group": "G-TRUTH-BYTE"
+    }
+   ]
+  },
+  "grow": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ptrace": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "procxmt": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int foo1, foo2;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "(sig.c)": {
+   "file": "sig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "bmap": {
+   "file": "subr.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "passc": {
+   "file": "subr.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "cpass": {
+   "file": "subr.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(subr.c)": {
+   "file": "subr.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "rdwr": {
+   "file": "sys2.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "copen": {
+   "file": "sys2.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "seek": {
+   "file": "sys2.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "link": {
+   "file": "sys2.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(sys2.c)": {
+   "file": "sys2.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "fstat": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "stat1": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "dup": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int foo1,foo2,foo3;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "fcntl": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "smount": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "sumount": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "getmdev": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ioctl": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(sys3.c)": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "stty": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "gtty": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "mdmctl": {
+   "file": "sys3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "gtime": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ftime": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "getuid": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "getgid": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "getpid": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "setpgrp": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "nice": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "unlink": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ssig": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "kill": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "times": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "profil": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "alarm": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "umask": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "utime": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "utssys": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ulimit": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(sys4.c)": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "sprofil": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "bpt": {
+   "file": "sys4.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "alloc": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "free": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "badblock": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ialloc": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ifree": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "getfs": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "struct filsys *fp1;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "update": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "struct buf *bp1;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "(alloc.c)": {
+   "file": "alloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "closef": {
+   "file": "fio.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "openi": {
+   "file": "fio.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ufalloc": {
+   "file": "fio.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "falloc": {
+   "file": "fio.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "struct file *fp1;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "(fio.c)": {
+   "file": "fio.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "access": {
+   "file": "fio.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ihinit": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ifind": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "iget": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "iput": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "long unbenutzt and i_unbenutzt",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "iupdat": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "itrunc": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "tloop": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int unbenutzt, u2, u3, u4, u5;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "maknode": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "struct inode *ip1;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "wdir": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(iget.c)": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "iexpand": {
+   "file": "iget.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(malloc.c)": {
+   "file": "malloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "pipe": {
+   "file": "pipe.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "plock": {
+   "file": "pipe.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "prele": {
+   "file": "pipe.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(pipe.c)": {
+   "file": "pipe.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "sleep": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "wakeup": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "setrq": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "setrun": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "sched": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "swapin": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "qswtch": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "swtch": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int undef1, undef2, undef3;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "newproc": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "long undef;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "expand": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int k;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "(slp.c)": {
+   "file": "slp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "exit": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "wait": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int foo,foo2;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "freeproc": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "fork": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int foo,foo2;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "(sys1.c)": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "exece": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "getxfile": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "setregs": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "rexit": {
+   "file": "sys1.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "xswap": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "xfree": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "as the others"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "char a[8];",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "xalloc": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "xexpand": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "xccdec": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "xumount": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "xrele": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "xuntext": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(text.c)": {
+   "file": "text.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(sys.c)": {
+   "file": "sys.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "syopen": {
+   "file": "sys.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "tttimeo": {
+   "file": "tt0.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttioctl": {
+   "file": "tt0.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(tt0.c)": {
+   "file": "tt0.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttout": {
+   "file": "tt0.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttopen": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttclose": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttiocom": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttinit": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttywait": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttyflush": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "canon": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttread": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttwrite": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "(tty.c)": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttchkopen": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "ttchkclose": {
+   "file": "tty.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the kernel of the Z8001: segmented addresses (.l, u_segmented, setscr), dvi/evi/rvi for spl, the tables with their sizes in variables (Nproc), counts in sysinfo"
+    }
+   ]
+  },
+  "break_handler": {
+   "file": "sys/break.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no base)",
+     "ours": "register int foo1,foo2;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "deadlock": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no base)",
+     "ours": "long unused;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "unlock": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no base)",
+     "ours": "long unused1, unused2;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  }
+ }
+}

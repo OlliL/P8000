@@ -115,7 +115,13 @@
    "file": "ld.c",
    "orig": "0x1664",
    "size_orig": 50,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "swap_bytes": {
    "file": "swap.c",
@@ -558,25 +564,49 @@
    "file": "ld.c",
    "orig": "0x2e76",
    "size_orig": 142,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "dseek": {
    "file": "ld.c",
    "orig": "0x2f3a",
    "size_orig": 342,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "half": {
    "file": "ld.c",
    "orig": "0x3090",
    "size_orig": 20,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "get": {
    "file": "ld.c",
    "orig": "0x30a4",
    "size_orig": 160,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "trunc_name": {
    "file": "copyname.c",
@@ -646,7 +676,13 @@
    "file": "ld.c",
    "orig": "0x2f04",
    "size_orig": 54,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
   },
   "readhdr": {
    "file": "ld.c",

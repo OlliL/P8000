@@ -63,7 +63,7 @@ char *cs1,*cs2,*cs3,*cs4,*cs5,*cs6,*cs7,*cs8,*cs9,*cs10;
 	int cclcnt;
 	char stack[SSIZE];
 
-	__sp_ = (int *)stack;
+	__sp_ = (PINT *)stack;
 	*__sp_ = -1;
 	__stmax = &stack[SSIZE];
 
@@ -275,7 +275,7 @@ PINT __rpop() {
 }
 __rpush(ptr) char *ptr;
 {
-	if (++__sp_ > (int *)__stmax) return(0);
+	if (++__sp_ > (PINT *)__stmax) return(0);
 	*__sp_ = (PINT)ptr;
 	return(1);
 }

@@ -366,7 +366,6 @@ kill()
 		int	signo;
 	} *uap;
 	register int f;
-	extern int Nproc;
 
 	uap = (struct a *)u.u_ap;
 	if (uap->signo < 0 || uap->signo > NSIG) {
@@ -542,9 +541,8 @@ utime()
 		if ((!u.u_segmented && uap->tptr != (time_t *)0x3f000000) || 
 		    (u.u_segmented && uap->tptr != NULL)) {
 			u.u_error = EPERM;
-		} else {
+		} else
 			access(ip, IWRITE);
-		}
 	}
 	if (!u.u_error) {
 		ip->i_flag |= IACC|IUPD|ICHG;

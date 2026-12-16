@@ -11,7 +11,7 @@ Give all files of a directory together: files that fit several trees then take t
 For each file: the base (basecmp.py: the file of the trees that fits best; a function that fits better elsewhere has that base),
 then every place where a function or the text between the functions differs is replaced by the text of the base: all places of a
 function together, then one after the other. Each variant is compiled by the rules of the Makefile in a copy of src/cmd; when all
-objects made from the file are byte-identical the base stays. Places inside of #ifdef SHIPPED are left alone, so is the SCCS line.
+objects made from the file are byte-identical and there is no new warning the base stays. Places inside of #ifdef SHIPPED are left alone, so is the SCCS line.
 Then comments and layout of the base (basecmp.py merge), checked by the objects again.
 Output: per file the base, the places put back, and the places left, which have to be read: RECON_TMP/basetry/report/FILE.json.
 """
@@ -168,6 +168,13 @@ class Box:
                 return None, log[-300:]
         return res, ''
 
+    def build(self, d, objs):
+        """make(); self.warned: how many warnings there were"""
+        del LOG[:]
+        res = self.make(d, objs)
+        self.warned = len(re.findall(r'(?i)warning|illegal|undeclared|required', ''.join(LOG)))
+        return res
+
     def make(self, d, objs):
         """the bytes of the objects, and the names in those `make shipped` builds; None when they do not compile"""
         if d.startswith(os.path.join(self.src, 'lib')):
@@ -201,12 +208,17 @@ class Box:
         return res, ''
 
 
+LOG = []        # what the compilers said since the last Box.build
+
+
 def sh(cmd, d, env, limit=30):
     """(status, output); a broken source can send the old cparse into an endless loop: it is killed after the limit"""
     p = subprocess.Popen(cmd, shell=True, cwd=d, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          encoding='latin1', start_new_session=True)
     try:
-        return (lambda out: (p.returncode, out))(p.communicate(timeout=limit)[0])
+        out = p.communicate(timeout=limit)[0]
+        LOG.append(out)
+        return p.returncode, out
     except subprocess.TimeoutExpired:
         os.killpg(p.pid, signal.SIGKILL)
         p.communicate()
@@ -345,7 +357,7 @@ def work(f, box, dry):
             if n < len(raw):
                 t += out[n] if not any(a <= n < z for a, z in change.get('cut', ())) else []
         wr(place, text(t))
-        return box.make(d, objs)
+        return box.build(d, objs)
 
     for fn, tk in src.items():
         r = near[fn]
@@ -404,11 +416,12 @@ def work(f, box, dry):
             continue
         if orig is None:
             wr(place, text([x for n in range(len(raw)) for x in out[n]]))
-            orig, err = box.make(d, objs)
+            orig, err = box.build(d, objs)
             if orig is None:
                 rep['error'] = err
                 return rep
             box.orig = orig
+            warned = box.warned
             rep['shipped'] = sorted(box.first) if isinstance(box.first, set) else box.first
 
         def lines(ch):
@@ -425,6 +438,9 @@ def work(f, box, dry):
                 m = n
                 while m in gone:
                     m += 1
+                if m < len(raw) and out[m] and '/*' in out[n][0][2] and '/*' not in out[m][0][2]:
+                    out[m] = [out[m][0][:2] + (out[n][0][2],)] + out[m][1:]         # a comment in front of what goes stays
+                    continue
                 if m < len(raw) and out[m] and m not in ch and not out[m][0][2] and out[n][0][2].strip(' ') == '':
                     out[m] = [out[m][0][:2] + (out[n][0][2],)] + out[m][1:]         # the blank in front of a cast
                 if m < len(raw) and out[m] and m not in ch and out[m][0][0][0] != '#' and '\n' in out[n][0][2] and '\n' not in out[m][0][2]:
@@ -440,6 +456,10 @@ def work(f, box, dry):
                 ch.setdefault(h['pos'], [])
                 ch[h['pos']] = ch[h['pos']] + h['new']
             got, err = variant(ch)
+            if got == orig and box.warned > warned:       # the type differs here (unsigned char *_ptr, a pointer of 32 bit): the cast or the declaration is needed
+                for h in hs:
+                    h['res'] = 'warning'
+                return False
             if got == orig:
                 lines(ch)
                 for a, z in ch.pop('cut'):
@@ -479,7 +499,7 @@ def work(f, box, dry):
     t = text([x for n in range(len(raw)) for x in out[n]])
     if orig is None:
         wr(place, t)
-        orig, err = box.make(d, objs)
+        orig, err = box.build(d, objs)
     size = sum(len(x) for x in src.values())
     if base and orig is not None and not NOMERGE and nearest(f)[1].get(base, size) <= .25 * size:        # in a file changed more than that a comment of the base can be wrong
         bp = os.path.join(ROOT[base[0]], base[1])
@@ -494,7 +514,7 @@ def work(f, box, dry):
                 rep['comments'] = r.stderr.decode('latin1')
                 t = m
     wr(place, t)
-    got, err = box.make(d, objs)
+    got, err = box.build(d, objs)
     if got is None or got != orig:
         rep['error'] = 'the result differs: ' + err
         wr(place, rd(os.path.join(paths.REPO, f)))

@@ -82,7 +82,7 @@ char	*devtolin();
 long	convtime();
 uid_t	namtouid();
 char	*uidtonam();
-struct group *getgrname(),*grp_ptr;
+struct group *getgrnam(),*grp_ptr;
 dev_t	lintodev();
 struct	tm *localtime();
 long	tmsecs();

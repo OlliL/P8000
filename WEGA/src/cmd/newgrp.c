@@ -10,7 +10,7 @@ static char sccsid[] = "@[$]newgrp.c\t2.1  09/22/83 11:07:33 - 87wega3.2";
 #include <grp.h>
 #include <pwd.h>
 
-struct	group	*getgrnam(), *grp;
+struct	group	*getgrnam(), *getgrgid(), *grp;
 struct	passwd	*getpwuid(), *pwd;
 char	*getpass(), *crypt();
 

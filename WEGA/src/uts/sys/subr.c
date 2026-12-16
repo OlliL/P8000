@@ -40,11 +40,10 @@ bmap(ip, bn, rwflg)
 register struct inode *ip;
 daddr_t bn;
 {
-	register int i;
+	register i;
 	register struct buf *bp;
 	struct buf *nbp;
-	register int j;
-	int sh;
+	register int j, sh;
 	daddr_t nb, *bap;
 	dev_t dev;
 
@@ -155,7 +154,7 @@ register char c;
 		*u.u_base.l = c;
 	} else {
 		if(!u.u_segflg || u.u_segmented) {
-			if(subyte(u.u_base.l,c)) {
+			if(subyte(u.u_base,c)) {
 				u.u_error = EFAULT;
 				return(-1);
 			}

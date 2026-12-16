@@ -196,6 +196,7 @@ doexec()
 }
 
 BKPTR	scanbkpt(adr, runmode)
+ADDR	*adr;
 {
 	REG BKPTR	bkptr;
 

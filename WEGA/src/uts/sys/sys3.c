@@ -226,13 +226,11 @@ smount()
 	ip = namei(uchar, 0);
 	if(ip == NULL)
 		return;
-	if (ip->i_count != 1)
-		goto out;
-	if ((ip->i_mode&0x2000) != 0)
+	if (ip->i_count != 1 ||(ip->i_mode&(IFBLK&IFCHR)) != 0)
 		goto out;
 	smp = NULL;
 	for(mp = &mount[0]; mp < &mount[Nmount]; mp++) {
-		if(mp->m_bufp) {
+		if(mp->m_bufp != NULL) {
 			if(dev == mp->m_dev)
 				goto out;
 		} else
@@ -288,7 +286,7 @@ sumount()
 	xumount(dev);	/* remove unused sticky files from text table */
 	update();
 	for(mp = &mount[0]; mp < &mount[Nmount]; mp++)
-		if(mp->m_bufp && dev == mp->m_dev)
+		if(mp->m_bufp != NULL && dev == mp->m_dev)
 			goto found;
 	u.u_error = EINVAL;
 	return;
