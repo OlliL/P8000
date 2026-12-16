@@ -3639,3 +3639,15 @@ byte-identical (scratch and tree).
 - The form of the base by all 15 drivers first: dd is exact by ccv1j without its label (ccv1r before); spell s by the new rule of OLD_D3K2; rm main needed nothing. write.c has the order of V7, not of System III.
 - OLD_D19P behind a subscript, first for every one: popt memreg differs; only for the value of a pointer (NAME, UNARY MUL, REG): 429 compiles equal. OLD_D88: 488 equal.
 - A label without a goto taken out of zmenu changed no code and broke the binary: zmenu is not stripped and its label symbols are numbered. Equal .s with the labels masked is not enough for zmenu, bd, bcmp.
+
+## 2026-12-16: step 2 of 171, the first small programs: no rule of the compiler needed
+
+- lp, lp_ban: the whole of backend.c (2.5) and chrtab.c by ccv0 without the label `top:`; ccv0p, the driver until today, differs in main. An earlier measurement had ccv0 differ in the index of
+  chrtab and the form of the total: no longer so with today's v0.
+- LOAD puthex, upkeep change, bcheck check: plain forms (ODD_FORMS.md, "Step 2").
+- SEND substr, getn (v0): the original compares the parameter in its frame home (`cp 2(r15),#2`) in the first statement, ours with a plain `if` the register. No driver does it, 24 plain forms tried.
+  Counter-witnesses at the same place, all with the register: wc main (`cp r7,#1`), m4 doerrp, eqn bshiftb. Two witnesses of one file: no switch, the label stays.
+- upkeep readc (`& 0377777L`), bcheck tstbit (`& ~0xfff8`): 11 and 12 spellings, only other forms of the same mask fit.
+- LOAD cksum, dsum: the unused locals stay; ccvm with two symbols in front gives dsum without one, not cksum, and the stamp is of 11/83 (cc).
+- A comparison of .s files must keep the targets of the jumps (the place of the label in its function), not mask them: a first form of upkeep change with `i = 0` at the top of the loop had equal
+  instructions, but `continue` then cleared i (one byte in the binary, checkall -b); it would never have printed "huh ?".

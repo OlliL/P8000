@@ -42,7 +42,7 @@ where the same version has counter-examples or none.
 
 Symptom: S-REG-RELOAD. Where: 2. Status: step 1 solved (2026-12-16): `OLD_D3SL`, `OLD_D3KR`, the return of a call in `OLD_D3K2`, and the wrong driver (apropos, whatis, getNAME, ex2.13preserve are of
 ccv0p, mkstr of ccv0).
-Step 2, still with the label: lp main (v0p, `top:`), comm.d SEND (v0, two `l:`), LOAD puthex, ld chk_ranlib (v1), quot main (vm). Try the other drivers of the time first.
+Step 2, still with the label: comm.d SEND (v0, two `l:`, no plain form found), ld chk_ranlib (v1), quot main (vm). Try the other drivers of the time first.
 
 ## G-CONST-FOLD  a cast that keeps a constant from being folded
 
@@ -56,8 +56,8 @@ Symptoms: S-LOOP-LAYOUT, S-POPT-MOVE, S-SWITCH, S-IF-LAYOUT. Status: step 1 solv
 Solved, all by a plain form found by script over the natural spellings: make lookarch, cparse defid, codgen cbranch (the form of the base), csh main, donice, execute, ls and csh
 _doprnt. What was taken for proven by "the plain forms do not give it" was a handful of forms tried by hand.
 Step 2, to be done the same way:
-- no base looked for yet: ttyconfig lookup (vm); dqueuer main, dispatch (vq); upkeep change (v0p: `goto start; do ... start: ... while`, "loop not entered at top");
-  chkout nextcmd, keyword (v0); zmprint phelp (v0); man manual; str chktype; bcheck check (`if (0) { nofile: ... }`: the same by ccv1 and ccv1p)
+- no base looked for yet: ttyconfig lookup (vm); dqueuer main, dispatch (vq);
+  chkout nextcmd, keyword (v0); zmprint phelp (v0); man manual; str chktype
 - codgen setbin, argscan, match, optim, cparse optim, oalloc (v0p); cas yylex, jpr (exact with `OLD_D49`, `OLD_D50`, `OLD_D51` and still odd); gopt clropt, chkcalls (vc) and more of gopt
 Known:
 - The forms to vary: for, while, for (;;), do; the step in the head or in each arm (`if (c) { ...; i++; } else i++;`); `;` or `continue;` as the empty body; a compare and its
@@ -123,3 +123,11 @@ easily the sum of some locals.
 - Step 2, not compared with the register locals: passwd main, dfilter main, LOAD cksum, dsum, codgen p2init, eread, cbgen. ld index16 (v1) has no register local: it is
   none of this group.
 
+## Step 2: solved without a new rule
+
+| Function | Odd form | Plain form |
+|---|---|---|
+| lp, lp_ban main | label `top:` | none needed: the driver is ccv0, not ccv0p |
+| upkeep change | goto into a do loop | `for (;;)` with the test and the return inside, `i = 0` in front and at the end |
+| bcheck check | `if (0)` around the error exits | the exits written out, one `goto bad` |
+| LOAD puthex | label `l:` | `if (digits == 0) return;` |

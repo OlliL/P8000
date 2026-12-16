@@ -205,6 +205,9 @@ function).
      sure ones, and 370 functions have no entry at all. In a function with a base only what the base has not. First run: 5843 functions, 325 found, 59 with a sure sign.
    - [ ] 2.2 Program by program, the small ones first, then ld and sld, the libraries, the kernel, last popt, codgen and cparse. For each function:
      the plain file with every driver of the time first; then the natural spellings by script; a rule of the compiler only with several witnesses.
+     - [x] backend, comm.d, bcheck, dfilter, upkeep, objdu (2026-12-16): four solved by a plain form or the right driver (`host/ODD_FORMS.md`, "Step 2"); SEND substr and getn keep their label.
+     - [ ] whois find, update (the vm words); the other small programs.
+     - Compare .s files with the targets of the jumps; the finished program decides.
    - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
    - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.
    - A new kind of odd form found on the way goes into `oddscan.py`.

@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| puthex | 0x0042 | the name a guess; `l:` (an unreferenced label) inside `if (digits)` keeps base in its frame home (div rr2,0(r15), ld r5,0(r15)); the test of digits uses r6 |
+| puthex | 0x0042 | the name a guess; `if (digits == 0) return;` in front: its label keeps base in the frame home (div rr2,0(r15), ld r5,0(r15)); inside `if (digits) { ... }` it stays in r5 |
 | rdword | 0x009e | the name a guess; never called (dead code); `register int fd` saves r14 and passes r7 on |
 | error | 0x00ba | the name a guess |
 | getack | 0x00e6 | the name a guess |

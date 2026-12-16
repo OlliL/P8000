@@ -13,4 +13,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | the offsets are assigned in the arguments of dump (r4, r5: dump(fp, n, off1 = ... ? ... : 0)); the Text+Data branch first (magic != ... && ...); popt merges the equal tails of the branches; quirks: the rest of the header is read behind the magic but swapped from the start of hdr, the segment table goes to (end + 1) & ~1 with the contents of end (address 0), the relocation pass takes off1, off2 of the last segment |
-| dump | 0x05d6 | names set by if/else (stored from each branch); printf("  %04x", w & 0177777) loads w before the format |
+| dump | 0x05d6 | names set by if/else (stored from each branch); printf("  %04x", w & 0xffff): the mask loads w before the format, plain w or a cast does not |

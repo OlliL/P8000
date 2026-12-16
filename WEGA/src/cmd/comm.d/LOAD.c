@@ -31,11 +31,11 @@ int digits, base;
 {
 	register int d;
 
-	if (digits) {
-l:		puthex(n / base, --digits, base);
-		d = n % base;
-		line[lcnt++] = (d < 10 ? '0' : 'A' - 10) + d;
-	}
+	if (digits == 0)
+		return;
+	puthex(n / base, --digits, base);
+	d = n % base;
+	line[lcnt++] = (d < 10 ? '0' : 'A' - 10) + d;
 }
 
 rdword(fd)

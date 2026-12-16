@@ -1,8 +1,8 @@
 # backend: the backends of the spooler (backend(M)): /usr/lib/lp, lp_ban, lp_nf, text and text_nf, all from backend.c
 # (each version compiled from a copy NAME.c, so that a parallel make does not mix the objects; no source known: written from the binaries; the banner, bsopt, pr1 and pr2 of V7addenda lpr/lpd.c, chrtab.c that
 # of V7addenda lpr with the WEGA sccsid). One source for five versions of the original backend.c, chosen by -D:
-#   lp       2.5 11/22/82, ccv0p, libc-v17, chrtab.c          (byte-identical)
-#   lp_ban   2.5 11/22/82 -DBANNER, ccv0p, libc-v17, chrtab.c (byte-identical)
+#   lp       2.5 11/22/82, ccv0,  libc-v17, chrtab.c          (byte-identical)
+#   lp_ban   2.5 11/22/82 -DBANNER, ccv0,  libc-v17, chrtab.c (byte-identical)
 #   lp_nf    2.6 01/24/83 -DNF, ccv1, libc-v4, chrtab.c -DNF (byte-identical)
 #   text     2.7 03/23/83 -DTEXT, ccv1, libc-v9 (byte-identical)
 #   text_nf  2.7 05/31/83 -DTEXT -DNF, ccv1, libc-v9 (byte-identical)
@@ -10,7 +10,7 @@
 #   make                       build the five programs here
 #   make install PREFIX=dir    install them to dir/usr/lib (stripped, mode 751)
 
-CCV0P = ccv0p
+CCV0 = ccv0
 CCV1 = ccv1
 CAS = cas
 LD = ld
@@ -45,10 +45,10 @@ text_nf: crt0-text_nf.o text_nf.o $(LIBC_V9)
 	$(LD) -i -e start -o $@ crt0-text_nf.o text_nf.o $(LIBC_V9)
 
 lp.o: backend.c
-	cp backend.c lp.c ; $(CCV0P) $(CFLAGS) $(OLDV7) -c lp.c ; rm -f lp.c
+	cp backend.c lp.c ; $(CCV0) $(CFLAGS) $(OLDV7) -c lp.c ; rm -f lp.c
 
 lp_ban.o: backend.c
-	cp backend.c lp_ban.c ; $(CCV0P) $(CFLAGS) $(OLDV7) -DBANNER -c lp_ban.c ; rm -f lp_ban.c
+	cp backend.c lp_ban.c ; $(CCV0) $(CFLAGS) $(OLDV7) -DBANNER -c lp_ban.c ; rm -f lp_ban.c
 
 lp_nf.o: backend.c
 	cp backend.c lp_nf.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DNF -c lp_nf.c ; rm -f lp_nf.c
@@ -60,7 +60,7 @@ text_nf.o: backend.c
 	cp backend.c text_nf.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DTEXT -DNF -c text_nf.c ; rm -f text_nf.c
 
 chrtab.o: chrtab.c
-	$(CCV0P) $(CFLAGS) -c chrtab.c
+	$(CCV0) $(CFLAGS) -c chrtab.c
 
 chrtab_nf.o: chrtab.c
 	cp chrtab.c chrtab_nf.c ; $(CCV1) $(CFLAGS) -DNF -c chrtab_nf.c ; rm -f chrtab_nf.c

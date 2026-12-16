@@ -49,7 +49,7 @@
     "0x0000",
     "main"
    ],
-   "note": "`register char *p` declared behind mode, n, status (v1 OLD_D1 gives a register variable a frame word at its declaration: in front it pushed the autos by 2); the lock of lkopenlock goes into status, not n (status at 6 in the original; 2026-12-08).",
+   "note": "`register char *p` declared behind mode, n, status (v1 OLD_D1 gives a register variable a frame word at its declaration: in front it pushed the autos by 2); the lock of lkopenlock goes into status, not n (status at 6 in the original; 2026-12-08). The error exits are written out, popt merges them; only the last one has the label `bad` (2026-12-16; before, all of them in an `if (0) { nofile: ... }`).",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-FRAME-ORDER"

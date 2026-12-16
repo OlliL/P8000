@@ -68,7 +68,7 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | no crt0 stamp (Zilog), sources 11/81, 12/81 | packed | plz, uimage, as (dsasov.c) | v0z |
 | no crt0 stamp, sources 07/82 | packed | chmod, dc, file, kill, mkdir, cron, bc, ranlib, makekey, whereis (30 programs) | v0 (D1 tight) |
 | 10/28/82 .. 11/01/82 (crt0 3.1) | packed | edit (ex), cat, mkstr | edit: v0a; cat, mkstr: v0 |
-| 11/22/82 | packed | lp, lp_ban | v0p |
+| 11/22/82 | packed | lp, lp_ban | v0 |
 | 11/24/82 | packed | shut | v1 (its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, kept as .s; scanf, ungetc, tolower, endopen 0_6: v1r) |
 | 12/06/82 | packed | dd | v1r |
 | 01/04/83 .. 01/07/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1, acctprc2, write, rmdir, accton | v1j |
@@ -540,7 +540,7 @@ All in codgen.
 - v0, v0a, v0z, v0p, vc `OLD_D3SL` (rddata, d12kcopy, main): the label of a static local (`Ln:` in the data of the function, not `Ln: ` of a
   double constant) counts as a label no jump has named: at the start of the body every parameter is forgotten and comes from its frame
   home. Witnesses with the source of the base: col emit, crpost and upost get, m4 lookup, eqn and neqn setfile, troff mesg, findr, hseg,
-  setfield (v0), cpp subst (v0p); without one: vls readdir, makename, vnews print_item (v0), codgen rwprint, readmems, lp sitefile (v0p). Not
+  setfield (v0), cpp subst (v0p); without one: vls readdir, makename, vnews print_item (v0), codgen rwprint, readmems, lp sitefile (v0). Not
   settled: a static in an inner block (here: forgotten at the start of the function too; no witness). In v0a, v0z and vc no function shows it.
   popt findbyte, findword, findlong, regprefix (v0p) keep their parameter: their patterns are static in front of the function (no base).
 - v0 (not v0p, `OLD_D3KC` sets the v0p side): a parameter wanted in its own register (also as the address of a load into it, also the REG that an indirection of a parameter has become: `ldb rl7,@r7`, spell skipv) is taken as it is, no copy (`ld r7,4(r7)`,
@@ -1016,7 +1016,7 @@ quirks). The optim of the portable compiler in the Plexus sources has neither.
   `ld r3,#K; sub r3,#K`, which popt writes `sub r3,r3`. With the offset on the right of the long addend (`off + (long)OFF(s, m)`) the argument is built in its
   pair at once (`ld r5,r3; exts rr4; addl rr4,off`); `(long)OFF + off` builds it in another pair and moves it. dqueuer dispatch, backmgr, summary, setstat
   (nq, xq, lpr too; vq; no source form replaces it, about 190 measured, OLDCC_LOG.md 2026-12-01).
-- `(x+a)-(x+b)` stays in v0p and v1: lp, lp_ban (v0p), lp_nf, text, text_nf (v1) main `ld r4,#%3C; sub r4,#%24`.
+- `(x+a)-(x+b)` stays in v0 and v1: lp, lp_ban (v0), lp_nf, text, text_nf (v1) main `ld r4,#%3C; sub r4,#%24`.
 vk and vl: not measured. Until 2026-12-16 the part of vq was a switch of its own, OLD_D68.
 
 ### D66 The base register of a structure copy

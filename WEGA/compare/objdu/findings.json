@@ -58,7 +58,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "names set by if/else (stored from each branch); printf(\"  %04x\", w & 0177777) loads w before the format",
+   "note": "names set by if/else (stored from each branch); printf(\"  %04x\", w & 0xffff): the mask loads w before the format, plain w or a cast does not",
    "symptoms": [
     "S-EXPR-ORDER"
    ]

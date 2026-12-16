@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0p",
+ "compiler": "ccv0",
  "binary": "/usr/lib/lp_ban",
  "functions": {
   "f0000": {
@@ -35,11 +35,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "An unreferenced label `top:` in front of the first statement (odd form, under #ifdef V25): ccv0p forgets the parameters there (OLD_D3K) and loads argv from its frame home as the original does; without it ours takes the register (3 attempts of plain forms first).",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
-   ]
+   "note": "Plain with ccv0; the label `top:` that was here until 2026-12-16 made up for the wrong driver (ccv0p)."
   },
   "setopt": {
    "file": "backend.c",

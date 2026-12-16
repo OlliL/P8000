@@ -231,7 +231,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "The loop as `goto start; do { ... start: i = 0; } while (!feof(stdin)); cfree(ans); return;` (cc warns \"loop not entered at top\"): with `while` the return jump of the DELETE test stands in front of the loop head and popt moves the head behind case 0; without the explicit return the block of the loop end has no end jump and stays at the end. Found by trace of popt (codemove, loop inversion); tried before: the case orders, if/else chains in the cases, the early tests as if/else.",
+   "note": "`i = 0; for (;;) { if (feof(stdin)) { cfree(ans); return; } ... i = 0; }`: the return inside gives the place of the loop end; with `while`, `for (...)` or a break popt moves the loop head. `continue` (an unknown field) passes by the `i = 0` at the end: i stays negative and \"huh ? what's that again ?\" is printed. Until 2026-12-16 a goto into a do loop.",
    "symptoms": [
     "S-LOOP-LAYOUT",
     "S-POPT-MOVE"

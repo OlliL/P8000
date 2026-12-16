@@ -189,7 +189,7 @@ unsigned size, addr;
 		}
 		if (swap_flg)
 			swab(&w, &w, 2);
-		printf("  %04x", w & 0177777);
+		printf("  %04x", w & 0xffff);
 		if (rmode == 1) {
 			if ((w >> 3 & 1) == 1) {
 				printf(" ext ref,");

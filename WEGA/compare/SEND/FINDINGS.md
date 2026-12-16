@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| substr | 0x0042 | the name a guess; `l:` (unreferenced label) in front of `if (n > 2)` keeps n in its frame home (cp 2(r15)) |
+| substr | 0x0042 | the name a guess; `l:` (unreferenced label) in front of `if (n > 2)` keeps n in its frame home (cp 2(r15)). No driver gives it without the label and no plain form of 24 (`do { ... } while (0)` and `for (;;) { ... break; }` do); wc main, m4 doerrp compare the register at the same place (2026-12-16) |
 | htoi | 0x0088 | the name a guess |
 | getn | 0x00ea | the name a guess; `l:` (unreferenced label) in front of `if (n > 4)` keeps n in its frame home (cp 0(r15)) |
 | chksum | 0x0148 | the name a guess |

@@ -34,10 +34,9 @@
     "0x0042",
     "0x025e"
    ],
-   "note": "the name a guess; `l:` (an unreferenced label) inside `if (digits)` keeps base in its frame home (div rr2,0(r15), ld r5,0(r15)); the test of digits uses r6",
+   "note": "the name a guess; `if (digits == 0) return;` in front: its label keeps base in the frame home (div rr2,0(r15), ld r5,0(r15)); inside `if (digits) { ... }` it stays in r5",
    "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
+    "S-REG-RELOAD"
    ]
   },
   "rdword": {

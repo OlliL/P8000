@@ -522,8 +522,8 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/llib-lm` | text | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-port` | text | `src/cmd/lint` | exact | - | - |
 | `usr/lib/llib-port.ln` | data | `src/cmd/lint` | exact | - | - |
-| `usr/lib/lp` | binary E711 | `src/cmd/backend` | exact | ccv0p | libc-v17.a |
-| `usr/lib/lp_ban` | binary E711 | `src/cmd/backend` | exact | ccv0p | libc-v17.a |
+| `usr/lib/lp` | binary E711 | `src/cmd/backend` | exact | ccv0 | libc-v17.a |
+| `usr/lib/lp_ban` | binary E711 | `src/cmd/backend` | exact | ccv0 | libc-v17.a |
 | `usr/lib/lp_nf` | binary E711 | `src/cmd/backend` | exact | ccv1 | libc-v4.a |
 | `usr/lib/macros/mmn` | text | `src/cmd/text/macros.d` | exact | - | - |
 | `usr/lib/macros/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |

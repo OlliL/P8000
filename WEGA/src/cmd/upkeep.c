@@ -658,8 +658,12 @@ char *name;
 		printf("%s was marked DELETE\n", name);
 		return;
 	}
-	goto start;
-	do {
+	i = 0;
+	for (;;) {
+		if (feof(stdin)) {
+			cfree(ans);
+			return;
+		}
 		if (i < 0)
 			printf("huh ? what's that again ?\n");
 		pentry(ep, name);
@@ -725,11 +729,8 @@ char *name;
 			printf("pray and try again\n");
 		}
 		cfree(ans);
-start:
 		i = 0;
-	} while (!feof(stdin));
-	cfree(ans);
-	return;
+	}
 }
 
 correct(name)

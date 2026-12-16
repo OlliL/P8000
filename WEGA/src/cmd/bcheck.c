@@ -114,19 +114,14 @@ char *name;
 	if (stcmpr(p, ".dat") == 0 || stcmpr(p, ".idx") == 0)
 		*p = '\0';
 	if ((n = allocopen()) < 0)
-		goto ret;
-	if (0) {
-nofile:
-		bcerr("cannot open C-ISAM file");
-out:
-		freeopen(openp);
-ret:
 		return (-1);
-	}
 	mode = nflag ? ISINPUT : ISINOUT;
 	openp->o_mode = mode + ISEXCLLOCK;
-	if ((filep = openp->o_filep = allocfile(name, mode)) == 0)
-		goto nofile;
+	if ((filep = openp->o_filep = allocfile(name, mode)) == 0) {
+		bcerr("cannot open C-ISAM file");
+		freeopen(openp);
+		return (-1);
+	}
 	if (lksemaphore(1) == -1)
 		goto bad;
 	status = lkopenlock(ISEXCLLOCK);
@@ -138,7 +133,8 @@ ret:
 		lkopenlock(0);
 bad:
 		cisamerr();
-		goto out;
+		freeopen(openp);
+		return (-1);
 	}
 	dictp = filep->f_dictbp->bf_buf;
 	if (chkdict())

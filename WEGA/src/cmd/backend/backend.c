@@ -63,9 +63,6 @@ char **argv;
 	struct stat st;
 	struct Dstat dummy;
 
-#ifdef V25
-top:
-#endif
 	progname = *argv++;
 	while (--argc) {
 		if (n = setopt(*argv, argc == 1 ? 0 : argv[1])) {
