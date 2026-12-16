@@ -35,6 +35,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
    ]
   },
   "check": {
@@ -69,6 +75,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a longer buffer"
+    }
    ]
   },
   "getarg": {
@@ -87,7 +99,13 @@
    "size_orig": 6,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   }
  }
 }

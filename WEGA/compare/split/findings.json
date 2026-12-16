@@ -39,7 +39,13 @@
    "symptoms": [
     "S-DATA-BSS"
    ],
-   "note": "WEGA's split, written from the binary on System III split.c: -c counts characters (default 10000) instead of lines (1000), the count is a long built from the digits of the options, \"split: Bad key character %c\" (printf, stdout) for another letter, the output names stop at zz (fopen \"a\" from there on). ccv0, oldv7, $(PLZ) for the bss. Quirks (KNOWLEDGE.md): the test of *p == '\\0' inside while(*p) is dead, so a lone - no longer means the standard input; the digits of several options are joined"
+   "note": "WEGA's split, written from the binary on System III split.c: -c counts characters (default 10000) instead of lines (1000), the count is a long built from the digits of the options, \"split: Bad key character %c\" (printf, stdout) for another letter, the output names stop at zz (fopen \"a\" from there on). ccv0, oldv7, $(PLZ) for the bss. Quirks (KNOWLEDGE.md): the test of *p == '\\0' inside while(*p) is dead, so a lone - no longer means the standard input; the digits of several options are joined",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-c, the limit of zz"
+    }
+   ]
   }
  }
 }

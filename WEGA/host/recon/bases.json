@@ -1,0 +1,728 @@
+{
+ "src/cmd/apropos.c": {
+  "base": "2BSD src/apropos.c"
+ },
+ "src/cmd/ar.c": {
+  "base": "V7 usr/src/cmd/ar.c"
+ },
+ "src/cmd/at.c": {
+  "base": "V7 usr/src/cmd/at.c"
+ },
+ "src/cmd/atrun.c": {
+  "base": "V7 usr/src/cmd/atrun.c"
+ },
+ "src/cmd/banner.c": {
+  "base": "sys3 usr/src/cmd/banner.c"
+ },
+ "src/cmd/bcheck.c": {
+  "base": null
+ },
+ "src/cmd/bcmp.c": {
+  "base": null
+ },
+ "src/cmd/bd.c": {
+  "base": null
+ },
+ "src/cmd/cal.c": {
+  "base": "sys3 usr/src/cmd/cal.c"
+ },
+ "src/cmd/calprog.c": {
+  "base": "sys3 usr/src/cmd/calprog.c"
+ },
+ "src/cmd/cat.c": {
+  "base": "sys3 usr/src/cmd/cat.c"
+ },
+ "src/cmd/cb.c": {
+  "base": "sys3 usr/src/cmd/cb.c"
+ },
+ "src/cmd/checkcw.c": {
+  "base": "sys3 usr/src/cmd/checkcw.c"
+ },
+ "src/cmd/checkeq.c": {
+  "base": "sys3 usr/src/cmd/checkeq.c"
+ },
+ "src/cmd/chgrp.c": {
+  "base": "V7 usr/src/cmd/chgrp.c"
+ },
+ "src/cmd/chmod.c": {
+  "base": "sys3 usr/src/cmd/chmod.c"
+ },
+ "src/cmd/chmog.c": {
+  "base": null
+ },
+ "src/cmd/chown.c": {
+  "base": "V7 usr/src/cmd/chown.c"
+ },
+ "src/cmd/chroot.c": {
+  "base": "sys3 usr/src/cmd/chroot.c"
+ },
+ "src/cmd/clist.c": {
+  "base": null
+ },
+ "src/cmd/clri.c": {
+  "base": "sys3 usr/src/cmd/clri.c"
+ },
+ "src/cmd/cmp.c": {
+  "base": "sys3 usr/src/cmd/cmp.c"
+ },
+ "src/cmd/code.c": {
+  "base": null
+ },
+ "src/cmd/col.c": {
+  "base": "sys3 usr/src/cmd/col.c"
+ },
+ "src/cmd/comm.c": {
+  "base": "sys3 usr/src/cmd/comm.c"
+ },
+ "src/cmd/cpio.c": {
+  "base": "sys3 usr/src/cmd/cpio.c"
+ },
+ "src/cmd/cron.c": {
+  "base": "sys3 usr/src/cmd/cron.c"
+ },
+ "src/cmd/crypt.c": {
+  "base": "sys3 usr/src/cmd/crypt.c"
+ },
+ "src/cmd/csh/alloc.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/alloc.c"
+ },
+ "src/cmd/csh/getpwent.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/getpwent.c"
+ },
+ "src/cmd/csh/getpwnam.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/getpwnam.c"
+ },
+ "src/cmd/csh/getpwuid.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/getpwuid.c"
+ },
+ "src/cmd/csh/printf.c": {
+  "base": null
+ },
+ "src/cmd/csh/sh.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.c"
+ },
+ "src/cmd/csh/sh.dol.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.dol.c"
+ },
+ "src/cmd/csh/sh.err.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.err.c"
+ },
+ "src/cmd/csh/sh.exec.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.exec.c"
+ },
+ "src/cmd/csh/sh.exp.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.exp.c"
+ },
+ "src/cmd/csh/sh.func.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.func.c",
+  "other": {
+   "dounsetenv": "4BSD usr/src/cmd/csh/sh.func.c",
+   "unsetenv": "4BSD usr/src/cmd/csh/sh.func.c"
+  },
+  "none": [
+   "doesc"
+  ]
+ },
+ "src/cmd/csh/sh.glob.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.glob.c"
+ },
+ "src/cmd/csh/sh.hist.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.hist.c"
+ },
+ "src/cmd/csh/sh.init.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.init.c"
+ },
+ "src/cmd/csh/sh.lex.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.lex.c"
+ },
+ "src/cmd/csh/sh.misc.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.misc.c"
+ },
+ "src/cmd/csh/sh.parse.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.parse.c"
+ },
+ "src/cmd/csh/sh.print.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.print.c"
+ },
+ "src/cmd/csh/sh.sem.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.sem.c"
+ },
+ "src/cmd/csh/sh.set.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.set.c"
+ },
+ "src/cmd/csh/sh.wait.c": {
+  "base": "2.9BSD usr/src/ucb/oldcsh/sh.wait.c"
+ },
+ "src/cmd/csplit.c": {
+  "base": "sys3 usr/src/cmd/csplit.c"
+ },
+ "src/cmd/ct.c": {
+  "base": "sys3 usr/src/cmd/ct.c"
+ },
+ "src/cmd/cu.c": {
+  "base": "sys3 usr/src/cmd/cu.c"
+ },
+ "src/cmd/cut.c": {
+  "base": "sys3 usr/src/cmd/cut.c"
+ },
+ "src/cmd/cw.c": {
+  "base": "sys3 usr/src/cmd/cw.c"
+ },
+ "src/cmd/date.c": {
+  "base": "sys3 usr/src/cmd/date.c"
+ },
+ "src/cmd/datem.c": {
+  "base": null
+ },
+ "src/cmd/daytime.c": {
+  "base": "2BSD src/daytime.c"
+ },
+ "src/cmd/dcheck.c": {
+  "base": "V7 usr/src/cmd/dcheck.c"
+ },
+ "src/cmd/dd.c": {
+  "base": "sys3 usr/src/cmd/dd.c",
+  "none": [
+   "chkres"
+  ]
+ },
+ "src/cmd/deroff.c": {
+  "base": "sys3 usr/src/cmd/deroff.c"
+ },
+ "src/cmd/devnm.c": {
+  "base": "sys3 usr/src/cmd/devnm.c"
+ },
+ "src/cmd/df.c": {
+  "base": "sys3 usr/src/cmd/df.c",
+  "none": [
+   "getnmount"
+  ]
+ },
+ "src/cmd/dfilter.c": {
+  "base": null
+ },
+ "src/cmd/diff.c": {
+  "base": "sys3 usr/src/cmd/diff.c"
+ },
+ "src/cmd/diff3prog.c": {
+  "base": "sys3 usr/src/cmd/diff3prog.c"
+ },
+ "src/cmd/diffh.c": {
+  "base": "sys3 usr/src/cmd/diffh.c"
+ },
+ "src/cmd/dog.c": {
+  "base": "2BSD src/cr3.c",
+  "other": {
+   "done": "3BSD usr/src/cmd/versatec/vsort.c"
+  },
+  "none": [
+   "ask",
+   "getnum",
+   "setup"
+  ]
+ },
+ "src/cmd/du.c": {
+  "base": "sys3 usr/src/cmd/du.c"
+ },
+ "src/cmd/echo.c": {
+  "base": "sys3 usr/src/cmd/echo.c"
+ },
+ "src/cmd/echo2.c": {
+  "base": "V7 usr/src/cmd/echo.c"
+ },
+ "src/cmd/env.c": {
+  "base": "sys3 usr/src/cmd/env.c"
+ },
+ "src/cmd/expand.c": {
+  "base": "2BSD src/expand.c"
+ },
+ "src/cmd/fgrep.c": {
+  "base": "sys3 usr/src/cmd/fgrep.c"
+ },
+ "src/cmd/file.c": {
+  "base": "V7 usr/src/cmd/file.c",
+  "none": [
+   "skipw",
+   "plzcom",
+   "refill"
+  ]
+ },
+ "src/cmd/find.c": {
+  "base": "sys3 usr/src/cmd/find.c"
+ },
+ "src/cmd/flow.c": {
+  "base": null
+ },
+ "src/cmd/fsck.c": {
+  "base": "V7M src/cmd/fsck.c",
+  "other": {
+   "dostate": "sys3 usr/src/cmd/fsck.c",
+   "dolncnt": "sys3 usr/src/cmd/fsck.c",
+   "(fsck.c)": "plexus cmd/fsck.c"
+  }
+ },
+ "src/cmd/fsdb.c": {
+  "base": "sys3 usr/src/cmd/fsdb.c"
+ },
+ "src/cmd/getNAME.c": {
+  "base": "2.9BSD usr/src/ucb/getNAME.c"
+ },
+ "src/cmd/getopt.c": {
+  "base": "sys3 usr/src/cmd/getopt.c"
+ },
+ "src/cmd/gets.c": {
+  "base": "2BSD src/gets.c"
+ },
+ "src/cmd/getty.c": {
+  "base": "sys3 usr/src/cmd/getty.c"
+ },
+ "src/cmd/gpasswd.c": {
+  "base": "V7 usr/src/cmd/passwd.c",
+  "none": [
+   "catlist",
+   "notify"
+  ]
+ },
+ "src/cmd/grep.c": {
+  "base": "sys3 usr/src/cmd/grep.c"
+ },
+ "src/cmd/grpck.c": {
+  "base": "sys3 usr/src/cmd/grpck.c"
+ },
+ "src/cmd/head.c": {
+  "base": "2BSD src/head.c"
+ },
+ "src/cmd/hyphen.c": {
+  "base": "sys3 usr/src/cmd/hyphen.c"
+ },
+ "src/cmd/icheck.c": {
+  "base": "V7 usr/src/cmd/icheck.c"
+ },
+ "src/cmd/id.c": {
+  "base": "sys3 usr/src/cmd/id.c"
+ },
+ "src/cmd/init.c": {
+  "base": "sys3 usr/src/cmd/init.c",
+  "none": [
+   "chst"
+  ]
+ },
+ "src/cmd/join.c": {
+  "base": "sys3 usr/src/cmd/join.c"
+ },
+ "src/cmd/kdb.c": {
+  "base": null
+ },
+ "src/cmd/kill.c": {
+  "base": "sys3 usr/src/cmd/kill.c"
+ },
+ "src/cmd/labelit.c": {
+  "base": "sys3 usr/src/cmd/labelit.c"
+ },
+ "src/cmd/line.c": {
+  "base": "sys3 usr/src/cmd/line.c"
+ },
+ "src/cmd/link.c": {
+  "base": "sys3 usr/src/cmd/link.c"
+ },
+ "src/cmd/login.c": {
+  "base": "sys3 usr/src/cmd/login.c",
+  "other": {
+   "catch": "V7 usr/src/cmd/login.c",
+   "showmotd": "V7 usr/src/cmd/login.c"
+  },
+  "none": [
+   "setenv",
+   "findenv",
+   "envcmp"
+  ]
+ },
+ "src/cmd/logname.c": {
+  "base": "sys3 usr/src/cmd/logname.c"
+ },
+ "src/cmd/look.c": {
+  "base": "V7 usr/src/cmd/look.c"
+ },
+ "src/cmd/ls.c": {
+  "base": "4BSD usr/src/cmd/ls/ucbls.c",
+  "other": {
+   "pputchar": "2BSD src/ls.c"
+  },
+  "none": [
+   "pdirectory",
+   "printf",
+   "_align",
+   "_doprnt",
+   "_atoip"
+  ]
+ },
+ "src/cmd/m4/m4.c": {
+  "base": "V7 usr/src/cmd/m4/m4.c"
+ },
+ "src/cmd/m4/m4y.y": {
+  "base": "V7 usr/src/cmd/m4/m4y.y"
+ },
+ "src/cmd/mail.c": {
+  "base": "sys3 usr/src/cmd/mail.c"
+ },
+ "src/cmd/makekey.c": {
+  "base": "sys3 usr/src/cmd/makekey.c"
+ },
+ "src/cmd/man.c": {
+  "base": null
+ },
+ "src/cmd/mesg.c": {
+  "base": "sys3 usr/src/cmd/mesg.c"
+ },
+ "src/cmd/mkdir.c": {
+  "base": "sys3 usr/src/cmd/mkdir.c"
+ },
+ "src/cmd/mkfs.c": {
+  "base": "V7 usr/src/cmd/mkfs.c"
+ },
+ "src/cmd/mknod.c": {
+  "base": "sys3 usr/src/cmd/mknod.c"
+ },
+ "src/cmd/mkstr.c": {
+  "base": "2BSD src/mkstr.c"
+ },
+ "src/cmd/mount.c": {
+  "base": "sys3 usr/src/cmd/mount.c"
+ },
+ "src/cmd/mv.c": {
+  "base": "sys3 usr/src/cmd/mv.c",
+  "none": [
+   "move",
+   "copy",
+   "usage"
+  ]
+ },
+ "src/cmd/ncheck.c": {
+  "base": "sys3 usr/src/cmd/ncheck.c"
+ },
+ "src/cmd/newgrp.c": {
+  "base": "V7 usr/src/cmd/newgrp.c",
+  "none": [
+   "done"
+  ]
+ },
+ "src/cmd/nice.c": {
+  "base": "V7 usr/src/cmd/nice.c"
+ },
+ "src/cmd/nl.c": {
+  "base": "sys3 usr/src/cmd/nl.c"
+ },
+ "src/cmd/nm.c": {
+  "base": "sys3 usr/src/cmd/nm.c",
+  "none": [
+   "compare",
+   "savename",
+   "swaphdr",
+   "basename",
+   "putname",
+   "datasize"
+  ]
+ },
+ "src/cmd/nohup.c": {
+  "base": "sys3 usr/src/cmd/nohup.c"
+ },
+ "src/cmd/objdu.c": {
+  "base": null
+ },
+ "src/cmd/objhdr.c": {
+  "base": null
+ },
+ "src/cmd/objsu.c": {
+  "base": null
+ },
+ "src/cmd/od.c": {
+  "base": "V7 usr/src/cmd/od.c"
+ },
+ "src/cmd/pack.c": {
+  "base": "sys3 usr/src/cmd/pack.c"
+ },
+ "src/cmd/passwd.c": {
+  "base": "sys3 usr/src/cmd/passwd.c"
+ },
+ "src/cmd/paste.c": {
+  "base": "sys3 usr/src/cmd/paste.c"
+ },
+ "src/cmd/pcat.c": {
+  "base": "sys3 usr/src/cmd/pcat.c"
+ },
+ "src/cmd/pr.c": {
+  "base": "sys3 usr/src/cmd/pr.c"
+ },
+ "src/cmd/printenv.c": {
+  "base": "2BSD src/printenv.c"
+ },
+ "src/cmd/prof.c": {
+  "base": "V7 usr/src/cmd/prof.c"
+ },
+ "src/cmd/ptx.c": {
+  "base": "sys3 usr/src/cmd/ptx.c"
+ },
+ "src/cmd/pwck.c": {
+  "base": "sys3 usr/src/cmd/pwck.c"
+ },
+ "src/cmd/pwd.c": {
+  "base": "sys3 usr/src/cmd/pwd.c"
+ },
+ "src/cmd/quot.c": {
+  "base": "3BSD usr/src/cmd/quot.c",
+  "none": [
+   "main",
+   "uidindex",
+   "getnmount"
+  ]
+ },
+ "src/cmd/ranlib.c": {
+  "base": "V7 usr/src/cmd/ranlib.c",
+  "none": [
+   "readsym",
+   "trim",
+   "fnew"
+  ]
+ },
+ "src/cmd/regcmp.c": {
+  "base": "sys3 usr/src/cmd/regcmp.c"
+ },
+ "src/cmd/reset.c": {
+  "base": null
+ },
+ "src/cmd/rm.c": {
+  "base": "V7 usr/src/cmd/rm.c",
+  "none": [
+   "interact"
+  ]
+ },
+ "src/cmd/rmdir.c": {
+  "base": "sys3 usr/src/cmd/rmdir.c"
+ },
+ "src/cmd/script.c": {
+  "base": "3BSD usr/src/cmd/script.c",
+  "none": [
+   "getshell",
+   "newenv"
+  ]
+ },
+ "src/cmd/sdiff.c": {
+  "base": "sys3 usr/src/cmd/sdiff.c"
+ },
+ "src/cmd/setlp.c": {
+  "base": null
+ },
+ "src/cmd/setmnt.c": {
+  "base": "sys3 usr/src/cmd/setmnt.c"
+ },
+ "src/cmd/shut.c": {
+  "base": null
+ },
+ "src/cmd/size.c": {
+  "base": "sys3 usr/src/cmd/size.c"
+ },
+ "src/cmd/sleep.c": {
+  "base": "sys3 usr/src/cmd/sleep.c"
+ },
+ "src/cmd/sort.c": {
+  "base": "sys3 usr/src/cmd/sort.c"
+ },
+ "src/cmd/split.c": {
+  "base": "sys3 usr/src/cmd/split.c"
+ },
+ "src/cmd/sprof.c": {
+  "base": null
+ },
+ "src/cmd/strings.c": {
+  "base": "2BSD src/strings.c"
+ },
+ "src/cmd/strip.c": {
+  "base": null
+ },
+ "src/cmd/stty.c": {
+  "base": "sys3 usr/src/cmd/stty.c"
+ },
+ "src/cmd/su.c": {
+  "base": "sys3 usr/src/cmd/su.c"
+ },
+ "src/cmd/sum.c": {
+  "base": "sys3 usr/src/cmd/sum.c"
+ },
+ "src/cmd/sync.c": {
+  "base": "sys3 usr/src/cmd/sync.c"
+ },
+ "src/cmd/tabs.c": {
+  "base": "sys3 usr/src/cmd/tabs.c"
+ },
+ "src/cmd/tail.c": {
+  "base": "sys3 usr/src/cmd/tail.c"
+ },
+ "src/cmd/talk.c": {
+  "base": "V7 usr/src/cmd/write.c"
+ },
+ "src/cmd/tee.c": {
+  "base": "sys3 usr/src/cmd/tee.c"
+ },
+ "src/cmd/test.c": {
+  "base": "V7 usr/src/cmd/test.c",
+  "other": {
+   "tio": "sysvr2-vax src/cmd/sh/test.c",
+   "ftype": "sysvr2-vax src/cmd/sh/test.c"
+  }
+ },
+ "src/cmd/text/eqn.d/diacrit.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/diacrit.c"
+ },
+ "src/cmd/text/eqn.d/e.y": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/e.y"
+ },
+ "src/cmd/text/eqn.d/eqnbox.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/eqnbox.c"
+ },
+ "src/cmd/text/eqn.d/font.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/font.c"
+ },
+ "src/cmd/text/eqn.d/fromto.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/fromto.c"
+ },
+ "src/cmd/text/eqn.d/funny.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/funny.c"
+ },
+ "src/cmd/text/eqn.d/glob.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/glob.c"
+ },
+ "src/cmd/text/eqn.d/integral.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/integral.c"
+ },
+ "src/cmd/text/eqn.d/io.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/io.c"
+ },
+ "src/cmd/text/eqn.d/lex.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/lex.c"
+ },
+ "src/cmd/text/eqn.d/lookup.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/lookup.c"
+ },
+ "src/cmd/text/eqn.d/mark.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/mark.c"
+ },
+ "src/cmd/text/eqn.d/matrix.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/matrix.c"
+ },
+ "src/cmd/text/eqn.d/move.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/move.c"
+ },
+ "src/cmd/text/eqn.d/over.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/over.c"
+ },
+ "src/cmd/text/eqn.d/paren.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/paren.c"
+ },
+ "src/cmd/text/eqn.d/pile.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/pile.c"
+ },
+ "src/cmd/text/eqn.d/shift.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/shift.c"
+ },
+ "src/cmd/text/eqn.d/size.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/size.c"
+ },
+ "src/cmd/text/eqn.d/sqrt.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/sqrt.c"
+ },
+ "src/cmd/text/eqn.d/text.c": {
+  "base": "sys3 usr/src/cmd/text/eqn.d/text.c"
+ },
+ "src/cmd/time.c": {
+  "base": "V7 usr/src/cmd/time.c",
+  "other": {
+   "(time.c)": "4.1cBSD usr/src/bin/time.c"
+  },
+  "none": [
+   "cputime",
+   "printt",
+   "prtime",
+   "prreal",
+   "pr2"
+  ]
+ },
+ "src/cmd/timex.c": {
+  "base": "sys3 usr/src/cmd/sa/timex.c"
+ },
+ "src/cmd/touch.c": {
+  "base": "sys3 usr/src/cmd/touch.c"
+ },
+ "src/cmd/tr.c": {
+  "base": "sys3 usr/src/cmd/tr.c"
+ },
+ "src/cmd/tsort.c": {
+  "base": "sys3 usr/src/cmd/tsort.c"
+ },
+ "src/cmd/tty.c": {
+  "base": "sys3 usr/src/cmd/tty.c"
+ },
+ "src/cmd/ttyconfig.c": {
+  "base": null
+ },
+ "src/cmd/ttytype.c": {
+  "base": null
+ },
+ "src/cmd/umount.c": {
+  "base": "sys3 usr/src/cmd/umount.c"
+ },
+ "src/cmd/uname.c": {
+  "base": "sys3 usr/src/cmd/uname.c"
+ },
+ "src/cmd/uniq.c": {
+  "base": "sys3 usr/src/cmd/uniq.c"
+ },
+ "src/cmd/unlink.c": {
+  "base": "sys3 usr/src/cmd/unlink.c"
+ },
+ "src/cmd/unpack.c": {
+  "base": "sys3 usr/src/cmd/unpack.c"
+ },
+ "src/cmd/update.c": {
+  "base": "V7 usr/src/cmd/update.c"
+ },
+ "src/cmd/upkeep.c": {
+  "base": null
+ },
+ "src/cmd/users.c": {
+  "base": "4BSD usr/src/cmd/users.c"
+ },
+ "src/cmd/wall.c": {
+  "base": "V7 usr/src/cmd/wall.c"
+ },
+ "src/cmd/wc.c": {
+  "base": "V7 usr/src/cmd/wc.c"
+ },
+ "src/cmd/whatis.c": {
+  "base": "2BSD src/whatis.c"
+ },
+ "src/cmd/whereis.c": {
+  "base": "2.9BSD usr/src/ucb/whereis.c"
+ },
+ "src/cmd/who.c": {
+  "base": "sys3 usr/src/cmd/who.c"
+ },
+ "src/cmd/whoami.c": {
+  "base": "3BSD usr/src/cmd/whoami.c"
+ },
+ "src/cmd/whois.c": {
+  "base": null
+ },
+ "src/cmd/write.c": {
+  "base": "sys3 usr/src/cmd/write.c"
+ },
+ "src/cmd/xargs.c": {
+  "base": "sys3 usr/src/cmd/xargs.c",
+  "none": [
+   "cat",
+   "_cat"
+  ]
+ },
+ "src/cmd/xstr.c": {
+  "base": "2BSD src/xstr.c"
+ }
+}

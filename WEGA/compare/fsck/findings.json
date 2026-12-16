@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "The local n of the signal loop is unused (WEGA catches only SIGINT, and only when it is not ignored)."
+   "note": "The local n of the signal loop is unused (WEGA catches only SIGINT, and only when it is not ignored).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f"
+    }
+   ]
   },
   "error": {
    "file": "fsck.c",
@@ -48,6 +54,12 @@
     "0x028a",
     "0x1378",
     "0x2104"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
    ]
   },
   "errexit": {
@@ -79,7 +91,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "Sets the global nblks (guessed name) to 0 beside filsize, never reads it. The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code)."
+   "note": "Sets the global nblks (guessed name) to 0 beside filsize, never reads it. The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   },
   "ckinode": {
    "file": "fsck.c",
@@ -110,7 +128,13 @@
    "size_orig": 352,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   },
   "pass1b": {
    "file": "fsck.c",
@@ -144,6 +168,12 @@
    "kind": "proven",
    "callers": [
     "0x207c"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
    ]
   },
   "blkerr": {
@@ -152,7 +182,13 @@
    "size_orig": 64,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   },
   "descend": {
    "file": "fsck.c",
@@ -170,7 +206,13 @@
    "size_orig": 258,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no union in the buffer"
+    }
+   ]
   },
   "direrr": {
    "file": "fsck.c",
@@ -178,7 +220,13 @@
    "size_orig": 184,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   },
   "adjust": {
    "file": "fsck.c",
@@ -186,7 +234,13 @@
    "size_orig": 230,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   },
   "clri": {
    "file": "fsck.c",
@@ -194,7 +248,13 @@
    "size_orig": 164,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   },
   "setup": {
    "file": "fsck.c",
@@ -204,6 +264,19 @@
    "kind": "proven",
    "callers": [
     "0x02a0"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: the messages also into /tmp/fsck.err"
+    },
+    {
+     "base": "(ino_t) casts",
+     "ours": "(daddr_t)",
+     "verdict": "suspect",
+     "bytes": "a long compare",
+     "group": "G-HEADER-TYPE"
+    }
    ]
   },
   "ginode": {
@@ -227,6 +300,12 @@
    "kind": "proven",
    "callers": [
     "0x02a0"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a FIFO"
+    }
    ]
   },
   "reply": {
@@ -241,6 +320,12 @@
     "0x1378",
     "0x1e48",
     "0x23f2"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
    ]
   },
   "getline": {
@@ -262,7 +347,13 @@
    "size_orig": 102,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no type 3"
+    }
+   ]
   },
   "dostate": {
    "file": "fsck.c",
@@ -338,6 +429,12 @@
    "callers": [
     "0x2634",
     "0x268e"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
    ]
   },
   "sizechk": {
@@ -349,7 +446,13 @@
    "callers": [
     "0x02a0"
    ],
-   "note": "WEGA dropped the block count (POSSIBLE FILE SIZE ERROR) and its locals; only DIRECTORY MISALIGNED is left."
+   "note": "WEGA dropped the block count (POSSIBLE FILE SIZE ERROR) and its locals; only DIRECTORY MISALIGNED is left.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   },
   "ckfini": {
    "file": "fsck.c",
@@ -370,6 +473,12 @@
    "kind": "proven",
    "callers": [
     "0x23f2"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
    ]
   },
   "copy": {
@@ -390,6 +499,12 @@
    "kind": "proven",
    "callers": [
     "0x02a0"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
    ]
   },
   "makefree": {
@@ -400,6 +515,12 @@
    "kind": "proven",
    "callers": [
     "0x02a0"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the numbers in the message"
+    }
    ]
   },
   "clear": {
@@ -456,6 +577,12 @@
    "kind": "proven",
    "callers": [
     "0x02a0"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
    ]
   },
   "bread": {
@@ -499,6 +626,16 @@
     "0x1378"
    ],
    "note": "WEGA has no ustat system call: a stub that fails, so setup never sets hotroot for a mounted block device."
+  },
+  "(fsck.c)": {
+   "file": "fsck.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-f: every message also into /tmp/fsck.err (dfp)"
+    }
+   ]
   }
  }
 }

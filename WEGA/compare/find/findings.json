@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "exact",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -23,11 +23,11 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
+  "main": {
    "file": "",
    "orig": "0x0042",
    "size_orig": 502,
@@ -37,7 +37,7 @@
     "0x0000"
    ]
   },
-  "f0238": {
+  "exp": {
    "file": "",
    "orig": "0x0238",
    "size_orig": 78,
@@ -50,7 +50,7 @@
     "0x0362"
    ]
   },
-  "f0286": {
+  "e1": {
    "file": "",
    "orig": "0x0286",
    "size_orig": 134,
@@ -61,7 +61,7 @@
     "0x0286"
    ]
   },
-  "f030c": {
+  "e2": {
    "file": "",
    "orig": "0x030c",
    "size_orig": 86,
@@ -71,7 +71,7 @@
     "0x0286"
    ]
   },
-  "f0362": {
+  "e3": {
    "file": "",
    "orig": "0x0362",
    "size_orig": 1216,
@@ -81,7 +81,7 @@
     "0x030c"
    ]
   },
-  "f0822": {
+  "mk": {
    "file": "",
    "orig": "0x0822",
    "size_orig": 60,
@@ -94,7 +94,7 @@
     "0x0362"
    ]
   },
-  "f085e": {
+  "nxtarg": {
    "file": "",
    "orig": "0x085e",
    "size_orig": 52,
@@ -115,7 +115,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f08ea": {
+  "or": {
    "file": "",
    "orig": "0x08ea",
    "size_orig": 68,
@@ -123,7 +123,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f092e": {
+  "not": {
    "file": "",
    "orig": "0x092e",
    "size_orig": 46,
@@ -131,7 +131,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f095c": {
+  "glob": {
    "file": "",
    "orig": "0x095c",
    "size_orig": 26,
@@ -139,7 +139,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0976": {
+  "print": {
    "file": "",
    "orig": "0x0976",
    "size_orig": 12,
@@ -147,7 +147,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0982": {
+  "mtime": {
    "file": "",
    "orig": "0x0982",
    "size_orig": 42,
@@ -155,7 +155,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f09ac": {
+  "atime": {
    "file": "",
    "orig": "0x09ac",
    "size_orig": 42,
@@ -163,7 +163,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f09d6": {
+  "ctime": {
    "file": "",
    "orig": "0x09d6",
    "size_orig": 42,
@@ -171,7 +171,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0a00": {
+  "user": {
    "file": "",
    "orig": "0x0a00",
    "size_orig": 30,
@@ -179,7 +179,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0a1e": {
+  "ino": {
    "file": "",
    "orig": "0x0a1e",
    "size_orig": 30,
@@ -187,7 +187,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0a3c": {
+  "group": {
    "file": "",
    "orig": "0x0a3c",
    "size_orig": 28,
@@ -195,7 +195,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0a58": {
+  "links": {
    "file": "",
    "orig": "0x0a58",
    "size_orig": 30,
@@ -203,7 +203,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0a76": {
+  "size": {
    "file": "",
    "orig": "0x0a76",
    "size_orig": 48,
@@ -211,7 +211,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0aa6": {
+  "perm": {
    "file": "",
    "orig": "0x0aa6",
    "size_orig": 46,
@@ -219,7 +219,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0ad4": {
+  "type": {
    "file": "",
    "orig": "0x0ad4",
    "size_orig": 32,
@@ -227,7 +227,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0af4": {
+  "exeq": {
    "file": "",
    "orig": "0x0af4",
    "size_orig": 30,
@@ -235,7 +235,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0b12": {
+  "ok": {
    "file": "",
    "orig": "0x0b12",
    "size_orig": 218,
@@ -243,7 +243,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0bec": {
+  "mklong": {
    "file": "",
    "orig": "0x0bec",
    "size_orig": 60,
@@ -253,7 +253,7 @@
     "0x0c28"
    ]
   },
-  "f0c28": {
+  "cpio": {
    "file": "",
    "orig": "0x0c28",
    "size_orig": 702,
@@ -264,7 +264,7 @@
     "0x0042"
    ]
   },
-  "f0ee6": {
+  "bintochar": {
    "file": "",
    "orig": "0x0ee6",
    "size_orig": 118,
@@ -274,7 +274,7 @@
     "0x0c28"
    ]
   },
-  "f0f5c": {
+  "newer": {
    "file": "",
    "orig": "0x0f5c",
    "size_orig": 14,
@@ -282,15 +282,24 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0f6a": {
+  "scomp": {
    "file": "",
    "orig": "0x0f6a",
    "size_orig": 56,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "base": "the first statement",
+     "ours": "minus: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
+   ]
   },
-  "f0fa2": {
+  "doex": {
    "file": "",
    "orig": "0x0fa2",
    "size_orig": 186,
@@ -298,7 +307,7 @@
    "kind": "proven",
    "callers": []
   },
-  "f105c": {
+  "getunum": {
    "file": "",
    "orig": "0x105c",
    "size_orig": 338,
@@ -308,7 +317,7 @@
     "0x0362"
    ]
   },
-  "f11ae": {
+  "descend": {
    "file": "",
    "orig": "0x11ae",
    "size_orig": 702,
@@ -318,9 +327,15 @@
     "0x0000",
     "0x0042",
     "0x11ae"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an empty Pathname is \"/\""
+    }
    ]
   },
-  "f146c": {
+  "gmatch": {
    "file": "",
    "orig": "0x146c",
    "size_orig": 44,
@@ -330,7 +345,7 @@
     "0x0362"
    ]
   },
-  "f1498": {
+  "amatch": {
    "file": "",
    "orig": "0x1498",
    "size_orig": 208,
@@ -341,7 +356,7 @@
     "0x1498"
    ]
   },
-  "f1568": {
+  "umatch": {
    "file": "",
    "orig": "0x1568",
    "size_orig": 50,
@@ -349,7 +364,7 @@
    "kind": "proven",
    "callers": []
   },
-  "f159a": {
+  "bwrite": {
    "file": "",
    "orig": "0x159a",
    "size_orig": 134,
@@ -359,7 +374,7 @@
     "0x0c28"
    ]
   },
-  "f1620": {
+  "writehdr": {
    "file": "",
    "orig": "0x1620",
    "size_orig": 120,
@@ -369,7 +384,7 @@
     "0x0c28"
    ]
   },
-  "f1698": {
+  "chgreel": {
    "file": "",
    "orig": "0x1698",
    "size_orig": 202,
@@ -380,7 +395,7 @@
     "0x1620"
    ]
   },
-  "f1762": {
+  "pr": {
    "file": "",
    "orig": "0x1762",
    "size_orig": 22,
@@ -397,7 +412,7 @@
     "0x1698"
    ]
   },
-  "f1778": {
+  "popen": {
    "file": "",
    "orig": "0x1778",
    "size_orig": 186,
@@ -408,7 +423,7 @@
     "0x0042"
    ]
   },
-  "f1832": {
+  "pclose": {
    "file": "",
    "orig": "0x1832",
    "size_orig": 136,
@@ -419,7 +434,7 @@
     "0x0042"
    ]
   },
-  "f18ba": {
+  "fgets": {
    "file": "",
    "orig": "0x18ba",
    "size_orig": 112,
@@ -431,7 +446,7 @@
     "0x1698"
    ]
   },
-  "f192a": {
+  "fputs": {
    "file": "",
    "orig": "0x192a",
    "size_orig": 74,

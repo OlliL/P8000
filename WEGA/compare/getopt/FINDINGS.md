@@ -15,3 +15,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | System III cmd/getopt.c with the WEGA sccsid, ccv0; quirk: outstr is an auto without initialisation (strcat appends to what the stack holds; empty on the fresh stack of a process) |
 | getopt | 0x015e | libc getopt (libc-v1, getopt 0_2): libc's getopt.c with an unreferenced label in front of the first statement, ccv0 -O with the oldv7 stdio.h: the first if loads argc and argv from the frame (r7, r6 forgotten at the label); the same object is in mesg and deroff (07/82) |
 | fputc | 0x0332 | libc fputc (libc-v1, fputc 0_2): ccv0 -O with the oldv7 stdio.h |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/getopt.c` | `sys3 usr/src/cmd/getopt.c` |  |

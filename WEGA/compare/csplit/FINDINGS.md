@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | compile | 0x0042 | an open \( at the end is no RE error (<regexp.h> does not check it): /\(/ matches nothing (kept) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/csplit.c` | `sys3 usr/src/cmd/csplit.c` |  |

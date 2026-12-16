@@ -14,8 +14,8 @@ static char sccsid[] = "@[$]time.c\t2.1  01/22/83 01:33:50 - 87wega3.2";
 #include <sys/times.h>
 
 int	vflag = 0;
-extern	int errno;
-extern	char *sys_errlist[];
+extern int errno;
+extern char *sys_errlist[];
 
 main(argc, argv)
 char **argv;
@@ -23,10 +23,10 @@ char **argv;
 	struct tms buffer;
 	int status;
 	int i = 1;
-	register p;	/* in front of the longs: its frame place (v1) lies there */
-	long before, after;
+	register p;
+	time_t before, after;
 
-	if(argc <= 1)
+	if(argc<=1)
 		exit(0);
 	if(argv[1][0] == '-' && argv[1][1] == 'v') {
 		vflag++;
@@ -47,8 +47,8 @@ char **argv;
 	signal(SIGQUIT, SIG_IGN);
 	wait(&status);
 	time(&after);
-	if((status & 0377) != 0)
-		fprintf(stderr, "Command terminated abnormally.\n");
+	if((status&0377) != 0)
+		fprintf(stderr,"Command terminated abnormally.\n");
 	times(&buffer);
 	printt(after - before, &buffer);
 	exit(status >> 8);

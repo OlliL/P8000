@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "V7 prof.c with the s.out of WEGA. The EPU code by v0p OLD_D63, OLD_D78, OLD_D79 and the compare of OLD_D22 forgetting its register (2026-12-09)."
+   "note": "V7 prof.c with the s.out of WEGA. The EPU code by v0p OLD_D63, OLD_D78, OLD_D79 and the compare of OLD_D22 forgetting its register (2026-12-09).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out"
+    }
+   ]
   },
   "min": {
    "file": "prof.c",
@@ -67,7 +73,13 @@
    "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "WEGA: a three-way compare of the unsigned values (V7: the difference)"
+   "note": "WEGA: a three-way compare of the unsigned values (V7: the difference)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a compare in place of the difference"
+    }
+   ]
   },
   "timcmp": {
    "file": "prof.c",

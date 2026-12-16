@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | The globals after itab in the order nfiles, fi, ilist, nerror, ino, headpr, iaddr, ecount (V7: iaddr, ilist, fi, ino, ecount, headpr, nfiles, nerror): the order of the bss of the original. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/dcheck.c` | `V7 usr/src/cmd/dcheck.c` |  |

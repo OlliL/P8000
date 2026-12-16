@@ -9,33 +9,34 @@
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-#include <signal.h>
 #include <ar.h>
-
-#define	SKIP	1
-#define	IODD	2
-#define	OODD	4
-#define	HEAD	8
+#include <signal.h>
 
 static	char	sccsid[] = "@[$]ar.c\t2.2  11/18/83 12:48:00 - 87wega3.2";
 
 struct	stat	stbuf;
 struct	ar_hdr	arbuf;
 
-char	*man	= { "mrxtdpq" };
-char	*opt	= { "cuvnbail" };
+#define	SKIP	1
+#define	IODD	2
+#define	OODD	4
+#define	HEAD	8
+
+char	*man	=	{ "mrxtdpq" };
+char	*opt	=	{ "cuvnbail" };
+
 int	signum[] = {SIGHUP, SIGINT, SIGQUIT, 0};
 char	*tmp0	= "/tmp/vXXXXX";
 char	*tmp1	= "/tmp/v1XXXXX";
 char	*tmp2	= "/tmp/v2XXXXX";
-
 int	sigdone();
+long	lseek();
 int	rcmd();
 int	dcmd();
 int	xcmd();
+int	tcmd();
 int	pcmd();
 int	mcmd();
-int	tcmd();
 int	qcmd();
 int	(*comfun)();
 char	flg[26];
@@ -76,15 +77,15 @@ char *argv[];
 	cp = argv[1];
 	for(cp = argv[1]; *cp; cp++)
 	switch(*cp) {
+	case 'l':
+	case 'v':
+	case 'u':
+	case 'n':
 	case 'a':
 	case 'b':
 	case 'c':
 	case 'i':
-	case 'l':
-	case 'n':
-	case 'u':
-	case 'v':
-		flg[*cp-'a']++;
+		flg[*cp - 'a']++;
 		continue;
 
 	case 'r':
@@ -230,7 +231,7 @@ xcmd()
 	sk:
 		mesg('c');
 		copyfil(af, -1, IODD+SKIP);
-		if (namc > 0 && !morefil())
+		if (namc > 0  &&  !morefil())
 			done(0);
 	}
 }
@@ -298,7 +299,7 @@ qcmd()
 {
 	register i, f;
 
-	if(flg['a'-'a'] || flg['b'-'a']) {
+	if (flg['a'-'a'] || flg['b'-'a']) {
 		fprintf(stderr, "%s: abi not allowed with q\n", av0);
 		done(1);
 	}
@@ -325,7 +326,7 @@ qcmd()
 
 init()
 {
-	static short mbuf = ARMAG;
+	static mbuf = ARMAG;
 
 	tfnam = mktemp(tmp0);
 	close(creat(tfnam, 0600));
@@ -334,7 +335,7 @@ init()
 		fprintf(stderr, "%s: cannot create temp file\n", av0);
 		done(1);
 	}
-	if (write(tf, (char *)&mbuf, sizeof mbuf) != sizeof mbuf)
+	if (write(tf, (char *)&mbuf, sizeof(int)) != sizeof(int))
 		wrerr();
 }
 
@@ -345,7 +346,7 @@ getaf()
 	af = open(arnam, 0);
 	if(af < 0)
 		return(1);
-	if (read(af, (char *)&mbuf, sizeof mbuf) != sizeof mbuf || mbuf != ARMAG) {
+	if (read(af, (char *)&mbuf, sizeof(int)) != sizeof(int) || mbuf!=ARMAG) {
 		fprintf(stderr, "%s: %s not in archive format\n", av0, arnam);
 		done(1);
 	}
@@ -365,10 +366,10 @@ getqf()
 			done(1);
 		}
 		mbuf = ARMAG;
-		if (write(qf, (char *)&mbuf, sizeof mbuf) != sizeof mbuf)
+		if (write(qf, (char *)&mbuf, sizeof(int)) != sizeof(int))
 			wrerr();
 	} else
-	if (read(qf, (char *)&mbuf, sizeof mbuf) != sizeof mbuf || mbuf != ARMAG) {
+	if (read(qf, (char *)&mbuf, sizeof(int)) != sizeof(int) || mbuf!=ARMAG) {
 		fprintf(stderr, "%s: %s not in archive format\n", av0, arnam);
 		done(1);
 	}
@@ -382,6 +383,7 @@ usage()
 
 noar()
 {
+
 	fprintf(stderr, "%s: %s does not exist\n", av0, arnam);
 	done(1);
 }
@@ -393,6 +395,7 @@ sigdone()
 
 done(c)
 {
+
 	if(tfnam)
 		unlink(tfnam);
 	if(tf1nam)
@@ -464,23 +467,27 @@ install()
 	if(tfnam) {
 		lseek(tf, 0l, 0);
 		while((i = read(tf, buf, 512)) > 0)
-			if(write(af, buf, i) != i)
+			if (write(af, buf, i) != i)
 				wrerr();
 	}
 	if(tf2nam) {
 		lseek(tf2, 0l, 0);
 		while((i = read(tf2, buf, 512)) > 0)
-			if(write(af, buf, i) != i)
+			if (write(af, buf, i) != i)
 				wrerr();
 	}
 	if(tf1nam) {
 		lseek(tf1, 0l, 0);
 		while((i = read(tf1, buf, 512)) > 0)
-			if(write(af, buf, i) != i)
+			if (write(af, buf, i) != i)
 				wrerr();
 	}
 }
 
+/*
+ * insert the file 'file'
+ * into the temporary file
+ */
 movefil(f)
 {
 	register char *cp;
@@ -488,7 +495,7 @@ movefil(f)
 
 	cp = trim(file);
 	for(i=0; i<13; i++) {
-		if((arbuf.ar_name[i] = *cp) != 0)
+		if(arbuf.ar_name[i] = *cp)
 			cp++;
 	}
 	if(i == 13)
@@ -516,6 +523,10 @@ stats()
 	return(f);
 }
 
+/*
+ * copy next file
+ * size given in arbuf
+ */
 copyfil(fi, fo, flag)
 {
 	register i, o;
@@ -529,7 +540,7 @@ copyfil(fi, fo, flag)
 		i = o = 512;
 		if(arbuf.ar_size < i) {
 			i = o = arbuf.ar_size;
-			if(i & 1) {
+			if(i&1) {
 				if(flag & IODD)
 					i++;
 				if(flag & OODD)
@@ -539,7 +550,7 @@ copyfil(fi, fo, flag)
 		if(read(fi, buf, i) != i)
 			pe++;
 		if((flag & SKIP) == 0)
-			if(write(fo, buf, o) != o)
+			if (write(fo, buf, o) != o)
 				wrerr();
 		arbuf.ar_size -= 512;
 	}
@@ -654,6 +665,12 @@ longt()
 	printf(" %-12.12s %-4.4s ", cp+4, cp+20);
 }
 
+#define	IFMT	060000
+#define	ISARG	01000
+#define	LARGE	010000
+#define	SUID	04000
+#define	SGID	02000
+
 #define	ROWN	0400
 #define	WOWN	0200
 #define	XOWN	0100
@@ -663,8 +680,6 @@ longt()
 #define	ROTH	04
 #define	WOTH	02
 #define	XOTH	01
-#define	SUID	04000
-#define	SGID	02000
 #define	STXT	01000
 
 int	m1[] = { 1, ROWN, 'r', '-' };
@@ -683,7 +698,7 @@ pmode()
 {
 	register int **mp;
 
-	for(mp = &m[0]; mp < &m[9];)
+	for (mp = &m[0]; mp < &m[9];)
 		select(*mp++);
 }
 
@@ -694,7 +709,7 @@ int *pairp;
 
 	ap = pairp;
 	n = *ap++;
-	while(--n>=0 && (*ap++ & arbuf.ar_mode)==0)
+	while (--n>=0 && (arbuf.ar_mode&*ap++)==0)
 		ap++;
 	putchar(*ap);
 }

@@ -1,0 +1,187 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccvm",
+ "binary": "/bin/ar",
+ "functions": {
+  "main": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the name of the program for the messages (av0 = trim(argv[0])); the temporary names as strings"
+    }
+   ]
+  },
+  "rcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "xcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "mcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "qcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "init": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "getaf": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "getqf": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "usage": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "noar": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "notfound": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "cleanup": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "install": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "movefil": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a member name has 13 characters at most, the 14th is 0"
+    }
+   ]
+  },
+  "bamatch": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "phserr": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "longt": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "%ld in place of %D"
+    }
+   ]
+  },
+  "(ar.c)": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  }
+ }
+}

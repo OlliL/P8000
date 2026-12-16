@@ -1,0 +1,54 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccv1",
+ "binary": "/bin/rm",
+ "functions": {
+  "main": {
+   "file": "rm.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "other usage lines"
+    },
+    {
+     "base": "yes() == 0",
+     "ours": "!yes()",
+     "verdict": "suspect",
+     "bytes": "another code for the test",
+     "group": "G-NOT-ZERO"
+    }
+   ]
+  },
+  "rm": {
+   "file": "rm.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages through perror"
+    }
+   ]
+  },
+  "yes": {
+   "file": "rm.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a line of blanks and Y"
+    }
+   ]
+  },
+  "interact": {
+   "file": "rm.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  }
+ }
+}

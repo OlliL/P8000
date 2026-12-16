@@ -14,3 +14,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | System III hyphen.c with the WEGA sccsid, ccv1 (no stdio.h: putchar is the function of libc-v4, putchar 0_2); quirk: a file that does not open ends the program with exit(0) after "cannot open input file" |
 | putchar | 0x0266 | libc-v4 putchar 0_2: ccv1 -O with the oldv7 stdio.h (the frame word of the register parameter) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/hyphen.c` | `sys3 usr/src/cmd/hyphen.c` |  |

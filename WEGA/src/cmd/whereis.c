@@ -37,6 +37,7 @@ static char *srcdirs[]  = {
 	"/usr/src/lib/libc/stdio",
 	0
 };
+
 char	sflag = 1;
 char	bflag = 1;
 char	mflag = 1;

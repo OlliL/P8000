@@ -40,6 +40,12 @@
    "symptoms": [
     "S-DATA-BSS",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "character by character in place of lines"
+    }
    ]
   },
   "timout": {
@@ -59,6 +65,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the mode of the terminal back"
+    }
    ]
   },
   "ex": {

@@ -16,3 +16,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | easysynch | 0x0318 | every `return(output(..))` of System III is `{ output(..); return(1); }` (popt joins the four tails into one `call output; ldk r2,#1`); output returns no value. |
 | output | 0x044e | WEGA 1.3: no `return(1)` at the end (frame 14, not 16). |
 | cmp | 0x05d6 | WEGA 1.3: without the debug print of System III; `int debug` is gone too (the data is 2 bytes shorter). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | an exit status |
+| easysynch | output() returns nothing: return(1) behind it |
+| output | returns nothing |
+| cmp | without the debug print |

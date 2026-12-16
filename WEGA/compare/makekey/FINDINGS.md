@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | System III makekey.c with the WEGA sccsid, ccv0. libc-v1 with crypt 0_2 behind cuexit (setkey, encrypt, crypt: cut from the original as .s; common/gen/crypt.c gives other sizes with every compiler). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/makekey.c` | `sys3 usr/src/cmd/makekey.c` |  |

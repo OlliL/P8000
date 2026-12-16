@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "kept bug of the original: close(fp) of a FILE pointer; the bss word behind nowyear (uniqno) is a guessed name: no code uses it"
+   "note": "kept bug of the original: close(fp) of a FILE pointer; the bss word behind nowyear (uniqno) is a guessed name: no code uses it",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the job must have the mode 0100440; its first character decides between sh and csh"
+    }
+   ]
   },
   "makenowtime": {
    "file": "atrun.c",
@@ -69,6 +75,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "csh for a job of csh; the file descriptors of it"
+    }
    ]
   }
  }

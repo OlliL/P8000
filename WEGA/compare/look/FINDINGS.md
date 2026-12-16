@@ -13,3 +13,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | ofold, odict, c1, c2 are guessed names (declaration order, no PLZ); the puts of the second and the third loop is one copy (cross jump of popt); main ends with return (status undefined); with a file the binary search folds the case whatever the options (kept) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/look.c` | `V7 usr/src/cmd/look.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the case is folded in the search, only letters compared |

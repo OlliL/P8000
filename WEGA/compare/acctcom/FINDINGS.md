@@ -17,3 +17,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | __advance | 0x121e | WEGA's regex.c of 01/83: alp, aep not declared (int, as System III): lp = (char *)alp reloads from the home. |
 | __cclass | 0x15d6 | aset not declared (int, as System III): set = (char *)aset reloads it. |
 | __getrnge | 0x16e8 | A bug of the original compiler (v1l, a1.a), made by OLD_D76 (2026-12-09): `*i = (*k++&0377);` increments the frame home of k and `if (*k == -1)` takes k from r5, the old k (tests k[0], not k[1]). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |

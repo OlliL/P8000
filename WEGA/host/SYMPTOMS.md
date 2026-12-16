@@ -45,7 +45,7 @@ Remedy:
   The Zilog programs of 1981 (plz, uimage, the C part of /bin/as): a parameter still in its argument register passed by
   `ld r7,r7`, which every v0 build drops: ccv0z (v0 and OLD_D2Z).
 Examples (21, generated): acctcms ccmp, acctcms kcmp, acctcms print, acctcon2 _inflt, dd match, diff3prog getline,
-  diff3prog duplicate, ex2.13recover f0042, file english, od putn, pcat getdict, plz addobj, plz run, plz newsuf, plz
+  diff3prog duplicate, ex2.13recover main, file english, od putn, pcat getdict, plz addobj, plz run, plz newsuf, plz
   zname, plz addsuf, ps getmmu, regcmp regcmp, sh await, uimage readn, unpack getdict
 
 ### S-COMP-SWITCH  a difference that no source form gives
@@ -65,8 +65,8 @@ Examples (108, generated): acctwtmp fseek, cas iputexpr, cas opmatch, cas yylex,
   gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt domspace, gopt initopts, gopt islive, gopt
   setlbit, gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt solvelive, gopt constfold, gopt canopt, gopt
   clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt insrtstmpmove, gopt mkconstopnd, gopt
-  insrtopstmp, gopt insrtlpdef, gopt nodeno, gopt prcgraph, mkstr f0042, neqn setsize, od cput, od putn, paste main,
-  popt xjump, popt backjmp, regcmp regcmp, scodgen sortsyms, scodgen special, scodgen notoff, scodgen freeparm, scodgen
+  insrtopstmp, gopt insrtlpdef, gopt nodeno, gopt prcgraph, mkstr main, neqn setsize, od cput, od putn, paste main, popt
+  xjump, popt backjmp, regcmp regcmp, scodgen sortsyms, scodgen special, scodgen notoff, scodgen freeparm, scodgen
   rclass, scodgen usable, scodgen rsinsert, scodgen scmd, scodgen optim, scodgen rmconv, scparse defid, scparse optim,
   scparse oalloc, sh copy, sh assign, sh await, spopt xjump, spopt backjmp, time main, units main, units convr, units
   init, units getflt
@@ -283,10 +283,10 @@ Remedy, in this order:
   12. rr0 and rr6 against rr2 for a new pair right behind a store (v0): the original keeps no name in a word register after
      an assignment, so the register of the stored value is plain idle and rr2 is taken (eqn shift2, bshiftb `VERT(...)`);
      v0 `OLD_D2NW` (rnassign; v0a has it for globals only, `OLD_D2NS`; 2026-12-09).
-Examples (72, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, at
-  makeuday, awk relop, awk assign, awk instat, cas opmatch, cas symtype, cas asmword, chkin readchk, chkin apply, chkout
-  wfprintf, chkout readchk, chkout getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn shift2, gopt asgfold,
-  gopt clrmat, gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt
+Examples (71, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, awk
+  relop, awk assign, awk instat, cas opmatch, cas symtype, cas asmword, chkin readchk, chkin apply, chkout wfprintf,
+  chkout readchk, chkout getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn shift2, gopt asgfold, gopt
+  clrmat, gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt
   linkreachdefs, gopt solvereach, gopt solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl,
   gopt ceval, gopt mkconstopnd, gopt nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2
   chkcompat, lp_nf setopt, m4 yyparse, nroff ptout1, paste main, scodgen sortsyms, scodgen mapnm, sld lay_out, text
@@ -321,19 +321,19 @@ Remedy:
   10. v0 behind the `?:` (OLD_D3KQ): the first parameter stays known, the second unless the statement names it outside
      the `?:` (eqn move: amt from its home), and those the `?:` names; the others are forgotten (eqn paren: `rightc` from
      its home and r5 a scratch register; max, bshiftb, nrwid, m4; 2026-12-09).
-Examples (102, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
-  adb stfind, adb exform, adb findsym, apropos apropos, at makeuday, bcheck chkdict, chkout main, codgen readmems,
-  codgen notoff, codgen freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit,
-  cpp slookup, cpp subst, crpost get, dd main, eqn setfile, eqn move, eqn paren, eqn shift2, ex2.13preserve mknext,
-  ex2.13preserve notify, getNAME getfrom, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt
-  mkhash, gopt mkleaf, gopt aliasm, gopt testbit, gopt checkops, gopt initaffect, gopt initallist, gopt addallist, gopt
-  deledge, gopt mkdomtree, gopt domspace, gopt islive, gopt vnumber, gopt canopt, gopt qmkstore, gopt clropt, gopt
-  fillindvar, gopt chklpdefs, gopt buildgraph, gopt setedges, gopt canshare, ld chk_ranlib, lp main, lp sitefile, lp_ban
-  main, lp_ban sitefile, m4 lookup, mkstr f0042, neqn integral, neqn setfile, scodgen readmems, scodgen notoff, scodgen
-  freeparm, scodgen rclass, scodgen rwprint, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib,
-  spellprog s, spellprog an, spellprog ize, spellprog y_to_e, spellprog ily, spellprog bility, spellprog skipv, troff
-  mesg, troff hseg, troff findr, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont, troff
-  setfield, upost get, vls readdir, vls makename, vnews print_item, whatis whatis, whois getline, whois setstr
+Examples (101, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
+  adb stfind, adb exform, adb findsym, apropos apropos, bcheck chkdict, chkout main, codgen readmems, codgen notoff,
+  codgen freeparm, codgen rclass, codgen rwprint, codgen rsinsert, codgen scmd, codgen rmconv, col emit, cpp slookup,
+  cpp subst, crpost get, dd main, eqn setfile, eqn move, eqn paren, eqn shift2, ex2.13preserve mknext, ex2.13preserve
+  notify, getNAME getfrom, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash, gopt
+  mkleaf, gopt aliasm, gopt testbit, gopt checkops, gopt initaffect, gopt initallist, gopt addallist, gopt deledge, gopt
+  mkdomtree, gopt domspace, gopt islive, gopt vnumber, gopt canopt, gopt qmkstore, gopt clropt, gopt fillindvar, gopt
+  chklpdefs, gopt buildgraph, gopt setedges, gopt canshare, ld chk_ranlib, lp main, lp sitefile, lp_ban main, lp_ban
+  sitefile, m4 lookup, mkstr main, neqn integral, neqn setfile, scodgen readmems, scodgen notoff, scodgen freeparm,
+  scodgen rclass, scodgen rwprint, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib, spellprog
+  s, spellprog an, spellprog ize, spellprog y_to_e, spellprog ily, spellprog bility, spellprog skipv, troff mesg, troff
+  hseg, troff findr, troff roman, troff roman0, troff abc, troff quant, troff getcw, troff setfont, troff setfield,
+  upost get, vls readdir, vls makename, vnews print_item, whatis whatis, whois getline, whois setstr
 
 <a id="expressions"></a>
 ## Expressions
@@ -764,7 +764,7 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   `spare0`, ps and pstat stay identical). A segment whose data+bss end is not a multiple of 256 where the original's is
   (yacc segment 1: 0xD0A6 against 0xD100): an older sld pads the segment that a bss block (the commons) does not fit
   behind; sldo (src/cmd/sld, make old) has it as OLD_SLDP, yacc is linked by it (2026-12-09).
-Examples (13, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, mkstr f0042, more
+Examples (13, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, mkstr main, more
   initterm, pcat getdict, script main, split main, sum main, talk main, unpack getdict
 
 <a id="library-and-link"></a>
@@ -790,7 +790,7 @@ Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_
   must stand in front of the members that reference the dummy (units: fltioc 0_4 first in libc-v3).
 Examples (20, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acctprc1 _fltuse, acctprc2 _fltuse, adb
   printf, adb doprnt, adb acnvt, ex printf, ex _align, fwtmp fgets, gopt f4_0000, gopt nullfn, makekey main, mkstr
-  f0000, mkstr f0010, mkstr f0018, mkstr f0042, sh e3, wtmpfix ftell
+  f0000, mkstr f0010, mkstr f0018, mkstr main, sh e3, wtmpfix ftell
 
 <a id="the-original-itself"></a>
 ## The original itself

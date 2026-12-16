@@ -13,3 +13,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | kept bug of the original: close(fp) of a FILE pointer; the bss word behind nowyear (uniqno) is a guessed name: no code uses it |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/atrun.c` | `V7 usr/src/cmd/atrun.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the job must have the mode 0100440; its first character decides between sh and csh |
+| run | csh for a job of csh; the file descriptors of it |

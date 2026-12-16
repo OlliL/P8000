@@ -14,3 +14,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | gmode | 0x0674 | WEGA unrolled V7's (&m0)[i]: the parameters lie in registers (saved by ldm in the reverse order), so the four compares are written out. |
 | getstr | 0x0758 | V7: the end of a prototype file is getc's EOF (-1), which getstr does not end on (only '\0'): it fills string[50] past its end and does not return (a quirk of the original). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/mkfs.c` | `V7 usr/src/cmd/mkfs.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | s.out; other limits of the inode list; s_mach |
+| cfile | no union in the inode |
+| gmode | the loop written out |
+| bflist | no union in the inode |
+| iput | no union in the inode |

@@ -11,7 +11,7 @@ struct part {
 union hilo { /* this only works right in case short is 1/2 of long */
 	struct part hl;
 	long	lg;
-} suma, tempa;
+} tempa, suma;
 
 main(argc,argv)
 char **argv;

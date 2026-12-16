@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | System III tty.c with the WEGA sccsid, ccv0; the usage is not checked: any argument but a lone -s prints the name |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/tty.c` | `sys3 usr/src/cmd/tty.c` |  |

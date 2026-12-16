@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "System III logname.c with the WEGA sccsid and the message \"LOGNAME not set\" on stderr before exit(1); ccv1, libc-v4"
+   "note": "System III logname.c with the WEGA sccsid and the message \"LOGNAME not set\" on stderr before exit(1); ccv1, libc-v4",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a message when LOGNAME is not set"
+    }
+   ]
   },
   "logname": {
    "file": "../lib/libPW/logname.c",

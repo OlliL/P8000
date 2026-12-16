@@ -67,31 +67,31 @@ char **argv;
 		switch (optc) {
 		case 'n':		/* sort numerically */
 			numsort_flg++;
-			break;
+			continue;
 
 		case 'g':		/* globl symbols only */
 			globl_flg++;
-			break;
+			continue;
 
 		case 'u':		/* undefined symbols only */
 			undef_flg++;
-			break;
+			continue;
 
 		case 'r':		/* sort in reverse order */
 			revsort_flg = -1;
-			break;
+			continue;
 
 		case 'p':		/* don't sort -- symbol table order */
 			nosort_flg++;
-			break;
+			continue;
 
 		case 'o':		/* prepend a name to each line */
 			prep_flg++;
-			break;
+			continue;
 
 		case 's':
 			size_flg++;
-			break;
+			continue;
 
 		case 'v':
 			v_flg++;
@@ -105,13 +105,13 @@ char **argv;
 			fprintf(stderr, "usage: nm [-glnoprsuv] [file ...]\n");
 			exit(2);
 		}
-	if (size_flg) {
+	if(size_flg) {
 		numsort_flg++;
 		globl_flg++;
 		undef_flg = 0;
 		nosort_flg = 0;
 	}
-	if (v_flg) {
+	if(v_flg) {
 		numsort_flg = 0;
 		globl_flg = 0;
 		undef_flg = 0;
@@ -126,8 +126,8 @@ char **argv;
 	narg = argc - optind;
 	while (optind < argc) {
 		fname = argv[optind++];
-		fi = fopen(fname, "r");
-		if (fi == NULL) {
+		fi = fopen(fname,"r");
+		if(fi == NULL) {
 			fprintf(stderr, "nm: cannot open %s\n", fname);
 			continue;
 		}
@@ -143,7 +143,7 @@ char **argv;
 		if ((exp.s_magic == S_MAGIC3 || exp.s_magic == N_MAGIC3 || exp.s_magic == X_MAGIC3) && size_flg)
 			sep_id++;
 		fseek(fi, 0L, 0);
-		if (arch_flg) {
+		if(arch_flg) {
 			nextel(fi);
 			if (narg > 1)
 				printf("\n%s:\n", fname);
@@ -163,13 +163,16 @@ char **argv;
 				continue;		/* proper format - skip it */
 			if (swap_flg)
 				swaphdr(&exp);
-			o = exp.s_imsize;
-			if ((exp.s_flag & SF_STRIP) == 0)
+			o = (long) exp.s_imsize;
+#ifdef	vax
+			o += (long)exp.a_trsize + exp.a_drsize;
+#else
+			if ((exp.s_flag & 01) == 0)
 				o *= 2;
 			o += exp.s_segt;
 			fseek(fi, o, 1);
 			n = exp.s_syms / sizeof(struct s_nlist);
-			if (n == 0) {
+			if(n == 0) {
 				fprintf(stderr, "nm: %s-- no name list\n", SELECT);
 				continue;
 			}
@@ -195,9 +198,9 @@ char **argv;
 					}
 					nlen--;
 				}
-				if (globl_flg && (sym.sn_type & N_EXT) == 0)
+				if (globl_flg && (sym.sn_type &N_EXT)==0)
 					continue;
-				if (symp == NULL)
+				if (symp==NULL)
 					symp = (struct s_nlist *)malloc(sizeof(struct s_nlist));
 				else
 					symp = (struct s_nlist *)realloc(symp, (i+1)*sizeof(struct s_nlist));
@@ -209,28 +212,28 @@ char **argv;
 					savename(nlen);
 				symp[i++] = sym;
 			}
-			if (nosort_flg == 0) {
+			if (nosort_flg==0) {
 				qsort(symp, i, sizeof(struct s_nlist), compare);
 				if (size_flg) {
 					dsize = datasize(fname);
 					dsize += exp.s_bss;
-					for (n = 0; n < i; n++) {
-						if ((c = symp[n+1].sn_value - symp[n].sn_value) < 0)
+					for(n=0; n<i; n++) {
+						if((c=symp[n+1].sn_value - symp[n].sn_value) < 0)
 							c = -c;
-						if (sep_id && (symp[n+1].sn_type & N_CODE)) {
+						if(sep_id && (symp[n+1].sn_type & N_CODE)) {
 							c = dsize - symp[n].sn_value;
 							sep_id = dsize = 0;
 						}
-						if (n == i - 1)
+						if(n == i - 1)
 							c = exp.s_imsize + exp.s_bss - symp[n].sn_value;
 						symp[n].sn_value = c;
 					}
 					qsort(symp, i, sizeof(struct s_nlist), compare);
 				}
 			}
-			if ((arch_flg || narg > 1) && prep_flg == 0)
+			if ((arch_flg || narg>1) && prep_flg==0)
 				printf("\n%s:\n", SELECT);
-			for (n = 0; n < i; n++) {
+			for (n=0; n<i; n++) {
 				if (prep_flg) {
 					if (arch_flg)
 						printf("%s:", fname);
@@ -263,6 +266,7 @@ char **argv;
 					c = 'f';
 					break;
 
+#ifndef	vax
 				case N_SN:
 					c = 's';
 					break;
@@ -389,10 +393,10 @@ char **argv;
 				}
 				if (undef_flg && c != 'u')
 					continue;
-				if (symp[n].sn_type & N_EXT)
+				if (symp[n].sn_type &N_EXT)
 					c = toupper(c);
 				if (!undef_flg) {
-					if (c == 'u' || c == 'U')
+					if (c=='u' || c=='U')
 						printf("\t");
 					else if (symp[n].sn_value & 0xffff0000)
 						printf("%08lx", symp[n].sn_value);

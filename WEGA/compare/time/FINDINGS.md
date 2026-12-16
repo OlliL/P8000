@@ -18,3 +18,22 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | prtime | 0x0210 | name guessed (written from the code; no source of WEGA time is known) |
 | prreal | 0x026c | name guessed (written from the code; no source of WEGA time is known) |
 | pr2 | 0x0300 | name guessed (written from the code; no source of WEGA time is known) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/time.c` | `V7 usr/src/cmd/time.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | -v, a message for each signal |
+| cputime | not in the base |
+| printt | not in the base |
+| prtime | not in the base |
+| prreal | not in the base |
+| pr2 | not in the base |

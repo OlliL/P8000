@@ -14,3 +14,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | System III logname.c with the WEGA sccsid and the message "LOGNAME not set" on stderr before exit(1); ccv1, libc-v4 |
 | logname | 0x0078 | libPW logname: getenv("LOGNAME") (libPW linked in front of libc-v4) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | a message when LOGNAME is not set |

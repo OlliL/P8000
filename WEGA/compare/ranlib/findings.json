@@ -1,0 +1,87 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/ranlib",
+ "functions": {
+  "main": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  },
+  "nextel": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  },
+  "stash": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  },
+  "fixdate": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  },
+  "readsym": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  },
+  "trim": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  },
+  "fnew": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  },
+  "(ranlib.c)": {
+   "file": "ranlib.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
+    }
+   ]
+  }
+ }
+}

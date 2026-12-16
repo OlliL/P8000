@@ -60,6 +60,7 @@ main (argc, argv)
 	lk.lkoff = 0L;
 	lk.lklen = 0L;
 	mode = LKEXCLUSIVE|LKEXP;
+
 	insist = 0;
 	count = 0;
 	if (argc < 2) {

@@ -15,3 +15,31 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | Only bp is a register variable (System III: cptr, c, iptr too). |
 | fprnt | 0x15f0 | maj and min decimal (%3.3d) from di_addr[1] and di_addr[2] (System III: octal, di_addr[1] and di_addr[0]). |
 | bcomp | 0x1dee | ~(long)(char *)ADRMSK: the pointer cast keeps the long constant from cparse's folding (the original computes ~0777L at run time: ldl, com, com); also put, getblk and the read of fprnt. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/fsdb.c` | `sys3 usr/src/cmd/fsdb.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| main | `register for cptr, c, iptr` | `bp only` | the variables lie in the frame | G-REGISTER |
+| put | `~ADRMSK in the address` | `~(long)(char *)ADRMSK` | the constant computed at run time | G-CONST-FOLD |
+| getblk | `~ADRMSK` | `~(long)(char *)ADRMSK` | the constant computed at run time | G-CONST-FOLD |
+| puta | `~ADRMSK` | `~(long)(char *)ADRMSK` | the constant computed at run time | G-CONST-FOLD |
+| bcomp | `~ADRMSK` | `~(long)(char *)ADRMSK` | the constant computed at run time | G-CONST-FOLD |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the messages; two sectors (setret) |
+| err | longret of the system in place of longjmp |
+| fprnt | major and minor decimal, from other bytes of the address |

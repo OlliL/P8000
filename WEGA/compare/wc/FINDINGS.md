@@ -14,3 +14,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | V7 wc.c (stdio: fopen, getc), not the System III wc.c (open, read, the usage of wcp); ccv0 with the oldv7 stdio.h; the WEGA sccsid. Quirks: exit(0) also after a file that does not open; fclose(fp) also on a file that did not open (fp NULL) |
 | wcp | 0x0218 | V7: "%7ld " for the words (a blank behind them), an unknown letter of the option is ignored |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/wc.c` | `V7 usr/src/cmd/wc.c` |  |

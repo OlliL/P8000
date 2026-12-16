@@ -44,7 +44,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA calls fprintf(stderr, ...) where System III calls err(); err() is gone from the program (compare/cpio/SYSIII.md)"
+   "note": "WEGA calls fprintf(stderr, ...) where System III calls err(); err() is gone from the program (compare/cpio/SYSIII.md)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
   },
   "usage": {
    "file": "src/cmd/cpio.c",
@@ -54,6 +60,12 @@
    "kind": "proven",
    "callers": [
     "0x0082"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...); -r is not in the usage line of -p"
+    }
    ]
   },
   "getname": {
@@ -62,7 +74,13 @@
    "size_orig": 400,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
   },
   "bintochar": {
    "file": "src/cmd/cpio.c",
@@ -70,7 +88,13 @@
    "size_orig": 118,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format without .6 and h (16 bit int)"
+    }
+   ]
   },
   "chartobin": {
    "file": "src/cmd/cpio.c",
@@ -82,6 +106,12 @@
    "note": "the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, KNOWLEDGE.md quirks)",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format without h; the name too (%s)"
+    }
    ]
   },
   "gethdr": {
@@ -90,7 +120,13 @@
    "size_orig": 200,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
   },
   "ckname": {
    "file": "src/cmd/cpio.c",
@@ -106,7 +142,13 @@
    "size_orig": 452,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
   },
   "bread": {
    "file": "src/cmd/cpio.c",
@@ -146,7 +188,13 @@
    "size_orig": 400,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
   },
   "pentry": {
    "file": "src/cmd/cpio.c",
@@ -210,7 +258,13 @@
    "size_orig": 228,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
   },
   "missdir": {
    "file": "src/cmd/cpio.c",
@@ -234,7 +288,13 @@
    "size_orig": 288,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
   }
  }
 }

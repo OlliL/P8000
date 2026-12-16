@@ -13,3 +13,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | a spare long after u (the frame of the original has 4 bytes more there, odd form); close(pf) on the FILE pointer (sic, kept); the lock of the passwd file with lkdata/unlk (sys/lockblk.h). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/passwd.c` | `sys3 usr/src/cmd/passwd.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the file is locked (lkdata), its mode set |

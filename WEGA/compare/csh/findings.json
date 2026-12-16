@@ -2,7 +2,6 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "/bin/ccv1",
  "binary": "/bin/csh",
- "base": "2.9BSD usr/src/ucb/oldcsh",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -810,16 +809,14 @@
    "status": "exact",
    "file": "sh.func.c",
    "orig": "0x3f80",
-   "size_orig": 32,
-   "base": "4BSD usr/src/cmd/csh"
+   "size_orig": 32
   },
   "unsetenv": {
    "status": "exact",
    "file": "sh.func.c",
    "orig": "0x3fa0",
    "size_orig": 106,
-   "note": "4.1BSD csh, as in WEGA.",
-   "base": "4BSD usr/src/cmd/csh"
+   "note": "4.1BSD csh, as in WEGA."
   },
   "doumask": {
    "file": "sh.func.c",

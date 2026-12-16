@@ -13,3 +13,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | printflags | 0x1298 | ccv1p: the popt of v1r keeps the _flsbuf block behind the inline putc (with the popt of v1, OLD_D20 moves it in front) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
+| `src/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
+| `src/cmd/text/eqn.d/move.c` | `sys3 usr/src/cmd/text/eqn.d/move.c` |  |

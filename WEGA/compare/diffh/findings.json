@@ -69,7 +69,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA 1.3 against System III: `int status` (0, 1 when two lines differ), exit(status) at the end; the end written `if(s0!=NULL||s1!=NULL) {..}` (the code of the original: one exit for both ways); guessed form."
+   "note": "WEGA 1.3 against System III: `int status` (0, 1 when two lines differ), exit(status) at the end; the end written `if(s0!=NULL||s1!=NULL) {..}` (the code of the original: one exit for both ways); guessed form.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an exit status"
+    }
+   ]
   },
   "easysynch": {
    "file": "",
@@ -80,7 +86,13 @@
    "callers": [
     "0x01ee"
    ],
-   "note": "every `return(output(..))` of System III is `{ output(..); return(1); }` (popt joins the four tails into one `call output; ldk r2,#1`); output returns no value."
+   "note": "every `return(output(..))` of System III is `{ output(..); return(1); }` (popt joins the four tails into one `call output; ldk r2,#1`); output returns no value.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "output() returns nothing: return(1) behind it"
+    }
+   ]
   },
   "output": {
    "file": "",
@@ -92,7 +104,13 @@
     "0x01ee",
     "0x0318"
    ],
-   "note": "WEGA 1.3: no `return(1)` at the end (frame 14, not 16)."
+   "note": "WEGA 1.3: no `return(1)` at the end (frame 14, not 16).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns nothing"
+    }
+   ]
   },
   "change": {
    "file": "",
@@ -126,7 +144,13 @@
     "0x0318",
     "0x0666"
    ],
-   "note": "WEGA 1.3: without the debug print of System III; `int debug` is gone too (the data is 2 bytes shorter)."
+   "note": "WEGA 1.3: without the debug print of System III; `int debug` is gone too (the data is 2 bytes shorter).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without the debug print"
+    }
+   ]
   },
   "dopen": {
    "file": "",

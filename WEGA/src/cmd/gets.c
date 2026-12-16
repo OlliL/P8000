@@ -7,16 +7,25 @@
 
 static char sccsid[] = "@[$]gets.c\t1.2  07/24/82 00:39:46 - 87wega3.2";
 
+/*
+ * gets [ default ]
+ *
+ *	read a line from standard input, echoing to std output
+ *	if an error occurs just return "default"
+ *	if no default and error exit abnormally
+ */
 main(argc, argv)
-char **argv;
+	int argc;
+char *argv[];
 {
-	char	buf[512];
+	char buf[BUFSIZ];
 
 	setbuf(stdin, NULL);
+	
 	if (gets(buf) == NULL) {
 		if (argc == 1)
 			exit(1);
-		buf[0] = '\0';
+		buf[0] = 0;
 	}
 	printf("%s\n", buf);
 	exit(0);

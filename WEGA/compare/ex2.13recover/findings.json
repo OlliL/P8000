@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "exact",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -23,11 +23,11 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
+  "main": {
    "file": "",
    "orig": "0x0042",
    "size_orig": 458,
@@ -41,7 +41,7 @@
     "S-COMP-VERSION"
    ]
   },
-  "f020c": {
+  "error": {
    "file": "",
    "orig": "0x020c",
    "size_orig": 66,
@@ -55,7 +55,7 @@
     "0x0ab6"
    ]
   },
-  "f024e": {
+  "listfiles": {
    "file": "",
    "orig": "0x024e",
    "size_orig": 380,
@@ -66,7 +66,7 @@
     "0x0042"
    ]
   },
-  "f03ca": {
+  "enter": {
    "file": "",
    "orig": "0x03ca",
    "size_orig": 232,
@@ -76,7 +76,7 @@
     "0x024e"
    ]
   },
-  "f04b2": {
+  "qucmp": {
    "file": "",
    "orig": "0x04b2",
    "size_orig": 80,
@@ -84,7 +84,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f0502": {
+  "findtmp": {
    "file": "",
    "orig": "0x0502",
    "size_orig": 114,
@@ -95,7 +95,7 @@
     "0x0042"
    ]
   },
-  "f0574": {
+  "searchdir": {
    "file": "",
    "orig": "0x0574",
    "size_orig": 212,
@@ -105,7 +105,7 @@
     "0x0502"
    ]
   },
-  "f0648": {
+  "yeah": {
    "file": "",
    "orig": "0x0648",
    "size_orig": 124,
@@ -115,7 +115,7 @@
     "0x0574"
    ]
   },
-  "f06c4": {
+  "preserve": {
    "file": "",
    "orig": "0x06c4",
    "size_orig": 2,
@@ -123,7 +123,7 @@
    "kind": "candidate",
    "callers": []
   },
-  "f06c6": {
+  "scrapbad": {
    "file": "",
    "orig": "0x06c6",
    "size_orig": 442,
@@ -134,7 +134,7 @@
     "0x0042"
    ]
   },
-  "f0880": {
+  "putfile": {
    "file": "",
    "orig": "0x0880",
    "size_orig": 198,
@@ -145,7 +145,7 @@
     "0x0042"
    ]
   },
-  "f0946": {
+  "wrerror": {
    "file": "",
    "orig": "0x0946",
    "size_orig": 4,
@@ -155,7 +155,7 @@
     "0x0880"
    ]
   },
-  "f094a": {
+  "clrstats": {
    "file": "",
    "orig": "0x094a",
    "size_orig": 22,
@@ -165,7 +165,7 @@
     "0x0880"
    ]
   },
-  "f0960": {
+  "getline": {
    "file": "",
    "orig": "0x0960",
    "size_orig": 98,
@@ -175,7 +175,7 @@
     "0x0880"
    ]
   },
-  "f09c2": {
+  "getblock": {
    "file": "",
    "orig": "0x09c2",
    "size_orig": 178,
@@ -185,7 +185,7 @@
     "0x0960"
    ]
   },
-  "f0a74": {
+  "blkio": {
    "file": "",
    "orig": "0x0a74",
    "size_orig": 66,
@@ -195,7 +195,7 @@
     "0x09c2"
    ]
   },
-  "f0ab6": {
+  "syserror": {
    "file": "",
    "orig": "0x0ab6",
    "size_orig": 54,

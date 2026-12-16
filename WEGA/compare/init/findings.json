@@ -35,6 +35,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the environment of the shell, the type of the console, no SIGPWR; the shells of state 1 are killed"
+    }
    ]
   },
   "fit": {
@@ -66,6 +72,12 @@
    "kind": "proven",
    "callers": [
     "0x026e"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "perror"
+    }
    ]
   },
   "waitttys": {
@@ -89,6 +101,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the output of rc goes to the console; perror"
+    }
    ]
   },
   "readttys": {
@@ -131,7 +149,13 @@
    "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "WEGA: a switch on SIGHUP (state 1) and SIGINT (nothing); System III's STx/SIGPWR branch went."
+   "note": "WEGA: a switch on SIGHUP (state 1) and SIGINT (nothing); System III's STx/SIGPWR branch went.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "rckill": {
    "file": "init.c",
@@ -160,6 +184,12 @@
    "kind": "proven",
    "callers": [
     "0x0406"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the signals of the states"
+    }
    ]
   },
   "rsetsigs": {

@@ -23,3 +23,31 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | lpile | 0x24a6 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
 | setsize | 0x2bd8 | `atoi(p+1)`: lda r7,1(r7) as the original, by the v0 rule that a parameter is no scratch register as the left operand of + or - (allocreg gives the sum its register; 2026-12-08). Tried before: &p[1], 1+p, casts, char p[] (inc), a register p (lda r7,1(r14)). |
 | sqrt | 0x2d44 | the difference of two arrays at one index is written `eht[i]-ebase[i & 0177777]`: every compiler here folds `eht[i]-ebase[i]` to 0 (the optim of codgen takes x - x for 0, treeeq compares an ICON without its name; OLDCC.md D65), the original computes it (the System III source has the plain form) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/size.c` | `sys3 usr/src/cmd/size.c` |  |
+| `src/cmd/text/eqn.d/diacrit.c` | `sys3 usr/src/cmd/text/eqn.d/diacrit.c` |  |
+| `src/cmd/text/eqn.d/e.y` | `sys3 usr/src/cmd/text/eqn.d/e.y` |  |
+| `src/cmd/text/eqn.d/eqnbox.c` | `sys3 usr/src/cmd/text/eqn.d/eqnbox.c` |  |
+| `src/cmd/text/eqn.d/font.c` | `sys3 usr/src/cmd/text/eqn.d/font.c` |  |
+| `src/cmd/text/eqn.d/fromto.c` | `sys3 usr/src/cmd/text/eqn.d/fromto.c` |  |
+| `src/cmd/text/eqn.d/funny.c` | `sys3 usr/src/cmd/text/eqn.d/funny.c` |  |
+| `src/cmd/text/eqn.d/integral.c` | `sys3 usr/src/cmd/text/eqn.d/integral.c` |  |
+| `src/cmd/text/eqn.d/io.c` | `sys3 usr/src/cmd/text/eqn.d/io.c` |  |
+| `src/cmd/text/eqn.d/lex.c` | `sys3 usr/src/cmd/text/eqn.d/lex.c` |  |
+| `src/cmd/text/eqn.d/lookup.c` | `sys3 usr/src/cmd/text/eqn.d/lookup.c` |  |
+| `src/cmd/text/eqn.d/mark.c` | `sys3 usr/src/cmd/text/eqn.d/mark.c` |  |
+| `src/cmd/text/eqn.d/matrix.c` | `sys3 usr/src/cmd/text/eqn.d/matrix.c` |  |
+| `src/cmd/text/eqn.d/move.c` | `sys3 usr/src/cmd/text/eqn.d/move.c` |  |
+| `src/cmd/text/eqn.d/over.c` | `sys3 usr/src/cmd/text/eqn.d/over.c` |  |
+| `src/cmd/text/eqn.d/paren.c` | `sys3 usr/src/cmd/text/eqn.d/paren.c` |  |
+| `src/cmd/text/eqn.d/pile.c` | `sys3 usr/src/cmd/text/eqn.d/pile.c` |  |
+| `src/cmd/text/eqn.d/shift.c` | `sys3 usr/src/cmd/text/eqn.d/shift.c` |  |
+| `src/cmd/text/eqn.d/size.c` | `sys3 usr/src/cmd/text/eqn.d/size.c` |  |
+| `src/cmd/text/eqn.d/sqrt.c` | `sys3 usr/src/cmd/text/eqn.d/sqrt.c` |  |
+| `src/cmd/text/eqn.d/text.c` | `sys3 usr/src/cmd/text/eqn.d/text.c` |  |

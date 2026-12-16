@@ -41,6 +41,12 @@
     "S-FRAME-SIZE",
     "S-FRAME-ORDER",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-v, a message for each signal"
+    }
    ]
   },
   "cputime": {
@@ -52,7 +58,13 @@
    "callers": [
     "0x016e"
    ],
-   "note": "name guessed (written from the code; no source of WEGA time is known)"
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "printt": {
    "file": "time.c",
@@ -64,7 +76,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "name guessed (written from the code; no source of WEGA time is known)"
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "prtime": {
    "file": "time.c",
@@ -75,7 +93,13 @@
    "callers": [
     "0x016e"
    ],
-   "note": "name guessed (written from the code; no source of WEGA time is known)"
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "prreal": {
    "file": "time.c",
@@ -86,7 +110,13 @@
    "callers": [
     "0x016e"
    ],
-   "note": "name guessed (written from the code; no source of WEGA time is known)"
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "pr2": {
    "file": "time.c",
@@ -97,7 +127,13 @@
    "callers": [
     "0x026c"
    ],
-   "note": "name guessed (written from the code; no source of WEGA time is known)"
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   }
  },
  "note": "No source: WEGA wrote its own output (not System III, not V7, not BSD). libc-v4.a extended 2026-11-23: fork, times 0_1 (an int result: xor r4,r4; ld r2,r4), wait."

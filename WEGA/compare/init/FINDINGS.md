@@ -13,3 +13,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | chst | 0x0a94 | WEGA: a switch on SIGHUP (state 1) and SIGINT (nothing); System III's STx/SIGPWR branch went. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/init.c` | `sys3 usr/src/cmd/init.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the environment of the shell, the type of the console, no SIGPWR; the shells of state 1 are killed |
+| iexec | perror |
+| runrc | the output of rc goes to the console; perror |
+| chst | not in the base |
+| setsigs | the signals of the states |

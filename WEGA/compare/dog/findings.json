@@ -35,6 +35,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a more-like program by nlines, termio in place of sgtty, files by fopen"
+    }
    ]
   },
   "done": {
@@ -46,6 +52,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "termio; from versatec vsort (the name only)"
+    }
    ]
   },
   "ask": {
@@ -57,6 +69,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "getnum": {
@@ -67,6 +85,12 @@
    "kind": "proven",
    "callers": [
     "0x0244"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "setup": {
@@ -78,6 +102,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "freopen": {

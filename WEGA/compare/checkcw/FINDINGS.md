@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | without -l and -r, strcmp(left, right) compares two null pointers: it reads from address 0 of the data (as System III); kept |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/checkcw.c` | `sys3 usr/src/cmd/checkcw.c` |  |

@@ -12,7 +12,7 @@ static char sccsid[] = "@[$]ranlib.c\t1.1  07/24/82 02:49:23 - 87wega3.2";
 #define	TABSZ	700
 FILE	*fo;
 int	longnm, new;
-FILE	*fi;
+FILE	*fi, *fo;
 struct	tab {
 	long	cloc;
 	char	cname[8];
@@ -53,8 +53,7 @@ FILE *stream;
 	return(foo2);
 }
 #endif
-long	ftell();
-int	longswap();
+long	offdelta;
 
 char *
 trim(p1)
@@ -72,7 +71,6 @@ register char *p1;
 }
 
 main(argc, argv)
-int argc;
 char **argv;
 {
 	char cmdbuf[256];
@@ -82,10 +80,11 @@ char **argv;
 	register n;
 
 	av0 = trim(argv[0]);
+
 	--argc;
 	while(argc--) {
-		fi = fopen(*++argv, "r");
-		if(fi == NULL) {
+		fi = fopen(*++argv,"r");
+		if (fi == NULL) {
 			fprintf(stderr, "%s: cannot open %s\n", av0, *argv);
 			continue;
 		}
@@ -107,18 +106,18 @@ char **argv;
 				continue;
 			if(swap_flg)
 				swab((char *)&exp, (char *)&exp, sizeof(struct s_exec));
-			o = exp.s_imsize;
-			if((exp.s_flag & SF_STRIP) == 0)
+			o = (long) exp.s_imsize;
+			if((exp.s_flag & 01) == 0)
 				o *= 2;
 			o += exp.s_segt;
 			fseek(fi, o, 1);
 			n = exp.s_syms / sizeof(struct s_nlist);
-			if(n == 0) {
+			if (n == 0) {
 				fprintf(stderr, "%s: %s-- no name list\n", av0, archdr.ar_name);
 				continue;
 			}
-			while(--n >= 0) {
-				longnm = readsym(&sym, fi);
+			while (--n >= 0) {
+				longnm = readsym((char *)&sym, fi);
 				n -= longnm;
 				if((sym.sn_type & N_EXT) != 0)
 					if((sym.sn_type & N_TYPE) != 0)
@@ -154,10 +153,10 @@ FILE *af;
 
 	oldoff = off;
 	fseek(af, off, 0);
-	r = fread((char *)&archdr, 1, sizeof(archdr), af);
-	if(r <= 0)
+	r = fread((char *)&archdr, 1, sizeof(struct ar_hdr), af);
+	if (r <= 0)
 		return(0);
-	if((archdr.ar_size & 1) != 0)
+	if ((archdr.ar_size & 1) != 0)
 		archdr.ar_size++;
 	off = ftell(af) + archdr.ar_size;
 	return(1);
@@ -167,7 +166,6 @@ stash(s)
 struct s_nlist *s;
 {
 	int i, n;
-
 	if(tnum >= TABSZ) {
 		fprintf(stderr, "symbol table overflow\n");
 		exit(1);
@@ -188,7 +186,6 @@ struct s_nlist *s;
 fnew()
 {
 	int i, n;
-
 	offdelta = tnum * sizeof(struct tab) + sizeof(archdr);
 	off = 2L;
 	nextel(fi);
@@ -199,7 +196,7 @@ fnew()
 		new = 1;
 		strncpy(firstname, archdr.ar_name, sizeof(archdr.ar_name));
 	}
-	for(i = 0; i < tnum; i++) {
+	for(i=0; i<tnum; i++) {
 		tab[i].cloc += offdelta;
 		if(swap_flg)
 			longswap(&tab[i]);
@@ -211,21 +208,20 @@ fnew()
 	return(new);
 }
 
+/* patch time */
 fixdate(s)
 char *s;
 {
 	long date;
 	int fd;
 	long time();
-
 	fd = open(s, 1);
 	if(fd < 0) {
 		fprintf(stderr, "can't reopen %s\n", s);
 		return;
 	}
-	date = time((long *)0) + 5;
+	date = time(NULL) + 5;
 	lseek(fd, (long)((char *)&archdr.ar_date - (char *)&archdr) + 2, 0);
 	write(fd, (char *)&date, 4);
 	close(fd);
 }
-

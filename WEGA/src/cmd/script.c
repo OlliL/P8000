@@ -119,7 +119,7 @@ register char *p;
 
 main(argc,argv) int argc; char **argv; {
 
-	if (tty < 0) {
+	if ((tty = ttyname(2)) < 0) {
 		printf("Nested script not allowed.\n");
 		fail();
 	}

@@ -35,6 +35,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
    ]
   },
   "setsig": {
@@ -58,6 +64,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system; getuid in place of geteuid"
+    }
    ]
   },
   "copyback": {
@@ -162,7 +174,13 @@
    "size_orig": 66,
    "status": "exact",
    "kind": "candidate",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "done": {
    "file": "mail.c",
@@ -223,7 +241,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: ~ at the start of a file name is replaced by $HOME (locals h, i, n: names guessed)"
+   "note": "WEGA: ~ at the start of a file name is replaced by $HOME (locals h, i, n: names guessed)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "~ in an argument is HOME"
+    }
+   ]
   },
   "legal": {
    "file": "mail.c",
@@ -241,7 +265,13 @@
    "size_orig": 168,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setuid(getuid())"
+    }
+   ]
   }
  },
  "note": "odd form: #include <sys/dir.h>, not used: 3 symbol entries in front of the first function, which give system its one frame word by OLD_D1S as the original has it (without them two; what WEGA declared there is not in the bytes; host/OLDCC_REGSLOTS.md)"

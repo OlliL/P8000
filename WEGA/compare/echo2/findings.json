@@ -35,6 +35,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "to stderr"
+    }
    ]
   }
  }

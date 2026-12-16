@@ -22,7 +22,8 @@ int	done();
 char	*ttyname();
 
 main(argc, argv)
-char **argv;
+	int argc;
+char *argv[];
 {
 	register c;
 	FILE *fp;
@@ -42,9 +43,9 @@ char **argv;
 	do {
 		if (argc > 0) {
 			close(0);
-			if ((fp = fopen(*argv, "r")) == NULL) {
+			if ((fp = fopen(argv[0], "r")) == NULL) {
 				fflush(stdout);
-				perror(*argv);
+				perror(argv[0]);
 				fflush(stdout);
 				done();
 			}

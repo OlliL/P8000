@@ -6,9 +6,11 @@ Against /usr/bin/tsort, built with ccvm. 9 functions: 9 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
 
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
+## Differences from the base
 
-| Function | Address | Note |
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
 |---|---|---|
+| `src/cmd/tsort.c` | `sys3 usr/src/cmd/tsort.c` |  |

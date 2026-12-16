@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | output | 0x0550 | temp = ppi[olistf[i]][olist[i]] as in System III: (row + column) + ppi with the product in rr2 (ld r3,_olistf(r2); mult rr2,#40) needs OLD_D5G with OLD_D5GR (v0) and OLD_D2M for a factor loaded through an even index register (2026-12-05). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/join.c` | `sys3 usr/src/cmd/join.c` |  |

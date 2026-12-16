@@ -13,4 +13,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | WEGA: a first line that starts with # is copied and switches the environment to csh (setenv NAME 'VALUE'); chmod(fname, 0440) at the end; int i and int csh declared in front of and behind the V7 locals (the frame offsets) |
-| makeuday | 0x058c | unreferenced label nw: in front of now = ...: ccv0 forgets that r2 holds detail, the product takes rr2 and detail is loaded again, as the original (as whatis, getNAME, apropos of 11/01/82) |
+| makeuday | 0x058c | the form of V7 (2026-12-16: the label nw: in front of now = ... was not needed, the object is the same without it). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/at.c` | `V7 usr/src/cmd/at.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | a job of csh: its first line "#", the environment as setenv, the mode 0440 |

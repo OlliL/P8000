@@ -21,6 +21,11 @@ static char sccsid[] = "@[$]getpwent.c\t2.2  08/10/83 15:36:46 - 87wega3.2";
 /*
  * predefined strings
  */
+#undef	BUFSIZ
+
+/*
+ * predefined strings
+ */
 
 #define BUFSIZ 160
 

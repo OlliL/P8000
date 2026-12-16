@@ -2,6 +2,7 @@ static char sccsid[] = "@[$]df.c\t1.5  04/23/83 13:43:12 - 87wega3.2";
 #include <stdio.h>
 #include <sys/param.h>
 #include <mnttab.h>
+#include <ustat.h>
 #include <sys/stat.h>
 #include <sys/filsys.h>
 #include <sys/fblk.h>
@@ -21,6 +22,7 @@ main(argc, argv)
 char **argv;
 {
 	register fi, i;
+	register
 	char	c;
 	char	 dev[32];
 	int	 j;

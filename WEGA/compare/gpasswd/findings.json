@@ -39,6 +39,12 @@
    "note": "name guessed; a spare local (the frame of the original)",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "main": {
@@ -54,6 +60,12 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the group file in place of /etc/passwd, the members are told by mail"
+    }
    ]
   },
   "notify": {
@@ -64,6 +76,12 @@
    "kind": "proven",
    "callers": [
     "0x0074"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   }
  },

@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | System III mesg.c with the WEGA sccsid, ccv0; libc-v1 with getopt 0_2 (as /usr/bin/getopt; its commons in the order of -:a-H: optarg in front of optopt) and strcpy in front of strchr |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/mesg.c` | `sys3 usr/src/cmd/mesg.c` |  |

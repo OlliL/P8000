@@ -17,3 +17,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | plzcom | 0x08f2 | name guessed; sic: compares the char buf[i] with the constant '!!' (0x2121), never equal |
 | english | 0x09e2 | sic: bp[j] < NASC is compiled by ccv0 as a byte compare with 0x80 (-128): nothing is counted, english() always returns 0, "English text" is never printed |
 | refill | 0x0b7a | name guessed |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/file.c` | `V7 usr/src/cmd/file.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| type | s.out, csh, PLZ, the preprocessor; the buffer is read on |
+| skipw | not in the base |
+| ccom | the buffer is read on |
+| plzcom | not in the base |
+| refill | not in the base |

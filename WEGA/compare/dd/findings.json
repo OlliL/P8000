@@ -2,7 +2,6 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "ccv1r (its popt without the v1 switches); libc-v13 (libc-v10 with open 0_1)",
  "binary": "/bin/dd",
- "base": "sys3 usr/src/cmd",
  "functions": {
   "start": {
    "file": "crt0.s",

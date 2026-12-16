@@ -41,6 +41,12 @@
     "S-FRAME-SIZE",
     "S-FRAME-ORDER",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rewritten: -u, ftime, gmtime/localtime, printf"
+    }
    ]
   },
   "gtime": {
@@ -53,7 +59,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "as System III without the tzset (main calls it)."
+   "note": "as System III without the tzset (main calls it).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without tzset"
+    }
+   ]
   },
   "gpair": {
    "file": "date.c",

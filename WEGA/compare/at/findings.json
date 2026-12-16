@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: a first line that starts with # is copied and switches the environment to csh (setenv NAME 'VALUE'); chmod(fname, 0440) at the end; int i and int csh declared in front of and behind the V7 locals (the frame offsets)"
+   "note": "WEGA: a first line that starts with # is copied and switches the environment to csh (setenv NAME 'VALUE'); chmod(fname, 0440) at the end; int i and int csh declared in front of and behind the V7 locals (the frame offsets)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a job of csh: its first line \"#\", the environment as setenv, the mode 0440"
+    }
+   ]
   },
   "makeutime": {
    "file": "at.c",
@@ -59,11 +65,8 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "unreferenced label nw: in front of now = ...: ccv0 forgets that r2 holds detail, the product takes rr2 and detail is loaded again, as the original (as whatis, getNAME, apropos of 11/01/82)",
-   "symptoms": [
-    "S-REG-SCRATCH",
-    "S-REG-RELOAD"
-   ]
+   "note": "the form of V7 (2026-12-16: the label nw: in front of now = ... was not needed, the object is the same without it).",
+   "symptoms": []
   },
   "prefix": {
    "file": "at.c",

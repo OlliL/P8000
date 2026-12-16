@@ -14,3 +14,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | System III cal.c with the WEGA sccsid, ccv0; quirk: after "Bad argument" main ends without exit |
 | jan1 | 0x0370 | Source form: the test `yr > 1800` and `(yr-1701)/100` take the parameter, `(y-1601)/400` the register copy (the original compares r7; with y throughout ccv0 takes r4); a change of WEGA or a form of the time, not to tell apart |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cal.c` | `sys3 usr/src/cmd/cal.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| jan1 | `if(y > 1800) { d -= (y-1701)/100; ... }` | `yr in the two places` | the parameter in r7 is used in place of its register copy y | G-PARAM-COPY |

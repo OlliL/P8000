@@ -13,7 +13,7 @@ long time();
 struct	passwd *pwd, *getpwnam();
 struct	tm *localtime();
 char	*malloc(), *strcpy();
-char	*getpass(), *ttyname(), *rindex();
+char	*getpass(), *ttyname(), *strrchr();
 char	*shell = "/bin/sh";
 char	su[16] = "su";
 char	term[32] = "TERM=";

@@ -13,3 +13,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | sep = header.hdr.s_magic == N_MAGIC3 ? 0 : 0: the original makes the compare and stores 0, a separate I&D file is searched in the data of segment 0; the struct of header and the name sep are guessed; main ends without exit |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/strings.c` | `2BSD src/strings.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | s.out with its segments |
+| ismagic | s.out |

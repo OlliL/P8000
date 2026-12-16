@@ -76,6 +76,16 @@
     "0x01c2",
     "0x0308"
    ]
+  },
+  "(pcat.c)": {
+   "file": "pcat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an int array in place of jmp_buf (setret)"
+    }
+   ]
   }
  }
 }

@@ -40,6 +40,12 @@
    "symptoms": [
     "S-TAIL",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the case is folded in the search, only letters compared"
+    }
    ]
   },
   "compare": {

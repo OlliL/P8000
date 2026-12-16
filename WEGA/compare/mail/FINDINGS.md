@@ -13,3 +13,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | getarg | 0x1144 | WEGA: ~ at the start of a file name is replaced by $HOME (locals h, i, n: names guessed) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/mail.c` | `sys3 usr/src/cmd/mail.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | setret of the system in place of setjmp |
+| printmail | setret of the system; getuid in place of geteuid |
+| delete | longret of the system in place of longjmp |
+| getarg | ~ in an argument is HOME |
+| system | setuid(getuid()) |

@@ -15,3 +15,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have. UGETTY: the call of puts (the prompt) and of putchr (the newline before /etc/login) are nop (#ifndef UGETTY; the byte-identical build: src/cmd/ugetty.sh). |
 | getname | 0x03ac | WEGA's erase (backspace, blank, backspace echoed before np is taken back) and the ECHO test moved behind erase and kill; islower/isupper and _tolower of ctype.h (the lda form of c = c-'A'+'a'). UGETTY: the 6 calls of putchr (the echo of erase, kill and of the name) are nop. |
 | rmut | 0x05b8 | register utf, i (Plexus: int); the wtmp open has no mode argument (O_CREAT): a quirk of the original. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/getty.c` | `sys3 usr/src/cmd/getty.c` |  |

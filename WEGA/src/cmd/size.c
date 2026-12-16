@@ -6,8 +6,12 @@ static char sccsid[] = "@[$]size.c\t2.1  01/14/83 20:29:03 - 87wega3.2";
 extern int swap_flg;
 struct segt segt[256];
 
+/*
+	size -- determine object size
+
+*/
+
 main(argc, argv)
-int argc;
 char **argv;
 {
 	struct s_exec buf;
@@ -16,7 +20,7 @@ char **argv;
 	int gorp, i;
 	FILE *f;
 
-	if(argc == 1) {
+	if (argc==1) {
 		*argv = "a.out";
 		argc++;
 		--argv;
@@ -27,17 +31,17 @@ char **argv;
 		ttext = 0;
 		tdata = 0;
 		tbss = 0;
-		if((f = fopen(*argv, "r")) == NULL) {
+		if ((f = fopen(*argv, "r"))==NULL) {
 			fprintf(stderr, "size: cannot open %s\n", *argv);
 			continue;
 		}
 		fread((char *)&buf, sizeof(buf), 1, f);
 		if(!goodmagic(buf.s_magic)) {
-			fprintf(stderr, "size: %s not an object file\n", *argv);
+			fprintf(stderr,"size: %s not an object file\n", *argv);
 			fclose(f);
 			continue;
 		}
-		if(swap_flg)
+		if (swap_flg)
 			swab((char *)&buf, (char *)&buf, sizeof(buf));
 		n = buf.s_segt >> 4;
 		fread((char *)segt, n << 4, 1, f);

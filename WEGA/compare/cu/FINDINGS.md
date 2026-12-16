@@ -15,3 +15,22 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | WEGA: legal[] for the telno test and the argument of msg[20]; sflag set by -s; the lock file gets getlogin() and ttyname(0)+5. The names legal and sflag are guesses; msg[20] goes to display as the format: its %' takes legal as the argument, the message reads '' in place of '%' (kept) |
 | connect | 0x0f1e | WEGA: CSTOPB, CS8 and PARODD cleared, no DIALER program, a number starting with K dialled over the line. |
 | find_dev | 0x12e0 | WEGA: buf[128], the trace of each L-devices line, cua from the line name, the speed of L-devices only without -s (sflag). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cu.c` | `sys3 usr/src/cmd/cu.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the characters of a number (legal), -s (sflag), the name and the line in the lock file |
+| tilda | logs out by "logout" |
+| r_char | 7 bits |
+| die | hangs up the line (HUPCL) |
+| connect | 8 bits, 2 stop bits, no parity; a number with K goes straight to the line |
+| find_dev | longer buffers, a trace, the speed not with -s |

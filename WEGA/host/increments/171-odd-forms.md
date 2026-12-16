@@ -141,6 +141,12 @@ function).
      | bytes differ, behaviour differs | a real change of WEGA (or of ZEUS before it): stays |
      | bytes differ, behaviour equal | a suspect: on the list for 1.3 (groups) |
 
+     Tools (2026-12-16): `host/recon/basetry.py` puts every place back into the form of the base, alone and with its neighbours, compiles
+     and keeps what leaves the object the same (and what `make shipped` still compiles with the same names); `baserec.py` writes the
+     bases (`host/recon/bases.json`) and the verdicts read by hand into the `findings.json`; `basecmp.py check` says what is missing.
+     For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
+     Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
+     [ ] the directories; [ ] the passes and `cas`; [ ] gld.
    - [ ] 1.3 The suspects in groups (owner 2026-12-15; "Where the findings are kept"), before any rule is looked for. A group: the problem in one sentence
      (the form of the base, the form we had to write, what the original does differently in the bytes), the functions and
      programs, the compiler versions. One form can have several causes (a goto in place of a switch) and one cause several

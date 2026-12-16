@@ -13,7 +13,6 @@ struct passwd *pw;
 struct passwd *getpwuid();
 
 char *ttyname(), *strrchr(), *ctime(), *strcpy();
-struct group *getgrgid();
 main(argc, argv)
 char **argv;
 {
@@ -70,6 +69,9 @@ char **argv;
 		if(argc == 3) {
 			if (strcmp(utmp.ut_line, tp))
 				continue;
+#ifdef vax
+/*			printf("(Vax) ");*/
+#endif
 			putline();
 			exit(0);
 		}

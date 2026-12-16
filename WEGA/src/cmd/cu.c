@@ -1,6 +1,4 @@
 static char sccsid[] = "@[$]cu.c\t3.6  12/21/83 12:18:03 - 87wega3.2";
-
-#define void int
 /***************************************************************
  *	cu [-s speed] [-a acu] [-l line] [ h ] [-o | -e] telno | 'dir'
  *
@@ -39,8 +37,6 @@ static char sccsid[] = "@[$]cu.c\t3.6  12/21/83 12:18:03 - 87wega3.2";
 #include <termio.h>
 #include <ctype.h>
 #include <errno.h>
-#include <sys/types.h>
-#include <sys/stat.h>
 
 #define	LDEVS	"/usr/lib/uucp/L-devices"
 #define	LOCK	"/usr/spool/uucp/LCK.."	/* where to synch with uucp */

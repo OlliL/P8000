@@ -1,0 +1,17 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccv1l",
+ "binary": "/bin/size",
+ "functions": {
+  "main": {
+   "file": "size.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out with its segments"
+    }
+   ]
+  }
+ }
+}

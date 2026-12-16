@@ -14,3 +14,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | catlist | 0x0042 | name guessed; a spare local (the frame of the original) |
 | main | 0x0074 | no source; written from the code after System III passwd.c. Three spare locals x, y, z: words of the frame of the original (the shipped cc, no compiler gives them, measured 2026-11-25); exit(1) also after a change (kept). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/gpasswd.c` | `V7 usr/src/cmd/passwd.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| catlist | not in the base |
+| main | the group file in place of /etc/passwd, the members are told by mail |
+| notify | not in the base |

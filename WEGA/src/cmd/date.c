@@ -50,17 +50,15 @@ main(argc, argv)
 int	argc;
 int	**argv;
 {
-	register char	*aptr, *cp;
-	char	c;
-	struct	tm	*localtime(), *gmtime();
+	register char	*aptr, *cp, c;
+	struct	tm	*localtime();
 	char	*asctime();
 	register char	*tzn;	/* in front of tb: its frame place (v1) lies there */
 	struct	timeb	tb;
 	struct	tm  *tim;
 	long	tbuf;
 	int	 h, hflag, i, wf, tfailed;
-	char	 buf[200];
-	struct	tm  *t;
+	char	 buf[200],  *t;
 
 	tfailed = 0;
 	tzset();

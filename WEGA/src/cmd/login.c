@@ -222,7 +222,7 @@ char **argv;
 
 catch()
 {
-	signal(SIGINT, 1);
+	signal(SIGINT, SIG_IGN);
 	stopmotd++;
 }
 
@@ -233,14 +233,14 @@ showmotd()
 
 	signal(SIGINT, catch);
 	if((mf = fopen("/etc/motd","r")) != NULL) {
-		while(fgets(buf, 512, mf) != NULL) {
+		while(fgets(buf, 512, mf)) {
 			if (stopmotd)
 				break;
 			fputs(buf, stdout);
 		}
 		fclose(mf);
 	}
-	signal(SIGINT, 1);
+	signal(SIGINT, SIG_IGN);
 }
 
 bailout () {

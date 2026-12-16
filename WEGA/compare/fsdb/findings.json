@@ -36,7 +36,20 @@
    "callers": [
     "0x0000"
    ],
-   "note": "Only bp is a register variable (System III: cptr, c, iptr too)."
+   "note": "Only bp is a register variable (System III: cptr, c, iptr too).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages; two sectors (setret)"
+    },
+    {
+     "base": "register for cptr, c, iptr",
+     "ours": "bp only",
+     "verdict": "suspect",
+     "bytes": "the variables lie in the frame",
+     "group": "G-REGISTER"
+    }
+   ]
   },
   "getnumb": {
    "file": "fsdb.c",
@@ -81,7 +94,16 @@
    "size_orig": 356,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "base": "~ADRMSK in the address",
+     "ours": "~(long)(char *)ADRMSK",
+     "verdict": "suspect",
+     "bytes": "the constant computed at run time",
+     "group": "G-CONST-FOLD"
+    }
+   ]
   },
   "getblk": {
    "file": "fsdb.c",
@@ -89,7 +111,16 @@
    "size_orig": 268,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "base": "~ADRMSK",
+     "ours": "~(long)(char *)ADRMSK",
+     "verdict": "suspect",
+     "bytes": "the constant computed at run time",
+     "group": "G-CONST-FOLD"
+    }
+   ]
   },
   "insert": {
    "file": "fsdb.c",
@@ -113,7 +144,13 @@
    "size_orig": 80,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
   },
   "devcheck": {
    "file": "fsdb.c",
@@ -145,7 +182,16 @@
    "size_orig": 480,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "deviations": [
+    {
+     "base": "~ADRMSK",
+     "ours": "~(long)(char *)ADRMSK",
+     "verdict": "suspect",
+     "bytes": "the constant computed at run time",
+     "group": "G-CONST-FOLD"
+    }
+   ]
   },
   "fprnt": {
    "file": "fsdb.c",
@@ -154,7 +200,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "maj and min decimal (%3.3d) from di_addr[1] and di_addr[2] (System III: octal, di_addr[1] and di_addr[0])."
+   "note": "maj and min decimal (%3.3d) from di_addr[1] and di_addr[2] (System III: octal, di_addr[1] and di_addr[0]).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "major and minor decimal, from other bytes of the address"
+    }
+   ]
   },
   "reload": {
    "file": "fsdb.c",
@@ -175,6 +227,15 @@
    "symptoms": [
     "S-EXPR-FOLD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "~ADRMSK",
+     "ours": "~(long)(char *)ADRMSK",
+     "verdict": "suspect",
+     "bytes": "the constant computed at run time",
+     "group": "G-CONST-FOLD"
+    }
    ]
   },
   "bmap": {

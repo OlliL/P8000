@@ -29,9 +29,35 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Differences from the base
 
-Base: sys3 usr/src/cmd/text/eqn.d (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
 
-### suspect
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/size.c` | `sys3 usr/src/cmd/size.c` |  |
+| `src/cmd/text/eqn.d/diacrit.c` | `sys3 usr/src/cmd/text/eqn.d/diacrit.c` |  |
+| `src/cmd/text/eqn.d/e.y` | `sys3 usr/src/cmd/text/eqn.d/e.y` |  |
+| `src/cmd/text/eqn.d/eqnbox.c` | `sys3 usr/src/cmd/text/eqn.d/eqnbox.c` |  |
+| `src/cmd/text/eqn.d/font.c` | `sys3 usr/src/cmd/text/eqn.d/font.c` |  |
+| `src/cmd/text/eqn.d/fromto.c` | `sys3 usr/src/cmd/text/eqn.d/fromto.c` |  |
+| `src/cmd/text/eqn.d/funny.c` | `sys3 usr/src/cmd/text/eqn.d/funny.c` |  |
+| `src/cmd/text/eqn.d/integral.c` | `sys3 usr/src/cmd/text/eqn.d/integral.c` |  |
+| `src/cmd/text/eqn.d/io.c` | `sys3 usr/src/cmd/text/eqn.d/io.c` |  |
+| `src/cmd/text/eqn.d/lex.c` | `sys3 usr/src/cmd/text/eqn.d/lex.c` |  |
+| `src/cmd/text/eqn.d/lookup.c` | `sys3 usr/src/cmd/text/eqn.d/lookup.c` |  |
+| `src/cmd/text/eqn.d/mark.c` | `sys3 usr/src/cmd/text/eqn.d/mark.c` |  |
+| `src/cmd/text/eqn.d/matrix.c` | `sys3 usr/src/cmd/text/eqn.d/matrix.c` |  |
+| `src/cmd/text/eqn.d/move.c` | `sys3 usr/src/cmd/text/eqn.d/move.c` |  |
+| `src/cmd/text/eqn.d/over.c` | `sys3 usr/src/cmd/text/eqn.d/over.c` |  |
+| `src/cmd/text/eqn.d/paren.c` | `sys3 usr/src/cmd/text/eqn.d/paren.c` |  |
+| `src/cmd/text/eqn.d/pile.c` | `sys3 usr/src/cmd/text/eqn.d/pile.c` |  |
+| `src/cmd/text/eqn.d/shift.c` | `sys3 usr/src/cmd/text/eqn.d/shift.c` |  |
+| `src/cmd/text/eqn.d/size.c` | `sys3 usr/src/cmd/text/eqn.d/size.c` |  |
+| `src/cmd/text/eqn.d/sqrt.c` | `sys3 usr/src/cmd/text/eqn.d/sqrt.c` |  |
+| `src/cmd/text/eqn.d/text.c` | `sys3 usr/src/cmd/text/eqn.d/text.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|

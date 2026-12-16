@@ -39,6 +39,12 @@
    "note": "odd: if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given.",
    "symptoms": [
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "quiet, the prompt with the name of the system, csh, setenv, a password is asked for, the mail file"
+    }
    ]
   },
   "catch": {
@@ -58,6 +64,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "by fgets and fputs"
+    }
    ]
   },
   "bailout": {
@@ -82,6 +94,15 @@
    "symptoms": [
     "S-EXPR-FOLD",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "base": "-(long)sizeof(wtmp)",
+     "ours": "-(long)(char *)sizeof(wtmp)",
+     "verdict": "suspect",
+     "bytes": "20L negated at run time",
+     "group": "G-CONST-FOLD"
+    }
    ]
   },
   "setenv": {
@@ -94,7 +115,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "name guessed: puts HOME SHELL PATH LOGNAME TERM (newenv[5][100]) over the entries of the environment of getty (findenv); environ itself is kept."
+   "note": "name guessed: puts HOME SHELL PATH LOGNAME TERM (newenv[5][100]) over the entries of the environment of getty (findenv); environ itself is kept.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "quiet, the prompt with the name of the system, csh, setenv, a password is asked for, the mail file"
+    }
+   ]
   },
   "findenv": {
    "file": "login.c",
@@ -105,7 +132,13 @@
    "callers": [
     "0x0650"
    ],
-   "note": "name guessed."
+   "note": "name guessed.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "quiet, the prompt with the name of the system, csh, setenv, a password is asked for, the mail file"
+    }
+   ]
   },
   "envcmp": {
    "file": "login.c",
@@ -116,7 +149,13 @@
    "callers": [
     "0x06de"
    ],
-   "note": "name guessed: equal up to the =."
+   "note": "name guessed: equal up to the =.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "quiet, the prompt with the name of the system, csh, setenv, a password is asked for, the mail file"
+    }
+   ]
   },
   "typeof": {
    "file": "ttytype.c",
@@ -225,6 +264,16 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ]
+  },
+  "(login.c)": {
+   "file": "login.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "quiet, the prompt with the name of the system, csh, setenv, a password is asked for, the mail file"
+    }
    ]
   }
  }

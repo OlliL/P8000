@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | System III tabs.c with the WEGA sccsid; getenv("TERM", "") with a second argument; without TERM termadj compares a null pointer (the code at address 0) with the table: the default entry (measured, KNOWLEDGE.md) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/tabs.c` | `sys3 usr/src/cmd/tabs.c` |  |

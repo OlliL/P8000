@@ -750,6 +750,7 @@ struct lbuf **pp1, **pp2;
 pentry(ap)
 struct lbuf *ap;
 {
+	struct { char dminor, dmajor;};
 	register struct lbuf *p;
 	register struct dchain *dp;
 	register char *cp;
@@ -813,10 +814,28 @@ struct lbuf *ap;
 			printf(" %-7.7s %-4.4s ", cp+4, cp+20); else
 			printf(" %-12.12s ", cp+4);
 	}
+#ifndef UCB
+	if (Fflg) {
+	    if (p->ltype == 'd')
+		strcat (fname, "[");
+	    else if (p->lflags & 0111)
+		strcat (fname, "*");
+	    else if (!nopad)
+		strcat (fname, " ");
+	}
+#endif
 	if (p->lflags & ISARG)
 	    strncat (fname, p->ln.namep, 98);
 	else
 	    strncat (fname, p->ln.lname, 14);
+#ifndef UCB
+	if (Fflg) {
+	    if (p->ltype == 'd')
+		strcat (fname, "]");
+	    else if (!nopad)
+		strcat (fname, " ");
+	}
+#else
 	if (Fflg) {
 	    if (p->ltype == 'd')
 		strcat (fname, "/");
@@ -825,6 +844,7 @@ struct lbuf *ap;
 	    else
 		strcat (fname, " ");
 	}
+#endif
 	printf ("%s", fname);
 	free(ap);
 }

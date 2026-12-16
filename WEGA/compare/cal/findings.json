@@ -83,6 +83,15 @@
    "note": "Source form: the test `yr > 1800` and `(yr-1701)/100` take the parameter, `(y-1601)/400` the register copy (the original compares r7; with y throughout ccv0 takes r4); a change of WEGA or a form of the time, not to tell apart",
    "symptoms": [
     "S-REG-VARS"
+   ],
+   "deviations": [
+    {
+     "base": "if(y > 1800) { d -= (y-1701)/100; ... }",
+     "ours": "yr in the two places",
+     "verdict": "suspect",
+     "bytes": "the parameter in r7 is used in place of its register copy y",
+     "group": "G-PARAM-COPY"
+    }
    ]
   }
  }

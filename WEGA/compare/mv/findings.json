@@ -1,0 +1,57 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccv1",
+ "binary": "/bin/mv",
+ "functions": {
+  "main": {
+   "file": "mv.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the spelling of a message"
+    }
+   ]
+  },
+  "mvdir": {
+   "file": "mv.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages through perror"
+    }
+   ]
+  },
+  "move": {
+   "file": "mv.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "copy": {
+   "file": "mv.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "usage": {
+   "file": "mv.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  }
+ }
+}

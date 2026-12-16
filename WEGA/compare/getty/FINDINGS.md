@@ -15,3 +15,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have. |
 | getname | 0x03ac | WEGA's erase (backspace, blank, backspace echoed before np is taken back) and the ECHO test moved behind erase and kill; islower/isupper and _tolower of ctype.h (the lda form of c = c-'A'+'a'). |
 | rmut | 0x05b8 | register utf, i (Plexus: int); the wtmp open has no mode argument (O_CREAT): a quirk of the original. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/getty.c` | `sys3 usr/src/cmd/getty.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the type of the terminal, its clear sequence and the name of the system in front of login: |
+| getname | the characters go back on the screen; isupper, islower |
+| rmut | a register variable |

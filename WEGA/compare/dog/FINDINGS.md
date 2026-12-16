@@ -6,9 +6,21 @@ Against /bin/dog, built with ccv1. 6 functions: 6 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
 
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
+## Differences from the base
 
-| Function | Address | Note |
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
 |---|---|---|
+| `src/cmd/dog.c` | `2BSD src/cr3.c` | done (`3BSD usr/src/cmd/versatec/vsort.c`) |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | a more-like program by nlines, termio in place of sgtty, files by fopen |
+| done | termio; from versatec vsort (the name only) |
+| ask | not in the base |
+| getnum | not in the base |
+| setup | not in the base |

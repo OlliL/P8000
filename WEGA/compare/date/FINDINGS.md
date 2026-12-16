@@ -14,3 +14,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | rewritten by WEGA (from the code): -u (GMT, gmtime), the usage message, tzset and ftime first (the zone from timeb), asctime, printf for the output and the messages, close of wtmp, *--aptr in the bad format message. register char *tzn declared in front of tb (2026-11-24): under OLD_D1 of v1 a register variable has a frame place at its declaration, the free word in front of tb (tb at 0xc) of the original. |
 | gtime | 0x048a | as System III without the tzset (main calls it). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/date.c` | `sys3 usr/src/cmd/date.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | rewritten: -u, ftime, gmtime/localtime, printf |
+| gtime | without tzset |

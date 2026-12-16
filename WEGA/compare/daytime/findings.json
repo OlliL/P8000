@@ -40,6 +40,12 @@
    "symptoms": [
     "S-FRAME-ORDER",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the time in steps of five minutes"
+    }
    ]
   },
   "raise": {

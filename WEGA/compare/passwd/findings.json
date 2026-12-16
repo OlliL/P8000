@@ -41,6 +41,12 @@
     "S-FRAME-SIZE",
     "S-ODD-FORM",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the file is locked (lkdata), its mode set"
+    }
    ]
   }
  }

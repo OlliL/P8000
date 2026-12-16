@@ -42,6 +42,10 @@ char **argv;
 		exit(1);
 	}
 	nlist("/wega", setup);
+#ifdef vax
+	setup[0].n_value -= 0x80000000;
+	setup[1].n_value -= 0x80000000;
+#endif
 		lseek(fc, (long)setup[0].nl_value, 0);
 		read(fc, &sib, sizeof sib);
 		lseek(fc,(long)setup[1].nl_value, 0);

@@ -6,9 +6,3 @@ Against /usr/lib/uucp/uucico, built with cc. 129 functions: 129 exact, 0 masked,
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
-
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
-
-| Function | Address | Note |
-|---|---|---|

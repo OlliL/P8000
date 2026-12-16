@@ -44,7 +44,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "Quirks of the original (KNOWLEDGE.md, Bugs and quirks): open(...) < 1 takes descriptor 0 as a failure (System III); WEGA's IFTAPE tests equal(s,\"rmt\",3) twice (the second test is dead), and /dev/rct; with -n the label is written without fsi ever opened (close of an unset local)."
+   "note": "Quirks of the original (KNOWLEDGE.md, Bugs and quirks): open(...) < 1 takes descriptor 0 as a failure (System III); WEGA's IFTAPE tests equal(s,\"rmt\",3) twice (the second test is dead), and /dev/rct; with -n the label is written without fsi ever opened (close of an unset local).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another wording of the messages"
+    }
+   ]
   },
   "equal": {
    "file": "labelit.c",

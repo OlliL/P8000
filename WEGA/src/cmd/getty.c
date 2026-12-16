@@ -42,6 +42,9 @@ struct	tab {
 	char	line;			/* line discipline */
 	char	*message;	/* login message */
 } itab[] = {
+
+/* table '0'-1-2-'3' 300,150,110,1200 */
+
 	'0', 1,
 	0, OPOST,
 	B1200|CREAD|CS8|CSTOPB|HUPCL, ECHOK,
@@ -144,9 +147,8 @@ int	stout;	/* standard output file */
 int	sterr;	/* diagnostic output file */
 char	*ttyname();
 char	*strrchr();
-char	*gettype();
-char	*getcl();
 char	rline[20]="/dev/";
+char	*line;
 
 char partab[] = {
 	0001,0201,0201,0001,0201,0001,0001,0201,

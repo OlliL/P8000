@@ -13,3 +13,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | tprint | 0x0042 | The egrep pattern of the original: a tab in the first class ([ (,\t;]) and %d/ where System III and Plexus have 0%d/. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/calprog.c` | `sys3 usr/src/cmd/calprog.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| tprint | a tab in front of the date; %d in place of 0%d for the month |

@@ -13,3 +13,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | WEGA's split, written from the binary on System III split.c: -c counts characters (default 10000) instead of lines (1000), the count is a long built from the digits of the options, "split: Bad key character %c" (printf, stdout) for another letter, the output names stop at zz (fopen "a" from there on). ccv0, oldv7, $(PLZ) for the bss. Quirks (KNOWLEDGE.md): the test of *p == '\0' inside while(*p) is dead, so a lone - no longer means the standard input; the digits of several options are joined |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/split.c` | `sys3 usr/src/cmd/split.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | -c, the limit of zz |

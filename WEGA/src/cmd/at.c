@@ -239,7 +239,6 @@ char **argv;
 	detail = localtime(&tm);
 	uday = today = detail->tm_yday;
 	uyear = detail->tm_year;
-nw:
 	now = detail->tm_hour*100+detail->tm_min;
 	if (argc<=2)
 		return(1);

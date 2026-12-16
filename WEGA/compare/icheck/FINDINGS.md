@@ -17,3 +17,28 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | chk | 0x0620 | `long bno` and `(long)sblock.s_fsize`: the original compares signed, daddr_t of the sys/param.h of WEGA is unsigned long (as df alloc). |
 | duped | 0x06c4 | `long d` (daddr_t of V7): the signed / and % of the original. |
 | makefree | 0x0938 | `long f, d` and `(long)sblock.s_fsize`: signed compares and %, as chk. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/icheck.c` | `V7 usr/src/cmd/icheck.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| check | `d < sblock.s_fsize` | (long)d < (long)sblock.s_fsize | a signed compare; daddr_t is unsigned in the header of the build | G-HEADER-TYPE |
+| chk | `daddr_t bno; bno >= sblock.s_fsize` | `long bno; (long)sblock.s_fsize` | signed | G-HEADER-TYPE |
+| duped | `daddr_t d` | `long d` | signed / and % | G-HEADER-TYPE |
+| makefree | `daddr_t f, d; sblock.s_fsize` | `long f, d; (long)sblock.s_fsize` | signed | G-HEADER-TYPE |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| pass1 | a FIFO is a known mode; another message |

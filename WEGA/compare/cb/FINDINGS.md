@@ -14,3 +14,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | puts | 0x0722 | cb has its own puts(): ld warns "symbol redefined in archive"; the libc puts is not linked (System III as well) |
 | getnl_tail | 0x0996 | the 4 bytes behind getnl belong to it (the walk of the inventory splits them off) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cb.c` | `sys3 usr/src/cmd/cb.c` |  |

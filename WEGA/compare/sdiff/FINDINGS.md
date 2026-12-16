@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | the code exact; _odes behind _diffcmd in the bss (PLZ slot 518): slot 471 is taken by EXT, one of the two names (EXT, FOR) the table of the PLZ assembler of 1982 had and the /bin/as of WEGA 3.1 lacks (OLDCC.md D17, 2026-12-09) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/sdiff.c` | `sys3 usr/src/cmd/sdiff.c` |  |

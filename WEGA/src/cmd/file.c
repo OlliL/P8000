@@ -52,9 +52,9 @@ int	ifile;
 main(argc, argv)
 char **argv;
 {
-	register	char	*p;
-	FILE		*fl;
-	char		ap[128];
+	FILE *fl;
+	register char *p;
+	char ap[128];
 
 	if (argc>1 && argv[1][0]=='-' && argv[1][1]=='f') {
 		if ((fl = fopen(argv[2], "r")) == NULL) {
@@ -85,9 +85,9 @@ char **argv;
 type(file)
 char *file;
 {
-	int	j,nl;
-	char	ch;
-	struct	stat	mbuf;
+	int j,nl;
+	char ch;
+	struct stat mbuf;
 
 	ifile = -1;
 	if(stat(file, &mbuf) < 0) {
@@ -164,20 +164,20 @@ spcl:
 	case 0x07e7:
 exec:
 		printf("executable");
-		if (((struct s_exec *)buf)->s_syms)
+		if(((struct s_exec *)buf)->s_syms)
 			printf("%s ", nstrip);
 		if ((*(int *)buf & 0x100) != 0)
 			printf(" non-");
 		printf("segmented\n");
-		return;
+		goto out;
 
 	case 0177555:
 		printf("old archive\n");
-		return;
+		goto out;
 
-	case ARMAG:
+	case 0177545:
 		printf("archive\n");
-		return;
+		goto out;
 	}
 
 	i = 0;
@@ -222,8 +222,8 @@ check:
 		if(buf[i] <= 0)
 			goto notas;
 		if(buf[i] == ';'){
-			i++;
-			goto check;
+			i++; 
+			goto check; 
 		}
 		if(buf[i++] == '\n')
 			if(nl++ > 6)goto notc;
@@ -257,7 +257,7 @@ notfort:
 	if(buf[i] == '.'){
 		i++;
 		if(lookup(as) == 1){
-			printf("assembler program text");
+			printf("assembler program text"); 
 			goto outa;
 		}
 		else if(buf[j] == '\n' && isalpha(buf[j+2])){
@@ -274,8 +274,8 @@ notfort:
 		if(buf[i] == '.'){
 			i++;
 			if(lookup(as) == 1){
-				printf("assembler program text");
-				goto outa;
+				printf("assembler program text"); 
+				goto outa; 
 			}
 			else if(buf[j] == '\n' && isalpha(buf[j+2])){
 				printf("roff, nroff, or eqn input text");
@@ -312,10 +312,10 @@ notas:
 	for(i=0; i < in; i++)if(buf[i]&0200){
 		if (buf[0]=='\100' && buf[1]=='\357') {
 			printf("troff output\n");
-			return;
+			goto out;
 		}
-		printf("data\n");
-		return;
+		printf("data\n"); 
+		goto out; 
 	}
 	if (mbuf.st_mode&((S_IEXEC)|(S_IEXEC>>3)|(S_IEXEC>>6)))
 		printf("commands text");
@@ -328,9 +328,18 @@ outa:
 	while(i < in)
 		if((buf[i++]&0377) > 127){
 			printf(" with garbage\n");
-			return;
+			goto out;
 		}
+	/* if next few lines in then read whole file looking for nulls ...
+		while((in = read(ifile,buf,512)) > 0)
+			for(i = 0; i < in; i++)
+				if((buf[i]&0377) > 127){
+					printf(" with garbage\n");
+					goto out;
+				}
+		/*.... */
 	printf("\n");
+out:;
 }
 lookup(tab)
 char *tab[];
@@ -411,12 +420,12 @@ char *bp;
 			ct[bp[j]|040]++;
 		switch (bp[j])
 		{
-		case '.':
-		case ',':
-		case ')':
+		case '.': 
+		case ',': 
+		case ')': 
 		case '%':
-		case ';':
-		case ':':
+		case ';': 
+		case ':': 
 		case '?':
 			punct++;
 			if ( j < n-1 &&

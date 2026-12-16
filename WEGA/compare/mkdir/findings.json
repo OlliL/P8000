@@ -7,7 +7,7 @@
    "file": "",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "exact",
+   "status": "crt0",
    "kind": "proven",
    "callers": []
   },
@@ -15,7 +15,7 @@
    "file": "",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
@@ -23,11 +23,11 @@
    "file": "",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": []
   },
-  "f0042": {
+  "main": {
    "file": "",
    "orig": "0x0042",
    "size_orig": 112,
@@ -37,7 +37,7 @@
     "0x0000"
    ]
   },
-  "f00b2": {
+  "mkdir": {
    "file": "",
    "orig": "0x00b2",
    "size_orig": 336,

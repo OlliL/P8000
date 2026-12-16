@@ -14,3 +14,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | main ends without exit (3BSD): the status is a register left over |
 | copyout | 0x0154 | a line longer than BUFSIZ is read in pieces, each counted as a line (kept) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/head.c` | `2BSD src/head.c` |  |

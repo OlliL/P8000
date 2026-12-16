@@ -22,10 +22,10 @@ main(argc, argv)
 char *argv[];
 {
 	register char *arg;
-	int	fflg, iflg, rflg;
+	int fflg, iflg, rflg;
 
 	fflg = 0;
-	if(!isatty(0))
+	if (!isatty(0))
 		fflg++;
 	iflg = 0;
 	rflg = 0;
@@ -67,10 +67,10 @@ char *argv[];
 rm(arg, fflg, rflg, iflg, level)
 char arg[];
 {
-	struct	stat	buf;
-	struct	direct	direct;
-	char	name[100];
-	int	d;
+	struct stat buf;
+	struct direct direct;
+	char name[100];
+	int d;
 
 	if(stat(arg, &buf)) {
 		if (fflg==0) {
@@ -81,13 +81,12 @@ char arg[];
 	}
 	if ((buf.st_mode&S_IFMT) == S_IFDIR) {
 		if(rflg) {
-			if(access(arg, 02) < 0) {
+			if (access(arg, 02) < 0) {
 				if (fflg==0)
-					printf("%s not changed\n", arg);
-				++errcode;
+					printf("%s not changed\n", arg);errcode++;
 				return;
 			}
-			if(iflg && level) {
+			if(iflg && level!=0) {
 				printf("directory %s: ", arg);
 				if(!yes())
 					return;
@@ -96,7 +95,7 @@ char arg[];
 				printf("rm: %s: cannot read\n", arg);
 				exit(1);
 			}
-			while(read(d, &direct, sizeof(direct)) == sizeof(direct)) {
+			while(read(d, (char *)&direct, sizeof(direct)) == sizeof(direct)) {
 				if(direct.d_ino != 0 && !dotname(direct.d_name)) {
 					sprintf(name, "%s/%.14s", arg, direct.d_name);
 					rm(name, fflg, rflg, iflg, level+1);
@@ -118,7 +117,7 @@ char arg[];
 			return;
 	}
 	else if(!fflg) {
-		if(access(arg, 02) < 0) {
+		if (access(arg, 02)<0) {
 			printf("rm: %s %o mode ", arg, buf.st_mode&0777);
 			if(!yes())
 				return;
@@ -148,7 +147,7 @@ char *s;
 rmdir(f, iflg)
 char *f;
 {
-	int	status, i;
+	int status, i;
 
 	if(dotname(f))
 		return(0);
@@ -171,7 +170,7 @@ char *f;
 
 yes()
 {
-	int	i, b;
+	int i, b;
 
 	i = getchar();
 	while(i == '\t' || i == ' ')

@@ -1,0 +1,17 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccv0",
+ "binary": "/bin/env",
+ "functions": {
+  "main": {
+   "file": "env.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "braces for the SHIPPED exit status only"
+    }
+   ]
+  }
+ }
+}

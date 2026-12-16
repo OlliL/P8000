@@ -299,7 +299,11 @@ tst:
 		if (!fast && !arginp && !onelflg)
 			dohash();
 		if (loginsh)
+#ifdef NOHELP
+			srccat("", ".login");
+#else
 			srccat(value("home"), "/.login");
+#endif
 	}
 
 	/*

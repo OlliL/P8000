@@ -1,0 +1,27 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccvm",
+ "binary": "/bin/nl",
+ "functions": {
+  "main": {
+   "file": "nl.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "n as the default"
+    }
+   ]
+  },
+  "convert": {
+   "file": "nl.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the limits belong to the range"
+    }
+   ]
+  }
+ }
+}

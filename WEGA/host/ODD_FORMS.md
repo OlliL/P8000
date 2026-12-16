@@ -20,7 +20,7 @@ Symptom: S-REG-RELOAD. Where: 1.2, some 2. Status: open; the group with the most
 Problem: the original loads a parameter from its frame home (`ld r1,0(r15)`), ours takes it from its register. Our form: an
 unused label in front of the statement, mostly the first one (`st: s1 = str;`): the compiler forgets the parameters there.
 Functions (37 by their notes, found by a search, not each one read):
-- v0: SEND substr, getn; apropos; at makeuday; chkout main; col emit; crpost get; eqn setfile; getNAME getfrom; getopt; m4
+- v0: SEND substr, getn; apropos; chkout main; col emit; crpost get; eqn setfile; getNAME getfrom; getopt; m4
   lookup; mkstr; spellprog ily; troff mesg, hseg, findr, roman, abc, getcw, setfield; upost get; vls readdir, makename; vnews
   print_item; whatis. ex2.13preserve mknext (no -O)
 - v0p: codgen readmems, rwprint; cpp slookup, subst; lp main, sitefile
@@ -31,13 +31,14 @@ Known:
   statement: does the compiler of 07/82 forget at the label of the static? m4 lookup has no such cause noted.
 - dd main (v1r) is no parameter: `if (ibc != ibs) ... ibc = ibs;`, both globals. The original takes r2, where ibc stands, for the
   value of ibs, as if the old value of the variable that is assigned were forgotten first (a guess, not tested).
+- at makeuday had such a label without need (2026-12-16): the object is the same without it.
 - m4 lookup: `if (0) str = 0;` gives the bytes too; `char str[]`, a cast, a blank line do not.
 
 ## G-CONST-FOLD  a cast that keeps a constant from being folded
 
 Symptom: S-EXPR-FOLD. Where: 1.2. Status: open.
 Problem: the original computes a constant expression at run time, our cparse folds it. Our form: a pointer cast in the chain.
-Functions: fsdb bcomp `~(long)(char *)ADRMSK`; login utscan `-(long)(char *)sizeof(wtmp)`; ps prcom `ctob((long)(char *)USIZE)`.
+Functions: fsdb bcomp, put, getblk, puta `~(long)(char *)ADRMSK`; login utscan `-(long)(char *)sizeof(wtmp)`; ps prcom `ctob((long)(char *)USIZE)`.
 Known: near `OLD_D82` (v1m, nroff: a cast of an integer constant is folded only by optim).
 
 ## G-ARRAY-DIFF  the difference of two arrays at one index
@@ -53,6 +54,24 @@ measured.
 Symptom: S-EXPR-FOLD. Where: 1.2 (System III has `-VERT(...) - b2`). Status: open; found in the trial of 171 (2026-12-16).
 Problem: the original negates and then adds the constant 0 (`neg r2; add r2,#0`), ours for `-x` negates only. Our form: `0 - x`.
 Functions: eqn bshiftb, shift2 (v0).
+
+## G-HEADER-TYPE  a type of the headers the program was built with
+
+Where: 1.2. Status: open; no question of the compiler (a guess): the headers.
+Problem: V7 and System III declare with `daddr_t`, the original compares and divides signed; in the headers we build with daddr_t is
+unsigned. Our form: `long` and casts. Functions: icheck check, chk, duped, makefree (v1); fsck setup (vm, `ino_t`). To try: the source of the
+base with a signed daddr_t in `head/oldv7`.
+
+## G-DECL-ORDER  a declaration at another place
+
+Where: 1.2. Status: open. Problem: the declaration of the base gives another place in the frame or in the data.
+Functions: write main (`struct stat stbuf`), write.c (`int signum[]`) (v1j).
+
+## Single places of 1.2
+
+- G-PARAM-COPY, cal jan1 (v0): the base uses the register copy y of the parameter yr throughout; the original uses r7 in two places.
+- G-REGISTER, fsdb main (v1): four register variables in the base, one in the original.
+- G-NOT-ZERO, rm main (v1): `yes() == 0` of the base gives other bytes than `!yes()`. It can be a change of WEGA.
 
 ## G-GOTO-LAYOUT  loops, switches and blocks written with goto
 

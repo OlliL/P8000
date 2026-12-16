@@ -13,3 +13,25 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | apropos | 0x00a8 | unreferenced label st: in front of calloc: ccv0 reads argv from its frame home there, as the original (as whatis) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/apropos.c` | `2BSD src/apropos.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| apropos | `calloc(...) as the first statement` | `st: in front of it` | argv loaded from its frame home | G-PARAM-HOME |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| apropos | the spelling of the message |

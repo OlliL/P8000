@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | System III paste.c (Release 1.4) with the WEGA sccsid, ccv0 with the oldv7 stdio.h. The argument of _filbuf in getc(inptr[i]): the address of inptr[i] in r2, the load into r7 (`add r2,r15; ld r7,@r2`): OLD_D5A of v0 (no source form). Quirks (KNOWLEDGE.md): -s does not reset outbuf between the files; main ends without exit |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/paste.c` | `sys3 usr/src/cmd/paste.c` |  |

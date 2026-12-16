@@ -41,6 +41,12 @@
     "S-POPT-MOVE",
     "S-LOOP-LAYOUT",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "check": {
@@ -52,6 +58,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "messages to stderr; the file is closed"
+    }
    ]
   },
   "acct": {
@@ -62,6 +74,12 @@
    "kind": "proven",
    "callers": [
     "0x02bc"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the slot of a uid (uidindex)"
+    }
    ]
   },
   "bread": {
@@ -72,6 +90,12 @@
    "kind": "proven",
    "callers": [
     "0x02bc"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "messages to stderr"
+    }
    ]
   },
   "qcmp": {
@@ -115,7 +139,13 @@
     "0x0042",
     "0x03e2"
    ],
-   "note": "guessed name: the slot of a uid in du (uid -1 is free); the two tests as two ifs (one || takes r5 in the second test)"
+   "note": "guessed name: the slot of a uid in du (uid -1 is free); the two tests as two ifs (one || takes r5 in the second test)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "getnmount": {
    "file": "quot.c",
@@ -130,6 +160,12 @@
    "note": "getnmount of df with close(kfd) in front of the return; tests mp, not the result of calloc (as df; kept)",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   }
  }

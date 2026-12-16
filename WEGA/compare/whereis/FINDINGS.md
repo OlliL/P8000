@@ -6,9 +6,17 @@ Against /bin/whereis, built with ccv0. 11 functions: 11 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
 
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
+## Differences from the base
 
-| Function | Address | Note |
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
 |---|---|---|
+| `src/cmd/whereis.c` | `2.9BSD usr/src/ucb/whereis.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| itsit | without the files of SCCS (s.) |

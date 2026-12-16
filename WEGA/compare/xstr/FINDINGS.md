@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | Plexus cmd/plx/xstr.c (UCB, Bill Joy) with the WEGA sccsid, ccv0p -O with $(PLZ) (the bss in PLZ order) and src/head/oldv7; the own code is byte-identical. The program is open for its library: libc-v11 (with mktemp 0_2 added) has every member, but the original links fgets 0_2 right behind freopen, in front of fseek, and ex2.13preserve (libc-v11 too) needs fgets behind getpwent: no order of libc-v11 serves both (a question for the owner, increment 169). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/xstr.c` | `2BSD src/xstr.c` |  |

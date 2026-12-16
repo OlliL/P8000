@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "rewritten by WEGA (from the code): name = argv[0]; hd by strcmp(argv[0], \"hd\") (conv 010, max 4, base 16); options reset conv; o sets base 8, x/h base 16; the message \"%s: cannot open %s\" with the name; exit(1)."
+   "note": "rewritten by WEGA (from the code): name = argv[0]; hd by strcmp(argv[0], \"hd\") (conv 010, max 4, base 16); options reset conv; o sets base 8, x/h base 16; the message \"%s: cannot open %s\" with the name; exit(1).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "hd, other messages"
+    }
+   ]
   },
   "line": {
    "file": "od.c",
@@ -70,6 +76,12 @@
    "symptoms": [
     "S-EXPR-BYTE",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the base of the option"
+    }
    ]
   },
   "putn": {

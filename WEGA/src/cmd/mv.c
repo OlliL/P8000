@@ -28,6 +28,8 @@ extern	errno;
 char	*cmd;
 char	errbuf[128];		/* the message for perror */
 struct	stat s1, s2;
+
+char	*cmd;
 int	f_flag = 0;
 
 main(argc, argv)

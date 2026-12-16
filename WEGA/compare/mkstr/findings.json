@@ -7,7 +7,7 @@
    "file": "crt0-mkstr.s",
    "orig": "0x0000",
    "size_orig": 16,
-   "status": "exact",
+   "status": "crt0",
    "kind": "proven",
    "callers": [],
    "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
@@ -19,7 +19,7 @@
    "file": "crt0-mkstr.s",
    "orig": "0x0010",
    "size_orig": 8,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": [],
    "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
@@ -31,7 +31,7 @@
    "file": "crt0-mkstr.s",
    "orig": "0x0018",
    "size_orig": 42,
-   "status": "exact",
+   "status": "crt0",
    "kind": "candidate",
    "callers": [],
    "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
@@ -39,7 +39,7 @@
     "S-LIB-MEMBER"
    ]
   },
-  "f0042": {
+  "main": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x0042",
    "size_orig": 340,
@@ -55,9 +55,18 @@
     "S-DATA-BSS",
     "S-LIB-MEMBER",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "base": "argc--, progname = *argv++;",
+     "ours": "start: in front of it",
+     "verdict": "suspect",
+     "bytes": "argv loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
-  "f0196": {
+  "process": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x0196",
    "size_orig": 192,
@@ -69,7 +78,7 @@
    ],
    "name": "process"
   },
-  "f0256": {
+  "match": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x0256",
    "size_orig": 166,
@@ -80,7 +89,7 @@
    ],
    "name": "match"
   },
-  "f02fc": {
+  "copystr": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x02fc",
    "size_orig": 362,
@@ -91,7 +100,7 @@
    ],
    "name": "copystr"
   },
-  "f0466": {
+  "octdigit": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x0466",
    "size_orig": 24,
@@ -102,7 +111,7 @@
    ],
    "name": "octdigit"
   },
-  "f047e": {
+  "inithash": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x047e",
    "size_orig": 72,
@@ -114,7 +123,7 @@
    ],
    "name": "inithash"
   },
-  "f04c6": {
+  "hashit": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x04c6",
    "size_orig": 326,
@@ -126,7 +135,7 @@
    ],
    "name": "hashit"
   },
-  "f060c": {
+  "fgetNUL": {
    "file": "src/cmd/mkstr.c",
    "orig": "0x060c",
    "size_orig": 192,

@@ -16,3 +16,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | printit | 0x021e | WEGA: no ustat; the free blocks counted with alloc in both branches, sync first. |
 | alloc | 0x0320 | WEGA: (long)b >= (long)sblock.s_fsize (not under SHIPPED): the original compares signed, daddr_t of the sys/param.h of WEGA is unsigned long; an older param.h with long is likely (a guess), the cast gives the bytes. |
 | getnmount | 0x042e | name guessed (no symbols); written from the code: nlist("/wega") of _Nmount, read from /dev/kmem, calloc of the table; the test after calloc is mp == 0 (the parameter, not *mp: a bug of the original, kept). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/df.c` | `sys3 usr/src/cmd/df.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | the size of the mount table from the kernel (getnmount) |
+| printit | the free blocks counted by alloc() in place of ustat |
+| getnmount | not in the base |

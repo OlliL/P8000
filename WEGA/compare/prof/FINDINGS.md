@@ -14,3 +14,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | V7 prof.c with the s.out of WEGA. The EPU code by v0p OLD_D63, OLD_D78, OLD_D79 and the compare of OLD_D22 forgetting its register (2026-12-09). |
 | valcmp | 0x0684 | WEGA: a three-way compare of the unsigned values (V7: the difference) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/prof.c` | `V7 usr/src/cmd/prof.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | s.out |
+| valcmp | a compare in place of the difference |

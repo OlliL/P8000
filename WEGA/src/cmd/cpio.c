@@ -498,7 +498,7 @@ gethdr()
 		Actual_size[1] = Hdr.h_filesize[1];
 		bread(&Hdr, HDRSIZE);
 		if(Hdr.h_magic != MAGIC) {
-			fprintf(stderr, "Out of phase--get MERT help");
+			err("Out of phase--get MERT help");
 			exit(2);
 		}
 		bread(Hdr.h_name, Hdr.h_namesize);
@@ -594,21 +594,21 @@ one_again:
 		if((f = falloc(namep, Hdr.h_mode, Hdr.h_filesize[0].long_size)) < 0) {
 			if(missdir(namep))
 				goto one_again;
-			fprintf(stderr, "Cannot create <%s> (errno:%d)\n", namep, errno);
+			err("Cannot create <%s> (errno:%d)\n", namep, errno);
 			return 0;
 		}
 		if(filespace < Hdr.h_filesize[0].long_size){
-			fprintf(stderr, "Cannot create contiguous file <%s> proper size\n", namep);
-			fprintf(stderr, "    <%s> will be created as a regular file\n", namep);
+			err("Cannot create contiguous file <%s> proper size\n", namep);
+			err("    <%s> will be created as a regular file\n", namep);
 			if(unlink(Fullname) != 0)
-				fprintf(stderr, "<%s> not removed\n", namep);
+				err("<%s> not removed\n", namep);
 			New_mode = Hdr.h_mode & Remove_mode;
 			New_mode = New_mode | S_IFREG;
 once_again:
 			if((f = creat(namep, New_mode)) < 0){
 				if(missdir(namep))
 					goto once_again;
-				fprintf(stderr, "Cannot create <%s> (errno:%d)\n", namep, errno);
+				err("Cannot create <%s> (errno:%d)\n", namep, errno);
 				return (0);
 			}
 		}

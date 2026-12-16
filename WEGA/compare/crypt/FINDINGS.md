@@ -14,3 +14,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0278 | System III crypt.c with the WEGA sccsid, ccv0p, oldv7 (getchar, putchar); libc-v11 with getpass 0_2 (V7 getpass.c, ccv0p) in front and strncpy 0_1 behind stty |
 | getpass | 0x0346 | libc-v11 getpass 0_2: V7's getpass.c (sgtty; the standard input when /dev/tty does not open), ccv0p, oldv7 |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/crypt.c` | `sys3 usr/src/cmd/crypt.c` |  |

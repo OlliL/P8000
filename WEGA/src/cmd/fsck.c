@@ -223,13 +223,7 @@ char	*argv[];
 	char filename[50];
 	char *sbrk();
 
-#ifdef STANDALONE
-	lfname = "lost+found";
-	if (argv[0][0] == '\0')
-		argc = getargv ("fsck", &argv, 0);
-#else
 	sync();
-#endif
 	while(--argc > 0 && **++argv == '-') {
 		switch(*++*argv) {
 			case 't':
@@ -280,10 +274,9 @@ char	*argv[];
 		memsize -= 1024;
 	if(memsize < 2*sizeof(BUFAREA))
 		errexit("Can't get memory\n");
-#ifndef STANDALONE
-	if(signal(SIGINT,(int (*)())1) != (int (*)())1)
-		signal(SIGINT,catch);
-#endif
+#define SIG_IGN	(int (*)())1
+	if (signal(SIGINT, SIG_IGN) != SIG_IGN)
+		signal(SIGINT, catch);
 	if(argc) {		/* arg list has file names */
 		while(argc-- > 0)
 			check(*argv++);
@@ -299,7 +292,9 @@ char	*argv[];
 }
 
 
+/* VARARGS1 */
 error(s1,s2,s3,s4)
+char *s1;
 {
 	printf(s1,s2,s3,s4);
 	if(fflag)
@@ -307,7 +302,9 @@ error(s1,s2,s3,s4)
 }
 
 
+/* VARARGS1 */
 errexit(s1,s2,s3,s4)
+char *s1;
 {
 	error(s1,s2,s3,s4);
 	exit(8);
@@ -392,7 +389,7 @@ char *dev;
 	}
 	if(rawflg) {
 		if(inoblk.b_dirty)
-			bwrite(&dfile,membase,startib,niblk*BSIZE);
+			bwrite(&dfile,membase,startib,(int)niblk*BSIZE);
 		inoblk.b_dirty = 0;
 		if(poolhead) {
 			clear(membase,niblk*BSIZE);
@@ -500,6 +497,15 @@ char *dev;
 				clri("BAD/DUP",YES);
 		}
 	}
+/*
+	if(imax - n_files != superblk.s_tinode) {
+		printf("FREE INODE COUNT WRONG IN SUPERBLK");
+		if(reply("FIX") == YES) {
+			superblk.s_tinode = imax - n_files;
+			sbdirty();
+		}
+	}
+*/
 	flush(&dfile,&fileblk);
 
 
@@ -520,8 +526,8 @@ char *dev;
 			copy(blkmap,freemap,(MEMSIZE)bmapsz);
 		else {
 			for(blk = 0; blk < fmapblk; blk++) {
-				bp1 = getblk(NULL,blk);
-				bp2 = getblk(NULL,blk+fmapblk);
+				bp1 = getblk((BUFAREA *)NULL,blk);
+				bp2 = getblk((BUFAREA *)NULL,blk+fmapblk);
 				copy(bp1->b_un.b_buf,bp2->b_un.b_buf,BSIZE);
 				dirty(bp2);
 			}
@@ -553,6 +559,13 @@ char *dev;
 				fixfree = 1;
 			}
 			else if(n_free != superblk.s_tfree) {
+/*
+				printf("FREE BLK COUNT WRONG IN SUPERBLK");
+				if(reply("FIX") == YES) {
+					superblk.s_tfree = n_free;
+					sbdirty();
+				}
+*/
 			}
 		}
 		if(fixfree) {
@@ -584,9 +597,7 @@ char *dev;
 		time(&superblk.s_time);
 		sbdirty();
 	}
-#endif
 	ckfini();
-#ifndef STANDALONE
 	sync();
 	if(dfile.mod && hotroot) {
 		printf("\n***** BOOT WEGA (NO SYNC!) *****\n");
@@ -594,7 +605,6 @@ char *dev;
 			fprintf(dfp,"\n***** BOOT WEGA (NO SYNC!) *****\n");
 		for(;;);
 	}
-#endif
 	if(dfile.mod)
 		{
 		printf("\n***** FILE SYSTEM WAS MODIFIED *****\n");
@@ -1021,14 +1031,15 @@ char *dev;
 	hotroot = 0;
 	rawflg = 0;
 	if((statarea.st_mode & S_IFMT) == S_IFBLK) {
-		if(ustat(statarea.st_rdev,&ustatarea) >= 0) {
+		if(ustat(statarea.st_rdev, (char *)&ustatarea) >= 0) {
 			hotroot++;
 		}
 	}
 	else if((statarea.st_mode & S_IFMT) == S_IFCHR)
 		rawflg++;
-	else if(reply("file is not a block or character device; OK") == NO)
+	else { if (reply("file is not a block or character device; OK") == NO)
 		return(NO);
+	}
 	if(rootdev == statarea.st_rdev)
 		hotroot++;
 	if((dfile.rfdes = open(dev,0)) < 0) {
@@ -1172,9 +1183,9 @@ ginode()
 		mbase = membase;
 		if(iblk < startib || iblk >= startib+niblk) {
 			if(inoblk.b_dirty)
-				bwrite(&dfile,mbase,startib,niblk*BSIZE);
+				bwrite(&dfile,mbase,startib,(int)niblk*BSIZE);
 			inoblk.b_dirty = 0;
-			if(bread(&dfile,mbase,iblk,niblk*BSIZE) == NO) {
+			if(bread(&dfile,mbase,iblk,(int)niblk*BSIZE) == NO) {
 				startib = fmax;
 				return(NULL);
 			}
@@ -1332,7 +1343,7 @@ daddr_t blk;
 		bp = NULL;
 		p += (unsigned)byte;
 	}
-	else if((bp = getblk(NULL,blk+(byte>>BSHIFT))) == NULL)
+	else if((bp = getblk((BUFAREA *)NULL,blk+(byte>>BSHIFT))) == NULL)
 		errexit("Fatal I/O error\n");
 	else
 		p = &bp->b_un.b_buf[(unsigned)(byte&BMASK)];
@@ -1434,6 +1445,10 @@ daddr_t blk;
 sizechk(dp)
 register DINODE *dp;
 {
+/*
+	if (maxblk != howmany(dp->di_size, BSIZE))
+		printf("POSSIBLE FILE SIZE ERROR I=%u (%ld,%ld)\n\n",inum, maxblk, howmany(dp->di_size,BSIZE));
+*/
 	if(DIR && (dp->di_size % sizeof(DIRECT)) != 0) {
 		printf("DIRECTORY MISALIGNED I=%u\n\n",inum);
 		if(fflag)
@@ -1451,11 +1466,9 @@ ckfini()
 	close(dfile.wfdes);
 	close(sfile.rfdes);
 	close(sfile.wfdes);
-#ifndef STANDALONE
 	if(rmscr) {
 		unlink(scrfile);
 	}
-#endif
 }
 
 
@@ -1573,7 +1586,7 @@ makefree()
 		i = (i + step) % cyl;
 	}
 	baseblk = (daddr_t)roundup(fmax,cyl);
-	clear(&freeblk,BSIZE);
+	clear((char *)&freeblk,BSIZE);
 	freeblk.df_nfree++;
 	for( ; baseblk > 0; baseblk -= cyl)
 		for(i = 0; i < cyl; i++) {
@@ -1584,7 +1597,7 @@ makefree()
 					fbdirty();
 					fileblk.b_bno = blk;
 					flush(&dfile,&fileblk);
-					clear(&freeblk,BSIZE);
+					clear((char *)&freeblk,BSIZE);
 				}
 				freeblk.df_free[freeblk.df_nfree] = blk;
 				freeblk.df_nfree++;
@@ -1760,7 +1773,7 @@ extern long lseek();
 bread(fcp,buf,blk,size)
 daddr_t blk;
 register struct filecntl *fcp;
-register MEMSIZE size;
+register size;
 char *buf;
 {
 	if(lseek(fcp->rfdes,blk<<BSHIFT,0) < 0)
@@ -1775,7 +1788,7 @@ char *buf;
 bwrite(fcp,buf,blk,size)
 daddr_t blk;
 register struct filecntl *fcp;
-register MEMSIZE size;
+register size;
 char *buf;
 {
 	if(fcp->wfdes < 0)
@@ -1798,7 +1811,8 @@ catch()
 }
 #endif
 
-ustat(dev,buf)
+ustat(x, s)
+char *s;
 {
 	return(-1);
 }

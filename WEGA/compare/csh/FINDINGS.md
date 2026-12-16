@@ -29,10 +29,30 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Differences from the base
 
-Base: 2.9BSD usr/src/ucb/oldcsh (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
-From another base: dounsetenv (4BSD usr/src/cmd/csh), unsetenv (4BSD usr/src/cmd/csh).
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
 
-### suspect
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/csh/getpwent.c` | `2.9BSD usr/src/ucb/oldcsh/getpwent.c` |  |
+| `src/cmd/csh/sh.c` | `2.9BSD usr/src/ucb/oldcsh/sh.c` |  |
+| `src/cmd/csh/sh.dol.c` | `2.9BSD usr/src/ucb/oldcsh/sh.dol.c` |  |
+| `src/cmd/csh/sh.err.c` | `2.9BSD usr/src/ucb/oldcsh/sh.err.c` |  |
+| `src/cmd/csh/sh.exec.c` | `2.9BSD usr/src/ucb/oldcsh/sh.exec.c` |  |
+| `src/cmd/csh/sh.exp.c` | `2.9BSD usr/src/ucb/oldcsh/sh.exp.c` |  |
+| `src/cmd/csh/sh.func.c` | `2.9BSD usr/src/ucb/oldcsh/sh.func.c` | dounsetenv (`4BSD usr/src/cmd/csh/sh.func.c`), unsetenv (`4BSD usr/src/cmd/csh/sh.func.c`) |
+| `src/cmd/csh/sh.glob.c` | `2.9BSD usr/src/ucb/oldcsh/sh.glob.c` |  |
+| `src/cmd/csh/sh.hist.c` | `2.9BSD usr/src/ucb/oldcsh/sh.hist.c` |  |
+| `src/cmd/csh/sh.lex.c` | `2.9BSD usr/src/ucb/oldcsh/sh.lex.c` |  |
+| `src/cmd/csh/sh.misc.c` | `2.9BSD usr/src/ucb/oldcsh/sh.misc.c` |  |
+| `src/cmd/csh/sh.parse.c` | `2.9BSD usr/src/ucb/oldcsh/sh.parse.c` |  |
+| `src/cmd/csh/sh.print.c` | `2.9BSD usr/src/ucb/oldcsh/sh.print.c` |  |
+| `src/cmd/csh/sh.sem.c` | `2.9BSD usr/src/ucb/oldcsh/sh.sem.c` |  |
+| `src/cmd/csh/sh.set.c` | `2.9BSD usr/src/ucb/oldcsh/sh.set.c` |  |
+| `src/cmd/csh/sh.wait.c` | `2.9BSD usr/src/ucb/oldcsh/sh.wait.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
@@ -41,33 +61,33 @@ From another base: dounsetenv (4BSD usr/src/cmd/csh), unsetenv (4BSD usr/src/cmd
 | execute | `if (any(cp[0], "-") && (digit(*++cp) \|\| any(cp[0], "+-"))) ...; else ...;` | `if (!any ..) s: ... else if (digit ..) n: ... else goto` | the order of the blocks: inc and the digit test stand behind the next statement | G-GOTO-LAYOUT |
 | donice | `if (*v == 0 && digit(*cp) \|\| *v == 0 && any(cp[0], "+-")) { ... }` | `the second test with goto n` | the order of the blocks: the digit test stands behind the jump of nice(7); *v is tested twice in the original | G-GOTO-LAYOUT |
 
-### wega
+### Changed by WEGA (or by ZEUS before it)
 
-| Function | Base | Ours | Reason |
-|---|---|---|---|
-| getpwent | `passwd.pw_quota = 0;` | (nothing) | no such member in the pwd.h of the system |
-| printf | - | (own) | the own printf, the same text as in ls (no base in the releases at hand) |
-| _align | - | (own) | the own printf, the same text as in ls (no base in the releases at hand) |
-| _doprnt | - | (own) | the own printf, the same text as in ls (no base in the releases at hand) |
-| _atoip | - | (own) | the own printf, the same text as in ls (no base in the releases at hand) |
-| main | `**av = '-' as the mark of an interactive shell` | `intrflg; the environment as lowercase variables; /etc/cshprofile` | new functions |
-| srcunit | `jmp_buf` | `ret_buf` | setret of the system in place of setjmp |
-| process | `jmp_buf; printprompt always` | `ret_buf; if (prompt)` | as srcunit; prompt is a global |
-| texec | `one character read, OTHERSH` | `the first line read: #!/path, #!sh, #!csh` | the shell of a script by its first line |
-| dologin | (nothing) | `execl("/usr/bin/login", ...)` | another place of login |
-| donewgrp | (nothing) | `islogin()` | only in a login shell |
-| doesc | - | `doesc()` | the empty builtin of the name ESC B |
-| doexit | (nothing) | `ignoreexit` | new variable |
-| search | `switch (srchx(aword))` | `switch (i = srchx(aword)), ZIF2, ZWHILE2` | the words "if(" and "while("; without i the frame is smaller |
-| getword | (nothing) | ( and ) end a word | as search |
-| echo | - | -n and the escapes; the unused local x | new functions; x belongs to the frame |
-| glob | `agargv[GAVSIZ]` | `agargv[GAVSIZ + 1]` | one more, as dobackp: the frame says so |
-| dobackp | `apargv[GAVSIZ + 2]` | `apargv[GAVSIZ + 3]` | as glob |
-| alias | `jmp_buf` | `ret_buf` | as srcunit |
-| psecs | (nothing) | `" real-time,"` | time -v |
-| execute | `nice: any(cp[0], "+-"), nice(4)` | `source with a redirection is an error; nice: "-" then a digit or sign, nice(7)` | changed function |
-| dofork | `error("No more processes")` | `a message, await(), error("")` | waits for the children |
-| exportpath | `":" between the directories` | `":" behind every directory` | changed function |
-| dotime | (nothing) | `the option -v` | time -v |
-| donice | `any(cp[0], "+-"), nice(4)` | `"-" then a digit or sign, nice(7)` | changed function |
-| ptimes | - | `the long words; 5 * x / 3` | time -v |
+| Function | What |
+|---|---|
+| getpwent | no such member in the pwd.h of the system |
+| printf | the own printf, the same text as in ls (no base in the releases at hand) |
+| _align | the own printf, the same text as in ls (no base in the releases at hand) |
+| _doprnt | the own printf, the same text as in ls (no base in the releases at hand) |
+| _atoip | the own printf, the same text as in ls (no base in the releases at hand) |
+| main | new functions (`**av = '-' as the mark of an interactive shell` -> `intrflg; the environment as lowercase variables; /etc/cshprofile`) |
+| srcunit | setret of the system in place of setjmp (`jmp_buf` -> `ret_buf`) |
+| process | as srcunit; prompt is a global (`jmp_buf; printprompt always` -> `ret_buf; if (prompt)`) |
+| texec | the shell of a script by its first line (`one character read, OTHERSH` -> `the first line read: #!/path, #!sh, #!csh`) |
+| dologin | another place of login |
+| donewgrp | only in a login shell |
+| doesc | the empty builtin of the name ESC B |
+| doexit | new variable |
+| search | the words "if(" and "while("; without i the frame is smaller (`switch (srchx(aword))` -> `switch (i = srchx(aword)), ZIF2, ZWHILE2`) |
+| getword | as search |
+| echo | new functions; x belongs to the frame |
+| glob | one more, as dobackp: the frame says so (`agargv[GAVSIZ]` -> `agargv[GAVSIZ + 1]`) |
+| dobackp | as glob (`apargv[GAVSIZ + 2]` -> `apargv[GAVSIZ + 3]`) |
+| alias | as srcunit (`jmp_buf` -> `ret_buf`) |
+| psecs | time -v |
+| execute | changed function (`nice: any(cp[0], "+-"), nice(4)` -> `source with a redirection is an error; nice: "-" then a digit or sign, nice(7)`) |
+| dofork | waits for the children (`error("No more processes")` -> `a message, await(), error("")`) |
+| exportpath | changed function (`":" between the directories` -> `":" behind every directory`) |
+| dotime | time -v |
+| donice | changed function (`any(cp[0], "+-"), nice(4)` -> `"-" then a digit or sign, nice(7)`) |
+| ptimes | time -v |

@@ -51,6 +51,15 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "base": "the first statement",
+     "ours": "st: in front of it",
+     "verdict": "suspect",
+     "bytes": "the parameter name loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "trimln": {

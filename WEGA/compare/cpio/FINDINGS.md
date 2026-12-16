@@ -14,3 +14,26 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0082 | WEGA calls fprintf(stderr, ...) where System III calls err(); err() is gone from the program (compare/cpio/SYSIII.md) |
 | chartobin | 0x0a0e | the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, KNOWLEDGE.md quirks) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cpio.c` | `sys3 usr/src/cmd/cpio.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | fprintf(stderr, ...) in place of err(...) |
+| usage | fprintf(stderr, ...) in place of err(...); -r is not in the usage line of -p |
+| getname | fprintf(stderr, ...) in place of err(...) |
+| bintochar | the format without .6 and h (16 bit int) |
+| chartobin | the format without h; the name too (%s) |
+| gethdr | fprintf(stderr, ...) in place of err(...) |
+| openout | fprintf(stderr, ...) in place of err(...) |
+| postml | fprintf(stderr, ...) in place of err(...) |
+| chgreel | fprintf(stderr, ...) in place of err(...) |
+| cd | fprintf(stderr, ...) in place of err(...) |

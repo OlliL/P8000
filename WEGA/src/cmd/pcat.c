@@ -64,7 +64,7 @@ getdict ()
 	if (inbuff[0] != US) goto goof;
 #ifdef COMPATABILITY
 	if (inbuff[1] == US) { /* oldstyle packing */
-		if (setret(env)) return (0);
+		if (setjmp(env)) return (0);
 		expand();
 		return (1);
 	}
@@ -261,7 +261,7 @@ getch() {
 		inleft = read (infile, inp=inbuff, BLKSIZE);
 		if (inleft < 0) {
 			eprintf (".z: read error");
-			longret (env, 1);
+			longjmp (env, 1);
 		}
 	}
 	inleft--;
@@ -285,7 +285,7 @@ putch(c) char c; {
 		n = write (outfile, outp=outbuff, BLKSIZE);
 		if (n < BLKSIZE) {
 			eprintf (": write error");
-			longret (env, 2);
+			longjmp (env, 2);
 		}
 	}
 }

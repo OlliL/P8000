@@ -19,16 +19,23 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Differences from the base
 
-Base: V7 usr/src/cmd/m4 (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
 
-### suspect
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/m4/m4.c` | `V7 usr/src/cmd/m4/m4.c` |  |
+| `src/cmd/m4/m4y.y` | `V7 usr/src/cmd/m4/m4y.y` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | lookup | `s1 = str;` | `st: s1 = str;` | str loaded from its frame home at the first statement | G-PARAM-HOME |
 
-### wega
+### Changed by WEGA (or by ZEUS before it)
 
-| Function | Base | Ours | Reason |
-|---|---|---|---|
-| main | `install("unix", eoa)` | `install("wega", eoa)` | the predefined name of the system |
+| Function | What |
+|---|---|
+| main | the predefined name of the system (`install("unix", eoa)` -> `install("wega", eoa)`) |

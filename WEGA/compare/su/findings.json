@@ -1,0 +1,27 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccv1",
+ "binary": "/bin/su",
+ "functions": {
+  "main": {
+   "file": "su.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the name of the super user is wega"
+    }
+   ]
+  },
+  "log": {
+   "file": "su.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rindex"
+    }
+   ]
+  }
+ }
+}

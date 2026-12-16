@@ -16,3 +16,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | xindex | 0x084a | the index of libPW (@(#)xindex 1.1) copied into the source, as in System III |
 | cat | 0x08ba | WEGA: the cat of libPW in its nonsegmented form (src/lib/libPW/cat.c): dest and five sources come in registers, they are copied to regs[5] and _cat walks them, then the stack arguments; the System III cat (`for (sp = &source; ...)`) walks the stack only. Its sccsid @(#)cat 1.1 is not in the original |
 | _cat | 0x08ea | see cat |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/xargs.c` | `sys3 usr/src/cmd/xargs.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| cat | not in the base |
+| _cat | not in the base |

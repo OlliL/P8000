@@ -80,6 +80,7 @@ main(argc,argv)
 {
 
 	char  *cptr;
+	register
 	char c;
 	short  *iptr;
 #ifdef STANDALONE

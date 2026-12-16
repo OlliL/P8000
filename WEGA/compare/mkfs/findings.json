@@ -35,6 +35,12 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out; other limits of the inode list; s_mach"
+    }
    ]
   },
   "cfile": {
@@ -46,6 +52,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no union in the inode"
+    }
    ]
   },
   "gmode": {
@@ -57,7 +69,13 @@
    "callers": [
     "0x037c"
    ],
-   "note": "WEGA unrolled V7's (&m0)[i]: the parameters lie in registers (saved by ldm in the reverse order), so the four compares are written out."
+   "note": "WEGA unrolled V7's (&m0)[i]: the parameters lie in registers (saved by ldm in the reverse order), so the four compares are written out.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the loop written out"
+    }
+   ]
   },
   "getnum": {
    "file": "mkfs.c",
@@ -167,6 +185,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no union in the inode"
+    }
    ]
   },
   "iput": {
@@ -178,6 +202,12 @@
    "callers": [
     "0x037c",
     "0x0a92"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no union in the inode"
+    }
    ]
   },
   "badblk": {

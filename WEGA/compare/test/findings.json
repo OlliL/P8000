@@ -92,6 +92,12 @@
    "kind": "proven",
    "callers": [
     "0x0180"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-x, -c, -b, -u, -g, -k"
+    }
    ]
   },
   "tio": {

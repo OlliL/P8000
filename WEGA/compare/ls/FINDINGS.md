@@ -18,26 +18,31 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Differences from the base
 
-Base: 4BSD usr/src/cmd/ls (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
 
-### suspect
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/ls.c` | `4BSD usr/src/cmd/ls/ucbls.c` | pputchar (`2BSD src/ls.c`) |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | _doprnt | (no base) | `goto lo, lx; if (c == 'd') case 'D':` | c compared three times in a row | G-GOTO-LAYOUT |
 
-### wega
+### Changed by WEGA (or by ZEUS before it)
 
-| Function | Base | Ours | Reason |
-|---|---|---|---|
-| main | `the links ll and lr, -b, fixedwidth 2` | `links by the last letter l, x, f; -D, -o, -g; fixedwidth 1` | other options; if in place of switch as in 2BSD: the switch gives other bytes |
-| pdirectory | `collects the subdirectories of -R` | (nothing) | done in pentry |
-| pem | `<= 9, <= 17` | `<= 8, <= 16` | other width |
-| pputchar | `bflg: octal output` | (nothing) | no option -b; the rest as in 2BSD |
-| readdir | (nothing) | `Dflg \|\|` | -D |
-| gstat | `S_IFMPB, S_IFMPC` | `S_IFIFO; -D` | System III files; -D |
-| pentry | `getname()` | `getpwuid, getgrgid; the list of -R; the name by strncat` | changed function |
-| lsprintf | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |
-| _align | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |
-| _doprnt | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |
-| _atoip | - | (own) | the own printf of the ls of WEGA (no base in the releases at hand) |
+| Function | What |
+|---|---|
+| main | other options; if in place of switch as in 2BSD: the switch gives other bytes (`the links ll and lr, -b, fixedwidth 2` -> `links by the last letter l, x, f; -D, -o, -g; fixedwidth 1`) |
+| pdirectory | done in pentry |
+| pem | other width (`<= 9, <= 17` -> `<= 8, <= 16`) |
+| readdir | -D |
+| gstat | System III files; -D (`S_IFMPB, S_IFMPC` -> `S_IFIFO; -D`) |
+| pentry | changed function (`getname()` -> `getpwuid, getgrgid; the list of -R; the name by strncat`) |
+| lsprintf | the own printf of the ls of WEGA (no base in the releases at hand) |
+| _align | the own printf of the ls of WEGA (no base in the releases at hand) |
+| _doprnt | the own printf of the ls of WEGA (no base in the releases at hand) |
+| _atoip | the own printf of the ls of WEGA (no base in the releases at hand) |

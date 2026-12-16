@@ -22,3 +22,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | execscr | 0x2f10 | WEGA (guessed name): on ENOEXEC the shell of the first line runs the script (#!/path, #!sh, #!csh; # alone csh, no # sh); a non-ASCII byte or another #! is an error. For #!/path the path is copied through the pointer shell, which is not set on that path (an uninitialised local: a bug of the original, kept). |
 | await | 0x320e | service.c is built by ccvm (the stale sfldc of OLD_D1S): the frame words of await, mactrim, scan and gsort come from the symbol entries made before them. The file includes <sgtty.h> (17 entries, unused) and declares prp and prn (both first called in await) after defs.h: a guess; measured equivalent: any two of blank, prn, prp, wait declared there, with 17 further entries in front of the first function (or 54, the period of 1 KB). |
 | e3 | 0x47cc | Unused local: INT unused; as the last declaration (owner 2026-11-28): the original has a word between the autos and the temporaries of codgen (traced, OLDCC_LOG 2026-11-28), cause not found. test.c also defines INT spare; behind av (owner 2026-11-28): the original has an unused word there, in front of the signal table of the libc (0xeba against 0xeb8). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/test.c` | `V7 usr/src/cmd/test.c` | tio (`sysvr2-vax src/cmd/sh/test.c`), ftype (`sysvr2-vax src/cmd/sh/test.c`) |

@@ -15,3 +15,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | rewritten by WEGA (from the code): name = argv[0]; hd by strcmp(argv[0], "hd") (conv 010, max 4, base 16); options reset conv; o sets base 8, x/h base 16; the message "%s: cannot open %s" with the name; exit(1). |
 | cput | 0x0480 | exact with v1r OLD_D67 (2026-11-24): the idle r7 of the parameter goes back before c &= 0377 takes a word, so r2 (the split rr2) as in the original. |
 | putn | 0x0522 | exact with the popt of v1r (v1 without OLD_D52, 2026-11-24): the else arm of the inline putc stands in front of the shared _ptr++, its --_cnt test at the end (jr ge back), as the popt of v0, v0p and the shipped one do; OLD_D52 of v1 kept it in source order. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/od.c` | `V7 usr/src/cmd/od.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | hd, other messages |
+| cput | the base of the option |

@@ -13,3 +13,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | whatis | 0x00c2 | unreferenced label st: in front of the first statement: ccv0 reads argv from its frame home there (OLD_D3K), as the original |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/whatis.c` | `2BSD src/whatis.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| whatis | `the first statement` | `st: in front of it` | argv loaded from its frame home | G-PARAM-HOME |

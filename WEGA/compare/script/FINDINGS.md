@@ -15,3 +15,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | getshell | 0x0042 | guessed name; the loop `i <= 5` (the compare of the original) |
 | main | 0x0078 | tty is never set (the ttyname test of 3BSD is gone; the string of its message stays, the test `tty < 0` of an unsigned pointer is dropped by the compiler); retval and env are guessed names (the bss order of the PLZ assembler, asorder.py); struct sgttyb ttyb is not used: the 6 bytes of bss between ttn and tty of the original, the name by the PLZ order (tbuf, temp fit too); fixtty and done chmod the null tty (kept) |
 | newenv | 0x04dc | guessed name |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/script.c` | `3BSD usr/src/cmd/script.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| getshell | not in the base |
+| main | the shell by getpw, not by SHELL; no -n and -s |
+| doshell | the shell of the user with an environment of its own |
+| done | the mode 0644; the argument of exit |
+| newenv | not in the base |

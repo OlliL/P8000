@@ -6,9 +6,3 @@ Against /usr/lib/acct/acctprc1, built with ccv1j. 12 functions: 12 exact, 0 mask
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
-
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
-
-| Function | Address | Note |
-|---|---|---|

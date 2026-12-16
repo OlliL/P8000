@@ -47,7 +47,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "System III type rewritten: s.out magic numbers (also byte swapped, Z8/Z80), preprocessor and csh tests, the PLZ part; no utime, fifo, cpio. The tables cpp, csh, z8, plzasm, seg, plzsys and z8name, z80name, nstrip: names guessed."
+   "note": "System III type rewritten: s.out magic numbers (also byte swapped, Z8/Z80), preprocessor and csh tests, the PLZ part; no utime, fifo, cpio. The tables cpp, csh, z8, plzasm, seg, plzsys and z8name, z80name, nstrip: names guessed.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, csh, PLZ, the preprocessor; the buffer is read on"
+    }
+   ]
   },
   "lookup": {
    "file": "file.c",
@@ -68,7 +74,13 @@
    "callers": [
     "0x0132"
    ],
-   "note": "name guessed"
+   "note": "name guessed",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "f0838": {
    "file": "file.c",
@@ -88,6 +100,12 @@
    "callers": [
     "0x0132",
     "0x083c"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the buffer is read on"
+    }
    ]
   },
   "plzcom": {
@@ -103,6 +121,12 @@
    "note": "name guessed; sic: compares the char buf[i] with the constant '!!' (0x2121), never equal",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "ascom": {
@@ -150,7 +174,13 @@
     "0x0132",
     "0x083c"
    ],
-   "note": "name guessed"
+   "note": "name guessed",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "f0bb6": {
    "file": "file.c",

@@ -7,8 +7,8 @@ Usage: basecmp.py index                    read the candidate trees again (else 
        basecmp.py rank -a NAME             all functions (else only those where the base of the program is not among the best)
        basecmp.py diff NAME FUNC [TREE]    the differences of one function to its best candidate (or the best one of TREE);
                                            FUNC `all`: of every function that is not equal
-       basecmp.py check NAME ...           findings.json against the base named there ("base": TREE DIR, also per function): functions that
-                                           differ without an entry in "deviations", entries where nothing differs; the totals
+       basecmp.py check [PREFIX ...]       the files of bases.json (baserec.py) against their base: functions that differ without an
+                                           entry in the "deviations" of a findings.json, entries where nothing differs; the groups
        basecmp.py merge OURS BASE          our file with the comments and the layout of BASE wherever the code is the same, to stdout;
                                            the tokens stay ours (checked); comments of ours that go are listed on stderr
 
@@ -55,7 +55,11 @@ def tokens(text):
 def functions(path):
     """{name: [(token, line)]}; what is outside of functions under (FILE)"""
     with open(path, encoding='latin1') as f:
-        tk = tokens(f.read())
+        return split(tokens(f.read()), os.path.basename(path))
+
+
+def split(tk, file):
+    """the tokens (tuples, the token first) by function"""
     res, rest, i, n = {}, [], 0, len(tk)
     while i < n:
         t = tk[i][0]
@@ -86,7 +90,7 @@ def functions(path):
                 continue
         rest.append(tk[i])
         i += 1
-    res['(%s)' % os.path.basename(path)] = unmarked(rest)
+    res['(%s)' % file] = unmarked(rest)
     return res
 
 
@@ -242,26 +246,41 @@ def show(args):
 
 
 def check(args):
-    idx = load()
-    for name in args:
-        d = json.load(open(os.path.join(paths.REPO, 'compare', name, 'findings.json')))
-        src, n, places = ours(name), 0, {}
-        for fn, tk in src.items():
+    idx, comp = load(), os.path.join(paths.REPO, 'compare')
+    bases = json.load(open(os.path.join(HERE, 'bases.json')))
+    devs = {}
+    for p in os.listdir(comp):
+        f = os.path.join(comp, p, 'findings.json')
+        for fn, v in (json.load(open(f)).get('functions', {}) if os.path.exists(f) else {}).items():
+            if v.get('deviations'):
+                devs.setdefault((os.path.basename(v.get('file') or p + '.c'), fn), []).append((p, v['deviations']))
+    n = {'equal': 0, 'wega': 0, 'no base': 0}
+    group, odd = {}, 0
+    for f, b in bases.items():
+        if args and not any(f.startswith(a) for a in args):
+            continue
+        name = os.path.basename(f)
+        for fn, tk in functions(os.path.join(paths.REPO, f)).items():
             if fn[0] == '(':
                 continue
-            f = d['functions'].get(fn) or d['functions'].get('ls' + fn) or {}
-            tree, base = f.get('base', d['base']).split(' ', 1)
-            c = [x[2] for x in idx.get(fn, []) if x[0] == tree and os.path.dirname(x[1]) == base]
-            same = [x[0] for x in tk] in c
-            dev = f.get('deviations', [])
-            n += same
-            for x in dev:
-                places.setdefault((x['verdict'], x.get('group', '')), []).append(fn)
-            if same == bool(dev):
-                print('  %s: %s' % (fn, 'equal to the base, but with an entry' if same else 'differs, no entry'))
-        print('%s: base %s: %d of %d functions equal' % (name, d['base'], n, len([f for f in src if f[0] != '('])))
-        for (v, g), fs in sorted(places.items()):
-            print('  %-8s %-15s %3d places, %d functions' % (v, g, len(fs), len(set(fs))))
+            if not b.get('base'):
+                n['no base'] += 1
+                continue
+            tree, path = b.get('other', {}).get(fn, b['base']).split(' ', 1)
+            same = [x[0] for x in tk] in [x[2] for x in idx.get(fn, []) if x[0] == tree and x[1] == path]
+            dev = devs.get((name, fn)) or devs.get((name, 'ls' + fn), [])     # ls has its printf under the name lsprintf
+            n['equal'] += same
+            if same == bool(dev) and 'SHIPPED' not in ' '.join(x[0] for x in tk):
+                odd += 1
+                print('%s %s: %s' % (f, fn, 'equal to the base, but with an entry' if same else 'differs, no entry'))
+            if dev and not same:
+                sus = {x['group'] for x in dev[0][1] if x['verdict'] == 'suspect'}
+                n['wega'] += not sus
+                for g in sus:
+                    group.setdefault(g, []).append('%s %s' % (name, fn))
+    print('%d files: %s; %d functions without a right entry' % (len(bases), ', '.join('%s %d' % x for x in n.items()), odd))
+    for g, fs in sorted(group.items(), key=lambda x: -len(x[1])):
+        print('  %-16s %3d  %s' % (g, len(fs), ', '.join(fs)))
 
 
 RAW = re.compile(r'(?P<ws>\s+)|(?P<com>/\*.*?\*/)|(?P<str>"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\')|(?P<tok>[A-Za-z_]\w*|\d[\w.]*|<<=|>>=|[-+*/%&|^=!<>]=|&&|\|\||<<|>>|->|\+\+|--|.)', re.S)
@@ -313,6 +332,14 @@ def merge(args):
                 pa, pb = a[k + n][2], b[i + n][2]
                 # a short equal run between changes is chance; a line of another depth keeps our layout
                 take = j - i >= RUN and indent(pa) == indent(pb) and not (n == 0 and changed and '/*' not in pb)
+                # a comment behind the code of a line stays when the line is another one, a comment of ours where the base has none
+                if take and '/*' in pb.split('\n')[0]:
+                    m = n
+                    while m > 0 and '\n' not in b[i + m - 1][2]:
+                        m -= 1
+                    take = m > 0
+                if take and '/*' in pa and '/*' not in pb:
+                    take = False
                 pre = pb if take else pa
                 if take and n == 0 and changed and not pb.startswith('\n') and '\n' in pa:
                     pre = '\n' + pb.lstrip(' \t')

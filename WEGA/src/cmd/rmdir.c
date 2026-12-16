@@ -25,7 +25,7 @@ char **argv;
 	}
 	while(--argc)
 		rmdir(*++argv);
-	exit(Errors? 2: 0);
+	exit(Errors?2:0);
 }
 
 rmdir(d)

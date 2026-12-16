@@ -50,6 +50,19 @@
    "note": "unreferenced label st: in front of calloc: ccv0 reads argv from its frame home there, as the original (as whatis)",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the spelling of the message"
+    },
+    {
+     "base": "calloc(...) as the first statement",
+     "ours": "st: in front of it",
+     "verdict": "suspect",
+     "bytes": "argv loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "match": {

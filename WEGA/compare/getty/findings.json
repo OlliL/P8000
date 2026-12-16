@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have."
+   "note": "ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the type of the terminal, its clear sequence and the name of the system in front of login:"
+    }
+   ]
   },
   "getname": {
    "file": "getty.c",
@@ -48,7 +54,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA's erase (backspace, blank, backspace echoed before np is taken back) and the ECHO test moved behind erase and kill; islower/isupper and _tolower of ctype.h (the lda form of c = c-'A'+'a')."
+   "note": "WEGA's erase (backspace, blank, backspace echoed before np is taken back) and the ECHO test moved behind erase and kill; islower/isupper and _tolower of ctype.h (the lda form of c = c-'A'+'a').",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the characters go back on the screen; isupper, islower"
+    }
+   ]
   },
   "puts": {
    "file": "getty.c",
@@ -115,7 +127,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "register utf, i (Plexus: int); the wtmp open has no mode argument (O_CREAT): a quirk of the original."
+   "note": "register utf, i (Plexus: int); the wtmp open has no mode argument (O_CREAT): a quirk of the original.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a register variable"
+    }
+   ]
   },
   "err": {
    "file": "getty.c",

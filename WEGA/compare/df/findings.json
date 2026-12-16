@@ -36,7 +36,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "as System III, with the table of getnmount (M, Mp, nmount: names guessed) instead of M[NMOUNT] and the division of the read count."
+   "note": "as System III, with the table of getnmount (M, Mp, nmount: names guessed) instead of M[NMOUNT] and the division of the read count.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the size of the mount table from the kernel (getnmount)"
+    }
+   ]
   },
   "printit": {
    "file": "df.c",
@@ -48,7 +54,13 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA: no ustat; the free blocks counted with alloc in both branches, sync first."
+   "note": "WEGA: no ustat; the free blocks counted with alloc in both branches, sync first.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the free blocks counted by alloc() in place of ustat"
+    }
+   ]
   },
   "alloc": {
    "file": "df.c",
@@ -88,6 +100,12 @@
    "note": "name guessed (no symbols); written from the code: nlist(\"/wega\") of _Nmount, read from /dev/kmem, calloc of the table; the test after calloc is mp == 0 (the parameter, not *mp: a bug of the original, kept).",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   }
  },

@@ -50,6 +50,15 @@
    "note": "unreferenced label st: in front of the first statement: ccv0 reads argv from its frame home there (OLD_D3K), as the original",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "base": "the first statement",
+     "ours": "st: in front of it",
+     "verdict": "suspect",
+     "bytes": "argv loaded from its frame home",
+     "group": "G-PARAM-HOME"
+    }
    ]
   },
   "match": {

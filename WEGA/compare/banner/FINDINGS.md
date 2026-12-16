@@ -16,3 +16,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | banfil | 0x0104 | p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0. |
 | banset | 0x0166 | p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0. |
 | banprt | 0x01a8 | p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/banner.c` | `sys3 usr/src/cmd/banner.c` |  |

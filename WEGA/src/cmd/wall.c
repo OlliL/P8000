@@ -26,7 +26,7 @@ char *argv[];
 	f = stdin;
 	if(argc >= 2) {
 		if((f = fopen(argv[1], "r")) == NULL) {
-			fprintf(stderr, "Cannot open %s\n", argv[1]);
+			fprintf(stderr,"Cannot open %s\n", argv[1]);
 			exit(1);
 		}
 	}
@@ -61,11 +61,11 @@ char *tty;
 	strcat(t, tty);
 
 	if((f = fopen(t, "w")) == NULL) {
-		fprintf(stderr, "cannot open %s\n", t);
+		fprintf(stderr,"cannot open %s\n", t);
 		exit(1);
 	}
 	setbuf(f, buf);
-	fprintf(f, "\07\07\07Broadcast Message ...\n\n");
+	fprintf(f, "Broadcast Message ...\n\n");
 	fwrite(mesg, msize, 1, f);
 	exit(0);
 }

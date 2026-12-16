@@ -108,7 +108,7 @@ char **argv;
 		done();
 	}
 	symoff = (long)xbuf.s_segt + xbuf.s_imsize;
-	if ((xbuf.s_flag&SF_STRIP) == 0)
+	if ((xbuf.s_flag&01) == 0)
 		symoff += xbuf.s_imsize;
 	fseek(nfile, symoff+sizeof(xbuf), 0);
 	if((pfile = fopen("mon.out","r")) == NULL) {
@@ -117,8 +117,8 @@ char **argv;
 	}
 	fstat(fileno(pfile), &stbuf);
 	fread((char *)&h, sizeof(struct hdr), 1, pfile);
-	lowpc = (unsigned)h.lowpc;
-	highpc = (unsigned)h.highpc;
+	lowpc =h.lowpc;
+	highpc =h.highpc;
 	bufs = stbuf.st_size - sizeof(struct hdr) - h.ncount*sizeof(struct cnt);
 	fread((char *)cbuf, sizeof(struct cnt), h.ncount, pfile);
 	pfpos = ftell(pfile);

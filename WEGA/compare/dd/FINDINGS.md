@@ -18,17 +18,23 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Differences from the base
 
-Base: sys3 usr/src/cmd (tree and directory, `host/recon/basecmp.py`). wega: a real change; suspect: a form our compiler needs for the bytes, its group in `host/ODD_FORMS.md`.
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
 
-### suspect
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/dd.c` | `sys3 usr/src/cmd/dd.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | main | `ibc = ibs;` | `sync: ibc = ibs;` | ibs to r2, where ibc stood; ours keeps ibc in r2 (both are globals, no parameter) | G-PARAM-HOME |
 
-### wega
+### Changed by WEGA (or by ZEUS before it)
 
-| Function | Base | Ours | Reason |
-|---|---|---|---|
-| main | (nothing) | `files=, chkres() behind open and creat, ioctl(ibf, 0x6300, files)` | files on tape, the state of a device; another text of the message on zero counts |
-| chkres | (nothing) | `the function and ddname[]` | new function, no base; that "dd" is an array and no literal follows from the place in the data |
+| Function | What |
+|---|---|
+| main | files on tape, the state of a device; another text of the message on zero counts |
+| chkres | new function, no base; that "dd" is an array and no literal follows from the place in the data |

@@ -15,3 +15,22 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | the work behind the usage check in an else block: if (optind >= argc) { fprintf; exit(1); } else { ... }: the jump behind exit(1) lets popt move the return (0) there, keep the last loop with its test on top and put the body of the mnttab loop at the end (measured with poptrace.sh, 2026-12-08); the message of a missing /etc/mnttab names df (taken over with getnmount of df; kept). The bss word behind nfiles: an unreferenced int (the name checked a guess). |
 | uidindex | 0x0796 | guessed name: the slot of a uid in du (uid -1 is free); the two tests as two ifs (one \|\| takes r5 in the second test) |
 | getnmount | 0x07f2 | getnmount of df with close(kfd) in front of the return; tests mp, not the result of calloc (as df; kept) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/quot.c` | `3BSD usr/src/cmd/quot.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | not in the base |
+| check | messages to stderr; the file is closed |
+| acct | the slot of a uid (uidindex) |
+| bread | messages to stderr |
+| uidindex | not in the base |
+| getnmount | not in the base |

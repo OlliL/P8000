@@ -40,6 +40,12 @@
    "symptoms": [
     "S-ODD-FORM",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out with its segments"
+    }
    ]
   },
   "find": {
@@ -72,6 +78,12 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out"
+    }
    ]
   }
  }

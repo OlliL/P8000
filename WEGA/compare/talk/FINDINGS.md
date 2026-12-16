@@ -14,3 +14,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | the names ttybuf and oflags are guessed: ttybuf (also sgbuf, ttymode) gives the bss order of the PLZ assembler (asorder.py), ttyb does not; the usage names write; the terminal mode is put back only by eof, not on the exits of a timeout or a refused terminal (kept) |
 | ex | 0x03a0 | dead code: the shell escape of V7 write is no longer called (the loop reads one character) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/talk.c` | `V7 usr/src/cmd/write.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | character by character in place of lines |
+| eof | the mode of the terminal back |

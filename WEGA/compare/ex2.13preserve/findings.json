@@ -121,7 +121,7 @@
    "callers": [],
    "part_of": "notify"
   },
-  "f0500": {
+  "getpwuid": {
    "file": "",
    "orig": "0x0500",
    "size_orig": 46,
@@ -130,7 +130,7 @@
     "0x0422"
    ]
   },
-  "f052e": {
+  "setpwent": {
    "file": "",
    "orig": "0x052e",
    "size_orig": 34,
@@ -139,7 +139,7 @@
     "0x0500"
    ]
   },
-  "f0550": {
+  "endpwent": {
    "file": "",
    "orig": "0x0550",
    "size_orig": 20,
@@ -157,7 +157,7 @@
     "0x059c"
    ]
   },
-  "f059c": {
+  "getpwent": {
    "file": "",
    "orig": "0x059c",
    "size_orig": 178,
@@ -166,7 +166,7 @@
     "0x0500"
    ]
   },
-  "f064e": {
+  "popen": {
    "file": "",
    "orig": "0x064e",
    "size_orig": 186,
@@ -175,7 +175,7 @@
     "0x0422"
    ]
   },
-  "f0708": {
+  "pclose": {
    "file": "",
    "orig": "0x0708",
    "size_orig": 132,
@@ -184,7 +184,7 @@
     "0x0422"
    ]
   },
-  "f078c": {
+  "fgets": {
    "file": "",
    "orig": "0x078c",
    "size_orig": 112,

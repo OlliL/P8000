@@ -13,3 +13,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | getfrom | 0x0074 | unreferenced label st: in front of freopen: ccv0 reads the parameter name from its frame home there, as the original (as whatis and apropos of 11/01/82); the first .SH behind .TH is taken as the section NAME, whatever its name (kept) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/getNAME.c` | `2.9BSD usr/src/ucb/getNAME.c` |  |
+
+### Suspect
+
+A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
+
+| Function | Base | Ours | Bytes | Group |
+|---|---|---|---|---|
+| getfrom | `the first statement` | `st: in front of it` | the parameter name loaded from its frame home | G-PARAM-HOME |

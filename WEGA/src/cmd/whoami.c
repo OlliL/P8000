@@ -8,10 +8,8 @@ struct	passwd *getpwuid();
 main()
 {
 	register struct passwd *pp;
-	int uid;
 
-	uid = getuid();
-	pp = getpwuid(uid);
+	pp = getpwuid(getuid());
 	if (pp == 0) {
 		printf("/etc/passwd file is corrupt\n");
 		exit(1);

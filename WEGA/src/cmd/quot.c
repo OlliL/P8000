@@ -29,6 +29,7 @@ struct du
 #define	TSIZE	500
 long	overflow;
 int	sizes[TSIZE];
+long	overflow;
 
 int	nflg;
 int	fflg;

@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | System III cut.c (Release 1.5) with the WEGA sccsid; quirks of the original (KNOWLEDGE.md): the flags endflag, supflag, cflag, fflag, backflag and sel[] are autos without initialisation (zero only on the fresh stack of a process); -f copies every character of a field into outbuf[512] without a bound (a field longer than 512 runs over the frame); a last line without newline is dropped; write(2, "Cannot open :", 14) writes the NUL; main ends without exit |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/cut.c` | `sys3 usr/src/cmd/cut.c` |  |

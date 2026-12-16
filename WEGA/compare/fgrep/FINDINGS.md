@@ -6,9 +6,17 @@ Against /usr/bin/fgrep, built with ccvm. 6 functions: 6 exact, 0 masked, 0 open.
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
-## Exact, with a note
 
-Odd source forms, guessed names, dead code: the bytes fit, what was really written is not known.
+## Differences from the base
 
-| Function | Address | Note |
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
 |---|---|---|
+| `src/cmd/fgrep.c` | `sys3 usr/src/cmd/fgrep.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | -e |
