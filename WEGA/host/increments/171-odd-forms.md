@@ -150,7 +150,7 @@ function).
      For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
      Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
      [x] the directories (acct ... zsc, ex, lint, roff, the loaders); [x] cparse, codgen, popt (the casts against warnings and
-     the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld. Open: the libraries and the kernel.
+     the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld. Open: the sources derived from those of the developers (tar, pburn, doscopy, copydisk, format, verify, standalone), the libraries, the kernel.
      Result for `src/cmd` (2026-12-16, `baserec.py check`): 3564 functions equal to their base, 814 changed by WEGA or ZEUS, 88 with a suspect
      form, 537 in files without a base (step 2). Nearly all suspects stand in five groups.
      No base, so all of them step 2: cc.c, gopt, cas, plz, sld, the queuer, zsc, backend, zmenu and the files with `null` in `bases.json`.
