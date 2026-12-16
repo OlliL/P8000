@@ -150,13 +150,15 @@ function).
      For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
      Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
      [x] the directories (acct ... zsc, ex, lint, roff, the loaders); [x] cparse, codgen, popt (the casts against warnings and
-     the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld. Open: the libraries, the kernel.
+     the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld; [x] the libraries; [x] the kernel: only its bases.
+     The kernel is built by the original scc, and the comments and the layout of its files are those of the WEGA developers (`c/`), so nothing
+     is put back there; `basetry.py` leaves every source of the developers alone (GENUINE).
      Not needed (owner 2026-12-16): the sources derived from those of the developers (tar, pburn, doscopy, copydisk, format, verify,
      standalone): their base is known, and the original cc and scc build them, so they say nothing about a rule of the old compilers.
      Left out (owner 2026-12-16): `src/lib/old*` (oldlibc, oldslibc, oldlibPW, oldcurses, oldtermlib): only helpers for the byte-identical build, they go
      when there is a new WEGA version one day.
-     Result for `src/cmd` (2026-12-16, `baserec.py check`): 3564 functions equal to their base, 814 changed by WEGA or ZEUS, 88 with a suspect
-     form, 537 in files without a base (step 2). Nearly all suspects stand in five groups.
+     Result with the libraries (2026-12-16, `baserec.py check`): 3828 functions equal to their base, 859 changed by WEGA or ZEUS, about 100
+     with a suspect form, 740 in files without a base (step 2). Nearly all suspects stand in five groups.
      No base, so all of them step 2: cc.c, gopt, cas, plz, sld, the queuer, zsc, backend, zmenu and the files with `null` in `bases.json`.
      Comments and layout of the base only where the file differs by a quarter at most, and conditionals only as a whole.
    - [ ] 1.3 The suspects in groups (owner 2026-12-15; "Where the findings are kept"), before any rule is looked for. A group: the problem in one sentence

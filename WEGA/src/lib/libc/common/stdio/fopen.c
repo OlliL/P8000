@@ -3,10 +3,10 @@
 #include	<stdio.h>
 
 FILE *
-fopen(file, mode)
+fopen (file, mode)
 	char *file, *mode;
 {
 	FILE *_findiop(), *_endopen();
 
-	return(_endopen(file, mode, _findiop()));
+	return _endopen (file, mode, _findiop());
 }

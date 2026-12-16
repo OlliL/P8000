@@ -173,5 +173,57 @@
    "status": "exact",
    "note": "4.2BSD source unchanged."
   }
+ },
+ "functions": {
+  "wgetstr": {
+   "file": "getstr.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a return ends the line too"
+    }
+   ]
+  },
+  "mvprintw": {
+   "file": "mvprintw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "mvwprintw": {
+   "file": "mvprintw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "mvscanw": {
+   "file": "mvscanw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "mvwscanw": {
+   "file": "mvscanw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  }
  }
 }

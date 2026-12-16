@@ -37,5 +37,17 @@
    "file": "util.c",
    "status": "exact"
   }
+ },
+ "functions": {
+  "s_div": {
+   "file": "mout.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without the test of qlen"
+    }
+   ]
+  }
  }
 }

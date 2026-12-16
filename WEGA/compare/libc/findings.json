@@ -1,0 +1,360 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccvl, sccvl",
+ "binary": "libc",
+ "functions": {
+  "abs": {
+   "file": "common/gen/abs.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an if in place of ?:"
+    }
+   ]
+  },
+  "gmtime": {
+   "file": "common/gen/ctime.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no such locals)",
+     "ours": "int foo1; char *foo2;",
+     "verdict": "suspect",
+     "bytes": "words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "asctime": {
+   "file": "common/gen/ctime.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "char *foo;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "tzset": {
+   "file": "common/gen/ctime.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "char *foo;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    },
+    {
+     "base": "if (sign = *p == '-'), if (daylight = *p != '\\0')",
+     "ours": "sign = (char)(p[0] == '-'), daylight = (char)(*p != '\\0')",
+     "verdict": "suspect",
+     "bytes": "the truth value is extended from a byte",
+     "group": "G-TRUTH-BYTE"
+    }
+   ]
+  },
+  "execvp": {
+   "file": "common/gen/execvp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the shell of a script (whichshell)"
+    }
+   ]
+  },
+  "execat": {
+   "file": "common/gen/execvp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a path that starts with - is none"
+    }
+   ]
+  },
+  "whichshell": {
+   "file": "common/gen/execvp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "getgrent": {
+   "file": "common/gen/getgrent.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "char *foo;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "ltol3": {
+   "file": "common/gen/l3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another loop, by registers"
+    }
+   ]
+  },
+  "l3tol": {
+   "file": "common/gen/l3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another loop, by registers"
+    }
+   ]
+  },
+  "mktemp": {
+   "file": "common/gen/mktemp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the X is not put back"
+    }
+   ]
+  },
+  "nlist": {
+   "file": "common/gen/nlist.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, more symbols at a time"
+    }
+   ]
+  },
+  "readby": {
+   "file": "common/gen/nlist.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "perror": {
+   "file": "common/gen/perror.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages of a device (deverr)"
+    }
+   ]
+  },
+  "qs1": {
+   "file": "common/gen/qsort.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "char *foo1;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "_doscan": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments from the registers and the stack"
+    }
+   ]
+  },
+  "_innum": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without floating point (doscan calls the conversion elsewhere)"
+    }
+   ]
+  },
+  "_instr": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments from the registers"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "int unused;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "_getccl": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a long local"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "long l;",
+     "verdict": "suspect",
+     "bytes": "two words more in the frame",
+     "group": "G-FRAME-UNUSED"
+    }
+   ]
+  },
+  "_endopen": {
+   "file": "common/stdio/endopen.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rw and r+ are the same"
+    },
+    {
+     "base": "rw = mode[1] == '+'",
+     "ours": "rw = (char)(mode[1] == '+')",
+     "verdict": "suspect",
+     "bytes": "the truth value is extended from a byte",
+     "group": "G-TRUTH-BYTE"
+    }
+   ]
+  },
+  "fdopen": {
+   "file": "common/stdio/fdopen.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rw as r+"
+    }
+   ]
+  },
+  "fclose": {
+   "file": "common/stdio/flsbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns at once"
+    }
+   ]
+  },
+  "getpass": {
+   "file": "common/stdio/getpass.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "TCSETAW in place of TCSETA"
+    }
+   ]
+  },
+  "getw": {
+   "file": "common/stdio/getw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the order of the bytes of the Z8000"
+    }
+   ]
+  },
+  "popen": {
+   "file": "common/stdio/popen.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a cast of the last argument"
+    }
+   ]
+  },
+  "putchar": {
+   "file": "common/stdio/putchar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns nothing"
+    }
+   ]
+  },
+  "putw": {
+   "file": "common/stdio/putw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the order of the bytes of the Z8000"
+    }
+   ]
+  },
+  "sscanf": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "(scanf.c)": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "scanf": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "fscanf": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  }
+ }
+}

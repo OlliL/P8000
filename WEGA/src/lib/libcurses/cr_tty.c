@@ -87,7 +87,6 @@ reg char	*type; {
 		COLS = 80;
 	else if (COLS > 1000)
 		COLS = 1000;
-
 # ifdef DEBUG
 	fprintf(outf, "SETTERM: LINES = %d, COLS = %d\n", LINES, COLS);
 # endif
@@ -164,3 +163,4 @@ char *name;
 
 	return tgetstr(name, &aoftspace);
 }
+

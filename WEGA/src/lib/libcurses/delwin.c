@@ -41,3 +41,4 @@ reg WINDOW	*win; {
 	cfree(win->_lastch);
 	cfree(win);
 }
+

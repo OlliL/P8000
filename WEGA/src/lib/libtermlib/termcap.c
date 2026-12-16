@@ -5,10 +5,10 @@
  */
 
 #define	BUFSIZ		1024
-#define MAXHOP		32	/* max number of tc= indirections */
-#define	E_TERMCAP	"/etc/termcap"
+#define MAXHOP	32	/* max number of tc= indirections */
 
 #include <ctype.h>
+#include "local/uparm.h"
 /*
  * termcap - routines for dealing with the terminal capability data base
  *

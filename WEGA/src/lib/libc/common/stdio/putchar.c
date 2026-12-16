@@ -7,6 +7,8 @@
 
 #undef putchar
 
+int
+
 putchar(c)
 register c;
 {

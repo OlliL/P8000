@@ -6,8 +6,6 @@
 
 #define	CTRL(c)	('c' & 037)
 
-#define MAXRETURNSIZE 16
-
 char	*UP;
 char	*BC;
 
@@ -40,7 +38,7 @@ tgoto(CM, destcol, destline)
 	char *CM;
 	int destcol, destline;
 {
-	static char result[MAXRETURNSIZE];
+	static char result[16];
 	static char added[10];
 	char *cp = CM;
 	register char *dp = result;

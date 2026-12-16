@@ -9,8 +9,7 @@
 
 static	char shell[] =	"/bin/sh";
 static	char cshell[] =	"/bin/csh";
-char	*execat(), *getenv();
-char	*whichshell();
+char	*execat(), *getenv(),	*whichshell();
 extern	errno;
 
 execvp(name, argv)

@@ -24,3 +24,4 @@ reg WINDOW	*win; {
 		win->_firstch[win->_cury] = win->_curx;
 	return OK;
 }
+

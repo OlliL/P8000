@@ -171,11 +171,11 @@ struct _iobuf *iop;
 		**(short **)ptr = lcval;
 		break;
 
-	case REGULAR:
+	case (INT<<4) | REGULAR:
 		**(int **)ptr = lcval;
 		break;
 
-	case LONG:
+	case (INT<<4) | LONG:
 		**(long **)ptr = lcval;
 		break;
 	}

@@ -33,3 +33,4 @@ reg WINDOW	*win;
 	win->_flags &= ~_STANDOUT;
 	return (SE ? SE : UC);
 }
+

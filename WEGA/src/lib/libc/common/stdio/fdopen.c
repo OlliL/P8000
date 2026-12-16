@@ -7,7 +7,7 @@
  */
 
 #include	<stdio.h>
-#include	<errno.h>
+#include <errno.h>
 
 FILE *
 fdopen(fd, mode)
@@ -16,12 +16,12 @@ fdopen(fd, mode)
 	register FILE *iop;
 	FILE *_findiop();
 
-	if ((iop = _findiop()) == NULL)
+	if((iop = _findiop()) == NULL)
 		return(NULL);
 
 	iop->_cnt = 0;
 	iop->_file = fd;
-	switch (*mode) {
+	switch(*mode) {
 
 	case 'r':
 		iop->_flag |= _IOREAD;
@@ -38,8 +38,8 @@ fdopen(fd, mode)
 		return(NULL);
 	}
 
-	if (mode[1] == '+' || mode[1] == 'w') {
-		iop->_flag &= ~(_IOREAD|_IOWRT);
+	if(mode[1] == '+' || mode[1] == 'w') {
+		iop->_flag &= ~(_IOREAD | _IOWRT);
 		iop->_flag |= _IORW;
 	}
 

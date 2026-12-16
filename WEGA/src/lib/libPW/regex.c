@@ -100,8 +100,8 @@ char *addrc,*addrl;
 
 	p1 = addrl;
 	p2 = addrc;
-	__eptr_ = (PINT *)&__st[SSIZE];
-	__lptr_ = (PINT *)&__st[0];
+	__eptr_ = (int *)&__st[SSIZE];
+	__lptr_ = (int *)&__st[0];
 	if (*p2==CIRCFL) {
 		__loc1 = p1;
 		return (i=__advance(p1,++p2))?i:(PINT)addrl;
@@ -112,8 +112,8 @@ char *addrc,*addrl;
 		do {
 			if (*p1!=c)
 				continue;
-			__eptr_ = (PINT *)&__st[SSIZE];
-			__lptr_ = (PINT *)&__st[0];
+			__eptr_ = (int *)&__st[SSIZE];
+			__lptr_ = (int *)&__st[0];
 			if (i=__advance(p1, p2))  {
 				__loc1 = p1;
 				return(i);
@@ -123,8 +123,8 @@ char *addrc,*addrl;
 	}
 	/* regular algorithm */
 	do {
-	__eptr_ = (PINT *)&__st[SSIZE];
-	__lptr_ = (PINT *)&__st[0];
+	__eptr_ = (int *)&__st[SSIZE];
+	__lptr_ = (int *)&__st[0];
 		if (i=__advance(p1, p2))  {
 			__loc1 = p1;
 			return(i);
@@ -354,9 +354,9 @@ __xpush(i,p) int i; char *p;
 __xpop(i) int i;
 {
 	if (i)
-		return (__lptr_ < (PINT *)&__st[0])?0:*--__lptr_;
+		return (__lptr_ < (int *)&__st[0])?0:*--__lptr_;
 	else
-		return (__eptr_ > (PINT *)&__st[SSIZE])?0:*++__eptr_;
+		return (__eptr_ > (int *)&__st[SSIZE])?0:*++__eptr_;
 }
 __getrnge(i,j,k) int *i,*j; char *k;
 {

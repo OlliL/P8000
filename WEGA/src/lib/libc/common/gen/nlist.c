@@ -5,6 +5,7 @@
 #define SPACE 100		/* number of symbols read at a time */
 
 int a_magic[] = { S_MAGIC1, S_MAGIC3, N_MAGIC1, N_MAGIC3, 0 };
+#define SPACE 100		/* number of symbols read at a time */
 
 nlist(name, list)
 char *name;
@@ -13,8 +14,7 @@ struct nlist *list;
 	register struct s_nlist *q;
 	register struct nlist *p;
 	int f, i, k;
-	unsigned n;
-	int m;
+	unsigned n, m;
 	long sa;
 	struct s_exec buf;
 	struct s_nlist space[SPACE+10];
@@ -29,9 +29,10 @@ struct nlist *list;
 		nleft++;
 	}
 
-	if((f = open(name, 0)) < 0)
+	f = open(name, 0);
+	if(f < 0)
 		return(-1);
-	read(f, (char *) &buf, sizeof(buf));
+	read(f, (char *) &buf, sizeof buf);
 	for(i = 0; a_magic[i]; i++)
 		if(a_magic[i] == buf.s_magic)
 			break;

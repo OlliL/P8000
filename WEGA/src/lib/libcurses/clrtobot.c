@@ -34,3 +34,4 @@ reg WINDOW	*win; {
 	}
 	win->_curx = win->_cury = 0;
 }
+

@@ -1037,7 +1037,7 @@
      "ours": "(char)(...)",
      "verdict": "suspect",
      "bytes": "the truth value is extended from a byte",
-     "group": "G-CAST"
+     "group": "G-TRUTH-BYTE"
     }
    ]
   },

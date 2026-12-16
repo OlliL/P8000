@@ -9,8 +9,7 @@ char *file, *mode;
 register FILE *iop;
 {
 	extern int errno;
-	register int rw;
-	register int f;
+	register int rw, f;
 
 	if (iop == NULL)
 		return NULL;

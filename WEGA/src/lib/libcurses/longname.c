@@ -23,3 +23,4 @@ reg char	*bp, *def; {
 	}
 	return def;
 }
+

@@ -29,3 +29,4 @@ reg WINDOW	*win1, *win2; {
 			for (x = 0; x < minx; x++)
 				waddch(win2, win1->_y[y][x]);
 }
+

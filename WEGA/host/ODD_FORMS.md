@@ -70,17 +70,24 @@ Functions: write main (`struct stat stbuf`), write.c (`int signum[]`) (v1j).
 ## G-NOT-ZERO  a condition compared with 0
 
 Where: 1.2. Status: open. Problem: the condition written as a value or as a compare with 0 gives different bytes.
-Functions: lint1 ispow2, yylex (v1p): `(c&(c-1)) != 0` where the base has `c&(c-1)`, the & of the long stays in its pair; rm main (v1): `!yes()`
-where the base has `yes() == 0` (it can be a change of WEGA).
+Functions: lint1 ispow2, yylex (v1p): `(c&(c-1)) != 0` where the base has `c&(c-1)`, the & of the long stays in its pair; libm pow `(l & 1) != 0` (v1): the same with a long;
+codgen mapregs has it too (step 2). One rule perhaps: the & of a long as a condition. Apart from it rm main (v1): `!yes()` where the base has
+`yes() == 0` (it can be a change of WEGA).
 
 ## G-ADDR-OFFSET  a constant taken off the address or off the index
 
 Where: 1.2. Status: open. Problem: `&obuf[fil][optr[fil]] -1` of the base is computed from the address, the original takes the 1 off the index:
 `&obuf[fil][optr[fil]-1]`. Functions: cref upost put, crpost put (v0). A change of WEGA is possible: both have the same text.
 
+## G-TRUTH-BYTE  the value of a compare as a byte
+
+Where: 1.2. Status: open; several witnesses of one kind in four sources (2026-12-16), a good candidate for a rule.
+Problem: where the value of a compare is stored or passed (`rw = mode[1] == '+'`), the original extends it from a byte (`tcc; extsb`),
+ours has the word at once. Our form: `(char)(a == b)`. Functions: libc endopen, tzset (vl); libPW __advance, three times (v1); tbl makeline (v0).
+
 ## G-CAST  a cast the base has not
 
-Where: 1.2. Status: open; perhaps two causes. Functions: tbl makeline `(char)(... == '\\')` (the truth value extended from a byte); acctdusg swapd `(int)` (v1j).
+acctdusg swapd `(int)` (v1j). Status: open, single.
 
 ## Single places of 1.2
 

@@ -20,6 +20,7 @@ import json
 import multiprocessing
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -47,27 +48,33 @@ def wr(f, t):
 
 
 class Box:
-    """a copy of src/cmd in which objects are made"""
+    """a copy of src/cmd, src/lib and src/uts in which objects are made"""
     def __init__(self, n):
         self.src = os.path.join(WORK, str(n), 'src')
-        if not os.path.isdir(self.src):
-            os.makedirs(os.path.join(self.src, 'cmd'))
-            for d in ('lib', 'head', 'uts', 'man'):
+        os.makedirs(self.src, exist_ok=True)
+        for d in ('lib', 'uts'):
+            if os.path.islink(os.path.join(self.src, d)):
+                os.remove(os.path.join(self.src, d))
+        for d in ('head', 'man'):
+            if not os.path.islink(os.path.join(self.src, d)):
                 os.symlink(os.path.join(paths.REPO, 'src', d), os.path.join(self.src, d))
-        fs = subprocess.run(['git', 'ls-files', 'src/cmd'], cwd=paths.REPO, stdout=subprocess.PIPE, universal_newlines=True).stdout.split('\n')
+        fs = subprocess.run(['git', 'ls-files', 'src/cmd', 'src/lib', 'src/uts'], cwd=paths.REPO, stdout=subprocess.PIPE, universal_newlines=True).stdout.split('\n')
         for f in fs:
             a, b = os.path.join(paths.REPO, f), os.path.join(self.src, '..', f)
             if f and os.path.isfile(a) and not (os.path.exists(b) and rb(a) == rb(b)):
                 os.makedirs(os.path.dirname(b), exist_ok=True)
                 shutil.copy(a, b)
+        self.subs = {}
         self.env = dict(os.environ, RUN='wrun', PATH=paths.WBIN + ':' + os.environ['PATH'])
 
     def objects(self, f):
         """the objects the Makefile makes from the file"""
-        d, b = os.path.split(os.path.join(self.src, '..', f))
+        d, b = os.path.split(os.path.normpath(os.path.join(self.src, '..', f)))
         while not os.path.exists(os.path.join(d, 'Makefile')):
             b = os.path.join(os.path.basename(d), b)
             d = os.path.dirname(d)
+        if f.startswith('src/lib/'):
+            return d, b, [re.sub(r'\.\w$', '.o', os.path.basename(f))]
         db = subprocess.run(['make', '-pnq', 'all'], cwd=d, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding='latin1').stdout
         rules = {}
         for line in db.split('\n'):
@@ -118,12 +125,57 @@ class Box:
         self.first = True
         return res, ''
 
+    def submakes(self, d):
+        """[(directory, arguments, shipped)]: how the Makefile of a library calls itself in build/nonseg and build/seg, the library left out"""
+        if d not in self.subs:
+            say = os.path.join(self.src, 'submake')
+            wr(say, '#!/bin/sh\npython3 -c "import sys, os, json; print(chr(1) + json.dumps([os.getcwd()] + sys.argv[1:]))" "$@"\n')
+            os.chmod(say, 0o755)
+            ship = re.search(r'^SHIPVARS = (.*)$', rd(os.path.join(self.src, 'lib', 'Makefile')), re.M).group(1)
+            ts = sorted(set(re.findall(r'^(build/[a-z]+/[\w./-]+):', rd(os.path.join(d, 'Makefile')), re.M)))
+            self.subs[d] = []
+            for x in ('nonseg', 'seg', 'shipped-nonseg', 'shipped-seg'):
+                os.makedirs(os.path.join(d, 'build', x), exist_ok=True)
+            for extra in ('', ship):
+                for t in ts:
+                    out = sh('make -s %s MAKE=%s %s' % (t, say, extra), d, self.env)[1]
+                    for x in re.findall(r'\x01(.*)', out):
+                        w = json.loads(x)
+                        keep = [y for n, y in enumerate(w[1:], 1) if '=' in y or y.startswith('-') or w[n - 1] == '-f']
+                        self.subs[d].append((w[0], keep, bool(extra)))
+        return self.subs[d]
+
+    def library(self, d, objs):
+        res, log = [], 'no rule'
+        for n, (b, args, ship) in enumerate(self.submakes(d)):
+            if self.first and n in self.first:
+                res.append(None)        # this variant has no such member
+                continue
+            for o in objs:
+                if os.path.exists(os.path.join(b, o)):
+                    os.remove(os.path.join(b, o))
+            rc, log = sh(' '.join(map(shlex.quote, ['make', '-s'] + args + objs)), b, self.env)
+            if rc or not all(os.path.exists(os.path.join(b, o)) for o in objs):
+                if self.first is not None and self.orig is not None:
+                    return None, log[-300:]
+                res.append(None)
+                continue
+            bs = [rb(os.path.join(b, o)) for o in objs]
+            res.append([sorted(set(re.findall(rb'_[A-Za-z0-9_]+', x))) for x in bs] if ship else bs)
+        if self.first is None:
+            self.first = {n for n, x in enumerate(res) if x is None}
+            if all(x is None for x, y in zip(res, self.submakes(d)) if not y[2]):
+                return None, log[-300:]
+        return res, ''
+
     def make(self, d, objs):
         """the bytes of the objects, and the names in those `make shipped` builds; None when they do not compile"""
+        if d.startswith(os.path.join(self.src, 'lib')):
+            return self.library(d, objs)
         if os.path.relpath(d, os.path.join(self.src, 'cmd')) in self.PASS:
             return self.passes(d, objs)
         res = []
-        for ship in ('', self.shipargs(d)):
+        for ship in ('', self.shipargs(d)) if d.startswith(os.path.join(self.src, 'cmd')) else ('',):
             for o in objs:
                 if os.path.exists(os.path.join(d, o)):
                     os.remove(os.path.join(d, o))
@@ -237,6 +289,9 @@ def locked(f):
     return re.compile(r'\b(%s)\b' % '|'.join(sorted(names - {'void'})))
 
 
+# the sources the WEGA developers handed over (increments/171-odd-forms.md): they are the originals, nothing is put back there
+GENUINE = re.compile(r'src/(uts/conf/|uts/dev/(bio|blockdev|chardev|cpu2|dump|fd|lp|md|mt|siok|ttydev|ud)\.c|uts/sys/(machdep|main|prf|rdwri|timer|trap)\.c|'
+                     r'cmd/(dump|dumpdir|getud|putud|restor|tar)\.c|cmd/(BOOT0|copydisk|format|verify|doscopy|pburn|standalone|fse)/)')
 LOCK = None
 NOMERGE = False
 
@@ -268,7 +323,16 @@ def work(f, box, dry):
     box.first = box.orig = None     # first: does the shipped build of these objects work at all
     place = os.path.join(d, b)
     keep = shipped(raw)
-    text = lambda t: ''.join(x[2] + x[1] for x in t) + end
+
+    def text(t):
+        res, last = [], ''
+        for x in t:
+            if not x[2] and re.match(r'\w', x[1]) and re.search(r'\w$', last):
+                res.append(' ')         # return(x) without its parentheses
+            res.append(x[2] + x[1])
+            last = x[1]
+        return ''.join(res) + end
+
     orig = None
     cache = {}
     out = dict(enumerate([[x] for x in raw]))      # number of our token -> the tokens that stand there now
@@ -345,7 +409,7 @@ def work(f, box, dry):
                 rep['error'] = err
                 return rep
             box.orig = orig
-            rep['shipped'] = box.first
+            rep['shipped'] = sorted(box.first) if isinstance(box.first, set) else box.first
 
         def lines(ch):
             """a token that went at the start of a line leaves its line break to what stands there now"""
@@ -407,6 +471,10 @@ def work(f, box, dry):
                         del left[n:n + width]
                     else:
                         n += 1
+            brackets = [h for h in left if re.fullmatch(r'[][(){} ]*', h['base'] + h['ours'])]
+            if len(brackets) > 1 and attempt(brackets):         # a pair of parentheses with other places between them
+                rep['back'] += [(fn, h['base'], h['ours']) for h in brackets]
+                left = [h for h in left if h not in brackets]
         rep['left'] += [(fn, h['base'][:700], h['ours'][:700], h['res'], raw_line(raw, h['pos'])) for h in left]
     t = text([x for n in range(len(raw)) for x in out[n]])
     if orig is None:
@@ -486,7 +554,7 @@ def main():
         n = args.index('-b')
         FORCE[args[-1]] = tuple(args[n + 1].split(':', 1))
         del args[n:n + 2]
-    files = [a for a in args if a != '-n']
+    files = [a for a in args if a != '-n' and not GENUINE.match(a)]
     if not files:
         sys.exit(__doc__)
     IDX = B.load()

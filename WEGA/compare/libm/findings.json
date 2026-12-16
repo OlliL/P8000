@@ -70,5 +70,30 @@
    "status": "exact",
    "note": "PLZ/ASM, no source in System III or BSD: written by host/tools/s2as.py from the original members."
   }
+ },
+ "functions": {
+  "jn": {
+   "file": "jn.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a negative argument"
+    }
+   ]
+  },
+  "pow": {
+   "file": "pow.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "base": "the condition without a compare",
+     "ours": "(...) != 0",
+     "verdict": "suspect",
+     "bytes": "the & stays in its place",
+     "group": "G-NOT-ZERO"
+    }
+   ]
+  }
  }
 }

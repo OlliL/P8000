@@ -48,4 +48,4 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
-| makeline | `table[i][c].col[0]=='\\'` | (char)(...) | the truth value is extended from a byte | G-CAST |
+| makeline | `table[i][c].col[0]=='\\'` | (char)(...) | the truth value is extended from a byte | G-TRUTH-BYTE |

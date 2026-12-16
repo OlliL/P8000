@@ -55,6 +55,8 @@ def programs(find, f, own):
     """the programs whose findings.json has the functions of the file"""
     name, res = os.path.basename(f), []
     for p, d in find.items():
+        if p.startswith('lib'):         # a library: only by its directory
+            continue
         if p not in SRCDIR:
             c = os.path.join(COMP, p, 'progcfg.py')
             m = re.search(r"^SRCDIR\s*=\s*'([^']*)'", open(c).read(), re.M) if os.path.exists(c) else None
@@ -80,6 +82,8 @@ def check(args):
     idx, find = B.load(), findings()
     n, group, odd = {'equal': 0, 'wega': 0, 'no base': 0}, {}, 0
     for f, b in json.load(open(BASES)).items():
+        if f.startswith('src/uts/'):      # built by the original scc, the text is of the WEGA developers: only the base is kept
+            continue
         if args and not any(f.startswith(a) for a in args):
             continue
         fs = {fn: tk for fn, tk in B.functions(os.path.join(paths.REPO, f)).items() if fn[0] != '('}
@@ -88,6 +92,8 @@ def check(args):
             continue
         stem, up = os.path.splitext(os.path.basename(f))[0], os.path.basename(os.path.dirname(f))
         progs = programs(find, f, list(fs)) or [p for p in (stem, up) if p in find]
+        if f.startswith(('src/lib/', 'src/uts/')):
+            progs = [p for p in (f.split('/')[2], 'uts') if p in find and f.startswith('src/uts/') == (p == 'uts')]
         if stem in progs and os.path.dirname(f) == 'src/cmd':
             progs = [stem]
         for fn, tk in fs.items():
@@ -169,7 +175,16 @@ def main():
                 if 'SHIPPED' not in ' '.join(tokens(f).get(fn, [])):
                     left[fn] = 1
         own = [k for k in rep['equal'] + list(left) if k[0] != '(']
+        area = f.split('/')[2] if f.startswith('src/lib/') else 'uts' if f.startswith('src/uts/') else None
+        if area and area not in find and rep.get('base'):
+            j = os.path.join(COMP, area, 'findings.json')
+            d = json.load(open(j)) if os.path.exists(j) else {'schema': 'functions: name -> file, status; only those that differ from the base (increment 171).',
+                                                              'compiler': {'libc': 'ccvl, sccvl', 'uts': 'scc'}.get(area, '?'), 'binary': area}
+            d['functions'] = {}
+            find[area] = d
         progs = programs(find, f, own)
+        if area:
+            progs = [area]
         if len(progs) > 1 and stem in progs and os.path.dirname(f) == 'src/cmd':
             progs = [stem]
         if not progs and stem in find:
@@ -210,7 +225,7 @@ def main():
                 if v is None:
                     if len(progs) > 1 and fn[0] != '(' and len(fs) and any('orig' in x for x in fs.values()):
                         continue        # this program does not have the function
-                    v = fs[fn] = {'file': name, 'status': 'exact'}
+                    v = fs[fn] = {'file': f.split('/', 3)[3] if area else name, 'status': 'exact'}
                 v['deviations'] = dev
                 dirty.add(p)
         for fn in rep['equal']:

@@ -180,5 +180,204 @@
    "file": "zeropad.c",
    "status": "exact"
   }
+ },
+ "functions": {
+  "fatal": {
+   "file": "fatal.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system, with a value"
+    }
+   ]
+  },
+  "move": {
+   "file": "move.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "pointers to int in place of a structure, the casts of the address"
+    }
+   ]
+  },
+  "regcmp": {
+   "file": "regcmp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments and the stack for both builds (SEG); the limit of the registers"
+    }
+   ]
+  },
+  "__rpop": {
+   "file": "regcmp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments and the stack for both builds (SEG); the limit of the registers"
+    }
+   ]
+  },
+  "__rpush": {
+   "file": "regcmp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments and the stack for both builds (SEG); the limit of the registers"
+    }
+   ]
+  },
+  "(regcmp.c)": {
+   "file": "regcmp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments and the stack for both builds (SEG); the limit of the registers"
+    }
+   ]
+  },
+  "__execute": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "PINT, the pointer for both builds (SEG)"
+    }
+   ]
+  },
+  "__advance": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "ints in the nonsegmented build (SEG)"
+    },
+    {
+     "base": "__cclass(ep, *lp++, ep[-1]==(CCL|RNGE)) (three times)",
+     "ours": "(char)(ep[-1]==(CCL|RNGE))",
+     "verdict": "suspect",
+     "bytes": "the truth value is extended from a byte",
+     "group": "G-TRUTH-BYTE"
+    }
+   ]
+  },
+  "__cclass": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the type of the parameter"
+    }
+   ]
+  },
+  "__xpush": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "PINT"
+    }
+   ]
+  },
+  "regex": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "_zregex": {
+   "file": "regex.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "setsig": {
+   "file": "setsig.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a pointer to a function in place of an int"
+    }
+   ]
+  },
+  "xalloc": {
+   "file": "xalloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the segmented build (SEG): sgbrk, a long break"
+    }
+   ]
+  },
+  "xfree": {
+   "file": "xalloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the segmented build (SEG): sgbrk, a long break"
+    }
+   ]
+  },
+  "xfreeall": {
+   "file": "xalloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the segmented build (SEG): sgbrk, a long break"
+    }
+   ]
+  },
+  "(xalloc.c)": {
+   "file": "xalloc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the segmented build (SEG): sgbrk, a long break"
+    }
+   ]
+  },
+  "xcreat": {
+   "file": "xcreat.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "xalloc and xfree in place of alloca"
+    }
+   ]
+  },
+  "xmsg": {
+   "file": "xmsg.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "xalloc in place of alloca"
+    }
+   ]
+  }
  }
 }

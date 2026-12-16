@@ -19,7 +19,7 @@ char *a, *l;
 {
 	register char *i, *j;
 	register es;
-	char *foo1, *foo2;
+	char *foo1, *k;
 	char *lp, *hp;
 	int c;
 	unsigned n;

@@ -27,3 +27,4 @@ char		vert, hor; {
 		fp[0] = fp[endx] = lp[0] = lp[endx] = ' ';
 	touchwin(win);
 }
+

@@ -8,8 +8,8 @@ rewind(iop)
 	fflush(iop);
 	lseek(fileno(iop), 0L, 0);
 	iop->_cnt = 0;
-	iop->_ptr = (unsigned char *)iop->_base;
-	iop->_flag &= ~(_IOERR|_IOEOF);
+	iop->_ptr = iop->_base;
+	iop->_flag &= ~(_IOERR | _IOEOF);
 	if (iop->_flag & _IORW)
-		iop->_flag &= ~(_IOREAD|_IOWRT);
+		iop->_flag &= ~(_IOREAD | _IOWRT);
 }

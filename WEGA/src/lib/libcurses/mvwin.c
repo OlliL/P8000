@@ -17,3 +17,4 @@ reg int		by, bx; {
 	touchwin(win);
 	return OK;
 }
+

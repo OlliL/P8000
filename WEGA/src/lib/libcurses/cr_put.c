@@ -391,3 +391,4 @@ int col, ts;
 		offset = 0;
 	return col + ts - (col % ts) + offset;
 }
+
