@@ -42,7 +42,6 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-NEG-ZERO (2) | `ccv0` | 2 | text/eqn.d/shift.c bshiftb, shift2 |
 | G-REGISTER (2) | `cc` | 1 | adb/main.c main |
 |  | `ccvm` | 1 | fsdb.c main |
-| G-WHILE-AND (2) | `ccv0p` | 2 | cc/popt/z21.c xjump, backjmp |
 | G-ASSIGN-ORDER (1) | `ccv1` | 1 | sccs/lib/putline.c xrm |
 | G-CAST (1) | `ccv1j` | 1 | acct/acctdusg.c swapd |
 | G-CONST-FOLD (1) | `scc` | 1 | ps/ps.c prcom |
@@ -53,7 +52,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 7, `cc` 3, `ccvm` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1; together 46.
+By driver: `ccv0` 13, `ccv0p` 10, `ccv1` 7, `cc` 3, `ccvm` 3, `ccv1j` 2, `ccv1m` 2, `scc` 2, `ccv1p` 1, `ccv1r` 1; together 44.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -116,11 +115,6 @@ acctdusg swapd `(int)` (v1j). Status: open, single.
 - G-ASSIGN-ORDER, sccs putline xrm: `Xiop = Xcreate = 0` in the base, the two names the other way round in the original.
 - G-STRING-COND, exrecover main (v0p): `eq(argv[1], "-r")` in an &&: our compiler jumps on the string constant without a test.
 - G-PTR-DIFF, exrecover enter (v0p): the size as a difference of pointers in the base, multiplied out in ours.
-
-## G-WHILE-AND  a while with an assignment and a test
-
-Symptom: S-LOOP-LAYOUT. Where: 1.2. Status: open. Problem: `while ((p = p->back) && (test)) ;` of the base puts the blocks in another order.
-Our form: `while (p = p->back) { if (test) continue; break; }`. Functions: popt xjump, backjmp, the same in spopt (v0p).
 
 ## G-DIGIT-TEST  the test for a digit stands behind the next jump
 

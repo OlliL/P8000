@@ -204,23 +204,10 @@
    "orig": "0x100e",
    "size_orig": 126,
    "status": "exact",
-   "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed).",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT",
-    "S-COMP-SWITCH"
-   ],
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "as the others"
-    },
-    {
-     "base": "while ((p = p->back) && (test))",
-     "ours": "while (p = p->back) { if (test) continue; break; }",
-     "verdict": "suspect",
-     "bytes": "the order of the blocks",
-     "group": "G-WHILE-AND"
+     "reason": "a comment record is passed over like a label; continue; as the empty body of the loops"
     }
    ]
   },
@@ -265,23 +252,10 @@
    "orig": "0x133c",
    "size_orig": 122,
    "status": "exact",
-   "note": "The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed).",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT",
-    "S-COMP-SWITCH"
-   ],
    "deviations": [
     {
      "verdict": "wega",
-     "reason": "static"
-    },
-    {
-     "base": "while ((p = p->back) && (test))",
-     "ours": "while (p = p->back) { if (test) continue; break; }",
-     "verdict": "suspect",
-     "bytes": "the order of the blocks",
-     "group": "G-WHILE-AND"
+     "reason": "static; continue; as the empty body of the loop"
     }
    ]
   },

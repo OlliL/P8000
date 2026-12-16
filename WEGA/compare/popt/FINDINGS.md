@@ -14,8 +14,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | dumperr | 0x08f8 | Dead code: not called in the original; name guessed. |
 | outerr | 0x092a | Dead code: not called in the original; name guessed. |
-| xjump | 0x100e | The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed). |
-| backjmp | 0x133c | The search loop as while (p = p->back) { if (c) continue; break; }: the continue keeps the back jump, so the loop is inverted (OLD_D20B removed). |
 | rmove | 0x13b6 | The long jp of the old cas (OLDCC.md D17): gone with a test cas. Odd form: the TST arm inside the block behind goto cp_chk. |
 | toofar | 0x21fe | n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open. |
 | adrlen | 0x2352 | An unused local word (the frame of the original is 8); a guess. |
@@ -35,15 +33,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/cc/popt/z22.c` | `plexus cmd/cc/c2.d/c22.c` | jumpsw (`V6 usr/source/c/c21.c`), abs (`V7 usr/src/cmd/refer/thash.c`) |
 | `src/cmd/cc/popt/z23.c` | `plexus cmd/cc/c2.d/c23.c` |  |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| xjump | `while ((p = p->back) && (test))` | `while (p = p->back) { if (test) continue; break; }` | the order of the blocks | G-WHILE-AND |
-| backjmp | `while ((p = p->back) && (test))` | `while (p = p->back) { if (test) continue; break; }` | the order of the blocks | G-WHILE-AND |
 
 ### Changed by WEGA (or by ZEUS before it)
 
@@ -69,11 +58,11 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | oplook | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | refcount | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | iterate | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
-| xjump | as the others |
+| xjump | a comment record is passed over like a label; continue; as the empty body of the loops |
 | insertl | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | codemove | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | comjump | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
-| backjmp | static |
+| backjmp | static; continue; as the empty body of the loop |
 | rmove | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | jumpsw | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | shortjump | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |

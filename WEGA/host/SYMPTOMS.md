@@ -56,7 +56,7 @@ Cause: a rule of the old compiler: see the switches of the version in `OLDCC_SWI
   `OLDCC.md`, section 3.
 Remedy: collect the kind in `compare/NAME/SWITCH_CANDIDATES.md` (`HOWTO_reconstruct.md`, Phase B), a trace of the pass
   (`KDBG` printf in a copy), an existing switch extended, a new switch last; `oldcc.sh matrix VERSION` and checkall after.
-Examples (107, generated): acctwtmp fseek, cas iputexpr, cas opmatch, cas yylex, cas main, cas escape, cas symreloc, cas
+Examples (103, generated): acctwtmp fseek, cas iputexpr, cas opmatch, cas yylex, cas main, cas escape, cas symreloc, cas
   stabp, cas itabp, cas stenter, cas exprreloc, cas ohdrinit, cas symtype, cas stabout, cas asmword, cas error, cas jpr,
   cas jprange, cas jpput, cas jrput, cas optim, cas jdeps, cas jiter, cas lstsync, chkout wfprintf, chkout readchk,
   chkout getat, chkout setnames, code main, codgen sortsyms, codgen special, codgen notoff, codgen freeparm, codgen
@@ -65,10 +65,10 @@ Examples (107, generated): acctwtmp fseek, cas iputexpr, cas opmatch, cas yylex,
   tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt domspace, gopt initopts, gopt islive, gopt setlbit,
   gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt solvelive, gopt constfold, gopt canopt, gopt clearblocks, gopt
   marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt insrtstmpmove, gopt mkconstopnd, gopt insrtopstmp, gopt
-  insrtlpdef, gopt nodeno, gopt prcgraph, mkstr main, neqn setsize, od cput, od putn, paste main, popt xjump, popt
-  backjmp, regcmp regcmp, scodgen sortsyms, scodgen special, scodgen notoff, scodgen freeparm, scodgen rclass, scodgen
-  usable, scodgen rsinsert, scodgen scmd, scodgen optim, scodgen rmconv, scparse defid, scparse optim, scparse oalloc,
-  sh copy, sh assign, sh await, spopt xjump, spopt backjmp, time main, units main, units convr, units init, units getflt
+  insrtlpdef, gopt nodeno, gopt prcgraph, mkstr main, neqn setsize, od cput, od putn, paste main, regcmp regcmp, scodgen
+  sortsyms, scodgen special, scodgen notoff, scodgen freeparm, scodgen rclass, scodgen usable, scodgen rsinsert, scodgen
+  scmd, scodgen optim, scodgen rmconv, scparse defid, scparse optim, scparse oalloc, sh copy, sh assign, sh await, time
+  main, units main, units convr, units init, units getflt
 
 ### S-COMP-LIMIT  the old compiler stops, or a name goes missing
 Keywords: Symbol table out of space, Symbol redefined, empty label, /*~~:*/, _::, 8 characters, identifier length,
@@ -555,13 +555,13 @@ Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
   A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
   silently takes the stdio.h of the WEGA root, scan.c then differs everywhere).
-Examples (52, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
+Examples (48, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
   nextcmd, chmog change, codgen mainp2, codgen tsuffix, codgen setbin, codgen argscan, codgen match, codgen optim,
   cparse defid, cparse optim, cparse oalloc, csh main, csh Dword, csh execute, csh donice, dd match, dqueuer main,
-  dqueuer dispatch, error substitute, gopt clropt, man manual, objsu longsym, od putn, popt xjump, popt backjmp, prs
-  printflags, quot main, scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim,
-  scparse defid, scparse optim, scparse oalloc, sh copy, spellprog vowel, spopt xjump, spopt backjmp, ttyconfig lookup,
-  upkeep change, vls command, whois modify, zmprint phelp
+  dqueuer dispatch, error substitute, gopt clropt, man manual, objsu longsym, od putn, prs printflags, quot main,
+  scodgen mainp2, scodgen tsuffix, scodgen setbin, scodgen argscan, scodgen match, scodgen optim, scparse defid, scparse
+  optim, scparse oalloc, sh copy, spellprog vowel, ttyconfig lookup, upkeep change, vls command, whois modify, zmprint
+  phelp
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
 Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test, dead jump, xjump, break target,
@@ -572,7 +572,8 @@ Remedy:
   1. A goto skeleton: `goto test; body: ...; test: if (c) goto body;` (str chktype: the original keeps `jpr eq,out; jpr
      body` at the bottom, no popt makes that of a while). Try the plain while/for first: the skeletons of ld (ccv1) and
      sld (shipped scc) were plain loops all the time (2026-12-08).
-  2. `while (p = p->back) { if (c) continue; break; }`: the continue keeps the back jump (popt xjump, backjmp).
+  2. `while ((p = p->back) && c) continue;`: `continue;` as the empty body keeps the back jump, `;` does not (popt xjump, backjmp: the loop of c2 but for this word; see 5).
+     Try it before any skeleton with goto or break.
   3. `for (;;)` with the break on top is turned by the compiler; a `top:` label with `goto end` keeps the order.
   4. for against while: another target for continue (rsmerge).
   5. `for (; c; )` against `while (c)` (the entry jump, the test behind the body; codgen mainp2); `while (c) continue;`
@@ -598,11 +599,10 @@ Remedy:
   12. No form of the file turns it: the neighbour compiler for that one file (error errorsubr.c by ccv1l: substitute's
      `while (*cp)` keeps its test at the top, every other function of the file is the same by ccv1 and ccv1l; as auxf
      of the SCCS block by ccv1l).
-Examples (33, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
+Examples (29, generated): cas putrow, chkout keyword, codgen mainp2, codgen argplace, codgen freereg, codgen rsmerge,
   codgen optim, cparse defid, cparse optim, csh main, csh donice, dd match, dqueuer main, dqueuer dispatch, gopt
-  chkcalls, local main, make lookarch, man manual, popt xjump, popt backjmp, quot main, scodgen mainp2, scodgen
-  argplace, scodgen freereg, scodgen rsmerge, scodgen optim, scparse defid, scparse optim, spopt xjump, spopt backjmp,
-  str chktype, upkeep change, zmprint phelp
+  chkcalls, local main, make lookarch, man manual, quot main, scodgen mainp2, scodgen argplace, scodgen freereg, scodgen
+  rsmerge, scodgen optim, scparse defid, scparse optim, str chktype, upkeep change, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,

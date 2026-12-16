@@ -3608,3 +3608,9 @@ byte-identical (scratch and tree).
 - ccv0p gave the form of the base (`if (c & (c-1))`) the bytes of the original. Taking its switches out one by one: OLD_D2X. Put into v1 it had no effect: its code stood inside
   OLD_D2R; now in allocreg for both. (The "12 drivers measured" of S-EXPR-BIT had not seen ccv0p, or not this form.)
 - Measured: 1346 compiles of all drivers equal, with lint1 ispow2, yylex and libm pow in the form of the base. Tried in vk: tt0.c ttioctl differs, with wrong code; not taken there.
+
+## 2026-12-16: popt xjump and backjmp, the empty body (171, step 1.4, G-WHILE-AND)
+
+- The loop of c2 `while ((p = p->back) && p->op==LABEL);`: with the codgen, cparse and popt of every other version not the bytes either. 11 source forms: `continue;` as the body gives
+  them, for both loops of xjump and for backjmp, the whole z21.s equal. A jump to the continue label keeps that label alive, so popt cannot turn the conditional jump in front of
+  the back jump round. No rule: the removal of OLD_D20B (2026-11-03) stands.

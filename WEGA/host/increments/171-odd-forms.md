@@ -189,6 +189,7 @@ function).
      - [x] G-TRUTH-BYTE (2026-12-16): `OLD_D8L`, known from v0 and v1, in vm, v1m, vl, vk and the segmented v1 too.
      - [x] G-NOT-ZERO (2026-12-16): `OLD_D2X`, known from v0p, in v0 and v1 (not segmented) too.
      - [x] G-HEADER-TYPE (2026-12-16): no compiler: daddr_t was a long in sys/param.h up to 04/83 (`src/head/oldv7/sys/param.h`: icheck, df); fsck needed nothing.
+     - [x] G-WHILE-AND (2026-12-16): a source form, `continue;` for `;` as the empty body (popt xjump, backjmp).
      Full checkall with corpora: after several groups (owner 2026-12-16), per group `checkall -b` at most. Not yet run with corpora: D82, D8L, D2X, the old sys/param.h.
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs

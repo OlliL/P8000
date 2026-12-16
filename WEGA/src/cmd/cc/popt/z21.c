@@ -1030,14 +1030,10 @@ register struct node *p1;
 	if ((p2 = p1->ref) == 0)
 		return;
 	for (;;) {
-		while (p1 = p1->back)
-			if (p1->op != LABEL && p1->op != KCOMMENT)
-				break;
-		while (p2 = p2->back) {
-			if (p2->op == LABEL || p2->op == KCOMMENT)
-				continue;
-			break;
-		}
+		while ((p1 = p1->back) && (p1->op == LABEL || p1->op == KCOMMENT))
+			continue;
+		while ((p2 = p2->back) && (p2->op == LABEL || p2->op == KCOMMENT))
+			continue;
 		if (!equop(p1, p2) || p1 == p2)
 			return;
 		p3 = insertl(p2);
@@ -1620,11 +1616,8 @@ struct node *ap2;
 	p1 = ap1;
 	p2 = ap2;
 	for (;;) {
-		while (p1 = p1->back) {
-			if (p1->op == LABEL)
-				continue;
-			break;
-		}
+		while ((p1 = p1->back) && p1->op == LABEL)
+			continue;
 		p2 = p2->back;
 		if (!equop(p1, p2))
 			return;
