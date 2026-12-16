@@ -13,7 +13,6 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | odd: if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given. |
-| utscan | 0x05e4 | odd form: lseek(utf, -(long)(char *)sizeof(wtmp), 1). The original negates 20L at run time (subl rr4,rr4; subl rr4,#20, before ld r7,r14); only a cast to a pointer in the chain keeps the constant from cparse's folding (host/OLDCC.md, v1). The form is a guess: any pointer cast of the constant gives the same bytes. |
 | setenv | 0x0650 | name guessed: puts HOME SHELL PATH LOGNAME TERM (newenv[5][100]) over the entries of the environment of getty (findenv); environ itself is kept. |
 | findenv | 0x06de | name guessed. |
 | envcmp | 0x070c | name guessed: equal up to the =. |
@@ -28,14 +27,6 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/login.c` | `sys3 usr/src/cmd/login.c` | catch (`V7 usr/src/cmd/login.c`), showmotd (`V7 usr/src/cmd/login.c`) |
-
-### Suspect
-
-A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
-
-| Function | Base | Ours | Bytes | Group |
-|---|---|---|---|---|
-| utscan | -(long)sizeof(wtmp) | -(long)(char *)sizeof(wtmp) | 20L negated at run time | G-CONST-FOLD |
 
 ### Changed by WEGA (or by ZEUS before it)
 

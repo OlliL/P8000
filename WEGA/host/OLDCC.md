@@ -1154,10 +1154,13 @@ kept by hand until 2026-11-29 is in `OLDCC_LOG.md` (2026-11-29, "the table of ob
 
 ### D82 A cast of an integer constant folded only by optim
 
-v1m cparse `OLD_D82` (trees1.c makety): a cast of an integer constant to another integer type stays a conversion in
-buildtree, optim folds it later (as PCONV); an operator built above it is not folded. nroff: HASH of the v_* registers
-(`((unsigned)(PAIR(..)&HBMASK)>>3) - (..&BMASK)) % NN`) is computed at run time (`ld r7,#%7000; srl r7,#3; sub r7,#%68;
-ldk r2,#0; div rr2,#300`), 27 functions; every other compiler folds it (and in long arithmetic: v_pn 37 for 99).
+v0, v0p, v1, vm, v1m, vc, vk, vl cparse and scparse (so every old driver but vq and vz, whose cparse is the shipped one) `OLD_D82` (trees1.c makety): a cast
+of an integer constant to another integer type, long too, stays a conversion in buildtree, optim folds it later (as PCONV); an operator built above it is
+not folded. The shipped cparse folds it at once. Witnesses: login utscan (v1) `-(long)sizeof(wtmp)`, the form of the base (`subl rr4,rr4; subl rr4,#20`); fsdb put,
+getblk, puta, bcomp (vm) `~(long)ADRMSK`, the base too (`ldl rr2,#511; com r2; com r3`); nroff (v1m): the HASH of the v_* registers (`((unsigned)(PAIR(..)&HBMASK)>>3) - (..&BMASK)) % NN`)
+at run time (`ld r7,#%7000; srl r7,#3; sub r7,#%68; ldk r2,#0; div rr2,#300`), 27 functions (with the shipped cparse in long arithmetic: v_pn 37 for 99).
+Neutral on everything else (2026-12-16: no counter-witness in 1346 compiles of all versions). A constant with the suffix L (`~0177777L`) is folded by all.
+ps prcom (11/18/83, the shipped scc) has the picture too: `ctob((long)USIZE)` would do with this switch, but there is no such scc; `(long)(char *)` stays.
 
 ### D83 A string literal ends at its first null byte
 

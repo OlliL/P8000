@@ -726,7 +726,7 @@ put(item,lngth)
 	case DIRSIZ:
 	case 1: if(item & ~0377) break;
 		*bptr = lobyte(loword(item));
-rite:	if((s_err = lseek(fd,addr & ~(long)(char *)ADRMSK,0)) == -1) {
+rite:	if((s_err = lseek(fd,addr & ~(long)ADRMSK,0)) == -1) {
 		error++;
 		printf("seek error : %lo\n",addr);
 		return(0);
@@ -779,7 +779,7 @@ char *getblk(address)
 	bp->blkno = block;
 	bp->valid = 0;
 
-	if((s_err = lseek(fd,addr & ~(long)(char *)ADRMSK,0)) == -1) {
+	if((s_err = lseek(fd,addr & ~(long)ADRMSK,0)) == -1) {
 		error++;
 		printf("seek error : %lo\n",addr);
 		return(0);
@@ -974,7 +974,7 @@ puta()
 		}
 		while(c++ < DIRSIZ) *bptr++ = '\0';
 	}
-	if((s_err = lseek(fd,addr & ~(long)(char *)ADRMSK,0)) == -1) {
+	if((s_err = lseek(fd,addr & ~(long)ADRMSK,0)) == -1) {
 		error++;
 		printf("seek error : %lo\n",addr);
 		return(0);
@@ -1195,7 +1195,7 @@ bcomp(addr1,addr2)
 	long addr2;
 {
 	if(override) return(0);
-	if((addr1 & ~(long)(char *)ADRMSK) == (addr2 & ~(long)(char *)ADRMSK)) return(0);
+	if((addr1 & ~(long)ADRMSK) == (addr2 & ~(long)ADRMSK)) return(0);
 	error++;
 	printf("block overflow\n");
 	return(1);

@@ -185,6 +185,8 @@ function).
      - [x] G-ARRAY-DIFF (2026-12-16): `OLD_D65` was a switch of ex, now the missing x-x rule of v0, v1 and vq (OLD_D68 went into it); the masks gone in eqn, neqn, more. The
        shipped cc has the fault, so those three have an `#ifdef SHIPPED` at the declaration. G-NEG-ZERO looked at, stays open.
      - [x] G-REG-SLOT (2026-12-16): `OLD_D1S` in vl (libc) and vk (the kernel modules of Zilog); 8 functions of other programs stay open.
+     - [x] G-CONST-FOLD (2026-12-16): `OLD_D82`, so far of v1m only, with long and in all old versions; ps prcom stays.
+     Full checkall with corpora: after several groups (owner 2026-12-16), per group `checkall -b` at most. Not yet run with corpora: D82.
    - First the programs; then the libraries and the kernel with the same script.
 2. [ ] The odd forms left in the code that has no base: WEGA's own parts of a program taken from elsewhere, and the programs
    reconstructed as a whole. After step 1, because its rules have the better evidence (the form before is known).

@@ -1036,9 +1036,10 @@ makety( p, t, d, s ) register NODE *p; register TWORD t; {
 		p = block( SCONV, p, NIL, LONG, d, LONG );
 
 #ifdef OLD_D82
-	/* vm (nroff): a cast of an integer constant to another integer type stays a conversion here, optim folds it
-	   (as PCONV): an operator built above it is not folded (the HASH of the v_* registers) */
-	if( p->in.op == ICON && SHORTI(t) && SHORTI(pt) && p->tn.rval == NONAME )
+	/* the old compilers: a cast of an integer constant to another integer type stays a conversion here, optim folds it
+	   (as PCONV): an operator built above it is not folded (login -(long)sizeof(x), fsdb, the HASH of nroff) */
+# define ANYI(x) (SHORTI(x)||(x)==LONG||(x)==ULONG)
+	if( p->in.op == ICON && ANYI(t) && ANYI(pt) && p->tn.rval == NONAME )
 		return( block( SCONV, p, NIL, t, d, s ) );
 #endif
 	return( clocal( block( SCONV, p, NIL, t, d, s ) ) );

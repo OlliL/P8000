@@ -97,11 +97,8 @@
    "callers": [],
    "deviations": [
     {
-     "base": "~ADRMSK in the address",
-     "ours": "~(long)(char *)ADRMSK",
-     "verdict": "suspect",
-     "bytes": "the constant computed at run time",
-     "group": "G-CONST-FOLD"
+     "verdict": "wega",
+     "reason": "as the others"
     }
    ]
   },
@@ -111,16 +108,7 @@
    "size_orig": 268,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "deviations": [
-    {
-     "base": "~ADRMSK",
-     "ours": "~(long)(char *)ADRMSK",
-     "verdict": "suspect",
-     "bytes": "the constant computed at run time",
-     "group": "G-CONST-FOLD"
-    }
-   ]
+   "callers": []
   },
   "insert": {
    "file": "fsdb.c",
@@ -182,16 +170,7 @@
    "size_orig": 480,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "deviations": [
-    {
-     "base": "~ADRMSK",
-     "ours": "~(long)(char *)ADRMSK",
-     "verdict": "suspect",
-     "bytes": "the constant computed at run time",
-     "group": "G-CONST-FOLD"
-    }
-   ]
+   "callers": []
   },
   "fprnt": {
    "file": "fsdb.c",
@@ -222,21 +201,7 @@
    "size_orig": 74,
    "status": "exact",
    "kind": "proven",
-   "callers": [],
-   "note": "~(long)(char *)ADRMSK: the pointer cast keeps the long constant from cparse's folding (the original computes ~0777L at run time: ldl, com, com); also put, getblk and the read of fprnt.",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "base": "~ADRMSK",
-     "ours": "~(long)(char *)ADRMSK",
-     "verdict": "suspect",
-     "bytes": "the constant computed at run time",
-     "group": "G-CONST-FOLD"
-    }
-   ]
+   "callers": []
   },
   "bmap": {
    "file": "fsdb.c",

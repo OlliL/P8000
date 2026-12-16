@@ -3589,3 +3589,10 @@ byte-identical (scratch and tree).
 - vk, taken the same day (owner): OLD_D1S in scparse of segvk, every module with a version string by sccvk, the unused locals out, the headers of seven files changed
   (OLDCC_REGSLOTS.md). Found by running all single and double changes of the header list, then every move of one declaration with 0 .. 36 dummies in front. LIB1, LIB2 identical.
 - pstat.c: by scc the same code as by sccvk before; with OLD_D1S a word too many. Now scc.
+
+## 2026-12-16: OLD_D82 widened (171, step 1.4, G-CONST-FOLD)
+
+- OLD_D82 (v1m, between short integer types) with long and in every old cparse and scparse: 1346 compiles of all drivers equal, login `-(long)sizeof(wtmp)` (the base) and fsdb
+  `~(long)ADRMSK` without the pointer cast. cparse, scparse, codgen, popt models strictly equal; bench 171 of 175 as before.
+- ps.c (11/18/83): the natural form needs a scparse with D82 behind the shipped scodgen. Tried as a segmented vm (D82, D1S): prcom right, access not (its unused word, 37
+  numbers of declarations, 10 forms). No new version for one witness.

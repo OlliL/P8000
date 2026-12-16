@@ -30,9 +30,6 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 |  | `ccv1` | 1 | sh/test.c e3 |
 |  | `ccvm` | 1 | make/files.c eqstr |
 |  | `scc` | 1 | ps/ps.c access |
-| G-CONST-FOLD (6) | `ccvm` | 4 | fsdb.c put, getblk, puta, bcomp |
-|  | `ccv1` | 1 | login.c utscan |
-|  | `scc` | 1 | ps/ps.c prcom |
 | G-GOTO-LAYOUT (5) | `ccv0p` | 2 | cc/codgen/reader3.c cbranch; cc/cparse/pftn1.c defid |
 |  | `ccv1` | 2 | csh/sh.c main; ls.c _doprnt |
 |  | `ccvm` | 1 | make/files.c lookarch |
@@ -56,6 +53,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-WHILE-AND (2) | `ccv0p` | 2 | cc/popt/z21.c xjump, backjmp |
 | G-ASSIGN-ORDER (1) | `ccv1` | 1 | sccs/lib/putline.c xrm |
 | G-CAST (1) | `ccv1j` | 1 | acct/acctdusg.c swapd |
+| G-CONST-FOLD (1) | `scc` | 1 | ps/ps.c prcom |
 | G-DECL-ORDER (1) | `ccv1j` | 1 | write.c main |
 | G-IF-NEST (1) | `ccv0` | 1 | spell/spell.c s |
 | G-IF-VALUE (1) | `ccv1` | 1 | rm.c main |
@@ -63,7 +61,7 @@ are named in the sections only). Driver: what the Makefile compiles the source w
 | G-PTR-DIFF (1) | `ccv0p` | 1 | ex/exrecover.c enter |
 | G-STRING-COND (1) | `ccv0p` | 1 | ex/exrecover.c main |
 
-By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 12, `ccvm` 9, `cc` 3, `ccv1p` 3, `ccv1, sccv1` 2, `ccv1j` 2, `ccv1m` 2, `ccvl, sccvl` 2, `scc` 2, `ccv1r` 1, `sccvk` 1; together 64.
+By driver: `ccv0` 13, `ccv0p` 12, `ccv1` 11, `ccvm` 5, `cc` 3, `ccv1p` 3, `ccv1, sccv1` 2, `ccv1j` 2, `ccv1m` 2, `ccvl, sccvl` 2, `scc` 2, `ccv1r` 1, `sccvk` 1; together 59.
 <!-- baserec.py groups: end -->
 
 How the suspects were sorted (1.3, 2026-12-16): by the difference in the bytes, then by the driver, and by what the functions have in common
@@ -91,10 +89,9 @@ Where: 1.2. Status: open; three places, three versions, one form.
 
 ## G-CONST-FOLD  a cast that keeps a constant from being folded
 
-Symptom: S-EXPR-FOLD. Where: 1.2. Status: open.
-Problem: the original computes a constant expression at run time, our cparse folds it. Our form: a pointer cast in the chain.
-Functions: fsdb bcomp, put, getblk, puta `~(long)(char *)ADRMSK`; login utscan `-(long)(char *)sizeof(wtmp)`; ps prcom `ctob((long)(char *)USIZE)`.
-Known: near `OLD_D82` (v1m, nroff: a cast of an integer constant is folded only by optim).
+Symptom: S-EXPR-FOLD. Where: 1.2. Status: solved by `OLD_D82` for login and fsdb (2026-12-16); one place left.
+ps prcom (the shipped scc): `ctob((long)(char *)USIZE)`. With a scparse with `OLD_D82` (and `OLD_D1S`), the shipped scodgen and spopt, `ctob((long)USIZE)` gives the
+bytes: a segmented vm? Against it: the unused word of access (G-REG-SLOT) comes with no number of declarations in front (0 .. 36, 10 forms of the function).
 
 ## G-NEG-ZERO  0 - x in place of -x
 
