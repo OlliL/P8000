@@ -304,7 +304,7 @@ Remedy:
      round, the original keeps the parameter: the static belongs in front of the function (popt findbyte).
      No static: the neighbour driver first: ccv0p loads a parameter again that stands in the register it is wanted in (`ld r7,0(r15)` with r7 known), ccv0 does not (apropos, whatis, getNAME: ccv0p;
      mkstr: ccv0). A parameter in r4, r5 beside register parameters: OLD_D3KR; behind `return f(...)`: OLD_D3K2. Last an unreferenced label in front of the statement (dd main).
-  2. Dead code that keeps a parameter in the frame: `if (0) a = 0;` at the start (mkleaf, deledge, qmkstore).
+  2. Dead code that keeps a parameter in the frame: `if (0) a = 0;` at the start (deledge; mkleaf, qmkstore do without it now: try the plain form again after every change of the compiler).
   3. A block reached by goto: `if (0) { L: ... }` (the code behind a label is entered without the knowledge).
   4. `(p = expr)->field = 0;` reloads p behind it (mkhash, mkdomtree).
   5. A goto label clears what codgen knows, a loop label does not (sld main, read_symbols, scan_options).
@@ -321,15 +321,14 @@ Remedy:
   10. v0 behind the `?:` (OLD_D3KQ): the first parameter stays known, the second unless the statement names it outside
      the `?:` (eqn move: amt from its home), and those the `?:` names; the others are forgotten (eqn paren: `rightc` from
      its home and r5 a scratch register; max, bshiftb, nrwid, m4; 2026-12-09).
-Examples (64, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
+Examples (59, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, bcheck chkdict, codgen freeparm, codgen rclass, codgen rsinsert, codgen scmd,
   codgen rmconv, eqn move, eqn paren, eqn shift2, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems,
-  gopt mkhash, gopt mkleaf, gopt aliasm, gopt testbit, gopt checkops, gopt initaffect, gopt initallist, gopt addallist,
-  gopt deledge, gopt mkdomtree, gopt domspace, gopt islive, gopt vnumber, gopt canopt, gopt qmkstore, gopt clropt, gopt
-  fillindvar, gopt chklpdefs, gopt buildgraph, gopt setedges, gopt canshare, ld chk_ranlib, neqn integral, scodgen
-  freeparm, scodgen rclass, scodgen rsinsert, scodgen scmd, scodgen rmconv, sh assign, sld chk_ranlib, spellprog an,
-  spellprog ize, spellprog y_to_e, spellprog bility, spellprog skipv, troff roman0, troff quant, troff getcw, troff
-  setfont, whois getline, whois setstr
+  gopt mkhash, gopt testbit, gopt checkops, gopt initallist, gopt addallist, gopt deledge, gopt mkdomtree, gopt
+  domspace, gopt islive, gopt vnumber, gopt canopt, gopt clropt, gopt fillindvar, gopt chklpdefs, gopt setedges, gopt
+  canshare, ld chk_ranlib, neqn integral, scodgen freeparm, scodgen rclass, scodgen rsinsert, scodgen scmd, scodgen
+  rmconv, sh assign, sld chk_ranlib, spellprog an, spellprog ize, spellprog y_to_e, spellprog bility, spellprog skipv,
+  troff roman0, troff quant, troff getcw, troff setfont, whois getline, whois setstr
 
 <a id="expressions"></a>
 ## Expressions
@@ -495,7 +494,8 @@ Cause: codemove of popt moves a block behind a jump to the site of a jump to it 
 Remedy, in this order:
   1. Whether a jump stands in front of the target decides: `if (c) goto L; L:` leaves `jpr L2; L:` and codemove takes
      the block, `if (!c) { L: ... }` does not.
-  2. A block reached by goto: `if (0) { L: ... }` behind the code it belongs in front of (gopt checkops, clropt, aliasm).
+  2. A block reached by goto: `if (0) { L: ... }` behind the code it belongs in front of (gopt checkops, clropt). First the plain form with a
+     `continue;` at the end of every arm of the loop body, or an else-if chain with one behind it (aliasm, buildgraph, vnumber, 2026-12-17).
   3. The goto skeleton of the original's physical order (codgen match, getreg, regjam).
   4. The combinations by script, not by hand (codgen sucomp); the version's popt switches.
   5. Whether a label has a jump in front of it decides between xjump (merge) and codemove (move): the common tail
@@ -654,10 +654,11 @@ Remedy:
   5. The same skip block after several conditions of a loop (`d = d->next; close(fd); continue;`): the original keeps the
      first copy, one `if (A) {skip} else if (B) {skip} else if (C) {skip}` chain gives that; `A || B || C` or a goto lay it out
      elsewhere (dqueuer sched); also chmog change: `if (A && chmod()) perror; else if (chown()) perror; else continue;`.
-Examples (30, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, chmog change,
+Examples (33, generated): adb stfind, adb runpcs, adb findsym, cas iputexpr, cas rangechk, cas lstsync, chmog change,
   codgen oreg2, codgen rddata, codgen regargs, codgen shtemp, codgen conput, codgen sucomp, codgen allocreg, cparse
-  oalloc, dqueuer sched, gopt map, gopt prmat, gopt checkops, gopt vnumber, scodgen oreg2, scodgen rddata, scodgen
-  regargs, scodgen shtemp, scodgen conput, scodgen sucomp, scodgen allocreg, scparse oalloc, sh assign, sld ins_block
+  oalloc, dqueuer sched, gopt map, gopt aliasm, gopt prmat, gopt checkops, gopt initaffect, gopt vnumber, gopt
+  buildgraph, scodgen oreg2, scodgen rddata, scodgen regargs, scodgen shtemp, scodgen conput, scodgen sucomp, scodgen
+  allocreg, scparse oalloc, sh assign, sld ins_block
 
 ### S-TAIL  a common tail is shared (or kept twice)
 Keywords: tail merging, common tail, shared tail, merged, copy, which copy stays, comjump, xjump, rmove, D11,
@@ -792,15 +793,16 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
   Before that the whole file without the odd form by every neighbour driver (lp: ccv0, not ccv0p, 2026-12-16); for an unused label in an `if (c) { ... }`
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
-Examples (67, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
+Examples (78, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
   yylex, cas jpr, codgen p2init, codgen rddata, codgen eread, codgen zzzcode, codgen cbgen, codgen argscan, codgen
   reclaim, codgen rsreturn, codgen mapregs, codgen symreg, codgen gswitch, codgen optim, cparse psavel, cparse
-  buildtree, cparse optim, dfilter main, eqn bshiftb, eqn shift2, gopt cmwalk, gopt deledge, gopt tstlbit, ld index16,
-  ld main, nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen p2init,
-  scodgen rddata, scodgen eread, scodgen cbgen, scodgen argscan, scodgen reclaim, scodgen rsreturn, scodgen mapregs,
-  scodgen symreg, scodgen optim, scparse psavel, scparse buildtree, scparse optim, script main, sed fcomp, sed execute,
-  sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, troff getcw, uimage putsym, uimage
-  readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
+  buildtree, cparse optim, dfilter main, eqn bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops,
+  gopt almap, gopt deledge, gopt insrtlive, gopt setsym, gopt tstlbit, gopt vnumber, gopt clropt, gopt updatelooplist,
+  gopt fillindvar, gopt chklpdefs, ld index16, ld main, nroff caserr, nroff casenr, passwd main, popt rmove, popt
+  usesreg, ps prcom, ps access, scodgen p2init, scodgen rddata, scodgen eread, scodgen cbgen, scodgen argscan, scodgen
+  reclaim, scodgen rsreturn, scodgen mapregs, scodgen symreg, scodgen optim, scparse psavel, scparse buildtree, scparse
+  optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings
+  main, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

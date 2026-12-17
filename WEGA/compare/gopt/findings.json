@@ -211,7 +211,10 @@
    "kind": "proven",
    "module": "quads2.c",
    "file": "quads2.c",
-   "note": "genquads(p): the quads of a tree (the operands p1 p2 p3 of the node: struct qa, p3 the result; qop[] gives the quad op of the node op)"
+   "note": "genquads(p): the quads of a tree (the operands p1 p2 p3 of the node: struct qa, p3 the result; qop[] gives the quad op of the node op); the labels rl1 .. rl4 no goto names: p1, p2, p3 are read again behind them",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "f4_0e34": {
    "orig": "4:0e34",
@@ -331,10 +334,9 @@
    "kind": "proven",
    "module": "quads2.c",
    "file": "quads2.c",
-   "note": "`} else { e1: if (optype(p->in.op) != LTYPE) genquads(p); }` with a dead `if (0) goto e1;` at the end of the CM branch (p is reloaded at e1)",
+   "note": "`return;` at the end of the CM branch, the leaf case behind it (with else p is not reloaded)",
    "symptoms": [
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
+    "S-REG-RELOAD"
    ]
   },
   "operand": {
@@ -344,7 +346,7 @@
    "kind": "proven",
    "module": "quads2.c",
    "file": "quads2.c",
-   "note": "static struct qa opnd (6 bytes) in the data; `opnd.w4 = p->in.sname - symtab` directly; the else block of the NAME case keeps the tail `opnd.w0 = p->in.type; break`; a, b, c in front of i (frame order)",
+   "note": "static struct qa opnd (6 bytes) in the data; `opnd.w4 = p->in.sname - symtab` directly; the tail `opnd.w0 = p->in.type; break;` of the NAME case written twice; a, b, c in front of i (frame order)",
    "symptoms": [
     "S-FRAME-ORDER",
     "S-SWITCH",
@@ -1290,9 +1292,10 @@
    "kind": "proven",
    "module": "wrtil2.c",
    "file": "wrtil2.c",
-   "note": "mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it)",
+   "note": "mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it",
    "symptoms": [
-    "S-SWITCH"
+    "S-SWITCH",
+    "S-ODD-FORM"
    ]
   },
   "f4_584a": {
@@ -1436,9 +1439,8 @@
    "kind": "proven",
    "module": "wrtil2.c",
    "file": "wrtil2.c",
-   "note": "dead code at the start `if (0) a = 0;` (the parameter a stays in the frame); the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file",
+   "note": "the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file",
    "symptoms": [
-    "S-REG-RELOAD",
     "S-SWITCH"
    ]
   },
@@ -1648,10 +1650,10 @@
    "kind": "proven",
    "module": "alias2.c",
    "file": "alias2.c",
-   "note": "the skiphdrs code stands at the top of the loop body as `if (0) { skh: pcur = skiphdrs(q); continue; }`, reached by `if (q->op == 0x3b) goto skh;`; taballoc((unsigned)nadr * 2, 6)",
+   "note": "every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart); taballoc((unsigned)nadr * 2, 6)",
    "symptoms": [
-    "S-REG-RELOAD",
-    "S-EXPR-BYTE"
+    "S-EXPR-BYTE",
+    "S-IF-LAYOUT"
    ]
   },
   "ind": {
@@ -1661,7 +1663,10 @@
    "kind": "candidate",
    "module": "alias2.c",
    "file": "alias2.c",
-   "note": "gotos neg/done inside the p < nadr block (the sx14 block and p >= nptr stand behind the return); symtab[altab[p]].stype is read through altab[p] again, not v; name from the strings"
+   "note": "gotos neg/done inside the p < nadr block (the sx14 block and p >= nptr stand behind the return); symtab[altab[p]].stype is read through altab[p] again, not v; name from the strings",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "clrbit": {
    "orig": "4:7464",
@@ -1804,7 +1809,8 @@
    "note": "the &t arm of the ?: as `if (0) { lft: opnd70c8 = t; goto r1; }` behind the post code, the end `if (found) goto lft; opnd70c8 = s; r1: return 1;`; the mode == 1 test under a label m1 (`} else { m1: if (mode == 1) ... }`) with a dead `goto m1;` behind the goto fail of the mode == 0 branch (mode and q are reloaded from the frame behind it)",
    "symptoms": [
     "S-REG-RELOAD",
-    "S-IF-LAYOUT"
+    "S-IF-LAYOUT",
+    "S-ODD-FORM"
    ]
   },
   "f4_7dfc": {
@@ -1871,7 +1877,8 @@
    "note": "almap(p, op): the position of the operand in the alias table (op 3 addresses nadr..nptr, 0x18/0x1e pointers nptr..nal, else sx14); name from the debug strings; gotos zero/neg/done: zero and neg in the first if, the done block (the debug tail and the return) behind the switch; each loop leaves with goto done; p->w4 == altab[i] in this order",
    "symptoms": [
     "S-EXPR-ORDER",
-    "S-SWITCH"
+    "S-SWITCH",
+    "S-ODD-FORM"
    ]
   },
   "addaffect": {
@@ -1992,9 +1999,9 @@
    "kind": "proven",
    "module": "alias2.c",
    "file": "alias2.c",
-   "note": "the skiphdrs code stands at the top of the loop body as `if (0) { skh: pcur = skiphdrs(q); continue; }`, reached by `if (q->op == 0x3b) goto skh;`",
+   "note": "every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart)",
    "symptoms": [
-    "S-REG-RELOAD"
+    "S-IF-LAYOUT"
    ]
   },
   "alalloc": {
@@ -2769,7 +2776,10 @@
    "kind": "proven",
    "module": "live2.c",
    "file": "live2.c",
-   "note": "the first (a == 0) and the last return 1 are `goto r1` to the return 1 of the op 0x2f test"
+   "note": "the first (a == 0) and the last return 1 are `goto r1` to the return 1 of the op 0x2f test",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "setsymtable": {
    "orig": "4:ce7a",
@@ -2794,7 +2804,8 @@
    "note": "case 3 is `if (!(...)) goto r1; goto r0;` with r1 at the default return 1 and r0 at the case 1 return 0; the default case is `default: goto bad;` with `bad: cerror(..); goto r1;` behind the switch (the order of the strings)",
    "symptoms": [
     "S-SWITCH",
-    "S-DATA-STRINGS"
+    "S-DATA-STRINGS",
+    "S-ODD-FORM"
    ]
   },
   "markblkvar": {
@@ -3325,13 +3336,14 @@
    "kind": "proven",
    "module": "ebbo2.c",
    "file": "ebbo2.c",
-   "note": "gotos to the copies of the common tails the original keeps and `if (0) { l: then-block }` in front of the test; the inner switch with break/default around the constant fold",
+   "note": "gotos to the copies of the common tails the original keeps and `if (0) { idt: then-block }` in front of the test of identop; QCOPY: an else-if chain with one `continue;` behind it; the inner switch with break/default around the constant fold",
    "symptoms": [
     "S-REG-RELOAD",
     "S-EXPR-FOLD",
     "S-SWITCH",
     "S-IF-LAYOUT",
-    "S-TAIL"
+    "S-TAIL",
+    "S-ODD-FORM"
    ]
   },
   "f5_01d0": {
@@ -3831,11 +3843,7 @@
    "status": "exact",
    "kind": "proven",
    "module": "lpinv2.c",
-   "file": "lpinv2.c",
-   "note": "dead code at the start `if (0) q = 0;` (the static tq: q is stored at the entry and loaded from the frame)",
-   "symptoms": [
-    "S-REG-RELOAD"
-   ]
+   "file": "lpinv2.c"
   },
   "srchdflist": {
    "orig": "5:226a",
@@ -3867,7 +3875,8 @@
    "note": "gotos in the original block order: the clrsymflag code as `if (0) { l468: ... }` in the a.b2 == 3 branch, behind it `opt: if (q->op == 7) return; goto op2;`, the other branches goto l468 / goto opt, the op2 part behind the chain",
    "symptoms": [
     "S-REG-RELOAD",
-    "S-POPT-MOVE"
+    "S-POPT-MOVE",
+    "S-ODD-FORM"
    ]
   },
   "setopt": {
@@ -4051,7 +4060,10 @@
    "kind": "proven",
    "module": "lpinv2.c",
    "file": "lpinv2.c",
-   "note": "`for (y = x = p->bls; ..)` and `if (x == p->bls) {bls branch} else {y->next branch}`"
+   "note": "`for (y = x = p->bls; ..)` and `if (x == p->bls) {bls branch} else {y->next branch}`; the labels rl1, rl2 no goto names: p->bls and y are read again behind them",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
   },
   "addpreheader": {
    "orig": "5:4790",
@@ -4279,7 +4291,8 @@
    "file": "lpind2.c",
    "note": "the kind 2 code with p->f11 set stands at the end of the kind 3 branch as `if (0) { k2: ... }`, the kind 2 branch is `if (p->f11) goto k2; ok = copyopndstmp(...)`",
    "symptoms": [
-    "S-REG-RELOAD"
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
    ]
   },
   "indupdate": {
@@ -4344,7 +4357,8 @@
    "file": "lpind2.c",
    "note": "the r != dp->q code at the loop top as `if (0) { lr: ...; continue; }`, reached by `if (r != dp->q) goto lr;`, in it the ternary test as `if (0) { lt: ... }` reached by `if (q->op == 1 || q->op == 48) goto lt; so:`; delindvar(dp->l10, dp->x20)",
    "symptoms": [
-    "S-REG-RELOAD"
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
    ]
   },
   "chkfamindvar": {
@@ -4391,7 +4405,7 @@
    "kind": "proven",
    "module": "reg2.c",
    "file": "reg2.c",
-   "note": "written with gotos (outer: label, `if (p == 0) {p = lp->bls; return;}`; inner: `q = ...; goto qt; qs: q = q->next; qt: if (q == 0) {nextp: p = p->next; goto outer;}`, `if (q->op == 59) goto nextp; if (q->op != 7) goto qs;`); x declared in front of q (frame order)",
+   "note": "two for loops, `goto found` out of the inner one to the code behind the return; `p = lp->bls;` in front of that return (a store nobody reads: a guess); x declared in front of q (frame order)",
    "symptoms": [
     "S-FRAME-ORDER",
     "S-LOOP-LAYOUT"
@@ -4428,9 +4442,9 @@
    "kind": "proven",
    "module": "reg2.c",
    "file": "reg2.c",
-   "note": "the op 59 code at the loop top as `if (0) { l59: ...; continue; }`, reached by `if (q->op == 59) goto l59;`; the else-if tests q->c.fl",
+   "note": "both arms of the loop body end in `continue;` (as aliasm); the second test reads q->c.fl",
    "symptoms": [
-    "S-REG-RELOAD"
+    "S-IF-LAYOUT"
    ]
   },
   "degrees": {

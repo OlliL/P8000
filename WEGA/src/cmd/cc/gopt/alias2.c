@@ -131,16 +131,13 @@ aliasm()
 	B[0] = 0;
 	pcur = q = qhead;
 	for (; q != 0; q = q->next) {
-		if (0) {
-skh:
-			pcur = skiphdrs(q);
-			continue;
-		}
 		q = fndcall(q);
 		if (q == 0)
 			break;
-		if (q->op == QBBLOCK)
-			goto skh;
+		if (q->op == QBBLOCK) {
+			pcur = skiphdrs(q);
+			continue;
+		}
 		if (q->op == QSTORE) {
 			if (!checkops(q, 0))
 				continue;
@@ -152,11 +149,14 @@ skh:
 			if (q->a.b2 == OAICON || q->a.b2 == OALCON)
 				continue;
 			setposition(op70d8, &opnd70c8, B, A);
-		} else if (q->op == QPARV) {
+			continue;
+		}
+		if (q->op == QPARV) {
 			if (q->a.b2 == OATEMP && fndparm(q))
 				setposition(QPARV, &opnd70c8, B, A);
 			else if (q->a.b2 == OANAME && (DECREF(q->a.w0) & 0x30) == 0x10)
 				setposition(QIDR, &q->a, B, A);
+			continue;
 		}
 	}
 	n = nadr;
@@ -790,16 +790,13 @@ initaffect()
 		printf("// initaffect: affect=%X, modval=%X, affdim=%d\n", affect, modval, affdim);
 	pcur = q = qhead;
 	for (; q != 0; q = q->next) {
-		if (0) {
-skh:
-			pcur = skiphdrs(q);
-			continue;
-		}
 		q = fndcall(q);
 		if (q == 0)
 			break;
-		if (q->op == QBBLOCK)
-			goto skh;
+		if (q->op == QBBLOCK) {
+			pcur = skiphdrs(q);
+			continue;
+		}
 		if (q->op == QSTORE) {
 			if (!checkops(q, 0))
 				continue;
@@ -808,11 +805,14 @@ skh:
 			if (!checkops(q, 1))
 				continue;
 			addaffect(cls, &s, op70d8, &opnd70c8);
-		} else if (q->op == QPARV) {
+			continue;
+		}
+		if (q->op == QPARV) {
 			if (q->a.b2 == OATEMP && fndparm(q))
 				addaffect(QPARV, &opnd70c8, 0, (struct qa *)0);
 			else if (q->a.b2 == OANAME && (DECREF(q->a.w0) & 0x30) == 0x10)
 				addaffect(QPARV, &q->a, QIDR, (struct qa *)0);
+			continue;
 		}
 	}
 }

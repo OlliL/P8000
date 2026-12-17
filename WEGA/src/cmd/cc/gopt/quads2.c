@@ -351,13 +351,10 @@ cmwalk(p)
 			r = operand(p->in.right);
 			addquad(QPARV, r, 0L, 0L);
 		}
-		if (0)
-			goto e1;
-	} else {
-e1:
-		if (optype(p->in.op) != LTYPE)
-			genquads(p);
+		return;
 	}
+	if (optype(p->in.op) != LTYPE)
+		genquads(p);
 }
 
 /* the operand of a quad for a leaf */
@@ -369,20 +366,18 @@ operand(p)
 	struct qa a, b, c;
 	int i;
 
-	if (0)
-		p = 0;	/* dead: its store of p at the entry is left (the original) */
 	switch (p->in.op) {
 	case NAME:
 		if (p->tn.rval >= 0) {
 			opnd.b2 = OANAME;
 			opnd.w4 = p->in.sname - symtab;
-		nmt:
 			opnd.w0 = p->in.type;
 			break;
 		}
 		opnd.b2 = OALABEL;
 		opnd.w4 = -p->tn.rval;
-		goto nmt;
+		opnd.w0 = p->in.type;
+		break;
 	case ICON:
 		if ((p->tn.lval > 0 ? p->tn.lval : -p->tn.lval) < 0x7fff) {
 			opnd.b2 = OAICON;

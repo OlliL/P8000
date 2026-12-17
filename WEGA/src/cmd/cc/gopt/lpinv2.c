@@ -75,8 +75,6 @@ struct quad *q;
 {
 	static struct quad tq;
 
-	if (0)
-		q = 0;	/* dead: its store of q at the entry is left (the original) */
 	if (q->op == QPARV && q->a.b2 == OABTEMP) {
 		tq.op = QSTORE;
 		tq.c = q->a;

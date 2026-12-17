@@ -264,18 +264,12 @@ struct quad *q;
 				vc->val = va->val;
 				vc->dead = 1;
 				q = delquad(q);
-				continue;
-			}
-			if (0) {
-			c60:
+			} else if (q->c.b2 != OATEMP) {
 				checkuse(q);
 				clear(q, 1);
 				addstore(q);
-				continue;
-			}
-			if (q->c.b2 != OATEMP)
-				goto c60;
-			checkuse(q);
+			} else
+				checkuse(q);
 			continue;
 		}
 	}
@@ -600,7 +594,7 @@ struct quad *q;
 	case QSUB:
 		x = 1;
 		if (q->b.b2 == OALCON) {
-L7:			x = constbl[q->b.w4];
+			x = constbl[q->b.w4];
 			return 0;
 		} else if (q->b.b2 == OAICON)
 			x = q->b.w4;
@@ -610,9 +604,10 @@ L7:			x = constbl[q->b.w4];
 	case QDIV:
 	case QMULT:
 		x = 0;
-		if (q->b.b2 == OALCON)
-			goto L7;
-		if (q->b.b2 == OAICON)
+		if (q->b.b2 == OALCON) {
+			x = constbl[q->b.w4];
+			return 0;
+		} else if (q->b.b2 == OAICON)
 			x = q->b.w4;
 		if (x == 1)
 			return 1;

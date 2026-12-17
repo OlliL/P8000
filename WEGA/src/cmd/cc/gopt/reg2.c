@@ -83,27 +83,18 @@ struct loop *lp;
 	int x;
 	struct quad *q;
 
+	for (p = lp->bls; p != 0; p = p->next) {
+		x = blks[p->blk]->a.w0;
+		for (q = blks[p->blk]->next; q != 0; q = q->next) {
+			if (q->op == QBBLOCK)
+				break;
+			if (q->op == QCALL)
+				goto found;
+		}
+	}
 	p = lp->bls;
-outer:
-	if (p == 0) {
-		p = lp->bls;
-		return;
-	}
-	x = blks[p->blk]->a.w0;
-	q = blks[p->blk]->next;
-	goto qt;
-qs:
-	q = q->next;
-qt:
-	if (q == 0) {
-nextp:
-		p = p->next;
-		goto outer;
-	}
-	if (q->op == QBBLOCK)
-		goto nextp;
-	if (q->op != QCALL)
-		goto qs;
+	return;
+found:
 	if (rdebug > 4)
 		printf("// call found in loop\n");
 	for (p = lp->bls; p != 0; p = p->next) {
@@ -265,8 +256,7 @@ buildgraph()
 	tmp = (unsigned *)taballoc(dfwords * 2, 0);
 	live = 0;
 	for (q = qhead; q != 0; q = q->next) {
-		if (0) {
-l59:
+		if (q->op == QBBLOCK) {
 			if (rdebug > 4) {
 				printf("// buildgraph : processing quad -\n");
 				prquad(q);
@@ -281,8 +271,6 @@ l59:
 			mergevectors(live, tmp);
 			continue;
 		}
-		if (q->op == QBBLOCK)
-			goto l59;
 		if (q == GF(i, 2, struct quad *)) {
 			updatevector(q, tmp);
 			nd = setedges(i, tmp);
@@ -300,6 +288,7 @@ l59:
 			if (QHREC(blks[GF(i, 6, int)])->w12)
 				++nd->cost;
 			i++;
+			continue;
 		}
 	}
 }

@@ -216,8 +216,8 @@ function).
        The forms were searched by script, hundreds in a minute: the order of the cases, the side of each test, ends written out or shared.
      - [x] ex _doprnt (2026-12-17), overlooked with the programs: plain, as the one of the libc.
      - [x] The full checkall with the corpora (2026-12-17, at 50157ccf): ALL OK, 355 corpora, 50920 inputs. The matrix of all versions measured again: no switch without a witness that had one.
-     - [ ] gopt, cas, plz, cc.c and the files of codgen, cparse, mip that are not in `bases.json`: the scan took its files from there and never looked at them (found 2026-12-17: 73 files,
-       775 functions, 34 with a sure sign, 23 of them in gopt).
+     - [x] gopt, cas, plz, cc.c and the files of codgen, cparse, mip that are not in `bases.json`: the scan took its files from there and never looked at them (found 2026-12-17: 73 files,
+       775 functions, 34 with a sure sign, 23 of them in gopt). Ten functions of gopt plain; what stays, with the nearest form of each: `ODD_FORMS.md`. setasop, types, egrep execute are the text of their base.
      - Compare .s files with the targets of the jumps; the finished program decides.
    - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
    - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.

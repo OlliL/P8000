@@ -16,12 +16,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | dotree | 4:0714 | `curproc = p;` in both branches (0x76, 0x77); the else (mapall, dotree2) has no return |
 | pr | 4:08f4 | prints the tag with %% in the format (kept); the test `optype == UTYPE` before ", rval = %d" as in the binary |
 | prtbl | 4:0b28 | prints the pointer arhigh[i] with %d, cast (int) (kept) |
-| genquads | 4:0b5e | genquads(p): the quads of a tree (the operands p1 p2 p3 of the node: struct qa, p3 the result; qop[] gives the quad op of the node op) |
+| genquads | 4:0b5e | genquads(p): the quads of a tree (the operands p1 p2 p3 of the node: struct qa, p3 the result; qop[] gives the quad op of the node op); the labels rl1 .. rl4 no goto names: p1, p2, p3 are read again behind them |
 | fold1 | 4:14a2 | names guessed |
 | fold2 | 4:14e8 | names guessed; the star nodes on the way get op 126 (an op that is not in the table) |
 | asgop2 | 4:1550 | t declared in front of op and q (frame order); `q = t = talloc(); ncopy(q, p);`, then t |
-| cmwalk | 4:1640 | `} else { e1: if (optype(p->in.op) != LTYPE) genquads(p); }` with a dead `if (0) goto e1;` at the end of the CM branch (p is reloaded at e1) |
-| operand | 4:1812 | static struct qa opnd (6 bytes) in the data; `opnd.w4 = p->in.sname - symtab` directly; the else block of the NAME case keeps the tail `opnd.w0 = p->in.type; break`; a, b, c in front of i (frame order) |
+| cmwalk | 4:1640 | `return;` at the end of the CM branch, the leaf case behind it (with else p is not reloaded) |
+| operand | 4:1812 | static struct qa opnd (6 bytes) in the data; `opnd.w4 = p->in.sname - symtab` directly; the tail `opnd.w0 = p->in.type; break;` of the NAME case written twice; a, b, c in front of i (frame order) |
 | tlookup | 4:1aea | name guessed |
 | constlook | 4:1b28 | name guessed; `ctmp_no`: see operand |
 | fconstlook | 4:1ba2 | name guessed; reads 4 words from the data file with fscanf (the .word lines of the intermediate file) |
@@ -48,9 +48,9 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | tabfree | 4:4934 | the pointer parameter p cast to long is taken from its register (ldl rr2,rr4) |
 | tabavail | 4:4a48 | name guessed (an area allocator: ssgbrk/mkseg, areas 0..10) |
 | writeil | 4:4a8e | writeil(): the quads are written (12 cases of the quad op: 0x2e start of the function, 0x11 its end with the S lines and the temp size, 6 and 0x3b tables, 0x1a 0x1c labels, 9 and 0x32 the call arguments (pend), 0x28 0x29 0x2b the registers and the symbols); the local array regsym (name guessed); the STARG block uses v (u elsewhere); both "assigning S%d" prints show q->a.w4 |
-| mktree | 4:53f0 | mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it) |
+| mktree | 4:53f0 | mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it |
 | needustar | 4:5fd2 | `if (p->in.left->in.op == TEMP) return 1;` first, then the loop, and the end as one condition `if (q->in.op == TEMP && q->tn.w6 == 0 \|\| optype(q->in.op) != LTYPE && q->in.op != FLD) return 1; return 0;` |
-| mkleaf | 4:6050 | dead code at the start `if (0) a = 0;` (the parameter a stays in the frame); the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file |
+| mkleaf | 4:6050 | the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file |
 | cleartrees | 4:65e4 | the second loop has `p->in.op == FREE;` (a compare as a statement: a typo of = in the original, no effect; kept); the temporaries are numbered by tmpoff |
 | wrtree | 4:687e | two unused register variables (r10, r11) as in eread; the cases STCALL/USTCALL stand in front of STASG/STARG |
 | treeeq | 4:6a36 | the cases BITYPE (falls into UTYPE) LTYPE in that order; LTYPE returns the && expression |
@@ -58,7 +58,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | prtcounts | 4:6b66 | prints ctpos[i], ctneg[i] of the 1000 temporaries (debug) |
 | itfind | 4:6bc6 | names guessed (a table at the pointer 0x70da, 0x70de entries); the first function of alias2.c (setposition calls it with calr: same file) |
 | setposition | 4:6c0a | setposition(cls, p, X, Y): enters an operand in the list of the addresses X (nadr) and of the pointers Y (nptr), with its structure members (recursive); name from the debug text; an unused local pointer before i (frame); the array-of-pointer case appends to Y without the search (shared with the cases 0x18 0x1e 0x2f) |
-| aliasm | 4:7088 | the skiphdrs code stands at the top of the loop body as `if (0) { skh: pcur = skiphdrs(q); continue; }`, reached by `if (q->op == 0x3b) goto skh;`; taballoc((unsigned)nadr * 2, 6) |
+| aliasm | 4:7088 | every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart); taballoc((unsigned)nadr * 2, 6) |
 | ind | 4:7368 | gotos neg/done inside the p < nadr block (the sx14 block and p >= nptr stand behind the return); symtab[altab[p]].stype is read through altab[p] again, not v; name from the strings |
 | clrbit | 4:7464 | clears bit j of row i of a bit matrix (rows of dim words); debug text says setbit (kept) |
 | testbit | 4:7526 | the parameter dim is copied before the mult (ld r1,r3) and the word read with the indexed form |
@@ -74,7 +74,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | checkops | 4:7c68 | the &t arm of the ?: as `if (0) { lft: opnd70c8 = t; goto r1; }` behind the post code, the end `if (found) goto lft; opnd70c8 = s; r1: return 1;`; the mode == 1 test under a label m1 (`} else { m1: if (mode == 1) ... }`) with a dead `goto m1;` behind the goto fail of the mode == 0 branch (mode and q are reloaded from the frame behind it) |
 | almap | 4:8074 | almap(p, op): the position of the operand in the alias table (op 3 addresses nadr..nptr, 0x18/0x1e pointers nptr..nal, else sx14); name from the debug strings; gotos zero/neg/done: zero and neg in the first if, the done block (the debug tail and the return) behind the switch; each loop leaves with goto done; p->w4 == altab[i] in this order |
 | addaffect | 4:831e | addaffect(lop, lp, rop, rp): lop QSTORE 0x2f / QIDR 0x18,0x1e / 0x34, rop 3, 7, 0x18, 0x1e, 0x2f; the four parameters r7, rr4, r3 and the stack (r6 stays free by the pair alignment); affect, modval, affdim: names guessed (70d4, 70ae, 70b6) |
-| initaffect | 4:87e6 | the skiphdrs code stands at the top of the loop body as `if (0) { skh: pcur = skiphdrs(q); continue; }`, reached by `if (q->op == 0x3b) goto skh;` |
+| initaffect | 4:87e6 | every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart) |
 | alalloc | 4:89c0 | the free list alfree (70bc) of 6 byte nodes; name from the string |
 | alret | 4:8a1e | name guessed (the strings say: nodes put on alfree) |
 | chkallist | 4:8a9e | goto repeated (the block of the repeated list stands behind the return); n is not reset per list (as the original); names of the globals guessed (allist 70d0, alcur 70b2, alast 70e0, ndist 70c0, nlist 70ba) |
@@ -172,17 +172,16 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | eqopnd | 4:fc06 | two nested if (`if (a->b2 == b->b2) if (a->w4 == b->w4) return 1;`), not && |
 | ebbopt | 5:0000 | name guessed (loop over the extended basic blocks: ebbinit, fn5_0114 finds the end, fn5_0b94 optimizes it) |
 | ebbinit | 5:00c0 | name guessed (the tables of the extended basic block are cleared: htab[32], flags) |
-| vnumber | 5:0114 | gotos to the copies of the common tails the original keeps and `if (0) { l: then-block }` in front of the test; the inner switch with break/default around the constant fold |
+| vnumber | 5:0114 | gotos to the copies of the common tails the original keeps and `if (0) { idt: then-block }` in front of the test of identop; QCOPY: an else-if chain with one `continue;` behind it; the inner switch with break/default around the constant fold |
 | constfold | 5:1068 | `r.w0 = q->c.w0; return r;` in both branches; the static return area in the data (vc scparse OLD_D12R) |
 | canopt | 5:1b7e | the pointer parameter comes back at a label without a frame home (vc OLD_D3JL) |
 | clearblocks | 5:2138 | an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA) |
 | marklpblocks | 5:21a4 | an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA) |
-| qmkstore | 5:2212 | dead code at the start `if (0) q = 0;` (the static tq: q is stored at the entry and loaded from the frame) |
 | srchdflist | 5:226a | the compare `betatbl[x->c.w4].x1 == betatbl[q->c.w4].x1` in this order |
 | clropt | 5:2684 | gotos in the original block order: the clrsymflag code as `if (0) { l468: ... }` in the a.b2 == 3 branch, behind it `opt: if (q->op == 7) return; goto op2;`, the other branches goto l468 / goto opt, the op2 part behind the chain |
 | isglobal | 5:2df4 | the alias loop under `if ((p = checkalias(q, 1)) != 0) for (; p != 0; p = p->next)` (p is tested once more before the loop) |
 | liveonexit | 5:3248 | an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA); no local h |
-| updatelooplist | 5:460c | `for (y = x = p->bls; ..)` and `if (x == p->bls) {bls branch} else {y->next branch}` |
+| updatelooplist | 5:460c | `for (y = x = p->bls; ..)` and `if (x == p->bls) {bls branch} else {y->next branch}`; the labels rl1, rl2 no goto names: p->bls and y are read again behind them |
 | orderbl | 5:4f56 | (x = x->next) == 0 copies the pointer in rr0 (vc OLD_D2AV); i, t declared in front of x, y (frame order) |
 | lpow2 | 5:5534 | the left shift r << 1 goes through a register (ld r0,#1; sdal) |
 | ceval | 5:556a | (l = ispow2(x)) > 0 has no copy of the long (vc OLD_D2AV) |
@@ -196,8 +195,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | deltmplpdefs | 5:6614 | `lpdefs = lpdefs->next; prev = lpdefs;` (two statements, not the chain prev = lpdefs = ...) |
 | chklpdefs | 5:68f4 | the r != dp->q code at the loop top as `if (0) { lr: ...; continue; }`, reached by `if (r != dp->q) goto lr;`, in it the ternary test as `if (0) { lt: ... }` reached by `if (q->op == 1 \|\| q->op == 48) goto lt; so:`; delindvar(dp->l10, dp->x20) |
 | chkfamindvar | 5:6bf2 | the pointer-kind test as `!(((a & 0x30) == 0x10) ^ ((b & 0x30) == 0x10))` (xor); the case 45 tests q->b.b2 (not a.b2: as the original); the cases are the block f5_6d40 (switch 1,34,44,48 / 14,45) |
-| chkcalls | 5:6f52 | written with gotos (outer: label, `if (p == 0) {p = lp->bls; return;}`; inner: `q = ...; goto qt; qs: q = q->next; qt: if (q == 0) {nextp: p = p->next; goto outer;}`, `if (q->op == 59) goto nextp; if (q->op != 7) goto qs;`); x declared in front of q (frame order) |
-| buildgraph | 5:75dc | the op 59 code at the loop top as `if (0) { l59: ...; continue; }`, reached by `if (q->op == 59) goto l59;`; the else-if tests q->c.fl |
+| chkcalls | 5:6f52 | two for loops, `goto found` out of the inner one to the code behind the return; `p = lp->bls;` in front of that return (a store nobody reads: a guess); x declared in front of q (frame order) |
+| buildgraph | 5:75dc | both arms of the loop body end in `continue;` (as aliasm); the second test reads q->c.fl |
 | updatevector | 5:79b8 | `for (p = srchdef(q, 1); *++p != -1; )` |
 | setedges | 5:7a88 | the int parameter is copied before the mult (ld r3,r7; mult rr2); j, k, c declared in front of the pointers (frame order) |
 | savecolors | 5:8198 | 12 unused bytes behind r (two struct qa: a guess), r2 declared last (frame); prints the flow graph (prgraph) before propagation |
