@@ -100,14 +100,17 @@ int	type;
 	}
 	for (;;) {
 		if ((blk = ldlong(freep)) == 0) {
-newblk:
 			blk = ldlong(cntp) + 1;
 			stlong(blk, cntp);
 			filep->f_dictbp->bf_flags |= BFMODF;
 			return(blk);
 		}
-		if ((bp = bfread(blk)) == 0)
-			goto newblk;
+		if ((bp = bfread(blk)) == 0) {
+			blk = ldlong(cntp) + 1;
+			stlong(blk, cntp);
+			filep->f_dictbp->bf_flags |= BFMODF;
+			return(blk);
+		}
 		bp->bf_used -= 4;
 		blk2 = ldlong(bp->bf_buf + bp->bf_used);
 		if (bp->bf_used <= 2) {

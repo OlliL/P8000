@@ -50,15 +50,16 @@ int	mode;
 	len = 1L;
 	if (mode == 04000 || mode == 0)
 		len = 200L;
-retry:
-	if (lseek(filep->f_idxfd, off, 0) != off) {
-		iserrno = errno;
-		iserrio = 0x31;
-		return(-1);
-	}
-	if (locking(filep->f_idxfd, mode == 0 ? 0 : 2, len) == -1) {
+	for (;;) {
+		if (lseek(filep->f_idxfd, off, 0) != off) {
+			iserrno = errno;
+			iserrio = 0x31;
+			return(-1);
+		}
+		if (locking(filep->f_idxfd, mode == 0 ? 0 : 2, len) != -1)
+			break;
 		if (errno == 13 && len == 1L && (off += 2) < 400L)
-			goto retry;
+			continue;
 		if (errno != 13) {
 			iserrno = errno;
 			iserrio = 0x61;

@@ -27,7 +27,8 @@ register int	mode;
 	case ISEXCLLOCK:
 		break;
 	default:
-		goto badarg;
+		iserrno = EBADARG;
+		goto bad;
 	}
 	switch (openp->o_mode) {
 	case ISINPUT:
@@ -35,7 +36,6 @@ register int	mode;
 	case ISINOUT:
 		break;
 	default:
-badarg:
 		iserrno = EBADARG;
 		goto bad;
 	}

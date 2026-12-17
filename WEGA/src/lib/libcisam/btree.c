@@ -292,20 +292,18 @@ struct item	*it;
 register struct keydesc	*kp;
 {
 	btsearch(it, kp, 0, 0);
-loop:
-	if (treelev < 0)
-		goto bad;
-	if (treeflags & 02 || itcompare(it, &treeitem, kp, 0) != 0) {
-		iserrno = 111;
-bad:
-		treelev = -1;
-		return(-1);
+	while (treelev >= 0) {
+		if (treeflags & 02 || itcompare(it, &treeitem, kp, 0) != 0) {
+			iserrno = 111;
+			break;
+		}
+		if (it->it_ptr == treeitem.it_ptr) {
+			btremove(kp);
+			treelev = -1;
+			return(0);
+		}
+		btnext(kp);
 	}
-	if (it->it_ptr == treeitem.it_ptr) {
-		btremove(kp);
-		treelev = -1;
-		return(0);
-	}
-	btnext(kp);
-	goto loop;
+	treelev = -1;
+	return(-1);
 }

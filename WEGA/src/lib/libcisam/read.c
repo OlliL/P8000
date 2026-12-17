@@ -125,16 +125,13 @@ int	len, mode;
 		btsearch(&tempitem, kp, len, mode == ISGREAT);
 		if (treeflags & 03)
 			iserrno = ENOREC;
-		if (mode == ISEQUAL && itcompare(&tempitem, &treeitem, kp, len) != 0) {
+		if (mode == ISEQUAL && itcompare(&tempitem, &treeitem, kp, len) != 0)
 			iserrno = ENOREC;
-			goto bad;
-		}
 		break;
 	default:
 		iserrno = EBADARG;
 	}
 	if (iserrno) {
-bad:
 		openp->o_flags &= ~014;
 		return;
 	}
@@ -179,37 +176,37 @@ int	cur;
 		return;
 	recnum = allocrec(1);
 	if (lkrecord(recnum, 3)) {
-bad:
 		freerec(recnum, 1);
 		return;
 	}
 	del = 0;
 	kp = &tempkey;
 	n = ldint(dictp + 8);
-	goto loop;
-fail:
-	n = i - 1;
-undo:
-	del = 1;
-loop:
+again:
 	for (i = 1; i <= n; i++) {
 		if (kysearch(kp, i) <= 0)
 			break;
 		itmake(rec, &it, kp);
 		it.it_ptr = recnum;
 		if (del == 0) {
-			if (btadditem(&it, kp))
-				goto fail;
+			if (btadditem(&it, kp)) {
+				n = i - 1;
+				del = 1;
+				goto again;
+			}
 			if (cur && kycompare(kp, &openp->o_key) == 0)
 				itcopy(&it, &openp->o_item);
 		} else
 			btdelitem(&it, kp);
 	}
-	if (iserrno)
-		goto bad;
+	if (iserrno) {
+		freerec(recnum, 1);
+		return;
+	}
 	if (datawrite(rec, recnum)) {
 		datadelete(recnum);
-		goto undo;
+		del = 1;
+		goto again;
 	}
 	audoutput('A', rec);
 }

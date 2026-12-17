@@ -169,13 +169,9 @@ struct keydesc	*kp;
 			it2->it_trailcnt = 0;
 		if (kp->k_flags & LCOMPRESS) {
 			if (it1 != it2) {
-				i = 0;
-				goto lead;
-			next:
-				i++;
-			lead:
-				if (i < it2->it_totlen - 1 && it2->it_key[i] == it1->it_key[i])
-					goto next;
+				for (i = 0; i < it2->it_totlen - 1; i++)
+					if (it2->it_key[i] != it1->it_key[i])
+						break;
 			} else
 				i = 0;
 			it2->it_leadcnt = i;

@@ -41,7 +41,8 @@ register int	mode;
 	case ISEXCLLOCK:
 		break;
 	default:
-		goto badarg;
+		iserrno = EBADARG;
+		goto bad;
 	}
 	switch (mode) {
 	case ISINPUT:
@@ -49,7 +50,6 @@ register int	mode;
 	case ISINOUT:
 		break;
 	default:
-badarg:
 		iserrno = EBADARG;
 		goto bad;
 	}
@@ -126,23 +126,18 @@ register struct keydesc	*kp;
 	if (kylegal(kp, filep->f_recsize) || ~((dictp[10] & 0377) << 1) & kp->k_flags & COMPRESS || kyadd(kp))
 		goto bad;
 	nrec = ldlong(dictp + 33);
-	for (recnum = 1; ; recnum++) {
-		if (recnum > nrec) {
-		done:
-			if (iserrno) {
-				btrecover(kp->k_rootnode, kp);
-				kydelete(kp);
-			}
-			goto out;
-		}
-		if (iserrno)
-			goto done;
+	for (recnum = 1; recnum <= nrec && iserrno == 0; recnum++) {
 		if (dataread(temprecord, recnum) < 0)
 			continue;
 		itmake(temprecord, &it, kp);
 		it.it_ptr = recnum;
 		btadditem(&it, kp);
 	}
+	if (iserrno) {
+		btrecover(kp->k_rootnode, kp);
+		kydelete(kp);
+	}
+	goto out;
 bad:
 	if (iserrno == 0)
 		iserrno = EBADKEY;

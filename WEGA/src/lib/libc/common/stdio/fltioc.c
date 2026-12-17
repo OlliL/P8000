@@ -126,41 +126,35 @@ char c;
 	if (*p == '0' && p[1] == 0) {
 		if (c == 'g') {
 			mode = 0;
-one:
 			i = 1;
-digits:
-			while (i > 0 && *p) {
-				*b++ = *p++;
-				i--;
-			}
-			goto zeros;
-		}
-		if (c == 'f')
+		} else if (c == 'f')
 			i = 1 - ndigit;
 		else {
 			i = 1 - ndigit;
 			decpt = 1;
 		}
 	} else if (mode > 0)
-		goto one;
+		i = 1;
 	else
 		i = decpt;
-	if (i > 0)
-		goto digits;
-	*b++ = '0';
-	*b++ = '.';
-	while (i < 0) {
+	if (i <= 0) {
 		*b++ = '0';
-		i++;
+		*b++ = '.';
+		while (i < 0) {
+			*b++ = '0';
+			i++;
+		}
+	} else {
+		while (i > 0 && *p) {
+			*b++ = *p++;
+			i--;
+		}
+		while (i > 0) {
+			*b++ = '0';
+			i--;
+		}
+		*b++ = '.';
 	}
-	goto tail;
-zeros:
-	while (i > 0) {
-		*b++ = '0';
-		i--;
-	}
-	*b++ = '.';
-tail:
 	while (*p) {
 		*b++ = *p++;
 		i++;

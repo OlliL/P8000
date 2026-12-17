@@ -201,7 +201,6 @@ FILE *file;
 			if (++nreg == 5)
 				ap = stkap;
 			goto conv_int;
-#ifdef SEG
 		case 'O':
 			base = 8;
 			goto lng;
@@ -214,59 +213,24 @@ FILE *file;
 		case 'D':
 			base = -10;
 			goto lng;
-#endif
 		case 'l':
 			if (fmtlen == 0)
 				goto fin;
 			fmtlen--;
-			if ((c = *fmt++) == 'o') {
-#ifndef SEG
-		case 'O':
-#endif /* ! SEG */
+			if ((c = *fmt++) == 'o')
 				base = 8;
-#ifndef SEG
-			} else if (c == 'x') {
-		case 'X':
-#else
-				goto lng;
-			}
-			if (c == 'x') {
-#endif
+			else if (c == 'x')
 				base = 16;
-#ifndef SEG
-			} else if (c == 'd') {
-		case 'D':
-#else
-				goto lng;
-			}
-			if (c == 'd') {
-#endif
+			else if (c == 'd')
 				base = -10;
-#ifndef SEG
-			} else if (c == 'u') {
-		case 'U':
-#else
-				goto lng;
-			}
-			if (c == 'u') {
-#endif
+			else if (c == 'u')
 				base = 10;
-#ifndef SEG
-			} else {
+			else {
 				putc('l', file);
 				putc(c, file);
 				count += 2;
 				goto fin;
-#else
-				goto lng;
-#endif
 			}
-#ifdef SEG
-			putc('l', file);
-			putc(c, file);
-			count += 2;
-			goto fin;
-#endif
 		lng:
 			if (nreg < 5)
 				_align(&nreg, &ap, stkap);

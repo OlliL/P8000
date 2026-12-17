@@ -3658,3 +3658,5 @@ byte-identical (scratch and tree).
 - whois: 11 new symbol entries in front of find (0 .. 79 measured in front of nine functions) replace the forward declarations in front of setstr and the twelve externs in front of update. The
   functions declared in front bring no new entries. find keeps `int unused`.
 - sld: ldm.c, symbols.c and dump.c without their unused locals by sccvk and sccvl, 0 .. 39 entries in front: at best 3, 4 and 1 functions differ. The result of 2026-11-28 (sccvm) holds: shipped scc, the spares stay.
+- libc and libcisam (2026-12-17): popt merges equal ends of blocks, so an error block written out at each exit gives the code of one block with jumps into it; which copy stays depends on the order of the
+  statements (bfread: `iserrio` in front of `iserrno = errno` fits, the other order is 12 lines apart). Every changed file equal as a whole, both models, with the targets of the jumps.

@@ -79,7 +79,7 @@
    "file": "item.c",
    "status_nonseg": "exact",
    "status_seg": "exact",
-   "note": "itcompare FLOATTYPE: OLD_D63. itpress: the leading compression loop as a goto loop; `(int)it_dupnum` for stint; `i = ...;` in front of its test. Nonsegmented open: `bycmpr(..., kp->k_len)` copies kp into r4 in the original (v1 r2): OLD_D2PW. Segmented open: itunpack `it_leadcnt`/`it_trailcnt = ... ? *p++ & 0377 : 0` stores through rr2 after the arm loaded the old p into rr2 (a bug of the old scodgen: the value goes into the buffer): OLD_D3Q; itpress takes rr2 (kp from its frame home) as free behind `if (kp->k_flags & TCOMPRESS)` and `if (kp->k_flags & ISDUPS)`: OLD_D3H."
+   "note": "itcompare FLOATTYPE: OLD_D63. itpress: the leading compression loop with the second test as `if (...) break;` in the body (with `&&` in the for it is 21 lines apart); `(int)it_dupnum` for stint; `i = ...;` in front of its test. Nonsegmented open: `bycmpr(..., kp->k_len)` copies kp into r4 in the original (v1 r2): OLD_D2PW. Segmented open: itunpack `it_leadcnt`/`it_trailcnt = ... ? *p++ & 0377 : 0` stores through rr2 after the arm loaded the old p into rr2 (a bug of the old scodgen: the value goes into the buffer): OLD_D3Q; itpress takes rr2 (kp from its frame home) as free behind `if (kp->k_flags & TCOMPRESS)` and `if (kp->k_flags & ISDUPS)`: OLD_D3H."
   },
   "build.o": {
    "file": "build.c",

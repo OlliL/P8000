@@ -209,7 +209,8 @@ function).
      - [x] whois, the other single programs, the unused locals of all small programs (2026-12-16): LOAD by ccvm, whois with one odd line for two, 37 unused locals are in the sources elsewhere.
      - [x] zmenu, zmprint, the queuer, zsc, ps, pstat, uucp, screen, sh, csh, text (2026-12-16): keyword (zsc) and phelp (zmprint) plain; the rest guessed names, the authors' locals or left from step 1.
      - [x] ld, sld (2026-12-16): eight functions of sld from the jumps of the binary to loops and switches, chk_ranlib in both; endload and ins_block keep gotos.
-     - [ ] The libraries, the kernel; last popt, codgen, cparse.
+     - [x] The libraries (2026-12-17): 13 functions plain (3 of libc, 10 of libcisam), the compilers unchanged; libcisam freerec keeps its goto, ldlong `l = l`.
+     - [ ] The kernel; last popt, codgen, cparse.
      - Compare .s files with the targets of the jumps; the finished program decides.
    - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
    - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.

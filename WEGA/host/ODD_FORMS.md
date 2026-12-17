@@ -136,6 +136,12 @@ easily the sum of some locals.
 | ld, sld chk_ranlib | label `known:` | `if (q2 == 0) continue;` |
 | sld load2td | 14 labels, 17 gotos (the jumps of the binary) | `for (;;)` with two switches, `break` and `continue` |
 | sld main, scan_options, load2, copy_blocks, mlist_add | goto next, optchar, lib, skip2, head, done, insmid | loops with `continue` and `break`, if and else |
+| libc symscan | `goto lname`, `goto found` | if and else with two do loops, `break` |
+| libc _fegcvt | gotos one, digits, zeros, tail into blocks | one if chain for `i`, then `if (i <= 0) ... else ...` |
+| libc _doprnt | nonsegmented: the cases O, X, D, U inside the else-if chain of `l` | the cases written out in front, as segmented; popt merges them, one text for both |
+| libcisam bfread, isbuild, isopen, allocrec | gotos into an error or allocation block | the block written out at each place (popt merges them) |
+| libcisam btdelitem, lkopenlock, itpress, isaddindex, wrtrecord | loops by goto, `done:` in the loop | while, for with `break`; wrtrecord with one `goto again`, as its neighbour rewrecord |
+| libcisam kposition | `goto bad` into the next if | none needed: iserrno is set |
 | LOAD dsum | unused local `j` | none needed: the driver is ccvm, not cc (11/18/83, as the other programs of vm) |
 
 The unused locals of adb (delbp, setbp, symcopy, printtrace, chkmap) and 30 more are the authors': the sources of Plexus, V7 or BSD declare them too (`oddscan.py` leaves them out).
@@ -145,5 +151,7 @@ shut broadcast, LOAD cksum, problems (str, getfield). problems getfield alone wo
 Looked at and kept: dqueuer dispatch (`goto next` into the step and the empty `else ;`: of about 110 forms without them the nearest, `off = best.rq_next = req.rq_next; continue;`, differs in the target of one jump,
 which goes to the load of the step in the original: the authors' goto); zmenu main (the block `submenu:` stands behind the branch of the `!` command in the original too; the label `top:` is needed for the numbers in
 the symbol table); nroff caserr, casenr (0 .. 39 entries in front of 12 functions: in front of caserr 32, 34, 35, 36 give caserr, 33 casenr, none both).
+libcisam freerec (`goto new` into the block of the first if: the block written twice or behind the if is 55 lines apart at least); libcisam ldlong (`if (l == 0) l = l;`: the load is in the original,
+fourteen other forms, only `l = (long)l` gives it too); slibc segmon (`(i = i + 1) <= *nsegs`: twelve other loops); slibc calloc `int spare`.
 sld endload (the bodies behind the switch) and ins_block (`goto gotblk`, `goto setdat` in front of case 3: 21 other forms, the nearest 12 lines apart) keep their gotos; the unused locals of sld stay
 (sccvk, sccvl with 0 .. 39 entries: none right for a whole file).

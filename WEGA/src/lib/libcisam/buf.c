@@ -30,25 +30,24 @@ long	blkno;
 
 	if (blkno <= 0) {
 		iserrno = 105;
-		goto out;
-seekerr:
-		iserrio = 0x31;
-bad:
-		iserrno = errno;
-		bfrelease(bp);
-out:
 		return(0);
 	}
 	bp = bfgetblk(blkno);
 	if (!(bp->bf_flags & BFVALID)) {
 		off = (blkno - 1) << 9;
-		if (lseek(bp->bf_fd, off, 0) != off)
-			goto seekerr;
+		if (lseek(bp->bf_fd, off, 0) != off) {
+			iserrio = 0x31;
+			iserrno = errno;
+			bfrelease(bp);
+			return(0);
+		}
 		p = bp->bf_buf;
 		n = off ? filep->f_nodsiz + 1 : 54;
 		if (read(bp->bf_fd, p, n) != n) {
 			iserrio = 0x41;
-			goto bad;
+			iserrno = errno;
+			bfrelease(bp);
+			return(0);
 		}
 		bp->bf_used = (((p)[0]<<8)+((p)[1]&0377)) & 077777;
 		bp->bf_type = *(p + filep->f_nodsiz - 2) & 0377;

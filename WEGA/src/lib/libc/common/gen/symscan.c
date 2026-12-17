@@ -29,37 +29,35 @@ FILE *stream;
 	n = 0;
 	for (s = p->nl_name; *s++; )
 		n++;
-	if (n > 8)
-		goto lname;
-	do {
-		if ((n = readsym(&sym, stream)) == 0) {
-			sym.sn_name[8] = 0;
-			s = sym.sn_name;
-			for (t = p->nl_name; *t; t++, s++)
-				if (*t != *s)
+	if (n <= 8) {
+		do {
+			if ((n = readsym(&sym, stream)) == 0) {
+				sym.sn_name[8] = 0;
+				s = sym.sn_name;
+				for (t = p->nl_name; *t; t++, s++)
+					if (*t != *s)
+						break;
+				if (*s == *t)
 					break;
-			if (*s == *t)
-				goto found;
-		}
-	} while (n >= 0);
-	goto found;
-lname:
-	c = n + 1;
-	k = (c + 5) / 14;
-	c |= 0200;
-	do {
-		if ((n = readsym(&sym, stream)) == k) {
-			if (sym.sn_name[0] == c) {
-				s = p->nl_name;
-				t = &sym.sn_name[1];
-				while (*s++ && *t++ && *t)
-					;
-				if (*t == 0)
-					goto found;
 			}
-		}
-	} while (n >= 0);
-found:
+		} while (n >= 0);
+	} else {
+		c = n + 1;
+		k = (c + 5) / 14;
+		c |= 0200;
+		do {
+			if ((n = readsym(&sym, stream)) == k) {
+				if (sym.sn_name[0] == c) {
+					s = p->nl_name;
+					t = &sym.sn_name[1];
+					while (*s++ && *t++ && *t)
+						;
+					if (*t == 0)
+						break;
+				}
+			}
+		} while (n >= 0);
+	}
 	if (n >= 0) {
 		p->nl_value = sym.sn_value;
 		p->nl_type = sym.sn_type;
