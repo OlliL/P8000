@@ -73,7 +73,7 @@ exece()
 		goto bad1;
 	if ((ip->i_mode & IFMT) != IFREG ||
 	   (ip->i_mode & (IEXEC|(IEXEC>>3)|(IEXEC>>6))) == 0){
-bad:		u.u_error = EACCES;
+		u.u_error = EACCES;
 		goto bad1;
 	}
 	nc1 = 0;
@@ -90,11 +90,15 @@ bad:		u.u_error = EACCES;
 			    (u.u_segmented && uap->argp)){
 				if (u.u_segmented){
 					if (fuword((caddr_t)uap->argp, &c.left) ||
-					    (fuword((long)uap->argp+2, &c.right)))
-						goto bad;
+					    (fuword((long)uap->argp+2, &c.right))) {
+						u.u_error = EACCES;
+						goto bad1;
+					}
 					(long)uap->argp += 4;
-				} else { if (fuword(uap->argp,&c.right))
-						goto bad;
+				} else { if (fuword(uap->argp,&c.right)) {
+						u.u_error = EACCES;
+						goto bad1;
+					}
 					c.left = nsseg(c.right);
 					(long)uap->argp += 2;
 				}
@@ -104,14 +108,18 @@ bad:		u.u_error = EACCES;
 				uap->argp = NULL;
 				if (u.u_segmented){
 					if ((fuword(uap->envp, &c.left)) ||
-					   (fuword((long)uap->envp+2, &c.right)))
-						goto bad;
+					   (fuword((long)uap->envp+2, &c.right))) {
+						u.u_error = EACCES;
+						goto bad1;
+					}
 					if (!c.l)
 						break;
 					(long)uap->envp += 2;
 				} else  {
-					if (fuword(uap->envp, &c.right))
-						goto bad;
+					if (fuword(uap->envp, &c.right)) {
+						u.u_error = EACCES;
+						goto bad1;
+					}
 					if (c.right == 0L)
 						break;
 					c.left = nsseg(c.right);
@@ -157,33 +165,43 @@ bad:		u.u_error = EACCES;
 	else
 		c.right = ap - nc1*NBPW - 3*NBPW;
 	u.u_state->s_sp = c.right;
-	if (suword(c.l, nc1 - ne))
-		goto bad;
+	if (suword(c.l, nc1 - ne)) {
+		u.u_error = EACCES;
+		goto bad1;
+	}
 	nc = 0;
 	while (1){
 		if (u.u_segmented){
 			c.right += 2;
 			if (nc1 == ne){
-				if (suword(c.l, 0) || suword(c.l+2, 0))
-					goto bad;
+				if (suword(c.l, 0) || suword(c.l+2, 0)) {
+					u.u_error = EACCES;
+					goto bad1;
+				}
 				c.right += 4;
 			}
 			if (--nc1 >= 0){
-				if (suword(c.l, u.u_stakseg<<8) || suword(c.l+2, ap))
-					goto bad;
+				if (suword(c.l, u.u_stakseg<<8) || suword(c.l+2, ap)) {
+					u.u_error = EACCES;
+					goto bad1;
+				}
 				c.right += 2;
 			} else
 				break;
 		} else {
 			c.right += 2;
 			if (nc1 == ne){
-				if (suword(c.l, 0))
-					goto bad;
+				if (suword(c.l, 0)) {
+					u.u_error = EACCES;
+					goto bad1;
+				}
 				c.right += 2;
 			}
 			if (--nc1 >= 0){
-				if (suword(c.l, ap))
-					goto bad;
+				if (suword(c.l, ap)) {
+					u.u_error = EACCES;
+					goto bad1;
+				}
 			} else
 				break;
 		}
@@ -196,8 +214,10 @@ bad:		u.u_error = EACCES;
 			}
 			stkv.left = u.u_stakseg<<8;
 			stkv.right = ap++;
-			if (subyte(stkv.l, (b = *cp++)))
-				goto bad;
+			if (subyte(stkv.l, (b = *cp++))) {
+				u.u_error = EACCES;
+				goto bad1;
+			}
 			nc++;
 			if (b & 0xff)
 				continue;
@@ -205,15 +225,21 @@ bad:		u.u_error = EACCES;
 				break;
 		}
 	}
-	if (suword(c.l, 0))
-		goto bad;
+	if (suword(c.l, 0)) {
+		u.u_error = EACCES;
+		goto bad1;
+	}
 	if (u.u_segmented)
-		if (suword(c.l+2, 0))
-			goto bad;
+		if (suword(c.l+2, 0)) {
+			u.u_error = EACCES;
+			goto bad1;
+		}
 	stkv.left = u.u_stakseg<<8;
 	stkv.right = ap;
-	if (suword(stkv.l, 0))
-		goto bad;
+	if (suword(stkv.l, 0)) {
+		u.u_error = EACCES;
+		goto bad1;
+	}
 	setregs();
 bad1:	if (bp)
 		brelse(bp);
@@ -254,7 +280,7 @@ register unsigned nargc;
 	if (u.u_error)
 		goto out;
 	if (u.u_count){
-bad0:		u.u_error = ENOEXEC;
+		u.u_error = ENOEXEC;
 		goto out;
 	}
 	sepid = 0;
@@ -306,17 +332,20 @@ bad0:		u.u_error = ENOEXEC;
 					if (sepid){
 						segno[scn] |= 0x80;
 						code_size += (unsigned long)stext;
-						if (sestabur(lbtoc((long)stext), segno[scn], scn, 0))
-							goto bad0;
-						else
+						if (sestabur(lbtoc((long)stext), segno[scn], scn, 0)) {
+							u.u_error = ENOEXEC;
+							goto out;
+						} else
 							continue;
 					} else {
 						u.u_tseg = segno[scn];
 						u.u_toff = lbtoc((long)stext);
 						data_size += stext;
 						if (sdata == 0 && sbss == 0)
-							if (sestabur(lbtoc((long)stext), segno[scn], scn, 1))
-								goto bad0;
+							if (sestabur(lbtoc((long)stext), segno[scn], scn, 1)) {
+								u.u_error = ENOEXEC;
+								goto out;
+							}
 					}
 				}
 				if (u.u_exdata.segtable[j].sg_atr & SG_DATA){
@@ -328,13 +357,17 @@ bad0:		u.u_error = ENOEXEC;
 					}
 					data_size += sdata;
 					bss_size += sbss;
-					if (sestabur(lbtoc((long)(segmts[scn]+sbss)), segno[scn], scn, 1))
-						goto bad0;
+					if (sestabur(lbtoc((long)(segmts[scn]+sbss)), segno[scn], scn, 1)) {
+						u.u_error = ENOEXEC;
+						goto out;
+					}
 				} else {
 					if (u.u_exdata.segtable[j].sg_atr & SG_BSS){
 						bss_size += sbss;
-						if (sestabur(lbtoc((long)(sbss + stext)), segno[scn], scn, 1))
-							goto bad0;
+						if (sestabur(lbtoc((long)(sbss + stext)), segno[scn], scn, 1)) {
+							u.u_error = ENOEXEC;
+							goto out;
+						}
 					}
 				}
 			}
@@ -350,8 +383,10 @@ bad0:		u.u_error = ENOEXEC;
 		}
 		ussize = lbtoc((long)nargc) + SSIZE;
 		u.u_stakseg = stackno;
-		if (sestabur(ussize, stackno, 0, 0))
-			goto bad0;
+		if (sestabur(ussize, stackno, 0, 0)) {
+			u.u_error = ENOEXEC;
+			goto out;
+		}
 		utsize = lbtoc((long)code_size);
 		udsize = lbtoc((long)(data_size + bss_size));
 		if ((utsize+USIZE+udsize+ussize) > umemory){

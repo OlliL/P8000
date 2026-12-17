@@ -142,6 +142,9 @@ easily the sum of some locals.
 | libcisam bfread, isbuild, isopen, allocrec | gotos into an error or allocation block | the block written out at each place (popt merges them) |
 | libcisam btdelitem, lkopenlock, itpress, isaddindex, wrtrecord | loops by goto, `done:` in the loop | while, for with `break`; wrtrecord with one `goto again`, as its neighbour rewrecord |
 | libcisam kposition | `goto bad` into the next if | none needed: iserrno is set |
+| kernel exece, getxfile | 13 and 5 `goto bad` back into the block of the first error | error and `goto bad1`, `goto out` written out at each place (popt merges them) |
+| kernel wakeup | label `restrt:` | none needed |
+| kernel debug | `sad = ..., (*sad)();`, case labels in a block of their own | two statements, plain cases |
 | LOAD dsum | unused local `j` | none needed: the driver is ccvm, not cc (11/18/83, as the other programs of vm) |
 
 The unused locals of adb (delbp, setbp, symcopy, printtrace, chkmap) and 30 more are the authors': the sources of Plexus, V7 or BSD declare them too (`oddscan.py` leaves them out).
@@ -151,6 +154,9 @@ shut broadcast, LOAD cksum, problems (str, getfield). problems getfield alone wo
 Looked at and kept: dqueuer dispatch (`goto next` into the step and the empty `else ;`: of about 110 forms without them the nearest, `off = best.rq_next = req.rq_next; continue;`, differs in the target of one jump,
 which goes to the load of the step in the original: the authors' goto); zmenu main (the block `submenu:` stands behind the branch of the `!` command in the original too; the label `top:` is needed for the numbers in
 the symbol table); nroff caserr, casenr (0 .. 39 entries in front of 12 functions: in front of caserr 32, 34, 35, 36 give caserr, 33 casenr, none both).
+kernel: mkseg (`loop:` with i, j: three loops without it are 21 lines apart at least); canon (`goto mret` back into the block of IEXTPROC: five forms, popt merges the block written twice at the end, the original
+has it in front); break_handler `foo1`, `foo2` and iput `i_unbenutzt` (registers are kept free for them: about 60 declarations); debug `goto Mdisplay` between the cases; sioopen `baud` (in the developers' siok.c too);
+xalloc `loop:` is in System III.
 libcisam freerec (`goto new` into the block of the first if: the block written twice or behind the if is 55 lines apart at least); libcisam ldlong (`if (l == 0) l = l;`: the load is in the original,
 fourteen other forms, only `l = (long)l` gives it too); slibc segmon (`(i = i + 1) <= *nsegs`: twelve other loops); slibc calloc `int spare`.
 sld endload (the bodies behind the switch) and ins_block (`goto gotblk`, `goto setdat` in front of case 3: 21 other forms, the nearest 12 lines apart) keep their gotos; the unused locals of sld stay

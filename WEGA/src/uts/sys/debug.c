@@ -131,7 +131,7 @@ struct state *state;
 			printf("KDB: @%X Breakpoint\n",breakpt[bp_cnt].b.b);
 			getsd(mmut, hibyte(kadr), &sdrf);
 			attr = sdrf.sg_attr;
-			sdrf.sg_attr &= 0xfe;
+			sdrf.sg_attr &= ~RD_AT;
 			loadsd(mmut, hibyte(kadr), &sdrf);
 			*kadr = breakpt[bp_cnt].d;
 			sdrf.sg_attr = attr;
@@ -146,7 +146,8 @@ struct state *state;
 	case 'J':
 	case 'j':
 	{	printf("ump call to @");
-		sad = (int (*)())(((unsigned long)gethex()) & KMASK), (*sad)();
+		sad = (int (*)())(((unsigned long)gethex()) & KMASK);
+		(*sad)();
 	}
 	default:
 	{	putchar('\n');
@@ -310,10 +311,9 @@ Mdisplay:	printf("isplay @");
 	{	printf("ape crash dump\n");
 		printf("writable tape loaded in drive 0? ");
 		switch(getchar()){
-		{	case 'Y':
-			case 'y':
-				dump(state);
-		}
+		case 'Y':
+		case 'y':
+			dump(state);
 		}
 		putchar('\n');
 		break;

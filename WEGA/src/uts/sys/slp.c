@@ -107,7 +107,6 @@ register caddr_t chan;
 		i = 0x40;
 	else
 		i = HASH(chan);
-restrt:
 	p = slpque[i];
 	q = NULL;
 	while(p != NULL) {
