@@ -652,7 +652,6 @@ freereg(p, r, cookie)
 		if (cookie & NASL | NASR) {
 			for (reg = R0; reg <= R7; reg++)
 				if (usable(p, side, reg) > 0) {
-				found:
 					rfree(reg, ty);
 					cls = rclass(ty, reg);
 					return getreg(cls, reg, RJAM, sym);
@@ -661,8 +660,11 @@ freereg(p, r, cookie)
 			for (reg = F0; ; reg++) {
 				if (reg > F3)
 					return -1;
-				if (usable(p, side, reg) > 0)
-					goto found;
+				if (usable(p, side, reg) > 0) {
+					rfree(reg, ty);
+					cls = rclass(ty, reg);
+					return getreg(cls, reg, RJAM, sym);
+				}
 			}
 		}
 		return -1;

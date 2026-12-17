@@ -817,10 +817,9 @@
    "orig": "0x54e2",
    "size_orig": 214,
    "status": "exact",
-   "note": "Odd form: the bodies in front of the dispatch with goto sw, a switch of two cases, the case of 4 as an if behind it.",
+   "note": "break in the cases 1 and 4, return( 0 ) behind the switch.",
    "symptoms": [
-    "S-SWITCH",
-    "S-ODD-FORM"
+    "S-SWITCH"
    ],
    "deviations": [
     {
@@ -1548,11 +1547,10 @@
    "orig": "0x8b6e",
    "size_orig": 288,
    "status": "exact",
-   "note": "Odd form: if (A) { both: ... } else if (B) goto both; the block behind the first test (OLD_D20C removed).",
+   "note": "The body of the first two tests written twice (popt merges it).",
    "symptoms": [
     "S-POPT-MOVE",
     "S-IF-LAYOUT",
-    "S-ODD-FORM",
     "S-COMP-SWITCH"
    ]
   },

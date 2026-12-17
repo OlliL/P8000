@@ -880,11 +880,10 @@
    "orig": "0x6196",
    "size_orig": 686,
    "status": "exact",
-   "note": "Odd form: the switch tail and the search loop in the physical order of the original, by goto; the candidate code stands inside the last test of the operator class, so that no jump stands in front of its label. Found with a trace of popt (OLDCC_LOG 2026-11-03).",
+   "note": "The for loop of the PCC. In front of it a switch with the cases LTYPE, UTYPE, BITYPE in this order and the test !asgop first: other orders give other code (144 forms tried, the bytes of 12 are equal).",
    "symptoms": [
     "S-POPT-MOVE",
-    "S-SWITCH",
-    "S-ODD-FORM"
+    "S-SWITCH"
    ],
    "deviations": [
     {
@@ -1008,11 +1007,10 @@
    "file": "allo3.c",
    "orig": "0x6d5a",
    "size_orig": 286,
-   "note": "Odd form: the found code inside the first loop, the second loop tests at the top with a return inside.",
+   "note": "The second loop tests at the top with a return inside, the first one in its head.",
    "status": "exact",
    "symptoms": [
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM"
+    "S-LOOP-LAYOUT"
    ],
    "deviations": [
     {
@@ -1154,10 +1152,9 @@
    "orig": "0x7916",
    "size_orig": 762,
    "status": "exact",
-   "note": "Odd form: the split loop stands inside the first loop and is reached by goto from behind it; the code that links the new node stands in the last case and case 1 and 6 reach it by goto; roverlap(1, reg) without a third argument (quirk table).",
+   "note": "roverlap(1, reg) without a third argument (quirk table).",
    "symptoms": [
     "S-SWITCH",
-    "S-ODD-FORM",
     "S-QUIRK"
    ]
   },
@@ -1165,11 +1162,7 @@
    "file": "regallo3.c",
    "orig": "0x7c10",
    "size_orig": 832,
-   "status": "exact",
-   "note": "Odd form: as regjam the split loop inside the free list loop, reached by goto; the found and return code inside the loop of the register variables, in front of its test. The source form is what gives the bytes, not proved to be what the authors wrote.",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "status": "exact"
   },
   "rsreturn": {
    "file": "regallo3.c",
@@ -1219,10 +1212,7 @@
    "orig": "0x83ec",
    "size_orig": 142,
    "status": "exact",
-   "note": "Odd form: the step of the first search in front of its loop, by goto.",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "The next mark by goto next out of the inner loop."
   },
   "rsrelease": {
    "file": "regallo3.c",
@@ -1692,7 +1682,7 @@
    "orig": "0x9fdc",
    "size_orig": 94,
    "status": "exact",
-   "note": "Odd form: if (s == 0) ; for the lone cp r1,#0, the found code in front of its test, by goto.",
+   "note": "Odd form: if (s == 0) ; for the lone cp r1,#0.",
    "symptoms": [
     "S-EXPR-BIT",
     "S-ODD-FORM"

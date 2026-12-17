@@ -1399,50 +1399,49 @@ argregs( p ) register NODE *p; { /* the stack words of the arguments p of a call
 	n = argsize( p );
 #ifdef OLD_D22
 	if( afull || aregs < 2 ){	/* the old compiler: a double argument in rq4 when it fits */
-	full:
 		afull = 1;
 		return( n*2 );
 		}
 #else
 	if( ( (p->in.type == FLOAT || p->in.type == DOUBLE) && afregs < 16 ) || afull ){
-	full:
 		afull = 1;
 		return( n*2 );
 		}
-	if( p->in.type != FLOAT && p->in.type != DOUBLE && aregs < 2 ) goto full;
+	if( p->in.type != FLOAT && p->in.type != DOUBLE && aregs < 2 ){
+		afull = 1;
+		return( n*2 );
+		}
 	if( p->in.type == FLOAT || p->in.type == DOUBLE ){
 		--afregs;
-		goto ret0;
+		return( 0 );
 		}
 #endif
-	goto sw;
-
-nofit:
-	aregs = 1;
-	goto full;
-
-two:
-	if( --aregs & 1 ) --aregs;
-	if( aregs < 2 ) goto nofit;
-one:
-	--aregs;
-ret0:
-	return( 0 );
-
-sw:
 	switch( n ){
 
-	case 1:
-		goto one;
-
 	case 2:
-		goto two;
-		}
-	if( n == 4 && aregs == 7 ){
+		if( --aregs & 1 ) --aregs;
+		if( aregs < 2 ){
+			aregs = 1;
+			afull = 1;
+			return( n*2 );
+			}
+	case 1:
+		--aregs;
+		break;
+	case 4:
+		if( aregs != 7 ){
+			aregs = 1;
+			afull = 1;
+			return( n*2 );
+			}
 		aregs -= 4;
-		goto ret0;
+		break;
+	default:
+		aregs = 1;
+		afull = 1;
+		return( n*2 );
 		}
-	goto nofit;
+	return( 0 );
 	}
 
 NODE *

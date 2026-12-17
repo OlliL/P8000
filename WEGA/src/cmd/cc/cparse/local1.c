@@ -76,7 +76,6 @@ clocal(p) NODE *p; {
 	case EQ:
 	case NE:
 		if( l->in.type == DOUBLE || l->in.type == FLOAT || r->in.type == DOUBLE || r->in.type == FLOAT ){
-		flt:
 			p->in.op += FEQ-EQ;
 			}
 		break;
@@ -85,8 +84,8 @@ clocal(p) NODE *p; {
 	case LE:
 	case GT:
 	case GE:
-		if( l->in.type == DOUBLE || l->in.type == FLOAT || r->in.type == DOUBLE || r->in.type == FLOAT ) goto flt;
-		if( ISPTR(l->in.type) || ISPTR(r->in.type) ) p->in.op += ULE-LE;
+		if( l->in.type == DOUBLE || l->in.type == FLOAT || r->in.type == DOUBLE || r->in.type == FLOAT ) p->in.op += FEQ-EQ;
+		else if( ISPTR(l->in.type) || ISPTR(r->in.type) ) p->in.op += ULE-LE;
 		break;
 
 	case PCONV:
@@ -106,7 +105,6 @@ clocal(p) NODE *p; {
 #else
 		if( l->in.op == ICON ) l->tn.lval &= 0x7f00ffffL;
 #endif
-	paint:
 		l->in.type = p->in.type;
 		l->fn.cdim = p->fn.cdim;
 		l->fn.csiz = p->fn.csiz;
@@ -118,7 +116,12 @@ clocal(p) NODE *p; {
 			p->in.op = o = SCONV;
 			break;
 			}
-		goto paint;
+		l->in.type = p->in.type;
+		l->fn.cdim = p->fn.cdim;
+		l->fn.csiz = p->fn.csiz;
+		p->in.op = FREE;
+		p = l;
+		return( p );
 #endif
 
 	case SCONV:
@@ -175,24 +178,18 @@ clocal(p) NODE *p; {
 				l->tn.lval = (int) val;
 				break;
 				}
-		settype:
 			l->in.type = ml;
 			}
-		else if( l->in.op == MUL && szty( ml ) - szty( m ) == 1 ) goto settype;	/* the product is long */
+		else if( l->in.op == MUL && szty( ml ) - szty( m ) == 1 ) l->in.type = ml;	/* the product is long */
 		else if( tbytes( ml ) != tbytes( m ) ) break;
 #ifdef SEG
 		else if( ISPTR(ml) ) break;
 #endif
-#ifdef SEG
-		if( tbytes( ml ) == tbytes( m ) ) goto paint;
-#else
 		if( tbytes( ml ) == tbytes( m ) ){
-		paint:
 			l->in.type = p->in.type;
 			l->fn.cdim = p->fn.cdim;
 			l->fn.csiz = p->fn.csiz;
 			}
-#endif
 		p->in.op = FREE;
 		p = l;
 		return( p );

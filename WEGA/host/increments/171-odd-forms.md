@@ -212,7 +212,9 @@ function).
      - [x] The libraries (2026-12-17): 13 functions plain (3 of libc, 10 of libcisam), the compilers unchanged; libcisam freerec keeps its goto, ldlong `l = l`.
      - [x] The kernel (2026-12-17): exece, getxfile, wakeup and debug plain; the goto of canon and mkseg and three unused locals stay.
      - [x] popt (2026-12-17): rmove as one switch without 17 labels of a dispatch, usesreg and regof plainer; four labels stay.
-     - [ ] Last codgen, cparse; then the matrix of all versions and a full checkall.
+     - [x] codgen, cparse (2026-12-17): match, getreg, regjam, freereg, symreg, rsmatch and argregs, clocal, oalloc plain; argscan, reclaim, getpreg and the MINUS loop of optim keep their gotos.
+       The forms were searched by script, hundreds in a minute: the order of the cases, the side of each test, ends written out or shared.
+     - [ ] The matrix of all versions, a full checkall.
      - Compare .s files with the targets of the jumps; the finished program decides.
    - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
    - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.

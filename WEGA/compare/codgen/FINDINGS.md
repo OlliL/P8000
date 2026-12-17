@@ -43,22 +43,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | argscan | 0x5a4c | Odd form: the switch with only case 4 in place, cases 1 and 2 and default in front of it by goto; --argreg & 1; default has its own copy that popt merges. |
 | argplace | 0x5d2c | cnt is reached by ++cnt[x]: the postfix form computes the address twice. for loops with nargs++ as their step. |
 | tshape | 0x5e92 | Case FLD stands before STAR in the source, the order of the bodies in the original. |
-| match | 0x6196 | Odd form: the switch tail and the search loop in the physical order of the original, by goto; the candidate code stands inside the last test of the operator class, so that no jump stands in front of its label. Found with a trace of popt (OLDCC_LOG 2026-11-03). |
+| match | 0x6196 | The for loop of the PCC. In front of it a switch with the cases LTYPE, UTYPE, BITYPE in this order and the test !asgop first: other orders give other code (144 forms tried, the bytes of 12 are equal). |
 | freeparm | 0x6792 | Exact with OLD_D3L: a word cast of a global long is not taken from the register that holds the long. One witness, on the owner's word. |
 | allo | 0x67e8 | The words of a temporary for parameters: a float takes 4 (PARMWORDS), of a temporary 2 (TEMPWORDS). |
 | rclass | 0x6bf4 | Exact: OLD_D3J restores parameters also at a label with several jumps. |
 | allocreg | 0x6c4e | Form: if / else if / else, no goto. |
-| freereg | 0x6d5a | Odd form: the found code inside the first loop, the second loop tests at the top with a return inside. |
+| freereg | 0x6d5a | The second loop tests at the top with a return inside, the first one in its head. |
 | usable | 0x6e78 | (rv >> 8) - 1 + 1 keeps add r2,#0: cparse folds it to x + 0 and the optim of codgen v0p does not take a zero away (OLD_D23). |
 | reclaim | 0x7058 | Odd form: done in front of the code for a register result, reached by goto from behind it. |
 | newnode | 0x75e0 | m->reg = n->reg = n->reg * 2 in case 2 and 6: the tail is merged behind the first load, as in the original. |
 | rsinsert | 0x7650 | Exact with OLD_D3J forgetting all jump records at a label no jump has named (d3klabel); one witness, taken on the owner's word. No else return: with another mode a and b are not set (quirk table). |
-| regjam | 0x7916 | Odd form: the split loop stands inside the first loop and is reached by goto from behind it; the code that links the new node stands in the last case and case 1 and 6 reach it by goto; roverlap(1, reg) without a third argument (quirk table). |
-| getreg | 0x7c10 | Odd form: as regjam the split loop inside the free list loop, reached by goto; the found and return code inside the loop of the register variables, in front of its test. The source form is what gives the bytes, not proved to be what the authors wrote. |
+| regjam | 0x7916 | roverlap(1, reg) without a third argument (quirk table). |
 | rsreturn | 0x7f50 | Odd form: if (rspool) n->next = rspool; n->next is 0 from before. The whole rest of the function stands inside the search loop. |
 | rsfreeall | 0x815e | Form: case 1 ends with goto ret into case 3, case 2 falls through, no default. |
 | rsmerge | 0x81fe | The chars gone1, gone2, drop1, drop2 on the frame; while loops, a for gives another target for continue; q = rsexcl = p->next in a chain. |
-| rsmatch | 0x83ec | Odd form: the step of the first search in front of its loop, by goto. |
+| rsmatch | 0x83ec | The next mark by goto next out of the inner loop. |
 | syserr | 0x854c | Dead code: no caller; name guessed; pulls perror and errlst into the program. |
 | tcopy | 0x8a24 | Quirk: the second rbusy has two arguments (quirk table). |
 | endline | 0x8c22 | The pointer assigned inside the first test: if (*(cp = &ftitle[n - 1]) == '"'). |
@@ -67,7 +66,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | tmpcleanup | 0x9308 | The loop test and the end of the table in one for condition; the inner for tests off < 0 with the body inside. |
 | mapregs | 0x9512 | Odd form: (sflags >> 2 & 1) == 0 written with the comparison: without it the compiler takes bit, the original has and and test. |
 | nxwork | 0x98e4 | Odd form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror). |
-| symreg | 0x9fdc | Odd form: if (s == 0) ; for the lone cp r1,#0, the found code in front of its test, by goto. |
+| symreg | 0x9fdc | Odd form: if (s == 0) ; for the lone cp r1,#0. |
 | regforsym | 0xa03a | symreg with its third argument also for the frame pointer symbols. |
 | fcmd | 0xa1ba | As scmd. |
 | scmd | 0xa4aa | The argument -n is taken from the frame (OLD_D3AW). |

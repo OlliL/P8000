@@ -880,20 +880,16 @@ symreg(s, off, type)
 	f2 = fpsym2;
 	for (n = rsuse; n; n = n->next) {
 		if (s == f1 || s == f2) {
-			if (n->off == off)
-				goto found;
-			continue;
+			if (n->off == off) {
+				n->busy = 1;
+				return n->reg;
+			}
+		} else if (s == n->sym) {
+			if (s == 0)
+				;
+			n->busy = 1;
+			return n->reg;
 		}
-		goto chk;
-	hit:
-		if (s == 0)
-			;
-	found:
-		n->busy = 1;
-		return n->reg;
-	chk:
-		if (s == n->sym)
-			goto hit;
 	}
 	return -1;
 }

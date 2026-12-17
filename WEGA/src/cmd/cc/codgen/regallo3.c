@@ -396,20 +396,23 @@ regjam(cls, reg, flag, sym)
 	register struct rs *prev;
 
 	for (prev = n = rsuse; n; prev = n, n = n->next) {
-		if (cls == n->cls) {
-			if ((reg == -1 || reg == n->reg) && n->busy <= 0) {
-				n->sym = sym;
-				n->off = sym ? sym->soffset : 0;
+		if (cls != n->cls)
+			continue;
+		if ((reg == -1 || reg == n->reg) && n->busy <= 0) {
+			n->sym = sym;
+			n->off = sym ? sym->soffset : 0;
 #ifdef OLD_D2FA
-		n->flags &= ~RSASG;	/* (not named by an assignment) */
+			n->flags &= ~RSASG;	/* (not named by an assignment) */
 #endif
-				n->flags &= ~RSCONST;
-				n->kind = RKVAR;
-				n->busy = 1;
-				goto ret;
-			}
-			goto chk;
-		split: {
+			n->flags &= ~RSCONST;
+			n->kind = RKVAR;
+			n->busy = 1;
+			return n->reg;
+		}
+		if (reg == n->reg && n->busy > 0)
+			goto fail;
+	}
+	if (cls == RCBYTE || cls == RCWORD || cls == RCVWORD) {
 		struct rs *w;
 
 		for (prev = n = rsuse; n; prev = n, n = n->next) {
@@ -438,18 +441,28 @@ regjam(cls, reg, flag, sym)
 				} else if (n->cls != RCWORD)
 					cerror("regjam: illegal type");
 				w = newnode(n, RCBYTE);
-				if (reg == w->reg)
-					goto swap;
-				goto link;
+				if (reg == w->reg) {
+					n->reg--;
+					w->reg++;
+				}
+				w->next = rsfree;
+				rsfree = w;
+				rsinsert(w, 1);
+				break;
 			case RCVWORD:
 				if (n->cls != RCVPAIR)
 					continue;
 				if (reg != -1 && !roverlap(cls, reg, n))
 					continue;
 				w = newnode(n, RCVWORD);
-				if (reg != -1 && reg == w->reg)
-					goto swap;
-				goto link;
+				if (reg != -1 && reg == w->reg) {
+					n->reg--;
+					w->reg++;
+				}
+				w->next = rsfree;
+				rsfree = w;
+				rsinsert(w, 1);
+				break;
 			case RCWORD:
 				if (n->cls != RCPAIR)
 					continue;
@@ -457,11 +470,9 @@ regjam(cls, reg, flag, sym)
 					continue;
 				w = newnode(n, RCWORD);
 				if (reg != -1 && reg == w->reg) {
-				swap:
 					n->reg--;
 					w->reg++;
 				}
-			link:
 				w->next = rsfree;
 				rsfree = w;
 				rsinsert(w, 1);
@@ -474,23 +485,13 @@ regjam(cls, reg, flag, sym)
 			n->sym = sym;
 			n->off = sym ? sym->soffset : 0;
 #ifdef OLD_D2FA
-		n->flags &= ~RSASG;	/* (not named by an assignment) */
+			n->flags &= ~RSASG;	/* (not named by an assignment) */
 #endif
 			n->flags &= ~RSCONST;
 			n->kind = RKVAR;
-		ret:
 			return n->reg;
 		}
-			}
-			goto more;
-		chk:
-			if (reg == n->reg && n->busy > 0)
-				goto fail;
-		}
 	}
-	if (cls == RCBYTE || cls == RCWORD || cls == RCVWORD)
-		goto split;
-more:
 	if (cls == RCPAIR || cls == RCVPAIR) {
 		/* free the smaller registers that lie inside the wanted long register */
 		int found, t;
@@ -619,24 +620,22 @@ getreg(cls, reg, flag, sym)
 				continue;
 			if (sym == n->sym && cls == n->cls) {
 				n->busy++;
-				goto ret;
+				return n->reg;
 			}
-			goto chk;
-		blk:
-			n->flags &= ~RSCONST;
-			n->sym = sym;
-			n->off = sym ? sym->soffset : 0;
-#ifdef OLD_D2FA
-		n->flags &= ~RSASG;	/* (not named by an assignment) */
+			if (n->busy <= 0) {
+#if defined(OLD_D2L) || defined(OLD_D2P)
+			blk:
 #endif
-			n->kind = RKVAR;
-		found:
-			n->busy = 1;
-		ret:
-			return n->reg;
-		chk:
-			if (n->busy <= 0)
-				goto blk;
+				n->flags &= ~RSCONST;
+				n->sym = sym;
+				n->off = sym ? sym->soffset : 0;
+#ifdef OLD_D2FA
+				n->flags &= ~RSASG;	/* (not named by an assignment) */
+#endif
+				n->kind = RKVAR;
+				n->busy = 1;
+				return n->reg;
+			}
 			cerror("bad getreg for register variable");
 		}
 	}
@@ -647,7 +646,8 @@ getreg(cls, reg, flag, sym)
 			continue;
 		if ((sym == fpsym1 || sym == fpsym2) && n->off != sym->soffset)
 			continue;
-		goto found;
+		n->busy = 1;
+		return n->reg;
 	}
 #ifdef OLD_D2L
 	if (cls == RCFLOAT && reg == -1) {	/* v0: an idle float register that holds a name is free when its number is lower (vc: gopt constfold) */
@@ -767,8 +767,7 @@ getreg(cls, reg, flag, sym)
 		}
 	}
 #endif
-	prev = n = rsfree;
-	for (; n; prev = n, n = n->next) {	/* a free node of the class */
+	for (prev = n = rsfree; n; prev = n, n = n->next) {	/* a free node of the class */
 		if (cls < n->cls)
 			break;
 		if (cls != n->cls)
@@ -808,8 +807,11 @@ getreg(cls, reg, flag, sym)
 			rsfree = n->next;
 		else
 			prev->next = n->next;
-		goto nxt;
-	split:					/* split a larger node */
+		rsuse->next = w;
+		n->busy = 1;
+		return n->reg;
+	}
+	if (cls == RCBYTE || cls == RCWORD || cls == RCVWORD) {	/* split a larger node */
 		for (prev = n = rsfree; n; prev = n, n = n->next) {
 			if (!(n->cls <= RCPAIR || (n->cls == RCVPAIR && cls == RCVWORD)))
 				continue;
@@ -841,18 +843,26 @@ getreg(cls, reg, flag, sym)
 				} else if (n->cls != RCWORD)
 					continue;
 				w = newnode(n, RCBYTE);
-				if (reg != -1 && reg != w->reg)
-					goto swap;
-				goto link;
+				if (reg != -1 && reg != w->reg) {
+					n->reg--;
+					w->reg++;
+				}
+				rsinsert(n, 1);
+				n = w;
+				break;
 			case RCVWORD:
 				if (n->cls != RCVPAIR)
 					continue;
 				if (reg != -1 && !roverlap(cls, reg, n))
 					continue;
 				w = newnode(n, RCVWORD);
-				if (reg != -1 && reg != w->reg)
-					goto swap;
-				goto link;
+				if (reg != -1 && reg != w->reg) {
+					n->reg--;
+					w->reg++;
+				}
+				rsinsert(n, 1);
+				n = w;
+				break;
 			case RCWORD:
 				if (n->cls != RCPAIR)
 					continue;
@@ -871,11 +881,9 @@ getreg(cls, reg, flag, sym)
 #endif
 				w = newnode(n, RCWORD);
 				if (reg != -1 && reg != w->reg) {
-				swap:
 					n->reg--;
 					w->reg++;
 				}
-			link:
 				rsinsert(n, 1);
 				n = w;
 				break;
@@ -887,20 +895,16 @@ getreg(cls, reg, flag, sym)
 			n->sym = sym;
 			n->off = sym ? sym->soffset : 0;
 #ifdef OLD_D2FA
-		n->flags &= ~RSASG;	/* (not named by an assignment) */
+			n->flags &= ~RSASG;	/* (not named by an assignment) */
 #endif
 			n->kind = RKVAR;
 			w = rsuse;
 			rsuse = n;
-		nxt:
 			rsuse->next = w;
-			goto found;
+			n->busy = 1;
+			return n->reg;
 		}
-		goto fail;
 	}
-	if (cls == RCBYTE || cls == RCWORD || cls == RCVWORD)
-		goto split;
-fail:
 #ifdef OLD_D2PO
 	/* OLD_D2PO, the parameter words: no pair free: an idle odd word that holds a parameter and whose even half is free is given back
 	   when that pair weighs less than the idle pair regjam would take (setlbit: rr4 from r4 and the parameter i in r5,
@@ -1225,20 +1229,14 @@ rsmatch()
 	register int i;
 	register int j;
 
-	if (rsflag2 > 0)
-		goto st;
-	return 0;
-nx:
-	j++;
-	goto tst;
-st:
+	if (rsflag2 <= 0)
+		return 0;
 	for (i = rsflag2; i > 0; i--) {
-		j = 0;
-	tst:
-		if (j >= rsdepth)
-			return 0;
-		if (rsstk[j].mark != rstab1[i - 1])
-			goto nx;
+		for (j = 0; j < rsdepth; j++)
+			if (rsstk[j].mark == rstab1[i - 1])
+				goto next;
+		return 0;
+	next:	;
 	}
 	for (i = rsflag2; i > 0; i--)
 		for (j = 0; j < rsdepth; j++)

@@ -221,23 +221,6 @@ match(p, cookie)
 
 	rcount();
 	switch optype(p->in.op) {
-	case BITYPE:
-		if (p->in.left->in.op == NAME && optype(p->in.right->in.op) == LTYPE) {
-			if asgop(p->in.op)
-				goto asg;
-			fixname(p->in.left);
-		}
-		goto rgt;
-	elsq:
-		q = opptr[p->in.op];
-		goto top;
-	fxl:
-		fixname(p->in.left);
-	cont:
-		if (cookie != FORREW)
-			goto elsq;
-		q = rwdefault;
-		goto top;
 	case LTYPE:
 #if defined(OLD_D2C) && defined(OLD_D3K) && !defined(OLD_D3KC)
 		/* v0: a parameter already in the register the value is wanted in, under an indirection (ldb rl7,@r7): taken as it is */
@@ -251,7 +234,7 @@ match(p, cookie)
 		}
 #endif
 		if (p->in.op != NAME)
-			goto cont;
+			break;
 #ifdef OLD_D2FA
 		d2faltype = 1;	/* only a name matched alone (an address, a value) is found by its frame place, not an operand */
 		fixname(p);
@@ -278,14 +261,18 @@ match(p, cookie)
 			return MDONE;
 		}
 #endif
-		goto cont;
+		break;
 	case UTYPE:
 		if (p->in.left->in.op == NAME)
-			goto fxl;
-		if (p->in.left->in.op == SCONV && p->in.left->in.left->in.op == NAME)
+			fixname(p->in.left);
+		else if (p->in.left->in.op == SCONV && p->in.left->in.left->in.op == NAME)
 			fixname(p->in.left->in.left);
-		goto cont;
-	asg:		/* an assignment: the target must stay in memory */
+		break;
+	case BITYPE:
+		if (p->in.left->in.op == NAME && optype(p->in.right->in.op) == LTYPE) {
+			if (!asgop(p->in.op))
+				fixname(p->in.left);
+			else {
 		t = (int)p->in.left;
 #ifdef OLD_D75
 		symuseoff = ((NODE *)t)->in.op == NAME ? ((NODE *)t)->tn.lval : -1L;
@@ -303,7 +290,8 @@ match(p, cookie)
 		symuseoff = -1L;
 #endif
 		oregfix((NODE *)t);
-	rgt:
+			}
+		}
 		if (p->in.right->in.op == NAME) {
 			if ((p->in.type == LONG || p->in.type == ULONG) && ((dope[p->in.op] & MULFLG) || (dope[p->in.op] & DIVFLG))) {
 				register int rv;
@@ -312,7 +300,7 @@ match(p, cookie)
 				/* mult and div use r4..r7: a right operand in r6 (or r4 for div) goes to memory */
 				if (rv == R6 || ((dope[p->in.op] & DIVFLG) && rv == R4)) {
 					oregfix(p->in.right);
-					goto cont;
+					break;
 				}
 			}
 #ifdef OLD_D3AW
@@ -324,52 +312,41 @@ match(p, cookie)
 			if (optype(p->in.left->in.op) == LTYPE || p->in.left->in.op == FLD)
 				fixname(p->in.right);
 		}
-		goto cont;
+		break;
 	}
-	goto cont;
-aa:
-	if (q->op == p->in.op)
-		goto cand;
-	goto next;
-zz:
-	if (p->in.op == NAME)
-		goto cand;
-	if (p->in.op == ICON)
-		goto cand;
-	if (p->in.op == OREG)
-		goto cand;
-	if (shltype(p->in.op, p))
-		goto cand;
-next:
-	++q;
-top:
-	if (q->op == FREE)
-		goto nom;
-	if (q->op < OPSIMP)
-		goto aa;
-	{
-		register int opmtemp;
+	if (cookie == FORREW)
+		q = rwdefault;
+	else
+		q = opptr[p->in.op];
+	for (; q->op != FREE; ++q) {
+		if (q->op < OPSIMP) {
+			if (q->op != p->in.op)
+				continue;
+		} else {
+			register int opmtemp;
 
-		if ((opmtemp = opclass[q->op - OPSIMP]) & SPFLG)
-			goto zz;
-		if ((dope[p->in.op] & (opmtemp | ASGFLG)) == opmtemp) {
-cand:
+			if ((opmtemp = opclass[q->op - OPSIMP]) & SPFLG) {
+				if (p->in.op != NAME && p->in.op != ICON && p->in.op != OREG && !shltype(p->in.op, p))
+					continue;
+			} else if ((dope[p->in.op] & (opmtemp | ASGFLG)) != opmtemp)
+				continue;
+		}
 		if (!(q->visit & cookie))
-			goto next;
+			continue;
 		l = r = getlr(p, 'L');
 #if defined(OLD_D3K) && !defined(OLD_D3KC)
 		d3kplus = p->in.op == PLUS || p->in.op == MINUS;
 		if (!tshape(r, q->lshape)) {
 			d3kplus = 0;
-			goto next;
+			continue;
 		}
 		d3kplus = 0;
 #else
 		if (!tshape(r, q->lshape))
-			goto next;
+			continue;
 #endif
 		if (!ttype(r->in.type, q->ltype))
-			goto next;
+			continue;
 #ifdef OLD_D10
 		/* the old codgen v0 shifts a long by a constant through a register (ld A1,#n; sdal): no OIZB AL,#n */
 		if (q->lshape == (SAREG|STAREG) && q->rshape == SCON && q->op == ASG OPSHFT && (r->in.type == LONG || l->in.type == ULONG) &&
@@ -381,20 +358,20 @@ cand:
 			   of a register variable go through a register (gopt lpow2, ispow2) */
 #endif
 		    )
-			goto next;
+			continue;
 #endif
 		r = getlr(p, 'R');
 		if (!tshape(r, q->rshape))
-			goto next;
+			continue;
 		if (!ttype(r->in.type, q->rtype))
-			goto next;
+			continue;
 #ifdef OLD_D16A
 		/* v0p: a frame slot incremented by a constant whose value may go to a temporary is loaded, incremented in
 		   the register and stored (ld A1,AL; Zi A1,AR; ld AL,A1), not incremented in memory */
 		if (p->in.op == ASG PLUS && (cookie & INTEMP) && l->in.op == OREG && l->tn.rval == FP &&
 		    r->in.op == ICON && r->in.sname == 0) {
 			if (q->rshape == SSCON)
-				goto next;
+				continue;
 			if (q->needs == 1 && q->rewrite == 0x804 && allo(p, q)) {
 				expand(p, cookie, "\tldZB\tA1,AL\n\tZi\tA1,AR\n\tldZB\tAL,A1\n");
 				reclaim(p, q->rewrite, cookie);
@@ -404,14 +381,14 @@ cand:
 #endif
 		if (q->ltype == TSAME || q->rtype == TSAME) {		/* both operands of the same type */
 			if (r->in.type != l->in.type)
-				goto next;
+				continue;
 		} else if (q->ltype == TFIT || q->rtype == TFIT) {	/* of the same size */
 			t = bsize(l->in.type);
 			if (bsize(r->in.type) != t)
-				goto next;
+				continue;
 		}
 		if ((p->in.type == FLOAT || p->in.type == DOUBLE) && q->ltype == TFIT && q->rtype == TFIT)
-			goto next;
+			continue;
 		if (q->needs & REWRITE)
 			return q->rewrite;
 #ifdef OLD_D2FA
@@ -428,7 +405,7 @@ cand:
 		}
 #endif
 		if (!allo(p, q))
-			goto next;
+			continue;
 #ifdef OLD_D2A
 		t = p->in.op;
 #endif
@@ -491,10 +468,7 @@ cand:
 		}
 #endif
 		return MDONE;
-		}
-		goto next;
 	}
-nom:
 	return NOMATCH;
 }
 
