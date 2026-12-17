@@ -134,25 +134,24 @@ int nreg;
 			base = 16;
 			goto uns;
 		case 'O':
-		lo:
 			base = 8;
 			goto lng;
 		case 'X':
-		lx:
 			base = 16;
+			goto lng;
+		case 'D':
+			base = 10;
 			goto lng;
 		case 'l':
 			if (fmtlen == 0)
 				goto fin;
 			fmtlen--;
 			if ((c = *fmt++) == 'o')
-				goto lo;
-			if (c == 'x')
-				goto lx;
-			if (c == 'd') {
-		case 'D':
+				base = 8;
+			else if (c == 'x')
+				base = 16;
+			else if (c == 'd')
 				base = 10;
-			}
 		lng:
 			if (nreg < 5)
 				_align(&nreg, &ap, stkap);
@@ -170,12 +169,6 @@ int nreg;
 			str = buf;
 			len = _cnvt(str, base, val.l);
 			break;
-		zpad:
-			if (len + 1 < width)
-				pad = width - len - 1;
-			else
-				pad = 0;
-			goto out;
 		case 's':
 			fill = ' ';
 			dot = 0;
@@ -200,13 +193,17 @@ int nreg;
 	fin:
 		if (prec && conv == 's' && len > prec)
 			len = prec;
-		if (dot)
-			goto zpad;
-		if (len < width)
-			pad = width - len;
-		else
-			pad = 0;
-	out:
+		if (dot) {
+			if (len + 1 < width)
+				pad = width - len - 1;
+			else
+				pad = 0;
+		} else {
+			if (len < width)
+				pad = width - len;
+			else
+				pad = 0;
+		}
 		if (!left)
 			while (pad--)
 				putchar(fill);

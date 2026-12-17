@@ -15,6 +15,7 @@ The first two lines are nearly always ours, the others can be the authors'. It f
 """
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -158,6 +159,10 @@ def main():
     find, bases, genuine = R.findings(), json.load(open(R.BASES)), R.basetry_genuine()
     idx = B.load()
     out, tot = [], 0
+    files = subprocess.run(['git', 'ls-files', 'src'], cwd=paths.REPO, capture_output=True, text=True, check=True).stdout.split()
+    for f in files:                     # the sources bases.json does not name have no base (gopt, cas, plz, cc.c)
+        if f.endswith(('.c', '.y')) or re.search(r'/mip/\w+\.2\.\d$', f):
+            bases.setdefault(f, {})
     for f, b in sorted(bases.items()):
         p = os.path.join(paths.REPO, f)
         if f.startswith('src/lib/old') or genuine.match(f) or not os.path.exists(p) or pre and not any(f.startswith(a) for a in pre):

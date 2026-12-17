@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x002a | 2.11BSD uusend main (RECOVER) with the changes of WEGA: the usage with -fname, a directory as source refused (exit 6), uux without -gn -z, the default directory test appends to dnbuf, makedir and chmod 0777 apart; count initialised in its declaration. |
-| makedir | 0x057a | odd form: the default case first in the switch, a return behind exit(1) in the child; no mode argument (main calls chmod). |
+| makedir | 0x057a | the default case first in the switch, a return behind exit(1) in the child; no mode argument (main calls chmod). |
 
 ## Differences from the base
 

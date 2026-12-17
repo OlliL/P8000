@@ -18,12 +18,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | rddata | 0x19ac | Odd form: ok is set and never read; if/else for constants written to the frame. |
 | readsyms | 0x1b64 | One unused word in the frame. |
 | readtab | 0x1c30 | Left: ld r5,2(r15) for (int)n behind the test of n, ours from r5 (step 6). |
-| readnums | 0x1c6c | Odd form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs. |
+| readnums | 0x1c6c | Form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs. |
 | sortsyms | 0x1ec2 | Exact with rweight { 3, 4, 2, 3, ... } of v0 and OLD_D2G: an idle r0 does not win a tie of weight. |
 | mapnm | 0x20c0 | Exact with rweight { 3, 4, 2, 3, ... } of v0. |
 | eread | 0x2480 | Odd form: op is reused for its type class; if (op == 0x73) erflag = 1 can never hold (quirk table); three unused register variables. |
 | tsuffix | 0x2796 | t is a register variable; the bodies in the order s, d, l, b, popt merges the putchar code. |
-| efcode | 0x28f6 | Odd form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table). |
+| efcode | 0x28f6 | Form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table). |
 | regsave | 0x2b48 | if (tot) around the integer registers only; the float registers are saved also when tot is 0. |
 | regargs | 0x2c0e | Form: if / else if / else as in the SEG branch, no goto. One unused frame word. |
 | zzzcode | 0x2edc | Odd form: if (u == 3 \|\| u == 13) ; in ZT, for a cp of the original without a jump behind it; a register holds a type there (u). |
@@ -31,7 +31,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | shtemp | 0x3e8e | One conditional expression with two logical arms. |
 | conput | 0x3fda | bad oreg goes to the end, it is the first arm of an else if. |
 | upput | 0x40d4 | Form: the ICON case ends with goto ac, the label stands behind a break inside the switch (at any such place). |
-| gencall | 0x4534 | Odd form: long save in the frame also without SEG, unused there. |
+| gencall | 0x4534 | Form: long save in the frame also without SEG, unused there. |
 | cbgen | 0x460e | Odd form: two unused register variables behind the parameters. |
 | special | 0x471a | Exact with cparse OLD_D6D: the base of a direct switch stays a long (bcon cuts it to int otherwise), sub r2,#32769. One witness, on the owner's word. |
 | main | 0x4868 | The forwarder of mainp2 at 0x4868: PCC form, called by the start code. |
@@ -61,18 +61,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | syserr | 0x854c | Dead code: no caller; name guessed; pulls perror and errlst into the program. |
 | tcopy | 0x8a24 | Quirk: the second rbusy has two arguments (quirk table). |
 | endline | 0x8c22 | The pointer assigned inside the first test: if (*(cp = &ftitle[n - 1]) == '"'). |
-| parminit | 0x8c74 | Odd form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval). |
+| parminit | 0x8c74 | Form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval). |
 | fixtemp | 0x918e | tmptab[i].reg = j = getreg(...); i used for the temporary number first. |
 | tmpcleanup | 0x9308 | The loop test and the end of the table in one for condition; the inner for tests off < 0 with the body inside. |
 | mapregs | 0x9512 | Odd form: (sflags >> 2 & 1) == 0 written with the comparison: without it the compiler takes bit, the original has and and test. |
-| nxwork | 0x98e4 | Odd form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror). |
+| nxwork | 0x98e4 | Form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror). |
 | symreg | 0x9fdc | Odd form: if (s == 0) ; for the lone cp r1,#0. |
 | regforsym | 0xa03a | symreg with its third argument also for the frame pointer symbols. |
 | fcmd | 0xa1ba | As scmd. |
 | scmd | 0xa4aa | The argument -n is taken from the frame (OLD_D3AW). |
 | tcmd | 0xa5de | As scmd. |
 | gswitch | 0xa7e0 | Odd form: two register variables and two stack words without any use (the original saves and skips them); the two paths as if (op != 124) { ... return; } and a second if (op == 124), the original tests twice. |
-| clocal | 0xab48 | Odd form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms. |
+| clocal | 0xab48 | Form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms. |
 | buildstar | 0xafe4 | clocal after the switch, also for STAR and UAND; no default. |
 | optim | 0xb178 | Odd forms: the MINUS loop as a goto loop with its test inside the if; if (...) { zapleft: ... } if (...) goto zapleft; the joined and folded trees are tested again. OLD_D20L and OLD_D20C removed. |
 | conval | 0xb774 | The body of ULT stands in front of ULE. |

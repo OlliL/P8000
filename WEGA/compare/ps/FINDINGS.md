@@ -17,13 +17,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | prcom | 0x08da | odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (host/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos). |
 | access | 0x11be | odd: two unused locals (int *word = 0 of Plexus, and a char * whose name is guessed: wp); returns 1 instead of the word read. |
 | within | 0x125e | bug kept: the bounds are declared pos (unsigned) but the callers pass longs (map b1/e1): the callee takes the low word of the lower bound and its high word as the upper bound. |
-| l_lseek | 0x15ce | odd form: -k: return after a good kvseek, the error falls into the lseek part (no else). |
-| przom | 0x179e | odd: the state letters through a local char *stat = "OSWRIZT" declared last. |
+| l_lseek | 0x15ce | -k: return after a good kvseek, the error falls into the lseek part (no else). |
+| przom | 0x179e | the state letters through a local char *stat = "OSWRIZT" declared last. |
 | nothing | 0x192c | dead code, name guessed: an empty function behind przom (a ret). |
 | getmmu | 0x192e | kva.c by sccvk (the compiler of the kernel objects): its MMU table is read once (mmuok). |
 | kvtop | 0x198c | register order seg, attr, off, base (sccvk gives seg r1).; the limit test differs from the MMU (U8010 data sheet 3.1.2, 5.4: offsets 0 .. 256 N + 255, with DIRW 256 N .. 65535): kvtop takes off > (N + 1) << 8 as outside (the offset (N + 1) << 8 passes) and, with DIRW, off < (256 - N) << 8; the emulator's /dev/kmem follows the MMU (host/z8k-emu/drv_mm.c), so a dump and the live kernel can differ at a limit (2026-11-29) |
 | kvseek | 0x1a6c | bug kept: tests getmmu() == -1, but getmmu returns 0 on an error: an unreadable table is not reported here (kvtop then answers -1 for every address, mmuok being 0). |
-| kpseek | 0x1ad2 | odd form: return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame. |
+| kpseek | 0x1ad2 | return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame. |
 
 ## Differences from the base
 

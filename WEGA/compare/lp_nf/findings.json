@@ -48,8 +48,7 @@
    ],
    "note": "setopt: `if (arg[1] != 0) return(0);` in front of the switch block (not `if (arg[1] == 0) { ... }`): the switch value then takes r2 as in the original (`ld r3,r2` of arg first) (2026-12-02).",
    "symptoms": [
-    "S-REG-SCRATCH",
-    "S-ODD-FORM"
+    "S-REG-SCRATCH"
    ]
   },
   "bsopt": {

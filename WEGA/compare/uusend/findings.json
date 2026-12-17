@@ -54,10 +54,9 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd form: the default case first in the switch, a return behind exit(1) in the child; no mode argument (main calls chmod).",
+   "note": "the default case first in the switch, a return behind exit(1) in the child; no mode argument (main calls chmod).",
    "symptoms": [
-    "S-SWITCH",
-    "S-ODD-FORM"
+    "S-SWITCH"
    ],
    "deviations": [
     {

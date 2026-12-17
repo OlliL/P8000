@@ -313,10 +313,7 @@
    "orig": "0x1c6c",
    "size_orig": 162,
    "status": "exact",
-   "note": "Odd form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs.",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "Form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs."
   },
   "readmems": {
    "file": "rdr3.c",
@@ -433,10 +430,9 @@
    "file": "local3.c",
    "orig": "0x28f6",
    "size_orig": 154,
-   "note": "Odd form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table).",
+   "note": "Form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table).",
    "status": "exact",
    "symptoms": [
-    "S-ODD-FORM",
     "S-QUIRK"
    ]
   },
@@ -611,10 +607,7 @@
    "orig": "0x4534",
    "size_orig": 218,
    "status": "exact",
-   "note": "Odd form: long save in the frame also without SEG, unused there.",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "Form: long save in the frame also without SEG, unused there."
   },
   "cbgen": {
    "file": "local3.c",
@@ -1420,10 +1413,7 @@
    "orig": "0x8c74",
    "size_orig": 778,
    "status": "exact",
-   "note": "Odd form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval).",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "Form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval)."
   },
   "structretcode": {
    "file": "wrt3.c",
@@ -1665,10 +1655,9 @@
    "orig": "0x98e4",
    "size_orig": 1784,
    "status": "exact",
-   "note": "Odd form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror).",
+   "note": "Form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror).",
    "symptoms": [
-    "S-SWITCH",
-    "S-ODD-FORM"
+    "S-SWITCH"
    ],
    "deviations": [
     {
@@ -1842,11 +1831,10 @@
    "file": "lcl3.c",
    "orig": "0xab48",
    "size_orig": 902,
-   "note": "Odd form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms.",
+   "note": "Form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms.",
    "status": "exact",
    "symptoms": [
     "S-SWITCH",
-    "S-ODD-FORM",
     "S-QUIRK"
    ]
   },

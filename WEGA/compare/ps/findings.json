@@ -214,10 +214,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd form: -k: return after a good kvseek, the error falls into the lseek part (no else).",
-   "symptoms": [
-    "S-ODD-FORM"
-   ],
+   "note": "-k: return after a good kvseek, the error falls into the lseek part (no else).",
    "deviations": [
     {
      "verdict": "wega",
@@ -262,10 +259,9 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd: the state letters through a local char *stat = \"OSWRIZT\" declared last.",
+   "note": "the state letters through a local char *stat = \"OSWRIZT\" declared last.",
    "symptoms": [
-    "S-FRAME-ORDER",
-    "S-ODD-FORM"
+    "S-FRAME-ORDER"
    ],
    "deviations": [
     {
@@ -334,10 +330,9 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd form: return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame.",
+   "note": "return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame.",
    "symptoms": [
-    "S-FRAME-TEMP",
-    "S-ODD-FORM"
+    "S-FRAME-TEMP"
    ]
   }
  }

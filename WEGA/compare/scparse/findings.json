@@ -810,11 +810,10 @@
    "file": "trees1.c",
    "orig": "0x54f4",
    "size_orig": 214,
-   "note": "Odd form: the bodies in front of the dispatch with goto sw, a switch of two cases, the case of 4 as an if behind it.",
+   "note": "break in the cases 1 and 4, return( 0 ) behind the switch.",
    "status": "exact",
    "symptoms": [
-    "S-SWITCH",
-    "S-ODD-FORM"
+    "S-SWITCH"
    ],
    "deviations": [
     {
@@ -1541,12 +1540,11 @@
    "file": "sym1.c",
    "orig": "0x8cb2",
    "size_orig": 288,
-   "note": "Odd form: if (A) { both: ... } else if (B) goto both; the block behind the first test (OLD_D20C removed).",
+   "note": "The body of the first two tests written twice (popt merges it).",
    "status": "exact",
    "symptoms": [
     "S-POPT-MOVE",
     "S-IF-LAYOUT",
-    "S-ODD-FORM",
     "S-COMP-SWITCH"
    ]
   },

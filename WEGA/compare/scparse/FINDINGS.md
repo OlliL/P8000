@@ -19,13 +19,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | buildtree | 0x3984 | Odd form: case QUEST: { int a1, a2, a3; ... } gives the temporary at 0x12. Unused words at the function level and in the STREF block; these names are guesses. |
 | tymatch | 0x4bc6 | p1 is not used: it stands in Plexus, whose code with it is not here. |
 | opact | 0x4f80 | PLUS falls through into SUBSR, no break. |
-| argregs | 0x54f4 | Odd form: the bodies in front of the dispatch with goto sw, a switch of two cases, the case of 4 as an if behind it. |
+| argregs | 0x54f4 | break in the cases 1 and 4, return( 0 ) behind the switch. |
 | optim | 0x566e | Odd form: the MINUS loop as a goto loop with its test inside the if (no switch of popt needed, OLD_D20L removed); the constant folding a while with a goto into its body; the joined and folded trees are tested again. |
 | efcode | 0x6880 | An unused long behind size (4 frame bytes of the original); the name is a guess. |
 | talloc | 0x7d90 | An unused third local NODE *r (the frame word at 4 of the original). |
 | ncopy | 0x80be | An unused register i (the original saves r12). |
 | tcopy | 0x80e0 | A register r = p->rval as in Plexus, unused afterwards (the original saves r12, r13, r14). |
-| oalloc | 0x8cb2 | Odd form: if (A) { both: ... } else if (B) goto both; the block behind the first test (OLD_D20C removed). |
+| oalloc | 0x8cb2 | The body of the first two tests written twice (popt merges it). |
 | tyreduce | 0x929a | The dimension through a long local (4 frame bytes of the original); the name off is a guess. |
 | lookup | 0x9638 | One unused int between i and n (a frame word of the original); the name j is a guess. |
 

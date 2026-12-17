@@ -139,6 +139,7 @@ easily the sum of some locals.
 | libc symscan | `goto lname`, `goto found` | if and else with two do loops, `break` |
 | libc _fegcvt | gotos one, digits, zeros, tail into blocks | one if chain for `i`, then `if (i <= 0) ... else ...` |
 | libc _doprnt | nonsegmented: the cases O, X, D, U inside the else-if chain of `l` | the cases written out in front, as segmented; popt merges them, one text for both |
+| ex _doprnt | `zpad:` between the cases, `lo`, `lx`, the case D inside an if | the test of `dot` around both widths, the cases O, X, D in front of l, as in the libc |
 | libcisam bfread, isbuild, isopen, allocrec | gotos into an error or allocation block | the block written out at each place (popt merges them) |
 | libcisam btdelitem, lkopenlock, itpress, isaddindex, wrtrecord | loops by goto, `done:` in the loop | while, for with `break`; wrtrecord with one `goto again`, as its neighbour rewrecord |
 | libcisam kposition | `goto bad` into the next if | none needed: iserrno is set |

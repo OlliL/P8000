@@ -192,11 +192,8 @@
    "file": "rdr3.c",
    "orig": "0x1c3a",
    "size_orig": 162,
-   "note": "Odd form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs.",
-   "status": "exact",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "Form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs.",
+   "status": "exact"
   },
   "readmems": {
    "file": "rdr3.c",
@@ -313,10 +310,9 @@
    "file": "local3.c",
    "orig": "0x28d6",
    "size_orig": 154,
-   "note": "Odd form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table).",
+   "note": "Form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table).",
    "status": "exact",
    "symptoms": [
-    "S-ODD-FORM",
     "S-QUIRK"
    ]
   },
@@ -491,11 +487,8 @@
    "file": "local3.c",
    "orig": "0x45ec",
    "size_orig": 296,
-   "note": "Odd form: long save in the frame also without SEG, unused there.",
-   "status": "exact",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "Form: long save in the frame also without SEG, unused there.",
+   "status": "exact"
   },
   "cbgen": {
    "file": "local3.c",
@@ -767,12 +760,11 @@
    "file": "match3.c",
    "orig": "0x6416",
    "size_orig": 686,
-   "note": "Odd form: the switch tail and the search loop in the physical order of the original, by goto; the candidate code stands inside the last test of the operator class, so that no jump stands in front of its label. Found with a trace of popt (OLDCC_LOG 2026-11-03).",
+   "note": "The for loop of the PCC. In front of it a switch with the cases LTYPE, UTYPE, BITYPE in this order and the test !asgop first: other orders give other code (144 forms tried, the bytes of 12 are equal).",
    "status": "exact",
    "symptoms": [
     "S-POPT-MOVE",
-    "S-SWITCH",
-    "S-ODD-FORM"
+    "S-SWITCH"
    ],
    "deviations": [
     {
@@ -896,11 +888,10 @@
    "file": "allo3.c",
    "orig": "0x6ff6",
    "size_orig": 286,
-   "note": "Odd form: the found code inside the first loop, the second loop tests at the top with a return inside.",
+   "note": "The second loop tests at the top with a return inside, the first one in its head.",
    "status": "exact",
    "symptoms": [
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM"
+    "S-LOOP-LAYOUT"
    ],
    "deviations": [
     {
@@ -1041,11 +1032,10 @@
    "file": "regallo3.c",
    "orig": "0x7bee",
    "size_orig": 762,
-   "note": "Odd form: the split loop stands inside the first loop and is reached by goto from behind it; the code that links the new node stands in the last case and case 1 and 6 reach it by goto; roverlap(1, reg) without a third argument (quirk table).",
+   "note": "roverlap(1, reg) without a third argument (quirk table).",
    "status": "exact",
    "symptoms": [
     "S-SWITCH",
-    "S-ODD-FORM",
     "S-QUIRK"
    ]
   },
@@ -1053,11 +1043,7 @@
    "file": "regallo3.c",
    "orig": "0x7ee8",
    "size_orig": 832,
-   "note": "Odd form: as regjam the split loop inside the free list loop, reached by goto; the found and return code inside the loop of the register variables, in front of its test. The source form is what gives the bytes, not proved to be what the authors wrote.",
-   "status": "exact",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "status": "exact"
   },
   "rsreturn": {
    "file": "regallo3.c",
@@ -1106,11 +1092,8 @@
    "file": "regallo3.c",
    "orig": "0x86c4",
    "size_orig": 142,
-   "note": "Odd form: the step of the first search in front of its loop, by goto.",
-   "status": "exact",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "The next mark by goto next out of the inner loop.",
+   "status": "exact"
   },
   "rsrelease": {
    "file": "regallo3.c",
@@ -1317,11 +1300,8 @@
    "file": "wrt3.c",
    "orig": "0x8f58",
    "size_orig": 778,
-   "note": "Odd form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval).",
-   "status": "exact",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
+   "note": "Form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval).",
+   "status": "exact"
   },
   "structretcode": {
    "file": "wrt3.c",
@@ -1562,11 +1542,10 @@
    "file": "regs3.c",
    "orig": "0x9bdc",
    "size_orig": 1784,
-   "note": "Odd form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror).",
+   "note": "Form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror).",
    "status": "exact",
    "symptoms": [
-    "S-SWITCH",
-    "S-ODD-FORM"
+    "S-SWITCH"
    ],
    "deviations": [
     {
@@ -1579,7 +1558,7 @@
    "file": "regs3.c",
    "orig": "0xa2d4",
    "size_orig": 94,
-   "note": "Odd form: if (s == 0) ; for the lone cp r1,#0, the found code in front of its test, by goto.",
+   "note": "Odd form: if (s == 0) ; for the lone cp r1,#0.",
    "status": "exact",
    "symptoms": [
     "S-EXPR-BIT",
@@ -1737,11 +1716,10 @@
    "file": "lcl3.c",
    "orig": "0xaf12",
    "size_orig": 982,
-   "note": "Odd form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms.",
+   "note": "Form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms.",
    "status": "exact",
    "symptoms": [
     "S-SWITCH",
-    "S-ODD-FORM",
     "S-QUIRK"
    ]
   },

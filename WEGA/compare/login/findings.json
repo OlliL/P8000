@@ -36,10 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "odd: if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given.",
-   "symptoms": [
-    "S-ODD-FORM"
-   ],
+   "note": "if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given.",
    "deviations": [
     {
      "verdict": "wega",

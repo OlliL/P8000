@@ -47,8 +47,7 @@
    ],
    "note": "setopt: `if (arg[1] != 0) return(0);` in front of the switch block (not `if (arg[1] == 0) { ... }`): the switch value then takes r2 as in the original (`ld r3,r2` of arg first) (2026-12-02).",
    "symptoms": [
-    "S-REG-SCRATCH",
-    "S-ODD-FORM"
+    "S-REG-SCRATCH"
    ]
   },
   "bsopt": {
@@ -100,8 +99,7 @@
    ],
    "note": "dostty: `if (*p) { ... } else break;` (not `if (*p == 0) break;`): p stays known in r2 for args[i] = p, the index goes to r3/r4 as in the original (2026-12-02).",
    "symptoms": [
-    "S-REG-SCRATCH",
-    "S-ODD-FORM"
+    "S-REG-SCRATCH"
    ]
   },
   "sitefile": {

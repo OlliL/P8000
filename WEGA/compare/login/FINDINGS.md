@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | odd: if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given. |
+| main | 0x0042 | if (pwd->pw_uid == 0) {} is left with an empty body (the CONSOLE test is #undef, the PATH of root gone): the compare stays (cp 4(r2),#0 without a jump). quiet (the - before the name) is not initialised: an auto int, garbage unless - was given. |
 | setenv | 0x0650 | name guessed: puts HOME SHELL PATH LOGNAME TERM (newenv[5][100]) over the entries of the environment of getty (findenv); environ itself is kept. |
 | findenv | 0x06de | name guessed. |
 | envcmp | 0x070c | name guessed: equal up to the =. |

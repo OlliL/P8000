@@ -404,8 +404,7 @@
    "note": "`if (q2 == 0) continue;` in front of the test of the type (as in sld); the register variable r is not used: it saves r14 as the original.",
    "symptoms": [
     "S-REG-SCRATCH",
-    "S-REG-RELOAD",
-    "S-ODD-FORM"
+    "S-REG-RELOAD"
    ]
   },
   "table16_entry": {
