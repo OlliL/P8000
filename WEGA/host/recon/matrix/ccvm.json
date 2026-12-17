@@ -1,5 +1,5 @@
 {
- "commit": "557a95e8",
+ "commit": "50157ccf",
  "defined_not_used": [],
  "modules": {
   "src/cmd/ar.o": {
@@ -666,7 +666,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
+   "sources": "7b041825918a738919569cb09c052430d1ef06df"
   },
   "OLD_D82": {
    "builds": [
@@ -677,7 +677,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
+   "sources": "7b041825918a738919569cb09c052430d1ef06df"
   },
   "OLD_D8L": {
    "builds": [
@@ -688,7 +688,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
+   "sources": "7b041825918a738919569cb09c052430d1ef06df"
   }
  },
  "version": "ccvm"

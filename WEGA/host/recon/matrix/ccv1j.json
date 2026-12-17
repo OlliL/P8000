@@ -1,5 +1,5 @@
 {
- "commit": "557a95e8",
+ "commit": "50157ccf",
  "defined_not_used": [],
  "modules": {
   "src/cmd/acct/acctcms.o": {
@@ -703,7 +703,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
+   "sources": "7b041825918a738919569cb09c052430d1ef06df"
   },
   "OLD_D12": {
    "builds": [
@@ -714,7 +714,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
+   "sources": "7b041825918a738919569cb09c052430d1ef06df"
   },
   "OLD_D14L": {
    "builds": [
@@ -725,7 +725,7 @@
     "src/cmd/cc/codgen/oldcc.h:14"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D14Q": {
    "builds": [
@@ -736,7 +736,7 @@
     "src/cmd/cc/codgen/oldcc.h:12"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D1R": {
    "builds": [
@@ -747,7 +747,7 @@
     "src/cmd/cc/codgen/oldcc.h:18"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D2X": {
    "builds": [
@@ -758,7 +758,7 @@
     "src/cmd/cc/codgen/oldcc.h:11"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D3": {
    "builds": [
@@ -769,7 +769,7 @@
     "src/cmd/cc/codgen/oldcc.h:13"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D62": {
    "builds": [
@@ -780,7 +780,7 @@
     "src/cmd/cc/codgen/oldcc.h:15"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D63": {
    "builds": [
@@ -791,7 +791,7 @@
     "src/cmd/cc/codgen/oldcc.h:19"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D65": {
    "builds": [
@@ -802,7 +802,7 @@
     "src/cmd/cc/codgen/oldcc.h:10"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D69": {
    "builds": [
@@ -813,7 +813,7 @@
     "src/cmd/cc/codgen/oldcc.h:16"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D70": {
    "builds": [
@@ -824,7 +824,7 @@
     "src/cmd/cc/codgen/oldcc.h:20"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D72": {
    "builds": [
@@ -835,7 +835,7 @@
     "src/cmd/cc/codgen/oldcc.h:21"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D73": {
    "builds": [
@@ -846,7 +846,7 @@
     "src/cmd/cc/codgen/oldcc.h:22"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D74": {
    "builds": [
@@ -857,7 +857,7 @@
     "src/cmd/cc/codgen/oldcc.h:23"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D75": {
    "builds": [
@@ -868,7 +868,7 @@
     "src/cmd/cc/codgen/oldcc.h:24"
    ],
    "same_binary": false,
-   "sources": "4edf4f99014c55fa0e5e78dbb1e427008bb15f8f"
+   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
   },
   "OLD_D82": {
    "builds": [
@@ -879,7 +879,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
+   "sources": "7b041825918a738919569cb09c052430d1ef06df"
   },
   "OLD_D8L": {
    "builds": [
@@ -890,7 +890,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "97fb1fc4cc30a62ed3fc5d88c493084d012b6502"
+   "sources": "7b041825918a738919569cb09c052430d1ef06df"
   }
  },
  "version": "ccv1j"
