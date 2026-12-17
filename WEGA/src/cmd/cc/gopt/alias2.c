@@ -490,7 +490,6 @@ checkops(q, mode)
 				prquad(q);
 			}
 			goto fail;
-			goto m1;
 		} else
 			fl.fd = 0;
 	} else {

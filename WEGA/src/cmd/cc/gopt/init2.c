@@ -20,7 +20,6 @@ initopts(argc, argv)
 {
 	register int i;
 	register char *s;
-	register int j;
 	register char *t;
 	char *unused;	/* the frame of the original has four more bytes here */
 	char buf[50];

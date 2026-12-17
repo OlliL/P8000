@@ -1806,7 +1806,7 @@
    "kind": "proven",
    "module": "alias2.c",
    "file": "alias2.c",
-   "note": "the &t arm of the ?: as `if (0) { lft: opnd70c8 = t; goto r1; }` behind the post code, the end `if (found) goto lft; opnd70c8 = s; r1: return 1;`; the mode == 1 test under a label m1 (`} else { m1: if (mode == 1) ... }`) with a dead `goto m1;` behind the goto fail of the mode == 0 branch (mode and q are reloaded from the frame behind it)",
+   "note": "the &t arm of the ?: as `if (0) { lft: opnd70c8 = t; goto r1; }` behind the post code, the end `if (found) goto lft; opnd70c8 = s; r1: return 1;`; the mode == 1 test under a label m1 (`} else { m1: if (mode == 1) ... }`) that no goto names (mode and q are reloaded from the frame behind it; `else if (mode == 1)` is 12 lines apart)",
    "symptoms": [
     "S-REG-RELOAD",
     "S-IF-LAYOUT",
@@ -2546,7 +2546,7 @@
    "kind": "proven",
    "module": "init2.c",
    "file": "init2.c",
-   "note": "name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variables j and t are unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T)",
+   "note": "name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variable t is unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T)",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-FRAME-TEMP",
@@ -3336,14 +3336,13 @@
    "kind": "proven",
    "module": "ebbo2.c",
    "file": "ebbo2.c",
-   "note": "gotos to the copies of the common tails the original keeps and `if (0) { idt: then-block }` in front of the test of identop; QCOPY: an else-if chain with one `continue;` behind it; the inner switch with break/default around the constant fold",
+   "note": "the end of the folding and of the identop arm is `q->b.b2 = OANONE; goto cu;`, cu: the common end behind exprfind; QCOPY: an else-if chain with one `continue;` behind it; the inner switch with break/default around the constant fold",
    "symptoms": [
     "S-REG-RELOAD",
     "S-EXPR-FOLD",
     "S-SWITCH",
     "S-IF-LAYOUT",
-    "S-TAIL",
-    "S-ODD-FORM"
+    "S-TAIL"
    ]
   },
   "f5_01d0": {

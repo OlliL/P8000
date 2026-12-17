@@ -155,7 +155,7 @@ easily the sum of some locals.
 | cparse argregs | the bodies in front of the dispatch, `goto sw` | one switch with `break` and `return( 0 )` behind it |
 | cparse clocal, oalloc | `flt`, `settype`, `paint`, `both` inside blocks | written out (popt merges them) |
 | gopt aliasm, initaffect, buildgraph | `if (0) { l: block; continue; }` in front of the test that jumps to it | the block behind its test, every arm of the loop body with a `continue;` of its own |
-| gopt vnumber (QCOPY) | the same with c60 | an else-if chain, one `continue;` behind it |
+| gopt vnumber | the same with c60 (QCOPY) and idt | an else-if chain, one `continue;` behind it; the end shared by `goto cu` |
 | gopt chkcalls, cmwalk | loops by goto; `if (0) goto e1;` | two for loops and `goto found`; `return;` at the end of the first branch |
 | gopt qmkstore, operand, mkleaf | `if (0) q = 0;` at the start | none needed any more (found superfluous 2026-12-17) |
 | gopt identop | `goto L7` into an if | written out |
@@ -171,7 +171,7 @@ the symbol table); nroff caserr, casenr (0 .. 39 entries in front of 12 function
 codgen: argscan (1900 forms with one switch, the nearest 48 lines apart), reclaim (`done` in front of the code for a register result; as the only form of about 100), the unused register variables. cparse and codgen optim: the MINUS
 loop (30 forms, the nearest, `else if`, 18 lines apart); `zapleft`, `zapright` are in the PCC. cparse getpreg `gotreg` (18 lines apart).
 gopt (2026-12-17; the nearest form, lines apart): deledge 2 (without the dead `if (0) v = 0;` 8), tstlbit 5, updatelooplist 2, genquads 4, insrtlive 16, fillindvar 22, ind 30, setsym 37, chklpdefs 57, almap 58, clropt 59, mktree 201;
-checkops and the rest of vnumber not searched. cas: jpr 24, yylex 214. cc.c compile 11.
+checkops 44 (its label m1 alone: 12). The unused locals and labels of gopt, cas, codgen and cparse taken out one by one by script (149 trials): only `j` of gopt initopts is superfluous. cas: jpr 24, yylex 214. cc.c compile 11.
 A pattern among them: argscan (v0p), setsym, insrtlive (vc) and compile (the shipped cc) keep the first copy of the common return and jump back to it, ours keeps the last one. As the shipped cc is among them it is a source
 form, not a missing rule; a `break`, `return`, `exit` or `;` behind the last return does not give it.
 popt: rmove `cp_tst` (inside the block behind `goto cp_chk`, 17 other orders of the blocks) and `del` (a label in the first if: written out there it is 94 lines apart); usesreg `out1` and `dflt` (at the end 118

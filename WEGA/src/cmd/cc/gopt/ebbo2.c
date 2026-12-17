@@ -135,18 +135,10 @@ struct quad *q;
 					}
 					q->op = QCOPY;
 					q->a = tmp;
-				ib:
 					q->b.b2 = OANONE;
-				cu:
-					checkuse(q);
-					if (q->c.b2 == OABTEMP || q->c.b2 == OASTEMP) {
-						clear(q, 1);
-						addstore(q);
-					}
-					continue;
+					goto cu;
 				}
-			if (0) {
-			idt:
+			if (identop(q)) {
 				vc = vnfind(&q->c);
 				vc->val = va->val;
 				vc->cst = va->cst;
@@ -156,10 +148,9 @@ struct quad *q;
 					continue;
 				}
 				q->op = QCOPY;
-				goto ib;
+				q->b.b2 = OANONE;
+				goto cu;
 			}
-			if (identop(q))
-				goto idt;
 			vc = vnfind(&q->c);
 			vx = exprfind(q, &fl);
 			vc->val = vx->val;
@@ -170,7 +161,13 @@ struct quad *q;
 					continue;
 				}
 			}
-			goto cu;
+			cu:
+			checkuse(q);
+			if (q->c.b2 == OABTEMP || q->c.b2 == OASTEMP) {
+				clear(q, 1);
+				addstore(q);
+			}
+			continue;
 		case QMOVE: case QSTORE:
 			va = vnfind(&q->a);
 			if (va->dead) {

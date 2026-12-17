@@ -71,7 +71,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | fndcall | 4:79d0 | names guessed |
 | tmpsearch | 4:7a7e | p = p->next: the pair of the computed value is found for p->op (vc OLD_D2FA for parameters) |
 | fndparm | 4:7bb6 | name guessed (the string says checkand, actual param & op found); the assignment s = q->a of a local structure |
-| checkops | 4:7c68 | the &t arm of the ?: as `if (0) { lft: opnd70c8 = t; goto r1; }` behind the post code, the end `if (found) goto lft; opnd70c8 = s; r1: return 1;`; the mode == 1 test under a label m1 (`} else { m1: if (mode == 1) ... }`) with a dead `goto m1;` behind the goto fail of the mode == 0 branch (mode and q are reloaded from the frame behind it) |
+| checkops | 4:7c68 | the &t arm of the ?: as `if (0) { lft: opnd70c8 = t; goto r1; }` behind the post code, the end `if (found) goto lft; opnd70c8 = s; r1: return 1;`; the mode == 1 test under a label m1 (`} else { m1: if (mode == 1) ... }`) that no goto names (mode and q are reloaded from the frame behind it; `else if (mode == 1)` is 12 lines apart) |
 | almap | 4:8074 | almap(p, op): the position of the operand in the alias table (op 3 addresses nadr..nptr, 0x18/0x1e pointers nptr..nal, else sx14); name from the debug strings; gotos zero/neg/done: zero and neg in the first if, the done block (the debug tail and the return) behind the switch; each loop leaves with goto done; p->w4 == altab[i] in this order |
 | addaffect | 4:831e | addaffect(lop, lp, rop, rp): lop QSTORE 0x2f / QIDR 0x18,0x1e / 0x34, rop 3, 7, 0x18, 0x1e, 0x2f; the four parameters r7, rr4, r3 and the stack (r6 stays free by the pair alignment); affect, modval, affdim: names guessed (70d4, 70ae, 70b6) |
 | initaffect | 4:87e6 | every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart) |
@@ -123,7 +123,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | domspace | 4:c5a4 | b stays known in r3 over the stores to the other frame slots (vc spopt OLD_D64) |
 | prlstats | 4:c610 | name guessed (debug) |
 | domloops | 4:c65a | name guessed; falls off the end without a return value when olevel <= 3 (as the original) |
-| initopts | 4:c69e | name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variables j and t are unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T) |
+| initopts | 4:c69e | name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variable t is unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T) |
 | prqflags | 4:c974 | name guessed (debug) |
 | prqall | 4:ca54 | name guessed (debug) |
 | islive | 4:ca88 | the pointer parameter comes back at a label without a frame home (vc OLD_D3JL) |
@@ -172,7 +172,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | eqopnd | 4:fc06 | two nested if (`if (a->b2 == b->b2) if (a->w4 == b->w4) return 1;`), not && |
 | ebbopt | 5:0000 | name guessed (loop over the extended basic blocks: ebbinit, fn5_0114 finds the end, fn5_0b94 optimizes it) |
 | ebbinit | 5:00c0 | name guessed (the tables of the extended basic block are cleared: htab[32], flags) |
-| vnumber | 5:0114 | gotos to the copies of the common tails the original keeps and `if (0) { idt: then-block }` in front of the test of identop; QCOPY: an else-if chain with one `continue;` behind it; the inner switch with break/default around the constant fold |
+| vnumber | 5:0114 | the end of the folding and of the identop arm is `q->b.b2 = OANONE; goto cu;`, cu: the common end behind exprfind; QCOPY: an else-if chain with one `continue;` behind it; the inner switch with break/default around the constant fold |
 | constfold | 5:1068 | `r.w0 = q->c.w0; return r;` in both branches; the static return area in the data (vc scparse OLD_D12R) |
 | canopt | 5:1b7e | the pointer parameter comes back at a label without a frame home (vc OLD_D3JL) |
 | clearblocks | 5:2138 | an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA) |

@@ -793,16 +793,16 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
   Before that the whole file without the odd form by every neighbour driver (lp: ccv0, not ccv0p, 2026-12-16); for an unused label in an `if (c) { ... }`
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
-Examples (78, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
+Examples (77, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
   yylex, cas jpr, codgen p2init, codgen rddata, codgen eread, codgen zzzcode, codgen cbgen, codgen argscan, codgen
   reclaim, codgen rsreturn, codgen mapregs, codgen symreg, codgen gswitch, codgen optim, cparse psavel, cparse
   buildtree, cparse optim, dfilter main, eqn bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops,
-  gopt almap, gopt deledge, gopt insrtlive, gopt setsym, gopt tstlbit, gopt vnumber, gopt clropt, gopt updatelooplist,
-  gopt fillindvar, gopt chklpdefs, ld index16, ld main, nroff caserr, nroff casenr, passwd main, popt rmove, popt
-  usesreg, ps prcom, ps access, scodgen p2init, scodgen rddata, scodgen eread, scodgen cbgen, scodgen argscan, scodgen
-  reclaim, scodgen rsreturn, scodgen mapregs, scodgen symreg, scodgen optim, scparse psavel, scparse buildtree, scparse
-  optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings
-  main, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
+  gopt almap, gopt deledge, gopt insrtlive, gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt
+  fillindvar, gopt chklpdefs, ld index16, ld main, nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps
+  prcom, ps access, scodgen p2init, scodgen rddata, scodgen eread, scodgen cbgen, scodgen argscan, scodgen reclaim,
+  scodgen rsreturn, scodgen mapregs, scodgen symreg, scodgen optim, scparse psavel, scparse buildtree, scparse optim,
+  script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main,
+  troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour
