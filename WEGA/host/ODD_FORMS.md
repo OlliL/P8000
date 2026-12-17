@@ -145,6 +145,9 @@ easily the sum of some locals.
 | kernel exece, getxfile | 13 and 5 `goto bad` back into the block of the first error | error and `goto bad1`, `goto out` written out at each place (popt merges them) |
 | kernel wakeup | label `restrt:` | none needed |
 | kernel debug | `sad = ..., (*sad)();`, case labels in a block of their own | two statements, plain cases |
+| popt rmove | a dispatch switch of gotos to 17 labels, 20 more labels inside the bodies | one switch with the bodies in the cases, SRL and AND fall through; error ends and tails written out where they end a case (popt merges them) |
+| popt usesreg | `out0` inside the case EXTS | behind the loop |
+| popt regof | unused register `unused` | `register int r; r = isreg(...); return r;` |
 | LOAD dsum | unused local `j` | none needed: the driver is ccvm, not cc (11/18/83, as the other programs of vm) |
 
 The unused locals of adb (delbp, setbp, symcopy, printtrace, chkmap) and 30 more are the authors': the sources of Plexus, V7 or BSD declare them too (`oddscan.py` leaves them out).
@@ -154,6 +157,8 @@ shut broadcast, LOAD cksum, problems (str, getfield). problems getfield alone wo
 Looked at and kept: dqueuer dispatch (`goto next` into the step and the empty `else ;`: of about 110 forms without them the nearest, `off = best.rq_next = req.rq_next; continue;`, differs in the target of one jump,
 which goes to the load of the step in the original: the authors' goto); zmenu main (the block `submenu:` stands behind the branch of the `!` command in the original too; the label `top:` is needed for the numbers in
 the symbol table); nroff caserr, casenr (0 .. 39 entries in front of 12 functions: in front of caserr 32, 34, 35, 36 give caserr, 33 casenr, none both).
+popt: rmove `cp_tst` (inside the block behind `goto cp_chk`, 17 other orders of the blocks) and `del` (a label in the first if: written out there it is 94 lines apart); usesreg `out1` and `dflt` (at the end 118
+and 70 lines apart); findcopy `unused` and toofar `n`.
 kernel: mkseg (`loop:` with i, j: three loops without it are 21 lines apart at least); canon (`goto mret` back into the block of IEXTPROC: five forms, popt merges the block written twice at the end, the original
 has it in front); break_handler `foo1`, `foo2` and iput `i_unbenutzt` (registers are kept free for them: about 60 declarations); debug `goto Mdisplay` between the cases; sioopen `baud` (in the developers' siok.c too);
 xalloc `loop:` is in System III.

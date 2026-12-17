@@ -133,76 +133,146 @@ rmove()
 	int t, r;
 
 	flag136a = 0;
-	p = first.forw;
-	while (p) {
+	for (p = first.forw; p; p = p->forw) {
 		rmnode = p;
 		p1 = p->forw;
 		switch (p->op) {
-		case CJP:
-			goto do_cjp;
-		case JP:
-			goto do_jp;
 		case LD:
-			goto do_ld;
-		case CLR: case COM: case NEG: case EXTS:
-			goto do_clr;
-		case INC:
-			goto do_inc;
-		case DEC:
-			goto do_dec;
-		case TST:
-			goto do_tst;
-		case SRA:
-			goto do_sra;
-		case SLA: case SLL:
-			goto do_sla;
-		case SRL:
-			goto do_srl;
-		case CP: case BIT:
-			goto do_cp;
-		case ADD: case SUB: case MUL: case DIV: case SDA: case SDL:
-			goto do_arith;
-		case AND: case OR:
-			goto do_and;
-		case CALL:
-			goto do_call;
-		case PUSH:
-			goto do_push;
-		case POP:
-			goto do_pop;
-		case LDA:
-			goto do_lda;
-		case KCOMMENT:
-			goto next;
-		default:
-			goto reset;
-
-	do_ld:
-		dualop(p);
-		t = dest(p);
-		r12 = findslot(RT1, t);
-		if (r12 >= 0 && r12 == isreg(RT2) && p1->op != CJP &&
-		    p1->op != EXTS) {
-		del:
-			p1->back = p->back;
-			p->back->forw = p1;
-			redunm++;
-			nchange++;
-			goto next;
-		}
-		if (equstr(RT1, RT2))
-			goto del;
-		if (equstr(RT1, "#0") && p->subop != SLDK) {
-			if (isreg(RT2) >= 0) {
-				if (p->subop != SBYTE)
-					p->subop = SLDK;
-				goto ld_chk;
+			dualop(p);
+			t = dest(p);
+			r12 = findslot(RT1, t);
+			if (r12 >= 0 && r12 == isreg(RT2) && p1->op != CJP &&
+			    p1->op != EXTS) {
+			del:
+				p1->back = p->back;
+				p->back->forw = p1;
+				redunm++;
+				nchange++;
+				continue;
 			}
-			p->op = CLR;
-			strcpy(p->code, RT2);
-			goto do_clr;
-		}
-		if (p->subop == SLDK) {
+			if (equstr(RT1, RT2))
+				goto del;
+			if (equstr(RT1, "#0") && p->subop != SLDK) {
+				if (isreg(RT2) >= 0) {
+					if (p->subop != SBYTE)
+						p->subop = SLDK;
+					goto ld_chk;
+				}
+				p->op = CLR;
+				strcpy(p->code, RT2);
+				goto do_clr;
+			}
+			if (p->subop == SLDK) {
+				dualop(p);
+				r10 = isreg(RT2);
+				if (r10 & 1) {
+					r10--;
+					makereg(r10, b1, TL);
+					setreg(b1, TL);
+				} else
+					setreg(RT2, TL);
+			}
+			repladdr(p, 0);
+		ld_chk:
+			r11 = isreg(RT2);
+#ifdef SPOPT
+			if (r11 >= 0 && !isused(p, RT2) &&
+			    (r11 != 8 || p->back->op != CALL)) {
+#else
+			if (r11 >= 0 && !isused(p, RT2)) {
+#endif
+				p1->back = p->back;
+				p->back->forw = p1;
+				redunm++;
+				nchange++;
+				continue;
+			}
+			r12 = isreg(RT1);
+			ty = dest(p);
+			setreg(RT2, ty);
+			if (r12 >= 0) {
+				if (r11 >= 0) {
+					savereg(r11, regs[r12 + ty], ty);
+					savereg(r12, RT2, ty);
+					if (ty == TL) {
+						savereg(r11, regs[r12 + TW], TW);
+						savereg(r11 + 1, regs[r12 + TW + 1], TW);
+						makereg(r11, b1, TW);
+						savereg(r12, b1, TW);
+						makereg(r11 + 1, b1, TW);
+						savereg(r12 + 1, b1, TW);
+					}
+				} else
+					savereg(r12, RT2, ty);
+			} else if (r11 >= 0)
+				savereg(r11, RT1, ty);
+			else
+				setcon(RT1, RT2);
+			ccinval(RT1);
+			continue;
+
+		case DEC:
+			dualop(p);
+			r12 = isreg(RT2);
+			if (r12 < 0 || p1 == 0 || p1->op != LD ||
+			    !((equstr(RT1, "#2") && p1->subop == 0) ||
+			      (equstr(RT1, "#4") && p1->subop == SLONG)))
+#ifdef SPOPT
+				goto reset;
+#else
+				goto disp;
+#endif
+			dualop(p1);
+#ifdef SPOPT
+			if (RT2[0] == '@' && isreg(RT2 + 1) == r12 - 1) {
+#else
+			if (RT2[0] == '@' && r12 == isreg(RT2 + 1)) {
+#endif
+				if (RT1[0] == '#' && p1->subop == SLONG) {
+					dualop(p);
+					goto disp;
+				}
+				p->back->forw = p1;
+				p1->back = p->back;
+				p = p1;
+				p1->op = PUSH;
+				npushpop++;
+				nchange++;
+			}
+			dualop(p);
+			goto disp;
+
+		case INC:
+			dualop(p);
+			p1 = p->back;
+			r12 = isreg(RT2);
+			if (r12 < 0 || p1 == 0 || p1->op != LD ||
+			    !((equstr(RT1, "#2") && p1->subop == 0) ||
+			      (equstr(RT1, "#4") && p1->subop == SLONG)))
+#ifdef SPOPT
+				goto reset;
+#else
+				goto disp;
+#endif
+			dualop(p1);
+#ifdef SPOPT
+			if (RT1[0] == '@' && r12 != isreg(RT2) &&
+			    isreg(RT1 + 1) == r12 - 1) {	/* rr14 is the stack pointer r15 */
+#else
+			if (RT1[0] == '@' && r12 != isreg(RT2) &&
+			    r12 == isreg(RT1 + 1)) {
+#endif
+				p1->forw = p->forw;
+				p->forw->back = p1;
+				p = p1;
+				p1->op = POP;
+				npushpop++;
+				nchange++;
+			}
+			dualop(p);
+			goto disp;
+
+		case AND: case OR:
 			dualop(p);
 			r10 = isreg(RT2);
 			if (r10 & 1) {
@@ -211,232 +281,148 @@ rmove()
 				setreg(b1, TL);
 			} else
 				setreg(RT2, TL);
-		}
-		repladdr(p, 0);
-	ld_chk:
-		r11 = isreg(RT2);
-#ifdef SPOPT
-		if (r11 >= 0 && !isused(p, RT2) &&
-		    (r11 != 8 || p->back->op != CALL))
-			goto del;
-#else
-		if (r11 >= 0 && !isused(p, RT2))
-			goto del;
-#endif
-		r12 = isreg(RT1);
-		ty = dest(p);
-		setreg(RT2, ty);
-		if (r12 >= 0) {
-			if (r11 >= 0) {
-				savereg(r11, regs[r12 + ty], ty);
-				savereg(r12, RT2, ty);
-				if (ty == TL) {
-					savereg(r11, regs[r12 + TW], TW);
-					savereg(r11 + 1, regs[r12 + TW + 1], TW);
-					makereg(r11, b1, TW);
-					savereg(r12, b1, TW);
-					makereg(r11 + 1, b1, TW);
-					savereg(r12 + 1, b1, TW);
-				}
-			} else
-				savereg(r12, RT2, ty);
-		} else if (r11 >= 0)
-			savereg(r11, RT1, ty);
-		else
-			setcon(RT1, RT2);
-		ccinval(RT1);
-		goto next;
-
-	do_dec:
-		dualop(p);
-		r12 = isreg(RT2);
-		if (r12 < 0 || p1 == 0 || p1->op != LD)
-			goto incfail;
-		if (!((equstr(RT1, "#2") && p1->subop == 0) ||
-		      (equstr(RT1, "#4") && p1->subop == SLONG)))
-			goto incfail;
-		dualop(p1);
-#ifdef SPOPT
-		if (RT2[0] == '@' && isreg(RT2 + 1) == r12 - 1) {
-#else
-		if (RT2[0] == '@' && r12 == isreg(RT2 + 1)) {
-#endif
-			if (RT1[0] == '#' && p1->subop == SLONG) {
-			redual:
-				dualop(p);
-				goto disp;
-			}
-			p->back->forw = p1;
-			p1->back = p->back;
-			p = p1;
-			p1->op = PUSH;
-			npushpop++;
-			nchange++;
-		}
-		goto redual;
-
-	incfail:
-#ifdef SPOPT
-		goto reset;		/* spopt forgets everything at an inc/dec that is not a push/pop */
-#else
-		goto disp;
-#endif
-
-	do_inc:
-		dualop(p);
-		p1 = p->back;
-		r12 = isreg(RT2);
-		if (r12 < 0 || p1 == 0 || p1->op != LD)
-			goto incfail;
-		if (!((equstr(RT1, "#2") && p1->subop == 0) ||
-		      (equstr(RT1, "#4") && p1->subop == SLONG)))
-			goto incfail;
-		dualop(p1);
-#ifdef SPOPT
-		if (RT1[0] == '@' && r12 != isreg(RT2) &&
-		    isreg(RT1 + 1) == r12 - 1) {	/* rr14 is the stack pointer r15 */
-#else
-		if (RT1[0] == '@' && r12 != isreg(RT2) &&
-		    r12 == isreg(RT1 + 1)) {
-#endif
-			p1->forw = p->forw;
-			p->forw->back = p1;
-			p = p1;
-			p1->op = POP;
-			npushpop++;
-			nchange++;
-		}
-		goto redual;
-
-	do_and:
-		dualop(p);
-		r10 = isreg(RT2);
-		if (r10 & 1) {
-			r10--;
-			makereg(r10, b1, TL);
-			setreg(b1, TL);
-		} else
-			setreg(RT2, TL);
-
-	do_arith:
-		dualop(p);
-		if (p->op == AND && equstr(RT1, "#0") && p->subop == 0) {
-			p->op = LD;
-			p->subop = SLDK;
-			goto do_clr;
-		}
-		if (p->op == OR && equstr(RT1, "#0"))
-			goto noop;
-		if (p->op != AND)
-			goto disp;
-		if (equstr(RT1, "#-1") || equstr(RT1, "#%(8)177777") ||
-		    equstr(RT1, "#65535"))
-			goto noop;
-		goto disp;
-	noop:
-		if (p1->op == CJP)
-			goto disp;
-		p->back->forw = p1;
-		p1->back = p->back;
-		goto next;
-
-	disp:
-		/* common tail for instructions that change a register */
-		switch (p->op) {
-		case INC: case DEC: case SRA: case SLA: case SRL: case SLL:
-			if (equstr(RT2, conloc))
-				conloc[0] = 0;
-			break;
-		default:
-			repladdr(p, 0);
-		}
-		ccinval(RT1);
-		if (p->op == DIV || p->op == MUL) {
-			if (p->subop == SLONG) {
-				t = dest(p);
-				setreg(RT2, t);
-				setreg(RT2, TQ);
-			} else {
-				t = dest(p) + 0x10;
-				setreg(RT2, t);
-			}
-		} else {
-			t = dest(p);
-			setreg(RT2, t);
-		}
-		if (p->op == DIV || p->op == MUL)
-			ccloc[0] = 0;
-		else
-			setcc(RT2);
-		goto next;
-
-	do_push:
-		p1 = p->back;
-		dualop(p);
-		if (p1->op == LD && p1->subop == p->subop &&
-		    isreg(RT1) >= 0 && !isused(p, RT1)) {
-			strcpy(b1, RT1);
-			strcpy(b2, RT2);
-			dualop(p1);
-			if (equstr(RT2, b1)) {
-				if (p->subop == SLONG && RT1[0] == '#')
-					goto push_end;
-				strcat(b2, ",");
-				p->code = copy(2, b2, RT1);
-				t = dest(p);
-				r = isreg(b1);
-				killreg(r, t);
-				p1->back->forw = p;
-				p->back = p1->back;
-				npushdirect++;
-				nchange++;
-			}
-		push_end:
+			/* FALLTHROUGH */
+		case ADD: case SUB: case MUL: case DIV: case SDA: case SDL:
 			dualop(p);
-		}
-		if (isreg(RT2 + 1) >= 0) {
-		kill_all:
-			cleargroup(NREGS, 1);
-		}
-		goto disp;
-
-	do_pop:
-		dualop(p);
-		if (p1->op == LD && p1->subop == p->subop) {
-			strcpy(b1, RT1);
-			strcpy(b2, RT2);
-			if (isreg(RT1 + 1) >= 0 && !isused(p1, RT2)) {
-				dualop(p1);
-				if (equstr(RT1, b2)) {
-					strcat(RT2, ",");
-					p->code = copy(2, RT2, b1);
+			if (p->op == AND && equstr(RT1, "#0") && p->subop == 0) {
+				p->op = LD;
+				p->subop = SLDK;
+				goto do_clr;
+			}
+			if ((p->op == OR && equstr(RT1, "#0")) || (p->op == AND &&
+			    (equstr(RT1, "#-1") || equstr(RT1, "#%(8)177777") ||
+			    equstr(RT1, "#65535"))))
+				if (p1->op != CJP) {
+					p->back->forw = p1;
+					p1->back = p->back;
+					continue;
+				}
+		disp:
+			/* common tail for instructions that change a register */
+			switch (p->op) {
+			case INC: case DEC: case SRA: case SLA: case SRL: case SLL:
+				if (equstr(RT2, conloc))
+					conloc[0] = 0;
+				break;
+			default:
+				repladdr(p, 0);
+			}
+			ccinval(RT1);
+			if (p->op == DIV || p->op == MUL) {
+				if (p->subop == SLONG) {
 					t = dest(p);
-					r = isreg(b2);
+					setreg(RT2, t);
+					setreg(RT2, TQ);
+				} else {
+					t = dest(p) + 0x10;
+					setreg(RT2, t);
+				}
+			} else {
+				t = dest(p);
+				setreg(RT2, t);
+			}
+			if (p->op == DIV || p->op == MUL)
+				ccloc[0] = 0;
+			else
+				setcc(RT2);
+			continue;
+
+		case PUSH:
+			p1 = p->back;
+			dualop(p);
+			if (p1->op == LD && p1->subop == p->subop &&
+			    isreg(RT1) >= 0 && !isused(p, RT1)) {
+				strcpy(b1, RT1);
+				strcpy(b2, RT2);
+				dualop(p1);
+				if (equstr(RT2, b1) && (p->subop != SLONG || RT1[0] != '#')) {
+					strcat(b2, ",");
+					p->code = copy(2, b2, RT1);
+					t = dest(p);
+					r = isreg(b1);
 					killreg(r, t);
-					p->forw = p1->forw;
-					p1->forw->back = p;
+					p1->back->forw = p;
+					p->back = p1->back;
 					npushdirect++;
 					nchange++;
 				}
 				dualop(p);
 			}
-		}
-		if (isreg(RT1 + 1) >= 0)
-			goto kill_all;
-		goto disp;
-
-	do_srl:
-		dualop(p);
-		if (p->subop == SLONG)
+			if (isreg(RT2 + 1) >= 0)
+				cleargroup(NREGS, 1);
 			goto disp;
-		if (equstr(RT1, "#1")) {
-			p->op = RES;
-			sprintf(p->code, "%s,#0", RT2);
+
+		case POP:
+			dualop(p);
+			if (p1->op == LD && p1->subop == p->subop) {
+				strcpy(b1, RT1);
+				strcpy(b2, RT2);
+				if (isreg(RT1 + 1) >= 0 && !isused(p1, RT2)) {
+					dualop(p1);
+					if (equstr(RT1, b2)) {
+						strcat(RT2, ",");
+						p->code = copy(2, RT2, b1);
+						t = dest(p);
+						r = isreg(b2);
+						killreg(r, t);
+						p->forw = p1->forw;
+						p1->forw->back = p;
+						npushdirect++;
+						nchange++;
+					}
+					dualop(p);
+				}
+			}
+			if (isreg(RT1 + 1) >= 0)
+				cleargroup(NREGS, 1);
+			goto disp;
+
+		case SRL:
+			dualop(p);
+			if (p->subop == SLONG)
+				goto disp;
+			if (equstr(RT1, "#1")) {
+				p->op = RES;
+				sprintf(p->code, "%s,#0", RT2);
+				p1 = (struct node *)alloc(14);
+				p1->op = RR;
+				strcat(RT2, ",#1");
+				p1->code = copy(1, RT2);
+				p1->subop = p->subop;
+				p->forw->back = p1;
+				p1->forw = p->forw;
+				p->forw = p1;
+				p1->back = p;
+				nshft++;
+				nchange++;
+				dualop(p);
+				goto disp;
+			}
+			/* FALLTHROUGH */
+		case SRA:
+			if (p->op == SRA)
+				dualop(p);
+			if (p->subop != 0)
+				goto disp;
+			if (!equstr(RT1, "#8"))
+				goto disp;
+			r12 = isreg(RT2);
+			if (r12 < 0 || r12 >= 8)
+				goto disp;
 			p1 = (struct node *)alloc(14);
-			p1->op = RR;
-			strcat(RT2, ",#1");
-			p1->code = copy(1, RT2);
-		shins:
+			if (p->op == SRA) {
+				p1->code = copy(1, "rX");
+				p1->op = EXTS;
+				strcpy(p1->code, RT2);
+			} else {
+				p1->code = copy(1, "rhX");
+				p1->op = CLR;
+				sprintf(p1->code, "rh%d", r12);
+			}
+			p->op = LD;
+			p->subop = SBYTE;
+			p->code = copy(1, "rlX,rhX");
+			sprintf(p->code, "rl%d,rh%d", r12, r12);
 			p1->subop = p->subop;
 			p->forw->back = p1;
 			p1->forw = p->forw;
@@ -444,242 +430,227 @@ rmove()
 			p1->back = p;
 			nshft++;
 			nchange++;
-			goto redual;
-		}
-		goto sh8;
-
-	do_sra:
-	sh8:
-		if (p->op == SRA)
 			dualop(p);
-		if (p->subop != 0)
 			goto disp;
-		if (!equstr(RT1, "#8"))
-			goto disp;
-		r12 = isreg(RT2);
-		if (r12 < 0 || r12 >= 8)
-			goto disp;
-		p1 = (struct node *)alloc(14);
-		if (p->op == SRA) {
-			p1->code = copy(1, "rX");
-			p1->op = EXTS;
-			strcpy(p1->code, RT2);
-		} else {
-			p1->code = copy(1, "rhX");
-			p1->op = CLR;
-			sprintf(p1->code, "rh%d", r12);
-		}
-		p->op = LD;
-		p->subop = SBYTE;
-		p->code = copy(1, "rlX,rhX");
-		sprintf(p->code, "rl%d,rh%d", r12, r12);
-		goto shins;
 
-	do_sla:
-		dualop(p);
-		if (p->subop == SLONG)
-			goto disp;
-		if (equstr(RT1, "#1")) {
-			p->op = ADD;
-			p->code = copy(1, "rXX,rXX");
-			sprintf(p->code, "%s,%s", RT2, RT2);
+		case SLA: case SLL:
+			dualop(p);
+			if (p->subop == SLONG)
+				goto disp;
+			if (equstr(RT1, "#1")) {
+				p->op = ADD;
+				p->code = copy(1, "rXX,rXX");
+				sprintf(p->code, "%s,%s", RT2, RT2);
+				nshft++;
+				nchange++;
+				t = dest(p);
+				setreg(RT2, t);
+				setcc(RT2);
+				continue;
+			}
+			if (p->subop != 0)
+				goto disp;
+			if (!equstr(RT1, "#8"))
+				goto disp;
+			r12 = isreg(RT2);
+			if (r12 < 0 || r12 >= 8)
+				goto disp;
+			p->op = LD;
+			p->subop = SBYTE;
+			p->code = copy(1, "rhX,rlX");
+			sprintf(p->code, "rh%d,rl%d", r12, r12);
+			p1 = (struct node *)alloc(14);
+			p1->op = CLR;
+			p1->code = copy(1, "rlxx");
+			sprintf(p1->code, "rl%d", r12);
+			p1->subop = p->subop;
+			p->forw->back = p1;
+			p1->forw = p->forw;
+			p->forw = p1;
+			p1->back = p;
 			nshft++;
 			nchange++;
+			dualop(p);
+			goto disp;
+
+		case CLR: case COM: case NEG: case EXTS:
+		do_clr:
+			singop(p);
+			if (p->op == EXTS && p->subop == SLONG) {
+				t = dest(p);
+				setreg(RT1, t);
+				setreg(RT1, TQ);
+			} else {
+				t = dest(p);
+				setreg(RT1, t);
+			}
+			if (p->op == CLR) {
+				r12 = isreg(RT1);
+				if (r12 >= 0) {
+					t = dest(p);
+					savereg(r12, "#0", t);
+					continue;
+				}
+				setcon("#0", RT1);
+				continue;
+			}
+			setcc(RT1);
+			continue;
+
+		case TST:
+			singop(p);
+			repladdr(p, 0);
+			ccinval(RT1);
+			if (p->back->subop != p->subop)
+				continue;
+			if (!equstr(RT1, ccloc))
+				continue;
+			p->back->forw = p1;
+			p1->back = p->back;
+			p = p->back;
+			nrtst++;
+			nchange++;
+			continue;
+
+		case CP: case BIT:
+			dualop(p);
+			ccinval(RT1);
+			ccinval(RT2);
+			if (p->op == CP) {
+				if (equstr(RT2, "#0")) {
+					goto cp_chk;
+				cp_tst:
+					repladdr(p, 0);
+					goto cc_clear;
+				}
+				if (equstr(RT1, "#0")) {
+					strcpy(RT1, RT2);
+				cp_chk:
+					if (p1->op == CJP && (p1->subop == JNE || p1->subop == JEQ) &&
+					    p1->forw->op != CJP) {
+						p->op = TST;
+						RT2[0] = 0;
+						p->code = copy(1, RT1);
+						nchange++;
+						nsaddr++;
+					}
+				}
+			}
+			if (p->op == TST)
+				goto cp_tst;
+			dualop(p);
+			repladdr(p, 1);
+		cc_clear:
+			ccloc[0] = 0;
+			continue;
+
+		case CJP:
+			if (p->back->op != TST && p->back->op != CP)
+				goto cc_clear;
+			if (p->back->op == TST) {
+				singop(p->back);
+				savereg(NRT2, "#0", 0);
+			} else
+				dualop(p->back);
+			ty = dest(p->back);
+			t = (int) findcon(NRT1, ty);
+			r = (int) findcon(NRT2, ty);
+			r12 = compare(p->subop, r, t);
+			if (r12 == 0) {
+				if (p1->op == CJP || p1->op == EXTS) {
+					p->back->forw = p1;
+					p1->back = p->back;
+				} else {
+					p->back->back->forw = p1;
+					p1->back = p->back->back;
+				}
+				decref(p->ref);
+				p = p->back->back;
+				nchange++;
+			} else if (r12 > 0) {
+				p->op = JP;
+				p->subop = 0;
+				p->back->back->forw = p;
+				p->back = p->back->back;
+				p = p->back;
+				nchange++;
+			}
+			ccloc[0] = 0;
+			continue;
+
+		case LDA:
+			dualop(p);
+			if (p1->op == LD && p1->subop == 0) {
+				strcpy(b1, RT1);
+				strcpy(b2, RT2);
+				dualop(p1);
+				if (isreg(RT2) >= 0) {
+					if (!isused(p1, b2)) {
+						if (!equstr(RT1, b2)) {
+							if (RT1[0] != '@') {
+								p1->back = p->back;
+								p->back->forw = p1;
+								redunm++;
+								nchange++;
+								continue;
+							}
+							t = strlen(b2);
+							if (strncmp(RT1 + 1, b2, t) != 0) {
+								p1->back = p->back;
+								p->back->forw = p1;
+								redunm++;
+								nchange++;
+								continue;
+							}
+						}
+						if (RT1[0] == '@')
+							p->op = LD;
+						strcat(RT2, ",");
+						p->code = copy(2, RT2, b1);
+						p->forw = p1->forw;
+						p1->forw->back = p;
+						nlda++;
+						nchange++;
+					}
+					dualop(p);
+					t = dest(p);
+					setreg(RT2, t);
+					continue;
+				}
+				if (RT2[0] == '@' && isreg(RT1) >= 0) {
+					t = strlen(b2);
+					if (strncmp(RT2 + 1, b2, t) == 0 && !isused(p1, b2)) {
+						p->op = LD;
+						strcat(b1, ",");
+						p->code = copy(2, b1, RT1);
+						p->forw = p1->forw;
+						p1->forw->back = p;
+						nlda++;
+						nchange++;
+					}
+				}
+			}
+			dualop(p);
 			t = dest(p);
 			setreg(RT2, t);
-			setcc(RT2);
-			goto next;
-		}
-		if (p->subop != 0)
-			goto disp;
-		if (!equstr(RT1, "#8"))
-			goto disp;
-		r12 = isreg(RT2);
-		if (r12 < 0 || r12 >= 8)
-			goto disp;
-		p->op = LD;
-		p->subop = SBYTE;
-		p->code = copy(1, "rhX,rlX");
-		sprintf(p->code, "rh%d,rl%d", r12, r12);
-		p1 = (struct node *)alloc(14);
-		p1->op = CLR;
-		p1->code = copy(1, "rlxx");
-		sprintf(p1->code, "rl%d", r12);
-		goto shins;
+			continue;
 
-	do_clr:
-		singop(p);
-		if (p->op == EXTS && p->subop == SLONG) {
-			t = dest(p);
-			setreg(RT1, t);
-			setreg(RT1, TQ);
-			goto clr_cc;
-		}
-		t = dest(p);
-		setreg(RT1, t);
-	clr_cc:
-		if (p->op == CLR) {
-			r12 = isreg(RT1);
-			if (r12 >= 0) {
-				t = dest(p);
-				savereg(r12, "#0", t);
-				goto next;
-			}
-			setcon("#0", RT1);
-			goto next;
-		}
-		setcc(RT1);
-		goto next;
+		case JP:
+			redunbr(p);
+			/* FALLTHROUGH */
+		default:
+		reset:
+			clearreg();
+			continue;
 
-	do_tst:
-		singop(p);
-		repladdr(p, 0);
-		ccinval(RT1);
-		if (p->back->subop != p->subop)
-			goto next;
-		if (!equstr(RT1, ccloc))
-			goto next;
-		p->back->forw = p1;
-		p1->back = p->back;
-		p = p->back;
-		nrtst++;
-		nchange++;
-		goto next;
+		case CALL:
+			flag136a = 1;
+			cleargroup(NREGS, 0);
+			goto reset;
 
-	do_cp:
-		dualop(p);
-		ccinval(RT1);
-		ccinval(RT2);
-		if (p->op == CP) {
-			if (equstr(RT2, "#0")) {
-				goto cp_chk;
-			cp_tst:
-				repladdr(p, 0);
-				goto cc_clear;
-			}
-			if (equstr(RT1, "#0")) {
-				strcpy(RT1, RT2);
-				goto cp_chk;
-			}
-			goto cp_end;
-		cp_chk:
-			if (p1->op != CJP)
-				goto cp_end;
-			if (p1->subop != JNE && p1->subop != JEQ)
-				goto cp_end;
-			if (p1->forw->op == CJP)
-				goto cp_end;
-			p->op = TST;
-			RT2[0] = 0;
-			p->code = copy(1, RT1);
-			nchange++;
-			nsaddr++;
+		case KCOMMENT:
+			continue;
 		}
-	cp_end:
-		if (p->op == TST)
-			goto cp_tst;
-		dualop(p);
-		repladdr(p, 1);
-	cc_clear:
-		ccloc[0] = 0;
-		goto next;
-
-	do_cjp:
-		if (p->back->op != TST && p->back->op != CP)
-			goto cc_clear;
-		if (p->back->op == TST) {
-			singop(p->back);
-			savereg(NRT2, "#0", 0);
-		} else
-			dualop(p->back);
-		ty = dest(p->back);
-		t = (int) findcon(NRT1, ty);
-		r = (int) findcon(NRT2, ty);
-		r12 = compare(p->subop, r, t);
-		if (r12 == 0) {
-			if (p1->op == CJP || p1->op == EXTS) {
-				p->back->forw = p1;
-				p1->back = p->back;
-			} else {
-				p->back->back->forw = p1;
-				p1->back = p->back->back;
-			}
-			decref(p->ref);
-			p = p->back->back;
-			goto cjp_chg;
-		}
-		if (r12 > 0) {
-			p->op = JP;
-			p->subop = 0;
-			p->back->back->forw = p;
-			p->back = p->back->back;
-			p = p->back;
-		cjp_chg:
-			nchange++;
-		}
-		goto cc_clear;
-
-	do_lda:
-		dualop(p);
-		if (p1->op != LD || p1->subop != 0)
-			goto lda_end;
-		strcpy(b1, RT1);
-		strcpy(b2, RT2);
-		dualop(p1);
-		if (isreg(RT2) < 0)
-			goto lda_mem;
-		if (isused(p1, b2))
-			goto lda_end;
-		if (!equstr(RT1, b2)) {
-			if (RT1[0] != '@')
-				goto del;
-			t = strlen(b2);
-			if (strncmp(RT1 + 1, b2, t) != 0)
-				goto del;
-		}
-		if (RT1[0] == '@')
-			p->op = LD;
-		strcat(RT2, ",");
-		p->code = copy(2, RT2, b1);
-	lda_done:
-		p->forw = p1->forw;
-		p1->forw->back = p;
-		nlda++;
-		nchange++;
-	lda_end:
-		dualop(p);
-		t = dest(p);
-		setreg(RT2, t);
-		goto next;
-	lda_mem:
-		if (RT2[0] != '@')
-			goto lda_end;
-		if (isreg(RT1) < 0)
-			goto lda_end;
-		t = strlen(b2);
-		if (strncmp(RT2 + 1, b2, t) != 0)
-			goto lda_end;
-		if (isused(p1, b2))
-			goto lda_end;
-		p->op = LD;
-		strcat(b1, ",");
-		p->code = copy(2, b1, RT1);
-		goto lda_done;
-
-	do_jp:
-		redunbr(p);
-	reset:
-		clearreg();
-		goto next;
-
-	do_call:
-		flag136a = 1;
-		cleargroup(NREGS, 0);
-		goto reset;
-		}
-
-	next:
-		p = p->forw;
 	}
 }
 

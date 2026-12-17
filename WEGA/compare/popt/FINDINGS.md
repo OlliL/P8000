@@ -14,14 +14,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | dumperr | 0x08f8 | Dead code: not called in the original; name guessed. |
 | outerr | 0x092a | Dead code: not called in the original; name guessed. |
-| rmove | 0x13b6 | The long jp of the old cas (OLDCC.md D17): gone with a test cas. Odd form: the TST arm inside the block behind goto cp_chk. |
+| rmove | 0x13b6 | The long jp of the old cas (OLDCC.md D17): gone with a test cas. One switch, the ends of the cases written out (popt merges them). Odd form left: cp_tst inside the block behind goto cp_chk (17 other orders of the blocks), del as a label in the first if. |
 | toofar | 0x21fe | n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open. |
-| adrlen | 0x2352 | An unused local word (the frame of the original is 8); a guess. |
+| adrlen | 0x2352 | r is used by spopt only: an unused word in the frame of popt. |
 | findbyte | 0x25b6 | hi and lo, and the patterns of findword, findlong and regprefix, are static in front of the function, not in it: with a static local ccv0p would load n from its frame home (OLD_D3SL), the original does not. |
 | findcopy | 0x26c2 | An unused local word behind r (frame 8); a guess. |
 | dest | 0x29f4 | Dead code of the original: the second test sub == 0 in the EXTS case (quirks table). |
-| regof | 0x36a6 | Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it. |
-| usesreg | 0x38d0 | Less usual form: dflt: inside if (reg != r10 && reg != r10 + 1) of MUL. |
+| regof | 0x36a6 | Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it: a register variable for the result. |
+| usesreg | 0x38d0 | Less usual form: out1 inside the case LD, dflt inside if (reg != r10 && reg != r10 + 1) of MUL; at the end of the function they give other code (popt moves the block). |
 | ishigh | 0x42f6 | Dead code behind ovlap; name guessed. |
 | nwords | 0x431a | Dead code behind ovlap; name guessed. |
 

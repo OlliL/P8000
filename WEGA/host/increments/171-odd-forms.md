@@ -211,7 +211,8 @@ function).
      - [x] ld, sld (2026-12-16): eight functions of sld from the jumps of the binary to loops and switches, chk_ranlib in both; endload and ins_block keep gotos.
      - [x] The libraries (2026-12-17): 13 functions plain (3 of libc, 10 of libcisam), the compilers unchanged; libcisam freerec keeps its goto, ldlong `l = l`.
      - [x] The kernel (2026-12-17): exece, getxfile, wakeup and debug plain; the goto of canon and mkseg and three unused locals stay.
-     - [ ] Last popt, codgen, cparse.
+     - [x] popt (2026-12-17): rmove as one switch without 17 labels of a dispatch, usesreg and regof plainer; four labels stay.
+     - [ ] Last codgen, cparse; then the matrix of all versions and a full checkall.
      - Compare .s files with the targets of the jumps; the finished program decides.
    - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
    - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.

@@ -147,9 +147,10 @@ procopt()
 regof(s)
 char *s;
 {
-	register char *unused;
+	register int r;
 
-	return isreg(*s == '@' ? s + 1 : s);
+	r = isreg(*s == '@' ? s + 1 : s);
+	return r;
 }
 
 
@@ -322,11 +323,8 @@ register int reg;
 			case 0:
 				if (reg == r10 + 1)
 					goto out1;
-				if (r10 == reg) {
-				out0:
-					dualop(node);
-					return 0;
-				}
+				if (r10 == reg)
+					goto out0;
 				continue;
 			case SLONG:
 				if (reg == r10 + 2 || reg == r10 + 3)
@@ -419,7 +417,9 @@ register int reg;
 #endif
 		}
 	}
-	goto out0;
+out0:
+	dualop(node);
+	return 0;
 }
 
 /* reverse the string s in place */

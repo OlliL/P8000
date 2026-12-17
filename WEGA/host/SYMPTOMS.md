@@ -122,19 +122,18 @@ Remedy:
      and N dummy `extern int` in front of each function in turn; then replace the dummies by forward declarations of
      functions defined later, unused headers, or a local that removes a word (oldname: `copy(buf, dirname(path))`).
      What no plain form gives stays as unused externs or an unused local (an odd form, increment 171).
-Examples (97, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (95, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas asmrel, chkout putline, codgen p2init, codgen oreg2, codgen readsyms, codgen eread, codgen
   cbgen, cparse psavel, cparse argdebug, cparse buildtree, cparse efcode, cparse ncopy, cparse tyreduce, cparse lookup,
   csh echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt
   wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt
   setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld
-  index16, ld main, passwd main, plz suffix, popt findcopy, popt adrlen, popt regof, ps access, scodgen p2init, scodgen
-  oreg2, scodgen readsyms, scodgen eread, scodgen cbgen, scparse psavel, scparse argdebug, scparse buildtree, scparse
-  efcode, scparse ncopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut
-  broadcast, sld lookloc, sld table16_entry, sld flush, sld list_move_after, sld swab12, sld index16, sld load2arg, sld
-  load2, sld load2td, sld readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main,
-  ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield,
-  whois setstr, whois update
+  index16, ld main, passwd main, plz suffix, popt findcopy, ps access, scodgen p2init, scodgen oreg2, scodgen readsyms,
+  scodgen eread, scodgen cbgen, scparse psavel, scparse argdebug, scparse buildtree, scparse efcode, scparse ncopy,
+  scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld
+  table16_entry, sld flush, sld list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld
+  readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage
+  putsym, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,

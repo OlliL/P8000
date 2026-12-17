@@ -722,10 +722,7 @@
    "orig": "0x2352",
    "size_orig": 78,
    "status": "exact",
-   "note": "An unused local word (the frame of the original is 8); a guess.",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ],
+   "note": "r is used by spopt only: an unused word in the frame of popt.",
    "deviations": [
     {
      "verdict": "wega",
@@ -738,7 +735,7 @@
    "orig": "0x13b6",
    "size_orig": 3272,
    "status": "exact",
-   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas. Odd form: the TST arm inside the block behind goto cp_chk.",
+   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas. One switch, the ends of the cases written out (popt merges them). Odd form left: cp_tst inside the block behind goto cp_chk (17 other orders of the blocks), del as a label in the first if.",
    "symptoms": [
     "S-JUMP-FORM",
     "S-ODD-FORM"
@@ -805,7 +802,7 @@
    "orig": "0x38d0",
    "size_orig": 714,
    "status": "exact",
-   "note": "Less usual form: dflt: inside if (reg != r10 && reg != r10 + 1) of MUL.",
+   "note": "Less usual form: out1 inside the case LD, dflt inside if (reg != r10 && reg != r10 + 1) of MUL; at the end of the function they give other code (popt moves the block).",
    "symptoms": [
     "S-ODD-FORM"
    ],
@@ -881,9 +878,8 @@
    "orig": "0x36a6",
    "size_orig": 42,
    "status": "exact",
-   "note": "Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it.",
+   "note": "Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it: a register variable for the result.",
    "symptoms": [
-    "S-FRAME-SIZE",
     "S-REG-VARS"
    ],
    "deviations": [
