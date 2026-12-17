@@ -1,5 +1,5 @@
 {
- "commit": "50157ccf",
+ "commit": "62b6266f",
  "defined_not_used": [],
  "modules": {
   "src/cmd/text/roff.d/hytab.o": {
@@ -391,7 +391,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D3": {
    "builds": [
@@ -402,7 +402,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D3B": {
    "builds": [
@@ -413,7 +413,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D3N": {
    "builds": [
@@ -424,7 +424,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D52": {
    "builds": [
@@ -446,7 +446,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D61": {
    "builds": [
@@ -457,7 +457,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D62": {
    "builds": [
@@ -468,7 +468,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D65": {
    "builds": [
@@ -479,7 +479,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D80": {
    "builds": [
@@ -490,7 +490,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D82": {
    "builds": [
@@ -523,7 +523,7 @@
     "-D"
    ],
    "same_binary": false,
-   "sources": "98dcaaefd6538c13c74279c52b5a1021556d5613"
+   "sources": "885a571fbc1f77e4a8ab4497a4868aa8ed5d70cd"
   },
   "OLD_D8L": {
    "builds": [
