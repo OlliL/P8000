@@ -219,8 +219,9 @@ function).
      - [x] gopt, cas, plz, cc.c and the files of codgen, cparse, mip that are not in `bases.json`: the scan took its files from there and never looked at them (found 2026-12-17: 73 files,
        775 functions, 34 with a sure sign, 23 of them in gopt). Eleven functions of gopt plain, the weak signs looked through; what stays, with the nearest form of each: `ODD_FORMS.md`. setasop, types, egrep execute are the text of their base.
      - [x] The full checkall with the corpora at the end (2026-12-17): ALL OK, 355 corpora, 50920 inputs; the bench of v0 as before (171 of 175, 107 lines), `matrix check` clean.
-     - [ ] 1.1 and 1.2 for the files that are not in `bases.json`: 676 functions have nothing near in the trees (gopt, cas, plz, most of cc.c and codgen), 42 are equal to PCC, egrep or expr, 82 are near to one of
-       the same name (codgen local3, order3; cparse sym1, vinit1; mip) and have no verdict yet. `basetry.py` is no help there: it broke the layout of sym1.c and vinit1.c (taken back).
+     - [x] 1.1 and 1.2 for the files that were not in `bases.json` (2026-12-17): 61 files have no base (gopt, cas, plz, cc.c, the rest of codgen), 13 one of the PCC, egrep or expr; 78 functions
+       near to their base read one by one: all differences are real changes of WEGA but one, codgen upput, plain now. `baserec.py check`: 3953 functions equal, 1201 changed, 1588 in files without a base.
+       (`basetry.py` is no help there: it broke the layout of sym1.c and vinit1.c, taken back.)
      - Compare .s files with the targets of the jumps; the finished program decides.
    - Without a base equal bytes are no proof: of several forms that fit the most natural one is taken. An unused local can be the authors'. What stays gets its note in the findings.
    - A program that is not stripped (zmenu, zmprint, bd, bcmp) is compared as a whole, not by its code: the numbers of the labels are in its symbol table.

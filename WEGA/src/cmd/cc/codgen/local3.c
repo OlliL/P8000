@@ -1351,17 +1351,19 @@ upput(p)
 	switch (p->in.op) {
 	case NAME:
 		p->tn.lval += SZINT / SZCHAR;
-		if (p->tn.rval < 0)
-			goto ac;
-		r = p->tn.rval;
-		p->tn.rval += SZINT / SZCHAR;
-		acon(p);
-		p->tn.rval = r;
+		if (p->tn.rval >= 0) {
+			r = p->tn.rval;
+			p->tn.rval += SZINT / SZCHAR;
+			acon(p);
+			p->tn.rval = r;
+		} else
+			acon(p);
 		break;
 	case ICON:
 		p->tn.lval &= BITMASK(SZINT);
 		putchar('#');
-		goto ac;
+		acon(p);
+		break;
 	case REG:
 		if (rlmode) {
 			printf("%s", rlnames[p->tn.rval + 1]);
@@ -1391,8 +1393,6 @@ upput(p)
 	default:
 		cerror("illegal upper address");
 		break;
-	ac:
-		acon(p);
 	}
 	p->tn.lval = save;
 }

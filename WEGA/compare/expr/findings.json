@@ -46,7 +46,13 @@
    "callers": [
     "0x0c58"
    ],
-   "note": "WEGA: operators[i] (V7 writes operator[i], which the old cc rejects; 4BSD fixed it the same way); yylval.s of the %union."
+   "note": "WEGA: operators[i] (V7 writes operator[i], which the old cc rejects; 4BSD fixed it the same way); yylval.s of the %union.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "yylval is a union (.s)"
+    }
+   ]
   },
   "rel": {
    "file": "expr.y",

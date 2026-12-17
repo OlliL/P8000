@@ -42,7 +42,9 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/cc/cparse/optim1.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
 | `src/cmd/cc/cparse/pftn1.c` | `sys3 usr/src/cmd/cc/pcc/mip/pftn.c` | ftnarg (`V7 usr/src/cmd/mip/pftn.c`) |
 | `src/cmd/cc/cparse/scan1.c` | `sys3 usr/src/cmd/cc/pcc/mip/scan.c` |  |
+| `src/cmd/cc/cparse/sym1.c` | `V7 usr/src/cmd/mip/pftn.c` | upoff (`plexus cmd/cc/pcc.d/mip/pftn.c`), oalloc (`plexus cmd/cc/pcc.d/mip/pftn.c`), nidcl (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), uclass (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), fixclass (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`) |
 | `src/cmd/cc/cparse/trees1.c` | `sys3 usr/src/cmd/cc/pcc/mip/trees.c` | notlval (`V7 usr/src/cmd/mip/trees.c`), tymatch (`plexus cmd/cc/pcc.d/mip/trees.c`) |
+| `src/cmd/cc/cparse/vinit1.c` | `V7 usr/src/cmd/mip/pftn.c` | getstr (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), gotscal (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`) |
 | `src/cmd/cc/cparse/xdefs1.c` | `sys3 usr/src/cmd/cc/pcc/mip/xdefs.c` |  |
 | `src/cmd/lint/mip/comm1.c` | `sys3 usr/src/cmd/lint/mip/comm1.c` |  |
 
@@ -124,6 +126,12 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | prtree | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
 | argregs | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
 | tempnode | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
+| fortarg | a register for the argument |
+| optim | rmconv, differences of sums, pointers kept, division by a power of two, two constants compared; the MINUS loop: ODD_FORMS.md, "Step 2" |
+| conval | nncon for the test of rval, the segmented pointer |
+| treeeq | not in the base |
+| rmconv | not in the base |
+| notflt | not in the base |
 | main | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
 | openfiles | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
 | fnfile | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
@@ -157,3 +165,55 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | exname | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
 | commdec | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
 | ecode | the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings |
+| syserr | not in the base |
+| uerror | no BUFSTDERR |
+| cerror | the text; ends by dexit |
+| werror | no flag -w, no BUFSTDERR |
+| tinit | no register variable (System III has none either) |
+| talloc | no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess |
+| tcheck | no register variable; the message names the node |
+| bsize | not in the base |
+| szty | float, double, pointers by macdefs (SEG) |
+| argsize | not in the base |
+| where | the form file:line |
+| tbytes | not in the base |
+| dexit | stdout flushed, the status of the caller |
+| branch | the record B of the intermediate file; jpr in common.2.4 |
+| ncopy | not in the base |
+| tcopy | rbusy with the name and the offset of the value; none in gopt |
+| ispow2 | a register for the argument |
+| nncon | sname of the constant |
+| getmem | not in the base |
+| resetmem | not in the base |
+| beginit | pointers for indices; the size against a full section (sectfull, newsect), lineid |
+| instk | pointers for indices, the debug print gone |
+| getstr | the strings are kept (savestr, putstrs) and written behind the object |
+| putstrs | not in the base |
+| endinit | the size of the object against a full section, the kept strings |
+| doinit | a switch for the classes, typedef refused, a converted float constant |
+| gotscal | pointers for indices |
+| irbrace | the debug print gone |
+| hash | not in the base |
+| upoff | registers for the arguments |
+| oalloc | the parameters in registers (sfldc 1, 2), register variables get no place; BACKAUTO, RTOLBYTES gone |
+| falloc | no short fields (fldty gone) |
+| nidcl | the two messages about the size of an automatic array; commflag is global |
+| tymerge | the debug print gone |
+| tyreduce | dstash takes a long: the dimension extended without its sign first (five shorter spellings give other code, 2026-12-17) |
+| fixtype | a function returning float returns double |
+| uclass | no FORTRAN |
+| fixclass | no FORTRAN, the class in the message, regfree for regvar |
+| regfree | not in the base |
+| lookup | not in the base |
+| copysym | not in the base |
+| hide | not in the base |
+| unhide | the hidden symbols are chained (slink, the two neighbours by exclusive or), strcmp of the names in ntab |
+| refid | not in the base |
+| clearst | not in the base |
+| sinit | not in the base |
+| sheader | not in the base |
+| putrefsyms | not in the base |
+| putsym | not in the base |
+| putnames | not in the base |
+| puttags | not in the base |
+| putrefs | not in the base |

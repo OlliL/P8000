@@ -17,3 +17,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | compile | 0x04e6 | an open \( at the end is no RE error: compile does not check it, braelist[0] stays 0 and ematch calls strncpy with the count 0 - p (kept) |
 | advance | 0x0900 | ccvm (OLD_D1S): the register word lies in compile, not in advance, only with one more permanent symbol entry in front of main: char *ltoa(); (the declaration of System III expr.c, never used). |
 | yyparse | 0x0c58 | From /usr/lib/yaccpar by yacc. YYSTYPE is a %union { char *s; } (yyval = yypv[1] copied as a struct: lda, ld @); A_STRING on a %token <s> line of its own after SUBSTR LENGTH INDEX NOARG MATCH (the token numbers of op[] and the tables). |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/expr.y` | `4BSD usr/src/cmd/expr.y` | rel (`4.1cBSD usr/src/bin/expr.y`) |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| yylex | yylval is a union (.s) |

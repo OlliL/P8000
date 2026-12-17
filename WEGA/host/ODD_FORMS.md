@@ -152,6 +152,7 @@ easily the sum of some locals.
 | codgen match | 31 gotos: the switch tail and the search loop in the order of the binary | a switch (LTYPE, UTYPE, BITYPE) and the `for` of the PCC with `continue` |
 | codgen getreg, regjam | the split loop inside the first loop, reached by goto from behind it | the loops behind one another, name and return written out at each place |
 | codgen freereg, symreg, rsmatch | found code in front of its test, the step in front of the loop | returns written out; rsmatch leaves the inner loop by `goto next` |
+| codgen upput | `goto ac` to a block behind the last break | if and else, acon written out |
 | cparse argregs | the bodies in front of the dispatch, `goto sw` | one switch with `break` and `return( 0 )` behind it |
 | cparse clocal, oalloc | `flt`, `settype`, `paint`, `both` inside blocks | written out (popt merges them) |
 | gopt aliasm, initaffect, buildgraph | `if (0) { l: block; continue; }` in front of the test that jumps to it | the block behind its test, every arm of the loop body with a `continue;` of its own |

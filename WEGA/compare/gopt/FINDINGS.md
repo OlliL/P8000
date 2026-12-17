@@ -203,3 +203,54 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | nodeno | 5:91fc | c = q + 6 does not go into the pair of the parameter (vc OLD_D2XP); i, j declared in front of c, c2 (frame order) |
 | canshare | 5:9472 | the int parameter is copied before the mult (ld r3,r7; mult rr2) |
 | prcgraph | 5:9698 | a load through rr6(r3) goes into the pair of the odd index (vc OLD_D2Q) |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| rdsym | not in the base |
+| readsyms | not in the base |
+| readtab | not in the base |
+| readnums | not in the base |
+| readmems | not in the base |
+| sortsyms | not in the base |
+| prtags | not in the base |
+| tagfind | not in the base |
+| mapn | not in the base |
+| mapsym | not in the base |
+| mapnm | not in the base |
+| mkhash | not in the base |
+| nlcheck | not in the base |
+| eread | comment records, LAB, FCON, TEMP with its size, no names in the records |
+| rdin | not in the base |
+| rdin2 | not in the base |
+| uerror | no BUFSTDERR |
+| cerror | the text; ends by dexit |
+| werror | no flag -w, no BUFSTDERR |
+| tinit | no register variable (System III has none either) |
+| talloc | no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess |
+| tcheck | no register variable; the message names the node |
+| tfree1 | the text of the message |
+| tprint | to a file of the caller; a type out of the table |
+| bsize | not in the base |
+| szty | float, double, pointers by macdefs (SEG) |
+| argsize | not in the base |
+| where | the form file:line |
+| tbytes | not in the base |
+| dexit | stdout flushed, the status of the caller |
+| branch | the record B of the intermediate file; jpr in common.2.4 |
+| ncopy | not in the base |
+| tcopy | rbusy with the name and the offset of the value; none in gopt |
+| ispow2 | a register for the argument |
+| nncon | sname of the constant |
+| taballoc | not in the base |
+| tabfree | not in the base |
+| tabavail | not in the base |
+| treeeq | not in the base |

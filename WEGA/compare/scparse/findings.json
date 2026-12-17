@@ -838,7 +838,13 @@
    "file": "optim1.c",
    "orig": "0x5620",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a register for the argument"
+    }
+   ]
   },
   "optim": {
    "file": "optim1.c",
@@ -852,31 +858,61 @@
     "S-LOOP-LAYOUT",
     "S-ODD-FORM",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rmconv, differences of sums, pointers kept, division by a power of two, two constants compared; the MINUS loop: ODD_FORMS.md, \"Step 2\""
+    }
    ]
   },
   "conval": {
    "file": "optim1.c",
    "orig": "0x5cca",
    "size_orig": 672,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "nncon for the test of rval, the segmented pointer"
+    }
+   ]
   },
   "treeeq": {
    "file": "optim1.c",
    "orig": "0x5f6a",
    "size_orig": 118,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "rmconv": {
    "file": "optim1.c",
    "orig": "0x5fe0",
    "size_orig": 294,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "notflt": {
    "file": "optim1.c",
    "orig": "0x6106",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "main": {
    "file": "code1.c",
@@ -1312,44 +1348,86 @@
    "file": "comm1.c",
    "orig": "0x7c48",
    "size_orig": 36,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "uerror": {
    "file": "comm1.c",
    "orig": "0x7c6c",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no BUFSTDERR"
+    }
+   ]
   },
   "cerror": {
    "file": "comm1.c",
    "orig": "0x7caa",
    "size_orig": 128,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the text; ends by dexit"
+    }
+   ]
   },
   "werror": {
    "file": "comm1.c",
    "orig": "0x7d2a",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no flag -w, no BUFSTDERR"
+    }
+   ]
   },
   "tinit": {
    "file": "comm1.c",
    "orig": "0x7d68",
    "size_orig": 40,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable (System III has none either)"
+    }
+   ]
   },
   "talloc": {
    "file": "comm1.c",
    "orig": "0x7d90",
    "size_orig": 84,
    "note": "An unused third local NODE *r (the frame word at 4 of the original).",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess"
+    }
+   ]
   },
   "tcheck": {
    "file": "comm1.c",
    "orig": "0x7de4",
    "size_orig": 58,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; the message names the node"
+    }
+   ]
   },
   "tfree": {
    "file": "comm1.c",
@@ -1385,43 +1463,85 @@
    "file": "comm1.c",
    "orig": "0x7f5a",
    "size_orig": 76,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "szty": {
    "file": "comm1.c",
    "orig": "0x7fa6",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "float, double, pointers by macdefs (SEG)"
+    }
+   ]
   },
   "argsize": {
    "file": "comm1.c",
    "orig": "0x7fda",
    "size_orig": 90,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "where": {
    "file": "comm1.c",
    "orig": "0x8034",
    "size_orig": 30,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the form file:line"
+    }
+   ]
   },
   "tbytes": {
    "file": "comm1.c",
    "orig": "0x8052",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "dexit": {
    "file": "comm1.c",
    "orig": "0x8086",
    "size_orig": 26,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "stdout flushed, the status of the caller"
+    }
+   ]
   },
   "branch": {
    "file": "comm1.c",
    "orig": "0x80a0",
    "size_orig": 30,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the record B of the intermediate file; jpr in common.2.4"
+    }
+   ]
   },
   "ncopy": {
    "file": "comm1.c",
@@ -1431,6 +1551,12 @@
    "status": "exact",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "tcopy": {
@@ -1438,49 +1564,97 @@
    "orig": "0x80e0",
    "size_orig": 88,
    "note": "A register r = p->rval as in Plexus, unused afterwards (the original saves r12, r13, r14).",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rbusy with the name and the offset of the value; none in gopt"
+    }
+   ]
   },
   "ispow2": {
    "file": "comm1.c",
    "orig": "0x8138",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a register for the argument"
+    }
+   ]
   },
   "nncon": {
    "file": "comm1.c",
    "orig": "0x8186",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "sname of the constant"
+    }
+   ]
   },
   "getmem": {
    "file": "comm1.c",
    "orig": "0x81a8",
    "size_orig": 124,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "resetmem": {
    "file": "vinit1.c",
    "orig": "0x8224",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "beginit": {
    "file": "vinit1.c",
    "orig": "0x8246",
    "size_orig": 248,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "pointers for indices; the size against a full section (sectfull, newsect), lineid"
+    }
+   ]
   },
   "instk": {
    "file": "vinit1.c",
    "orig": "0x833e",
    "size_orig": 454,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "pointers for indices, the debug print gone"
+    }
+   ]
   },
   "getstr": {
    "file": "vinit1.c",
    "orig": "0x8504",
    "size_orig": 260,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the strings are kept (savestr, putstrs) and written behind the object"
+    }
+   ]
   },
   "putbyte": {
    "file": "vinit1.c",
@@ -1492,25 +1666,49 @@
    "file": "vinit1.c",
    "orig": "0x8634",
    "size_orig": 224,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "endinit": {
    "file": "vinit1.c",
    "orig": "0x8714",
    "size_orig": 378,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the size of the object against a full section, the kept strings"
+    }
+   ]
   },
   "doinit": {
    "file": "vinit1.c",
    "orig": "0x888e",
    "size_orig": 452,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a switch for the classes, typedef refused, a converted float constant"
+    }
+   ]
   },
   "gotscal": {
    "file": "vinit1.c",
    "orig": "0x8a52",
    "size_orig": 302,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "pointers for indices"
+    }
+   ]
   },
   "ilbrace": {
    "file": "vinit1.c",
@@ -1522,19 +1720,37 @@
    "file": "vinit1.c",
    "orig": "0x8bf0",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the debug print gone"
+    }
+   ]
   },
   "hash": {
    "file": "sym1.c",
    "orig": "0x8c24",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "upoff": {
    "file": "sym1.c",
    "orig": "0x8c62",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "registers for the arguments"
+    }
+   ]
   },
   "oalloc": {
    "file": "sym1.c",
@@ -1546,19 +1762,37 @@
     "S-POPT-MOVE",
     "S-IF-LAYOUT",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the parameters in registers (sfldc 1, 2), register variables get no place; BACKAUTO, RTOLBYTES gone"
+    }
    ]
   },
   "falloc": {
    "file": "sym1.c",
    "orig": "0x8dd2",
    "size_orig": 444,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no short fields (fldty gone)"
+    }
+   ]
   },
   "nidcl": {
    "file": "sym1.c",
    "orig": "0x8f8e",
    "size_orig": 278,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the two messages about the size of an automatic array; commflag is global"
+    }
+   ]
   },
   "types": {
    "file": "sym1.c",
@@ -1570,7 +1804,13 @@
    "file": "sym1.c",
    "orig": "0x91b2",
    "size_orig": 232,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the debug print gone"
+    }
+   ]
   },
   "tyreduce": {
    "file": "sym1.c",
@@ -1580,31 +1820,61 @@
    "status": "exact",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "dstash takes a long: the dimension extended without its sign first (five shorter spellings give other code, 2026-12-17)"
+    }
    ]
   },
   "fixtype": {
    "file": "sym1.c",
    "orig": "0x9336",
    "size_orig": 346,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a function returning float returns double"
+    }
+   ]
   },
   "uclass": {
    "file": "sym1.c",
    "orig": "0x9490",
    "size_orig": 38,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no FORTRAN"
+    }
+   ]
   },
   "fixclass": {
    "file": "sym1.c",
    "orig": "0x94b6",
    "size_orig": 308,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no FORTRAN, the class in the message, regfree for regvar"
+    }
+   ]
   },
   "regfree": {
    "file": "sym1.c",
    "orig": "0x95ea",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "lookup": {
    "file": "sym1.c",
@@ -1614,79 +1884,157 @@
    "status": "exact",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "copysym": {
    "file": "sym1.c",
    "orig": "0x9832",
    "size_orig": 376,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "hide": {
    "file": "sym1.c",
    "orig": "0x99aa",
    "size_orig": 258,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "unhide": {
    "file": "sym1.c",
    "orig": "0x9aac",
    "size_orig": 110,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the hidden symbols are chained (slink, the two neighbours by exclusive or), strcmp of the names in ntab"
+    }
+   ]
   },
   "refid": {
    "file": "sym1.c",
    "orig": "0x9b1a",
    "size_orig": 284,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "clearst": {
    "file": "sym1.c",
    "orig": "0x9c36",
    "size_orig": 238,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "sinit": {
    "file": "sym1.c",
    "orig": "0x9d24",
    "size_orig": 56,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "sheader": {
    "file": "sym1.c",
    "orig": "0x9d5c",
    "size_orig": 44,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "putrefsyms": {
    "file": "sym1.c",
    "orig": "0x9d88",
    "size_orig": 42,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "putsym": {
    "file": "sym1.c",
    "orig": "0x9db2",
    "size_orig": 418,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "putnames": {
    "file": "sym1.c",
    "orig": "0x9f54",
    "size_orig": 124,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "puttags": {
    "file": "sym1.c",
    "orig": "0x9fd0",
    "size_orig": 38,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "putrefs": {
    "file": "sym1.c",
    "orig": "0x9ff6",
    "size_orig": 40,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "sputc": {
    "file": "sym1.c",

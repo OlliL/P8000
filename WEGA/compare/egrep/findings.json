@@ -190,7 +190,13 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: the usage test also asks for !eflag (egrep -e exp without a file reads the standard input); System III only !fflag"
+   "note": "WEGA: the usage test also asks for !eflag (egrep -e exp without a file reads the standard input); System III only !fflag",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-e too makes the first argument no pattern"
+    }
+   ]
   },
   "execute": {
    "file": "egrep.y",

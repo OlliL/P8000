@@ -238,11 +238,95 @@
  "src/cmd/calprog.c": {
   "base": "sys3 usr/src/cmd/calprog.c"
  },
+ "src/cmd/cas/assemble.c": {
+  "base": null
+ },
+ "src/cmd/cas/error.c": {
+  "base": null
+ },
+ "src/cmd/cas/expr.c": {
+  "base": null
+ },
+ "src/cmd/cas/gen.c": {
+  "base": null
+ },
+ "src/cmd/cas/getops.c": {
+  "base": null
+ },
+ "src/cmd/cas/ifile.c": {
+  "base": null
+ },
+ "src/cmd/cas/instr.c": {
+  "base": null
+ },
+ "src/cmd/cas/itable.c": {
+  "base": null
+ },
+ "src/cmd/cas/jpr.c": {
+  "base": null
+ },
+ "src/cmd/cas/jpr2.c": {
+  "base": null
+ },
+ "src/cmd/cas/listing.c": {
+  "base": null
+ },
+ "src/cmd/cas/locntr.c": {
+  "base": null
+ },
+ "src/cmd/cas/main.c": {
+  "base": null
+ },
+ "src/cmd/cas/nodes.c": {
+  "base": null
+ },
+ "src/cmd/cas/ntable.c": {
+  "base": null
+ },
+ "src/cmd/cas/ofile.c": {
+  "base": null
+ },
+ "src/cmd/cas/optim.c": {
+  "base": null
+ },
+ "src/cmd/cas/p2loop.c": {
+  "base": null
+ },
+ "src/cmd/cas/parser.y": {
+  "base": null
+ },
+ "src/cmd/cas/pst.c": {
+  "base": null
+ },
+ "src/cmd/cas/pstab.c": {
+  "base": null
+ },
+ "src/cmd/cas/scanner.c": {
+  "base": null
+ },
+ "src/cmd/cas/stable.c": {
+  "base": null
+ },
+ "src/cmd/cas/subr.c": {
+  "base": null
+ },
+ "src/cmd/cas/symbols.c": {
+  "base": null
+ },
+ "src/cmd/cas/table1.c": {
+  "base": null
+ },
+ "src/cmd/cas/table2.c": {
+  "base": null
+ },
  "src/cmd/cat.c": {
   "base": "sys3 usr/src/cmd/cat.c"
  },
  "src/cmd/cb.c": {
   "base": "sys3 usr/src/cmd/cb.c"
+ },
+ "src/cmd/cc/cc.c": {
+  "base": null
  },
  "src/cmd/cc/codgen/allo3.c": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
@@ -264,6 +348,55 @@
    "reclaim"
   ]
  },
+ "src/cmd/cc/codgen/comm3.c": {
+  "base": null
+ },
+ "src/cmd/cc/codgen/lcl3.c": {
+  "base": null
+ },
+ "src/cmd/cc/codgen/local3.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
+  "other": {
+   "shltype": "sysv-pdp11 src/cmd/cc/pcc/pdp11/local2.c",
+   "shumul": "V7 usr/src/cmd/pcc/local2.c",
+   "conput": "plexus cmd/cc/pcc.d/local2.c",
+   "upput": "plexus cmd/cc/pcc.d/local2.c",
+   "adrput": "plexus cmd/cc/pcc.d/local2.c",
+   "genscall": "sys3 usr/src/cmd/cc/vax/pcc/local2.c",
+   "cbgen": "4BSD usr/src/cmd/pcc/UClocal2.c",
+   "nextcook": "sys3 usr/src/cmd/cc/vax/pcc/local2.c",
+   "main": "sys3 usr/src/cmd/cc/vax/pcc/local2.c"
+  },
+  "none": [
+   "psuffix",
+   "tsuffix",
+   "lineout",
+   "eobl2",
+   "efcode",
+   "epilog",
+   "regrestore",
+   "fpinc",
+   "prolog",
+   "fpdec",
+   "regsave",
+   "regargs",
+   "geninc",
+   "zzzcode",
+   "rmove",
+   "ltypeop",
+   "shincr",
+   "prlong",
+   "oregput",
+   "acon",
+   "d14tmin",
+   "gencall",
+   "lastchance",
+   "icright",
+   "canon2",
+   "special",
+   "mycanon"
+  ]
+ },
  "src/cmd/cc/codgen/match3.c": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/match.c",
   "none": [
@@ -274,6 +407,36 @@
  },
  "src/cmd/cc/codgen/optim3.c": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/optim.c"
+ },
+ "src/cmd/cc/codgen/order3.c": {
+  "base": "sys3 usr/src/cmd/cc/pcc/mdp/order.c",
+  "other": {
+   "notoff": "plexus cmd/cc/pcc.d/order.c",
+   "rallo": "plexus cmd/cc/z8000/pcc/order.c",
+   "setbin": "4.3BSD usr/contrib/sumacc/cc/ccom/order.c",
+   "setasg": "sysv-pdp11 src/cmd/cc/pcc/pdp11/order.c",
+   "deflab": "sys3 usr/src/cmd/cc/vax/pcc/order.c"
+  },
+  "none": [
+   "sucomp",
+   "mkoreg",
+   "orderadd",
+   "offstar",
+   "lmuldiv",
+   "genargs",
+   "argscan",
+   "argsort",
+   "fixstarg",
+   "argstrip",
+   "d3aw",
+   "d3awuses",
+   "d3awfree",
+   "d22arg",
+   "argplace"
+  ]
+ },
+ "src/cmd/cc/codgen/rdr3.c": {
+  "base": null
  },
  "src/cmd/cc/codgen/reader3.c": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/reader.c",
@@ -317,6 +480,9 @@
    "d12kout"
   ]
  },
+ "src/cmd/cc/codgen/regallo3.c": {
+  "base": null
+ },
  "src/cmd/cc/codgen/regs3.c": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
   "none": [
@@ -354,6 +520,27 @@
    "memname",
    "findtemp"
   ]
+ },
+ "src/cmd/cc/codgen/table3.c": {
+  "base": null
+ },
+ "src/cmd/cc/codgen/table3.nzcc.c": {
+  "base": null
+ },
+ "src/cmd/cc/codgen/table3.szcc.c": {
+  "base": null
+ },
+ "src/cmd/cc/codgen/tr3.c": {
+  "base": "sys3 usr/src/cmd/cc/vax/mip/trees.c",
+  "none": [
+   "makeblock",
+   "foldadd",
+   "buildstar",
+   "member"
+  ]
+ },
+ "src/cmd/cc/codgen/wrt3.c": {
+  "base": null
  },
  "src/cmd/cc/cparse/cgram1.y": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/cgram.y"
@@ -427,6 +614,39 @@
    "lxcom"
   ]
  },
+ "src/cmd/cc/cparse/sym1.c": {
+  "base": "V7 usr/src/cmd/mip/pftn.c",
+  "other": {
+   "upoff": "plexus cmd/cc/pcc.d/mip/pftn.c",
+   "oalloc": "plexus cmd/cc/pcc.d/mip/pftn.c",
+   "nidcl": "sys3 usr/src/cmd/cc/vax/mip/pftn.c",
+   "uclass": "sys3 usr/src/cmd/cc/vax/mip/pftn.c",
+   "fixclass": "sys3 usr/src/cmd/cc/vax/mip/pftn.c"
+  },
+  "none": [
+   "hash",
+   "d12bss",
+   "regfree",
+   "lookup",
+   "copysym",
+   "hide",
+   "refid",
+   "clearst",
+   "sinit",
+   "sheader",
+   "putrefsyms",
+   "putsym",
+   "putnames",
+   "puttags",
+   "putrefs"
+  ]
+ },
+ "src/cmd/cc/cparse/sym2.c": {
+  "base": "sys3 usr/src/cmd/cc/vax/pcc/code.c",
+  "none": [
+   "sputc"
+  ]
+ },
  "src/cmd/cc/cparse/trees1.c": {
   "base": "sys3 usr/src/cmd/cc/pcc/mip/trees.c",
   "other": {
@@ -439,6 +659,17 @@
    "lcons",
    "argregs",
    "tempnode"
+  ]
+ },
+ "src/cmd/cc/cparse/vinit1.c": {
+  "base": "V7 usr/src/cmd/mip/pftn.c",
+  "other": {
+   "getstr": "sys3 usr/src/cmd/cc/vax/mip/pftn.c",
+   "gotscal": "sys3 usr/src/cmd/cc/vax/mip/pftn.c"
+  },
+  "none": [
+   "resetmem",
+   "putstrs"
   ]
  },
  "src/cmd/cc/cparse/xdefs1.c": {
@@ -456,6 +687,155 @@
  },
  "src/cmd/cc/cpp/yylex.c": {
   "base": "sys3 usr/src/cmd/cc/pdp11/yylex.c"
+ },
+ "src/cmd/cc/gopt/alias2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/alias2b.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/beta2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/comm2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/debug2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/dom2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/ebbo2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/flow2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/init2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/live2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/lpind2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/lpinv2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/quads2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/rdr2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/reader2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/reg2.c": {
+  "base": null
+ },
+ "src/cmd/cc/gopt/wrtil2.c": {
+  "base": null
+ },
+ "src/cmd/cc/mip/common.2.4": {
+  "base": "4.3BSD usr/src/lib/mip/common.c",
+  "other": {
+   "szty": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
+   "where": "sys3 usr/src/cmd/cc/vax/pcc/code.c",
+   "dexit": "sys3 usr/src/cmd/cc/pcc/mdp/code.c",
+   "branch": "sysv-pdp11 src/cmd/cc/pcc/pdp11/code.c",
+   "tcopy": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
+   "ispow2": "sys3 usr/src/cmd/cc/vax/mip/optim.c",
+   "nncon": "sys3 usr/src/cmd/cc/vax/mip/optim.c"
+  },
+  "none": [
+   "bsize",
+   "argsize",
+   "tbytes",
+   "ncopy",
+   "taballoc",
+   "tabfree",
+   "tabavail"
+  ]
+ },
+ "src/cmd/cc/mip/common.2.5": {
+  "base": "4.3BSD usr/src/lib/mip/common.c",
+  "other": {
+   "szty": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
+   "where": "sys3 usr/src/cmd/cc/vax/pcc/code.c",
+   "callreg": "sys3 usr/src/cmd/cc/pcc/mdp/local2.c",
+   "dexit": "sys3 usr/src/cmd/cc/pcc/mdp/code.c",
+   "branch": "sysv-pdp11 src/cmd/cc/pcc/pdp11/code.c",
+   "tcopy": "sys3 usr/src/cmd/cc/pcc/mip/allo.c",
+   "ispow2": "sys3 usr/src/cmd/cc/vax/mip/optim.c",
+   "nncon": "sys3 usr/src/cmd/cc/vax/mip/optim.c"
+  },
+  "none": [
+   "syserr",
+   "bsize",
+   "argsize",
+   "tbytes",
+   "ncopy",
+   "getmem",
+   "allocinit"
+  ]
+ },
+ "src/cmd/cc/mip/optim.2.5": {
+  "base": "sys3 usr/src/cmd/cc/vax/mip/optim.c",
+  "other": {
+   "conval": "sys3 usr/src/cmd/cc/vax/mip/trees.c"
+  },
+  "none": [
+   "treeeq",
+   "rmconv",
+   "notflt"
+  ]
+ },
+ "src/cmd/cc/mip/rdr.2.4": {
+  "base": "sys3 usr/src/cmd/cc/vax/mip/reader.c",
+  "none": [
+   "rdsym",
+   "readsyms",
+   "readtab",
+   "readnums",
+   "readmems",
+   "sortsyms",
+   "prtags",
+   "tagfind",
+   "mapn",
+   "mapsym",
+   "mapnm",
+   "mkhash",
+   "nlcheck",
+   "rdin",
+   "rdin2"
+  ]
+ },
+ "src/cmd/cc/mip/rdr.2.5": {
+  "base": "sys3 usr/src/cmd/cc/vax/mip/reader.c",
+  "none": [
+   "d3slook",
+   "rddata",
+   "rdsym",
+   "readsyms",
+   "readtab",
+   "readnums",
+   "readmems",
+   "sortsyms",
+   "tagfind",
+   "mapn",
+   "mapsym",
+   "mapnm",
+   "mkhash",
+   "nlcheck",
+   "rdin",
+   "rdin2"
+  ]
+ },
+ "src/cmd/cc/popt/z20.c": {
+  "base": null
  },
  "src/cmd/cc/popt/z21.c": {
   "base": "sys3 usr/src/cmd/cc/pdp11/c21.c",
@@ -801,6 +1181,9 @@
  "src/cmd/ed/ed.c": {
   "base": "sys3 usr/src/cmd/ed/ed.c"
  },
+ "src/cmd/egrep.y": {
+  "base": "sys3 usr/src/cmd/egrep.y"
+ },
  "src/cmd/env.c": {
   "base": "sys3 usr/src/cmd/env.c"
  },
@@ -923,6 +1306,12 @@
  },
  "src/cmd/expand.c": {
   "base": "2BSD src/expand.c"
+ },
+ "src/cmd/expr.y": {
+  "base": "4BSD usr/src/cmd/expr.y",
+  "other": {
+   "rel": "4.1cBSD usr/src/bin/expr.y"
+  }
  },
  "src/cmd/fgrep.c": {
   "base": "sys3 usr/src/cmd/fgrep.c"
@@ -1294,6 +1683,21 @@
  },
  "src/cmd/pcat.c": {
   "base": "sys3 usr/src/cmd/pcat.c"
+ },
+ "src/cmd/plz/asm/dsasov.c": {
+  "base": null
+ },
+ "src/cmd/plz/asm/ovsplit.c": {
+  "base": null
+ },
+ "src/cmd/plz/cg/cg0/scgov.c": {
+  "base": null
+ },
+ "src/cmd/plz/nplz.c": {
+  "base": null
+ },
+ "src/cmd/plz/uimage/ztoc.1.c": {
+  "base": null
  },
  "src/cmd/pr.c": {
   "base": "sys3 usr/src/cmd/pr.c"
@@ -2529,6 +2933,12 @@
   "base": null
  },
  "src/cmd/zsc/common.c": {
+  "base": null
+ },
+ "src/lib/cnvt.c": {
+  "base": null
+ },
+ "src/lib/doprnt.c": {
   "base": null
  },
  "src/lib/libPW/any.c": {

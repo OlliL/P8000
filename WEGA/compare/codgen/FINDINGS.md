@@ -85,10 +85,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/cc/codgen/allo3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
+| `src/cmd/cc/codgen/local3.c` | `sys3 usr/src/cmd/cc/pcc/mdp/local2.c` | shltype (`sysv-pdp11 src/cmd/cc/pcc/pdp11/local2.c`), shumul (`V7 usr/src/cmd/pcc/local2.c`), conput (`plexus cmd/cc/pcc.d/local2.c`), upput (`plexus cmd/cc/pcc.d/local2.c`), adrput (`plexus cmd/cc/pcc.d/local2.c`), genscall (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`), cbgen (`4BSD usr/src/cmd/pcc/UClocal2.c`), nextcook (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`), main (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`) |
 | `src/cmd/cc/codgen/match3.c` | `sys3 usr/src/cmd/cc/pcc/mip/match.c` |  |
 | `src/cmd/cc/codgen/optim3.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
+| `src/cmd/cc/codgen/order3.c` | `sys3 usr/src/cmd/cc/pcc/mdp/order.c` | notoff (`plexus cmd/cc/pcc.d/order.c`), rallo (`plexus cmd/cc/z8000/pcc/order.c`), setbin (`4.3BSD usr/contrib/sumacc/cc/ccom/order.c`), setasg (`sysv-pdp11 src/cmd/cc/pcc/pdp11/order.c`), deflab (`sys3 usr/src/cmd/cc/vax/pcc/order.c`) |
 | `src/cmd/cc/codgen/reader3.c` | `sys3 usr/src/cmd/cc/pcc/mip/reader.c` |  |
 | `src/cmd/cc/codgen/regs3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
+| `src/cmd/cc/codgen/tr3.c` | `sys3 usr/src/cmd/cc/vax/mip/trees.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 
@@ -120,6 +123,82 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | oreg2 | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | canon | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | argprep | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
+| rddata | not in the base |
+| rdsym | not in the base |
+| readsyms | not in the base |
+| readtab | not in the base |
+| readnums | not in the base |
+| readmems | not in the base |
+| sortsyms | not in the base |
+| tagfind | not in the base |
+| mapn | not in the base |
+| mapsym | not in the base |
+| mapnm | not in the base |
+| mkhash | not in the base |
+| nlcheck | not in the base |
+| eread | comment records, LAB, FCON, TEMP with its size, no names in the records |
+| rdin | not in the base |
+| rdin2 | not in the base |
+| psuffix | not in the base |
+| tsuffix | not in the base |
+| lineout | not in the base |
+| eobl2 | not in the base |
+| efcode | not in the base |
+| epilog | not in the base |
+| regrestore | not in the base |
+| fpinc | not in the base |
+| prolog | not in the base |
+| fpdec | not in the base |
+| regsave | not in the base |
+| regargs | not in the base |
+| hopcode | the table by node and type (fhoptab, ihoptab), the entry found by ttype |
+| geninc | not in the base |
+| zzzcode | not in the base |
+| rmove | not in the base |
+| shltype | parameter names; UNARY MUL only with a node |
+| ltypeop | not in the base |
+| shtemp | the return type written out |
+| shincr | not in the base |
+| shumul | sname in place of the name array, shincr for spsz |
+| prlong | not in the base |
+| conput | rlmode, rmode for the halves and pairs; the OREG case is of the Z8000 |
+| insput | the return type written out |
+| oregput | not in the base |
+| upput | the high word: the segment (SEG), a temporary in a register (rval), `#` for `$`; rnames of the Z8000 |
+| adrput | the addresses of the Z8000: upperlval, rlmode, rmode, the index register (R2TEST), a frame place without a name |
+| acon | not in the base |
+| genscall | declarations written out |
+| gencall | not in the base |
+| cbgen | the mode F turns the condition; float conditions (FGT); the two unused registers: ODD_FORMS.md, G-REG-SLOT |
+| nextcook | declarations written out |
+| lastchance | not in the base |
+| icright | not in the base |
+| canon2 | not in the base |
+| special | not in the base |
+| mycanon | not in the base |
+| main | declarations written out |
+| stoasg | declarations written out |
+| mkadrs | stotree and stocook set directly for SETSTO; the float registers a subtree needs (fsu) |
+| notoff | an index register (R2TEST); r0 is no base of the Z8000 |
+| sucomp | not in the base |
+| mkrall | declarations written out |
+| rallo | the registers of the Z8000 (long products in rr6, rr4, results in r2, f0), fltused |
+| orderadd | not in the base |
+| offstar | not in the base |
+| niceuty | double too |
+| setbin | the float registers a subtree needs (fsu), OFFSTARA and OFFSTARL for the registers of an address |
+| setstr | the return type written out |
+| setasg | OFFSTARA, OFFSTARL; the left side first when it needs more registers |
+| lmuldiv | not in the base |
+| setasop | long products and quotients (lmuldiv), fsu; the cases of the PDP-11 bytes are gone |
+| getlab | the return type written out |
+| deflab | declarations written out |
+| genargs | not in the base |
+| argscan | not in the base |
+| argsort | not in the base |
+| fixstarg | not in the base |
+| argstrip | not in the base |
+| argplace | not in the base |
 | tshape | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | ttype | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | setrew | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
@@ -138,6 +217,27 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | rfree | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | rwprint | as the others |
 | reclaim | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
+| syserr | not in the base |
+| uerror | no BUFSTDERR |
+| cerror | the text; ends by dexit |
+| werror | no flag -w, no BUFSTDERR |
+| tinit | no register variable (System III has none either) |
+| talloc | no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess |
+| tcheck | no register variable; the message names the node |
+| bsize | not in the base |
+| szty | float, double, pointers by macdefs (SEG) |
+| argsize | not in the base |
+| where | the form file:line |
+| tbytes | not in the base |
+| callreg | f0 and r2; without a node r2 |
+| dexit | stdout flushed, the status of the caller |
+| branch | the record B of the intermediate file; jpr in common.2.4 |
+| ncopy | not in the base |
+| tcopy | rbusy with the name and the offset of the value; none in gopt |
+| ispow2 | a register for the argument |
+| nncon | sname of the constant |
+| getmem | not in the base |
+| allocinit | not in the base |
 | regtabinit | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | tabfind | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | tabclear | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
@@ -168,6 +268,16 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | tcmd | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | memname | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | findtemp | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
+| makeblock | not in the base |
+| foldadd | not in the base |
+| buildstar | not in the base |
+| bcon | a value in bits, makeblock for block |
+| member | not in the base |
+| optim | rmconv, differences of sums, pointers kept, division by a power of two, two constants compared; the MINUS loop: ODD_FORMS.md, "Step 2" |
+| conval | nncon for the test of rval, the segmented pointer |
+| treeeq | not in the base |
+| rmconv | not in the base |
+| notflt | not in the base |
 | d12kcopy | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | d12kdata | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |
 | d12kname | the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG) |

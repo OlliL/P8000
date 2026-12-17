@@ -732,7 +732,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "readsyms": {
    "orig": "4:30a8",
@@ -744,6 +750,12 @@
    "note": "the debug print \"index = %d\" prints the pointer tab with %d (kept)",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "readtab": {
@@ -752,7 +764,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "readnums": {
    "orig": "4:33c0",
@@ -760,7 +778,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "readmems": {
    "orig": "4:34e8",
@@ -773,6 +797,12 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-DATA-BSS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "sortsyms": {
@@ -781,7 +811,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "prtags": {
    "orig": "4:3906",
@@ -790,7 +826,13 @@
    "kind": "proven",
    "module": "rdr2.c",
    "file": "rdr2.c",
-   "note": "name guessed"
+   "note": "name guessed",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "tagfind": {
    "orig": "4:3964",
@@ -798,7 +840,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "mapn": {
    "orig": "4:3a9c",
@@ -806,7 +854,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "mapsym": {
    "orig": "4:3ad4",
@@ -814,7 +868,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "mapnm": {
    "orig": "4:3b26",
@@ -822,7 +882,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "mkhash": {
    "orig": "4:3b7e",
@@ -834,6 +900,12 @@
    "note": "`(symtab = (struct sym *)taballoc(22, 0))->nameoff = 0;` (symtab is loaded again behind it)",
    "symptoms": [
     "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "nlcheck": {
@@ -842,7 +914,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "eread": {
    "orig": "4:3bf8",
@@ -855,6 +933,12 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-FRAME-ORDER"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "comment records, LAB, FCON, TEMP with its size, no names in the records"
+    }
    ]
   },
   "rdin": {
@@ -863,7 +947,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c|comm2.c",
-   "file": "rdr2.c"
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "rdin2": {
    "orig": "4:3ef2",
@@ -872,7 +962,13 @@
    "kind": "proven",
    "module": "rdr2.c",
    "file": "rdr2.c",
-   "note": "the bad character: `if (c >= 0 && c <= 9) {...; continue;}` first, the error behind it"
+   "note": "the bad character: `if (c >= 0 && c <= 9) {...; continue;}` first, the error behind it",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "uerror": {
    "orig": "4:3fde",
@@ -880,7 +976,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no BUFSTDERR"
+    }
+   ]
   },
   "cerror": {
    "orig": "4:402e",
@@ -888,7 +990,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the text; ends by dexit"
+    }
+   ]
   },
   "werror": {
    "orig": "4:40d2",
@@ -896,7 +1004,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no flag -w, no BUFSTDERR"
+    }
+   ]
   },
   "tinit": {
    "orig": "4:4120",
@@ -904,7 +1018,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "rdr2.c|comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable (System III has none either)"
+    }
+   ]
   },
   "talloc": {
    "orig": "4:415e",
@@ -916,6 +1036,12 @@
    "note": "an unused local int x (frame 10); the second ring walk prints the opcodes (\"talloc: opcode = %d\")",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess"
+    }
    ]
   },
   "tcheck": {
@@ -924,7 +1050,13 @@
    "status": "exact",
    "kind": "candidate",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; the message names the node"
+    }
+   ]
   },
   "tfree": {
    "orig": "4:426c",
@@ -944,6 +1076,12 @@
    "note": "the message of the original starts with a blank: \" freeing blank tree!\" (kept)",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the text of the message"
+    }
    ]
   },
   "fwalk": {
@@ -980,6 +1118,12 @@
    "note": "parameters (t, fp): t in r7, fp in rr4; the fprintf call of FTN is shared by PTR and ARY",
    "symptoms": [
     "S-REG-ARGS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "to a file of the caller; a type out of the table"
+    }
    ]
   },
   "bsize": {
@@ -992,6 +1136,12 @@
    "note": "pointer: returns 16 also in the segmented program (comm3.c: 32 with SEG); the tails 4:44a8, 4:44b2, 4:44b8 are its returns; dead tests: `(t & 060) == 020` before a return with the same value in szty and tbytes",
    "symptoms": [
     "S-TAIL"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "f4_44a8": {
@@ -1027,7 +1177,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "float, double, pointers by macdefs (SEG)"
+    }
+   ]
   },
   "f4_44f8": {
    "orig": "4:44f8",
@@ -1053,7 +1209,13 @@
    "status": "exact",
    "kind": "candidate",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "where": {
    "orig": "4:457e",
@@ -1061,7 +1223,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the form file:line"
+    }
+   ]
   },
   "tbytes": {
    "orig": "4:45aa",
@@ -1069,7 +1237,13 @@
    "status": "exact",
    "kind": "candidate",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "f4_45d2": {
    "orig": "4:45d2",
@@ -1095,7 +1269,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "stdout flushed, the status of the caller"
+    }
+   ]
   },
   "branch": {
    "orig": "4:460c",
@@ -1103,7 +1283,13 @@
    "status": "exact",
    "kind": "candidate",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the record B of the intermediate file; jpr in common.2.4"
+    }
+   ]
   },
   "ncopy": {
    "orig": "4:462e",
@@ -1111,7 +1297,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "tcopy": {
    "orig": "4:465a",
@@ -1119,7 +1311,13 @@
    "status": "exact",
    "kind": "proven",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rbusy with the name and the offset of the value; none in gopt"
+    }
+   ]
   },
   "ispow2": {
    "orig": "4:46c4",
@@ -1128,7 +1326,13 @@
    "kind": "proven",
    "module": "comm2.c",
    "file": "comm2.c",
-   "note": "the shift by one of a register variable goes through a register (ld r2,#1; neg r2; sdal)"
+   "note": "the shift by one of a register variable goes through a register (ld r2,#1; neg r2; sdal)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a register for the argument"
+    }
+   ]
   },
   "nncon": {
    "orig": "4:4712",
@@ -1136,7 +1340,13 @@
    "status": "exact",
    "kind": "candidate",
    "module": "comm2.c",
-   "file": "comm2.c"
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "sname of the constant"
+    }
+   ]
   },
   "taballoc": {
    "orig": "4:4738",
@@ -1145,7 +1355,13 @@
    "kind": "proven",
    "module": "comm2.c",
    "file": "comm2.c",
-   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)"
+   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "tabfree": {
    "orig": "4:4934",
@@ -1154,7 +1370,13 @@
    "kind": "proven",
    "module": "comm2.c",
    "file": "comm2.c",
-   "note": "the pointer parameter p cast to long is taken from its register (ldl rr2,rr4)"
+   "note": "the pointer parameter p cast to long is taken from its register (ldl rr2,rr4)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "tabavail": {
    "orig": "4:4a48",
@@ -1163,7 +1385,13 @@
    "kind": "proven",
    "module": "comm2.c|wrtil2.c",
    "file": "comm2.c",
-   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)"
+   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "writeil": {
    "orig": "4:4a8e",
@@ -1576,6 +1804,12 @@
    "note": "the cases BITYPE (falls into UTYPE) LTYPE in that order; LTYPE returns the && expression",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "asgfold": {

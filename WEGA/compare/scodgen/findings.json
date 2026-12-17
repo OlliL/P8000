@@ -163,13 +163,25 @@
    "symptoms": [
     "S-IF-LAYOUT",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "rdsym": {
    "file": "rdr3.c",
    "orig": "0x1a54",
    "size_orig": 222,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "readsyms": {
    "file": "rdr3.c",
@@ -179,6 +191,12 @@
    "status": "exact",
    "symptoms": [
     "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "readtab": {
@@ -186,20 +204,38 @@
    "orig": "0x1bfe",
    "size_orig": 60,
    "note": "Left: ld r5,2(r15) for (int)n behind the test of n, ours from r5 (step 6).",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "readnums": {
    "file": "rdr3.c",
    "orig": "0x1c3a",
    "size_orig": 162,
    "note": "Form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "readmems": {
    "file": "rdr3.c",
    "orig": "0x1cdc",
    "size_orig": 436,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "sortsyms": {
    "file": "rdr3.c",
@@ -210,25 +246,49 @@
    "symptoms": [
     "S-REG-SCRATCH",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "tagfind": {
    "file": "rdr3.c",
    "orig": "0x1f50",
    "size_orig": 182,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "mapn": {
    "file": "rdr3.c",
    "orig": "0x2006",
    "size_orig": 50,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "mapsym": {
    "file": "rdr3.c",
    "orig": "0x2038",
    "size_orig": 86,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "mapnm": {
    "file": "rdr3.c",
@@ -238,19 +298,37 @@
    "status": "exact",
    "symptoms": [
     "S-REG-SCRATCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "mkhash": {
    "file": "rdr3.c",
    "orig": "0x23d4",
    "size_orig": 68,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "nlcheck": {
    "file": "rdr3.c",
    "orig": "0x2418",
    "size_orig": 54,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "eread": {
    "file": "rdr3.c",
@@ -262,25 +340,49 @@
     "S-FRAME-SIZE",
     "S-ODD-FORM",
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "comment records, LAB, FCON, TEMP with its size, no names in the records"
+    }
    ]
   },
   "rdin": {
    "file": "rdr3.c",
    "orig": "0x2668",
    "size_orig": 20,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "rdin2": {
    "file": "rdr3.c",
    "orig": "0x267c",
    "size_orig": 210,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "psuffix": {
    "file": "local3.c",
    "orig": "0x274e",
    "size_orig": 22,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "tsuffix": {
    "file": "local3.c",
@@ -292,19 +394,37 @@
     "S-REG-VARS",
     "S-POPT-MOVE",
     "S-TAIL"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "lineout": {
    "file": "local3.c",
    "orig": "0x2858",
    "size_orig": 26,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "eobl2": {
    "file": "local3.c",
    "orig": "0x2872",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "efcode": {
    "file": "local3.c",
@@ -314,44 +434,86 @@
    "status": "exact",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "epilog": {
    "file": "local3.c",
    "orig": "0x2970",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "regrestore": {
    "file": "local3.c",
    "orig": "0x29be",
    "size_orig": 150,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "fpinc": {
    "file": "local3.c",
    "orig": "0x2a54",
    "size_orig": 40,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "prolog": {
    "file": "local3.c",
    "orig": "0x2a7c",
    "size_orig": 86,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "fpdec": {
    "file": "local3.c",
    "orig": "0x2ad2",
    "size_orig": 40,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "regsave": {
    "file": "local3.c",
    "orig": "0x2afa",
    "size_orig": 152,
    "note": "if (tot) around the integer registers only; the float registers are saved also when tot is 0.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "regargs": {
    "file": "local3.c",
@@ -361,19 +523,37 @@
    "status": "exact",
    "symptoms": [
     "S-IF-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "hopcode": {
    "file": "local3.c",
    "orig": "0x2d0a",
    "size_orig": 108,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the table by node and type (fhoptab, ihoptab), the entry found by ttype"
+    }
+   ]
   },
   "geninc": {
    "file": "local3.c",
    "orig": "0x2d76",
    "size_orig": 144,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "zzzcode": {
    "file": "local3.c",
@@ -384,6 +564,12 @@
    "symptoms": [
     "S-SWITCH",
     "S-JUMP-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "rmove": {
@@ -391,19 +577,37 @@
    "orig": "0x3cce",
    "size_orig": 298,
    "note": "The two searches end in the cerror, found jumps past it; no second test of t and f.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "shltype": {
    "file": "local3.c",
    "orig": "0x3df8",
    "size_orig": 74,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "parameter names; UNARY MUL only with a node"
+    }
+   ]
   },
   "ltypeop": {
    "file": "local3.c",
    "orig": "0x3e42",
    "size_orig": 40,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "shtemp": {
    "file": "local3.c",
@@ -413,25 +617,49 @@
    "status": "exact",
    "symptoms": [
     "S-IF-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the return type written out"
+    }
    ]
   },
   "shincr": {
    "file": "local3.c",
    "orig": "0x3eb2",
    "size_orig": 120,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "shumul": {
    "file": "local3.c",
    "orig": "0x3f2a",
    "size_orig": 118,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "sname in place of the name array, shincr for spsz"
+    }
+   ]
   },
   "prlong": {
    "file": "local3.c",
    "orig": "0x3fa0",
    "size_orig": 22,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "conput": {
    "file": "local3.c",
@@ -441,19 +669,37 @@
    "status": "exact",
    "symptoms": [
     "S-IF-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rlmode, rmode for the halves and pairs; the OREG case is of the Z8000"
+    }
    ]
   },
   "insput": {
    "file": "local3.c",
    "orig": "0x4064",
    "size_orig": 18,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the return type written out"
+    }
+   ]
   },
   "oregput": {
    "file": "local3.c",
    "orig": "0x4076",
    "size_orig": 196,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "upput": {
    "file": "local3.c",
@@ -463,32 +709,62 @@
    "status": "exact",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the high word: the segment (SEG), a temporary in a register (rval), `#` for `$`; rnames of the Z8000"
+    }
    ]
   },
   "adrput": {
    "file": "local3.c",
    "orig": "0x427a",
    "size_orig": 430,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the addresses of the Z8000: upperlval, rlmode, rmode, the index register (R2TEST), a frame place without a name"
+    }
+   ]
   },
   "acon": {
    "file": "local3.c",
    "orig": "0x4428",
    "size_orig": 432,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "genscall": {
    "file": "local3.c",
    "orig": "0x45d8",
    "size_orig": 20,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "declarations written out"
+    }
+   ]
   },
   "gencall": {
    "file": "local3.c",
    "orig": "0x45ec",
    "size_orig": 296,
    "note": "Form: long save in the frame also without SEG, unused there.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "cbgen": {
    "file": "local3.c",
@@ -499,31 +775,61 @@
    "symptoms": [
     "S-FRAME-SIZE",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the mode F turns the condition; float conditions (FGT); the two unused registers: ODD_FORMS.md, G-REG-SLOT"
+    }
    ]
   },
   "nextcook": {
    "file": "local3.c",
    "orig": "0x477a",
    "size_orig": 58,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "declarations written out"
+    }
+   ]
   },
   "lastchance": {
    "file": "local3.c",
    "orig": "0x47b4",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "icright": {
    "file": "local3.c",
    "orig": "0x47d6",
    "size_orig": 46,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "canon2": {
    "file": "local3.c",
    "orig": "0x4804",
    "size_orig": 28,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "special": {
    "file": "local3.c",
@@ -534,39 +840,75 @@
    "symptoms": [
     "S-SWITCH",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "mycanon": {
    "file": "local3.c",
    "orig": "0x490a",
    "size_orig": 100,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "main": {
    "file": "local3.c",
    "orig": "0x496e",
    "size_orig": 22,
    "note": "The forwarder of mainp2 at 0x4868: PCC form, called by the start code.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "declarations written out"
+    }
+   ]
   },
   "stoasg": {
    "file": "order3.c",
    "orig": "0x4984",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "declarations written out"
+    }
+   ]
   },
   "mkadrs": {
    "file": "order3.c",
    "orig": "0x49a6",
    "size_orig": 288,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "stotree and stocook set directly for SETSTO; the float registers a subtree needs (fsu)"
+    }
+   ]
   },
   "notoff": {
    "file": "order3.c",
    "orig": "0x4ac6",
    "size_orig": 48,
    "status": "exact",
-   "note": "Four parameters as in the PCC, cp unused."
+   "note": "Four parameters as in the PCC, cp unused.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an index register (R2TEST); r0 is no base of the Z8000"
+    }
+   ]
   },
   "sucomp": {
    "file": "order3.c",
@@ -578,45 +920,87 @@
     "S-SWITCH",
     "S-IF-LAYOUT",
     "S-TAIL"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "mkrall": {
    "file": "order3.c",
    "orig": "0x52ee",
    "size_orig": 98,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "declarations written out"
+    }
+   ]
   },
   "rallo": {
    "file": "order3.c",
    "orig": "0x5350",
    "size_orig": 278,
    "note": "RET tests the types the other way round.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the registers of the Z8000 (long products in rr6, rr4, results in r2, f0), fltused"
+    }
+   ]
   },
   "mkoreg": {
    "file": null,
    "orig": "0x5466",
    "size_orig": 294,
    "note": "Only in scodgen, in front of orderadd.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "orderadd": {
    "file": "order3.c",
    "orig": "0x558c",
    "size_orig": 194,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "offstar": {
    "file": "order3.c",
    "orig": "0x564e",
    "size_orig": 170,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "niceuty": {
    "file": "order3.c",
    "orig": "0x56f8",
    "size_orig": 74,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "double too"
+    }
+   ]
   },
   "setbin": {
    "file": "order3.c",
@@ -626,19 +1010,37 @@
    "status": "exact",
    "symptoms": [
     "S-POPT-MOVE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the float registers a subtree needs (fsu), OFFSTARA and OFFSTARL for the registers of an address"
+    }
    ]
   },
   "setstr": {
    "file": "order3.c",
    "orig": "0x58f0",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the return type written out"
+    }
+   ]
   },
   "setasg": {
    "file": "order3.c",
    "orig": "0x593e",
    "size_orig": 166,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "OFFSTARA, OFFSTARL; the left side first when it needs more registers"
+    }
+   ]
   },
   "lmuldiv": {
    "file": "order3.c",
@@ -648,31 +1050,61 @@
    "status": "exact",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "setasop": {
    "file": "order3.c",
    "orig": "0x5a26",
    "size_orig": 562,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "long products and quotients (lmuldiv), fsu; the cases of the PDP-11 bytes are gone"
+    }
+   ]
   },
   "getlab": {
    "file": "order3.c",
    "orig": "0x5c58",
    "size_orig": 10,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the return type written out"
+    }
+   ]
   },
   "deflab": {
    "file": "order3.c",
    "orig": "0x5c62",
    "size_orig": 22,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "declarations written out"
+    }
+   ]
   },
   "genargs": {
    "file": "order3.c",
    "orig": "0x5c78",
    "size_orig": 84,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "argscan": {
    "file": "order3.c",
@@ -685,25 +1117,49 @@
     "S-SWITCH",
     "S-TAIL",
     "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "argsort": {
    "file": "order3.c",
    "orig": "0x5e4c",
    "size_orig": 80,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "fixstarg": {
    "file": "order3.c",
    "orig": "0x5e9c",
    "size_orig": 94,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "argstrip": {
    "file": "order3.c",
    "orig": "0x5efa",
    "size_orig": 178,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "argplace": {
    "file": "order3.c",
@@ -714,6 +1170,12 @@
    "symptoms": [
     "S-EXPR-ORDER",
     "S-LOOP-LAYOUT"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "tshape": {
@@ -1118,43 +1580,85 @@
    "orig": "0x8824",
    "size_orig": 36,
    "note": "Dead code: no caller; name guessed; pulls perror and errlst into the program.",
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "uerror": {
    "file": "comm3.c",
    "orig": "0x8848",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no BUFSTDERR"
+    }
+   ]
   },
   "cerror": {
    "file": "comm3.c",
    "orig": "0x8886",
    "size_orig": 128,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the text; ends by dexit"
+    }
+   ]
   },
   "werror": {
    "file": "comm3.c",
    "orig": "0x8906",
    "size_orig": 62,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no flag -w, no BUFSTDERR"
+    }
+   ]
   },
   "tinit": {
    "file": "comm3.c",
    "orig": "0x8944",
    "size_orig": 48,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable (System III has none either)"
+    }
+   ]
   },
   "talloc": {
    "file": "comm3.c",
    "orig": "0x8974",
    "size_orig": 94,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess"
+    }
+   ]
   },
   "tcheck": {
    "file": "comm3.c",
    "orig": "0x89d2",
    "size_orig": 66,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; the message names the node"
+    }
+   ]
   },
   "tfree": {
    "file": "comm3.c",
@@ -1190,55 +1694,109 @@
    "file": "comm3.c",
    "orig": "0x8b50",
    "size_orig": 76,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "szty": {
    "file": "comm3.c",
    "orig": "0x8b9c",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "float, double, pointers by macdefs (SEG)"
+    }
+   ]
   },
   "argsize": {
    "file": "comm3.c",
    "orig": "0x8bd0",
    "size_orig": 92,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "where": {
    "file": "comm3.c",
    "orig": "0x8c2c",
    "size_orig": 30,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the form file:line"
+    }
+   ]
   },
   "tbytes": {
    "file": "comm3.c",
    "orig": "0x8c4a",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "callreg": {
    "file": "comm3.c",
    "orig": "0x8c7e",
    "size_orig": 44,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "f0 and r2; without a node r2"
+    }
+   ]
   },
   "dexit": {
    "file": "comm3.c",
    "orig": "0x8caa",
    "size_orig": 26,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "stdout flushed, the status of the caller"
+    }
+   ]
   },
   "branch": {
    "file": "comm3.c",
    "orig": "0x8cc4",
    "size_orig": 26,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the record B of the intermediate file; jpr in common.2.4"
+    }
+   ]
   },
   "ncopy": {
    "file": "comm3.c",
    "orig": "0x8cde",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "tcopy": {
    "file": "comm3.c",
@@ -1248,31 +1806,61 @@
    "status": "exact",
    "symptoms": [
     "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rbusy with the name and the offset of the value; none in gopt"
+    }
    ]
   },
   "ispow2": {
    "file": "comm3.c",
    "orig": "0x8dd2",
    "size_orig": 78,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a register for the argument"
+    }
+   ]
   },
   "nncon": {
    "file": "comm3.c",
    "orig": "0x8e20",
    "size_orig": 42,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "sname of the constant"
+    }
+   ]
   },
   "getmem": {
    "file": "comm3.c",
    "orig": "0x8e4a",
    "size_orig": 124,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "allocinit": {
    "file": "comm3.c",
    "orig": "0x8ec6",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "hdrout": {
    "file": "wrt3.c",
@@ -1727,13 +2315,25 @@
    "file": "tr3.c",
    "orig": "0xb2e8",
    "size_orig": 70,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "foldadd": {
    "file": "tr3.c",
    "orig": "0xb32e",
    "size_orig": 208,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "buildstar": {
    "file": "tr3.c",
@@ -1743,19 +2343,37 @@
    "status": "exact",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "bcon": {
    "file": "tr3.c",
    "orig": "0xb4ba",
    "size_orig": 52,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a value in bits, makeblock for block"
+    }
+   ]
   },
   "member": {
    "file": "tr3.c",
    "orig": "0xb4ee",
    "size_orig": 164,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "optim": {
    "file": "optim3.c",
@@ -1769,6 +2387,12 @@
     "S-LOOP-LAYOUT",
     "S-ODD-FORM",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rmconv, differences of sums, pointers kept, division by a power of two, two constants compared; the MINUS loop: ODD_FORMS.md, \"Step 2\""
+    }
    ]
   },
   "conval": {
@@ -1779,13 +2403,25 @@
    "status": "exact",
    "symptoms": [
     "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "nncon for the test of rval, the segmented pointer"
+    }
    ]
   },
   "treeeq": {
    "file": "optim3.c",
    "orig": "0xbe48",
    "size_orig": 146,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "rmconv": {
    "file": "optim3.c",
@@ -1796,13 +2432,25 @@
    "symptoms": [
     "S-REG-RELOAD",
     "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
    ]
   },
   "notflt": {
    "file": "optim3.c",
    "orig": "0xc000",
    "size_orig": 34,
-   "status": "exact"
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
   },
   "(match3.c)": {
    "file": "match3.c",

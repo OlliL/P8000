@@ -14,3 +14,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x09ee | WEGA: the usage test also asks for !eflag (egrep -e exp without a file reads the standard input); System III only !fflag |
 | yyparse | 0x0eac | from /usr/lib/yaccpar by yacc |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/cmd/egrep.y` | `sys3 usr/src/cmd/egrep.y` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| main | -e too makes the first argument no pattern |

@@ -57,6 +57,8 @@ def findings():
 def programs(find, f, own):
     """the programs whose findings.json has the functions of the file"""
     name, res = os.path.basename(f), []
+    if '/cc/mip/' in f:                    # common.2.5, rdr.2.5 ...: included by the modules of these passes
+        return [p for p in (('gopt',) if f.endswith('.2.4') else ('cparse', 'scparse', 'codgen', 'scodgen')) if p in find and any(k in find[p]['functions'] for k in own)]
     for p, d in find.items():
         if p.startswith('lib'):         # a library: only by its directory
             continue
@@ -166,7 +168,7 @@ def check(args):
             dev = []
             for p in progs:
                 v = find[p]['functions'].get(fn) or find[p]['functions'].get('ls' + fn, {})     # ls has its printf as lsprintf
-                if v.get('file') and os.path.basename(v['file']) != os.path.basename(f):
+                if v.get('file') and os.path.basename(v['file']) != os.path.basename(f) and '/cc/mip/' not in f:
                     continue
                 dev = dev or v.get('deviations', [])
             n['equal'] += same
