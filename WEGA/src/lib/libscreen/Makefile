@@ -2,7 +2,7 @@
 # nonsegmented and segmented). No source is known (System III, BSD, the web, the local backups): io.c, mesg.c, mvcursor.c
 # and scrn.c are written from the original members. Both libraries are made from the same sources (Library.SC 01/30/83) by
 # v1 (ccv1, sccv1 from OLDROOT) with -O; io.c needs the V7 stdio.h (src/head/oldv7: getchar). compare/libscreen/SYSIII.md.
-# Headers: arhdr_libscreen.s, arhdr_slibscreen.s, mkar.sh.
+# Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libscreen.a slibscreen.a
 #   make install PREFIX=dir   dir/usr/lib/libscreen.a, dir/usr/lib/slibscreen.a
@@ -41,14 +41,14 @@ clean:
 # bin targets
 ##################
 
-libscreen.a: $(OBJS) ../../arhdr_libscreen.s ../../mkar.sh ../../Library.SC
+libscreen.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_libscreen.s
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libscreen.a arhdr.o $(OBJS) Library.SC
 
-slibscreen.a: $(OBJS) ../../arhdr_slibscreen.s ../../mkar.sh ../../Library.SC
+slibscreen.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_slibscreen.s
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibscreen.a arhdr.o $(OBJS) Library.SC
 
 ###################

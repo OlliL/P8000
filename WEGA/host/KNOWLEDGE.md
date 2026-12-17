@@ -20,7 +20,7 @@ split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
   size, strip, ranlib, cc) in `src/lib/oldlibc`, headers in `src/head`, kernel in `src/uts`. Objects
   and programs are built next to the sources. `make` there needs the tool
   variables (`CC SCC CAS AS LD GLD AR STRIP`; `src/cmd/cas` also `SLD`,
-  `YACC`); `src/make_cmd_linux.sh` is the owner's wrapper that runs `make`
+  `YACC`); `src/make_linux.sh` is the owner's wrapper that runs `make`
   with the original tools under z8k-emu and the host driver `host/cc/cc` as
   `CC` (it holds the owner's local paths; the generic recipe is in `CLAUDE.md`).
 - `WEGA/host/...` the Linux side. `z8k-emu` (the oracle that runs the original

@@ -1,5 +1,5 @@
 # The cases of the corpus of makelost+found (compare/makelostfound/corpus.py); the format: host/recon/casefile.py. Every case
-# runs as root. Where an expectation comes from: src = src/cmd/makelost+found.sh (a csh script: the runner starts it with
+# runs as root. Where an expectation comes from: src = src/cmd/mlf.sh (a csh script: the runner starts it with
 # /bin/csh since its first byte is #).
 
 == new

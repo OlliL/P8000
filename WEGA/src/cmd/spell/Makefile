@@ -54,13 +54,13 @@ spellin: crt0-spellin.o spellin.o $(LIBC)
 	$(LD) $(SPLIT) -e start -o $@ crt0-spellin.o spellin.o $(LIBC)
 spellin.o: spellin.c spell.h
 	$(CCV0) $(PLZ) $(CFLAGS) -c spellin.c
-spellout: crt0-spellout.o spellout.o $(LIBC)
-	$(LD) $(SPLIT) -e start -o $@ crt0-spellout.o spellout.o $(LIBC)
+spellout: crt0-spout.o spellout.o $(LIBC)
+	$(LD) $(SPLIT) -e start -o $@ crt0-spout.o spellout.o $(LIBC)
 spellout.o: spellout.c spell.h
 	$(CCV0) $(PLZ) $(CFLAGS) -c spellout.c
-crt0-spellin.s crt0-spellout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-spellin.s crt0-spout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
-crt0-spellin.o crt0-spellout.o: crt0-spellin.s crt0-spellout.s
+crt0-spellin.o crt0-spout.o: crt0-spellin.s crt0-spout.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 hlist: spellin list
@@ -86,6 +86,6 @@ install: all
 /lib/libc.a:
 
 clean:
-	rm -f spellin spellout spellin.o spellout.o crt0-spellin.s crt0-spellin.o crt0-spellout.s crt0-spellout.o hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
+	rm -f spellin spellout spellin.o spellout.o crt0-spellin.s crt0-spellin.o crt0-spout.s crt0-spout.o hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
 
 .PHONY: all install clean

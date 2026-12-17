@@ -1,7 +1,7 @@
 # libmp: /usr/lib/libmp.a and /usr/lib/slibmp.a (multiple precision integers, nonsegmented and segmented). System III
 # has no source: from 2.11BSD (usr.lib/libmp; its sccsid lines out). Both libraries are made from the same sources
 # (Library.SC 02/11/83) by v1 (ccv1, sccv1 from OLDROOT) with the stdio.h of V7 (src/head/oldv7: mp.h includes it).
-# WEGA's forms: compare/libmp/SYSIII.md. Headers: arhdr_libmp.s, arhdr_slibmp.s, mkar.sh.
+# WEGA's forms: compare/libmp/SYSIII.md. Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libmp.a slibmp.a
 #   make install PREFIX=dir   dir/usr/lib/libmp.a, dir/usr/lib/slibmp.a
@@ -40,14 +40,14 @@ clean:
 # bin targets
 ##################
 
-libmp.a: $(OBJS) ../../arhdr_libmp.s ../../mkar.sh ../../Library.SC
+libmp.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_libmp.s
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libmp.a arhdr.o $(OBJS) Library.SC
 
-slibmp.a: $(OBJS) ../../arhdr_slibmp.s ../../mkar.sh ../../Library.SC
+slibmp.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_slibmp.s
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibmp.a arhdr.o $(OBJS) Library.SC
 
 ###################

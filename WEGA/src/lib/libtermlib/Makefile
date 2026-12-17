@@ -1,7 +1,7 @@
 # libtermlib: /usr/lib/libtermlib.a and /usr/lib/slibtermlib.a (the termcap library, nonsegmented and segmented). System
 # III has no source: from 2.11BSD (usr.lib/libtermlib; its sccsid lines out) with the CM_ options of its Makefile. Both
 # libraries are made from the same sources (Library.SC 01/23/83) by v1 (ccv1, sccv1 from OLDROOT). WEGA's (older)
-# forms: compare/libtermlib/SYSIII.md. Headers: arhdr_libtermlib.s, arhdr_slibtermlib.s, mkar.sh.
+# forms: compare/libtermlib/SYSIII.md. Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libtermlib.a slibtermlib.a
 #   make install PREFIX=dir   dir/usr/lib/libtermlib.a, dir/usr/lib/slibtermlib.a
@@ -39,14 +39,14 @@ clean:
 # bin targets
 ##################
 
-libtermlib.a: $(OBJS) ../../arhdr_libtermlib.s ../../mkar.sh ../../Library.SC
+libtermlib.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_libtermlib.s
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libtermlib.a arhdr.o $(OBJS) Library.SC
 
-slibtermlib.a: $(OBJS) ../../arhdr_slibtermlib.s ../../mkar.sh ../../Library.SC
+slibtermlib.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_slibtermlib.s
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibtermlib.a arhdr.o $(OBJS) Library.SC
 
 ###################

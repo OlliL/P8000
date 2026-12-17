@@ -334,9 +334,9 @@
 /backend/text
 /backend/text_nf
 /ex/ex2.13preserve
-/ex/crt0-ex2.13preserve.s
+/ex/crt0-expre.s
 /ex/ex2.13recover
-/ex/crt0-ex2.13recover.s
+/ex/crt0-exrec.s
 /reset
 /line
 /tabs

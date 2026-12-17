@@ -1,7 +1,7 @@
 # libp: /usr/lib/libp.a, the PLZ I/O package and the system calls callable from PLZ (increment 170, step 2.1): PLZ.IO.N.p
 # (PLZ/SYS: OPEN CLOSE GETSEQ PUTSEQ SEEK TRUNC DELETE) and five PLZ/ASM modules, written from the members of the
 # original. The tools are the PLZ tools of the root (plz: plzsys, plzcg, uimage; as); make shipped makes the same objects
-# and joins them by ar. Header table: arhdr_libp.s, mkar.sh. src/cmd/plz/README.md, host/PLZ.md.
+# and joins them by ar. Header table: arhdr.s, mkar.sh. src/cmd/plz/README.md, host/PLZ.md.
 #
 #   make        build/nonseg/libp.a
 #   make install PREFIX=dir   dir/usr/lib/libp.a
@@ -33,8 +33,8 @@ clean:
 # bin targets
 ##################
 
-libp.a: $(OBJS) ../../arhdr_libp.s ../../mkar.sh
-	$(CAS) -u -o arhdr.o ../../arhdr_libp.s
+libp.a: $(OBJS) ../../arhdr.s ../../mkar.sh
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libp.a arhdr.o $(OBJS)
 
 ###################

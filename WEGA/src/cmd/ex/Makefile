@@ -90,22 +90,22 @@ ex: objs crt0-ex.o exbss.o $(TERMLIB) $(LIBC_V11)
 # the libraries of the tree are not made here (make shipped: /lib/libc.a, /usr/lib/libtermlib.a)
 /lib/libc.a /usr/lib/libtermlib.a:
 
-ex$(VERSION)preserve: crt0-ex$(VERSION)preserve.o expreserve.o $(LIBC_V11)
-	$(LD) -e start -o $@ crt0-ex$(VERSION)preserve.o expreserve.o $(LIBC_V11)
+ex$(VERSION)preserve: crt0-expre.o expreserve.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-expre.o expreserve.o $(LIBC_V11)
 
 expreserve.o: expreserve.c
 	$(CCV0P) $(SHIP) $(OLDV7) -S expreserve.c
 	$(CCV0P) -c expreserve.s ; rm -f expreserve.s
 
-crt0-ex$(VERSION)preserve.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-expre.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ex$(VERSION)preserve > $@
 
-crt0-ex$(VERSION)preserve.o: crt0-ex$(VERSION)preserve.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0) -c crt0-ex$(VERSION)preserve.s; fi
+crt0-expre.o: crt0-expre.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0) -c crt0-expre.s; fi
 
 # ex2.13recover: exrecover.c of Plexus with the WEGA sccsid, ccv0p -O (nearest, host/increments/168-usr-lib.md), libc-v18
-ex$(VERSION)recover: crt0-ex$(VERSION)recover.o exrecbss.o exrecover.o $(LIBC_V18)
-	$(LD) -e start -o $@ crt0-ex$(VERSION)recover.o exrecbss.o exrecover.o $(LIBC_V18)
+ex$(VERSION)recover: crt0-exrec.o exrecbss.o exrecover.o $(LIBC_V18)
+	$(LD) -e start -o $@ crt0-exrec.o exrecbss.o exrecover.o $(LIBC_V18)
 
 exrecbss.o: exrecbss.c
 	$(CCV0A) $(SHIP) -c exrecbss.c
@@ -114,11 +114,11 @@ exrecover.o: exrecover.c
 	$(CCV0P) -O $(SHIP) $(OLDV7) -S exrecover.c
 	$(CCV0P) $(PLZ) -c exrecover.s ; rm -f exrecover.s
 
-crt0-ex$(VERSION)recover.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-exrec.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ex$(VERSION)recover > $@
 
-crt0-ex$(VERSION)recover.o: crt0-ex$(VERSION)recover.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0P) -c crt0-ex$(VERSION)recover.s; fi
+crt0-exrec.o: crt0-exrec.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0P) -c crt0-exrec.s; fi
 
 install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 	mkdir -p $(PREFIX)/bin $(PREFIX)/lib
@@ -131,6 +131,6 @@ install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 	cp ex$(VERSION)recover $(PREFIX)/usr/lib/ex$(VERSION)recover ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)recover ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)recover
 
 clean:
-	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s ex$(VERSION)preserve crt0-ex$(VERSION)preserve.s expreserve.s ex$(VERSION)recover crt0-ex$(VERSION)recover.s exrecover.s
+	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s ex$(VERSION)preserve crt0-expre.s expreserve.s ex$(VERSION)recover crt0-exrec.s exrecover.s
 
 .PHONY: all install clean

@@ -2,7 +2,7 @@
 # known: the 14 sources and isint.h are written from the original members (compare/libcisam/COMPILER.md, compare/libcisam/findings.json).
 # Both libraries are made from the same sources (Library.SC 02/11/83) by v1c (ccv1c, sccv1c from OLDROOT: v1 with the code
 # generator of libcisam, host/OLDCC.md) with -O; their Library.SC differ in the times of the check-out:
-# Library_libcisam.SC, Library_slibcisam.SC. Headers: arhdr_libcisam.s, arhdr_slibcisam.s, mkar.sh.
+# Library_n.SC, Library_s.SC. Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libcisam.a slibcisam.a
 #   make install PREFIX=dir   dir/usr/lib/libcisam.a, dir/usr/lib/slibcisam.a
@@ -40,14 +40,14 @@ clean:
 # bin targets
 ##################
 
-libcisam.a: $(OBJS) ../../arhdr_libcisam.s ../../mkar.sh ../../Library_libcisam.SC
-	cp ../../Library_libcisam.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_libcisam.s
+libcisam.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library_n.SC
+	cp ../../Library_n.SC ./Library.SC
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libcisam.a arhdr.o $(OBJS) Library.SC
 
-slibcisam.a: $(OBJS) ../../arhdr_slibcisam.s ../../mkar.sh ../../Library_slibcisam.SC
-	cp ../../Library_slibcisam.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_slibcisam.s
+slibcisam.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library_s.SC
+	cp ../../Library_s.SC ./Library.SC
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibcisam.a arhdr.o $(OBJS) Library.SC
 
 ###################

@@ -1,4 +1,4 @@
-// arhdr_slibu8000.s: the magic and the member headers of the shipped slibu8000, in the order of the archive (ar(5): name 14,
+// sarhdr.s: the magic and the member headers of the shipped slibu8000, in the order of the archive (ar(5): name 14,
 // date 4, uid, gid, mode 2, size 4 bytes); mkar.sh joins them with the members. Written by host/recon/libsetup.py.
 	.psec
 	.data

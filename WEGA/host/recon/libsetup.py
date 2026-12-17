@@ -12,8 +12,8 @@ many of them as the WEGA root has (WEGA=dir names the root; OLDROOT the old comp
      src/head/oldcptr: the object against the member (EXACT, or the bytes that differ); the best one is reported;
   4. src/lib/NAME/ after the pattern of src/lib/libl: the sources and the headers of their tree (.h, .ext; copied unchanged; an
      existing file is kept), mkar.sh, for
-     each archive arhdr_ARCHIVE.s (the magic and the member headers of the original) and Library.SC (taken from the
-     original; Library_ARCHIVE.SC when the archives have different ones).
+     the archives arhdr.s and (segmented) sarhdr.s (the magic and the member headers of the original) and Library.SC (taken from the
+     original; Library_n.SC, Library_s.SC when the archives have different ones).
 The Makefile is not written (the pattern: src/lib/libl/Makefile). Writes only src/lib/NAME/ and tmp/tmp/NAME/.
 """
 import concurrent.futures
@@ -198,8 +198,8 @@ def by_content(name, body, seg, tmp, used, bases=None):
 
 
 def arhdr(arname, mems, pad=None):
-    lines = ['// arhdr_%s.s: the magic and the member headers of the shipped %s, in the order of the archive (ar(5): name 14,'
-             % (arname, arname), '// date 4, uid, gid, mode 2, size 4 bytes); mkar.sh joins them with the members. Written by'
+    lines = ['// %sarhdr.s: the magic and the member headers of the shipped %s, in the order of the archive (ar(5): name 14,'
+             % ('s' if arname.startswith('s') else '', arname), '// date 4, uid, gid, mode 2, size 4 bytes); mkar.sh joins them with the members. Written by'
              ' host/recon/libsetup.py.', '\t.psec', '\t.data', '_arhdr::', '\t.byte\t%ff,%65']
     for m in mems:
         raw = m['raw'] if 'raw' in m else None
@@ -246,7 +246,7 @@ def main():
         libl_mkar = open(os.path.join(W, 'src', 'lib', 'libl', 'mkar.sh')).read()
         if pad is not None and open(os.path.join(dst, 'mkar.sh')).read() == libl_mkar:
             shutil.copy(os.path.join(W, 'src', 'lib', 'libc', 'mkar.sh'), dst)		# the one that appends the padding byte
-        open(os.path.join(dst, 'arhdr_%s.s' % arname), 'w').write(arhdr(arname, mems, pad))
+        open(os.path.join(dst, 'sarhdr.s' if arname.startswith('s') else 'arhdr.s'), 'w').write(arhdr(arname, mems, pad))
         tally = {}
         used = set()
         for m in mems:
@@ -300,12 +300,12 @@ def main():
             open(os.path.join(dst, 'Library.SC'), 'wb').write(vals[0])
         else:
             for a, v in scs.items():
-                open(os.path.join(dst, 'Library_%s.SC' % a), 'wb').write(v)
+                open(os.path.join(dst, 'Library_%s.SC' % ('s' if a.startswith('s') else 'n')), 'wb').write(v)
         print('Library.SC:')
         for line in vals[0].decode('latin-1').splitlines()[:40]:
             print('  ' + line.strip())
     print('NO SOURCE: ' + (', '.join(sorted(nosrc)) or '-'))
-    print('FILES:    src/lib/%s/ (sources, mkar.sh, arhdr_*.s, Library.SC); the Makefile after src/lib/libl/Makefile' % name)
+    print('FILES:    src/lib/%s/ (sources, mkar.sh, *arhdr.s, Library.SC); the Makefile after src/lib/libl/Makefile' % name)
 
 
 if __name__ == '__main__':

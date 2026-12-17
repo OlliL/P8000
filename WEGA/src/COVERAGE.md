@@ -195,13 +195,13 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `etc/labelit` | binary E707 | `src/cmd/labelit.c` | exact | ccv1 | libc-v16.a |
 | `etc/link` | binary E707 | `src/cmd/link.c` | exact | ccv0 | libc-v1.a |
 | `etc/login` | binary E707 | `src/cmd/login.c` | exact | ccv1 | libc-v9.a |
-| `etc/makelost+found` | text | `src/cmd/makelost+found.sh` | exact | - | - |
+| `etc/makelost+found` | text | `src/cmd/mlf.sh` | exact | - | - |
 | `etc/makewhatis` | text | `src/cmd/makewhatis.sh` | exact | - | - |
 | `etc/man.dbmgr` | text | `src/cmd/man.dbmgr.sh` | exact | - | - |
 | `etc/mfs` | text | `src/cmd/mfs.sh` | exact | - | - |
 | `etc/mkfs` | binary E707 | `src/cmd/mkfs.c` | exact | cc | libc.a |
 | `etc/mknod` | binary E707 | `src/cmd/mknod.c` | exact | ccv1 | libc-v9.a |
-| `etc/mlf` | text | `src/cmd/makelost+found.sh` | exact | - | - |
+| `etc/mlf` | text | `src/cmd/mlf.sh` | exact | - | - |
 | `etc/mnttab` | data | `src/etc/mnttab` | exact | - | - |
 | `etc/motd` | text | `src/etc/motd` | exact | - | - |
 | `etc/mount` | binary E707 | `src/cmd/mount.c` | exact | ccv1 | libc-v6.a |

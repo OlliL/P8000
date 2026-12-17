@@ -1,7 +1,7 @@
 # liby: /lib/liby.a and /lib/sliby.a (the yacc library, nonsegmented and segmented), from the System III sources
 # (tmp/sys3/usr/src/lib/liby: libmai.c is main.c, libzer.c is yyerror.c). Both libraries are made from the same sources
 # (their Library.SC are equal, 02/10/83) by the compiler of that time, v1 (ccv1, sccv1 from OLDROOT); the archives are
-# byte-identical (headers: arhdr_liby.s, arhdr_sliby.s, mkar.sh). WEGA changed main.c: return(yyparse()) (host/KNOWLEDGE.md,
+# byte-identical (headers: arhdr.s, sarhdr.s, mkar.sh). WEGA changed main.c: return(yyparse()) (host/KNOWLEDGE.md,
 # "liby.a, sliby.a").
 #
 #   make        liby.a sliby.a
@@ -40,14 +40,14 @@ clean:
 # bin targets
 ##################
 
-liby.a: $(LOBJS) ../../arhdr_liby.s ../../mkar.sh ../../Library.SC
+liby.a: $(LOBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_liby.s
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) liby.a arhdr.o $(LOBJS) Library.SC
 
-sliby.a: $(SOBJS) ../../arhdr_sliby.s ../../mkar.sh ../../Library.SC
+sliby.a: $(SOBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_sliby.s
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) sliby.a arhdr.o $(SOBJS) Library.SC
 
 ###################

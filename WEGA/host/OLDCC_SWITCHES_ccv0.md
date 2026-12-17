@@ -366,10 +366,10 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D12 | src/cmd/zmenu/zmprint.o | (data) | 749 |
 | OLD_D12 | src/cmd/zmenu/zmprint.o | mprint | 10 |
 | OLD_D12 | src/cmd/zmenu/zmprint.o | pheader | 97 |
-| OLD_D12 | src/cmd/zsc/chkout-common.o | (data) | 129 |
-| OLD_D12 | src/cmd/zsc/chkout-common.o | keyword | 17 |
-| OLD_D12 | src/cmd/zsc/chkout-common.o | nextcmd | 16 |
-| OLD_D12 | src/cmd/zsc/chkout-common.o | notplain | 4 |
+| OLD_D12 | src/cmd/zsc/chkout-com.o | (data) | 129 |
+| OLD_D12 | src/cmd/zsc/chkout-com.o | keyword | 17 |
+| OLD_D12 | src/cmd/zsc/chkout-com.o | nextcmd | 16 |
+| OLD_D12 | src/cmd/zsc/chkout-com.o | notplain | 4 |
 | OLD_D12 | src/cmd/zsc/chkout.o | (data) | 163 |
 | OLD_D12 | src/cmd/zsc/chkout.o | doit | 21 |
 | OLD_D12 | src/cmd/zsc/chkout.o | getvers | 9 |
@@ -921,15 +921,15 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D18 | src/cmd/zmenu/zmprint.o | menopn | 17 |
 | OLD_D18 | src/cmd/zmenu/zmprint.o | mprint | 10 |
 | OLD_D18 | src/cmd/zmenu/zmprint.o | pheader | 53 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | apply | 13 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | basename | 4 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | copytext | 3 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | freevers | 3 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | getat | 1 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | nextcmd | 13 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | notplain | 4 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | readchk | 12 |
-| OLD_D18 | src/cmd/zsc/chkout-common.o | setnames | 9 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | apply | 13 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | basename | 4 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | copytext | 3 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | freevers | 3 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | getat | 1 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | nextcmd | 13 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | notplain | 4 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | readchk | 12 |
+| OLD_D18 | src/cmd/zsc/chkout-com.o | setnames | 9 |
 | OLD_D18 | src/cmd/zsc/chkout.o | doit | 21 |
 | OLD_D18 | src/cmd/zsc/chkout.o | getvers | 8 |
 | OLD_D18 | src/cmd/zsc/chkout.o | history | 12 |
@@ -1037,7 +1037,7 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D18 | src/lib/oldtermlib/termcap.o | tskip | 6 |
 | OLD_D18 | src/lib/oldtermlib/tgoto.o | tgoto | 27 |
 | OLD_D18 | src/lib/oldtermlib/tputs.o | tputs | 16 |
-| OLD_D19K | src/cmd/zsc/chkout-common.o | setnames | 2 |
+| OLD_D19K | src/cmd/zsc/chkout-com.o | setnames | 2 |
 | OLD_D19P | src/cmd/cref/crpost.o | put | 6 |
 | OLD_D19P | src/cmd/cref/upost.o | put | 8 |
 | OLD_D19P | src/cmd/cron.o | init | 3 |
@@ -1323,9 +1323,9 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D1R | src/cmd/zmenu/zmprint.o | menopn | 2 |
 | OLD_D1R | src/cmd/zmenu/zmprint.o | mprint | 2 |
 | OLD_D1R | src/cmd/zmenu/zmprint.o | phelp | 2 |
-| OLD_D1R | src/cmd/zsc/chkout-common.o | basename | 2 |
-| OLD_D1R | src/cmd/zsc/chkout-common.o | notplain | 2 |
-| OLD_D1R | src/cmd/zsc/chkout-common.o | readchk | 2 |
+| OLD_D1R | src/cmd/zsc/chkout-com.o | basename | 2 |
+| OLD_D1R | src/cmd/zsc/chkout-com.o | notplain | 2 |
+| OLD_D1R | src/cmd/zsc/chkout-com.o | readchk | 2 |
 | OLD_D1R | src/lib/oldcurses/addch.o | waddch | 4 |
 | OLD_D1R | src/lib/oldcurses/addstr.o | waddstr | 4 |
 | OLD_D1R | src/lib/oldcurses/clear.o | wclear | 4 |
@@ -1506,10 +1506,10 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2C | src/cmd/users.o | scmp | 4 |
 | OLD_D2C | src/cmd/whereis.o | findin | 7 |
 | OLD_D2C | src/cmd/whereis.o | getlist | 9 |
-| OLD_D2C | src/cmd/zsc/chkout-common.o | apply | 13 |
-| OLD_D2C | src/cmd/zsc/chkout-common.o | getat | 1 |
-| OLD_D2C | src/cmd/zsc/chkout-common.o | nextcmd | 19 |
-| OLD_D2C | src/cmd/zsc/chkout-common.o | notplain | 4 |
+| OLD_D2C | src/cmd/zsc/chkout-com.o | apply | 13 |
+| OLD_D2C | src/cmd/zsc/chkout-com.o | getat | 1 |
+| OLD_D2C | src/cmd/zsc/chkout-com.o | nextcmd | 19 |
+| OLD_D2C | src/cmd/zsc/chkout-com.o | notplain | 4 |
 | OLD_D2C | src/cmd/zsc/chkout.o | doit | 21 |
 | OLD_D2C | src/cmd/zsc/chkout.o | putline | 13 |
 | OLD_D2C | src/lib/oldlibc/calloc/0_1.o | cfree | 1 |
@@ -1674,7 +1674,7 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2F | src/cmd/zmenu/zmenu.o | alpha | 2 |
 | OLD_D2F | src/cmd/zmenu/zmenu.o | atou | 2 |
 | OLD_D2F | src/cmd/zmenu/zmprint.o | atou | 2 |
-| OLD_D2F | src/cmd/zsc/chkout-common.o | readchk | 2 |
+| OLD_D2F | src/cmd/zsc/chkout-com.o | readchk | 2 |
 | OLD_D2F | src/lib/oldcurses/addch.o | waddch | 30 |
 | OLD_D2F | src/lib/oldcurses/cr_put.o | putchar | 4 |
 | OLD_D2F | src/lib/oldcurses/cr_put.o | plod | 35 |
@@ -1787,10 +1787,10 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2L | src/cmd/text/troff.d/t6.o | xbits | 14 |
 | OLD_D2L | src/cmd/wc.o | wcp | 7 |
 | OLD_D2L | src/cmd/whereis.o | main | 7 |
-| OLD_D2L | src/cmd/zsc/chkout-common.o | apply | 18 |
-| OLD_D2L | src/cmd/zsc/chkout-common.o | keyword | 14 |
-| OLD_D2L | src/cmd/zsc/chkout-common.o | nextcmd | 14 |
-| OLD_D2L | src/cmd/zsc/chkout-common.o | readchk | 14 |
+| OLD_D2L | src/cmd/zsc/chkout-com.o | apply | 18 |
+| OLD_D2L | src/cmd/zsc/chkout-com.o | keyword | 14 |
+| OLD_D2L | src/cmd/zsc/chkout-com.o | nextcmd | 14 |
+| OLD_D2L | src/cmd/zsc/chkout-com.o | readchk | 14 |
 | OLD_D2L | src/cmd/zsc/chkout.o | history | 8 |
 | OLD_D2L | src/cmd/zsc/chkout.o | main | 20 |
 | OLD_D2L | src/lib/oldcurses/addch.o | waddch | 27 |
@@ -1899,7 +1899,7 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2P | src/cmd/tail.o | main | 3 |
 | OLD_D2P | src/cmd/text/troff.d/n4.o | atoi0 | 4 |
 | OLD_D2P | src/cmd/zmenu/zmprint.o | main | 6 |
-| OLD_D2P | src/cmd/zsc/chkout-common.o | readchk | 3 |
+| OLD_D2P | src/cmd/zsc/chkout-com.o | readchk | 3 |
 | OLD_D2PT | src/cmd/m4/m4y.o | yyparse | 7 |
 | OLD_D2PT | src/cmd/zmenu/zmprint.o | main | 6 |
 | OLD_D2Q | src/cmd/dcheck.o | bmap | 4 |
@@ -1907,9 +1907,9 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2Q | src/cmd/spell/spell.o | dict | 2 |
 | OLD_D2Q | src/cmd/spell/spellin.o | main | 2 |
 | OLD_D2Q | src/cmd/spell/spellout.o | main | 2 |
-| OLD_D2Q | src/cmd/zsc/chkout-common.o | getat | 2 |
-| OLD_D2Q | src/cmd/zsc/chkout-common.o | readchk | 13 |
-| OLD_D2QI | src/cmd/zsc/chkout-common.o | getat | 2 |
+| OLD_D2Q | src/cmd/zsc/chkout-com.o | getat | 2 |
+| OLD_D2Q | src/cmd/zsc/chkout-com.o | readchk | 13 |
+| OLD_D2QI | src/cmd/zsc/chkout-com.o | getat | 2 |
 | OLD_D2R | src/cmd/acct/lib/tmsecs.o | tmsecs | 3 |
 | OLD_D2R | src/cmd/at.o | main | 106 |
 | OLD_D2R | src/cmd/at.o | makeuday | 35 |
@@ -2271,11 +2271,11 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2R | src/cmd/zmenu/zmprint.o | main | 27 |
 | OLD_D2R | src/cmd/zmenu/zmprint.o | mprint | 13 |
 | OLD_D2R | src/cmd/zmenu/zmprint.o | pheader | 25 |
-| OLD_D2R | src/cmd/zsc/chkout-common.o | apply | 23 |
-| OLD_D2R | src/cmd/zsc/chkout-common.o | getat | 2 |
-| OLD_D2R | src/cmd/zsc/chkout-common.o | keyword | 32 |
-| OLD_D2R | src/cmd/zsc/chkout-common.o | nextcmd | 27 |
-| OLD_D2R | src/cmd/zsc/chkout-common.o | readchk | 13 |
+| OLD_D2R | src/cmd/zsc/chkout-com.o | apply | 23 |
+| OLD_D2R | src/cmd/zsc/chkout-com.o | getat | 2 |
+| OLD_D2R | src/cmd/zsc/chkout-com.o | keyword | 32 |
+| OLD_D2R | src/cmd/zsc/chkout-com.o | nextcmd | 27 |
+| OLD_D2R | src/cmd/zsc/chkout-com.o | readchk | 13 |
 | OLD_D2R | src/cmd/zsc/chkout.o | doit | 22 |
 | OLD_D2R | src/cmd/zsc/chkout.o | getvers | 12 |
 | OLD_D2R | src/cmd/zsc/chkout.o | history | 11 |
@@ -2401,9 +2401,9 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2T | src/cmd/text/troff.d/t6.o | xbits | 14 |
 | OLD_D2T | src/cmd/wc.o | wcp | 7 |
 | OLD_D2T | src/cmd/whereis.o | main | 9 |
-| OLD_D2T | src/cmd/zsc/chkout-common.o | apply | 18 |
-| OLD_D2T | src/cmd/zsc/chkout-common.o | keyword | 16 |
-| OLD_D2T | src/cmd/zsc/chkout-common.o | readchk | 16 |
+| OLD_D2T | src/cmd/zsc/chkout-com.o | apply | 18 |
+| OLD_D2T | src/cmd/zsc/chkout-com.o | keyword | 16 |
+| OLD_D2T | src/cmd/zsc/chkout-com.o | readchk | 16 |
 | OLD_D2T | src/cmd/zsc/chkout.o | history | 10 |
 | OLD_D2T | src/cmd/zsc/chkout.o | main | 22 |
 | OLD_D2T | src/lib/oldcurses/addch.o | waddch | 27 |
@@ -2563,9 +2563,9 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D2W | src/cmd/zmenu/zmenu.o | vheader | 8 |
 | OLD_D2W | src/cmd/zmenu/zmprint.o | getmen | 3 |
 | OLD_D2W | src/cmd/zmenu/zmprint.o | pheader | 8 |
-| OLD_D2W | src/cmd/zsc/chkout-common.o | getat | 4 |
-| OLD_D2W | src/cmd/zsc/chkout-common.o | nextcmd | 6 |
-| OLD_D2W | src/cmd/zsc/chkout-common.o | readchk | 18 |
+| OLD_D2W | src/cmd/zsc/chkout-com.o | getat | 4 |
+| OLD_D2W | src/cmd/zsc/chkout-com.o | nextcmd | 6 |
+| OLD_D2W | src/cmd/zsc/chkout-com.o | readchk | 18 |
 | OLD_D2W | src/lib/oldcurses/clrtoeol.o | wclrtoeol | 35 |
 | OLD_D2W | src/lib/oldcurses/cr_put.o | fgoto | 5 |
 | OLD_D2W | src/lib/oldcurses/cr_put.o | plod | 16 |
@@ -2634,7 +2634,7 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D3P | src/cmd/text/troff.d/n5.o | max | 4 |
 | OLD_D3P | src/cmd/text/troff.d/n8.o | dilook | 2 |
 | OLD_D3P | src/cmd/zmenu/zmprint.o | pheader | 97 |
-| OLD_D3P | src/cmd/zsc/chkout-common.o | apply | 13 |
+| OLD_D3P | src/cmd/zsc/chkout-com.o | apply | 13 |
 | OLD_D3P | src/cmd/zsc/chkout.o | putline | 4 |
 | OLD_D3P | src/lib/oldlibc/fgetc/0_1.o | fgetc | 3 |
 | OLD_D3P | src/lib/oldlibc/fputc/0_2.o | fputc | 11 |
@@ -2896,8 +2896,8 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D6C | src/cmd/wc.o | wcp | 27 |
 | OLD_D6C | src/cmd/zmenu/zmprint.o | (data) | 633 |
 | OLD_D6C | src/cmd/zmenu/zmprint.o | main | 49 |
-| OLD_D6C | src/cmd/zsc/chkout-common.o | (data) | 120 |
-| OLD_D6C | src/cmd/zsc/chkout-common.o | apply | 7 |
+| OLD_D6C | src/cmd/zsc/chkout-com.o | (data) | 120 |
+| OLD_D6C | src/cmd/zsc/chkout-com.o | apply | 7 |
 | OLD_D6C | src/lib/oldlibc/fdopen/0_2.o | (data) | 6 |
 | OLD_D6C | src/lib/oldlibc/fdopen/0_2.o | fdopen | 14 |
 | OLD_D6D | src/cmd/bc/bc.o | (data) | 1910 |
@@ -2907,8 +2907,8 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D6D | src/cmd/spell/spell.o | (data) | 465 |
 | OLD_D6D | src/cmd/spell/spell.o | CCe | 18 |
 | OLD_D6D | src/cmd/spell/spell.o | es | 7 |
-| OLD_D6D | src/cmd/zsc/chkout-common.o | (data) | 125 |
-| OLD_D6D | src/cmd/zsc/chkout-common.o | readchk | 16 |
+| OLD_D6D | src/cmd/zsc/chkout-com.o | (data) | 125 |
+| OLD_D6D | src/cmd/zsc/chkout-com.o | readchk | 16 |
 | OLD_D6D | src/cmd/zsc/chkout.o | (data) | 172 |
 | OLD_D6D | src/cmd/zsc/chkout.o | history | 10 |
 | OLD_D6D | src/cmd/zsc/chkout.o | main | 17 |
@@ -2954,8 +2954,8 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D6R | src/cmd/text/troff.d/n5.o | caseif | 2 |
 | OLD_D6R | src/cmd/text/troff.d/n8.o | vowel | 2 |
 | OLD_D6R | src/cmd/whereis.o | main | 2 |
-| OLD_D6R | src/cmd/zsc/chkout-common.o | keyword | 2 |
-| OLD_D6R | src/cmd/zsc/chkout-common.o | readchk | 2 |
+| OLD_D6R | src/cmd/zsc/chkout-com.o | keyword | 2 |
+| OLD_D6R | src/cmd/zsc/chkout-com.o | readchk | 2 |
 | OLD_D6R | src/cmd/zsc/chkout.o | history | 2 |
 | OLD_D6R | src/cmd/zsc/chkout.o | main | 2 |
 | OLD_D6R | src/lib/oldlibc/atol/0_2.o | atol | 18 |
@@ -3011,8 +3011,8 @@ Measured at commit 62b6266f on 198 modules (table C).
 | OLD_D6T | src/cmd/text/troff.d/n5.o | caseif | 26 |
 | OLD_D6T | src/cmd/text/troff.d/n8.o | vowel | 6 |
 | OLD_D6T | src/cmd/whereis.o | main | 7 |
-| OLD_D6T | src/cmd/zsc/chkout-common.o | keyword | 20 |
-| OLD_D6T | src/cmd/zsc/chkout-common.o | readchk | 14 |
+| OLD_D6T | src/cmd/zsc/chkout-com.o | keyword | 20 |
+| OLD_D6T | src/cmd/zsc/chkout-com.o | readchk | 14 |
 | OLD_D6T | src/cmd/zsc/chkout.o | history | 8 |
 | OLD_D6T | src/cmd/zsc/chkout.o | main | 16 |
 | OLD_D6T | src/lib/oldlibc/atol/0_2.o | atol | 8 |
@@ -3025,4 +3025,4 @@ Measured at commit 62b6266f on 198 modules (table C).
 
 ## C: the modules of ccv0
 
-`src/cmd/acct/lib/copyn.o`, `src/cmd/acct/lib/tmless.o`, `src/cmd/acct/lib/tmsecs.o`, `src/cmd/at.o`, `src/cmd/atrun.o`, `src/cmd/backend/chrtab.o`, `src/cmd/backend/lp.o`, `src/cmd/backend/lp_ban.o`, `src/cmd/banner.o`, `src/cmd/bc/bc.o`, `src/cmd/cal.o`, `src/cmd/calprog.o`, `src/cmd/cb.o`, `src/cmd/chmod.o`, `src/cmd/clri.o`, `src/cmd/code.o`, `src/cmd/col.o`, `src/cmd/comm.d/SEND.o`, `src/cmd/comm.d/getch.o`, `src/cmd/cref/crpost.o`, `src/cmd/cref/upost.o`, `src/cmd/cron.o`, `src/cmd/cut.o`, `src/cmd/daytime.o`, `src/cmd/dc/dc1.o`, `src/cmd/dc/dc2.o`, `src/cmd/dcheck.o`, `src/cmd/deroff.o`, `src/cmd/diff3prog.o`, `src/cmd/echo.o`, `src/cmd/echo2.o`, `src/cmd/env.o`, `src/cmd/expand.o`, `src/cmd/file.o`, `src/cmd/getopt.o`, `src/cmd/gets.o`, `src/cmd/grpck.o`, `src/cmd/join.o`, `src/cmd/kill.o`, `src/cmd/line.o`, `src/cmd/link.o`, `src/cmd/m4/m4.o`, `src/cmd/m4/m4y.o`, `src/cmd/makekey.o`, `src/cmd/mesg.o`, `src/cmd/mkdir.o`, `src/cmd/mkstr.o`, `src/cmd/nohup.o`, `src/cmd/paste.o`, `src/cmd/printenv.o`, `src/cmd/ptx.o`, `src/cmd/pwck.o`, `src/cmd/pwd.o`, `src/cmd/ranlib.o`, `src/cmd/screen/vls.o`, `src/cmd/screen/vnews.o`, `src/cmd/script.o`, `src/cmd/sdiff.o`, `src/cmd/sleep.o`, `src/cmd/spell/spell.o`, `src/cmd/spell/spellin.o`, `src/cmd/spell/spellout.o`, `src/cmd/split.o`, `src/cmd/sum.o`, `src/cmd/sync.o`, `src/cmd/tabs.o`, `src/cmd/tail.o`, `src/cmd/talk.o`, `src/cmd/text/eqn.d/diacrit.o`, `src/cmd/text/eqn.d/e.o`, `src/cmd/text/eqn.d/eqnbox.o`, `src/cmd/text/eqn.d/font.o`, `src/cmd/text/eqn.d/fromto.o`, `src/cmd/text/eqn.d/funny.o`, `src/cmd/text/eqn.d/glob.o`, `src/cmd/text/eqn.d/integral.o`, `src/cmd/text/eqn.d/io.o`, `src/cmd/text/eqn.d/lex.o`, `src/cmd/text/eqn.d/lookup.o`, `src/cmd/text/eqn.d/mark.o`, `src/cmd/text/eqn.d/matrix.o`, `src/cmd/text/eqn.d/move.o`, `src/cmd/text/eqn.d/over.o`, `src/cmd/text/eqn.d/paren.o`, `src/cmd/text/eqn.d/pile.o`, `src/cmd/text/eqn.d/shift.o`, `src/cmd/text/eqn.d/size.o`, `src/cmd/text/eqn.d/sqrt.o`, `src/cmd/text/eqn.d/text.o`, `src/cmd/text/neqn.d/diacrit.o`, `src/cmd/text/neqn.d/e.o`, `src/cmd/text/neqn.d/eqnbox.o`, `src/cmd/text/neqn.d/font.o`, `src/cmd/text/neqn.d/fromto.o`, `src/cmd/text/neqn.d/funny.o`, `src/cmd/text/neqn.d/glob.o`, `src/cmd/text/neqn.d/integral.o`, `src/cmd/text/neqn.d/io.o`, `src/cmd/text/neqn.d/lex.o`, `src/cmd/text/neqn.d/lookup.o`, `src/cmd/text/neqn.d/mark.o`, `src/cmd/text/neqn.d/matrix.o`, `src/cmd/text/neqn.d/move.o`, `src/cmd/text/neqn.d/over.o`, `src/cmd/text/neqn.d/paren.o`, `src/cmd/text/neqn.d/pile.o`, `src/cmd/text/neqn.d/shift.o`, `src/cmd/text/neqn.d/size.o`, `src/cmd/text/neqn.d/sqrt.o`, `src/cmd/text/neqn.d/text.o`, `src/cmd/text/troff.d/hytab.o`, `src/cmd/text/troff.d/n1.o`, `src/cmd/text/troff.d/n2.o`, `src/cmd/text/troff.d/n3.o`, `src/cmd/text/troff.d/n4.o`, `src/cmd/text/troff.d/n5.o`, `src/cmd/text/troff.d/n7.o`, `src/cmd/text/troff.d/n8.o`, `src/cmd/text/troff.d/n9.o`, `src/cmd/text/troff.d/ni.o`, `src/cmd/text/troff.d/nii.o`, `src/cmd/text/troff.d/suftab.o`, `src/cmd/text/troff.d/t10.o`, `src/cmd/text/troff.d/t6.o`, `src/cmd/text/troff.d/tab3.o`, `src/cmd/tty.o`, `src/cmd/unlink.o`, `src/cmd/users.o`, `src/cmd/wall.o`, `src/cmd/wc.o`, `src/cmd/whereis.o`, `src/cmd/zmenu/zmenu.o`, `src/cmd/zmenu/zmprint.o`, `src/cmd/zsc/chkout-common.o`, `src/cmd/zsc/chkout.o`, `src/lib/oldcurses/addch.o`, `src/lib/oldcurses/addstr.o`, `src/lib/oldcurses/clear.o`, `src/lib/oldcurses/clrtoeol.o`, `src/lib/oldcurses/cr_put.o`, `src/lib/oldcurses/cr_tty.o`, `src/lib/oldcurses/curses.o`, `src/lib/oldcurses/delwin.o`, `src/lib/oldcurses/endwin.o`, `src/lib/oldcurses/erase.o`, `src/lib/oldcurses/initscr.o`, `src/lib/oldcurses/longname.o`, `src/lib/oldcurses/move.o`, `src/lib/oldcurses/newwin.o`, `src/lib/oldcurses/overwrite.o`, `src/lib/oldcurses/printw.o`, `src/lib/oldcurses/refresh.o`, `src/lib/oldcurses/scroll.o`, `src/lib/oldcurses/standout.o`, `src/lib/oldcurses/touchwin.o`, `src/lib/oldlibc/abs/0_1.o`, `src/lib/oldlibc/atol/0_2.o`, `src/lib/oldlibc/calloc/0_1.o`, `src/lib/oldlibc/execvp/0_1.o`, `src/lib/oldlibc/fdopen/0_2.o`, `src/lib/oldlibc/fgetc/0_1.o`, `src/lib/oldlibc/fputc/0_2.o`, `src/lib/oldlibc/fseek/0_2.o`, `src/lib/oldlibc/ftell/0_1.o`, `src/lib/oldlibc/getenv/0_1.o`, `src/lib/oldlibc/getlogin/0_2.o`, `src/lib/oldlibc/getopt/0_2.o`, `src/lib/oldlibc/getpw/0_1.o`, `src/lib/oldlibc/getpwent/0_2.o`, `src/lib/oldlibc/getpwnam/0_2.o`, `src/lib/oldlibc/getpwuid/0_2.o`, `src/lib/oldlibc/gets/0_2.o`, `src/lib/oldlibc/index/0_1.o`, `src/lib/oldlibc/isatty/0_1.o`, `src/lib/oldlibc/l3/0_1.o`, `src/lib/oldlibc/perror/0_3.o`, `src/lib/oldlibc/popen/0_2.o`, `src/lib/oldlibc/printf/0_3.o`, `src/lib/oldlibc/putchar/0_1.o`, `src/lib/oldlibc/qsort/0_4.o`, `src/lib/oldlibc/readsym/0_1.o`, `src/lib/oldlibc/rew/0_1.o`, `src/lib/oldlibc/scanf/0_3.o`, `src/lib/oldlibc/sleep/0_1.o`, `src/lib/oldlibc/strchr/0_1.o`, `src/lib/oldlibc/strncat/0_2.o`, `src/lib/oldlibc/stty/0_1.o`, `src/lib/oldlibc/swap/0_2.o`, `src/lib/oldlibc/system/0_1.o`, `src/lib/oldlibc/toupper/0_2.o`, `src/lib/oldlibc/ttyslot/0_2.o`, `src/lib/oldscreen/io.o`, `src/lib/oldscreen/mesg.o`, `src/lib/oldscreen/mvcursor.o`, `src/lib/oldscreen/scrn.o`, `src/lib/oldtermlib/termcap.o`, `src/lib/oldtermlib/tgoto.o`, `src/lib/oldtermlib/tputs.o`
+`src/cmd/acct/lib/copyn.o`, `src/cmd/acct/lib/tmless.o`, `src/cmd/acct/lib/tmsecs.o`, `src/cmd/at.o`, `src/cmd/atrun.o`, `src/cmd/backend/chrtab.o`, `src/cmd/backend/lp.o`, `src/cmd/backend/lp_ban.o`, `src/cmd/banner.o`, `src/cmd/bc/bc.o`, `src/cmd/cal.o`, `src/cmd/calprog.o`, `src/cmd/cb.o`, `src/cmd/chmod.o`, `src/cmd/clri.o`, `src/cmd/code.o`, `src/cmd/col.o`, `src/cmd/comm.d/SEND.o`, `src/cmd/comm.d/getch.o`, `src/cmd/cref/crpost.o`, `src/cmd/cref/upost.o`, `src/cmd/cron.o`, `src/cmd/cut.o`, `src/cmd/daytime.o`, `src/cmd/dc/dc1.o`, `src/cmd/dc/dc2.o`, `src/cmd/dcheck.o`, `src/cmd/deroff.o`, `src/cmd/diff3prog.o`, `src/cmd/echo.o`, `src/cmd/echo2.o`, `src/cmd/env.o`, `src/cmd/expand.o`, `src/cmd/file.o`, `src/cmd/getopt.o`, `src/cmd/gets.o`, `src/cmd/grpck.o`, `src/cmd/join.o`, `src/cmd/kill.o`, `src/cmd/line.o`, `src/cmd/link.o`, `src/cmd/m4/m4.o`, `src/cmd/m4/m4y.o`, `src/cmd/makekey.o`, `src/cmd/mesg.o`, `src/cmd/mkdir.o`, `src/cmd/mkstr.o`, `src/cmd/nohup.o`, `src/cmd/paste.o`, `src/cmd/printenv.o`, `src/cmd/ptx.o`, `src/cmd/pwck.o`, `src/cmd/pwd.o`, `src/cmd/ranlib.o`, `src/cmd/screen/vls.o`, `src/cmd/screen/vnews.o`, `src/cmd/script.o`, `src/cmd/sdiff.o`, `src/cmd/sleep.o`, `src/cmd/spell/spell.o`, `src/cmd/spell/spellin.o`, `src/cmd/spell/spellout.o`, `src/cmd/split.o`, `src/cmd/sum.o`, `src/cmd/sync.o`, `src/cmd/tabs.o`, `src/cmd/tail.o`, `src/cmd/talk.o`, `src/cmd/text/eqn.d/diacrit.o`, `src/cmd/text/eqn.d/e.o`, `src/cmd/text/eqn.d/eqnbox.o`, `src/cmd/text/eqn.d/font.o`, `src/cmd/text/eqn.d/fromto.o`, `src/cmd/text/eqn.d/funny.o`, `src/cmd/text/eqn.d/glob.o`, `src/cmd/text/eqn.d/integral.o`, `src/cmd/text/eqn.d/io.o`, `src/cmd/text/eqn.d/lex.o`, `src/cmd/text/eqn.d/lookup.o`, `src/cmd/text/eqn.d/mark.o`, `src/cmd/text/eqn.d/matrix.o`, `src/cmd/text/eqn.d/move.o`, `src/cmd/text/eqn.d/over.o`, `src/cmd/text/eqn.d/paren.o`, `src/cmd/text/eqn.d/pile.o`, `src/cmd/text/eqn.d/shift.o`, `src/cmd/text/eqn.d/size.o`, `src/cmd/text/eqn.d/sqrt.o`, `src/cmd/text/eqn.d/text.o`, `src/cmd/text/neqn.d/diacrit.o`, `src/cmd/text/neqn.d/e.o`, `src/cmd/text/neqn.d/eqnbox.o`, `src/cmd/text/neqn.d/font.o`, `src/cmd/text/neqn.d/fromto.o`, `src/cmd/text/neqn.d/funny.o`, `src/cmd/text/neqn.d/glob.o`, `src/cmd/text/neqn.d/integral.o`, `src/cmd/text/neqn.d/io.o`, `src/cmd/text/neqn.d/lex.o`, `src/cmd/text/neqn.d/lookup.o`, `src/cmd/text/neqn.d/mark.o`, `src/cmd/text/neqn.d/matrix.o`, `src/cmd/text/neqn.d/move.o`, `src/cmd/text/neqn.d/over.o`, `src/cmd/text/neqn.d/paren.o`, `src/cmd/text/neqn.d/pile.o`, `src/cmd/text/neqn.d/shift.o`, `src/cmd/text/neqn.d/size.o`, `src/cmd/text/neqn.d/sqrt.o`, `src/cmd/text/neqn.d/text.o`, `src/cmd/text/troff.d/hytab.o`, `src/cmd/text/troff.d/n1.o`, `src/cmd/text/troff.d/n2.o`, `src/cmd/text/troff.d/n3.o`, `src/cmd/text/troff.d/n4.o`, `src/cmd/text/troff.d/n5.o`, `src/cmd/text/troff.d/n7.o`, `src/cmd/text/troff.d/n8.o`, `src/cmd/text/troff.d/n9.o`, `src/cmd/text/troff.d/ni.o`, `src/cmd/text/troff.d/nii.o`, `src/cmd/text/troff.d/suftab.o`, `src/cmd/text/troff.d/t10.o`, `src/cmd/text/troff.d/t6.o`, `src/cmd/text/troff.d/tab3.o`, `src/cmd/tty.o`, `src/cmd/unlink.o`, `src/cmd/users.o`, `src/cmd/wall.o`, `src/cmd/wc.o`, `src/cmd/whereis.o`, `src/cmd/zmenu/zmenu.o`, `src/cmd/zmenu/zmprint.o`, `src/cmd/zsc/chkout-com.o`, `src/cmd/zsc/chkout.o`, `src/lib/oldcurses/addch.o`, `src/lib/oldcurses/addstr.o`, `src/lib/oldcurses/clear.o`, `src/lib/oldcurses/clrtoeol.o`, `src/lib/oldcurses/cr_put.o`, `src/lib/oldcurses/cr_tty.o`, `src/lib/oldcurses/curses.o`, `src/lib/oldcurses/delwin.o`, `src/lib/oldcurses/endwin.o`, `src/lib/oldcurses/erase.o`, `src/lib/oldcurses/initscr.o`, `src/lib/oldcurses/longname.o`, `src/lib/oldcurses/move.o`, `src/lib/oldcurses/newwin.o`, `src/lib/oldcurses/overwrite.o`, `src/lib/oldcurses/printw.o`, `src/lib/oldcurses/refresh.o`, `src/lib/oldcurses/scroll.o`, `src/lib/oldcurses/standout.o`, `src/lib/oldcurses/touchwin.o`, `src/lib/oldlibc/abs/0_1.o`, `src/lib/oldlibc/atol/0_2.o`, `src/lib/oldlibc/calloc/0_1.o`, `src/lib/oldlibc/execvp/0_1.o`, `src/lib/oldlibc/fdopen/0_2.o`, `src/lib/oldlibc/fgetc/0_1.o`, `src/lib/oldlibc/fputc/0_2.o`, `src/lib/oldlibc/fseek/0_2.o`, `src/lib/oldlibc/ftell/0_1.o`, `src/lib/oldlibc/getenv/0_1.o`, `src/lib/oldlibc/getlogin/0_2.o`, `src/lib/oldlibc/getopt/0_2.o`, `src/lib/oldlibc/getpw/0_1.o`, `src/lib/oldlibc/getpwent/0_2.o`, `src/lib/oldlibc/getpwnam/0_2.o`, `src/lib/oldlibc/getpwuid/0_2.o`, `src/lib/oldlibc/gets/0_2.o`, `src/lib/oldlibc/index/0_1.o`, `src/lib/oldlibc/isatty/0_1.o`, `src/lib/oldlibc/l3/0_1.o`, `src/lib/oldlibc/perror/0_3.o`, `src/lib/oldlibc/popen/0_2.o`, `src/lib/oldlibc/printf/0_3.o`, `src/lib/oldlibc/putchar/0_1.o`, `src/lib/oldlibc/qsort/0_4.o`, `src/lib/oldlibc/readsym/0_1.o`, `src/lib/oldlibc/rew/0_1.o`, `src/lib/oldlibc/scanf/0_3.o`, `src/lib/oldlibc/sleep/0_1.o`, `src/lib/oldlibc/strchr/0_1.o`, `src/lib/oldlibc/strncat/0_2.o`, `src/lib/oldlibc/stty/0_1.o`, `src/lib/oldlibc/swap/0_2.o`, `src/lib/oldlibc/system/0_1.o`, `src/lib/oldlibc/toupper/0_2.o`, `src/lib/oldlibc/ttyslot/0_2.o`, `src/lib/oldscreen/io.o`, `src/lib/oldscreen/mesg.o`, `src/lib/oldscreen/mvcursor.o`, `src/lib/oldscreen/scrn.o`, `src/lib/oldtermlib/termcap.o`, `src/lib/oldtermlib/tgoto.o`, `src/lib/oldtermlib/tputs.o`

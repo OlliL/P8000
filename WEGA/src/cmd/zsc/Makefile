@@ -37,8 +37,8 @@ crt0-chkwhat.o: crt0-chkwhat.s
 chkwhat.o: chkwhat.c
 	$(CCV1) $(CFLAGS) -c chkwhat.c
 
-chkout: crt0-chkout.o chkout.o chkout-common.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-chkout.o chkout.o chkout-common.o $(LIBC_V1)
+chkout: crt0-chkout.o chkout.o chkout-com.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-chkout.o chkout.o chkout-com.o $(LIBC_V1)
 
 crt0-chkout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh chkout > $@
@@ -49,11 +49,11 @@ crt0-chkout.o: crt0-chkout.s
 chkout.o: chkout.c chkout.h
 	$(CCV0) $(CFLAGS) -c chkout.c
 
-chkout-common.o: common.c chkout.h
-	cp common.c chkout-common.c ; $(CCV0) $(CFLAGS) -DCHKOUT -c chkout-common.c ; rm -f chkout-common.c
+chkout-com.o: common.c chkout.h
+	cp common.c chkout-com.c ; $(CCV0) $(CFLAGS) -DCHKOUT -c chkout-com.c ; rm -f chkout-com.c
 
-chkin: crt0-chkin.o chkin.o chkin-common.o $(LIBC_V12)
-	$(LD) -e start -o $@ crt0-chkin.o chkin.o chkin-common.o $(LIBC_V12)
+chkin: crt0-chkin.o chkin.o chkin-com.o $(LIBC_V12)
+	$(LD) -e start -o $@ crt0-chkin.o chkin.o chkin-com.o $(LIBC_V12)
 
 crt0-chkin.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh chkin > $@
@@ -64,8 +64,8 @@ crt0-chkin.o: crt0-chkin.s
 chkin.o: chkin.c chkout.h
 	$(CC) -O $(SHIP) -c chkin.c
 
-chkin-common.o: common.c chkout.h
-	cp common.c chkin-common.c ; $(CC) -O $(SHIP) -c chkin-common.c ; rm -f chkin-common.c
+chkin-com.o: common.c chkout.h
+	cp common.c chkin-com.c ; $(CC) -O $(SHIP) -c chkin-com.c ; rm -f chkin-com.c
 
 install: chkwhat chkout chkin
 	mkdir -p $(PREFIX)/bin
@@ -74,7 +74,7 @@ install: chkwhat chkout chkin
 	rm -f $(PREFIX)/bin/chkin ; cp chkin $(PREFIX)/bin/chkin ; $(STRIP) $(PREFIX)/bin/chkin ; chmod 751 $(PREFIX)/bin/chkin
 
 clean:
-	rm -f chkwhat chkwhat.o crt0-chkwhat.s crt0-chkwhat.o chkout chkout.o chkout-common.o crt0-chkout.s crt0-chkout.o chkin chkin.o chkin-common.o crt0-chkin.s crt0-chkin.o
+	rm -f chkwhat chkwhat.o crt0-chkwhat.s crt0-chkwhat.o chkout chkout.o chkout-com.o crt0-chkout.s crt0-chkout.o chkin chkin.o chkin-com.o crt0-chkin.s crt0-chkin.o
 
 .PHONY: all install clean
 

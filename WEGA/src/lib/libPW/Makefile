@@ -2,7 +2,7 @@
 # sources (tmp/sys3/usr/src/lib/libPW; move.c after its pdp11/move.c). Both libraries are made from the same sources
 # (Library.SC 07/22/83) by v1 (ccv1, sccv1 from OLDROOT); the segmented one with -DSEG. WEGA passes the first
 # arguments in registers: cat, regcmp and regex copy them into an array (as printf does); xalloc grows a segment of
-# its own with ssgbrk in slibPW (compare/libPW/SYSIII.md). Headers: arhdr_libPW.s, arhdr_slibPW.s, mkar.sh.
+# its own with ssgbrk in slibPW (compare/libPW/SYSIII.md). Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libPW.a slibPW.a
 #   make install PREFIX=dir   dir/usr/lib/libPW.a, dir/usr/lib/slibPW.a
@@ -43,14 +43,14 @@ clean:
 # bin targets
 ##################
 
-libPW.a: $(OBJS) ../../arhdr_libPW.s ../../mkar.sh ../../Library.SC
+libPW.a: $(OBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_libPW.s
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libPW.a arhdr.o $(OBJS) Library.SC
 
-slibPW.a: $(OBJS) ../../arhdr_slibPW.s ../../mkar.sh ../../Library.SC
+slibPW.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_slibPW.s
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibPW.a arhdr.o $(OBJS) Library.SC
 
 ###################

@@ -60,7 +60,7 @@ No script spells a path of a machine or a user; a new script sources `paths.sh`.
 | `/mnt/share/git/mame/`                           | MAME fork with P8000 machines (`p8000`, `p8000_16`)  | real-system tests, boot WEGA                        |
 | `$P8000/tmp/tmp`                   | temp directory                                       | intermediate files, build logs                      |
 
-Paths on the owner's machine are in his scripts (`src/make_cmd_linux.sh`); do not copy them into documents.
+Paths on the owner's machine are in his scripts (`src/make_linux.sh`); do not copy them into documents.
 
 ## Build the emulator and check
 

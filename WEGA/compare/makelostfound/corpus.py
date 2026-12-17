@@ -1,5 +1,5 @@
 """Corpus of makelost+found (host/recon/corpusrun.py): the original csh script /etc/makelost+found against
-src/cmd/makelost+found.sh, at its place in the tree (INSTALLED), on the cases of compare/makelostfound/tests.txt. The runner
+src/cmd/mlf.sh, at its place in the tree (INSTALLED), on the cases of compare/makelostfound/tests.txt. The runner
 starts a script whose first byte is # with /bin/csh, as execvp() does."""
 import os
 import sys
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'makelostfound'
 ORIG = 'etc/makelost+found'
 PROG = 'makelost+found'
-CANDIDATES = {'wega': 'src/cmd/makelost+found.sh'}
+CANDIDATES = {'wega': 'src/cmd/mlf.sh'}
 INSTALLED = True
 TIMEOUT = 600
 

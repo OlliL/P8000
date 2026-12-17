@@ -15,8 +15,16 @@
 # The list is made from the original programs by host/tools/crt0list.py. An empty stamp means that the
 # program has no stamp in the data.
 # Fields of crt0.list are separated by a tab; lines with # are comments.
+# NAME can be the short one of a crt0-NAME.s that would be longer than 14 characters (DIRSIZ) with the name of the program.
 dir=`dirname $0`
-line=`grep "^$1	" $dir/crt0.list | head -1`
+name=$1
+case $name in
+diff3p)	name=diff3prog ;;
+prenv)	name=printenv ;;
+spout)	name=spellout ;;
+ttycfg)	name=ttyconfig ;;
+esac
+line=`grep "^$name	" $dir/crt0.list | head -1`
 if [ -z "$line" ]
 then
 	echo "mkcrt0: $1 is not in crt0.list" >&2

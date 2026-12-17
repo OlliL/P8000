@@ -4,21 +4,21 @@
  "binary": "/usr/lib/ex2.13preserve",
  "functions": {
   "f0000": {
-   "file": "crt0-ex2.13preserve.s",
+   "file": "crt0-expre.s",
    "orig": "0x0000",
    "size_orig": 16,
    "status": "crt0",
    "callers": []
   },
   "f0010": {
-   "file": "crt0-ex2.13preserve.s",
+   "file": "crt0-expre.s",
    "orig": "0x0010",
    "size_orig": 8,
    "status": "crt0",
    "callers": []
   },
   "f0018": {
-   "file": "crt0-ex2.13preserve.s",
+   "file": "crt0-expre.s",
    "orig": "0x0018",
    "size_orig": 42,
    "status": "crt0",

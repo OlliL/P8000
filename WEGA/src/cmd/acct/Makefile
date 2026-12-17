@@ -27,17 +27,17 @@ LIBC_V4 = ../../lib/libc-v4.a
 
 all: acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 acctcom
 
-acctdisk: crt0-acctdisk.o acctdisk.o $(LIBC)
-	$(LD) -e start -o $@ crt0-acctdisk.o acctdisk.o $(LIBC)
+acctdisk: crt0-acdisk.o acctdisk.o $(LIBC)
+	$(LD) -e start -o $@ crt0-acdisk.o acctdisk.o $(LIBC)
 
 acctdisk.o: acctdisk.c acctdef.h tacct.h
 	$(CCV1J) $(CFLAGS) -c acctdisk.c
 
-crt0-acctdisk.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-acdisk.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctdisk > $@
 
-crt0-acctdisk.o: crt0-acctdisk.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctdisk.s; fi
+crt0-acdisk.o: crt0-acdisk.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acdisk.s; fi
 
 accton: crt0-accton.o accton.o $(LIBC)
 	$(LD) -e start -o $@ crt0-accton.o accton.o $(LIBC)
@@ -51,29 +51,29 @@ crt0-accton.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-accton.o: crt0-accton.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-accton.s; fi
 
-acctwtmp: crt0-acctwtmp.o acctwtmp.o $(LIBC)
-	$(LD) -e start -o $@ crt0-acctwtmp.o acctwtmp.o $(LIBC)
+acctwtmp: crt0-acwtmp.o acctwtmp.o $(LIBC)
+	$(LD) -e start -o $@ crt0-acwtmp.o acctwtmp.o $(LIBC)
 
 acctwtmp.o: acctwtmp.c
 	$(CCV1J) $(CFLAGS) -c acctwtmp.c
 
-crt0-acctwtmp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-acwtmp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctwtmp > $@
 
-crt0-acctwtmp.o: crt0-acctwtmp.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctwtmp.s; fi
+crt0-acwtmp.o: crt0-acwtmp.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acwtmp.s; fi
 
-acctcon2: crt0-acctcon2.o acctcon2.o $(LIBC)
-	$(LD) -e start -o $@ crt0-acctcon2.o acctcon2.o $(LIBC)
+acctcon2: crt0-accon2.o acctcon2.o $(LIBC)
+	$(LD) -e start -o $@ crt0-accon2.o acctcon2.o $(LIBC)
 
 acctcon2.o: acctcon2.c acctdef.h ctmp.h tacct.h
 	$(CCV1J) $(CFLAGS) -c acctcon2.c
 
-crt0-acctcon2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-accon2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcon2 > $@
 
-crt0-acctcon2.o: crt0-acctcon2.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctcon2.s; fi
+crt0-accon2.o: crt0-accon2.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-accon2.s; fi
 
 wtmpfix: crt0-wtmpfix.o wtmpfix.o $(LIBC)
 	$(LD) -e start -o $@ crt0-wtmpfix.o wtmpfix.o $(LIBC)
@@ -99,17 +99,17 @@ crt0-fwtmp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-fwtmp.o: crt0-fwtmp.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-fwtmp.s; fi
 
-acctdusg: crt0-acctdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
-	$(LD) -e start -o $@ crt0-acctdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
+acctdusg: crt0-acdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
+	$(LD) -e start -o $@ crt0-acdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
 
 acctdusg.o: acctdusg.c
 	$(CCV1J) $(CFLAGS) -c acctdusg.c
 
-crt0-acctdusg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-acdusg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctdusg > $@
 
-crt0-acctdusg.o: crt0-acctdusg.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctdusg.s; fi
+crt0-acdusg.o: crt0-acdusg.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acdusg.s; fi
 
 acctcms: crt0-acctcms.o acctcms.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctcms.o acctcms.o $(ACCTLIB) $(LIBC)
@@ -123,53 +123,53 @@ crt0-acctcms.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-acctcms.o: crt0-acctcms.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctcms.s; fi
 
-acctprc2: crt0-acctprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
-	$(LD) -e start -o $@ crt0-acctprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
+acctprc2: crt0-acprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
+	$(LD) -e start -o $@ crt0-acprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
 
 acctprc2.o: acctprc2.c acctdef.h ptmp.h tacct.h
 	$(CCV1J) $(CFLAGS) -c acctprc2.c
 
-crt0-acctprc2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-acprc2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctprc2 > $@
 
-crt0-acctprc2.o: crt0-acctprc2.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctprc2.s; fi
+crt0-acprc2.o: crt0-acprc2.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acprc2.s; fi
 
-acctmerg: crt0-acctmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
-	$(LD) -e start -o $@ crt0-acctmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
+acctmerg: crt0-acmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
+	$(LD) -e start -o $@ crt0-acmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
 
 acctmerg.o: acctmerg.c acctdef.h tacct.h
 	$(CCV1J) $(CFLAGS) -c acctmerg.c
 
-crt0-acctmerg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-acmerg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctmerg > $@
 
-crt0-acctmerg.o: crt0-acctmerg.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctmerg.s; fi
+crt0-acmerg.o: crt0-acmerg.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acmerg.s; fi
 
-acctprc1: crt0-acctprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
-	$(LD) -e start -o $@ crt0-acctprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
+acctprc1: crt0-acprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
+	$(LD) -e start -o $@ crt0-acprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
 
 acctprc1.o: acctprc1.c acctdef.h ctmp.h ptmp.h
 	$(CCV1J) $(CFLAGS) -c acctprc1.c
 
-crt0-acctprc1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-acprc1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctprc1 > $@
 
-crt0-acctprc1.o: crt0-acctprc1.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctprc1.s; fi
+crt0-acprc1.o: crt0-acprc1.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acprc1.s; fi
 
-acctcon1: crt0-acctcon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-acctcon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
+acctcon1: crt0-accon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-accon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
 
 acctcon1.o: acctcon1.c acctdef.h ctmp.h
 	$(CCV1) $(CFLAGS) -c acctcon1.c
 
-crt0-acctcon1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-accon1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcon1 > $@
 
-crt0-acctcon1.o: crt0-acctcon1.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-acctcon1.s; fi
+crt0-accon1.o: crt0-accon1.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-accon1.s; fi
 
 acctcom: crt0-acctcom.o acctcom.o $(ACCTLIB1) $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-acctcom.o acctcom.o $(ACCTLIB1) $(LIBC_V4)

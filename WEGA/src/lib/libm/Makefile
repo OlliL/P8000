@@ -41,14 +41,14 @@ clean:
 # bin targets
 ##################
 
-libm.a: $(COBJS) fputil.o ../../arhdr_libm.s ../../mkar.sh ../../Library.SC
+libm.a: $(COBJS) fputil.o ../../arhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_libm.s
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libm.a arhdr.o $(COBJS) fputil.o Library.SC
 
-slibm.a: $(COBJS) fputil.o ../../arhdr_slibm.s ../../mkar.sh ../../Library.SC
+slibm.a: $(COBJS) fputil.o ../../sarhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_slibm.s
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibm.a arhdr.o $(COBJS) fputil.o Library.SC
 
 ###################

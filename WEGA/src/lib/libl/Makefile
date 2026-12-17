@@ -1,7 +1,7 @@
 # libl: /lib/libl.a and /lib/slibl.a (the lex library, nonsegmented and segmented) and /usr/lib/lex/ncform, from the
 # System III sources (tmp/sys3/usr/src/lib/libl). Both libraries are made from the same sources (their Library.SC are equal,
 # 02/11/83) by the compiler of that time, v1 (ccv1, sccv1 from OLDROOT); the archives are byte-identical (headers:
-# arhdr_libl.s, arhdr_slibl.s, mkar.sh). allprint needs ../../head/oldcptr/stdio.h (putc with char *_ptr) and the
+# arhdr.s, sarhdr.s, mkar.sh). allprint needs ../../head/oldcptr/stdio.h (putc with char *_ptr) and the
 # popt of v1 with OLD_D52 (host/OLDCC.md).
 #
 #   make        libl.a slibl.a
@@ -44,14 +44,14 @@ clean:
 # bin targets
 ##################
 
-libl.a: $(LOBJS) ../../arhdr_libl.s ../../mkar.sh ../../Library.SC
+libl.a: $(LOBJS) ../../arhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_libl.s
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libl.a arhdr.o $(LOBJS) Library.SC
 
-slibl.a: $(SOBJS) ../../arhdr_slibl.s ../../mkar.sh ../../Library.SC
+slibl.a: $(SOBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 	cp ../../Library.SC ./Library.SC
-	$(CAS) -u -o arhdr.o ../../arhdr_slibl.s
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibl.a arhdr.o $(SOBJS) Library.SC
 
 ###################

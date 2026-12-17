@@ -2,7 +2,7 @@
 # has none, the 2.11BSD one is the later 4.3BSD curses: from 4.2BSD (usr/src/usr.lib/libcurses, as in the unix-history-repo
 # of the TUHS trees; WEGA's curses.h is the 4.2BSD one without unctrl), initscr.c and scroll.c from 4.1cBSD. Both libraries
 # are made from the same sources (1988, no Library.SC) by the shipped compiler (cc, scc) without -O; curses.h from
-# src/head. WEGA's forms: compare/libcurses/SYSIII.md. Headers: arhdr_libcurses.s, arhdr_slibcurses.s, mkar.sh.
+# src/head. WEGA's forms: compare/libcurses/SYSIII.md. Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libcurses.a slibcurses.a
 #   make install PREFIX=dir   dir/usr/lib/libcurses.a, dir/usr/lib/slibcurses.a
@@ -43,12 +43,12 @@ clean:
 # bin targets
 ##################
 
-libcurses.a: $(OBJS) ../../arhdr_libcurses.s ../../mkar.sh
-	$(CAS) -u -o arhdr.o ../../arhdr_libcurses.s
+libcurses.a: $(OBJS) ../../arhdr.s ../../mkar.sh
+	$(CAS) -u -o arhdr.o ../../arhdr.s
 	$(MKAR) libcurses.a arhdr.o $(OBJS)
 
-slibcurses.a: $(OBJS) ../../arhdr_slibcurses.s ../../mkar.sh
-	$(CAS) -u -o arhdr.o ../../arhdr_slibcurses.s
+slibcurses.a: $(OBJS) ../../sarhdr.s ../../mkar.sh
+	$(CAS) -u -o arhdr.o ../../sarhdr.s
 	$(MKAR) slibcurses.a arhdr.o $(OBJS)
 
 ###################

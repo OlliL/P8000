@@ -1,4 +1,4 @@
-# mkar.sh ARCHIVE ARHDR.O MEMBER...: the archive from the members, with the headers of the table in ARHDR.O (arhdr_*.s), in its order.
+# mkar.sh ARCHIVE ARHDR.O MEMBER...: the archive from the members, with the headers of the table in ARHDR.O (*arhdr.s), in its order.
 # The table starts at byte 40 of the object: 2 bytes magic, 26 bytes per member. dd and cat also exist on WEGA. (../libc/mkar.sh
 # also appends the padding byte of an odd last member; here all members have an even size.)
 out=$1

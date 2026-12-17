@@ -69,11 +69,17 @@ same bytes; (2) a disk image of the install tree boots in the MAME P8000 machine
      45 MB disk; the root at 16000 (USR+SWAP) matches `md(0,16000)wega`. The kernel prints the layout at boot
      (`src/uts/sys/main.c`): to be checked there against the table. The image is written into a copy of the CHD at
      that offset (how, e.g. with MAME's chdman: to be found).
-   - Space (measured 2026-11-25 on the working tree): the git files of `src/` 2208 files, 16972 blocks; the build
-     products present in the working tree (ignored files under `src/`) 1742 files, 20784 blocks (whether that is a
-     complete build is not checked). Together about 38000 of 60732 blocks. I-nodes: mkfs makes 60732/25 = 2429 i-node
-     blocks of 8, about 19400 i-nodes. Temporary files of cc go to `/tmp`, a partition of its own (4000 blocks). A
-     guess until the first native build has run: enough.
+   - Space (measured 2026-12-17 on the tree of `checkall.sh -b`, in blocks of 512 bytes with indirect blocks): `src/` after `make` 41.8 MB
+     (6914 files), the old compilers in OLDROOT 3.0 MB, the install tree 8.8 MB: together 53.6 MB, about 105000 blocks. The /z of the installed
+     system (60732 blocks, 31 MB) is too small. The owner makes a new disk by hand with a /z of about 100 MB and the kernel for it (2026-12-17;
+     the old image is gone). At most 204799 blocks: mkfs makes an i-node for every 3 blocks, their numbers have 16 bits.
+   - `host/tools/mkzfs.py BLOCKS OFFSET IN.chd OUT.chd` (2026-12-17): a new file system with the committed `src` as `/src`, written into a copy of the
+     CHD; BLOCKS and OFFSET as the kernel prints them for md(0,4). It knows the first cylinder and the bad tracks of the controller. Tested:
+     WEGA's fsck finds nothing to repair; on an image built by hand with two bad tracks the partition and the rest are right. Not yet in MAME.
+     The files are dated 01/01/88, in front of the date of the WEGA machine, or make takes every source for changed.
+   - File names (2026-12-17): the kernel cuts them at 14 characters. All of `src` and all the build makes are short enough now, but for
+     `libtermlib-v1.a`: no other name begins so, the cut one is found again.
+   - Known to make noise: WEGA's mkdir has no -p (it makes a directory `-p` too).
 
 ## Decisions
 

@@ -10529,7 +10529,7 @@
    "OLD_D88": {},
    "OLD_D8L": {}
   },
-  "src/cmd/zsc/chkout-common.o": {
+  "src/cmd/zsc/chkout-com.o": {
    "OLD_CAS": {},
    "OLD_D10": {},
    "OLD_D12": {
