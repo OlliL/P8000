@@ -32,7 +32,7 @@ news.o: news.c
 	$(CC) $(CFLAGS) -c news.c
 
 install: news
-	mkdir -p $(PREFIX)/usr/bin $(PREFIX)/usr/lib/news
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/news
 	cp news $(PREFIX)/usr/bin/news ; $(STRIP) $(PREFIX)/usr/bin/news ; chmod 755 $(PREFIX)/usr/bin/news
 	for f in news wega ; do cp items/$$f $(PREFIX)/usr/lib/news/$$f ; chmod 664 $(PREFIX)/usr/lib/news/$$f ; done
 

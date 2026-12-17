@@ -36,7 +36,7 @@ crt0-uimage.o: crt0-uimage.s
 /lib/libc.a:
 
 install: uimage
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/uimage ; cp uimage $(PREFIX)/usr/bin/uimage ; $(STRIP) $(PREFIX)/usr/bin/uimage ; chmod 751 $(PREFIX)/usr/bin/uimage
 
 clean:

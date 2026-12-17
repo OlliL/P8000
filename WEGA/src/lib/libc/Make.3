@@ -1,0 +1,146 @@
+# Make.3: a part of the members of libc.a and slibc.a, made in build/V by Makefile (one file with all is too much for the make of WEGA:
+# ../../cmd/Makefile, "The parts").
+
+OLDH = -I../../../../head/oldv7
+
+NONSEG = read.o readsym.o rew.o rindex.o scanf.o setbuf.o setgid.o setpgrp.o setret.o setuid.o signal.o sleep.o \
+	sptrace.o ssignal.o stat.o stfl.o stime.o strcat.o strchr.o strcmp.o strcpy.o strcspn.o strlen.o strncat.o strncmp.o \
+	strncpy.o strout.o strpbrk.o strrchr.o strspn.o strtok.o stty.o swab.o swap.o symscan.o sync.o system.o tell.o time.o \
+	times.o tmpfile.o tmpnam.o tolower.o toupper.o ttyname.o ttyslot.o ulimit.o umask.o umount.o uname.o ungetc.o \
+	unlink.o unlk.o ustat.o utime.o wait.o write.o
+SEG = read.o readsym.o rew.o rindex.o scanf.o segmon.o setbuf.o setgid.o setpgrp.o setret.o setuid.o sgbrk.o sgstat.o \
+	signal.o sleep.o sprofil.o sptrace.o ssgbrk.o ssignal.o stat.o stfl.o stime.o strcat.o strchr.o strcmp.o strcpy.o \
+	strcspn.o strlen.o strncat.o strncmp.o strncpy.o strout.o strpbrk.o strrchr.o strspn.o strtok.o stty.o swab.o swap.o \
+	symscan.o sync.o system.o tell.o time.o times.o tmpfile.o tmpnam.o tolower.o toupper.o ttyname.o ttyslot.o ulimit.o \
+	umask.o umount.o uname.o ungetc.o unlink.o unlk.o ustat.o utime.o wait.o write.o
+
+nonseg: $(NONSEG)
+
+seg: $(SEG)
+
+read.o: ../../$(V)/sys/read.s
+	$(AS) -o read.o ../../$(V)/sys/read.s
+readsym.o: ../../common/gen/readsym.c
+	$(CC) $(CFLAGS) -c ../../common/gen/readsym.c
+rew.o: ../../common/stdio/rew.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/rew.c
+rindex.o: ../../common/gen/rindex.c
+	$(CC) $(CFLAGS) -c ../../common/gen/rindex.c
+scanf.o: ../../common/stdio/scanf.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/scanf.c
+segmon.o: ../../seg/gen/segmon.c
+	$(CC) $(CFLAGS) -c ../../seg/gen/segmon.c
+setbuf.o: ../../common/stdio/setbuf.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/setbuf.c
+setgid.o: ../../$(V)/sys/setgid.s
+	$(AS) -o setgid.o ../../$(V)/sys/setgid.s
+setpgrp.o: ../../$(V)/sys/setpgrp.s
+	$(AS) -o setpgrp.o ../../$(V)/sys/setpgrp.s
+setret.o: ../../$(V)/gen/setret.s
+	$(AS) -o setret.o ../../$(V)/gen/setret.s
+setuid.o: ../../$(V)/sys/setuid.s
+	$(AS) -o setuid.o ../../$(V)/sys/setuid.s
+sgbrk.o: ../../seg/sys/sgbrk.s
+	$(AS) -o sgbrk.o ../../seg/sys/sgbrk.s
+sgstat.o: ../../seg/sys/sgstat.s
+	$(AS) -o sgstat.o ../../seg/sys/sgstat.s
+signal.o: ../../$(V)/sys/signal.s
+	$(AS) -o signal.o ../../$(V)/sys/signal.s
+sleep.o: ../../common/gen/sleep.c
+	$(CC) $(CFLAGS) -c ../../common/gen/sleep.c
+sprofil.o: ../../seg/sys/sprofil.s
+	$(AS) -o sprofil.o ../../seg/sys/sprofil.s
+sptrace.o: ../../$(V)/sys/sptrace.s
+	$(AS) -o sptrace.o ../../$(V)/sys/sptrace.s
+ssgbrk.o: ../../seg/sys/ssgbrk.s
+	$(AS) -o ssgbrk.o ../../seg/sys/ssgbrk.s
+ssignal.o: ../../common/gen/ssignal.c
+	$(CC) $(CFLAGS) -c ../../common/gen/ssignal.c
+stat.o: ../../$(V)/sys/stat.s
+	$(AS) -o stat.o ../../$(V)/sys/stat.s
+stfl.o: ../../$(V)/gen/stfl.s
+	$(CAS) -o stfl.o ../../$(V)/gen/stfl.s
+stime.o: ../../$(V)/sys/stime.s
+	$(AS) -o stime.o ../../$(V)/sys/stime.s
+strcat.o: ../../common/gen/strcat.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strcat.c
+strchr.o: ../../common/gen/strchr.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strchr.c
+strcmp.o: ../../common/gen/strcmp.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strcmp.c
+strcpy.o: ../../common/gen/strcpy.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strcpy.c
+strcspn.o: ../../common/gen/strcspn.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strcspn.c
+strlen.o: ../../common/gen/strlen.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strlen.c
+strncat.o: ../../common/gen/strncat.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strncat.c
+strncmp.o: ../../common/gen/strncmp.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strncmp.c
+strncpy.o: ../../common/gen/strncpy.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strncpy.c
+strout.o: ../../common/stdio/strout.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/strout.c
+strpbrk.o: ../../common/gen/strpbrk.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strpbrk.c
+strrchr.o: ../../common/gen/strrchr.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strrchr.c
+strspn.o: ../../common/gen/strspn.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strspn.c
+strtok.o: ../../common/gen/strtok.c
+	$(CC) $(CFLAGS) -c ../../common/gen/strtok.c
+stty.o: ../../common/gen/stty.c
+	$(CC) $(CFLAGS) -c ../../common/gen/stty.c
+swab.o: ../../common/gen/swab.c
+	$(CC) $(CFLAGS) -c ../../common/gen/swab.c
+swap.o: ../../common/gen/swap.c
+	$(CC) $(CFLAGS) -c ../../common/gen/swap.c
+symscan.o: ../../common/gen/symscan.c
+	$(CC) $(CFLAGS) -c ../../common/gen/symscan.c
+sync.o: ../../$(V)/sys/sync.s
+	$(AS) -o sync.o ../../$(V)/sys/sync.s
+system.o: ../../common/stdio/system.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/system.c
+tell.o: ../../common/gen/tell.c
+	$(CC) $(CFLAGS) -c ../../common/gen/tell.c
+time.o: ../../$(V)/sys/time.s
+	$(AS) -o time.o ../../$(V)/sys/time.s
+times.o: ../../$(V)/sys/times.s
+	$(AS) -o times.o ../../$(V)/sys/times.s
+tmpfile.o: ../../common/stdio/tmpfile.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/tmpfile.c
+tmpnam.o: ../../common/stdio/tmpnam.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/tmpnam.c
+tolower.o: ../../common/gen/tolower.c
+	$(CC) $(CFLAGS) -c ../../common/gen/tolower.c
+toupper.o: ../../common/gen/toupper.c
+	$(CC) $(CFLAGS) -c ../../common/gen/toupper.c
+ttyname.o: ../../common/gen/ttyname.c
+	$(CC) $(CFLAGS) -c ../../common/gen/ttyname.c
+ttyslot.o: ../../common/gen/ttyslot.c
+	$(CC) $(CFLAGS) -c ../../common/gen/ttyslot.c
+ulimit.o: ../../$(V)/sys/ulimit.s
+	$(AS) -o ulimit.o ../../$(V)/sys/ulimit.s
+umask.o: ../../$(V)/sys/umask.s
+	$(AS) -o umask.o ../../$(V)/sys/umask.s
+umount.o: ../../$(V)/sys/umount.s
+	$(AS) -o umount.o ../../$(V)/sys/umount.s
+uname.o: ../../$(V)/sys/uname.s
+	$(AS) -o uname.o ../../$(V)/sys/uname.s
+ungetc.o: ../../common/stdio/ungetc.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/ungetc.c
+unlink.o: ../../$(V)/sys/unlink.s
+	$(AS) -o unlink.o ../../$(V)/sys/unlink.s
+unlk.o: ../../$(V)/sys/unlk.s
+	$(AS) -o unlk.o ../../$(V)/sys/unlk.s
+ustat.o: ../../$(V)/sys/ustat.s
+	$(AS) -o ustat.o ../../$(V)/sys/ustat.s
+utime.o: ../../$(V)/sys/utime.s
+	$(AS) -o utime.o ../../$(V)/sys/utime.s
+wait.o: ../../$(V)/sys/wait.s
+	$(AS) -o wait.o ../../$(V)/sys/wait.s
+write.o: ../../$(V)/sys/write.s
+	$(AS) -o write.o ../../$(V)/sys/write.s
+
+.PHONY: nonseg seg

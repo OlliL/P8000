@@ -1,7 +1,8 @@
 *.a
 *.d/
 obj/
-oldslibc/tmp
+oldslibc/tmp/*
+!oldslibc/tmp/.keep
 oldslibc/errlst/0_2.slibc/build/*/Library.SC
 libc/build/*/Library.SC
 */build/*/Library.SC

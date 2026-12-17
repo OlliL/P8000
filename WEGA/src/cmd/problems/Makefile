@@ -41,9 +41,9 @@ getfield.o: getfield.c
 /lib/libc.a:
 
 install: str
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/str ; cp str $(PREFIX)/usr/bin/str ; $(STRIP) $(PREFIX)/usr/bin/str ; chmod 751 $(PREFIX)/usr/bin/str
-	mkdir -p $(PREFIX)/usr/lib/problems
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib/problems
 	cp scrb_date $(PREFIX)/usr/lib/problems/scrb_date ; chmod 644 $(PREFIX)/usr/lib/problems/scrb_date
 	cp seqno $(PREFIX)/usr/lib/problems/seqno ; chmod 666 $(PREFIX)/usr/lib/problems/seqno
 	cp strfile $(PREFIX)/usr/lib/problems/strfile ; chmod 666 $(PREFIX)/usr/lib/problems/strfile

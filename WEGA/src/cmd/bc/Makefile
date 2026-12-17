@@ -39,7 +39,7 @@ bc.o: bc.c
 	$(CC) $(PLZ) $(CFLAGS) -c bc.c
 
 install: bc
-	mkdir -p $(PREFIX)/bin $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/bin/bc ; cp bc $(PREFIX)/bin/bc ; $(STRIP) $(PREFIX)/bin/bc ; chmod 751 $(PREFIX)/bin/bc
 	rm -f $(PREFIX)/usr/lib/lib.b ; cp lib.b $(PREFIX)/usr/lib/lib.b ; chmod 644 $(PREFIX)/usr/lib/lib.b
 

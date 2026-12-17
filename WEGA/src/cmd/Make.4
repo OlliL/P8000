@@ -1,0 +1,314 @@
+# Make.4: a part of the single-file commands (Makefile: "The parts"): wc banner unpack mesg split hyphen pwck crypt checkeq expand col join comm cb checkcw fgrep id tsort uniq ptx pack man
+# sdiff prof expr csplit timex cw ct cu deroff users daytime getNAME talk apropos whoami look script strings quot at
+# whatis.
+
+include Make.vars
+
+PROGS = wc banner unpack mesg split hyphen pwck crypt checkeq expand col join comm cb checkcw fgrep id tsort uniq ptx \
+	pack man sdiff prof expr csplit timex cw ct cu deroff users daytime getNAME talk apropos whoami look script strings \
+	quot at whatis
+
+all: $(PROGS)
+
+wc.o: wc.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c wc.c
+wc: crt0-wc.o wc.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-wc.o wc.o $(LIBC_V1)
+
+banner.o: banner.c
+	$(CCV0) $(CFLAGS) -c banner.c
+banner: crt0-banner.o banner.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-banner.o banner.o $(LIBC_V1)
+
+unpack.o: unpack.c
+	$(CCV0P) $(PLZ) $(CFLAGS) -c unpack.c
+unpack: crt0-unpack.o unpack.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-unpack.o unpack.o $(LIBC_V1)
+
+mesg.o: mesg.c
+	$(CCV0) $(CFLAGS) -c mesg.c
+mesg: crt0-mesg.o mesg.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-mesg.o mesg.o $(LIBC_V1)
+
+split.o: split.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c split.c
+split: crt0-split.o split.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-split.o split.o $(LIBC_V1)
+
+hyphen.o: hyphen.c
+	$(CCV1) $(CFLAGS) -c hyphen.c
+hyphen: crt0-hyphen.o hyphen.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-hyphen.o hyphen.o $(LIBC_V4)
+
+pwck.o: pwck.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c pwck.c
+pwck: crt0-pwck.o pwck.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-pwck.o pwck.o $(LIBC_V1)
+
+crypt.o: crypt.c
+	$(CCV0P) $(CFLAGS) $(OLDV7) -c crypt.c
+crypt: crt0-crypt.o crypt.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-crypt.o crypt.o $(LIBC_V11)
+
+checkeq.o: checkeq.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c checkeq.c
+checkeq: crt0-checkeq.o checkeq.o $(LIBC_V3)
+	$(LD) -e start -o $@ crt0-checkeq.o checkeq.o $(LIBC_V3)
+
+expand.o: expand.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c expand.c
+expand: crt0-expand.o expand.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-expand.o expand.o $(LIBC_V11)
+
+col.o: col.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c col.c
+col: crt0-col.o col.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-col.o col.o $(LIBC_V1)
+join.o: join.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c join.c
+join: crt0-join.o join.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-join.o join.o $(LIBC_V1)
+
+comm.o: comm.c
+	$(CCVM) $(CFLAGS) -c comm.c
+comm: crt0-comm.o comm.o
+	$(LD) -e start -o $@ crt0-comm.o comm.o -lc
+
+cb.o: cb.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c cb.c
+cb: crt0-cb.o cb.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-cb.o cb.o $(LIBC_V1)
+
+checkcw.o: checkcw.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c checkcw.c
+checkcw: crt0-checkcw.o checkcw.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-checkcw.o checkcw.o $(LIBC_V9)
+
+fgrep.o: fgrep.c
+	$(CCVM) $(CFLAGS) -c fgrep.c
+fgrep: crt0-fgrep.o fgrep.o
+	$(LD) -e start -o $@ crt0-fgrep.o fgrep.o -lc
+
+id.o: id.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c id.c
+id: crt0-id.o id.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-id.o id.o $(LIBC_V6)
+
+tsort.o: tsort.c
+	$(CCVM) $(CFLAGS) -c tsort.c
+tsort: crt0-tsort.o tsort.o
+	$(LD) -e start -o $@ crt0-tsort.o tsort.o -lc
+
+uniq.o: uniq.c
+	$(CCVM) $(CFLAGS) -c uniq.c
+uniq: crt0-uniq.o uniq.o
+	$(LD) -e start -o $@ crt0-uniq.o uniq.o -lc
+
+ptx.o: ptx.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c ptx.c
+ptx: crt0-ptx.o ptx.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-ptx.o ptx.o $(LIBC_V1)
+
+pack.o: pack.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c pack.c
+pack: crt0-pack.o pack.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-pack.o pack.o $(LIBC_V1)
+
+man.o: man.c
+	$(CC) $(CFLAGS) -c man.c
+man: crt0-man.o man.o $(LIBC_V12)
+	$(LD) -e start -o $@ crt0-man.o man.o $(LIBC_V12)
+
+sdiff.o: sdiff.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c sdiff.c
+sdiff: crt0-sdiff.o sdiff.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-sdiff.o sdiff.o $(LIBC_V1)
+
+prof.o: prof.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c prof.c
+prof: crt0-prof.o prof.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-prof.o prof.o $(LIBC_V1)
+
+# expr: V7 expr.y (System III has a hand parser) with the WEGA sccsid, a %union, operators[], LEQ fixed, the unused
+# ltoa declaration of System III; yacc (the yaccpar of WEGA),
+# y.tab.c -> expr.c; ccvm (expr.y 1.2 11/18/83)
+expr.c: expr.y
+	$(YACC) expr.y ; mv y.tab.c expr.c
+expr.o: expr.c
+	$(CCVM) $(CFLAGS) -c expr.c
+expr: crt0-expr.o expr.o
+	$(LD) -e start -o $@ crt0-expr.o expr.o -lc
+
+# csplit: System III csplit.c with the WEGA sccsid; ccvm (csplit.c 2.1 11/18/83)
+csplit.o: csplit.c
+	$(CCVM) $(CFLAGS) -c csplit.c
+csplit: crt0-csplit.o csplit.o
+	$(LD) -e start -o $@ crt0-csplit.o csplit.o -lc
+
+# timex: System III sa/timex.c with the WEGA sccsid, nlist.h (/wega), disk3, struct iostat of the System III elog.h;
+# ccv1, oldv7, libc-v9 (timex.c 1.2 02/17/83)
+timex.o: timex.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c timex.c
+timex: crt0-timex.o timex.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-timex.o timex.o $(LIBC_V9)
+
+# cw: System III cw.c with the WEGA sccsid; the shipped cc, libc-v12 (cw.c 1.1 09/13/83)
+cw.o: cw.c
+	$(CC) $(CFLAGS) -c cw.c
+cw: crt0-cw.o cw.o $(LIBC_V12)
+	$(LD) -e start -o $@ crt0-cw.o cw.o $(LIBC_V12)
+
+# ct: System III ct.c with the WEGA sccsid (a blank in front, none before 87wega3.2); ccv1, oldv7, libc-v9 (ct.c 2.1
+# 07/27/83)
+ct.o: ct.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c ct.c
+ct: crt0-ct.o ct.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-ct.o ct.o $(LIBC_V9)
+
+# cu: System III cu.c with the changes of WEGA (cu.c 3.6 12/21/83); the shipped cc, libc-v15
+cu.o: cu.c
+	$(CC) $(CFLAGS) -Dddt -c cu.c
+cu: crt0-cu.o cu.o $(LIBC_V15)
+	$(LD) -e start -o $@ crt0-cu.o cu.o $(LIBC_V15)
+
+# deroff: System III deroff.c with the WEGA sccsid; ccv0, oldv7, libc-v1 (deroff.c 1.2 07/23/82)
+deroff.o: deroff.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c deroff.c
+deroff: crt0-deroff.o deroff.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-deroff.o deroff.o $(LIBC_V1)
+
+# users: 4BSD users.c (System III has none) with the WEGA sccsid; ccv0, oldv7, libc-v1 (users.c 1.1 07/24/82)
+users.o: users.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c users.c
+users: crt0-users.o users.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-users.o users.o $(LIBC_V1)
+
+# daytime: 2BSD daytime.c (System III has none) with the WEGA sccsid, twelve quadrants of five minutes; ccv0, oldv7, libc-v1 (daytime.c 1.1 07/23/82)
+daytime.o: daytime.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c daytime.c
+daytime: crt0-daytime.o daytime.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-daytime.o daytime.o $(LIBC_V1)
+
+# getNAME: 3BSD getNAME.c (System III has none) with the WEGA sccsid; ccv0p, oldv7, crt0 stamp1, libc-v11 (getNAME.c 1.1 11/01/82)
+getNAME.o: getNAME.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c getNAME.c
+getNAME: crt0-getNAME.o getNAME.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-getNAME.o getNAME.o $(LIBC_V11)
+
+# talk: V7 write.c with the WEGA sccsid and a handshake (System III has no talk); ccv0, oldv7, libc-v1 (talk.c 1.2 07/24/82)
+talk.o: talk.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c talk.c
+talk: crt0-talk.o talk.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-talk.o talk.o $(LIBC_V1)
+
+# apropos: 3BSD apropos.c (System III has none) with the WEGA sccsid, "appropriate" spelt right; ccv0p, oldv7, crt0 stamp1, libc-v11 (apropos.c 1.2 11/01/82)
+apropos.o: apropos.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c apropos.c
+apropos: crt0-apropos.o apropos.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-apropos.o apropos.o $(LIBC_V11)
+
+# whoami: 4BSD whoami.c (System III has none) with the WEGA sccsid, the uid in a variable and another message; ccvm (whoami.c 1.2 11/18/83)
+whoami.o: whoami.c
+	$(CCVM) $(CFLAGS) -c whoami.c
+whoami: crt0-whoami.o whoami.o
+	$(LD) -e start -o $@ crt0-whoami.o whoami.o -lc
+
+# look: V7 look.c (System III has none) with the WEGA sccsid; ccv1, oldv7, libc-v9 with puts (look.c 1.3 04/20/83)
+look.o: look.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c look.c
+look: crt0-look.o look.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-look.o look.o $(LIBC_V9)
+
+# script: 3BSD script.c (System III has none) with the WEGA sccsid; ccv0, oldv7, libc-v1 (script.c 1.2 07/24/82)
+script.o: script.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c script.c
+script: crt0-script.o script.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-script.o script.o $(LIBC_V1)
+
+# strings: 3BSD strings.c (System III has none) with the WEGA sccsid; ccvm (strings.c 1.3 11/18/83)
+strings.o: strings.c
+	$(CCVM) $(CFLAGS) -c strings.c
+strings: crt0-strings.o strings.o
+	$(LD) -e start -o $@ crt0-strings.o strings.o -lc
+
+# quot: V7 quot.c with the WEGA sccsid and changes (getopt, the mounted file systems of /etc/mnttab with getnmount of df,
+# a table of 1000 users found by uid); ccvm (quot.c 2.4 11/18/83)
+quot.o: quot.c
+	$(CCVM) $(CFLAGS) -c quot.c
+quot: crt0-quot.o quot.o
+	$(LD) -e start -o $@ crt0-quot.o quot.o -lc
+
+# at: V7 at.c with the WEGA sccsid and changes (a first line # is copied and the environment written as csh setenv,
+# the file made mode 0440 at the end); ccv0, oldv7, crt0 stamp1, libc-v11 (at.c 1.3 11/01/82)
+at.o: at.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c at.c
+at: crt0-at.o at.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-at.o at.o $(LIBC_V11)
+
+
+whatis.o: whatis.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c whatis.c
+whatis: crt0-whatis.o whatis.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-whatis.o whatis.o $(LIBC_V11)
+
+crt0-wc.s crt0-banner.s crt0-unpack.s crt0-mesg.s crt0-split.s crt0-hyphen.s crt0-pwck.s crt0-crypt.s crt0-checkeq.s \
+	crt0-expand.s crt0-col.s crt0-join.s crt0-comm.s crt0-cb.s crt0-checkcw.s crt0-fgrep.s crt0-id.s crt0-tsort.s \
+	crt0-uniq.s crt0-ptx.s crt0-pack.s crt0-man.s crt0-sdiff.s crt0-prof.s crt0-expr.s crt0-csplit.s crt0-timex.s \
+	crt0-cw.s crt0-ct.s crt0-cu.s crt0-deroff.s crt0-users.s crt0-daytime.s crt0-getNAME.s crt0-talk.s crt0-apropos.s \
+	crt0-whoami.s crt0-look.s crt0-script.s crt0-strings.s crt0-quot.s crt0-at.s crt0-whatis.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
+
+crt0-wc.o: crt0-wc.s
+crt0-banner.o: crt0-banner.s
+crt0-unpack.o: crt0-unpack.s
+crt0-mesg.o: crt0-mesg.s
+crt0-split.o: crt0-split.s
+crt0-hyphen.o: crt0-hyphen.s
+crt0-pwck.o: crt0-pwck.s
+crt0-crypt.o: crt0-crypt.s
+crt0-checkeq.o: crt0-checkeq.s
+crt0-expand.o: crt0-expand.s
+crt0-col.o: crt0-col.s
+crt0-join.o: crt0-join.s
+crt0-comm.o: crt0-comm.s
+crt0-cb.o: crt0-cb.s
+crt0-checkcw.o: crt0-checkcw.s
+crt0-fgrep.o: crt0-fgrep.s
+crt0-id.o: crt0-id.s
+crt0-tsort.o: crt0-tsort.s
+crt0-uniq.o: crt0-uniq.s
+crt0-ptx.o: crt0-ptx.s
+crt0-pack.o: crt0-pack.s
+crt0-man.o: crt0-man.s
+crt0-sdiff.o: crt0-sdiff.s
+crt0-prof.o: crt0-prof.s
+crt0-expr.o: crt0-expr.s
+crt0-csplit.o: crt0-csplit.s
+crt0-timex.o: crt0-timex.s
+crt0-cw.o: crt0-cw.s
+crt0-ct.o: crt0-ct.s
+crt0-cu.o: crt0-cu.s
+crt0-deroff.o: crt0-deroff.s
+crt0-users.o: crt0-users.s
+crt0-daytime.o: crt0-daytime.s
+crt0-getNAME.o: crt0-getNAME.s
+crt0-talk.o: crt0-talk.s
+crt0-apropos.o: crt0-apropos.s
+crt0-whoami.o: crt0-whoami.s
+crt0-look.o: crt0-look.s
+crt0-script.o: crt0-script.s
+crt0-strings.o: crt0-strings.s
+crt0-quot.o: crt0-quot.s
+crt0-at.o: crt0-at.s
+crt0-whatis.o: crt0-whatis.s
+
+crt0-wc.o crt0-banner.o crt0-unpack.o crt0-mesg.o crt0-split.o crt0-hyphen.o crt0-pwck.o crt0-crypt.o crt0-checkeq.o \
+	crt0-expand.o crt0-col.o crt0-join.o crt0-comm.o crt0-cb.o crt0-checkcw.o crt0-fgrep.o crt0-id.o crt0-tsort.o \
+	crt0-uniq.o crt0-ptx.o crt0-pack.o crt0-man.o crt0-sdiff.o crt0-prof.o crt0-expr.o crt0-csplit.o crt0-timex.o \
+	crt0-cw.o crt0-ct.o crt0-cu.o crt0-deroff.o crt0-users.o crt0-daytime.o crt0-getNAME.o crt0-talk.o crt0-apropos.o \
+	crt0-whoami.o crt0-look.o crt0-script.o crt0-strings.o crt0-quot.o crt0-at.o crt0-whatis.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+
+/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
+
+.PHONY: all

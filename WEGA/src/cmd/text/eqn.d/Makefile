@@ -48,7 +48,7 @@ $(OBJS): e.h e.def
 	$(CC) $(PLZ) $(CFLAGS) -c $<
 
 install: eqn
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	cp eqn $(PREFIX)/usr/bin/eqn ; $(STRIP) $(PREFIX)/usr/bin/eqn ; chmod 751 $(PREFIX)/usr/bin/eqn
 
 clean:

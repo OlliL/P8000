@@ -1,0 +1,319 @@
+# Make.1: a part of the single-file commands (Makefile: "The parts"): ar getud putud bcmp bd dump dumpdir restor sync tar gld mv rm rmdir write size clist cat echo cmp chmod chgrp chown
+# pwd kill sleep tail uname file unlink link chroot devnm dcheck reset line tabs cut xstr head.
+
+include Make.vars
+
+PROGS = ar getud putud bcmp bd dump dumpdir restor sync tar gld mv rm rmdir write size clist cat echo cmp chmod chgrp \
+	chown pwd kill sleep tail uname file unlink link chroot devnm dcheck reset line tabs cut xstr head
+
+all: $(PROGS)
+
+# getud, putud, bcmp, bd (and local in remote/, fc in fse/): the name of the scratch file of the original cc is patched in at
+# a fixed offset of the byte-identical build; make shipped ($(SHIP) set) has another layout, there the offset is other data
+# (in bd, getud, putud the statics of malloc: the first malloc looped)
+getud: getud.c
+	$(CC) $(SHIP) -o $@ getud.c
+	@if [ -z "$(SHIP)" ]; then \
+		echo "Patching getud with scratchfilename used in original cc (contains PID)" ; \
+		dd if=getud of=getud1 bs=1 count=6975 >/dev/null 2>&1 ; \
+		/bin/echo -n '524.o' >>getud1 ; \
+		dd if=getud of=getud2 bs=1 skip=6980 >/dev/null 2>&1 ; \
+		cat getud2 >> getud1 ; \
+		mv getud1 getud ; \
+		rm getud2 ; \
+	fi
+
+putud: putud.c
+	$(CC) $(SHIP) -o $@ putud.c
+	@if [ -z "$(SHIP)" ]; then \
+		echo "Patching putud with scratchfilename used in original cc (contains PID)" ; \
+		dd if=putud of=putud1 bs=1 count=6885 >/dev/null 2>&1 ; \
+		/bin/echo -n '330.o' >>putud1 ; \
+		dd if=putud of=putud2 bs=1 skip=6890 >/dev/null 2>&1 ; \
+		cat putud2 >> putud1 ; \
+		mv putud1 putud ; \
+		rm putud2 ; \
+	fi
+
+# bcmp: a WEGA program (no System III source), separate I and D (-i), not stripped: the name of its object in the symbol table
+# is the scratch file of the original cc, cc.211.o (the PID)
+bcmp: bcmp.c
+	$(CC) -i -O $(SHIP) -o $@ bcmp.c
+	@if [ -z "$(SHIP)" ]; then \
+		echo "Patching bcmp with scratchfilename used in original cc (contains PID)" ; \
+		dd if=bcmp of=bcmp1 bs=1 count=6965 >/dev/null 2>&1 ; \
+		/bin/echo -n '211.o' >>bcmp1 ; \
+		dd if=bcmp of=bcmp2 bs=1 skip=6970 >/dev/null 2>&1 ; \
+		cat bcmp2 >> bcmp1 ; \
+		mv bcmp1 bcmp ; \
+		rm bcmp2 ; \
+	fi
+
+# bd: a WEGA program (no System III source), not stripped: the name of its object in the symbol table is the scratch file of
+# the original cc, cc.818.o (the PID)
+bd: bd.c
+	$(CC) -O $(SHIP) -o $@ bd.c
+	@if [ -z "$(SHIP)" ]; then \
+		echo "Patching bd with scratchfilename used in original cc (contains PID)" ; \
+		dd if=bd of=bd1 bs=1 count=6539 >/dev/null 2>&1 ; \
+		/bin/echo -n '818.o' >>bd1 ; \
+		dd if=bd of=bd2 bs=1 skip=6544 >/dev/null 2>&1 ; \
+		cat bd2 >> bd1 ; \
+		mv bd1 bd ; \
+		rm bd2 ; \
+	fi
+
+dump.o: dump.c
+	$(CC) $(CFLAGS) -c dump.c
+dump: dump.o
+	$(LD) -e start -o $@ /lib/crt0.o dump.o -lc
+
+dumpdir.o: dumpdir.c
+	$(CC) $(CFLAGS) -c $@ dumpdir.c
+dumpdir: dumpdir.o
+	$(LD) -e start -o $@ /lib/crt0.o dumpdir.o -lc
+
+restor.o: restor.c
+	$(CC) $(CFLAGS) -c $@ restor.c
+restor: restor.o
+	$(LD) -e start -o $@ /lib/crt0.o restor.o -lc
+
+tar.o: tar.c
+	$(CC) $(CFLAGS) -c $@ tar.c
+tar: tar.o
+	$(LD) -e start -o $@ /lib/crt0.o tar.o -lc
+
+# gld: /bin/gld (segmented), the loader of the segmented programs, "wega 6/22/88 09:30 gld.c V1.0 (C) ZFT-KEAW" (its
+# identification string; no SCCS stamp, no crt0 stamp). WEGA's own development; the source is the lld of the Akademie
+# der Wissenschaften (contrib/lcc/cmd/lld.c, "string table version for P8000"; its later version, a guess), taken back: the
+# default directories /lib, /usr/lib, /z/bin/lib, no file symbols (mkfsym, fsyms), fixed origins of data and bss, round
+# with an int, signed counts in bwrite and bflush1, int sizes in load2td, the order of some cases. By the shipped scc
+# without -O, the plain scrt0.o and the shipped slibc.a; sld -z as ps.
+gld: gld.o $(SCRT0) $(SLIBC)
+	$(SLD) -z -e start -o $@ $(SCRT0) gld.o $(SLIBC)
+
+gld.o: gld.c
+	$(SCC) $(SHIP) -c gld.c
+
+# ccvm (CCVM): the cparse of the programs of 11/18/83 (OLD_D1S, host/OLDCC.md vm): ar, cmp, cpio, diff, du, grep,
+# mail, nl, pr, who (and make and remote in their directories)
+ar.o: ar.c
+	$(CCVM) $(CFLAGS) -c ar.c
+
+ar: ar.o crt0-ar.o
+	$(LD) -e start -o $@ crt0-ar.o ar.o $(LIBC)
+
+crt0-ar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh ar > $@
+
+crt0-ar.o: crt0-ar.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-ar.s; fi
+
+crt0-sync.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh sync > $@
+
+crt0-sync.o: crt0-sync.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-sync.s; fi
+
+# sync: ccv0, libc-v1 (byte-identical with cc; make shipped: CCV0=cc)
+sync.o: sync.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c sync.c
+sync: crt0-sync.o sync.o $(LIBC_V1)
+	$(LD) -o $@ -e start crt0-sync.o sync.o $(LIBC_V1)
+
+# The single-file commands: each with its own compiler (as before in their own Makefiles), its own libc
+# and its own start-up file crt0-NAME.o. -I../head/oldv7: the stdio.h of the time.
+# mv: also cp and ln (hard links), byte-identical with the originals
+mv.o: mv.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c mv.c
+mv: crt0-mv.o mv.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-mv.o mv.o $(LIBC_V6)
+
+# head: 3BSD head.c (System III has none) with the WEGA sccsid; ccvm (head.c 1.1 11/18/83)
+head.o: head.c
+	$(CCVM) $(CFLAGS) -c head.c
+head: crt0-head.o head.o
+	$(LD) -e start -o $@ crt0-head.o head.o -lc
+
+rm.o: rm.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c rm.c
+rm: crt0-rm.o rm.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-rm.o rm.o $(LIBC_V6)
+
+rmdir.o: rmdir.c
+	$(CCV1J) $(CFLAGS) $(OLDV7) -c rmdir.c
+rmdir: crt0-rmdir.o rmdir.o $(LIBC_V10)
+	$(LD) -e start -o $@ crt0-rmdir.o rmdir.o $(LIBC_V10)
+
+write.o: write.c
+	$(CCV1J) $(CFLAGS) $(OLDV7) -c write.c
+write: crt0-write.o write.o $(LIBC_V10)
+	$(LD) -e start -o $@ crt0-write.o write.o $(LIBC_V10)
+
+size.o: size.c
+	$(CCV1L) $(CFLAGS) -c size.c
+size: crt0-size.o size.o $(LIBC_V3)
+	$(LD) -e start -o $@ crt0-size.o size.o $(LIBC_V3)
+
+clist.o: clist.c
+	$(CCV0P) $(CFLAGS) $(OLDV7) -c clist.c
+clist: crt0-clist.o clist.o $(LIBC_V2)
+	$(LD) -e start -o $@ crt0-clist.o clist.o $(LIBC_V2)
+
+# cat: ccv0p (byte-identical with ccv0 too; 10/82, 11/82 next to lp, lp_ban 11/22/82); mkstr: ccv0 (main)
+cat.o: cat.c
+	$(CCV0P) $(CFLAGS) $(OLDV7) -c cat.c
+cat: crt0-cat.o cat.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-cat.o cat.o $(LIBC_V11)
+
+echo.o: echo.c
+	$(CCV0) $(CFLAGS) -c echo.c
+echo: crt0-echo.o echo.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-echo.o echo.o $(LIBC_V1)
+
+cmp.o: cmp.c
+	$(CCVM) $(CFLAGS) -c cmp.c
+cmp: crt0-cmp.o cmp.o
+	$(LD) -e start -o $@ crt0-cmp.o cmp.o -lc
+
+chmod.o: chmod.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c chmod.c
+chmod: crt0-chmod.o chmod.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-chmod.o chmod.o $(LIBC_V1)
+
+chgrp.o: chgrp.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c chgrp.c
+chgrp: crt0-chgrp.o chgrp.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-chgrp.o chgrp.o $(LIBC_V6)
+
+chown.o: chown.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c chown.c
+chown: crt0-chown.o chown.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-chown.o chown.o $(LIBC_V6)
+
+pwd.o: pwd.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c pwd.c
+pwd: crt0-pwd.o pwd.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-pwd.o pwd.o $(LIBC_V1)
+
+reset.o: reset.c
+	$(CC) $(CFLAGS) -c reset.c
+reset: crt0-reset.o reset.o $(LIBC)
+	$(LD) -e start -o $@ crt0-reset.o reset.o $(LIBC)
+
+line.o: line.c
+	$(CCV0) $(CFLAGS) -c line.c
+line: crt0-line.o line.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-line.o line.o $(LIBC_V1)
+
+tabs.o: tabs.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c tabs.c
+tabs: crt0-tabs.o tabs.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-tabs.o tabs.o $(LIBC_V1)
+
+cut.o: cut.c
+	$(CCV0) $(CFLAGS) -c cut.c
+cut: crt0-cut.o cut.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-cut.o cut.o $(LIBC_V1)
+
+xstr.o: xstr.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c xstr.c
+xstr: crt0-xstr.o xstr.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-xstr.o xstr.o $(LIBC_V11)
+
+# file: file.c of System III rewritten by WEGA (file.c 1.2 07/24/82: Z8000, PLZ, s.out); ccv0, libc-v1
+file.o: file.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c file.c
+file: crt0-file.o file.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-file.o file.o $(LIBC_V1)
+
+kill.o: kill.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c kill.c
+kill: crt0-kill.o kill.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-kill.o kill.o $(LIBC_V1)
+
+sleep.o: sleep.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c sleep.c
+sleep: crt0-sleep.o sleep.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-sleep.o sleep.o $(LIBC_V1)
+
+tail.o: tail.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c tail.c
+tail: crt0-tail.o tail.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-tail.o tail.o $(LIBC_V1)
+
+uname.o: uname.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c uname.c
+uname: crt0-uname.o uname.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-uname.o uname.o $(LIBC_V6)
+
+unlink.o: unlink.c
+	$(CCV0) $(CFLAGS) -c unlink.c
+unlink: crt0-unlink.o unlink.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-unlink.o unlink.o $(LIBC_V1)
+
+link.o: link.c
+	$(CCV0) $(CFLAGS) -c link.c
+link: crt0-link.o link.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-link.o link.o $(LIBC_V1)
+
+chroot.o: chroot.c
+	$(CCV1) $(CFLAGS) -c chroot.c
+chroot: crt0-chroot.o chroot.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-chroot.o chroot.o $(LIBC_V4)
+
+devnm.o: devnm.c
+	$(CCV1) $(CFLAGS) -c devnm.c
+devnm: crt0-devnm.o devnm.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-devnm.o devnm.o $(LIBC_V4)
+
+dcheck.o: dcheck.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c dcheck.c
+dcheck: crt0-dcheck.o dcheck.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-dcheck.o dcheck.o $(LIBC_V1)
+
+crt0-mv.s crt0-rm.s crt0-rmdir.s crt0-write.s crt0-size.s crt0-clist.s crt0-cat.s crt0-echo.s crt0-cmp.s crt0-chmod.s \
+	crt0-chgrp.s crt0-chown.s crt0-pwd.s crt0-kill.s crt0-sleep.s crt0-tail.s crt0-uname.s crt0-file.s crt0-unlink.s \
+	crt0-link.s crt0-chroot.s crt0-devnm.s crt0-dcheck.s crt0-reset.s crt0-line.s crt0-tabs.s crt0-cut.s crt0-xstr.s \
+	crt0-head.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
+
+crt0-mv.o: crt0-mv.s
+crt0-rm.o: crt0-rm.s
+crt0-rmdir.o: crt0-rmdir.s
+crt0-write.o: crt0-write.s
+crt0-size.o: crt0-size.s
+crt0-clist.o: crt0-clist.s
+crt0-cat.o: crt0-cat.s
+crt0-echo.o: crt0-echo.s
+crt0-cmp.o: crt0-cmp.s
+crt0-chmod.o: crt0-chmod.s
+crt0-chgrp.o: crt0-chgrp.s
+crt0-chown.o: crt0-chown.s
+crt0-pwd.o: crt0-pwd.s
+crt0-kill.o: crt0-kill.s
+crt0-sleep.o: crt0-sleep.s
+crt0-tail.o: crt0-tail.s
+crt0-uname.o: crt0-uname.s
+crt0-file.o: crt0-file.s
+crt0-unlink.o: crt0-unlink.s
+crt0-link.o: crt0-link.s
+crt0-chroot.o: crt0-chroot.s
+crt0-devnm.o: crt0-devnm.s
+crt0-dcheck.o: crt0-dcheck.s
+crt0-reset.o: crt0-reset.s
+crt0-line.o: crt0-line.s
+crt0-tabs.o: crt0-tabs.s
+crt0-cut.o: crt0-cut.s
+crt0-xstr.o: crt0-xstr.s
+crt0-head.o: crt0-head.s
+
+crt0-mv.o crt0-rm.o crt0-rmdir.o crt0-write.o crt0-size.o crt0-clist.o crt0-cat.o crt0-echo.o crt0-cmp.o crt0-chmod.o \
+	crt0-chgrp.o crt0-chown.o crt0-pwd.o crt0-kill.o crt0-sleep.o crt0-tail.o crt0-uname.o crt0-file.o crt0-unlink.o \
+	crt0-link.o crt0-chroot.o crt0-devnm.o crt0-dcheck.o crt0-reset.o crt0-line.o crt0-tabs.o crt0-cut.o crt0-xstr.o \
+	crt0-head.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+
+/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
+
+.PHONY: all

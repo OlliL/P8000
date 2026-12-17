@@ -61,7 +61,7 @@ $(NOBJS): $(HDRS)
 	$(CC) $(CFLAGS) $(DEFS) -c $<
 
 install: nroffv7 troffv7
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	cp nroffv7 $(PREFIX)/usr/bin/nroffv7 ; $(STRIP) $(PREFIX)/usr/bin/nroffv7 ; chmod 751 $(PREFIX)/usr/bin/nroffv7
 	cp troffv7 $(PREFIX)/usr/bin/troffv7 ; $(STRIP) $(PREFIX)/usr/bin/troffv7 ; chmod 751 $(PREFIX)/usr/bin/troffv7
 

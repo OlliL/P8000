@@ -121,12 +121,12 @@ crt0-exrec.o: crt0-exrec.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0P) -c crt0-exrec.s; fi
 
 install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
-	mkdir -p $(PREFIX)/bin $(PREFIX)/lib
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/lib
 	cp ex $(PREFIX)/bin/ex ; $(STRIP) $(PREFIX)/bin/ex
 	rm -f $(PREFIX)/bin/edit $(PREFIX)/bin/vi $(PREFIX)/bin/view
 	ln $(PREFIX)/bin/ex $(PREFIX)/bin/edit ; ln $(PREFIX)/bin/ex $(PREFIX)/bin/vi ; ln $(PREFIX)/bin/ex $(PREFIX)/bin/view
 	cp ex$(VERSION)strings $(PREFIX)/lib/ex$(VERSION)strings ; chmod 644 $(PREFIX)/lib/ex$(VERSION)strings
-	mkdir -p $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	cp ex$(VERSION)preserve $(PREFIX)/usr/lib/ex$(VERSION)preserve ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)preserve ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)preserve
 	cp ex$(VERSION)recover $(PREFIX)/usr/lib/ex$(VERSION)recover ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)recover ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)recover
 

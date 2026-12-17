@@ -37,7 +37,7 @@ $(OBJS): error.h
 	$(CC) $(CFLAGS) -c $<
 
 install: error
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/error ; cp error $(PREFIX)/usr/bin/error ; $(STRIP) $(PREFIX)/usr/bin/error ; chmod 751 $(PREFIX)/usr/bin/error
 
 clean:

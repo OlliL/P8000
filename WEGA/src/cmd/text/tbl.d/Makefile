@@ -35,7 +35,7 @@ $(OBJS): t..c
 	$(CC) $(CFLAGS) -c $<
 
 install: tbl
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	cp tbl $(PREFIX)/usr/bin/tbl ; $(STRIP) $(PREFIX)/usr/bin/tbl ; chmod 751 $(PREFIX)/usr/bin/tbl
 
 clean:

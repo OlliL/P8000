@@ -8,7 +8,7 @@ PREFIX = /
 all:
 
 install:
-	mkdir -p $(PREFIX)/etc/default
+	sh ../mkdirs.sh $(PREFIX)/etc/default
 	cp checklist $(PREFIX)/etc/checklist ; chmod 644 $(PREFIX)/etc/checklist
 	cp cshprofile $(PREFIX)/etc/cshprofile ; chmod 644 $(PREFIX)/etc/cshprofile
 	cp default/dos $(PREFIX)/etc/default/dos ; chmod 644 $(PREFIX)/etc/default/dos
@@ -26,9 +26,9 @@ install:
 	cp dot.cshrc $(PREFIX)/.cshrc ; chmod 640 $(PREFIX)/.cshrc
 
 # the directories of the WEGA root with their modes (the list dirs), the last step of make install (src/Makefile): the other Makefiles make the
-# directories their files need (mkdir -p, with the mode of the umask), the empty ones (usr/spool/queuer/requestdir, ...) only exist here
+# directories their files need (../mkdirs.sh, with the mode of the umask), the empty ones (usr/spool/queuer/requestdir, ...) only exist here
 dirs:
-	while read m d ; do case $$m in \#*) ;; *) mkdir -p $(PREFIX)/$$d ;; esac ; done < dirs
+	while read m d ; do case $$m in \#*) ;; *) sh ../mkdirs.sh $(PREFIX)/$$d ;; esac ; done < dirs
 	while read m d ; do case $$m in \#*) ;; *) chmod $$m $(PREFIX)/$$d ;; esac ; done < dirs
 
 clean:

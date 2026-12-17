@@ -62,7 +62,7 @@ LOAD.o: LOAD.c
 	$(CCVM) -O $(SHIP) -c LOAD.c
 
 install: SEND
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/SEND ; cp SEND $(PREFIX)/usr/bin/SEND ; $(STRIP) $(PREFIX)/usr/bin/SEND ; chmod 751 $(PREFIX)/usr/bin/SEND
 	rm -f $(PREFIX)/usr/bin/LOAD ; cp LOAD $(PREFIX)/usr/bin/LOAD ; $(STRIP) $(PREFIX)/usr/bin/LOAD ; chmod 751 $(PREFIX)/usr/bin/LOAD
 

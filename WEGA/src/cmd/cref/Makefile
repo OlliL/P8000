@@ -62,14 +62,14 @@ eign: esym
 	cp esym eign
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/cref
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib/cref
 	cp cign $(PREFIX)/usr/lib/cref/cign ; chmod 664 $(PREFIX)/usr/lib/cref/cign
 	cp ctab $(PREFIX)/usr/lib/cref/ctab ; chmod 664 $(PREFIX)/usr/lib/cref/ctab
 	cp eign $(PREFIX)/usr/lib/cref/eign ; chmod 644 $(PREFIX)/usr/lib/cref/eign
 	rm -f $(PREFIX)/usr/lib/cref/upost ; cp upost $(PREFIX)/usr/lib/cref/upost ; $(STRIP) $(PREFIX)/usr/lib/cref/upost ; chmod 751 $(PREFIX)/usr/lib/cref/upost
 	rm -f $(PREFIX)/usr/lib/cref/crpost ; cp crpost $(PREFIX)/usr/lib/cref/crpost ; $(STRIP) $(PREFIX)/usr/lib/cref/crpost ; chmod 751 $(PREFIX)/usr/lib/cref/crpost
 
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	cp cref $(PREFIX)/usr/bin/cref ; $(STRIP) $(PREFIX)/usr/bin/cref ; chmod 751 $(PREFIX)/usr/bin/cref
 
 # cref (11/18/83): dr.c, put.c, acts.c of System III with the WEGA changes, the shipped cc and libc.a

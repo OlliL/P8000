@@ -59,7 +59,7 @@ bldtab: bldtab.c tdef.hd
 	$(CC) $(CFLAGS) $(DEFS) -c $<
 
 install: all
-	mkdir -p $(PREFIX)/usr/bin $(PREFIX)/usr/lib
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
 	cp nroff $(PREFIX)/usr/bin/nroff ; $(STRIP) $(PREFIX)/usr/bin/nroff ; chmod 751 $(PREFIX)/usr/bin/nroff
 	cp suftab $(PREFIX)/usr/lib/suftab ; chmod 644 $(PREFIX)/usr/lib/suftab
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) install PREFIX=$(PREFIX) ; cd .. ; done

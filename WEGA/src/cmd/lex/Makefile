@@ -46,7 +46,7 @@ header.o: header.c ldefs.c
 	$(CC) $(CFLAGS) -c header.c
 
 install: lex
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	cp lex $(PREFIX)/usr/bin/lex ; $(STRIP) $(PREFIX)/usr/bin/lex
 
 clean:

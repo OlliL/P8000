@@ -42,7 +42,7 @@ m4y.o: m4y.c
 	$(CC) $(PLZ) $(CFLAGS) -c m4y.c
 
 install: m4
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/m4 ; cp m4 $(PREFIX)/usr/bin/m4 ; $(STRIP) $(PREFIX)/usr/bin/m4 ; chmod 751 $(PREFIX)/usr/bin/m4
 
 clean:

@@ -18,7 +18,7 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o
 
 # lex (01/83): ccv1l, the return through a temporary
 0_3.o: ../../libc/common/gen/atoi.c
-	mkdir -p v1l ; cd v1l ; $(CCV1L) -O -I../../../libc/common/gen -c ../../../libc/common/gen/atoi.c ; mv atoi.o ../0_3.o
+	if [ -d v1l ] ; then : ; else mkdir v1l ; fi ; cd v1l ; $(CCV1L) -O -I../../../libc/common/gen -c ../../../libc/common/gen/atoi.c ; mv atoi.o ../0_3.o
 
 0_4.o: 0_4.s
 	$(CAS) -u -o 0_4.o 0_4.s

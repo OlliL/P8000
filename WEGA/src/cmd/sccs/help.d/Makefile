@@ -10,7 +10,7 @@ RO = cb cm co prs rc un ut
 all:
 
 install:
-	mkdir -p $(PREFIX)/usr/lib/help
+	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/help
 	for f in $(RW) ; do cp $$f $(PREFIX)/usr/lib/help/$$f ; chmod 644 $(PREFIX)/usr/lib/help/$$f ; done
 	for f in $(RO) ; do rm -f $(PREFIX)/usr/lib/help/$$f ; cp $$f $(PREFIX)/usr/lib/help/$$f ; chmod 444 $(PREFIX)/usr/lib/help/$$f ; done
 

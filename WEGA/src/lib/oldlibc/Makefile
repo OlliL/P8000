@@ -214,175 +214,177 @@ LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-
 
 all: $(LIBS)
 
+# the lists: NAME/0_n.o a module of this directory, +/NAME.o the member of ../libc/build/nonseg (mklib.sh fills it in: the make of WEGA has
+# no room for lines of more than 2500 characters)
 LIBv1 = fltioc/0_5.o popen/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwnam/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o getpw/0_1.o rew/0_1.o readsym/0_1.o getopt/0_2.o fputc/0_2.o fputs/0_1.o rdwr/0_3.o system/0_1.o fgetc/0_1.o fopen/0_1.o fdopen/0_2.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
-	 ../libc/build/nonseg/ffltioc.o puts/0_1.o ungetc/0_1.o ../libc/build/nonseg/atof.o ecvt/0_1.o pow10/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
-	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o crypt/0_2.o ../libc/build/nonseg/abort.o execlp/0_1.o execvp/0_1.o ctime/0_2.o \
-	 abs/0_1.o getenv/0_1.o getlogin/0_2.o sleep/0_1.o ttyslot/0_2.o ttyname/0_3.o ../libc/build/nonseg/fakcu.o atoi/0_1.o atol/0_2.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_2.o calloc/0_1.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o qsort/0_4.o \
-	 l3/0_1.o  ../libc/build/nonseg/setret.o stty/0_1.o ../libc/build/nonseg/ctype_.o swab/0_1.o tolower/0_2.o index/0_1.o rindex/0_2.o strcat/0_2.o strncat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strncpy/0_1.o strlen/0_2.o strchr/0_1.o \
-	 goodmagic/0_2.o swap/0_2.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o \
-	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o \
-	 ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o \
-	 ../libc/build/nonseg/execv.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o \
-	 ../libc/build/nonseg/getgid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/kill.o \
-	 ../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mknod.o ../libc/build/nonseg/nice.o open/0_1.o \
-	 ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o ../libc/build/nonseg/setgid.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o \
-	 ../libc/build/nonseg/time.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/utime.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o \
-	 ../libc/build/nonseg/cerror.o
+	 +/ffltioc.o puts/0_1.o ungetc/0_1.o +/atof.o ecvt/0_1.o pow10/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
+	 +/data.o +/__callex.o +/cuexit.o crypt/0_2.o +/abort.o execlp/0_1.o execvp/0_1.o ctime/0_2.o \
+	 abs/0_1.o getenv/0_1.o getlogin/0_2.o sleep/0_1.o ttyslot/0_2.o ttyname/0_3.o +/fakcu.o atoi/0_1.o atol/0_2.o cnvt/0_2.o +/decimal.o length/0_2.o calloc/0_1.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o qsort/0_4.o \
+	 l3/0_1.o  +/setret.o stty/0_1.o +/ctype_.o swab/0_1.o tolower/0_2.o index/0_1.o rindex/0_2.o strcat/0_2.o strncat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strncpy/0_1.o strlen/0_2.o strchr/0_1.o \
+	 goodmagic/0_2.o swap/0_2.o +/access.o +/alarm.o \
+	 +/brk.o +/chdir.o +/chmod.o +/chown.o \
+	 +/close.o +/creat.o +/dup.o +/dup2.o +/execl.o \
+	 +/execv.o +/exit.o +/fork.o +/fstat.o +/getpid.o \
+	 +/getgid.o +/getuid.o +/ioctl.o +/kill.o \
+	 +/link.o +/lseek.o +/mknod.o +/nice.o open/0_1.o \
+	 +/pause.o +/pipe.o +/read.o +/setgid.o +/setuid.o +/sync.o +/signal.o +/stat.o +/umask.o \
+	 +/time.o +/unlink.o +/utime.o +/wait.o +/write.o \
+	 +/cerror.o
 # ccv0 ccv0p; for vnews (src/cmd/screen): umask.o behind stat.o, strncmp.o before strcpy.o (no other user has both)
 ../libc-v1.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv1)
+	sh mklib.sh $@ $(AR) $(LIBv1) || exit 1
 
-LIBv2 = fputs/0_1.o fopen/0_1.o printf/0_5.o doprnt/0_7.o ../libc/build/nonseg/ffltioc.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o \
-	 endopen/0_3.o findiop/0_2.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
+LIBv2 = fputs/0_1.o fopen/0_1.o printf/0_5.o doprnt/0_7.o +/ffltioc.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o \
+	 endopen/0_3.o findiop/0_2.o +/__callex.o +/cuexit.o atoi/0_1.o cnvt/0_2.o +/decimal.o \
 	 length/0_3.o malloc/0_3.o isatty/0_2.o stty/0_3.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strncpy/0_1.o \
-	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o \
-	 open/0_1.o ../libc/build/nonseg/read.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	 +/brk.o +/close.o +/creat.o +/ioctl.o +/lseek.o \
+	 open/0_1.o +/read.o +/write.o +/cerror.o
 # ccv0p
 ../libc-v2.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv2)
+	sh mklib.sh $@ $(AR) $(LIBv2) || exit 1
 
-LIBv3 = fltioc/0_4.o ../libc/build/nonseg/freopen.o fseek/0_3.o rdwr/0_1.o fgets/0_4.o ../libc/build/nonseg/fopen.o printf/0_1.o doprnt/0_1.o ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ecvt/0_2.o pow10/0_1.o filbuf/0_1.o flsbuf/0_1.o \
-	 endopen/0_1.o findiop/0_1.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o atoi/0_3.o cnvt/0_1.o \
-	 ../libc/build/nonseg/decimal.o length/0_1.o calloc/0_2.o malloc/0_1.o ../libc/build/nonseg/isatty.o ../libc/build/nonseg/stty.o strcpy/0_1.o ../libc/build/nonseg/strcmp.o \
-	 ../libc/build/nonseg/swab.o goodmagic/0_1.o swap/0_1.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o \
-	 ../libc/build/nonseg/creat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/open.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv3 = fltioc/0_4.o +/freopen.o fseek/0_3.o rdwr/0_1.o fgets/0_4.o +/fopen.o printf/0_1.o doprnt/0_1.o +/ffltioc.o +/ungetc.o +/atof.o ecvt/0_2.o pow10/0_1.o filbuf/0_1.o flsbuf/0_1.o \
+	 endopen/0_1.o findiop/0_1.o +/data.o +/__callex.o +/cuexit.o atoi/0_3.o cnvt/0_1.o \
+	 +/decimal.o length/0_1.o calloc/0_2.o malloc/0_1.o +/isatty.o +/stty.o strcpy/0_1.o +/strcmp.o \
+	 +/swab.o goodmagic/0_1.o swap/0_1.o +/ctype_.o +/brk.o +/chmod.o +/close.o \
+	 +/creat.o +/ioctl.o +/lseek.o +/open.o +/read.o \
+	 +/signal.o +/umask.o +/write.o +/cerror.o
 # ccv1 ccv1l
 ../libc-v3.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv3)
+	sh mklib.sh $@ $(AR) $(LIBv3) || exit 1
 
-LIBv4 = putchar/0_2.o cuserid/0_1.o getpass/0_1.o putpwent/0_1.o getgrnam/0_1.o getgrent/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o fltioc/0_3.o ../libc/build/nonseg/freopen.o \
-	 fgets/0_1.o fputs/0_2.o fseek/0_1.o ftell/0_3.o ../libc/build/nonseg/rew.o rdwr/0_2.o ../libc/build/nonseg/fopen.o fdopen/0_3.o ../libc/build/nonseg/scanf.o doscan/0_1.o printf/0_2.o doprnt/0_2.o \
-	 ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ecvt/0_2.o pow10/0_1.o gets/0_1.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o \
-	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ../libc/build/nonseg/execlp.o execvp/0_2.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o sleep/0_3.o ../libc/build/nonseg/abort.o \
-	 ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o ../libc/build/nonseg/fakcu.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
-	 length/0_1.o crypt/0_1.o malloc/0_2.o errlst/0_2.o ../libc/build/nonseg/isatty.o mktemp/0_1.o ../libc/build/nonseg/setret.o \
-	 ../libc/build/nonseg/stty.o ../libc/build/nonseg/tolower.o ../libc/build/nonseg/index.o ../libc/build/nonseg/swab.o strcat/0_1.o ../libc/build/nonseg/strcmp.o \
-	 ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o goodmagic/0_1.o swap/0_1.o strlen/0_1.o rindex/0_1.o a64l/0_1.o l64a/0_1.o \
-	 ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chroot.o \
-	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/execl.o \
-	 ../libc/build/nonseg/execv.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getgid.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/getuid.o \
-	 ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/kill.o ../libc/build/nonseg/lkdata.o ../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/nice.o \
-	 ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o ../libc/build/nonseg/setgid.o ../libc/build/nonseg/setuid.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o times/0_1.o ../libc/build/nonseg/umask.o \
-	 ../libc/build/nonseg/unlink.o ../libc/build/nonseg/unlk.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv4 = putchar/0_2.o cuserid/0_1.o getpass/0_1.o putpwent/0_1.o getgrnam/0_1.o getgrent/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o fltioc/0_3.o +/freopen.o \
+	 fgets/0_1.o fputs/0_2.o fseek/0_1.o ftell/0_3.o +/rew.o rdwr/0_2.o +/fopen.o fdopen/0_3.o +/scanf.o doscan/0_1.o printf/0_2.o doprnt/0_2.o \
+	 +/ffltioc.o +/ungetc.o +/atof.o ecvt/0_2.o pow10/0_1.o gets/0_1.o filbuf/0_2.o +/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o \
+	 +/data.o +/__callex.o +/cuexit.o +/execlp.o execvp/0_2.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o sleep/0_3.o +/abort.o \
+	 ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o +/fakcu.o cnvt/0_1.o +/decimal.o \
+	 length/0_1.o crypt/0_1.o malloc/0_2.o errlst/0_2.o +/isatty.o mktemp/0_1.o +/setret.o \
+	 +/stty.o +/tolower.o +/index.o +/swab.o strcat/0_1.o +/strcmp.o \
+	 +/strncmp.o strcpy/0_1.o strncpy/0_2.o goodmagic/0_1.o swap/0_1.o strlen/0_1.o rindex/0_1.o a64l/0_1.o l64a/0_1.o \
+	 +/ctype_.o +/access.o +/alarm.o +/brk.o +/chdir.o +/chroot.o \
+	 +/chmod.o +/chown.o +/close.o +/creat.o +/dup.o +/execl.o \
+	 +/execv.o +/fork.o +/fstat.o +/getgid.o +/getpid.o +/getuid.o \
+	 +/ioctl.o +/kill.o +/lkdata.o +/link.o +/lseek.o +/nice.o \
+	 +/open.o +/pause.o +/pipe.o +/read.o +/setgid.o +/setuid.o \
+	 +/signal.o +/stat.o +/time.o times/0_1.o +/umask.o \
+	 +/unlink.o +/unlk.o +/wait.o +/write.o +/cerror.o
 # ccv1
 ../libc-v4.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv4)
+	sh mklib.sh $@ $(AR) $(LIBv4) || exit 1
 
 LIBv5 = freopen/0_1.o fseek/0_2.o ftell/0_2.o rdwr/0_3.o fopen/0_1.o printf/0_5.o doprnt/0_5.o \
-	 ../libc/build/nonseg/ffltioc.o getw/0_1.o ungetc/0_1.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_4.o \
-	 findiop/0_2.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o perror/0_1.o atoi/0_1.o \
-	 cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o stty/0_3.o \
-	 ../libc/build/nonseg/ctype_.o strrchr/0_1.o strcat/0_2.o strncmp/0_1.o strcpy/0_2.o strlen/0_2.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o \
-	 ../libc/build/nonseg/open.o ../libc/build/nonseg/read.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	 +/ffltioc.o getw/0_1.o ungetc/0_1.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_4.o \
+	 findiop/0_2.o +/data.o +/__callex.o +/cuexit.o perror/0_1.o atoi/0_1.o \
+	 cnvt/0_2.o +/decimal.o length/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o stty/0_3.o \
+	 +/ctype_.o strrchr/0_1.o strcat/0_2.o strncmp/0_1.o strcpy/0_2.o strlen/0_2.o +/brk.o \
+	 +/chmod.o +/close.o +/creat.o +/ioctl.o +/lseek.o \
+	 +/open.o +/read.o +/umask.o +/write.o +/cerror.o
 # ccv0p
 ../libc-v5.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv5)
+	sh mklib.sh $@ $(AR) $(LIBv5) || exit 1
 
-LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o getpwnam/0_1.o getpwent/0_1.o fgets/0_1.o ../libc/build/nonseg/rew.o popen/0_3.o fltioc/0_3.o rdwr/0_2.o \
-	 getopt/0_1.o fputc/0_1.o ../libc/build/nonseg/freopen.o fputs/0_2.o ../libc/build/nonseg/fopen.o fdopen/0_3.o ../libc/build/nonseg/scanf.o doscan/0_1.o printf/0_6.o doprnt/0_6.o \
-	 ../libc/build/nonseg/ffltioc.o gets/0_1.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ../libc/build/nonseg/ecvt.o ../libc/build/nonseg/pow10.o filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o ../libc/build/nonseg/clrerr.o endopen/0_2.o findiop/0_1.o \
-	 ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o \
-	 ../libc/build/nonseg/sleep.o ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o atol/0_1.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
-	 length/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o ../libc/build/nonseg/fakcu.o ../libc/build/nonseg/isatty.o l3/0_2.o nlist/0_1.o qsort/0_1.o ../libc/build/nonseg/stty.o ../libc/build/nonseg/tolower.o strcat/0_1.o strncat/0_1.o strrchr/0_2.o \
-	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o rindex/0_1.o ../libc/build/nonseg/access.o \
-	 ../libc/build/nonseg/alarm.o ../libc/build/nonseg/strchr.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup2.o \
-	 ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fcntl.o ../libc/build/nonseg/getgid.o ../libc/build/nonseg/getegid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/geteuid.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o \
-	 ../libc/build/nonseg/ftime.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/link.o \
-	 ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mount.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/stime.o \
-	 ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/uname.o ../libc/build/nonseg/unlink.o \
-	 ../libc/build/nonseg/wait.o ../libc/build/nonseg/utime.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv6 = system/0_2.o getgrnam/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwuid/0_1.o getpwnam/0_1.o getpwent/0_1.o fgets/0_1.o +/rew.o popen/0_3.o fltioc/0_3.o rdwr/0_2.o \
+	 getopt/0_1.o fputc/0_1.o +/freopen.o fputs/0_2.o +/fopen.o fdopen/0_3.o +/scanf.o doscan/0_1.o printf/0_6.o doprnt/0_6.o \
+	 +/ffltioc.o gets/0_1.o +/ungetc.o +/atof.o +/ecvt.o +/pow10.o filbuf/0_2.o +/setbuf.o flsbuf/0_1.o +/clrerr.o endopen/0_2.o findiop/0_1.o \
+	 +/data.o +/__callex.o +/cuexit.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o \
+	 +/sleep.o ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o atol/0_1.o cnvt/0_1.o +/decimal.o \
+	 length/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o +/fakcu.o +/isatty.o l3/0_2.o nlist/0_1.o qsort/0_1.o +/stty.o +/tolower.o strcat/0_1.o strncat/0_1.o strrchr/0_2.o \
+	 +/strcmp.o +/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o rindex/0_1.o +/access.o \
+	 +/alarm.o +/strchr.o +/ctype_.o +/brk.o \
+	 +/chmod.o +/chown.o +/close.o +/creat.o +/dup2.o \
+	 +/execl.o +/exit.o +/fcntl.o +/getgid.o +/getegid.o +/getuid.o +/geteuid.o +/fork.o +/fstat.o \
+	 +/ftime.o +/getpid.o +/ioctl.o +/link.o \
+	 +/lseek.o +/mount.o +/open.o +/pause.o +/pipe.o +/read.o \
+	 +/signal.o +/setuid.o +/stat.o +/sync.o +/stime.o \
+	 +/time.o +/umask.o +/uname.o +/unlink.o \
+	 +/wait.o +/utime.o +/write.o +/cerror.o
 # ccv1
 ../libc-v6.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv6)
+	sh mklib.sh $@ $(AR) $(LIBv6) || exit 1
 
 LIBv7 = popen/0_1.o fgets/0_2.o fputs/0_1.o fltioc/0_1.o fseek/0_2.o ftell/0_2.o rdwr/0_3.o system/0_3.o fopen/0_1.o fdopen/0_1.o scanf/0_2.o doscan/0_4.o \
-	 printf/0_5.o doprnt/0_5.o ../libc/build/nonseg/ffltioc.o ungetc/0_1.o ../libc/build/nonseg/atof.o ecvt/0_1.o \
-	 ../libc/build/nonseg/pow10.o puts/0_1.o filbuf/0_3.o data/0_1.o setbuf/0_1.o flsbuf/0_2.o endopen/0_4.o findiop/0_2.o clrerr/0_1.o \
-	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ../libc/build/nonseg/abort.o perror/0_1.o execvp/0_1.o getenv/0_1.o sleep/0_2.o \
-	 atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o calloc/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o mktemp/0_2.o qsort/0_3.o \
-	 ../libc/build/nonseg/setret.o stty/0_3.o tolower/0_2.o index/0_1.o strcat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strlen/0_2.o \
-	 strrchr/0_1.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
-	 ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/execv.o ../libc/build/nonseg/exit.o \
-	 ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o \
-	 ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
-	 ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	 printf/0_5.o doprnt/0_5.o +/ffltioc.o ungetc/0_1.o +/atof.o ecvt/0_1.o \
+	 +/pow10.o puts/0_1.o filbuf/0_3.o data/0_1.o setbuf/0_1.o flsbuf/0_2.o endopen/0_4.o findiop/0_2.o clrerr/0_1.o \
+	 +/__callex.o +/cuexit.o +/abort.o perror/0_1.o execvp/0_1.o getenv/0_1.o sleep/0_2.o \
+	 atoi/0_1.o cnvt/0_2.o +/decimal.o length/0_3.o calloc/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o mktemp/0_2.o qsort/0_3.o \
+	 +/setret.o stty/0_3.o tolower/0_2.o index/0_1.o strcat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strlen/0_2.o \
+	 strrchr/0_1.o +/ctype_.o +/access.o +/alarm.o +/brk.o \
+	 +/chdir.o +/chmod.o +/chown.o +/close.o +/creat.o \
+	 +/dup2.o +/execl.o +/execv.o +/exit.o \
+	 +/fork.o +/fstat.o +/getpid.o +/ioctl.o +/lseek.o \
+	 +/open.o +/pause.o +/pipe.o +/read.o \
+	 +/signal.o +/stat.o +/time.o +/umask.o +/unlink.o \
+	 +/wait.o +/write.o +/cerror.o
 # ccv0p
 ../libc-v7.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv7)
+	sh mklib.sh $@ $(AR) $(LIBv7) || exit 1
 
-LIBv8 = ../libc/build/nonseg/freopen.o ../libc/build/nonseg/fopen.o ../libc/build/nonseg/fseek.o printf/0_4.o doprnt/0_4.o ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/filbuf.o ../libc/build/nonseg/setbuf.o \
-	 ../libc/build/nonseg/flsbuf.o ../libc/build/nonseg/endopen.o ../libc/build/nonseg/findiop.o ../libc/build/nonseg/data.o \
-	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o getenv/0_2.o ../libc/build/nonseg/abort.o perror/0_2.o cnvt/0_1.o ../libc/build/nonseg/decimal.o \
-	 length/0_1.o malloc/0_4.o errlst/0_2.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/isatty.o nlist/0_1.o l3/0_2.o ../libc/build/nonseg/setret.o ../libc/build/nonseg/stty.o strcat/0_1.o \
-	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strlen/0_1.o ../libc/build/nonseg/access.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o \
-	 ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/execv.o ../libc/build/nonseg/fork.o \
-	 ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/open.o ../libc/build/nonseg/read.o ../libc/build/nonseg/signal.o \
-	 ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o \
-	 ../libc/build/nonseg/cerror.o
+LIBv8 = +/freopen.o +/fopen.o +/fseek.o printf/0_4.o doprnt/0_4.o +/ffltioc.o +/ungetc.o +/filbuf.o +/setbuf.o \
+	 +/flsbuf.o +/endopen.o +/findiop.o +/data.o \
+	 +/__callex.o +/cuexit.o ctime/0_1.o getenv/0_2.o +/abort.o perror/0_2.o cnvt/0_1.o +/decimal.o \
+	 length/0_1.o malloc/0_4.o errlst/0_2.o +/ctype_.o +/isatty.o nlist/0_1.o l3/0_2.o +/setret.o +/stty.o strcat/0_1.o \
+	 +/strcmp.o +/strncmp.o strcpy/0_1.o strlen/0_1.o +/access.o +/brk.o +/chmod.o \
+	 +/close.o +/creat.o +/execl.o +/execv.o +/fork.o \
+	 +/getpid.o +/ioctl.o +/lseek.o +/open.o +/read.o +/signal.o \
+	 +/stat.o +/umask.o +/unlink.o +/wait.o +/write.o \
+	 +/cerror.o
 # ccv1
 ../libc-v8.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv8)
+	sh mklib.sh $@ $(AR) $(LIBv8) || exit 1
 
-LIBv9 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwent/0_1.o getopt/0_1.o fputc/0_1.o fltioc/0_3.o ../libc/build/nonseg/freopen.o fgets/0_1.o fputs/0_2.o fseek/0_1.o ftell/0_3.o ../libc/build/nonseg/rew.o rdwr/0_2.o system/0_2.o ../libc/build/nonseg/fopen.o fdopen/0_3.o \
-	 ../libc/build/nonseg/scanf.o doscan/0_1.o printf/0_6.o doprnt/0_6.o ../libc/build/nonseg/ffltioc.o puts/0_2.o gets/0_1.o ../libc/build/nonseg/ungetc.o ../libc/build/nonseg/atof.o ../libc/build/nonseg/ecvt.o ../libc/build/nonseg/pow10.o \
-	 filbuf/0_2.o ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o data/0_1.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_1.o \
-	 ../libc/build/nonseg/execlp.o execvp/0_2.o getenv/0_2.o perror/0_2.o ../libc/build/nonseg/sleep.o ../libc/build/nonseg/abort.o ttyname/0_2.o ../libc/build/nonseg/abs.o atoi/0_2.o atol/0_1.o ../libc/build/nonseg/fakcu.o cnvt/0_1.o \
-	 ../libc/build/nonseg/decimal.o length/0_1.o crypt/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o ../libc/build/nonseg/isatty.o nlist/0_1.o mktemp/0_1.o ../libc/build/nonseg/setret.o ../libc/build/nonseg/ctype_.o \
-	 ../libc/build/nonseg/stty.o ../libc/build/nonseg/index.o ../libc/build/nonseg/swab.o rindex/0_1.o ../libc/build/nonseg/tolower.o strcat/0_1.o strncat/0_1.o \
-	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o ../libc/build/nonseg/strchr.o strrchr/0_2.o a64l/0_1.o goodmagic/0_1.o swap/0_1.o ../libc/build/nonseg/access.o \
-	 ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chroot.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/execv.o ../libc/build/nonseg/execve.o ../libc/build/nonseg/fcntl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getgid.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/geteuid.o ../libc/build/nonseg/getuid.o \
-	 ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/kill.o ../libc/build/nonseg/lkdata.o ../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o ../libc/build/nonseg/mknod.o ../libc/build/nonseg/nice.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/profil.o ../libc/build/nonseg/read.o ../libc/build/nonseg/setgid.o ../libc/build/nonseg/setpgrp.o ../libc/build/nonseg/setuid.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/time.o ../libc/build/nonseg/times.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/umount.o ../libc/build/nonseg/uname.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/unlk.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv9 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getgrgid/0_1.o getgrent/0_1.o getpwent/0_1.o getopt/0_1.o fputc/0_1.o fltioc/0_3.o +/freopen.o fgets/0_1.o fputs/0_2.o fseek/0_1.o ftell/0_3.o +/rew.o rdwr/0_2.o system/0_2.o +/fopen.o fdopen/0_3.o \
+	 +/scanf.o doscan/0_1.o printf/0_6.o doprnt/0_6.o +/ffltioc.o puts/0_2.o gets/0_1.o +/ungetc.o +/atof.o +/ecvt.o +/pow10.o \
+	 filbuf/0_2.o +/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o data/0_1.o +/__callex.o +/cuexit.o ctime/0_1.o \
+	 +/execlp.o execvp/0_2.o getenv/0_2.o perror/0_2.o +/sleep.o +/abort.o ttyname/0_2.o +/abs.o atoi/0_2.o atol/0_1.o +/fakcu.o cnvt/0_1.o \
+	 +/decimal.o length/0_1.o crypt/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o +/isatty.o nlist/0_1.o mktemp/0_1.o +/setret.o +/ctype_.o \
+	 +/stty.o +/index.o +/swab.o rindex/0_1.o +/tolower.o strcat/0_1.o strncat/0_1.o \
+	 +/strcmp.o +/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o +/strchr.o strrchr/0_2.o a64l/0_1.o goodmagic/0_1.o swap/0_1.o +/access.o \
+	 +/alarm.o +/brk.o +/chdir.o +/chroot.o +/chmod.o +/chown.o +/close.o +/creat.o +/dup.o +/dup2.o +/execl.o +/execv.o +/execve.o +/fcntl.o +/exit.o +/fork.o +/fstat.o +/getgid.o +/getpid.o +/geteuid.o +/getuid.o \
+	 +/ioctl.o +/kill.o +/lkdata.o +/link.o +/lseek.o +/mknod.o +/nice.o +/open.o +/pause.o +/pipe.o +/profil.o +/read.o +/setgid.o +/setpgrp.o +/setuid.o \
+	 +/signal.o +/stat.o +/sync.o +/time.o +/times.o +/umask.o +/umount.o +/uname.o +/unlink.o +/unlk.o +/wait.o +/write.o +/cerror.o
 # ccv0p ccv1
 ../libc-v9.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv9)
+	sh mklib.sh $@ $(AR) $(LIBv9) || exit 1
 
-LIBv10 = ../libc/build/nonseg/getpwuid.o getpwent/0_3.o fltioc/0_2.o freopen/0_2.o fseek/0_4.o fgets/0_3.o ../libc/build/nonseg/rew.o ftell/0_4.o rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o \
-	 doprnt/0_8.o ../libc/build/nonseg/ffltioc.o ungetc/0_2.o ../libc/build/nonseg/atof.o ecvt/0_2.o pow10/0_1.o filbuf/0_4.o flsbuf/0_3.o endopen/0_5.o \
-	 findiop/0_3.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_4.o getenv/0_3.o atoi/0_4.o \
-	 perror/0_4.o ttyname/0_1.o cnvt/0_3.o ../libc/build/nonseg/decimal.o length/0_4.o calloc/0_4.o malloc/0_6.o errlst/0_2.o isatty/0_3.o mktemp/0_3.o \
-	 qsort/0_1.o ../libc/build/nonseg/ctype_.o stty/0_4.o tolower/0_1.o strcat/0_3.o strcmp/0_2.o strncmp/0_2.o strcpy/0_3.o strncpy/0_3.o strlen/0_3.o \
-	 strrchr/0_3.o ../libc/build/nonseg/access.o ../libc/build/nonseg/acct.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/execl.o \
-	 ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o \
-	 ../libc/build/nonseg/lseek.o ../libc/build/nonseg/open.o ../libc/build/nonseg/read.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/signal.o \
-	 ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o \
-	 ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv10 = +/getpwuid.o getpwent/0_3.o fltioc/0_2.o freopen/0_2.o fseek/0_4.o fgets/0_3.o +/rew.o ftell/0_4.o rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o \
+	 doprnt/0_8.o +/ffltioc.o ungetc/0_2.o +/atof.o ecvt/0_2.o pow10/0_1.o filbuf/0_4.o flsbuf/0_3.o endopen/0_5.o \
+	 findiop/0_3.o +/data.o +/__callex.o +/cuexit.o ctime/0_4.o getenv/0_3.o atoi/0_4.o \
+	 perror/0_4.o ttyname/0_1.o cnvt/0_3.o +/decimal.o length/0_4.o calloc/0_4.o malloc/0_6.o errlst/0_2.o isatty/0_3.o mktemp/0_3.o \
+	 qsort/0_1.o +/ctype_.o stty/0_4.o tolower/0_1.o strcat/0_3.o strcmp/0_2.o strncmp/0_2.o strcpy/0_3.o strncpy/0_3.o strlen/0_3.o \
+	 strrchr/0_3.o +/access.o +/acct.o +/alarm.o +/brk.o \
+	 +/chmod.o +/close.o +/creat.o +/dup.o +/execl.o \
+	 +/fork.o +/fstat.o +/getpid.o +/getuid.o +/ioctl.o \
+	 +/lseek.o +/open.o +/read.o +/setuid.o +/signal.o \
+	 +/stat.o +/time.o +/umask.o +/unlink.o +/wait.o \
+	 +/write.o +/cerror.o
 # ccv1r
 ../libc-v10.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv10)
+	sh mklib.sh $@ $(AR) $(LIBv10) || exit 1
 
 # dd (12/82): libc-v10 with the open of two arguments (open 0_1); write and rmdir have the one of three
 # shut (11/82): scanf, doscan 0_3 (the codgen of v1l with OLD_D1R, as 0_3.s), endopen 0_6, ungetc and tolower of ccv1r
-LIBv13 = rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o doprnt/0_8.o ../libc/build/nonseg/ffltioc.o ungetc/0_2.o filbuf/0_4.o \
-	 ../libc/build/nonseg/setbuf.o flsbuf/0_3.o endopen/0_6.o \
-	 findiop/0_3.o ../libc/build/nonseg/data.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o sleep/0_3.o perror/0_4.o ttyname/0_1.o cnvt/0_3.o \
-	 ../libc/build/nonseg/decimal.o length/0_4.o malloc/0_6.o errlst/0_2.o isatty/0_3.o ../libc/build/nonseg/setret.o ../libc/build/nonseg/ctype_.o stty/0_4.o tolower/0_1.o strcat/0_3.o strcmp/0_2.o \
-	 strcpy/0_3.o strlen/0_3.o strrchr/0_3.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/fork.o \
-	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o \
-	 ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv13 = rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o doprnt/0_8.o +/ffltioc.o ungetc/0_2.o filbuf/0_4.o \
+	 +/setbuf.o flsbuf/0_3.o endopen/0_6.o \
+	 findiop/0_3.o +/data.o +/__callex.o +/cuexit.o sleep/0_3.o perror/0_4.o ttyname/0_1.o cnvt/0_3.o \
+	 +/decimal.o length/0_4.o malloc/0_6.o errlst/0_2.o isatty/0_3.o +/setret.o +/ctype_.o stty/0_4.o tolower/0_1.o strcat/0_3.o strcmp/0_2.o \
+	 strcpy/0_3.o strlen/0_3.o strrchr/0_3.o +/access.o +/alarm.o +/brk.o \
+	 +/chmod.o +/close.o +/creat.o +/dup.o +/execl.o +/fork.o \
+	 +/fstat.o +/ioctl.o +/lseek.o open/0_1.o +/pause.o +/read.o \
+	 +/signal.o +/stat.o +/umask.o +/unlink.o +/wait.o \
+	 +/write.o +/cerror.o
 ../libc-v13.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv13)
+	sh mklib.sh $@ $(AR) $(LIBv13) || exit 1
 
-LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o popen/0_2.o fgets/0_2.o fltioc/0_5.o fseek/0_2.o ftell/0_1.o rew/0_1.o rdwr/0_3.o fopen/0_1.o fdopen/0_2.o printf/0_3.o doprnt/0_7.o ../libc/build/nonseg/ffltioc.o \
-	 ungetc/0_1.o ../libc/build/nonseg/atof.o ecvt/0_1.o pow10/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_2.o getenv/0_1.o sleep/0_1.o  \
-	 perror/0_3.o atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o calloc/0_1.o malloc/0_3.o errlst/0_1.o isatty/0_1.o qsort/0_4.o mktemp/0_2.o ../libc/build/nonseg/setret.o stty/0_1.o strncpy/0_1.o \
-	 swab/0_1.o toupper/0_2.o tolower/0_2.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strlen/0_2.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o \
-	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/exit.o ../libc/build/nonseg/fork.o \
-	 ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o \
-	 ../libc/build/nonseg/read.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o popen/0_2.o fgets/0_2.o fltioc/0_5.o fseek/0_2.o ftell/0_1.o rew/0_1.o rdwr/0_3.o fopen/0_1.o fdopen/0_2.o printf/0_3.o doprnt/0_7.o +/ffltioc.o \
+	 ungetc/0_1.o +/atof.o ecvt/0_1.o pow10/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o +/__callex.o +/cuexit.o ctime/0_2.o getenv/0_1.o sleep/0_1.o  \
+	 perror/0_3.o atoi/0_1.o cnvt/0_2.o +/decimal.o length/0_3.o calloc/0_1.o malloc/0_3.o errlst/0_1.o isatty/0_1.o qsort/0_4.o mktemp/0_2.o +/setret.o stty/0_1.o strncpy/0_1.o \
+	 swab/0_1.o toupper/0_2.o tolower/0_2.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strlen/0_2.o +/ctype_.o +/access.o +/alarm.o \
+	 +/brk.o +/chmod.o +/chdir.o +/chown.o +/close.o +/creat.o +/dup.o +/dup2.o +/execl.o +/exit.o +/fork.o \
+	 +/fstat.o +/getpid.o +/getuid.o +/ioctl.o +/lseek.o open/0_1.o +/pause.o +/pipe.o \
+	 +/read.o +/signal.o +/stat.o +/time.o +/unlink.o +/wait.o +/write.o +/cerror.o
 # ccv0 (putchar, perror, rew, calloc)
 ../libc-v11.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv11)
+	sh mklib.sh $@ $(AR) $(LIBv11) || exit 1
 
 # the shipped library with two members replaced (ar r keeps their places)
 ../libc-v12.a: objs ../libc/build/nonseg/libc.a
@@ -408,180 +410,93 @@ LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o
 
 # labelit (02/83), more (03/83), init (04/83 .. 07/83): libc-v9 with printf, doprnt 0_2, freopen, fseek 0_1, ctime 0_1,
 # the stubs kill and setpgrp, index and rindex behind strlen, exit before fcntl, ctype_ behind errlst (owner 2026-11-30)
-LIBv16 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o ../libc/build/nonseg/freopen.o fgets/0_1.o fputs/0_2.o \
-	 fseek/0_1.o ../libc/build/nonseg/rew.o rdwr/0_2.o ../libc/build/nonseg/fopen.o ../libc/build/nonseg/scanf.o doscan/0_1.o \
-	 printf/0_2.o doprnt/0_2.o ../libc/build/nonseg/ffltioc.o ../libc/build/nonseg/ungetc.o filbuf/0_2.o \
-	 ../libc/build/nonseg/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o data/0_1.o ../libc/build/nonseg/__callex.o \
-	 ../libc/build/nonseg/cuexit.o ../libc/build/nonseg/execlp.o execvp/0_2.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o \
-	 ../libc/build/nonseg/sleep.o ttyslot/0_1.o ../libc/build/nonseg/abort.o ttyname/0_2.o atoi/0_2.o atol/0_1.o \
-	 ../libc/build/nonseg/fakcu.o cnvt/0_1.o ../libc/build/nonseg/decimal.o length/0_1.o crypt/0_1.o calloc/0_2.o \
-	 malloc/0_2.o ../libc/build/nonseg/isatty.o nlist/0_1.o mktemp/0_1.o qsort/0_1.o ../libc/build/nonseg/setret.o \
-	 ../libc/build/nonseg/stty.o ../libc/build/nonseg/index.o ../libc/build/nonseg/swab.o ../libc/build/nonseg/tolower.o strcat/0_1.o \
-	 ../libc/build/nonseg/strcmp.o ../libc/build/nonseg/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o \
-	 rindex/0_1.o strrchr/0_2.o a64l/0_1.o errlst/0_2.o ../libc/build/nonseg/ctype_.o \
-	 swap/0_1.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chroot.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o \
-	 ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/dup2.o \
-	 ../libc/build/nonseg/execl.o ../libc/build/nonseg/execv.o ../libc/build/nonseg/execve.o ../libc/build/nonseg/exit.o \
-	 ../libc/build/nonseg/fcntl.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getgid.o \
-	 ../libc/build/nonseg/getpid.o ../libc/build/nonseg/geteuid.o ../libc/build/nonseg/getuid.o \
-	 ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/kill.o ../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o \
-	 ../libc/build/nonseg/mknod.o ../libc/build/nonseg/nice.o ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o \
-	 ../libc/build/nonseg/pipe.o ../libc/build/nonseg/profil.o ../libc/build/nonseg/read.o ../libc/build/nonseg/setgid.o \
-	 ../libc/build/nonseg/setpgrp.o ../libc/build/nonseg/setuid.o ../libc/build/nonseg/signal.o \
-	 ../libc/build/nonseg/stat.o ../libc/build/nonseg/sync.o ../libc/build/nonseg/time.o ../libc/build/nonseg/times.o \
-	 ../libc/build/nonseg/umask.o ../libc/build/nonseg/umount.o ../libc/build/nonseg/uname.o \
-	 ../libc/build/nonseg/unlink.o ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+LIBv16 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getpwent/0_1.o +/freopen.o fgets/0_1.o fputs/0_2.o \
+	 fseek/0_1.o +/rew.o rdwr/0_2.o +/fopen.o +/scanf.o doscan/0_1.o \
+	 printf/0_2.o doprnt/0_2.o +/ffltioc.o +/ungetc.o filbuf/0_2.o \
+	 +/setbuf.o flsbuf/0_1.o endopen/0_2.o findiop/0_1.o data/0_1.o +/__callex.o \
+	 +/cuexit.o +/execlp.o execvp/0_2.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o \
+	 +/sleep.o ttyslot/0_1.o +/abort.o ttyname/0_2.o atoi/0_2.o atol/0_1.o \
+	 +/fakcu.o cnvt/0_1.o +/decimal.o length/0_1.o crypt/0_1.o calloc/0_2.o \
+	 malloc/0_2.o +/isatty.o nlist/0_1.o mktemp/0_1.o qsort/0_1.o +/setret.o \
+	 +/stty.o +/index.o +/swab.o +/tolower.o strcat/0_1.o \
+	 +/strcmp.o +/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o \
+	 rindex/0_1.o strrchr/0_2.o a64l/0_1.o errlst/0_2.o +/ctype_.o \
+	 swap/0_1.o +/access.o +/alarm.o +/brk.o \
+	 +/chdir.o +/chroot.o +/chmod.o +/chown.o \
+	 +/close.o +/creat.o +/dup.o +/dup2.o \
+	 +/execl.o +/execv.o +/execve.o +/exit.o \
+	 +/fcntl.o +/fork.o +/fstat.o +/getgid.o \
+	 +/getpid.o +/geteuid.o +/getuid.o \
+	 +/ioctl.o +/kill.o +/link.o +/lseek.o \
+	 +/mknod.o +/nice.o +/open.o +/pause.o \
+	 +/pipe.o +/profil.o +/read.o +/setgid.o \
+	 +/setpgrp.o +/setuid.o +/signal.o \
+	 +/stat.o +/sync.o +/time.o +/times.o \
+	 +/umask.o +/umount.o +/uname.o \
+	 +/unlink.o +/wait.o +/write.o +/cerror.o
 ../libc-v16.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv16)
+	sh mklib.sh $@ $(AR) $(LIBv16) || exit 1
 
 # lp, lp_ban (11/22/82): libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, the shipped ffltioc, ctime 0_3 (cut from lp), strncpy 0_1
 LIBv17 = popen/0_1.o fgets/0_2.o fputs/0_1.o fltioc/0_1.o fseek/0_2.o ftell/0_2.o rdwr/0_3.o system/0_3.o fopen/0_1.o fdopen/0_2.o scanf/0_2.o doscan/0_4.o \
-	 printf/0_5.o doprnt/0_7.o ../libc/build/nonseg/ffltioc.o ungetc/0_1.o ../libc/build/nonseg/atof.o ecvt/0_1.o \
-	 ../libc/build/nonseg/pow10.o puts/0_1.o filbuf/0_3.o data/0_1.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o clrerr/0_1.o \
-	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_3.o ../libc/build/nonseg/abort.o perror/0_1.o execvp/0_1.o getenv/0_1.o sleep/0_2.o \
-	 atoi/0_1.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o calloc/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o mktemp/0_2.o qsort/0_3.o \
-	 ../libc/build/nonseg/setret.o stty/0_3.o tolower/0_2.o index/0_1.o strcat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strncpy/0_1.o strlen/0_2.o \
-	 strrchr/0_1.o ../libc/build/nonseg/ctype_.o ../libc/build/nonseg/access.o ../libc/build/nonseg/alarm.o ../libc/build/nonseg/brk.o \
-	 ../libc/build/nonseg/chdir.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/chown.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
-	 ../libc/build/nonseg/dup2.o ../libc/build/nonseg/execl.o ../libc/build/nonseg/execv.o ../libc/build/nonseg/exit.o \
-	 ../libc/build/nonseg/fork.o ../libc/build/nonseg/fstat.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o \
-	 ../libc/build/nonseg/open.o ../libc/build/nonseg/pause.o ../libc/build/nonseg/pipe.o ../libc/build/nonseg/read.o \
-	 ../libc/build/nonseg/signal.o ../libc/build/nonseg/stat.o ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
-	 ../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	 printf/0_5.o doprnt/0_7.o +/ffltioc.o ungetc/0_1.o +/atof.o ecvt/0_1.o \
+	 +/pow10.o puts/0_1.o filbuf/0_3.o data/0_1.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o clrerr/0_1.o \
+	 +/__callex.o +/cuexit.o ctime/0_3.o +/abort.o perror/0_1.o execvp/0_1.o getenv/0_1.o sleep/0_2.o \
+	 atoi/0_1.o cnvt/0_2.o +/decimal.o length/0_3.o calloc/0_3.o malloc/0_3.o errlst/0_1.o isatty/0_2.o mktemp/0_2.o qsort/0_3.o \
+	 +/setret.o stty/0_3.o tolower/0_2.o index/0_1.o strcat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strncpy/0_1.o strlen/0_2.o \
+	 strrchr/0_1.o +/ctype_.o +/access.o +/alarm.o +/brk.o \
+	 +/chdir.o +/chmod.o +/chown.o +/close.o +/creat.o \
+	 +/dup2.o +/execl.o +/execv.o +/exit.o \
+	 +/fork.o +/fstat.o +/getpid.o +/ioctl.o +/lseek.o \
+	 +/open.o +/pause.o +/pipe.o +/read.o \
+	 +/signal.o +/stat.o +/time.o +/umask.o +/unlink.o \
+	 +/wait.o +/write.o +/cerror.o
 # ccv0p
 ../libc-v17.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv17)
+	sh mklib.sh $@ $(AR) $(LIBv17) || exit 1
 
 # ex2.13recover (10/82): ccv0p; the stdio group, cuexit < ctime < getenv, qsort behind isatty
-LIBv18 = rdwr/0_3.o fopen/0_1.o printf/0_3.o doprnt/0_7.o ../libc/build/nonseg/ffltioc.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
-	 ../libc/build/nonseg/__callex.o ../libc/build/nonseg/cuexit.o ctime/0_2.o getenv/0_1.o perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o length/0_3.o malloc/0_3.o \
+LIBv18 = rdwr/0_3.o fopen/0_1.o printf/0_3.o doprnt/0_7.o +/ffltioc.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
+	 +/__callex.o +/cuexit.o ctime/0_2.o getenv/0_1.o perror/0_3.o cnvt/0_2.o +/decimal.o length/0_3.o malloc/0_3.o \
 	 errlst/0_1.o isatty/0_1.o qsort/0_4.o stty/0_1.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strlen/0_2.o \
-	 ../libc/build/nonseg/brk.o ../libc/build/nonseg/chdir.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o ../libc/build/nonseg/dup.o ../libc/build/nonseg/fstat.o \
-	 ../libc/build/nonseg/getuid.o ../libc/build/nonseg/ioctl.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/read.o ../libc/build/nonseg/unlink.o \
-	 ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	 +/brk.o +/chdir.o +/close.o +/creat.o +/dup.o +/fstat.o \
+	 +/getuid.o +/ioctl.o +/lseek.o open/0_1.o +/read.o +/unlink.o \
+	 +/write.o +/cerror.o
 ../libc-v18.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv18)
+	sh mklib.sh $@ $(AR) $(LIBv18) || exit 1
 
 # the programs of Zilog of 1981 (uimage, plz): the members their libc parts link, in the order of libc-v1.a but
 # perror 0_3 behind cuexit and brk behind read (the place of a member sbrk.o); length 0_5
-LIBv19 = putchar/0_1.o printf/0_3.o doprnt/0_3.o ../libc/build/nonseg/ffltioc.o flsbuf/0_2.o \
-	../libc/build/nonseg/data.o ../libc/build/nonseg/cuexit.o perror/0_3.o ../libc/build/nonseg/fakcu.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
+LIBv19 = putchar/0_1.o printf/0_3.o doprnt/0_3.o +/ffltioc.o flsbuf/0_2.o \
+	+/data.o +/cuexit.o perror/0_3.o +/fakcu.o cnvt/0_2.o +/decimal.o \
 	length/0_5.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o stty/0_1.o rindex/0_2.o strcmp/0_1.o strlen/0_2.o \
-	../libc/build/nonseg/access.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
-	../libc/build/nonseg/execv.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o \
-	../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/read.o \
-	../libc/build/nonseg/brk.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
-	../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	+/access.o +/chmod.o +/close.o +/creat.o \
+	+/execv.o +/fork.o +/getpid.o +/ioctl.o \
+	+/link.o +/lseek.o open/0_1.o +/read.o \
+	+/brk.o +/signal.o +/umask.o +/unlink.o \
+	+/wait.o +/write.o +/cerror.o
 ../libc-v19.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv19)
+	sh mklib.sh $@ $(AR) $(LIBv19) || exit 1
 
 # /bin/as (Zilog, 05/82) and plzcg with its passes (11/81): libc-v19 with length 0_2 and execve between creat and getpid;
 # ctime 0_5, ftime and time for plzcg3 (owner 2026-12-15)
-LIBv20 = putchar/0_1.o printf/0_3.o doprnt/0_3.o ../libc/build/nonseg/ffltioc.o flsbuf/0_2.o \
-	../libc/build/nonseg/data.o ../libc/build/nonseg/cuexit.o ctime/0_5.o perror/0_3.o cnvt/0_2.o ../libc/build/nonseg/decimal.o \
+LIBv20 = putchar/0_1.o printf/0_3.o doprnt/0_3.o +/ffltioc.o flsbuf/0_2.o \
+	+/data.o +/cuexit.o ctime/0_5.o perror/0_3.o cnvt/0_2.o +/decimal.o \
 	length/0_2.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o stty/0_1.o rindex/0_2.o strcmp/0_1.o strlen/0_2.o \
-	../libc/build/nonseg/access.o ../libc/build/nonseg/chmod.o ../libc/build/nonseg/close.o ../libc/build/nonseg/creat.o \
-	../libc/build/nonseg/execv.o ../libc/build/nonseg/execve.o ../libc/build/nonseg/fork.o ../libc/build/nonseg/ftime.o ../libc/build/nonseg/getpid.o ../libc/build/nonseg/ioctl.o \
-	../libc/build/nonseg/link.o ../libc/build/nonseg/lseek.o open/0_1.o ../libc/build/nonseg/read.o \
-	../libc/build/nonseg/brk.o ../libc/build/nonseg/signal.o ../libc/build/nonseg/time.o ../libc/build/nonseg/umask.o ../libc/build/nonseg/unlink.o \
-	../libc/build/nonseg/wait.o ../libc/build/nonseg/write.o ../libc/build/nonseg/cerror.o
+	+/access.o +/chmod.o +/close.o +/creat.o \
+	+/execv.o +/execve.o +/fork.o +/ftime.o +/getpid.o +/ioctl.o \
+	+/link.o +/lseek.o open/0_1.o +/read.o \
+	+/brk.o +/signal.o +/time.o +/umask.o +/unlink.o \
+	+/wait.o +/write.o +/cerror.o
 ../libc-v20.a: objs
-	sh mklib.sh $@ $(AR) $(LIBv20)
+	sh mklib.sh $@ $(AR) $(LIBv20) || exit 1
 
 # the modules: each directory makes its objects with its own Makefile
 objs:
-	cd toupper ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd puts ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd popen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd ttyslot ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd putpwent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd l64a ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getpwuid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getpass ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getlogin ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd cuserid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd crypt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd a64l ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd abs ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd qsort ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strncat ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getgrgid ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd atoi ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd calloc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd cnvt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd ctime ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd data ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd doprnt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd doscan ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd ecvt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd pow10 ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd endopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd errlst ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd times ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd nlist ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd execvp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fdopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd filbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd findiop ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd flsbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fltioc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fputc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fputs ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd freopen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fseek ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd ftell ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fgetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd fgets ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getenv ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd gets ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getw ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getgrent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getgrnam ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getpwent ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getpwnam ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getopt ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd goodmagic ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd index ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd isatty ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd length ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd malloc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd atol ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd l3 ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd mktemp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd open ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd perror ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd printf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd rdwr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd readsym ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd putchar ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd rew ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd rindex ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd getpw ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd execlp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd setbuf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd sleep ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strcat ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strchr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strcmp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strcpy ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strlen ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strncmp ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strncpy ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd strrchr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd stty ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd swab ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd swap ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd system ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd ungetc ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd scanf ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd tolower ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd clrerr ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
-	cd ttyname ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs
+	for d in toupper puts popen ttyslot putpwent l64a getpwuid getpass getlogin cuserid crypt a64l abs qsort strncat getgrgid atoi calloc cnvt ctime data doprnt doscan ecvt pow10 endopen errlst times nlist execvp fdopen filbuf findiop flsbuf fltioc fputc fputs fopen freopen fseek ftell fgetc fgets getenv gets getw getgrent getgrnam getpwent getpwnam getopt goodmagic index isatty length malloc atol l3 mktemp open perror printf rdwr readsym putchar rew rindex getpw execlp setbuf sleep strcat strchr strcmp strcpy strlen strncmp strncpy strrchr stty swab swap system ungetc scanf tolower clrerr ttyname ; do (cd $$d ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs) || exit 1 ; done
 
 clean:
-	rm -f */0_*.o */*.o $(LIBS)
+	rm -f */*.o $(LIBS)
 	rm -rf */*.d
 
 .PHONY: all clean objs

@@ -72,7 +72,7 @@ crt0-lp.o crt0-lp_ban.o crt0-lp_nf.o crt0-text.o crt0-text_nf.o: crt0-lp.s crt0-
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `basename $@ .o`.s; fi
 
 install: $(PROGS)
-	mkdir -p $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	for p in $(PROGS) ; do cp $$p $(PREFIX)/usr/lib/$$p ; $(STRIP) $(PREFIX)/usr/lib/$$p ; chmod 751 $(PREFIX)/usr/lib/$$p ; done
 
 # make shipped: the libraries of the guest

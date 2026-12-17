@@ -35,7 +35,7 @@ units.o: units.c
 	$(CC) $(CFLAGS) -c units.c
 
 install: units
-	mkdir -p $(PREFIX)/usr/bin $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
 	cp units $(PREFIX)/usr/bin/units ; $(STRIP) $(PREFIX)/usr/bin/units ; chmod 751 $(PREFIX)/usr/bin/units
 	cp unittab.sh $(PREFIX)/usr/lib/units ; chmod 664 $(PREFIX)/usr/lib/units
 

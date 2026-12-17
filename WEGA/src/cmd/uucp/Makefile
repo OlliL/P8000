@@ -188,7 +188,7 @@ install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 	cp uux $(PREFIX)/bin/uux ; $(STRIP) $(PREFIX)/bin/uux ; chmod 555 $(PREFIX)/bin/uux
 	cp uulog $(PREFIX)/bin/uulog ; $(STRIP) $(PREFIX)/bin/uulog ; chmod 555 $(PREFIX)/bin/uulog
 	cp uuname $(PREFIX)/bin/uuname ; $(STRIP) $(PREFIX)/bin/uuname ; chmod 555 $(PREFIX)/bin/uuname
-	mkdir -p $(PREFIX)/usr/lib/uucp
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib/uucp
 	cp uuclean $(PREFIX)/usr/lib/uucp/uuclean ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuclean ; chmod 544 $(PREFIX)/usr/lib/uucp/uuclean
 	cp uusetty $(PREFIX)/usr/lib/uucp/uusetty ; chmod 554 $(PREFIX)/usr/lib/uucp/uusetty
 	cp uuxqt $(PREFIX)/usr/lib/uucp/uuxqt ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuxqt ; chmod 555 $(PREFIX)/usr/lib/uucp/uuxqt
@@ -198,7 +198,7 @@ install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 	rm -f $(PREFIX)/usr/lib/uucp/L.sys ; cp L.sys $(PREFIX)/usr/lib/uucp/L.sys ; chmod 400 $(PREFIX)/usr/lib/uucp/L.sys
 	rm -f $(PREFIX)/usr/lib/uucp/USERFILE ; cp USERFILE $(PREFIX)/usr/lib/uucp/USERFILE ; chmod 400 $(PREFIX)/usr/lib/uucp/USERFILE
 	rm -f $(PREFIX)/usr/lib/uucp/SQFILE ; cp SQFILE $(PREFIX)/usr/lib/uucp/SQFILE ; chmod 440 $(PREFIX)/usr/lib/uucp/SQFILE
-	mkdir -p $(PREFIX)/usr/spool/uucp
+	sh ../../mkdirs.sh $(PREFIX)/usr/spool/uucp
 	cp remotelines $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 
 clean:

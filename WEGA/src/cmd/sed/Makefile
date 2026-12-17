@@ -34,7 +34,7 @@ sed1.o: sed1.c sed.h
 	$(CC) $(CFLAGS) -c sed1.c
 
 install: sed
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	cp sed $(PREFIX)/usr/bin/sed ; $(STRIP) $(PREFIX)/usr/bin/sed ; chmod 751 $(PREFIX)/usr/bin/sed
 
 clean:

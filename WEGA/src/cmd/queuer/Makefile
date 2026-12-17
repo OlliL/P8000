@@ -66,22 +66,22 @@ crt0-nq.o: crt0-nq.s
 
 # the modules of nq and xq (-DNQXQ) in xqmod/
 xqmod/acfdigest.o: acfdigest.c
-	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../acfdigest.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../acfdigest.c
 xqmod/summary.o: summary.c
-	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../summary.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../summary.c
 xqmod/icom.o: icom.c
-	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../icom.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../icom.c
 xqmod/misc.o: misc.c
-	test -d xqmod || mkdir xqmod ; cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../misc.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../misc.c
 
 install: dqueuer xq nq
-	mkdir -p $(PREFIX)/etc
+	sh ../../mkdirs.sh $(PREFIX)/etc
 	cp dqueuer $(PREFIX)/etc/dqueuer ; $(STRIP) $(PREFIX)/etc/dqueuer ; chmod 700 $(PREFIX)/etc/dqueuer
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/xq ; cp xq $(PREFIX)/usr/bin/xq ; $(STRIP) $(PREFIX)/usr/bin/xq ; chmod 4751 $(PREFIX)/usr/bin/xq
 	rm -f $(PREFIX)/usr/bin/nq $(PREFIX)/usr/bin/lpr ; cp nq $(PREFIX)/usr/bin/nq ; $(STRIP) $(PREFIX)/usr/bin/nq ; chmod 4751 $(PREFIX)/usr/bin/nq
 	ln $(PREFIX)/usr/bin/nq $(PREFIX)/usr/bin/lpr
-	mkdir -p $(PREFIX)/usr/spool/queuer
+	sh ../../mkdirs.sh $(PREFIX)/usr/spool/queuer
 	cp config $(PREFIX)/usr/spool/queuer/config ; chmod 664 $(PREFIX)/usr/spool/queuer/config
 	cp logfile $(PREFIX)/usr/spool/queuer/logfile ; chmod 640 $(PREFIX)/usr/spool/queuer/logfile
 
@@ -89,6 +89,6 @@ install: dqueuer xq nq
 /lib/libc.a:
 
 clean:
-	rm -f *.o crt0.s crt0-xq.s crt0-nq.s dqueuer xq nq ; rm -rf xqmod
+	rm -f *.o crt0.s crt0-xq.s crt0-nq.s dqueuer xq nq ; rm -f xqmod/*.o
 
 .PHONY: all install clean

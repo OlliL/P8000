@@ -37,7 +37,7 @@ scrt0.o: scrt0.s
 $(OBJS): dextern files
 
 install: yacc
-	mkdir -p $(PREFIX)/usr/bin $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/usr/bin/yacc ; cp yacc $(PREFIX)/usr/bin/yacc ; $(STRIP) $(PREFIX)/usr/bin/yacc ; chmod 751 $(PREFIX)/usr/bin/yacc
 	rm -f $(PREFIX)/usr/lib/yaccpar ; cp yaccpar $(PREFIX)/usr/lib/yaccpar ; chmod 644 $(PREFIX)/usr/lib/yaccpar
 

@@ -1,0 +1,246 @@
+# Make.2: a part of the single-file commands (Makefile: "The parts"): test tr nice od login clri setmnt update cron umount wall mknod labelit ncheck mount getty mkfs init fsdb fsck icheck
+# setlp kdb ttyconfig chmog datem UGETTY shut upkeep calprog makekey atrun diff3prog diffh.
+
+include Make.vars
+
+PROGS = test tr nice od login clri setmnt update cron umount wall mknod labelit ncheck mount getty mkfs init fsdb fsck \
+	icheck setlp kdb ttyconfig chmog datem UGETTY shut upkeep calprog makekey atrun diff3prog diffh
+
+all: $(PROGS)
+
+# setmnt: System III setmnt.c (2.2 03/03/83)
+setmnt.o: setmnt.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c setmnt.c
+setmnt: crt0-setmnt.o setmnt.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-setmnt.o setmnt.o $(LIBC_V9)
+# umount: System III umount.c (2.2 03/03/83)
+umount.o: umount.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c umount.c
+umount: crt0-umount.o umount.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-umount.o umount.o $(LIBC_V9)
+# wall: V7 wall.c (1.1 07/23/82)
+wall.o: wall.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c wall.c
+wall: crt0-wall.o wall.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-wall.o wall.o $(LIBC_V1)
+# mknod: System III mknod.c (2.2 02/24/83)
+mknod.o: mknod.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c mknod.c
+mknod: crt0-mknod.o mknod.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-mknod.o mknod.o $(LIBC_V9)
+# labelit: System III labelit.c as WEGA changed it (2.2 02/11/83), ccv1, libc-v16 (with more and init)
+labelit.o: labelit.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c labelit.c
+labelit: crt0-labelit.o labelit.o $(LIBC_V16)
+	$(LD) -e start -o $@ crt0-labelit.o labelit.o $(LIBC_V16)
+# ncheck: System III ncheck.c with the WEGA sccsid (2.1 11/18/83), the shipped cc (ccvm adds a frame word to pname, lookup, getline) and libc, split I/D
+ncheck.o: ncheck.c
+	$(CC) $(CFLAGS) -c ncheck.c
+ncheck: crt0-ncheck.o ncheck.o
+	$(LD) -i -e start -o $@ crt0-ncheck.o ncheck.o -lc
+# mount: System III mount.c as WEGA changed it (2.3 03/03/83), ccv1, libc-v6
+mount.o: mount.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c mount.c
+mount: crt0-mount.o mount.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-mount.o mount.o $(LIBC_V6)
+# getty: Plexus getty.c as WEGA changed it (2.5 01/03/84) and ttytype.c (as login, here built by the shipped cc: gttytype.o), termcap of libtermlib, the shipped cc and libc, split I/D; GETTY a link
+getty.o: getty.c
+	$(CC) $(CFLAGS) -c getty.c
+gttytype.o: ttytype.c
+	cp ttytype.c gttytype.c ; $(CC) $(CFLAGS) -c gttytype.c ; rm -f gttytype.c
+getty: crt0-getty.o getty.o gttytype.o $(TERMLIB)
+	$(LD) -i -e start -o $@ crt0-getty.o getty.o gttytype.o $(TERMLIB) -lc
+# UGETTY: getty without its output (prompt, echo). WEGA's binary is getty with the 8 calls of puts and putchr patched to nop:
+# the byte-identical build patches the linked getty (ugetty.sh, it checks the calls first); the shipped build ($(SHIP) set)
+# compiles getty.c with -DUGETTY, as its code has other offsets
+UGETTY: getty ugetty.sh crt0-getty.o gttytype.o $(TERMLIB)
+	if [ -n "$(SHIP)" ]; then cp getty.c ugetty.c ; $(CC) $(CFLAGS) -DUGETTY -c ugetty.c ; rm -f ugetty.c ; $(LD) -i -e start -o $@ crt0-getty.o ugetty.o gttytype.o $(TERMLIB) -lc ; else sh ugetty.sh getty $@ ; fi
+# mkfs: System III mkfs.c as WEGA changed it (1.5 12/12/83), the shipped cc and libc
+mkfs.o: mkfs.c
+	$(CC) $(CFLAGS) -c mkfs.c
+mkfs: crt0-mkfs.o mkfs.o
+	$(LD) -e start -o $@ crt0-mkfs.o mkfs.o -lc
+# init: System III init.c as WEGA changed it (2.5 04/14/83; strchr as System III, 2026-12-08) and ttytype.c (as login),
+# termcap of libtermlib, ccv1, libc-v9 (the libc of its time: login, ct, text_nf; owner 2026-12-08); INIT a link
+init.o: init.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c init.c
+init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
+# login: System III login.c as WEGA changed it (the node name in the prompt, -name and a leading - for no motd, /bin/csh,
+# HOME SHELL PATH LOGNAME TERM put into the environment of getty, motd by fgets, mail in /usr/spool/mail) and ttytype.c
+# (the type from /etc/ttytype; getcl, not called, brings in termcap); ccv1, libc-v9, termcap of libtermlib.
+# utscan: the lseek offset as -(long)(char *)sizeof(wtmp): the pointer cast keeps the constant from cparse's folding,
+# so the original negates 20L at run time (compare/login/findings.json).
+login.o: login.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c login.c
+ttytype.o: ttytype.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c ttytype.c
+login: crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_V9)
+# fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8
+fsdb.o: fsdb.c
+	$(CCVM) $(CFLAGS) -c fsdb.c
+fsdb: crt0-fsdb.o fsdb.o $(LIBC_V8)
+	$(LD) -e start -o $@ crt0-fsdb.o fsdb.o $(LIBC_V8)
+# fsck: the Plexus fsck.c as WEGA changed it (1.6 11/18/83), ccvm (the shipped cc misses its frame words), libc.a
+fsck.o: fsck.c
+	$(CCVM) $(CFLAGS) -c fsck.c
+fsck: crt0-fsck.o fsck.o
+	$(LD) -e start -o $@ crt0-fsck.o fsck.o -lc
+# icheck: V7 icheck.c as WEGA changed it (1.2 03/11/83), ccv1, libc-v6 (atol 0_1, l3 0_2 added for it)
+icheck.o: icheck.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c icheck.c
+icheck: crt0-icheck.o icheck.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-icheck.o icheck.o $(LIBC_V6)
+# setlp: no source known, written from the binary (1.3 10/25/83), the shipped cc, libc-v12
+setlp.o: setlp.c
+	$(CC) $(CFLAGS) -c setlp.c
+setlp: crt0-setlp.o setlp.o $(LIBC_V12)
+	$(LD) -e start -o $@ crt0-setlp.o setlp.o $(LIBC_V12)
+# kdb: no source known, written from the binary (1.1 08/31/83), ccvm, libc-v8 (perror, errlst, nlist, strncmp added for it)
+kdb.o: kdb.c
+	$(CCVM) $(CFLAGS) -c kdb.c
+kdb: crt0-kdb.o kdb.o $(LIBC_V8)
+	$(LD) -e start -o $@ crt0-kdb.o kdb.o $(LIBC_V8)
+# ttyconfig: no source known, written from the binary (1.7 11/18/83), ccvm, libc.a
+ttyconfig.o: ttyconfig.c
+	$(CCVM) $(CFLAGS) -c ttyconfig.c
+ttyconfig: crt0-ttycfg.o ttyconfig.o 
+	$(LD) -e start -o $@ crt0-ttycfg.o ttyconfig.o -lc
+# chmog: no source known, written from the binary (1.3 03/25/83), ccv1, libc-v6; chog a link
+chmog.o: chmog.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c chmog.c
+chmog: crt0-chmog.o chmog.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-chmog.o chmog.o $(LIBC_V6)
+# datem: no source known, written from the binary (1.6 03/03/83), ccv1
+datem.o: datem.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c datem.c
+datem: crt0-datem.o datem.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-datem.o datem.o $(LIBC_V6)
+# shut: no source known, written from the binary (1.6 11/24/82), ccv1, libc-v13
+shut.o: shut.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c shut.c
+shut: crt0-shut.o shut.o $(LIBC_V13)
+	$(LD) -e start -o $@ crt0-shut.o shut.o $(LIBC_V13)
+# upkeep: no source known, written from the binary (1.6 11/22/83), ccv0p with the shipped headers, libc-v7
+upkeep.o: upkeep.c
+	$(CCV0P) $(CFLAGS) -c upkeep.c
+upkeep: crt0-upkeep.o upkeep.o $(LIBC_V7)
+	$(LD) -e start -o $@ crt0-upkeep.o upkeep.o $(LIBC_V7)
+# calprog: System III calprog.c (2.1 07/23/82) with the WEGA sccsid, the egrep pattern of the original (a tab in the class, %d/ without 0)
+calprog.o: calprog.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c calprog.c
+calprog: crt0-calprog.o calprog.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-calprog.o calprog.o $(LIBC_V1)
+
+# makekey: System III makekey.c (1.1 07/24/82) with the WEGA sccsid, ccv0; libc-v1 with crypt 0_2 (cut from the original)
+makekey.o: makekey.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c makekey.c
+makekey: crt0-makekey.o makekey.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-makekey.o makekey.o $(LIBC_V1)
+
+# atrun: V7 atrun.c with the edits of WEGA (1.3 07/23/82: the mode check of the at file, csh or sh by its first character,
+# the close(fp) of a FILE pointer kept), ccv0; libc-v1 with scanf 0_3, doscan 0_5, nice, setgid. Open: main (the sixth
+# argument of sscanf goes through a temporary in every compiler, the original loads it directly) and innum of doscan
+atrun.o: atrun.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c atrun.c
+atrun: crt0-atrun.o atrun.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-atrun.o atrun.o $(LIBC_V1)
+# diff3prog: System III diff3prog.c (1.1 07/23/82) with the WEGA sccsid; the stdio.h of the time (oldv7: the V7 getc)
+diff3prog.o: diff3prog.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c diff3prog.c
+diff3prog: crt0-diff3p.o diff3prog.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-diff3p.o diff3prog.o $(LIBC_V1)
+# diffh: System III diffh.c with the WEGA sccsid (1.3 01/26/83) and its changes: exit status 1 when the files differ, output()
+# without a value (each caller returns 1), cmp without the debug print
+diffh.o: diffh.c
+	$(CCV1) $(CFLAGS) -c diffh.c
+diffh: crt0-diffh.o diffh.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-diffh.o diffh.o $(LIBC_V4)
+# update: no source known, written from the binary (1.2 03/31/83)
+update.o: update.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c update.c
+update: crt0-update.o update.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-update.o update.o $(LIBC_V9)
+# cron: System III cron.c (2.1 07/23/82)
+cron.o: cron.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c cron.c
+cron: crt0-cron.o cron.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-cron.o cron.o $(LIBC_V1)
+
+clri.o: clri.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c clri.c
+clri: crt0-clri.o clri.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-clri.o clri.o $(LIBC_V1)
+
+# test: V7 test.c with the operators of System III (sh/test.c: -x -c -b -u -g -k, access)
+test.o: test.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c test.c
+test: crt0-test.o test.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-test.o test.o $(LIBC_V6)
+
+# tr: System III tr.c with the usage message of WEGA (fprintf), the WEGA sccsid
+tr.o: tr.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c tr.c
+tr: crt0-tr.o tr.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-tr.o tr.o $(LIBC_V6)
+# nice: V7 nice.c with exit(2) and the WEGA sccsid (libc-v4.a: fputs 0_2, execvp 0_2, sleep 0_3)
+nice.o: nice.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c nice.c
+nice: crt0-nice.o nice.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-nice.o nice.o $(LIBC_V4)
+# od: System III od.c with the main of WEGA (hd by argv[0], the name in the message, base per option, exit(1)), putn of base in cput; ccv1l (the compiler of 01/14/83, as lex and size)
+od.o: od.c
+	$(CCV1L) $(CFLAGS) $(OLDV7) -c od.c
+od: crt0-od.o od.o $(LIBC_V3)
+	$(LD) -e start -o $@ crt0-od.o od.o $(LIBC_V3)
+
+crt0-test.s crt0-tr.s crt0-nice.s crt0-od.s crt0-login.s crt0-clri.s crt0-setmnt.s crt0-update.s crt0-cron.s \
+	crt0-umount.s crt0-wall.s crt0-mknod.s crt0-labelit.s crt0-ncheck.s crt0-mount.s crt0-getty.s crt0-mkfs.s crt0-init.s \
+	crt0-fsdb.s crt0-fsck.s crt0-icheck.s crt0-setlp.s crt0-kdb.s crt0-ttycfg.s crt0-chmog.s crt0-datem.s crt0-shut.s \
+	crt0-upkeep.s crt0-calprog.s crt0-makekey.s crt0-atrun.s crt0-diff3p.s crt0-diffh.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
+
+crt0-test.o: crt0-test.s
+crt0-tr.o: crt0-tr.s
+crt0-nice.o: crt0-nice.s
+crt0-od.o: crt0-od.s
+crt0-login.o: crt0-login.s
+crt0-clri.o: crt0-clri.s
+crt0-setmnt.o: crt0-setmnt.s
+crt0-update.o: crt0-update.s
+crt0-cron.o: crt0-cron.s
+crt0-umount.o: crt0-umount.s
+crt0-wall.o: crt0-wall.s
+crt0-mknod.o: crt0-mknod.s
+crt0-labelit.o: crt0-labelit.s
+crt0-ncheck.o: crt0-ncheck.s
+crt0-mount.o: crt0-mount.s
+crt0-getty.o: crt0-getty.s
+crt0-mkfs.o: crt0-mkfs.s
+crt0-init.o: crt0-init.s
+crt0-fsdb.o: crt0-fsdb.s
+crt0-fsck.o: crt0-fsck.s
+crt0-icheck.o: crt0-icheck.s
+crt0-setlp.o: crt0-setlp.s
+crt0-kdb.o: crt0-kdb.s
+crt0-ttycfg.o: crt0-ttycfg.s
+crt0-chmog.o: crt0-chmog.s
+crt0-datem.o: crt0-datem.s
+crt0-shut.o: crt0-shut.s
+crt0-upkeep.o: crt0-upkeep.s
+crt0-calprog.o: crt0-calprog.s
+crt0-makekey.o: crt0-makekey.s
+crt0-atrun.o: crt0-atrun.s
+crt0-diff3p.o: crt0-diff3p.s
+crt0-diffh.o: crt0-diffh.s
+
+crt0-test.o crt0-tr.o crt0-nice.o crt0-od.o crt0-login.o crt0-clri.o crt0-setmnt.o crt0-update.o crt0-cron.o \
+	crt0-umount.o crt0-wall.o crt0-mknod.o crt0-labelit.o crt0-ncheck.o crt0-mount.o crt0-getty.o crt0-mkfs.o crt0-init.o \
+	crt0-fsdb.o crt0-fsck.o crt0-icheck.o crt0-setlp.o crt0-kdb.o crt0-ttycfg.o crt0-chmog.o crt0-datem.o crt0-shut.o \
+	crt0-upkeep.o crt0-calprog.o crt0-makekey.o crt0-atrun.o crt0-diff3p.o crt0-diffh.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+
+/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
+
+.PHONY: all

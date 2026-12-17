@@ -68,7 +68,7 @@ chkin-com.o: common.c chkout.h
 	cp common.c chkin-com.c ; $(CC) -O $(SHIP) -c chkin-com.c ; rm -f chkin-com.c
 
 install: chkwhat chkout chkin
-	mkdir -p $(PREFIX)/bin
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	rm -f $(PREFIX)/bin/chkwhat ; cp chkwhat $(PREFIX)/bin/chkwhat ; $(STRIP) $(PREFIX)/bin/chkwhat ; chmod 755 $(PREFIX)/bin/chkwhat
 	rm -f $(PREFIX)/bin/chkout ; cp chkout $(PREFIX)/bin/chkout ; $(STRIP) $(PREFIX)/bin/chkout ; chmod 751 $(PREFIX)/bin/chkout
 	rm -f $(PREFIX)/bin/chkin ; cp chkin $(PREFIX)/bin/chkin ; $(STRIP) $(PREFIX)/bin/chkin ; chmod 751 $(PREFIX)/bin/chkin

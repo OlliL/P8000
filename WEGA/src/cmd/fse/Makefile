@@ -44,7 +44,7 @@ fse: fsen fsepar
 	$(RUN) ./fsepar fse
 
 install: fse fsc fc
-	mkdir -p $(PREFIX)/bin $(PREFIX)/usr/doc
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/doc
 	cp fse $(PREFIX)/bin/fse
 	cp fsc $(PREFIX)/bin/fsc
 	cp fc $(PREFIX)/bin/fc

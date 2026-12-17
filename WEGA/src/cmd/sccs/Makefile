@@ -173,7 +173,7 @@ what.o: src/what.c
 
 install: what admin bdiff comb delta get help prs rmchg unget val
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) install PREFIX=$(PREFIX) ; cd .. ; done
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/what ; cp what $(PREFIX)/usr/bin/what ; $(STRIP) $(PREFIX)/usr/bin/what ; chmod 751 $(PREFIX)/usr/bin/what
 	rm -f $(PREFIX)/usr/bin/sccsdiff ; cp src/sccsdiff $(PREFIX)/usr/bin/sccsdiff ; chmod 755 $(PREFIX)/usr/bin/sccsdiff
 	rm -f $(PREFIX)/usr/bin/admin ; cp admin $(PREFIX)/usr/bin/admin ; $(STRIP) $(PREFIX)/usr/bin/admin ; chmod 751 $(PREFIX)/usr/bin/admin

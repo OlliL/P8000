@@ -58,7 +58,7 @@ vls.o: vls.c
 /lib/libc.a /usr/lib/libscreen.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:
 
 install: all
-	mkdir -p $(PREFIX)/usr/bin $(PREFIX)/usr/lib/screen
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/screen
 	rm -f $(PREFIX)/usr/bin/vnews ; cp vnews $(PREFIX)/usr/bin/vnews ; chmod 751 $(PREFIX)/usr/bin/vnews
 	rm -f $(PREFIX)/usr/bin/vls ; cp vls $(PREFIX)/usr/bin/vls ; chmod 751 $(PREFIX)/usr/bin/vls
 	cp vlshelp $(PREFIX)/usr/lib/screen/vlshelp ; chmod 644 $(PREFIX)/usr/lib/screen/vlshelp

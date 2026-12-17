@@ -59,7 +59,7 @@ $(OBJS): awk.h awk.def
 /lib/libc.a /lib/libm.a:
 
 install: awk
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	cp awk $(PREFIX)/usr/bin/awk ; $(STRIP) $(PREFIX)/usr/bin/awk ; chmod 751 $(PREFIX)/usr/bin/awk
 
 clean:

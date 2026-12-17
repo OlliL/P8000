@@ -49,7 +49,7 @@ $(OBJS): e.h e.def
 	$(CC) $(PLZ) $(CFLAGS) $(DEFS) -c $<
 
 install: neqn
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	cp neqn $(PREFIX)/usr/bin/neqn ; $(STRIP) $(PREFIX)/usr/bin/neqn ; chmod 751 $(PREFIX)/usr/bin/neqn
 
 clean:

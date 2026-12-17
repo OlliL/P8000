@@ -18,12 +18,12 @@ all: stripped
 
 # one rule, one target (a rule with several targets runs its commands once for each of them under make -j)
 stripped: strip.sed $(SRCS)
-	mkdir -p strip
+	sh ../../mkdirs.sh strip
 	for i in $(SRCS) ; do sed -f strip.sed < $$i > strip/$$i ; done
 	touch stripped
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/me
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib/me
 	for i in $(SRCS) ; do cp strip/$$i $(PREFIX)/usr/lib/me/$$i ; chmod 664 $(PREFIX)/usr/lib/me/$$i ; done
 	cp revisions $(PREFIX)/usr/lib/me/revisions ; chmod 664 $(PREFIX)/usr/lib/me/revisions
 

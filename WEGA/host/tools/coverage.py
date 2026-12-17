@@ -178,10 +178,17 @@ def find_source(rel):
     return None
 
 
+def read_make(path):
+    """a Makefile with its parts Make.vars, Make.1 ... beside it (src/cmd: too much for the make of WEGA in one file)"""
+    d = os.path.dirname(path)
+    parts = sorted(f for f in os.listdir(d) if re.match(r'Make\.(vars|\d+)$', f)) if os.path.isdir(d) else []
+    return '\n'.join(open(p, errors='replace').read() for p in [path] + [os.path.join(d, f) for f in parts])
+
+
 def makefile_vars(path):
     v = {}
     try:
-        for l in open(path, errors='replace').read().replace('\\\n', ' ').split('\n'):	# continuation lines joined
+        for l in read_make(path).replace('\\\n', ' ').split('\n'):	# continuation lines joined
             m = re.match(r'^([A-Z0-9_]+)\s*=\s*(.*?)\s*$', l)
             if m and m.group(1) not in v:
                 v[m.group(1)] = m.group(2)
@@ -231,7 +238,7 @@ def tools(rel, src):
         return '-', '-'
     name = LINKOF.get(rel, os.path.basename(rel))
     top = os.path.join(SRC, 'cmd', 'Makefile')
-    text = open(top, errors='replace').read()
+    text = read_make(top)
     tv = makefile_vars(top)
     if src.startswith('cmd/') and src.count('/') == 1 and src.endswith(('.c', '.y')):
         base = os.path.basename(src)[:-2]
@@ -303,7 +310,7 @@ def find_rule(d, name):
     first = None
     for mk in mks:
         try:
-            text = open(mk, errors='replace').read()
+            text = read_make(mk)
         except OSError:
             continue
         v = makefile_vars(mk)

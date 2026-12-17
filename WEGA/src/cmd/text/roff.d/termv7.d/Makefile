@@ -37,7 +37,7 @@ tabtn300: tabtn300.c
 	$(CC) -c tabtn300.c ; $(STRIP) tabtn300.o ; mv tabtn300.o tabtn300
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/termv7
+	sh ../../../../mkdirs.sh $(PREFIX)/usr/lib/termv7
 	for f in $(TABS) ; do cp $$f $(PREFIX)/usr/lib/termv7/$$f ; chmod 644 $(PREFIX)/usr/lib/termv7/$$f ; done
 
 clean:

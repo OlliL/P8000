@@ -33,14 +33,14 @@ all: zmenu zmprint
 
 # linked as cc links (-X) with the start-up file as crt0.o (its name is in the symbol table)
 zmenu: crt0-zmenu.o zmenu.o symcut $(LIBCURSES) $(TERMLIB) $(LIBC)
-	mkdir -p zmenu.t ; cp crt0-zmenu.o zmenu.t/crt0.o
+	if [ -d zmenu.t ] ; then : ; else mkdir zmenu.t ; fi ; cp crt0-zmenu.o zmenu.t/crt0.o
 	$(LD) -X -i -e start -o $@ zmenu.t/crt0.o zmenu.o $(LIBCURSES) $(TERMLIB) $(LIBC)
 	rm -rf zmenu.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
 
 # zmprint: as zmenu, without curses
 zmprint: crt0-zmprint.o zmprint.o symcut $(LIBC)
-	mkdir -p zmprint.t ; cp crt0-zmprint.o zmprint.t/crt0.o
+	if [ -d zmprint.t ] ; then : ; else mkdir zmprint.t ; fi ; cp crt0-zmprint.o zmprint.t/crt0.o
 	$(LD) -X -i -e start -o $@ zmprint.t/crt0.o zmprint.o $(LIBC)
 	rm -rf zmprint.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
@@ -70,7 +70,7 @@ zmenu.o: zmenu.c
 /lib/libc.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:
 
 install: zmenu zmprint
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/zmenu ; cp zmenu $(PREFIX)/usr/bin/zmenu ; chmod 751 $(PREFIX)/usr/bin/zmenu
 	rm -f $(PREFIX)/usr/bin/zmprint ; cp zmprint $(PREFIX)/usr/bin/zmprint ; chmod 751 $(PREFIX)/usr/bin/zmprint
 	rm -f $(PREFIX)/usr/bin/mkmenu ; cp mkmenu.sh $(PREFIX)/usr/bin/mkmenu ; chmod 755 $(PREFIX)/usr/bin/mkmenu

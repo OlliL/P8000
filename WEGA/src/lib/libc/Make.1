@@ -1,0 +1,146 @@
+# Make.1: a part of the members of libc.a and slibc.a, made in build/V by Makefile (one file with all is too much for the make of WEGA:
+# ../../cmd/Makefile, "The parts").
+
+OLDH = -I../../../../head/oldv7
+
+NONSEG = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o atof.o atoi.o atol.o brk.o bsearch.o cerror.o chdir.o \
+	chmod.o chown.o chroot.o close.o clrerr.o cnvt.o creat.o crypt.o ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o \
+	decimal.o doprnt.o doscan.o dup.o dup2.o ecvt.o endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o \
+	execvp.o exit.o fakcu.o fcntl.o fdopen.o ffltioc.o fgetc.o fgets.o filbuf.o findiop.o flsbuf.o fltioc.o fopen.o \
+	fork.o fputc.o fputs.o freopen.o fseek.o fstat.o ftell.o
+SEG = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o atof.o atoi.o atol.o bsearch.o cerror.o chdir.o chkseg.o \
+	chmod.o chown.o chroot.o close.o clrerr.o cnvt.o creat.o crypt.o ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o \
+	decimal.o doprnt.o doscan.o dup.o dup2.o ecvt.o endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o \
+	execvp.o exit.o fakcu.o fcntl.o fdopen.o ffltioc.o fgetc.o fgets.o filbuf.o findiop.o flsbuf.o fltioc.o fopen.o \
+	fork.o fputc.o fputs.o freopen.o fseek.o fstat.o ftell.o
+
+nonseg: $(NONSEG)
+
+seg: $(SEG)
+
+__callex.o: ../../common/gen/__callex.c
+	$(CC) $(CFLAGS) -c ../../common/gen/__callex.c
+a64l.o: ../../common/gen/a64l.c
+	$(CC) $(CFLAGS) -c ../../common/gen/a64l.c
+abort.o: ../../$(V)/gen/abort.s
+	$(AS) -o abort.o ../../$(V)/gen/abort.s
+abs.o: ../../common/gen/abs.c
+	$(CC) $(CFLAGS) -c ../../common/gen/abs.c
+access.o: ../../$(V)/sys/access.s
+	$(AS) -o access.o ../../$(V)/sys/access.s
+acct.o: ../../$(V)/sys/acct.s
+	$(AS) -o acct.o ../../$(V)/sys/acct.s
+alarm.o: ../../$(V)/sys/alarm.s
+	$(AS) -o alarm.o ../../$(V)/sys/alarm.s
+atof.o: ../../$(V)/gen/atof.s
+	$(AS) -f -o atof.o ../../$(V)/gen/atof.s
+atoi.o: ../../common/gen/atoi.c
+	$(CC) $(CFLAGS) -c ../../common/gen/atoi.c
+atol.o: ../../common/gen/atol.c
+	$(CC) $(CFLAGS) -c ../../common/gen/atol.c
+brk.o: ../../nonseg/sys/brk.s
+	$(AS) -o brk.o ../../nonseg/sys/brk.s
+bsearch.o: ../../common/gen/bsearch.c
+	$(CC) $(CFLAGS) -c ../../common/gen/bsearch.c
+cerror.o: ../../$(V)/crt/cerror.s
+	$(AS) -o cerror.o ../../$(V)/crt/cerror.s
+chdir.o: ../../$(V)/sys/chdir.s
+	$(AS) -o chdir.o ../../$(V)/sys/chdir.s
+chkseg.o: ../../seg/sys/chkseg.s
+	$(AS) -o chkseg.o ../../seg/sys/chkseg.s
+chmod.o: ../../$(V)/sys/chmod.s
+	$(AS) -o chmod.o ../../$(V)/sys/chmod.s
+chown.o: ../../$(V)/sys/chown.s
+	$(AS) -o chown.o ../../$(V)/sys/chown.s
+chroot.o: ../../$(V)/sys/chroot.s
+	$(AS) -o chroot.o ../../$(V)/sys/chroot.s
+close.o: ../../$(V)/sys/close.s
+	$(AS) -o close.o ../../$(V)/sys/close.s
+clrerr.o: ../../common/stdio/clrerr.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/clrerr.c
+cnvt.o: ../../common/gen/cnvt.c
+	$(CC) $(CFLAGS) -c ../../common/gen/cnvt.c
+creat.o: ../../$(V)/sys/creat.s
+	$(AS) -o creat.o ../../$(V)/sys/creat.s
+crypt.o: ../../common/gen/crypt.c
+	$(CC) $(CFLAGS) -c ../../common/gen/crypt.c
+ctermid.o: ../../common/stdio/ctermid.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/ctermid.c
+ctime.o: ../../common/gen/ctime.c
+	$(CC) $(CFLAGS) -c ../../common/gen/ctime.c
+ctype_.o: ../../common/gen/ctype_.c
+	$(CC) $(CFLAGS) -c ../../common/gen/ctype_.c
+cuexit.o: ../../$(V)/gen/cuexit.s
+	$(AS) -o cuexit.o ../../$(V)/gen/cuexit.s
+cuserid.o: ../../common/stdio/cuserid.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/cuserid.c
+data.o: ../../common/stdio/data.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/data.c
+decimal.o: ../../$(V)/gen/decimal.s
+	$(AS) -o decimal.o ../../$(V)/gen/decimal.s
+doprnt.o: ../../common/stdio/doprnt.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/doprnt.c
+doscan.o: ../../common/stdio/doscan.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/doscan.c
+dup.o: ../../$(V)/sys/dup.s
+	$(AS) -o dup.o ../../$(V)/sys/dup.s
+dup2.o: ../../$(V)/sys/dup2.s
+	$(AS) -o dup2.o ../../$(V)/sys/dup2.s
+ecvt.o: ../../$(V)/gen/ecvt.s
+	$(AS) -f -o ecvt.o ../../$(V)/gen/ecvt.s
+endopen.o: ../../common/stdio/endopen.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/endopen.c
+errlst.o: ../../common/gen/errlst.c
+	$(CC) $(CFLAGS) -c ../../common/gen/errlst.c
+execl.o: ../../$(V)/sys/execl.s
+	$(AS) -o execl.o ../../$(V)/sys/execl.s
+execle.o: ../../$(V)/sys/execle.s
+	$(AS) -o execle.o ../../$(V)/sys/execle.s
+execlp.o: ../../$(V)/sys/execlp.s
+	$(AS) -o execlp.o ../../$(V)/sys/execlp.s
+execv.o: ../../$(V)/sys/execv.s
+	$(AS) -o execv.o ../../$(V)/sys/execv.s
+execve.o: ../../$(V)/sys/execve.s
+	$(AS) -o execve.o ../../$(V)/sys/execve.s
+execvp.o: ../../common/gen/execvp.c
+	$(CC) $(CFLAGS) -c ../../common/gen/execvp.c
+exit.o: ../../$(V)/sys/exit.s
+	$(AS) -o exit.o ../../$(V)/sys/exit.s
+fakcu.o: ../../$(V)/gen/fakcu.s
+	$(AS) -o fakcu.o ../../$(V)/gen/fakcu.s
+fcntl.o: ../../$(V)/sys/fcntl.s
+	$(AS) -o fcntl.o ../../$(V)/sys/fcntl.s
+fdopen.o: ../../common/stdio/fdopen.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fdopen.c
+ffltioc.o: ../../common/stdio/ffltioc.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/ffltioc.c
+fgetc.o: ../../common/stdio/fgetc.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fgetc.c
+fgets.o: ../../common/stdio/fgets.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fgets.c
+filbuf.o: ../../common/stdio/filbuf.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/filbuf.c
+findiop.o: ../../common/stdio/findiop.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/findiop.c
+flsbuf.o: ../../common/stdio/flsbuf.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/flsbuf.c
+fltioc.o: ../../common/stdio/fltioc.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fltioc.c
+fopen.o: ../../common/stdio/fopen.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fopen.c
+fork.o: ../../$(V)/sys/fork.s
+	$(AS) -o fork.o ../../$(V)/sys/fork.s
+fputc.o: ../../common/stdio/fputc.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fputc.c
+fputs.o: ../../common/stdio/fputs.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fputs.c
+freopen.o: ../../common/stdio/freopen.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/freopen.c
+fseek.o: ../../common/stdio/fseek.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/fseek.c
+fstat.o: ../../$(V)/sys/fstat.s
+	$(AS) -o fstat.o ../../$(V)/sys/fstat.s
+ftell.o: ../../common/stdio/ftell.c
+	$(CC) $(CFLAGS) -c ../../common/stdio/ftell.c
+
+.PHONY: nonseg seg

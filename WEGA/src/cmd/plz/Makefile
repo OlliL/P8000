@@ -36,7 +36,7 @@ crt0-plz.o: crt0-plz.s
 /lib/libc.a:
 
 install: plz
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/plz ; cp plz $(PREFIX)/usr/bin/plz ; $(STRIP) $(PREFIX)/usr/bin/plz ; chmod 751 $(PREFIX)/usr/bin/plz
 
 clean:

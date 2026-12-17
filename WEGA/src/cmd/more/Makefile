@@ -39,7 +39,7 @@ regex.o: regex.c
 	$(CC) $(CFLAGS) -c regex.c
 
 install: more
-	mkdir -p $(PREFIX)/bin $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/bin/more $(PREFIX)/bin/page
 	cp more $(PREFIX)/bin/more ; $(STRIP) $(PREFIX)/bin/more ; ln $(PREFIX)/bin/more $(PREFIX)/bin/page
 	rm -f $(PREFIX)/usr/lib/more.help ; cp more.help $(PREFIX)/usr/lib/more.help ; chmod 444 $(PREFIX)/usr/lib/more.help

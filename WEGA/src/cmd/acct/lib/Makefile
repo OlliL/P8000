@@ -62,45 +62,45 @@ a1.a: $(OBJS1)
 	rm -f a1.a ; $(AR) r a1.a $(OBJS1)
 
 o1/pnpsplit2.o: pnpsplit2.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../pnpsplit2.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../pnpsplit2.c
 
 o1/copyn.o: copyn.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../copyn.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../copyn.c
 
 o1/devtolin.o: devtolin.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../devtolin.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../devtolin.c
 
 o1/expand.o: expand.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../expand.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../expand.c
 
 o1/lintodev.o: lintodev.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../lintodev.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../lintodev.c
 
 o1/namtouid.o: namtouid.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../namtouid.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../namtouid.c
 
 o1/tmless.o: tmless.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../tmless.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../tmless.c
 
 o1/tmsecs.o: tmsecs.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../tmsecs.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../tmsecs.c
 
 o1/uidtonam.o: uidtonam.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../uidtonam.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../uidtonam.c
 
 o1/substr.o: substr.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../substr.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../substr.c
 
 o1/cat.o: cat.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../cat.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../cat.c
 
 o1/regex.o: regex.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../regex.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../regex.c
 
 o1/regcmp.o: regcmp.c
-	mkdir -p o1 ; cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../regcmp.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../regcmp.c
 
 clean:
-	rm -f a.a a1.a *.o ; rm -rf o1
+	rm -f a.a a1.a *.o ; rm -f o1/*.o
 
 .PHONY: clean

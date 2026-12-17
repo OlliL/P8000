@@ -101,27 +101,27 @@ crt0-lint2.o: crt0-lint2.s
 
 # one rule with one target (a rule with several targets would run its commands once for each of them under make -j)
 headers: $(HEAD)/stdio.h
-	mkdir -p include/sys
+	sh ../../mkdirs.sh include/sys
 	for f in $(B2) ; do sed '2{/^$$/d;}' $(HEAD)/$$f > include/$$f ; done
 	for f in $(NBJ) ; do awk '/^$$/ {next} $$0 == "{" && have { printf "%s{\n", prev; have = 0; next } have { print prev } { prev = $$0; have = 1 } END { if (have) print prev }' $(HEAD)/$$f > include/$$f ; done
 	sed '1d' $(HEAD)/sys/times.h > include/sys/times.h
 	touch headers
 
 llib-lc.ln: llib-lc headers
-	mkdir -p ln
+	sh ../../mkdirs.sh ln
 	( echo '/* 2.2. */' ; echo '	/*LINTLIBRARY*/' ; sed '1d' llib-lc ) > ln/llib-lc
 	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) llib-lc | $(RUN) /usr/lib/lint1 -vx -H../hlint > ../llib-lc.ln
 	rm -f hlint
 
 # after llib-lc.ln: both rules use and remove the file hlint of lint1 (in parallel one removes it while the other reads it)
 llib-port.ln: llib-port headers llib-lc.ln
-	mkdir -p ln
+	sh ../../mkdirs.sh ln
 	cp llib-port ln/llib-port
 	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) llib-port | $(RUN) /usr/lib/lint1 -vxp -H../hlint > ../llib-port.ln
 	rm -f hlint
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	for f in $(LIBS) ; do cp $$f $(PREFIX)/usr/lib/$$f ; chmod 644 $(PREFIX)/usr/lib/$$f ; done
 	cp lint1 $(PREFIX)/usr/lib/lint1 ; $(STRIP) $(PREFIX)/usr/lib/lint1 ; chmod 755 $(PREFIX)/usr/lib/lint1
 	cp lint2 $(PREFIX)/usr/lib/lint2 ; $(STRIP) $(PREFIX)/usr/lib/lint2 ; chmod 755 $(PREFIX)/usr/lib/lint2

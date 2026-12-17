@@ -39,7 +39,7 @@ $(OBJS): $(HDRS)
 	$(CC) $(PLZ) $(CFLAGS) $(DEFS) -c $<
 
 install: troff
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	cp troff $(PREFIX)/usr/bin/troff ; $(STRIP) $(PREFIX)/usr/bin/troff ; chmod 751 $(PREFIX)/usr/bin/troff
 
 clean:

@@ -108,7 +108,6 @@
 /queuer/dqueuer
 /queuer/xq
 /queuer/nq
-/queuer/xqmod/
 /make/make
 /make/gram.c
 /doscopy/*/doscat
@@ -325,7 +324,6 @@
 /acct/acctprc1
 /acct/lib/a.a
 /acct/lib/a1.a
-/acct/lib/o1/
 /acct/acctcon1
 /acct/acctcom
 /backend/lp
@@ -414,3 +412,5 @@
 /screen/vls
 /problems/str
 /problems/crt0-str.s
+/queuer/xqmod/*.o
+/acct/lib/o1/*.o

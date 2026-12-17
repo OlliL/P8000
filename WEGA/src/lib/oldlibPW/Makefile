@@ -33,7 +33,7 @@ xalloc/0_1.o: xalloc/0_1.c
 	cd xalloc ; $(CCV1) -O -c 0_1.c
 
 regcmp/0_1.o: ../libPW/regcmp.c
-	mkdir -p regcmp ; cd regcmp ; cp ../../libPW/regcmp.c 0_1.c ; $(CCV1L) -O -c 0_1.c ; rm -f 0_1.c
+	cd regcmp ; cp ../../libPW/regcmp.c 0_1.c ; $(CCV1L) -O -c 0_1.c ; rm -f 0_1.c
 
 clean:
 	rm -f ../libPW-v1.a xalloc/0_1.o regcmp/0_1.o

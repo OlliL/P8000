@@ -65,7 +65,7 @@ ftXM: ftXM.c
 	$(CC) -c ftXM.c ; $(LD) -i -s -o ftXM ftXM.o ; rm -f ftXM.o
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/font
+	sh ../../../../mkdirs.sh $(PREFIX)/usr/lib/font
 	for f in $(FONTS) ; do cp $$f $(PREFIX)/usr/lib/font/$$f ; chmod 644 $(PREFIX)/usr/lib/font/$$f ; done
 	cp ftUD $(PREFIX)/usr/lib/font/ftFD ; chmod 644 $(PREFIX)/usr/lib/font/ftFD
 	cp ftG $(PREFIX)/usr/lib/font/ftH ; chmod 644 $(PREFIX)/usr/lib/font/ftH

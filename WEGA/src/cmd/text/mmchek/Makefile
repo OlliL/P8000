@@ -42,7 +42,7 @@ chekl.c: chekl.l
 /lib/libc.a /lib/libl.a:
 
 install: mmchek
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/mmchek
 	cp mmchek $(PREFIX)/usr/bin/mmchek
 	$(STRIP) $(PREFIX)/usr/bin/mmchek

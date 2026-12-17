@@ -193,7 +193,7 @@ $(ACCTLIB1): lib/pnpsplit2.c lib/copyn.c lib/devtolin.c lib/expand.c lib/lintode
 /lib/libc.a:
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/acct $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib/acct $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/lib/acct/acctdisk ; cp acctdisk $(PREFIX)/usr/lib/acct/acctdisk ; $(STRIP) $(PREFIX)/usr/lib/acct/acctdisk ; chmod 750 $(PREFIX)/usr/lib/acct/acctdisk
 	rm -f $(PREFIX)/usr/lib/acct/accton ; cp accton $(PREFIX)/usr/lib/acct/accton ; $(STRIP) $(PREFIX)/usr/lib/acct/accton ; chmod 4750 $(PREFIX)/usr/lib/acct/accton
 	rm -f $(PREFIX)/usr/lib/acct/acctwtmp ; cp acctwtmp $(PREFIX)/usr/lib/acct/acctwtmp ; $(STRIP) $(PREFIX)/usr/lib/acct/acctwtmp ; chmod 750 $(PREFIX)/usr/lib/acct/acctwtmp
@@ -208,7 +208,7 @@ install: all
 	rm -f $(PREFIX)/usr/bin/acctcom ; cp acctcom $(PREFIX)/usr/bin/acctcom ; $(STRIP) $(PREFIX)/usr/bin/acctcom ; chmod 750 $(PREFIX)/usr/bin/acctcom
 	rm -f $(PREFIX)/usr/lib/acct/acctcon1 ; cp acctcon1 $(PREFIX)/usr/lib/acct/acctcon1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctcon1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctcon1
 	for f in chargefee ckpacct dodisk lastlogin monacct nulladm prctmp prdaily prtacct remove runacct sdisk shutacct startup turnacct ; do rm -f $(PREFIX)/usr/lib/acct/$$f ; cp $$f.sh $(PREFIX)/usr/lib/acct/$$f ; chmod 750 $(PREFIX)/usr/lib/acct/$$f ; done
-	mkdir -p $(PREFIX)/usr/lib/acct
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib/acct
 	rm -f $(PREFIX)/usr/lib/acct/holidays ; cp holidays $(PREFIX)/usr/lib/acct/holidays ; chmod 750 $(PREFIX)/usr/lib/acct/holidays
 
 clean:

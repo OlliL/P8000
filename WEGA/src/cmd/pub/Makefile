@@ -9,7 +9,7 @@ PREFIX = /
 all:
 
 install:
-	mkdir -p $(PREFIX)/usr/pub
+	sh ../../mkdirs.sh $(PREFIX)/usr/pub
 	cp ascii $(PREFIX)/usr/pub/ascii
 	chmod 644 $(PREFIX)/usr/pub/ascii
 	cp eqnchar $(PREFIX)/usr/pub/eqnchar

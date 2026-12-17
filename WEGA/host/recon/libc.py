@@ -489,7 +489,7 @@ def pl_libraries():
     for m in re.finditer(r'^LIBv(\d+)\s*=(.*)$', mk, re.M):
         L = []
         for t in m.group(2).split():
-            if t.startswith('../libc/build/nonseg/'):
+            if t.startswith(('../libc/build/nonseg/', '+/')):
                 L.append((os.path.basename(t)[:-2], 'libc'))
             elif re.match(r'\w+/0_\d+\.o$', t):
                 mod, v = t.split('/')
@@ -511,7 +511,7 @@ def pl_users(lib):
     out = set()
     for mf in glob.glob(os.path.join(pl_TOP, 'src', 'cmd', '**', 'Makefile'), recursive=True):
         d = os.path.dirname(mf)
-        txt = open(mf, errors='replace').read().replace('\\\n', ' ')
+        txt = ''.join(open(x, errors='replace').read() for x in [mf] + sorted(glob.glob(os.path.join(d, 'Make.[0-9v]*')))).replace('\\\n', ' ')
         if os.path.normpath(d) == os.path.join(pl_TOP, 'src', 'cmd'):
             for line in txt.split('\n'):
                 m = re.match(r'^([\w.-]+)\s*:[^=]*$', line)

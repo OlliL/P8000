@@ -22,7 +22,7 @@ vmca: vmca.src macrunch
 	sh ./macrunch vmca
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/tmac $(PREFIX)/usr/lib/macros
+	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/tmac $(PREFIX)/usr/lib/macros
 	for f in $(TMAC) ; do cp $$f $(PREFIX)/usr/lib/tmac/$$f ; chmod 644 $(PREFIX)/usr/lib/tmac/$$f ; done
 	for f in $(MACROS) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 664 $(PREFIX)/usr/lib/macros/$$f ; done
 

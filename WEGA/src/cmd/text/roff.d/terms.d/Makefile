@@ -26,7 +26,7 @@ tables: maketerms.c terms.hd tab2631.c tab2631-c.c tab2631-e.c tab300.c tab300-1
 	touch tables
 
 install: all
-	mkdir -p $(PREFIX)/usr/lib/term
+	sh ../../../../mkdirs.sh $(PREFIX)/usr/lib/term
 	for f in tab2631 tab2631-e tab300 tab37 tab382 tab4000A tab450 tab450-12 tab832 taba1 tablp tabtn300 tabX ; do \
 		cp $$f $(PREFIX)/usr/lib/term/$$f ; chmod 644 $(PREFIX)/usr/lib/term/$$f ; done
 	cp tab300-12 $(PREFIX)/usr/lib/term/tab-12 ; chmod 644 $(PREFIX)/usr/lib/term/tab-12

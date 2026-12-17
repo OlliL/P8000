@@ -61,7 +61,6 @@ LIBv13 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_
 	sh -x mklib.sh $@ $(AR) $(LIBv13)
 
 tmp/created:
-	-mkdir -p tmp
 	cd tmp ; ar x /lib/slibc.a
 	touch tmp/created
 
@@ -139,63 +138,48 @@ LIBv12 = fseek/0_3.o ftell/0_3.o v12/rdwr.o v12/fopen.o v12/getw.o fltioc/0_3.o 
 	sh -x mklib.sh $@ $(AR) $(LIBv12)
 
 v12/data.o: ../libc/common/stdio/data.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/data.c
 
 v12/cnvt.o: ../libc/common/gen/cnvt.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/gen/cnvt.c
 
 v12/filbuf.o: ../libc/common/stdio/filbuf.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/filbuf.c
 
 v12/findiop.o: ../libc/common/stdio/findiop.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/findiop.c
 
 v12/fopen.o: ../libc/common/stdio/fopen.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/fopen.c
 
 v12/isatty.o: ../libc/common/gen/isatty.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/gen/isatty.c
 
 v12/length.o: ../libc/common/gen/length.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/gen/length.c
 
 v12/rdwr.o: ../libc/common/stdio/rdwr.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/rdwr.c
 
 v12/scanf.o: ../libc/common/stdio/scanf.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/scanf.c
 
 v12/strcat.o: ../libc/common/gen/strcat.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/gen/strcat.c
 
 v12/strcpy.o: ../libc/common/gen/strcpy.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/gen/strcpy.c
 
 v12/stty.o: ../libc/common/gen/stty.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/gen/stty.c
 
 v12/tolower.o: ../libc/common/gen/tolower.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/gen/tolower.c
 
 v12/ungetc.o: ../libc/common/stdio/ungetc.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/ungetc.c
 
 v12/getw.o: ../libc/common/stdio/getw.c
-	-mkdir v12
 	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../libc/common/stdio/getw.c
 
 flsbuf/0_3.o: flsbuf/0_3.c
@@ -248,8 +232,8 @@ write/0_3.o: write/0_3.s
 	cd write ; $(SCCVC) -c 0_3.s
 
 clean:
-	rm -f */0_*.o */*.o $(LIBS) errlst/0_2.s
-	rm -rf v12
+	rm -f */*.o $(LIBS) errlst/0_2.s
+	rm -f v12/*.o
 	rm -rf *.d
 	rm -f tmp/*.o tmp/created tmp/Library.SC
 

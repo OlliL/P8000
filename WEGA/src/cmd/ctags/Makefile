@@ -44,7 +44,7 @@ yywrap.o: yywrap.c
 /lib/libc.a:
 
 install: ctags
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	cp ctags $(PREFIX)/usr/bin/ctags ; $(STRIP) $(PREFIX)/usr/bin/ctags ; chmod 751 $(PREFIX)/usr/bin/ctags
 
 clean:

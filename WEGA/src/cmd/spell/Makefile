@@ -73,13 +73,13 @@ hstop: spellin stop
 	$(RUN) ./spellin < stop > hstop
 
 install: all
-	mkdir -p $(PREFIX)/usr/dict
+	sh ../../mkdirs.sh $(PREFIX)/usr/dict
 	for f in hlista hlistb hstop ; do cp $$f $(PREFIX)/usr/dict/$$f ; chmod 644 $(PREFIX)/usr/dict/$$f ; done
 	cp words $(PREFIX)/usr/dict/words ; chmod 664 $(PREFIX)/usr/dict/words
 	cp spellhist $(PREFIX)/usr/dict/spellhist ; chmod 666 $(PREFIX)/usr/dict/spellhist
-	mkdir -p $(PREFIX)/usr/lib
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/usr/lib/spell ; cp spellprog $(PREFIX)/usr/lib/spell ; $(STRIP) $(PREFIX)/usr/lib/spell ; chmod 751 $(PREFIX)/usr/lib/spell
-	mkdir -p $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
 	for f in spellin spellout ; do cp $$f $(PREFIX)/usr/bin/$$f ; $(STRIP) $(PREFIX)/usr/bin/$$f ; chmod 751 $(PREFIX)/usr/bin/$$f ; done
 
 # make shipped: LIBC=/lib/libc.a, the library of the guest
