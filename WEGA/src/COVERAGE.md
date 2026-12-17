@@ -66,7 +66,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `bin/csh` | binary E711 | `src/cmd/csh` | exact | ccv1 | libc-v9.a |
 | `bin/date` | binary E707 | `src/cmd/date.c` | exact | ccv1 | libc-v6.a |
 | `bin/dc` | binary E707 | `src/cmd/dc` | exact | ccv0 | libc-v1.a |
-| `bin/dd` | binary E707 | `src/cmd/dd.c` | exact | ccv1r | libc-v13.a |
+| `bin/dd` | binary E707 | `src/cmd/dd.c` | exact | ccv1j | libc-v13.a |
 | `bin/df` | binary E707 | `src/cmd/df.c` | exact | ccv1 | libc-v6.a |
 | `bin/diff` | binary E711 | `src/cmd/diff.c` | exact | ccvm | libc.a |
 | `bin/dog` | binary E707 | `src/cmd/dog.c` | exact | ccv1 | libc-v6.a |
@@ -274,7 +274,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/SEND` | binary E707 | `src/cmd/comm.d` | exact | ccv0 | libc-v1.a |
 | `usr/bin/acctcom` | binary E707 | `src/cmd/acct` | exact | ccv1 | a1.a, libc-v4.a |
 | `usr/bin/admin` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
-| `usr/bin/apropos` | binary E707 | `src/cmd/apropos.c` | exact | ccv0 | libc-v11.a |
+| `usr/bin/apropos` | binary E707 | `src/cmd/apropos.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/at` | binary E707 | `src/cmd/at.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/awk` | binary E711 | `src/cmd/awk` | exact | ccv1 | libc-v6.a |
 | `usr/bin/banner` | binary E707 | `src/cmd/banner.c` | exact | ccv0 | libc-v1.a |
@@ -325,7 +325,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/fgrep` | binary E707 | `src/cmd/fgrep.c` | exact | ccvm | libc.a |
 | `usr/bin/flow` | binary E707 | `src/cmd/flow.c` | exact | ccvm | libc.a |
 | `usr/bin/get` | binary E707 | `src/cmd/sccs` | exact | ccv1 | comobj.a, libc-v9.a, libPW.a |
-| `usr/bin/getNAME` | binary E707 | `src/cmd/getNAME.c` | exact | ccv0 | libc-v11.a |
+| `usr/bin/getNAME` | binary E707 | `src/cmd/getNAME.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/getopt` | binary E707 | `src/cmd/getopt.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/grpck` | binary E707 | `src/cmd/grpck.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/head` | binary E707 | `src/cmd/head.c` | exact | ccvm | libc.a |
@@ -344,7 +344,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/man` | binary E707 | `src/cmd/man.c` | exact | cc | libc-v12.a |
 | `usr/bin/mesg` | binary E707 | `src/cmd/mesg.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/mkmenu` | text | `src/cmd/zmenu` | exact | ccv0 | libc-v1.a |
-| `usr/bin/mkstr` | binary E707 | `src/cmd/mkstr.c` | exact | ccv0p | libc-v11.a |
+| `usr/bin/mkstr` | binary E707 | `src/cmd/mkstr.c` | exact | ccv0 | libc-v11.a |
 | `usr/bin/mm` | text | `src/cmd/mm.sh` | exact | - | - |
 | `usr/bin/mmchek` | binary E711 | `src/cmd/text/mmchek` | exact | cc | libc-v8.a |
 | `usr/bin/mmt` | text | `src/cmd/mmt.sh` | exact | - | - |
@@ -406,7 +406,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/bin/vnews` | binary E707 | `src/cmd/screen` | exact | ccv0 | libcurses-v1.a |
 | `usr/bin/wc` | binary E707 | `src/cmd/wc.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/what` | binary E707 | `src/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW.a |
-| `usr/bin/whatis` | binary E707 | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
+| `usr/bin/whatis` | binary E707 | `src/cmd/whatis.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/whoami` | binary E707 | `src/cmd/whoami.c` | exact | ccvm | libc.a |
 | `usr/bin/whois` | binary E707 | `src/cmd/whois.c` | exact | ccvm | libc.a |
 | `usr/bin/xargs` | binary E707 | `src/cmd/xargs.c` | exact | ccv1 | libc-v4.a |
@@ -459,7 +459,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/crontab` | text | `src/cmd/crontab.sh` | exact | - | - |
 | `usr/lib/diff3prog` | binary E707 | `src/cmd/diff3prog.c` | exact | ccv0 | libc-v1.a |
 | `usr/lib/diffh` | binary E707 | `src/cmd/diffh.c` | exact | ccv1 | libc-v4.a |
-| `usr/lib/ex2.13preserve` | binary E707 | `src/cmd/ex` | exact | ccv0 | libc-v11.a |
+| `usr/lib/ex2.13preserve` | binary E707 | `src/cmd/ex` | exact | ccv0p | libc-v11.a |
 | `usr/lib/ex2.13recover` | binary E707 | `src/cmd/ex` | exact | ccv0a, ccv0p | libc-v18.a |
 | `usr/lib/font/ftB` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
 | `usr/lib/font/ftBC` | binary E711 | `src/cmd/text/roff.d/fonts.d` | exact | cc | libc.a |
@@ -616,7 +616,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/lib/uucp/uuclean` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uusetty` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
 | `usr/lib/uucp/uuxqt` | binary E707 | `src/cmd/uucp` | exact | cc | libc.a |
-| `usr/lib/whatis` | text | `src/cmd/whatis.c` | exact | ccv0 | libc-v11.a |
+| `usr/lib/whatis` | text | `src/cmd/whatis.c` | exact | ccv0p | libc-v11.a |
 | `usr/lib/yaccpar` | text | `src/cmd/yacc` | exact | - | slibc-v13.a |
 
 <a id="usr-sys"></a>
@@ -637,7 +637,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/sys/conf/ver.c+` | text | `src/uts/conf` | exact | cc | - |
 | `usr/sys/conf/wpar.c` | text | `src/uts/conf` | exact | cc | - |
 | `usr/sys/conf/wpar.o` | binary E607 | `src/uts/conf` | exact | scc | n/a (object) |
-| `usr/sys/dev/LIB2` | archive | `src/uts/dev` | exact | scc, sccvk, as, cas | n/a (archive) |
+| `usr/sys/dev/LIB2` | archive | `src/uts/dev` | exact | sccvk, scc, as, cas | n/a (archive) |
 | `usr/sys/dev/blockdev.c` | text | `src/uts/dev` | exact | scc | - |
 | `usr/sys/dev/chardev.c` | text | `src/uts/dev` | exact | scc | - |
 | `usr/sys/dev/lp.c` | text | `src/uts/dev` | exact | scc | - |
@@ -651,7 +651,7 @@ of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an 
 | `usr/sys/h/mdsize.h` | text | `src/uts/h` | exact | - | - |
 | `usr/sys/h/sysparm.h` | text | `src/uts/h` | exact | - | - |
 | `usr/sys/h/ver.h` | text | `src/uts/h` | exact | - | - |
-| `usr/sys/sys/LIB1` | archive | `src/uts/sys` | exact | scc, sccvk | n/a (archive) |
+| `usr/sys/sys/LIB1` | archive | `src/uts/sys` | exact | sccvk, scc | n/a (archive) |
 
 <a id="usr-other"></a>
 ## usr/other
