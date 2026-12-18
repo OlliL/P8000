@@ -56,7 +56,7 @@ xstr: ../xstr.c
 ex$(VERSION)strings: mkstr $(CFILES)
 	rm -f ex$(VERSION)strings
 	for f in $(SRCS) ; do $(RUN) ./mkstr - ex$(VERSION)strings x $$f.c || exit 1 ; done
-	rm -f x*.c
+	rm -f xex.c xex_addr.c xex_cmds.c xex_cmds2.c xex_cmdsub.c xex_data.c xex_get.c xex_io.c xex_put.c xex_re.c xex_set.c xex_subr.c xex_temp.c xex_tty.c xex_unix.c xex_v.c xex_vadj.c xex_vget.c xex_vmain.c xex_voper.c xex_vops.c xex_vops2.c xex_vops3.c xex_vput.c xex_vwind.c xprintf.c
 
 # all objects in one run: xstr numbers the strings in the order it sees them
 objs: mkstr xstr ex$(VERSION)strings shrink.sh $(CFILES) $(HFILES)
@@ -133,6 +133,6 @@ install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 	cp ex$(VERSION)recover $(PREFIX)/usr/lib/ex$(VERSION)recover ; $(STRIP) $(PREFIX)/usr/lib/ex$(VERSION)recover ; chmod 751 $(PREFIX)/usr/lib/ex$(VERSION)recover
 
 clean:
-	rm -f mkstr xstr ex ex$(VERSION)strings x*.c x.s xs.c xs.s strings objs *.o crt0-ex.s ex$(VERSION)preserve crt0-expre.s expreserve.s ex$(VERSION)recover crt0-exrec.s exrecover.s
+	rm -f mkstr xstr ex ex$(VERSION)strings x.c xex.c xex_addr.c xex_cmds.c xex_cmds2.c xex_cmdsub.c xex_data.c xex_get.c xex_io.c xex_put.c xex_re.c xex_set.c xex_subr.c xex_temp.c xex_tty.c xex_unix.c xex_v.c xex_vadj.c xex_vget.c xex_vmain.c xex_voper.c xex_vops.c xex_vops2.c xex_vops3.c xex_vput.c xex_vwind.c xprintf.c x.s xs.c xs.s strings objs crt0-ex.o crt0-expre.o crt0-exrec.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o ex_set.o ex_subr.o ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o ex_vops3.o ex_vput.o ex_vwind.o exbss.o expreserve.o exrecbss.o exrecover.o printf.o strings.o crt0-ex.s ex$(VERSION)preserve crt0-expre.s expreserve.s ex$(VERSION)recover crt0-exrec.s exrecover.s
 
 .PHONY: all install clean

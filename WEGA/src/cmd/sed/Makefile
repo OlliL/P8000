@@ -40,4 +40,4 @@ install: sed
 	cp sed $(PREFIX)/usr/bin/sed ; $(STRIP) $(PREFIX)/usr/bin/sed ; chmod 751 $(PREFIX)/usr/bin/sed
 
 clean:
-	rm -f sed *.o crt0.s
+	rm -f sed crt0.o sed0.o sed1.o crt0.s

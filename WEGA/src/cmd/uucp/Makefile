@@ -202,6 +202,6 @@ install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 	cp remotelines $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 
 clean:
-	rm -f uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico *.o
+	rm -f uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico anlwrk.o anyread.o chkpth.o cico.o cntrl.o conn.o cpmv.o expfile.o gename.o getargs.o getprm.o getpwinfo.o gio.o gnamef.o gnsys.o gnxseq.o gwd.o imsg.o index.o lastpart.o logent.o pk0.o pk1.o pkon.o prefix.o sdmail.o setty.o shio.o sysacct.o systat.o ulockf.o uuclean.o uucp.o uucpname.o uulog.o uuname.o uusend.o uux.o uuxqt.o versys.o xqt.o
 
 .PHONY: all install clean

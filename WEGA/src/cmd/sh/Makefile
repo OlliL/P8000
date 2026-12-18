@@ -52,7 +52,7 @@ install: sh
 	ln $(PREFIX)/bin/sh $(PREFIX)/bin/rsh
 
 clean:
-	rm -f *.o crt0.s sh
+	rm -f args.o blok.o builtin.o cmd.o crt0.o ctype.o error.o expand.o fault.o io.o macro.o main.o msg.o name.o print.o profile.o service.o setbrk.o stak.o string.o test.o word.o xec.o crt0.s sh
 
 .PHONY: all install clean
 

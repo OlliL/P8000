@@ -54,7 +54,7 @@ install: eqn
 	cp eqn $(PREFIX)/usr/bin/eqn ; $(STRIP) $(PREFIX)/usr/bin/eqn ; chmod 751 $(PREFIX)/usr/bin/eqn
 
 clean:
-	rm -f eqn *.o crt0.s e.c e.def y.tab.c y.tab.h
+	rm -f eqn crt0.o diacrit.o e.o eqnbox.o font.o fromto.o funny.o glob.o integral.o io.o lex.o lookup.o mark.o matrix.o move.o over.o paren.o pile.o shift.o size.o sqrt.o text.o crt0.s e.c e.def y.tab.c y.tab.h
 
 .PHONY: all install clean
 

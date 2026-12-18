@@ -50,4 +50,4 @@ install: ctags
 	cp ctags $(PREFIX)/usr/bin/ctags ; $(STRIP) $(PREFIX)/usr/bin/ctags ; chmod 751 $(PREFIX)/usr/bin/ctags
 
 clean:
-	rm -f ctags ftags.c *.o crt0.s
+	rm -f ctags ftags.c crt0.o ctags.o ftags.o yywrap.o crt0.s

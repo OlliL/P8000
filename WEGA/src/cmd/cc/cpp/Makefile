@@ -52,7 +52,7 @@ install: cpp
 	$(STRIP) $(PREFIX)/lib/cpp
 
 clean:
-	rm -f crt0.s cpy.c cpp *.o
+	rm -f crt0.s cpy.c cpp cpp.o cpy.o crt0.o
 
 .PHONY: all install clean
 

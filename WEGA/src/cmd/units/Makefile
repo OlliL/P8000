@@ -42,7 +42,7 @@ install: units
 	cp unittab.sh $(PREFIX)/usr/lib/units ; chmod 664 $(PREFIX)/usr/lib/units
 
 clean:
-	rm -f *.o crt0.s units
+	rm -f crt0.o units.o crt0.s units
 
 .PHONY: all install clean
 

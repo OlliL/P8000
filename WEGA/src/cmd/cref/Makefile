@@ -94,6 +94,6 @@ crt0-cref.o: crt0-cref.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-cref.s; fi
 
 clean:
-	rm -f mtab mign ctab cign eign upost crpost cref *.o crt0-*.s
+	rm -f mtab mign ctab cign eign upost crpost cref acts.o crpost.o crt0-cref.o crt0-crpost.o crt0-upost.o dr.o put.o upost.o crt0-cref.s crt0-crpost.s crt0-upost.s
 
 .PHONY: all install clean

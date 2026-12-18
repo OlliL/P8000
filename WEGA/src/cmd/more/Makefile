@@ -47,7 +47,7 @@ install: more
 	rm -f $(PREFIX)/usr/lib/more.help ; cp more.help $(PREFIX)/usr/lib/more.help ; chmod 444 $(PREFIX)/usr/lib/more.help
 
 clean:
-	rm -f *.o crt0.s more
+	rm -f crt0.o more.o regex.o crt0.s more
 
 .PHONY: all install clean
 

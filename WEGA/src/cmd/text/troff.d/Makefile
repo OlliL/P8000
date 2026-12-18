@@ -45,7 +45,7 @@ install: troff
 	cp troff $(PREFIX)/usr/bin/troff ; $(STRIP) $(PREFIX)/usr/bin/troff ; chmod 751 $(PREFIX)/usr/bin/troff
 
 clean:
-	rm -f troff *.o crt0.s
+	rm -f troff crt0.o hytab.o n1.o n2.o n3.o n4.o n5.o n7.o n8.o n9.o ni.o nii.o suftab.o t10.o t6.o tab3.o crt0.s
 
 .PHONY: all install clean
 

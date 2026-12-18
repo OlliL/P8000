@@ -49,7 +49,7 @@ install: pstat
 	$(STRIP) $(PREFIX)/bin/pstat
 
 clean:
-	rm -f *.o scrt0.s pstat
+	rm -f kpa.o kva.o pstat.o scrt0.o scrt0.s pstat
 
 # the library of /lib is not made here (the shipped build)
 /lib/slibc.a:

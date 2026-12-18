@@ -74,6 +74,6 @@ install: all
 	cp ftGI $(PREFIX)/usr/lib/font/ftHI ; chmod 644 $(PREFIX)/usr/lib/font/ftHI
 
 clean:
-	rm -f $(FONTS) *.o
+	rm -f $(FONTS) ftB.o ftBC.o ftC.o ftCE.o ftCI.o ftCK.o ftCS.o ftCW.o ftG.o ftGI.o ftGM.o ftGR.o ftI.o ftL.o ftLI.o ftPA.o ftPB.o ftPI.o ftR.o ftS.o ftSB.o ftSI.o ftSM.o ftUD.o ftXM.o
 
 .PHONY: all install clean

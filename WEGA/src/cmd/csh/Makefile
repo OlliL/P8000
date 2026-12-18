@@ -47,7 +47,7 @@ install: csh
 	$(STRIP) $(PREFIX)/bin/csh
 
 clean:
-	rm -f *.o crt0.s csh
+	rm -f alloc.o crt0.o getpwent.o getpwnam.o getpwuid.o printf.o sh.dol.o sh.err.o sh.exec.o sh.exp.o sh.func.o sh.glob.o sh.hist.o sh.init.o sh.lex.o sh.misc.o sh.o sh.parse.o sh.print.o sh.sem.o sh.set.o sh.wait.o crt0.s csh
 
 .PHONY: all install clean
 

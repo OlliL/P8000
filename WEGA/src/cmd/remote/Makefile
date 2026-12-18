@@ -71,7 +71,7 @@ install: $(PROGS)
 	cp local $(PREFIX)/bin/local
 
 clean:
-	rm -f *.o crt0-*.s $(PROGS)
+	rm -f crt0-getfile.o crt0-putfile.o crt0-remote.o getfile.o putfile.o remote.o crt0-getfile.s crt0-putfile.s crt0-remote.s $(PROGS)
 
 # the library of /lib is not made here (the shipped build)
 /lib/libc.a:

@@ -79,7 +79,7 @@ scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 clean:
-	rm -f *.o scrt0.s sld sldo
+	rm -f copyname.o dump.o ext.o ld.o ldm.o ldmo.o printname.o scrt0.o swap.o symbols.o scrt0.s sld sldo
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:

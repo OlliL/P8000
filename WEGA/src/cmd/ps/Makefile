@@ -48,7 +48,7 @@ install: ps
 	$(STRIP) $(PREFIX)/bin/ps
 
 clean:
-	rm -f *.o scrt0.s ps
+	rm -f kpa.o kva.o ps.o scrt0.o scrt0.s ps
 
 # the library of /lib is not made here (the shipped build)
 /lib/slibc.a:

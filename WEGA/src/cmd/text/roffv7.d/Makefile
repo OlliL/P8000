@@ -68,7 +68,7 @@ install: nroffv7 troffv7
 	cp troffv7 $(PREFIX)/usr/bin/troffv7 ; $(STRIP) $(PREFIX)/usr/bin/troffv7 ; chmod 751 $(PREFIX)/usr/bin/troffv7
 
 clean:
-	rm -f nroffv7 troffv7 tobjs *.o crt0-*.s tn[1-9].c tni.c tnii.c thytab.c tsuftab.c
+	rm -f nroffv7 troffv7 tobjs crt0-nroffv7.o crt0-troffv7.o hytab.o n1.o n10.o n2.o n3.o n4.o n5.o n6.o n7.o n8.o n9.o ni.o nii.o ntab.o suftab.o t10.o t6.o tab3.o thytab.o tn1.o tn2.o tn3.o tn4.o tn5.o tn7.o tn8.o tn9.o tni.o tnii.o tsuftab.o crt0-nroffv7.s crt0-troffv7.s tn1.c tn2.c tn3.c tn4.c tn5.c tn7.c tn8.c tn9.c tni.c tnii.c thytab.c tsuftab.c
 
 .PHONY: all install clean
 

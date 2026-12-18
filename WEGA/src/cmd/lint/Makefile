@@ -129,6 +129,6 @@ install: all
 	cp lint2 $(PREFIX)/usr/lib/lint2 ; $(STRIP) $(PREFIX)/usr/lib/lint2 ; chmod 755 $(PREFIX)/usr/lib/lint2
 
 clean:
-	rm -rf include ln hlint headers llib-lc.ln llib-port.ln lint1 lint2 *.o crt0-lint1.s crt0-lint2.s cgram.c y.tab.c
+	rm -rf include ln hlint headers llib-lc.ln llib-port.ln lint1 lint2 cgram.o comm1.o crt0-lint1.o crt0-lint2.o lerror.o lerror2.o lint.o lpass2.o messages.o msgbuf.o msgbuf2.o optim.o pftn.o scan.o trees.o xdefs.o crt0-lint1.s crt0-lint2.s cgram.c y.tab.c
 
 .PHONY: all install clean

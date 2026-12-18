@@ -49,7 +49,7 @@ install: make
 	$(STRIP) $(PREFIX)/bin/make
 
 clean:
-	rm -f *.o crt0.s gram.c make
+	rm -f crt0.o doname.o dosys.o dyndep.o files.o gram.o main.o misc.o prtmem.o wegarules.o crt0.s gram.c make
 
 .PHONY: all install clean
 

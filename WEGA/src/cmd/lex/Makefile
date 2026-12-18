@@ -52,6 +52,6 @@ install: lex
 	cp lex $(PREFIX)/usr/bin/lex ; $(STRIP) $(PREFIX)/usr/bin/lex
 
 clean:
-	rm -f lex *.o y.tab.c crt0.s
+	rm -f lex crt0.o header.o lmain.o sub1.o sub2.o y.tab.o y.tab.c crt0.s
 
 .PHONY: all install clean

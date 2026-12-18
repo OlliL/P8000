@@ -43,6 +43,6 @@ install: all
 	for f in $(TABS) ; do cp $$f $(PREFIX)/usr/lib/termv7/$$f ; chmod 644 $(PREFIX)/usr/lib/termv7/$$f ; done
 
 clean:
-	rm -f $(TABS) *.o
+	rm -f $(TABS) tab300.o tab300-12.o tab300s.o tab300s-12.o tab37.o tab450.o tab450-12.o tab450-12-8.o tab832.o taba1.o tablp.o tabtn300.o
 
 .PHONY: all install clean

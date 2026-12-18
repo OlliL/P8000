@@ -91,6 +91,6 @@ install: dqueuer xq nq
 /lib/libc.a:
 
 clean:
-	rm -f *.o crt0.s crt0-xq.s crt0-nq.s dqueuer xq nq ; rm -f xqmod/*.o
+	rm -f acfdigest.o backmgr.o crt0-nq.o crt0-xq.o crt0.o dqueuer.o icom.o misc.o nq.o qparse.o summary.o xq.o crt0.s crt0-xq.s crt0-nq.s dqueuer xq nq ; rm -f xqmod/acfdigest.o xqmod/icom.o xqmod/misc.o xqmod/summary.o
 
 .PHONY: all install clean

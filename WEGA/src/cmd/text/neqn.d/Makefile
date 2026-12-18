@@ -55,7 +55,7 @@ install: neqn
 	cp neqn $(PREFIX)/usr/bin/neqn ; $(STRIP) $(PREFIX)/usr/bin/neqn ; chmod 751 $(PREFIX)/usr/bin/neqn
 
 clean:
-	rm -f neqn *.o crt0.s e.c e.def y.tab.c y.tab.h
+	rm -f neqn crt0.o diacrit.o e.o eqnbox.o font.o fromto.o funny.o glob.o integral.o io.o lex.o lookup.o mark.o matrix.o move.o over.o paren.o pile.o shift.o size.o sqrt.o text.o crt0.s e.c e.def y.tab.c y.tab.h
 
 .PHONY: all install clean
 

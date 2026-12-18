@@ -41,7 +41,7 @@ install: tbl
 	cp tbl $(PREFIX)/usr/bin/tbl ; $(STRIP) $(PREFIX)/usr/bin/tbl ; chmod 751 $(PREFIX)/usr/bin/tbl
 
 clean:
-	rm -f tbl *.o crt0.s
+	rm -f tbl crt0.o t0.o t1.o t2.o t3.o t4.o t5.o t6.o t7.o t8.o t9.o tb.o tc.o te.o tf.o tg.o ti.o tm.o tr.o ts.o tt.o tu.o tv.o crt0.s
 
 .PHONY: all install clean
 

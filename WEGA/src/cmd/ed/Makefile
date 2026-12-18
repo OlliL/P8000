@@ -41,7 +41,7 @@ install: ed
 	$(STRIP) $(PREFIX)/bin/ed
 
 clean:
-	rm -f *.o crt0.s ed
+	rm -f crt0.o ed.o crt0.s ed
 
 .PHONY: all install clean
 

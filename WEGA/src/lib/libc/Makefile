@@ -39,9 +39,11 @@ install: $(ALL_TARGETS)
 	cp build/$(BUILDDIR)seg/slibc.a $(PREFIX)/lib/slibc.a
 	cp build/$(BUILDDIR)seg/scrt0.o $(PREFIX)/lib/scrt0.o
 
-clean:
-	for d in build/nonseg build/seg build/shipped-nonseg build/shipped-seg ; do rm -f $$d/*.o $$d/*.a $$d/Library.SC ; done
+CLEAN_OBJECTS_1 = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o arhdr.o atof.o atoi.o atol.o brk.o bsearch.o cerror.o chdir.o chkseg.o chmod.o chown.o chroot.o close.o clrerr.o cnvt.o creat.o crt0.o crypt.o ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o decimal.o doprnt.o doscan.o dup.o dup2.o ecvt.o endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o execvp.o exit.o fakcu.o fcntl.o fdopen.o ffltioc.o fgetc.o fgets.o filbuf.o findiop.o flsbuf.o fltioc.o fopen.o fork.o fputc.o fputs.o freopen.o fseek.o fstat.o ftell.o ftime.o getchar.o getegid.o getenv.o geteuid.o getgid.o getgrent.o getgrgid.o getgrnam.o getlogin.o getopt.o getpass.o getpgrp.o getpid.o getppid.o getpw.o getpwent.o getpwnam.o getpwuid.o gets.o getuid.o getw.o goodmagic.o index.o ioctl.o isatty.o kill.o l3.o l64a.o length.o link.o lkdata.o lock.o lsearch.o lseek.o
+CLEAN_OBJECTS_2 = malloc.o mcount.o mdmctl.o mknod.o mkseg.o mktemp.o mon.o mount.o mpx.o nice.o nlist.o open.o pause.o perror.o pipe.o popen.o pow10.o printf.o profil.o ptrace.o putchar.o putpwent.o puts.o putw.o qsort.o rand.o rdwr.o read.o readsym.o rew.o rindex.o scanf.o scrt0.o segmon.o setbuf.o setgid.o setpgrp.o setret.o setuid.o sgbrk.o sgstat.o signal.o sleep.o sprofil.o sptrace.o ssgbrk.o ssignal.o stat.o stfl.o stime.o strcat.o strchr.o strcmp.o strcpy.o strcspn.o strlen.o strncat.o strncmp.o strncpy.o strout.o strpbrk.o strrchr.o strspn.o strtok.o stty.o swab.o swap.o symscan.o sync.o system.o tell.o time.o times.o tmpfile.o tmpnam.o tolower.o toupper.o ttyname.o ttyslot.o ulimit.o umask.o umount.o uname.o ungetc.o unlink.o unlk.o ustat.o utime.o wait.o write.o
 
+clean:
+	for d in build/nonseg build/seg build/shipped-nonseg build/shipped-seg ; do (cd $$d && rm -f $(CLEAN_OBJECTS_1) $(CLEAN_OBJECTS_2) libc.a slibc.a Library.SC) || exit 1 ; done
 FORCE:
 
 # the members in the order of the original archives

@@ -47,6 +47,6 @@ install: yacc
 /lib/slibc.a:
 
 clean:
-	rm -f *.o scrt0.s yacc
+	rm -f scrt0.o y1.o y2.o y3.o y4.o scrt0.s yacc
 
 .PHONY: all install clean
