@@ -39,6 +39,6 @@ install: news
 	for f in news wega ; do cp items/$$f $(PREFIX)/usr/lib/news/$$f ; chmod 664 $(PREFIX)/usr/lib/news/$$f ; done
 
 clean:
-	rm -f crt0.o news.o crt0.s
+	rm -f crt0.o news.o crt0.s news
 
 .PHONY: all install clean

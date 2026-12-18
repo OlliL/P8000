@@ -375,6 +375,8 @@ clean:
 	rm -f crt0-users.s crt0-wall.s crt0-wc.s crt0-whatis.s crt0-whereis.s crt0-whoami.s crt0-whois.s crt0-who.s crt0-write.s crt0-xargs.s
 	rm -f crt0-xstr.s
 
+	rm -f egrep.c expr.c
+
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
 .PHONY: all single shipped subdirs clean install

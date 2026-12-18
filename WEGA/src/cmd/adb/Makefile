@@ -56,7 +56,7 @@ install: adb
 	$(STRIP) $(PREFIX)/bin/adb
 
 clean:
-	rm -faccess.o command.o expr.o findfn.o format.o fpcvt.o init.o input.o kpa.o kva.o main.o message.o opset.o output.o pcs.o print.o runpcs.o setup.o sym.o version.
+	rm -f access.o command.o expr.o findfn.o format.o fpcvt.o init.o input.o kpa.o kva.o main.o message.o opset.o output.o pcs.o print.o runpcs.o setup.o sym.o version.o
 	rm -f crt0.o crt0.s adb
 
 .PHONY: all install clean

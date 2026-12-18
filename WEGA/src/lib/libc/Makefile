@@ -43,7 +43,7 @@ CLEAN_OBJECTS_1 = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o arhdr.
 CLEAN_OBJECTS_2 = malloc.o mcount.o mdmctl.o mknod.o mkseg.o mktemp.o mon.o mount.o mpx.o nice.o nlist.o open.o pause.o perror.o pipe.o popen.o pow10.o printf.o profil.o ptrace.o putchar.o putpwent.o puts.o putw.o qsort.o rand.o rdwr.o read.o readsym.o rew.o rindex.o scanf.o scrt0.o segmon.o setbuf.o setgid.o setpgrp.o setret.o setuid.o sgbrk.o sgstat.o signal.o sleep.o sprofil.o sptrace.o ssgbrk.o ssignal.o stat.o stfl.o stime.o strcat.o strchr.o strcmp.o strcpy.o strcspn.o strlen.o strncat.o strncmp.o strncpy.o strout.o strpbrk.o strrchr.o strspn.o strtok.o stty.o swab.o swap.o symscan.o sync.o system.o tell.o time.o times.o tmpfile.o tmpnam.o tolower.o toupper.o ttyname.o ttyslot.o ulimit.o umask.o umount.o uname.o ungetc.o unlink.o unlk.o ustat.o utime.o wait.o write.o
 
 clean:
-	for d in build/nonseg build/seg build/shipped-nonseg build/shipped-seg ; do (cd $$d && rm -f $(CLEAN_OBJECTS_1) $(CLEAN_OBJECTS_2) libc.a slibc.a Library.SC) || exit 1 ; done
+	for d in build/nonseg build/seg build/shipped-nonseg build/shipped-seg ; do (if test -d $$d ; then cd $$d && rm -f $(CLEAN_OBJECTS_1) $(CLEAN_OBJECTS_2) libc.a slibc.a Library.SC ; fi) || exit 1 ; done
 FORCE:
 
 # the members in the order of the original archives
