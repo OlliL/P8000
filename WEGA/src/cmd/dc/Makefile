@@ -45,7 +45,7 @@ install: dc
 	$(STRIP) $(PREFIX)/bin/dc
 
 clean:
-	rm -f *.o crt0.s dc
+	rm -f crt0.o dc1.o dc2.o crt0.s dc
 
 .PHONY: all install clean
 
