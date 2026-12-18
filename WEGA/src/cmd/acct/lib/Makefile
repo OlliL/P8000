@@ -101,6 +101,8 @@ o1/regcmp.o: regcmp.c
 	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../regcmp.c
 
 clean:
-	rm -f a.a a1.a *.o ; rm -f o1/*.o
+	rm -f a.a a1.a
+	rm -f cat.o copyn.o devtolin.o expand.o lintodev.o namtouid.o pnpsplit.o regcmp.o regex.o substr.o tmless.o tmsecs.o uidtonam.o
+	rm -f o1/cat.o o1/copyn.o o1/devtolin.o o1/expand.o o1/lintodev.o o1/namtouid.o o1/pnpsplit2.o o1/regcmp.o o1/regex.o o1/substr.o o1/tmless.o o1/tmsecs.o o1/uidtonam.o
 
 .PHONY: clean

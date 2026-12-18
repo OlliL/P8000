@@ -81,6 +81,8 @@ install: $(PROGS)
 /lib/libc.a:
 
 clean:
-	rm -f *.o crt0-*.s $(PROGS)
+	rm -f chrtab_nf.o chrtab.o lp_ban.o lp_nf.o lp.o text_nf.o text.o
+	rm -f crt0-lp_ban.o crt0-lp_ban.s crt0-lp_nf.o crt0-lp_nf.s crt0-lp.o crt0-lp.s crt0-text_nf.o crt0-text_nf.s crt0-text.o crt0-text.s
+	rm -f $(PROGS)
 
 .PHONY: all install clean

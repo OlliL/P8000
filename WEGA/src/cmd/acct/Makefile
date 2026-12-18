@@ -214,7 +214,10 @@ install: all
 	rm -f $(PREFIX)/usr/lib/acct/holidays ; cp holidays $(PREFIX)/usr/lib/acct/holidays ; chmod 750 $(PREFIX)/usr/lib/acct/holidays
 
 clean:
-	rm -f acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 acctcom *.o crt0-*.s
+	rm -f acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 acctcom
+	rm -f acctcms.o acctcom.o acctcon1.o acctcon2.o acctdisk.o acctdusg.o acctmerg.o accton.o acctprc1.o acctprc2.o acctwtmp.o fwtmp.o wtmpfix.o
+	rm -f crt0-accon1.o crt0-accon2.o crt0-acctcms.o crt0-acctcom.o crt0-accton.o crt0-acdisk.o crt0-acdusg.o crt0-acmerg.o crt0-acprc1.o crt0-acprc2.o crt0-acwtmp.o crt0-fwtmp.o crt0-wtmpfix.o
+	rm -f crt0-accon1.s crt0-accon2.s crt0-acctcms.s crt0-acctcom.s crt0-accton.s crt0-acdisk.s crt0-acdusg.s crt0-acmerg.s crt0-acprc1.s crt0-acprc2.s crt0-acwtmp.s crt0-fwtmp.s crt0-wtmpfix.s
 	cd lib ; $(MAKE) clean
 
 .PHONY: all install clean

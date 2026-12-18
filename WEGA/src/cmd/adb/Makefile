@@ -4,9 +4,9 @@
 # The shipped cc -O, separate I and D (-i); the objects in alphabetical order, fpcvt.s last; libu8000 and kva.o, kpa.o
 # behind them.
 #
-#   make              build ./adb
-#   make install PREFIX=dir
-#   make clean
+# f make f f f f f f fbuild ./adb
+# f make install PREFIX=dir
+# f make clean
 
 SHELL = /bin/sh
 
@@ -56,7 +56,8 @@ install: adb
 	$(STRIP) $(PREFIX)/bin/adb
 
 clean:
-	rm -f *.o crt0.s adb
+	rm -faccess.o command.o expr.o findfn.o format.o fpcvt.o init.o input.o kpa.o kva.o main.o message.o opset.o output.o pcs.o print.o runpcs.o setup.o sym.o version.
+	rm -f crt0.o crt0.s adb
 
 .PHONY: all install clean
 
