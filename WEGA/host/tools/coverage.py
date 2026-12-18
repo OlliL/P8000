@@ -41,6 +41,7 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'lib/scodgen': 'cmd/cc/codgen', 'lib/popt': 'cmd/cc/popt', 'lib/spopt': 'cmd/cc/popt', 'pb.image': 'cmd/BOOT0',
           'lib/libc.a': 'lib/libc', 'lib/crt0.o': 'lib/libc/nonseg/csu', 'lib/slibc.a': 'lib/libc', 'lib/scrt0.o': 'lib/libc/seg/csu', 'etc/dump': 'cmd/dump.c', 'etc/dumpdir': 'cmd/dumpdir.c',
           'etc/restor': 'cmd/restor.c', 'etc/umfs': 'cmd/mfs.sh', 'etc/mlf': 'cmd/mlf.sh',
+          'etc/makelost+found': 'cmd/mlf.sh',
           'usr/lib/spell': 'cmd/spell'}
 # links made by an install rule (ln): the file whose rule gives compiler and libc
 LINKOF = {'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 'ex$(VERSION)preserve',
@@ -208,7 +209,7 @@ def rule_tools(mk, name, v):
     $(LIBC...) or $(SLIBC...) that is one archive, other than the defaults CC, SCC, LIBC, SLIBC; a compiler not in the rule
     from the rules of its objects (remote: remote.o by $(CCVM)); None where the rules name none"""
     try:
-        text = open(mk, errors='replace').read().replace('\\\n', ' ')
+        text = read_make(mk).replace('\\\n', ' ')
     except OSError:
         return None, None
     r = rule_of(text, name)
