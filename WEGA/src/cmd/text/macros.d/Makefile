@@ -8,6 +8,8 @@
 #
 #   make install PREFIX=dir    copy the files to dir/usr/lib/tmac (mode 644) and dir/usr/lib/macros (mode 664)
 
+SHELL = /bin/sh
+
 PREFIX = /
 MACROS = mmn mmt vmca
 TMAC = tmac.an tmac.e tmac.m tmac.s tmac.scover tmac.sdisp tmac.skeep tmac.srefs tmac.v

@@ -3,6 +3,8 @@
 #
 #   make install PREFIX=dir    install below dir/usr/lib and dir/usr/bin
 
+SHELL = /bin/sh
+
 PREFIX = /
 SUBDIRS = macros.d roff.d shells.d neqn.d eqn.d tbl.d roffv7.d troff.d mmchek
 

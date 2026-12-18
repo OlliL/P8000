@@ -12,6 +12,8 @@
 #                              files: 644)
 #   make clean
 
+SHELL = /bin/sh
+
 PLZDRV = plz
 # BSS: the start of the bss, behind the largest data of the overlays (make shipped: its cc and libc make the data larger,
 # src/cmd/Makefile gives another value)

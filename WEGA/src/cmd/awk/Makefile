@@ -8,6 +8,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/awk (751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1
 CCS = cc
 CAS = cas

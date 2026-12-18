@@ -8,6 +8,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/units (751, stripped) and dir/usr/lib/units (mode 664)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1l
 CAS = cas
 LD = ld

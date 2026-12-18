@@ -11,6 +11,8 @@
 #
 #   make install PREFIX=dir    install below dir/usr/lib/me (mode 664)
 
+SHELL = /bin/sh
+
 PREFIX = /
 SRCS = acm.me chars.me deltext.me eqn.me float.me footnote.me index.me local.me null.me sh.me tbl.me thesis.me
 

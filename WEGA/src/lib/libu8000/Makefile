@@ -8,6 +8,8 @@
 #   make install PREFIX=dir   dir/usr/lib/libu8000.a, dir/usr/lib/slibu8000.a
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1
 SCC = sccv1
 CAS = cas

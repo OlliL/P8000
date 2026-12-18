@@ -7,6 +7,8 @@
 #   make install PREFIX=dir   dir/usr/lib/libmp.a, dir/usr/lib/slibmp.a
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1
 SCC = sccv1
 CAS = cas

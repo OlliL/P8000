@@ -13,6 +13,8 @@
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0
 # LOAD: ccvm and the shipped libc.a; SHIP: -DSHIPPED in make shipped
 CCVM = ccvm

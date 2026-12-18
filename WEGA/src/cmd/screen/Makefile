@@ -8,6 +8,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/vnews, vls (751) and below dir/usr/lib/screen
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0
 # the symbol order of the PLZ assembler (the old cas)
 PLZ = -:a-H

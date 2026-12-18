@@ -9,6 +9,8 @@
 #   make install PREFIX=dir   dir/lib/libm.a, dir/lib/slibm.a
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1
 SCC = sccv1
 CAS = cas

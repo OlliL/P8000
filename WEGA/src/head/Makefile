@@ -4,6 +4,8 @@
 #
 #   make install PREFIX=dir    install below dir/usr/include
 
+SHELL = /bin/sh
+
 PREFIX = /
 DIRS = . sys local
 

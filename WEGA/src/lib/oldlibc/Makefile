@@ -195,6 +195,8 @@
 #   make        (needs ../libc made, and ccv1, ccv0, ccv0p)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l

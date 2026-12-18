@@ -8,6 +8,8 @@
 #   make install PREFIX=dir
 #   make clean
 
+SHELL = /bin/sh
+
 SCC = scc
 SCCVK = sccvk
 CAS = cas

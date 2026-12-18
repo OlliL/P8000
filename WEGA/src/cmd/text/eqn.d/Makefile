@@ -7,6 +7,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/eqn (751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0
 # the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
 PLZ = -:a-H

@@ -7,6 +7,8 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects, libb.a and the programs
 
+SHELL = /bin/sh
+
 AS = as   # the original standalone build assembles with as
 CC = cc
 CFLAGS = -O

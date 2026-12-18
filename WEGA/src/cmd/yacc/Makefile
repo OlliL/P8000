@@ -7,6 +7,8 @@
 #   make                       build ./yacc
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
+SHELL = /bin/sh
+
 SCCV1 = sccv1
 SCCFLAGS = -O -I../../head/oldv7
 CAS = cas

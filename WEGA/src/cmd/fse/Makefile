@@ -11,6 +11,8 @@
 #   make                       build fse, fsc and fc
 #   make install PREFIX=dir    install fse, fsc and fc below dir/bin and the documentation below dir/usr/doc (mode 644)
 
+SHELL = /bin/sh
+
 CC = scc
 CFLAGS = -O
 PREFIX = /

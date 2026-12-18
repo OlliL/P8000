@@ -22,6 +22,8 @@
 #   make                       lint1, lint2 and the .ln files
 #   make install PREFIX=dir    install below dir/usr/lib
 
+SHELL = /bin/sh
+
 PREFIX = /
 HEAD = ../../head
 CCV1P = ccv1p

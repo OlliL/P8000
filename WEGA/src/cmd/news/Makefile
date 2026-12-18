@@ -5,6 +5,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/news (755, stripped) and the items below dir/usr/lib/news (mode 664)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 CAS = cas
 LD = ld

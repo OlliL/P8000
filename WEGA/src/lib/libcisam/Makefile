@@ -8,6 +8,8 @@
 #   make install PREFIX=dir   dir/usr/lib/libcisam.a, dir/usr/lib/slibcisam.a
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1c
 SCC = sccv1c
 CAS = cas

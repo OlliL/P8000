@@ -6,6 +6,8 @@
 #
 #   make install PREFIX=dir    install the tables below dir/usr/lib/cref
 
+SHELL = /bin/sh
+
 CC = cc
 CCV0 = ccv0
 CAS = cas

@@ -7,6 +7,8 @@
 #   make install PREFIX=dir
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 CCVM = ccvm
 CCVZ = ccvz

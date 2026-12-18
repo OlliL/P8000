@@ -8,6 +8,8 @@
 #   make install PREFIX=dir    install below dir/usr/bin (mode 751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 PLZDRV = plz
 # SHIP: -DSHIPPED in make shipped of src/cmd (the bugs of the original fixed; plz runs cpp)
 SHIP =

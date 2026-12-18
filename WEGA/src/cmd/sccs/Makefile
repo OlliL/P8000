@@ -11,6 +11,8 @@
 #   make install PREFIX=dir
 #   make clean
 
+SHELL = /bin/sh
+
 CCV1 = ccv1
 # prs (01/26/83): the passes of v1 with the popt of v1r
 CCV1P = ccv1p

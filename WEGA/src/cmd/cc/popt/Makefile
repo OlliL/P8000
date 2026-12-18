@@ -6,6 +6,8 @@
 #   make install PREFIX=dir, make oldinstall PREFIX=dir (dir/lib/VER/)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0p
 LD = ld
 CFLAGS = -O -I../../../../../head/oldv7

@@ -10,6 +10,8 @@
 #   make install PREFIX=dir    install below dir/usr/bin (the modes of the WEGA root)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0
 # the symbol order of the PLZ assembler (the old cas): the global symbols of zmenu.o
 PLZ = -:a-H

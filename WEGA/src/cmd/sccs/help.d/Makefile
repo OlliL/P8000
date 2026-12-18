@@ -3,6 +3,8 @@
 #
 #   make install PREFIX=dir    copy them to dir/usr/lib/help
 
+SHELL = /bin/sh
+
 PREFIX = /
 RW = ad bd cmds de default ge he
 RO = cb cm co prs rc un ut

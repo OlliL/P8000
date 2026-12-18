@@ -8,6 +8,8 @@
 #   make install PREFIX=dir   dir/usr/lib/libcurses.a, dir/usr/lib/slibcurses.a
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 SCC = scc
 CAS = cas

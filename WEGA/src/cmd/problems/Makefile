@@ -7,6 +7,8 @@
 #   make install PREFIX=dir    install below dir/usr/bin and dir/usr/lib/problems (the modes of the WEGA root)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 CAS = cas
 LD = ld

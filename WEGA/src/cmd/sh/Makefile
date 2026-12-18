@@ -8,6 +8,8 @@
 #   make install PREFIX=dir    (bin/sh and its link bin/rsh)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1
 CCS = ccvm
 CAS = cas

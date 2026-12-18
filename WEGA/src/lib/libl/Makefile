@@ -8,6 +8,8 @@
 #   make install PREFIX=dir   dir/lib/libl.a, dir/lib/slibl.a, dir/usr/lib/lex/ncform
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1
 SCC = sccv1
 CAS = cas

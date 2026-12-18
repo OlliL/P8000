@@ -4,6 +4,8 @@
 #
 #   make install PREFIX=dir    install below dir/usr/lib/termv7 (mode 644)
 
+SHELL = /bin/sh
+
 CC = cc
 STRIP = strip
 PREFIX = /

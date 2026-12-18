@@ -5,6 +5,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/troff (751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0
 CAS = cas
 LD = ld

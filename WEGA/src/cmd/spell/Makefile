@@ -17,6 +17,8 @@
 #
 #   make install PREFIX=dir    install below dir/usr/dict and dir/usr/lib/spell
 
+SHELL = /bin/sh
+
 CC = cc
 CCV0 = ccv0
 CAS = cas

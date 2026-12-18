@@ -14,6 +14,8 @@
 # A new command goes into one of the parts (its name into PROGS there and into SIMPLE here), its crt0-NAME to the two lists at the end.
 # make NAME or make NAME.o finds its part (.DEFAULT).
 
+SHELL = /bin/sh
+
 include Make.vars
 
 PARTS = 1 2 3 4 5

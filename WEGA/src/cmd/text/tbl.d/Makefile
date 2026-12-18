@@ -5,6 +5,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/tbl (751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccvm
 CAS = cas
 LD = ld

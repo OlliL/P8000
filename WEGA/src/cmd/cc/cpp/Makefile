@@ -5,6 +5,8 @@
 #   make install PREFIX=dir
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0p
 CAS = cas
 LD = ld

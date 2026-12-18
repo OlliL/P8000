@@ -2,6 +2,8 @@
 #
 #   make install PREFIX=dir    install below dir (default /)
 
+SHELL = /bin/sh
+
 PREFIX = /
 IFILES = mdsize.h sysparm.h ver.h
 IDIR = $(PREFIX)/usr/sys/h

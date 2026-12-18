@@ -3,6 +3,8 @@
 #
 #   make install PREFIX=dir    copy them below dir/etc with the modes of the originals
 
+SHELL = /bin/sh
+
 PREFIX = /
 
 all:

@@ -6,6 +6,8 @@
 #
 #   make install PREFIX=dir    install below dir/usr/lib/font (mode 644)
 
+SHELL = /bin/sh
+
 CC = cc
 LD = ld
 PREFIX = /

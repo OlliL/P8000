@@ -10,6 +10,8 @@
 #   make                       build the five programs here
 #   make install PREFIX=dir    install them to dir/usr/lib (stripped, mode 751)
 
+SHELL = /bin/sh
+
 CCV0 = ccv0
 CCV1 = ccv1
 CAS = cas

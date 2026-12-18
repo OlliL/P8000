@@ -8,6 +8,8 @@
 #
 # Order: sys and dev first (LIB1, LIB2), then conf links wega with them.
 
+SHELL = /bin/sh
+
 PREFIX = /
 SUBDIRS = sys dev conf h
 

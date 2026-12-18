@@ -5,6 +5,8 @@
 #   make install PREFIX=dir, make oldinstall PREFIX=dir (dir/bin/ccVER, sccv1)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 LD = ld
 CFLAGS = -O

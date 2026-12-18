@@ -7,6 +7,8 @@
 #   make install PREFIX=dir   dir/usr/lib/libp.a
 #   make clean
 
+SHELL = /bin/sh
+
 PLZ = plz
 PFLAGS =
 AS = as

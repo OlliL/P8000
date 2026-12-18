@@ -6,6 +6,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/ctags (751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1
 CAS = cas
 LD = ld

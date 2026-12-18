@@ -8,6 +8,8 @@
 #   make install PREFIX=dir    install more and its link page below dir/bin, more.help below dir/usr/lib (the modes of
 #                              the WEGA root)
 
+SHELL = /bin/sh
+
 CC = ccv1
 CFLAGS = -O -I. -I../../head/oldv7
 CAS = cas

@@ -9,6 +9,8 @@
 #   make                       build ./dqueuer, ./xq and ./nq
 #   make install PREFIX=dir    install dir/etc/dqueuer, dir/usr/bin/xq, dir/usr/bin/nq (4751; lpr a link of nq) and below dir/usr/spool/queuer (config mode 664, logfile mode 640)
 
+SHELL = /bin/sh
+
 CCVQ = ccvq
 CAS = cas
 LD = ld

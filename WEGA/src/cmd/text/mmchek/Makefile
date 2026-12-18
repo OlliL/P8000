@@ -5,6 +5,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/mmchek (751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 CAS = cas
 LD = ld

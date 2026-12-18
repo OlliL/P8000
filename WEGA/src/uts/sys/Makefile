@@ -5,6 +5,8 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and LIB1
 
+SHELL = /bin/sh
+
 SCCVK = sccvk
 CC = scc
 CFLAGS = -O

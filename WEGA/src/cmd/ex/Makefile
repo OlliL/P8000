@@ -17,6 +17,8 @@
 #   make                       ex, ex2.13strings and ex2.13preserve
 #   make install PREFIX=dir    install dir/bin/ex (links edit, vi, view), dir/lib/ex2.13strings, dir/usr/lib/ex2.13preserve
 
+SHELL = /bin/sh
+
 CC = cc
 CCV0 = ccv0
 CCV0A = ccv0a

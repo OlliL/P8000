@@ -8,6 +8,8 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the results
 
+SHELL = /bin/sh
+
 AS = as
 CAS = cas
 CC = cc

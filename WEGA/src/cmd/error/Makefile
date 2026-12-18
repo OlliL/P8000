@@ -7,6 +7,8 @@
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv1p
 CAS = cas
 LD = ld

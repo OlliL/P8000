@@ -9,6 +9,8 @@
 #   make install PREFIX=dir    install below dir/usr/man and dir/usr/lib/whatis
 #   make whatis-new            make whatis.new from the pages here
 
+SHELL = /bin/sh
+
 PREFIX = /
 DIRS = man0 man1 man2 man3 man4 man5 man6 man7 manM
 

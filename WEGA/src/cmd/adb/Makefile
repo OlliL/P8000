@@ -8,6 +8,8 @@
 #   make install PREFIX=dir
 #   make clean
 
+SHELL = /bin/sh
+
 CC = cc
 CAS = cas
 LD = ld

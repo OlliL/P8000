@@ -12,6 +12,8 @@
 #                              751; plzcg2d, plzcg3d, plzcg.errs: 644)
 #   make clean
 
+SHELL = /bin/sh
+
 PLZDRV = plz
 # BSS: the start of the bss, behind the data of the overlays (END.OVL.p)
 BSS = 0xa600

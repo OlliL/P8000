@@ -8,6 +8,8 @@
 # sdoprnt.o: not the members of libc.a; _hexchar for %X) by v1 without -O (ccv1, sccv1; doprnt with the stdio.h of
 # src/head/oldv7), mcrt0.o and smcrt0.o (the start-up code for profiling, cc -p) by as (PLZ/ASM).
 
+SHELL = /bin/sh
+
 CC = ccv1
 SCC = sccv1
 AS = as

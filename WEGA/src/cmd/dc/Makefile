@@ -5,6 +5,8 @@
 #   make install PREFIX=dir
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0
 # the symbol order of the PLZ assembler (the old cas); empty in make shipped
 PLZ = -:a-H

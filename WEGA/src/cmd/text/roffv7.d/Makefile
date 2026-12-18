@@ -5,6 +5,8 @@
 #   make install PREFIX=dir    install dir/usr/bin/nroffv7 and troffv7 (751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccvm
 CAS = cas
 LD = ld

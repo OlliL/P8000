@@ -7,6 +7,8 @@
 #   make install PREFIX=dir    install below dir/usr/bin (mode 751, stripped)
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccv0z
 CAS = cas
 LD = ld

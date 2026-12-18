@@ -7,6 +7,8 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the programs
 
+SHELL = /bin/sh
+
 CC = cc
 CFLAGS = -O
 PREFIX = /

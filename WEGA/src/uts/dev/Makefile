@@ -7,6 +7,8 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and LIB2
 
+SHELL = /bin/sh
+
 AS = as
 CAS = cas
 SCCVK = sccvk
