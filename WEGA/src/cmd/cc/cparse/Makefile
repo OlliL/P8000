@@ -8,6 +8,7 @@
 #
 # The parser cgram1.y is made into cgram1.c by yacc.
 
+SHELL = /bin/sh
 CC = ccv0p
 CAS = cas
 LD = ld

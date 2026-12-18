@@ -11,6 +11,8 @@
 #   OLDH empty): build/shipped-nonseg, build/shipped-seg
 #   make clean
 
+SHELL = /bin/sh
+
 CC = ccvl
 SCC = sccvl
 CAS = cas

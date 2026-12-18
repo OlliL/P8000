@@ -10,6 +10,8 @@
 # and bss to segment 5 and the three tables of the symbol table (stable, itable, ntable) to
 # the segments 7, 8 and 9.
 
+SHELL = /bin/sh
+
 # the compiler nearest to /bin/cas (sccvc, host/OLDCC.md); old/cas, built before sccvc exists, by the shipped scc
 SCC = sccvc
 SCCFLAGS = -O -I../../../head/oldv7
@@ -39,7 +41,7 @@ install: build/cas
 	$(STRIP) $(PREFIX)/bin/cas
 
 oldinstall: old/cas
-	[ -d $(PREFIX)/lib/old ] ||  mkdir $(PREFIX)/lib/old
+	test -d $(PREFIX)/lib/old || ../../mkdirs.sh $(PREFIX)/lib/old
 	cp old/cas $(PREFIX)/lib/old/cas
 
 clean:

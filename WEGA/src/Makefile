@@ -23,17 +23,20 @@ CAS = cas
 PREFIX = /
 FLOPPIES = /floppies
 OLDROOT = /
-OLDPRINTF  = ../../../../lib/oldlibc/printf/s1p.o ../../../../lib/oldlibc/doprnt/s1d.o ../../../../lib/oldlibc/doprnt/s1f.o
+OLDPRINTF  = ../../../../stage1lib.a
 # the same seen from the passes (cmd/cc/PASS/build/X, one level deeper than the driver cmd/cc/build/X)
-OLDPRINTF5 = ../../../../../lib/oldlibc/printf/s1p.o ../../../../../lib/oldlibc/doprnt/s1d.o ../../../../../lib/oldlibc/doprnt/s1f.o
+OLDPRINTF5 = ../../../../../stage1lib.a
 MAKEARGS =
 
 all: stage1 lib stage2 cmds uts
 
-stage1: clean
+lib/stage1lib.a:
 	cd lib/oldlibc/printf ; cp 0_5.c s1p.c ; $(CC) -O -c s1p.c ; rm -f s1p.c
 	cd lib/oldlibc/doprnt ; cp 0_5.s s1d.s ; $(CAS) -u -o s1d.o s1d.s ; rm -f s1d.s
 	cd lib/oldlibc/doprnt ; ar x /lib/libc.a ffltioc.o ; mv ffltioc.o s1f.o
+	ar cr lib/stage1lib.a lib/oldlibc/printf/s1p.o lib/oldlibc/doprnt/s1d.o lib/oldlibc/doprnt/s1f.o
+
+stage1: lib/stage1lib.a
 	cd cmd/cas    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT)
 
 	cd cmd/cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
@@ -77,6 +80,7 @@ floppies:
 	cd cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(FLOPPIES)
 
 clean:
+	rm -f lib/stage1lib.a
 	cd lib ; $(MAKE) clean
 	cd cmd ; $(MAKE) clean
 	cd uts ; $(MAKE) clean

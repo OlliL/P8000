@@ -1,4 +1,8 @@
+
+# the empty line at the beginning of this script is important so WEGA executes it as bourne shell script, not csh - check execvp.c
+#
 # mkdirs.sh DIR ...: the directories with all above them, those that exist stay (the mkdir of WEGA has no -p)
+
 r=0
 for d in $*
 do
