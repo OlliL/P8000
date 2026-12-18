@@ -70,7 +70,7 @@ build/segvl/scodgen: crt0.o FORCE
 # VQCC: stage1 of src/Makefile, before ccv0p exists, builds it by cc (stage2 builds it again by ccv0p)
 VQCC = $(CC)
 build/nonsegvq/codgen: crt0.o FORCE
-	cd build/nonsegvq ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="$(VQCC)" CFLAGS="$(CFLAGS) -DOLD_D65"
+	cd build/nonsegvq ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="$(VQCC)" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D65"
 
 build/segvk/scodgen: crt0.o FORCE
 	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"

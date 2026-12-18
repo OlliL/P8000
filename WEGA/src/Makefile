@@ -42,7 +42,7 @@ stage1: lib/stage1lib.a
 	cd cmd/cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
 	cd cmd/cc/codgen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a' VQCC=cc
 	cd cmd/cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
-	cd cmd/cc     ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF) /lib/libc.a'
+	cd cmd/cc        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF)  /lib/libc.a'
 
 # not everything in lib/ is threadsafe
 lib: FORCE
@@ -52,13 +52,13 @@ stage2:
 	cd cmd/cc/cparse ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
 	cd cmd/cc/codgen ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
 	cd cmd/cc/popt   ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
-	cd cmd/cc     ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
+	cd cmd/cc        ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
 
 	cd cmd/cc/cparse ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
 	cd cmd/cc/codgen ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
 	cd cmd/cc/popt   ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
-	cd cmd/cc     ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
-	cd cmd/sld    ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
+	cd cmd/cc        ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
+	cd cmd/sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
 
 cmds:
 	cd cmd ; $(MAKE) all
@@ -67,17 +67,17 @@ uts:
 	cd uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
 
 install:
-	cd lib ; $(MAKE) install PREFIX=$(PREFIX)
-	cd cmd ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
-	cd etc ; $(MAKE) install PREFIX=$(PREFIX)
-	cd man ; $(MAKE) install PREFIX=$(PREFIX)
+	cd lib  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
+	cd etc  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd man  ; $(MAKE) install PREFIX=$(PREFIX)
 	cd head ; $(MAKE) install PREFIX=$(PREFIX)
-	cd uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
-	cd etc ; $(MAKE) dirs PREFIX=$(PREFIX)
+	cd uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
+	cd etc  ; $(MAKE) dirs PREFIX=$(PREFIX)
 
 floppies:
-	sh mkdirs.sh $(FLOPPIES)
-	cd cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(FLOPPIES)
+	sh mkdirs.sh $(PREFIX)$(FLOPPIES)
+	cd cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(PREFIX)$(FLOPPIES)
 
 clean:
 	rm -f lib/stage1lib.a
