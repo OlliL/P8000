@@ -41,7 +41,7 @@ install: build/cas
 	$(STRIP) $(PREFIX)/bin/cas
 
 oldinstall: old/cas
-	test -d $(PREFIX)/lib/old || ../../mkdirs.sh $(PREFIX)/lib/old
+	sh ../../mkdirs.sh $(PREFIX)/lib/old
 	cp old/cas $(PREFIX)/lib/old/cas
 
 clean:

@@ -23,9 +23,9 @@ CAS = cas
 PREFIX = /
 FLOPPIES = /floppies
 OLDROOT = /
-OLDPRINTF  = ../../../../stage1lib.a
+OLDPRINTF  = ../../../../lib/stage1lib.a
 # the same seen from the passes (cmd/cc/PASS/build/X, one level deeper than the driver cmd/cc/build/X)
-OLDPRINTF5 = ../../../../../stage1lib.a
+OLDPRINTF5 = ../../../../../lib/stage1lib.a
 MAKEARGS =
 
 all: stage1 lib stage2 cmds uts
