@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="419.5pt" height="540pt" viewBox="0 0 419.5 540">
+<!-- Flachtastatur K 801 und Tastenbilder (Bild 4.4-2), nach dem gedruckten Original gezeichnet -->
+<g transform="translate(31 38) scale(0.20455)">
+<rect x="0" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="12" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">ALT</text>
+<rect x="155" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="167" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 1</text>
+<rect x="232.2" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="244.2" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 2</text>
+<rect x="309.4" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="321.4" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 3</text>
+<rect x="386.6" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="398.6" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 4</text>
+<rect x="500" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="512" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 5</text>
+<rect x="577.2" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="589.2" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 6</text>
+<rect x="654.4" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="666.4" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 7</text>
+<rect x="731.6" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="743.6" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 8</text>
+<rect x="845" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="857" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 9</text>
+<rect x="922.2" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="934.2" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 10</text>
+<rect x="999.4" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1011.4" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 11</text>
+<rect x="1076.6" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1088.6" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">PF 12</text>
+<rect x="1184" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1196" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">F 3</text>
+<rect x="1261.2" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1273.2" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">F 4</text>
+<rect x="1338.4" y="0" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1350.4" y="24" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">OFF</text>
+<rect x="1445" y="0" width="307" height="78" rx="8" ry="8" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1460" y="21" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">OFF</text>
+<rect x="1462" y="40" width="24" height="10" rx="1" ry="1" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="1564" y="21" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">CAPS</text>
+<rect x="1566" y="40" width="24" height="10" rx="1" ry="1" fill="#000" stroke="#000" stroke-width="1.5"/>
+<text x="1669" y="21" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">MODE</text>
+<rect x="1671" y="40" width="24" height="10" rx="1" ry="1" fill="#000" stroke="#000" stroke-width="1.5"/>
+<rect x="0" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="12" y="128" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">ESC</text>
+<rect x="77.2" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="89.2" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">!</text>
+<text x="89.2" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">1</text>
+<rect x="154.4" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="166.4" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">&quot;</text>
+<text x="166.4" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">2</text>
+<rect x="231.6" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="243.6" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">@</text>
+<text x="243.6" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">3</text>
+<text x="281.6" y="129" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">§</text>
+<rect x="308.8" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="320.8" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">$</text>
+<text x="320.8" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">4</text>
+<rect x="386" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="398" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">%</text>
+<text x="398" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">5</text>
+<rect x="463.2" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="475.2" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">&amp;</text>
+<text x="475.2" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">6</text>
+<rect x="540.4" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="552.4" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">/</text>
+<text x="552.4" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">7</text>
+<rect x="617.6" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="629.6" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">(</text>
+<text x="629.6" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">8</text>
+<rect x="694.8" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="706.8" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">)</text>
+<text x="706.8" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">9</text>
+<rect x="772" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="784" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">=</text>
+<text x="784" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">0</text>
+<rect x="849.2" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="861.2" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">?</text>
+<text x="861.2" y="148" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">–</text>
+<text x="901.2" y="168" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">ß</text>
+<rect x="926.4" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="938.4" y="129" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">`</text>
+<text x="938.4" y="166" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">´</text>
+<rect x="1003.6" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1048.95,131 L1024.25,131"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1031.85,124.92 L1024.25,131 L1031.85,137.08"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1024.25,123.4 L1024.25,138.6"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1048.95,123.4 L1048.95,138.6"/>
+<rect x="1080.8" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1092.8" y="128" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">DEL</text>
+<rect x="0" y="181" width="115" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M20.65,201 L45.35,201"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M37.75,207.08 L45.35,201 L37.75,194.92"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M45.35,193.4 L45.35,208.6"/>
+<rect x="115" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="127" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">Q</text>
+<rect x="192.2" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="204.2" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">W</text>
+<rect x="269.4" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="281.4" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">E</text>
+<rect x="346.6" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="358.6" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">R</text>
+<rect x="423.8" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="435.8" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">T</text>
+<rect x="501" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="513" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">Z</text>
+<rect x="578.2" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="590.2" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">U</text>
+<rect x="655.4" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="667.4" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">I</text>
+<rect x="732.6" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="744.6" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">O</text>
+<rect x="809.8" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="821.8" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">P</text>
+<rect x="887" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="899" y="206" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">}</text>
+<text x="899" y="243" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">]</text>
+<text x="933" y="208" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">Ü</text>
+<rect x="964.2" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="976.2" y="206" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">*</text>
+<text x="976.2" y="243" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">+</text>
+<rect x="1041.4" y="181" width="116.6" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1086.75,201 L1062.05,201"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1069.65,194.92 L1062.05,201 L1069.65,207.08"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1062.05,193.4 L1062.05,208.6"/>
+<path fill="none" stroke="#000" stroke-width="1.5" d="M30,258 L0,258 L0,335 L30,335"/>
+<path fill="none" stroke="#000" stroke-width="7" d="M30,258 L30,335"/>
+<rect x="30" y="258" width="94" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="42" y="282" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">CAPS</text>
+<text x="42" y="301" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">LOCK</text>
+<rect x="124" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="136" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">A</text>
+<rect x="201.2" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="213.2" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">S</text>
+<rect x="278.4" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="290.4" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">D</text>
+<rect x="355.6" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="367.6" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">F</text>
+<rect x="432.8" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="444.8" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">G</text>
+<rect x="510" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="522" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">H</text>
+<rect x="587.2" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="599.2" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">J</text>
+<rect x="664.4" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="676.4" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">K</text>
+<rect x="741.6" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="753.6" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">L</text>
+<rect x="818.8" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="830.8" y="283" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">|</text>
+<text x="830.8" y="320" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">\</text>
+<text x="862.8" y="285" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">Ö</text>
+<rect x="896" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="908" y="283" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">{</text>
+<text x="908" y="320" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">[</text>
+<text x="942" y="285" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">Ä</text>
+<rect x="973.2" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="985.2" y="283" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">^</text>
+<text x="985.2" y="320" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">#</text>
+<rect x="1050.4" y="258" width="107.6" height="154" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1071.05,298 L1095.75,298 L1095.75,290.4"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1078.65,291.92 L1071.05,298 L1078.65,304.08"/>
+<rect x="0" y="335" width="94" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M18,350.94 L18,383.06"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M24.08,358.55 L18,350.94 L11.92,358.55"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M11.92,375.45 L18,383.06 L24.08,375.45"/>
+<rect x="94" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="106" y="360" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">&gt;</text>
+<text x="106" y="397" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">&lt;</text>
+<rect x="171.2" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="183.2" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">Y</text>
+<rect x="248.4" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="260.4" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">X</text>
+<rect x="325.6" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="337.6" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">C</text>
+<rect x="402.8" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="414.8" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">V</text>
+<rect x="480" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="492" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">B</text>
+<rect x="557.2" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="569.2" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">N</text>
+<rect x="634.4" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="646.4" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">M</text>
+<rect x="711.6" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="723.6" y="360" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">;</text>
+<text x="723.6" y="397" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">,</text>
+<rect x="788.8" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="800.8" y="360" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">:</text>
+<text x="800.8" y="397" font-family="Liberation Sans" font-weight="bold" font-size="18" text-anchor="start" fill="#000">.</text>
+<rect x="866" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="878" y="379" font-family="Liberation Sans" font-weight="bold" font-size="22" text-anchor="start" fill="#000">–</text>
+<text x="880" y="395" font-family="Liberation Sans" font-weight="bold" font-size="22" text-anchor="start" fill="#000">-</text>
+<rect x="943.2" y="335" width="107.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M961.2,350.94 L961.2,383.06"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M967.28,358.55 L961.2,350.94 L955.12,358.55"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M955.12,375.45 L961.2,383.06 L967.28,375.45"/>
+<rect x="190" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="202" y="436" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">CTRL</text>
+<rect x="267.2" y="412" width="620" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<rect x="887.2" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="899.2" y="436" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">CTRL</text>
+<rect x="1261.2" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1273.2" y="128" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">CLEAR</text>
+<rect x="1261.2" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1298.08,218.35 L1278.32,196.12"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1287.93,197.65 L1278.32,196.12 L1278.93,205.83"/>
+<rect x="1184" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1196" y="128" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">F1</text>
+<rect x="1338.4" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1350.4" y="128" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">F2</text>
+<rect x="1184" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1196" y="205" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">DEL</text>
+<text x="1196" y="224" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">LINE</text>
+<rect x="1338.4" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1350.4" y="205" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">INS</text>
+<text x="1350.4" y="224" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">LINE</text>
+<rect x="1261.2" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1283.2,379.35 L1283.2,354.65"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1289.28,362.25 L1283.2,354.65 L1277.12,362.25"/>
+<rect x="1184" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1226.35,434 L1201.65,434"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1209.25,427.92 L1201.65,434 L1209.25,440.08"/>
+<rect x="1261.2" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1283.2,431.65 L1283.2,456.35"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1277.12,448.75 L1283.2,456.35 L1289.28,448.75"/>
+<rect x="1338.4" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1373.05,434 L1397.75,434"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M1390.15,440.08 L1397.75,434 L1390.15,427.92"/>
+<rect x="1445" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1457" y="128" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">CE</text>
+<rect x="1522.2" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1534.2" y="130" font-family="Liberation Sans" font-weight="bold" font-size="20" text-anchor="start" fill="#000">÷</text>
+<rect x="1599.4" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1611.4" y="130" font-family="Liberation Sans" font-weight="bold" font-size="20" text-anchor="start" fill="#000">·</text>
+<rect x="1676.6" y="104" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1688.6" y="130" font-family="Liberation Sans" font-weight="bold" font-size="20" text-anchor="start" fill="#000">–</text>
+<rect x="1445" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1457" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">7</text>
+<rect x="1522.2" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1534.2" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">8</text>
+<rect x="1599.4" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1611.4" y="207" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">9</text>
+<rect x="1676.6" y="181" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1688.6" y="207" font-family="Liberation Sans" font-weight="bold" font-size="20" text-anchor="start" fill="#000">+</text>
+<rect x="1445" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1457" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">4</text>
+<rect x="1522.2" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1534.2" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">5</text>
+<rect x="1599.4" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1611.4" y="284" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">6</text>
+<rect x="1676.6" y="258" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1688.6" y="284" font-family="Liberation Sans" font-weight="bold" font-size="20" text-anchor="start" fill="#000">=</text>
+<rect x="1445" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1457" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">1</text>
+<rect x="1522.2" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1534.2" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">2</text>
+<rect x="1599.4" y="335" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1611.4" y="361" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">3</text>
+<rect x="1445" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1457" y="438" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">0</text>
+<rect x="1522.2" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1534.2" y="438" font-family="Liberation Sans" font-weight="bold" font-size="23" text-anchor="start" fill="#000">00</text>
+<rect x="1599.4" y="412" width="77.2" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1611.4" y="438" font-family="Liberation Sans" font-weight="bold" font-size="20" text-anchor="start" fill="#000">,</text>
+<rect x="1676.6" y="335" width="77.2" height="154" rx="5" ry="5" fill="none" stroke="#000" stroke-width="7"/>
+<text x="1690.6" y="355" font-family="Liberation Sans" font-size="14" text-anchor="start" fill="#000">E</text>
+<text x="1690.6" y="368" font-family="Liberation Sans" font-size="14" text-anchor="start" fill="#000">N</text>
+<text x="1690.6" y="381" font-family="Liberation Sans" font-size="14" text-anchor="start" fill="#000">T</text>
+<text x="1690.6" y="394" font-family="Liberation Sans" font-size="14" text-anchor="start" fill="#000">E</text>
+<text x="1690.6" y="407" font-family="Liberation Sans" font-size="14" text-anchor="start" fill="#000">R</text>
+</g>
+<g transform="translate(36.1 196.35) scale(0.18)">
+<rect x="0" y="0" width="100" height="160" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M20.65,40 L45.35,40 L45.35,32.4"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M28.25,33.92 L20.65,40 L28.25,46.08"/>
+</g>
+<g transform="translate(36.1 232.62) scale(0.18)">
+<rect x="0" y="0" width="115" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M42.35,18 L17.65,18"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M25.25,11.92 L17.65,18 L25.25,24.08"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M17.65,10.4 L17.65,25.6"/>
+</g>
+<g transform="translate(36.1 250.72) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M20,40.35 L20,15.65"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M26.08,23.25 L20,15.65 L13.92,23.25"/>
+</g>
+<g transform="translate(36.1 268.82) scale(0.18)">
+<rect x="0" y="0" width="115" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M20.65,20 L45.35,20"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M37.75,26.08 L45.35,20 L37.75,13.92"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M45.35,12.4 L45.35,27.6"/>
+</g>
+<g transform="translate(36.1 286.92) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M42.35,20 L17.65,20"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M25.25,13.92 L17.65,20 L25.25,26.08"/>
+</g>
+<g transform="translate(36.1 305.02) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M33.88,36.35 L14.12,14.12"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M23.73,15.65 L14.12,14.12 L14.73,23.83"/>
+</g>
+<g transform="translate(36.1 323.12) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M35.65,20 L60.35,20"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M52.75,26.08 L60.35,20 L52.75,13.92"/>
+</g>
+<g transform="translate(36.1 341.22) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">ESC</text>
+</g>
+<g transform="translate(36.1 359.32) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M20,15.65 L20,40.35"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M13.92,32.75 L20,40.35 L26.08,32.75"/>
+</g>
+<g transform="translate(36.1 377.42) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">OFF</text>
+</g>
+<g transform="translate(36.1 395.52) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M44.35,25 L19.65,25"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M27.25,18.92 L19.65,25 L27.25,31.08"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M19.65,17.4 L19.65,32.6"/>
+<path fill="none" stroke="#000" stroke-width="2.6" d="M44.35,17.4 L44.35,32.6"/>
+</g>
+<g transform="translate(36.1 413.62) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">ALT</text>
+</g>
+<g transform="translate(36.1 431.72) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">CLEAR</text>
+</g>
+<g transform="translate(36.1 449.82) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">INS</text>
+<text x="9" y="39" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">LINE</text>
+</g>
+<g transform="translate(36.1 467.92) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">DEL</text>
+</g>
+<g transform="translate(264.1 196.42) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">PF 1</text>
+</g>
+<g transform="translate(264.1 214.52) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">PF 2</text>
+</g>
+<g transform="translate(264.1 232.62) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="10" y="26" font-family="Liberation Sans" font-weight="bold" font-size="24" text-anchor="start" fill="#000">00</text>
+</g>
+<g transform="translate(264.1 250.72) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="12" y="34" font-family="Liberation Sans" font-weight="bold" font-size="24" text-anchor="start" fill="#000">,</text>
+</g>
+<g transform="translate(264.1 268.82) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">CE</text>
+</g>
+<g transform="translate(264.1 286.85) scale(0.18)">
+<rect x="0" y="0" width="77" height="160" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="10" y="20" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">E</text>
+<text x="10" y="36" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">N</text>
+<text x="10" y="52" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">T</text>
+<text x="10" y="68" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">E</text>
+<text x="10" y="84" font-family="Liberation Sans" font-size="16" text-anchor="start" fill="#000">R</text>
+</g>
+<g transform="translate(264.1 323.12) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">PF 7</text>
+</g>
+<g transform="translate(264.1 341.22) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">PF 8</text>
+</g>
+<g transform="translate(264.1 359.32) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">PF 9</text>
+</g>
+<g transform="translate(264.1 377.42) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">PF 12</text>
+</g>
+<g transform="translate(264.1 395.52) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">DEL</text>
+<text x="9" y="39" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">LINE</text>
+</g>
+<g transform="translate(264.1 413.62) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">F1</text>
+</g>
+<g transform="translate(264.1 431.72) scale(0.18)">
+<rect x="0" y="0" width="77" height="77" rx="5" ry="5" fill="none" stroke="#000" stroke-width="5"/>
+<text x="9" y="21" font-family="Liberation Sans" font-weight="bold" font-size="17" text-anchor="start" fill="#000">PF 10</text>
+</g>
+</svg>

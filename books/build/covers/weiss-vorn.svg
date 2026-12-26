@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="148mm" height="210mm" viewBox="-2.5 0 148 210">
+<!-- Koordinaten: mm im gedruckten Original (143 x 210 mm) -->
+<image x="112.3" y="11.8" width="19.9" height="20.2" xlink:href="logos/eaw-hellblau.svg"/>
+<path d="M5,34.95H138.6" stroke="#3c86d2" stroke-width="0.5"/>
+<path d="M5,62.35H138.6" stroke="#3c86d2" stroke-width="0.5"/>
+<text transform="translate(131.4 49.3) scale(0.930 1)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="end">{{titel1}}</text>
+<text transform="translate(131.4 56.0) scale(0.930 1)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="end">{{titel2}}</text>
+<rect x="10.7" y="70.7" width="121" height="122.1" rx="4.2" fill="none" stroke="#3c86d2" stroke-width="3.2"/>
+<image x="25.5" y="148.75" width="89.62" height="13.55" xlink:href="logos/eaw-electronic-leicht.svg"/>
+<text transform="translate(114.9 178.4) scale(0.925 1)" font-family="Liberation Sans" font-weight="bold" font-size="8.6" text-anchor="end">{{geraet}}</text>
+</svg>

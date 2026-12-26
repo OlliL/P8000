@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="148mm" height="210mm" viewBox="-0.6 0 144.27 204.7">
+<!-- Koordinaten: mm im gedruckten Original (143 x 205 mm) -->
+<defs><linearGradient id="blau" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.000" stop-color="#dae5f6"/>
+<stop offset="0.112" stop-color="#d4e0f4"/>
+<stop offset="0.210" stop-color="#d1dff8"/>
+<stop offset="0.313" stop-color="#c4d5f7"/>
+<stop offset="0.410" stop-color="#b0c5f3"/>
+<stop offset="0.459" stop-color="#a2b9ee"/>
+<stop offset="0.508" stop-color="#9ab3ea"/>
+<stop offset="0.606" stop-color="#85a1e4"/>
+<stop offset="0.757" stop-color="#7b98e0"/>
+<stop offset="1.000" stop-color="#7693de"/>
+</linearGradient></defs>
+<rect x="-0.6" y="0" width="144.27" height="204.7" fill="url(#blau)"/>
+<image x="24.7" y="9.5" width="13.7" height="13.91" xlink:href="logos/eaw.svg"/>
+<image x="78.7" y="13.3" width="48.6" height="3.6" xlink:href="logos/heim-electric.svg"/>
+<path d="M-2.5,44.6H144" stroke="#000" stroke-width=".55"/>
+<path d="M-2.5,68.3H144" stroke="#000" stroke-width=".55"/>
+<text transform="translate(25.2 28.1) scale(1.032 1)" font-family="Liberation Sans" font-weight="bold" font-size="3.45">KOMBINAT VEB</text>
+<text transform="translate(25.2 31.75) scale(0.988 1)" font-family="Liberation Sans" font-weight="bold" font-size="3.45">ELEKTRO-APPARATE-WERKE</text>
+<text transform="translate(25.2 35.35) scale(1.005 1)" font-family="Liberation Sans" font-weight="bold" font-size="3.45">BERLIN-TREPTOW</text>
+<text transform="translate(25.2 38.8) scale(1.020 1)" font-family="Liberation Sans" font-weight="bold" font-size="3.45">»FRIEDRICH EBERT«</text>
+<text transform="translate(78.8 19.75) scale(0.991 1)" font-family="Liberation Sans" font-size="2.35">EXPORT-IMPORT</text>
+<text transform="translate(78.8 22.6) scale(1.025 1)" font-family="Liberation Sans" font-size="2.62">Volkseigener Außenhandelsbetrieb</text>
+<text transform="translate(78.8 25.4) scale(1.027 1)" font-family="Liberation Sans" font-size="2.62">der Deutschen Demokratischen Republik</text>
+<text transform="translate(78.8 29.4) scale(1.001 1)" font-family="Liberation Sans" font-size="2.25">EAW-Automatisierungstechnik Export-Import</text>
+<text transform="translate(78.8 32.8) scale(1.032 1)" font-family="Liberation Sans" font-size="2.62">Storkower Straße 97</text>
+<text transform="translate(78.8 35.55) scale(0.986 1)" font-family="Liberation Sans" font-size="2.55">Berlin, DDR - 1055</text>
+<text transform="translate(78.8 38.35) scale(1.017 1)" font-family="Liberation Sans" font-size="2.62">Telefon 432010 · Telex 114158 heel dd</text>
+<text transform="translate(25.1 48.4) scale(1.012 1)" font-family="Liberation Sans" font-weight="bold" font-size="2.75">VEB ELEKTRO-APPARATE-WERKE BERLIN-TREPTOW</text>
+<text transform="translate(25.1 51.1) scale(1.000 1)" font-family="Liberation Sans" font-weight="bold" font-size="2.75">»FRIEDRICH EBERT«</text>
+<text transform="translate(25.1 53.95) scale(1.062 1)" font-family="Liberation Sans" font-size="2.75">Stammbetrieb des Kombinates EAW</text>
+<text transform="translate(25.1 56.8) scale(1.050 1)" font-family="Liberation Sans" font-size="2.75">DDR – 1193 Berlin, Hoffmannstraße 15–26</text>
+<text transform="translate(25.1 59.6) scale(1.065 1)" font-family="Liberation Sans" font-size="2.75">Fernruf: 2760</text>
+<text transform="translate(25.1 62.5) scale(1.032 1)" font-family="Liberation Sans" font-size="2.75">Fernschreiber: 0112263 eapparate bln</text>
+<text transform="translate(25.1 65.3) scale(1.067 1)" font-family="Liberation Sans" font-size="2.75">Drahtwort: eapparate bln</text>
+<text transform="translate(34.0 153.2) scale(1.069 1)" font-family="Liberation Sans" font-size="2.75">Die Angaben über technische Daten entsprechen</text>
+<text transform="translate(34.0 156.05) scale(1.065 1)" font-family="Liberation Sans" font-size="2.75">dem bei Redaktionsschluß vorliegenden Stand.</text>
+<text transform="translate(34.0 158.9) scale(1.065 1)" font-family="Liberation Sans" font-size="2.75">Änderungen im Sinne der technischen</text>
+<text transform="translate(34.0 161.8) scale(1.065 1)" font-family="Liberation Sans" font-size="2.75">Weiterentwicklung behalten wir uns vor.</text>
+</svg>

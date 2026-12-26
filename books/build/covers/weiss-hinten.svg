@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="148mm" height="210mm" viewBox="-2.5 0 148 210">
+<!-- Koordinaten: mm im gedruckten Original (143 x 210 mm) -->
+<image x="4.8" y="14.1" width="10.4" height="10.56" xlink:href="logos/eaw.svg"/>
+<image x="96.3" y="15.3" width="29.8" height="2.2" xlink:href="logos/heim-electric.svg"/>
+<path d="M-2.5,35.35H131" stroke="#000" stroke-width="0.5"/>
+<path d="M-2.5,62.65H131" stroke="#000" stroke-width="0.5"/>
+<text transform="translate(96.3 13) scale(1.006 1)" font-family="Liberation Sans" font-weight="bold" font-size="1.75">Exporteur:</text>
+<text transform="translate(96.3 19.1) scale(0.885 1)" font-family="Liberation Sans" font-size="1.75">EXPORT-IMPORT</text>
+<text transform="translate(96.3 20.9) scale(0.921 1)" font-family="Liberation Sans" font-size="1.75">Volkseigener Außenhandelsbetrieb</text>
+<text transform="translate(96.3 22.5) scale(0.921 1)" font-family="Liberation Sans" font-size="1.75">der Deutschen Demokratischen Republik</text>
+<text transform="translate(96.3 24.6) scale(0.962 1)" font-family="Liberation Sans" font-size="1.5">RFT-Unterhaltungselektronik Export-Import</text>
+<text transform="translate(96.3 27.5) scale(0.936 1)" font-family="Liberation Sans" font-size="1.75">DDR-1026 Berlin, Alexanderplatz 6</text>
+<text transform="translate(96.3 29.2) scale(0.942 1)" font-family="Liberation Sans" font-size="1.75">Haus der Elektroindustrie</text>
+<text transform="translate(96.3 31.0) scale(0.961 1)" font-family="Liberation Sans" font-size="1.75">Telefon 2180 · Telex 011-4557</text>
+<text transform="translate(17.5 23.7) scale(1.191 1)" font-family="Liberation Sans" font-weight="bold" font-size="3.0">KOMBINAT VEB</text>
+<text transform="translate(5 27.2) scale(1.166 1)" font-family="Liberation Sans" font-weight="bold" font-size="3.0">ELEKTRO-APPARATE-WERKE</text>
+<text transform="translate(5 30.2) scale(1.160 1)" font-family="Liberation Sans" font-weight="bold" font-size="3.0">BERLIN-TREPTOW</text>
+<text transform="translate(5 33.2) scale(1.106 1)" font-family="Liberation Sans" font-weight="bold" font-size="2.8">„FRIEDRICH EBERT“</text>
+<text transform="translate(4.7 41.5) scale(0.801 1)" font-family="Liberation Sans" font-weight="bold" font-size="2.45">VEB ELEKTRO-APPARATE-WERKE BERLIN-TREPTOW</text>
+<text transform="translate(4.7 44.0) scale(0.811 1)" font-family="Liberation Sans" font-weight="bold" font-size="2.45">„FRIEDRICH EBERT“</text>
+<text transform="translate(4.7 47.5) scale(0.910 1)" font-family="Liberation Sans" font-size="2.35">Stammbetrieb des Kombinates EAW</text>
+<text transform="translate(4.7 50.4) scale(0.952 1)" font-family="Liberation Sans" font-size="2.35">DDR - 1193 Berlin, Hoffmannstraße 15–26</text>
+<text transform="translate(4.7 53.3) scale(0.976 1)" font-family="Liberation Sans" font-size="2.35">Fernruf: 27 60</text>
+<text transform="translate(4.7 56.1) scale(0.943 1)" font-family="Liberation Sans" font-size="2.35">Fernschreiber: 011 2263 eapparate bln</text>
+<text transform="translate(4.7 59.0) scale(0.974 1)" font-family="Liberation Sans" font-size="2.35">Drahtwort: eapparate bln</text>
+<text transform="translate(6.8 174.1) scale(1.026 1)" font-family="Liberation Sans" font-size="2.5">Die Angaben über technische Daten entsprechen dem bei Redaktionsschluß</text>
+<text transform="translate(6.8 177.3) scale(1.036 1)" font-family="Liberation Sans" font-size="2.5">vorliegenden Stand. Änderungen im Sinne der technischen Weiterentwicklung</text>
+<text transform="translate(6.8 180.4) scale(1.058 1)" font-family="Liberation Sans" font-size="2.5">behalten wir uns vor.</text>
+<text transform="translate(6.8 186.8) scale(1.080 1)" font-family="Liberation Sans" font-size="2.5">{{druck}}</text>
+</svg>

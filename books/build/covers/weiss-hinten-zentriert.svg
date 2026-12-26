@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="148mm" height="210mm" viewBox="0 0 148 210">
+<!-- Koordinaten: mm; Anordnung wie in der alten Abschrift -->
+<image x="66.95" y="10.2" width="14" height="14.21" xlink:href="logos/eaw.svg"/>
+<text transform="translate(63.16 31.29) scale(1.050 1)" font-family="Liberation Sans" font-size="3.17">Kombinat VEB</text>
+<text transform="translate(35.97 36.65) scale(1.050 1)" font-family="Liberation Sans" font-weight="bold" font-size="4.94">ELEKTRO-APPARATE-WERKE</text>
+<text transform="translate(41.58 40.68) scale(1.050 1)" font-family="Liberation Sans" font-size="3.17">BERLIN-TREPTOW &gt;FRIEDRICH EBERT&lt;</text>
+<text transform="translate(43.33 44.34) scale(1.050 1)" font-family="Liberation Sans" font-size="3.17">Hoffmannstraße 15-26, Berlin, DDR-1193</text>
+<text transform="translate(52.59 48.01) scale(1.050 1)" font-family="Liberation Sans" font-size="3.17">011 2263 eaw 011 2264 eaw</text>
+<text transform="translate(16.2 175.68) scale(1.050 1)" font-family="Liberation Sans" font-size="2.82">Die Angaben über technische Daten entsprechen dem bei Redaktionsschluß</text>
+<text transform="translate(16.2 178.96) scale(1.050 1)" font-family="Liberation Sans" font-size="2.82">vorliegenden Stand. Änderungen im Sinne der technischen Weiterentwicklung</text>
+<text transform="translate(16.2 182.25) scale(1.050 1)" font-family="Liberation Sans" font-size="2.82">behalten wir uns vor.</text>
+<text transform="translate(16.2 188.81) scale(1.050 1)" font-family="Liberation Sans" font-size="2.82">{{druck}}</text>
+</svg>

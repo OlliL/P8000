@@ -1,0 +1,34 @@
+# Aus den Scans der Ausgabe 5/87 gelesen. Dem Scan fehlen die Seiten 70 und 71;
+# sie stammen aus der Ausgabe 12/86, deren uebrige Seiten ab S. 3 satzgleich sind.
+# Offensichtliche Druckfehler des Originals sind berichtigt; gedrucktes ¤ steht hier als $.
+titel   = "OS/M-Software: Systemhandbuch"
+ausgabe = "1987_05"
+version = "2.0 (2026-12-26)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "OS_M_Systemhandbuch.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "weiss-vorn.svg"
+hinten = "weiss-hinten-zentriert.svg"
+titel1 = "OS/M-Software"
+titel2 = "Systemhandbuch"
+druck  = ""
+geraet = "P8000"
+
+[unterstrichen]
+26 = "27:48-48 34:51-51"
+42 = "10:6-14 19:6-14 25:6-14 32:6-14"
+54 = "30:58-58 45:60-60"
+73 = "8:6-20 15:6-21 21:6-17 27:6-18 33:6-18 39:6-35 49:6-22 54:6-22"
+74 = "5:6-20 12:6-20 28:6-34 36:6-30"
+76 = "5:6-26 15:6-20 23:6-18 40:6-19 51:6-24"
+77 = "17:6-35 27:6-20 40:6-13 40:15-26 55:6-27"
+78 = "19:6-18 35:6-20 48:6-29 58:6-28"
+79 = "9:6-24 19:6-41 27:6-27 39:6-29 49:6-28"
+80 = "5:6-35 14:6-29 30:6-22 56:6-23"
+81 = "18:6-26 37:6-35"
+82 = "45:6-23"
+83 = "19:6-19 32:6-22 51:6-21"
+84 = "11:8-27"

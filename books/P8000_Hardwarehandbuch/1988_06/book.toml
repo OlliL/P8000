@@ -1,0 +1,118 @@
+titel   = "P8000-Hardwarehandbuch"
+ausgabe = "1988_06"
+version = "1.4 (2026-12-26)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+pdf     = "P8000_Hardwarehandbuch.pdf"
+
+[umschlag]
+vorne = "hardwarehandbuch-vorn.svg"
+
+[[bild]]
+seite = 8
+datei = "img/bild1.2-1.svg"
+x = 10.62      # mm von links
+y = 35.63      # mm von oben
+
+[[bild]]
+seite = 53
+datei = "img/bild3.1-1.svg"
+x = 10.62      # mm von links
+y = 78.60      # mm von oben
+breite = 127   # mm
+
+[[bild]]
+seite = 60
+datei = "img/bild3.3-1.svg"
+x = 17.29      # mm von links
+y = 12.70      # mm von oben
+
+[[bild]]
+seite = 83
+datei = "img/bild3.3-1.svg"
+x = 17.29      # mm von links
+y = 12.70      # mm von oben
+
+[[bild]]
+seite = 110
+datei = "img/bild3.6-1.svg"
+x = 12.70      # mm von links
+y = 11.29      # mm von oben
+
+[[bild]]
+seite = 137
+datei = "img/bild3.6-1.svg"
+x = 12.70      # mm von links
+y = 11.29      # mm von oben
+
+[[bild]]
+seite = 181
+datei = "img/bild4.1-1.svg"
+x = 15.88      # mm von links
+y = 23.99      # mm von oben
+
+[[bild]]
+seite = 184
+datei = "img/bild4.1-2.svg"
+x = 12.70      # mm von links
+y = 17.64      # mm von oben
+
+[[bild]]
+seite = 186
+datei = "img/bild4.2-1.svg"
+x = 10.62      # mm von links
+y = 87.84      # mm von oben
+
+[[bild]]
+seite = 211
+datei = "img/bild4.4-1.svg"
+x = 0.00      # mm von links
+y = 0.00      # mm von oben
+
+[[bild]]
+seite = 212
+datei = "img/bild4.4-2.svg"
+x = 0.00      # mm von links
+y = 0.00      # mm von oben
+
+[[bild]]
+seite = 214
+datei = "img/seite214.svg"
+x = 11.29      # mm von links
+y = 16.93      # mm von oben
+
+[[bild]]
+seite = 216
+datei = "img/seite216.svg"
+x = 13.41      # mm von links
+y = 16.93      # mm von oben
+
+[[bild]]
+seite = 218
+datei = "img/seite218.svg"
+x = 10.58      # mm von links
+y = 19.05      # mm von oben
+
+[[bild]]
+seite = 223
+datei = "img/bild5.1-1.svg"
+x = 9.60      # mm von links
+y = 10.58      # mm von oben
+
+[[bild]]
+seite = 226
+datei = "img/bild5.3-1.svg"
+x = 17.29      # mm von links
+y = 11.64      # mm von oben
+
+[[bild]]
+seite = 233
+datei = "img/bild6.1-1.svg"
+x = 10.62      # mm von links
+y = 68.09      # mm von oben
+
+[[bild]]
+seite = 259
+datei = "img/anlage-c.svg"
+x = 0.00      # mm von links
+y = 0.00      # mm von oben

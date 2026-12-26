@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92.92mm" height="25.99mm" viewBox="221 333 2195 614">
+<!-- Schriftzug WEGA, nach dem Original konstruiert, Originalgroesse -->
+<path fill-rule="evenodd" d="M221,344H392L573,781L476,944Z"/>
+<path fill-rule="evenodd" d="M621,333L708,555L785,346H958L700,946L518,502Z"/>
+<path fill-rule="evenodd" d="M978,346H1355V483H978Z"/>
+<path fill-rule="evenodd" d="M978,564H1353V709H1149V784H1353V929H978Z"/>
+<path fill-rule="evenodd" d="M1837,340H1680A303.5,303.5 0 0 0 1680,947A303.5,303.5 0 0 0 1837,903V738A160,160 0 0 1 1708,803A160,160 0 0 1 1708,483H1837Z"/>
+<path fill-rule="evenodd" d="M1672,566H1837V705H1672Z"/>
+<path fill-rule="evenodd" d="M2044,338H2224L2416,931H1851L1970,566H2121ZM2128,589L2069,787H2199Z"/>
+</svg>

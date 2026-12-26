@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="273.8pt" height="237.72pt" viewBox="0 0 273.8 237.72">
+<text transform="matrix(0.8 0 -0.21 1 11.04 12.31)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Prozedurnamen-Tabelle</text>
+<text transform="matrix(0.8 0 -0.21 1 11.04 18.57)" font-family="Liberation Sans" font-size="5.73" fill="#000000">PNT</text>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 10.61,90.84 L 10.61,23.35 L 64.1,23.35 L 64.1,94.88"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 10.61,55.82 L 64.1,55.82"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 10.61,82.35 L 64.1,82.35"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 10.61,90.84 C 21.31,99.44 29.87,99.44 37.36,92.75 C 44.84,85.11 53.4,85.11 64.1,94.66"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 10.61,99.12 C 21.31,107.72 29.87,107.72 37.36,101.03 C 44.84,93.39 53.4,93.39 64.1,102.94"/>
+<path fill="#000000"  d="M 10.27,91.78 L 10.95,91.78 L 10.95,92.46 L 10.27,92.46 Z"/>
+<path fill="#000000"  d="M 10.27,93.62 L 10.95,93.62 L 10.95,94.3 L 10.27,94.3 Z"/>
+<path fill="#000000"  d="M 10.27,95.46 L 10.95,95.46 L 10.95,96.14 L 10.27,96.14 Z"/>
+<path fill="#000000"  d="M 10.27,97.3 L 10.95,97.3 L 10.95,97.97 L 10.27,97.97 Z"/>
+<path fill="#000000"  d="M 63.76,95.81 L 64.44,95.81 L 64.44,96.49 L 63.76,96.49 Z"/>
+<path fill="#000000"  d="M 63.76,97.72 L 64.44,97.72 L 64.44,98.4 L 63.76,98.4 Z"/>
+<path fill="#000000"  d="M 63.76,99.63 L 64.44,99.63 L 64.44,100.31 L 63.76,100.31 Z"/>
+<path fill="#000000"  d="M 63.76,101.54 L 64.44,101.54 L 64.44,102.22 L 63.76,102.22 Z"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 10.61,99.12 L 10.61,119.07 L 64.1,119.07 L 64.1,103.15"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 10.61,108.25 L 64.1,108.25"/>
+<text transform="matrix(0.8 0 -0.21 1 17.4 29.71)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'S'</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 35.74)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'T'</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 41.77)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'O'</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 47.8)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'R'</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 53.83)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'E' + 80H</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 61.98)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'L'</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 68.05)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'O'</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 74.12)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'A'</text>
+<text transform="matrix(0.8 0 -0.21 1 17.4 80.19)" font-family="Liberation Sans" font-size="5.73" fill="#000000">'D' + 80H</text>
+<text transform="matrix(0.8 0 -0.21 1 19.53 115.68)" font-family="Liberation Sans" font-size="5.73" fill="#000000">FF</text>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 66.65,23.98 C 68.77,24.83 68.98,26.11 68.98,27.8 L 68.98,36.29 C 68.98,37.99 70.04,39.05 71.53,39.69 C 70.04,40.33 68.98,41.39 68.98,43.09 L 68.98,50.94 C 68.98,52.64 68.77,53.91 66.65,54.76"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 66.65,56.88 C 68.77,57.73 68.98,59.01 68.98,60.7 L 68.98,68.77 C 68.98,70.47 70.04,71.53 71.53,72.16 C 70.04,72.8 68.98,73.86 68.98,75.56 L 68.98,77.68 C 68.98,79.38 68.77,80.66 66.65,81.5"/>
+<text transform="matrix(0.8 0 -0.21 1 74.29 41.81)" font-family="Liberation Sans" font-size="5.73" fill="#000000">1. Prozedurname</text>
+<text transform="matrix(0.8 0 -0.21 1 74.29 48.07)" font-family="Liberation Sans" font-size="5.73" fill="#000000">(beim letzten</text>
+<text transform="matrix(0.8 0 -0.21 1 74.29 54.34)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Buchstaben muß</text>
+<text transform="matrix(0.8 0 -0.21 1 74.29 60.6)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Bit 7 gesetzt sein)</text>
+<text transform="matrix(0.8 0 -0.21 1 73.86 74.29)" font-family="Liberation Sans" font-size="5.73" fill="#000000">2. Prozedurname</text>
+<text transform="matrix(0.8 0 -0.21 1 73.65 115.68)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Ende der Tabelle</text>
+<text transform="matrix(0.8 0 -0.21 1 160.04 12.31)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Prozedurpointer-Tabelle</text>
+<text transform="matrix(0.8 0 -0.21 1 160.04 18.57)" font-family="Liberation Sans" font-size="5.73" fill="#000000">PPT</text>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.82,69.41 L 159.82,23.77 L 212.89,23.77 L 212.89,73.23"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" stroke-dasharray="5.52,1.91" d="M 159.82,34.38 L 212.89,34.38"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.82,44.78 L 212.89,44.78"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" stroke-dasharray="5.52,1.91" d="M 159.82,55.18 L 212.89,55.18"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.82,65.59 L 212.89,65.59"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 159.82,69.41 C 170.44,78 178.93,78 186.36,71.32 C 193.78,63.67 202.27,63.67 212.89,73.23"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 159.82,78.53 C 170.44,87.13 178.93,87.13 186.36,80.44 C 193.78,72.8 202.27,72.8 212.89,82.35"/>
+<path fill="#000000"  d="M 159.48,70.34 L 160.16,70.34 L 160.16,71.02 L 159.48,71.02 Z"/>
+<path fill="#000000"  d="M 159.48,72.46 L 160.16,72.46 L 160.16,73.14 L 159.48,73.14 Z"/>
+<path fill="#000000"  d="M 159.48,74.58 L 160.16,74.58 L 160.16,75.26 L 159.48,75.26 Z"/>
+<path fill="#000000"  d="M 159.48,76.71 L 160.16,76.71 L 160.16,77.39 L 159.48,77.39 Z"/>
+<path fill="#000000"  d="M 212.55,74.16 L 213.23,74.16 L 213.23,74.84 L 212.55,74.84 Z"/>
+<path fill="#000000"  d="M 212.55,76.35 L 213.23,76.35 L 213.23,77.03 L 212.55,77.03 Z"/>
+<path fill="#000000"  d="M 212.55,78.55 L 213.23,78.55 L 213.23,79.23 L 212.55,79.23 Z"/>
+<path fill="#000000"  d="M 212.55,80.74 L 213.23,80.74 L 213.23,81.42 L 212.55,81.42 Z"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.82,78.53 L 159.82,97.63 L 212.89,97.63 L 212.89,82.35"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 215.43,24.41 C 217.56,25.26 217.77,26.53 217.77,28.23 L 217.77,31.2 C 217.77,32.9 218.83,33.96 220.32,34.6 C 218.83,35.23 217.77,36.29 217.77,37.99 L 217.77,40.12 C 217.77,41.81 217.56,43.09 215.43,43.94"/>
+<text transform="matrix(0.8 0 -0.21 1 223.29 30.56)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Zeiger auf</text>
+<text transform="matrix(0.8 0 -0.21 1 223.29 36.83)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Prozedur-</text>
+<text transform="matrix(0.8 0 -0.21 1 223.29 43.09)" font-family="Liberation Sans" font-size="5.73" fill="#000000">deskriptoren</text>
+<text transform="matrix(0.8 0 -0.21 1 223.29 49.35)" font-family="Liberation Sans" font-size="5.73" fill="#000000">(Zuordnung</text>
+<text transform="matrix(0.8 0 -0.21 1 223.29 55.61)" font-family="Liberation Sans" font-size="5.73" fill="#000000">durch</text>
+<text transform="matrix(0.8 0 -0.21 1 223.29 61.87)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Reihenfolge)</text>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 252.58,34.81 L 265.52,34.81 L 265.52,141.57"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 265.52,141.57 L 222.01,141.57"/>
+<path fill="#000000"  d="M 218.19,141.57 L 222.01,140.4 L 222.01,142.74 Z"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,139.24 L 212.89,139.24 L 212.89,233.9 L 159.4,233.9 Z"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" stroke-dasharray="5.52,1.91" d="M 159.4,149.64 L 212.89,149.64"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,159.82 L 212.89,159.82"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,170.44 L 212.89,170.44"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,181.05 L 212.89,181.05"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,223.07 L 212.89,223.07"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,191.03 L 212.89,191.03"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,192.51 L 212.89,192.51"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 159.4,202.91 L 170.22,202.91 L 170.22,192.51"/>
+<text transform="matrix(0.8 0 -0.21 1 163.01 199.51)" font-family="Liberation Sans" font-size="5.73" fill="#000000">1</text>
+<text transform="matrix(0.8 0 -0.21 1 168.1 229.44)" font-family="Liberation Sans" font-size="5.73" fill="#000000">FF</text>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 215.43,139.66 C 217.56,140.51 217.77,141.78 217.77,143.48 L 217.77,146.24 C 217.77,147.94 218.83,149 220.32,149.64 C 218.83,150.27 217.77,151.33 217.77,153.03 L 217.77,154.73 C 217.77,156.43 217.56,157.7 215.43,158.55"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 215.43,160.67 C 217.56,161.52 217.77,162.8 217.77,164.49 L 217.77,172.35 C 217.77,174.04 218.83,175.11 220.32,175.74 C 218.83,176.38 217.77,177.44 217.77,179.14 L 217.77,186.14 C 217.77,187.84 217.56,189.11 215.43,189.96"/>
+<path fill="none" stroke="#000000" stroke-width="0.42" d="M 215.43,193.15 C 217.56,194 217.77,195.27 217.77,196.97 L 217.77,204.61 C 217.77,206.31 218.83,207.37 220.32,208 C 218.83,208.64 217.77,209.7 217.77,211.4 L 217.77,218.19 C 217.77,219.89 217.56,221.16 215.43,222.01"/>
+<text transform="matrix(0.8 0 -0.21 1 222.86 149)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Eintrittspunkt</text>
+<text transform="matrix(0.8 0 -0.21 1 222.86 155.26)" font-family="Liberation Sans" font-size="5.73" fill="#000000">der Prozedur</text>
+<text transform="matrix(0.8 0 -0.21 1 222.44 171.92)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Kennzeichnung</text>
+<text transform="matrix(0.8 0 -0.21 1 222.44 178.18)" font-family="Liberation Sans" font-size="5.73" fill="#000000">der</text>
+<text transform="matrix(0.8 0 -0.21 1 222.44 184.45)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Eingabeparameter</text>
+<text transform="matrix(0.8 0 -0.21 1 222.44 203.76)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Kennzeichnung</text>
+<text transform="matrix(0.8 0 -0.21 1 222.44 210.02)" font-family="Liberation Sans" font-size="5.73" fill="#000000">der</text>
+<text transform="matrix(0.8 0 -0.21 1 222.44 216.28)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Ausgabeparameter</text>
+<text transform="matrix(0.8 0 -0.21 1 222.44 229.87)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Ende des Deskriptors</text>
+<text transform="matrix(0.8 0 -0.21 1 22.07 157.49)" font-family="Liberation Sans" font-size="5.73" fill="#000000">Parameterdeskriptor-Byte</text>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 21.65,160.67 L 107.4,160.67 L 107.4,171.29 L 21.65,171.29 Z"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 32.37,160.67 L 32.37,171.29"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 43.09,160.67 L 43.09,171.29"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 53.81,160.67 L 53.81,171.29"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 64.52,160.67 L 64.52,171.29"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 75.24,160.67 L 75.24,171.29"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 85.96,160.67 L 85.96,171.29"/>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 96.68,160.67 L 96.68,171.29"/>
+<text transform="matrix(0.8 0 -0.21 1 25.47 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">x</text>
+<text transform="matrix(0.8 0 -0.21 1 36.19 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">s</text>
+<text transform="matrix(0.8 0 -0.21 1 46.91 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">i</text>
+<text transform="matrix(0.8 0 -0.21 1 57.63 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">0</text>
+<text transform="matrix(0.8 0 -0.21 1 68.34 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">0</text>
+<text transform="matrix(0.8 0 -0.21 1 79.06 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">0</text>
+<text transform="matrix(0.8 0 -0.21 1 89.78 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">0</text>
+<text transform="matrix(0.8 0 -0.21 1 100.5 167.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">0</text>
+<path fill="none" stroke="#000000" stroke-width="0.55" d="M 154.94,165.98 L 115.04,165.98"/>
+<path fill="#000000"  d="M 111.22,165.98 L 115.04,164.81 L 115.04,167.15 Z"/>
+<text transform="matrix(0.8 0 -0.21 1 32.47 180.84)" font-family="Liberation Sans" font-size="5.73" fill="#000000">s = 0</text>
+<text transform="matrix(0.8 0 -0.21 1 50.3 180.84)" font-family="Liberation Sans" font-size="5.73" fill="#000000">i = 1</text>
+<text transform="matrix(0.8 0 -0.21 1 64.52 180.84)" font-family="Liberation Sans" font-size="5.73" fill="#000000">INTEGER</text>
+<text transform="matrix(0.8 0 -0.21 1 32.47 186.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">s = 1</text>
+<text transform="matrix(0.8 0 -0.21 1 50.3 186.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">i = 0</text>
+<text transform="matrix(0.8 0 -0.21 1 64.52 186.89)" font-family="Liberation Sans" font-size="5.73" fill="#000000">STRING</text>
+<text transform="matrix(0.8 0 -0.21 1 32.47 192.94)" font-family="Liberation Sans" font-size="5.73" fill="#000000">s = 0</text>
+<text transform="matrix(0.8 0 -0.21 1 50.3 192.94)" font-family="Liberation Sans" font-size="5.73" fill="#000000">i = 0</text>
+<text transform="matrix(0.8 0 -0.21 1 64.52 192.94)" font-family="Liberation Sans" font-size="5.73" fill="#000000">REAL</text>
+<text transform="matrix(0.8 0 -0.21 1 32.47 198.98)" font-family="Liberation Sans" font-size="5.73" fill="#000000">s = 1</text>
+<text transform="matrix(0.8 0 -0.21 1 50.3 198.98)" font-family="Liberation Sans" font-size="5.73" fill="#000000">i = 1</text>
+<text transform="matrix(0.8 0 -0.21 1 64.52 198.98)" font-family="Liberation Sans" font-size="5.73" fill="#000000">nicht erlaubt</text>
+<text transform="matrix(0.8 0 -0.21 1 21.65 207.79)" font-family="Liberation Sans" font-size="5.73" fill="#000000">x = 1 für den ersten Ausgabeparameter</text>
+<text transform="matrix(0.8 0 -0.21 1 21.65 214.05)" font-family="Liberation Sans" font-size="5.73" fill="#000000">x = 0 sonst</text>
+</svg>

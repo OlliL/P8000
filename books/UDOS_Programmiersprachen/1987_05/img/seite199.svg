@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300pt" height="420pt" viewBox="0 0 300 420">
+<path fill="none" stroke="#000000" stroke-width="2" d="M1,1 L299,1 L299,419 L1,419 Z"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M42.00,1.00 L42.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="1.6" d="M1.00,42.00 L299.00,42.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M42.00,22.00 L299.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M74.00,1.00 L74.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M74.00,42.00 L74.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M106.00,1.00 L106.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="1.6" d="M106.00,22.00 L106.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M138.00,1.00 L138.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M138.00,42.00 L138.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M170.00,1.00 L170.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="1.6" d="M170.00,22.00 L170.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M202.00,1.00 L202.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M202.00,42.00 L202.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M234.00,1.00 L234.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="1.6" d="M234.00,22.00 L234.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M266.00,1.00 L266.00,22.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M266.00,42.00 L266.00,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M11.25,42.00 L11.25,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M21.50,42.00 L21.50,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M31.75,42.00 L31.75,419.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,65.50 L299.00,65.50"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,89.00 L299.00,89.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,112.50 L299.00,112.50"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,136.00 L299.00,136.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,159.50 L299.00,159.50"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,183.00 L299.00,183.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,206.50 L299.00,206.50"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,230.00 L299.00,230.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,253.50 L299.00,253.50"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,277.00 L299.00,277.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,300.50 L299.00,300.50"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,324.00 L299.00,324.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,347.50 L299.00,347.50"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,371.00 L299.00,371.00"/>
+<path fill="none" stroke="#000000" stroke-width="0.8" d="M1.00,394.50 L299.00,394.50"/>
+<text transform="matrix(1 0 0 1 21.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6" text-anchor="middle" fill="#000000">B7</text>
+<text transform="matrix(1 0 0 1 28.50 13.00)" font-family="Liberation Sans" font-weight="bold" font-size="6" text-anchor="middle" fill="#000000">B6</text>
+<text transform="matrix(1 0 0 1 36.00 17.50)" font-family="Liberation Sans" font-weight="bold" font-size="6" text-anchor="middle" fill="#000000">B5</text>
+<text transform="matrix(1 0 0 1 20.00 27.00)" font-family="Liberation Sans" font-weight="bold" font-size="6" text-anchor="middle" fill="#000000">BITS</text>
+<text transform="matrix(1 0 0 1 6.12 38.50)" font-family="Liberation Sans" font-weight="bold" font-size="5.5" text-anchor="middle" fill="#000000">B4</text>
+<text transform="matrix(1 0 0 1 16.38 38.50)" font-family="Liberation Sans" font-weight="bold" font-size="5.5" text-anchor="middle" fill="#000000">B3</text>
+<text transform="matrix(1 0 0 1 26.62 38.50)" font-family="Liberation Sans" font-weight="bold" font-size="5.5" text-anchor="middle" fill="#000000">B2</text>
+<text transform="matrix(1 0 0 1 36.88 38.50)" font-family="Liberation Sans" font-weight="bold" font-size="5.5" text-anchor="middle" fill="#000000">B1</text>
+<text transform="matrix(1 0 0 1 49.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 57.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 65.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 81.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 89.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 97.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 113.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 121.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 129.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 145.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 153.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 161.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 177.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 185.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 193.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 209.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 217.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 225.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 241.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 249.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 257.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 273.00 8.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 281.00 13.30)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 289.00 18.10)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 74.00 34.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">CONTROL</text>
+<text transform="matrix(1 0 0 1 138.00 34.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">FIGURES</text>
+<text transform="matrix(1 0 0 1 202.00 34.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">UPPERCASE</text>
+<text transform="matrix(1 0 0 1 266.00 34.50)" font-family="Liberation Sans" font-weight="bold" font-size="6.5" text-anchor="middle" fill="#000000">LOWERCASE</text>
+<text transform="matrix(1 0 0 1 6.12 57.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 57.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 57.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 57.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">NU</text>
+<text transform="matrix(1 0 -0.21 1 72.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 87.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">DL</text>
+<text transform="matrix(1 0 -0.21 1 104.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">16</text>
+<text transform="matrix(0.85 0 0 1 119.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">SP</text>
+<text transform="matrix(1 0 -0.21 1 136.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">32</text>
+<text transform="matrix(0.85 0 0 1 151.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 -0.21 1 168.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">48</text>
+<text transform="matrix(0.85 0 0 1 183.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">@</text>
+<text transform="matrix(1 0 -0.21 1 200.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">64</text>
+<text transform="matrix(0.85 0 0 1 215.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">P</text>
+<text transform="matrix(1 0 -0.21 1 232.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">80</text>
+<text transform="matrix(0.85 0 0 1 247.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">`</text>
+<text transform="matrix(1 0 -0.21 1 264.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">96</text>
+<text transform="matrix(0.85 0 0 1 279.50 55.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">p</text>
+<text transform="matrix(1 0 -0.21 1 296.50 63.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">112</text>
+<text transform="matrix(1 0 0 1 6.12 80.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 80.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 80.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 80.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">SH</text>
+<text transform="matrix(1 0 -0.21 1 72.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 87.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">D1</text>
+<text transform="matrix(1 0 -0.21 1 104.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">17</text>
+<text transform="matrix(0.85 0 0 1 119.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">!</text>
+<text transform="matrix(1 0 -0.21 1 136.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">33</text>
+<text transform="matrix(0.85 0 0 1 151.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 -0.21 1 168.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">49</text>
+<text transform="matrix(0.85 0 0 1 183.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">A</text>
+<text transform="matrix(1 0 -0.21 1 200.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">65</text>
+<text transform="matrix(0.85 0 0 1 215.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">Q</text>
+<text transform="matrix(1 0 -0.21 1 232.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">81</text>
+<text transform="matrix(0.85 0 0 1 247.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">a</text>
+<text transform="matrix(1 0 -0.21 1 264.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">97</text>
+<text transform="matrix(0.85 0 0 1 279.50 78.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">q</text>
+<text transform="matrix(1 0 -0.21 1 296.50 87.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">113</text>
+<text transform="matrix(1 0 0 1 6.12 104.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 104.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 104.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 104.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">SX</text>
+<text transform="matrix(1 0 -0.21 1 72.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">2</text>
+<text transform="matrix(0.85 0 0 1 87.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">D2</text>
+<text transform="matrix(1 0 -0.21 1 104.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">18</text>
+<text transform="matrix(0.85 0 0 1 119.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">"</text>
+<text transform="matrix(1 0 -0.21 1 136.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">34</text>
+<text transform="matrix(0.85 0 0 1 151.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">2</text>
+<text transform="matrix(1 0 -0.21 1 168.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">50</text>
+<text transform="matrix(0.85 0 0 1 183.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">B</text>
+<text transform="matrix(1 0 -0.21 1 200.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">66</text>
+<text transform="matrix(0.85 0 0 1 215.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">R</text>
+<text transform="matrix(1 0 -0.21 1 232.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">82</text>
+<text transform="matrix(0.85 0 0 1 247.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">b</text>
+<text transform="matrix(1 0 -0.21 1 264.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">98</text>
+<text transform="matrix(0.85 0 0 1 279.50 102.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">r</text>
+<text transform="matrix(1 0 -0.21 1 296.50 110.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">114</text>
+<text transform="matrix(1 0 0 1 6.12 127.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 127.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 127.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 127.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">EX</text>
+<text transform="matrix(1 0 -0.21 1 72.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">3</text>
+<text transform="matrix(0.85 0 0 1 87.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">D3</text>
+<text transform="matrix(1 0 -0.21 1 104.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">19</text>
+<text transform="matrix(0.85 0 0 1 119.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">#</text>
+<text transform="matrix(1 0 -0.21 1 136.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">35</text>
+<text transform="matrix(0.85 0 0 1 151.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">3</text>
+<text transform="matrix(1 0 -0.21 1 168.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">51</text>
+<text transform="matrix(0.85 0 0 1 183.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">C</text>
+<text transform="matrix(1 0 -0.21 1 200.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">67</text>
+<text transform="matrix(0.85 0 0 1 215.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">S</text>
+<text transform="matrix(1 0 -0.21 1 232.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">83</text>
+<text transform="matrix(0.85 0 0 1 247.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">c</text>
+<text transform="matrix(1 0 -0.21 1 264.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">99</text>
+<text transform="matrix(0.85 0 0 1 279.50 125.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">s</text>
+<text transform="matrix(1 0 -0.21 1 296.50 134.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">115</text>
+<text transform="matrix(1 0 0 1 6.12 151.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 151.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 151.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 151.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">ET</text>
+<text transform="matrix(1 0 -0.21 1 72.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">4</text>
+<text transform="matrix(0.85 0 0 1 87.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">D4</text>
+<text transform="matrix(1 0 -0.21 1 104.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">20</text>
+<text transform="matrix(0.85 0 0 1 119.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">$</text>
+<text transform="matrix(1 0 -0.21 1 136.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">36</text>
+<text transform="matrix(0.85 0 0 1 151.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">4</text>
+<text transform="matrix(1 0 -0.21 1 168.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">52</text>
+<text transform="matrix(0.85 0 0 1 183.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">D</text>
+<text transform="matrix(1 0 -0.21 1 200.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">68</text>
+<text transform="matrix(0.85 0 0 1 215.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">T</text>
+<text transform="matrix(1 0 -0.21 1 232.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">84</text>
+<text transform="matrix(0.85 0 0 1 247.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">d</text>
+<text transform="matrix(1 0 -0.21 1 264.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">100</text>
+<text transform="matrix(0.85 0 0 1 279.50 149.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">t</text>
+<text transform="matrix(1 0 -0.21 1 296.50 157.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">116</text>
+<text transform="matrix(1 0 0 1 6.12 174.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 174.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 174.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 174.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">EQ</text>
+<text transform="matrix(1 0 -0.21 1 72.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">5</text>
+<text transform="matrix(0.85 0 0 1 87.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">NK</text>
+<text transform="matrix(1 0 -0.21 1 104.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">21</text>
+<text transform="matrix(0.85 0 0 1 119.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">%</text>
+<text transform="matrix(1 0 -0.21 1 136.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">37</text>
+<text transform="matrix(0.85 0 0 1 151.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">5</text>
+<text transform="matrix(1 0 -0.21 1 168.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">53</text>
+<text transform="matrix(0.85 0 0 1 183.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">E</text>
+<text transform="matrix(1 0 -0.21 1 200.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">69</text>
+<text transform="matrix(0.85 0 0 1 215.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">U</text>
+<text transform="matrix(1 0 -0.21 1 232.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">85</text>
+<text transform="matrix(0.85 0 0 1 247.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">e</text>
+<text transform="matrix(1 0 -0.21 1 264.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">101</text>
+<text transform="matrix(0.85 0 0 1 279.50 172.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">u</text>
+<text transform="matrix(1 0 -0.21 1 296.50 181.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">117</text>
+<text transform="matrix(1 0 0 1 6.12 198.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 198.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 198.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 198.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">AK</text>
+<text transform="matrix(1 0 -0.21 1 72.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">6</text>
+<text transform="matrix(0.85 0 0 1 87.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">SY</text>
+<text transform="matrix(1 0 -0.21 1 104.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">22</text>
+<text transform="matrix(0.85 0 0 1 119.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">&amp;</text>
+<text transform="matrix(1 0 -0.21 1 136.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">38</text>
+<text transform="matrix(0.85 0 0 1 151.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">6</text>
+<text transform="matrix(1 0 -0.21 1 168.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">54</text>
+<text transform="matrix(0.85 0 0 1 183.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">F</text>
+<text transform="matrix(1 0 -0.21 1 200.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">70</text>
+<text transform="matrix(0.85 0 0 1 215.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">V</text>
+<text transform="matrix(1 0 -0.21 1 232.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">86</text>
+<text transform="matrix(0.85 0 0 1 247.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">f</text>
+<text transform="matrix(1 0 -0.21 1 264.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">102</text>
+<text transform="matrix(0.85 0 0 1 279.50 196.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">v</text>
+<text transform="matrix(1 0 -0.21 1 296.50 204.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">118</text>
+<text transform="matrix(1 0 0 1 6.12 221.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 16.38 221.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 221.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 221.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">BL</text>
+<text transform="matrix(1 0 -0.21 1 72.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">7</text>
+<text transform="matrix(0.85 0 0 1 87.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">EB</text>
+<text transform="matrix(1 0 -0.21 1 104.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">23</text>
+<text transform="matrix(0.85 0 0 1 119.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">'</text>
+<text transform="matrix(1 0 -0.21 1 136.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">39</text>
+<text transform="matrix(0.85 0 0 1 151.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">7</text>
+<text transform="matrix(1 0 -0.21 1 168.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">55</text>
+<text transform="matrix(0.85 0 0 1 183.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">G</text>
+<text transform="matrix(1 0 -0.21 1 200.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">71</text>
+<text transform="matrix(0.85 0 0 1 215.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">W</text>
+<text transform="matrix(1 0 -0.21 1 232.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">87</text>
+<text transform="matrix(0.85 0 0 1 247.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">g</text>
+<text transform="matrix(1 0 -0.21 1 264.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">103</text>
+<text transform="matrix(0.85 0 0 1 279.50 219.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">w</text>
+<text transform="matrix(1 0 -0.21 1 296.50 228.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">119</text>
+<text transform="matrix(1 0 0 1 6.12 245.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 245.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 245.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 245.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">BS</text>
+<text transform="matrix(1 0 -0.21 1 72.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">8</text>
+<text transform="matrix(0.85 0 0 1 87.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">CN</text>
+<text transform="matrix(1 0 -0.21 1 104.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">24</text>
+<text transform="matrix(0.85 0 0 1 119.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">(</text>
+<text transform="matrix(1 0 -0.21 1 136.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">40</text>
+<text transform="matrix(0.85 0 0 1 151.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">8</text>
+<text transform="matrix(1 0 -0.21 1 168.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">56</text>
+<text transform="matrix(0.85 0 0 1 183.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">H</text>
+<text transform="matrix(1 0 -0.21 1 200.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">72</text>
+<text transform="matrix(0.85 0 0 1 215.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">X</text>
+<text transform="matrix(1 0 -0.21 1 232.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">88</text>
+<text transform="matrix(0.85 0 0 1 247.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">h</text>
+<text transform="matrix(1 0 -0.21 1 264.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">104</text>
+<text transform="matrix(0.85 0 0 1 279.50 243.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">x</text>
+<text transform="matrix(1 0 -0.21 1 296.50 251.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">120</text>
+<text transform="matrix(1 0 0 1 6.12 268.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 268.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 268.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 268.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">HT</text>
+<text transform="matrix(1 0 -0.21 1 72.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">9</text>
+<text transform="matrix(0.85 0 0 1 87.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">EM</text>
+<text transform="matrix(1 0 -0.21 1 104.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">25</text>
+<text transform="matrix(0.85 0 0 1 119.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">)</text>
+<text transform="matrix(1 0 -0.21 1 136.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">41</text>
+<text transform="matrix(0.85 0 0 1 151.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">9</text>
+<text transform="matrix(1 0 -0.21 1 168.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">57</text>
+<text transform="matrix(0.85 0 0 1 183.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">I</text>
+<text transform="matrix(1 0 -0.21 1 200.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">73</text>
+<text transform="matrix(0.85 0 0 1 215.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">Y</text>
+<text transform="matrix(1 0 -0.21 1 232.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">89</text>
+<text transform="matrix(0.85 0 0 1 247.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">i</text>
+<text transform="matrix(1 0 -0.21 1 264.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">105</text>
+<text transform="matrix(0.85 0 0 1 279.50 266.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">y</text>
+<text transform="matrix(1 0 -0.21 1 296.50 275.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">121</text>
+<text transform="matrix(1 0 0 1 6.12 292.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 292.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 292.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 292.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">LF</text>
+<text transform="matrix(1 0 -0.21 1 72.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">10</text>
+<text transform="matrix(0.85 0 0 1 87.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">SB</text>
+<text transform="matrix(1 0 -0.21 1 104.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">26</text>
+<text transform="matrix(0.85 0 0 1 119.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">*</text>
+<text transform="matrix(1 0 -0.21 1 136.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">42</text>
+<text transform="matrix(0.85 0 0 1 151.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">:</text>
+<text transform="matrix(1 0 -0.21 1 168.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">58</text>
+<text transform="matrix(0.85 0 0 1 183.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">J</text>
+<text transform="matrix(1 0 -0.21 1 200.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">74</text>
+<text transform="matrix(0.85 0 0 1 215.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">Z</text>
+<text transform="matrix(1 0 -0.21 1 232.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">90</text>
+<text transform="matrix(0.85 0 0 1 247.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">j</text>
+<text transform="matrix(1 0 -0.21 1 264.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">106</text>
+<text transform="matrix(0.85 0 0 1 279.50 290.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">z</text>
+<text transform="matrix(1 0 -0.21 1 296.50 298.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">122</text>
+<text transform="matrix(1 0 0 1 6.12 315.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 315.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 26.62 315.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 315.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">VT</text>
+<text transform="matrix(1 0 -0.21 1 72.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">11</text>
+<text transform="matrix(0.85 0 0 1 87.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">EC</text>
+<text transform="matrix(1 0 -0.21 1 104.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">27</text>
+<text transform="matrix(0.85 0 0 1 119.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">+</text>
+<text transform="matrix(1 0 -0.21 1 136.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">43</text>
+<text transform="matrix(0.85 0 0 1 151.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">;</text>
+<text transform="matrix(1 0 -0.21 1 168.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">59</text>
+<text transform="matrix(0.85 0 0 1 183.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">K</text>
+<text transform="matrix(1 0 -0.21 1 200.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">75</text>
+<text transform="matrix(0.85 0 0 1 215.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">[</text>
+<text transform="matrix(1 0 -0.21 1 232.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">91</text>
+<text transform="matrix(0.85 0 0 1 247.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">k</text>
+<text transform="matrix(1 0 -0.21 1 264.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">107</text>
+<text transform="matrix(0.85 0 0 1 279.50 313.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">{</text>
+<text transform="matrix(1 0 -0.21 1 296.50 322.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">123</text>
+<text transform="matrix(1 0 0 1 6.12 339.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 339.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 339.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 339.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">FF</text>
+<text transform="matrix(1 0 -0.21 1 72.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">12</text>
+<text transform="matrix(0.85 0 0 1 87.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">FS</text>
+<text transform="matrix(1 0 -0.21 1 104.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">28</text>
+<text transform="matrix(0.85 0 0 1 119.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">,</text>
+<text transform="matrix(1 0 -0.21 1 136.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">44</text>
+<text transform="matrix(0.85 0 0 1 151.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">&lt;</text>
+<text transform="matrix(1 0 -0.21 1 168.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">60</text>
+<text transform="matrix(0.85 0 0 1 183.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">L</text>
+<text transform="matrix(1 0 -0.21 1 200.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">76</text>
+<text transform="matrix(0.85 0 0 1 215.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">\</text>
+<text transform="matrix(1 0 -0.21 1 232.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">92</text>
+<text transform="matrix(0.85 0 0 1 247.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">l</text>
+<text transform="matrix(1 0 -0.21 1 264.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">108</text>
+<text transform="matrix(0.85 0 0 1 279.50 337.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">|</text>
+<text transform="matrix(1 0 -0.21 1 296.50 345.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">124</text>
+<text transform="matrix(1 0 0 1 6.12 362.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 362.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 362.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(1 0 0 1 36.88 362.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">CR</text>
+<text transform="matrix(1 0 -0.21 1 72.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">13</text>
+<text transform="matrix(0.85 0 0 1 87.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">GS</text>
+<text transform="matrix(1 0 -0.21 1 104.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">29</text>
+<text transform="matrix(0.85 0 0 1 119.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">-</text>
+<text transform="matrix(1 0 -0.21 1 136.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">45</text>
+<text transform="matrix(0.85 0 0 1 151.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">=</text>
+<text transform="matrix(1 0 -0.21 1 168.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">61</text>
+<text transform="matrix(0.85 0 0 1 183.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">M</text>
+<text transform="matrix(1 0 -0.21 1 200.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">77</text>
+<text transform="matrix(0.85 0 0 1 215.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">]</text>
+<text transform="matrix(1 0 -0.21 1 232.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">93</text>
+<text transform="matrix(0.85 0 0 1 247.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">m</text>
+<text transform="matrix(1 0 -0.21 1 264.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">109</text>
+<text transform="matrix(0.85 0 0 1 279.50 360.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">}</text>
+<text transform="matrix(1 0 -0.21 1 296.50 369.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">125</text>
+<text transform="matrix(1 0 0 1 6.12 386.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 386.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 386.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 386.00)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">0</text>
+<text transform="matrix(0.85 0 0 1 55.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">SO</text>
+<text transform="matrix(1 0 -0.21 1 72.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">14</text>
+<text transform="matrix(0.85 0 0 1 87.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">RS</text>
+<text transform="matrix(1 0 -0.21 1 104.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">30</text>
+<text transform="matrix(0.85 0 0 1 119.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">.</text>
+<text transform="matrix(1 0 -0.21 1 136.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">46</text>
+<text transform="matrix(0.85 0 0 1 151.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">&gt;</text>
+<text transform="matrix(1 0 -0.21 1 168.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">62</text>
+<text transform="matrix(0.85 0 0 1 183.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">N</text>
+<text transform="matrix(1 0 -0.21 1 200.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">78</text>
+<text transform="matrix(0.85 0 0 1 215.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">^</text>
+<text transform="matrix(1 0 -0.21 1 232.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">94</text>
+<text transform="matrix(0.85 0 0 1 247.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">n</text>
+<text transform="matrix(1 0 -0.21 1 264.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">110</text>
+<text transform="matrix(0.85 0 0 1 279.50 384.00)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">~</text>
+<text transform="matrix(1 0 -0.21 1 296.50 392.70)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">126</text>
+<text transform="matrix(1 0 0 1 6.12 409.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 16.38 409.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 26.62 409.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(1 0 0 1 36.88 409.50)" font-family="Liberation Sans" font-weight="bold" font-size="7" text-anchor="middle" fill="#000000">1</text>
+<text transform="matrix(0.85 0 0 1 55.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">SI</text>
+<text transform="matrix(1 0 -0.21 1 72.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">15</text>
+<text transform="matrix(0.85 0 0 1 87.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">US</text>
+<text transform="matrix(1 0 -0.21 1 104.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">31</text>
+<text transform="matrix(0.85 0 0 1 119.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">/</text>
+<text transform="matrix(1 0 -0.21 1 136.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">47</text>
+<text transform="matrix(0.85 0 0 1 151.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">?</text>
+<text transform="matrix(1 0 -0.21 1 168.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">63</text>
+<text transform="matrix(0.85 0 0 1 183.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">O</text>
+<text transform="matrix(1 0 -0.21 1 200.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">79</text>
+<text transform="matrix(0.85 0 0 1 215.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">_</text>
+<text transform="matrix(1 0 -0.21 1 232.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">95</text>
+<text transform="matrix(0.85 0 0 1 247.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">o</text>
+<text transform="matrix(1 0 -0.21 1 264.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">111</text>
+<text transform="matrix(0.85 0 0 1 279.50 407.50)" font-family="Liberation Sans" font-size="12" text-anchor="middle" fill="#000000">DT</text>
+<text transform="matrix(1 0 -0.21 1 296.50 416.20)" font-family="Liberation Sans" font-size="6" text-anchor="end" fill="#000000">127</text>
+</svg>

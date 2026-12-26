@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322pt" height="471.52pt" viewBox="0 0 322 471.52">
+<!-- Struktur des EPROM-Programmers (Bild 5.3-1), nach dem gedruckten Original gezeichnet -->
+<g transform="scale(0.28) translate(-40 -52)">
+<rect x="503" y="61" width="135" height="249" fill="none" stroke="#000" stroke-width="12"/>
+<rect x="503" y="359" width="135" height="250" fill="none" stroke="#000" stroke-width="12"/>
+<rect x="503" y="656" width="135" height="250" fill="none" stroke="#000" stroke-width="12"/>
+<rect x="503" y="953" width="135" height="250" fill="none" stroke="#000" stroke-width="12"/>
+<rect x="981" y="474" width="182" height="325" fill="none" stroke="#000" stroke-width="12"/>
+<rect x="799" y="920" width="175" height="323" fill="none" stroke="#000" stroke-width="12"/>
+<rect x="49" y="952" width="175" height="339" fill="none" stroke="#000" stroke-width="12"/>
+<rect x="503" y="1476" width="135" height="250" fill="none" stroke="#000" stroke-width="12"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M350,1003 L350,112 L494,112"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,95 L496,112 L477,129"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M350,407 L494,407"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,390 L496,407 L477,424"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M350,710 L494,710"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,693 L496,710 L477,727"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M230,1003 L494,1003"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,986 L496,1003 L477,1020"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M263,1020 L244,1003 L263,986"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M305,986 L324,1003 L305,1020"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M494,260 L426,260 L426,399"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,243 L496,260 L477,277"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M426,415 L426,702"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M426,718 L426,995"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M426,1011 L426,1152 L494,1152"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,1135 L496,1152 L477,1169"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M426,557 L494,557"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,540 L496,557 L477,574"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M426,858 L494,858"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M477,841 L496,858 L477,875"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M647,186 L885,186 L885,563 L972,563"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M664,203 L645,186 L664,169"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M955,546 L974,563 L955,580"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M644,559 L720,559 L720,710 L644,710"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M720,634 L972,634"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M955,617 L974,634 L955,651"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M644,860 L720,860 L720,1007 L790,1007"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M773,990 L792,1007 L773,1024"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M644,1079 L790,1079"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M773,1062 L792,1079 L773,1096"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M230,1243 L720,1243 L720,1155 L790,1155"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M773,1138 L792,1155 L773,1172"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M980,1080 L1072,1080 L1072,808"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M1089,825 L1072,806 L1055,825"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M886,1252 L886,1602 L647,1602"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M903,1269 L886,1250 L869,1269"/>
+<path fill="none" stroke="#000" stroke-width="6" d="M664,1619 L645,1602 L664,1585"/>
+<path fill="none" stroke="#000" stroke-width="2" d="M230,1534 L496,1534"/>
+<path fill="none" stroke="#000" stroke-width="2" d="M477,1517 L496,1534 L477,1551"/>
+<path fill="none" stroke="#000" stroke-width="2" d="M230,1674 L496,1674"/>
+<path fill="none" stroke="#000" stroke-width="2" d="M477,1657 L496,1674 L477,1691"/>
+<path fill="none" stroke="#000" stroke-width="2.4" stroke-dasharray="38,8,8,8" d="M278,55 L278,1732"/>
+<text transform="matrix(0.78 0 -0.17 1 514.48 89.53)" font-family="Liberation Sans" font-size="28" fill="#000">TREIBER</text>
+<text transform="matrix(0.78 0 -0.17 1 515.05 112.53)" font-family="Liberation Sans" font-size="28" fill="#000">BIDIR.</text>
+<text transform="matrix(0.78 0 -0.17 1 515.7 138.53)" font-family="Liberation Sans" font-size="28" fill="#000">8286</text>
+<text transform="matrix(0.78 0 -0.17 1 516.02 391.64)" font-family="Liberation Sans" font-size="28" fill="#000">SPEICHER</text>
+<text transform="matrix(0.78 0 -0.17 1 515.77 421.66)" font-family="Liberation Sans" font-size="28" fill="#000">8282</text>
+<text transform="matrix(0.78 0 -0.17 1 514.48 689.81)" font-family="Liberation Sans" font-size="28" fill="#000">SPEICHER</text>
+<text transform="matrix(0.78 0 -0.17 1 515.25 720.81)" font-family="Liberation Sans" font-size="28" fill="#000">8282</text>
+<text transform="matrix(0.78 0 -0.17 1 514.95 988.93)" font-family="Liberation Sans" font-size="28" fill="#000">SPEICHER</text>
+<text transform="matrix(0.78 0 -0.17 1 513.73 1019.97)" font-family="Liberation Sans" font-size="28" fill="#000">8282</text>
+<text transform="matrix(0.78 0 -0.17 1 998.17 508.78)" font-family="Liberation Sans" font-size="28" fill="#000">EPROM–</text>
+<text transform="matrix(0.78 0 -0.17 1 994.88 536.85)" font-family="Liberation Sans" font-size="28" fill="#000">FASSUNG</text>
+<text transform="matrix(0.78 0 -0.17 1 881.25 593.98)" font-family="Liberation Sans" font-size="28" fill="#000">DATEN</text>
+<text transform="matrix(0.78 0 -0.17 1 859.1 628.4)" font-family="Liberation Sans" font-size="28" fill="#000">ADRESS.</text>
+<text transform="matrix(0.78 0 -0.17 1 1082.33 873.39)" font-family="Liberation Sans" font-size="28" fill="#000">STEUER-</text>
+<text transform="matrix(0.78 0 -0.17 1 1083.03 901.39)" font-family="Liberation Sans" font-size="28" fill="#000">BEFEHLE</text>
+<text transform="matrix(0.78 0 -0.17 1 809.2 953.48)" font-family="Liberation Sans" font-size="28" fill="#000">STEUERLOGIK</text>
+<text transform="matrix(0.78 0 -0.17 1 681.12 1032.88)" font-family="Liberation Sans" font-size="28" fill="#000">STEUER-</text>
+<text transform="matrix(0.78 0 -0.17 1 662.73 1057.23)" font-family="Liberation Sans" font-size="28" fill="#000">BEFEHLE</text>
+<text transform="matrix(0.78 0 -0.17 1 60.62 984.33)" font-family="Liberation Sans" font-size="28" fill="#000">PORT A</text>
+<text transform="matrix(0.78 0 -0.17 1 65.8 1111.3)" font-family="Liberation Sans" font-size="28" fill="#000">PIO 1</text>
+<text transform="matrix(0.78 0 -0.17 1 66.85 1273.35)" font-family="Liberation Sans" font-size="28" fill="#000">PORT B</text>
+<text transform="matrix(0.78 0 -0.17 1 204.18 1523.93)" font-family="Liberation Sans" font-size="28" fill="#000">+12V</text>
+<text transform="matrix(0.78 0 -0.17 1 207.68 1663.93)" font-family="Liberation Sans" font-size="28" fill="#000">+5V</text>
+<text transform="matrix(0.7 0 -0.17 1 510.88 1506.25)" font-family="Liberation Sans" font-size="28" fill="#000">PROGRAM.-</text>
+<text transform="matrix(0.7 0 -0.17 1 511.45 1529.25)" font-family="Liberation Sans" font-size="28" fill="#000">UND</text>
+<text transform="matrix(0.7 0 -0.17 1 510.05 1553.29)" font-family="Liberation Sans" font-size="28" fill="#000">HILFSSPAN-</text>
+<text transform="matrix(0.7 0 -0.17 1 510.65 1577.29)" font-family="Liberation Sans" font-size="28" fill="#000">NUNGEN</text>
+</g>
+</svg>
