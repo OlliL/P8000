@@ -1,6 +1,6 @@
 # P8000-Bücher
 
-Jedes Buch liegt in `<Buch>/<Ausgabe>/`:
+Jedes Buch liegt in `books/<Buch>/<Ausgabe>/`:
 
 | Datei | Inhalt |
 |---|---|
@@ -9,12 +9,32 @@ Jedes Buch liegt in `<Buch>/<Ausgabe>/`:
 | `img/` | Zeichnungen (SVG) |
 | `<Buch>.pdf` | erzeugt, nicht von Hand ändern |
 
+## Einrichten
+
+Nötig sind Python ab 3.11, `make` und für diesen Schritt eine Netzverbindung. Einmalig in diesem
+Verzeichnis (`books/build`):
+
+    python3 -m venv .venv
+    .venv/bin/pip install -e .
+
+Unter Debian und Ubuntu gehört `venv` zum Paket `python3-venv`. `pip` installiert die in `pyproject.toml`
+genannten Pakete und legt den Befehl `mkbook` in `.venv/bin` an. Durch `-e` wirken Änderungen an
+`mkbook.py` sofort. Nach einer Änderung an `pyproject.toml` den zweiten Befehl wiederholen.
+
 ## PDF erzeugen
 
     make
 
-Nötig sind Python ab 3.11 und beim ersten Aufruf eine Netzverbindung (`make` legt `.venv` an).
-Die Schriften liegen in `fonts/`, Systemschriften werden nicht benutzt.
+setzt alle Bücher neu, deren Quellen neuer sind als das PDF. Nach einem frischen `git clone` sind die
+Zeitstempel zufällig, dann können auch unveränderte Bücher neu gesetzt werden. Ein einzelnes Buch:
+
+    .venv/bin/mkbook ../WEGA_WORD/1988_09
+
+| Datei, Verzeichnis | Inhalt |
+|---|---|
+| `mkbook.py` | das Satzprogramm |
+| `covers/` | Vorlagen für die Umschläge |
+| `fonts/` | die verwendeten Schriften, Systemschriften werden nicht benutzt |
 
 ## Text ändern
 
@@ -28,7 +48,7 @@ Die Schriften liegen in `fonts/`, Systemschriften werden nicht benutzt.
     [unterstrichen]
     7 = "5:1,5-14 51:1,5-16"     # Seite 7: Zeile 5, Spalte 1 und 5 bis 14; Zeile 51 ...
 
-Seite, Zeile und Spalte zählen ab 1. Steht an einer Stelle kein Text mehr, warnt `mkbook.py`.
+Seite, Zeile und Spalte zählen ab 1. Steht an einer Stelle kein Text mehr, warnt `mkbook`.
 
 ## Bilder
 

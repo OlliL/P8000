@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p8000-books"
+version = "1.0"
+description = "Setzt die P8000-Bücher aus Text, TOML und SVG als PDF"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "reportlab==5.2.0",
+    "svglib==2.6.0",
+]
+
+[project.scripts]
+mkbook = "mkbook:main"
+
+[tool.setuptools]
+py-modules = ["mkbook"]

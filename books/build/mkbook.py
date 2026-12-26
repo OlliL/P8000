@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Setzt ein Buch aus book.txt + book.toml (+ SVG/PNG-Bildern) als PDF.
 
-Aufruf: mkbook.py <Buchverzeichnis> [<Ausgabe.pdf>]      Format: siehe books/README.md
+Aufruf: mkbook <Buchverzeichnis> [<Ausgabe.pdf>]      Format: siehe books/build/README.md
 """
 import os
 import re
@@ -46,7 +46,7 @@ def satz_aus(cfg):
     return satz, stile
 
 
-BOOKS = Path(__file__).resolve().parent.parent
+BUILD = Path(__file__).resolve().parent
 FONTS = [('Courier Prime', 'courier-prime/CourierPrime-Regular.ttf', 'normal', 'normal'),
          ('Courier Prime', 'courier-prime/CourierPrime-Italic.ttf', 'normal', 'italic'),
          ('Liberation Sans', 'liberation/LiberationSans-Regular.ttf', 'normal', 'normal'),
@@ -63,7 +63,7 @@ class Fehler(Exception):
 
 def load_fonts():
     for family, file, weight, style in FONTS:
-        path = BOOKS / 'fonts' / file
+        path = BUILD / 'fonts' / file
         pdfmetrics.registerFont(TTFont(path.stem, str(path)))
         svglib.register_font(family, str(path), weight, style, path.stem)
 
@@ -188,7 +188,7 @@ def build(book, out=None):
     for n, lines in enumerate(pages, 1):
         if n in cover:
             werte = {k: v for k, v in cfg.items() if isinstance(v, str)} | umschlag
-            draw_svg(c, BOOKS / 'covers' / cover[n], 0, 0, werte=werte)
+            draw_svg(c, BUILD / 'covers' / cover[n], 0, 0, werte=werte)
         else:
             draw_text(c, lines, satz, stile.get(n, {}))
             if n in under:
@@ -204,7 +204,7 @@ def build(book, out=None):
     print(f'{out}: {len(pages)} Seiten')
 
 
-if __name__ == '__main__':
+def main():
     if not 2 <= len(sys.argv) <= 3:
         sys.exit(__doc__)
     try:
@@ -212,3 +212,7 @@ if __name__ == '__main__':
         build(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None)
     except Fehler as e:
         sys.exit(f'Fehler: {e}')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,2 +1,0 @@
-reportlab==5.2.0
-svglib==2.6.0
