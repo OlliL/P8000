@@ -7,6 +7,7 @@ import os
 import re
 import sys
 import tomllib
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from reportlab.graphics import renderPDF, shapes
@@ -16,7 +17,34 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from svglib import svglib
 
-from pdftrace import BREITE, DX, DY, HOEHE, X0, Y0, ZEILEN, satz_aus
+X0, Y0 = 0.1, 7.25      # Grundlinie von Zeile 1, Spalte 1 (Punkt, von links oben)
+DX, DY = 6.0, 9.05      # Spaltenbreite und Zeilenabstand
+ZEILEN = 65             # Zeilen pro Seite
+BREITE, HOEHE = 419.5, 595.0
+
+
+@dataclass(frozen=True)
+class Satz:
+    """Schriftgrad und Raster in Punkt; Abweichungen stehen in book.toml unter [satz] und [[schrift]]."""
+    grad: float = 10
+    x: float = X0
+    y: float = Y0
+    spalte: float = DX
+    zeile: float = DY
+    fett: bool = False
+
+
+def satz_aus(cfg):
+    """Liefert den Satz des Buches und die Ausnahmen {Seite: {Zeile: Satz}}."""
+    satz, stile = Satz(**cfg.get('satz', {})), {}
+    for s in cfg.get('schrift', []):
+        neu = {k: v for k, v in s.items() if k not in ('seite', 'zeilen')}
+        neu.setdefault('spalte', neu.get('grad', satz.grad) * .6)
+        a, _, b = str(s['zeilen']).partition('-')
+        for z in range(int(a), int(b or a) + 1):
+            stile.setdefault(s['seite'], {})[z] = replace(satz, **neu)
+    return satz, stile
+
 
 BOOKS = Path(__file__).resolve().parent.parent
 FONTS = [('Courier Prime', 'courier-prime/CourierPrime-Regular.ttf', 'normal', 'normal'),

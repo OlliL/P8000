@@ -83,13 +83,6 @@ Ohne Angabe gilt 10 pt im Raster 6 × 9,05 pt. Andere Werte (in Punkt) für das 
 
 steht klein unten auf der ersten leeren Innenseite, mit `abschrift_seite = 2` auf einer bestimmten Seite.
 
-## Vergleich mit den alten PDFs
-
-    make check ALT=/pfad/zum/alten/books
-
-vergleicht Zeichen, ihre Lage und Unterstreichungen (benötigt `mutool`). `tools/import_book.py` übernimmt
-ein Buch aus dem alten Bestand.
-
 ## Schriften
 
 Alle Schriften stehen unter der SIL Open Font License 1.1, die Lizenztexte liegen daneben:
