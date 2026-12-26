@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="148mm" height="210mm" viewBox="-0.95 0 144.9 205.6">
+<!-- Koordinaten: mm im gedruckten Original (143 x 205 mm) -->
+<image x="116.9" y="18.8" width="15" height="15.2" xlink:href="logos/eaw-dunkelblau.svg"/>
+<text transform="translate(29.2 54.4) scale(1.346 1)" font-family="Liberation Sans" font-weight="bold" font-size="5.5" fill="#3456b4">P8000</text>
+<text transform="translate(55.2 54.4) scale(1.188 1)" font-family="Liberation Sans" font-weight="bold" font-size="5.5" fill="#3456b4">HARDWAREHANDBUCH</text>
+<rect x="3.75" y="66.55" width="127.2" height="114.1" rx="7.4" fill="none" stroke="#3456b4" stroke-width="1.9"/>
+<image x="37.85" y="110.7" width="80.86" height="38.18" xlink:href="logos/p8000.svg"/>
+<image x="76.6" y="165" width="41.91" height="4.45" xlink:href="logos/eaw-electronic-klein.svg"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="148mm" height="210mm" viewBox="-2.4 0 144.27 204.7">
+<!-- Koordinaten: mm im gedruckten Original (143 x 205 mm) -->
+<defs><linearGradient id="blau" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.000" stop-color="#dae5f6"/>
+<stop offset="0.112" stop-color="#d4e0f4"/>
+<stop offset="0.210" stop-color="#d1dff8"/>
+<stop offset="0.313" stop-color="#c4d5f7"/>
+<stop offset="0.410" stop-color="#b0c5f3"/>
+<stop offset="0.459" stop-color="#a2b9ee"/>
+<stop offset="0.508" stop-color="#9ab3ea"/>
+<stop offset="0.606" stop-color="#85a1e4"/>
+<stop offset="0.757" stop-color="#7b98e0"/>
+<stop offset="1.000" stop-color="#7693de"/>
+</linearGradient></defs>
+<rect x="-2.4" y="0" width="144.27" height="204.7" fill="url(#blau)"/>
+<text transform="translate(133.3 10.6) scale(0.985 1)" font-family="Liberation Sans" font-weight="bold" font-size="8.3" text-anchor="end">{{reihe}}</text>
+<image x="9.4" y="14.1" width="92.92" height="25.99" xlink:href="logos/wega.svg"/>
+<image x="108" y="14.65" width="25.48" height="25.87" xlink:href="logos/eaw.svg"/>
+<path d="M-2.5,45.3H144" stroke="#000" stroke-width=".55"/>
+<path d="M-2.5,68.9H144" stroke="#000" stroke-width=".55"/>
+<text transform="translate(132.9 56.7) scale(0.965 1)" font-family="Liberation Sans" font-weight="bold" font-size="7.75" text-anchor="end">{{titel1}}</text>
+<text transform="translate(132.7 62.8) scale(0.98 1)" font-family="Liberation Sans" font-weight="bold" font-size="5.1" text-anchor="end">{{titel2}}</text>
+<rect x="14.8" y="75.9" width="119.4" height="121.4" rx="3.4" fill="none" stroke="#fefdf9" stroke-width="3.35"/>
+<image x="25" y="151.5" width="97.75" height="13.55" xlink:href="logos/eaw-electronic.svg"/>
+<text transform="translate(122.6 178.8) scale(0.905 1)" font-family="Liberation Sans" font-weight="bold" font-size="12.1" text-anchor="end">{{geraet}}</text>
+</svg>

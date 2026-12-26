@@ -1,0 +1,34 @@
+titel   = "P8000-Hardwarehandbuch"
+ausgabe = "1988_06"
+version = "1.3 (2008-04-25)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+pdf     = "P8000_Hardwarehandbuch.pdf"
+
+[umschlag]
+vorne = "hardwarehandbuch-vorn.svg"
+
+[[bild]]
+seite = 53
+datei = "img/bild3.1-1.svg"
+x = 10.62      # mm von links
+y = 78.60      # mm von oben
+breite = 127   # mm
+
+[[bild]]
+seite = 214
+datei = "img/seite214.svg"
+x = 11.29      # mm von links
+y = 16.93      # mm von oben
+
+[[bild]]
+seite = 216
+datei = "img/seite216.svg"
+x = 13.41      # mm von links
+y = 16.93      # mm von oben
+
+[[bild]]
+seite = 218
+datei = "img/seite218.svg"
+x = 10.58      # mm von links
+y = 19.05      # mm von oben

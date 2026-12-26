@@ -1,0 +1,14 @@
+titel   = "WEGA-Software: Dienstprogramme (Band B)"
+ausgabe = "1988_12"
+version = "1.1 (2008-03-02)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+pdf     = "WEGA_Dienstprogramme_Band_B.pdf"
+
+[umschlag]
+vorne  = "wega-vorn.svg"
+hinten = "wega-heim-electric-hinten.svg"
+reihe  = "SOFTWARE"
+titel1 = "DIENSTPROGRAMME"
+titel2 = "BAND B"
+geraet = "P8000"
