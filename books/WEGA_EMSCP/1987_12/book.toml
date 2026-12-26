@@ -1,0 +1,19 @@
+titel   = "WEGA-EMSCP"
+ausgabe = "1987_12"
+version = "1.2 (2007-10-27)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "WEGA_EMSCP.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "wega-vorn.svg"
+hinten = "wega-heim-electric-hinten.svg"
+reihe  = "SOFTWARE"
+titel1 = "WEGA-EMSCP"
+titel2 = ""
+geraet = "P8000"
+
+# Seite = "Zeile:Spalten ..."
+[unterstrichen]
+3 = "10:23,25,27,29,33,35,37,39,41,43,45,47 12:31-34,36-40"

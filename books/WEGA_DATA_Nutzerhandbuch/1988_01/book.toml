@@ -1,0 +1,15 @@
+titel   = "WEGA-DATA: Nutzerhandbuch"
+ausgabe = "1988_01"
+version = "1.0 (2008-02-17)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "WEGA_DATA_Nutzerhandbuch.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "wega-vorn.svg"
+hinten = "wega-heim-electric-hinten.svg"
+reihe  = "SOFTWARE"
+titel1 = "WEGA-DATA Nutzerhandbuch"
+titel2 = ""
+geraet = "P8000"

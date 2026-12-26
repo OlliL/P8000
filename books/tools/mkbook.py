@@ -3,6 +3,7 @@
 
 Aufruf: mkbook.py <Buchverzeichnis> [<Ausgabe.pdf>]      Format: siehe books/README.md
 """
+import os
 import re
 import sys
 import tomllib
@@ -15,15 +16,14 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from svglib import svglib
 
-from pdftrace import DX, DY, X0, Y0, ZEILEN
+from pdftrace import BREITE, DX, DY, HOEHE, X0, Y0, ZEILEN, satz_aus
 
 BOOKS = Path(__file__).resolve().parent.parent
-BREITE, HOEHE = 419.5, 595.0
 FONTS = [('Courier Prime', 'courier-prime/CourierPrime-Regular.ttf', 'normal', 'normal'),
          ('Courier Prime', 'courier-prime/CourierPrime-Italic.ttf', 'normal', 'italic'),
          ('Liberation Sans', 'liberation/LiberationSans-Regular.ttf', 'normal', 'normal'),
          ('Liberation Sans', 'liberation/LiberationSans-Bold.ttf', 'bold', 'normal')]
-TEXT, GRAD = 'CourierPrime-Regular', 10
+TEXT = 'CourierPrime-Regular'
 
 
 shapes.STATE_DEFAULTS['fontName'] = TEXT      # sonst traegt reportlab Helvetica ein
@@ -40,18 +40,20 @@ def load_fonts():
         svglib.register_font(family, str(path), weight, style, path.stem)
 
 
-def read_pages(path):
+def read_pages(path, satz, stile, umschlag):
     """Seiten sind durch Formfeed getrennt; geprueft wird, ob sie ins Raster passen."""
     text = path.read_text(encoding='utf-8')
     pages = [p.removesuffix('\n').split('\n') for p in text.split('\f')]
     glyphs = pdfmetrics.getFont(TEXT).face.charToGlyph
+    decke = {i for i, k in ((1, 'vorne'), (len(pages), 'hinten')) if k in umschlag}
     for n, lines in enumerate(pages, 1):
         if len(lines) > ZEILEN:
             raise Fehler(f'{path.name}: Seite {n} hat {len(lines)} Zeilen, erlaubt sind {ZEILEN}')
         for z, line in enumerate(lines, 1):
             if '\t' in line:
                 raise Fehler(f'{path.name}: Tabulator auf Seite {n}, Zeile {z}')
-            if X0 + len(line.rstrip()) * DX > BREITE:
+            st = stile.get(n, {}).get(z, satz)
+            if n not in decke and st.x + len(line.rstrip()) * st.spalte > BREITE:
                 print(f'Warnung: Seite {n}, Zeile {z} laeuft rechts aus der Seite', file=sys.stderr)
             bad = {c for c in line if ord(c) not in glyphs}
             if bad:
@@ -67,7 +69,7 @@ def draw_svg(c, path, x, y, breite=None, werte=None):
         src = src.replace('{{%s}}' % k, v)
     if m := re.search(r'\{\{[^}]*\}\}', src):
         raise Fehler(f'{path.name}: kein Wert fuer {m[0]}')
-    tmp = path.with_name(f'.{path.stem}.tmp.svg')   # neben dem Original wegen relativer Bildpfade
+    tmp = path.with_name(f'.{path.stem}.{os.getpid()}.tmp.svg')   # neben dem Original wegen relativer Bildpfade
     tmp.write_text(src, encoding='utf-8')
     try:
         d = svglib.svg2rlg(str(tmp))
@@ -93,20 +95,26 @@ def draw_image(c, path, x, y, breite):
     c.drawImage(str(path), x, HOEHE - y - breite * h / w, breite, breite * h / w, mask='auto')
 
 
-def draw_text(c, lines):
-    t = c.beginText()
-    t.setFont(TEXT, GRAD)
-    t.setCharSpace(DX - pdfmetrics.stringWidth('m', TEXT, GRAD))
+def draw_text(c, lines, satz, stile):
+    t, alt = c.beginText(), None
     for z, line in enumerate(lines):
         s = line.rstrip()
+        st = stile.get(z + 1, satz)
+        if st != alt and (s or alt is None):
+            t.setFont(TEXT, st.grad)
+            t.setCharSpace(st.spalte - pdfmetrics.stringWidth('m', TEXT, st.grad))
+            if st.fett or alt and alt.fett:      # fett ohne eigenen Schnitt: Kontur nachgezogen
+                t._code.append(f'{st.grad * .04:.2f} w')
+                t.setTextRenderMode(2 if st.fett else 0)
+            alt = st
         if s:
             col = len(s) - len(s.lstrip())
-            t.setTextOrigin(X0 + col * DX, HOEHE - Y0 - z * DY)
+            t.setTextOrigin(st.x + col * st.spalte, HOEHE - st.y - z * st.zeile)
             t.textOut(s[col:])
     c.drawText(t)
 
 
-def draw_underlines(c, spec, seite, lines):
+def draw_underlines(c, spec, seite, lines, satz):
     c.setLineWidth(.4)
     for item in spec.split():
         m = re.fullmatch(r'(\d+):([\d,-]+)', item)
@@ -119,21 +127,22 @@ def draw_underlines(c, spec, seite, lines):
             a, b = int(a), int(b or a)
             if not line[a - 1:b].strip():
                 print(f'Warnung: Seite {seite}, Zeile {z}, Spalte {r}: Unterstreichung ohne Text', file=sys.stderr)
-            y = HOEHE - Y0 - (z - 1) * DY - .7
-            c.line(X0 + (a - 1) * DX, y, X0 + b * DX, y)
+            y = HOEHE - satz.y - (z - 1) * satz.zeile - .7
+            c.line(satz.x + (a - 1) * satz.spalte, y, satz.x + b * satz.spalte, y)
 
 
 def build(book, out=None):
     cfg = tomllib.loads((book / 'book.toml').read_text(encoding='utf-8'))
     out = out or book / cfg['pdf']
-    pages = read_pages(book / 'book.txt')
+    satz, stile = satz_aus(cfg)
+    umschlag = cfg.get('umschlag', {})
+    pages = read_pages(book / 'book.txt', satz, stile, umschlag)
     under = {int(k): v for k, v in cfg.get('unterstrichen', {}).items()}
     bilder = {}
     for b in cfg.get('bild', []):
         bilder.setdefault(b['seite'], []).append(b)
     if bad := [n for n in [*under, *bilder] if not 1 <= n <= len(pages)]:
         raise Fehler(f'book.toml: Seiten {bad} gibt es nicht')
-    umschlag = cfg.get('umschlag', {})
     cover = {n: umschlag[k] for k, n in (('vorne', 1), ('hinten', len(pages))) if k in umschlag}
 
     # Hinweis auf die Abschrift: unten auf der ersten leeren Innenseite oder auf `abschrift_seite`
@@ -153,9 +162,9 @@ def build(book, out=None):
             werte = {k: v for k, v in cfg.items() if isinstance(v, str)} | umschlag
             draw_svg(c, BOOKS / 'covers' / cover[n], 0, 0, werte=werte)
         else:
-            draw_text(c, lines)
+            draw_text(c, lines, satz, stile.get(n, {}))
             if n in under:
-                draw_underlines(c, under[n], n, lines)
+                draw_underlines(c, under[n], n, lines, satz)
         for b in bilder.get(n, []):
             draw_image(c, book / b['datei'], b['x'] * mm, b['y'] * mm,
                        b['breite'] * mm if 'breite' in b else None)

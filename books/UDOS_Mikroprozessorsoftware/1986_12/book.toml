@@ -1,0 +1,23 @@
+titel   = "UDOS-Software: Mikroprozessorsoftware"
+ausgabe = "1986_12"
+version = "1.7 (2015-04-24)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "UDOS_Mikroprozessorsoftware.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "weiss-vorn.svg"
+hinten = "weiss-hinten-zentriert.svg"
+titel1 = "UDOS-Software"
+titel2 = "Mikroprozessorsoftware"
+druck  = "Ausgabe August 1986"
+geraet = "P8000"
+
+# Seite = "Zeile:Spalten ..."
+[unterstrichen]
+46 = "20:26-41 23:26-45"
+47 = "8:26-41 13:26-45"
+49 = "21:11-18 33:11-22 42:11-24 49:11-30 55:11-25"
+50 = "5:11-25 9:11-28 20:11-38 27:11-31 37:11-24 48:11-27 56:11-27"
+51 = "5:11-32 10:11-21 20:11-30 25:11-21 41:11-24 46:11-36 54:11-21 59:11-37"

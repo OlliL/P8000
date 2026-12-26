@@ -20,6 +20,6 @@ $(PDFS): %.pdf: $$(wildcard $$(dir $$@)book.* $$(dir $$@)img/*) $(TOOLS) | $(STA
 
 check: $(PDFS)
 	@test -n "$(ALT)" || { echo "ALT=<altes books-Verzeichnis> fehlt"; exit 1; }
-	@r=0; for p in $(PDFS); do python3 tools/check.py $$p $(ALT)/$$p || r=1; done; exit $$r
+	@printf '%s\n' $(PDFS) | xargs -P 6 -I{} sh -c 'o=$$(python3 tools/check.py {} $(ALT)); r=$$?; echo "$$o"; exit $$r'
 
 .PHONY: all check

@@ -1,0 +1,13 @@
+titel   = "WDOS-Erweiterungsmodul: A4-Ergebnisbericht"
+ausgabe = "Ergebnisbericht"
+version = "ohne"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "WDOS_Erweiterungsmodul.pdf"
+
+alt     = "WDOS_Erweiterungsmodul/WDOS_Erweiterungsmodul_Ergebnisbericht.pdf"
+
+[satz]        # Punkt
+grad   = 9
+y      = 7.6
+spalte = 5.4
+zeile  = 10.2

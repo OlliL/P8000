@@ -5,10 +5,35 @@ Gemeinsame Grundlage von import_book.py und check.py.
 import html
 import re
 import subprocess
+from dataclasses import dataclass, replace
 
 X0, Y0 = 0.1, 7.25      # Grundlinie von Zeile 1, Spalte 1 (Punkt, von links oben)
 DX, DY = 6.0, 9.05      # Spaltenbreite und Zeilenabstand
 ZEILEN = 65             # Zeilen pro Seite
+BREITE, HOEHE = 419.5, 595.0
+
+
+@dataclass(frozen=True)
+class Satz:
+    """Schriftgrad und Raster in Punkt; Abweichungen stehen in book.toml unter [satz] und [[schrift]]."""
+    grad: float = 10
+    x: float = X0
+    y: float = Y0
+    spalte: float = DX
+    zeile: float = DY
+    fett: bool = False
+
+
+def satz_aus(cfg):
+    """Liefert den Satz des Buches und die Ausnahmen {Seite: {Zeile: Satz}}."""
+    satz, stile = Satz(**cfg.get('satz', {})), {}
+    for s in cfg.get('schrift', []):
+        neu = {k: v for k, v in s.items() if k not in ('seite', 'zeilen')}
+        neu.setdefault('spalte', neu.get('grad', satz.grad) * .6)
+        a, _, b = str(s['zeilen']).partition('-')
+        for z in range(int(a), int(b or a) + 1):
+            stile.setdefault(s['seite'], {})[z] = replace(satz, **neu)
+    return satz, stile
 
 _ELEM = re.compile(r'<fill_text\b([^>]*)>(.*?)</fill_text>'
                    r'|<(fill_path|stroke_path)\b([^>]*)>(.*?)</\3>|<(fill_image)\b', re.S)
@@ -28,13 +53,47 @@ def _apply(m, x, y):
 
 
 class Page:
-    def __init__(self):
+    def __init__(self, satz=Satz(), stile=None):
+        self.satz, self.stile = satz, stile or {}
+        self.kandidaten = []  # Text im Schriftgrad des Buches; finish() verteilt ihn
+        self.konflikte = 0    # Zeichen, die auf eine schon belegte Stelle fielen
         self.rows = {}        # Zeile (ab 1) -> {Spalte (ab 1): Zeichen}, Courier 10 pt
         self.underline = {}   # Zeile -> Menge der Spalten
         self.paths = []       # (Art, Attribute, [(Befehl, Punkte)])
         self.texts = []       # uebriger Text: (Schrift, Groesse, Matrix, Text, Farbe)
         self.images = 0
         self.offgrid = 0.0    # groesste Abweichung vom Raster in Punkt
+
+    def finish(self):
+        """Text neben dem Raster gehoert auf Seiten mit Zeichnung zur Zeichnung, sonst ins naechste Feld."""
+        zeichnung = len(self.paths) > 10
+        for text, glyphs in self.kandidaten:
+            felder, ab = [], 0
+            for u, x, y in glyphs:
+                if not u.strip():
+                    continue
+                r = round((y - self.satz.y) / self.satz.zeile)
+                st = self.stile.get(r + 1, self.satz)
+                c = round((x - st.x) / st.spalte)
+                ab = max(ab, abs(x - st.x - c * st.spalte), abs(y - st.y - r * st.zeile))
+                felder.append((r + 1, c + 1, u))
+            if zeichnung and ab > 1:
+                self.texts.append(text)
+                continue
+            self.offgrid = max(self.offgrid, ab)
+            for r, c, u in felder:
+                self.konflikte += c in self.rows.setdefault(r, {})
+                self.rows[r][c] = u
+        for r in [r for r in self.rows if '<u>' in self.line(r)]:      # alte PDFs: Auszeichnung mitgedruckt
+            neu, unter = '', False
+            for teil in re.split('(</?u>)', self.line(r)):
+                if teil in ('<u>', '</u>'):
+                    unter = teil == '<u>'
+                    continue
+                if unter:
+                    self.underline.setdefault(r, set()).update(range(len(neu) + 1, len(neu) + len(teil) + 1))
+                neu += teil
+            self.rows[r] = {c: u for c, u in enumerate(neu, 1) if u.strip()}
 
     def line(self, row):
         r = self.rows.get(row, {})
@@ -52,15 +111,17 @@ def _text(page, attrs, body):
         font, trm = _attr(sa, 'font'), _nums(_attr(sa, 'trm'))
         glyphs = [(html.unescape(u), *_apply(m, float(x), float(y))) for u, x, y in
                   re.findall(r'<g unicode="([^"]*)"[^>]*? x="([^"]*)" y="([^"]*)"', sb)]
-        if _mono(font) and trm[1] == trm[2] == 0 and abs(trm[0] - 10) < .2:
-            for u, x, y in glyphs:
-                if not u.strip():
-                    continue
-                c, r = round((x - X0) / DX), round((y - Y0) / DY)
-                page.offgrid = max(page.offgrid, abs(x - X0 - c * DX), abs(y - Y0 - r * DY))
-                page.rows.setdefault(r + 1, {})[c + 1] = u
-        elif ''.join(g[0] for g in glyphs).strip():
-            page.texts.append((font, trm, glyphs[0][1:], ''.join(g[0] for g in glyphs), color))
+        if not ''.join(g[0] for g in glyphs).strip():
+            continue
+        x, y = next(g[1:] for g in glyphs if g[0].strip())
+        if not (0 <= x < BREITE and 0 < y < HOEHE):     # neben der Seite, im Druck unsichtbar
+            continue
+        text = (font, trm, glyphs[0][1:], ''.join(g[0] for g in glyphs), color)
+        st = page.stile.get(round((y - page.satz.y) / page.satz.zeile) + 1, page.satz)
+        if _mono(font) and not re.search('Oblique|Italic', font) and trm[1] == trm[2] == 0 and abs(trm[0] - st.grad) < .2:
+            page.kandidaten.append((text, glyphs))
+        else:
+            page.texts.append(text)
 
 
 def _path(page, kind, attrs, body):
@@ -71,21 +132,26 @@ def _path(page, kind, attrs, body):
         segs.append((cmd, [_apply(m, n[i], n[i + 1]) for i in range(0, len(n), 2)]))
     if kind == 'stroke_path' and [s[0] for s in segs] == ['moveto', 'lineto']:
         (x1, y1), (x2, y2) = segs[0][1][0], segs[1][1][0]
-        a, b = (x1 - X0) / DX, (x2 - X0) / DX
-        r = round((y1 - Y0 - 1) / DY)
-        if (y1 == y2 and float(_attr(attrs, 'linewidth')) < 1 and b > a and .2 < y1 - Y0 - r * DY < 2
+        s = page.satz
+        a, b = (x1 - s.x) / s.spalte, (x2 - s.x) / s.spalte
+        r = round((y1 - s.y - 1) / s.zeile)
+        if (y1 == y2 and float(_attr(attrs, 'linewidth')) < 1 and b > a and .2 < y1 - s.y - r * s.zeile < 2
                 and abs(a - round(a)) < .03 and abs(b - round(b)) < .03):
             page.underline.setdefault(r + 1, set()).update(range(round(a) + 1, round(b) + 1))
             return
-    page.paths.append((kind, attrs, segs))
+    pts = [p for _, ps in segs for p in ps]
+    if pts and max(p[0] for p in pts) >= 0 and min(p[0] for p in pts) <= BREITE \
+            and max(p[1] for p in pts) >= 0 and min(p[1] for p in pts) <= HOEHE:
+        page.paths.append((kind, attrs, segs))
 
 
-def read(pdf):
+def read(pdf, cfg=None):
+    satz, stile = satz_aus(cfg or {})
     out = subprocess.run(['mutool', 'draw', '-F', 'trace', str(pdf)], capture_output=True,
                          text=True, errors='replace', check=True).stdout
     pages = []
-    for src in out.split('<page ')[1:]:
-        p = Page()
+    for n, src in enumerate(out.split('<page ')[1:], 1):
+        p = Page(satz, stile.get(n))
         for m in _ELEM.finditer(src):
             if m[1] is not None:
                 _text(p, m[1], m[2])
@@ -93,6 +159,7 @@ def read(pdf):
                 _path(p, m[3], m[4], m[5])
             else:
                 p.images += 1
+        p.finish()
         pages.append(p)
     return pages
 

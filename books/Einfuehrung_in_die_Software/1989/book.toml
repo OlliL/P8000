@@ -1,0 +1,33 @@
+titel   = "P8000: Einführung in die Software"
+ausgabe = "1989"
+version = "1.12 (2009-05-29)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "Einfuehrung_in_die_Software.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "weiss-vorn.svg"
+hinten = "weiss-hinten-zentriert.svg"
+titel1 = "Einführung in die Software"
+titel2 = "des Gerätesystems P8000"
+druck  = ""
+geraet = "P8000"
+
+[[bild]]
+seite = 8
+datei = "img/seite008.svg"
+x = 11.29      # mm von links
+y = 23.99      # mm von oben
+
+[[bild]]
+seite = 10
+datei = "img/seite010.svg"
+x = 10.58      # mm von links
+y = 13.05      # mm von oben
+
+[[bild]]
+seite = 11
+datei = "img/seite011.svg"
+x = 11.29      # mm von links
+y = 13.05      # mm von oben

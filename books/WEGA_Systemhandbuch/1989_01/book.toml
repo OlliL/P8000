@@ -1,0 +1,35 @@
+titel   = "WEGA-Software: Systemhandbuch"
+ausgabe = "1989_01"
+version = "1.1 (2007-10-26)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "WEGA_Systemhandbuch.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "wega-vorn.svg"
+hinten = "wega-exporteur-hinten.svg"
+reihe  = "SOFTWARE"
+titel1 = "SYSTEMHANDBUCH"
+titel2 = ""
+druck  = "Ausgabe Januar 1989"
+geraet = "P8000"
+
+[satz]        # Punkt; das ganze Buch ist kleiner gesetzt
+grad   = 8
+x      = 21.8
+spalte = 4.704
+
+[[schrift]]
+seite  = 3
+zeilen = 6
+grad   = 10
+spalte = 6
+fett   = true
+
+[[schrift]]
+seite  = 3
+zeilen = 10
+grad   = 14
+spalte = 8.4
+fett   = true

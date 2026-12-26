@@ -60,6 +60,23 @@ ASCII-Fassung aus `book.txt` gesetzt.
 Vorhandene Vorlagen: `wega-vorn`, `wega-heim-electric-hinten` (blau), `weiss-vorn`, `weiss-hinten`
 (UDOS, IS/M, OS/M und frühe WEGA-Bände; hinten mit `druck = "Ausgabe August 1986"`) und `hardwarehandbuch-vorn`.
 
+Weitere Rückseiten nach den alten Abschriften: `weiss-hinten-zentriert` (UDOS, IS/M, Einführung; `druck` darf leer
+sein) und `wega-exporteur-hinten` (WEGA-Systemhandbuch, mit `druck`).
+
+## Abweichender Satz
+
+Ohne Angabe gilt 10 pt im Raster 6 × 9,05 pt. Andere Werte (in Punkt) für das ganze Buch oder einzelne Zeilen:
+
+    [satz]
+    grad   = 8
+    x      = 21.8       # linker Rand
+    spalte = 4.704      # Zeichenbreite; zeile = Zeilenabstand, y = Grundlinie der ersten Zeile
+
+    [[schrift]]
+    seite  = 112
+    zeilen = "7-60"
+    grad   = 8          # auch x, spalte, fett = true
+
 ## Hinweis auf die Abschrift
 
     abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"

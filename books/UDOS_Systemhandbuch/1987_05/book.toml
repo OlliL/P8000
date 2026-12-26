@@ -1,0 +1,15 @@
+titel   = "UDOS-Software: Systemhandbuch"
+ausgabe = "1987_05"
+version = "1.1 (2007-10-27)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "UDOS_Systemhandbuch.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "weiss-vorn.svg"
+hinten = "weiss-hinten-zentriert.svg"
+titel1 = "UDOS-Software"
+titel2 = "Systemhandbuch"
+druck  = ""
+geraet = "P8000"

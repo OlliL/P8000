@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Uebernimmt ein Buch aus dem alten CVS-Bestand (TXT + PDF) in das neue Format.
 
-Aufruf: import_book.py <alt.txt> <alt.pdf> <Buchverzeichnis> <Titel> <Ausgabe> <Version>
+Aufruf: import_book.py <alt.txt> <alt.pdf> <Buchverzeichnis> <Titel> <Ausgabe> <Version> [<vorgabe.toml>]
 
+Die Vorgabe ([umschlag], [satz], [[schrift]] ...) wird unveraendert an book.toml angehaengt.
 Der Wortlaut kommt aus dem TXT, Seitenumbruch und Zeilenlage aus dem PDF. Unterstreichungen landen in
 book.toml, Zeichnungen als SVG in img/. Jede Abweichung zwischen TXT und PDF wird gemeldet.
 """
 import re
 import sys
+import tomllib
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -62,22 +64,29 @@ def svg(page, path):
     return round(x0 / 72 * 25.4, 2), round(y0 / 72 * 25.4, 2)
 
 
-def main(txt, pdf, out, titel, ausgabe, version):
+def main(txt, pdf, out, titel, ausgabe, version, vorgabe=None):
+    vorgabe = Path(vorgabe).read_text(encoding='utf-8') if vorgabe else ''
+    cfg = tomllib.loads(vorgabe)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     src = [l.expandtabs(8) for l in Path(txt).read_bytes().decode('latin-1').split('\n')]
+    markiert = sum(len(norm(m)) for m in re.findall('<u>(.*?)</u>', '\n'.join(src), re.S))
+    src = [re.sub('</?u>', '', l) for l in src]
     voll = [(i, norm(l)) for i, l in enumerate(src) if l.strip()]     # nichtleere Zeilen
-    pages = pdftrace.read(pdf)
+    pages = pdftrace.read(pdf, cfg)
     melden = lambda *a: print(' ', *a)
 
     # Umschlagseiten: vorn alles vor der ersten Zeile von Seite 2; hinten, was uebrig bleibt
     hinten = not pages[-1].rows
-    innen = pages[1:-1] if hinten else pages[1:]
+    ab = 2 if 'vorne' in cfg.get('umschlag', {}) or not vorgabe else 1       # erste Innenseite
+    innen = pages[ab - 1:-1] if hinten else pages[ab - 1:]
     seite = next(p for p in innen if p.rows)
     first = norm(seite.line(min(seite.rows)))
     pos = next(k for k, (_, t) in enumerate(voll) if t == first)
-    result = [trim(src[:voll[pos][0]])]
-    for n, p in enumerate(innen, 2):
+    result = [trim(src[:voll[pos][0]])] if ab == 2 else []
+    for n, p in enumerate(innen, ab):
+        if p.konflikte or p.offgrid > 2:
+            melden(f'Seite {n}: Raster bis {p.offgrid:.1f} pt verfehlt, {p.konflikte} Zeichen uebereinander')
         lines = [''] * ZEILEN
         for row in sorted(p.rows):
             want = p.line(row)
@@ -105,12 +114,16 @@ def main(txt, pdf, out, titel, ausgabe, version):
     (out / 'book.txt').write_text('\f'.join('\n'.join(l) + '\n' for l in result), encoding='utf-8')
 
     toml = [f'titel   = "{titel}"', f'ausgabe = "{ausgabe}"', f'version = "{version}"',
-            'autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"', f'pdf     = "{Path(pdf).name}"']
-    under = [(n, p.underline) for n, p in enumerate(innen, 2) if p.underline]
+            'autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"', f'pdf     = "{out.resolve().parent.name}.pdf"']
+    toml += ['', vorgabe.strip()] if vorgabe else []
+    under = [(n, p.underline) for n, p in enumerate(innen, ab) if p.underline]
     if under:
         toml += ['', '# Seite = "Zeile:Spalten ..."', '[unterstrichen]']
         toml += [f'{n} = "' + ' '.join(f'{z}:{ranges(u[z])}' for z in sorted(u)) + '"' for n, u in under]
-    for n, p in enumerate(innen, 2):
+    if markiert:
+        gezogen = sum(len(norm(''.join(p.rows.get(z, {}).get(c, '') for c in s))) for p in innen for z, s in p.underline.items())
+        melden(f'<u> im TXT: {markiert} Zeichen, im PDF unterstrichen: {gezogen}')
+    for n, p in enumerate(innen, ab):
         if p.paths or p.texts:
             x, y = svg(p, out / 'img' / f'seite{n:03}.svg')
             toml += ['', '[[bild]]', f'seite = {n}', f'datei = "img/seite{n:03}.svg"', f'x = {x}      # mm von links', f'y = {y}      # mm von oben']
@@ -121,6 +134,6 @@ def main(txt, pdf, out, titel, ausgabe, version):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 7:
+    if len(sys.argv) not in (7, 8):
         sys.exit(__doc__)
     main(*sys.argv[1:])

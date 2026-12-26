@@ -1,0 +1,15 @@
+titel   = "IS/M-Software: Systemhandbuch"
+ausgabe = "1988_06"
+version = "1.1 (2007-10-27)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "IS_M_Systemhandbuch.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "weiss-vorn.svg"
+hinten = "weiss-hinten-zentriert.svg"
+titel1 = "IS/M-Software"
+titel2 = "Systemhandbuch"
+druck  = ""
+geraet = "P8000"
