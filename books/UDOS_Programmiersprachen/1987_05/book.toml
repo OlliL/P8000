@@ -1,0 +1,45 @@
+# Aus dem Scan der Ausgabe 5/87 gelesen. Offensichtliche Druckfehler des Originals sind berichtigt;
+# gedrucktes ¤ steht hier als $, ein Ueberstrich als ~.
+titel   = "UDOS-Software: Programmiersprachen"
+ausgabe = "1987_05"
+version = "1.0 (2026-12-26)"
+autor   = "VEB Elektro-Apparate-Werke Berlin-Treptow"
+pdf     = "UDOS_Programmiersprachen.pdf"
+
+abschrift = "Digitale Abschrift: O. Lehmann, Version {version}"
+
+[umschlag]
+vorne  = "weiss-vorn.svg"
+hinten = "weiss-hinten-zentriert.svg"
+titel1 = "UDOS-Software"
+titel2 = "Programmiersprachen"
+druck  = ""
+geraet = "P8000"
+
+[unterstrichen]
+15 = "8:50,62 9:15,24,36"
+165 = "23:6-64"
+167 = "48:6-62"
+175 = "15:6-65"
+178 = "23:6-63"
+181 = "29:8-12"
+182 = "42:7-11"
+193 = "36:17-30 38:17-30 44:17-30 46:17-30 52:17-30 54:17-30"
+
+[[bild]]
+seite = 56
+datei = "img/seite056.svg"
+x = 23.2      # mm von links
+y = 98.9      # mm von oben
+
+[[bild]]
+seite = 57
+datei = "img/seite057.svg"
+x = 21.9      # mm von links
+y = 70.4      # mm von oben
+
+[[bild]]
+seite = 199
+datei = "img/seite199.svg"
+x = 20.1      # mm von links
+y = 26.5      # mm von oben
