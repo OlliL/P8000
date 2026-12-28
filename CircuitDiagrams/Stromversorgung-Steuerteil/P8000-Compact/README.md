@@ -1,4 +1,4 @@
-# P8000 Compact, Stromversorgung, Steuerteil
+# P8000 compact, Stromversorgung, Steuerteil
 
 Neuzeichnung als SVG und durchsuchbares PDF. Vorlagen sind zwei Fotos. Diese Datei nennt alles, was **fehlt**, vom Original **abweicht** oder **nicht sicher** ist.
 

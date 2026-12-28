@@ -1,4 +1,4 @@
-# P8000 Compact Anzeige (Leuchtdioden, RESET- und NMI-Taste)
+# P8000 compact Anzeige (Leuchtdioden, RESET- und NMI-Taste)
 
 Neuzeichnung als SVG und durchsuchbares PDF. Vorlage ist ein Foto der Originalzeichnung. Diese Datei nennt alles, was vom Original **abweicht** oder **nicht sicher** ist.
 

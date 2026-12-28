@@ -12,7 +12,7 @@ Neuzeichnungen der Originalunterlagen des P8000 und P8000 compact (EAW) als SVG 
 | `Winchester-Disk-Controller/` | `Index_1`, `Index_3` |
 | `Stromversorgung-Leistungsteil/` | Leistungsteil |
 | `Stromversorgung-Steuerteil/` | `P8000`, `P8000-Compact` |
-| `Anzeige/` | Anzeige der P8000 Compact mit RESET- und NMI-Taste |
+| `Anzeige/` | Anzeige der P8000 compact mit RESET- und NMI-Taste |
 | `Uhr/` | Uhr (Timer) |
 | `WDOS/` | WDOS-Erweiterungsmodul, CPU- und RAM-Karte |
 
