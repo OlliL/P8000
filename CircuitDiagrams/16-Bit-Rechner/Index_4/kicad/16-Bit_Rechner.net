@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "16-Bit_Rechner.kicad_sch")
-		(date "2026-12-28T21:10:04")
+		(date "2026-12-28T23:48:04")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -36057,7 +36057,7 @@
 			)
 			(node
 				(ref "1C5")
-				(pin "1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -43981,7 +43981,7 @@
 			(class "Default")
 			(node
 				(ref "1C5")
-				(pin "2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node

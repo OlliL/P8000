@@ -11660,7 +11660,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized_Small")
-		(at 86.36 86.36 90)
+		(at 86.36 86.36 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)

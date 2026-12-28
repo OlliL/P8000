@@ -3761,17 +3761,6 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 93.98)
-			(xy 142.24 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bdac1586-a0ac-53d0-b485-e851e6c1a041")
-	)
-	(wire
-		(pts
 			(xy 66.04 99.06)
 			(xy 144.78 99.06)
 		)
@@ -3835,6 +3824,17 @@
 			(type default)
 		)
 		(uuid "54a5a1e3-7baf-5663-a45a-1ed06b032974")
+	)
+	(wire
+		(pts
+			(xy 73.66 93.98)
+			(xy 142.24 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7516b02c-90d5-5cf7-9763-115c8897f6a6")
 	)
 	(wire
 		(pts
@@ -6313,6 +6313,17 @@
 	)
 	(bus
 		(pts
+			(xy 66.04 96.52)
+			(xy 71.12 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06bedf85-0016-5826-a9f9-ecf8e4b666bc")
+	)
+	(bus
+		(pts
 			(xy 78.74 81.28)
 			(xy 78.74 93.98)
 		)
@@ -7686,26 +7697,57 @@
 		)
 		(uuid "30e8ad67-371a-5ff0-a5a9-8a2da8b36da9")
 	)
-	(label "ZR/~{W}"
-		(at 66.04 93.98 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "4316edb0-601d-52eb-b13b-777ac4e9d882")
-	)
-	(text "(Bl. 1)"
-		(exclude_from_sim no)
-		(at 45.72 93.98 0)
+	(global_label "{ZSTBUS}"
+		(shape input)
+		(at 66.04 96.52 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "e088c6d8-a178-5ae7-ac6f-080b14454cc7")
+		(uuid "bb395b83-f706-5fcc-af6e-9db16ae8a669")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 66.04 96.52 180)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(text "(Bl. 1)"
+		(exclude_from_sim no)
+		(at 45.72 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "91a0b32a-ac73-5d77-91bb-6aca92616188")
+	)
+	(bus_entry
+		(at 71.12 96.52)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16e0012c-e806-5679-97d9-777ec61075c2")
+	)
+	(label "ZR/~{W}"
+		(at 82.55 93.98 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c2939da5-19b0-5dc8-acdd-5ed846ce5de8")
 	)
 	(global_label "LAD[0..15]"
 		(shape input)

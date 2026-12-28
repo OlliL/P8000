@@ -12509,13 +12509,13 @@
 	(wire
 		(pts
 			(xy 467.36 76.2)
-			(xy 541.02 76.2)
+			(xy 533.4 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6e943a90-e4cb-5436-abac-f79486abd5be")
+		(uuid "a3a42b7a-f0fc-5ea6-b66b-d3ede7470b7e")
 	)
 	(wire
 		(pts
@@ -13231,6 +13231,17 @@
 			(type default)
 		)
 		(uuid "182a4cad-333b-5802-87d2-bf8a4897baf4")
+	)
+	(bus
+		(pts
+			(xy 535.94 78.74)
+			(xy 541.02 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42bda89e-7e2b-5669-9c79-22ccef64e03c")
 	)
 	(global_label "LAD[0..15]"
 		(shape input)
@@ -14964,25 +14975,56 @@
 		(uuid "9966456c-75e9-5546-968a-b0dd4d745ce6")
 	)
 	(label "ISNAD6"
-		(at 541.02 76.2 180)
+		(at 530.86 76.2 180)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify right bottom)
 		)
-		(uuid "e32a1e82-deb8-53c3-9988-ee353a352342")
+		(uuid "0578ee5d-a205-5b51-aea2-e77b884edae0")
 	)
-	(text "(Bl. 1)"
-		(exclude_from_sim no)
-		(at 561.34 76.2 0)
+	(bus_entry
+		(at 533.4 76.2)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b67e47a2-ff82-5da0-b7ec-a6613a0c529f")
+	)
+	(global_label "ISNAD[0..6]"
+		(shape input)
+		(at 541.02 78.74 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "494dd372-ab77-5ff2-81f4-a2e5ddfa1195")
+		(uuid "53e27918-1b89-53a8-96bd-a247e70cf9ee")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 541.02 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(text "(Bl. 1)"
+		(exclude_from_sim no)
+		(at 561.34 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e10da033-57fc-56da-b505-7c5b2eb31680")
 	)
 	(global_label "SEGUSER"
 		(shape input)
