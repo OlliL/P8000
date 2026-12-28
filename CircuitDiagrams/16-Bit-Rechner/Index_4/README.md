@@ -22,6 +22,7 @@ Stand: 28.12.2026
 | `16-Bit_Index_4_Stromlaufplan.pdf` | Stromlaufplan, 17 Blätter |
 | `16-Bit_Index_4_Stueckliste.pdf` | Stückliste (Rekonstruktion), 8 Blätter |
 | `svg/` | dieselben Blätter einzeln als SVG |
+| `kicad/` | Stromlaufplan, Stand 1.7.88, als KiCad-10-Projekt, dazu `16-Bit_Rechner.pdf` und die Netzliste `16-Bit_Rechner.net` |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
 Die PDFs enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
@@ -101,6 +102,26 @@ Von Bl. 6 und 9 gibt es keinen Stand 1989. Dort heißen Platz 62 weiter 2D3 und 
 | 10 | C8 (Quarz) | ohne Frequenz | im Original steht keine Frequenz |
 
 Die Pinbelegungen sind an westlichen Vergleichstypen geprüft (74LS04, 74LS11, 74LS20, 74LS138, 74LS541, 8205, 82C86H). Datenblätter der DDR-Typen selbst lagen nicht vor.
+
+## KiCad-Fassung
+
+`kicad/16-Bit_Rechner.kicad_pro` enthält Bl. 1 bis 14 im Stand 1.7.88 und davor ein Übersichtsblatt mit freien Gattern, Versorgung und den Stütz- und Siebkondensatoren 1C3 bis 36C3, 1C2 bis 4C2, 2C5 und 3C5 (im Original auf Bl. 6). Symbole und Footprints, die KiCad nicht mitbringt, liegen in `../../P8000.kicad_sym` und `../../P8000.pretty`.
+
+Unterschiede zum gezeichneten Stromlaufplan:
+
+- **Symbole:** Schaltkreise haben die Symbole und Pin-Namen der westlichen Originale. Der angezeigte Wert ist der Typ der Stückliste, der westliche Typ steht in einem eigenen Feld.
+- **Stecker:** X1 bis X13 und X16 sind vollständig gezeichnet. X8 und X16 führen dieselben Signale und haben einen gemeinsamen Bus.
+- **Widerstandsnetzwerke 1N1 bis 5N1:** Jedes steht ganz auf einem Blatt. Wo ein einzelner Widerstand auf einem anderen Blatt gezeichnet ist, steht dort ein Hinweis.
+- **Bl. 6, SSND:** heißt hier SSNO wie auf Bl. 14, im Hardwarehandbuch und am Pin des Am8127.
+- **Bl. 9, ADRENAL:** heißt hier ADDRENAL wie auf Bl. 8.
+- **Bl. 13 und 14, BUSIEO:** ist dasselbe Netz wie SYSIEO und heißt hier SYSIEO.
+- **Bl. 12, X2/X3:** IMT wie im Plan, im Hardwarehandbuch heißt das Signal INT.
+
+Angenommen, nicht belegt:
+
+- Bl. 11: 2D2 Pin 3 liegt an +12 V wie bei 1D2. Im Original endet die Leitung ohne Bezeichnung.
+- Bl. 6: 1VT2 und 2VT2 als PNP-Transistor 2N3906 ohne Typangabe, C10 und R15 ohne Wert.
+- Bl. 10: Frequenz von C8 aus der Stückliste Index 1.
 
 ## Leiterplatte (Rekonstruktion)
 

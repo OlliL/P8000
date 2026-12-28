@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "8-Bit_Rechner.kicad_sch")
-		(date "2026-12-28T19:09:35")
+		(date "2026-12-28T21:10:08")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -20878,8 +20878,8 @@
 				(names "/Blatt 4/")
 				(tstamps "/d6470e31-07a5-5784-aa9c-ff091972636e/")
 			)
-			(tstamps "ec834e74-a1a0-562f-aafc-8e95c4ee20e5" "860b88c5-2598-5efe-8327-a8ca9f8425b4"
-				"db9d2439-b189-5604-a22b-512d16dd7527" "6fbc75c6-f52a-5d28-a356-2b40190a4638"
+			(tstamps "860b88c5-2598-5efe-8327-a8ca9f8425b4" "6fbc75c6-f52a-5d28-a356-2b40190a4638"
+				"ec834e74-a1a0-562f-aafc-8e95c4ee20e5" "db9d2439-b189-5604-a22b-512d16dd7527"
 				"2a1bf5e4-284d-5afb-bdee-f986a28d5980"
 			)
 			(units
@@ -21163,8 +21163,8 @@
 				(names "/Blatt 4/")
 				(tstamps "/d6470e31-07a5-5784-aa9c-ff091972636e/")
 			)
-			(tstamps "f72023f6-7d66-5b4a-84ec-637429917ff7" "ae07662a-fbed-5666-a5dc-47f2d6e1dff0"
-				"e682497f-3b67-54c6-af4a-4c9aad78e640" "627a9c04-027d-5ffd-8ae0-a74d05fde77d"
+			(tstamps "f72023f6-7d66-5b4a-84ec-637429917ff7" "e682497f-3b67-54c6-af4a-4c9aad78e640"
+				"ae07662a-fbed-5666-a5dc-47f2d6e1dff0" "627a9c04-027d-5ffd-8ae0-a74d05fde77d"
 				"2ea15bba-d568-5420-b6c8-18ee1af7d6e9"
 			)
 			(units

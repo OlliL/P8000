@@ -16812,13 +16812,13 @@
 	(wire
 		(pts
 			(xy 289.56 132.08)
-			(xy 299.72 132.08)
+			(xy 325.12 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ed85c500-686f-5f61-b144-fb54ad21c8fa")
+		(uuid "065fddf1-cbaf-51b9-8e72-785dca844e2d")
 	)
 	(wire
 		(pts
@@ -19154,17 +19154,6 @@
 	)
 	(wire
 		(pts
-			(xy 480.06 43.18)
-			(xy 482.6 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "65f638eb-8fa0-57e4-acb3-5fa68b920abc")
-	)
-	(wire
-		(pts
 			(xy 500.38 96.52)
 			(xy 546.1 96.52)
 		)
@@ -19529,13 +19518,13 @@
 	(wire
 		(pts
 			(xy 538.48 167.64)
-			(xy 589.28 167.64)
+			(xy 614.68 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "098ea021-4e4d-57be-9c8d-f3765b4e4de4")
+		(uuid "e3eeb6af-e278-56f3-b9e7-fe093d33579f")
 	)
 	(wire
 		(pts
@@ -19584,13 +19573,13 @@
 	(wire
 		(pts
 			(xy 541.02 165.1)
-			(xy 589.28 165.1)
+			(xy 614.68 165.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ed3d365b-c617-5b31-a50b-01deb9735579")
+		(uuid "98619e91-8bf1-5663-8857-ffc700831531")
 	)
 	(wire
 		(pts
@@ -19628,13 +19617,13 @@
 	(wire
 		(pts
 			(xy 541.02 274.32)
-			(xy 589.28 274.32)
+			(xy 614.68 274.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e5a5b91f-4de0-51aa-bea8-f6c34ba9099b")
+		(uuid "67eb5877-7de0-5178-ac4c-595eaf22d41a")
 	)
 	(wire
 		(pts
@@ -19892,13 +19881,13 @@
 	(wire
 		(pts
 			(xy 589.28 264.16)
-			(xy 591.82 264.16)
+			(xy 614.68 264.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d5566828-c97e-54da-9ab3-2e8a27728e52")
+		(uuid "600c16d1-aa78-5811-b37f-bf4343776e68")
 	)
 	(wire
 		(pts
@@ -20651,13 +20640,13 @@
 	(bus
 		(pts
 			(xy 497.84 17.78)
-			(xy 599.44 17.78)
+			(xy 614.68 17.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1bb65149-8fbd-5bc4-9513-c776e8d4eb5e")
+		(uuid "68aa2b34-cdad-54f6-91b9-f5e71f6c213c")
 	)
 	(bus
 		(pts
@@ -20673,13 +20662,13 @@
 	(bus
 		(pts
 			(xy 510.54 312.42)
-			(xy 591.82 312.42)
+			(xy 614.68 312.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "84b4620c-2e1f-58f3-ae5b-7cadc4d036b9")
+		(uuid "a9337db1-0b04-5750-bc17-d06f3a9b7370")
 	)
 	(bus
 		(pts
@@ -20695,13 +20684,13 @@
 	(bus
 		(pts
 			(xy 528.32 22.86)
-			(xy 599.44 22.86)
+			(xy 614.68 22.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "eca7da8b-8c56-565b-9b16-94854706fc1e")
+		(uuid "92d6e786-6361-5d51-ad21-4571ca5a28a4")
 	)
 	(bus
 		(pts
@@ -20716,7 +20705,7 @@
 	)
 	(global_label "A[0..15]"
 		(shape bidirectional)
-		(at 599.44 17.78 0)
+		(at 614.68 17.78 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -20724,9 +20713,9 @@
 			)
 			(justify left)
 		)
-		(uuid "11557c06-1c2c-5fbe-a340-c33dae6bf06c")
+		(uuid "0f73b5b6-cfd7-5e56-b4ee-9029902ccc34")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 599.44 17.78 0)
+			(at 614.68 17.78 0)
 			(hide yes)
 			(effects
 				(font
@@ -20738,7 +20727,7 @@
 	)
 	(global_label "D[0..7]"
 		(shape bidirectional)
-		(at 599.44 22.86 0)
+		(at 614.68 22.86 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -20746,9 +20735,9 @@
 			)
 			(justify left)
 		)
-		(uuid "0d3fc25e-1b67-5f1a-a5e5-8f63991a8e2d")
+		(uuid "87b6f006-8b8b-5222-b10a-eb1318757de8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 599.44 22.86 0)
+			(at 614.68 22.86 0)
 			(hide yes)
 			(effects
 				(font
@@ -20770,7 +20759,7 @@
 	)
 	(global_label "{CONTROLBUS}"
 		(shape bidirectional)
-		(at 591.82 312.42 0)
+		(at 614.68 312.42 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -20778,9 +20767,9 @@
 			)
 			(justify left)
 		)
-		(uuid "f1f8a4f6-4b55-5fc4-bb44-e9c496940cfa")
+		(uuid "ed6b5089-28cb-5cec-b2ba-5b00be315792")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 591.82 312.42 0)
+			(at 614.68 312.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -20857,36 +20846,36 @@
 	)
 	(text "(Bl. 2)"
 		(exclude_from_sim no)
-		(at 614.68 17.78 0)
+		(at 635 17.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "a2370118-70e7-5e0a-8ea6-ea9593881e10")
+		(uuid "ae886be0-8740-5590-be1f-6dfc01e3dd10")
 	)
 	(text "(Bl. 2)"
 		(exclude_from_sim no)
-		(at 614.68 22.86 0)
+		(at 635 22.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "05409740-0520-5b36-b5a6-796d2a866c4e")
+		(uuid "2eae6e86-2dd8-58d7-9c12-f10c3bd9d2ef")
 	)
 	(text "(Bl. 2, 3, 4)"
 		(exclude_from_sim no)
-		(at 624.84 309.118 0)
+		(at 635 312.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left)
 		)
-		(uuid "e173f60c-b114-5645-add6-3d6d7532cf93")
+		(uuid "3857c660-c0f2-560c-95e3-1f849d6cfe97")
 	)
 	(bus_entry
 		(at 48.26 81.28)
@@ -23113,29 +23102,29 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 346.71 128.27 0)
+		(at 345.44 127 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "15dcdcef-7203-5348-97da-63b29306d9b5")
 	)
 	(text "Pull-up 2N1, Pin 10 (Bl. 4)"
 		(exclude_from_sim no)
-		(at 325.12 133.604 0)
+		(at 325.12 138.684 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "c5680f26-f923-51bd-816b-cfe5ccdfe50c")
+		(uuid "1ce54a21-c843-57a6-a17a-b48239126b28")
 	)
 	(global_label "IPK1"
 		(shape output)
-		(at 299.72 132.08 0)
+		(at 325.12 132.08 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -23143,9 +23132,9 @@
 			)
 			(justify left)
 		)
-		(uuid "03f8ce3e-c2e8-5715-a27d-fd6a8d76c523")
+		(uuid "20e51ac3-c78b-5b29-85df-b7683f0ac587")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 299.72 132.08 0)
+			(at 325.12 132.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -23157,14 +23146,14 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 311.15 133.35 0)
+		(at 345.44 132.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "4524ac9c-813a-55ac-a510-d90fc7f60b01")
+		(uuid "91681c67-49c5-552d-b4cd-4fa252a10deb")
 	)
 	(bus_entry
 		(at 304.8 35.56)
@@ -24084,12 +24073,12 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 290.83 308.61 0)
+		(at 286.512 307.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "e0e59f13-238f-5c62-9ee6-1cca86f0fc10")
 	)
@@ -24117,12 +24106,12 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 346.71 255.27 0)
+		(at 355.6 254 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "f5f4bf1c-ebb1-5ea2-b32a-73273c1bb653")
 	)
@@ -24169,12 +24158,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 332.74 266.192 0)
+		(at 338.836 261.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 		(uuid "cfe81070-be2b-559f-b5cd-125d7f8a8804")
 	)
@@ -24202,12 +24191,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 466.09 278.13 0)
+		(at 462.28 276.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "67368e31-fbaa-5e4f-b48c-d67c713efd2f")
 	)
@@ -24254,12 +24243,12 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 389.89 251.46 0)
+		(at 398.78 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 		(uuid "de25202b-7da3-53d0-a298-45a08b7a6eb5")
 	)
@@ -24328,25 +24317,25 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 350.52 180.34 0)
+		(at 361.95 175.26 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "aad887dd-47c4-56ec-899a-499c48f9a359")
+		(uuid "1ee39d5a-f71a-5756-bbdd-d5aa4642f94f")
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 350.52 203.2 0)
+		(at 361.95 198.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "4a57f50d-923d-5474-9076-68a0c805cbd3")
+		(uuid "ea070220-fa13-543a-bd20-9aa495280d38")
 	)
 	(bus_entry
 		(at 508 205.74)
@@ -24638,12 +24627,12 @@
 	)
 	(text "(Bl. 2)"
 		(exclude_from_sim no)
-		(at 452.628 87.503 0)
+		(at 454.66 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "d5a167bf-7b21-57d4-9258-a6da7bc12821")
 	)
@@ -24671,12 +24660,12 @@
 	)
 	(text "(Bl. 2)"
 		(exclude_from_sim no)
-		(at 452.628 90.043 0)
+		(at 454.66 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "c30a6fcd-f52c-51fb-8aaf-0f3d6761362a")
 	)
@@ -24704,12 +24693,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 452.628 95.123 0)
+		(at 454.66 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "84f475f9-38f4-513a-8357-14636b1e3cca")
 	)
@@ -24737,12 +24726,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 452.628 97.663 0)
+		(at 454.66 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "4d48d79b-1bc6-591f-b6a3-7f2420b7e616")
 	)
@@ -24770,12 +24759,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 452.628 100.203 0)
+		(at 454.66 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "35782620-32b3-54c4-883a-6f95be7e7f14")
 	)
@@ -24803,12 +24792,12 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 452.628 105.283 0)
+		(at 454.66 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "283027b7-b043-56d7-88bb-2f6286b606cb")
 	)
@@ -24836,12 +24825,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 452.628 140.843 0)
+		(at 454.66 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "c8de6fbf-c954-52b8-b4fe-372fbf154ab3")
 	)
@@ -24869,12 +24858,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 452.628 143.383 0)
+		(at 454.66 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "363cfe99-5c90-52ff-9b8e-562a1b4cc166")
 	)
@@ -24902,12 +24891,12 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 452.628 145.923 0)
+		(at 454.66 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "417b1f3c-393c-5904-b782-535bfd1b8751")
 	)
@@ -24935,14 +24924,14 @@
 	)
 	(text "x13:A3"
 		(exclude_from_sim no)
-		(at 452.628 148.463 0)
+		(at 454.66 147.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "2c9ac24f-f2a6-5f59-97ee-f8f90e4d4119")
+		(uuid "e610af52-8944-5b45-8129-16eb9d0d4aa9")
 	)
 	(global_label "~{CE-RES2}"
 		(shape output)
@@ -24968,14 +24957,14 @@
 	)
 	(text "x13:B3"
 		(exclude_from_sim no)
-		(at 452.628 151.003 0)
+		(at 454.66 149.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "9951af19-fceb-5b0f-8c90-f7f47c0d3d22")
+		(uuid "4654d2ae-099f-5783-af26-144ff518ac2b")
 	)
 	(global_label "~{CE-RES3}"
 		(shape output)
@@ -25001,14 +24990,14 @@
 	)
 	(text "x13:B15"
 		(exclude_from_sim no)
-		(at 452.628 153.543 0)
+		(at 454.66 152.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "dd6296e8-cded-5e0a-afdf-e65ea73dbd92")
+		(uuid "bc8e3112-4f72-541c-8c05-4b92ef342bcf")
 	)
 	(label "~{CE-CTC0}"
 		(at 477.52 210.82 0)
@@ -25052,7 +25041,7 @@
 	)
 	(global_label "~{DPRQ}"
 		(shape output)
-		(at 482.6 43.18 0)
+		(at 480.06 43.18 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -25060,9 +25049,9 @@
 			)
 			(justify left)
 		)
-		(uuid "05f2d1e9-d655-55be-9cfb-71c7e547f5f7")
+		(uuid "df4f6b7c-9d76-5441-8617-f7629f6798de")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 482.6 43.18 0)
+			(at 480.06 43.18 0)
 			(hide yes)
 			(effects
 				(font
@@ -25074,14 +25063,14 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 485.14 48.26 0)
+		(at 490.22 43.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "2daa999b-2f45-5275-aae7-c19eeb286c2f")
+		(uuid "992869c1-6cb3-55bc-80cf-274be2598d74")
 	)
 	(bus_entry
 		(at 530.86 68.58)
@@ -25370,7 +25359,7 @@
 	)
 	(global_label "IPK7"
 		(shape input)
-		(at 589.28 167.64 0)
+		(at 614.68 167.64 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -25378,9 +25367,9 @@
 			)
 			(justify left)
 		)
-		(uuid "d41dba4b-8a9f-535f-9c04-d8e58b0bf179")
+		(uuid "87d2c6c7-9d1d-52d6-abd9-0b318fb13e47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 589.28 167.64 0)
+			(at 614.68 167.64 0)
 			(hide yes)
 			(effects
 				(font
@@ -25392,7 +25381,7 @@
 	)
 	(global_label "IPK8"
 		(shape output)
-		(at 589.28 165.1 0)
+		(at 614.68 165.1 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -25400,9 +25389,9 @@
 			)
 			(justify left)
 		)
-		(uuid "e276ff4c-720d-574a-941d-17499013d652")
+		(uuid "5fa51366-72ba-5327-83d4-8f791907afd0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 589.28 165.1 0)
+			(at 614.68 165.1 0)
 			(hide yes)
 			(effects
 				(font
@@ -25414,14 +25403,25 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 600.71 167.64 0)
+		(at 635 165.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "fd6cdc02-268c-53c1-a72a-79ebf17051e7")
+		(uuid "6f0f10d8-434f-5ac4-983c-06a48d0c0abf")
+	)
+	(text "(Bl. 3)"
+		(exclude_from_sim no)
+		(at 635 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "84011318-3fde-51df-a124-7556940420b1")
 	)
 	(label "{X3}"
 		(at 601.98 62.23 90)
@@ -26532,18 +26532,18 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 525.78 241.808 0)
+		(at 520.7 236.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 		(uuid "4eefa27f-21aa-5eb9-9bd2-f684f4175b00")
 	)
 	(global_label "IPK3"
 		(shape output)
-		(at 591.82 264.16 0)
+		(at 614.68 264.16 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -26551,9 +26551,9 @@
 			)
 			(justify left)
 		)
-		(uuid "fdeab42e-cf6a-5ee7-b626-4b62f8ecff18")
+		(uuid "15e94af2-97df-502c-a395-4503cf8980bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 591.82 264.16 0)
+			(at 614.68 264.16 0)
 			(hide yes)
 			(effects
 				(font
@@ -26565,18 +26565,18 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 603.25 265.43 0)
+		(at 635 264.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "a72318f0-5ae6-52f1-a795-74a32f008039")
+		(uuid "9b51a3f0-835a-5524-ba83-6d9631d567d3")
 	)
 	(global_label "IPK2"
 		(shape input)
-		(at 589.28 274.32 0)
+		(at 614.68 274.32 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -26584,9 +26584,9 @@
 			)
 			(justify left)
 		)
-		(uuid "2243a70f-f7af-50e1-9d8e-69e4e5040211")
+		(uuid "2ce5dccc-9ec6-5e93-a0ab-c70080bdf229")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 589.28 274.32 0)
+			(at 614.68 274.32 0)
 			(hide yes)
 			(effects
 				(font
@@ -26598,14 +26598,14 @@
 	)
 	(text "(Bl. 4)"
 		(exclude_from_sim no)
-		(at 600.71 275.59 0)
+		(at 635 274.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "75f78a1c-f5a0-5a63-9dd5-63474b9cd5af")
+		(uuid "72fe762f-7f14-5994-b34d-2a66be137f3a")
 	)
 	(global_label "BAUD3"
 		(shape output)
@@ -26631,14 +26631,14 @@
 	)
 	(text "(Bl. 3)"
 		(exclude_from_sim no)
-		(at 615.95 232.664 0)
+		(at 635 236.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "b575755b-1087-5d15-bfd6-5edd6f70f78d")
+		(uuid "6fc56006-2c02-5098-81ec-b1f03a1c22e2")
 	)
 	(text "Zugehörige Lp Ms 889 130 (1)"
 		(exclude_from_sim no)
