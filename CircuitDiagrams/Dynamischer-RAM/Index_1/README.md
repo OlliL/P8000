@@ -2,7 +2,7 @@
 
 Neuzeichnung der Originalunterlagen als SVG und durchsuchbares PDF. Diese Datei nennt alles, was vom Original **abweicht**, und alles, was **nicht sicher** ist.
 
-Stand: 28.12.2026
+Stand: 29.12.2026
 
 ## Unterlagen
 
@@ -22,6 +22,7 @@ Der spätere Stand DRAM.3 (256 KByte und 1 MByte) liegt im Ordner `Index_3`.
 | `DRAM_Index_1_Stromlaufplan.pdf` | Stromlaufplan, 1 Blatt |
 | `DRAM_Index_1_Stueckliste.pdf` | Stückliste, 3 Blätter |
 | `svg/` | dieselben Blätter einzeln als SVG |
+| `kicad/` | Stromlaufplan als KiCad-10-Projekt, dazu `DRAM.pdf` und die Netzliste `DRAM.net` (siehe „KiCad-Fassung“) |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
 Die PDFs enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
@@ -67,3 +68,18 @@ Die Änderungen stehen mit Datum auch im Korrekturblock des Blatts.
 |---|---|---|---|
 | Stromlaufplan | Platz-Nr. von 2D50 | 10 | im Falz beschädigt, Wert aus der Leiterplatte |
 | alle | Namenszüge | nachgezeichnet | nicht sicher lesbar |
+
+## KiCad-Fassung
+
+`kicad/DRAM.kicad_pro` enthält den Stromlaufplan auf zwei Blättern und davor ein Übersichtsblatt mit der Versorgung der Gatter, den freien Gattern und den Stützkondensatoren C1 und 1C2 bis 21C2. Bl. 2 zeigt die Speichermatrix 1D14 bis 36D14 mit den Datentreibern 1D52 bis 4D52, Bl. 1 alles andere. Symbole und Footprints, die KiCad nicht mitbringt, liegen in `../../P8000.kicad_sym` und `../../P8000.pretty`.
+
+Gegenüber dem Original ist nur die Darstellung anders:
+
+- Das Original hat ein Blatt (A2). Hier sind es zwei, weil alle 36 Speicherschaltkreise einzeln und vollständig gezeichnet sind. Paritätsprüfung und Fehlerspeicher stehen deshalb auf Bl. 1 rechts statt unter der Matrix.
+- Die Kondensatoren 1C2 bis 21C2 sind einzeln gezeichnet und stehen mit C1 und den freien Gattern auf dem Übersichtsblatt.
+- X1 ist als ganzer Stecker gezeichnet, im Original stehen die Kontakte verteilt am Rand.
+- Die Verweiskreise 1 bis 4 sind Fahnen mit dem Signalnamen (MWR-, MRD-, LBE, HBE).
+- Die Leitungen der Speicheradresse heißen MA1 bis MA8, die der Daten DI0 bis DI15 und DO0 bis DO15. Im Original stehen dort nur Ziffern. DIPL, DOPL, DIPH und DOPH (Paritätsbit für Low- und High-Byte) sind eigene Namen, im Original sind diese Leitungen unbenannt.
+- An 1D11 und 2D11 liegt Teil 4 über Teil 3, das gibt das KiCad-Symbol vor.
+
+Die Netzliste ist gegen die Neuzeichnung geprüft, die Belegung von X1 gegen das Hardwarehandbuch, die Bauteile gegen die Stückliste.
