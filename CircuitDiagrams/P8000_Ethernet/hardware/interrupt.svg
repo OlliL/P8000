@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1100" height="360" fill="#ffffff"/>
+<text x="12.0" y="20.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold">Request, acknowledge and switching off (slowest parts, times between the steps shortened)</text>
+<path d="M210.0 52V332" stroke="#d9dee4"/>
+<text x="210.0" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">0</text>
+<path d="M276.9 52V332" stroke="#d9dee4"/>
+<text x="276.9" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">200</text>
+<path d="M343.8 52V332" stroke="#d9dee4"/>
+<text x="343.8" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">400</text>
+<path d="M410.8 52V332" stroke="#d9dee4"/>
+<text x="410.8" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">600</text>
+<path d="M477.7 52V332" stroke="#d9dee4"/>
+<text x="477.7" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">800</text>
+<path d="M544.6 52V332" stroke="#d9dee4"/>
+<text x="544.6" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">1000</text>
+<path d="M611.5 52V332" stroke="#d9dee4"/>
+<text x="611.5" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">1200</text>
+<path d="M678.5 52V332" stroke="#d9dee4"/>
+<text x="678.5" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">1400</text>
+<path d="M745.4 52V332" stroke="#d9dee4"/>
+<text x="745.4" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">1600</text>
+<path d="M812.3 52V332" stroke="#d9dee4"/>
+<text x="812.3" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">1800</text>
+<path d="M879.2 52V332" stroke="#d9dee4"/>
+<text x="879.2" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">2000</text>
+<path d="M946.2 52V332" stroke="#d9dee4"/>
+<text x="946.2" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">2200</text>
+<path d="M1013.1 52V332" stroke="#d9dee4"/>
+<text x="1013.1" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">2400</text>
+<path d="M1080.0 52V332" stroke="#d9dee4"/>
+<text x="1080.0" y="346.0" font-size="11" fill="#6b7785" text-anchor="middle">2600</text>
+<text x="12.0" y="346.0" font-size="11" fill="#6b7785" text-anchor="start">time in ns</text>
+<text x="12.0" y="75.0" font-size="12" fill="#1f2933" text-anchor="start">INT- of the chip</text>
+<text x="200.0" y="75.0" font-size="10" fill="#6b7785" text-anchor="end">EXT2-22</text>
+<path d="M210 62H260.2V79H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="105.0" font-size="12" fill="#1f2933" text-anchor="start">enable flip-flop</text>
+<text x="200.0" y="105.0" font-size="10" fill="#6b7785" text-anchor="end">U17-5</text>
+<path d="M210 92H1033.8V109H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start">B_IEI</text>
+<text x="200.0" y="135.0" font-size="10" fill="#6b7785" text-anchor="end">X-a24</text>
+<path d="M210 122H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="start">VI-</text>
+<text x="200.0" y="165.0" font-size="10" fill="#6b7785" text-anchor="end">X-a6</text>
+<path d="M210 152H272.4V169H1046.0V152H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="195.0" font-size="12" fill="#1f2933" text-anchor="start">B_IEO</text>
+<text x="200.0" y="195.0" font-size="10" fill="#6b7785" text-anchor="end">X-c24</text>
+<path d="M210 182H268.9V199H1042.5V182H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="225.0" font-size="12" fill="#1f2933" text-anchor="start">VI acknowledge cycle</text>
+<text x="200.0" y="225.0" font-size="10" fill="#6b7785" text-anchor="end">U1-7</text>
+<path d="M210 212H418.5V229H753.1V212H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="255.0" font-size="12" fill="#1f2933" text-anchor="start">DS-</text>
+<text x="200.0" y="255.0" font-size="10" fill="#6b7785" text-anchor="end">X-a4</text>
+<path d="M210 242H578.1V259H680.1V242H877.6V259H1014.8V242H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="285.0" font-size="12" fill="#1f2933" text-anchor="start">R/W-</text>
+<text x="200.0" y="285.0" font-size="10" fill="#6b7785" text-anchor="end">X-a3</text>
+<path d="M210 289H414.1V272H748.7V289H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="315.0" font-size="12" fill="#1f2933" text-anchor="start">AD0-AD15</text>
+<text x="200.0" y="315.0" font-size="10" fill="#6b7785" text-anchor="end">bus</text>
+<path d="M210.0 310.5H414.1" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M414.1 310.5L417.1 302H441.2L444.2 310.5L441.2 319H417.1Z" fill="#eef3f8" stroke="#1f2933"/>
+<path d="M444.2 310.5H585.1" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M585.1 310.5L588.1 302H684.2L687.2 310.5L684.2 319H588.1Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="636.1" y="314.5" font-size="11" fill="#1f2933" text-anchor="middle">F0</text>
+<path d="M687.2 310.5H748.7" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M748.7 310.5L751.7 302H819.3L822.3 310.5L819.3 319H751.7Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="785.5" y="314.5" font-size="11" fill="#1f2933" text-anchor="middle">FE05</text>
+<path d="M822.3 310.5L825.3 302H1036.8L1039.8 310.5L1036.8 319H825.3Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="931.1" y="314.5" font-size="11" fill="#1f2933" text-anchor="middle">0000</text>
+<path d="M1039.8 310.5H1080.0" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M260.2 48V330" stroke="#b4441c" stroke-dasharray="4 3"/>
+<text x="260.2" y="44.0" font-size="11" fill="#b4441c" text-anchor="middle">packet has come</text>
+<path d="M544.6 48V330" stroke="#b4441c" stroke-dasharray="4 3"/>
+<text x="544.6" y="44.0" font-size="11" fill="#b4441c" text-anchor="middle">CPU asks for the vector</text>
+<path d="M879.2 48V330" stroke="#b4441c" stroke-dasharray="4 3"/>
+<text x="879.2" y="44.0" font-size="11" fill="#b4441c" text-anchor="middle">interrupt routine: 0 to control</text>
+</svg>

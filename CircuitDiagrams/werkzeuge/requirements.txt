@@ -1,0 +1,9 @@
+numpy
+opencv-python-headless
+pillow
+scipy
+shapely
+fonttools
+brotli
+pymupdf
+reportlab

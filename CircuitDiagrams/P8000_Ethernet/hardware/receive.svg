@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="860" viewBox="0 0 1270 860" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1270" height="860" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">A packet comes in: sequence diagram</text>
+<rect x="136" y="48" width="108" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="190" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Interrupt</text>
+<text x="190" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">routine</text>
+<path d="M190 90V810" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="301" y="48" width="108" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="355" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">netproc</text>
+<path d="M355 90V810" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="466" y="48" width="108" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="520" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Main</text>
+<text x="520" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">memory</text>
+<path d="M520 90V810" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="631" y="48" width="108" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="685" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Flip-flop,</text>
+<text x="685" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">request</text>
+<path d="M685 90V810" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="796" y="48" width="108" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="850" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Counters</text>
+<path d="M850 90V810" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="961" y="48" width="108" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1015" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">ENC624J600</text>
+<path d="M1015 90V810" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1126" y="48" width="108" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1180" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Network</text>
+<path d="M1180 90V810" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1052.4" y="111.0" width="90.2" height="12" fill="#ffffff"/>
+<rect x="823.4" y="144.0" width="53.3" height="12" fill="#ffffff"/>
+<rect x="287.7" y="168.0" width="299.7" height="12" fill="#ffffff"/>
+<rect x="307.7" y="232.0" width="219.6" height="12" fill="#ffffff"/>
+<rect x="245.9" y="274.0" width="53.3" height="12" fill="#ffffff"/>
+<rect x="452.7" y="364.0" width="139.5" height="12" fill="#ffffff"/>
+<rect x="496.7" y="392.0" width="256.6" height="12" fill="#ffffff"/>
+<rect x="367.0" y="426.0" width="96.4" height="12" fill="#ffffff"/>
+<rect x="438.9" y="430.0" width="207.3" height="12" fill="#ffffff"/>
+<rect x="868.9" y="468.0" width="127.2" height="12" fill="#ffffff"/>
+<rect x="631.5" y="497.0" width="312.0" height="12" fill="#ffffff"/>
+<rect x="382.0" y="550.0" width="225.8" height="12" fill="#ffffff"/>
+<rect x="460.3" y="570.0" width="404.4" height="12" fill="#ffffff"/>
+<rect x="452.7" y="604.0" width="139.5" height="12" fill="#ffffff"/>
+<rect x="481.3" y="636.0" width="287.4" height="12" fill="#ffffff"/>
+<rect x="385.6" y="728.0" width="268.9" height="12" fill="#ffffff"/>
+<path d="M20 105H1250" stroke="#d9dee4"/>
+<text x="20" y="127" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Report</text>
+<text x="20" y="143" font-size="10.5" fill="#5f6b78" text-anchor="start">a few</text>
+<text x="20" y="157" font-size="10.5" fill="#5f6b78" text-anchor="start">instructions</text>
+<path d="M20 320H1250" stroke="#d9dee4"/>
+<text x="20" y="342" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Fetch</text>
+<text x="20" y="358" font-size="10.5" fill="#5f6b78" text-anchor="start">as soon as netproc</text>
+<text x="20" y="372" font-size="10.5" fill="#5f6b78" text-anchor="start">gets the CPU</text>
+<path d="M20 700H1250" stroke="#d9dee4"/>
+<text x="20" y="722" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Ready again</text>
+<rect x="185" y="172" width="10" height="124" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="350" y="288" width="10" height="472" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="680" y="158" width="10" height="98" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="680" y="735" width="10" height="17" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="845" y="372" width="10" height="16" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="845" y="437" width="10" height="16" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="845" y="468" width="10" height="72" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="845" y="577" width="10" height="16" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="845" y="612" width="10" height="16" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1010" y="118" width="10" height="47" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="1010" y="398" width="10" height="14" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="1010" y="478" width="10" height="62" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="1010" y="612" width="10" height="48" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="515" y="486" width="10" height="54" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<path d="M1175 130L1034 130" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1020 130L1034 123L1034 137Z" fill="#1f6fb2"/>
+<text x="1097.5" y="121" font-size="11" fill="#1f6fb2" text-anchor="middle">packet, 1.2 ms</text>
+<path d="M1010 160L698 160" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M690 160L698 156L698 164Z" fill="#1f2933"/>
+<text x="850.0" y="154" font-size="11" fill="#1f2933" text-anchor="middle">INT- low</text>
+<path d="M680 184L203 184" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M195 184L203 180L203 188Z" fill="#1f2933"/>
+<text x="437.5" y="178" font-size="11" fill="#1f2933" text-anchor="middle">VI-, then the vector F0 in the acknowledge cycle</text>
+<path d="M195 248L672 248" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M680 248L672 244L672 252Z" fill="#1f2933"/>
+<text x="417.5" y="242" font-size="11" fill="#1f2933" text-anchor="middle">0 to the control port: request ends</text>
+<path d="M195 290L342 290" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M350 290L342 286L342 294Z" fill="#1f2933"/>
+<text x="272.5" y="284" font-size="11" fill="#1f2933" text-anchor="middle">wakes it</text>
+<path d="M360 380L837 380" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M845 380L837 376L837 384Z" fill="#1f2933"/>
+<text x="522.5" y="374" font-size="11" fill="#1f2933" text-anchor="middle">address port: register</text>
+<path d="M1010 408L368 408" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M360 408L368 404L368 412Z" fill="#1f2933"/>
+<text x="625.0" y="402" font-size="11" fill="#1f2933" text-anchor="middle">data port: which causes, how many packets</text>
+<rect x="315" y="422" width="745" height="246" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M315 422h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="323" y="436" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="369" y="436" font-size="11" fill="#5f6b78" text-anchor="start">for each packet</text>
+<path d="M360 446L837 446" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M845 446L837 442L837 450Z" fill="#1f2933"/>
+<text x="542.5" y="440" font-size="11" fill="#1f2933" text-anchor="middle">address port: start of the packet</text>
+<path d="M855 484L1002 484" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1010 484L1002 480L1002 488Z" fill="#1f2933"/>
+<text x="932.5" y="478" font-size="11" fill="#1f2933" text-anchor="middle">address + 1 per word</text>
+<path d="M1010 516L539 516" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M525 516L539 509L539 523Z" fill="#1f6fb2"/>
+<text x="787.5" y="507" font-size="11" fill="#1f6fb2" text-anchor="middle">data port with inir: head, then the packet, 1.9 ms</text>
+<rect x="330" y="546" width="715" height="54" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M330 546h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="338" y="560" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">opt</text>
+<text x="384" y="560" font-size="11" fill="#5f6b78" text-anchor="start">[packet crosses the end of the ring]</text>
+<path d="M360 586L837 586" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M845 586L837 582L837 590Z" fill="#1f2933"/>
+<text x="662.5" y="580" font-size="11" fill="#1f2933" text-anchor="middle">address port: start of the ring, then the rest with a second inir</text>
+<path d="M360 620L837 620" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M845 620L837 616L837 624Z" fill="#1f2933"/>
+<text x="522.5" y="614" font-size="11" fill="#1f2933" text-anchor="middle">address port: register</text>
+<path d="M360 652L1002 652" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1010 652L1002 648L1002 656Z" fill="#1f2933"/>
+<text x="625.0" y="646" font-size="11" fill="#1f2933" text-anchor="middle">data port: room is free again, one packet less</text>
+<path d="M360 744L672 744" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M680 744L672 740L672 748Z" fill="#1f2933"/>
+<text x="520.0" y="738" font-size="11" fill="#1f2933" text-anchor="middle">1 to the control port: next request allowed</text>
+<text x="699" y="742" font-size="11" fill="#1f2933" text-anchor="start">Has another packet come meanwhile, INT- is still low</text>
+<text x="699" y="757" font-size="11" fill="#1f2933" text-anchor="start">and the card requests again at once: nothing gets lost.</text>
+<path d="M190 838L242 838" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M250 838L242 834L242 842Z" fill="#1f2933"/>
+<text x="258" y="842" font-size="11" fill="#1f2933" text-anchor="start">command or signal</text>
+<path d="M400 838L452 838" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M460 838L452 834L452 842Z" fill="#1f2933"/>
+<text x="468" y="842" font-size="11" fill="#1f2933" text-anchor="start">answer</text>
+<path d="M550 838L596 838" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M610 838L596 831L596 845Z" fill="#1f6fb2"/>
+<text x="618" y="842" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<text x="680" y="842" font-size="11" fill="#1f2933" text-anchor="start">bar on a line: this part is active</text>
+</svg>

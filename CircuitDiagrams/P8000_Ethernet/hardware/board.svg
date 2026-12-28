@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1420" height="900" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Ethernet card: internal block diagram</text>
+<rect x="190" y="50" width="960" height="780" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="202" y="70" font-size="13" fill="#5f6b78" text-anchor="start" font-weight="bold">Ethernet card</text>
+<path d="M144 160L466 160" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M130 160L144 153L144 167Z" fill="#1f6fb2"/>
+<path d="M480 160L466 153L466 167Z" fill="#1f6fb2"/>
+<text x="300" y="149" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">AD0-AD15</text>
+<path d="M704 160L1196 160" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M690 160L704 153L704 167Z" fill="#1f6fb2"/>
+<path d="M1210 160L1196 153L1196 167Z" fill="#1f6fb2"/>
+<text x="950" y="149" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">D0-D15, bytes crossed</text>
+<path d="M240 160L240 320L466 320" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M480 320L466 313L466 327Z" fill="#c0392b"/>
+<text x="360" y="309" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">AD0-AD13: start address</text>
+<path d="M690 320L1196 320" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M1210 320L1196 313L1196 327Z" fill="#c0392b"/>
+<text x="1067" y="309" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">A0-A13: chip address</text>
+<path d="M130 480L466 480" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M480 480L466 473L466 487Z" fill="#c0392b"/>
+<text x="300" y="469" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">A0-A15</text>
+<path d="M130 515L472 515" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M480 515L472 511L472 519Z" fill="#1f2933"/>
+<text x="300" y="508" font-size="11" fill="#1f2933" text-anchor="middle">ST0-ST3, R/W-, B/W-</text>
+<path d="M690 485L782 485" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M790 485L782 481L782 489Z" fill="#1f2933"/>
+<text x="740" y="478" font-size="11" fill="#1f2933" text-anchor="middle">selected</text>
+<path d="M130 560L860 560L860 548" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M860 540L856 548L864 548Z" fill="#1f2933"/>
+<text x="300" y="553" font-size="11" fill="#1f2933" text-anchor="middle">DS-</text>
+<path d="M930 470L1202 470" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1210 470L1202 466L1202 474Z" fill="#1f2933"/>
+<text x="1066" y="463" font-size="11" fill="#1f2933" text-anchor="middle">read strobe, write strobe</text>
+<path d="M840 440L840 225L585 225L585 218" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M840 440L840 225L585 225L585 218" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M585 210L581 218L589 218Z" fill="#1f2933"/>
+<text x="760" y="218" font-size="11" fill="#1f2933" text-anchor="middle">enable</text>
+<path d="M890 440L890 400L585 400L585 378" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M890 440L890 400L585 400L585 378" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M585 370L581 378L589 378Z" fill="#1f2933"/>
+<text x="745" y="393" font-size="11" fill="#1f2933" text-anchor="middle">count clock: after each access</text>
+<path d="M830 540L830 600L585 600L585 632" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M830 540L830 600L585 600L585 632" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M585 640L581 632L589 632Z" fill="#1f2933"/>
+<text x="700" y="593" font-size="11" fill="#1f2933" text-anchor="middle">write control port</text>
+<path d="M130 665L472 665" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M480 665L472 661L472 669Z" fill="#1f2933"/>
+<text x="300" y="658" font-size="11" fill="#1f2933" text-anchor="middle">MRESET-: off</text>
+<path d="M240 330L240 685L472 685" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M240 330L240 685L472 685" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M480 685L472 681L472 689Z" fill="#1f2933"/>
+<text x="300" y="700" font-size="11" fill="#1f2933" text-anchor="middle">AD0: on, off</text>
+<path d="M690 675L782 675" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M790 675L782 671L782 679Z" fill="#1f2933"/>
+<text x="740" y="668" font-size="11" fill="#1f2933" text-anchor="middle">enabled</text>
+<path d="M1210 660L938 660" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M930 660L938 656L938 664Z" fill="#1f2933"/>
+<text x="1035" y="653" font-size="11" fill="#1f2933" text-anchor="middle">INT-: something happened</text>
+<path d="M860 710L860 740L138 740" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M860 710L860 740L138 740" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M130 740L138 736L138 744Z" fill="#1f2933"/>
+<text x="300" y="733" font-size="11" fill="#1f2933" text-anchor="middle">VI-: request</text>
+<path d="M130 775L900 775L900 718" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M130 775L900 775L900 718" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M900 710L896 718L904 718Z" fill="#1f2933"/>
+<text x="300" y="768" font-size="11" fill="#1f2933" text-anchor="middle">B_IEI</text>
+<path d="M915 710L915 805L138 805" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M915 710L915 805L138 805" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M130 805L138 801L138 809Z" fill="#1f2933"/>
+<text x="300" y="798" font-size="11" fill="#1f2933" text-anchor="middle">B_IEO</text>
+<path d="M960 560L960 250L210 250L210 182" fill="none" stroke="#ffffff" stroke-width="13"/>
+<path d="M960 560L960 250L210 250L210 182" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M210 168L203 182L217 182Z" fill="#1f6fb2"/>
+<text x="975" y="545" font-size="11" fill="#1f6fb2" text-anchor="start" font-weight="bold">vector, status</text>
+<path d="M130 860L1040 860L1040 808" fill="none" stroke="#ffffff" stroke-width="9.5"/>
+<path d="M130 860L1040 860L1040 808" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1040 800L1036 808L1044 808Z" fill="#1f2933"/>
+<text x="300" y="853" font-size="11" fill="#1f2933" text-anchor="middle">+5 V</text>
+<path d="M1120 770L1202 770" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1210 770L1202 766L1202 774Z" fill="#1f2933"/>
+<text x="1180" y="763" font-size="11" fill="#1f2933" text-anchor="middle">3.3 V</text>
+<rect x="20" y="90" width="110" height="790" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="75.0" y="473.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Bus</text>
+<text x="75.0" y="491.0" font-size="11.5" fill="#1f2933" text-anchor="middle">connector</text>
+<text x="75.0" y="507.0" font-size="11.5" fill="#1f2933" text-anchor="middle">X13</text>
+<rect x="1210" y="90" width="190" height="740" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1305.0" y="416.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Module</text>
+<text x="1305.0" y="434.0" font-size="11.5" fill="#1f2933" text-anchor="middle">MOD-ENC624J600</text>
+<text x="1305.0" y="450.0" font-size="11.5" fill="#1f2933" text-anchor="middle"></text>
+<text x="1305.0" y="466.0" font-size="11.5" fill="#1f2933" text-anchor="middle">packet memory,</text>
+<text x="1305.0" y="482.0" font-size="11.5" fill="#1f2933" text-anchor="middle">registers, MAC, PHY,</text>
+<text x="1305.0" y="498.0" font-size="11.5" fill="#1f2933" text-anchor="middle">crystal, RJ45</text>
+<text x="1305.0" y="516.0" font-size="10" fill="#5f6b78" text-anchor="middle">EXT1, EXT2</text>
+<rect x="480" y="110" width="210" height="100" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="585.0" y="140.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Data transceivers</text>
+<text x="585.0" y="158.0" font-size="11.5" fill="#1f2933" text-anchor="middle">first byte to D0-D7,</text>
+<text x="585.0" y="174.0" font-size="11.5" fill="#1f2933" text-anchor="middle">second to D8-D15</text>
+<text x="585.0" y="192.0" font-size="10" fill="#5f6b78" text-anchor="middle">U9, U10</text>
+<rect x="480" y="270" width="210" height="100" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="585.0" y="300.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Address counters</text>
+<text x="585.0" y="318.0" font-size="11.5" fill="#1f2933" text-anchor="middle">A1 = 0: load</text>
+<text x="585.0" y="334.0" font-size="11.5" fill="#1f2933" text-anchor="middle">A1 = 1: count</text>
+<text x="585.0" y="352.0" font-size="10" fill="#5f6b78" text-anchor="middle">U5-U8</text>
+<rect x="480" y="440" width="210" height="100" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="585.0" y="470.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Address comparison</text>
+<text x="585.0" y="488.0" font-size="11.5" fill="#1f2933" text-anchor="middle">base FE00 or FE40,</text>
+<text x="585.0" y="504.0" font-size="11.5" fill="#1f2933" text-anchor="middle">standard I/O only</text>
+<text x="585.0" y="522.0" font-size="10" fill="#5f6b78" text-anchor="middle">U1-U3, U16, J1</text>
+<rect x="790" y="440" width="140" height="100" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="860.0" y="470.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Ports</text>
+<text x="860.0" y="488.0" font-size="11.5" fill="#1f2933" text-anchor="middle">makes the</text>
+<text x="860.0" y="504.0" font-size="11.5" fill="#1f2933" text-anchor="middle">strobes</text>
+<text x="860.0" y="522.0" font-size="10" fill="#5f6b78" text-anchor="middle">U4, U13-U16</text>
+<rect x="480" y="640" width="210" height="70" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="585.0" y="663.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Enable flip-flop</text>
+<text x="585.0" y="681.0" font-size="11.5" fill="#1f2933" text-anchor="middle">bit 0 of the control port</text>
+<text x="585.0" y="699.0" font-size="10" fill="#5f6b78" text-anchor="middle">U17</text>
+<rect x="790" y="640" width="140" height="70" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="860.0" y="671.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Request, chain</text>
+<text x="860.0" y="691.0" font-size="10" fill="#5f6b78" text-anchor="middle">U13-U15, U18</text>
+<rect x="945" y="560" width="150" height="70" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1020.0" y="583.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Vector, status</text>
+<text x="1020.0" y="601.0" font-size="11.5" fill="#1f2933" text-anchor="middle">two bus drivers</text>
+<text x="1020.0" y="619.0" font-size="10" fill="#5f6b78" text-anchor="middle">U11, U12, J2-J4</text>
+<rect x="960" y="740" width="160" height="60" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1040.0" y="758.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Regulator</text>
+<text x="1040.0" y="776.0" font-size="11.5" fill="#1f2933" text-anchor="middle">3.3 V</text>
+<text x="1040.0" y="794.0" font-size="10" fill="#5f6b78" text-anchor="middle">U19</text>
+<rect x="184" y="154" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="474" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="509" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="554" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="659" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="734" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="769" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="799" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1144" y="154" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1144" y="314" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1144" y="464" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1144" y="654" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1144" y="764" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<path d="M560 885L596 885" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M610 885L596 878L596 892Z" fill="#1f6fb2"/>
+<text x="618" y="889" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<path d="M680 885L716 885" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M730 885L716 878L716 892Z" fill="#c0392b"/>
+<text x="738" y="889" font-size="11" fill="#1f2933" text-anchor="start">address</text>
+<path d="M820 885L862 885" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M870 885L862 881L862 889Z" fill="#1f2933"/>
+<text x="878" y="889" font-size="11" fill="#1f2933" text-anchor="start">control</text>
+<rect x="940" y="877" width="20" height="14" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="966" y="889" font-size="11" fill="#1f2933" text-anchor="start">bus side</text>
+<rect x="1030" y="877" width="20" height="14" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1056" y="889" font-size="11" fill="#1f2933" text-anchor="start">own logic</text>
+<rect x="1125" y="877" width="20" height="14" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1151" y="889" font-size="11" fill="#1f2933" text-anchor="start">module</text>
+</svg>

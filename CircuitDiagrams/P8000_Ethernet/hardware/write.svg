@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="390" viewBox="0 0 1100 390" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1100" height="390" fill="#ffffff"/>
+<text x="12.0" y="20.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold">Loading the address 0123h, then writing two words (slowest parts)</text>
+<path d="M210.0 52V362" stroke="#d9dee4"/>
+<text x="210.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">0</text>
+<path d="M268.0 52V362" stroke="#d9dee4"/>
+<text x="268.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">200</text>
+<path d="M326.0 52V362" stroke="#d9dee4"/>
+<text x="326.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">400</text>
+<path d="M384.0 52V362" stroke="#d9dee4"/>
+<text x="384.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">600</text>
+<path d="M442.0 52V362" stroke="#d9dee4"/>
+<text x="442.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">800</text>
+<path d="M500.0 52V362" stroke="#d9dee4"/>
+<text x="500.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">1000</text>
+<path d="M558.0 52V362" stroke="#d9dee4"/>
+<text x="558.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">1200</text>
+<path d="M616.0 52V362" stroke="#d9dee4"/>
+<text x="616.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">1400</text>
+<path d="M674.0 52V362" stroke="#d9dee4"/>
+<text x="674.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">1600</text>
+<path d="M732.0 52V362" stroke="#d9dee4"/>
+<text x="732.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">1800</text>
+<path d="M790.0 52V362" stroke="#d9dee4"/>
+<text x="790.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">2000</text>
+<path d="M848.0 52V362" stroke="#d9dee4"/>
+<text x="848.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">2200</text>
+<path d="M906.0 52V362" stroke="#d9dee4"/>
+<text x="906.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">2400</text>
+<path d="M964.0 52V362" stroke="#d9dee4"/>
+<text x="964.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">2600</text>
+<path d="M1022.0 52V362" stroke="#d9dee4"/>
+<text x="1022.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">2800</text>
+<path d="M1080.0 52V362" stroke="#d9dee4"/>
+<text x="1080.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="middle">3000</text>
+<text x="12.0" y="376.0" font-size="11" fill="#6b7785" text-anchor="start">time in ns</text>
+<text x="12.0" y="75.0" font-size="12" fill="#1f2933" text-anchor="start">AS-</text>
+<text x="200.0" y="75.0" font-size="10" fill="#6b7785" text-anchor="end">X-a10</text>
+<path d="M210 62H233.2V79H256.4V62H523.2V79H546.4V62H813.2V79H836.4V62H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="105.0" font-size="12" fill="#1f2933" text-anchor="start">DS-</text>
+<text x="200.0" y="105.0" font-size="10" fill="#6b7785" text-anchor="end">X-a4</text>
+<path d="M210 92H353.6V109H472.5V92H643.5V109H762.5V92H933.5V109H1052.5V92H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start">R/W-</text>
+<text x="200.0" y="135.0" font-size="10" fill="#6b7785" text-anchor="end">X-a3</text>
+<path d="M210 122H241.9V139H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="start">AD0-AD15</text>
+<text x="200.0" y="165.0" font-size="10" fill="#6b7785" text-anchor="end">bus</text>
+<path d="M210.0 160.5H241.9" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M241.9 160.5L244.9 152H302.7L305.7 160.5L302.7 169H244.9Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="273.8" y="164.5" font-size="11" fill="#1f2933" text-anchor="middle">FE00</text>
+<path d="M305.7 160.5L308.7 152H491.2L494.2 160.5L491.2 169H308.7Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="399.9" y="164.5" font-size="11" fill="#1f2933" text-anchor="middle">0123</text>
+<path d="M494.2 160.5H531.9" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M531.9 160.5L534.9 152H592.7L595.7 160.5L592.7 169H534.9Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="563.8" y="164.5" font-size="11" fill="#1f2933" text-anchor="middle">FE02</text>
+<path d="M595.7 160.5L598.7 152H781.2L784.2 160.5L781.2 169H598.7Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="690.0" y="164.5" font-size="11" fill="#1f2933" text-anchor="middle">4142</text>
+<path d="M784.2 160.5H821.9" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M821.9 160.5L824.9 152H882.7L885.7 160.5L882.7 169H824.9Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="853.8" y="164.5" font-size="11" fill="#1f2933" text-anchor="middle">FE02</text>
+<path d="M885.7 160.5L888.7 152H1071.2L1074.2 160.5L1071.2 169H888.7Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="979.9" y="164.5" font-size="11" fill="#1f2933" text-anchor="middle">4344</text>
+<path d="M1074.2 160.5H1080.0" stroke="#6b7785" stroke-dasharray="2 2"/>
+<text x="12.0" y="195.0" font-size="12" fill="#1f2933" text-anchor="start">card selected</text>
+<text x="200.0" y="195.0" font-size="10" fill="#6b7785" text-anchor="end">U16-3</text>
+<path d="M210 182H274.7V199H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="225.0" font-size="12" fill="#1f2933" text-anchor="start">A1 = load or count</text>
+<text x="200.0" y="225.0" font-size="10" fill="#6b7785" text-anchor="end">X-a23</text>
+<path d="M210 229H537.7V212H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="255.0" font-size="12" fill="#1f2933" text-anchor="start">count clock</text>
+<text x="200.0" y="255.0" font-size="10" fill="#6b7785" text-anchor="end">U15-3</text>
+<path d="M210 242H359.9V259H478.8V242H654.9V259H773.8V242H944.9V259H1063.8V242H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="285.0" font-size="12" fill="#1f2933" text-anchor="start">address of the chip</text>
+<text x="200.0" y="285.0" font-size="10" fill="#6b7785" text-anchor="end">U5-U8</text>
+<path d="M210.0 280.5L213.0 272H491.2L494.2 280.5L491.2 289H213.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="352.1" y="284.5" font-size="11" fill="#1f2933" text-anchor="middle">0000</text>
+<path d="M494.2 280.5L497.2 272H786.1L789.1 280.5L786.1 289H497.2Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="641.7" y="284.5" font-size="11" fill="#1f2933" text-anchor="middle">0123</text>
+<path d="M789.1 280.5L792.1 272H1076.1L1079.1 280.5L1076.1 289H792.1Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="934.1" y="284.5" font-size="11" fill="#1f2933" text-anchor="middle">0124</text>
+<path d="M1079.1 280.5L1079.6 272H1079.6L1080.0 280.5L1079.6 289H1079.6Z" fill="#c9ced4" stroke="#1f2933"/>
+<text x="12.0" y="315.0" font-size="12" fill="#1f2933" text-anchor="start">write strobe</text>
+<text x="200.0" y="315.0" font-size="10" fill="#6b7785" text-anchor="end">U13-4</text>
+<path d="M210 319H649.8V302H768.7V319H939.8V302H1058.7V319H1080.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="345.0" font-size="12" fill="#1f2933" text-anchor="start">data at the chip</text>
+<text x="200.0" y="345.0" font-size="10" fill="#6b7785" text-anchor="end">module</text>
+<path d="M210.0 340.5H287.6" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M287.6 340.5L290.6 332H307.8L310.8 340.5L307.8 349H290.6Z" fill="#eef3f8" stroke="#1f2933"/>
+<path d="M310.8 340.5L313.8 332H534.0L537.0 340.5L534.0 349H313.8Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="423.9" y="344.5" font-size="11" fill="#1f2933" text-anchor="middle">2301</text>
+<path d="M537.0 340.5L540.0 332H597.8L600.8 340.5L597.8 349H540.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="568.9" y="344.5" font-size="11" fill="#1f2933" text-anchor="middle">02FE</text>
+<path d="M600.8 340.5L603.8 332H824.0L827.0 340.5L824.0 349H603.8Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="713.9" y="344.5" font-size="11" fill="#1f2933" text-anchor="middle">4241</text>
+<path d="M827.0 340.5L830.0 332H887.8L890.8 340.5L887.8 349H830.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="858.9" y="344.5" font-size="11" fill="#1f2933" text-anchor="middle">02FE</text>
+<path d="M890.8 340.5L893.8 332H1077.0L1080.0 340.5L1077.0 349H893.8Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="985.4" y="344.5" font-size="11" fill="#1f2933" text-anchor="middle">4443</text>
+<path d="M355.0 48V360" stroke="#b4441c" stroke-dasharray="4 3"/>
+<text x="355.0" y="44.0" font-size="11" fill="#b4441c" text-anchor="middle">address port</text>
+<path d="M645.0 48V360" stroke="#b4441c" stroke-dasharray="4 3"/>
+<text x="645.0" y="44.0" font-size="11" fill="#b4441c" text-anchor="middle">data port</text>
+<path d="M935.0 48V360" stroke="#b4441c" stroke-dasharray="4 3"/>
+<text x="935.0" y="44.0" font-size="11" fill="#b4441c" text-anchor="middle">data port</text>
+<path d="M768.7 320v6M768.7 323H789.1m0 -3v6" fill="none" stroke="#b4441c"/>
+<rect x="792.1" y="318" width="167" height="11" fill="#ffffff" opacity="0.85"/>
+<text x="793.1" y="327.0" font-size="10" fill="#b4441c" text-anchor="start">70 ns until the address goes on</text>
+</svg>
