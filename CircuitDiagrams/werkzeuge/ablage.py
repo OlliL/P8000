@@ -3,7 +3,7 @@ Einzelblatt-PDFs sind Zwischenstand in _arbeit/pdf. Aufruf: ablage.py [Ordner ..
 import os, re, sys, glob, pymupdf
 from plan_basis import ZIEL, ARBEIT
 KENNUNG = {'16-Bit-Rechner/GLE': '16-Bit_GLE', '16-Bit-Rechner/Index_1': '16-Bit_Index_1', '16-Bit-Rechner/Index_4': '16-Bit_Index_4', '8-Bit-Rechner': '8-Bit', 'Dynamischer-RAM/Index_1': 'DRAM_Index_1', 'Dynamischer-RAM/Index_3': 'DRAM_Index_3',
- 'Stromversorgung-Leistungsteil': 'Leistungsteil', 'Stromversorgung-Steuerteil/P8000': 'Steuerteil_P8000', 'Stromversorgung-Steuerteil/P8000-Compact': 'Steuerteil_P8000-Compact', 'Uhr': 'Uhr', 'WDOS': 'WDOS',
+ 'Stromversorgung-Leistungsteil': 'Leistungsteil', 'Stromversorgung-Steuerteil/P8000': 'Steuerteil_P8000', 'Stromversorgung-Steuerteil/P8000-Compact': 'Steuerteil_P8000-Compact', 'Uhr': 'Uhr', 'Anzeige': 'Anzeige', 'WDOS': 'WDOS',
  'Winchester-Disk-Controller/Index_1': 'WDC_Index_1', 'Winchester-Disk-Controller/Index_3': 'WDC_Index_3'}
 TEIL = re.compile(r'^(.*?)(_vollstaendig)?(?:_(\d\d)(?:_(\d{4})_(\d\d)_(\d\d))?)?$')
 def svg(ziel): f = f'{ZIEL}/{ziel}'; os.makedirs(os.path.dirname(f), exist_ok=True); return f      # ohne Endung

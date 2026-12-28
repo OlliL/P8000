@@ -20,7 +20,7 @@ Ein anderes Python wird mit `P8000_PYTHON=...` gewählt. Aus dem System kommen d
 | `plan_leerrahmen.py` | leere Rahmen (A, B und C werden nicht überschrieben) |
 | `ablage.py` | Gesamt-PDFs aus den Einzelblättern zusammenfügen |
 
-Blattnamen: `I1`, `I4`, `GLE` = 16-Bit; `R8` = 8-Bit; `DR` = DRAM; `LT`, `ST`, `SC` = Leistungsteil, Steuerteil, Steuerteil Compact; `UH` = Uhr; `W1`, `W3` = WDC Index 1 und 3; `WD2` = WDOS-RAM-Karte; `LP...` = Leiterplatten.
+Blattnamen: `I1`, `I4`, `GLE` = 16-Bit; `R8` = 8-Bit; `DR` = DRAM; `LT`, `ST`, `SC` = Leistungsteil, Steuerteil, Steuerteil Compact; `UH` = Uhr; `AZ` = Anzeige; `W1`, `W3` = WDC Index 1 und 3; `WD2` = WDOS-RAM-Karte; `LP...` = Leiterplatten.
 
 `P8000_ZIEL=/pfad/CircuitDiagrams` schreibt an eine andere Stelle, zum Beispiel zum Probieren.
 

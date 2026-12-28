@@ -36,6 +36,7 @@ NB = {'DR_01': ('Dynamischer-RAM/Stromlaufplan.tiff', _a2, 90), 'LPDR_01': ('Dyn
  'ST_01': ('Stromversorgung-Steuerteil/P8000/Stromlaufplan.tiff', _a3, 90), 'LPST_01': ('Stromversorgung-Steuerteil/P8000/Leiterplatte.tiff', _a3, 90),
  'SC_01': ('Stromversorgung-Steuerteil/P8000-Compact/Stromlaufplan_Steuerteil.jpg', _a2, 0), 'LPSC_01': ('Stromversorgung-Steuerteil/P8000-Compact/Leiterplatte_Steuerteil.jpg', _a3, 0),
  'UH_01': ('Uhr/Stromlaufplan_Uhr.jpg', _a3, 0), 'LPUH_01': ('Uhr/Leiterplatte_Uhr.jpg', _a3, 0), 'LPWD_01': ('WDOS/Leiterplatte_WDOS.jpg', _a3, 0),
+ 'AZ_01': ('Anzeige/Stromlaufplan_Anzeige.jpg', _a3, 0),
  'LPW1_01': (_w+'Leiterplatte.tiff', _a2, 90), 'LPW1_02': (_w+'Leiterplatte_vollstaendig.tiff', _a2, 90), 'W1_05': (_w+'Stromlaufplan_05.jpeg', (210, 297), 0)}
 for _n in (1, 2, 4, 7, 8, 9): NB[f'W1_{_n:02}'] = (_w+f'Stromlaufplan_{_n:02}.tiff', _a3, 90); NB[f'W3_{_n:02}'] = (f'Winchester-Disk-Controller/Index_3/Stromlaufplan_WDC_Index_3_Seite_{_n:02}.jpg', _a3, 0)
 for _n in (3, 6): NB[f'W1_{_n:02}'] = (_w+f'Stromlaufplan_{_n:02}.tiff', _a2, 90)
