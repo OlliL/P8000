@@ -27,6 +27,7 @@ Neuzeichnungen der Originalunterlagen des P8000 und P8000 compact (EAW) als SVG 
 | Ordner | Inhalt |
 |---|---|
 | `Rahmen/` | leere Zeichnungsrahmen |
+| `P8000.kicad_sym`, `P8000.pretty/` | gemeinsame KiCad-Bibliothek: Symbole und Footprints |
 | `werkzeuge/` | Skripte, mit denen die Blätter gezeichnet und geprüft werden |
 
 ## Aufbau je Baugruppe (Originalunterlagen)

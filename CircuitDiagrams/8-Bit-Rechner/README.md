@@ -20,6 +20,7 @@ Stand: 28.12.2026
 | `8-Bit_Stromlaufplan.pdf` | Stromlaufplan, 4 Blätter |
 | `8-Bit_Stueckliste.pdf` | Stückliste, 8 Blätter |
 | `svg/` | dieselben Blätter einzeln als SVG |
+| `kicad/` | Stromlaufplan als KiCad-10-Projekt, dazu `8-Bit_Rechner.pdf` und die Netzliste `8-Bit_Rechner.net` |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
 Die PDFs enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
@@ -68,6 +69,24 @@ Die Vorlagen sind lesbar gedreht. Die 1-Bit-Scans sind sonst unverändert. Die S
 | Stückliste | Pos. 75 und R19 fehlen | Lücke im Original, auch auf der Leiterplatte gibt es kein R19 |
 | Stückliste Bl. 8, Pos. 93 | R21 dreimal | Absicht: Wert wird beim Abgleich ausgewählt |
 
+## KiCad-Fassung
+
+`kicad/8-Bit_Rechner.kicad_pro` enthält Bl. 1 bis 4 und davor ein Übersichtsblatt mit freien Gattern, Versorgung und Stützkondensatoren. Symbole und Footprints, die KiCad nicht mitbringt, liegen in `../P8000.kicad_sym` und `../P8000.pretty`.
+
+Unterschiede zum gezeichneten Stromlaufplan:
+
+- **Symbole:** Schaltkreise haben die Symbole und Pin-Namen der westlichen Originale. Der angezeigte Wert ist der Typ der Stückliste, der westliche Typ steht in einem eigenen Feld.
+- **Stecker:** X1 bis X13 sind vollständig gezeichnet. Die Signalnamen an X1 bis X7 (z. B. `X7_RD`) folgen den Kurzzeichen des Hardwarehandbuchs, teils gekürzt.
+- **CPU-Seite von 1D20:** Die Signale heißen dort IM1, IMREQ, IIORQ, IRD, IWR und IRFSH. Im Original tragen beide Seiten des Treibers dieselben Namen, KiCad würde sie sonst verbinden.
+- **DRQ-FDC:** im Original auf Bl. 1 mit und auf Bl. 4 ohne Überstrich, hier ein gemeinsames Signal mit Überstrich.
+- **EPROM 1D36, 2D36:** 2732 auf 28-poligem Platz. Die Pin-Nummern sind die des 2732, die zusätzlichen Löcher stehen in Klammern.
+
+Angenommen, nicht belegt:
+
+- Loch 28 der EPROM-Plätze liegt an +5 V.
+- XP7: Bohrdurchmesser und Lage von Pin 1. Raster und Lötaugen sind vom Foto abgemessen.
+- SS219D: Ein westlicher Vergleichstyp ist nicht bekannt.
+
 ## Wickelfelder
 
 | Feld | Stromlaufplan | Leiterplatte (Tabelle) | Hardwarehandbuch, Index 1 |
@@ -79,6 +98,7 @@ Die Vorlagen sind lesbar gedreht. Die 1-Bit-Scans sind sonst unverändert. Die S
 | XP7 | Bl. 4, Betriebsspannungen: 1 = +12 V, 2 = +5 V, 3 = GND, 4 = -12 V | nicht genannt | nicht genannt |
 
 - **XP7:** Die Ziffer ist im Scan nicht ganz eindeutig, „XP1" scheidet aber aus: Nach der Tabelle ist XP1 mit 3-4 gebrückt, das wäre hier ein Kurzschluss von GND nach -12 V. Bei Index 3 heißt ein anderes Feld XP7 (Taktversorgung, 3 Stifte).
+- **XP7 auf der Karte:** Das Foto zeigt neben X12 vier Paare großer, unbestückter Lötaugen. Sie passen zu den vier Punkten von XP7, vermutlich eine zweite Anschlussstelle für die Betriebsspannungen. Beschriftet sind sie nicht; Leiterplattenzeichnung, Stückliste und Handbuch enthalten nichts dazu.
 - **Namen der Brücken:** Die Tabelle auf der Leiterplatte nennt sie XR1, XR2, XR5, XR6 und 1XR8 bis 3XR8. Zeichnung und Stückliste zählen anders: 1XR1 bis 4XR1 und 1XR2 bis 4XR2. Beides ist so gelassen.
 
 ## Unsichere Lesungen
