@@ -1,0 +1,2465 @@
+(export
+	(version "E")
+	(design
+		(source "Anzeige.kicad_sch")
+		(date "2026-12-29T03:39:30")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Stromlaufplan Anzeige P8000")
+				(company "Author: Oliver Lehmann <lehmann@ans-netz.de>")
+				(rev "1.0")
+				(date "2026-12-29")
+				(source "Anzeige.kicad_sch")
+				(comment
+					(number "1")
+					(value "Leuchtdioden, RESET- und NMI-Taste")
+				)
+				(comment
+					(number "2")
+					(value "Lage und Namen der Bauteile wie Anzeige P8000 compact (Rs 721 020-3)")
+				)
+				(comment
+					(number "3")
+					(value "Kein Original überliefert; nach Leiterplatte EAW 889133")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "1C1")
+			(value "1µ")
+			(footprint "P8000:CP_Radial_D6.0mm_P5.00mm")
+			(description "Polarized capacitor, small symbol")
+			(fields
+				(field
+					(name "Footprint") "P8000:CP_Radial_D6.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor, small symbol")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized_Small")
+				(description "Polarized capacitor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "59389281-e924-52e2-bab6-7160546b37d7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "1C2")
+			(value "0,1µ")
+			(footprint "P8000:C_MKT_L16.0mm_D6.5mm_P30.00mm")
+			(description "Unpolarized capacitor, small symbol")
+			(fields
+				(field
+					(name "Footprint") "P8000:C_MKT_L16.0mm_D6.5mm_P30.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor, small symbol")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "695365b8-42a7-5f59-ac28-9bac920dbd7b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "1R1")
+			(value "383")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "91f24915-60a4-57b1-9d1d-011724ab5d0f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "1R2")
+			(value "10k")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "18da12e8-04cf-5369-b02b-d05a8a450320")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "1R3")
+			(value "61,9")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2800d229-20ea-5423-9a69-0ef7ce3a4e9b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "1R5")
+			(value "511")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "134c6915-ea6a-5441-9b34-dd297fb21a5b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "1S1")
+			(value "RESET")
+			(footprint "P8000:Taste_P8000")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Footprint") "P8000:Taste_P8000")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3e91b705-0373-573e-8c9a-c9bef7edff9e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "1VD1")
+			(value "grün")
+			(footprint "LED_THT:LED_D5.0mm")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_THT:LED_D5.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8a6eb4a9-0456-5d61-9eb1-29fad890c46f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2C1")
+			(value "1µ")
+			(footprint "P8000:CP_Radial_D6.0mm_P5.00mm")
+			(description "Polarized capacitor, small symbol")
+			(fields
+				(field
+					(name "Footprint") "P8000:CP_Radial_D6.0mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor, small symbol")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized_Small")
+				(description "Polarized capacitor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d310c488-ac2f-5fb7-848b-0f95f1363b3a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2C2")
+			(value "0,1µ")
+			(footprint "P8000:C_MKT_L16.0mm_D6.5mm_P5.00mm")
+			(description "Unpolarized capacitor, small symbol")
+			(fields
+				(field
+					(name "Footprint") "P8000:C_MKT_L16.0mm_D6.5mm_P5.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor, small symbol")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4ae12991-40dc-589d-a55d-64a34e903683")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2R1")
+			(value "383")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bc4ad08a-b361-561d-af22-1c9272e1bad5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2R2")
+			(value "10k")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3cc087f5-2941-558a-81a7-1863143965ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2R3")
+			(value "61,9")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f7bc85e8-7a36-59e3-b3e4-e230baf4aaed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2R5")
+			(value "511")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8f26ca19-1c54-5564-8c9a-5fe768b1c809")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2S1")
+			(value "NMI")
+			(footprint "P8000:Taste_P8000")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Footprint") "P8000:Taste_P8000")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a5d1daee-8792-5181-8ddb-82e8c1651369")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "2VD1")
+			(value "grün")
+			(footprint "LED_THT:LED_D5.0mm")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_THT:LED_D5.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5cbc8d1b-2531-593f-8308-354bcc8e2658")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "3C2")
+			(value "0,1µ")
+			(footprint "P8000:C_Disc_D7.5mm_W2.5mm_P7.50mm")
+			(description "Unpolarized capacitor, small symbol")
+			(fields
+				(field
+					(name "Footprint") "P8000:C_Disc_D7.5mm_W2.5mm_P7.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor, small symbol")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e6c00835-27b7-5ece-8a25-d3920fd859cf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "3VD1")
+			(value "grün")
+			(footprint "LED_THT:LED_D5.0mm")
+			(description "Light emitting diode")
+			(fields
+				(field
+					(name "Footprint") "LED_THT:LED_D5.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d80dead9-a301-5c5d-ba9b-675f76df1dad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "4C2")
+			(value "0,1µ")
+			(footprint "P8000:C_Disc_D7.5mm_W2.5mm_P7.50mm")
+			(description "Unpolarized capacitor, small symbol")
+			(fields
+				(field
+					(name "Footprint") "P8000:C_Disc_D7.5mm_W2.5mm_P7.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor, small symbol")
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "98754c39-68c5-5c9b-8676-5f177b902eeb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "74LS132")
+			(footprint "Package_DIP:DIP-14_W7.62mm")
+			(datasheet "http://www.ti.com/lit/gpn/sn74LS132")
+			(description "Quad 2-input NAND Schmitt trigger")
+			(fields
+				(field
+					(name "Westlicher Typ") "74LS132")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS132")
+				(field
+					(name "Description") "Quad 2-input NAND Schmitt trigger")
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS132")
+				(description "Quad 2-input NAND Schmitt trigger")
+			)
+			(property
+				(name "Westlicher Typ")
+				(value "74LS132")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL Nand2")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W7.62mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d717a6eb-c232-579d-b45b-a072a46297a7" "744846d7-f541-5a2e-a53a-6720f5230039"
+				"d0322a06-62c4-586d-8b0d-71220cfb9bec" "5e404d4d-67b6-5f69-8cf7-11c0ba4d990b"
+				"06b29ad9-b529-5639-95a9-b1d949cf7fcd"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+				(unit
+					(name "E")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "DL000D")
+			(footprint "Package_DIP:DIP-14_W7.62mm")
+			(datasheet "http://www.ti.com/lit/gpn/sn74ls00")
+			(description "quad 2-input NAND gate")
+			(fields
+				(field
+					(name "Westlicher Typ") "74LS00")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74ls00")
+				(field
+					(name "Description") "quad 2-input NAND gate")
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS00")
+				(description "quad 2-input NAND gate")
+			)
+			(property
+				(name "Westlicher Typ")
+				(value "74LS00")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL nand 2-input")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W7.62mm* SO14*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f02c9d7d-da84-572b-8423-01b9ffa5b328" "9e3f8e25-6d76-59c2-a119-4f567f6a326b"
+				"c360f0a1-20b2-5d97-be46-d529a62b7512" "b94c0d93-e621-56ed-97aa-63aae5373497"
+				"71e870ed-e427-5ad5-9e26-a7f083a70dc8"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+				(unit
+					(name "E")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LA1")
+			(value "Lötaugen")
+			(footprint "P8000:Loetaugen_1x08_P8000")
+			(description "Acht Lötaugen am Rand der Anzeigeleiterplatte")
+			(fields
+				(field
+					(name "Footprint") "P8000:Loetaugen_1x08_P8000")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Acht Lötaugen am Rand der Anzeigeleiterplatte")
+			)
+			(libsource
+				(lib "P8000")
+				(part "Loetaugen_1x08_P8000")
+				(description "Acht Lötaugen am Rand der Anzeigeleiterplatte")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7cebfd99-348f-52a9-ac4d-e1ababdf485b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "178")
+			(footprint "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "P8000:R_Axial_L6.3mm_D2.0mm_P12.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Anzeige")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Anzeige.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5501a03a-02a7-5da5-9de7-012640bcea59")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "74xx")
+			(part "74LS00")
+			(description "quad 2-input NAND gate")
+			(docs "http://www.ti.com/lit/gpn/sn74ls00")
+			(footprints
+				(fp "DIP*W7.62mm*")
+				(fp "SO14*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS00")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74ls00")
+				(field
+					(name "Description") "quad 2-input NAND gate")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS132")
+			(description "Quad 2-input NAND Schmitt trigger")
+			(docs "http://www.ti.com/lit/gpn/sn74LS132")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS132")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS132")
+				(field
+					(name "Description") "Quad 2-input NAND Schmitt trigger")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized_Small")
+			(description "Polarized capacitor, small symbol")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor, small symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Small")
+			(description "Unpolarized capacitor, small symbol")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor, small symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "LED")
+			(description "Light emitting diode")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "P8000")
+			(part "Loetaugen_1x08_P8000")
+			(description "Acht Lötaugen am Rand der Anzeigeleiterplatte")
+			(fields
+				(field
+					(name "Reference") "LA")
+				(field
+					(name "Value") "Lötaugen")
+				(field
+					(name "Footprint") "P8000:Loetaugen_1x08_P8000")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Acht Lötaugen am Rand der Anzeigeleiterplatte")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "P8000")
+			(part "XS11_2x05")
+			(description "EFS-Steckverbinder TGL 29331/04, 10-polig, Kontakte untereinander (Anzeige)")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "XS11_2x05")
+				(field
+					(name "Footprint") "P8000:EFS_2x05_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "EFS-Steckverbinder TGL 29331/04, 10-polig, Kontakte untereinander (Anzeige)")
+			)
+			(pins
+				(pin
+					(num "A1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A2")
+					(name "")
+					(type "power_out")
+				)
+				(pin
+					(num "A3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "A5")
+					(name "")
+					(type "power_out")
+				)
+				(pin
+					(num "B1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_Push")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_Push")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "74xx")
+			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "P8000")
+			(uri "${KIPRJMOD}/../../../P8000.kicad_sym")
+		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+5V")
+			(class "Default")
+			(node
+				(ref "1R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "2R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "2VD1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "3C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "4C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "14")
+				(pinfunction "VCC_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D2")
+				(pin "14")
+				(pinfunction "VCC_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "LA1")
+				(pin "7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/~{NMIP}")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "LA1")
+				(pin "6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/~{RESP}")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "LA1")
+				(pin "5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "1C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "1C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "1R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "1S1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "2C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "2C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "2R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "2S1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "3C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "4C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D2")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "LA1")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "Net-(1C1-Pad1)")
+			(class "Default")
+			(node
+				(ref "1C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "1R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "1R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "input")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "6")
+			(name "Net-(1C2-Pad1)")
+			(class "Default")
+			(node
+				(ref "1C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "1R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "7")
+			(name "Net-(1R1-Pad1)")
+			(class "Default")
+			(node
+				(ref "1R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "1S1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LA1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "Net-(1R3-Pad1)")
+			(class "Default")
+			(node
+				(ref "1R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "9")
+			(name "Net-(1VD1-A)")
+			(class "Default")
+			(node
+				(ref "1VD1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "2R5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "Net-(1VD1-K)")
+			(class "Default")
+			(node
+				(ref "1VD1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "LA1")
+				(pin "3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "Net-(2C1-Pad1)")
+			(class "Default")
+			(node
+				(ref "2C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "2R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "2R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "D1")
+				(pin "13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "12")
+			(name "Net-(2C2-Pad1)")
+			(class "Default")
+			(node
+				(ref "2C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "2R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "13")
+			(name "Net-(2R1-Pad1)")
+			(class "Default")
+			(node
+				(ref "2R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "2S1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LA1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "Net-(2R3-Pad1)")
+			(class "Default")
+			(node
+				(ref "2R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "15")
+			(name "Net-(2VD1-K)")
+			(class "Default")
+			(node
+				(ref "2VD1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "Net-(3VD1-A)")
+			(class "Default")
+			(node
+				(ref "3VD1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LA1")
+				(pin "4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "Net-(3VD1-K)")
+			(class "Default")
+			(node
+				(ref "1R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "3VD1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "Net-(D1-Pad3)")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "3")
+				(pintype "output")
+			)
+			(node
+				(ref "D1")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pintype "input")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "19")
+			(name "Net-(D1-Pad10)")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "10")
+				(pintype "input")
+			)
+			(node
+				(ref "D1")
+				(pin "11")
+				(pintype "output")
+			)
+			(node
+				(ref "D2")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "D2")
+				(pin "5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "20")
+			(name "unconnected-(D2-Pad8)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "8")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "21")
+			(name "unconnected-(D2-Pad9)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "9")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "22")
+			(name "unconnected-(D2-Pad10)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "10")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "23")
+			(name "unconnected-(D2-Pad11)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "11")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "24")
+			(name "unconnected-(D2-Pad12)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "12")
+				(pintype "input+no_connect")
+			)
+		)
+		(net
+			(code "25")
+			(name "unconnected-(D2-Pad13)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "13")
+				(pintype "input+no_connect")
+			)
+		)
+	)
+)

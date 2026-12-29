@@ -1,6 +1,6 @@
 """Anzeige P 8000 Compact, Stromlaufplan Rs 721 020-3 (A3, Rahmen E mit Zeile 'Dargestellt auf'). Vorlage: Foto (foto_e.py entzerrt)."""
 from blatt_UH_01 import EW
-ZIEL = 'Anzeige/svg/Stromlaufplan_01'
+ZIEL = 'Anzeige/P8000-Compact/svg/Stromlaufplan_01'
 def zeichne():
     p = EW('AZ_01', 'P 8000 Compact/Anzeige Stromlaufplan, Rs 721 020-3', **{'Maßstab': '', 'Zeichnungs-Nr.': ''}); T, H, V, D, L, R, B = p.T, p.h_, p.v_, p.punkte, p.L, p.ring, p.rechteck
     def strich(a, b, fest, q, w=1.05):
