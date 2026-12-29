@@ -24,6 +24,7 @@ Die Stückliste ist aus Bestückungsplan, Stromlaufplan und Platinenfotos zusamm
 | `Zeitmodul_U1301_Infoblatt.pdf` | Informationsblatt zum Zeitmodul D10, 15 Seiten (siehe „Informationsblatt U 1301“) |
 | `svg/` | dieselben Blätter einzeln als SVG |
 | `kicad/` | Stromlaufplan als KiCad-10-Projekt, dazu `Uhr.pdf` und die Netzliste `Uhr.net` (siehe „KiCad-Fassung“) |
+| `kicad_neues_Layout/` | Timer mit neuer Leiterplatte (2009) als KiCad-10-Projekt: Stromlaufplan, Leiterplatte, Netzliste, PDFs und Gerber-Dateien (siehe „Neues Layout“) |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
 Die PDFs der Zeichnungen enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
@@ -95,3 +96,30 @@ Am Inhalt nichts.
 
 - Lochlage der beiden Batteriehalter (B1) und der Lötaugen XP1
 - Gehäuse der Leuchtdioden (5 mm) und von VT1 (TO-92)
+
+## Neues Layout
+
+`kicad_neues_Layout/Uhr_neu.kicad_pro` ist der Timer mit einer 2009 neu entworfenen Leiterplatte (139,6 x 150 mm, zweiseitig). Zwei schwer beschaffbare Schaltkreise sind ersetzt: D1 (DS8286D) durch einen 74245, D8 (DL8121D) durch einen 74688. Grundlage sind der gEDA-Plan und das gEDA-Layout von 2009. Lage der Bauteile und Leiterbahnen sind übernommen, die Bauteilnamen sind die des EAW-Originals.
+
+**Die berichtigte Platine ist nicht gebaut und nicht erprobt.** Geprüft sind nur die Verbindungen und die Entwurfsregeln.
+
+**Fehler von 2009, hier berichtigt**
+
+| Stelle | 2009 | Hier |
+|---|---|---|
+| D1, Anschluss 1 (DIR) und 19 (/CE), Plan und Platine | vertauscht: DIR an der Kartenauswahl, /CE an R/W | DIR an R/W, /CE an der Kartenauswahl. Vorher war Lesen nicht möglich, und D1 hätte bei Schreibzugriffen auf andere Karten den Bus getrieben. |
+| D4, Anschluss 12, nur Platine | an der invertierten Kartenauswahl | an der Kartenauswahl |
+| D3, freies Gatter, nur Platine | Pull-up am Ausgang 8, Eingang 9 offen | Pull-up am Eingang 9 |
+
+Außerdem führt die Zuleitung von D7 jetzt um den unbenutzten Anschluss 13 herum. In jedem der beiden Batteriefelder war ein Lötauge nicht angeschlossen.
+
+**Unterschiede zum Original**
+
+- X2 und XP1 entfallen. Die Adresse ist fest und dieselbe wie im Original.
+- D3, D4 und D5 nutzen andere Gatter, die Widerstandsnetzwerke andere Anschlüsse.
+- Das Zeitmodul D10 sitzt auf Kontaktleisten. Die unbenutzten Anschlüsse 1 bis 6, 21, 54 und 55 sind nicht herausgeführt.
+- X1 nutzt zusätzlich b5 (+5 V) sowie b26 und b27 (Masse). Das passt zur Belegung am 16-Bit-Rechner.
+- Nur vier statt sechs Stützkondensatoren.
+- Für die Batterie gibt es zwei Lochfelder, in die verschiedene Halter passen.
+
+**Angenommen:** Der Plan von 2009 nennt für C2 und die Stützkondensatoren keine Werte. Eingetragen sind die des Originals (100 µF, 100 nF).
