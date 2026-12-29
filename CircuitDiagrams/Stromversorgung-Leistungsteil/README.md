@@ -2,7 +2,7 @@
 
 Neuzeichnung der Originalunterlagen als SVG und durchsuchbares PDF. Diese Datei nennt alles, was vom Original **abweicht**, und alles, was **nicht sicher** ist.
 
-Stand: 28.12.2026
+Stand: 29.12.2026
 
 ## Unterlagen
 
@@ -20,6 +20,7 @@ Stand: 28.12.2026
 | `Leistungsteil_Stromlaufplan.pdf` | Stromlaufplan, 1 Blatt |
 | `Leistungsteil_Stueckliste.pdf` | Stückliste, 4 Blätter |
 | `svg/` | dieselben Blätter einzeln als SVG |
+| `kicad/` | Stromlaufplan als KiCad-10-Projekt, dazu `Leistungsteil.pdf` und die Netzliste `Leistungsteil.net` (siehe „KiCad-Fassung“) |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
 Die PDFs enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
@@ -50,6 +51,34 @@ Die Änderung steht mit Datum auch im Korrekturblock des Blatts.
 - Stückliste, Lfd.-Nr. 7: das doppelte, im Original von Hand gestrichene „tgl" ist weggelassen.
 - Stücklistenblätter mit anderem Druckvordruck sind an das Layout der übrigen Blätter angeglichen.
 - Unterschriften sind nachgezeichnet, gleiche Namen teils vom selben Zug übernommen.
+
+## KiCad-Fassung
+
+`kicad/Leistungsteil.kicad_pro` enthält den Stromlaufplan auf einem Blatt (A3). Anordnung, Namen und Verbindungen sind wie im Original. Symbole und Footprints, die KiCad nicht mitbringt, liegen in `../P8000.kicad_sym` und `../P8000.pretty`.
+
+**Anders dargestellt als im Original**
+
+- Werte und Typen sind aus der Stückliste ergänzt. Das Original nennt nur die Namen.
+- Wo sich vier Leitungen in einem Punkt treffen, sind sie um ein kleines Stück versetzt.
+- Parallele Anschlüsse von T1 bis T3 und L1 (z. B. 14 und 15) sind ein gemeinsamer Pin mit mehreren Nummern.
+- Kontakte von 1XB1 und 2XB1, die im Original nicht vorkommen, sind als unbenutzt gezeichnet: A3, A7, A9, C7 und C9, bei 2XB1 auch A11.
+
+**Typ unbekannt**
+
+1VT1, 2VT1, 1VD4, 2VD4, 1VD5 und 2VD5 stehen in keiner der Unterlagen mit Typ. Im Plan steht deshalb „Typ unbekannt“.
+
+**Angenommen, vor einem Leiterplattenentwurf zu prüfen**
+
+| Bauteil | Angenommen |
+|---|---|
+| T1, T2, T3, L1 | Lage der Anschlüsse; die Leiterplattenzeichnung zeigt nur Umriss und Anschluss 1 |
+| 1VD1, 2VD1 | Lage der Anschlüsse außer Plus |
+| D1, VT2 | Reihenfolge der Anschlüsse |
+| 1VT1, 2VT1 | Anschlussnummern des TO-3-Gehäuses. Die Transistoren sitzen auf Kühlblechen und sind über Lötösen verdrahtet |
+| 1VD4, 2VD4 | Footprint ist ein Platzhalter. Die Dioden sitzen auf dem Kühlkörper |
+| 1VD5, 2VD5, 3VD5 | TO-220-Gehäuse mit zwei Anschlüssen, nach der Leiterplattenzeichnung |
+| 1XB1, 2XB1 | Steckertyp unbekannt. 2 × 7 Kontakte im 5-mm-Raster nach der Leiterplattenzeichnung; Zuordnung der Reihen A und C und Zählrichtung angenommen |
+| C9, 1C3, 2C3 | Breite |
 
 ## So gelassen, obwohl auffällig
 
