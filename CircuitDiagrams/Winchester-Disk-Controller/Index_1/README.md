@@ -24,6 +24,7 @@ Zur Ergänzungsleiterplatte (Ms 889 259-4) liegt keine eigene Zeichnung vor. Sie
 | `WDC_Index_1_Stromlaufplan.pdf` | Stromlaufplan, 9 Blätter |
 | `WDC_Index_1_Stueckliste.pdf` | Stückliste, 7 Blätter, „bestückt" und „vollständig" |
 | `svg/` | dieselben Blätter einzeln als SVG |
+| `kicad/` | Stromlaufplan als KiCad-10-Projekt, dazu `WDC.pdf` und die Netzliste `WDC.net` |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
 Die PDFs enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
@@ -87,6 +88,38 @@ Beim Stromlaufplan Bl. 5 ist der bessere Scan abgelegt. Gezeichnet wurde nach ei
 
 - Bl. 5, Pos. 47: „eduu" statt „edvu".
 - Bl. 6 nennt 66 Positionen, aufgeführt sind 65. Pos. 40, 50, 51, 53, 61, 63, 65, 66, 68 und 70 kommen nicht vor.
+
+## KiCad-Fassung
+
+`kicad/WDC.kicad_pro` enthält den Stromlaufplan als KiCad-Projekt. Aufteilung auf die Blätter und Lage der Bauteile folgen dem Original. Symbole und Footprints, die KiCad nicht mitbringt, liegen in `../../P8000.kicad_sym` und `../../P8000.pretty`.
+
+**Anders dargestellt als im Original**
+
+- Blatt 0 ist neu. Es zeigt die Blattübersicht, ganz unbeschaltete Gatter, die Versorgung der Schaltkreise und die Stützkondensatoren. Die Versorgungstabelle von Bl. 5 entfällt dafür.
+- Bl. 4 ist lesbar gedreht.
+- Die Stecker sind vollständig gezeichnet. Nicht bestückt sind X5 bis X9, XS3 und XFW.
+- Der H-Pegel hat zwei Netze: `H1` (17R11, Bl. 1 bis 4) und `H2` (20R11, Bl. 6 bis 8). `H` auf Bl. 1 und 3 ist ein Signal und kein Pegel.
+- RD1 bis WD3 des Disk-Anschlusses heißen `XS1_RD` bis `XS3_WD`, weil RD0 bis RD7 schon der Datenbus auf Bl. 4 ist.
+- Auf Bl. 8 sind zwei Eingangsnetze unbenutzter Gatter mit „offen“ markiert. Sie sind im Original nirgends angeschlossen. Die Markierung ist kein Bauteil.
+
+**Vom Original abweichend verbunden**
+
+Im Original liegen an zwei Stellen je zwei Ausgänge auf einem Netz. Das kann so nicht arbeiten. In der KiCad-Fassung sind diese Netze getrennt und auf dem Blatt vermerkt:
+
+| Blatt | Original | KiCad-Fassung |
+|---|---|---|
+| 6 | HL (10D23 Pin 13) und FWD (D11 Pin 13) verbunden | HL führt an 3D29 Pin 1 (/HL), FWD an 3D29 Pin 9 (/FWD) |
+| 7 | /CRCBL2 (6D4 Pin 12) und WDI (D27 Pin 12) verbunden | WDI führt an 3D1 Pin 9 und 5D30 Pin 5, /CRCBL2 an die übrigen Eingänge |
+
+Die Trennung folgt aus der Funktion und ist nicht an einer Leiterplatte gemessen.
+
+**Offen**
+
+- TCK (Bl. 2) endet auf Bl. 5 neben Kontakt A21 („Φ") ohne Anschluss. Das ist so übernommen.
+- Bl. 7 nennt für die Disk-Leitungen Kontakte eines Feldes XS mit den Reihen A bis C. Die Leiterplatte zeigt dieses Feld nicht. Die Kontakte stehen nur als Text am Blattrand.
+- X3 ist auf der Leiterplatte vorhanden, fehlt aber im Stromlaufplan.
+- Der Quarz C2 ist im Plan mit 40 MHz angegeben, in der Stückliste mit 13,824 MHz.
+- Das Rastermaß von XFW ist geschätzt.
 
 ## Unsichere Lesungen
 
