@@ -1,0 +1,82 @@
+(footprint "Batteriehalter_2x_SR44"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "zwei Knopfzellenhalter in Reihe (Uhr P8000 compact), 1 = Plus, 2 = Minus; Lage der Augen angenommen, Augen ohne Nummer = Verbindung der Zellen")
+	(property "Reference" "REF**"
+		(at 0 -8 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Batteriehalter_2x_SR44"
+		(at 0 29.2 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -6.61 -6.61)
+		(end 6.61 27.81)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -6.5 -6.5)
+		(end 6.5 27.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -7 -7)
+		(end 7 28.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "2" thru_hole circle
+		(at 0 21.2)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" thru_hole circle
+		(at 6.3 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" thru_hole circle
+		(at 6.3 21.2)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
+)

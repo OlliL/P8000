@@ -2,7 +2,7 @@
 
 Neuzeichnung als SVG und durchsuchbares PDF. Vorlagen sind zwei Fotos der Originalzeichnungen. Diese Datei nennt alles, was vom Original **abweicht** oder **nicht sicher** ist.
 
-Stand: 28.12.2026
+Stand: 29.12.2026
 
 ## Unterlagen
 
@@ -22,6 +22,7 @@ Die Stückliste ist aus Bestückungsplan, Stromlaufplan und Platinenfotos zusamm
 | `Uhr_Stromlaufplan.pdf` | Stromlaufplan, 1 Blatt |
 | `Uhr_Stueckliste.pdf` | Stückliste (Rekonstruktion), 2 Blätter |
 | `svg/` | dieselben Blätter einzeln als SVG |
+| `kicad/` | Stromlaufplan als KiCad-10-Projekt, dazu `Uhr.pdf` und die Netzliste `Uhr.net` (siehe „KiCad-Fassung“) |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
 Die PDFs enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
@@ -60,3 +61,20 @@ Am Inhalt nichts.
 | Stromlaufplan | Änderung AM 405801 | 2.2.89 | Datum |
 | Leiterplatte | Änderung AM 406052 | nachgezeichnet | Name nicht lesbar |
 | beide | Namenszüge | nachgezeichnet | nicht sicher lesbar |
+
+## KiCad-Fassung
+
+`kicad/Uhr.kicad_pro` enthält den Stromlaufplan auf einem Blatt (A3). Anordnung, Namen und Verbindungen sind wie im Original. Symbole und Footprints, die KiCad nicht mitbringt, liegen in `../P8000.kicad_sym` und `../P8000.pretty`.
+
+**Anders dargestellt als im Original**
+
+- Der Busstecker X1 ist vollständig gezeichnet. Seine Signale laufen über einen Bus, statt einzeln an den Schaltungsteilen zu stehen.
+- Das Zeitmodul D10 hat alle 67 Anschlüsse. Die Namen stammen aus dem Informationsblatt „Digitales Zeitmodul U 1301“ (VEB Uhrenwerke Ruhla). Der Anschluss a11 des Originals heißt dort a1, /RESET heißt /RSET. Das Blatt bestätigt auch U<sub>EE</sub> an Anschluss 27.
+- Die freien Gatter stehen unter dem Zeitmodul statt rechts oben, die Ansicht des Moduls links davon.
+- X2 zeigt auch die Kontakte A4 und A5, die im Original nicht vorkommen.
+- Wo sich vier Leitungen in einem Punkt treffen, sind sie um ein kleines Stück versetzt.
+
+**Angenommen, vor einem Leiterplattenentwurf zu prüfen**
+
+- Lochlage der beiden Batteriehalter (B1) und der Lötaugen XP1
+- Gehäuse der Leuchtdioden (5 mm) und von VT1 (TO-92)
