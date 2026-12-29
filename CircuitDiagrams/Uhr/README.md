@@ -21,11 +21,12 @@ Die Stückliste ist aus Bestückungsplan, Stromlaufplan und Platinenfotos zusamm
 | `Uhr_Leiterplatte.pdf` | Leiterplatte, bestückt, 1 Blatt |
 | `Uhr_Stromlaufplan.pdf` | Stromlaufplan, 1 Blatt |
 | `Uhr_Stueckliste.pdf` | Stückliste (Rekonstruktion), 2 Blätter |
+| `Zeitmodul_U1301_Infoblatt.pdf` | Informationsblatt zum Zeitmodul D10, 15 Seiten (siehe „Informationsblatt U 1301“) |
 | `svg/` | dieselben Blätter einzeln als SVG |
 | `kicad/` | Stromlaufplan als KiCad-10-Projekt, dazu `Uhr.pdf` und die Netzliste `Uhr.net` (siehe „KiCad-Fassung“) |
 | `original/` | die Vorlagen als PNG (siehe unten) |
 
-Die PDFs enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
+Die PDFs der Zeichnungen enthalten alle Blätter mit Lesezeichen; Rahmen, Plan und Notizen sind Ebenen und lassen sich im PDF-Betrachter abschalten.
 
 Die Vorlagen sind lesbar gedreht. Die Fotos sind in 16 Graustufen mit weißem Grund umgerechnet, damit sie klein und gut lesbar bleiben.
 
@@ -61,6 +62,22 @@ Am Inhalt nichts.
 | Stromlaufplan | Änderung AM 405801 | 2.2.89 | Datum |
 | Leiterplatte | Änderung AM 406052 | nachgezeichnet | Name nicht lesbar |
 | beide | Namenszüge | nachgezeichnet | nicht sicher lesbar |
+
+## Informationsblatt U 1301
+
+`Zeitmodul_U1301_Infoblatt.pdf` ist das „Informationsblatt Digitales Zeitmodul U 1301“ (VEB Uhrenwerke Ruhla), nach einer Kopie neu gesetzt. Text und Bilder sind Vektoren, die Schriften sind der Schreibmaschine und der Normschrift des Originals nachgezeichnet. Schmutz, Schräglage und übertippte Stellen sind nicht übernommen.
+
+**Ergänzt**
+
+- In der Kopie am rechten Rand abgeschnitten: Seite 7 „30 s,“ (das „s,“ ist erschlossen), „Sekunden-“ und „gesetzt.“, Seite 8 „Einstellung.“ und „200 /uA“
+- Bild 2 und 3: Die im Text genannte schattierte Fläche ist in der Kopie kaum zu sehen und hier grau angelegt.
+- Bild 4: Leiterbahnen in einem verdeckten Streifen und direkt am Chip sind nach ihrem Verlauf gezogen. Das Bild taugt nicht als Maßvorlage.
+
+**Vermutliche Fehler im Original, so gelassen**
+
+- Seite 5: Oszillatoreingang und Rückkopplungsanschluss heißen in der Liste T1 und T2, in den Bildern I1 und I2.
+- Seite 12: einmal U<sub>IB</sub> statt U<sub>IH</sub>
+- Seite 15: „Abschrimung“, „Befestigungslöscher“
 
 ## KiCad-Fassung
 
