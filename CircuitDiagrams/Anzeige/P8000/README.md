@@ -20,6 +20,7 @@ Symbole und Footprints, die KiCad nicht mitbringt, liegen in `../P8000.kicad_sym
 
 - **Schaltung:** Leiterzüge der Lötseite, vom Foto abgenommen.
 - **Namen der Bauteile und Anordnung im Plan:** von der Anzeige der P8000 compact (Rs 721 020-3) übernommen, gleiche Stelle = gleicher Name. Auf der Leiterplatte stehen keine Namen.
+- **Vorwiderstände der Leuchtdioden:** an der Leiterplatte geprüft, von oben nach unten 511 (1R5), 178 (R4) und 511 Ω (2R5).
 - **Lötaugen 1 bis 8:** Nummern stehen auf der Lötseite. LA1 ist ein eigener Name.
 - **Belegung von XS11:** stimmt mit X11 des 8-Bit-Rechners überein. A4 und B4 sind frei.
 
@@ -41,7 +42,6 @@ Von links heißt: Blick auf die Bestückungsseite, Leuchtdioden oben.
 
 | Stelle | Gezeichnet | Was unsicher ist |
 |---|---|---|
-| 1R5, 2R5, R4 | 511 und 178 Ω | aus einem älteren Plan und der P8000 compact, nicht an der Leiterplatte gemessen |
 | 3C2, 4C2 | 0,1 µ | Wert angenommen |
 | übrige Bauteile, seitliche Lage der Leuchtdioden | nach Foto | auf etwa 0,5 bis 1 mm genau |
 | Bohrungen der Bauteile | 0,8 bis 1,3 mm | angenommen |
