@@ -1,6 +1,8 @@
 # cpu/z8000: PC offset wraps at FFFF instead of carrying into the segment
 
-AI disclosure: this change was made with the help of Claude Sonnet 5.5 (Anthropic). I, @OlliL, reviewed it myself, checked it against the documents named below and ran it on the emulator.
+While implementing the P8K port, I found this bug in the Z8000 implementation. P8K works without the fix so I chose to open a seperate PR for this one.
+
+## What changed
 
 The instruction fetch advanced the 32 bit PC with `m_pc += 2`, so an opcode or
 operand word at offset FFFE carried into the segment number. Instructions and
@@ -24,6 +26,18 @@ from the segment, so they now use `addr_sub(m_pc, 4)`, which wraps the offset do
 (the fetch uses `addr_add(m_pc, 2)`). I checked it with an `ldir` at the end of a segment on the emulator and on a real P8000
 (Z8001): the repeat stays in the segment and copies all words.
 
-I found this while bringing up the P8000 (separate PR), where it is not needed
-to boot WEGA. I did not test other drivers that use the Z8000 core, so please
-check whether any of them is affected.
+## Side effects
+
+This affects all drivers with a Z8001 or Z8002, but only code that runs past the end of a 64 KB segment.
+
+## Tested
+
+- PC wrap at the end of a segment on a real P8000: https://github.com/OlliL/P8000/tree/master/mame/tests/05-z8000-pc-wrap-ffff
+- `ldir` at the end of a segment on a real P8000: https://github.com/OlliL/P8000/tree/master/mame/tests/06-z8000-block-instruction-restart
+- registers, flags, memory and I/O of 2946 test cases captured on a real Z8001 (https://github.com/tpaxia/z8000_test), run in MAME with the test machine of that project: no result got worse
+- P8000: a complete native build of the WEGA operating system, more than 24 hours of compiling
+- System 8000: a complete native build of the ZEUS operating system, 2 days of compiling
+- Olivetti M20: 99 passes of the motherboard test of OliTest, passed with the old and with the new Z8000 core
+- Olivetti M20: a BASIC program that sorts 20 times 300 numbers and adds them up in double precision, all results correct with the old and with the new core
+
+AI disclosure: this change was made with the help of Claude Sonnet 5.5 and Claude Opus 5.6.

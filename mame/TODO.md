@@ -65,6 +65,9 @@ Booting and comparing a picture is not enough (author, 2027-01-02). So in additi
   BASIC, MS-DOS on the 8086 card. Results compared by content (files, sums), not by picture only: with E the timing changes, the results must not.
 - The same for the PIO drivers, each with a program that uses the PIO interrupts.
 
+Done 2027-01-02, with all changes together (results in `LOG.md`): full build and system tests, Z8000 against the captures of a real Z8001, M20 (OliTest, BASIC), PIO on the
+VCS 80. Open: repeat for each branch alone; M20 floppy load and MS-DOS (writing to the test disk fails with the core of master too).
+
 - [x] System 8000 and P8000 (author): native build of ZEUS and WEGA.
   - These runs were with the current state of the source, E included (author, 2027-01-02).
 - [ ] Olivetti M20 (`m20`), for B, E and DAB: Z8001, no MMU in the driver, 8086 card, other operating system (PCOS, BASIC); "working" in MAME.

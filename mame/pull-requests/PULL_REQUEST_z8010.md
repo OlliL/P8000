@@ -1,9 +1,13 @@
 # machine/z8010: fixes for the "set all inhibit" commands, SAR wrap, command %10 and SWW
 
-AI disclosure: this change was made with the help of Claude Sonnet 5.5 (Anthropic). I, @OlliL, reviewed it myself, checked it against the documents named below and ran it on the emulator.
+I found these with the P8000 driver (separate PR). WEGA boots with and without
+them; its `_invsdrs` writes %15 with whatever is left in a register, which the old
+behaviour turned into random flag changes.
+
+## What changed
 
 Four corrections, each from the Z8010 documents (U8010 technical description,
-ZiLOG System 8000 Hardware Reference Manual, Moore's "Z8000 Handbook").
+Zilog System 8000 Hardware Reference Manual, Moore's "Z8000 Handbook").
 
 - Commands %15 and %16 (set all CPU-inhibit / DMA-inhibit flags) cleared the
   flags in all descriptors when the data byte was zero. The data byte is not part
@@ -22,6 +26,17 @@ ZiLOG System 8000 Hardware Reference Manual, Moore's "Z8000 Handbook").
   that state is FATL (U8010 5.2, p. 34). The device checked the mode only, so a
   system mode write from a data access set SWW.
 
-I found these with the P8000 driver (separate PR). WEGA boots with and without
-them; its `_invsdrs` writes %15 with whatever is left in a register, which the old
-behaviour turned into random flag changes.
+## Side effects
+
+In MAME only the P8000 and the System 8000 use the Z8010.
+
+## Tested
+
+- %15 and %16 on a real P8000: https://github.com/OlliL/P8000/tree/master/mame/tests/02-z8010-set-all-inhibit-flags
+- SAR wrap on a real P8000: https://github.com/OlliL/P8000/tree/master/mame/tests/03-z8010-sar-wrap
+- command %10 on a real P8000: https://github.com/OlliL/P8000/tree/master/mame/tests/04-z8010-reset-command-10
+- the SWW change only in the emulator, not on real hardware
+- P8000: a complete native build of the WEGA operating system, more than 24 hours of compiling
+- System 8000: a complete native build of the ZEUS operating system, 2 days of compiling
+
+AI disclosure: this change was made with the help of Claude Sonnet 5.5.

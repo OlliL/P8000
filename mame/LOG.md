@@ -969,6 +969,31 @@ keyboard, bell). It is the default of the `rs232` slot (option `adm31`) of both 
   `m20_8086.o` of October again, and the link failed. With a changed class layout that could also give a wrong binary without any message. So after an update
   of `master`: build from scratch.
 
+## Z8000 core against a real Z8001 (2027-01-02)
+
+Project https://github.com/tpaxia/z8000_test (`f8eb744`), machine `z8ktest01` from the branch `z8k_test_harness` of tpaxia/mame, two builds of `b2a9e12d`:
+with the `cpu/z8000` of `upstream/master` and with ours (DAB, PC wrap, block restart and cycles together, not each alone).
+
+- `tests.compare`, targets `z8001` (1387 cases) and `z8001-seg` (1559): master 23 + 13 differ, ours 18 + 13. Only master: 5 DAB cases. The other 31 are the same in
+  both (word I/O at odd addresses, translate with RH1 as destination, LDCTL reserved bits, EXT4E traps).
+- Cycles (`instr_cycle_count` in `traces/z8001`, 177 cases): master 143 as the chip, ours 160. The 17 changed ones all match now. The other 17 differ in both: shifts
+  (`sll`, `srl`, `sra`, `slll`, `slal`, `sdll`, `sdal`), one `inb`, one `out`. The cycle counter of the test machine did not work and was replaced by a count in the core.
+- Not covered by these captures: the PC wrap at FFFF (tests 05 and 06 on the P8000), cycles of `inir`/`otir`/`trirb` and of segmented addresses.
+- Olivetti M20, OliTest (`olitest.img`), motherboard test, 99 passes: passed with the core of master and with ours; after 1000 s (emulated) 29 and 33 passes done.
+  The disk drive test stops with error 57 on a copy of the PCOS 1.3 disk, with both cores.
+- Olivetti M20, PCOS 3.0e, BASIC: 20 times 300 numbers sorted and summed up, all 20 lines as computed in Python, with both cores.
+
+## Z80 PIO on other machines (2027-01-02)
+
+Small build with counters that run the old and the new logic side by side; ROMs from JKCEMU 1.0, checked against the CRCs of the drivers.
+
+- No PIO interrupt at all in 300 s of random keys: `poly880`, `lc80`, `lc80_2`, `lc80e`, `llc1`, `c80`. WEGA 3.3 boot on `p8000_16`: 28573 acknowledges, 18572 times a
+  disabled port skipped, 1258 matches during the service (both PR A), no difference from PR C.
+- `vcs80`, monitor: 256 bytes entered, program started, 72 pairs of special keys: memory, display and CPU state the same with the PIO of master and ours.
+  The changed cases do not occur there.
+- `vcs80`, `tools/z80pio_nested.lua`, 60 s, 30000 requests of port A expected. Served: master 10462, only the change of PR A 17913, with PR C 30009 (29748 of them during the
+  service of port B). Port B during port A: 0 in all three. 9176 mode 3 requests dropped after RETI.
+
 ## Review with `mame-review` 1.3 (2027-01-02)
 
 Range `a0748c32..94f5fb3e`. Include guards, `srcclean` and the DTD of the software list (with `lxml`, `xmllint` is not installed): no findings.
