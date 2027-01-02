@@ -30,6 +30,12 @@ Am Kühlkörper gibt es zwei Gruppen von je drei Löchern, elektrisch parallel. 
 
 Der Plan nennt das Bauteil nur VT2, die Vorsätze 1 und 2 sind ergänzt. Die Anschlussfolge des KT818B ist aus den Leiterbahnen abgeleitet, nicht aus einem Datenblatt.
 
+## Netzteil
+
+- **+5 V:** selbstschwingender Schaltregler aus 3S1, VT2, VD4 und T1. R18 stellt die Spannung ein, gerechnet etwa 237 Ω für 5,0 V, 0 Ω für 2,5 V und 1 kΩ für 13 V. Schleifer und Pin auf der Spulenseite sind verbunden (gemessen, die Bahn liegt unter R18).
+- **Einstellen ohne Gefahr für die ICs:** XS3 abziehen. Der Ausgang (Pin 2) ist auf der Leiterplatte nicht mit +5 V der Logik (Pin 1) verbunden. Danach unter Last nachmessen.
+- **±12 V:** gerechnet etwa ±12,7 V. 1R14 und 2R14 sind 2,15 kΩ (am Original bestätigt).
+
 ## Anders als im alten Plan
 
 - **2D10:** Ausgang 15 geht an 1D11.8 und 2D11.8, Ausgang 14 an 3D11.8 und 4D11.8. Im alten Plan ist es umgekehrt. Nach Foto berichtigt, 2D10.15 an 1D11.8 gemessen.
