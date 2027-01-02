@@ -39,5 +39,7 @@ This affects all drivers with a Z8001 or Z8002, but only code that runs past the
 - System 8000: a complete native build of the ZEUS operating system, 2 days of compiling
 - Olivetti M20: 99 passes of the motherboard test of OliTest, passed with the old and with the new Z8000 core
 - Olivetti M20: a BASIC program that sorts 20 times 300 numbers and adds them up in double precision, all results correct with the old and with the new core
+- Olivetti M20: formatting a floppy and copying all files of the PCOS 3.0e disk to it, same disk contents with the old and with the new core except for the volume number, which depends on the time
+- Olivetti M20 with the 8086 card: MS-DOS 2.0 boots, sorting, copying, comparing files and a BASIC program give the correct results with the old and with the new core
 
 AI disclosure: this change was made with the help of Claude Sonnet 5.5 and Claude Opus 5.6.

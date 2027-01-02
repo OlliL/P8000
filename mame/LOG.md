@@ -982,6 +982,12 @@ with the `cpu/z8000` of `upstream/master` and with ours (DAB, PC wrap, block res
 - Olivetti M20, OliTest (`olitest.img`), motherboard test, 99 passes: passed with the core of master and with ours; after 1000 s (emulated) 29 and 33 passes done.
   The disk drive test stops with error 57 on a copy of the PCOS 1.3 disk, with both cores.
 - Olivetti M20, PCOS 3.0e, BASIC: 20 times 300 numbers sorted and summed up, all 20 lines as computed in Python, with both cores.
+- Olivetti M20, PCOS 3.0e, floppy: `vf 1:` and `fc 0:*,1:` with both cores. The two disks differ in one byte, the volume number; it also changes with the same core when the
+  command is typed a second later. The copied files are the same as on the original disk.
+- Olivetti M20 with the 8086 card (`-bios m20-20d`, MS-DOS 2.0 from `hash/m20.xml`), load in `AUTOEXEC.BAT`: three sorts of 400 lines, three copies of `BASIC.COM` compared with
+  `FC /B`, `FIND /C`, `CHKDSK`, a BASIC program. All results as computed on the host, with both cores; the disks differ in two bytes (times in the directory). `SORT` of a
+  file without a line end at the end hangs with both cores.
+- The disk drive test of OliTest stops with error 57 also with the disk formatted in PCOS 3.0e, with both cores. Cause not found.
 
 ## Z80 PIO on other machines (2027-01-02)
 

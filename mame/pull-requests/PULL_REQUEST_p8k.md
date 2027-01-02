@@ -54,7 +54,7 @@ Online ressources about the System cann all be found here: https://www.pofo.de/P
 - the Z8000 core against 2946 test cases captured on a real Z8001 (https://github.com/tpaxia/z8000_test, run in MAME with its test machine): 5 DAB cases failed before and pass now, all other results are the same as before
 - other systems to test for sideffects of the shared device changes
   - S8000 complete build of the ZEUS operating system (took 2 days non stop compiling)
-  - Olivetti M20: 99 passes of the motherboard test of OliTest and a BASIC program with sorting and double precision sums, same results with the old and with the new Z8000 core
+  - Olivetti M20: 99 passes of the motherboard test of OliTest, a BASIC program with sorting and double precision sums, formatting and copying a floppy, MS-DOS 2.0 on the 8086 card, same results with the old and with the new Z8000 core
   - VCS 80 (Z80 PIO): data entry, running a program and all pairs of its special keys, same behaviour with the old and with the new PIO
 
 AI disclosure: assisted by Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5 and Claude Opus 5.6.
