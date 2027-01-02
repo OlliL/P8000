@@ -111,6 +111,7 @@ cherry-pick right after X (in table order) and fold into it, **drop** = not in a
 | `64ca6f60` | cpu/z8000: indent two lines | B | squash into the commit with the block restart |
 | `c3628f19` | p8k: the Ctrl key for RESET has its own input port | A | squash → `d550e3e5` |
 | `717a7158` | p8k: comment: link to `mame.php`, start floppy and `sa.install` | A | squash → `d550e3e5` |
+| `b2a9e12d` | p8k terminal: the CPU is a UB8840 (comments) | A | squash → `d550e3e5` |
 
 Resulting branches (names are a proposal):
 
@@ -303,7 +304,7 @@ namespace (`DEFINE_DEVICE_TYPE_PRIVATE` needs a concrete exposed base class).
 ### Console terminal (part of the driver commit)
 
 `src/mame/ddr/p8k_term.cpp/.h` (new, about 480 lines) and a few lines in `p8k.cpp`. The
-terminal of the P8000 runs its own firmware: U882 (Z8, `UB8830D` core) at 7.3728 MHz, i8275
+terminal of the P8000 runs its own firmware: UB8840 (Z8, `UB8830D` core) at 7.3728 MHz, i8275
 CRTC at 12 MHz / 8 with DMA from the refresh memory, two character generators (ZG0 ASCII,
 ZG1 umlauts, selected by a latch), IBM XT keyboard (scancode set 1, shifted into port 2),
 bell. It is a private RS-232 port device (`DEFINE_DEVICE_TYPE_PRIVATE`, slot option `adm31`) and

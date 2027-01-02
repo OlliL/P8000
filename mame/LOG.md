@@ -927,7 +927,7 @@ No difference between base and the series where the output is deterministic. Not
 ## Console terminal (2026-10-23)
 
 Commit `03e70d5c` (by the owner, since squashed into the driver commit `64462a93`) adds `p8k_term.cpp/.h`: the terminal of the P8000 as a private
-RS-232 device that runs the terminal firmware (U882/Z8, i8275, refresh memory, ZG0/ZG1, XT
+RS-232 device that runs the terminal firmware (UB8840/Z8, i8275, refresh memory, ZG0/ZG1, XT
 keyboard, bell). It is the default of the `rs232` slot (option `adm31`) of both machines.
 
 - Review with the `mame-review` rules: Blocking: the key queue was a `std::vector` (cannot be

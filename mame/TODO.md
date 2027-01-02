@@ -56,6 +56,15 @@ Before the review, so that the review sees the code that is sent.
 
 Method: two builds of the same `master`, without and with the change; same machine, same input, compare screen and output.
 
+Booting and comparing a picture is not enough (author, 2027-01-02). So in addition:
+
+- A test build that computes the old and the new logic side by side and counts where they differ (not for the PR). It shows whether a system reaches the
+  changed places at all, and each difference can be looked at.
+- Own test programs for what normal software does not reach (PC at the end of a segment; PIO port A interrupting the service routine of port B).
+- Load for hours of emulated time, not the boot: M20 with OliTest (all tests, in a loop), copying and comparing floppies, sorting and decimal arithmetic in
+  BASIC, MS-DOS on the 8086 card. Results compared by content (files, sums), not by picture only: with E the timing changes, the results must not.
+- The same for the PIO drivers, each with a program that uses the PIO interrupts.
+
 - [x] System 8000 and P8000 (author): native build of ZEUS and WEGA.
   - These runs were with the current state of the source, E included (author, 2027-01-02).
 - [ ] Olivetti M20 (`m20`), for B, E and DAB: Z8001, no MMU in the driver, 8086 card, other operating system (PCOS, BASIC); "working" in MAME.
