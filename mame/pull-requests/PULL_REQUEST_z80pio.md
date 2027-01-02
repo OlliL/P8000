@@ -32,4 +32,4 @@ no longer true.
 - VCS 80: data entry, running a program and all pairs of its special keys, same behaviour before and after
 - Poly-880, LC 80, LLC 1 and C 80: their monitors do not use the interrupt of the PIO, nothing changes
 
-AI disclosure: this change was made with the help of Claude Sonnet 5.5.
+AI disclosure: this change was made with the help of Claude Sonnet 5.5 and Claude Opus 5.6.

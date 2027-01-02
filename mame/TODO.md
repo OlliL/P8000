@@ -46,11 +46,11 @@ Before the review, so that the review sees the code that is sent.
 
 ## 4. Make one branch for each PR
 
-- [ ] From the current mamedev `master`, by the branch plan. A, B and D are independent of each other.
+- [x] (2027-01-02) From the current mamedev `master`, by the branch plan. A, B and D are independent of each other.
   - E changes the same lines as B (restart of the block instructions): it goes on top of B.
   - C and A both change `z80pio.cpp`: whichever is merged second is rebased.
-- [ ] Rewrite the messages of the commits that are squashed into (DAB, PC wrap, driver).
-- [ ] No `PULL_REQUEST_*.md` in any branch.
+- [x] Rewrite the messages of the commits that are squashed into (DAB, PC wrap, driver).
+- [x] No `PULL_REQUEST_*.md` in any branch.
 
 ## 5. Test the shared devices with other drivers
 
@@ -106,7 +106,8 @@ an LLM is not accepted, a machine translation of the author's own words is. The 
 
 - [ ] Check mamedev `master` once more for changes in the shared devices.
 - [x] `mame.php` is online (2027-01-02); the driver and the draft of PR A link to it.
-- [ ] A first. Then B, C, D, E in any order, but E after B, and C rebased on A.
+- [x] A is open: https://github.com/mamedev/mame/pull/17292 (2027-01-02).
+- [ ] Then B, C, D, E in any order, but E after B, and C rebased on A.
 - [ ] F separately, when somebody has time: test the fix, look whether it is known.
 
 ## Side by side: page `mame.php` on the homepage

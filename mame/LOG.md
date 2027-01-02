@@ -1026,3 +1026,28 @@ Left: `code_pressed()` for the keypad Enter key in the terminal; the PR texts (S
 Tests against the binary before the review: self test with the DIP switch "Hardware Test" on (`p8000`, `p8000_16`), UDOS, WEGA 3.3 (11 of 11), M20
 (PCOS 1.0.2 and 3.0e): identical but for dates. `-validate` good, Pause = NMI, Ctrl+Pause = RESET, save and load run. clang 18 (syntax check, `-Wall`)
 has no message for the changed files. Not run: `s8000`, full build, CI.
+
+## Branches for the pull requests (2027-01-02)
+
+One branch for each pull request, from mamedev `master` `a0748c32`; `p8k-clean` is not changed. All five merged give exactly `p8k-clean`.
+
+| PR | Branch | Commits | Head |
+|---|---|---|---|
+| A | `p8k-pr-driver` | 6 | `7b8127de`, opened as https://github.com/mamedev/mame/pull/17292 |
+| B | `p8k-pr-z8000` | 1 | `cdca102e` |
+| C | `p8k-pr-z80pio` | 1 | `ea355d10` |
+| D | `p8k-pr-z8010` | 1 | `e391d31c` |
+| E | `p8k-pr-z8000-cycles` | 1, on top of B | `e58fbc09` |
+
+Builds: A full MAME with gcc; clang and `DEBUG=1` with the drivers P8000, M20, VCS 80 and System 8000. B to E clang and `DEBUG=1` with the same drivers (the P8000 is the old
+skeleton there), full MAME with gcc one after the other. No warning from the changed files.
+
+- A, with all three builds: `-validate`, self tests of both boards, UDOS, WEGA 3.3 (11 of 11), ZEUS 3.21, M20: as with `p8k-clean`. gcc only: 2946 Z8001 cases as `p8k-clean`
+  (5 DAB cases better than `master`); `z80pio_nested.lua` 17913.
+- B to E, clang and `DEBUG=1`: `-validate`, ZEUS 3.21 (boot, `cc`, `sum`, a loop with `long`) output as with `master`, M20 picture the same. `z80pio_nested.lua`: 30009 with C alone,
+  10462 with the others, as `master`.
+- B and E against the real Z8001: 2946 cases as `master`; cycles of 177 cases: B as `master`, E as `p8k-clean` (the 17 changed ones match the chip).
+- `expr 13000 + 3000` gives 0 on ZEUS 3.21 (`s8000`) too with MAME `master`, 16000 with A.
+- The single step of `adb` on ZEUS (`:s`) stays where it is with unmodified `master` as well: a fault of `bus/zbi/s8k_cpu.cpp`, not of these changes (`MAME_BUGS.md` in ZEUS-WEGA).
+
+CI: GitHub has disabled Actions for `OlliL/mame` (105 runs on 2026-10-16), support ticket sent 2027-01-02. In `mamedev/mame` the runs wait for the approval of a maintainer.

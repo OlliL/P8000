@@ -39,4 +39,4 @@ In MAME only the P8000 and the System 8000 use the Z8010.
 - P8000: a complete native build of the WEGA operating system, more than 24 hours of compiling
 - System 8000: a complete native build of the ZEUS operating system, 2 days of compiling
 
-AI disclosure: this change was made with the help of Claude Sonnet 5.5.
+AI disclosure: this change was made with the help of Claude Sonnet 5.5 and Claude Opus 5.6.
