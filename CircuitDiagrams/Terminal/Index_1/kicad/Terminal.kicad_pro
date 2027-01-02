@@ -76,7 +76,28 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "via_dangling|103580000|236375000|5b967497-8d2e-4bfd-95fa-bcf7bf387c6d|00000000-0000-0000-0000-000000000000",
+          "Auf dem Original vorhanden, Anschluss auf der Bestückungsseite unter 1D4 verdeckt"
+        ],
+        [
+          "via_dangling|103580000|45875000|048607eb-9121-4dcb-824d-1f2997924305|00000000-0000-0000-0000-000000000000",
+          "Auf dem Original vorhanden, Anschluss auf der Bestückungsseite unter 3D8 verdeckt"
+        ],
+        [
+          "via_dangling|111200000|236375000|13e46db5-e50b-4de7-9f8a-765f5dfd80d5|00000000-0000-0000-0000-000000000000",
+          "Offene Bahn auf dem Original, vermutlich für spätere Ausführung (GLE)"
+        ],
+        [
+          "via_dangling|179780000|106835000|87d78a9c-9096-47d0-9840-3a44d8e2566d|00000000-0000-0000-0000-000000000000",
+          "Offene Bahn auf dem Original, vermutlich für spätere Ausführung (GLE)"
+        ],
+        [
+          "via_dangling|87070000|193195000|30b652af-3186-4e0b-83af-a657f08faded|00000000-0000-0000-0000-000000000000",
+          "Auf dem Original vorhanden, Anschluss auf der Bestückungsseite unter 1D10 verdeckt"
+        ]
+      ],
       "meta": {
         "version": 2
       },
