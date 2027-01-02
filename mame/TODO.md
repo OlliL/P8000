@@ -93,7 +93,7 @@ an LLM is not accepted, a machine translation of the author's own words is. The 
 ## 8. Open the pull requests
 
 - [ ] Check mamedev `master` once more for changes in the shared devices.
-- [ ] `mame.php` is online.
+- [x] `mame.php` is online (2027-01-02); the driver and the draft of PR A link to it.
 - [ ] A first. Then B, C, D, E in any order, but E after B, and C rebased on A.
 - [ ] F separately, when somebody has time: test the fix, look whether it is known.
 
@@ -120,7 +120,8 @@ Can start at once, has to be online before step 8. `~/htdocs/P8000/mame.php`, li
   | `v3.3` | disk 1, 2 | disk 1, 2, tape | start, 14 installation, 3 packages |
   | 4.0 (planned) | with TCP/IP | with TCP/IP? | |
 
-- [ ] The card "Floppy archive" in `index.php` links to `arc/`, which is a 404; `arch/` works.
+- [x] The card "Floppy archive" in `index.php` links to `arch/` now (was `arc/`, a 404).
+- [x] `mame.php` written with two screenshots, card in `index.php` (2027-01-02). Uploaded 2027-01-02. Left: numbers and status of the pull requests when they are open; change the sentence about the branch when PR A is in a release.
 - [ ] Optional: page in the MAME wiki "how to install WEGA on the P8000".
 
 ## Optional, blocks nothing

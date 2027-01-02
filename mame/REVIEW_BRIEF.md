@@ -109,6 +109,8 @@ cherry-pick right after X (in table order) and fold into it, **drop** = not in a
 | `04b8b4be` | p8k: fixes from the review | A | squash → `d550e3e5` |
 | `4fc36edd` | z80ctc, z80dma: initialise in the constructor, virtual body in the .cpp | A | squash into the `z80ctc` and `z80dma` commits |
 | `64ca6f60` | cpu/z8000: indent two lines | B | squash into the commit with the block restart |
+| `c3628f19` | p8k: the Ctrl key for RESET has its own input port | A | squash → `d550e3e5` |
+| `717a7158` | p8k: comment: link to `mame.php`, start floppy and `sa.install` | A | squash → `d550e3e5` |
 
 Resulting branches (names are a proposal):
 

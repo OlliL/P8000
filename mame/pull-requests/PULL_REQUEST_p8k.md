@@ -84,4 +84,5 @@ The reasons for each change in the shared devices, with the document and
 section they are based on, are in the commit messages. Sources for the driver:
 the P8000 hardware manual, the schematics of the 8 bit and 16 bit boards and of
 the clock module, the firmware sources (MON8, MON16, WDC) and the WEGA kernel
-and driver sources, <https://github.com/OlliL/P8000> and <http://www.pofo.de/P8000/>.
+and driver sources, <https://www.pofo.de/P8000/>. How to start and use
+the machines: <https://www.pofo.de/P8000/mame.php>.

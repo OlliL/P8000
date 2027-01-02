@@ -440,7 +440,7 @@ shell must carry even parity (WEGA's getty sets up an ADM-31).
    e.g. `chdman createhd -o wega.chd -chs 1024,5,18 -ss 512` (or `truncate -s 48M wega.hd`).
    The geometry is not read from the image, `sa.format` stores it on the disk. Start
    `mame p8000_16 -flop1 w31start.cqm -hard wega.chd -rs232 null_modem -bitb socket.127.0.0.1:5620`.
-   The WEGA start floppy always stays in the first drive, the installation floppies go into
+   The WEGA start floppy is in the first drive at the start (out of it for `sa.install`, see 6), the installation floppies go into
    the second.
 2. Return at the 8 bit monitor, then the 16 bit monitor asks "Press NMI". Do not press NMI
    (the hardware test stops with error 52, the first command to the unformatted disk fails).
@@ -450,9 +450,10 @@ shell must carry even parity (WEGA's getty sets up an ADM-31).
    4, y, n, a, y, y, y.
 4. `sa.verify`: begin cylinder 0, end cylinder 1023.
 5. `sa.mkfs`: `13000` for md(0,0) (/usr) and `7000` for md(0,16000) (root).
-6. `sa.install`, twice, always from the start floppy in drive 0. Date 05/30/89. Insert the
-   installation floppies in drive 1 only after `sa.install` runs (a foreign disk in drive 1
-   at boot time makes UDOS stop with error C4). Input `fd(1,0)`. First run: output
+6. `sa.install`, twice, always loaded from the start floppy in drive 0. Date 05/30/89. When it asks for the date, take the
+   start floppy out of drive 0 (it must be out before the input file system is confirmed, else there is an error; corrected by
+   the author on 2027-01-02) and insert the installation floppies in drive 1, not earlier (a foreign disk in drive 1
+   at boot time makes UDOS stop with error C4). Start floppy back and drive 1 empty before the second run. Input `fd(1,0)`. First run: output
    md(0,16000), disks root1-root5; second run: output md(0,0), disks usr1-usr9. Answer `A`
    at the directory prompts, change the disk, `y` to "next input disk" for every further disk,
    `n` after the last.
