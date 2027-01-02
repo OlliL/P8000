@@ -30,13 +30,16 @@ Am Kühlkörper gibt es zwei Gruppen von je drei Löchern, elektrisch parallel. 
 
 Der Plan nennt das Bauteil nur VT2, die Vorsätze 1 und 2 sind ergänzt. Die Anschlussfolge des KT818B ist aus den Leiterbahnen abgeleitet, nicht aus einem Datenblatt.
 
+## Anders als im alten Plan
+
+- **2D10:** Ausgang 15 geht an 1D11.8 und 2D11.8, Ausgang 14 an 3D11.8 und 4D11.8. Im alten Plan ist es umgekehrt. Nach Foto berichtigt, 2D10.15 an 1D11.8 gemessen.
+
 ## Nicht sicher
 
 Lage in mm wie in KiCad angezeigt (Seitenkoordinaten).
 
 | Stelle | Gezeichnet | Was unsicher ist |
 |---|---|---|
-| 2D10.15 und 2D10.14 | 2D10.15 an 1D11.8/2D11.8, 2D10.14 an 3D11.8/4D11.8 | nach Foto, im alten Plan umgekehrt; noch nicht gemessen |
 | Bahn P31 unter der V.24-Buchse, x = 41,35 bis 42,62 | nach Foto begonnen, Rest ergänzt | Verlauf unter der Buchse verdeckt |
 | +5V (103,58 / 146,2) – 1D21.21, (115,01 / 169,07) – (115,01 / 171,6), (169,62 / 143,67) – 3D15.14 | vorn verbunden | verdeckt, ergänzt |
 | Durchkontaktierungen +5V (103,58 / 45,88), GND (87,07 / 193,2) und (103,58 / 236,38) | vorn offen | Anschluss unter 3D8, 1D10 und 1D4 verdeckt |
