@@ -967,3 +967,30 @@ keyboard, bell). It is the default of the `rs232` slot (option `adm31`) of both 
 - Trap: `make` does not see that a driver depends on headers that `emu.h` includes (the `.d` files name only `emu.h`). After the rebase it used
   `m20_8086.o` of October again, and the link failed. With a changed class layout that could also give a wrong binary without any message. So after an update
   of `master`: build from scratch.
+
+## Review with `mame-review` 1.3 (2027-01-02)
+
+Range `a0748c32..94f5fb3e`. Include guards, `srcclean` and the DTD of the software list (with `lxml`, `xmllint` is not installed): no findings.
+
+Errors found and fixed:
+
+- WDC: division by zero in `skip_bad_tracks()` if the parameter table has 0 sectors per track (written by the host, or on the disk). Reproduced with an
+  image that has only `WDC_4.2` in sector 0: the old binary ends with a floating point exception at the 16 bit boot, the new one goes on.
+- 16 bit board reset: a PIO drops its interrupt request on a reset without a callback and the Z8001 keeps its VI line, so a request could survive the
+  reset. `board16_reset()` clears it now. Found by reading the code, not reproduced.
+
+Changed without a change of behaviour:
+
+- ADP port: `select(0xff00)` in the address map instead of reading register B of the Z80 with `state_int()`.
+- Floppy motor: device finder instead of a tag lookup at each write. Ctrl for RESET is an input bit (can be remapped) instead of `code_pressed()`.
+- The `beeper` and the speaker of the board are removed: nothing drove them, the bell is in the terminal.
+- `p8k_16_daisy_device` is in the anonymous namespace (`DEFINE_DEVICE_TYPE_PRIVATE` with the class itself as base, as in `viper.cpp` and `hp150.cpp`).
+- Terminal: colour setting read once per frame instead of once per character cell; tables `constexpr`; include order.
+- Sized types instead of `unsigned`/`int` (T-8, C-2), no initialisers in classes with an out-of-line constructor, `#pragma once`, XTAL literals, `<algorithm>`.
+- `z80ctc`: initialiser moved to the constructor, comment; `z80dma`: virtual body in the `.cpp`; `z8000ops.hxx`: two lines indented.
+
+Left: `code_pressed()` for the keypad Enter key in the terminal; the PR texts (S-1, TODO step 7).
+
+Tests against the binary before the review: self test with the DIP switch "Hardware Test" on (`p8000`, `p8000_16`), UDOS, WEGA 3.3 (11 of 11), M20
+(PCOS 1.0.2 and 3.0e): identical but for dates. `-validate` good, Pause = NMI, Ctrl+Pause = RESET, save and load run. clang 18 (syntax check, `-Wall`)
+has no message for the changed files. Not run: `s8000`, full build, CI.

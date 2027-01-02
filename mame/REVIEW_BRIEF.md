@@ -106,6 +106,9 @@ cherry-pick right after X (in table order) and fold into it, **drop** = not in a
 | `32caee67` | PR draft z8000 cycles: built and measured | - | drop |
 | `e1764717` | PR drafts moved to OlliL/P8000, mame/pull-requests | - | drop |
 | `94f5fb3e` | p8k: MON16 ROM names without _udos | A | squash → `d550e3e5` |
+| `04b8b4be` | p8k: fixes from the review | A | squash → `d550e3e5` |
+| `4fc36edd` | z80ctc, z80dma: initialise in the constructor, virtual body in the .cpp | A | squash into the `z80ctc` and `z80dma` commits |
+| `64ca6f60` | cpu/z8000: indent two lines | B | squash into the commit with the block restart |
 
 Resulting branches (names are a proposal):
 
