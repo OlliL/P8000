@@ -521,7 +521,7 @@ Driver ROM names (no checksums in the names):
 | Machine | Files |
 |---|---|
 | `p8000` | `mon8_1_3.1_nur8bit`, `mon8_2_3.1_nur8bit` (4096 bytes each) |
-| `p8000_16` | `mon8_1_3.1`, `mon8_2_3.1`; `mon16_1h_3.1_udos`, `mon16_1l_3.1_udos`, `mon16_2h_3.1_udos`, `mon16_2l_3.1_udos` |
+| `p8000_16` | `mon8_1_3.1`, `mon8_2_3.1`; `mon16_1h_3.1`, `mon16_1l_3.1`, `mon16_2h_3.1`, `mon16_2l_3.1` (with `_udos` at the end until 2027-01-02) |
 
 - `mon8_*_3.1_nur8bit` are dumps from the EPROMs of a real 8 bit only P8000. There is no
   release of them on the EAW floppies.
@@ -949,3 +949,21 @@ keyboard, bell). It is the default of the `rs232` slot (option `adm31`) of both 
 - 2026-10-23: the terminal commits were squashed into the driver commit (`64462a93`); `p8k-clean`
   was force-pushed (head `431de339`), local backup branch `backup-p8k-clean-before-squash`.
   Hashes of older docs/commit links to the driver commit changed; the other commits keep theirs.
+
+## Rebase to mamedev `a0748c32` (2027-01-02)
+
+- `p8k-clean` was rebased from `f26abf2b` to `a0748c32` (1523 commits) without conflicts; all 43 patches are unchanged. All commit ids changed.
+  The ids of before, used in the sections above, are kept by the tag `backup-p8k-clean-2027-01-02`.
+- Upstream changed `z80dma`: a control byte stops a running DMA, and the destination address counter points at the last byte written. Our
+  `byte_counter()` hook is not touched by that.
+- Compared: the binary of 2026-12-29 (before) with a build of P8000, M20 and System 8000 after the rebase, without window and sound.
+  - `p8000`: self test, UDOS boot, `STATUS`, `CAT` of both floppies, `COPY` to drive 1, `COMPARE`: output identical.
+  - `p8000_16`: both hardware tests, boot of WEGA 3.3 to multi-user, `fsck`, `cc`, `scc` (`host/release/boottest.py` of ZEUS-WEGA): 11 of 11, the
+    console is identical but for dates.
+  - `m20`: PCOS 1.0.2 and 3.0e to the prompt, OliTest to its menu: picture identical after 60 s. Both binaries have our Z8000 changes, so this
+    says nothing about these changes (that is step 5).
+  - `s8000` was built and validated, not started.
+- The MON16 ROMs are `mon16_*_3.1` now.
+- Trap: `make` does not see that a driver depends on headers that `emu.h` includes (the `.d` files name only `emu.h`). After the rebase it used
+  `m20_8086.o` of October again, and the link failed. With a changed class layout that could also give a wrong binary without any message. So after an update
+  of `master`: build from scratch.

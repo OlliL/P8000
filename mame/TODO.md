@@ -2,11 +2,11 @@
 
 Working list for the MAME contribution (driver `src/mame/ddr/p8k.cpp`), in the order in which it is to be done.
 Background: [LOG.md](LOG.md). What a reviewer should look at: [REVIEW_BRIEF.md](REVIEW_BRIEF.md).
-Status as of 2027-01-02.
+Status as of 2027-01-02, step 2 done but for the push and the full build.
 
 Branches in the fork `OlliL/mame` (never push to `mamedev/mame`):
 
-- `p8k-clean`: the working branch, 42 commits on mamedev `master` of 2026-10-13 (`f26abf2b`). Source for the pull requests.
+- `p8k-clean`: the working branch, on mamedev `master` of 2027-01-01 (`a0748c32`). Source for the pull requests.
 - `p8k-firmware-selftest`: the old working branch, kept as a backup.
 
 Planned pull requests: **A** driver, **B** z8000 PC wrap, **C** z80pio priority, **D** z8010, **E** z8000 cycles of the block instructions
@@ -30,13 +30,12 @@ Planned pull requests: **A** driver, **B** z8000 PC wrap, **C** z80pio priority,
 
 Before the review, so that the review sees the code that is sent.
 
-- [ ] Push `p8k-clean` (one commit ahead of the fork) and set a backup tag.
-- [ ] Sync the fork's `master` (1523 commits behind on 2027-01-02) and rebase `p8k-clean` on it. Rebase, not merge: the PR branches are cherry-picked.
-- [ ] `z80dma` changed upstream (`b12c66e1b`, `484b99357`, Nov. 2026: control byte disables DMA, destination address counter): check the `byte_counter()` hook and the
-      UA858D in the driver against it. No upstream changes in `z8000`, `z8010`, `z80pio`, `z80ctc`.
-- [ ] Build, `-validate`, then once more: MON16 hardware test, WEGA boot to multi-user, UDOS, floppies (they use the DMA).
-
-- [ ] Driver: `mon16_*_3.1_udos` -> `mon16_*_3.1`, comment above the ROMs, local ROM directory; then `-verifyroms p8000_16`.
+- [x] Backup tag `backup-p8k-clean-2027-01-02` (also in the fork), `master` of the fork synced, `p8k-clean` rebased on `a0748c32` without conflicts (2027-01-02).
+- [x] `z80dma` changes of upstream (`b12c66e1b`, `484b99357`): no effect on the P8000, see LOG.md.
+- [x] MON16 ROMs renamed in the driver.
+- [x] Build of the three drivers P8000, M20, System 8000, `-validate`, `-verifyroms`, hardware tests, WEGA, UDOS, M20 boot: as before the rebase (LOG.md).
+- [ ] Force-push the rebased `p8k-clean` to the fork.
+- [ ] Full build from scratch (an own build directory or `make clean`): the objects of before the rebase must not be used again, see LOG.md.
 
 ## 3. Run the `mame-review` skill
 
@@ -150,7 +149,7 @@ Can start at once, has to be online before step 8. `~/htdocs/P8000/mame.php`, li
 - [x] Decided 2026-10-23: the terminal is part of the driver commit (squashed into it; branch history rewritten).
 - [x] Repeating block instructions and the PC wrap: reproduced 2026-10-16 (`ldir` at
       `<<1>>%FFFC`: old core jumps to segment 0 after one round, R1=2) and fixed with
-      `addr_sub(m_pc, 4)` (32 places, commits `9b340f14` and `2e507dc1`; first as `restart_insn()`,
+      `addr_sub(m_pc, 4)` (32 places, commits `9e2fd9eb` and `8f363c71`; first as `restart_insn()`,
       changed after a review comment). New core copies all 3 words and
       continues at `<<1>>%0000`. Test: `tools/run_blk.sh` + `tools/blk2.lua` (emulator only).
       Split: see the branch plan in [REVIEW_BRIEF.md](REVIEW_BRIEF.md#branch-plan).
@@ -158,7 +157,7 @@ Can start at once, has to be online before step 8. `~/htdocs/P8000/mame.php`, li
 - [x] Manual references for the PC wrap and the block restart added to the PR draft and the brief (LOG.md).
 - [x] Audit of the other PC updates (calls, jumps, `RET`, traps, `IRET`, non-segmented mode): all
       keep the segment, nothing more to change (LOG.md, audit section; emulator check of `jr` at `<<1>>%FFFE`).
-- [x] DAB after a subtraction (@tpaxia, test cases captured on a real Z8001): commit `6f93ea28`,
+- [x] DAB after a subtraction (@tpaxia, test cases captured on a real Z8001): commit `3f190b3d`,
       `highfix = C || orig > 0x99` for both directions; the 764 table cases unchanged, all reported
       silicon cases match (LOG.md 4.1).
 - [x] `p8k_dma_device` is private now (`DEFINE_DEVICE_TYPE_PRIVATE`, exposed as `ua858d_device`).
@@ -166,8 +165,8 @@ Can start at once, has to be online before step 8. `~/htdocs/P8000/mame.php`, li
 - [x] `m_dram8` is a `memory_share_creator<uint8_t>` now.
 - [x] `board16_reset()` no longer resets child devices; `soft_reset_w()` (the only place that needs it) does.
 - [x] Save states: members registered, tested in WEGA, `MACHINE_SUPPORTS_SAVE` set (LOG.md).
-- [x] Address bus with MMU ON and no MMU driving it: bus-hold model (commit `151b55cc`, replaces
-      `04154ab`), test 07 runs 1-8 on the real machine, emulator equal, sa.diags passes (LOG.md 5.5).
+- [x] Address bus with MMU ON and no MMU driving it: bus-hold model (commit `11b2ab18`, replaces
+      `ad94c641`), test 07 runs 1-8 on the real machine, emulator equal, sa.diags passes (LOG.md 5.5).
       Split: see the branch plan in [REVIEW_BRIEF.md](REVIEW_BRIEF.md#branch-plan).
 - [x] `hash/p8000_flop.xml` against the software list rules: mechanical checks pass, all sets verify,
       OS/M tested, titles/part numbers/versions/dates now from the disk labels and the READMEs the
