@@ -3,7 +3,7 @@
 This is the long version of everything that was done and found while bringing the
 P8000 (8 bit board and 16 bit board) into current MAME, with the documents each
 decision rests on. The short texts for the actual pull requests are the
-`PULL_REQUEST_*.md` files on the branch `p8k-clean` of the fork. The open work is in
+`PULL_REQUEST_*.md` files in [pull-requests/](pull-requests/). The open work is in
 [TODO.md](TODO.md). Both files are meant to be extended.
 
 Status: 2026-10-16. Driver `src/mame/ddr/p8k.cpp` with `p8k_wdc.*` and `p8k_u130.*`,

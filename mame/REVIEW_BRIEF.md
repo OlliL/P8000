@@ -11,8 +11,8 @@ Everything is in the fork https://github.com/OlliL/mame, branch
 subject lines identify the commits afterwards. The machines are the P8000 8 bit board
 (`p8000`) and the 16 bit board (`p8000_16`, Z8001 + three Z8010).
 
-All changes were made with the help of Claude Sonnet 5.5, Claude Haiku 5.5 and Claude Opus 5.5
-(Anthropic) and reviewed by Oliver Lehmann (@OlliL), who also ran the tests on his real P8000
+All changes were made with the help of Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5.5 and
+Claude Opus 5.6 (Anthropic) and reviewed by Oliver Lehmann (@OlliL), who also ran the tests on his real P8000
 (16 bit board, 4 MiB RAM).
 
 ## Planned pull requests
@@ -23,13 +23,15 @@ All changes were made with the help of Claude Sonnet 5.5, Claude Haiku 5.5 and C
 | B. cpu/z8000 | PC offset wraps at FFFF (optional, WEGA boots without it) | 1 commit |
 | C. machine/z80pio | port priority, mode 3 after RETI (optional) | 1 commit |
 | D. machine/z8010 | four corrections (optional) | 1 commit |
+| E. cpu/z8000 | cycles of the repeating block instructions (optional) | 1 commit, on top of B |
 
-B, C and D start from mamedev `master`, not from the driver branch. Which commit of
+B, C and D start from mamedev `master`, not from the driver branch; E changes the same lines as B and starts from B. Which commit of
 `p8k-clean` goes into which PR, and which ones are squashed, is in the
-[branch plan](#branch-plan) below. PR texts (drafts, not part of the PRs): [A](https://github.com/OlliL/mame/blob/p8k-clean/PULL_REQUEST_p8k.md),
-[B](https://github.com/OlliL/mame/blob/p8k-clean/PULL_REQUEST_z8000.md),
-[C](https://github.com/OlliL/mame/blob/p8k-clean/PULL_REQUEST_z80pio.md),
-[D](https://github.com/OlliL/mame/blob/p8k-clean/PULL_REQUEST_z8010.md).
+[branch plan](#branch-plan) below. PR texts (drafts, not part of the PRs): [A](pull-requests/PULL_REQUEST_p8k.md),
+[B](pull-requests/PULL_REQUEST_z8000.md),
+[C](pull-requests/PULL_REQUEST_z80pio.md),
+[D](pull-requests/PULL_REQUEST_z8010.md),
+[E](pull-requests/PULL_REQUEST_z8000_cycles.md).
 
 Real-machine tests (photos and listings): [tests/](tests/README.md). Programs are entered
 word by word in the MON16 monitor.
@@ -92,6 +94,16 @@ cherry-pick right after X (in table order) and fold into it, **drop** = not in a
 | `151b55cc` | p8k: A8-A23 keep their last value when no MMU drives the bus | A | squash → `01843ae3` |
 | `dff42e83` | PR draft p8k: all models in the disclosure, bus hold, sa.diags | - | drop |
 | `6f93ea28` | cpu/z8000: DAB after a subtraction judges the upper digit by the original byte | A | squash → `436f255b` |
+| `b9331f63` | p8k terminal: natural keyboard support, key repeat, Ctrl and Tab keys | A | squash → `01843ae3` |
+| `72b379fd` | PR draft p8k: keyboard modes of the terminal | - | drop |
+| `7d6e7675` | p8k: stop the baud rate clocks of idle terminal lines | A | squash → `01843ae3` |
+| `5cddaf6f` | p8k: make the driver more compact | A | squash → `01843ae3` |
+| `361c58de` | p8k terminal: read the keys without a character from the input ports | A | squash → `01843ae3` |
+| `e5fe5c2f` | p8k WDC, U130: remove duplicate code | A | squash → `01843ae3` |
+| `3098b1f1` | PR draft p8k: serial clocks, natural keyboard | - | drop |
+| `37c694c7` | p8k WDC: transfer whole sectors if the length is not a multiple of 512 | A | squash → `01843ae3` |
+| `d78b6672` | cpu/z8000: repeating block instructions take their 11 cycles of overhead only once | E | keep, without its `PULL_REQUEST_z8000_cycles.md` hunk |
+| `98e99531` | PR draft z8000 cycles: built and measured | - | drop |
 
 Resulting branches (names are a proposal):
 
@@ -101,6 +113,7 @@ Resulting branches (names are a proposal):
 | `p8k-pr-z8000` (B) | PC wrap with block restart |
 | `p8k-pr-z80pio` (C) | port priority, mode 3 after RETI |
 | `p8k-pr-z8010` (D) | Z8010 corrections |
+| `p8k-pr-z8000-cycles` (E) | on top of B: cycles of the block instructions |
 
 Checked 2026-10-30 on `f26abf2b` in a scratch worktree: B (without the draft hunk), C and D apply
 without conflicts (B then changes only `z8000.cpp` and `z8000ops.hxx`). Not yet built on their own.
@@ -139,6 +152,13 @@ Commit [`d613b434`](https://github.com/OlliL/mame/commit/d613b434) in
 - **Please check:** whether a real Z8001 behaves the same in non-segmented mode (the segment comes from the PC),
   and the unrelated observation that non-segmented `IRET`/`LDPS` load the PC with `m_pc = POPW(SP)`, which clears
   the segment number.
+
+## PR E: cpu/z8000, cycles of the repeating block instructions
+
+Commit [`d78b6672`](https://github.com/OlliL/mame/commit/d78b6672) in `src/devices/cpu/z8000/` (`repeat_block()` and the
+opcode table). The overhead of 11 cycles is charged once and not for each element. Document: Zilog product specification
+Z8001/2 (April 1985), p. 418 to 421. Evidence: `dd` in WEGA against a real P8000, and the native builds of ZEUS and WEGA.
+Numbers and reasons are in the [PR text](pull-requests/PULL_REQUEST_z8000_cycles.md).
 
 ## PR C: machine/z80pio (optional part)
 
