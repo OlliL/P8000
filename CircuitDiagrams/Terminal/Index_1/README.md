@@ -40,13 +40,21 @@ Der Plan nennt das Bauteil nur VT2, die Vorsätze 1 und 2 sind ergänzt. Die Ans
 
 - **2D10:** Ausgang 15 geht an 1D11.8 und 2D11.8, Ausgang 14 an 3D11.8 und 4D11.8. Im alten Plan ist es umgekehrt. Nach Foto berichtigt, 2D10.15 an 1D11.8 gemessen.
 
+## Gemessen: Verbindungen unter der V.24-Buchse
+
+Alle wie gezeichnet, mit gesteckten Brücken gemessen:
+
+- XB5.10 an C7.2, über Brücke 8–9 an GND
+- XB5.12 an 1S1.1, XB5.13 an R5.1, XB5.14 an Brückenstift 12, XB5.19 an VT1.1
+- D13.1 an D7.3, D3.12 an D9.11
+
 ## Nicht sicher
 
 Lage in mm wie in KiCad angezeigt (Seitenkoordinaten).
 
 | Stelle | Gezeichnet | Was unsicher ist |
 |---|---|---|
-| Bahn P31 unter der V.24-Buchse, x = 41,35 bis 42,62 | nach Foto begonnen, Rest ergänzt | Verlauf unter der Buchse verdeckt |
+| Bahn P31 unter der V.24-Buchse, x = 41,35 bis 42,62 | nach Foto begonnen, Rest ergänzt | nur der Verlauf unter der Buchse, die Verbindung ist gemessen |
 | +5V (103,58 / 146,2) – 1D21.21, (115,01 / 169,07) – (115,01 / 171,6), (169,62 / 143,67) – 3D15.14 | vorn verbunden | verdeckt, ergänzt |
 | Durchkontaktierungen +5V (103,58 / 45,88), GND (87,07 / 193,2) und (103,58 / 236,38) | vorn offen | Anschluss unter 3D8, 1D10 und 1D4 verdeckt |
 | Bahn von (179,78 / 106,84) bis (111,2 / 236,38) | offen, ohne Netz | an keinem Bauteil gefunden, vermutlich für eine spätere Ausführung |
