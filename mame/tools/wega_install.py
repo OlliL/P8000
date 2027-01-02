@@ -2,7 +2,7 @@
 """wega_install.py - install the WEGA 3.1 distribution floppies into a directory tree, like sa.install does.
 
 Every WEGA installation floppy (root1..5, usr1..9) has a file CONTENTS in its root directory.  The stand-alone
-program sa.install (WEGA/src/cmd/standalone/sa.install.c) reads it and copies the files from the floppy to the
+program sa.install (src/wega/cmd/standalone/sa.install.c of github.com/OlliL/ZEUS-WEGA) reads it and copies the files from the floppy to the
 hard disk.  This script reads the same CONTENTS and does the equivalent with install(1) on a Linux/macOS host:
 directories are created with "install -d", files are copied with "install -m MODE -o UID -g GID", hard links
 ("l NAME") become "ln".

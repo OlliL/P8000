@@ -3,7 +3,7 @@
 Written 2026-10-23. Continue here with Claude CLI. Read this first, then `mame/TODO.md`
 (open items), `mame/REVIEW_BRIEF.md` (what each PR changes and what it rests on) and
 `mame/LOG.md` (long background, findings, how to reproduce). The WEGA toolchain work is a
-separate topic: `WEGA/toolchain/HANDOFF_wega_disasm.md`.
+separate topic: `host/HANDOFF_wega_disasm.md` in github.com/OlliL/ZEUS-WEGA.
 
 ## What this project is
 
@@ -18,7 +18,7 @@ it and ran all real-machine tests on his P8000 (16 bit board, 4 MiB).
 |---|---|
 | MAME fork (push here) | https://github.com/OlliL/mame, remote `olli`; checkout `/home/claude/mamedev/mame` |
 | mamedev (read only, **never push**) | remote `origin` |
-| Docs, tests, tools | https://github.com/OlliL/P8000, branch `master`, sparse checkout `/home/claude/olli/P8000`; commit with `git add --sparse -A mame WEGA/toolchain` from the repo root |
+| Docs, tests, tools | https://github.com/OlliL/P8000, branch `master`, sparse checkout `/home/claude/olli/P8000`; commit with `git add --sparse -A mame` from the repo root |
 
 Branches in the fork:
 
