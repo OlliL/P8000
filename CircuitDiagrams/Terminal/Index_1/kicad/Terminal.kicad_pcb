@@ -74599,12 +74599,20 @@
 		(uuid "a5286159-f699-4af0-9ec6-d9478e217826")
 	)
 	(segment
-		(start 203.195 220.58)
-		(end 198.83 224.945)
+		(start 203.195 217.075)
+		(end 198.83 221.44)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(6R7-Pad1)")
 		(uuid "abd9cf81-8a19-4692-92a5-10bdb0e08d80")
+	)
+	(segment
+		(start 198.83 221.44)
+		(end 198.83 224.945)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(6R7-Pad1)")
+		(uuid "c050ea26-0526-412c-b6cd-9b330783acd7")
 	)
 	(segment
 		(start 203.17 194.465)
@@ -74624,7 +74632,7 @@
 	)
 	(segment
 		(start 203.195 194.545)
-		(end 203.195 220.58)
+		(end 203.195 217.075)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(6R7-Pad1)")
