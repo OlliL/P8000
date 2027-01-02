@@ -13,6 +13,7 @@ Neuzeichnungen der Originalunterlagen des P8000 und P8000 compact (EAW) als SVG 
 | `Stromversorgung-Leistungsteil/` | Leistungsteil |
 | `Stromversorgung-Steuerteil/` | `P8000`, `P8000-Compact` |
 | `Anzeige/` | Leuchtdioden, RESET- und NMI-Taste: `P8000`, `P8000-Compact` |
+| `Terminal/` | `Index_1` (KiCad-Projekt, in Arbeit) |
 | `Uhr/` | Uhr (Timer) |
 | `WDOS/` | WDOS-Erweiterungsmodul, CPU- und RAM-Karte |
 
